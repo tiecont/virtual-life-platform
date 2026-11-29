@@ -1,5 +1,6 @@
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -10,23 +11,6 @@ namespace Aetheria.Icarus
 {
     internal sealed class IcarusFirstPlayableGallery
     {
-        private readonly struct JointPose
-        {
-            internal readonly Transform Joint;
-            private readonly Vector3 position;
-            private readonly Quaternion rotation;
-
-            internal JointPose(Transform joint)
-            {
-                Joint = joint;
-                position = joint.localPosition;
-                rotation = joint.localRotation;
-            }
-
-            internal void Apply() => Joint.SetLocalPositionAndRotation(position, rotation);
-        }
-
-        private readonly JointPose[] rest;
         private readonly GameObject body, wing, bow;
         private readonly Animator animator;
 
@@ -36,13 +20,14 @@ namespace Aetheria.Icarus
             this.wing = wing;
             this.bow = bow;
             this.animator = animator;
-            rest = body.GetComponentsInChildren<Transform>(true).Select(joint => new JointPose(joint)).ToArray();
         }
 
         internal void Capture(string output)
         {
             if (!Path.IsPathFullyQualified(output) || Directory.Exists(output) || File.Exists(output))
                 throw new IOException("Provide a fresh Icarus visual inspection directory.");
+            if (!animator.isInitialized)
+                throw new InvalidOperationException("Capture requires an evaluated Icarus animator.");
             Directory.CreateDirectory(output);
             const int size = 960;
             var camera = new GameObject("Private Icarus inspection camera").AddComponent<Camera>();
@@ -55,25 +40,41 @@ namespace Aetheria.Icarus
             var target = new RenderTexture(size, size, 24);
             var supersampled = new RenderTexture(size * 2, size * 2, 24) { filterMode = FilterMode.Bilinear };
             var pixels = new Texture2D(size, size, TextureFormat.RGB24, false);
-            var before = rest.Select(pose => new JointPose(pose.Joint)).ToArray();
             bool wingActive = wing.activeSelf, bowActive = bow.activeSelf;
-            bool animatorEnabled = animator.enabled;
-            var skins = body.GetComponentsInChildren<SkinnedMeshRenderer>(true);
-            var offscreen = skins.Select(skin => skin.updateWhenOffscreen).ToArray();
+            var snapshots = new List<(SkinnedMeshRenderer source, GameObject surface, Mesh mesh)>();
             var activeTarget = RenderTexture.active;
             try
             {
-                animator.enabled = false;
-                foreach (var pose in rest) pose.Apply();
-                foreach (var skin in skins) skin.updateWhenOffscreen = true;
+                wing.SetActive(true);
+                bow.SetActive(true);
+                // These camera renders share a player-loop frame. Bake the current
+                // skin matrices once so the body and sockets use the same evaluated pose.
+                foreach (var skin in body.GetComponentsInChildren<SkinnedMeshRenderer>().Where(skin => skin.enabled))
+                {
+                    var mesh = new Mesh { name = skin.name + " inspection pose" };
+                    var surface = new GameObject(mesh.name) { layer = skin.gameObject.layer };
+                    snapshots.Add((skin, surface, mesh));
+                    surface.transform.SetParent(skin.transform, false);
+                    skin.BakeMesh(mesh, false);
+                    if (mesh.vertexCount != skin.sharedMesh.vertexCount)
+                        throw new InvalidDataException("Incomplete skinned inspection pose: " + skin.name);
+                    surface.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    var renderer = surface.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterials = skin.sharedMaterials;
+                    renderer.renderingLayerMask = skin.renderingLayerMask;
+                    renderer.shadowCastingMode = skin.shadowCastingMode;
+                    renderer.receiveShadows = skin.receiveShadows;
+                    renderer.lightProbeUsage = skin.lightProbeUsage;
+                    renderer.reflectionProbeUsage = skin.reflectionProbeUsage;
+                    renderer.probeAnchor = skin.probeAnchor;
+                    skin.enabled = false;
+                }
 
                 var faces = new[] { body.transform.forward, -body.transform.forward, body.transform.right,
                     (body.transform.forward + body.transform.right * .65f).normalized };
                 string[] names = { "front", "rear", "right", "quarter" };
                 var bodyBounds = BoundsOf(body, renderer => !renderer.transform.IsChildOf(wing.transform) &&
                     !renderer.transform.IsChildOf(bow.transform));
-                wing.SetActive(true);
-                bow.SetActive(true);
                 var whole = bodyBounds;
                 whole.Encapsulate(BoundsOf(wing));
                 whole.Encapsulate(BoundsOf(bow));
@@ -122,11 +123,15 @@ namespace Aetheria.Icarus
             finally
             {
                 RenderTexture.active = activeTarget;
-                for (int i = 0; i < skins.Length; i++) skins[i].updateWhenOffscreen = offscreen[i];
-                foreach (var pose in before) pose.Apply();
+                foreach (var (source, surface, mesh) in snapshots)
+                {
+                    surface.SetActive(false);
+                    source.enabled = true;
+                    UnityEngine.Object.Destroy(surface);
+                    UnityEngine.Object.Destroy(mesh);
+                }
                 wing.SetActive(wingActive);
                 bow.SetActive(bowActive);
-                animator.enabled = animatorEnabled;
                 target.Release();
                 supersampled.Release();
                 UnityEngine.Object.Destroy(target);
