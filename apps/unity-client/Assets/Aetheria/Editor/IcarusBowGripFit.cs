@@ -54,6 +54,7 @@ namespace Aetheria.Editor
             public float exteriorHandOcclusion, maximumFingerDeviationDegrees, rubyToHandDepthMeters;
             public float knuckleRecessInsertion;
             public Vector3 knuckleCenterNative;
+            public int occlusionSamples;
             public float exteriorPalmOcclusion;
             public float exteriorKnuckleOcclusion;
             public RearRecessEvidence privateRearRecess;
@@ -68,7 +69,6 @@ namespace Aetheria.Editor
             public float minimumCoreToRearShellGapMeters, maximumCoreToRearShellGapMeters;
             public int rearShellGapSamples;
             public bool originalMeshKept, originalUvAndIndicesKept;
-            public int occlusionSamples;
         }
 
         enum HandRegion { Wrist, Palm, Finger }
