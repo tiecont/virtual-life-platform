@@ -75,7 +75,7 @@ forced_recovery = rotation_mode == '2'
 turn_count = 8 if forced_recovery else 4
 opening_started = acceptance['openingStartedUnixMs']
 opening_ended = acceptance['openingEndedUnixMs']
-assert 0 < opening_ended - opening_started <= (acceptance['turnTimeoutMs'] if forced_recovery else 15_000)
+assert 0 < opening_ended - opening_started <= 15_000
 assert [item['seat'] for item in acceptance['seats']] == [0, 1, 2, 3]
 displays, processes, assigned = set(), set(), set()
 clients = []

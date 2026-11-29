@@ -151,9 +151,6 @@ try{
  if(sharedRng){
   assert.equal(bundle.schemaVersion,6);
   fire.requiredRoomPoints=0;
-  // The disposable four-window fixture allows time to observe offline controls
-  // and re-admit four seats before the unchanged durable turn expires.
-  if(forceFourRecovery)bundle.party.turnTimeoutMs=60_000;
  }else{
   // Historical captures use the elemental QA publication at content revision 4.
   bundle.contentRevision=isFunctional?bundle.contentRevision+1:4;
@@ -344,7 +341,7 @@ try{
   const openingEvidence=async()=> {
    const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,2]);
    await json('four-native-run.json',{harnessRevision:facts.backendSource,playerRevision:facts.unitySource,roomId:room.roomId,matchId:allocation.match_id,configVersion:created.version,
-    digest:verdict.digest,contentHash:verdict.contentHash,turnTimeoutMs:bundle.party.turnTimeoutMs,accounts:tickets.length,sessions:worldSessions.sessions,
+    digest:verdict.digest,contentHash:verdict.contentHash,accounts:tickets.length,sessions:worldSessions.sessions,
     distinctTickets:worldSessions.tickets,seats:seats.map(seat=>({seat:seat.seat,petId:seat.pet_id})),startVersion:start.version,
     openingStartedUnixMs:opening.startedUnixMs,openingEndedUnixMs:Math.min(opening.deadlineUnixMs,next?.createdAt.getTime()??Infinity)});
   };
