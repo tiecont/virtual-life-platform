@@ -228,7 +228,6 @@ namespace Aetheria.PetArena.Presentation
                         if (healed > 0) feedback = now.PetId + " restored " + healed + " HP";
                         else if (shielded > 0) feedback = now.PetId + " granted " + shielded + " shield";
                     }
-                    if (BoardChanged(previous, view)) battleAudio?.Play(ArenaAudioCue.TileMatch);
                     if (!PlayBossAudio(previous, view, isIcarus && freshReceipt && view.BossId == "cinder-terraces-warden"))
                     {
                         if (feedback != null) battleAudio?.Play(ArenaAudioCue.UiConfirm);
@@ -255,11 +254,15 @@ namespace Aetheria.PetArena.Presentation
             renderedSubmitting = submitting;
             Render(view);
             var target = document != null ? document.rootVisualElement : null;
+            bool animated = false;
             if (playBoardMotion && target != null && !(session.RemainingTurnMilliseconds <= CombatInputReserveMs))
             {
                 boardMotion ??= new CoopBoardMotion();
-                boardMotion.Play(target, priorBoard, view);
+                animated = boardMotion.Play(target, priorBoard, view, () => battleAudio?.Play(ArenaAudioCue.TileMatch));
             }
+            if (!animated && priorBoard != null && view.Version > priorBoard.Version &&
+                !view.Terminal && BoardChanged(priorBoard, view))
+                battleAudio?.Play(ArenaAudioCue.TileMatch);
             if (isIcarus && freshReceipt)
             {
                 bool counter = view.Own.Health < priorBoard.Own.Health ||

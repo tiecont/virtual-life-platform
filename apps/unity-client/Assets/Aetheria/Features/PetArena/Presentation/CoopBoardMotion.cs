@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aetheria.Networking;
@@ -22,6 +23,7 @@ namespace Aetheria.PetArena.Presentation
         private float waitingForLayout;
         private float playbackRate;
         private bool hidesGrid;
+        private Action matchSound;
 
         private readonly struct Move
         {
@@ -45,10 +47,12 @@ namespace Aetheria.PetArena.Presentation
         {
             public readonly Move[] Moves;
             public readonly float Duration;
-            public Stage(IEnumerable<Move> moves, float duration)
+            public readonly bool ClearsTiles;
+            public Stage(IEnumerable<Move> moves, float duration, bool clearsTiles = false)
             {
                 Moves = moves.ToArray();
                 Duration = duration;
+                ClearsTiles = clearsTiles;
             }
         }
 
@@ -58,7 +62,7 @@ namespace Aetheria.PetArena.Presentation
         private float RowStride => overlay.WorldToLocal(cells[Side].worldBound.position).y -
             overlay.WorldToLocal(cells[0].worldBound.position).y;
 
-        public bool Play(VisualElement root, CoopNativeView previous, CoopNativeView next)
+        public bool Play(VisualElement root, CoopNativeView previous, CoopNativeView next, Action onMatch)
         {
             Clear();
             var board = root.Q("coop-board");
@@ -67,6 +71,7 @@ namespace Aetheria.PetArena.Presentation
                 .Select(index => board.Q<Button>(CoopNativePresentation.CellPrefix + index)).ToArray();
             if (grid.Any(cell => cell == null)) return false;
             cells = grid;
+            matchSound = onMatch;
             overlay.style.position = Position.Absolute;
             overlay.style.left = 0;
             overlay.style.right = 0;
@@ -99,7 +104,7 @@ namespace Aetheria.PetArena.Presentation
                 }
                 bool WasCleared(int cell) => ((step.Cleared >> cell) & 1) != 0;
                 stages.Add(new Stage(current.Select((tile, cell) =>
-                    new Move(tile, cell, cell, endOpacity: WasCleared(cell) ? 0 : 1)), .15f));
+                    new Move(tile, cell, cell, endOpacity: WasCleared(cell) ? 0 : 1)), .15f, clearsTiles: true));
                 if (step.Board == null) break; // Terminal settlement already owns the final board.
                 var falling = new List<Move>(CoopNativeView.Cells);
                 for (var column = 0; column < Side; column++)
@@ -156,6 +161,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void BindStage()
         {
+            if (stages[stageIndex].ClearsTiles) matchSound?.Invoke();
             var moves = stages[stageIndex].Moves;
             for (var index = 0; index < tokens.Length; index++)
             {
@@ -219,6 +225,7 @@ namespace Aetheria.PetArena.Presentation
                 foreach (var cell in cells) cell.style.visibility = StyleKeyword.Null;
             hidesGrid = false;
             cells = null;
+            matchSound = null;
             overlay.RemoveFromHierarchy();
             stages.Clear();
             stageIndex = 0;
