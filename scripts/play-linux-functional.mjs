@@ -2,10 +2,11 @@ import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
-import {constants} from 'node:fs';
+import {constants,createWriteStream} from 'node:fs';
 import {access,mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:net';
-import {isAbsolute,resolve} from 'node:path';
+import {extname,isAbsolute,resolve} from 'node:path';
+import {createInterface} from 'node:readline';
 import {Pool} from 'pg';
 import {privatePetDuelBundle, installPrivateDuelRoster} from './private-pet-duel-config.mjs';
 import {privateDirectory as ensurePrivateDirectory,readAlphaProfile} from './private-alpha-profile.mjs';
@@ -34,6 +35,54 @@ function loopbackPort(){
    listener.close(error=>error?reject(error):resolvePort(port));
   });
  });
+}
+
+async function startAlphaSettlementWorker(database,logPath){
+ const entry=require.resolve('../apps/platform-api/src/worker.ts');
+ const args=extname(entry)==='.ts'?['--import','tsx',entry]:[entry];
+ const log=createWriteStream(logPath,{flags:'wx',mode:0o600});
+ const worker=spawn(process.execPath,args,{stdio:['ignore','pipe','pipe'],env:{
+  ...toolEnvironment(process.env),NODE_ENV:'test',DATABASE_URL:database,
+  DURABLE_JOB_ROLE:'worker',COOP_SETTLEMENT_ENABLED:'1',
+ }});
+ let ready,failed;
+ const startup=new Promise((done,fail)=>{ready=done;failed=fail;});
+ const closed=new Promise(done=>worker.once('close',(code,signal)=>done({code,signal})));
+ worker.once('error',failed);
+ log.once('error',failed);
+ worker.stdout.pipe(log,{end:false});
+ worker.stderr.pipe(log,{end:false});
+ const stop=async()=>{
+  if(worker.exitCode===null&&worker.signalCode===null)worker.kill('SIGTERM');
+  const limit=setTimeout(()=>worker.kill('SIGKILL'),14_000);
+  limit.unref();
+  try{
+   const result=await closed;
+   if(result.code!==0)throw Error('The private cooperative settlement worker failed or did not drain');
+  }finally{clearTimeout(limit);}
+ };
+ const lines=createInterface({input:worker.stdout});
+ let workerReady=false;
+ lines.on('line',line=>{
+  try{
+   const message=JSON.parse(line);
+   if(message.event==='durable-worker.ready'&&message.consumer==='coop-settlement-v1')workerReady=true;
+   if(workerReady&&message.event==='durable-worker.batch-complete')ready();
+  }catch{/* Non-JSON diagnostics are written to the private startup log. */}
+ });
+ void closed.then(()=>{
+  lines.close();
+  log.end();
+  failed(Error('The private cooperative settlement worker exited before becoming ready'));
+ });
+ const timer=setTimeout(()=>failed(Error('Private cooperative settlement worker startup timed out')),20_000);
+ try{
+  await startup;
+  return {stop,closed};
+ }catch(error){
+  await stop().catch(()=>{});
+  throw error;
+ }finally{clearTimeout(timer);}
 }
 
 async function grantRuntimeAccess(pool,role){
@@ -184,7 +233,7 @@ async function verifyIcarusCinder(pool,directory,published,candidate,fixture){
  console.log('Icarus Cinder '+battle.status+' ('+battle.outcome+'). Evidence: '+resolve(directory,'icarus-cinder-verification.json'));
 }
 
-let phase='preflight',pool,app,privateDirectory,player,killTimer,stopping=false;
+let phase='preflight',pool,app,privateDirectory,player,killTimer,settlementWorker,stopping=false,closingWorker=false;
 const stop=()=>{
  stopping=true;
  if(!player||killTimer)return;
@@ -365,6 +414,20 @@ try{
  app=await createApp(config,pool,false,{
   petArenaWave1:{enabled:true},petArtifacts:{enabled:true},petArena8Native:privateDuel ? {...runtime,privateDuel:true} : runtime,
  });
+ if(alphaCampaign&&!stopping){
+  phase='private cooperative settlement worker';
+  const logPath=resolve(directory,'settlement-worker.log');
+  settlementWorker=await startAlphaSettlementWorker(database,logPath).catch(()=>{
+   console.error('Private settlement worker could not start. See '+logPath);
+   throw Error('Private settlement worker was unavailable');
+  });
+  void settlementWorker.closed.then(()=>{
+   if(closingWorker)return;
+   console.error('Private settlement worker stopped unexpectedly. Reopen Aetheria Alpha to resume.');
+   process.exitCode=1;
+   stop();
+  });
+ }
  const endpoint=await app.http.listen({host:'127.0.0.1',port:alpha?.apiPort??0});
  if(!stopping){
   phase='Unity development player';
@@ -481,6 +544,10 @@ try{
  process.removeListener('SIGTERM',stop);
  const cleanup=[
   ()=>app?.app.close(),
+  ()=>{
+   closingWorker=true;
+   return settlementWorker?.stop();
+  },
   ()=>pool?.end(),
   ()=>privateDirectory&&rm(privateDirectory,{recursive:true,force:true}),
  ];

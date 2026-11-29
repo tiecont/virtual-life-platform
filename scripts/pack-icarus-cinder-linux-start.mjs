@@ -92,6 +92,7 @@ async function verifyPackage() {
     if (!duel) checkDigest(join(root,candidate),manifest.gameplayDigest);
   } finally { await rm(temp, {recursive: true, force: true}); }
   const require = createRequire(import.meta.url);
+  if(alpha)require.resolve('../apps/platform-api/dist/worker.js');
   for (const name of ['pg', '../apps/platform-api/dist/app.js',
     '../apps/platform-api/dist/shared/config/environment.js', '../apps/platform-api/dist/shared/database/migrations.js',
     '../apps/platform-api/dist/features/gameplay/modules/config/application/seed-gameplay-config.js',
