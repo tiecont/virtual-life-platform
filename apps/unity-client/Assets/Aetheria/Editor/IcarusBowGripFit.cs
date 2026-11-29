@@ -43,6 +43,7 @@ namespace Aetheria.Editor
             public int handleIslandTriangles, adjacentSectionTriangles;
             public Vector3 handleSectionCenterNative, handleSectionSizeNative, adjacentSectionCenterNative,
                 adjacentSectionSizeNative, stringSideNative;
+            public int exposedSleeveTriangles;
         }
 
         enum HandRegion { Wrist, Palm, Finger }
@@ -434,7 +435,7 @@ namespace Aetheria.Editor
             var stringSource = Source(bowString);
             var stringFaces = RestMesh(bowString).triangles;
             float handleHeight = wrapped ? NativeHandleHeight : ReviewRiserHeight;
-            var handleFaces = wrapped ? SelectInnerHandle(source, faces, handleHeight) : faces;
+            var handleFaces = wrapped ? SelectHandleComponent(source, faces, handleHeight) : faces;
             var handleTriangles = Enumerable.Range(0, handleFaces.Length / 3)
                 .Select(i => (handleFaces[i * 3], handleFaces[i * 3 + 1], handleFaces[i * 3 + 2])).ToHashSet();
             var band = wrapped ? CrossSection(source, handleFaces, handleHeight).SelectMany(s => new[] { s.a, s.b }).ToArray() :
@@ -442,16 +443,6 @@ namespace Aetheria.Editor
             if (band.Length < 8) throw new InvalidDataException("Missing the measured grip surface below the ornament.");
             float halfKnuckleSpan = Vector3.Distance(hand.digits[0, 0].position, hand.digits[3, 0].position) / 2;
             float sampleHalfSpan = (halfKnuckleSpan + .004f) / model.transform.lossyScale.y;
-            var contactBand = handleFaces.Distinct().Select(index => source[index])
-                .Where(p => Mathf.Abs(p.y - handleHeight) < sampleHalfSpan && p.y < .010f).ToArray();
-            var riserFaces = Enumerable.Range(0, handleFaces.Length / 3)
-                .Select(i => (a: handleFaces[i * 3], b: handleFaces[i * 3 + 1], c: handleFaces[i * 3 + 2]))
-                .Where(t =>
-                {
-                    float y = (source[t.a].y + source[t.b].y + source[t.c].y) / 3;
-                    return Mathf.Abs(y - handleHeight) < sampleHalfSpan && y < .010f;
-                }).ToArray();
-            if (riserFaces.Length == 0) throw new InvalidDataException("The measured grip has no contact triangles.");
             var center = new Vector3((band.Max(v => v.x) + band.Min(v => v.x)) / 2, handleHeight,
                 (band.Max(v => v.z) + band.Min(v => v.z)) / 2);
             var handleBounds = SectionBounds(band);
@@ -459,26 +450,48 @@ namespace Aetheria.Editor
                 .Select(i => (faces[i * 3], faces[i * 3 + 1], faces[i * 3 + 2]))
                 .Where(face => !handleTriangles.Contains(face)).SelectMany(face => new[] { face.Item1, face.Item2, face.Item3 })
                 .ToArray() : Array.Empty<int>();
-            var adjacentSection = CrossSection(source, adjacent, handleHeight);
+            // The thin core is completely enclosed by the visible wrapping at the
+            // intended grip. The core anchors placement, while the skin contacts
+            // only the exterior sleeve and avoids the other adjacent surfaces.
+            var sleeveFaces = wrapped ? SelectHandleComponent(source, adjacent, handleHeight) : faces;
+            var adjacentSection = wrapped ? ClosedSection(source, sleeveFaces, handleHeight) : Array.Empty<(Vector3, Vector3)>();
             var adjacentBounds = SectionBounds(adjacentSection.SelectMany(s => new[] { s.a, s.b }));
             var stringNearHandle = stringSource.Where(v => Mathf.Abs(v.y - handleHeight) <= .08f).ToArray();
             var stringSide = stringNearHandle.Length > 0
                 ? Vector3.ProjectOnPlane(SectionBounds(stringNearHandle).center - center, Vector3.up).normalized
                 : Vector3.zero;
             if (wrapped && (handleBounds.size.x < .01f || handleBounds.size.x > .025f || handleBounds.size.z < .01f ||
-                handleBounds.size.z > .025f || adjacentSection.Length == 0 ||
+                handleBounds.size.z > .025f || adjacentSection.Length == 0 || stringNearHandle.Length == 0 ||
                 Vector3.Distance(SectionBounds(stringNearHandle).center, center) < .10f))
                 throw new InvalidDataException("The recovered mesh has no identifiable narrow handle opposite its original string.");
+            const float sleeveBottom = -.049f, sleeveTop = -.012f;
+            bool InSleeve(Vector3 p) => p.y >= sleeveBottom && p.y <= sleeveTop &&
+                Mathf.Abs(p.x - center.x) < .030f && Mathf.Abs(p.z - center.z) < .039f;
+            var riserFaces = Enumerable.Range(0, sleeveFaces.Length / 3)
+                .Select(i => (a: sleeveFaces[i * 3], b: sleeveFaces[i * 3 + 1], c: sleeveFaces[i * 3 + 2]))
+                .Where(t =>
+                {
+                    var centroid = (source[t.a] + source[t.b] + source[t.c]) / 3;
+                    return wrapped ? InSleeve(centroid) : Mathf.Abs(centroid.y - handleHeight) < sampleHalfSpan && centroid.y < .010f;
+                }).ToArray();
+            if (riserFaces.Length == 0) throw new InvalidDataException("The measured grip has no contact triangles.");
+            var exposedTriangles = riserFaces.ToHashSet();
+            var contactBand = riserFaces.SelectMany(face => new[] { face.a, face.b, face.c }).Distinct().Select(i => source[i])
+                .Where(p => wrapped ? InSleeve(p) : Mathf.Abs(p.y - handleHeight) < sampleHalfSpan && p.y < .010f).ToArray();
+            if (contactBand.Length == 0) throw new InvalidDataException("The measured grip has no sampled contact surface.");
+            var approachSection = wrapped ? adjacentSection.SelectMany(s => new[] { s.Item1, s.Item2 }).ToArray() : band;
             var initial = hand.Vertices();
             float palmDepth = hand.PalmDepth(initial);
             Vector3 World(Vector3 point) => model.transform.TransformPoint(point + markerLocal);
-            const float sliceStart = -.052f, sliceStep = .004f;
-            var signedSlices = wrapped ? Enumerable.Range(0, 15).Select(i =>
-                ClosedSection(source, handleFaces, sliceStart + i * sliceStep)).ToArray() : null;
+            const float sliceStep = .003f;
+            // Evaluate radial signed depth at the nearest closed sleeve section.
+            // Triangle-crossing measurements still check the exact 3D surfaces.
+            var signedSlices = wrapped ? Enumerable.Range(0, 13).Select(i =>
+                ClosedSection(source, sleeveFaces, sleeveBottom + i * sliceStep)).ToArray() : null;
             float Penetration(Vector3 worldPoint)
             {
                 var point = model.transform.InverseTransformPoint(worldPoint) - markerLocal;
-                int slice = Mathf.RoundToInt((point.y - sliceStart) / sliceStep);
+                int slice = Mathf.RoundToInt((point.y - sleeveBottom) / sliceStep);
                 if (slice < 0 || slice >= signedSlices.Length) return 0;
                 return SectionInteriorDepth(point, signedSlices[slice]) * model.transform.lossyScale.x;
             }
@@ -512,7 +525,7 @@ namespace Aetheria.Editor
                             if (handFace.minY > bowFace.maxY) break;
                             if (handFace.maxY < bowFace.minY || !Crosses(bowFace, handFace)) continue;
                             if (isString) metrics.stringCrossings++;
-                            else if (y >= .010f && y <= .105f || wrapped && !handleTriangles.Contains((a, b, c)))
+                            else if (wrapped ? !exposedTriangles.Contains((a, b, c)) : y >= .010f && y <= .105f)
                                 metrics.ornamentCrossings++;
                             if (wrapped)
                             {
@@ -543,7 +556,7 @@ namespace Aetheria.Editor
             Vector3 Target(float outward, float along, float ahead)
             {
                 var modeledCenter = World(center);
-                float nearSide = band.Min(p => Vector3.Dot(World(p) - modeledCenter, hand.normal));
+                float nearSide = approachSection.Min(p => Vector3.Dot(World(p) - modeledCenter, hand.normal));
                 return hand.palmCenter + hand.normal * (palmDepth - nearSide + outward) + hand.across * along + hand.distal * ahead;
             }
             Evidence Report(Contact baseline, Contact chosen, float outward, float along, float ahead, float curl, float tilt,
@@ -565,6 +578,7 @@ namespace Aetheria.Editor
                     handleSectionCenterNative = handleBounds.center, handleSectionSizeNative = handleBounds.size,
                     adjacentSectionCenterNative = adjacentBounds.center, adjacentSectionSizeNative = adjacentBounds.size,
                     stringSideNative = stringSide,
+                    exposedSleeveTriangles = wrapped ? riserFaces.Length : 0,
                     bowLengthMeters = (source.Max(p => p.y) - source.Min(p => p.y)) * model.transform.lossyScale.y,
                     riserPlacementErrorMeters = Vector3.Distance(target, World(center)),
                 };
@@ -728,7 +742,7 @@ namespace Aetheria.Editor
             return Report(baseline, best.result, best.outward, best.along, best.ahead, best.curl, best.tilt, best.roll, best.center);
         }
 
-        static int[] SelectInnerHandle(Vector3[] vertices, int[] indices, float height)
+        static int[] SelectHandleComponent(Vector3[] vertices, int[] indices, float height)
         {
             // Weld exact position duplicates only for inspection, so UV seams do not
             // split a continuous component. The imported mesh is never rewritten.
