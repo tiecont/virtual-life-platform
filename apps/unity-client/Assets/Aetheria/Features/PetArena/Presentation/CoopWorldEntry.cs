@@ -19,12 +19,15 @@ namespace Aetheria.PetArena.Presentation
         private UIDocument document;
         private CoopNativeCampaignScreen campaign;
         private Wave1CampaignScreen artifactScreen;
+        internal static bool IcarusCinderCampaign =>
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-icarus-cinder-campaign") >= 0;
+
         private bool signedIn, savedSession, busy;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Open()
         {
-            var origin = Environment.GetEnvironmentVariable("AETHERIA_COOP_API");
+            var origin = Environment.GetEnvironmentVariable(IcarusCinderCampaign ? "AETHERIA_ARENA8_NATIVE" : "AETHERIA_COOP_API");
             if (string.IsNullOrWhiteSpace(origin) || Application.isEditor) return;
             var host = new GameObject("Cooperative Campaign");
             DontDestroyOnLoad(host);
@@ -77,6 +80,15 @@ namespace Aetheria.PetArena.Presentation
             }
             if (!signedIn) { ReturnToHub(); return; }
             SetOverlay(world, true);
+            if (IcarusCinderCampaign)
+            {
+                var root = document.rootVisualElement;
+                root.Add(new Label(map.DisplayName));
+                if (map.Id == WorldMapCatalog.CinderTerracesId)
+                    root.Add(new Button(() => WorldSceneFlow.Load("PetArenaPve")) { text = "Enter Cinder Warden arena" });
+                root.Add(new Button(ReturnToHub) { text = "Return to Central Plaza" });
+                return;
+            }
             _ = OpenArenaAsync(map);
         }
 
@@ -125,7 +137,9 @@ namespace Aetheria.PetArena.Presentation
             root.Clear();
             var actions = new VisualElement();
             actions.AddToClassList("coop-hub-actions");
-            actions.Add(new Button(() => _ = OpenCampaignAsync(world))
+            if (IcarusCinderCampaign && WorldMapCatalog.TryGet(WorldMapCatalog.CinderTerracesId, out var cinder))
+                actions.Add(new Button(() => WorldSceneFlow.Load(cinder.SceneName)) { text = cinder.DisplayName });
+            else actions.Add(new Button(() => _ = OpenCampaignAsync(world))
             {
                 name = "coop-campaign", text = "Cooperative campaign"
             });

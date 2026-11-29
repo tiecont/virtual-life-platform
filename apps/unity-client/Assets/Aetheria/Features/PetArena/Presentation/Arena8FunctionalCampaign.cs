@@ -1,6 +1,8 @@
 using System;
 using System.Threading.Tasks;
 using Aetheria.Networking;
+using Aetheria.World.Domain;
+using Aetheria.World.Presentation;
 using Aetheria.PetArena.Infrastructure;
 using UnityEngine.UIElements;
 
@@ -47,7 +49,8 @@ namespace Aetheria.PetArena.Presentation
                 functionalHud.enabled = !automated;
                 functionalHud.Attach(document);
                 stage?.PresentFixedNativeBattle(map);
-                functionalHud.Bind(session, ReturnFromFunctionalBattle, "Return to roster", requireSettlement: true);
+                functionalHud.Bind(session, ReturnFromFunctionalBattle,
+                    CoopWorldEntry.IcarusCinderCampaign ? "Return to Central Plaza" : "Return to roster", requireSettlement: true);
                 var settle = new Arena8SettleRequest { requestId = NewRequestId() };
                 functionalHud.SetSettlementLoader(async () =>
                 {
@@ -73,7 +76,10 @@ namespace Aetheria.PetArena.Presentation
         private void ReturnFromFunctionalBattle()
         {
             DisposeNative();
-            Run(LoadLobby, "Loading roster");
+            if (CoopWorldEntry.IcarusCinderCampaign)
+                WorldSceneFlow.Load(WorldMapCatalog.CentralPlazaSceneName);
+            else
+                Run(LoadLobby, "Loading roster");
         }
 
         private void DisposeFunctional()

@@ -60,6 +60,7 @@ process.once('SIGTERM',stop);
 
 try{
  const mode=process.argv[2]??'functional';
+ const interactiveIcarus=mode==='--icarus-cinder-campaign';
  const capture=mode==='--shared-capture';
  const captureNature=mode==='--shared-nature-capture';
  const captureFireZone=mode==='--icarus-fire-zone-capture';
@@ -71,6 +72,7 @@ try{
   functional:'arena8-coop-functional-v1.candidate.json',
   '--timed':'arena8-coop-functional-v2.candidate.json',
   '--shared':'arena8-coop-shared-rng-v1.candidate.json',
+  '--icarus-cinder-campaign':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-nature-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-fire-zone-capture':'arena8-coop-shared-rng-v1.candidate.json',
@@ -83,7 +85,10 @@ try{
   throw Error('Use a supported functional, timed or shared Linux play mode');
  if(!/^aetheria-soulbound-test-[a-f0-9]{8}$/.test(process.env.AETHERIA_TEST_DB_PROJECT??''))
   throw Error('The launcher needs a fresh wrapper-owned Docker database');
- const playerBinary=captureIcarus ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
+ const privatePlayer=interactiveIcarus||captureIcarus;
+ if(privatePlayer&&!process.env.AETHERIA_ICARUS_PLAYER_OUTPUT)
+  throw Error('Set AETHERIA_ICARUS_PLAYER_OUTPUT to the directory of the private Icarus Linux build');
+ const playerBinary=privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
  const binary=resolve('artifacts/rust/target/debug/aetheria-game-runtime');
  await Promise.all([access(playerBinary,constants.X_OK),access(playerBinary+'.config'),access(binary,constants.X_OK)]);
  const directoryRoot=resolve('artifacts/functional-linux-play');
@@ -98,6 +103,20 @@ try{
  // The wrapper owns this empty database and removes its volume on exit.
  pool=new Pool({connectionString:database});
  await migrate(pool);
+ if(interactiveIcarus){
+  // This trigger exists only for the lifetime of this disposable play database.
+  // Install before guest creation so the first authenticated roster already includes Icarus.
+  await pool.query(`CREATE FUNCTION local_play_grant_icarus() RETURNS trigger LANGUAGE plpgsql AS $grant$
+   BEGIN
+    INSERT INTO pet_wave_one_owned(account_id,pet_id,owned_pet_instance_id,level,exp,source)
+     VALUES(NEW.account_id,'pet-v3-fire-icarus',
+      aetheria_pet_instance_id(NEW.account_id::text || ':pet-v3-fire-icarus:v1'),60,0,'gacha');
+    RETURN NEW;
+   END $grant$;
+   CREATE TRIGGER local_play_icarus AFTER INSERT ON pet_wave_one_players
+    FOR EACH ROW EXECUTE FUNCTION local_play_grant_icarus()`);
+  console.log('Private guest roster includes level 60 Icarus. Select Cinder Terraces Boss for the Warden.');
+ }
  const role='functional_play_'+randomUUID().replaceAll('-','');
  const password=randomBytes(32).toString('hex');
  await pool.query(`CREATE ROLE ${identifier(role)} LOGIN PASSWORD '${password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 8`);
@@ -154,6 +173,7 @@ try{
   player=spawn(playerBinary,[
    '-force-glcore','-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
+   ...(interactiveIcarus?['-aetheria-icarus-cinder-campaign']:[]),
    ...(captureIcarus&&!captureFireZone?['-aetheria-icarus-ultimate']:[]),
    ...(captureFireZone?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-fire-zone']:
     captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
