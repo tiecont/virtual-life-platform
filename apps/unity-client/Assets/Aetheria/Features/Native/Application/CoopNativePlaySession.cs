@@ -66,6 +66,8 @@ namespace Aetheria.Networking
                 result.CommittedCoopAction = CoopNativeIntent.Skill;
             else if (command.Action.SequenceEqual(CoopNativeIntent.StartAction(before.Epoch)))
                 result.CommittedCoopAction = CoopNativeIntent.Start;
+            else if (command.Action.SequenceEqual(CoopNativeIntent.GuardAction(before.Epoch)))
+                result.CommittedCoopAction = CoopNativeIntent.Guard;
         }
 
         public double? RemainingTurnMilliseconds => RemainingMilliseconds(State);

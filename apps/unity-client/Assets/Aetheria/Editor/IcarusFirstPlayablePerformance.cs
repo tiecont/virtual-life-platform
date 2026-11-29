@@ -20,6 +20,7 @@ namespace Aetheria.Editor
             public string cue;
             public float duration, minimumNockDistanceMeters = -1, maximumDrawWeight, maximumJointDegrees;
             public float recoveryJointDegrees, recoveryDrawWeight;
+            public float leftForearmDegrees, rightForearmDegrees;
         }
 
         // The marks are authored timing for anticipation, hold, release and recovery.
@@ -90,6 +91,8 @@ namespace Aetheria.Editor
             var restLeftHandOffset = leftHand.position - leftShoulder.position;
             var rightReach = LimbLength(rightShoulder, rightElbow, rightHand);
             var leftReach = LimbLength(leftShoulder, leftElbow, leftHand);
+            var leftForearmRest = leftHand.position - leftElbow.position;
+            var rightForearmRest = rightHand.position - rightElbow.position;
             var keyed = new Dictionary<Cue, Mark[]> {
                 [Cue.Intro] = new[] { new Mark(0, 0, 0), new Mark(.24f, .12f, 0, torso: -.06f),
                     new Mark(.62f, .44f, 0, torso: .21f), new Mark(1.02f, .34f, 0, torso: .13f), new Mark(1.35f, 0, 0) },
@@ -102,7 +105,11 @@ namespace Aetheria.Editor
                 [Cue.Victory] = new[] { new Mark(0, 0, 0), new Mark(.28f, .19f, 0, torso: .12f),
                     new Mark(.63f, .45f, 0, torso: .31f), new Mark(1.10f, .36f, 0, torso: .22f), new Mark(1.56f, 0, 0) },
                 [Cue.Defeat] = new[] { new Mark(0, 0, 0), new Mark(.30f, 0, 0, torso: -.31f),
-                    new Mark(.75f, 0, 0, torso: -.28f), new Mark(1.18f, 0, 0, torso: -.14f), new Mark(1.60f, 0, 0) }
+                    new Mark(.75f, 0, 0, torso: -.28f), new Mark(1.18f, 0, 0, torso: -.14f), new Mark(1.60f, 0, 0) },
+                [Cue.Guard] = new[] { new Mark(0, 0, 0), new Mark(.19f, 1, 0, torso: .44f),
+                    new Mark(.43f, .92f, 0, torso: .36f), new Mark(.67f, .45f, 0, torso: .17f), new Mark(.90f, 0, 0) },
+                [Cue.Vulnerability] = new[] { new Mark(0, 0, 0), new Mark(.20f, .85f, 0, torso: -.68f),
+                    new Mark(.42f, .69f, 0, torso: -.52f), new Mark(.80f, 0, 0) }
             };
             var evidenceList = new List<ClipEvidence>();
             var output = new Dictionary<Cue, AnimationClip>();
@@ -125,7 +132,34 @@ namespace Aetheria.Editor
                         Quaternion.AngleAxis(mark.Torso * -18, model.right) * chest.rotation;
                     head.rotation = Quaternion.AngleAxis(
                         (cue == Cue.Defeat ? Mathf.Abs(mark.Torso) * 72 : mark.Torso * 16), model.right) * head.rotation;
-                    if (mark.Raise > 0)
+                    if (cue is Cue.Guard or Cue.Vulnerability)
+                    {
+                        if (mark.Raise > 0)
+                        {
+                            bool brace = cue == Cue.Guard;
+                            var leftGoal = leftShoulder.position + leftReach * (brace
+                                ? model.forward * .50f - leftOutside * .14f + model.up * .23f
+                                : model.forward * .20f + leftOutside * .37f - model.up * .30f);
+                            RotateLimb(leftShoulder, leftElbow, leftHand,
+                                Vector3.Lerp(leftShoulder.position + restLeftHandOffset, leftGoal, mark.Raise),
+                                leftOutside - model.up * .59f);
+                            // The hand carries the existing grip throughout the brace.
+                            // Vulnerability keeps the bow down and moves only the off arm.
+                            if (brace)
+                            {
+                                var rightGoal = rightShoulder.position + rightReach *
+                                    (model.forward * .39f + rightOutside * .32f - model.up * .37f);
+                                RotateLimb(rightShoulder, rightElbow, rightHand,
+                                    Vector3.Lerp(rightShoulder.position + restRightHandOffset, rightGoal, mark.Raise),
+                                    rightOutside - model.up * .70f);
+                            }
+                            facts.leftForearmDegrees = Mathf.Max(facts.leftForearmDegrees,
+                                Vector3.Angle(leftHand.position - leftElbow.position, leftForearmRest));
+                            facts.rightForearmDegrees = Mathf.Max(facts.rightForearmDegrees,
+                                Vector3.Angle(rightHand.position - rightElbow.position, rightForearmRest));
+                        }
+                    }
+                    else if (mark.Raise > 0)
                     {
                         var rightGoal = rightShoulder.position + rightReach *
                             (model.forward * .79f + rightOutside * .25f + model.up * .05f);
@@ -198,6 +232,9 @@ namespace Aetheria.Editor
                 if (facts.maximumJointDegrees < 3f || facts.recoveryJointDegrees > .05f ||
                     isShot && (facts.maximumDrawWeight <= 0 || facts.minimumNockDistanceMeters < 0))
                     throw new InvalidDataException("Incomplete authored Icarus action " + cue);
+                if (cue == Cue.Guard && (facts.leftForearmDegrees < 10 || facts.rightForearmDegrees < 10 ||
+                    facts.maximumDrawWeight != 0 || facts.recoveryDrawWeight != 0))
+                    throw new InvalidDataException("Guard must brace both forearms and leave the native bowstring at rest.");
                 if (isShot)
                 {
                     clip.SampleAnimation(animator.gameObject, marks[3].Time - .025f);

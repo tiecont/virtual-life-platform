@@ -19,7 +19,7 @@ namespace Aetheria.Icarus
     [DisallowMultipleComponent]
     public sealed class IcarusFirstPlayableActor : MonoBehaviour
     {
-        public enum ActionCue { Intro, Normal, Rage, Signature, Ultimate, Damage, Victory, Defeat }
+        public enum ActionCue { Intro, Normal, Rage, Signature, Ultimate, Damage, Victory, Defeat, Guard, Vulnerability }
         public const float NormalReleaseSeconds = .57f;
         public const float RageReleaseSeconds = .75f;
         public const float UltimateReleaseSeconds = 1.06f;
@@ -81,6 +81,7 @@ namespace Aetheria.Icarus
         [SerializeField] private IcarusRigidWingPose wingPose;
         private float revealUntil, revealStartedAt;
         private bool staticWingCue;
+        private bool vulnerabilityActive;
         private int reveals;
         private static readonly int Walking = Animator.StringToHash("Walking");
 
@@ -212,6 +213,22 @@ namespace Aetheria.Icarus
             offset = Vector3.zero;
         }
 
+        public void PresentVulnerability(bool active, bool showArrival)
+        {
+            if (active == vulnerabilityActive) return;
+            vulnerabilityActive = active;
+            if (active)
+            {
+                if (showArrival) PlayAction(ActionCue.Vulnerability);
+                return;
+            }
+            // A status may expire while its reaction is queued behind a cast.
+            // Let a visible reaction recover naturally and discard only stale queued entries.
+            var relevant = pendingActions.Where(action => action.cue != ActionCue.Vulnerability).ToArray();
+            pendingActions.Clear();
+            foreach (var action in relevant) pendingActions.Enqueue(action);
+        }
+
         public void PlayAction(ActionCue cue, Vector3? target = null, Action presentImpact = null)
         {
             if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)cue)
@@ -292,11 +309,13 @@ namespace Aetheria.Icarus
                 presentImpact?.Invoke();
             }
             actionEndsAt = Time.time + actionClips[(int)cue].length + .08f;
-            PlayVoice(cue switch {
+            var voiceCue = cue switch {
                 ActionCue.Intro => "entry", ActionCue.Normal => "attack", ActionCue.Rage => "skill",
                 ActionCue.Signature => "kit_signature", ActionCue.Ultimate => "ultimate",
-                ActionCue.Damage => "damage", ActionCue.Victory => "victory", _ => "defeat"
-            });
+                ActionCue.Damage => "damage", ActionCue.Victory => "victory", ActionCue.Defeat => "defeat",
+                ActionCue.Guard => "guard", _ => null
+            };
+            if (voiceCue != null) PlayVoice(voiceCue);
         }
 
         public void PlayVoice(string cue)
@@ -322,6 +341,7 @@ namespace Aetheria.Icarus
         private void OnDisable()
         {
             pendingActions.Clear();
+            vulnerabilityActive = false;
             privateArrow?.Cancel();
             arrowState = 0;
             actionEndsAt = 0;

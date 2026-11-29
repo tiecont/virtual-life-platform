@@ -670,7 +670,13 @@ namespace Aetheria.Tests
                 typeof(CoopNativeHud).GetMethod("Update", instance).Invoke(hud, null);
                 Deliver(accepted);
                 Assert.That(root.Q(name), Is.Null);
-                Deliver(Read(4));
+                Assert.That(Read(4).CommittedCoopAction, Is.Null, "A snapshot alone cannot play Guard.");
+                envelope.CanonicalVersion = 4;
+                var guard = Commit(Command(3, CoopNativeIntent.GuardAction(1)));
+                Assert.That(guard.CommittedCoopAction, Is.EqualTo(CoopNativeIntent.Guard));
+                Assert.That(guard.HasCommittedUltimate, Is.False);
+                Assert.That(guard.HasCommittedFireZone, Is.False);
+                Deliver(guard);
                 Assert.That(root.Q(name), Is.Null);
                 envelope.CanonicalVersion = 5;
                 var fireZone = Commit(Command(4, CoopNativeIntent.FireZoneAction(1)));

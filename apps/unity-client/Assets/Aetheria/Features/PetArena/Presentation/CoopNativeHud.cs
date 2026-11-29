@@ -203,6 +203,9 @@ namespace Aetheria.PetArena.Presentation
                         case CoopNativeIntent.Start:
                             actor.PlayAction(Cue.Intro);
                             break;
+                        case CoopNativeIntent.Guard:
+                            actor.PlayAction(Cue.Guard, stage.CampaignEffectPosition);
+                            break;
                         case CoopNativeIntent.Skill:
                             actor.PlayAction(Cue.Rage, stage.CampaignEffectPosition, arrowImpact);
                             break;
@@ -233,6 +236,13 @@ namespace Aetheria.PetArena.Presentation
                         actor.PlayAction(view.Phase == "won" ? Cue.Victory : Cue.Defeat);
                     else if (view.Own.Health < previous.Own.Health)
                         actor.PlayAction(Cue.Damage);
+                }
+                if (isIcarus)
+                {
+                    bool vulnerable = !view.Terminal && view.Own.Statuses.Any(status => status.Kind == "vulnerability");
+                    bool arrival = previous != null && view.Version == previous.Version + 1 &&
+                        !previous.Own.Statuses.Any(status => status.Kind == "vulnerability");
+                    actor.PresentVulnerability(vulnerable, arrival);
                 }
             }
             var priorBoard = previous;

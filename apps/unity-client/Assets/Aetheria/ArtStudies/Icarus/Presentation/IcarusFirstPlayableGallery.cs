@@ -208,6 +208,9 @@ namespace Aetheria.Icarus
                 ActionStill(normal, "06-normal-recovery", 1.18f);
                 ActionStill(IcarusFirstPlayableActor.ActionCue.Victory, "07-victory", .63f);
                 ActionStill(IcarusFirstPlayableActor.ActionCue.Defeat, "08-defeat", .64f);
+                ActionStill(IcarusFirstPlayableActor.ActionCue.Guard, "09-guard-brace", .28f);
+                ActionStill(IcarusFirstPlayableActor.ActionCue.Guard, "10-guard-recovery", .90f);
+                ActionStill(IcarusFirstPlayableActor.ActionCue.Vulnerability, "11-vulnerability", .28f);
                 idle.SampleAnimation(animator.gameObject, 0);
                 stringSkin.SetBlendShapeWeight(0, 0);
 
