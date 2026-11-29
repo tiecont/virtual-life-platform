@@ -323,7 +323,7 @@ namespace Aetheria.PetArena.Presentation
 
                     if (action == CoopNativeIntent.FireZone && accepted.HasCommittedFireZone)
                     {
-                        await WaitForCinderBeat(presentationStarted, .28, token);
+                        await WaitForCinderBeat(presentationStarted, 1.03, token);
                         if (view.Terminal)
                         {
                             // The reducer may apply Burn and end the match in the same

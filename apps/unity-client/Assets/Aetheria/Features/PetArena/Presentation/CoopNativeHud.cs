@@ -270,7 +270,7 @@ namespace Aetheria.PetArena.Presentation
                 void Present() => PresentIcarusReceipt(stage, actor, priorBoard, state, normal, keyedArrow);
                 void PulseZone() => PresentZoneCells(target, priorBoard, state);
                 if (stageBeat && target != null && CanShowCombatBeat)
-                    combatBeat = StartCoroutine(ShowCombatBeat(target, actor, stage, Present, PulseZone));
+                    combatBeat = StartCoroutine(ShowCombatBeat(target, actor, stage, state, normal, Present, PulseZone));
                 else
                 {
                     Present();

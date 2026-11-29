@@ -17,6 +17,7 @@ namespace Aetheria.PetArena.Presentation
         private Coroutine combatBeat;
         private VisualElement combatCenter;
         private Button skipBeat;
+        private Label attackName;
         private IcarusUltimateCinematic activeCut;
         private ulong cutVersion;
         internal bool IsPresentingCombatBeat => combatBeat != null || boardMotion?.IsPlaying == true;
@@ -25,12 +26,12 @@ namespace Aetheria.PetArena.Presentation
             !(session.RemainingTurnMilliseconds <= CombatInputReserveMs);
 
         private IEnumerator ShowCombatBeat(VisualElement root, IcarusFirstPlayableActor actor,
-            PetArenaMvpController stage, Action present, Action onReturn)
+            PetArenaMvpController stage, PlayState receipt, bool normal, Action present, Action onReturn)
         {
             // Refresh owns the committed view. Only the audiovisual response waits for gravity/refill.
             yield return null;
             while (boardMotion?.IsPlaying == true && CanShowCombatBeat) yield return null;
-            if (session?.State?.Version != renderedVersion || session.HasTransportFault || recovering || leaving)
+            if (session?.State?.Version != receipt.Version || session.HasTransportFault || recovering || leaving)
             {
                 combatBeat = null;
                 yield break;
@@ -40,6 +41,14 @@ namespace Aetheria.PetArena.Presentation
             if (combatCenter != null && CanShowCombatBeat)
             {
                 combatCenter.SetEnabled(false);
+                var ability = receipt.Coop.Abilities.FirstOrDefault(entry => entry.Kind == receipt.CommittedCoopAction);
+                var title = ability != null ? CoopNativePresentation.AbilityTitle(receipt.Coop, ability.Kind, ability) :
+                    normal ? CampaignLocale.Text("battle.normal_attack", "Normal attack") :
+                    CampaignLocale.Text("battle.boss_attack", "Boss attack");
+                attackName = new Label(title) { pickingMode = PickingMode.Ignore };
+                attackName.AddToClassList("battle-attack-name");
+                CampaignLocale.ApplyFont(attackName);
+                root.Add(attackName);
                 skipBeat = new Button(() =>
                 {
                     CancelCombatBeat();
@@ -85,6 +94,8 @@ namespace Aetheria.PetArena.Presentation
                 combatCenter.SetEnabled(true);
                 combatCenter = null;
             }
+            attackName?.RemoveFromHierarchy();
+            attackName = null;
             skipBeat?.RemoveFromHierarchy();
             skipBeat = null;
         }
