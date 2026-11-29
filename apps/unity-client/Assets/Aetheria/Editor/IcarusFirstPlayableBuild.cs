@@ -39,6 +39,7 @@ namespace Aetheria.Editor
             public IcarusRigidWingPose.Evidence wingArticulation;
             public string privateCinderWardenSha256 = WardenHash;
             public string privateCinderScoreSha256, privateSolarArrowSha256;
+            public bool privatePlazaCompanion;
             public IcarusFirstPlayablePerformance.ClipEvidence[] actionClipEvidence;
             public string[] bodyClips, outstandingCombatClips, limitations;
             public double buildSeconds;
@@ -190,6 +191,7 @@ namespace Aetheria.Editor
                 if (!string.IsNullOrEmpty(arrowArtwork))
                     StageSolarArrow(arrowArtwork, arrowHash, staging, actor, bow);
                 controller.InstallPrivateIcarus(actor);
+                StagePlazaCompanion(staging, actor);
                 if (actor.gameObject.scene != scene)
                     throw new InvalidDataException("Icarus was assembled outside the private arena scene.");
                 EditorSceneManager.MarkSceneDirty(scene);
@@ -207,6 +209,7 @@ namespace Aetheria.Editor
                 var report = ProjectBuild.Build(BuildTarget.StandaloneLinux64, executable, scenes);
                 var record = new AssemblyRecord {
                     privateCinderScoreSha256 = scoreHash, privateSolarArrowSha256 = arrowHash,
+                    privatePlazaCompanion = true,
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
                     dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
                     wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",
@@ -329,6 +332,26 @@ namespace Aetheria.Editor
             foreach (var renderer in renderers)
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(slot => slot == source ? material : slot).ToArray();
             return source;
+        }
+
+        static void StagePlazaCompanion(string staging, IcarusFirstPlayableActor actor)
+        {
+            AssetDatabase.CreateFolder(staging, "Resources");
+            var resources = staging + "/Resources";
+            AssetDatabase.CreateFolder(resources, "PrivateIcarus");
+            var source = Object.Instantiate(actor.gameObject);
+            try
+            {
+                source.name = "Icarus Plaza Companion";
+                source.SetActive(false);
+                source.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                source.GetComponent<IcarusFirstPlayableActor>().MarkPrivatePlazaCompanion();
+                var path = resources + "/PrivateIcarus/PlazaCompanion.prefab";
+                var prefab = PrefabUtility.SaveAsPrefabAsset(source, path);
+                if (prefab == null || prefab.activeSelf)
+                    throw new InvalidDataException("Could not serialize the dormant private Plaza companion.");
+            }
+            finally { Object.DestroyImmediate(source); }
         }
 
         static void StageSolarArrow(string source, string digest, string staging,

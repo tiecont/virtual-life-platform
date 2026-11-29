@@ -19,6 +19,8 @@ namespace Aetheria.PetArena.Presentation
         private UIDocument document;
         private CoopNativeCampaignScreen campaign;
         private Wave1CampaignScreen artifactScreen;
+        private GameObject plazaCompanion;
+        private uint companionRequest;
         internal static bool IcarusCinderCampaign =>
             Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-icarus-cinder-campaign") >= 0;
 
@@ -56,6 +58,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            companionRequest++;
             CloseArtifacts();
             document.rootVisualElement.Clear();
             var hud = GetComponent<CoopNativeHud>();
@@ -115,6 +118,7 @@ namespace Aetheria.PetArena.Presentation
                     await api.GetWave1State(lifetime.Token);
                 else
                     await api.CreateGuest(name, Guid.NewGuid().ToString(), lifetime.Token);
+                SelectedCampaignPet = null;
                 signedIn = true;
                 ShowHub(world);
             }
@@ -134,6 +138,7 @@ namespace Aetheria.PetArena.Presentation
         private void ShowHub(WorldSceneControllerBase world)
         {
             SetOverlay(world, false);
+            _ = RefreshPlazaCompanionAsync(world);
             var root = document.rootVisualElement;
             root.Clear();
             var actions = new VisualElement();
@@ -149,6 +154,45 @@ namespace Aetheria.PetArena.Presentation
                 name = "coop-pet-collection", text = "Pet collection"
             });
             root.Add(actions);
+        }
+
+        private async Task RefreshPlazaCompanionAsync(WorldSceneControllerBase world)
+        {
+            var request = ++companionRequest;
+            if (!IcarusCinderCampaign || !signedIn || world == null || world.Player == null ||
+                world.gameObject.scene.name != WorldMapCatalog.CentralPlazaSceneName ||
+                SelectedCampaignPet != Aetheria.Icarus.IcarusSignaturePresentation.PetId)
+            {
+                if (plazaCompanion != null) Destroy(plazaCompanion);
+                plazaCompanion = null;
+                return;
+            }
+            var prefab = Resources.Load<GameObject>("PrivateIcarus/PlazaCompanion");
+            if (prefab == null) return;
+            try
+            {
+                var collection = await api.GetWave1State(lifetime.Token);
+                if (this == null || request != companionRequest || world == null) return;
+                if (!Array.Exists(collection.pets, pet => pet.petId == SelectedCampaignPet))
+                {
+                    if (plazaCompanion != null) Destroy(plazaCompanion);
+                    plazaCompanion = null;
+                    return;
+                }
+                if (plazaCompanion != null) return;
+                plazaCompanion = Instantiate(prefab, world.transform);
+                var follow = plazaCompanion.AddComponent<PrivateIcarusPlazaCompanion>();
+                plazaCompanion.SetActive(true);
+                follow.Bind(world.Player);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception error)
+            {
+                if (request != companionRequest) return;
+                if (plazaCompanion != null) Destroy(plazaCompanion);
+                plazaCompanion = null;
+                Debug.LogWarning("Private Plaza companion unavailable: " + error.GetType().Name);
+            }
         }
 
         private async Task OpenCampaignAsync(WorldSceneControllerBase world)

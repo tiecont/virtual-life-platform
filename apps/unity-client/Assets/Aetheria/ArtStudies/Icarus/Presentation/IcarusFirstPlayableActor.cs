@@ -70,6 +70,7 @@ namespace Aetheria.Icarus
         [SerializeField] private Transform forwardFrame;
         [SerializeField] private AnimationClip[] actionClips;
         [SerializeField] private IcarusPrivateArrow privateArrow;
+        [SerializeField] private bool privatePlazaCompanion;
         private readonly Queue<(ActionCue cue, Vector3? target, Action impact)> pendingActions = new();
         private float actionEndsAt, summonAt, ultimateImpactAt;
         private int arrowState;
@@ -102,6 +103,33 @@ namespace Aetheria.Icarus
 
         public void BindPrivateArrow(IcarusPrivateArrow arrow) => privateArrow = arrow;
 
+        public void MarkPrivatePlazaCompanion() => privatePlazaCompanion = true;
+
+        public Bounds PlazaBodyBounds()
+        {
+            var bounds = new Bounds(transform.position, Vector3.zero);
+            var found = false;
+            foreach (var surface in assets[0].root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if (surface.transform.IsChildOf(Wings.transform) || surface.transform.IsChildOf(Bow.transform)) continue;
+                if (!found) bounds = surface.bounds;
+                else bounds.Encapsulate(surface.bounds);
+                found = true;
+            }
+            return bounds;
+        }
+
+        public void PresentPlazaLocomotion(Vector3 delta, float seconds)
+        {
+            if (!privatePlazaCompanion) return;
+            var horizontal = Vector3.ProjectOnPlane(delta, Vector3.up);
+            var moving = horizontal.sqrMagnitude > .000004f;
+            animator.SetBool(Walking, moving);
+            if (moving)
+                forwardFrame.rotation = Quaternion.RotateTowards(forwardFrame.rotation,
+                    Quaternion.LookRotation(horizontal), 480f * seconds);
+        }
+
         public void CancelPrivateArrow()
         {
             if (!HasPrivateArrow) return;
@@ -119,7 +147,7 @@ namespace Aetheria.Icarus
 
         private void Awake()
         {
-            if (Application.isEditor) return;
+            if (Application.isEditor || privatePlazaCompanion) return;
             var args = Environment.GetCommandLineArgs();
             var index = Array.IndexOf(args, "-aetheria-icarus-gallery");
             if (index < 0 || index + 1 >= args.Length) return;
@@ -131,6 +159,7 @@ namespace Aetheria.Icarus
         private void Start()
         {
             restRotation = forwardFrame.localRotation;
+            if (privatePlazaCompanion) return;
             var args = Environment.GetCommandLineArgs();
             var index = Array.IndexOf(args, "-aetheria-icarus-runtime-report");
             if (!Application.isEditor && index >= 0 && index + 1 < args.Length)
