@@ -26,7 +26,7 @@ namespace Aetheria.Editor
         const string BowHash = "663f63a3dc4948ae94f1a4e12e37db2339468c817ffbe7339ac433b695c01572";
         const string ExpandedWings = "633440588129f67dac15147b7dfdde9bc29506d11ee1f1f5c456486a7f84812e";
         const string ExpandedBow = "c0649c387d03e862149f702c7f6d3f8018cd234bf05be5f283084e942dc76823";
-        const string WardenHash = "b97caddd3fe76c4b38f4dcbf8156944a9ea2c7fb0be45370c971c1433cffd435";
+        const string WardenHash = "c09a5ca0ea986d306fec987387dc5f84ea83d08f6de281d640dc37ed872dc347";
         const string WalkHash = "50b27c7363ff844ccb0b71373794326583a601128e90f14de0c3df7bfefe9161";
 
         [Serializable]

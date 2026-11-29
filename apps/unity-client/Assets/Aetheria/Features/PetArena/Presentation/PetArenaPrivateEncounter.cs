@@ -18,7 +18,7 @@ namespace Aetheria.PetArena.Presentation
         private GameObject[] fallbackOpponent;
         private Transform wardenMount;
         private Vector3 wardenRestPosition;
-        private SkinnedMeshRenderer wardenSkin;
+        private SkinnedMeshRenderer[] wardenSkins;
         private Material[] wardenMaterials;
         private MaterialPropertyBlock wardenSurface;
         private uint wardenBurnDamage;
@@ -40,6 +40,20 @@ namespace Aetheria.PetArena.Presentation
             Clip(clips, "Attack");
             Clip(clips, "Hit");
             Clip(clips, "Skill");
+            var skins = GetWardenLods(prefab);
+            int[] triangleLimits = { 28000, 15000, 5000 };
+            var material = skins[0].sharedMaterial;
+            if (material == null || material.mainTexture == null || material.mainTexture.width > 2048 ||
+                material.mainTexture.height > 2048)
+                throw new ArgumentException("Pyrecrown requires its shared runtime color atlas.");
+            for (var level = 0; level < skins.Length; level++)
+            {
+                var skin = skins[level];
+                if (skin.sharedMesh == null || skin.sharedMesh.subMeshCount != 1 ||
+                    skin.sharedMesh.GetIndexCount(0) == 0 || skin.sharedMesh.GetIndexCount(0) / 3 > triangleLimits[level] ||
+                    skin.sharedMaterial != material || skin.rootBone != skins[0].rootBone || skin.bones.Length != 4)
+                    throw new ArgumentException($"Invalid Pyrecrown mesh, material or rig at LOD {level}.");
+            }
             privateWardenPrefab = prefab;
             privateWardenClips = clips;
         }
@@ -52,6 +66,15 @@ namespace Aetheria.PetArena.Presentation
         private static AnimationClip Clip(AnimationClip[] clips, string role) =>
             clips.Single(clip => clip.name == WardenId + "_" + role && clip.length > 0);
 
+        private static SkinnedMeshRenderer[] GetWardenLods(GameObject model)
+        {
+            var skins = model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            if (skins.Length != 3) throw new ArgumentException("Pyrecrown requires three skinned LODs.");
+            return Enumerable.Range(0, skins.Length)
+                .Select(level => skins.Single(skin => skin.name == $"Pyrecrown_LOD{level}"))
+                .ToArray();
+        }
+
         private void BuildPrivateWarden()
         {
             if (privateWardenPrefab == null) return;
@@ -61,10 +84,20 @@ namespace Aetheria.PetArena.Presentation
             mount.SetParent(enemyRoot, false);
             warden = Instantiate(privateWardenPrefab, mount);
             warden.name = "Cinder Warden";
+            // The source quarter view looks along local +X. Face the bowl and muzzle
+            // toward the fixed battle camera with the head turned toward Icarus.
+            warden.transform.localRotation = Quaternion.Euler(0f, 90f, 0f) * warden.transform.localRotation;
             foreach (var animator in warden.GetComponentsInChildren<Animator>(true)) animator.enabled = false;
             foreach (var animation in warden.GetComponentsInChildren<Animation>(true)) animation.enabled = false;
-            var skin = wardenSkin = warden.GetComponentInChildren<SkinnedMeshRenderer>(true);
-            if (skin == null) throw new InvalidOperationException("Cinder Warden skin was not imported.");
+            wardenSkins = GetWardenLods(warden);
+            var skin = wardenSkins[0];
+            var group = warden.AddComponent<LODGroup>();
+            group.SetLODs(new[] {
+                new LOD(.13f, new Renderer[] { skin }),
+                new LOD(.055f, new Renderer[] { wardenSkins[1] }),
+                new LOD(0f, new Renderer[] { wardenSkins[2] })
+            });
+            group.RecalculateBounds();
             var rest = skin.bounds;
             mount.localScale = Vector3.one * (2.2f / rest.size.y);
             var grounded = skin.bounds;
@@ -123,7 +156,7 @@ namespace Aetheria.PetArena.Presentation
                 wardenMount.localRotation = Quaternion.Euler(0, 0, -34f * ease);
                 wardenMount.localPosition = wardenRestPosition;
                 var ground = enemyRoot.position.y - enemyRoot.localPosition.y;
-                wardenMount.position += Vector3.up * (ground - wardenSkin.bounds.min.y);
+                wardenMount.position += Vector3.up * (ground - wardenSkins[0].bounds.min.y);
                 wardenHit.SampleAnimation(warden, wardenHit.length * .45f);
                 if (ease >= 1f) wardenDefeatAt = 0;
                 return;
@@ -222,7 +255,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void ProjectWardenSurface(int burnTurns, uint burnDamage, int phase, bool defeated)
         {
-            if (wardenSkin == null || (wardenBurnTurns == burnTurns && wardenBurnDamage == burnDamage &&
+            if (wardenSkins == null || (wardenBurnTurns == burnTurns && wardenBurnDamage == burnDamage &&
                 wardenPhase == phase && wardenDown == defeated)) return;
             wardenBurnTurns = burnTurns;
             wardenBurnDamage = burnDamage;
@@ -233,7 +266,7 @@ namespace Aetheria.PetArena.Presentation
             for (var index = 0; index < wardenMaterials.Length; index++)
             {
                 var material = wardenMaterials[index];
-                wardenSkin.GetPropertyBlock(wardenSurface, index);
+                wardenSkins[0].GetPropertyBlock(wardenSurface, index);
                 if (material.HasProperty(BaseColor))
                 {
                     var color = material.GetColor(BaseColor);
@@ -253,7 +286,7 @@ namespace Aetheria.PetArena.Presentation
                     emission += new Color(1f, .16f, .025f, 0) * heat;
                     wardenSurface.SetColor(EmissionColor, defeated ? emission * .04f : emission);
                 }
-                wardenSkin.SetPropertyBlock(wardenSurface, index);
+                foreach (var skin in wardenSkins) skin.SetPropertyBlock(wardenSurface, index);
             }
         }
 
