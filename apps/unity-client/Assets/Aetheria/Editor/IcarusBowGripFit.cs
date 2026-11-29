@@ -551,7 +551,7 @@ namespace Aetheria.Editor
                 float crossingScore = (measure.ornamentCrossings + measure.stringCrossings) * 10000 + measure.wristCrossings * 9 +
                     measure.palmCrossings * 1.25f + measure.fingerCrossings * .65f;
                 if (wrapped)
-                    crossingScore += BlockedContacts(measure) * 100000 + measure.fingerCrossings * 1.35f;
+                    crossingScore = BlockedContacts(measure) * 100000;
                 if (crossingScore >= best.score) return;
                 MeasureGaps(measure, points, posedBody, false);
                 // Keep contact in the palm and at every fingertip while favoring fewer surface crossings.
@@ -565,14 +565,19 @@ namespace Aetheria.Editor
                 if (wrapped)
                 {
                     float webGap = measure.nearestThumbWebToRiserSurfaceMeters;
-                    score += Mathf.Abs(along) * 46000 + Mathf.Max(0, palmGap - .006f) * 1200000 +
-                        Mathf.Max(0, webGap - .006f) * 450000;
+                    score = crossingScore + Mathf.Abs(along) * 46000 + Mathf.Abs(roll) * 4 +
+                        Mathf.Max(0, palmGap - .005f) * 1600000 + Mathf.Max(0, webGap - .004f) * 480000 +
+                        (palmGap + webGap) * 40000;
                 }
                 if (score < best.score) best = (score, outward, along, ahead, curl, tilt, roll, target, measure);
             }
-            var curlSamples = wrapped ? new[] { 43f, 51f, 59f, 65f } : new[] { 30f, 37f, 44f, 51f, 58f };
-            var alongSamples = wrapped ? new[] { -.008f, 0f, .008f, .012f } : new[] { -.007f, 0f, .007f, .012f, .017f, .022f };
-            var outwardSamples = wrapped ? new[] { 0f, .005f, .010f, .016f, .024f } : new[] { 0f, .004f, .008f, .012f, .016f };
+            // Seat the rigid handle against the unclosed hand first. Finger flexion
+            // follows separately, so a provisional finger pose cannot steer the socket.
+            var curlSamples = wrapped ? new[] { 28f } : new[] { 30f, 37f, 44f, 51f, 58f };
+            var alongSamples = wrapped ? new[] { -.008f, 0f, .008f, .016f } : new[] { -.007f, 0f, .007f, .012f, .017f, .022f };
+            var outwardSamples = wrapped ? new[] { -.008f, -.003f, .002f, .007f, .014f, .021f } : new[] { 0f, .004f, .008f, .012f, .016f };
+            var forwardSamples = wrapped ? new[] { -.012f, -.004f, .004f, .012f, .020f } : new[] { 0f };
+            var rolls = wrapped ? new[] { -44f, -24f, -8f, 8f, 24f, 44f } : new[] { 0f };
             foreach (float curl in curlSamples)
             {
                 hand.Curl(curl, wrapped);
@@ -581,12 +586,13 @@ namespace Aetheria.Editor
                 foreach (float along in alongSamples)
                 foreach (float outward in outwardSamples)
                 foreach (float tilt in new[] { -8f, 0f, 8f })
-                foreach (float ahead in wrapped ? new[] { .002f, .010f, .018f } : new[] { 0f })
-                foreach (float roll in wrapped ? new[] { -14f, 0f, 14f } : new[] { 0f })
+                foreach (float ahead in forwardSamples)
+                foreach (float roll in rolls)
                     Consider(points, handMesh, curl, along, outward, ahead, tilt, roll);
             }
             var coarse = best;
-            foreach (float curl in new[] { coarse.curl - 3f, coarse.curl, coarse.curl + 3f })
+            var fineCurlSamples = wrapped ? curlSamples : new[] { coarse.curl - 3f, coarse.curl, coarse.curl + 3f };
+            foreach (float curl in fineCurlSamples)
             {
                 hand.Curl(curl, wrapped);
                 var points = hand.Vertices();
@@ -608,7 +614,7 @@ namespace Aetheria.Editor
             {
                 var handle = contactBand.Select(World).ToArray();
                 var offsets = new[,] {
-                    { -16f, 0, 12f, 24f }, { -16f, 0, 12f, 24f }, { -12f, 0, 16f, 32f }
+                    { -12f, 0, 16f, 32f }, { -12f, 0, 20f, 40f }, { -12f, 0, 20f, 40f }
                 };
                 Contact ReadContact()
                 {
@@ -618,8 +624,8 @@ namespace Aetheria.Editor
                     return contact;
                 }
                 float DigitScore(Contact contact, int digit) =>
-                    contact.digitCrossings[digit] * 2.7f +
-                    Mathf.Max(0, contact.nearestDistalToRiserSurfaceMeters[digit] - .0015f) * 56000;
+                    contact.digitCrossings[digit] * 4f +
+                    Mathf.Abs(contact.nearestDistalToRiserSurfaceMeters[digit] - .0025f) * 93000;
                 void SelectRotation(Transform joint, int digit, IEnumerable<Quaternion> candidates)
                 {
                     var selected = joint.rotation;
