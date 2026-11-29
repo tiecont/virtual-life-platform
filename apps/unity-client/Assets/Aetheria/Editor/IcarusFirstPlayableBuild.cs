@@ -60,8 +60,11 @@ namespace Aetheria.Editor
             AssetDatabase.CreateFolder("Assets", leaf);
             try
             {
-                var scene = EditorSceneManager.OpenScene(PetArenaMvpSceneBuilder.ScenePath);
-                var controller = Object.FindFirstObjectByType<PetArenaMvpController>();
+                if (!AssetDatabase.CopyAsset(PetArenaMvpSceneBuilder.ScenePath, privateScene))
+                    throw new IOException("Could not stage the maintained arena scene.");
+                var scene = EditorSceneManager.OpenScene(privateScene);
+                var controller = scene.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<PetArenaMvpController>(true)).Single();
                 if (controller == null) throw new InvalidDataException("The maintained arena scene has no arena controller.");
                 var actor = new GameObject("Icarus").AddComponent<IcarusFirstPlayableActor>();
                 actor.transform.SetParent(controller.transform, false);
@@ -125,11 +128,17 @@ namespace Aetheria.Editor
                 wing.SetActive(false);
                 actor.Bind(animator, vrm, audio, bindings, revision, body.transform);
                 controller.InstallPrivateIcarus(actor);
-                if (!EditorSceneManager.SaveScene(scene, privateScene, true))
+                if (actor.gameObject.scene != scene)
+                    throw new InvalidDataException("Icarus was assembled outside the private arena scene.");
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene))
                     throw new IOException("Could not save the private maintained arena assembly.");
                 var reopened = EditorSceneManager.OpenScene(privateScene);
-                if (Object.FindFirstObjectByType<IcarusFirstPlayableActor>() == null)
-                    throw new InvalidDataException("The native actor is missing after reopening " + reopened.path);
+                var stagedActor = reopened.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<IcarusFirstPlayableActor>(true)).SingleOrDefault();
+                if (!stagedActor || !stagedActor.gameObject.activeInHierarchy)
+                    throw new InvalidDataException($"Private scene {reopened.path} has no active native actor " +
+                        $"(serialized actor: {stagedActor}, roots: {string.Join(", ", reopened.GetRootGameObjects().Select(root => root.name))}).");
                 var executable = Path.Combine(target, "Aetheria");
                 var scenes = new[] { privateScene }.Concat(ProjectScenes.PlayerScenes.Where(
                     path => path != PetArenaMvpSceneBuilder.ScenePath)).ToArray();
