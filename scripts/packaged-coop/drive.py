@@ -508,6 +508,8 @@ elif stage == 'four-battle':
     def recover_after_restart(turn, window):
         common = {'clientSlot': seat, 'assignedSeat': assigned}
         deadline = window['deadlineUnixMs']
+        while not (output.parent/'four-runtime-stopped.json').is_file() and now_ms() < deadline:
+            sleep(.05)
         offline = None
         while now_ms() < deadline:
             interval = {}

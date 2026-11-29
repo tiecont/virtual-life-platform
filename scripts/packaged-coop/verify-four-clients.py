@@ -200,7 +200,8 @@ if rotation_mode in ('1', '2'):
                 assert frame['clientSlot'] == slot and frame['assignedSeat'] == seat
                 with Image.open(local/frame['picture']) as image:
                     assert image.format == 'PNG' and list(image.size) == expected_size
-            assert windows[4][slot]['capturedUnixMs'] <= offline['capturedUnixMs'] <= recovery['restartedUnixMs']
+            assert windows[4][slot]['capturedUnixMs'] <= recovery['stoppedUnixMs'] <= offline['captureStartedUnixMs']
+            assert offline['capturedUnixMs'] <= recovery['restartedUnixMs']
             assert recovery['restartedUnixMs'] <= click['clickedUnixMs'] <= admit_at <= joined['captureStartedUnixMs']
             assert (joined['turn'], joined['activeSeat']) == (4, 0)
             assert list(populated_board(local/joined['picture']) or []) == joined['bounds']

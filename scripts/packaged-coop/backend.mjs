@@ -366,6 +366,8 @@ try{
     assert.equal(before.version,expectedVersion);
     assert.equal(before.contentHash,verdict.contentHash);
     await app.app.close();
+    const stoppedUnixMs=Date.now();
+    await json('four-runtime-stopped.json',{stoppedUnixMs});
     await allClientsObserved('forced-offline.json');
     const restartedUnixMs=Date.now();
     app=await createApp(config,pool,false,{petArenaWave1:{enabled:true},petArtifacts:{enabled:true}});
@@ -385,7 +387,7 @@ try{
     assert.deepEqual(fresh.map(row=>row.seat),[0,1,2,3]);
     const after=await matchCommitment();
     assert.deepEqual(after,before);
-    await json('four-forced-recovery.json',{matchId:allocation.match_id,before,after,restartedUnixMs,
+    await json('four-forced-recovery.json',{matchId:allocation.match_id,before,after,stoppedUnixMs,restartedUnixMs,
      generationBefore:Number(allocation.generation),generationAfter:Number(owner.generation),
      admissions:fresh.map(row=>({seat:row.seat,consumedUnixMs:row.consumedAt.getTime()}))});
     facts.scenarios.push('four-packaged-clients-rejoined-the-same-durable-board-after-forced-restart');
