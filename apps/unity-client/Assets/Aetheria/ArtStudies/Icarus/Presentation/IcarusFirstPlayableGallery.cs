@@ -236,6 +236,25 @@ namespace Aetheria.Icarus
                 Still("assembly-grip-outside", gripBounds, outside);
                 var ruby = bow.transform.Find("BowRubyCenter");
                 if (ruby == null) throw new InvalidDataException("Missing central ruby for grip inspection.");
+                // Keep a second inner view available even when hair hides the wrist.
+                // It uses the same baked skin vertices, UVs and submesh materials.
+                var bodySnapshot = snapshots.Single(row => row.source.name == "Body");
+                var bodyFilter = bodySnapshot.surface.GetComponent<MeshFilter>();
+                var sourceMesh = bodySnapshot.source.sharedMesh;
+                var influences = sourceMesh.GetAllBoneWeights();
+                var perVertex = sourceMesh.GetBonesPerVertex();
+                var skinBones = bodySnapshot.source.bones;
+                var keep = new bool[sourceMesh.vertexCount];
+                int firstInfluence = 0;
+                for (int i = 0; i < keep.Length; i++)
+                {
+                    if (perVertex[i] > 0)
+                    {
+                        var joint = skinBones[influences[firstInfluence].boneIndex];
+                        keep[i] = joint == forearm || joint == wrist || joint.IsChildOf(wrist);
+                    }
+                    firstInfluence += perVertex[i];
+                }
                 void RubyPhotos(string prefix)
                 {
                     // The reference shows the ruby face together with the full bowstring.
@@ -246,6 +265,34 @@ namespace Aetheria.Icarus
                     Still(prefix + "-exterior", frame, rubyNormal);
                     Still(prefix + "-opening", frame, -rubyNormal + bow.transform.forward * .7f);
                     Still(prefix + "-edge", frame, bow.transform.forward);
+                    var handMesh = UnityEngine.Object.Instantiate(bodySnapshot.mesh);
+                    var occluders = body.GetComponentsInChildren<Renderer>().Where(surface => surface.enabled &&
+                        surface.gameObject != bodySnapshot.surface && !surface.transform.IsChildOf(bow.transform)).ToArray();
+                    try
+                    {
+                        for (int sub = 0; sub < sourceMesh.subMeshCount; sub++)
+                        {
+                            var triangles = sourceMesh.GetTriangles(sub);
+                            var visible = new List<int>();
+                            for (int i = 0; i < triangles.Length; i += 3)
+                                if (keep[triangles[i]] && keep[triangles[i + 1]] && keep[triangles[i + 2]])
+                                {
+                                    visible.Add(triangles[i]);
+                                    visible.Add(triangles[i + 1]);
+                                    visible.Add(triangles[i + 2]);
+                                }
+                            handMesh.SetTriangles(visible, sub, false);
+                        }
+                        bodyFilter.sharedMesh = handMesh;
+                        foreach (var surface in occluders) surface.enabled = false;
+                        Still(prefix + "-hand-and-bow", frame, -rubyNormal + bow.transform.forward * .4f);
+                    }
+                    finally
+                    {
+                        bodyFilter.sharedMesh = bodySnapshot.mesh;
+                        foreach (var surface in occluders) surface.enabled = true;
+                        UnityEngine.Object.Destroy(handMesh);
+                    }
                 }
                 RubyPhotos("hand-02-equipped");
                 // Shoot the approved gem and the fitted copy with identical optics, material and lights.
