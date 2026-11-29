@@ -11,6 +11,11 @@ namespace Aetheria.PetArena.Presentation
     public sealed partial class PetArenaMvpController
     {
         private const string WardenId = "cinder-terraces-warden";
+        // The source Attack action winds up at frame 6 and peaks at frame 12.
+        private const float WardenWindup = 5f / 21f;
+        private const float WardenContact = 11f / 21f;
+        private const float RetaliationPause = .14f;
+        private const float RetaliationFallback = 1.9f;
         [SerializeField] private GameObject privateWardenPrefab;
         [SerializeField] private AudioClip privateCinderScore;
         [SerializeField] private AnimationClip[] privateWardenClips;
@@ -28,10 +33,14 @@ namespace Aetheria.PetArena.Presentation
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
         private AnimationClip wardenIdle, wardenAttack, wardenHit, wardenSkill, currentWardenClip;
-        private float wardenClipStarted, retaliateAt;
+        private float wardenClipStarted, retaliateAt, wardenStrikeAt;
+        private Action pendingWardenReaction, activeWardenReaction;
+        private bool awaitingPlayerContact, pendingWardenDefeat;
         private bool wardenDown, telegraph, zoneVisible;
         private ArenaPresentationBridge privateEffects;
         private bool ShowingWarden => warden != null && warden.activeSelf;
+        internal bool IsPresentingPrivateAttack => ShowingWarden &&
+            (retaliateAt > 0 || currentWardenClip == wardenAttack);
 
         public void InstallPrivateCinderWarden(GameObject prefab, AnimationClip[] clips)
         {
@@ -127,6 +136,7 @@ namespace Aetheria.PetArena.Presentation
                 enemyRoot.localScale = Vector3.one;
                 PlayWarden(wardenIdle);
             }
+            else CancelPrivateAttack();
         }
 
         private ArenaPresentationBridge PrivateEffects()
@@ -145,6 +155,7 @@ namespace Aetheria.PetArena.Presentation
         private void PlayWarden(AnimationClip clip)
         {
             if (!ShowingWarden) return;
+            if (currentWardenClip == wardenAttack) wardenMount.localPosition = wardenRestPosition;
             currentWardenClip = clip;
             wardenClipStarted = Time.unscaledTime;
             clip.SampleAnimation(warden, 0);
@@ -154,7 +165,8 @@ namespace Aetheria.PetArena.Presentation
         {
             if (!ShowingWarden || currentWardenClip == null) return;
             var time = Time.unscaledTime;
-            if (wardenDefeatAt > 0)
+            if (pendingWardenDefeat && time >= wardenDefeatAt) CompletePlayerContact();
+            if (!pendingWardenDefeat && wardenDefeatAt > 0)
             {
                 var ease = Mathf.SmoothStep(0, 1, (time - wardenDefeatAt) / .38f);
                 wardenMount.localRotation = Quaternion.Euler(0, 0, -34f * ease);
@@ -166,13 +178,44 @@ namespace Aetheria.PetArena.Presentation
                 return;
             }
             if (wardenDown) return;
-            if (retaliateAt > 0 && time >= retaliateAt)
+            if (retaliateAt > 0 && time >= retaliateAt && currentWardenClip != wardenAttack)
             {
                 retaliateAt = 0;
+                awaitingPlayerContact = false;
                 PlayWarden(wardenAttack);
-                PrivateEffects().NotifyImpact(playerRoot.position + Vector3.up * .8f);
+                wardenStrikeAt = time + wardenAttack.length * WardenContact;
+                activeWardenReaction = pendingWardenReaction;
+                pendingWardenReaction = null;
             }
             var age = time - wardenClipStarted;
+            if (currentWardenClip == wardenAttack)
+            {
+                var motionReduced = campaignMode ? WorldPresentationSettings.ReducedMotion : reducedMotion;
+                wardenAttack.SampleAnimation(warden, Mathf.Min(age, wardenAttack.length));
+                if (!motionReduced)
+                {
+                    var attackProgress = age / wardenAttack.length;
+                    var arc = attackProgress < WardenContact
+                        ? Mathf.InverseLerp(WardenWindup, WardenContact, attackProgress)
+                        : Mathf.InverseLerp(1f, WardenContact, attackProgress);
+                    var direction = Vector3.ProjectOnPlane(playerRoot.position - wardenMount.parent.position, Vector3.up).normalized;
+                    wardenMount.localPosition = wardenRestPosition + wardenMount.parent.InverseTransformVector(direction)
+                        * (.42f * Mathf.SmoothStep(0f, 1f, arc));
+                }
+                if (wardenStrikeAt > 0 && time >= wardenStrikeAt)
+                {
+                    wardenStrikeAt = 0;
+                    var react = activeWardenReaction;
+                    activeWardenReaction = null;
+                    var contact = playerRoot.position + Vector3.up * .8f;
+                    var effects = PrivateEffects();
+                    effects.Audio.Play(ArenaAudioCue.Impact);
+                    effects.Vfx.AttackImpact(ArenaElement.Fire, contact);
+                    react?.Invoke();
+                }
+                if (age >= wardenAttack.length) PlayWarden(telegraph ? wardenSkill : wardenIdle);
+                return;
+            }
             if (currentWardenClip == wardenIdle)
             {
                 var rest = campaignMode ? WorldPresentationSettings.ReducedMotion : reducedMotion;
@@ -194,9 +237,19 @@ namespace Aetheria.PetArena.Presentation
                 PlayWarden(telegraph ? wardenSkill : wardenIdle);
         }
 
+        internal void CancelPrivateAttack()
+        {
+            retaliateAt = wardenStrikeAt = 0;
+            awaitingPlayerContact = false;
+            pendingWardenReaction = activeWardenReaction = null;
+            if (ShowingWarden && currentWardenClip == wardenAttack) PlayWarden(wardenIdle);
+        }
+
         internal void ResetPrivateEncounter()
         {
-            retaliateAt = wardenDefeatAt = 0;
+            CancelPrivateAttack();
+            wardenDefeatAt = 0;
+            pendingWardenDefeat = false;
             telegraph = zoneVisible = false;
             cinderAura?.Stop();
             if (wardenMount != null)
@@ -305,10 +358,10 @@ namespace Aetheria.PetArena.Presentation
             }
         }
 
-        internal void PresentPrivateNativeCombat(CoopNativeView before, CoopNativeView view,
-            bool committedFireZone, bool delayedBowImpact)
+        internal bool PresentPrivateNativeCombat(CoopNativeView before, CoopNativeView view,
+            bool delayedPlayerContact, Action onWardenHit = null)
         {
-            if (firstPlayableIcarus == null || view.RulesetId != CoopNativeView.FunctionalSoloRuleset) return;
+            if (firstPlayableIcarus == null || view.RulesetId != CoopNativeView.FunctionalSoloRuleset) return false;
             ShowCinderWarden(view.BossId == WardenId);
             if (!ShowingWarden || view.Terminal || view.Phase == "ready") cinderAura?.Stop();
             else
@@ -317,51 +370,101 @@ namespace Aetheria.PetArena.Presentation
                 cinderAura.Present(view.PendingAttack != null, view.BossState.DotTurns > 0,
                     campaignMode ? WorldPresentationSettings.ReducedMotion : reducedMotion);
             }
+
+            var adjacent = before != null && view.Version > before.Version && view.Version - before.Version == 1;
+            if (before == null || view.Version > before.Version && !adjacent) CancelPrivateAttack();
             if (ShowingWarden)
             {
                 var defeated = view.Phase == "won";
-                ProjectWardenSurface(view.BossState.DotTurns, view.BossState.DotDamage,
-                    view.BossState.Phase, defeated);
-                if (defeated && !wardenDown) wardenDefeatAt = before == null ? Time.unscaledTime - .38f : Time.unscaledTime;
-                wardenDown = defeated;
+                if (defeated && adjacent && delayedPlayerContact && !wardenDown)
+                {
+                    pendingWardenDefeat = true;
+                    // The projected result is already final. Hold the visual fall until contact.
+                    wardenDefeatAt = Time.unscaledTime + RetaliationFallback;
+                }
+                else if (!pendingWardenDefeat || before == null || view.Version > before.Version)
+                {
+                    pendingWardenDefeat = false;
+                    ProjectWardenSurface(view.BossState.DotTurns, view.BossState.DotDamage,
+                        view.BossState.Phase, defeated);
+                    if (defeated && !wardenDown) wardenDefeatAt = before == null ? Time.unscaledTime - .38f : Time.unscaledTime;
+                    wardenDown = defeated;
+                }
             }
-            if (before == null || view.Version <= before.Version || view.Version - before.Version != 1) return;
+            if (!adjacent) return false;
+
             var warning = view.PendingAttack != null &&
                 (before.PendingAttack == null || (before.PendingAttack.Remaining == 1 && view.Round > before.Round));
             telegraph = !view.Terminal && view.PendingAttack != null;
             var effects = PrivateEffects();
-            if (view.Own.Health < before.Own.Health)
+            var healthLost = view.Own.Health < before.Own.Health;
+            var shieldImpact = view.Own.ShieldTurns > 0 && view.Own.Shield < before.Own.Shield;
+            var wardenAttackCommitted = ShowingWarden && (healthLost || shieldImpact);
+            if (wardenAttackCommitted)
             {
-                PlayWarden(wardenAttack);
-                effects.Vfx.Impact(playerRoot.position + Vector3.up * .8f);
+                awaitingPlayerContact = delayedPlayerContact;
+                retaliateAt = Time.unscaledTime + (delayedPlayerContact ? RetaliationFallback : 0f);
+                pendingWardenReaction = healthLost ? onWardenHit : null;
             }
-            else if (!view.Terminal && (warning || !delayedBowImpact && view.BossState.Phase > before.BossState.Phase))
+            else if (healthLost)
+                effects.Vfx.Impact(playerRoot.position + Vector3.up * .8f);
+            else if (!IsPresentingPrivateAttack && !view.Terminal &&
+                (warning || !delayedPlayerContact && view.BossState.Phase > before.BossState.Phase))
                 PlayWarden(wardenSkill);
-            else if (!delayedBowImpact && view.BossState.Health < before.BossState.Health)
+            else if (!IsPresentingPrivateAttack && !delayedPlayerContact && view.BossState.Health < before.BossState.Health)
                 PlayWarden(wardenHit);
 
-            if (!delayedBowImpact && view.BossState.DotTurns > 0 && view.BossState.Health < before.BossState.Health)
+            if (!delayedPlayerContact && view.BossState.DotTurns > 0 && view.BossState.Health < before.BossState.Health)
                 effects.Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Weak);
             if (warning && !view.Terminal) effects.Vfx.BossWarning(playerRoot.position);
-            if (committedFireZone && view.FireZoneActiveTurns > 0)
+            return wardenAttackCommitted;
+        }
+
+        private void CompletePlayerContact()
+        {
+            if (pendingWardenDefeat)
             {
-                effects.Audio.Play(ArenaAudioCue.FireZone);
-                effects.Vfx.PlayElement(ArenaElement.Fire, CampaignEffectPosition);
+                pendingWardenDefeat = false;
+                ProjectWardenSurface(0, 0, wardenPhase, true);
+                wardenDown = true;
+                wardenDefeatAt = Time.unscaledTime;
+                CancelPrivateAttack();
+            }
+            else if (awaitingPlayerContact)
+            {
+                awaitingPlayerContact = false;
+                retaliateAt = Time.unscaledTime + RetaliationPause;
             }
         }
 
         internal void PresentPrivateBowImpact(bool phaseChanged)
         {
             if (this == null || !isActiveAndEnabled) return;
-            PlayWarden(phaseChanged ? wardenSkill : wardenHit);
-            PrivateEffects().NotifyAttack(ArenaElement.Fire, CampaignEffectPosition);
+            if (currentWardenClip != wardenAttack) PlayWarden(phaseChanged ? wardenSkill : wardenHit);
+            var effects = PrivateEffects();
+            effects.Audio.Play(ArenaAudioCue.Impact);
+            effects.Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition);
+            CompletePlayerContact();
         }
 
         internal void PresentPrivateUltimateImpact(bool phaseChanged)
         {
             if (this == null || !isActiveAndEnabled) return;
-            PlayWarden(phaseChanged ? wardenSkill : wardenHit);
-            PrivateEffects().Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Strong);
+            if (currentWardenClip != wardenAttack) PlayWarden(phaseChanged ? wardenSkill : wardenHit);
+            var effects = PrivateEffects();
+            effects.Audio.Play(ArenaAudioCue.Impact);
+            effects.Audio.PlayElement(ArenaElement.Fire);
+            effects.Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Strong);
+            CompletePlayerContact();
+        }
+
+        internal void PresentPrivateFireZoneCast()
+        {
+            if (this == null || !isActiveAndEnabled) return;
+            var effects = PrivateEffects();
+            effects.Audio.Play(ArenaAudioCue.FireZone);
+            effects.Vfx.PlayElement(ArenaElement.Fire, CampaignEffectPosition);
+            CompletePlayerContact();
         }
     }
 }

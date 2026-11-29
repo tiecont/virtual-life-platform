@@ -24,6 +24,7 @@ namespace Aetheria.Icarus
         public const float SummonSeconds = .24f;
         public const float NormalReleaseSeconds = .57f;
         public const float RageReleaseSeconds = .75f;
+        public const float SignatureReleaseSeconds = .91f;
         public const float UltimateReleaseSeconds = 1.06f;
         internal const float UltimateImpactSeconds = UltimateReleaseSeconds + .30f;
 
@@ -75,12 +76,12 @@ namespace Aetheria.Icarus
         [SerializeField] private Mesh originalBowMesh;
         [SerializeField] private IcarusPrivateArrow privateArrow;
         [SerializeField] private bool privatePlazaCompanion;
-        private readonly Queue<(ActionCue cue, Vector3? target, Action impact)> pendingActions = new();
-        private float actionEndsAt, summonAt, ultimateImpactAt;
-        private int arrowState;
+        private readonly Queue<(ActionCue cue, Vector3? target, Action impact, bool? reducedWingMotion)> pendingActions = new();
+        private float actionEndsAt, summonAt, actionMomentAt;
+        private int arrowState, signatureState;
         private bool dismissAfterAction;
         private float arrowClipLength;
-        private Action presentUltimateImpact;
+        private Action presentActionMoment;
         private IcarusUltimateCinematic ultimateCinematic;
         private Vector3 offset;
         private Quaternion restRotation;
@@ -109,6 +110,8 @@ namespace Aetheria.Icarus
         }
 
         public bool HasPrivateArrow => privateArrow != null && privateArrow.Ready;
+
+        public bool IsPerformingAction => actionEndsAt != 0 || pendingActions.Count > 0;
 
         public void BindPrivateArrow(IcarusPrivateArrow arrow) => privateArrow = arrow;
 
@@ -141,9 +144,11 @@ namespace Aetheria.Icarus
 
         public void CancelPrivateArrow()
         {
-            if (!HasPrivateArrow) return;
-            privateArrow.Cancel();
+            privateArrow?.Cancel();
             arrowState = 0;
+            actionMomentAt = 0;
+            presentActionMoment = null;
+            signatureState = 0;
             pendingActions.Clear();
         }
 
@@ -247,8 +252,9 @@ namespace Aetheria.Icarus
             privateArrow?.Cancel();
             arrowState = 0;
             actionEndsAt = 0;
-            ultimateImpactAt = 0;
-            presentUltimateImpact = null;
+            actionMomentAt = 0;
+            presentActionMoment = null;
+            signatureState = 0;
             ultimateCinematic?.Finish();
             dismissAfterAction = false;
             SetBowEquipped(false);
@@ -282,6 +288,12 @@ namespace Aetheria.Icarus
         }
 
         public void PlayAction(ActionCue cue, Vector3? target = null, Action presentImpact = null)
+            => QueueAction(cue, target, presentImpact, null);
+
+        public void PlayCommittedFireZone(Vector3 target, bool reducedMotion, Action presentCast)
+            => QueueAction(ActionCue.Signature, target, presentCast, reducedMotion);
+
+        private void QueueAction(ActionCue cue, Vector3? target, Action presentImpact, bool? reducedWingMotion)
         {
             if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)cue)
             {
@@ -290,7 +302,7 @@ namespace Aetheria.Icarus
             }
             if (actionEndsAt == 0)
             {
-                StartAction(cue, target, presentImpact);
+                StartAction(cue, target, presentImpact, reducedWingMotion: reducedWingMotion);
                 return;
             }
             if (cue is ActionCue.Victory or ActionCue.Defeat)
@@ -298,11 +310,11 @@ namespace Aetheria.Icarus
                 var committedShot = pendingActions.LastOrDefault(action => action.impact != null);
                 pendingActions.Clear();
                 if (committedShot.impact != null) pendingActions.Enqueue(committedShot);
-                pendingActions.Enqueue((cue, target, presentImpact));
+                pendingActions.Enqueue((cue, target, presentImpact, reducedWingMotion));
             }
             else if (pendingActions.Count < 4 && (cue != ActionCue.Damage ||
                 !pendingActions.Any(action => action.cue == ActionCue.Damage)))
-                pendingActions.Enqueue((cue, target, presentImpact));
+                pendingActions.Enqueue((cue, target, presentImpact, reducedWingMotion));
             else presentImpact?.Invoke();
         }
 
@@ -325,12 +337,12 @@ namespace Aetheria.Icarus
             SetBowEquipped(true);
             SetCommittedWingCue(reducedMotion);
             privateArrow?.Complete();
-            PresentPendingUltimateImpact();
+            PresentPendingActionMoment();
             StartAction(ActionCue.Ultimate, target, HasPrivateArrow ? presentImpact : null);
             if (!HasPrivateArrow && presentImpact != null)
             {
-                presentUltimateImpact = presentImpact;
-                ultimateImpactAt = Time.time + UltimateImpactSeconds;
+                presentActionMoment = presentImpact;
+                actionMomentAt = Time.time + UltimateImpactSeconds;
             }
             if (reducedMotion) return;
             ultimateCinematic ??= GetComponent<IcarusUltimateCinematic>() ?? gameObject.AddComponent<IcarusUltimateCinematic>();
@@ -350,8 +362,10 @@ namespace Aetheria.Icarus
             StartAction(ActionCue.Ultimate, target, presentImpact, playbackRate);
         }
 
-        private void StartAction(ActionCue cue, Vector3? target, Action presentImpact, float playbackRate = 1f)
+        private void StartAction(ActionCue cue, Vector3? target, Action presentImpact, float playbackRate = 1f,
+            bool? reducedWingMotion = null)
         {
+            if (reducedWingMotion.HasValue) SetCommittedWingCue(reducedWingMotion.Value);
             animator.SetBool(Walking, false);
             animator.speed = playbackRate;
             if (target.HasValue)
@@ -377,12 +391,23 @@ namespace Aetheria.Icarus
                 arrowState = Animator.StringToHash(state);
                 arrowClipLength = actionClips[(int)cue].length;
                 var travel = cue == ActionCue.Ultimate ? UltimateImpactSeconds - UltimateReleaseSeconds : .23f;
-                privateArrow.Load(target.Value, release, travel / playbackRate, presentImpact);
+                var length = cue switch {
+                    ActionCue.Ultimate => 1.35f,
+                    ActionCue.Rage => .86f,
+                    _ => .68f
+                };
+                privateArrow.Load(target.Value, release, travel / playbackRate, length, presentImpact);
             }
             else
             {
                 arrowState = 0;
-                presentImpact?.Invoke();
+                if (cue == ActionCue.Signature && presentImpact != null)
+                {
+                    presentActionMoment = presentImpact;
+                    signatureState = Animator.StringToHash(state);
+                    actionMomentAt = Time.time + (SignatureReleaseSeconds + .13f) / playbackRate;
+                }
+                else presentImpact?.Invoke();
             }
             actionEndsAt = Time.time + actionClips[(int)cue].length / playbackRate + .08f;
             var voiceCue = cue switch {
@@ -400,11 +425,12 @@ namespace Aetheria.Icarus
             if (clip != null) voice.PlayOneShot(clip);
         }
 
-        private void PresentPendingUltimateImpact()
+        private void PresentPendingActionMoment()
         {
-            var impact = presentUltimateImpact;
-            presentUltimateImpact = null;
-            ultimateImpactAt = 0;
+            var impact = presentActionMoment;
+            presentActionMoment = null;
+            signatureState = 0;
+            actionMomentAt = 0;
             impact?.Invoke();
         }
 
@@ -415,8 +441,9 @@ namespace Aetheria.Icarus
             privateArrow?.Cancel();
             arrowState = 0;
             actionEndsAt = 0;
-            ultimateImpactAt = 0;
-            presentUltimateImpact = null;
+            actionMomentAt = 0;
+            presentActionMoment = null;
+            signatureState = 0;
             dismissAfterAction = false;
             SetBowEquipped(false);
             FinishCommittedWingCue();
@@ -425,18 +452,22 @@ namespace Aetheria.Icarus
         private void LateUpdate()
         {
             if (summonAt > 0 && Time.time >= summonAt) SetBowEquipped(true);
-            if (ultimateImpactAt > 0 && Time.time >= ultimateImpactAt) PresentPendingUltimateImpact();
             if (revealUntil > 0)
             {
                 if (Time.unscaledTime >= revealUntil) FinishCommittedWingCue();
                 else if (!staticWingCue) wingPose.SampleCue((Time.unscaledTime - revealStartedAt) * wingPlaybackRate);
             }
-            if (arrowState != 0 && privateArrow != null)
+            if (arrowState != 0 || actionMomentAt > 0)
             {
                 var state = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) :
                     animator.GetCurrentAnimatorStateInfo(0);
-                privateArrow.Tick(state.fullPathHash == arrowState ? state.normalizedTime * arrowClipLength : 0,
-                    actionEndsAt > 0 && Time.time >= actionEndsAt);
+                if (arrowState != 0 && privateArrow != null)
+                    privateArrow.Tick(state.fullPathHash == arrowState ? state.normalizedTime * arrowClipLength : 0,
+                        actionEndsAt > 0 && Time.time >= actionEndsAt);
+                var signatureReleased = signatureState != 0 && state.fullPathHash == signatureState &&
+                    state.normalizedTime * actionClips[(int)ActionCue.Signature].length >= SignatureReleaseSeconds;
+                if (actionMomentAt > 0 && (signatureReleased || Time.time >= actionMomentAt))
+                    PresentPendingActionMoment();
             }
             if (actionEndsAt > 0 && Time.time >= actionEndsAt)
             {
@@ -449,7 +480,7 @@ namespace Aetheria.Icarus
                 if (pendingActions.Count > 0)
                 {
                     var next = pendingActions.Dequeue();
-                    StartAction(next.cue, next.target, next.impact);
+                    StartAction(next.cue, next.target, next.impact, reducedWingMotion: next.reducedWingMotion);
                 }
             }
             // Run only the provider's spring chains after the locomotion Animator.

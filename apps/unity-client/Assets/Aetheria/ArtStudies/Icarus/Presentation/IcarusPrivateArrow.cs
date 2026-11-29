@@ -14,7 +14,7 @@ namespace Aetheria.Icarus
         private GameObject ribbon;
         private Mesh mesh;
         private Vector3 target, lastNock;
-        private float loadAt, releaseAt, flightSeconds, flightStarted;
+        private float loadAt, releaseAt, flightSeconds, flightStarted, flightLength;
         private bool shotPending, flying, nockSampled;
         private Action impact;
         public bool Ready => material != null && bowstring != null;
@@ -29,7 +29,7 @@ namespace Aetheria.Icarus
             drawWeight = fullDrawWeight;
         }
 
-        internal void Load(Vector3 destination, float release, float travel, Action onImpact)
+        internal void Load(Vector3 destination, float release, float travel, float length, Action onImpact)
         {
             Cancel();
             if (!Ready) return;
@@ -37,6 +37,7 @@ namespace Aetheria.Icarus
             releaseAt = release;
             loadAt = release * .25f;
             flightSeconds = travel;
+            flightLength = length;
             impact = onImpact;
             shotPending = true;
         }
@@ -64,7 +65,8 @@ namespace Aetheria.Icarus
             }
             var age = Mathf.Clamp01((Time.time - flightStarted) / flightSeconds);
             var direction = (target - lastNock).normalized;
-            var displayLength = Mathf.Min(.58f, Vector3.Distance(lastNock, target) * .75f);
+            var length = Mathf.Lerp(.58f, flightLength, Mathf.SmoothStep(0, 1, age * 4f));
+            var displayLength = Mathf.Min(length, Vector3.Distance(lastNock, target) * .75f);
             Draw(Vector3.Lerp(lastNock, target - direction * displayLength, age), direction, displayLength);
             if (age >= 1f) Complete();
         }
