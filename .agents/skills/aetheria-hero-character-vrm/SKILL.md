@@ -26,7 +26,7 @@ publishable rights, or deployment permission.
    wings, halo, and weapon references separately for modular production.
 2. Reconcile the exact character ID, design revision, target height, palette,
    required expressions, animation profile, Unity/URP version, and current
-   per-character LOD/import contract. Hash every accepted source.
+   per-character import contract. For Icarus first playable, apply the root owner override; LOD budgets are deferred. Hash every accepted source.
 3. Treat unseen angles and generated details as design proposals. Stop on an
    identity, anatomy, attire, provenance, or material conflict that cannot be
    resolved from an owner-authorized reference.
@@ -170,16 +170,24 @@ If an existing per-character Unity contract names a different import mode,
 do not silently migrate it. Reconcile and validate the contract, importer,
 tests, and owner decision before staging.
 
+## Icarus first playable — owner override (2026-11-29)
+
+Apply the root AGENTS.md owner decision before any Icarus work. Use full-quality
+immutable native VRM and textured GLB sources, no mandatory LOD or asset
+budgets, no reduced-detail derivatives, and no procedural body, costume,
+feather or bow reshaping. Keep the rejected trials out of the assembly.
+Animation/contact work must preserve approved shape and surface; if a new
+geometry, skin or expression derivative is required, stop that dependent art
+work for explicit owner approval. Measure rather than constrain runtime cost.
+
 ## Unity URP assembly
 
 - Keep wings, halo, and held weapons as separate modular assets. Attach wings to
   `UpperChest`, the floating halo to `Head`, and weapons to the approved hand
   socket (`Hand`; use the right/left hand required by the action contract).
-- Cap a separately generated Hero/Limited S wing candidate at **28,000
-  triangles** at LOD0. Measure and report wing-only versus assembled totals;
-  28K is a provider candidate ceiling, not an assembled-character allowance.
-  Retopology must still meet the current per-character contract. Icarus remains
-  26,000-29,500 assembled LOD0 triangles including approved modular accessories.
+- Historical optimized-production wing/assembly budgets apply only to a
+  separately owner-authorized optimization task. They do not apply to the
+  Icarus first playable. Report actual counts without changing the masters.
 - Wings default **OFF**. Enable them only while the authoritative Ultimate
   presentation is active (`Signature` / `FIRE_ZONE`). Do not invent an event,
   damage state, target, or gameplay outcome in VFX.
@@ -189,7 +197,7 @@ tests, and owner decision before staging.
 - Preserve the current server-authoritative `FIRE_ZONE` state and board
   readability. Presentation may never mutate combat state.
 
-Use [unity-delivery.md](references/unity-delivery.md) for current Icarus LOD,
+Use [unity-delivery.md](references/unity-delivery.md) for first-playable and deferred optimization,
 joint, material, texture, import, action, and verification contracts. For tool
 selection and owner-assembly sequencing, use
 [source-routing.md](references/source-routing.md); for rework/artist handoff use
