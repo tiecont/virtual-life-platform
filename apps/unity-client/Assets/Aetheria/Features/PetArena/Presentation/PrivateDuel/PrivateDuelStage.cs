@@ -36,6 +36,8 @@ namespace Aetheria.PetArena.Presentation
         private readonly Actor right = new(PrivateDuelSide.Right);
         private readonly Button returnBoard;
         private VisualElement center;
+        private Label turnLabel;
+        private double? shownSeconds;
         private CoopNativeView renderedView;
         private (long epoch, ulong version)? playedReceipt;
         private Actor source, target;
@@ -142,6 +144,12 @@ namespace Aetheria.PetArena.Presentation
         public void Tick(float unscaledDelta, double? remainingMilliseconds, bool reducedMotion, bool vfxEnabled)
         {
             this.reducedMotion = reducedMotion;
+            var seconds = remainingMilliseconds.HasValue ? Math.Ceiling(remainingMilliseconds.Value / 1000) : (double?)null;
+            if (turnLabel != null && shownSeconds != seconds)
+            {
+                turnLabel.text = CoopNativePresenter.TurnLabel(renderedView, remainingMilliseconds);
+                shownSeconds = seconds;
+            }
             left.Idle(unscaledDelta, reducedMotion);
             right.Idle(unscaledDelta, reducedMotion);
             if (remainingMilliseconds <= InputReserveMilliseconds)
@@ -167,7 +175,7 @@ namespace Aetheria.PetArena.Presentation
                 if (reducedMotion) boardMotion.Clear();
                 else boardMotion.Update(unscaledDelta, 1);
                 if (boardMotion.IsPlaying) return;
-                DisplayBoard(NextBoard());
+                DisplayBoard(activeBeat.Value.BoardAfter ?? renderedView.Board);
             }
             if (!showJewelFeedback)
             {
@@ -176,6 +184,8 @@ namespace Aetheria.PetArena.Presentation
             }
             if (clip == null)
             {
+                if (activeBeat.Value.Pose == PrivateDuelPose.Victory) playSound?.Invoke(PrivateDuelSound.Victory);
+                if (activeBeat.Value.Pose == PrivateDuelPose.Defeat) playSound?.Invoke(PrivateDuelSound.Defeat);
                 EndBeat();
                 if (beats.Count == 0) RestoreBoard();
                 return;
@@ -199,7 +209,10 @@ namespace Aetheria.PetArena.Presentation
             var duration = reducedMotion ? .28f : Mathf.Max(clip.Duration, hit == null ? 0 : clip.Contact + hit.Duration);
             if (combatAge < MaxCombatSeconds && beatAge < duration) return;
             if (clip.Pose is PrivateDuelPose.Victory or PrivateDuelPose.Defeat)
+            {
                 source.Hold(clip.Sample(clip.Duration, false));
+                if (hit != null) target.Hold(hit.Sample(hit.Duration, false));
+            }
             EndBeat();
             if (combatAge >= MaxCombatSeconds) beats.Clear();
             if (beats.Count == 0)
@@ -243,6 +256,8 @@ namespace Aetheria.PetArena.Presentation
         {
             host.Clear();
             host.Add(content);
+            turnLabel = content.Q<Label>(CoopNativePresentation.TurnName);
+            shownSeconds = null;
             var stage = content.Q("battle-stage") ?? content;
             stage.Add(left.Panel);
             stage.Add(right.Panel);
@@ -266,21 +281,28 @@ namespace Aetheria.PetArena.Presentation
             source = beat.Source == PrivateDuelSide.Left ? left : right;
             target = beat.Source == PrivateDuelSide.Left ? right : left;
             clip = beat.Pose.HasValue ? source.Art?.Find(beat.Pose.Value, beat.SkillId) : null;
-            hit = beat.TargetReacts && clip != null ? target.Art?.Find(PrivateDuelPose.Hit) : null;
+            var response = beat.Pose switch {
+                PrivateDuelPose.Victory => PrivateDuelPose.Defeat,
+                PrivateDuelPose.Defeat => PrivateDuelPose.Victory,
+                _ when beat.TargetReacts => (PrivateDuelPose?)PrivateDuelPose.Hit,
+                _ => null
+            };
+            hit = response.HasValue && clip != null ? target.Art?.Find(response.Value) : null;
             showJewelFeedback = false;
             beatAge = 0;
-            if (beat.BoardMotion == null) return;
+            if (beat.BoardMotion == null)
+            {
+                DisplayBoard(beat.BoardAfter);
+                return;
+            }
             SetBoard(1);
             DisplayBoard(beat.BoardBefore);
             var clears = 0;
             if (!reducedMotion && boardMotion.Play(host, beat.BoardBefore, beat.BoardMotion,
                 () => playSound?.Invoke(clears++ == 0 ? PrivateDuelSound.Match : PrivateDuelSound.Cascade)))
                 playSound?.Invoke(PrivateDuelSound.Swap);
-            else DisplayBoard(NextBoard());
+            else DisplayBoard(activeBeat.Value.BoardAfter ?? renderedView.Board);
         }
-
-        private IReadOnlyList<CoopNativeView.Tile> NextBoard() =>
-            beats.FirstOrDefault(item => item.BoardBefore != null).BoardBefore ?? renderedView?.Board;
 
         private void DisplayBoard(IReadOnlyList<CoopNativeView.Tile> board)
         {

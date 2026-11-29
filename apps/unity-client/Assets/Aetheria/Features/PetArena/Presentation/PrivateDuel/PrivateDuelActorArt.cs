@@ -14,19 +14,21 @@ namespace Aetheria.PetArena.Presentation
         public readonly PrivateDuelPose? Pose;
         public readonly string SkillId;
         public readonly bool TargetReacts;
-        public readonly IReadOnlyList<CoopNativeView.Tile> BoardBefore;
+        public readonly IReadOnlyList<CoopNativeView.Tile> BoardBefore, BoardAfter;
         public readonly CoopNativeView.BoardTransition BoardMotion;
         public readonly IReadOnlyList<CoopNativeView.JewelEffect> JewelFeedback;
 
         public PrivateDuelBeat(PrivateDuelSide source, PrivateDuelPose? pose, string skillId = null,
             bool targetReacts = false, IReadOnlyList<CoopNativeView.Tile> boardBefore = null,
-            CoopNativeView.BoardTransition boardMotion = null, IReadOnlyList<CoopNativeView.JewelEffect> jewelFeedback = null)
+            CoopNativeView.BoardTransition boardMotion = null, IReadOnlyList<CoopNativeView.JewelEffect> jewelFeedback = null,
+            IReadOnlyList<CoopNativeView.Tile> boardAfter = null)
         {
             Source = source;
             Pose = pose;
             SkillId = skillId;
             TargetReacts = targetReacts;
             BoardBefore = boardBefore;
+            BoardAfter = boardAfter;
             BoardMotion = boardMotion;
             JewelFeedback = jewelFeedback;
         }
