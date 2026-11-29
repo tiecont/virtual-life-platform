@@ -1,6 +1,6 @@
 ---
 name: aetheria-standard-asset-3d
-description: Produce or normalize Aetheria detached accessories, standard and common Pets, weapons, map environments, and props through Tripo Studio, optional Meshy, Blender 5.3, and a strict Unity asset-admission gate. Use when no Charakuru full-hero VRM workflow is required.
+description: Produce or normalize Aetheria detached accessories, standard and common Pets, weapons, map environments, and props through Tripo Studio, optional Meshy, Blender 5.3, and a strict Unity asset-admission gate. Use for standalone 3D production and modular attachments.
 ---
 
 # Aetheria Standard Asset 3D
@@ -11,7 +11,7 @@ For Tripo production and asset refinement use the [Build & Refine capability mat
 Use this skill for detached character accessories such as wings, bows, and
 halos; standard/common Pets; weapons; map environments; and props. For
 flagship/Limited S humanoids or key NPCs requiring a high-likeness face,
-expressions, or a complete VRM Humanoid, use `aetheria-hero-character-vrm`.
+expressions, or a complete authored combat rig, use `aetheria-hero-character-vrm`.
 These two are the only canonical Aetheria 3D-production skills.
 
 Do not invoke Charakuru for this route. Speed comes from direct Tripo/Meshy
@@ -39,7 +39,7 @@ each source and identify exact design details, hidden surfaces, material
 partitions, expected attachment, gameplay orientation, target platform, and
 delivery format.
 
-For missing references use the [Hydrogen production workflow](../../../specs/media/hydrogen-production.md) to request individual silhouettes, material plates, turnaround studies or environment views keyed to the asset ID. Review the result against the map or morphology contract before geometry production.
+Use the authorized Gemini route for missing silhouettes, material plates, turnarounds and environment views. Use Flow for staged motion or cinematic reference and Hydrogen when its supplemental capability fits. Review actual outputs against the map or morphology contract before geometry production. Follow the [media production workflow](../../../specs/media/hydrogen-production.md).
 
 The free alternative is the authenticated English **Tripo
 Studio Image** tab with the exact model **`GPT Image 2.5`** and its free image
@@ -72,31 +72,28 @@ and review packages under `/home/tiecont/Projects/Aetheria-Workspace/`. The
 repository carries source, schema, scripts and small JSON manifests; do not add
 new binaries larger than 500 KiB to Git.
 
-## 2. Produce with Tripo Studio as the default
+## 2. Select the qualified 3D route
 
-Use the official Tripo Studio MCP or the authenticated Studio fallback for Wings, Weapons, Standard
-Pets, and every asset needing multiple materials or detailed part separation.
+Prefer the official Tripo Studio MCP or the authenticated Studio fallback for wings, weapons, standard Pets and assets needing multiple materials or detailed separation. Select the tool from actual geometry, UV, surface, rig and export quality. Reuse existing qualified provider jobs and record equivalent physical, visual and import evidence for an approved alternate route.
 Reuse the authenticated English Tripo tab and a locale-neutral URL.
 
 For new assets, complete these production stages:
 
 1. Generate geometry with the approved triangle budget. Use **Generate in Parts** for the articulated rebuild above or **Smart Mesh** for conventional assets.
 2. Verify separate mechanical components and material regions. Use **Segment** for a suitable untextured mesh when the provider has not already produced usable parts.
-3. **Smart UV** with checked islands, seams, texel density, and no accidental
-   overlap.
-4. **Retexture** at 4K for the detailed master, or 2K only when the approved
-   asset contract explicitly permits it.
+3. Unwrap through **Smart UV** on Tripo or an approved equivalent tool. Check
+   islands, seams, texel density and accidental overlap.
+4. **Retexture** or bake the approved PBR surface at 4K for the detailed master,
+   or 2K only when the asset contract permits it.
 5. **Export GLB or FBX** using the contract, then inspect the actual downloaded
    file. Do not accept an on-screen preview as delivery.
 
-Do not bypass Segmentation or Smart UV to accelerate a detailed asset. Keep
-provider job IDs, settings, credits, candidate choice, and source/output hashes.
-Reconcile ambiguous jobs rather than resubmitting them.
-
-**Meshy MCP is secondary.** Use it only for fast simple props/environment
-objects such as rocks, chests, foliage, or furniture, or for authorized
-reference-image generation. It does not replace the full Tripo chain for
-multi-material Wings, Weapons, or Standard Pets.
+Require evaluated part separation, UVs, PBR surface and export for detailed
+assets. Inspect required rig joints and animation in the actual geometry
+handoff. Meshy or another authorized tool may supply a better qualified
+candidate when capability and shape fidelity suit the brief. Keep job IDs,
+settings, credits, candidate choice and source/output hashes. Reconcile
+existing jobs before a retry.
 
 For a part-generated asset with Texture off, label an atlas projected from the approved concept in Blender as a local color projection. On Icarus the owner approved that palette for a private fitting. The later Tripo Smart UV and texture deliveries supply both first-playable masters. Check their recorded job IDs, exact returned GLBs, UVs, material assignments and embedded image hashes against the native source manifest. Preserve the separate 512-square bowstring map. Inspect both feather faces, string, grip, ornaments and silhouettes before production fitting. Keep a local material preview identifiable in its receipt and screenshots.
 
