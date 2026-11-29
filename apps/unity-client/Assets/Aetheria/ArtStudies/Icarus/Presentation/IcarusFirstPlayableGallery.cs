@@ -301,6 +301,9 @@ namespace Aetheria.Icarus
                 handStates.afterDismissalDegrees = Error(rightArm);
                 handStates.bowVisibleAfter = bow.activeSelf;
                 File.WriteAllText(Path.Combine(output, "hand-states.json"), JsonUtility.ToJson(handStates, true));
+                if (handStates.bowVisibleBefore || !handStates.bowVisibleEquipped || handStates.bowVisibleAfter ||
+                    handStates.beforeSummonDegrees > .1f || handStates.afterDismissalDegrees > .1f)
+                    throw new InvalidDataException("Removing the bow must restore the original unarmed hand and forearm.");
                 stringSkin.SetBlendShapeWeight(0, 0);
 
             }
