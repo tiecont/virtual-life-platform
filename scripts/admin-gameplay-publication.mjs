@@ -911,7 +911,7 @@ try{
    post, soloAdmission, native, closeMatch, legalSwap, mark,
   });
   await installPrivateDuelRoster(pool,A.bundle.privateDuel);
-  await guest('Private duel launcher guest',A.bundle.privateDuel.petIds[0],A.bundle.privateDuel);
+  await guest('Arena Guest 000001',A.bundle.privateDuel.petIds[0],A.bundle.privateDuel);
   mark('First authenticated roster includes both private duel choices at the published level', {petIds:A.bundle.privateDuel.petIds});
  }else if(unchangedCandidate){
   async function replaceActive(mapId){
