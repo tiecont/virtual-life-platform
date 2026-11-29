@@ -10,6 +10,7 @@ import {createInterface} from 'node:readline';
 import {Pool} from 'pg';
 import {privatePetDuelBundle, installPrivateDuelRoster} from './private-pet-duel-config.mjs';
 import {privateDirectory as ensurePrivateDirectory,readAlphaProfile} from './private-alpha-profile.mjs';
+import {startAlphaLocalPlayers} from './private-alpha-local-players.mjs';
 import {toolEnvironment,validateTestDatabaseURL} from './test-environment.mjs';
 import {prepareAdmissionTestTls} from './runtime-admission-test-tls.mjs';
 import {prepareGhostNatureMap,verifyGhostNatureReceipt,verifyGhostAdvancedReceipts,verifyGhostUltimateReceipt,verifyGhostFireZoneReceipt} from './packaged-solo-nature-probe.mjs';
@@ -233,7 +234,7 @@ async function verifyIcarusCinder(pool,directory,published,candidate,fixture){
  console.log('Icarus Cinder '+battle.status+' ('+battle.outcome+'). Evidence: '+resolve(directory,'icarus-cinder-verification.json'));
 }
 
-let phase='preflight',pool,app,privateDirectory,player,killTimer,settlementWorker,stopping=false,closingWorker=false;
+let phase='preflight',pool,app,privateDirectory,player,killTimer,settlementWorker,localPlayers,stopping=false,closingWorker=false;
 const stop=()=>{
  stopping=true;
  if(!player||killTimer)return;
@@ -433,8 +434,15 @@ try{
   phase='Unity development player';
   const hdDuel=(privateDuel||alphaMode)&&process.env.AETHERIA_DUEL_RESOLUTION==='1080p';
   console.log((captureCinderFixture?'Recording fixture-assisted Icarus versus Pyrecrown with accelerated resources and adjusted Boss stats.':captureCinder?'Recording the packaged native Icarus Cinder Warden battle.':captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
-  player=spawn(playerBinary,[
+  const displayArgs=[
    '-force-glcore','-screen-width',hdDuel?'1920':'1280','-screen-height',hdDuel?'1080':'720','-screen-fullscreen','0',
+  ];
+  const playerEnvironment={
+   ...toolEnvironment(process.env),
+   AETHERIA_ARENA8_NATIVE:endpoint,AETHERIA_ARENA8_NATIVE_CA:tls.caFile,AETHERIA_ARENA8_FUNCTIONAL:'1',
+  };
+  player=spawn(playerBinary,[
+   ...displayArgs,
    '-logFile',resolve(directory,'player.log'),
    ...(alphaMode?['-aetheria-private-alpha']:[]),
    ...(privateDuel?['-aetheria-pet-b-duel','-aetheria-duel-profile',resolve(directory,'duel-profile.json')]:[]),
@@ -448,12 +456,24 @@ try{
     captureNature?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-nature']:
     capture?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-functional-turn','-aetheria-arena8-functional-regular']:[]),
   ],{env:{
-   ...toolEnvironment(process.env),XDG_CONFIG_HOME:profile,
+   ...playerEnvironment,XDG_CONFIG_HOME:profile,
+   ...(alphaCampaign?{AETHERIA_ALPHA_LOCAL_SEAT:'1'}:{}),
    ...(alphaMode?{AETHERIA_ALPHA_ROUTE_REQUEST:process.env.AETHERIA_ALPHA_ROUTE_REQUEST}:{}),
    ...(privateDuel?{AETHERIA_DUEL_CHOICES:bundle.privateDuel.petIds.join(',')}:{}),
-   AETHERIA_ARENA8_NATIVE:endpoint,AETHERIA_ARENA8_NATIVE_CA:tls.caFile,AETHERIA_ARENA8_FUNCTIONAL:'1',
   },stdio:'ignore'});
   const exited=new Promise((done,fail)=>{player.once('error',fail);player.once('close',done);});
+  if(alphaCampaign){
+   // Seat clients get their own storage and the same API, without the primary mode switch.
+   try{
+    await new Promise((done,fail)=>{player.once('spawn',done);player.once('error',fail);});
+   }catch(error){stop();await exited.catch(()=>{});throw error;}
+   localPlayers=await startAlphaLocalPlayers({
+    campaign:alpha.directory,run:directory,binary:playerBinary,
+    args:[...displayArgs,'-aetheria-private-alpha'],environment:playerEnvironment,
+   }).catch(()=>{
+    console.error('Could not open local player requests. Central Plaza is still available.');
+   });
+  }
   let mapAccess;
   if(captureNature||captureAdvanced||captureUltimate||captureFireZone){
    phase='disposable Ghost map access fixture';
@@ -543,6 +563,7 @@ try{
  process.removeListener('SIGINT',stop);
  process.removeListener('SIGTERM',stop);
  const cleanup=[
+  ()=>localPlayers?.stop(),
   ()=>app?.app.close(),
   ()=>{
    closingWorker=true;

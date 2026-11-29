@@ -26,7 +26,8 @@ if (options.help) {
 const privateMode = 'DRAFT_ONLY / OFFLINE_ONLY / NO_GO_PUBLIC';
 const config = 'config/gameplay/arena8-coop-shared-rng-v1.candidate.json';
 const scripts = ['with-test-db.mjs', 'test-environment.mjs', 'postgres-backup.mjs',
-  'runtime-admission-test-tls.mjs', 'private-alpha-profile.mjs', 'private-pet-duel-config.mjs', 'packaged-solo-nature-probe.mjs', 'pack-icarus-cinder-linux-start.mjs'];
+  'runtime-admission-test-tls.mjs', 'private-alpha-profile.mjs', 'private-alpha-local-players.mjs',
+  'private-pet-duel-config.mjs', 'packaged-solo-nature-probe.mjs', 'pack-icarus-cinder-linux-start.mjs'];
 const app = 'apps/platform-api';
 const git = args => run('git', args);
 const shaPattern = /^[0-9a-f]{40}$/;
@@ -179,12 +180,15 @@ cd -- "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)"
 unset TEST_DATABASE_URL DATABASE_URL NODE_OPTIONS NODE_PATH
 exec ./bin/node scripts/pack-icarus-cinder-linux-start.mjs "$@"
 `, { mode: 0o755 });
-  if(alpha)await writeFile(join(target,'Aetheria Alpha.desktop'),String.raw`#!/usr/bin/env xdg-open
+  if(alpha)for(const [name,comment,argument] of [
+    ['Aetheria Alpha','Open the private Aetheria campaign',''],
+    ['Aetheria Add Local Player','Open another player in the running private campaign',' --local-player'],
+  ])await writeFile(join(target,name+'.desktop'),String.raw`#!/usr/bin/env xdg-open
 [Desktop Entry]
 Type=Application
-Name=Aetheria Alpha
-Comment=Open the private Aetheria campaign
-Exec=sh -c "cd -- \\"\\$(dirname -- \\"\\$1\\")\\" && ./start-alpha.sh || { echo Press Enter to close.; read -r reply; }" aetheria %k
+Name=${name}
+Comment=${comment}
+Exec=sh -c "cd -- \\"\\$(dirname -- \\"\\$1\\")\\" && ./start-alpha.sh${argument} || { echo Press Enter to close.; read -r reply; }" aetheria %k
 Terminal=true
 Categories=Game;
 `, {mode:0o755});
@@ -278,6 +282,7 @@ async function main() {
       '# Aetheria · Private Playable Alpha','',
       'Giải nén rồi nhấp đúp Aetheria Alpha.desktop. Nếu trình quản lý tệp hỏi quyền chạy, chọn cho phép. Có thể chạy ./start-alpha.sh.',
       'Bắt đầu tại Central Plaza. Chọn Pet, vào Fire hoặc Water bằng portal và nhận phần thưởng trong game theo luật đang được công bố cục bộ.',
+      'Khi cửa sổ campaign chính đã mở, nhấp đúp Aetheria Add Local Player.desktop hoặc chạy ./start-alpha.sh --local-player để mở từng cửa sổ khách, tối đa bốn cửa sổ. Mỗi vị trí lưu phiên khách riêng. Đóng cửa sổ chính hoặc chuyển sang Pet Duel sẽ đóng các cửa sổ phụ.',
       'Chọn Pet Duel trong menu để mở sân đấu hai Pet. Chọn Central Plaza để trở về campaign. Mỗi chế độ có phiên khách riêng.',
       'Thoát sạch rồi mở lại để dùng phiên khách và tiến độ đã lưu. Dữ liệu campaign và duel được lưu trong hai Docker volumes riêng.',
       'Cần Linux x86-64, đồ họa Unity Linux, Docker Engine/Compose, image postgres:17.7-alpine đã có sẵn, OpenSSL, iproute2 và flock.',

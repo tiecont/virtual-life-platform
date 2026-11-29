@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { homedir, tmpdir } from 'node:os';
 import { privatePetDuelBundle } from './private-pet-duel-config.mjs';
 import { alphaProfiles,ensureAlphaProfile,privateDirectory } from './private-alpha-profile.mjs';
+import { requestAlphaLocalPlayer } from './private-alpha-local-players.mjs';
 
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 process.umask(0o077);
@@ -32,11 +33,12 @@ const sessions = new Map(alpha ? [['--play', '--private-alpha-campaign'],
   ['--ultimate', '--icarus-ultimate-capture'],
 ]);
 const film = mode === '--cinematic' || mode === '--cinematic-once';
-const allowed = [...sessions.keys(), '--check', '--check-files', ...(duel || alpha ? [] : ['--cinematic', '--cinematic-once'])];
+const allowed = [...sessions.keys(), '--check', '--check-files',
+  ...(alpha ? ['--local-player'] : []), ...(duel || alpha ? [] : ['--cinematic', '--cinematic-once'])];
 const within = path => path.startsWith(root + sep);
 assert.ok(process.platform === 'linux' && process.arch === 'x64', 'Gói này dành cho Linux x86-64.');
 assert.ok(allowed.includes(mode) && args.length <= (inside && alpha ? 4 : inside || locked ? 2 : 1)
-  && (!locked || alpha), alpha ? 'Use ./start-alpha.sh [--check|--play-1080p|--duel]' :
+  && (!locked || alpha), alpha ? 'Use ./start-alpha.sh [--check|--play-1080p|--duel|--local-player]' :
   'Dùng ./start-icarus.sh [--check|--capture|--capture-fixture|--ultimate|--cinematic]');
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.classification, 'DRAFT_ONLY / OFFLINE_ONLY / NO_GO_PUBLIC');
@@ -70,6 +72,13 @@ async function verifyPackage() {
     assert.equal(hash.digest('hex'), item.sha256, 'File không khớp manifest: ' + item.path);
   }
   const listed = new Map(manifest.files.map(file => [file.path,file.sha256]));
+  if(alpha){
+    for(const path of ['Aetheria Alpha.desktop','Aetheria Add Local Player.desktop','start-alpha.sh',
+      'scripts/private-alpha-local-players.mjs'])
+      assert.match(listed.get(path)??'',/^[a-f0-9]{64}$/,'Missing private Alpha entry: '+path);
+    for(const path of ['Aetheria Alpha.desktop','Aetheria Add Local Player.desktop','start-alpha.sh'])
+      assert.ok((await lstat(join(root,path))).mode&0o100,'Alpha entry is not executable: '+path);
+  }
   assert.equal(listed.get('bin/aetheria-game-runtime'), manifest.runtimeSha256);
   assert.equal(listed.get('player/Aetheria'), manifest.unityExecutableSha256);
   assert.equal(listed.get('scripts/play-linux-functional.mjs'), manifest.compiledLauncherSha256);
@@ -233,6 +242,9 @@ try {
     process.exitCode=await playAlpha();
   } else if(alpha&&sessions.has(mode)) {
     process.exitCode=await lockAlpha();
+  } else if(alpha&&mode==='--local-player') {
+    const seat=await requestAlphaLocalPlayer(join(alphaRoot(),'campaign'));
+    console.log('Opened the private Alpha profile for local player '+seat+'.');
   } else {
     await verifyPackage();
     if (film) {
