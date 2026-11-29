@@ -235,6 +235,22 @@ namespace Aetheria.Editor
                 contact.nearestDistalToRiserSurfaceMeters = tipIndices.Select(indices => SurfaceGap(indices, points, riser)).ToArray();
             }
 
+            // Use a real skinned thumb-pad vertex and a point on the exposed handle.
+            internal (Vector3 pad, Vector3 surface) ThumbContact(Vector3[] points, Vector3[] handle)
+            {
+                float nearest = float.PositiveInfinity;
+                var contact = (Vector3.zero, Vector3.zero);
+                foreach (int index in tipIndices[4])
+                foreach (var surface in handle)
+                {
+                    float distance = (points[index] - surface).sqrMagnitude;
+                    if (distance >= nearest) continue;
+                    nearest = distance;
+                    contact = (points[index], surface);
+                }
+                return contact;
+            }
+
             internal void Restore()
             {
                 for (int finger = 0; finger < 5; finger++)
@@ -528,7 +544,43 @@ namespace Aetheria.Editor
             hand.Curl(best.curl, wrapped);
             model.transform.rotation = Quaternion.AngleAxis(best.tilt, hand.normal) * gripRotation;
             model.transform.position += best.center - World(center);
-            MeasureGaps(best.result, hand.Vertices(), source.Select(World).ToArray(), true);
+            var fittedBody = source.Select(World).ToArray();
+            if (wrapped)
+            {
+                // Keep the socket and four gripping fingers fixed. Oppose the thumb
+                // around its mapped joints, stopping short of the physical surface.
+                var handle = contactBand.Select(World).ToArray();
+                var points = hand.Vertices();
+                for (int joint = 0; joint < 3; joint++)
+                {
+                    var (pad, surface) = hand.ThumbContact(points, handle);
+                    var thumb = hand.digits[4, joint];
+                    var start = thumb.rotation;
+                    var target = Vector3.MoveTowards(surface, pad, .0015f);
+                    var towardContact = Quaternion.FromToRotation(pad - thumb.position, target - thumb.position) * start;
+                    var selected = start;
+                    for (int degrees = 4; degrees <= 28; degrees += 4)
+                    {
+                        thumb.rotation = Quaternion.RotateTowards(start, towardContact, degrees);
+                        var sampled = hand.Vertices();
+                        var contact = MeasureCrossings(hand.Surface(sampled), fittedBody);
+                        MeasureGaps(contact, sampled, fittedBody, false);
+                        if (contact.fingerCrossings <= best.result.fingerCrossings &&
+                            contact.ornamentCrossings <= best.result.ornamentCrossings &&
+                            contact.stringCrossings <= best.result.stringCrossings &&
+                            contact.nearestDistalToRiserSurfaceMeters[4] < best.result.nearestDistalToRiserSurfaceMeters[4])
+                        {
+                            selected = thumb.rotation;
+                            best.result = contact;
+                            points = sampled;
+                        }
+                        if (Quaternion.Angle(thumb.rotation, towardContact) < .1f) break;
+                    }
+                    thumb.rotation = selected;
+                    if (best.result.nearestDistalToRiserSurfaceMeters[4] <= .002f) break;
+                }
+            }
+            MeasureGaps(best.result, hand.Vertices(), fittedBody, true);
             return Report(baseline, best.result, best.outward, best.along, best.ahead, best.curl, best.tilt, best.center);
         }
     }
