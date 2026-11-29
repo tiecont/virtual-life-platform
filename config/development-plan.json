@@ -10882,6 +10882,15 @@
     },
     {
       "id": "VL-199",
+      "fourNativeFireSettlement": {
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "harnessRevision": "304271bb544a09ae72d8590d8489e854d9405061",
+        "configDigest": "6654b5f9eeacfbbd03af6e8adc5fb0dc80b452a63ff92d44e02533a7663d7aed",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-w2nMkGce/four-client-acceptance.json",
+        "result": "PASS. Four actual Linux windows, four accounts and scoped sessions. Each seat ended a turn, the runtime restarted at v5, and the recovered journal preserved its version, audit hash, RNG cursor and content hash. After four fresh admissions and a native deadline expiry at v6, the four seats entered another full rotation. Seat 1 cast Ember Lance to win at v11. Each account received one row awarding 250 AP, 120 coins and 90 Pet EXP. Four saved screens show Rewards received.",
+        "fixture": "The disposable Admin-published configuration reduced Warden health and damage and allowed Ember Lance with zero mana. The original 15-second deadline, reward amounts and Water host threshold were retained.",
+        "remaining": "Submitting before expiry of the held v5 turn remains open. One Fire first-clear awards 250 AP toward the 5000 AP required to host the Water Warden. Natural Water progression and four-window Water settlement remain open."
+      },
       "fourNativeRestart": {
         "playerRevision": "5a737a3c",
         "harnessRevision": "bc86a6b6",
@@ -11313,6 +11322,11 @@
     },
     {
       "id": "VL-204",
+      "offlinePracticeAudio": {
+        "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
+        "clip": "artifacts/icarus-first-playable/practice-audio-270e2e26/icarus-practice-270e2e26.mp4",
+        "result": "The packaged offline practice HUD and in-game audio were recorded with real input for Intro, Normal, Rage and Victory. The private Pulse sink captured audible output. Peak reached 0 dB; slight clipping remains in the capture. Combat-specific body clips remain unauthored."
+      },
       "runtimeNativeEvidence": {
         "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
         "technicalGates": "Both native-source and runtime-selection passed against real master bytes, allowed lossless meshopt expansion, the private executable, its data package and the measured renderers. Temporarily removing the staged wing made the validator fail as expected.",
