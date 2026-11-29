@@ -407,6 +407,8 @@ elif stage == 'four-host-room-start':
         return None
     click(*wait_for('07-fully-ready-room',ready_start, tries=45)[0])
 elif stage == 'four-battle':
+    # Four simultaneous OCR processes should not each claim a thread pool.
+    environ.setdefault('OMP_THREAD_LIMIT', '1')
     seat = int(environ['PACKAGED_QA_SEAT'])
     condition = lambda name: (output.parent / name).is_file()
     until = monotonic() + 100

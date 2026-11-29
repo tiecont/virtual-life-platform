@@ -235,10 +235,11 @@ try{
  console.log('endpoint',endpoint);
  const present=file=>access(join(root,file)).then(()=>true,()=>false);
  const json=(file,value)=>writeFile(join(root,file),JSON.stringify(value,null,2)+'\n');
- async function waitForFile(file){
-  for(let attempt=0;attempt<720&&!stopping;attempt++){
+ async function waitForFile(file,interval=500){
+  const deadline=performance.now()+360_000;
+  while(performance.now()<deadline&&!stopping){
    if(await present(file))return;
-   await new Promise(resolve=>setTimeout(resolve,500));
+   await new Promise(resolve=>setTimeout(resolve,interval));
   }
   throw Error('Timed out waiting for '+file);
  }
@@ -351,7 +352,7 @@ try{
    const turns=[];
    const turnCount=forceFourRecovery?8:4;
    async function allClientsObserved(marker){
-    await Promise.all(seats.map(({seat})=>waitForFile('client-'+seat+'/'+marker)));
+    await Promise.all(seats.map(({seat})=>waitForFile('client-'+seat+'/'+marker,forceFourRecovery?100:500)));
    }
    async function observeRecovery(expectedVersion){
     async function matchCommitment(){
