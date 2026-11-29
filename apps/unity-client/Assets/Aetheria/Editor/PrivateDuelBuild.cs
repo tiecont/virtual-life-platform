@@ -12,8 +12,9 @@ namespace Aetheria.Editor
 {
     public static class PrivateDuelBuild
     {
-        [Serializable] private sealed class Intake { public Actor[] actors; public ImageSource[] images; }
+        [Serializable] private sealed class Intake { public Actor[] actors; public ImageSource[] images; public Portrait[] portraits; }
         [Serializable] private sealed class ImageSource { public string file, sha256; }
+        [Serializable] private sealed class Portrait { public string petId, file, sha256; }
         [Serializable] private sealed class Actor { public string petId, displayName; public bool sourceFacesRight; public Pose[] clips; }
         [Serializable] private sealed class Pose { public string pose, skillId; public float fps; public int contactFrame; public bool impactOnOpponent; public string[] frames, impacts; }
 
@@ -51,23 +52,46 @@ namespace Aetheria.Editor
                     binding.Configure(actor.petId, actor.displayName, actor.sourceFacesRight, clips);
                     AssetDatabase.CreateAsset(binding, Folder + "/" + actor.petId + ".asset");
                 }
+                if (intake.portraits?.Length > 0)
+                {
+                    AssetDatabase.CreateFolder(Folder, "Portraits");
+                    foreach (var portrait in intake.portraits)
+                    {
+                        if (!Regex.IsMatch(portrait.petId, @"^[a-z0-9][a-z0-9-]{1,79}$"))
+                            throw new InvalidDataException("Invalid portrait identity");
+                        var path = Folder + "/Portraits/" + portrait.petId + ".png";
+                        if (File.Exists(path)) throw new InvalidDataException("Duplicate portrait identity");
+                        File.WriteAllBytes(path, VerifiedImage(dir, portrait.file, portrait.sha256));
+                        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                        var texture = (TextureImporter)AssetImporter.GetAtPath(path);
+                        texture.maxTextureSize = 512;
+                        texture.mipmapEnabled = false;
+                        texture.SaveAndReimport();
+                    }
+                }
                 AssetDatabase.SaveAssets();
                 ProjectBuild.PrivateDuelLinux();
             }
             finally { AssetDatabase.DeleteAsset(Folder); }
         }
 
-        private static Sprite Import(string dir, ImageSource entry)
+        private static byte[] VerifiedImage(string dir, string file, string digest)
         {
-            var src = Path.GetFullPath(Path.Combine(dir, entry.file));
+            var src = Path.GetFullPath(Path.Combine(dir, file));
             var prefix = Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-            if (!src.StartsWith(prefix, StringComparison.Ordinal) || !Regex.IsMatch(entry.sha256, "^[a-f0-9]{64}$"))
+            if (!src.StartsWith(prefix, StringComparison.Ordinal) || !Regex.IsMatch(digest, "^[a-f0-9]{64}$"))
                 throw new InvalidDataException("Invalid source frame reference.");
-            var path = Folder + "/" + entry.sha256 + ".png";
             var bytes = File.ReadAllBytes(src);
             using var sha = SHA256.Create();
-            if (BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant() != entry.sha256)
-                throw new InvalidDataException("Source frame hash changed: " + entry.file);
+            if (BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant() != digest)
+                throw new InvalidDataException("Source frame hash changed: " + file);
+            return bytes;
+        }
+
+        private static Sprite Import(string dir, ImageSource entry)
+        {
+            var path = Folder + "/" + entry.sha256 + ".png";
+            var bytes = VerifiedImage(dir, entry.file, entry.sha256);
             File.WriteAllBytes(path, bytes);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
             var texture = AssetImporter.GetAtPath(path) as TextureImporter ?? throw new IOException("Invalid sprite input.");
