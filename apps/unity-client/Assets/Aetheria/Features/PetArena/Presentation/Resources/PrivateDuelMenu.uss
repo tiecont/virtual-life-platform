@@ -9,9 +9,11 @@
 .duel-choices { flex-direction: row; align-items: center; margin-bottom: 18px; }
 .duel-choice {
     width: 220px; height: 210px; margin-left: 8px; margin-right: 8px;
-    color: rgb(247, 243, 228); background-color: rgb(49, 71, 77); font-size: 20px;
+    align-items: center; justify-content: center;
+    color: rgb(247, 243, 228); background-color: rgb(49, 71, 77);
 }
 .duel-choice > Image { height: 150px; width: 184px; align-self: center; }
+.duel-choice-name { font-size: 20px; -unity-font-style: bold; -unity-text-align: middle-center; margin-top: 8px; }
 .duel-control-strip {
     flex-direction: row; align-items: center; justify-content: center;
     background-color: rgb(28, 44, 51); min-height: 34px; color: rgb(239, 235, 218);
@@ -19,3 +21,10 @@
 .duel-control-strip > * { margin-left: 5px; margin-right: 5px; }
 .duel-control-strip .unity-label { color: rgb(239, 235, 218); min-width: 0; }
 .duel-control-strip .unity-base-field__label { min-width: 0; color: rgb(239, 235, 218); }
+.duel-selector Button, .duel-control-strip Button {
+    color: rgb(247, 243, 228);
+    background-color: rgb(48, 69, 79);
+}
+.duel-selector Button:hover, .duel-control-strip Button:hover {
+    background-color: rgb(64, 89, 101);
+}

@@ -68,10 +68,14 @@ namespace Aetheria.PetArena.Presentation
                     {
                         selectedPet = id;
                         Run(() => AllocateFunctional("private-pet-duel", "private-pet-duel"), "Entering the arena…");
-                    }) { name = "duel-choose-" + id, text = owned?.name ?? id };
+                    }) { name = "duel-choose-" + id };
                     button.AddToClassList("duel-choice");
                     if (art != null && art.Find(PrivateDuelPose.Idle) is { } idle)
-                        button.Insert(0, new Image { sprite = idle.Sample(0, false), scaleMode = ScaleMode.ScaleToFit });
+                        button.Add(new Image { sprite = idle.Sample(0, false), scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore });
+                    var title = Label((owned?.name ?? id) + " · B", "duel-choice-name");
+                    title.pickingMode = PickingMode.Ignore;
+                    button.Add(title);
+                    button.tooltip = owned?.name ?? id;
                     button.SetEnabled(owned != null && art != null);
                     choices.Add(button);
                 }
