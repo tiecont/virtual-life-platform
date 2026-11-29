@@ -6,6 +6,14 @@ The Icarus study uses the existing Charakuru VRM, its Humanoid mapping and the a
 
 A production combat view consumes an existing committed gameplay event. Nest authorizes the action, Rust executes its published configuration and Unity presents the result. Cinematic tracks have no authority over hits, elemental strength, cooldowns or rewards. An offline performance can prototype anticipation, contact and recovery before game integration.
 
+## Hybrid battle direction
+
+Frame the hero and Boss on opposite sides of a fixed arena view. Judge the draw, launch, impact and recovery at normal playing distance. For each morphology, choose the existing 3D mesh, sprite, authored flipbook or combination that reads clearly in motion. Reuse an admitted charge, projectile, impact, persistent status and mixer cue wherever the action calls for the same effect. Reserve portrait cut-ins and changes of arena lighting for major skills. Exploration, Plaza and social spaces keep their 3D presentation.
+
+The private Pokiwar pack contains 20 silent clips. In clip 01 the grid leaves at about 1.4 seconds, the target flashes at 2.6 seconds and the grid returns around 3.9 seconds. Clip 02 resolves several falls before the attack and counter. In clip 16 the board returns around 4 seconds while the damage number is still visible. Use these beats to check legibility. Keep the pack in the private production workspace and source all game visuals and sound from Aetheria-authorized assets. The major-skill clips establish visual pacing only.
+
+Use the authoritative swap and clear masks to animate gravity and refill. Keep the turn clock live throughout a shot, support reduced motion and return immediately for recovery or an urgent deadline. Inspect a continuous Linux fight with its actual game mix. Label any altered encounter bundle and keep its digest and settlement beside the recording. Measure frame time, FPS, memory and rendering cost at the same resolution on named hardware. For each skill, record elapsed production time, incremental cost, owner interventions and assets reused. After two iterations without visible improvement, identify the cause and change the approach or name the blocker. Begin the existing Standard Pet pilot after owner review of Icarus.
+
 ## Private Icarus player
 
 Build with `node scripts/unity-validate.mjs icarus-first-playable`. Set `UNITY_EDITOR` to the licensed project Editor, `AETHERIA_ICARUS_ACCESSORY_INTAKE` to the folder holding both native Tripo GLBs and their losslessly expanded inputs, `AETHERIA_ICARUS_REVIEW_MOTION` to the approved walk VRMA, and `AETHERIA_ICARUS_PLAYER_OUTPUT` to a new absolute output directory. The build writes the Linux executable, its adjacent data and libraries, and `assembly.json` with the verified source hashes and motion coverage.
@@ -22,7 +30,7 @@ Launch `Aetheria` from that directory with the campaign service environment vari
 | Skill and Ultimate | Articulate the anticipation and release around a visible committed event, with readable effects at gameplay distance. Keep a quiet view for reduced motion. Verify the audio transient against its intended frame. |
 | Showcase | Widen from portrait to full body for the voice and particle beat, then return to rest. Keep the original scene, sound identity, mix, frame sequence and measured duration together. Preview at 960×540/24. Use the 3840×2160/60 offline profile only when the actual output is inspected. |
 
-For technique study, the official Remielle demo and its production interview are primary references. Aetheria's own review focuses on gaze before body motion, readable holds and accents, and framing that leaves room for wings and weapon. The reference publisher is recorded separately from Aetheria asset provenance. [Character demo](https://www.youtube.com/watch?v=ZOHQFFSFtHc) · [Production interview](https://www.youtube.com/watch?v=ZDF7WGT6VZs)
+The official Remielle demo and production interview are optional advanced acting references. Aetheria's own review focuses on gaze before body motion, readable holds and accents, and framing that leaves room for wings and weapon. The reference publisher is recorded separately from Aetheria asset provenance. [Character demo](https://www.youtube.com/watch?v=ZOHQFFSFtHc) · [Production interview](https://www.youtube.com/watch?v=ZDF7WGT6VZs)
 
 ## Reusable tools
 

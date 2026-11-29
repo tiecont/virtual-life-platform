@@ -198,13 +198,13 @@ selected Unity import contract:
 
 ## Icarus first playable — owner override (2026-11-29)
 
-Apply the root AGENTS.md owner decision before any Icarus work. Use full-quality
-immutable native VRM and textured GLB sources, no mandatory LOD or asset
-budgets, no reduced-detail derivatives, and no procedural body, costume,
-feather or bow reshaping. Keep the rejected trials out of the assembly.
-Animation/contact work must preserve approved shape and surface; if a new
-geometry, skin or expression derivative is required, stop that dependent art
-work for explicit owner approval. Measure rather than constrain runtime cost.
+Stage P0 from the immutable original VRM and textured accessories. Review the
+whole draw, release and recovery at fixed battle-camera distance. Use Pokiwar
+for combat timing and Remielle for optional acting refinements. Keep geometry
+and optimization trials on separate candidates with matched motion and timing
+captures. Obtain the existing owner approvals before admitting a derivative.
+Use the [hybrid battle direction](../../../specs/media/character-performance.md)
+for board transitions, reduced motion, authoring time and measured runtime cost.
 
 ## Unity URP assembly
 
@@ -214,8 +214,7 @@ work for explicit owner approval. Measure rather than constrain runtime cost.
 - Historical optimized-production wing/assembly budgets apply only to a
   separately owner-authorized optimization task. They do not apply to the
   Icarus first playable. Report actual counts without changing the masters.
-- Wings default **OFF**. Enable them only while the authoritative Ultimate
-  presentation is active (`Signature` / `FIRE_ZONE`). Do not invent an event,
+- Wings default **OFF**. Use the cue belonging to each committed action. The Ultimate draws the bow and reveals the wings. `FIRE_ZONE` has its own cast and projected zone cells. Do not invent an event,
   damage state, target, or gameplay outcome in VFX.
 - Final cloth uses `Magica Cloth 2`; shaders use reviewed `lilToon` or URP
   materials. Author the four VFX tiers (Summon, Normal, Rage, Signature) and
