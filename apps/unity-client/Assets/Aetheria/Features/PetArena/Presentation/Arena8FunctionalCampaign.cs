@@ -51,7 +51,8 @@ namespace Aetheria.PetArena.Presentation
                 functionalHud.Attach(document);
                 stage?.PresentFixedNativeBattle(map);
                 functionalHud.Bind(session, ReturnFromFunctionalBattle,
-                    CoopWorldEntry.IcarusCinderCampaign ? "Return to Central Plaza" : "Return to roster", requireSettlement: true);
+                    CoopWorldEntry.IcarusCinderCampaign || CoopWorldEntry.IsAlphaCampaign
+                        ? "Return to Central Plaza" : "Return to roster", requireSettlement: true);
                 var settle = new Arena8SettleRequest { requestId = NewRequestId() };
                 functionalHud.SetSettlementLoader(async () =>
                 {
@@ -77,7 +78,7 @@ namespace Aetheria.PetArena.Presentation
         private void ReturnFromFunctionalBattle()
         {
             DisposeNative();
-            if (CoopWorldEntry.IcarusCinderCampaign)
+            if (CoopWorldEntry.IcarusCinderCampaign || CoopWorldEntry.IsAlphaCampaign)
                 WorldSceneFlow.Load(WorldMapCatalog.CentralPlazaSceneName);
             else
                 Run(LoadLobby, "Loading roster");

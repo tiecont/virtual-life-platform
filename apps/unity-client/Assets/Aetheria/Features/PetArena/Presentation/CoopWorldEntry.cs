@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Aetheria.PetArena.Infrastructure;
@@ -11,7 +12,7 @@ using UnityEngine.UIElements;
 namespace Aetheria.PetArena.Presentation
 {
     [RequireComponent(typeof(UIDocument))]
-    public sealed class CoopWorldEntry : MonoBehaviour
+    public sealed partial class CoopWorldEntry : MonoBehaviour
     {
         private readonly CancellationTokenSource lifetime = new CancellationTokenSource();
         private Wave1LocalApi api;
@@ -30,7 +31,9 @@ namespace Aetheria.PetArena.Presentation
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Open()
         {
-            var origin = Environment.GetEnvironmentVariable(IcarusCinderCampaign ? "AETHERIA_ARENA8_NATIVE" : "AETHERIA_COOP_API");
+            if (IsAlphaBenchmark) return;
+            var origin = Environment.GetEnvironmentVariable(IsAlphaCampaign || IcarusCinderCampaign
+                ? Arena8CampaignScreen.NativeOriginVariable : "AETHERIA_COOP_API");
             if (string.IsNullOrWhiteSpace(origin) || Application.isEditor) return;
             var host = new GameObject("Cooperative Campaign");
             DontDestroyOnLoad(host);
@@ -41,13 +44,27 @@ namespace Aetheria.PetArena.Presentation
         {
             var webOrigin = Environment.GetEnvironmentVariable("AETHERIA_WAVE1_WEB_ORIGIN") ?? "http://127.0.0.1:3300";
             api = new Wave1LocalApi(origin, webOrigin, Application.persistentDataPath);
-            savedSession = api.LoadSession();
+            if (IsAlphaCampaign) alphaSelectionKey = "aetheria.alpha.campaign.pet." + origin;
+            try { savedSession = api.LoadSession(); }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Local guest session storage could not be read: " + error.GetType().Name);
+            }
             document = GetComponent<UIDocument>();
             panel = ScriptableObject.CreateInstance<PanelSettings>();
+            if (IsAlphaCampaign)
+            {
+                panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
+                panel.referenceResolution = new Vector2Int(1280, 720);
+                panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
+                panel.match = .5f;
+            }
             panel.themeStyleSheet = Resources.Load<ThemeStyleSheet>("Wave1Theme");
             document.panelSettings = panel;
             var sheet = Resources.Load<StyleSheet>("Wave1");
             if (sheet != null) document.rootVisualElement.styleSheets.Add(sheet);
+            if (IsAlphaCampaign && Resources.Load<StyleSheet>("AlphaPlaza") is { } alphaSheet)
+                document.rootVisualElement.styleSheets.Add(alphaSheet);
             document.rootVisualElement.AddToClassList("coop-world");
             SceneManager.sceneLoaded += SceneLoaded;
             if (SceneManager.GetActiveScene().name == WorldMapCatalog.CentralPlazaSceneName)
@@ -75,6 +92,11 @@ namespace Aetheria.PetArena.Presentation
             }
             if (!WorldMapCatalog.TryGetByScene(scene.name, out var map)) return;
             var world = FindFirstObjectByType<WorldSceneControllerBase>();
+            if (IsAlphaCampaign)
+            {
+                EnterAlphaWorld(world, map);
+                return;
+            }
             if (map.Id == WorldMapCatalog.CentralPlazaId)
             {
                 SetOverlay(world, !signedIn);
@@ -100,6 +122,11 @@ namespace Aetheria.PetArena.Presentation
         {
             var root = document.rootVisualElement;
             root.Clear();
+            if (IsAlphaCampaign)
+            {
+                ShowAlphaGuest(world, failure);
+                return;
+            }
             root.Add(new Label(failure ?? "Central Plaza"));
             var name = new TextField("Guest name") { value = "Arena Guest " + Guid.NewGuid().ToString("N").Substring(0, 6) };
             root.Add(name);
@@ -114,15 +141,34 @@ namespace Aetheria.PetArena.Presentation
             busy = true;
             try
             {
-                if (name == null)
-                    await api.GetWave1State(lifetime.Token);
-                else
+                if (name != null)
+                {
                     await api.CreateGuest(name, Guid.NewGuid().ToString(), lifetime.Token);
-                SelectedCampaignPet = null;
+                    savedSession = true;
+                    if (IsAlphaCampaign) PlayerPrefs.DeleteKey(alphaSelectionKey);
+                }
+                if (IsAlphaCampaign)
+                {
+                    alphaState = await api.GetWave1State(lifetime.Token);
+                    SelectedCampaignPet = RestoreAlphaSelection(alphaState);
+                }
+                else
+                {
+                    if (name == null) await api.GetWave1State(lifetime.Token);
+                    SelectedCampaignPet = null;
+                }
                 signedIn = true;
                 ShowHub(world);
             }
             catch (OperationCanceledException) { }
+            catch (Wave1ApiException error) when (IsAlphaCampaign && error.Status == 401)
+            {
+                savedSession = false;
+                try { api.ForgetSession(); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+                ShowGuest(world, "This guest session expired. Create a guest to continue.");
+            }
             catch (Exception error) { ShowGuest(world, error.Message); }
             finally { busy = false; }
         }
@@ -137,6 +183,11 @@ namespace Aetheria.PetArena.Presentation
 
         private void ShowHub(WorldSceneControllerBase world)
         {
+            if (IsAlphaCampaign)
+            {
+                ShowAlphaHub(world);
+                return;
+            }
             SetOverlay(world, false);
             _ = RefreshPlazaCompanionAsync(world);
             var root = document.rootVisualElement;
@@ -229,7 +280,7 @@ namespace Aetheria.PetArena.Presentation
             campaignPanel.Add(list);
         }
 
-        private async Task OpenCollectionAsync(WorldSceneControllerBase world)
+        private async Task OpenCollectionAsync(WorldSceneControllerBase world, Action returnTo = null)
         {
             if (busy) return;
             busy = true;
@@ -241,30 +292,37 @@ namespace Aetheria.PetArena.Presentation
             root.Add(collectionPanel);
             var status = new Label("Loading Pet collection…");
             collectionPanel.Add(status);
+            Action back = returnTo ?? (() => ShowHub(world));
             try
             {
                 var collection = await api.GetWave1State(lifetime.Token);
+                if (collectionPanel.parent != root) return;
+                if (IsAlphaCampaign) alphaState = collection;
                 status.text = "Pet collection · " + collection.wallet.coins + " coins";
                 var list = new ScrollView();
                 foreach (var pet in collection.pets)
                 {
                     var row = new VisualElement();
-                    var summary = new Label(pet.name + " · " + pet.element + " · Lv " + pet.level + " · " + pet.exp + " EXP");
+                    var summary = new Label(pet.name + " · " + pet.element + " · Lv " + pet.level + " · " +
+                        (IsAlphaCampaign ? pet.exp + " / " + pet.expToNext + " EXP" : pet.exp + " EXP"));
                     summary.AddToClassList("arena-meta");
                     row.Add(summary);
-                    if (IcarusCinderCampaign)
+                    if (IcarusCinderCampaign || IsAlphaCampaign)
                         row.Add(new Button(() =>
                         {
                             SelectedCampaignPet = pet.petId;
-                            ShowHub(world);
-                        }) { name = "cinder-select-" + pet.petId, text = "Choose " + pet.name });
-                    row.Add(new Button(() => OpenArtifacts(world, collection, pet.petId))
+                            if (IsAlphaCampaign) SaveAlphaSelection(pet);
+                            back();
+                        }) { name = (IsAlphaCampaign ? "alpha-select-" : "cinder-select-") + pet.petId,
+                            text = (pet.petId == SelectedCampaignPet ? "Selected · " : "Choose ") + pet.name });
+                    row.Add(new Button(() => OpenArtifacts(world, collection, pet.petId, IsAlphaCampaign
+                        ? () => _ = OpenCollectionAsync(world, back) : null))
                     {
                         name = "coop-artifacts-" + pet.petId,
                         text = "Artifacts"
                     });
                     if (Guid.TryParseExact(pet.ownedPetInstanceId, "D", out var instanceId) && instanceId != Guid.Empty)
-                        row.Add(new Button(() => OpenSkills(world, pet, instanceId))
+                        row.Add(new Button(() => OpenSkills(world, pet, instanceId, returnTo))
                         {
                             name = "coop-skills-" + instanceId.ToString("D"), text = "Skills"
                         });
@@ -275,31 +333,32 @@ namespace Aetheria.PetArena.Presentation
             catch (OperationCanceledException) { return; }
             catch (Exception error) { status.text = error.Message; }
             finally { busy = false; }
-            collectionPanel.Add(new Button(() => ShowHub(world))
+            collectionPanel.Add(new Button(back)
             {
-                name = "coop-collection-back", text = "Back to Central Plaza"
+                name = "coop-collection-back", text = returnTo == null ? "Back to Central Plaza" : "Back"
             });
         }
 
-        private void OpenSkills(WorldSceneControllerBase world, Wave1Pet pet, Guid instanceId)
+        private void OpenSkills(WorldSceneControllerBase world, Wave1Pet pet, Guid instanceId, Action returnTo)
         {
             var root = document.rootVisualElement;
             root.Clear();
             var skills = new CoopSkillPanel(new CoopSkillClient(api), instanceId, pet, lifetime.Token,
-                () => _ = OpenCollectionAsync(world));
+                () => _ = OpenCollectionAsync(world, returnTo));
             root.Add(skills);
             _ = skills.RefreshAsync();
         }
 
-        private void OpenArtifacts(WorldSceneControllerBase world, Wave1State collection, string petId)
+        private void OpenArtifacts(WorldSceneControllerBase world, Wave1State collection, string petId, Action returnTo)
         {
             if (artifactScreen != null) return;
             artifactScreen = gameObject.AddComponent<Wave1CampaignScreen>();
             artifactScreen.EnterArtifactLoadout(document, api, collection, petId, () =>
             {
                 CloseArtifacts();
-                ShowHub(world);
-            });
+                if (returnTo != null) returnTo();
+                else ShowHub(world);
+            }, allowLegacyClaim: !IsAlphaCampaign);
         }
 
         private void CloseArtifacts()

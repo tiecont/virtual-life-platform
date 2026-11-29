@@ -5,6 +5,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Aetheria.PetArena.Infrastructure;
 using Aetheria.PetArena.Vfx;
+using Aetheria.World.Domain;
+using Aetheria.World.Presentation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -35,6 +37,7 @@ namespace Aetheria.PetArena.Presentation
         private string webOrigin;
         private int selectedCell = -1;
         private bool busy, boss, loadedSession;
+        private string alphaEncounter;
 
         public void Initialize(PetArenaMvpController arena, string origin)
         {
@@ -45,7 +48,8 @@ namespace Aetheria.PetArena.Presentation
                 boss = true;
             }
             webOrigin = Environment.GetEnvironmentVariable("AETHERIA_WAVE1_WEB_ORIGIN") ?? "http://127.0.0.1:3300";
-            if (!IsPrivatePetDuel) ArenaPresentationKit.Ensure(gameObject).PlayBgm(ArenaBgm.Lobby);
+            if (!IsPrivatePetDuel && !CoopWorldEntry.IsAlphaCampaign)
+                ArenaPresentationKit.Ensure(gameObject).PlayBgm(ArenaBgm.Lobby);
             BuildDocument();
             ConfigureTransport();
             if (nativeUnavailable) notice = UnconfiguredTransportNotice();
@@ -60,6 +64,20 @@ namespace Aetheria.PetArena.Presentation
                 {
                     notice = "Check the local API and session directory: " + exception.Message;
                 }
+            }
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                var world = FindFirstObjectByType<CoopWorldEntry>();
+                var pending = world?.TakeAlphaEncounter();
+                if (pending.HasValue)
+                {
+                    selectedMap = pending.Value.MapId;
+                    selectedPet = pending.Value.PetId;
+                    alphaEncounter = pending.Value.EncounterId;
+                }
+                Draw();
+                if (CanEnterAlphaBattle) Run(EnterAlphaBattle, "Entering the arena…");
+                return;
             }
             if (IsPrivatePetDuel)
             {
@@ -129,6 +147,11 @@ namespace Aetheria.PetArena.Presentation
             if (functionalHud != null) return;
             root.Clear();
             CampaignLocale.ApplyFont(root);
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                DrawAlphaBattleEntry();
+                return;
+            }
             if (nativeMode && nativeView?.Terminal == false)
             {
                 DrawNativeCombat();
@@ -176,6 +199,39 @@ namespace Aetheria.PetArena.Presentation
             else DrawLobby();
             if (!loadedSession || (view == null && nativeView == null)) CampaignLocale.AddSelector(content, Draw);
             FocusFirst();
+        }
+
+        private bool CanEnterAlphaBattle =>
+            alphaEncounter != null && loadedSession && api != null && UsesFunctionalBoard;
+
+        private async Task EnterAlphaBattle()
+        {
+            state = await api.GetWave1State(lifetime.Token);
+            if (state.FindPet(selectedPet) == null)
+                throw new InvalidOperationException("This Pet is no longer in your collection. Choose another Pet in Central Plaza.");
+            await AllocateFunctional(selectedMap, alphaEncounter);
+        }
+
+        private void DrawAlphaBattleEntry()
+        {
+            var entry = new VisualElement();
+            entry.AddToClassList("arena-panel");
+            root.Add(entry);
+            var title = WorldMapCatalog.TryGet(selectedMap, out var map)
+                ? map.DisplayName : "Pet Arena";
+            entry.Add(Label(title, "arena-title"));
+            if (busy)
+            {
+                entry.Add(Label(notice));
+                return;
+            }
+            if (!string.IsNullOrEmpty(notice)) entry.Add(Label(notice, "arena-notice"));
+            if (CanEnterAlphaBattle)
+                entry.Add(new Button(() => Run(EnterAlphaBattle, "Entering the arena…")) { text = "Retry arena entry" });
+            else
+                entry.Add(Label("Choose a Pet and encounter through a portal in Central Plaza."));
+            entry.Add(new Button(() => WorldSceneFlow.Load(
+                WorldMapCatalog.CentralPlazaSceneName)) { text = "Return to Central Plaza" });
         }
 
         private void DrawSession()

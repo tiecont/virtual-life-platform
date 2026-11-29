@@ -69,6 +69,7 @@ namespace Aetheria.PetArena.Presentation
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void OpenCampaignInPlayer()
         {
+            if (CoopWorldEntry.IsAlphaCampaign) return;
             if (!Application.isEditor && SceneManager.GetActiveScene().name == "AuroraBlockout" &&
                 (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("AETHERIA_WAVE1_API")) ||
                  !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("AETHERIA_ARENA8_API")) ||

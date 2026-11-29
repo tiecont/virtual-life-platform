@@ -41,6 +41,7 @@ namespace Aetheria.PetArena.Presentation
         private string combatMessage;
         private Func<Task> retry;
         private Action returnFromArtifacts;
+        private bool allowLegacyArtifactClaim = true;
         private bool busy, boss, registered, reduced = true, loadedSession, ownsApi;
 
         public void Initialize(PetArenaMvpController arena, string origin)
@@ -79,13 +80,14 @@ namespace Aetheria.PetArena.Presentation
         }
 
         internal void EnterArtifactLoadout(UIDocument document, Wave1LocalApi session,
-            Wave1State collection, string petId, Action returnToPlaza)
+            Wave1State collection, string petId, Action returnToPlaza, bool allowLegacyClaim = true)
         {
             root = document.rootVisualElement;
             api = session;
             state = collection;
             selectedPet = petId;
             returnFromArtifacts = returnToPlaza;
+            allowLegacyArtifactClaim = allowLegacyClaim;
             screen = Screen.Artifacts;
             Run(LoadArtifacts);
         }
@@ -293,7 +295,9 @@ namespace Aetheria.PetArena.Presentation
                                   " · DEF +" + pet.totals.defense + " · SPD +" + pet.totals.speed, "arena-meta"));
                 content.Add(Label(returnFromArtifacts == null
                     ? "Stats become live only in a new Arena8 match binding; SPD is inactive in the Wave 1 compatibility fight."
-                    : "New cooperative matches use the published modifiers for this loadout. Speed has no effect on seat order.", "arena-meta"));
+                    : allowLegacyArtifactClaim
+                        ? "New cooperative matches use the published modifiers for this loadout. Speed has no effect on seat order."
+                        : "New matches use the published modifiers from this loadout.", "arena-meta"));
             }
 
             foreach (var item in artifacts.inventory ?? Array.Empty<WaveAArtifactInstance>())
@@ -311,7 +315,7 @@ namespace Aetheria.PetArena.Presentation
                         "upgrade-" + item.artifactId, artifacts.materials >= item.nextUpgradeCost);
             }
 
-            if (artifacts.pve?.available != null && artifacts.pve.available.Length > 0)
+            if (allowLegacyArtifactClaim && artifacts.pve?.available != null && artifacts.pve.available.Length > 0)
                 Button("Claim PvE artifact reward", ClaimArtifactReward, "claim-artifact-reward");
             DrawArtifactBack();
         }
@@ -319,7 +323,7 @@ namespace Aetheria.PetArena.Presentation
         private void DrawArtifactBack()
         {
             if (returnFromArtifacts != null)
-                Button("Back to Central Plaza", returnFromArtifacts, "artifacts-back");
+                Button(allowLegacyArtifactClaim ? "Back to Central Plaza" : "Back to Pet collection", returnFromArtifacts, "artifacts-back");
             else
                 Button("Back to party", () => Navigate(Screen.Lobby), "artifacts-back");
         }

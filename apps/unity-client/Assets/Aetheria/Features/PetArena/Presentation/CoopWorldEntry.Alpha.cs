@@ -1,0 +1,325 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
+using Aetheria.PetArena.Infrastructure;
+using Aetheria.World.Domain;
+using Aetheria.World.Presentation;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Aetheria.PetArena.Presentation
+{
+    public sealed partial class CoopWorldEntry
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        private static readonly bool PrivateAlpha =
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-private-alpha") >= 0;
+        internal static readonly bool IsAlphaBenchmark = PrivateAlpha &&
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-pet-b-duel") >= 0;
+#else
+        private const bool PrivateAlpha = false;
+        internal const bool IsAlphaBenchmark = false;
+#endif
+        internal static bool IsAlphaCampaign => PrivateAlpha && !IsAlphaBenchmark;
+        private const string MotionPreference = "aetheria.alpha.reduced-motion";
+        private const string VolumePreference = "aetheria.alpha.volume";
+        private string alphaSelectionKey;
+        private Wave1State alphaState;
+        private bool triedAlphaResume;
+        private (string MapId, string EncounterId, string PetId)? alphaEncounter;
+        private WorldSceneControllerBase alphaPlaza;
+        private Label alphaPortalHint;
+
+        internal static bool RequestAlphaRoute(string mode)
+        {
+            var path = Environment.GetEnvironmentVariable("AETHERIA_ALPHA_ROUTE_REQUEST");
+            if (!PrivateAlpha || (mode != "duel" && mode != "campaign") ||
+                string.IsNullOrEmpty(path) || !Path.IsPathFullyQualified(path)) return false;
+            try
+            {
+                using (var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                using (var writer = new StreamWriter(output))
+                    writer.Write(mode);
+                Application.Quit(0);
+                return true;
+            }
+            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Could not request another Alpha mode: " + error.GetType().Name);
+                return false;
+            }
+        }
+
+        internal (string MapId, string EncounterId, string PetId)? TakeAlphaEncounter()
+        {
+            var pending = alphaEncounter;
+            alphaEncounter = null;
+            return pending;
+        }
+
+        private void EnterAlphaWorld(WorldSceneControllerBase world, WorldMapDefinition map)
+        {
+            alphaPlaza = null;
+            alphaPortalHint = null;
+            world?.SetReducedMotion(PlayerPrefs.GetInt(MotionPreference, 0) != 0);
+            AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumePreference, 1));
+            SetAlphaOverlay(world, true);
+            if (map.Id == WorldMapCatalog.CentralPlazaId)
+            {
+                alphaEncounter = null;
+                if (signedIn)
+                {
+                    _ = RefreshAlphaHubAsync(world);
+                    return;
+                }
+                if (savedSession && !triedAlphaResume)
+                {
+                    triedAlphaResume = true;
+                    ShowAlphaGuest(world, "Restoring your guest session…");
+                    _ = LoginAsync(world, null);
+                }
+                else ShowGuest(world);
+                return;
+            }
+            if (!signedIn) { ReturnToHub(); return; }
+            _ = OpenAlphaArenaAsync(world, map);
+        }
+
+        private void ShowAlphaGuest(WorldSceneControllerBase world, string notice)
+        {
+            var body = AlphaPanel("Central Plaza");
+            body.Add(new Label(notice ?? "Play as a guest. Your Pets and campaign progress are saved locally."));
+            if (savedSession)
+            {
+                body.Add(new Button(() => _ = LoginAsync(world, null))
+                    { name = "coop-restore-guest", text = "Resume guest session" });
+            }
+            else
+            {
+                var name = new TextField("Guest name") {
+                    value = "Arena Guest " + Guid.NewGuid().ToString("N").Substring(0, 6), maxLength = 24
+                };
+                body.Add(name);
+                body.Add(new Button(() => _ = LoginAsync(world, name.value))
+                    { name = "coop-guest", text = "Play as guest" });
+            }
+            body.Add(new Button(Application.Quit) { text = "Exit" });
+        }
+
+        private async Task RefreshAlphaHubAsync(WorldSceneControllerBase world)
+        {
+            var body = AlphaPanel("Central Plaza");
+            var status = new Label("Loading your Pets and campaign…");
+            body.Add(status);
+            try
+            {
+                var collection = await api.GetWave1State(lifetime.Token);
+                if (body.panel == null) return;
+                alphaState = collection;
+                SelectedCampaignPet = RestoreAlphaSelection(collection);
+                ShowAlphaHub(world);
+            }
+            catch (OperationCanceledException) { }
+            catch (Wave1ApiException error) when (error.Status == 401)
+            {
+                if (body.panel == null) return;
+                signedIn = false;
+                savedSession = false;
+                ShowAlphaGuest(world, "This guest session expired. Create a guest to continue.");
+            }
+            catch (Exception)
+            {
+                if (body.panel == null) return;
+                status.text = "Your campaign could not be loaded.";
+                body.Add(new Button(() => _ = RefreshAlphaHubAsync(world)) { text = "Retry" });
+                body.Add(new Button(Application.Quit) { text = "Exit" });
+            }
+        }
+
+        private void ShowAlphaHub(WorldSceneControllerBase world)
+        {
+            SetAlphaOverlay(world, false);
+            alphaPlaza = world;
+            if (world != null) world.PortalBlockReason = PortalBlockReason;
+            var root = document.rootVisualElement;
+            root.Clear();
+            var hud = new VisualElement();
+            hud.AddToClassList("alpha-plaza-hud");
+            root.Add(hud);
+            hud.Add(new Label("Central Plaza") { name = "alpha-plaza-title" });
+            var selected = alphaState?.FindPet(SelectedCampaignPet);
+            hud.Add(new Label(selected == null ? "Choose a Pet for your next battle."
+                : $"{selected.name} · Lv {selected.level} · {alphaState.wallet.coins} coins"));
+            if (WorldMapCatalog.TryGet(alphaState?.campaign?.nextMapId, out var next))
+                hud.Add(new Label("Next chapter · " + next.DisplayName));
+            alphaPortalHint = new Label("WASD to move · E at a portal") { name = "alpha-portal-hint" };
+            hud.Add(alphaPortalHint);
+            var actions = new VisualElement();
+            actions.AddToClassList("alpha-plaza-actions");
+            hud.Add(actions);
+            actions.Add(new Button(() => _ = OpenCollectionAsync(world))
+                { name = "coop-pet-collection", text = "Pet collection" });
+            actions.Add(new Button(() => ShowAlphaSettings(world)) { name = "alpha-settings", text = "Settings" });
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("AETHERIA_ALPHA_ROUTE_REQUEST")))
+                actions.Add(new Button(() =>
+                {
+                    if (!RequestAlphaRoute("duel")) alphaPortalHint.text = "Could not open the Pet Duel.";
+                }) { name = "alpha-open-duel", text = "Pet Duel" });
+            actions.Add(new Button(Application.Quit) { text = "Exit" });
+        }
+
+        private string PortalBlockReason(WorldPortalGate portal)
+        {
+            if (!WorldMapCatalog.TryGetByScene(portal.TargetScene, out var map) ||
+                map.Id == WorldMapCatalog.CentralPlazaId) return null;
+            if (alphaState == null) return "Campaign availability is loading.";
+            return IsAlphaMapOpen(map.Id) ? null : map.DisplayName + " · Clear the previous chapter to unlock.";
+        }
+
+        private bool IsAlphaMapOpen(string mapId) =>
+            alphaState?.campaign?.nextMapId == mapId ||
+            Array.Exists(alphaState?.campaign?.clearedMaps ?? Array.Empty<string>(), id => id == mapId);
+
+        private void Update()
+        {
+            if (alphaPlaza == null || alphaPortalHint?.panel == null) return;
+            var portal = alphaPlaza.FindPortalInRange();
+            var text = portal == null
+                ? "WASD to move · E at a portal"
+                : PortalBlockReason(portal) ?? "E · Enter " + portal.Label;
+            if (alphaPortalHint.text != text) alphaPortalHint.text = text;
+        }
+
+        private async Task OpenAlphaArenaAsync(WorldSceneControllerBase world, WorldMapDefinition map)
+        {
+            var body = AlphaPanel(map.DisplayName);
+            var status = new Label("Loading campaign availability…");
+            body.Add(status);
+            body.Add(new Button(ReturnToHub) { name = "alpha-return-plaza", text = "Return to Central Plaza" });
+            try
+            {
+                var collection = await api.GetWave1State(lifetime.Token);
+                if (body.panel == null) return;
+                alphaState = collection;
+                SelectedCampaignPet = RestoreAlphaSelection(collection);
+                if (!IsAlphaMapOpen(map.Id))
+                {
+                    status.text = "Clear the previous chapter to unlock this arena.";
+                    return;
+                }
+                var pet = collection.FindPet(SelectedCampaignPet);
+                status.text = pet == null ? "Choose an owned Pet before entering."
+                    : pet.name + " · Clear both encounters to unlock the next chapter.";
+                body.Add(new Button(() => _ = OpenCollectionAsync(world, () => _ = OpenAlphaArenaAsync(world, map)))
+                    { text = pet == null ? "Choose Pet" : "Change Pet" });
+                var normal = new Button(() => EnterAlphaEncounter(map.Id, map.Id + "-regular", pet))
+                    { name = "alpha-arena-regular", text = "Regular encounter" };
+                var boss = new Button(() => EnterAlphaEncounter(map.Id, map.Id + "-boss", pet))
+                    { name = "alpha-arena-boss", text = "Boss encounter" };
+                normal.SetEnabled(pet != null);
+                boss.SetEnabled(pet != null);
+                body.Add(normal);
+                body.Add(boss);
+                await AddAlphaRecruitmentAsync(body, map.Id, pet);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception)
+            {
+                if (body.panel == null) return;
+                status.text = "Campaign availability could not be loaded.";
+                body.Add(new Button(() => _ = OpenAlphaArenaAsync(world, map)) { text = "Retry" });
+            }
+        }
+
+        private async Task AddAlphaRecruitmentAsync(VisualElement body, string mapId, Wave1Pet pet)
+        {
+            Arena8RecruitmentCatalog catalog;
+            try { catalog = await api.GetRecruitmentCatalog(lifetime.Token); }
+            catch (Wave1ApiException error) when (error.Status == 404 || error.Status == 503) { return; }
+            if (body.panel == null || catalog?.routes == null) return;
+            var list = new ScrollView();
+            list.style.maxHeight = 220;
+            foreach (var route in catalog.routes)
+            {
+                if (route.mapId != mapId) continue;
+                var id = route.id;
+                var action = new Button(() => EnterAlphaEncounter(mapId, id, pet)) {
+                    text = "Recruitment · " + route.name + (route.cleared ? " · Cleared" : "")
+                };
+                action.SetEnabled(pet != null && route.canEnterSolo);
+                list.Add(action);
+            }
+            if (list.contentContainer.childCount > 0) body.Add(list);
+        }
+
+        private void EnterAlphaEncounter(string mapId, string encounterId, Wave1Pet pet)
+        {
+            if (pet == null || WorldSceneFlow.IsLoading) return;
+            alphaEncounter = (mapId, encounterId, pet.petId);
+            if (!WorldSceneFlow.Load("PetArenaPve")) alphaEncounter = null;
+        }
+
+        private void ShowAlphaSettings(WorldSceneControllerBase world)
+        {
+            SetAlphaOverlay(world, true);
+            var body = AlphaPanel("Settings");
+            var volume = new Slider("Volume", 0, 1) { value = AudioListener.volume };
+            volume.RegisterValueChangedCallback(change =>
+            {
+                AudioListener.volume = change.newValue;
+                PlayerPrefs.SetFloat(VolumePreference, change.newValue);
+            });
+            body.Add(volume);
+            var reduced = new Toggle("Reduced motion") { value = WorldPresentationSettings.ReducedMotion };
+            reduced.RegisterValueChangedCallback(change =>
+            {
+                world?.SetReducedMotion(change.newValue);
+                PlayerPrefs.SetInt(MotionPreference, change.newValue ? 1 : 0);
+            });
+            body.Add(reduced);
+            body.Add(new Button(() =>
+            {
+                PlayerPrefs.Save();
+                ShowAlphaHub(world);
+            }) { text = "Back to Central Plaza" });
+        }
+
+        private VisualElement AlphaPanel(string title)
+        {
+            var root = document.rootVisualElement;
+            root.Clear();
+            var panel = new VisualElement();
+            panel.AddToClassList("arena-panel");
+            panel.AddToClassList("alpha-panel");
+            CampaignLocale.ApplyFont(panel);
+            root.Add(panel);
+            var heading = new Label(title);
+            heading.AddToClassList("arena-title");
+            panel.Add(heading);
+            return panel;
+        }
+
+        private static void SetAlphaOverlay(WorldSceneControllerBase world, bool open)
+        {
+            if (world == null) return;
+            world.InputLocked = open;
+            if (world.TryGetComponent<WorldHud>(out var hud)) hud.enabled = false;
+        }
+
+        private string RestoreAlphaSelection(Wave1State collection)
+        {
+            var saved = PlayerPrefs.GetString(alphaSelectionKey, "");
+            if (string.IsNullOrEmpty(saved)) return null;
+            return Array.Find(collection.pets, pet => AlphaPetKey(pet) == saved)?.petId;
+        }
+
+        private void SaveAlphaSelection(Wave1Pet pet)
+        {
+            PlayerPrefs.SetString(alphaSelectionKey, AlphaPetKey(pet));
+            PlayerPrefs.Save();
+        }
+
+        private static string AlphaPetKey(Wave1Pet pet) =>
+            !string.IsNullOrEmpty(pet.ownedPetInstanceId) ? pet.ownedPetInstanceId : pet.petId;
+    }
+}
