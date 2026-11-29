@@ -1,0 +1,262 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using Aetheria.Icarus;
+using Aetheria.PetArena.Presentation;
+using UniVRM10;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace Aetheria.Editor
+{
+    // This build uses the maintained arena scene and only substitutes the Icarus
+    // presentation. Its provider files and scene are staged temporarily for BuildPipeline.
+    public static class IcarusFirstPlayableBuild
+    {
+        const string Body = "Assets/Aetheria/ArtStudies/Icarus/Source/Icarus.vrm";
+        const string BodyHash = "f1d2b65daca064e5e04af5c12235b5ea2bc6cb6a246399ec621723c575e0286a";
+        const string WingsHash = "aecab581674c6ff7f788e1abebbba4e4bc3b3d570e5f41c0f4064634b4c0bbb1";
+        const string BowHash = "663f63a3dc4948ae94f1a4e12e37db2339468c817ffbe7339ac433b695c01572";
+        const string ExpandedWings = "633440588129f67dac15147b7dfdde9bc29506d11ee1f1f5c456486a7f84812e";
+        const string ExpandedBow = "c0649c387d03e862149f702c7f6d3f8018cd234bf05be5f283084e942dc76823";
+        const string WalkHash = "50b27c7363ff844ccb0b71373794326583a601128e90f14de0c3df7bfefe9161";
+
+        [Serializable]
+        sealed class AssemblyRecord
+        {
+            public string revision, bodySha256 = BodyHash, wingNativeSha256 = WingsHash, bowNativeSha256 = BowHash;
+            public string wingImportedSha256 = ExpandedWings, bowImportedSha256 = ExpandedBow, motionSha256 = WalkHash;
+            public string executableSha256, unity, wingAnchor, bowAnchor;
+            public string[] qualifiedBodyClips, outstandingCombatClips, limitations;
+            public double buildSeconds;
+        }
+
+        public static void Linux()
+        {
+            if (!Application.isBatchMode) throw new InvalidOperationException("Use a dedicated batch Editor.");
+            string target = RequireAbsolute("AETHERIA_ICARUS_PLAYER_OUTPUT");
+            string intake = RequireAbsolute("AETHERIA_ICARUS_ACCESSORY_INTAKE");
+            string walk = RequireAbsolute("AETHERIA_ICARUS_REVIEW_MOTION");
+            string revision = Environment.GetEnvironmentVariable("AETHERIA_ICARUS_BUILD_REVISION");
+            if (!System.Text.RegularExpressions.Regex.IsMatch(revision ?? "", "^[0-9a-f]{40}$"))
+                throw new ArgumentException("Provide the full source revision.");
+            if (Directory.Exists(target) || File.Exists(target))
+                throw new IOException("Choose a new output directory for the private player.");
+            RequireHash(AbsoluteAsset(Body), BodyHash);
+            RequireHash(Path.Combine(intake, "wings-tripo-surface.glb"), WingsHash);
+            RequireHash(Path.Combine(intake, "bow-tripo-surface.glb"), BowHash);
+            RequireHash(walk, WalkHash);
+            ProjectBuild.Prepare();
+
+            string leaf = "PrivateIcarusBuild-" + Guid.NewGuid().ToString("N");
+            string staging = "Assets/" + leaf;
+            string privateScene = staging + "/PetArenaPve.unity";
+            AssetDatabase.CreateFolder("Assets", leaf);
+            try
+            {
+                var scene = EditorSceneManager.OpenScene(PetArenaMvpSceneBuilder.ScenePath);
+                var controller = Object.FindFirstObjectByType<PetArenaMvpController>();
+                if (controller == null) throw new InvalidDataException("The maintained arena scene has no arena controller.");
+                var actor = new GameObject("Icarus").AddComponent<IcarusFirstPlayableActor>();
+                actor.transform.SetParent(controller.transform, false);
+                actor.transform.localPosition = new Vector3(2.15f, .05f, 5.8f);
+                var body = Instantiate(Body, actor.transform);
+                body.transform.localRotation = Quaternion.Euler(0, 180, 0);
+                var vrm = body.GetComponentsInChildren<Vrm10Instance>(true).Single();
+                var animator = body.GetComponentsInChildren<Animator>(true).Single();
+                var human = animator.avatar;
+                if (human == null || !human.isValid || !human.isHuman)
+                    throw new InvalidDataException("The source VRM must retain its valid mapped avatar.");
+                var generic = Asset<Avatar>("Assets/Aetheria/ArtStudies/Icarus/Modular/IcarusReviewAvatar.asset");
+                vrm.UpdateType = Vrm10Instance.UpdateTypes.None;
+                animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+                animator.applyRootMotion = false;
+                animator.avatar = generic;
+                Transform Bone(HumanBodyBones kind) => vrm.TryGetBoneTransform(kind, out var joint) ? joint
+                    : throw new InvalidDataException("Missing imported mapped joint " + kind);
+
+                var wingPath = Stage(Path.Combine(intake, "wings-decoded.glb"), ExpandedWings, staging + "/Wings.glb");
+                var bowPath = Stage(Path.Combine(intake, "bow-decoded.glb"), ExpandedBow, staging + "/Bow.glb");
+                var walkPath = Stage(walk, WalkHash, staging + "/Walk.vrma");
+                var wing = Instantiate(wingPath, Bone(HumanBodyBones.UpperChest));
+                wing.transform.rotation = body.transform.rotation * Quaternion.Euler(0, 180, 0);
+                var wingMount = wing.GetComponentsInChildren<Transform>(true).Single(joint => joint.name == "tripo_part_56");
+                var chest = Bone(HumanBodyBones.UpperChest);
+                wing.transform.position += chest.position - body.transform.forward * .10f - wingMount.position;
+                var hand = Bone(HumanBodyBones.RightHand);
+                var middle = Bone(HumanBodyBones.RightMiddleProximal);
+                var bow = Instantiate(bowPath, hand);
+                bow.transform.rotation = body.transform.rotation * Quaternion.Euler(0, 65, 0);
+                // The provider drops the identity-space grip marker at export.
+                // Preserve the checked upstream marker position and move only the attachment root.
+                bow.transform.position = Vector3.Lerp(hand.position, middle.position, .67f);
+                var source = Instantiate(walkPath, actor.transform);
+                AnimationClip walkClip;
+                try
+                {
+                    var motion = source.GetComponentInChildren<Animation>(true)?.clip;
+                    if (motion == null || motion.length <= 0) throw new InvalidDataException("The approved walk failed to import.");
+                    var joints = Enumerable.Range(0, (int)HumanBodyBones.LastBone)
+                        .Select(value => vrm.TryGetBoneTransform((HumanBodyBones)value, out var joint) ? joint : null)
+                        .Where(joint => joint != null).ToArray();
+                    walkClip = IcarusCharakuruMotionReview.BakeMotion(motion,
+                        source.GetComponentInChildren<Animator>(true), animator, human, generic, joints, Bone(HumanBodyBones.Hips));
+                }
+                finally { Object.DestroyImmediate(source); }
+
+                var idle = IcarusBodyPerformance.BakeIdle(animator, vrm);
+                animator.runtimeAnimatorController = CreateLocomotion(staging, idle, walkClip);
+                var audio = actor.gameObject.AddComponent<AudioSource>();
+                audio.playOnAwake = false;
+                audio.volume = .78f;
+                var bindings = new[] {
+                    Binding("body", BodyHash, BodyHash, body),
+                    Binding("wings", ExpandedWings, WingsHash, wing),
+                    Binding("bow", ExpandedBow, BowHash, bow)
+                };
+                RequireImportedVisuals("body", Asset<GameObject>(Body), 0);
+                RequireImportedVisuals("wings", wing, 17782);
+                RequireImportedVisuals("bow", bow, 4989);
+                wing.SetActive(false);
+                actor.Bind(animator, audio, bindings, revision, body.transform);
+                controller.InstallPrivateIcarus(actor);
+                if (!EditorSceneManager.SaveScene(scene, privateScene, true))
+                    throw new IOException("Could not save the private maintained arena assembly.");
+                var reopened = EditorSceneManager.OpenScene(privateScene);
+                if (Object.FindFirstObjectByType<IcarusFirstPlayableActor>() == null)
+                    throw new InvalidDataException("The native actor is missing after reopening " + reopened.path);
+                var executable = Path.Combine(target, "Aetheria");
+                var scenes = new[] { privateScene }.Concat(ProjectScenes.PlayerScenes.Where(
+                    path => path != PetArenaMvpSceneBuilder.ScenePath)).ToArray();
+                var report = ProjectBuild.Build(BuildTarget.StandaloneLinux64, executable, scenes);
+                var record = new AssemblyRecord {
+                    revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
+                    wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",
+                    bowAnchor = "RightHand / origin mapped toward middle proximal / unscaled provider mesh",
+                    qualifiedBodyClips = new[] {"private idle/breathing", "Charakuru retargeted walk"},
+                    outstandingCombatClips = new[] {"intro", "normal", "rage", "signature", "ultimate/FIRE_ZONE",
+                        "damage", "victory", "defeat"},
+                    limitations = new[] {"Attachment contact and visual owner review open",
+                        "No articulated wing animation or bow draw assigned", "No blink or viseme assigned",
+                        "Offline practice uses the existing local training reducer and audio cues",
+                        "Functional solo uses the existing committed state presentation path"},
+                    buildSeconds = report.summary.totalTime.TotalSeconds
+                };
+                File.WriteAllText(Path.Combine(target, "assembly.json"), JsonUtility.ToJson(record, true));
+            }
+            finally
+            {
+                EditorSceneManager.OpenScene(PetArenaMvpSceneBuilder.ScenePath);
+                AssetDatabase.DeleteAsset(staging);
+            }
+        }
+
+        static void RequireImportedVisuals(string id, GameObject root, int expectedTriangles)
+        {
+            var renderers = root.GetComponentsInChildren<Renderer>(true);
+            var meshes = root.GetComponentsInChildren<MeshFilter>(true).Select(filter => filter.sharedMesh)
+                .Concat(root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Select(skin => skin.sharedMesh)).ToArray();
+            if (renderers.Length == 0 || meshes.Length == 0 || meshes.Any(mesh => mesh == null) ||
+                renderers.SelectMany(renderer => renderer.sharedMaterials).Any(
+                    material => material == null || material.shader == null || material.mainTexture == null))
+                throw new InvalidDataException("Missing mesh, shader or base color during actual import: " + id);
+            int triangles = meshes.Sum(mesh => Enumerable.Range(0, mesh.subMeshCount)
+                .Where(index => mesh.GetTopology(index) == MeshTopology.Triangles)
+                .Sum(index => (int)mesh.GetIndexCount(index) / 3));
+            if (triangles == 0 || expectedTriangles > 0 && triangles != expectedTriangles)
+                throw new InvalidDataException($"Import changed the approved topology for {id}: {triangles} triangles");
+            if (id == "body") return;
+            var dimensions = renderers.SelectMany(renderer => renderer.sharedMaterials)
+                .Select(material => material.mainTexture).Distinct()
+                .Select(texture => (texture.width, texture.height)).OrderByDescending(size => size.width).ToArray();
+            var expected = id == "wings" ? new[] {(4096, 4096)} : new[] {(4096, 4096), (512, 512)};
+            if (!dimensions.SequenceEqual(expected))
+                throw new InvalidDataException("Imported texture dimensions differ from the native payload for " + id +
+                    ": " + string.Join(", ", dimensions));
+        }
+
+        static IcarusFirstPlayableActor.AssetBinding Binding(string id, string digest, string native, GameObject root) =>
+            new IcarusFirstPlayableActor.AssetBinding { id = id, sha256 = digest, nativeSha256 = native, root = root };
+
+        static AnimatorController CreateLocomotion(string staging, AnimationClip idle, AnimationClip walk)
+        {
+            foreach (var clip in new[] { idle, walk })
+            {
+                var settings = AnimationUtility.GetAnimationClipSettings(clip);
+                settings.loopTime = true;
+                AnimationUtility.SetAnimationClipSettings(clip, settings);
+                AssetDatabase.CreateAsset(clip, staging + "/" + (clip == idle ? "Idle" : "Walk") + ".anim");
+            }
+            var controller = AnimatorController.CreateAnimatorControllerAtPath(staging + "/Locomotion.controller");
+            controller.AddParameter("Walking", AnimatorControllerParameterType.Bool);
+            var machine = controller.layers[0].stateMachine;
+            var idleState = machine.AddState("Idle");
+            idleState.motion = idle;
+            machine.defaultState = idleState;
+            var walkState = machine.AddState("Walk");
+            walkState.motion = walk;
+            void Connect(AnimatorState from, AnimatorState to, AnimatorConditionMode condition)
+            {
+                var change = from.AddTransition(to);
+                change.duration = .22f;
+                change.hasFixedDuration = true;
+                change.hasExitTime = false;
+                change.AddCondition(condition, 0, "Walking");
+            }
+            Connect(idleState, walkState, AnimatorConditionMode.If);
+            Connect(walkState, idleState, AnimatorConditionMode.IfNot);
+            return controller;
+        }
+
+        static string RequireAbsolute(string variable)
+        {
+            var value = Environment.GetEnvironmentVariable(variable);
+            return Path.IsPathFullyQualified(value ?? "") ? value
+                : throw new ArgumentException("Provide an absolute " + variable + " path.");
+        }
+
+        static string Stage(string input, string digest, string asset)
+        {
+            RequireHash(input, digest);
+            File.Copy(input, AbsoluteAsset(asset));
+            if (asset.EndsWith(".glb", StringComparison.Ordinal))
+            {
+                var meta = File.ReadAllText(AbsoluteAsset(
+                    "Assets/Aetheria/ArtStudies/Icarus/Modular/Accessories/Icarus_Wings.glb.meta"));
+                File.WriteAllText(AbsoluteAsset(asset) + ".meta", meta.Replace("807cc93ca14cb4bbd99c4647451586f1",
+                    Guid.NewGuid().ToString("N")));
+            }
+            AssetDatabase.ImportAsset(asset, ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
+            RequireHash(AbsoluteAsset(asset), digest);
+            return asset;
+        }
+
+        static T Asset<T>(string path) where T : Object
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset == null) throw new InvalidDataException("Asset import failed for " + path);
+            return asset;
+        }
+
+        static GameObject Instantiate(string path, Transform parent) =>
+            (GameObject)PrefabUtility.InstantiatePrefab(Asset<GameObject>(path), parent);
+
+        static string AbsoluteAsset(string asset) => Path.Combine(Application.dataPath, asset.Substring("Assets/".Length));
+
+        static void RequireHash(string path, string expected)
+        {
+            if (!File.Exists(path) || Hash(path) != expected) throw new InvalidDataException("Missing or changed source " + path);
+        }
+
+        static string Hash(string path)
+        {
+            using var sha = SHA256.Create();
+            using var file = File.OpenRead(path);
+            return BitConverter.ToString(sha.ComputeHash(file)).Replace("-", "").ToLowerInvariant();
+        }
+    }
+}

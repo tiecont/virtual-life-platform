@@ -147,6 +147,25 @@ namespace Aetheria.PetArena.Presentation
             var state = session?.State;
             var view = state?.Coop;
             if (view == null) return;
+            var actor = GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus;
+            if (actor != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset)
+            {
+                bool isIcarus = view.Own.PetId == Aetheria.Icarus.IcarusSignaturePresentation.PetId;
+                actor.gameObject.SetActive(isIcarus);
+                if (isIcarus && previous != null && view.Version > previous.Version &&
+                    view.Version - previous.Version == 1 && state.ReceiptId != null)
+                {
+                    if (state.HasCommittedUltimate || state.HasCommittedFireZone)
+                    {
+                        actor.SetCommittedWingCue();
+                        actor.PlayVoice("ultimate");
+                    }
+                    if (view.Terminal)
+                        actor.PlayVoice(view.Phase == "won" ? "victory" : "defeat");
+                    else if (view.Own.Health < previous.Own.Health)
+                        actor.PlayVoice("damage");
+                }
+            }
             var playJewelFeedback = previous != null && view.Version > previous.Version &&
                 view.Version - previous.Version == 1 && state.ReceiptId != null && view.JewelFeedback.Count > 0;
             if (previous != null && view.Version > previous.Version)
