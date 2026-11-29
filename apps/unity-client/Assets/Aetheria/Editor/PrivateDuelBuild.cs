@@ -39,6 +39,10 @@ namespace Aetheria.Editor
                 {
                     if (!Regex.IsMatch(actor.petId, @"^[a-z0-9][a-z0-9-]{1,79}$"))
                         throw new InvalidDataException("Invalid actor ID.");
+                    foreach (var pose in actor.clips)
+                        if ((pose.pose == "Normal" || pose.pose == "Skill") &&
+                            (pose.impacts == null || pose.impacts.Length == 0 || (pose.pose == "Normal" && !pose.impactOnOpponent)))
+                            throw new InvalidDataException("Missing authored attack effect for " + actor.petId + " " + (pose.skillId ?? pose.pose));
                     var clips = actor.clips.Select(p => new PrivateDuelActorArt.Clip(
                         (PrivateDuelPose)Enum.Parse(typeof(PrivateDuelPose), p.pose), p.skillId,
                         p.fps, p.contactFrame, p.frames.Select(f => sprites[f]).ToArray(),

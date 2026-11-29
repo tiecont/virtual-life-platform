@@ -5,6 +5,9 @@
     -unity-background-image-tint-color: rgb(110, 132, 139);
     color: rgb(241, 243, 235);
 }
+.private-duel.private-duel-attacking {
+    -unity-background-image-tint-color: rgb(64, 77, 85);
+}
 .private-duel .coop-panel {
     flex-grow: 1;
 }
@@ -27,6 +30,7 @@
 .private-duel .private-duel-side {
     padding: 12px;
     align-items: stretch;
+    overflow: visible;
 }
 .private-duel-name {
     color: rgb(238, 240, 231);
@@ -55,6 +59,7 @@
 .private-duel-pose {
     height: 220px;
     margin-top: 44px;
+    overflow: visible;
 }
 .private-duel-actor-art, .private-duel-effect {
     position: absolute;

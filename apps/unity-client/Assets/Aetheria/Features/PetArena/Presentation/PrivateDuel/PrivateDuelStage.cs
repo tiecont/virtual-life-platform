@@ -154,23 +154,25 @@ namespace Aetheria.PetArena.Presentation
             combatAge += unscaledDelta;
             beatAge += unscaledDelta;
             SetBoard(reducedMotion ? 1f : 1f - Mathf.Clamp01(combatAge / FadeSeconds));
-            var sourceTime = reducedMotion ? clip.Contact : beatAge;
+            // Give the wind-up and follow-through screen time on the same receipt clock.
+            var isAttack = clip.Pose is PrivateDuelPose.Normal or PrivateDuelPose.Skill;
+            var pace = isAttack ? 1.55f : 1f;
+            var contactAt = clip.Contact * pace;
+            var sourceTime = reducedMotion ? clip.Contact : beatAge / pace;
             source.Show(clip.Sample(sourceTime, false));
             var reaction = activeBeat.Value.TargetReacts;
-            if (!contact && (reducedMotion || beatAge >= clip.Contact))
+            if (!contact && (reducedMotion || beatAge >= contactAt))
             {
                 contact = true;
                 if (reaction) playSound?.Invoke(PrivateDuelSound.Impact);
-                else if (activeBeat.Value.StatusCue) playSound?.Invoke(PrivateDuelSound.Status);
+                if (activeBeat.Value.StatusCue) playSound?.Invoke(PrivateDuelSound.Status);
                 else if (clip.Pose == PrivateDuelPose.Victory) playSound?.Invoke(PrivateDuelSound.Victory);
                 else if (clip.Pose == PrivateDuelPose.Defeat) playSound?.Invoke(PrivateDuelSound.Defeat);
             }
-            if (contact && hit != null) target.Show(hit.Sample(reducedMotion ? hit.Contact : beatAge - clip.Contact, false));
-            var effectTarget = clip.ImpactOnOpponent ? target : source;
-            var impactAge = beatAge - clip.Contact;
-            var impactProgress = Mathf.Clamp01(impactAge / Mathf.Max(.05f, clip.Duration - clip.Contact));
-            effectTarget.ShowEffect(vfxEnabled && !reducedMotion ? clip.SampleImpact(impactAge) : null, impactProgress);
-            var duration = reducedMotion ? .28f : Mathf.Max(clip.Duration, hit == null ? 0 : clip.Contact + hit.Duration);
+            var impactAge = beatAge - contactAt;
+            if (contact && hit != null) target.Show(hit.Sample(reducedMotion ? hit.Contact : impactAge, false));
+            var duration = reducedMotion ? .28f : Mathf.Max(clip.Duration * pace, hit == null ? 0 : contactAt + hit.Duration);
+            if (isAttack) PresentStrike(vfxEnabled, reducedMotion, contactAt, duration);
             if (beatAge < duration) return;
             if (clip.Pose is PrivateDuelPose.Victory or PrivateDuelPose.Defeat)
             {
@@ -183,6 +185,51 @@ namespace Aetheria.PetArena.Presentation
                 restoreBoard = true;
                 beatAge = 0;
             }
+        }
+
+        private void PresentStrike(bool vfxEnabled, bool reduced, float contactAt, float duration)
+        {
+            var normal = clip.Pose == PrivateDuelPose.Normal;
+            var recipient = clip.ImpactOnOpponent ? target : source;
+            var elapsed = beatAge - contactAt;
+            var recovery = Mathf.InverseLerp(contactAt, duration, beatAge);
+            var travel = Mathf.InverseLerp(contactAt * .32f, contactAt, beatAge);
+            var direction = source.Direction;
+            if (!reduced)
+            {
+                if (normal)
+                {
+                    var reach = source.OffsetTo(target) - Vector2.right * direction * source.ArtWidth * .58f;
+                    var step = contact ? 1f - Mathf.SmoothStep(0, 1, recovery) : Mathf.SmoothStep(0, 1, travel);
+                    var lift = Mathf.Sin(step * Mathf.PI) * source.ArtWidth * .17f;
+                    source.Displace(reach * step + new Vector2(0f, -lift));
+                }
+                if (contact && activeBeat.Value.TargetReacts)
+                    target.Displace(Vector2.right * direction * target.ArtWidth * .13f * Mathf.Sin(recovery * Mathf.PI));
+            }
+            else
+            {
+                source.Displace(Vector2.zero);
+                target.Displace(Vector2.zero);
+            }
+            if (!vfxEnabled)
+            {
+                recipient.ShowEffect(null);
+                return;
+            }
+
+            // Opposing spells cross the gap before impact. Buffs and heals stay at the caster.
+            if (!contact && (reduced || normal || !clip.ImpactOnOpponent || travel <= 0f)) return;
+            var offset = Vector2.zero;
+            if (!contact)
+                offset = recipient.OffsetTo(source) * (1f - travel) * .92f;
+            else if (normal)
+                offset.x = -direction * target.ArtWidth * .3f;
+            var size = normal ? .82f : 1f;
+            if (!normal && !reduced)
+                size = contact ? Mathf.Lerp(1.18f, 1.38f, recovery) : Mathf.Lerp(.78f, 1.14f, travel);
+            var alpha = reduced || !contact ? 1f : 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.52f, 1f, recovery));
+            recipient.ShowEffect(clip.SampleImpact(Mathf.Max(0, elapsed)), offset, size, direction, alpha);
         }
 
         public void ResetPresentation()
@@ -274,6 +321,11 @@ namespace Aetheria.PetArena.Presentation
                 _ => null
             };
             hit = response.HasValue && clip != null ? target.Art?.Find(response.Value) : null;
+            if (clip != null && clip.Pose is (PrivateDuelPose.Normal or PrivateDuelPose.Skill))
+            {
+                if (clip.Pose == PrivateDuelPose.Normal) source.Panel.BringToFront();
+                else if (clip.ImpactOnOpponent) target.Panel.BringToFront();
+            }
             showJewelFeedback = false;
             beatAge = 0;
             if (beat.BoardMotion == null)
@@ -322,6 +374,7 @@ namespace Aetheria.PetArena.Presentation
         {
             if (clip != null)
             {
+                if (clip.Pose is PrivateDuelPose.Normal or PrivateDuelPose.Skill) host.AddToClassList("private-duel-attacking");
                 source.Posing = true;
                 target.Posing = hit != null;
                 if (clip.Pose == PrivateDuelPose.Normal) playSound?.Invoke(PrivateDuelSound.Attack);
@@ -340,14 +393,17 @@ namespace Aetheria.PetArena.Presentation
         {
             if (source != null)
             {
+                source.Displace(Vector2.zero);
                 source.Posing = false;
                 source.ShowEffect(null);
             }
             if (target != null)
             {
+                target.Displace(Vector2.zero);
                 target.Posing = false;
                 target.ShowEffect(null);
             }
+            host.RemoveFromClassList("private-duel-attacking");
             activeBeat = null;
             source = target = null;
             clip = hit = null;
@@ -461,7 +517,15 @@ namespace Aetheria.PetArena.Presentation
                 sprite.style.backgroundImage = new StyleBackground(pose);
             }
 
-            public void ShowEffect(Sprite frame, float progress = 0)
+            public float Direction => facingRight ? 1f : -1f;
+            public float ArtWidth => Mathf.Min(sprite.layout.width, sprite.layout.height);
+            public Vector2 OffsetTo(Actor other) =>
+                sprite.parent.WorldToLocal(other.sprite.parent.worldBound.center) - sprite.parent.contentRect.center;
+
+            public void Displace(Vector2 offset) =>
+                sprite.style.translate = new Translate(offset.x, offset.y);
+
+            public void ShowEffect(Sprite frame, Vector2 offset = default, float size = 1f, float direction = 1f, float alpha = 1f)
             {
                 if (shownEffect != frame)
                 {
@@ -469,9 +533,9 @@ namespace Aetheria.PetArena.Presentation
                     effect.style.backgroundImage = new StyleBackground(frame);
                 }
                 if (frame == null) return;
-                var scale = Mathf.Lerp(.75f, 1.1f, progress);
-                effect.style.scale = new Scale(new Vector3(scale, scale, 1));
-                effect.style.opacity = 1 - progress * progress;
+                effect.style.translate = new Translate(offset.x, offset.y);
+                effect.style.scale = new Scale(new Vector3(direction * size, size, 1));
+                effect.style.opacity = alpha;
             }
         }
     }

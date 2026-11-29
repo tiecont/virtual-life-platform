@@ -32,6 +32,7 @@ namespace Aetheria.PetArena.Presentation
             BoardAfter = boardAfter;
             BoardMotion = boardMotion;
             JewelFeedback = jewelFeedback;
+            StatusCue = statusCue;
         }
     }
 
