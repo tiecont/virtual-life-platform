@@ -9,6 +9,7 @@ using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
 namespace Aetheria.Editor
@@ -30,8 +31,8 @@ namespace Aetheria.Editor
         {
             public string revision, bodySha256 = BodyHash, wingNativeSha256 = WingsHash, bowNativeSha256 = BowHash;
             public string wingImportedSha256 = ExpandedWings, bowImportedSha256 = ExpandedBow, motionSha256 = WalkHash;
-            public string executableSha256, unity, wingAnchor, bowAnchor;
-            public string[] qualifiedBodyClips, outstandingCombatClips, limitations;
+            public string executableSha256, dataPackageSha256, unity, wingAnchor, bowAnchor;
+            public string[] bodyClips, outstandingCombatClips, limitations;
             public double buildSeconds;
         }
 
@@ -63,7 +64,7 @@ namespace Aetheria.Editor
                 if (controller == null) throw new InvalidDataException("The maintained arena scene has no arena controller.");
                 var actor = new GameObject("Icarus").AddComponent<IcarusFirstPlayableActor>();
                 actor.transform.SetParent(controller.transform, false);
-                actor.transform.localPosition = new Vector3(2.15f, .05f, 5.8f);
+                actor.transform.localPosition = new Vector3(2.8f, .05f, 2.95f);
                 var body = Instantiate(Body, actor.transform);
                 body.transform.localRotation = Quaternion.Euler(0, 180, 0);
                 var vrm = body.GetComponentsInChildren<Vrm10Instance>(true).Single();
@@ -118,11 +119,11 @@ namespace Aetheria.Editor
                     Binding("wings", ExpandedWings, WingsHash, wing),
                     Binding("bow", ExpandedBow, BowHash, bow)
                 };
-                RequireImportedVisuals("body", Asset<GameObject>(Body), 0);
+                RequireImportedVisuals("body", Asset<GameObject>(Body), 101991);
                 RequireImportedVisuals("wings", wing, 17782);
                 RequireImportedVisuals("bow", bow, 4989);
                 wing.SetActive(false);
-                actor.Bind(animator, audio, bindings, revision, body.transform);
+                actor.Bind(animator, vrm, audio, bindings, revision, body.transform);
                 controller.InstallPrivateIcarus(actor);
                 if (!EditorSceneManager.SaveScene(scene, privateScene, true))
                     throw new IOException("Could not save the private maintained arena assembly.");
@@ -135,9 +136,10 @@ namespace Aetheria.Editor
                 var report = ProjectBuild.Build(BuildTarget.StandaloneLinux64, executable, scenes);
                 var record = new AssemblyRecord {
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
+                    dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
                     wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",
                     bowAnchor = "RightHand / origin mapped toward middle proximal / unscaled provider mesh",
-                    qualifiedBodyClips = new[] {"private idle/breathing", "Charakuru retargeted walk"},
+                    bodyClips = new[] {"private idle/breathing", "Charakuru retargeted walk"},
                     outstandingCombatClips = new[] {"intro", "normal", "rage", "signature", "ultimate/FIRE_ZONE",
                         "damage", "victory", "defeat"},
                     limitations = new[] {"Attachment contact and visual owner review open",
@@ -167,13 +169,23 @@ namespace Aetheria.Editor
             int triangles = meshes.Sum(mesh => Enumerable.Range(0, mesh.subMeshCount)
                 .Where(index => mesh.GetTopology(index) == MeshTopology.Triangles)
                 .Sum(index => (int)mesh.GetIndexCount(index) / 3));
-            if (triangles == 0 || expectedTriangles > 0 && triangles != expectedTriangles)
+            if (meshes.Any(mesh => !mesh.HasVertexAttribute(VertexAttribute.Normal) ||
+                !mesh.HasVertexAttribute(VertexAttribute.TexCoord0)))
+                throw new InvalidDataException("Import lost native normals or UV coordinates for " + id);
+            if (id == "wings" && root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single().bones.Length != 104 ||
+                id == "bow" && meshes.Sum(mesh => mesh.blendShapeCount) != 1)
+                throw new InvalidDataException("Import lost native rig data for " + id);
+            if (triangles != expectedTriangles)
                 throw new InvalidDataException($"Import changed the approved topology for {id}: {triangles} triangles");
-            if (id == "body") return;
             var dimensions = renderers.SelectMany(renderer => renderer.sharedMaterials)
                 .Select(material => material.mainTexture).Distinct()
                 .Select(texture => (texture.width, texture.height)).OrderByDescending(size => size.width).ToArray();
-            var expected = id == "wings" ? new[] {(4096, 4096)} : new[] {(4096, 4096), (512, 512)};
+            var expected = id switch {
+                "body" => Enumerable.Repeat((4096, 4096), 5).ToArray(),
+                "wings" => new[] {(4096, 4096)},
+                "bow" => new[] {(4096, 4096), (512, 512)},
+                _ => throw new InvalidDataException("Unexpected asset role " + id)
+            };
             if (!dimensions.SequenceEqual(expected))
                 throw new InvalidDataException("Imported texture dimensions differ from the native payload for " + id +
                     ": " + string.Join(", ", dimensions));

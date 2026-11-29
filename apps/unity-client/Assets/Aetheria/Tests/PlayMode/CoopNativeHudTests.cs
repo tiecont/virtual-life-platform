@@ -622,7 +622,9 @@ namespace Aetheria.Tests
                 rejected = Assert.Throws<TargetInvocationException>(() => Commit(Command(1, ultimate)));
                 Assert.That(rejected.InnerException, Is.TypeOf<NativeFailure>(), "Another command cannot authorize the cue.");
                 envelope.CommandId = expectedId;
-                Deliver(Commit(Command(1, CoopNativeIntent.SignatureAction(1))));
+                var signature = Commit(Command(1, CoopNativeIntent.SignatureAction(1)));
+                Assert.That(signature.HasCommittedFireZone, Is.False);
+                Deliver(signature);
                 Assert.That(root.Q(name), Is.Null);
 
                 envelope.CanonicalVersion = 3;
@@ -643,8 +645,16 @@ namespace Aetheria.Tests
                 Assert.That(root.Q(name), Is.Null);
                 Deliver(Read(4));
                 Assert.That(root.Q(name), Is.Null);
-                envelope.CanonicalVersion = 6;
-                Deliver(Commit(Command(4, ultimate)));
+                envelope.CanonicalVersion = 5;
+                var fireZone = Commit(Command(4, CoopNativeIntent.FireZoneAction(1)));
+                Assert.That(fireZone.HasCommittedFireZone, Is.True);
+                Assert.That(fireZone.HasCommittedUltimate, Is.False);
+                Deliver(fireZone);
+                Assert.That(root.Q(name), Is.Null, "The existing generic ultimate cue is separate from FIRE_ZONE.");
+                envelope.CanonicalVersion = 7;
+                var skipped = Commit(Command(5, CoopNativeIntent.FireZoneAction(1)));
+                Assert.That(skipped.HasCommittedFireZone, Is.False);
+                Deliver(skipped);
                 Assert.That(root.Q(name), Is.Null, "Skipped versions are not a freshly observed commit.");
             }
             finally
