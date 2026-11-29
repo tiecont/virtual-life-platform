@@ -15,6 +15,16 @@ namespace Aetheria.PetArena.Presentation
         [SerializeField] private AnimationClip[] privateWardenClips;
         private GameObject warden;
         private GameObject[] fallbackOpponent;
+        private Transform wardenMount;
+        private Vector3 wardenRestPosition;
+        private SkinnedMeshRenderer wardenSkin;
+        private Material[] wardenMaterials;
+        private MaterialPropertyBlock wardenSurface;
+        private uint wardenBurnDamage;
+        private int wardenBurnTurns, wardenPhase;
+        private float wardenDefeatAt;
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+        private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
         private AnimationClip wardenIdle, wardenAttack, wardenHit, wardenSkill, currentWardenClip;
         private float wardenClipStarted, retaliateAt;
         private bool wardenDown, telegraph, zoneVisible;
@@ -41,19 +51,22 @@ namespace Aetheria.PetArena.Presentation
             if (privateWardenPrefab == null) return;
             fallbackOpponent = Enumerable.Range(0, enemyRoot.childCount)
                 .Select(index => enemyRoot.GetChild(index).gameObject).ToArray();
-            var mount = new GameObject("Cinder Warden mount").transform;
+            var mount = wardenMount = new GameObject("Cinder Warden mount").transform;
             mount.SetParent(enemyRoot, false);
             warden = Instantiate(privateWardenPrefab, mount);
             warden.name = "Cinder Warden";
             foreach (var animator in warden.GetComponentsInChildren<Animator>(true)) animator.enabled = false;
             foreach (var animation in warden.GetComponentsInChildren<Animation>(true)) animation.enabled = false;
-            var skin = warden.GetComponentInChildren<SkinnedMeshRenderer>(true);
+            var skin = wardenSkin = warden.GetComponentInChildren<SkinnedMeshRenderer>(true);
             if (skin == null) throw new InvalidOperationException("Cinder Warden skin was not imported.");
             var rest = skin.bounds;
             mount.localScale = Vector3.one * (2.2f / rest.size.y);
             var grounded = skin.bounds;
             var center = new Vector3(grounded.center.x, grounded.min.y, grounded.center.z);
             mount.position += enemyRoot.position + Vector3.down * enemyRoot.localPosition.y - center;
+            wardenRestPosition = mount.localPosition;
+            wardenMaterials = skin.sharedMaterials;
+            wardenSurface = new MaterialPropertyBlock();
             wardenIdle = Clip(privateWardenClips, "Idle");
             wardenAttack = Clip(privateWardenClips, "Attack");
             wardenHit = Clip(privateWardenClips, "Hit");
@@ -98,6 +111,18 @@ namespace Aetheria.PetArena.Presentation
         {
             if (!ShowingWarden || currentWardenClip == null) return;
             var time = Time.unscaledTime;
+            if (wardenDefeatAt > 0)
+            {
+                var ease = Mathf.SmoothStep(0, 1, (time - wardenDefeatAt) / .38f);
+                wardenMount.localRotation = Quaternion.Euler(0, 0, -34f * ease);
+                wardenMount.localPosition = wardenRestPosition;
+                var ground = enemyRoot.position.y - enemyRoot.localPosition.y;
+                wardenMount.position += Vector3.up * (ground - wardenSkin.bounds.min.y);
+                wardenHit.SampleAnimation(warden, wardenHit.length * .45f);
+                if (ease >= 1f) wardenDefeatAt = 0;
+                return;
+            }
+            if (wardenDown) return;
             if (retaliateAt > 0 && time >= retaliateAt)
             {
                 retaliateAt = 0;
@@ -112,16 +137,21 @@ namespace Aetheria.PetArena.Presentation
             }
             else if (age < currentWardenClip.length)
                 currentWardenClip.SampleAnimation(warden, age);
-            else if (wardenDown)
-                currentWardenClip.SampleAnimation(warden, currentWardenClip.length);
             else
                 PlayWarden(telegraph ? wardenSkill : wardenIdle);
         }
 
         internal void ResetPrivateEncounter()
         {
-            retaliateAt = 0;
-            wardenDown = telegraph = zoneVisible = false;
+            retaliateAt = wardenDefeatAt = 0;
+            telegraph = zoneVisible = false;
+            if (wardenMount != null)
+            {
+                wardenMount.localPosition = wardenRestPosition;
+                wardenMount.localRotation = Quaternion.identity;
+                ProjectWardenSurface(0, 0, 1, false);
+            }
+            wardenDown = false;
             if (privateEffects != null)
             {
                 privateEffects.HideFireZone();
@@ -152,7 +182,13 @@ namespace Aetheria.PetArena.Presentation
                 if (ShowingWarden) retaliateAt = Time.unscaledTime + wardenHit.length * .6f;
                 else effects.NotifyImpact(playerRoot.position + Vector3.up * .8f);
             }
-            wardenDown = battle.Phase == ArenaPhase.Victory;
+            var victory = battle.Phase == ArenaPhase.Victory;
+            if (victory && ShowingWarden)
+            {
+                ProjectWardenSurface(0, 0, 1, true);
+                wardenDefeatAt = Time.unscaledTime;
+            }
+            wardenDown = victory;
             if (battle.HasFireZone && !battle.Terminal)
             {
                 if (!zoneVisible)
@@ -174,30 +210,74 @@ namespace Aetheria.PetArena.Presentation
             effects.Audio.Play(wardenDown ? ArenaAudioCue.Victory : ArenaAudioCue.Defeat);
         }
 
+        private void ProjectWardenSurface(int burnTurns, uint burnDamage, int phase, bool defeated)
+        {
+            if (wardenSkin == null || (wardenBurnTurns == burnTurns && wardenBurnDamage == burnDamage &&
+                wardenPhase == phase && wardenDown == defeated)) return;
+            wardenBurnTurns = burnTurns;
+            wardenBurnDamage = burnDamage;
+            wardenPhase = phase;
+            // Derive only presentation brightness from the projected Burn payload. Gameplay
+            // stacks, tick duration and expiry remain in the authoritative Boss state.
+            var heat = burnTurns > 0 && burnDamage > 0 ? .25f + .12f * Mathf.Clamp01(burnDamage / 160f) : 0;
+            for (var index = 0; index < wardenMaterials.Length; index++)
+            {
+                var material = wardenMaterials[index];
+                wardenSkin.GetPropertyBlock(wardenSurface, index);
+                if (material.HasProperty(BaseColor))
+                {
+                    var color = material.GetColor(BaseColor);
+                    if (phase >= 2) color = Color.Lerp(color, new Color(.85f, .24f, .12f, color.a), .18f);
+                    color = Color.Lerp(color, new Color(1f, .31f, .075f, color.a), heat);
+                    if (defeated)
+                    {
+                        var shade = color.grayscale * .32f;
+                        color = new Color(shade, shade * .88f, shade * .83f, color.a);
+                    }
+                    wardenSurface.SetColor(BaseColor, color);
+                }
+                if (material.HasProperty(EmissionColor) && material.IsKeywordEnabled("_EMISSION"))
+                {
+                    var emission = material.GetColor(EmissionColor);
+                    if (phase >= 2) emission *= 1.4f;
+                    emission += new Color(1f, .16f, .025f, 0) * heat;
+                    wardenSurface.SetColor(EmissionColor, defeated ? emission * .04f : emission);
+                }
+                wardenSkin.SetPropertyBlock(wardenSurface, index);
+            }
+        }
+
         internal void PresentPrivateNativeCombat(CoopNativeView before, CoopNativeView view,
             bool committedFireZone, bool committedUltimate)
         {
             if (firstPlayableIcarus == null || view.RulesetId != CoopNativeView.FunctionalSoloRuleset) return;
             ShowCinderWarden(view.BossId == WardenId);
+            if (ShowingWarden)
+            {
+                var defeated = view.Phase == "won";
+                ProjectWardenSurface(view.BossState.DotTurns, view.BossState.DotDamage,
+                    view.BossState.Phase, defeated);
+                if (defeated && !wardenDown) wardenDefeatAt = before == null ? Time.unscaledTime - .38f : Time.unscaledTime;
+                wardenDown = defeated;
+            }
             if (before == null || view.Version <= before.Version || view.Version - before.Version != 1) return;
             var warning = view.PendingAttack != null &&
                 (before.PendingAttack == null || (before.PendingAttack.Remaining == 1 && view.Round > before.Round));
-            telegraph = view.PendingAttack != null;
-            wardenDown = view.Phase == "won";
+            telegraph = !view.Terminal && view.PendingAttack != null;
             var effects = PrivateEffects();
             if (view.Own.Health < before.Own.Health)
             {
                 PlayWarden(wardenAttack);
                 effects.Vfx.Impact(playerRoot.position + Vector3.up * .8f);
             }
-            else if (warning || !committedUltimate && view.BossState.Phase > before.BossState.Phase)
+            else if (!view.Terminal && (warning || !committedUltimate && view.BossState.Phase > before.BossState.Phase))
                 PlayWarden(wardenSkill);
             else if (!committedUltimate && view.BossState.Health < before.BossState.Health)
                 PlayWarden(wardenHit);
 
             if (!committedUltimate && view.BossState.DotTurns > 0 && view.BossState.Health < before.BossState.Health)
                 effects.Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Weak);
-            if (warning) effects.Vfx.BossWarning(playerRoot.position);
+            if (warning && !view.Terminal) effects.Vfx.BossWarning(playerRoot.position);
             if (committedFireZone && view.FireZoneActiveTurns > 0)
             {
                 effects.Audio.Play(ArenaAudioCue.FireZone);
