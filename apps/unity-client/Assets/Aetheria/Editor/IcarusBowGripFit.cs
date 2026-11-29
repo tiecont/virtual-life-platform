@@ -19,6 +19,7 @@ namespace Aetheria.Editor
         {
             public int wristCrossings, palmCrossings, fingerCrossings, ornamentCrossings, stringCrossings;
             public int backOfHandCrossings;
+            public int[] digitCrossings = new int[5];
             public float nearestPalmToRiserSampleMeters;
             public float nearestThumbWebToRiserSurfaceMeters;
             public float[] nearestDistalToRiserSamplesMeters;
@@ -56,14 +57,16 @@ namespace Aetheria.Editor
             internal readonly Vector3 a, b, c;
             internal readonly Bounds box;
             internal readonly HandRegion region;
+            internal readonly int digit;
             internal readonly float minY, maxY;
 
-            internal Triangle(Vector3 a, Vector3 b, Vector3 c, HandRegion region = HandRegion.Palm)
+            internal Triangle(Vector3 a, Vector3 b, Vector3 c, HandRegion region = HandRegion.Palm, int digit = -1)
             {
                 this.a = a;
                 this.b = b;
                 this.c = c;
                 this.region = region;
+                this.digit = digit;
                 var bounds = new Bounds(a, Vector3.zero);
                 bounds.Encapsulate(b);
                 bounds.Encapsulate(c);
@@ -105,7 +108,7 @@ namespace Aetheria.Editor
             internal readonly float palmLength;
             readonly SkinnedMeshRenderer skin;
             readonly Mesh sample = new();
-            readonly (int a, int b, int c, HandRegion region)[] handFaces;
+            readonly (int a, int b, int c, HandRegion region, int digit)[] handFaces;
             readonly int[] palmIndices;
             readonly int[] webIndices;
             readonly int[][] tipIndices;
@@ -148,6 +151,10 @@ namespace Aetheria.Editor
                     cursor += counts[i];
                 }
                 var fingerBones = new HashSet<Transform>(digits.Cast<Transform>());
+                var boneDigits = new Dictionary<Transform, int>();
+                for (int finger = 0; finger < 5; finger++)
+                    for (int joint = 0; joint < 3; joint++)
+                        boneDigits.Add(digits[finger, joint], finger);
                 var initial = Vertices();
                 bool Local(int i) => fingerBones.Contains(dominant[i]) || dominant[i] == wrist ||
                     dominant[i] == forearm && Vector3.Distance(initial[i], wrist.position) <= palmLength * .75f;
@@ -159,9 +166,15 @@ namespace Aetheria.Editor
                     return Vector3.Dot(centroid - wrist.position, distal) < palmLength * .5f ? HandRegion.Wrist : HandRegion.Palm;
                 }
                 var faces = bind.triangles;
+                int Digit(int a, int b, int c)
+                {
+                    if (dominant[a] != null && boneDigits.TryGetValue(dominant[a], out int finger)) return finger;
+                    if (dominant[b] != null && boneDigits.TryGetValue(dominant[b], out finger)) return finger;
+                    return dominant[c] != null && boneDigits.TryGetValue(dominant[c], out finger) ? finger : -1;
+                }
                 handFaces = Enumerable.Range(0, faces.Length / 3).Select(i => (a: faces[i * 3], b: faces[i * 3 + 1], c: faces[i * 3 + 2]))
                     .Where(t => Local(t.a) && Local(t.b) && Local(t.c))
-                    .Select(t => (t.a, t.b, t.c, Region(t.a, t.b, t.c)))
+                    .Select(t => (t.a, t.b, t.c, Region(t.a, t.b, t.c), Digit(t.a, t.b, t.c)))
                     .ToArray();
                 palmIndices = Enumerable.Range(0, initial.Length).Where(i => dominant[i] == wrist &&
                     Mathf.Abs(Vector3.Dot(initial[i] - palmCenter, distal)) < .022f &&
@@ -186,7 +199,7 @@ namespace Aetheria.Editor
             internal float PalmDepth(Vector3[] points) => palmIndices.Max(i => Vector3.Dot(points[i] - palmCenter, normal));
 
             internal Triangle[] Surface(Vector3[] points) => handFaces.Select(t =>
-                new Triangle(points[t.a], points[t.b], points[t.c], t.region)).OrderBy(t => t.minY).ToArray();
+                new Triangle(points[t.a], points[t.b], points[t.c], t.region, t.digit)).OrderBy(t => t.minY).ToArray();
 
             internal (GameObject surface, Mesh mesh, int triangles) Isolate()
             {
@@ -467,7 +480,10 @@ namespace Aetheria.Editor
                             {
                                 case HandRegion.Wrist: metrics.wristCrossings++; break;
                                 case HandRegion.Palm: metrics.palmCrossings++; break;
-                                case HandRegion.Finger: metrics.fingerCrossings++; break;
+                                case HandRegion.Finger:
+                                    metrics.fingerCrossings++;
+                                    if (handFace.digit >= 0) metrics.digitCrossings[handFace.digit]++;
+                                    break;
                             }
                         }
                     }
@@ -522,6 +538,8 @@ namespace Aetheria.Editor
                 (float.PositiveInfinity, 0, 0, 0, 0, 0, 0, Vector3.zero, null);
             Quaternion Rotation(float tilt, float roll) => Quaternion.AngleAxis(tilt, hand.normal) * gripRotation *
                 Quaternion.AngleAxis(roll, Vector3.up);
+            int BlockedContacts(Contact contact) => contact.wristCrossings + contact.palmCrossings +
+                contact.backOfHandCrossings + contact.ornamentCrossings + contact.stringCrossings;
             void Consider(Vector3[] points, Triangle[] handMesh, float curl, float along, float outward, float ahead, float tilt,
                 float roll = 0)
             {
@@ -533,7 +551,7 @@ namespace Aetheria.Editor
                 float crossingScore = (measure.ornamentCrossings + measure.stringCrossings) * 10000 + measure.wristCrossings * 9 +
                     measure.palmCrossings * 1.25f + measure.fingerCrossings * .65f;
                 if (wrapped)
-                    crossingScore += measure.backOfHandCrossings * 180 + measure.fingerCrossings * 1.35f;
+                    crossingScore += BlockedContacts(measure) * 100000 + measure.fingerCrossings * 1.35f;
                 if (crossingScore >= best.score) return;
                 MeasureGaps(measure, points, posedBody, false);
                 // Keep contact in the palm and at every fingertip while favoring fewer surface crossings.
@@ -552,9 +570,9 @@ namespace Aetheria.Editor
                 }
                 if (score < best.score) best = (score, outward, along, ahead, curl, tilt, roll, target, measure);
             }
-            var curlSamples = wrapped ? new[] { 55f, 59f, 63f, 67f } : new[] { 30f, 37f, 44f, 51f, 58f };
+            var curlSamples = wrapped ? new[] { 43f, 51f, 59f, 65f } : new[] { 30f, 37f, 44f, 51f, 58f };
             var alongSamples = wrapped ? new[] { -.008f, 0f, .008f, .012f } : new[] { -.007f, 0f, .007f, .012f, .017f, .022f };
-            var outwardSamples = wrapped ? new[] { -.008f, -.002f, .004f, .010f, .016f } : new[] { 0f, .004f, .008f, .012f, .016f };
+            var outwardSamples = wrapped ? new[] { 0f, .005f, .010f, .016f, .024f } : new[] { 0f, .004f, .008f, .012f, .016f };
             foreach (float curl in curlSamples)
             {
                 hand.Curl(curl, wrapped);
@@ -588,38 +606,61 @@ namespace Aetheria.Editor
             var fittedBody = source.Select(World).ToArray();
             if (wrapped)
             {
-                // Keep the socket and four gripping fingers fixed. Oppose the thumb
-                // around its mapped joints, stopping short of the physical surface.
                 var handle = contactBand.Select(World).ToArray();
-                var points = hand.Vertices();
-                for (int joint = 0; joint < 3; joint++)
+                var offsets = new[,] {
+                    { -16f, 0, 12f, 24f }, { -16f, 0, 12f, 24f }, { -12f, 0, 16f, 32f }
+                };
+                Contact ReadContact()
                 {
-                    var (pad, surface) = hand.ThumbContact(points, handle);
-                    var thumb = hand.digits[4, joint];
-                    var start = thumb.rotation;
-                    var target = Vector3.MoveTowards(surface, pad, .0015f);
-                    var towardContact = Quaternion.FromToRotation(pad - thumb.position, target - thumb.position) * start;
-                    var selected = start;
-                    for (int degrees = 4; degrees <= 28; degrees += 4)
+                    var sampled = hand.Vertices();
+                    var contact = MeasureCrossings(hand.Surface(sampled), fittedBody);
+                    MeasureGaps(contact, sampled, fittedBody, false);
+                    return contact;
+                }
+                float DigitScore(Contact contact, int digit) =>
+                    contact.digitCrossings[digit] * 2.7f +
+                    Mathf.Max(0, contact.nearestDistalToRiserSurfaceMeters[digit] - .0015f) * 56000;
+                void SelectRotation(Transform joint, int digit, IEnumerable<Quaternion> candidates)
+                {
+                    var selected = joint.rotation;
+                    foreach (var rotation in candidates)
                     {
-                        thumb.rotation = Quaternion.RotateTowards(start, towardContact, degrees);
-                        var sampled = hand.Vertices();
-                        var contact = MeasureCrossings(hand.Surface(sampled), fittedBody);
-                        MeasureGaps(contact, sampled, fittedBody, false);
-                        if (contact.fingerCrossings <= best.result.fingerCrossings &&
-                            contact.backOfHandCrossings <= best.result.backOfHandCrossings &&
-                            contact.ornamentCrossings <= best.result.ornamentCrossings &&
-                            contact.stringCrossings <= best.result.stringCrossings &&
-                            contact.nearestDistalToRiserSurfaceMeters[4] < best.result.nearestDistalToRiserSurfaceMeters[4])
+                        joint.rotation = rotation;
+                        var contact = ReadContact();
+                        if (BlockedContacts(contact) <= BlockedContacts(best.result) &&
+                            (BlockedContacts(contact) < BlockedContacts(best.result) || DigitScore(contact, digit) < DigitScore(best.result, digit)))
                         {
-                            selected = thumb.rotation;
+                            selected = rotation;
                             best.result = contact;
-                            points = sampled;
                         }
-                        if (Quaternion.Angle(thumb.rotation, towardContact) < .1f) break;
                     }
-                    thumb.rotation = selected;
-                    if (best.result.nearestDistalToRiserSurfaceMeters[4] <= .002f) break;
+                    joint.rotation = selected;
+                }
+                for (int sweep = 0; sweep < 2; sweep++)
+                {
+                    for (int digit = 0; digit < 4; digit++)
+                    {
+                        for (int joint = 0; joint < 3; joint++)
+                        {
+                            var bone = hand.digits[digit, joint];
+                            var start = bone.rotation;
+                            var direction = hand.digits[digit, 1].position - hand.digits[digit, 0].position;
+                            var hinge = Vector3.Cross(direction, hand.normal).normalized;
+                            int jointIndex = joint;
+                            SelectRotation(bone, digit, Enumerable.Range(0, offsets.GetLength(1))
+                                .Select(i => Quaternion.AngleAxis(offsets[jointIndex, i] / (sweep + 1), hinge) * start));
+                        }
+                    }
+                    // Oppose the thumb separately, using its pad and the exposed neck.
+                    for (int joint = 0; joint < 3; joint++)
+                    {
+                        var (pad, surface) = hand.ThumbContact(hand.Vertices(), handle);
+                        var bone = hand.digits[4, joint];
+                        var start = bone.rotation;
+                        var target = Vector3.MoveTowards(surface, pad, .0015f);
+                        var goal = Quaternion.FromToRotation(pad - bone.position, target - bone.position) * start;
+                        SelectRotation(bone, 4, Enumerable.Range(1, 7).Select(i => Quaternion.RotateTowards(start, goal, i * 4)));
+                    }
                 }
             }
             MeasureGaps(best.result, hand.Vertices(), fittedBody, true);
