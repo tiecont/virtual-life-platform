@@ -56,6 +56,7 @@ namespace Aetheria.Networking
                 result.Epoch != before.Epoch || result.Coop.You != before.Coop.ActiveSeat)
                 return;
             result.HasCommittedUltimate = command.Action.SequenceEqual(CoopNativeIntent.UltimateAction(before.Epoch));
+            result.HasCommittedFireZone = command.Action.SequenceEqual(CoopNativeIntent.FireZoneAction(before.Epoch));
         }
 
         public double? RemainingTurnMilliseconds => RemainingMilliseconds(State);

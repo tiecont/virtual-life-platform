@@ -69,12 +69,12 @@ namespace Aetheria.Editor
             Build(BuildTarget.StandaloneWindows64, "Builds/Windows/Aetheria.exe");
         }
 
-        private static void Build(BuildTarget target, string output)
+        internal static BuildReport Build(BuildTarget target, string output, string[] scenes = null)
         {
             Prepare();
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, target))
                 throw new InvalidOperationException("Required platform build module is unavailable");
-            var scenes = ProjectScenes.PlayerScenes;
+            scenes ??= ProjectScenes.PlayerScenes;
             // The shader build pass reopens the previous scene after scanning
             // the registry. A fresh batch editor may have only an untitled scene.
             if (Application.isBatchMode && string.IsNullOrEmpty(SceneManager.GetActiveScene().path))
@@ -84,6 +84,7 @@ namespace Aetheria.Editor
                 options = BuildOptions.Development
             });
             if (report.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("Blockout build failed");
+            return report;
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Aetheria.Icarus;
 using Aetheria.PetArena.Domain;
 using Aetheria.PetArena.Vfx;
 using Aetheria.Pets.Presentation;
@@ -17,6 +18,7 @@ namespace Aetheria.PetArena.Presentation
         [SerializeField] private R2RemoteContentSettings remoteSettings;
         [SerializeField] private bool reducedMotion = true;
         [SerializeField] private bool buildDeveloperStage = true;
+        [SerializeField] private IcarusFirstPlayableActor firstPlayableIcarus;
 
         private readonly List<Renderer> arenaTiles = new List<Renderer>();
         private readonly Queue<string> combatLog = new Queue<string>();
@@ -54,6 +56,9 @@ namespace Aetheria.PetArena.Presentation
         public PetEvolutionController PlayerEvolution => playerEvolution;
         public bool ReducedMotion => reducedMotion;
         public string Status => status;
+        internal IcarusFirstPlayableActor FirstPlayableIcarus => firstPlayableIcarus;
+
+        public void InstallPrivateIcarus(IcarusFirstPlayableActor actor) => firstPlayableIcarus = actor;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void OpenCampaignInPlayer()
@@ -137,7 +142,11 @@ namespace Aetheria.PetArena.Presentation
             presentationPulse = Mathf.Max(0, presentationPulse - Time.unscaledDeltaTime);
             if (!reducedMotion && enemyRoot != null)
                 enemyRoot.localScale = Vector3.one * (1f + presentationPulse * .08f);
-            if (!campaignMode) HandleKeyboard();
+            if (!campaignMode)
+            {
+                HandleKeyboard();
+                if (firstPlayableIcarus != null) firstPlayableIcarus.PracticeMotion(Camera.main);
+            }
         }
 
         private void HandleKeyboard()
@@ -166,6 +175,18 @@ namespace Aetheria.PetArena.Presentation
             {
                 AppendLog(result.Message + "  Damage " + result.Damage +
                     (result.Retaliation > 0 ? " / retaliation " + result.Retaliation : string.Empty));
+                if (firstPlayableIcarus != null)
+                {
+                    string cue = action switch {
+                        ArenaAction.Intro => "entry", ArenaAction.Signature => "ultimate",
+                        ArenaAction.Rage => "skill", _ => "attack"
+                    };
+                    firstPlayableIcarus.PlayVoice(cue);
+                    if (battle.Terminal)
+                        firstPlayableIcarus.PlayVoice(battle.Phase == ArenaPhase.Victory ? "victory" : "defeat");
+                    else if (result.Retaliation > 0)
+                        firstPlayableIcarus.PlayVoice("damage");
+                }
                 if (action == ArenaAction.Signature && !reducedMotion) presentationPulse = .28f;
                 if (action == ArenaAction.Intro)
                     status = "Icarus enters. Select a skill or press N for a normal attack.";
@@ -189,6 +210,7 @@ namespace Aetheria.PetArena.Presentation
         public void ResetBattle()
         {
             battle.Reset(battle.EnemyElement);
+            firstPlayableIcarus?.ReturnToIdle(true);
             combatLog.Clear();
             status = "Ready. Choose an opponent element, then press Intro.";
             ApplyPresentation();
@@ -272,6 +294,11 @@ namespace Aetheria.PetArena.Presentation
 
         private void BuildPlayer()
         {
+            if (firstPlayableIcarus != null)
+            {
+                playerRoot = firstPlayableIcarus.transform;
+                return;
+            }
             var root = new GameObject("Icarus Evolution Reference").transform;
             root.SetParent(transform, false);
             root.localPosition = new Vector3(2.5f, 1.15f, 6.6f);
@@ -431,7 +458,10 @@ namespace Aetheria.PetArena.Presentation
                 fontSize = 22, fontStyle = FontStyle.Bold,
                 normal = {textColor = new Color(1f, .85f, .52f)}
             };
-            GUI.Label(new Rect(24, 18, 900, 34), "AETHERIA / PET ARENA PvE / OFFLINE MVP", header);
+            GUI.Label(new Rect(24, 18, 900, 34), firstPlayableIcarus == null
+                ? "AETHERIA / PET ARENA PvE / OFFLINE MVP" : "AETHERIA / ICARUS / OFFLINE TRAINING", header);
+            if (firstPlayableIcarus != null)
+                GUI.Label(new Rect(24, 375, 350, 24), "Move with WASD or the arrow keys.");
             GUI.Label(new Rect(24, 50, 820, 26), status);
         }
 

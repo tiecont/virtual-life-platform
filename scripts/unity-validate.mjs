@@ -4,7 +4,7 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
 const action = process.argv[2] ?? 'tests';
-if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
+if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
 const project = resolve('apps/unity-client');
 const directory = resolve('artifacts/unity', new Date().toISOString().replaceAll(/[:.]/g, '-') + '-' + randomUUID().slice(0, 8));
 await mkdir(directory, {recursive: true});
@@ -125,6 +125,9 @@ try {
         throw Error('Both actual Linux player blockout tests must pass without skips');
     } else if (action === 'world') {
       await runWorldEvidence();
+    } else if (action === 'icarus-first-playable') {
+      process.env.AETHERIA_ICARUS_BUILD_REVISION = report.sourceRevision;
+      await run(['-executeMethod', 'Aetheria.Editor.IcarusFirstPlayableBuild.Linux', '-quit'], action);
     } else if (action !== 'prepare') {
       const method = action === 'linux' ? 'Linux' : 'WindowsMono';
       await run(['-executeMethod', 'Aetheria.Editor.ProjectBuild.' + method, '-quit'], action);
