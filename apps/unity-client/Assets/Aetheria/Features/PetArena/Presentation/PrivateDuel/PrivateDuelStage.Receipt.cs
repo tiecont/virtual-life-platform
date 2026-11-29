@@ -14,7 +14,7 @@ namespace Aetheria.PetArena.Presentation
             foreach (var action in after.DuelActions)
             {
                 var side = action.Seat == after.You ? PrivateDuelSide.Left : PrivateDuelSide.Right;
-                var pose = action.NormalAttack ? (PrivateDuelPose?)PrivateDuelPose.Normal :
+                PrivateDuelPose? pose = action.NormalAttack ? PrivateDuelPose.Normal :
                     !string.IsNullOrEmpty(action.SkillId) ? PrivateDuelPose.Skill : null;
                 sequence.Add(new PrivateDuelBeat(side, pose, action.SkillId,
                     action.Damage > 0 || action.ShieldDamage > 0, action.BoardBefore,
@@ -23,7 +23,7 @@ namespace Aetheria.PetArena.Presentation
 
             if (!before.Terminal && after.Terminal)
             {
-                var pose = after.Own.Alive ? PrivateDuelPose.Victory : PrivateDuelPose.Defeat;
+                var pose = after.Phase == "won" ? PrivateDuelPose.Victory : PrivateDuelPose.Defeat;
                 sequence.Add(new PrivateDuelBeat(PrivateDuelSide.Left, pose));
             }
             PlayReceipt(before, after, sequence);

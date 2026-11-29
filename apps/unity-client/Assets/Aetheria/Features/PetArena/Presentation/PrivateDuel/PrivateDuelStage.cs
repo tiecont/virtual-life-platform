@@ -105,7 +105,7 @@ namespace Aetheria.PetArena.Presentation
         public void Render(CoopNativeView view, bool inputAvailable, int selected = -1)
         {
             if (view == null) throw new ArgumentNullException(nameof(view));
-            if (!view.IsFunctionalBoard || view.Participants.Count != 2)
+            if (!view.IsPrivateDuel || !view.IsFunctionalBoard || view.Participants.Count != 2)
                 throw new ArgumentException("The private duel stage requires two admitted Pets and the functional board.", nameof(view));
             var opponent = view.Participants[1 - view.You];
             if (left.Art != null && !string.Equals(left.Art.PetId, view.Own.PetId, StringComparison.Ordinal) ||
@@ -124,8 +124,8 @@ namespace Aetheria.PetArena.Presentation
             stage.Q("coop-opponents")?.RemoveFromHierarchy();
             stage.Q("coop-seats")?.RemoveFromHierarchy();
             Mount(content);
-            left.ShowStats(view.Own);
-            right.ShowStats(opponent);
+            left.ShowStats(view.Own, view.DuelEffects[view.You]);
+            right.ShowStats(opponent, view.DuelEffects[opponent.Seat]);
         }
 
         public void PlayReceipt(CoopNativeView before, CoopNativeView after, IReadOnlyList<PrivateDuelBeat> verifiedBeats)
@@ -428,15 +428,18 @@ namespace Aetheria.PetArena.Presentation
                 status.style.display = string.IsNullOrEmpty(details) ? DisplayStyle.None : DisplayStyle.Flex;
             }
 
-            public void ShowStats(CoopNativeView.Participant participant)
+            public void ShowStats(CoopNativeView.Participant participant, CoopNativeView.DuelEffect duelEffect)
             {
-                var effects = string.Join(" · ", participant.Statuses.Select(item => item.Kind + " " + item.Turns));
+                var details = new List<string> { "MP " + participant.Mana, "Rage " + participant.Rage };
+                if (participant.Shield > 0) details.Add("Shield " + participant.Shield);
+                foreach (var effect in participant.Statuses) details.Add(effect.Kind + " " + effect.Turns);
+                if (duelEffect.ArmorBreakPm > 1000) details.Add("Armor break");
+                if (duelEffect.CurseTurns > 0) details.Add("Curse " + duelEffect.CurseTurns);
+                if (duelEffect.DotTurns > 0) details.Add("Periodic damage " + duelEffect.DotDamage + " × " + duelEffect.DotTurns);
+                if (duelEffect.ChillReductionPm > 0) details.Add("Chill");
                 healthBar.highValue = participant.MaxHealth;
                 healthBar.value = participant.Health;
-                ShowStats(participant.Health + " / " + participant.MaxHealth,
-                    "MP " + participant.Mana + " · Rage " + participant.Rage +
-                    (participant.Shield > 0 ? " · Shield " + participant.Shield : "") +
-                    (effects.Length > 0 ? " · " + effects : ""));
+                ShowStats(participant.Health + " / " + participant.MaxHealth, string.Join(" · ", details));
             }
 
             public void Idle(float elapsed, bool reduced)
