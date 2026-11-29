@@ -49,7 +49,21 @@ namespace Aetheria.PetArena.Presentation
             var documentRoot = document.rootVisualElement;
             documentRoot.EnableInClassList("alpha-battle-ui", alpha);
             if (!alpha) return;
-            presentation.Q("coop-actions")?.AddToClassList("alpha-ability-tray");
+            var actions = presentation.Q("coop-actions");
+            actions.AddToClassList("alpha-ability-tray");
+            actions.AddToClassList("alpha-campaign-actions");
+            foreach (var ability in view.Abilities)
+            {
+                var button = actions.Q<Button>(CoopNativePresentation.ActionPrefix + ability.Kind);
+                if (button == null) continue;
+                var cost = new List<string>(2);
+                if (ability.Mana > 0) cost.Add(ability.Mana + " MP");
+                if (ability.Rage > 0) cost.Add(ability.Rage + " Rage");
+                var level = view.Own.SkillLevels[view.SlotForAbility(ability.Kind)];
+                var price = cost.Count == 0 ? "Free" : string.Join(" + ", cost);
+                button.text = CoopNativePresentation.AbilityTitle(view, ability.Kind, ability) + $"\nLv {level} · {price}";
+                if (ability.Cooldown > 0) button.text += "\n" + CampaignLocale.Format("battle.action.cooldown", "Cooldown {0}", ability.Cooldown);
+            }
             var sheet = Resources.Load<StyleSheet>("AlphaBattle");
             if (sheet != null && !documentRoot.styleSheets.Contains(sheet)) documentRoot.styleSheets.Add(sheet);
 
@@ -127,7 +141,7 @@ namespace Aetheria.PetArena.Presentation
                     _ => AlphaCampaignPortraits.Warden(view.BossId)
                 };
             }
-            AddAlphaPortrait(presentation.Q("coop-seats"), alphaPetPortrait, "Race portrait");
+            AddAlphaPortrait(presentation.Q("coop-seats"), alphaPetPortrait, null);
             AddAlphaPortrait(presentation.Q("coop-opponents"), alphaOpponentPortrait, scout ? Title(element, "Element") : null, scout);
             AddAlphaContact(member, alphaPetContact);
             AddAlphaContact(enemyPanel, alphaEnemyContact);
