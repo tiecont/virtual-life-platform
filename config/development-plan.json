@@ -10882,6 +10882,12 @@
     },
     {
       "id": "VL-199",
+      "fourNativeWaterHostingGate": {
+        "harnessRevision": "16002d0105774ab4e676c84f4cda516053ec4fa3",
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-gatjAMWe/four-client-acceptance.json",
+        "result": "PASS. Four packaged accounts won Fire in the disposable recovery profile, received one payout each, returned to Central Plaza and reached the Tideglass Lagoon portal. Each of their four screens showed 250 / 5000 achievement points and Room hosting locked. Their durable balances matched the settled Fire roster. The authored Water hosting threshold was retained. No Water match was opened on these accounts."
+      },
       "fourNativeFireSettlement": {
         "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
         "harnessRevision": "304271bb544a09ae72d8590d8489e854d9405061",
@@ -10889,7 +10895,7 @@
         "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-w2nMkGce/four-client-acceptance.json",
         "result": "PASS. Four actual Linux windows, four accounts and scoped sessions. Each seat ended a turn, the runtime restarted at v5, and the recovered journal preserved its version, audit hash, RNG cursor and content hash. After four fresh admissions and a native deadline expiry at v6, the four seats entered another full rotation. Seat 1 cast Ember Lance to win at v11. Each account received one row awarding 250 AP, 120 coins and 90 Pet EXP. Four saved screens show Rewards received.",
         "fixture": "The disposable Admin-published configuration reduced Warden health and damage and allowed Ember Lance with zero mana. The original 15-second deadline, reward amounts and Water host threshold were retained.",
-        "remaining": "Submitting before expiry of the held v5 turn remains open. One Fire first-clear awards 250 AP toward the 5000 AP required to host the Water Warden. Natural Water progression and four-window Water settlement remain open."
+        "remaining": "Four-window forced recovery through Fire victory, individual settlement and normal return to the Water hosting gate passed on 16002d01. Prove the stricter action before the original turn expires. Natural earned progression to 5000 AP, four-window Water admission and Water settlement remain open. Fire-to-Water on a deliberately unlocked fixture is separate evidence.",
       },
       "fourNativeRestart": {
         "playerRevision": "5a737a3c",
