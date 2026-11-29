@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using Aetheria.Networking;
 using Aetheria.PetArena.Vfx;
@@ -5,6 +6,7 @@ using Aetheria.PetArena.Infrastructure;
 using Aetheria.World.Presentation;
 using System.Threading.Tasks;
 using UnityEngine;
+using Cue = Aetheria.Icarus.IcarusFirstPlayableActor.ActionCue;
 using UnityEngine.UIElements;
 
 namespace Aetheria.PetArena.Presentation
@@ -165,15 +167,34 @@ namespace Aetheria.PetArena.Presentation
                 if (isIcarus && previous != null && view.Version > previous.Version &&
                     view.Version - previous.Version == 1 && state.ReceiptId != null)
                 {
-                    if (state.HasCommittedUltimate || state.HasCommittedFireZone)
+                    switch (state.CommittedCoopAction)
                     {
-                        actor.SetCommittedWingCue();
-                        actor.PlayVoice(state.HasCommittedFireZone ? "kit_signature" : "ultimate");
+                        case CoopNativeIntent.Start:
+                            actor.PlayAction(Cue.Intro);
+                            break;
+                        case CoopNativeIntent.Skill:
+                            actor.PlayAction(Cue.Rage, stage.CampaignEffectPosition);
+                            break;
+                        case CoopNativeIntent.Signature:
+                            actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
+                            break;
+                        case CoopNativeIntent.Ultimate:
+                            actor.SetCommittedWingCue();
+                            actor.PlayAction(Cue.Ultimate, stage.CampaignEffectPosition);
+                            break;
+                        case CoopNativeIntent.FireZone:
+                            actor.SetCommittedWingCue();
+                            actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
+                            break;
+                        default:
+                            if (view.JewelFeedback.Any(effect => effect.Kind == "sword-damage" && effect.Seat == view.You))
+                                actor.PlayAction(Cue.Normal, stage.CampaignEffectPosition);
+                            break;
                     }
                     if (view.Terminal)
-                        actor.PlayVoice(view.Phase == "won" ? "victory" : "defeat");
+                        actor.PlayAction(view.Phase == "won" ? Cue.Victory : Cue.Defeat);
                     else if (view.Own.Health < previous.Own.Health)
-                        actor.PlayVoice("damage");
+                        actor.PlayAction(Cue.Damage);
                 }
             }
             var playJewelFeedback = previous != null && view.Version > previous.Version &&

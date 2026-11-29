@@ -24,6 +24,7 @@ namespace Aetheria.Networking
         public string ReceiptId { get; internal set; }
         public bool HasCommittedUltimate { get; internal set; }
         public bool HasCommittedFireZone { get; internal set; }
+        public string CommittedCoopAction { get; internal set; }
         internal PlayState(ulong version, long epoch, int turns, int roll, string reward,
             PetArenaView arena = null, Arena8NativeView arena8 = null, CoopNativeView coop = null)
         { Version = version; Epoch = epoch; Turns = turns; OwnRoll = roll; Reward = reward; Arena = arena; Arena8 = arena8; Coop = coop; }

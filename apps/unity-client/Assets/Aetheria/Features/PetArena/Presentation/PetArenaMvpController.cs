@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Aetheria.Icarus;
+using Cue = Aetheria.Icarus.IcarusFirstPlayableActor.ActionCue;
 using Aetheria.PetArena.Domain;
 using Aetheria.PetArena.Vfx;
 using Aetheria.Pets.Presentation;
@@ -218,16 +219,17 @@ namespace Aetheria.PetArena.Presentation
                     (result.Retaliation > 0 ? " / retaliation " + result.Retaliation : string.Empty));
                 if (firstPlayableIcarus != null)
                 {
-                    string cue = action switch {
-                        ArenaAction.Intro => "entry", ArenaAction.Signature => "ultimate",
-                        ArenaAction.Rage => "skill", _ => "attack"
+                    var cue = action switch {
+                        ArenaAction.Intro => Cue.Intro, ArenaAction.Signature => Cue.Ultimate,
+                        ArenaAction.Rage => Cue.Rage, _ => Cue.Normal
                     };
-                    firstPlayableIcarus.PlayVoice(cue);
+                    firstPlayableIcarus.PlayAction(cue, cue == Cue.Intro ? null : CampaignEffectPosition);
                     if (battle.Terminal)
-                        firstPlayableIcarus.PlayVoice(battle.Phase == ArenaPhase.Victory ? "victory" : "defeat");
+                        firstPlayableIcarus.PlayAction(battle.Phase == ArenaPhase.Victory ? Cue.Victory : Cue.Defeat);
                     else if (result.Retaliation > 0)
-                        firstPlayableIcarus.PlayVoice("damage");
+                        firstPlayableIcarus.PlayAction(Cue.Damage);
                 }
+                PresentPrivatePracticeCombat(action, result);
                 if (action == ArenaAction.Signature && !reducedMotion) presentationPulse = .28f;
                 if (action == ArenaAction.Intro)
                     status = "Icarus enters. Select a skill or press N for a normal attack.";

@@ -14,16 +14,19 @@ namespace Aetheria.Icarus
         private const int InspectionLayer = 31;
         private readonly GameObject body, wing, bow;
         private readonly Animator animator;
+        private readonly AnimationClip[] actions;
 
         private readonly IcarusFirstPlayableActor.AssetBinding[] assets;
 
-        internal IcarusFirstPlayableGallery(IcarusFirstPlayableActor.AssetBinding[] assets, Animator animator)
+        internal IcarusFirstPlayableGallery(IcarusFirstPlayableActor.AssetBinding[] assets, Animator animator,
+            AnimationClip[] actions)
         {
             this.assets = assets;
             body = assets[0].root;
             wing = assets[1].root;
             bow = assets[2].root;
             this.animator = animator;
+            this.actions = actions;
         }
 
         internal void Capture(string output)
@@ -161,6 +164,38 @@ namespace Aetheria.Icarus
                 Still("assembly-grip", gripBounds, gripFront);
                 Still("assembly-grip-inside", gripBounds, gripRear);
                 Still("assembly-grip-outside", gripBounds, outside);
+
+                // Fixed action camera and sampled source clips use the same pipeline as
+                // the comparison stills. Only the private inspection camera sees these passes.
+                var actionFrame = new Bounds(bodyBounds.center + Vector3.up * height * .18f, Vector3.one * height * .87f);
+                wing.SetActive(false);
+                var stringSkin = bow.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+                    .Single(skin => skin.sharedMesh.blendShapeCount == 1);
+                void ActionStill(IcarusFirstPlayableActor.ActionCue cue, string beat, float time, bool summon = false)
+                {
+                    bow.SetActive(true);
+                    actions[(int)cue].SampleAnimation(animator.gameObject, time);
+                    foreach (var (source, _, mesh) in snapshots)
+                    {
+                        source.BakeMesh(mesh, false);
+                        source.enabled = false;
+                    }
+                    bow.SetActive(!summon);
+                    Still("action-" + beat, actionFrame, faces[3]);
+                }
+                var intro = IcarusFirstPlayableActor.ActionCue.Intro;
+                ActionStill(intro, "01-before-summon", .10f, summon: true);
+                ActionStill(intro, "02-bow-summoned", .44f);
+                var normal = IcarusFirstPlayableActor.ActionCue.Normal;
+                ActionStill(normal, "03-normal-anticipation", .22f);
+                ActionStill(normal, "04-normal-hold", .48f);
+                ActionStill(normal, "05-normal-release", .64f);
+                ActionStill(normal, "06-normal-recovery", 1.18f);
+                ActionStill(IcarusFirstPlayableActor.ActionCue.Victory, "07-victory", .63f);
+                ActionStill(IcarusFirstPlayableActor.ActionCue.Defeat, "08-defeat", .64f);
+                idle.SampleAnimation(animator.gameObject, 0);
+                stringSkin.SetBlendShapeWeight(0, 0);
+
             }
             finally
             {

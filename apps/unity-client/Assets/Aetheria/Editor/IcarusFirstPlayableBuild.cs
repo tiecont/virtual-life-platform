@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using Aetheria.Icarus;
@@ -11,6 +12,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
+using Cue = Aetheria.Icarus.IcarusFirstPlayableActor.ActionCue;
 
 namespace Aetheria.Editor
 {
@@ -24,6 +26,7 @@ namespace Aetheria.Editor
         const string BowHash = "663f63a3dc4948ae94f1a4e12e37db2339468c817ffbe7339ac433b695c01572";
         const string ExpandedWings = "633440588129f67dac15147b7dfdde9bc29506d11ee1f1f5c456486a7f84812e";
         const string ExpandedBow = "c0649c387d03e862149f702c7f6d3f8018cd234bf05be5f283084e942dc76823";
+        const string WardenHash = "b97caddd3fe76c4b38f4dcbf8156944a9ea2c7fb0be45370c971c1433cffd435";
         const string WalkHash = "50b27c7363ff844ccb0b71373794326583a601128e90f14de0c3df7bfefe9161";
 
         [Serializable]
@@ -33,6 +36,8 @@ namespace Aetheria.Editor
             public string wingImportedSha256 = ExpandedWings, bowImportedSha256 = ExpandedBow, motionSha256 = WalkHash;
             public string executableSha256, dataPackageSha256, unity, wingAnchor, bowAnchor;
             public IcarusBowGripFit.Evidence gripFit;
+            public string privateCinderWardenSha256 = WardenHash;
+            public IcarusFirstPlayablePerformance.ClipEvidence[] actionClipEvidence;
             public string[] bodyClips, outstandingCombatClips, limitations;
             public double buildSeconds;
         }
@@ -43,6 +48,7 @@ namespace Aetheria.Editor
             string target = RequireAbsolute("AETHERIA_ICARUS_PLAYER_OUTPUT");
             string intake = RequireAbsolute("AETHERIA_ICARUS_ACCESSORY_INTAKE");
             string walk = RequireAbsolute("AETHERIA_ICARUS_REVIEW_MOTION");
+            string warden = RequireAbsolute("AETHERIA_ICARUS_CINDER_WARDEN");
             string revision = Environment.GetEnvironmentVariable("AETHERIA_ICARUS_BUILD_REVISION");
             if (!System.Text.RegularExpressions.Regex.IsMatch(revision ?? "", "^[0-9a-f]{40}$"))
                 throw new ArgumentException("Provide the full source revision.");
@@ -52,6 +58,7 @@ namespace Aetheria.Editor
             RequireHash(Path.Combine(intake, "wings-tripo-surface.glb"), WingsHash);
             RequireHash(Path.Combine(intake, "bow-tripo-surface.glb"), BowHash);
             RequireHash(walk, WalkHash);
+            RequireHash(warden, WardenHash);
             ProjectBuild.Prepare();
 
             string leaf = "PrivateIcarusBuild-" + Guid.NewGuid().ToString("N");
@@ -99,6 +106,9 @@ namespace Aetheria.Editor
                 var wingPath = Stage(Path.Combine(intake, "wings-decoded.glb"), ExpandedWings, staging + "/Wings.glb");
                 var bowPath = Stage(Path.Combine(intake, "bow-decoded.glb"), ExpandedBow, staging + "/Bow.glb");
                 var walkPath = Stage(walk, WalkHash, staging + "/Walk.vrma");
+                var wardenPath = Stage(warden, WardenHash, staging + "/CinderWarden.glb");
+                controller.InstallPrivateCinderWarden(Asset<GameObject>(wardenPath),
+                    AssetDatabase.LoadAllAssetsAtPath(wardenPath).OfType<AnimationClip>().ToArray());
                 var wing = Instantiate(wingPath, Bone(HumanBodyBones.UpperChest));
                 wing.transform.rotation = body.transform.rotation * Quaternion.Euler(0, 180, 0);
                 var wingMount = wing.GetComponentsInChildren<Transform>(true).Single(joint => joint.name == "tripo_part_56");
@@ -125,7 +135,8 @@ namespace Aetheria.Editor
                 var idle = IcarusBodyPerformance.BakeIdle(animator, vrm);
                 idle.SampleAnimation(animator.gameObject, 0f);
                 var grip = IcarusBowGripFit.FitPlayable(bow, vrm, animator, idle, walkClip);
-                animator.runtimeAnimatorController = CreateLocomotion(staging, idle, walkClip);
+                var actionClips = IcarusFirstPlayablePerformance.Bake(animator, vrm, idle, walkClip, bow, out var actionFacts);
+                animator.runtimeAnimatorController = CreateAnimator(staging, idle, walkClip, actionClips);
                 var audio = actor.gameObject.AddComponent<AudioSource>();
                 audio.playOnAwake = false;
                 audio.volume = .78f;
@@ -138,7 +149,8 @@ namespace Aetheria.Editor
                 RequireImportedVisuals("wings", wing, 17782);
                 RequireImportedVisuals("bow", bow, 4989);
                 wing.SetActive(false);
-                actor.Bind(animator, vrm, audio, bindings, revision, body.transform);
+                actor.Bind(animator, vrm, audio, bindings, revision, body.transform,
+                    Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray());
                 controller.InstallPrivateIcarus(actor);
                 if (actor.gameObject.scene != scene)
                     throw new InvalidDataException("Icarus was assembled outside the private arena scene.");
@@ -162,12 +174,12 @@ namespace Aetheria.Editor
                     bowAnchor = "RightHand / central inner riser beside jewel / BowHandleContact",
                     gripFit = grip,
                     bodyClips = new[] {"private idle/breathing", "Charakuru retargeted walk"},
-                    outstandingCombatClips = new[] {"intro", "normal", "rage", "signature", "ultimate/FIRE_ZONE",
-                        "damage", "victory", "defeat"},
+                    actionClipEvidence = actionFacts,
+                    outstandingCombatClips = new[] {"The remaining canonical action set and final owner qualification"},
                     limitations = new[] {"Attachment contact and visual owner review open",
-                        "No articulated wing animation or bow draw assigned", "No blink or viseme assigned",
-                        "Offline practice uses the existing local training reducer and audio cues",
-                        "Functional solo uses the existing committed state presentation path"},
+                        "Private keyed candidate with native bowstring morph; no articulated wing fold or facial geometry",
+                        "Offline practice uses the existing local training reducer",
+                        "Functional solo uses the existing committed receipt path"},
                     buildSeconds = report.summary.totalTime.TotalSeconds
                 };
                 File.WriteAllText(Path.Combine(target, "assembly.json"), JsonUtility.ToJson(record, true));
@@ -216,7 +228,8 @@ namespace Aetheria.Editor
         static IcarusFirstPlayableActor.AssetBinding Binding(string id, string digest, string native, GameObject root, Material nativeMaterial = null) =>
             new IcarusFirstPlayableActor.AssetBinding { id = id, sha256 = digest, nativeSha256 = native, root = root, nativeMaterial = nativeMaterial };
 
-        static AnimatorController CreateLocomotion(string staging, AnimationClip idle, AnimationClip walk)
+        static AnimatorController CreateAnimator(string staging, AnimationClip idle, AnimationClip walk,
+            Dictionary<Cue, AnimationClip> actions)
         {
             foreach (var clip in new[] { idle, walk })
             {
@@ -243,6 +256,17 @@ namespace Aetheria.Editor
             }
             Connect(idleState, walkState, AnimatorConditionMode.If);
             Connect(walkState, idleState, AnimatorConditionMode.IfNot);
+            foreach (var (cue, clip) in actions)
+            {
+                AssetDatabase.CreateAsset(clip, staging + "/" + cue + ".anim");
+                var action = machine.AddState(cue.ToString());
+                action.motion = clip;
+                var recover = action.AddTransition(idleState);
+                recover.hasExitTime = true;
+                recover.exitTime = .98f;
+                recover.hasFixedDuration = true;
+                recover.duration = .14f;
+            }
             return controller;
         }
 

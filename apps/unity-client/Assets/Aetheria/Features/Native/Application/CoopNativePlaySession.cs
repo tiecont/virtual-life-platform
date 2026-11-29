@@ -57,6 +57,14 @@ namespace Aetheria.Networking
                 return;
             result.HasCommittedUltimate = command.Action.SequenceEqual(CoopNativeIntent.UltimateAction(before.Epoch));
             result.HasCommittedFireZone = command.Action.SequenceEqual(CoopNativeIntent.FireZoneAction(before.Epoch));
+            if (result.HasCommittedUltimate || result.HasCommittedFireZone)
+                result.CommittedCoopAction = result.HasCommittedUltimate ? CoopNativeIntent.Ultimate : CoopNativeIntent.FireZone;
+            else if (command.Action.SequenceEqual(CoopNativeIntent.SignatureAction(before.Epoch)))
+                result.CommittedCoopAction = CoopNativeIntent.Signature;
+            else if (command.Action.SequenceEqual(CoopNativeIntent.SkillAction(before.Epoch)))
+                result.CommittedCoopAction = CoopNativeIntent.Skill;
+            else if (command.Action.SequenceEqual(CoopNativeIntent.StartAction(before.Epoch)))
+                result.CommittedCoopAction = CoopNativeIntent.Start;
         }
 
         public double? RemainingTurnMilliseconds => RemainingMilliseconds(State);

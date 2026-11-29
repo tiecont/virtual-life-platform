@@ -18,6 +18,8 @@ namespace Aetheria.Icarus
     [DisallowMultipleComponent]
     public sealed class IcarusFirstPlayableActor : MonoBehaviour
     {
+        public enum ActionCue { Intro, Normal, Rage, Signature, Ultimate, Damage, Victory, Defeat }
+
         [Serializable]
         public sealed class AssetBinding
         {
@@ -61,15 +63,17 @@ namespace Aetheria.Icarus
         [SerializeField] private AssetBinding[] assets;
         [SerializeField] private string revision;
         [SerializeField] private Transform forwardFrame;
+        [SerializeField] private AnimationClip[] actionClips;
+        private readonly Queue<(ActionCue cue, Vector3? target)> pendingActions = new();
+        private float actionEndsAt, summonAt;
         private Vector3 offset;
         private Quaternion restRotation;
         private float revealUntil;
         private int reveals;
-        private bool walking;
         private static readonly int Walking = Animator.StringToHash("Walking");
 
         public void Bind(Animator bodyAnimator, Vrm10Instance modelVrm, AudioSource source, AssetBinding[] sourceAssets, string sourceRevision,
-            Transform modelFrame)
+            Transform modelFrame, AnimationClip[] presentationClips)
         {
             animator = bodyAnimator;
             vrm = modelVrm;
@@ -77,9 +81,11 @@ namespace Aetheria.Icarus
             assets = sourceAssets;
             revision = sourceRevision;
             forwardFrame = modelFrame;
+            actionClips = presentationClips;
         }
 
         private GameObject Wings => assets[1].root;
+        private GameObject Bow => assets[2].root;
 
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
         private IcarusFirstPlayableGallery gallery;
@@ -92,7 +98,7 @@ namespace Aetheria.Icarus
             var index = Array.IndexOf(args, "-aetheria-icarus-gallery");
             if (index < 0 || index + 1 >= args.Length) return;
             galleryOutput = args[index + 1];
-            gallery = new IcarusFirstPlayableGallery(assets, animator);
+            gallery = new IcarusFirstPlayableGallery(assets, animator, actionClips);
         }
 #endif
 
@@ -113,7 +119,7 @@ namespace Aetheria.Icarus
 
         public void PracticeMotion(Camera camera)
         {
-            if (camera == null) return;
+            if (camera == null || actionEndsAt != 0) return;
             var horizontal = Input.GetAxisRaw("Horizontal");
             var vertical = Input.GetAxisRaw("Vertical");
             var right = Vector3.ProjectOnPlane(camera.transform.right, Vector3.up).normalized;
@@ -130,7 +136,6 @@ namespace Aetheria.Icarus
                 forwardFrame.position += delta;
             }
             offset = next;
-            walking = moving;
         }
 
         // Frame the current practice pose using the native model's scale. Track its
@@ -158,13 +163,60 @@ namespace Aetheria.Icarus
 
         public void ReturnToIdle(bool resetPracticePosition)
         {
-            if (walking) animator.SetBool(Walking, false);
-            walking = false;
+            pendingActions.Clear();
+            actionEndsAt = 0;
+            CompleteSummon();
+            if (animator != null && animator.isActiveAndEnabled)
+            {
+                animator.SetBool(Walking, false);
+                animator.CrossFadeInFixedTime("Base Layer.Idle", .13f);
+            }
             FinishCommittedWingCue();
             if (!resetPracticePosition) return;
             forwardFrame.position -= offset;
             forwardFrame.localRotation = restRotation;
             offset = Vector3.zero;
+        }
+
+        public void PlayAction(ActionCue cue, Vector3? target = null)
+        {
+            if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)cue) return;
+            if (actionEndsAt == 0)
+            {
+                StartAction(cue, target);
+                return;
+            }
+            if (cue is ActionCue.Victory or ActionCue.Defeat)
+            {
+                pendingActions.Clear();
+                pendingActions.Enqueue((cue, target));
+            }
+            else if (pendingActions.Count < 4 && (cue != ActionCue.Damage ||
+                !pendingActions.Any(action => action.cue == ActionCue.Damage)))
+                pendingActions.Enqueue((cue, target));
+        }
+
+        private void StartAction(ActionCue cue, Vector3? target)
+        {
+            animator.SetBool(Walking, false);
+            if (target.HasValue)
+            {
+                var direction = Vector3.ProjectOnPlane(target.Value - forwardFrame.position, Vector3.up);
+                if (direction.sqrMagnitude > .01f)
+                    forwardFrame.rotation = Quaternion.LookRotation(direction);
+            }
+            if (cue == ActionCue.Intro)
+            {
+                Bow.SetActive(false);
+                summonAt = Time.time + .24f;
+            }
+            animator.CrossFadeInFixedTime("Base Layer." + cue, .12f);
+            actionEndsAt = Time.time + actionClips[(int)cue].length + .08f;
+            PlayVoice(cue switch {
+                ActionCue.Intro => "entry", ActionCue.Normal => "attack", ActionCue.Rage => "skill",
+                ActionCue.Signature => "kit_signature", ActionCue.Ultimate => "ultimate",
+                ActionCue.Damage => "damage", ActionCue.Victory => "victory", _ => "defeat"
+            });
         }
 
         public void PlayVoice(string cue)
@@ -173,11 +225,33 @@ namespace Aetheria.Icarus
             if (clip != null) voice.PlayOneShot(clip);
         }
 
-        private void OnDisable() => FinishCommittedWingCue();
+        private void CompleteSummon()
+        {
+            summonAt = 0;
+            if (assets?.Length > 2 && Bow != null) Bow.SetActive(true);
+        }
+
+        private void OnDisable()
+        {
+            pendingActions.Clear();
+            actionEndsAt = 0;
+            CompleteSummon();
+            FinishCommittedWingCue();
+        }
 
         private void LateUpdate()
         {
+            if (summonAt > 0 && Time.time >= summonAt) CompleteSummon();
             if (revealUntil > 0 && Time.unscaledTime >= revealUntil) FinishCommittedWingCue();
+            if (actionEndsAt > 0 && Time.time >= actionEndsAt)
+            {
+                actionEndsAt = 0;
+                if (pendingActions.Count > 0)
+                {
+                    var next = pendingActions.Dequeue();
+                    StartAction(next.cue, next.target);
+                }
+            }
             // Run only the provider's spring chains after the locomotion Animator.
             // UniVRM's full Process would separately apply its look-at/expression stage.
             vrm.Runtime.SpringBone.Process(Time.deltaTime);
