@@ -24,6 +24,14 @@ ownership, server-authoritative behavior, and owner-only art gates.
 
 For Wave 1, open the on-disk gallery at `artifacts/private-workspace/mvp-wave1/review-all.html` and match the encounter ID, pet ID and display name before preparing a provider brief. Its 40 concepts and Icarus include the Cinder Warden design under `fire-pyrecrown`. For Ignivar and Cinderquill inspect `segmented-uv-132a40c9` and `wingbeat-qa-522058f7` in the same directory. Record the first missing production stage for that identity and start there.
 
+For a combat-only Standard Pet, first review the silhouette at the fixed
+battle-camera distance. Choose a sprite/flipbook or the existing 3D rig
+according to motion, deformation, frame time and reuse across the morphology.
+Apply the 3D intake below when delivering a mesh. Use the Icarus/Pyrecrown
+shot timings, shared impacts and mixer cues for the second Pet after Icarus
+review. Record time and incremental provider cost for each skill alongside
+the comparison. [Hybrid battle direction](../../../specs/media/character-performance.md)
+
 ## Existing textured wing, weapon or creature
 
 When the design is locked, compare the exported part count with the requested physical components. Retain the original GLB and atlas. A UV seam may split vertex indices on one continuous surface. Use [the character performance review](../aetheria-hero-character-vrm/references/character-performance.md) for shape-preserving separation, material controls, attachment and deforming-clip evidence.

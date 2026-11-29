@@ -6,7 +6,6 @@ using Aetheria.PetArena.Infrastructure;
 using Aetheria.World.Presentation;
 using System.Threading.Tasks;
 using UnityEngine;
-using Cue = Aetheria.Icarus.IcarusFirstPlayableActor.ActionCue;
 using UnityEngine.UIElements;
 
 namespace Aetheria.PetArena.Presentation
@@ -15,16 +14,18 @@ namespace Aetheria.PetArena.Presentation
     // CoopNativePlaySession; this component renders only committed projections
     // and forwards intents. It never computes damage, rewards or turn order.
     [RequireComponent(typeof(UIDocument))]
-    public sealed class CoopNativeHud : MonoBehaviour
+    public sealed partial class CoopNativeHud : MonoBehaviour
     {
         [SerializeField] private UIDocument document;
         private CoopNativePlaySession session;
+        // The capture driver delivers receipts explicitly. The visual clock still advances every frame.
+        internal bool ExternallyDriven { get; set; }
         private int selected = -1;
         private Action returnToHub;
         private float nextRefresh;
         private Label turnHeader;
         private double? renderedSeconds;
-        private bool renderedExpired;
+        private bool renderedExpired, renderedSubmitting;
         private Task sharedBoardRead;
         private bool renderedReconnect, renderedRecovery, loadingReward;
         private bool recovering, leaving, submitting;
@@ -59,6 +60,7 @@ namespace Aetheria.PetArena.Presentation
         public void Bind(CoopNativePlaySession admitted, Action returnAction = null,
             string returnLabel = "Return to Central Plaza", bool requireSettlement = false)
         {
+            CancelCombatBeat();
             reward = null; rewardNotice = null; loadReward = null;
             loadingReward = false;
             submitting = false;
@@ -86,7 +88,7 @@ namespace Aetheria.PetArena.Presentation
             else if (battleAudio != null) battleAudio.StopAll();
             var stage = GetComponent<PetArenaMvpController>();
             stage?.ResetPrivateEncounter();
-            stage?.FirstPlayableIcarus?.CancelPrivateArrow();
+            stage?.FirstPlayableIcarus?.ReturnToIdle(false);
             presentationAdmission++;
             session = admitted;
             returnToHub = returnAction;
@@ -96,6 +98,8 @@ namespace Aetheria.PetArena.Presentation
             renderedVersion = ulong.MaxValue;
             Refresh();
         }
+
+        private void OnDisable() => CancelCombatBeat();
 
         private void OnDestroy()
         {
@@ -109,8 +113,10 @@ namespace Aetheria.PetArena.Presentation
         private void Update()
         {
             var reducedMotion = WorldPresentationSettings.ReducedMotion;
+            if (activeCut != null && (!CanShowCombatBeat || session.State.Version != cutVersion))
+                FinishCameraCut();
             jewelEffects?.Update(Time.unscaledDeltaTime, jewelFeedbackSpeed, reducedMotion);
-            if (reducedMotion) boardMotion?.Clear();
+            if (reducedMotion || session?.RemainingTurnMilliseconds <= CombatInputReserveMs) boardMotion?.Clear();
             else boardMotion?.Update(Time.unscaledDeltaTime, jewelFeedbackSpeed);
             if (ultimateCue != null)
             {
@@ -127,7 +133,7 @@ namespace Aetheria.PetArena.Presentation
                 renderedSeconds = seconds;
                 turnHeader.text = CoopNativePresenter.TurnLabel(view, remaining);
             }
-            if (recovering || leaving || submitting) return;
+            if (ExternallyDriven || recovering || leaving || submitting) return;
             var expired = remaining == 0;
             var canActNow = view.ActiveSeat == view.You && !expired;
             var reading = sharedBoardRead is { IsCompleted: false };
@@ -169,96 +175,26 @@ namespace Aetheria.PetArena.Presentation
             if (view == null) return;
             var stage = GetComponent<PetArenaMvpController>();
             var actor = stage?.FirstPlayableIcarus;
+            if (IsPresentingCombatBeat && view.Version == renderedVersion && !view.Terminal &&
+                CanShowCombatBeat && !submitting && !renderedSubmitting && renderedExpired == (session.RemainingTurnMilliseconds == 0))
+                return;
             bool privateSolo = actor != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset;
             bool isIcarus = privateSolo && view.Own.PetId == Aetheria.Icarus.IcarusSignaturePresentation.PetId;
             bool freshReceipt = previous != null && view.Version == previous.Version + 1 && state.ReceiptId != null;
             bool committedUltimate = isIcarus && freshReceipt && state.HasCommittedUltimate;
-            bool phaseChanged = freshReceipt && view.BossState.Phase > previous.BossState.Phase;
-            bool targetAffected = freshReceipt && (phaseChanged ||
-                view.BossState.Health < previous.BossState.Health || view.BossState.Shield < previous.BossState.Shield);
-            bool committedNormal = freshReceipt && view.JewelFeedback.Any(effect =>
-                effect.Kind == "sword-damage" && effect.Seat == view.You);
-            bool usesArrow = isIcarus && actor.HasPrivateArrow && (committedNormal ||
-                state.CommittedCoopAction == CoopNativeIntent.Skill);
-            Action arrowImpact = null;
-            if (usesArrow && targetAffected)
-            {
-                var admission = presentationAdmission;
-                arrowImpact = () =>
-                {
-                    if (this != null && admission == presentationAdmission && !leaving)
-                        stage.PresentPrivateBowImpact(phaseChanged);
-                };
-            }
-            stage?.PresentPrivateNativeCombat(previous, view,
-                freshReceipt && state.HasCommittedFireZone, committedUltimate || arrowImpact != null);
-            if (privateSolo)
-            {
-                actor.gameObject.SetActive(isIcarus);
-                if (isIcarus && previous != null && view.Version > previous.Version &&
-                    view.Version - previous.Version == 1 && state.ReceiptId != null)
-                {
-                    switch (state.CommittedCoopAction)
-                    {
-                        case CoopNativeIntent.Start:
-                        {
-                            if (view.BossId == "cinder-terraces-warden")
-                                actor.FaceCinderEntry(stage.CampaignEffectPosition, Camera.main);
-                            actor.PlayAction(Cue.Intro);
-                            if (!view.Terminal && view.BossId == "cinder-terraces-warden" &&
-                                !WorldPresentationSettings.ReducedMotion)
-                            {
-                                var admission = presentationAdmission;
-                                Aetheria.Icarus.IcarusUltimateCinematic.BeginEncounter(actor,
-                                    stage.CampaignEffectPosition, document?.rootVisualElement,
-                                    () => this == null || admission != presentationAdmission || leaving ||
-                                        WorldPresentationSettings.ReducedMotion);
-                            }
-                            break;
-                        }
-                        case CoopNativeIntent.Guard:
-                            actor.PlayAction(Cue.Guard, stage.CampaignEffectPosition);
-                            break;
-                        case CoopNativeIntent.Skill:
-                            actor.PlayAction(Cue.Rage, stage.CampaignEffectPosition, arrowImpact);
-                            break;
-                        case CoopNativeIntent.Signature:
-                            actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
-                            break;
-                        case CoopNativeIntent.Ultimate:
-                        {
-                            var admission = presentationAdmission;
-                            actor.PlayCommittedUltimate(stage.CampaignEffectPosition, document?.rootVisualElement,
-                                WorldPresentationSettings.ReducedMotion, targetAffected ? () =>
-                                {
-                                    if (this != null && admission == presentationAdmission && !leaving)
-                                        stage.PresentPrivateUltimateImpact(phaseChanged);
-                                } : null);
-                            break;
-                        }
-                        case CoopNativeIntent.FireZone:
-                            actor.SetCommittedWingCue(WorldPresentationSettings.ReducedMotion);
-                            actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
-                            break;
-                        default:
-                            if (committedNormal)
-                                actor.PlayAction(Cue.Normal, stage.CampaignEffectPosition, arrowImpact);
-                            break;
-                    }
-                    if (view.Terminal)
-                        actor.PlayAction(view.Phase == "won" ? Cue.Victory : Cue.Defeat);
-                    else if (view.Own.Health < previous.Own.Health)
-                        actor.PlayAction(Cue.Damage);
-                }
-                if (isIcarus)
-                {
-                    bool vulnerable = !view.Terminal && view.Own.Statuses.Any(status => status.Kind == "vulnerability");
-                    bool arrival = previous != null && view.Version == previous.Version + 1 &&
-                        !previous.Own.Statuses.Any(status => status.Kind == "vulnerability");
-                    actor.PresentVulnerability(vulnerable, arrival);
-                }
-            }
             var priorBoard = previous;
+            bool normal = freshReceipt && view.JewelFeedback.Any(effect =>
+                effect.Kind == "sword-damage" && effect.Seat == view.You);
+            bool keyedArrow = isIcarus && actor.HasPrivateArrow && (normal ||
+                state.CommittedCoopAction == CoopNativeIntent.Skill) && TargetAffected(priorBoard, view);
+            if (view.Version != renderedVersion || session.HasTransportFault || recovering || leaving)
+            {
+                CancelCombatBeat();
+                stage?.CancelPrivateAttack();
+                if (!freshReceipt && isIcarus && priorBoard != null)
+                    actor.ReturnToIdle(false);
+            }
+            if (privateSolo) actor.gameObject.SetActive(isIcarus);
             var playBoardMotion = priorBoard != null && view.Version > priorBoard.Version &&
                 view.Version - priorBoard.Version == 1 && state.ReceiptId != null && view.BoardMotion != null &&
                 !WorldPresentationSettings.ReducedMotion;
@@ -294,11 +230,10 @@ namespace Aetheria.PetArena.Presentation
                         if (healed > 0) feedback = now.PetId + " restored " + healed + " HP";
                         else if (shielded > 0) feedback = now.PetId + " granted " + shielded + " shield";
                     }
-                    if (BoardChanged(previous, view)) battleAudio?.Play(ArenaAudioCue.TileMatch);
-                    if (!PlayBossAudio(previous, view))
+                    if (!PlayBossAudio(previous, view, isIcarus && freshReceipt && view.BossId == "cinder-terraces-warden"))
                     {
                         if (feedback != null) battleAudio?.Play(ArenaAudioCue.UiConfirm);
-                        else if (!committedUltimate && arrowImpact == null && view.BossState.Health < previous.BossState.Health)
+                        else if (!committedUltimate && !keyedArrow && view.BossState.Health < previous.BossState.Health)
                             battleAudio?.Play(ArenaAudioCue.Attack);
                     }
                 }
@@ -318,34 +253,65 @@ namespace Aetheria.PetArena.Presentation
             renderedReconnect = session.HasTransportFault;
             renderedRecovery = recovering;
             renderedVersion = view.Version;
+            renderedSubmitting = submitting;
             Render(view);
             var target = document != null ? document.rootVisualElement : null;
-            if (target != null && priorBoard != null && !view.Terminal && !WorldPresentationSettings.ReducedMotion &&
-                state.ReceiptId != null && view.Version == priorBoard.Version + 1)
-            {
-                var activation = state.HasCommittedFireZone && view.FireZoneCells.Count > 0;
-                var cells = activation ? view.FireZoneCells.ToArray() :
-                    priorBoard.FireZoneCells.Except(view.FireZoneCells).ToArray();
-                if (cells.Length > 0)
-                {
-                    fireZoneEffects ??= new CoopFireZoneHudEffects();
-                    fireZoneEffects.Play(target, cells, activation, jewelFeedbackSpeed);
-                }
-            }
-            if (playBoardMotion && target != null)
+            bool animated = false;
+            if (playBoardMotion && target != null && !(session.RemainingTurnMilliseconds <= CombatInputReserveMs))
             {
                 boardMotion ??= new CoopBoardMotion();
-                boardMotion.Play(target, priorBoard, view);
+                animated = boardMotion.Play(target, priorBoard, view, () => battleAudio?.Play(ArenaAudioCue.TileMatch));
+            }
+            if (!animated && priorBoard != null && view.Version > priorBoard.Version &&
+                !view.Terminal && BoardChanged(priorBoard, view))
+                battleAudio?.Play(ArenaAudioCue.TileMatch);
+            if (isIcarus && freshReceipt)
+            {
+                bool counter = view.Own.Health < priorBoard.Own.Health ||
+                    (view.Own.ShieldTurns > 0 && view.Own.Shield < priorBoard.Own.Shield);
+                bool stageBeat = view.BossId == "cinder-terraces-warden" && !view.Terminal &&
+                    state.CommittedCoopAction != CoopNativeIntent.Start && !committedUltimate &&
+                    (normal || counter || state.CommittedCoopAction != null);
+                void Present() => PresentIcarusReceipt(stage, actor, priorBoard, state, normal, keyedArrow);
+                void PulseZone() => PresentZoneCells(target, priorBoard, state);
+                if (stageBeat && target != null && CanShowCombatBeat)
+                    combatBeat = StartCoroutine(ShowCombatBeat(target, actor, stage, state, normal, Present, PulseZone));
+                else
+                {
+                    Present();
+                    PulseZone();
+                }
+            }
+            else if (combatBeat == null)
+            {
+                stage?.PresentPrivateNativeCombat(priorBoard, view, false);
+                if (freshReceipt) PresentZoneCells(target, priorBoard, state);
+                if (isIcarus) actor.PresentVulnerability(HasVulnerability(view), false);
             }
             if (playJewelFeedback && target != null)
             {
                 jewelEffects ??= new CoopJewelHudEffects();
                 jewelEffects.Attach(target);
-                jewelEffects.Play(view, cue => battleAudio?.Play(cue));
+                jewelEffects.Play(view, cue =>
+                {
+                    if (!keyedArrow || cue != ArenaAudioCue.Attack) battleAudio?.Play(cue);
+                });
             }
         }
 
-        private bool PlayBossAudio(CoopNativeView before, CoopNativeView after)
+        private void PresentZoneCells(VisualElement root, CoopNativeView before, PlayState state)
+        {
+            var view = state.Coop;
+            if (root == null || before == null || view.Terminal || WorldPresentationSettings.ReducedMotion ||
+                view.Version != session?.State?.Version) return;
+            bool activation = state.HasCommittedFireZone && view.FireZoneCells.Count > 0;
+            var cells = activation ? view.FireZoneCells.ToArray() : before.FireZoneCells.Except(view.FireZoneCells).ToArray();
+            if (cells.Length == 0) return;
+            fireZoneEffects ??= new CoopFireZoneHudEffects();
+            fireZoneEffects.Play(root, cells, activation, jewelFeedbackSpeed);
+        }
+
+        private bool PlayBossAudio(CoopNativeView before, CoopNativeView after, bool keyedWarden)
         {
             // The projection has no event stream. Use observable deltas for
             // a single committed step, including attacks without a telegraph.
@@ -362,7 +328,7 @@ namespace Aetheria.PetArena.Presentation
                     break;
                 }
             }
-            if (impact) battleAudio.Play(ArenaAudioCue.Impact);
+            if (impact && !keyedWarden) battleAudio.Play(ArenaAudioCue.Impact);
 
             var priorAttack = before.PendingAttack;
             var nextAttack = after.PendingAttack;
@@ -557,7 +523,7 @@ namespace Aetheria.PetArena.Presentation
             var exit = returnToHub;
             if (exit == null || recovering || leaving) return;
             leaving = true;
-            GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus?.CancelPrivateArrow();
+            GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus?.ReturnToIdle(false);
             Refresh();
             exit();
         }
@@ -596,7 +562,7 @@ namespace Aetheria.PetArena.Presentation
             if (!renewal)
             {
                 presentationAdmission++;
-                GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus?.CancelPrivateArrow();
+                GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus?.ReturnToIdle(false);
                 selected = -1;
                 Refresh();
             }
@@ -627,7 +593,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void Select(int cell)
         {
-            if (boardMotion?.IsPlaying == true) return;
+            if (IsPresentingCombatBeat && CanShowCombatBeat) return;
             if (!CanSubmit || session.RemainingTurnMilliseconds == 0) return;
             var view = session.State?.Coop;
             if (view == null || view.Terminal || !CoopNativePresenter.CanAct(view)) return;
@@ -666,6 +632,7 @@ namespace Aetheria.PetArena.Presentation
         private async void Submit(Func<CoopNativePlaySession, Task<PlayState>> send)
         {
             if (!CanSubmit || session.RemainingTurnMilliseconds == 0) return;
+            if (IsPresentingCombatBeat && CanShowCombatBeat) return;
             var current = session;
             var requested = current.State;
             submitting = true;

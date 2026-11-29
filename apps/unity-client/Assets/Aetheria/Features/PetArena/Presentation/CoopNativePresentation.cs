@@ -203,14 +203,10 @@ namespace Aetheria.PetArena.Presentation
             {
                 if (action == CoopNativeView.Ultimate && !view.Own.HasUltimate) continue;
                 var ability = view.Abilities.FirstOrDefault(item => item.Kind == action);
-                var label = ActionName(action);
+                var label = AbilityTitle(view, action, ability);
                 if (ability != null)
                 {
-                    var prefix = view.Own.PetId + "-";
-                    var name = ability.Id.StartsWith(prefix, StringComparison.Ordinal) ? ability.Id.Substring(prefix.Length) : ability.Id;
-                    var title = name.Replace('-', ' ');
-                    title = title.Length == 0 || name == "guard" ? label : char.ToUpperInvariant(title[0]) + title.Substring(1);
-                    label = title + "\n" + CampaignLocale.Format("battle.action.cost", "Lv {0} · {1} MP / {2} rage",
+                    label += "\n" + CampaignLocale.Format("battle.action.cost", "Lv {0} · {1} MP / {2} rage",
                         view.Own.SkillLevels[view.SlotForAbility(action)], ability.Mana, ability.Rage);
                     if (ability.Cooldown > 0)
                         label += "\n" + CampaignLocale.Format("battle.action.cooldown", "Cooldown {0}", ability.Cooldown);
@@ -259,6 +255,16 @@ namespace Aetheria.PetArena.Presentation
             button.RegisterCallback<FocusInEvent>(_ => Show());
             button.RegisterCallback<FocusOutEvent>(_ => Hide());
             button.RegisterCallback<PointerDownEvent>(_ => Hide());
+        }
+
+        internal static string AbilityTitle(CoopNativeView view, string action, CoopNativeView.Ability ability)
+        {
+            if (ability == null) return ActionName(action);
+            var prefix = view.Own.PetId + "-";
+            var name = ability.Id.StartsWith(prefix, StringComparison.Ordinal) ? ability.Id.Substring(prefix.Length) : ability.Id;
+            if (name.Length == 0 || name == "guard" || name == "fire-zone") return ActionName(action);
+            var title = name.Replace('-', ' ');
+            return char.ToUpperInvariant(title[0]) + title.Substring(1);
         }
 
         public static string ActionName(string kind)

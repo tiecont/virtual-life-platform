@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Aetheria.Networking;
@@ -22,6 +23,7 @@ namespace Aetheria.PetArena.Presentation
         private float waitingForLayout;
         private float playbackRate;
         private bool hidesGrid;
+        private Action matchSound;
 
         private readonly struct Move
         {
@@ -45,16 +47,22 @@ namespace Aetheria.PetArena.Presentation
         {
             public readonly Move[] Moves;
             public readonly float Duration;
-            public Stage(IEnumerable<Move> moves, float duration)
+            public readonly bool ClearsTiles;
+            public Stage(IEnumerable<Move> moves, float duration, bool clearsTiles = false)
             {
                 Moves = moves.ToArray();
                 Duration = duration;
+                ClearsTiles = clearsTiles;
             }
         }
 
         public bool IsPlaying => cells != null;
 
-        public bool Play(VisualElement root, CoopNativeView previous, CoopNativeView next)
+        // Each cell is laid out inside its own row. Compare the two rows in board space.
+        private float RowStride => overlay.WorldToLocal(cells[Side].worldBound.position).y -
+            overlay.WorldToLocal(cells[0].worldBound.position).y;
+
+        public bool Play(VisualElement root, CoopNativeView previous, CoopNativeView next, Action onMatch)
         {
             Clear();
             var board = root.Q("coop-board");
@@ -63,6 +71,7 @@ namespace Aetheria.PetArena.Presentation
                 .Select(index => board.Q<Button>(CoopNativePresentation.CellPrefix + index)).ToArray();
             if (grid.Any(cell => cell == null)) return false;
             cells = grid;
+            matchSound = onMatch;
             overlay.style.position = Position.Absolute;
             overlay.style.left = 0;
             overlay.style.right = 0;
@@ -72,7 +81,7 @@ namespace Aetheria.PetArena.Presentation
             board.Add(overlay);
             playbackRate = Mathf.Max(1, stages.Sum(stage => stage.Duration) / 2.15f);
             BindStage();
-            if (cells[0].layout.width > 0 && cells[Side].layout.y > cells[0].layout.y) Draw();
+            if (cells[0].layout.width > 0 && RowStride > 0) Draw();
             return true;
         }
 
@@ -95,7 +104,7 @@ namespace Aetheria.PetArena.Presentation
                 }
                 bool WasCleared(int cell) => ((step.Cleared >> cell) & 1) != 0;
                 stages.Add(new Stage(current.Select((tile, cell) =>
-                    new Move(tile, cell, cell, endOpacity: WasCleared(cell) ? 0 : 1)), .15f));
+                    new Move(tile, cell, cell, endOpacity: WasCleared(cell) ? 0 : 1)), .15f, clearsTiles: true));
                 if (step.Board == null) break; // Terminal settlement already owns the final board.
                 var falling = new List<Move>(CoopNativeView.Cells);
                 for (var column = 0; column < Side; column++)
@@ -130,7 +139,7 @@ namespace Aetheria.PetArena.Presentation
         public void Update(float delta, int speed)
         {
             if (!IsPlaying) return;
-            if (!(cells[0].layout.width > 0) || !(cells[Side].layout.y > cells[0].layout.y))
+            if (!(cells[0].layout.width > 0) || !(RowStride > 0))
             {
                 waitingForLayout += delta;
                 if (waitingForLayout > .5f) Clear();
@@ -152,6 +161,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void BindStage()
         {
+            if (stages[stageIndex].ClearsTiles) matchSound?.Invoke();
             var moves = stages[stageIndex].Moves;
             for (var index = 0; index < tokens.Length; index++)
             {
@@ -182,7 +192,7 @@ namespace Aetheria.PetArena.Presentation
             var stage = stages[stageIndex];
             var phase = Mathf.Clamp01(elapsed / stage.Duration);
             var travel = Mathf.SmoothStep(0, 1, phase);
-            var stride = cells[Side].layout.y - cells[0].layout.y;
+            var stride = RowStride;
             if (!hidesGrid)
             {
                 foreach (var cell in cells) cell.style.visibility = Visibility.Hidden;
@@ -201,6 +211,11 @@ namespace Aetheria.PetArena.Presentation
                 node.style.width = cells[move.To].layout.width;
                 node.style.height = cells[move.To].layout.height;
                 node.style.opacity = Mathf.Lerp(move.StartOpacity, move.EndOpacity, phase);
+                var size = move.EndOpacity == 0
+                    ? (phase < .32f ? Mathf.Lerp(1f, 1.13f, phase / .32f) :
+                        Mathf.Lerp(1.13f, .42f, (phase - .32f) / .68f))
+                    : 1f;
+                node.style.scale = new Scale(new Vector3(size, size, 1f));
             }
         }
 
@@ -210,6 +225,7 @@ namespace Aetheria.PetArena.Presentation
                 foreach (var cell in cells) cell.style.visibility = StyleKeyword.Null;
             hidesGrid = false;
             cells = null;
+            matchSound = null;
             overlay.RemoveFromHierarchy();
             stages.Clear();
             stageIndex = 0;

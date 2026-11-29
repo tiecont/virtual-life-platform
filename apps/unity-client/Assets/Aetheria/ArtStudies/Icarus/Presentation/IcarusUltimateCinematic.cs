@@ -12,7 +12,7 @@ namespace Aetheria.Icarus
         private const float EncounterFaceEnd = .70f;
         private const float EncounterBossEnd = 1.35f;
         private const float EncounterEnd = 1.76f;
-        private const float UltimateFaceEnd = .52f;
+        internal const float UltimateFaceEnd = .52f;
         private const float UltimateImpactEnd = 1.66f;
         private const float UltimateEnd = 2.02f;
         public const float StudyShotTime = 4.40f;
@@ -164,14 +164,15 @@ namespace Aetheria.Icarus
             if (hud == null) return;
             foreach (var item in hud.Children())
             {
-                if (item == skip) continue;
+                if (item == skip || item.name == "coop-turn" || item.name == "coop-footer" ||
+                    item.name == "coop-network" || item.name == "coop-reward") continue;
                 if (!hidden.ContainsKey(item)) hidden.Add(item, item.style.visibility);
                 item.style.visibility = Visibility.Hidden;
             }
             if (skip.parent != hud) hud.Add(skip);
         }
 
-        internal void Finish()
+        public void Finish()
         {
             if (!running) return;
             running = false;

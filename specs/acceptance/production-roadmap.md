@@ -6,7 +6,7 @@ This is the working plan for Wave D3 closure, Wave D4, Campaign V2–V4, Charact
 
 ## Product milestones and release forecast
 
-The active product milestone is **P0, Icarus vs. Cinder Warden**. Its playable route starts in Central Plaza, enters Cinder Terraces with an owned Icarus, resolves the 8×8 encounter through Rust and returns to the Plaza after settlement. The Linux package, continuous player footage with game audio, separate runtime Ultimate capture and the owner’s H1–H4 decisions establish completion. Keep the Google Flow cut alongside the runtime take for comparison.
+The active product milestone is **P0, Icarus vs. Pyrecrown (Cinder Warden)**. Its playable route starts in Central Plaza, enters Cinder Terraces with an owned Icarus, resolves the 8×8 encounter through Rust and returns to the Plaza after settlement. The Linux package, continuous player footage with game audio, separate runtime Ultimate capture and the owner’s H1–H4 decisions establish completion. Compare the playable fight with the Pokiwar combat timings and keep Flow previs and fixture-assisted footage individually labeled.
 
 Use the P0–P6 milestones and task IDs in the [canonical plan](../../config/development-plan.json). P1 uses a Standard Pet and a Boss to measure whether the Icarus pipeline works for a second morphology. P2 expands to the active roster and six maps after that evidence. P3 joins the playable campaign and persistent services. P4 qualifies Windows, multiplayer and balance. P5 covers closed-beta readiness and P6 requires an explicit release decision.
 

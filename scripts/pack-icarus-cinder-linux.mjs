@@ -251,6 +251,9 @@ async function main() {
       'Cần Linux x86-64, đồ họa Unity Linux, Docker Engine/Compose cục bộ, image `postgres:17.7-alpine` đã có sẵn, OpenSSL và iproute2.',
       'Docker tạo cơ sở dữ liệu dùng một lần trên loopback. Nhân vật và tiến độ trong lần chơi này được dọn khi thoát sạch.',
       'Vào Central Plaza, đi tới Cinder Terraces, chọn Icarus và Cinder Warden.',
+      'Chạy `./start-icarus.sh --capture` để xem Icarus tự đấu Pyrecrown ở độ khó gốc. Các đòn xuất hiện tùy vào trận thực tế.',
+      'Chạy `./start-icarus.sh --capture-fixture` để xem toàn bộ chuỗi đòn trên cùng sân đấu. Đây là trận kiểm thử riêng có tăng Mana/Nộ và điều chỉnh chỉ số Boss. Nest và Rust xử lý lệnh và quyết toán như trong trận gốc.',
+      'Trong đòn đánh ngắn, chọn Trở lại bàn đấu hoặc nhấn Esc. Đồng hồ lượt tiếp tục chạy trong khi diễn đòn.',
       'Chạy `./start-icarus.sh --ultimate` để xem Icarus tích nộ và dùng Ultimate trong trận Ghost tự chơi. Chế độ này dùng cùng nhân vật và camera chiến đấu.',
       'Bản riêng cho người sở hữu. ' + privateMode, '',
     ].join('\n'));

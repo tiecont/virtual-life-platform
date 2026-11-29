@@ -173,6 +173,26 @@
 .battle-compact .battle-side { width: 21%; font-size: 11px; }
 
 .battle-center { width: 52%; }
+.coop-world .battle-attack-name, .battle-attack-name {
+    position: absolute;
+    align-self: center;
+    top: 48px;
+    padding: 4px 18px;
+    background-color: rgba(27, 20, 36, 0.92);
+    color: rgb(255, 227, 169);
+    -unity-font-style: bold;
+    font-size: 20px;
+    border-radius: 6px;
+}
+.battle-return-board {
+    position: absolute;
+    align-self: center;
+    bottom: 14px;
+    padding: 5px 16px;
+    background-color: rgb(35, 30, 47);
+    color: rgb(255, 228, 174);
+    border-radius: 6px;
+}
 .battle-board {
     padding: 5px;
     background-color: rgba(17, 16, 29, 0.97);

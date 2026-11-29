@@ -125,16 +125,18 @@ synthetic placeholder music do not qualify as production assets.
 
 ## Owner decision: Icarus first playable (2026-11-29)
 
-The first Icarus gameplay trial is visual-fidelity-first. Use the exact
-retained Charakuru VRM and owner-reviewed native Tripo textured wing and bow
-masters. Verify their identity, hashes, actual materials and import; keep the
-masters immutable. This decision supersedes all historical Icarus LOD, polygon,
-joint-count, material-count, texture-size and performance budget requirements
-for the first playable. Do not create or select reduced-detail derivatives,
-LODGroups, decimation, remeshing, texture downsampling or geometry changes to
-satisfy a budget. Measure actual resource use as information only. Do not
-invoke the historical optimized-FBX import contract as a first-playable gate.
-Optimization is a separate task only after a new explicit owner decision.
+World exploration, Central Plaza and social scenes use 3D. Combat uses a fixed
+2.5D view with readable silhouettes. Use the private Pokiwar reference pack
+for the timing of board cascades, attacks, counters and the return to input.
+Use Remielle for advanced acting studies. Keep third-party reference pixels,
+sound and footage outside the game. See the [production direction](specs/media/character-performance.md).
+
+Use the retained Charakuru VRM and native textured wing and bow as the Icarus
+baseline. Preserve the masters. Evaluate a geometry or optimization experiment
+as a separate candidate at matched gameplay scale, in motion, with measured
+rendering cost. Apply the existing owner gate before admitting a derivative.
+Select a runtime asset on silhouette, deformation, motion and measured cost.
+Record polygon counts as diagnostics.
 
 Preserve the approved anatomy, silhouette, costume layers, feather proportions,
 bow and their UVs/materials/textures. Do not use Python, Blender, Unity scripts,

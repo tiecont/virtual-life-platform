@@ -202,6 +202,27 @@
       "ko": "턴 종료 >>",
       "zh": "结束回合 >>"
     },
+    "battle.normal_attack": {
+      "vi": "Đánh thường",
+      "en": "Normal attack",
+      "ja": "通常攻撃",
+      "ko": "일반 공격",
+      "zh": "普通攻击"
+    },
+    "battle.boss_attack": {
+      "vi": "Boss tấn công",
+      "en": "Boss attack",
+      "ja": "ボスの攻撃",
+      "ko": "보스 공격",
+      "zh": "首领攻击"
+    },
+    "battle.return_board": {
+      "vi": "Trở lại bàn đấu",
+      "en": "Return to board",
+      "ja": "盤面に戻る",
+      "ko": "보드로 돌아가기",
+      "zh": "返回棋盘"
+    },
     "battle.speed_1x": {
       "vi": "Tốc độ ×1",
       "en": "Speed ×1",

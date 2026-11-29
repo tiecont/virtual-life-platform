@@ -47,7 +47,7 @@ async function grantRuntimeAccess(pool,role){
   await pool.query(`GRANT UPDATE (${columns.map(identifier).join(',')}) ON ${identifier(table)} TO ${grantee}`);
 }
 
-async function verifyIcarusCinder(pool,directory,published,candidate){
+async function verifyIcarusCinder(pool,directory,published,candidate,fixture){
  const read=async file=>JSON.parse(await readFile(resolve(directory,file),'utf8'));
  const battle=await read('icarus-cinder-battle.json');
  const facts=await read('native-facts.json');
@@ -64,6 +64,14 @@ async function verifyIcarusCinder(pool,directory,published,candidate){
  assert.equal(battle.boss,'cinder-terraces-warden');
  assert.equal(battle.level,60);
  assert.equal(battle.configDigest,published.digest);
+ assert.equal(battle.fixtureAssisted,fixture!==null);
+ const performance=battle.performance;
+ assert.ok(performance?.samples>0&&performance.frameTimeP50Ms>0&&
+  performance.frameTimeP95Ms>=performance.frameTimeP50Ms&&performance.averageFps>0,
+  'The measured Cinder battle must contain positive wall-clock frame samples.');
+ assert.equal(performance.width,1280);
+ assert.equal(performance.height,720);
+ if(fixture)assert.notEqual(fixture.authoredDigest,published.digest);
 
  const {rows:[match]}=await pool.query(
   `SELECT m.account_id,m.status,m.pet_id,m.content_hash,m.level::int AS level,m.encounter_id,
@@ -116,6 +124,10 @@ async function verifyIcarusCinder(pool,directory,published,candidate){
  assert.equal(observed[0]?.action,'start');
  assert.ok(observed.some(receipt=>receipt.action==='swap'));
  assert.ok(byVersion.has(battle.terminalVersion));
+ const normal=observed.find(receipt=>receipt.normalAttack);
+ const skill=observed.find(receipt=>receipt.action==='skill');
+ const bossAttack=observed.find(receipt=>receipt.bossAttack);
+ const cascade=observed.find(receipt=>receipt.cascades>1);
  const fire=observed.find(receipt=>receipt.action==='fireZone');
  const ultimate=observed.find(receipt=>receipt.action==='ultimate');
  const fireZoneTerminalCommit=!!fire&&['won','lost'].includes(fire.phase);
@@ -155,11 +167,18 @@ async function verifyIcarusCinder(pool,directory,published,candidate){
  }
  assert.ok(new Set(frames.map(frame=>frame.sha256)).size>=3);
  await writeFile(resolve(directory,'icarus-cinder-verification.json'),JSON.stringify({
-  status:battle.status,candidate,published,match,outcome:battle.outcome,
-  coverage:{fireZoneCommitted:!!fire,fireZoneActiveAfterCommit,fireZoneTerminalCommit,fireZonePresented,
+  status:battle.status,candidate,published,fixture,match,outcome:battle.outcome,
+  coverage:{normalAttackVersion:normal?.version,skillVersion:skill?.version,bossAttackVersion:bossAttack?.version,
+   multiWaveCascadeVersion:cascade?.version,fireZoneCommitted:!!fire,fireZoneActiveAfterCommit,fireZoneTerminalCommit,fireZonePresented,
    ultimateCommitted:!!ultimate,ultimatePresented:!!ultimate?.liveActionCue},
-  observed,frames,
+  observed,frames,performance,
  },null,2)+'\n',{mode:0o600});
+ if(fixture){
+  assert.ok(normal&&skill&&fireZonePresented&&ultimate?.liveActionCue&&bossAttack&&cascade,
+   'The Cinder fixture requires normal attack, skill, active FIRE_ZONE, Ultimate, Boss attack and a multi-wave cascade.');
+  assert.ok(normal.version<skill.version&&skill.version<fire.version&&fire.version<ultimate.version,
+   'The capture must establish normal attack and Skill before the major actions.');
+ }
  console.log('Icarus Cinder '+battle.status+' ('+battle.outcome+'). Evidence: '+resolve(directory,'icarus-cinder-verification.json'));
 }
 
@@ -177,7 +196,8 @@ process.once('SIGTERM',stop);
 try{
  const mode=process.argv[2]??'functional';
  const interactiveIcarus=mode==='--icarus-cinder-campaign';
- const captureCinder=mode==='--icarus-cinder-capture';
+ const captureCinderFixture=mode==='--icarus-cinder-capture-fixture';
+ const captureCinder=mode==='--icarus-cinder-capture'||captureCinderFixture;
  const capture=mode==='--shared-capture';
  const captureNature=mode==='--shared-nature-capture';
  const captureFireZone=mode==='--icarus-fire-zone-capture';
@@ -191,6 +211,7 @@ try{
   '--shared':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-cinder-campaign':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-cinder-capture':'arena8-coop-shared-rng-v1.candidate.json',
+  '--icarus-cinder-capture-fixture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-nature-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-fire-zone-capture':'arena8-coop-shared-rng-v1.candidate.json',
@@ -262,7 +283,37 @@ try{
   ghost.maxHp=encounterDurationFixture.fixtureMaxHp;
  }
  const validator=new EngineGameplayBundleValidator(binary);
- const published=await installGameplayConfig(pool,ruleset,bundle,validator,'system:local-functional-play');
+ let cinderFixture=null;
+ if(captureCinderFixture){
+  const authored=await validator.validate(ruleset,bundle);
+  const boss=bundle.bosses.find(entry=>entry.id==='cinder-terraces-warden');
+  assert.equal(bundle.schemaVersion,6);
+  assert.ok(boss&&boss.mapId==='cinder-terraces');
+  const tiles=bundle.board.functionalTiles;
+  const authoredInputs={
+   configId:bundle.configId, manaPerTile:tiles.manaPerTile, ragePerTile:tiles.ragePerTile,
+   special:{...tiles.special}, bossMaxHp:boss.maxHp, bossAttack:boss.attack, attackModel:{...boss.attackModel},
+  };
+  bundle.configId='arena8-private-icarus-cinder-capture-v1';
+  tiles.manaPerTile=34;
+  tiles.ragePerTile=34;
+  tiles.special.mana=34;
+  tiles.special.rage=34;
+  boss.maxHp=2300;
+  boss.attack=18;
+  boss.attackModel.baseDamage=18;
+  boss.attackModel.perRoundDamage=2;
+  cinderFixture={
+   purpose:'Private capture: accelerate skill resources and bound the time of the Pyrecrown encounter',
+   authoredDigest:authored.digest, authoredInputs,
+   fixtureInputs:{
+    configId:bundle.configId, manaPerTile:tiles.manaPerTile, ragePerTile:tiles.ragePerTile,
+    special:{...tiles.special}, bossMaxHp:boss.maxHp, bossAttack:boss.attack, attackModel:{...boss.attackModel},
+   },
+  };
+ }
+ const published=await installGameplayConfig(pool,ruleset,bundle,validator,
+  captureCinderFixture?'system:private-icarus-cinder-capture':'system:local-functional-play');
  if(!published.created)throw Error('Expected an empty local gameplay configuration store');
  console.log('Published local functional gameplay version '+published.version+' ('+published.digest+')');
 
@@ -288,12 +339,13 @@ try{
  const endpoint=await app.http.listen({host:'127.0.0.1',port:0});
  if(!stopping){
   phase='Unity development player';
-  console.log((captureCinder?'Recording the packaged native Icarus Cinder Warden battle.':captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
+  console.log((captureCinderFixture?'Recording fixture-assisted Icarus versus Pyrecrown with accelerated resources and adjusted Boss stats.':captureCinder?'Recording the packaged native Icarus Cinder Warden battle.':captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
   player=spawn(playerBinary,[
    '-force-glcore','-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
    ...(interactiveIcarus?['-aetheria-icarus-cinder-campaign']:[]),
    ...(captureCinder?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-cinder-capture']:[]),
+   ...(captureCinderFixture?['-aetheria-icarus-cinder-capture-fixture']:[]),
    ...(captureIcarus&&!captureFireZone?['-aetheria-icarus-ultimate']:[]),
    ...(captureFireZone?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-fire-zone']:
     captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
@@ -328,7 +380,7 @@ try{
   if(!stopping&&code!==0)throw Error('Check the local player log');
   if(captureCinder&&!stopping){
    phase='verify packaged Icarus Cinder match and settlement';
-   await verifyIcarusCinder(pool,directory,published,candidate);
+   await verifyIcarusCinder(pool,directory,published,candidate,cinderFixture);
   }
   if(captureFireZone&&!stopping){
    phase='verify packaged committed FIRE_ZONE';
