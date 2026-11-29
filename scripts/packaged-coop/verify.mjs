@@ -117,9 +117,10 @@ if(version===2){
  water.equippedMaxHp=swapped.state.participants[0].maxHp;
 }
 const log=(await readFile(join(root,'backend.log'),'utf8')).split('\n');
-const outcome=log.find(line=>line.startsWith('reward rows verified '));
-assert.ok(outcome);
-const report=JSON.parse(outcome.slice('reward rows verified '.length));
+// Older retained runs used the reward-specific label for the same outcome.
+const outcome=log.map(line=>line.match(/^(?:Packaged backend verified|reward rows verified) (.+)$/)).find(Boolean);
+assert.ok(outcome, 'Missing verified backend outcome');
+const report=JSON.parse(outcome[1]);
 assert.equal(report.result,'PASS');
 assert.ok(report.scenarios.includes('packaged-player-consumed-a-native-admission-in-the-equipped-water-allocation'));
 if(advancedWater)assert.ok(report.scenarios.includes('packaged-host-scored-an-authored-frost-group-and-committed-chill'));
