@@ -10,6 +10,7 @@ using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Profiling;
 using UnityEngine.Rendering;
+using UnityEngine.UIElements;
 
 namespace Aetheria.Icarus
 {
@@ -66,6 +67,7 @@ namespace Aetheria.Icarus
         [SerializeField] private AnimationClip[] actionClips;
         private readonly Queue<(ActionCue cue, Vector3? target)> pendingActions = new();
         private float actionEndsAt, summonAt;
+        private IcarusUltimateCinematic ultimateCinematic;
         private Vector3 offset;
         private Quaternion restRotation;
         private float revealUntil;
@@ -165,6 +167,7 @@ namespace Aetheria.Icarus
         {
             pendingActions.Clear();
             actionEndsAt = 0;
+            ultimateCinematic?.Finish();
             CompleteSummon();
             if (animator != null && animator.isActiveAndEnabled)
             {
@@ -194,6 +197,18 @@ namespace Aetheria.Icarus
             else if (pendingActions.Count < 4 && (cue != ActionCue.Damage ||
                 !pendingActions.Any(action => action.cue == ActionCue.Damage)))
                 pendingActions.Enqueue((cue, target));
+        }
+
+        public void PlayCommittedUltimate(Vector3 target, VisualElement battleHud, bool reducedMotion, bool impactCommitted)
+        {
+            if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)ActionCue.Ultimate) return;
+            pendingActions.Clear();
+            CompleteSummon();
+            SetCommittedWingCue();
+            StartAction(ActionCue.Ultimate, target);
+            if (reducedMotion) return;
+            ultimateCinematic ??= gameObject.AddComponent<IcarusUltimateCinematic>();
+            ultimateCinematic.Begin(Camera.main, forwardFrame, PracticeHeadHeight(), target, battleHud, impactCommitted);
         }
 
         private void StartAction(ActionCue cue, Vector3? target)
