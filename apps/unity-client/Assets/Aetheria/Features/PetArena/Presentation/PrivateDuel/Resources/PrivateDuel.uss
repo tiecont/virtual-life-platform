@@ -1,0 +1,56 @@
+.private-duel {
+    flex-grow: 1;
+    background-color: rgb(30, 40, 48);
+    color: rgb(241, 243, 235);
+}
+.private-duel .coop-panel {
+    flex-grow: 1;
+}
+.private-duel .battle-stage {
+    flex-grow: 1;
+    background-color: rgba(0, 0, 0, 0);
+}
+.private-duel .battle-board {
+    background-color: rgb(19, 27, 34);
+    border-color: rgb(86, 107, 111);
+    border-radius: 8px;
+}
+.private-duel .battle-board .battle-cell {
+    background-color: rgb(38, 49, 57);
+    border-color: rgb(54, 67, 72);
+}
+.private-duel .battle-board .battle-cell:hover {
+    border-color: rgb(144, 172, 176);
+}
+.private-duel .private-duel-side {
+    padding: 12px;
+    align-items: stretch;
+}
+.private-duel-name {
+    color: rgb(238, 240, 231);
+    font-size: 17px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+.private-duel-stats {
+    font-size: 13px;
+    white-space: normal;
+    -unity-text-align: upper-center;
+    color: rgb(195, 211, 209);
+}
+.private-duel-pose {
+    height: 220px;
+    margin-top: 44px;
+}
+.private-duel-actor-art, .private-duel-effect {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+.private-duel #private-duel-return-board {
+    background-color: rgb(37, 52, 61);
+    color: rgb(241, 243, 235);
+}

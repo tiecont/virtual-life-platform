@@ -62,11 +62,16 @@ namespace Aetheria.PetArena.Presentation
         private float RowStride => overlay.WorldToLocal(cells[Side].worldBound.position).y -
             overlay.WorldToLocal(cells[0].worldBound.position).y;
 
-        public bool Play(VisualElement root, CoopNativeView previous, CoopNativeView next, Action onMatch)
+        public bool Play(VisualElement root, CoopNativeView previous, CoopNativeView next, Action onMatch) =>
+            Play(root, previous.Board, next.BoardMotion, onMatch);
+
+        public bool Play(VisualElement root, IReadOnlyList<CoopNativeView.Tile> previous,
+            CoopNativeView.BoardTransition motion, Action onMatch)
         {
             Clear();
             var board = root.Q("coop-board");
-            if (board == null || next.BoardMotion == null || !BuildStages(previous, next.BoardMotion)) return false;
+            if (board == null || previous?.Count != CoopNativeView.Cells || motion == null ||
+                !BuildStages(previous, motion)) return false;
             var grid = Enumerable.Range(0, CoopNativeView.Cells)
                 .Select(index => board.Q<Button>(CoopNativePresentation.CellPrefix + index)).ToArray();
             if (grid.Any(cell => cell == null)) return false;
@@ -85,9 +90,9 @@ namespace Aetheria.PetArena.Presentation
             return true;
         }
 
-        private bool BuildStages(CoopNativeView previous, CoopNativeView.BoardTransition motion)
+        private bool BuildStages(IReadOnlyList<CoopNativeView.Tile> previous, CoopNativeView.BoardTransition motion)
         {
-            var current = previous.Board.ToArray();
+            var current = previous.ToArray();
             if (current.Any(tile => tile?.Kind == null)) return false;
             var swap = current.Select((tile, cell) => new Move(tile, cell,
                 cell == motion.First ? motion.Second : cell == motion.Second ? motion.First : cell));
