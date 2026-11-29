@@ -110,6 +110,7 @@ namespace Aetheria.Icarus
         }
 
         public bool HasPrivateArrow => privateArrow != null && privateArrow.Ready;
+        public bool HasPrivateUltimatePhoenix => HasPrivateArrow && privateArrow.HasPhoenix;
 
         public bool IsPerformingAction => actionEndsAt != 0 || pendingActions.Count > 0;
 
@@ -338,7 +339,7 @@ namespace Aetheria.Icarus
             SetCommittedWingCue(reducedMotion);
             privateArrow?.Complete();
             PresentPendingActionMoment();
-            StartAction(ActionCue.Ultimate, target, HasPrivateArrow ? presentImpact : null);
+            StartAction(ActionCue.Ultimate, target, HasPrivateArrow ? presentImpact : null, releasePhoenix: true);
             if (!HasPrivateArrow && presentImpact != null)
             {
                 presentActionMoment = presentImpact;
@@ -363,7 +364,7 @@ namespace Aetheria.Icarus
         }
 
         private void StartAction(ActionCue cue, Vector3? target, Action presentImpact, float playbackRate = 1f,
-            bool? reducedWingMotion = null)
+            bool? reducedWingMotion = null, bool releasePhoenix = false)
         {
             if (reducedWingMotion.HasValue) SetCommittedWingCue(reducedWingMotion.Value);
             animator.SetBool(Walking, false);
@@ -396,7 +397,7 @@ namespace Aetheria.Icarus
                     ActionCue.Rage => .86f,
                     _ => .68f
                 };
-                privateArrow.Load(target.Value, release, travel / playbackRate, length, presentImpact);
+                privateArrow.Load(target.Value, release, travel / playbackRate, length, presentImpact, releasePhoenix);
             }
             else
             {

@@ -39,7 +39,7 @@ namespace Aetheria.Editor
             public IcarusBowGripFit.Evidence gripFit;
             public IcarusRigidWingPose.Evidence wingArticulation;
             public string privateCinderWardenSha256 = WardenHash;
-            public string privateCinderScoreSha256, privateSolarArrowSha256;
+            public string privateCinderScoreSha256, privateSolarArrowSha256, privateUltimatePhoenixSha256;
             public bool privatePlazaCompanion;
             public IcarusFirstPlayablePerformance.ClipEvidence[] actionClipEvidence;
             public string[] bodyClips, outstandingCombatClips, limitations;
@@ -64,18 +64,10 @@ namespace Aetheria.Editor
                     throw new ArgumentException("Provide the verified SHA-256 in " + scoreHashVariable);
                 RequireHash(score, scoreHash);
             }
-            const string arrowPathVariable = "AETHERIA_ICARUS_SOLAR_ARROW";
-            const string arrowHashVariable = "AETHERIA_ICARUS_SOLAR_ARROW_SHA256";
-            string arrowArtwork = Environment.GetEnvironmentVariable(arrowPathVariable);
-            string arrowHash = Environment.GetEnvironmentVariable(arrowHashVariable);
-            if (!string.IsNullOrEmpty(arrowArtwork) || !string.IsNullOrEmpty(arrowHash))
-            {
-                arrowArtwork = RequireAbsolute(arrowPathVariable);
-                if (!System.Text.RegularExpressions.Regex.IsMatch(arrowHash ?? "", "^[0-9a-f]{64}$") ||
-                    !string.Equals(Path.GetExtension(arrowArtwork), ".png", StringComparison.OrdinalIgnoreCase))
-                    throw new ArgumentException("Provide the solar arrow PNG and its verified SHA-256.");
-                RequireHash(arrowArtwork, arrowHash);
-            }
+            var arrowArtwork = OptionalShotPng("AETHERIA_ICARUS_SOLAR_ARROW", out var arrowHash);
+            var phoenixArtwork = OptionalShotPng("AETHERIA_ICARUS_ULTIMATE_PHOENIX", out var phoenixHash);
+            if (phoenixArtwork != null && arrowArtwork == null)
+                throw new ArgumentException("The Ultimate phoenix also requires the solar arrow PNG for its nock.");
             string revision = Environment.GetEnvironmentVariable("AETHERIA_ICARUS_BUILD_REVISION");
             if (!System.Text.RegularExpressions.Regex.IsMatch(revision ?? "", "^[0-9a-f]{40}$"))
                 throw new ArgumentException("Provide the full source revision.");
@@ -230,8 +222,13 @@ namespace Aetheria.Editor
                 actor.Bind(animator, vrm, audio, bindings, revision, body.transform,
                     Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray(), wingPose, idle, heldIdle, originalBowMesh);
                 actor.SetBowEquipped(false);
-                if (!string.IsNullOrEmpty(arrowArtwork))
-                    StageSolarArrow(arrowArtwork, arrowHash, staging, actor, bow);
+                if (arrowArtwork != null)
+                {
+                    var arrowMaterial = StageShotMaterial(arrowArtwork, arrowHash, staging + "/SolarArrow");
+                    var phoenixMaterial = phoenixArtwork == null ? null :
+                        StageShotMaterial(phoenixArtwork, phoenixHash, staging + "/UltimatePhoenix");
+                    BindSolarArrow(actor, bow, arrowMaterial, phoenixMaterial);
+                }
                 controller.InstallPrivateIcarus(actor);
                 StagePlazaCompanion(staging, actor);
                 if (actor.gameObject.scene != scene)
@@ -245,6 +242,8 @@ namespace Aetheria.Editor
                 if (!stagedActor || !stagedActor.gameObject.activeInHierarchy)
                     throw new InvalidDataException($"Private scene {reopened.path} has no active native actor " +
                         $"(serialized actor: {stagedActor}, roots: {string.Join(", ", reopened.GetRootGameObjects().Select(root => root.name))}).");
+                if (phoenixArtwork != null && !stagedActor.HasPrivateUltimatePhoenix)
+                    throw new InvalidDataException("The saved private scene lost the authorized Ultimate phoenix.");
                 var executable = Path.Combine(target, "Aetheria");
                 var scenes = new[] { privateScene }.Concat(ProjectScenes.PlayerScenes.Where(
                     path => path != PetArenaMvpSceneBuilder.ScenePath)).ToArray();
@@ -254,6 +253,7 @@ namespace Aetheria.Editor
                 var record = new AssemblyRecord {
                     privateBowProfileSha256 = Hash(profilePath),
                     privateCinderScoreSha256 = scoreHash, privateSolarArrowSha256 = arrowHash,
+                    privateUltimatePhoenixSha256 = phoenixHash,
                     privatePlazaCompanion = true,
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
                     dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
@@ -409,12 +409,27 @@ namespace Aetheria.Editor
             finally { Object.DestroyImmediate(source); }
         }
 
-        static void StageSolarArrow(string source, string digest, string staging,
-            IcarusFirstPlayableActor actor, GameObject bow)
+        static string OptionalShotPng(string variable, out string digest)
         {
-            var path = Stage(source, digest, staging + "/SolarArrow.png");
+            var source = Environment.GetEnvironmentVariable(variable);
+            digest = Environment.GetEnvironmentVariable(variable + "_SHA256");
+            if (string.IsNullOrEmpty(source) && string.IsNullOrEmpty(digest)) return null;
+            source = RequireAbsolute(variable);
+            if (!System.Text.RegularExpressions.Regex.IsMatch(digest ?? "", "^[0-9a-f]{64}$") ||
+                !string.Equals(Path.GetExtension(source), ".png", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("Provide the PNG and its verified SHA-256 in " + variable);
+            RequireHash(source, digest);
+            using var png = new BinaryReader(File.OpenRead(source));
+            if (!png.ReadBytes(8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }))
+                throw new InvalidDataException("Invalid PNG signature for " + variable);
+            return source;
+        }
+
+        static Material StageShotMaterial(string source, string digest, string asset)
+        {
+            var path = Stage(source, digest, asset + ".png");
             if (AssetImporter.GetAtPath(path) is not TextureImporter importer)
-                throw new InvalidDataException("The solar arrow did not import as a texture.");
+                throw new InvalidDataException("Could not import projectile artwork as a texture: " + path);
             importer.isReadable = true;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.maxTextureSize = 8192;
@@ -422,6 +437,9 @@ namespace Aetheria.Editor
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.SaveAndReimport();
             var texture = Asset<Texture2D>(path);
+            importer.GetSourceTextureWidthAndHeight(out var sourceWidth, out var sourceHeight);
+            if (texture.width != sourceWidth || texture.height != sourceHeight)
+                throw new InvalidDataException("Projectile import changed the artwork resolution: " + path);
             var pixels = texture.GetPixels32();
             var transparent = pixels.Any(pixel => pixel.a < 16);
             int minX = texture.width, minY = texture.height, maxX = -1, maxY = -1;
@@ -438,20 +456,24 @@ namespace Aetheria.Editor
             }
             int width = maxX - minX + 1, height = maxY - minY + 1;
             if (width <= 0 || height <= 0 || width <= height)
-                throw new InvalidDataException("The solar arrow must contain a horizontal, visible shot on transparency or black.");
+                throw new InvalidDataException("Projectile artwork needs a visible horizontal shot on transparency or black: " + path);
             var textureWidth = texture.width;
             var textureHeight = texture.height;
             importer.isReadable = false;
             importer.SaveAndReimport();
             var shader = Asset<Shader>("Assets/Aetheria/ArtStudies/Icarus/PrivateSolarArrow.shader");
-            var material = new Material(shader) { name = "Icarus solar arrow" };
+            var material = new Material(shader) { name = Path.GetFileName(asset) };
             material.SetTexture("_BaseMap", Asset<Texture2D>(path));
             material.SetVector("_Crop", new Vector4((float)minX / textureWidth, (float)minY / textureHeight,
                 (float)width / textureWidth, (float)height / textureHeight));
             material.SetFloat("_MaskBlack", transparent ? 0 : 1);
             material.SetFloat("_Aspect", (float)height / width);
-            AssetDatabase.CreateAsset(material, staging + "/SolarArrow.mat");
+            AssetDatabase.CreateAsset(material, asset + ".mat");
+            return material;
+        }
 
+        static void BindSolarArrow(IcarusFirstPlayableActor actor, GameObject bow, Material arrow, Material phoenix)
+        {
             var stringRenderer = bow.GetComponentsInChildren<SkinnedMeshRenderer>(true)
                 .Single(renderer => renderer.name == "BowString" && renderer.sharedMesh.blendShapeCount == 1);
             var rest = stringRenderer.sharedMesh.vertices;
@@ -463,8 +485,8 @@ namespace Aetheria.Editor
             if (peak <= .0001f || nock.Length == 0 || drawWeight <= 0)
                 throw new InvalidDataException("The native bowstring has no measured nock.");
             var effect = actor.gameObject.AddComponent<IcarusPrivateArrow>();
-            effect.Bind(material, stringRenderer, nock.Aggregate(Vector3.zero, (sum, index) => sum + rest[index]) / nock.Length,
-                nock.Aggregate(Vector3.zero, (sum, index) => sum + deltas[index]) / nock.Length, drawWeight);
+            effect.Bind(arrow, stringRenderer, nock.Aggregate(Vector3.zero, (sum, index) => sum + rest[index]) / nock.Length,
+                nock.Aggregate(Vector3.zero, (sum, index) => sum + deltas[index]) / nock.Length, drawWeight, phoenix);
             actor.BindPrivateArrow(effect);
         }
 

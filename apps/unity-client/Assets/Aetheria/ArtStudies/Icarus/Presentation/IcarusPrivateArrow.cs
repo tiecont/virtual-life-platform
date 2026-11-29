@@ -7,29 +7,33 @@ namespace Aetheria.Icarus
     [DisallowMultipleComponent]
     public sealed class IcarusPrivateArrow : MonoBehaviour
     {
-        [SerializeField] private Material material;
+        [SerializeField] private Material material, ultimatePhoenix;
         [SerializeField] private SkinnedMeshRenderer bowstring;
         [SerializeField] private Vector3 nockRest, nockDraw;
         [SerializeField] private float drawWeight;
         private GameObject ribbon;
+        private MeshRenderer ribbonRenderer;
         private Mesh mesh;
         private Vector3 target, lastNock;
         private float loadAt, releaseAt, flightSeconds, flightStarted, flightLength;
-        private bool shotPending, flying, nockSampled;
+        private bool shotPending, flying, nockSampled, releasePhoenix;
         private Action impact;
         public bool Ready => material != null && bowstring != null;
+        internal bool HasPhoenix => ultimatePhoenix != null;
 
         public void Bind(Material artwork, SkinnedMeshRenderer nativeBowstring, Vector3 rest,
-            Vector3 draw, float fullDrawWeight)
+            Vector3 draw, float fullDrawWeight, Material phoenix = null)
         {
             material = artwork;
+            ultimatePhoenix = phoenix;
             bowstring = nativeBowstring;
             nockRest = rest;
             nockDraw = draw;
             drawWeight = fullDrawWeight;
         }
 
-        internal void Load(Vector3 destination, float release, float travel, float length, Action onImpact)
+        internal void Load(Vector3 destination, float release, float travel, float length, Action onImpact,
+            bool usePhoenix)
         {
             Cancel();
             if (!Ready) return;
@@ -38,6 +42,7 @@ namespace Aetheria.Icarus
             loadAt = release * .25f;
             flightSeconds = travel;
             flightLength = length;
+            releasePhoenix = usePhoenix && HasPhoenix;
             impact = onImpact;
             shotPending = true;
         }
@@ -88,7 +93,7 @@ namespace Aetheria.Icarus
 
         internal void Cancel()
         {
-            shotPending = flying = nockSampled = false;
+            shotPending = flying = nockSampled = releasePhoenix = false;
             impact = null;
             if (ribbon != null) ribbon.SetActive(false);
         }
@@ -99,10 +104,16 @@ namespace Aetheria.Icarus
             if (ribbon == null) CreateRibbon();
             var axis = direction.normalized;
             var camera = Camera.main;
-            var facing = camera != null ? camera.transform.position - point : Vector3.up;
+            var viewUp = camera != null ? camera.transform.up : Vector3.up;
+            var facing = camera != null ? (camera.orthographic ? -camera.transform.forward : camera.transform.position - point)
+                : Vector3.forward;
             var up = Vector3.Cross(facing, axis).normalized;
-            if (up.sqrMagnitude < .01f) up = Vector3.ProjectOnPlane(Vector3.up, axis).normalized;
-            if (up.sqrMagnitude < .01f) up = Vector3.right;
+            if (up.sqrMagnitude < .01f) up = Vector3.ProjectOnPlane(viewUp, axis).normalized;
+            if (up.sqrMagnitude < .01f) up = Vector3.ProjectOnPlane(Vector3.right, axis).normalized;
+            // +X follows the flight while +Y remains upright on either side of the camera.
+            if (Vector3.Dot(up, viewUp) < 0) up = -up;
+            var artwork = flying && releasePhoenix ? ultimatePhoenix : material;
+            if (ribbonRenderer.sharedMaterial != artwork) ribbonRenderer.sharedMaterial = artwork;
             var frame = ribbon.transform;
             frame.SetPositionAndRotation(point, Quaternion.LookRotation(Vector3.Cross(axis, up), up));
             frame.localScale = new Vector3(length, length, 1f);
@@ -121,10 +132,10 @@ namespace Aetheria.Icarus
                 triangles = new[] { 0, 1, 2, 0, 2, 3 }
             };
             ribbon.AddComponent<MeshFilter>().sharedMesh = mesh;
-            var renderer = ribbon.AddComponent<MeshRenderer>();
-            renderer.sharedMaterial = material;
-            renderer.shadowCastingMode = ShadowCastingMode.Off;
-            renderer.receiveShadows = false;
+            ribbonRenderer = ribbon.AddComponent<MeshRenderer>();
+            ribbonRenderer.sharedMaterial = material;
+            ribbonRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            ribbonRenderer.receiveShadows = false;
         }
 
         private void OnDisable() => Cancel();
