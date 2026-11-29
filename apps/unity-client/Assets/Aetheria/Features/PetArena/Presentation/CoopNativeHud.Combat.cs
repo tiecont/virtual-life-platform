@@ -41,7 +41,8 @@ namespace Aetheria.PetArena.Presentation
             if (combatCenter != null && CanShowCombatBeat)
             {
                 combatCenter.SetEnabled(false);
-                var ability = receipt.Coop.Abilities.FirstOrDefault(entry => entry.Kind == receipt.CommittedCoopAction);
+                var abilityKind = receipt.HasCommittedFireZone ? CoopNativeView.FireZone : receipt.CommittedCoopAction;
+                var ability = receipt.Coop.Abilities.FirstOrDefault(entry => entry.Kind == abilityKind);
                 var title = ability != null ? CoopNativePresentation.AbilityTitle(receipt.Coop, ability.Kind, ability) :
                     normal ? CampaignLocale.Text("battle.normal_attack", "Normal attack") :
                     CampaignLocale.Text("battle.boss_attack", "Boss attack");
