@@ -1183,8 +1183,8 @@
       "id": "VL-171",
       "privateCinderProduction": {
         "stage": "P0 private candidate; owner H1–H4 review remains open",
-        "sourceRevision": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166",
-        "linuxVerification": {
+        "sourceRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+        "priorLinuxVerification": {
           "playerBuild": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166. Unity 6000.3.14f1 preparation and private Linux build passed with the fitted Icarus and Pyrecrown Warden. The packer verified the executable and packaged data against assembly.json.",
           "rustBuild": "73f7a7259027871c868c1ffabf479a98f30f2baf",
           "archive": "artifacts/icarus-first-playable/Icarus-Cinder-P0-5ae4f6f9-linux.tar.gz",
@@ -1198,6 +1198,25 @@
           "portableFireZone": "A second launch from the extracted archive, run-CTJWkp, showed FIRE_ZONE on the active board at version 3. A swap ended the fight in defeat at version 4 and the match settled. The terminal-turn-only FIRE_ZONE capture correction has receipt-based regression coverage; these two portable runs did not exercise that branch.",
           "otherUltimate": "61f5cf4e native Ghost encounter. Server committed Ultimate and HUD returned. Separate 4.625-second focused recording with captured game audio.",
           "localChecks": "Unity 5ae4f6f9 EditMode 108 passed. PlayMode 62 passed and two disposable-database smoke tests skipped. Focused governance 12/12. Integration checkout governance consistency and plan summary passed, all 219 governance and 26 harness tests passed after building the workspace packages."
+        },
+        "battlePresentationTrial": {
+          "unityRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+          "launcherRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+          "archive": "artifacts/icarus-first-playable/Icarus-Cinder-P0-351eea02-linux.tar.gz",
+          "archiveSha256": "347c6173a72bfbf7af3dff4ceed5c893bcb1ec71bc2584ba141c611df9fcdb01",
+          "offlineFilm": "The private --cinematic launcher opens a native Unity stage with both source characters, the solar arrow and the Cinder score. Click Play or press Space on the visible stage, R replays and Esc exits. It runs outside the match session.",
+          "scope": "Private Cinder framing, native eye tracking, armed battle idle, bow draw and recoil, Warden breathing and crown movement, phoenix lights and embers. Camera and HUD follow committed Start and Ultimate. The turn clock and solo rules still use the published gameplay bundle.",
+          "liveCinder": "Extracted --capture. Level-60 Icarus fought Pyrecrown on the unchanged published 3869f10f bundle. The fight ended in a settled defeat. FIRE_ZONE committed on the terminal action, so no continuing zone or earned Ultimate was shown. Footage and the Nest/Rust settlement receipt are in artifacts/icarus-first-playable/cinder-portable-351eea02/.",
+          "earnedUltimate": "The extracted --ultimate launcher ran a real Ghost test encounter. Version 8 advanced to 9, rage fell from 100 to 5 and target HP from 620 to 271. Reconnect read version 9. The Ghost opponent is a temporary mesh. Footage and the server receipt are in artifacts/icarus-first-playable/ghost-portable-351eea02/.",
+          "ownerReview": "artifacts/icarus-first-playable/Icarus-Pyrecrown-351eea02.html",
+          "battleCameraComparison": "artifacts/icarus-first-playable/evidence/cinder-board-before-after-351eea02.jpg",
+          "filmRecording": "artifacts/icarus-first-playable/film-portable-351eea02/cinematic-study-351eea02.mp4",
+          "filmVerification": "First take from the extracted 351eea02 Linux launcher at 1280x720. Space started from the visible stage. Native face, Warden, both actors, wing spread, tight draw, actual arrow flight, guarded impact and return were observed. R replayed, Esc exited with status 0. H.264/AAC 11.708s with the captured game mix raised 28dB. SHA-256 c6a7a759babcb5b010c7b9fcd122d6a06e71efb09118aa78fae582c5f5f82c90.",
+          "localVerification": "351eea02 direct Unity 6000.3.14f1 development build and extracted launcher check passed. EditMode 108 passed; PlayMode 62 passed and 2 disposable-database tests skipped. Governance 219/219 and harness 26/26. Both packaging scripts passed node --check. Gallery live summon and defeat restored the original finger pose (0 degrees).",
+          "h1Scope": "Owner authorized blink and focused expression on a private copy of the f1d2b65d native face for H1 review. The running battle uses the source head and eye bones.",
+          "facialStudy": "Private Blender 5.3 trial on the exact f1d2b65d source with separate Blink and Focus controls. The 18-frame close/reopen movie is 06b5e3a77fc32b1959a178f3b8bd2fb01a89da1b19b47cdafde5cf53c9cf8d68. Small iris flecks, an exaggerated lash curve, side seams and one near-collapsed triangle require a new orbital and lid topology pass. Not admitted.",
+          "handoffLocation": "Aetheria-Workspace/characters/icarus/h1-blink-focus-trial/lid-focus-motion.blend",
+          "approval": "H1 facial refinement and H2 accessory review open. The complete 16-action catalogue and the final flagship cinematic still require artistic review."
         },
         "sourceScope": "Private owned Icarus, fixed Cinder Warden, signed-in session, optional committed swap motion, separate FIRE_ZONE and Ultimate, synchronized impact and settlement. The published bundle controls combat.",
         "soloDifficulty": "Owner retained the fixed Warden difficulty for solo on 2026-11-29. Use the unchanged published bundle with digest 3869f10f06bb024cc117a8bbebccde8fec1d82dffd48a206cb03d713728fe54e. Level-60 solo Icarus lost all 48 measured Prismheart/Temporal simulations across six seeds and four policies. Keep private participant fixtures, measured simulations and actual outcomes separately labeled.",
@@ -1216,8 +1235,17 @@
           "review": "The rear surface is inferred from the single original painting. The owner reviews this candidate in motion."
         },
         "handleGrip": {
-          "nativeSource": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166",
-          "fit": "The central shaft beside the ruby is 18.39 by 19.03 mm inside an exposed 51.04 by 39.41 mm sleeve. The retained right-hand rig wraps the sleeve with an authored socket and 15 calibrated finger joints. The bow and hand source meshes are preserved.",
+          "privateDerivativeScope": "Owner approved a trial widening only the interior of a copy of the Phoenix Bow, with the front jewel face, texture and source file preserved. Visual approval of the result remains separate.",
+          "ownerReview": "The owner rejected the lower sleeve grip and finger deformation in the 5ae4f6f9 candidate. The hand goes inside the middle of the bow at ruby height, behind the visible ruby. When the bow vanishes, the native unarmed hand returns.",
+          "currentTrial": {
+            "unityRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+            "model": "Private copy of the Phoenix Bow with the rear shell relieved at the central ruby. The original front jewel and shaft, UV and index buffers were retained.",
+            "nativeReadback": "Index and thumb pads within 1.22 mm of the central gold shaft on the same rear side. All measured knuckles and palm samples concealed in the exterior projection. Palm clearance is 42.4 mm. This is two-pad support; a full opposing grip remains open.",
+            "privateCopySha256": "bbc6c44e36c70ee53b7aa91419ddbd473c6da643cabd51c1a7a4746edeed942b",
+            "assembly": "artifacts/icarus-first-playable/player-351eea02/assembly.json"
+          },
+          "historicalRejectedSleeveSource": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166",
+          "historicalRejectedSleeveFit": "The central shaft beside the ruby is 18.39 by 19.03 mm inside an exposed 51.04 by 39.41 mm sleeve. The retained right-hand rig wraps the sleeve with an authored socket and 15 calibrated finger joints. The bow and hand source meshes are preserved.",
           "calibration": "Unity 6000.3.14f1 replay of the selected pose on the actual source meshes found zero wrist, palm, finger, back-of-hand, string or ornament intersections. All five fingertips were within 1.70 to 2.10 mm of the exposed sleeve, and the thumb web was 1.65 mm away.",
           "assembly": "artifacts/icarus-first-playable/player-5ae4f6f9/assembly.json",
           "poseGallery": "At df96567d the private Linux review camera shows the grip from three angles at full draw. All grip, art and animation receipt fields match the packaged 5ae4f6f9 player. Rest and full draw: artifacts/icarus-first-playable/evidence/icarus-grip-5ae4f6f9.jpg. The numeric clearance is measured at rest. Owner H2 visual review is outstanding.",
