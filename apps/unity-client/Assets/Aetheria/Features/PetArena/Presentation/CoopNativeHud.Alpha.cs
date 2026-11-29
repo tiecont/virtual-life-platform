@@ -49,6 +49,7 @@ namespace Aetheria.PetArena.Presentation
             var documentRoot = document.rootVisualElement;
             documentRoot.EnableInClassList("alpha-battle-ui", alpha);
             if (!alpha) return;
+            presentation.Q("coop-actions")?.AddToClassList("alpha-ability-tray");
             var sheet = Resources.Load<StyleSheet>("AlphaBattle");
             if (sheet != null && !documentRoot.styleSheets.Contains(sheet)) documentRoot.styleSheets.Add(sheet);
 
@@ -118,17 +119,16 @@ namespace Aetheria.PetArena.Presentation
             if (view.BossId != alphaOpponentId)
             {
                 alphaOpponentId = view.BossId;
-                // The Fire Scout uses the exact shipped Wave D4 developer encounter portrait.
+                // Regular encounters use their element until a finished canonical Scout portrait is available.
                 alphaOpponentPortrait = view.BossId switch
                 {
-                    "cinder-terraces-regular" => Resources.Load<Texture2D>("WaveD4/Portraits/cinder-terraces-regular"),
+                    "cinder-terraces-regular" => Resources.Load<Texture2D>("WaveD4/Icons/element_fire"),
                     "tideglass-lagoon-regular" => Resources.Load<Texture2D>("WaveD4/Icons/element_water"),
                     _ => AlphaCampaignPortraits.Warden(view.BossId)
                 };
             }
             AddAlphaPortrait(presentation.Q("coop-seats"), alphaPetPortrait, "Race portrait");
-            var waterScout = view.BossId == "tideglass-lagoon-regular";
-            AddAlphaPortrait(presentation.Q("coop-opponents"), alphaOpponentPortrait, waterScout ? "Water" : null, waterScout);
+            AddAlphaPortrait(presentation.Q("coop-opponents"), alphaOpponentPortrait, scout ? Title(element, "Element") : null, scout);
             AddAlphaContact(member, alphaPetContact);
             AddAlphaContact(enemyPanel, alphaEnemyContact);
         }

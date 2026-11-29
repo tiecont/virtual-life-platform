@@ -283,6 +283,7 @@ async function main() {
       'Giải nén rồi nhấp đúp Aetheria Alpha.desktop. Nếu trình quản lý tệp hỏi quyền chạy, chọn cho phép. Có thể chạy ./start-alpha.sh.',
       'Bắt đầu tại Central Plaza. Chọn Pet, vào Fire hoặc Water bằng portal và nhận phần thưởng trong game theo luật đang được công bố cục bộ.',
       'Khi cửa sổ campaign chính đã mở, nhấp đúp Aetheria Add Local Player.desktop hoặc chạy ./start-alpha.sh --local-player để mở từng cửa sổ khách, tối đa bốn cửa sổ. Mỗi vị trí lưu phiên khách riêng. Đóng cửa sổ chính hoặc chuyển sang Pet Duel sẽ đóng các cửa sổ phụ.',
+      'Mở Settings tại Central Plaza để đổi tên, màu avatar, âm lượng, tắt tiếng, giảm chuyển động, hiệu ứng, tốc độ và ngôn ngữ.',
       'Chọn Pet Duel trong menu để mở sân đấu hai Pet. Chọn Central Plaza để trở về campaign. Mỗi chế độ có phiên khách riêng.',
       'Thoát sạch rồi mở lại để dùng phiên khách và tiến độ đã lưu. Dữ liệu campaign và duel được lưu trong hai Docker volumes riêng.',
       'Cần Linux x86-64, đồ họa Unity Linux, Docker Engine/Compose, image postgres:17.7-alpine đã có sẵn, OpenSSL, iproute2 và flock.',
@@ -291,7 +292,7 @@ async function main() {
     ] : duel ? [
       '# Aetheria · Pet Duel', '',
       'Giải nén rồi chạy ./start-duel.sh. Chọn một Pet để vào đấu trường. Đổi hai ngọc liền kề hoặc dùng kỹ năng khi đủ tài nguyên.',
-      'Chọn Play again ở màn kết quả để chơi lại hoặc đổi bên. Mute, Volume, Effects và Reduced motion ở thanh điều khiển.',
+      'Chọn Play again ở màn kết quả để chơi lại hoặc đổi bên. Trong gói Alpha, mở Settings từ Central Plaza để chỉnh âm thanh và hình ảnh.',
       'Gói phát triển riêng cho Linux x86-64 dùng Docker Engine/Compose, image postgres:17.7-alpine đã có sẵn, OpenSSL và iproute2.',
       'Chạy ./start-duel.sh --play-1080p để mở cửa sổ 1920 × 1080 hoặc dùng --check để kiểm tra phụ thuộc.',
       'Dữ liệu trong phiên nằm trong cơ sở dữ liệu cục bộ dùng một lần.',

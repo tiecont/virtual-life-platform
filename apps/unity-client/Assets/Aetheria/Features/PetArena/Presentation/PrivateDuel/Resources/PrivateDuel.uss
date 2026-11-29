@@ -202,11 +202,11 @@
     -unity-text-align: middle-center;
 }
 
-.private-duel-skill { padding-left: 24px; }
+.private-duel .battle-stage .alpha-ability-tray Button.private-duel-skill { padding-left: 31px; }
 .private-duel-skill-icon {
     position: absolute;
-    left: 2px;
-    top: 5px;
-    width: 22px;
-    height: 22px;
+    left: 5px;
+    top: 13px;
+    width: 25px;
+    height: 25px;
 }

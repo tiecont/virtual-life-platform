@@ -337,3 +337,33 @@
     flex-shrink: 0;
     height: 40px;
 }
+
+.battle-stage .alpha-ability-tray {
+    align-self: center;
+    flex-shrink: 0;
+    margin-top: 6px;
+}
+.battle-stage .alpha-ability-tray Button {
+    min-height: 54px;
+    margin: 2px 3px;
+    padding: 2px 7px;
+    background-color: rgb(31, 49, 65);
+    border-color: rgb(116, 156, 177);
+    color: rgb(251, 246, 223);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+.battle-stage .alpha-ability-tray Button:disabled {
+    opacity: 1;
+    background-color: rgb(37, 42, 54);
+    border-color: rgb(81, 90, 104);
+    color: rgb(186, 192, 200);
+}
+.battle-stage .alpha-ability-tray Button:enabled:hover,
+.battle-stage .alpha-ability-tray Button:focus {
+    border-color: rgb(243, 209, 135);
+    background-color: rgb(49, 69, 85);
+}
+.battle-stage .alpha-ability-tray .battle-primary-action {
+    flex-grow: 0.7;
+}

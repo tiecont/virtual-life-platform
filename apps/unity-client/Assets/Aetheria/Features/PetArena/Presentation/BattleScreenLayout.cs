@@ -59,6 +59,8 @@ namespace Aetheria.PetArena.Presentation
             var boardEdge = Mathf.Floor(Mathf.Min(704f, widthLimit, heightLimit) / 8f) * 8f;
             center.style.width = boardEdge;
             center[0].style.height = boardEdge;
+            var tray = center.Q(className: "alpha-ability-tray");
+            if (tray != null) tray.style.width = Mathf.Min(980f, viewport.x * .92f);
             stage.EnableInClassList("battle-compact", viewport.x < 960f);
             var upperMargin = 14f + Mathf.Max(0f, viewport.y - boardEdge - actionSpace) * .5f;
             stage.style.paddingTop = upperMargin;

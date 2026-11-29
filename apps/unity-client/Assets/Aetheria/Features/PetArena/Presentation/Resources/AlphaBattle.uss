@@ -16,7 +16,6 @@
 .alpha-battle-ui #coop-turn.alpha-turn-ready { color: rgb(255, 219, 142); }
 .alpha-battle-ui #coop-turn.alpha-turn-won { color: rgb(164, 248, 197); }
 .alpha-battle-ui #coop-turn.alpha-turn-lost { color: rgb(255, 187, 162); }
-.alpha-battle-ui #coop-jewel-speed { font-size: 12px; }
 
 .alpha-battle-ui .battle-stage .alpha-combat-card {
     padding: 11px 13px;

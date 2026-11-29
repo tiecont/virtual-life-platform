@@ -28,7 +28,7 @@ namespace Aetheria.PetArena.Presentation
             var palettes = new List<string>(AlphaPlayerPresentation.AvatarPalettes);
             var palette = new DropdownField(null, palettes, 0, PaletteCaption, PaletteCaption)
                 { name = "alpha-avatar-palette", tooltip = "Avatar palette" };
-            palette.style.width = 83;
+            palette.style.width = 144;
             palette.style.flexShrink = 0;
             var save = new Button { name = "alpha-avatar-save", text = "Save" };
             save.style.flexShrink = 0;

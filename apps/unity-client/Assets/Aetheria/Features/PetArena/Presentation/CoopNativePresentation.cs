@@ -196,6 +196,7 @@ namespace Aetheria.PetArena.Presentation
 
             var actions = new VisualElement { name = "coop-actions" };
             actions.AddToClassList("battle-actions");
+            if (view.IsPrivateDuel) actions.AddToClassList("alpha-ability-tray");
             var available = CoopNativePresenter.AvailableActions(view);
             var kinds = view.Abilities.Count == 0 ? new[] { "guard", "skill", "signature", "ultimate" } :
                 view.Abilities.Select(ability => ability.Kind).ToArray();
