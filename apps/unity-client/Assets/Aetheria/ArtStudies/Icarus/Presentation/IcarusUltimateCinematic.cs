@@ -9,10 +9,12 @@ namespace Aetheria.Icarus
     [DisallowMultipleComponent, DefaultExecutionOrder(400)]
     public sealed class IcarusUltimateCinematic : MonoBehaviour
     {
-        private const float ReturnStart = 1.61f;
-        private const float EncounterReturn = 1.25f;
-        private const float EncounterEnd = 1.72f;
-        private const float End = 2.02f;
+        private const float EncounterFaceEnd = .70f;
+        private const float EncounterBossEnd = 1.35f;
+        private const float EncounterEnd = 1.76f;
+        private const float UltimateFaceEnd = .52f;
+        private const float UltimateImpactEnd = 1.66f;
+        private const float UltimateEnd = 2.02f;
 
         private readonly struct Shot
         {
@@ -38,13 +40,12 @@ namespace Aetheria.Icarus
                 near = .035f;
             }
 
-            internal void LerpTo(Shot destination, Camera camera, float t)
+            internal void Apply(Camera camera)
             {
-                camera.transform.SetPositionAndRotation(Vector3.Lerp(position, destination.position, t),
-                    Quaternion.Slerp(rotation, destination.rotation, t));
-                camera.orthographicSize = Mathf.Lerp(orthographicSize, destination.orthographicSize, t);
-                camera.fieldOfView = Mathf.Lerp(fov, destination.fov, t);
-                camera.nearClipPlane = Mathf.Lerp(near, destination.near, t);
+                camera.transform.SetPositionAndRotation(position, rotation);
+                camera.orthographicSize = orthographicSize;
+                camera.fieldOfView = fov;
+                camera.nearClipPlane = near;
             }
         }
 
@@ -52,13 +53,13 @@ namespace Aetheria.Icarus
         private Camera view;
         private VisualElement hud;
         private Button skip;
-        private Shot original, follow;
+        private Shot original;
         private Transform subject, head;
         private IcarusPrivateArrow arrow;
         private NativeEye leftEye, rightEye;
         private Func<bool> encounterEnded;
         private Vector3 opponent;
-        private float started, height, followedAt, landedAt;
+        private float started, height;
         private bool running, encounter, impactCommitted, observedFlight;
 
         public static void BeginEncounter(IcarusFirstPlayableActor actor, Vector3 opponent,
@@ -92,7 +93,6 @@ namespace Aetheria.Icarus
             impactCommitted = affectsTarget;
             encounterEnded = shouldRestore;
             observedFlight = false;
-            landedAt = 0;
             arrow = GetComponent<IcarusPrivateArrow>();
             var vrm = actor.GetComponentInChildren<Vrm10Instance>(true);
             head = Bone(vrm, HumanBodyBones.Head);
@@ -164,7 +164,7 @@ namespace Aetheria.Icarus
         {
             if (!running) return;
             running = false;
-            if (view != null) original.LerpTo(original, view, 0);
+            if (view != null) original.Apply(view);
             view = null;
             leftEye.Restore();
             rightEye.Restore();
@@ -186,7 +186,7 @@ namespace Aetheria.Icarus
         {
             if (!running) return;
             float elapsed = Time.unscaledTime - started;
-            if (elapsed >= (encounter ? EncounterEnd : End) || view == null || subject == null ||
+            if (elapsed >= (encounter ? EncounterEnd : UltimateEnd) || view == null || subject == null ||
                 encounterEnded?.Invoke() == true || Input.GetKeyDown(KeyCode.Escape))
             {
                 Finish();
@@ -194,9 +194,8 @@ namespace Aetheria.Icarus
             }
             UpdateHud();
 
-            var attack = Vector3.ProjectOnPlane(opponent - subject.position, Vector3.up).normalized;
-            if (attack.sqrMagnitude < .1f) attack = subject.forward;
-            var side = Vector3.Cross(Vector3.up, attack);
+            var cameraSide = original.rotation * Vector3.back;
+            var screenRight = original.rotation * Vector3.right;
             var bodyFocus = subject.position + Vector3.up * (height * .67f);
             var eyeLine = head != null ? head.position + Vector3.up * (height * .075f) :
                 subject.position + Vector3.up * height;
@@ -208,58 +207,48 @@ namespace Aetheria.Icarus
                 if (eyesForward.sqrMagnitude > .5f)
                     faceForward = Vector3.Dot(eyesForward, faceForward) > 0 ? eyesForward : -eyesForward;
             }
-            var opponentFocus = opponent + Vector3.up * (height * (encounter ? .78f : .47f));
-            var face = Frame(eyeLine - Vector3.up * (height * .045f), faceForward * 1.62f - side * .42f, .175f);
-            var draw = Frame(bodyFocus + Vector3.up * (height * .055f), attack * 1.30f - side * 1.71f + Vector3.up * .12f, .70f);
-            var focus = Frame(opponentFocus, -attack * 1.92f - side * 1.21f + Vector3.up * .37f, .81f);
-            float gazeWeight = Blend(.10f, .32f) * (1 - Blend(.69f, .99f));
-            leftEye.Aim(faceForward, opponentFocus, gazeWeight);
-            rightEye.Aim(faceForward, opponentFocus, gazeWeight);
+            var faceEnd = encounter ? EncounterFaceEnd : UltimateFaceEnd;
+            float gazeWeight = Mathf.SmoothStep(0, 1, elapsed / .32f) *
+                (1 - Mathf.SmoothStep(0, 1, (elapsed - faceEnd) / .22f));
+            leftEye.Aim(faceForward, opponent, gazeWeight);
+            rightEye.Aim(faceForward, opponent, gazeWeight);
 
-            if (encounter)
-            {
-                // The Start animation and boss presentation run on their original clocks.
-                var midpoint = Vector3.Lerp(bodyFocus, opponentFocus, .5f);
-                var distance = Vector3.Distance(bodyFocus, opponentFocus);
-                var faceoff = Frame(midpoint, -side * Mathf.Max(2f, distance / height) + Vector3.up * .32f,
-                    Mathf.Max(.90f, distance / (height * Mathf.Max(1f, view.aspect) * 1.65f)));
-                if (elapsed < .40f) Move(original, face, .08f, .40f);
-                else if (elapsed < .86f) Move(face, focus, .46f, .86f);
-                else if (elapsed < EncounterReturn) Move(focus, faceoff, .97f, EncounterReturn);
-                else Move(faceoff, original, EncounterReturn, EncounterEnd);
-                return;
-            }
+            var boss = Frame(opponent, cameraSide * 2.8f, .96f);
+            var duoCenter = (bodyFocus + opponent) * .5f;
+            var horizontalGap = Mathf.Abs(Vector3.Dot(opponent - bodyFocus, screenRight)) / height;
+            var duoSize = Mathf.Max(.98f, (horizontalGap * .5f + .90f) / Mathf.Max(view.aspect, .6f));
+            var duo = Frame(duoCenter, cameraSide * Mathf.Max(3.2f, duoSize * 2.9f), duoSize);
 
-            var release = IcarusFirstPlayableActor.UltimateReleaseSeconds;
-            var impact = IcarusFirstPlayableActor.UltimateImpactSeconds;
-            if (arrow != null && arrow.TryGetFlightTip(out var tip))
+            // Cut between subjects. The face push, projectile tracking and Warden
+            // hold each keep their own subject centered throughout the shot.
+            if (elapsed < faceEnd)
             {
-                if (!observedFlight)
-                {
-                    observedFlight = true;
-                    followedAt = elapsed;
-                }
-                follow = Frame(Vector3.Lerp(tip, opponentFocus, .30f) + Vector3.up * (height * .16f),
-                    -attack * .88f - side * 2.08f + Vector3.up * .32f, .74f);
-                Move(draw, follow, followedAt, followedAt + .12f);
+                var push = Mathf.SmoothStep(0, 1, elapsed / faceEnd);
+                var towardCamera = Vector3.ProjectOnPlane(cameraSide, Vector3.up).normalized;
+                var offset = (faceForward * 1.62f + towardCamera * .28f).normalized;
+                Frame(eyeLine - Vector3.up * (height * .045f), offset * Mathf.Lerp(1.72f, 1.62f, push),
+                    Mathf.Lerp(.20f, .17f, push)).Apply(view);
             }
-            else if (elapsed < .38f) Move(original, face, .035f, .38f);
-            else if (elapsed < release) Move(face, draw, .46f, .91f);
-            else if (elapsed < ReturnStart)
+            else if (encounter)
             {
-                if (observedFlight && landedAt == 0)
-                {
-                    landedAt = elapsed;
-                    follow = new Shot(view);
-                }
-                if (observedFlight) Move(follow, impactCommitted ? focus : draw, landedAt, landedAt + .16f);
-                else Move(draw, impactCommitted ? focus : draw, release, impact);
+                (elapsed < EncounterBossEnd ? boss : duo).Apply(view);
             }
-            else Move(impactCommitted ? focus : draw, original, ReturnStart, End);
+            else if (arrow != null && arrow.TryGetFlightTip(out var tip))
+            {
+                observedFlight = true;
+                Frame(tip + Vector3.up * (height * .10f), cameraSide * 2.6f, .80f).Apply(view);
+            }
+            else if (elapsed < IcarusFirstPlayableActor.UltimateReleaseSeconds ||
+                (!observedFlight && elapsed < IcarusFirstPlayableActor.UltimateImpactSeconds))
+            {
+                Frame(bodyFocus + Vector3.up * (height * .05f), cameraSide * 2.6f, .77f).Apply(view);
+            }
+            else
+            {
+                (elapsed < UltimateImpactEnd && impactCommitted ? boss : duo).Apply(view);
+            }
 
             Shot Frame(Vector3 center, Vector3 offset, float size) => new(center, offset * height, size * height);
-            float Blend(float first, float last) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(first, last, elapsed));
-            void Move(Shot from, Shot to, float first, float last) => from.LerpTo(to, view, Blend(first, last));
         }
     }
 }
