@@ -22,10 +22,11 @@ const sessions = new Map([
   ['--capture', '--icarus-cinder-capture'],
   ['--ultimate', '--icarus-ultimate-capture'],
 ]);
-const allowed = [...sessions.keys(), '--check', '--check-files'];
+const film = mode === '--cinematic' || mode === '--cinematic-once';
+const allowed = [...sessions.keys(), '--check', '--check-files', '--cinematic', '--cinematic-once'];
 const within = path => path.startsWith(root + sep);
 assert.ok(process.platform === 'linux' && process.arch === 'x64', 'Gói này dành cho Linux x86-64.');
-assert.ok(allowed.includes(mode) && args.length <= (inside ? 2 : 1), 'Dùng ./start-icarus.sh [--check|--capture|--ultimate]');
+assert.ok(allowed.includes(mode) && args.length <= (inside ? 2 : 1), 'Dùng ./start-icarus.sh [--check|--capture|--ultimate|--cinematic]');
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.classification, 'DRAFT_ONLY / OFFLINE_ONLY / NO_GO_PUBLIC');
 assert.equal(process.versions.node, manifest.node);
@@ -90,6 +91,20 @@ function withDisposableDatabase() {
   for (const key of ['TEST_DATABASE_URL', 'DATABASE_URL', 'NODE_OPTIONS', 'NODE_PATH']) delete env[key];
   const child = spawn(process.execPath, [wrapper, process.execPath, fileURLToPath(import.meta.url), '--inside', mode],
     { cwd: root, env, stdio: 'inherit' });
+  return waitForPlayer(child);
+}
+
+function playCinderFilm() {
+  const env = { ...process.env };
+  for (const key of ['AETHERIA_WAVE1_API', 'AETHERIA_ARENA8_API', 'AETHERIA_ARENA8_NATIVE', 'AETHERIA_ARENA8_FUNCTIONAL'])
+    delete env[key];
+  const filmArgs = ['-aetheria-icarus-cinder-film'];
+  if (mode === '--cinematic-once') filmArgs.push('-aetheria-icarus-film-once');
+  return waitForPlayer(spawn(join(root, 'player', 'Aetheria'), filmArgs,
+    { cwd: root, env, stdio: 'inherit' }));
+}
+
+function waitForPlayer(child) {
   const terminate = signal => child.kill(signal);
   const onInt = () => terminate('SIGINT');
   const onTerm = () => terminate('SIGTERM');
@@ -115,10 +130,14 @@ try {
     await import('./play-linux-functional.mjs');
   } else {
     await verifyPackage();
-    if (mode !== '--check-files') verifyHost();
-    if (mode === '--check' || mode === '--check-files')
-      console.log('Icarus private Linux verified · Unity ' + manifest.unityRevision + ' · Rust ' + manifest.runtimeRevision);
-    else process.exitCode = await withDisposableDatabase();
+    if (film) {
+      process.exitCode = await playCinderFilm();
+    } else {
+      if (mode !== '--check-files') verifyHost();
+      if (mode === '--check' || mode === '--check-files')
+        console.log('Icarus private Linux verified · Unity ' + manifest.unityRevision + ' · Rust ' + manifest.runtimeRevision);
+      else process.exitCode = await withDisposableDatabase();
+    }
   }
 } catch (error) {
   console.error(error.message);
