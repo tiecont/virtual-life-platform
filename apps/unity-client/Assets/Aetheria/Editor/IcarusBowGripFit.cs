@@ -66,6 +66,7 @@ namespace Aetheria.Editor
             public string scope;
             public int sourceVertexCount, movedVertices, protectedRubyVertices, protectedCoreVertices;
             public int sourceTriangles, deliveredTriangles, unchangedExteriorFacingTriangles;
+            public int protectedRubyOcclusionFaces;
             public float maximumNativeXDeltaMeters, maximumYZDeltaMeters, maximumProtectedVertexDeltaMeters;
             public float minimumCoreToRearShellGapMeters, maximumCoreToRearShellGapMeters;
             public int rearShellGapSamples;
@@ -496,6 +497,8 @@ namespace Aetheria.Editor
             string path = AssetDatabase.GetAssetPath(original);
             if (!path.StartsWith("Assets/PrivateIcarusBuild-", StringComparison.Ordinal))
                 throw new InvalidDataException("A rear grip recess may be staged only on the private bow import.");
+            if (original.vertexCount != 4557 || sourceIndices.Length != 4653 * 3 || core.Length != 413 * 3)
+                throw new InvalidDataException("The private recess requires the original pinned Phoenix Bow topology.");
             var privateVertices = original.vertices;
             var corrected = Object.Instantiate(original);
             corrected.name = "Phoenix Bow — private rear grip recess";
@@ -516,6 +519,16 @@ namespace Aetheria.Editor
                 exteriorFacets++;
             }
 
+            // A +X projection of the pinned import locates these rear faces
+            // in front of unchanged ruby facets after compression. Keep them
+            // at their source positions so they cannot cover the outward art.
+            int[] rubyOcclusionFaces = {
+                934, 937, 939, 940, 941, 947, 954, 963, 1006, 1428, 1429, 1477,
+                4029, 4031, 4032, 4037, 4040, 4422, 4430, 4431
+            };
+            foreach (int face in rubyOcclusionFaces)
+                for (int vertex = 0; vertex < 3; vertex++)
+                    frontVertices.Add(sourceIndices[face * 3 + vertex]);
             var facts = new RearRecessEvidence {
                 scope = "owner-approved-private-BowBody-rear-recess",
                 sourceVertexCount = privateVertices.Length,
@@ -523,6 +536,7 @@ namespace Aetheria.Editor
                 protectedCoreVertices = coreVertices.Count,
                 protectedRubyVertices = frontVertices.Count,
                 unchangedExteriorFacingTriangles = exteriorFacets,
+                protectedRubyOcclusionFaces = rubyOcclusionFaces.Length,
                 originalMeshKept = true
             };
             const float rearPlane = .028f;
