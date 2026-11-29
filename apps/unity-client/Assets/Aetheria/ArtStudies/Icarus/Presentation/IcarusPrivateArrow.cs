@@ -52,7 +52,7 @@ namespace Aetheria.Icarus
             if (!shotPending) return;
             if (!flying)
             {
-                if (animationSeconds < loadAt && !forceRelease) return;
+                if (!forceRelease && (animationSeconds < loadAt || !bowstring.gameObject.activeInHierarchy)) return;
                 var strength = Mathf.Clamp01(bowstring.GetBlendShapeWeight(0) / drawWeight);
                 var point = bowstring.transform.TransformPoint(nockRest + nockDraw * strength);
                 if (animationSeconds < releaseAt && !forceRelease)

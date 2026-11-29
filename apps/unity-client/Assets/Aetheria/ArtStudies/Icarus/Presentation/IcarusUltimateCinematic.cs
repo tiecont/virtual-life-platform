@@ -12,7 +12,7 @@ namespace Aetheria.Icarus
         private const float EncounterFaceEnd = .70f;
         private const float EncounterBossEnd = 1.35f;
         private const float EncounterEnd = 1.76f;
-        private const float UltimateFaceEnd = .52f;
+        internal const float UltimateFaceEnd = .52f;
         private const float UltimateImpactEnd = 1.66f;
         private const float UltimateEnd = 2.02f;
         public const float StudyShotTime = 4.40f;

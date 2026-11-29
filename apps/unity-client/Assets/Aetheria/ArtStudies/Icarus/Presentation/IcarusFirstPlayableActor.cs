@@ -346,6 +346,13 @@ namespace Aetheria.Icarus
                 actionMomentAt = Time.time + UltimateImpactSeconds;
             }
             if (reducedMotion) return;
+            // Summon the native bow into the extended hand as the portrait cuts to the draw.
+            // A previous normal shot may have left the same bow equipped.
+            if (Bow != null)
+            {
+                Bow.SetActive(false);
+                summonAt = Time.time + IcarusUltimateCinematic.UltimateFaceEnd + .06f;
+            }
             ultimateCinematic ??= GetComponent<IcarusUltimateCinematic>() ?? gameObject.AddComponent<IcarusUltimateCinematic>();
             ultimateCinematic.Begin(Camera.main, forwardFrame, PracticeHeadHeight(), target, battleHud, presentImpact != null);
         }
