@@ -105,6 +105,59 @@
       }
     },
     "currentWave": {
+      "privateAlphaEvidence": {
+        "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
+        "review": "artifacts/product-playable/index.html",
+        "package": "artifacts/product-playable/Aetheria-Alpha-94b5e994-linux.tar.gz",
+        "sha256": "811d8ccc3a6e6eb09d7462a9a92281fdf3a289fe47062cc9d1e91821aa18c831",
+        "pullRequest": 106,
+        "IMPLEMENTED": [
+          "Private persistent Guest and authored Plaza, proximity gates, Fire/Water solo campaign and cooperative lobby",
+          "Exact-match recovery, durable cooperative settlement, additional local Guest seats",
+          "Foamcurl and Bellshade with two moving actors, per-action HUD, directional contact and kit-specific audio",
+          "Plaza Settings edits the signed public name and avatar palette and owns volume, mute, effects, reduced motion, speed and language. Both battle modes present their inputs, opponent and turn from committed state"
+        ],
+        "VERIFIED": [
+          "Native Linux archive and extracted launcher checked on 94b5e994. The delivery retains the same pinned Rust source and private balance digest.",
+          "New Guest saved public name and Amber avatar in Plaza, played Fire Scout, reconnected, won for 500 Pet EXP and 200 coins, upgraded Core to level 2 and entered the pinned Warden with 204 HP / 21 ATK / 10 DEF.",
+          "Two continuous native recordings reach settlement. Tide Lance spent 20 MP and dealt 110 at contact. Phantom Grasp applied Curse.",
+          "After relaunch on the same profile, public identity, Pet level, wallet, upgraded Core and both settlements are unchanged.",
+          "Both chosen Pets completed three native UI games each. All six lost naturally with committed player actions and frequent deadline expiry. The interrupted third Foamcurl allocation reached settlement exactly once.",
+          "A supplemental native session relaunched with saved Amber profile, reduced motion enabled, effects disabled and volume near 50 percent. The same identity appeared in the duel, and Guard applied a defense buff."
+        ],
+        "nativeMeasurements": {
+          "conditions": "Full first duel with both Pets and effects enabled on Radeon integrated graphics while other QA and capture shared the GPU.",
+          "720p": {"averageFps": 32.73, "p95FrameTimeMs": 88.22, "peakAllocatedMiB": 188.6, "peakDrawCalls": 302},
+          "1080p": {"averageFps": 25.66, "p95FrameTimeMs": 111.59, "peakAllocatedMiB": 159.2, "peakDrawCalls": 326},
+          "evidence": "artifacts/product-playable/duel-sessions-94b5e994.json"
+        },
+        "PRODUCT_ACCEPTED": false,
+        "RELEASE_QUALIFIED": false,
+        "checks": [
+          {
+            "command": "node scripts/unity-validate.mjs pet-duel-linux",
+            "result": "PASS on isolated retry with Unity 6000.3.14f1. First attempt stalled during preparation.",
+            "report": "artifacts/product-playable/verification-94b5e994.json"
+          },
+          {
+            "command": "./start-alpha.sh --check",
+            "result": "PASS from extracted archive."
+          },
+          {
+            "command": "node scripts/unity-validate.mjs tests",
+            "result": "EditMode 108 passed. PlayMode 62 passed, 2 skipped, 0 failed."
+          },
+          {
+            "command": "node --test tests/governance/*.test.mjs",
+            "result": "219 passed, 0 failed."
+          },
+          {
+            "command": "node --test tests/harness/private-alpha-local-players.test.mjs",
+            "result": "1 passed, 0 failed."
+          }
+        ],
+        "next": "Qualify the full canonical skill and interaction set, listen directly and have a human playtest. Resolve natural Fire Warden and AP progression before the Fire/Water and four-player acceptance gates."
+      },
       "id": "WAVE-D3",
       "title": "Two-Pet combat quality and integrated Fire/Water playable Alpha",
       "status": "IN_PROGRESS",
@@ -10599,6 +10652,11 @@
     },
     {
       "id": "VL-188",
+      "alphaPortalEvidence": {
+        "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
+        "review": "artifacts/product-playable/index.html",
+        "scope": "Signed Guest and selected ownership persist in the 3D Plaza. The waypoint points to the next unlocked physical gate and E only acts within range. Profile edits and presentation preferences are available in Central Plaza Settings."
+      },
       "mvpMilestone": "M2",
       "mvpCriticalPath": false,
       "mvpScope": "MVP",
@@ -10631,6 +10689,11 @@
     },
     {
       "id": "VL-189",
+      "alphaEncounterEvidence": {
+        "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
+        "review": "artifacts/product-playable/index.html",
+        "scope": "The physical portal connects the authoritative solo regular and Warden encounters to the same guest and progression inventory. Regular encounters use their element sigil while campaign actors await authored art. Both encounters show the signed tamer, committed health/resources, threat and target. Fire/Water acceptance is evaluated separately as shown in the private checklist."
+      },
       "mvpMilestone": "M3",
       "mvpCriticalPath": true,
       "mvpScope": "MVP",
@@ -11039,6 +11102,19 @@
     {
       "id": "VL-198",
       "privateRankBDuel": {
+        "combatQualityWave": {
+          "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
+          "review": "artifacts/product-playable/index.html",
+          "visualFixSource": "2450c6cfe5c2be5d54b324a4d7b9958e822cc2c5",
+          "authoritativeHudSource": "3bdd456edcdd4aa712f72286347d25218bc42a8b",
+          "evidence": "artifacts/product-playable/checklist.json",
+          "ownerGallery": "artifacts/private-workspace/mvp-wave1/review-all.html",
+          "publicProfileSource": "Central Plaza Settings uses authenticated /v1/me. Both private battle HUDs present the confirmed public identity.",
+          "pairedBalance": "artifacts/product-playable/paired-duels.json",
+          "contentInventory": "artifacts/product-playable/vl198-55-inventory-2450c6cf.json",
+          "productAccepted": false,
+          "remaining": "Skill coverage, direct listening, human feel and heavy-chain performance remain explicit in the private checklist."
+        },
         "baseRevision": "5ef73807a9acbc3b3058477720d11208686b35ca",
         "scope": "Two opposing canonical rank B Pets in private solo 8x8 combat. Both selectable, server-controlled legal opposing turns and validated isolated configuration. Lead reviews working candidates and owner accepts the final match.",
         "sourceAudit": "The owner restricted visual production to the supplied Wave 1 review-all.html. The embedded gallery data has 41 cards: 19 S, 12 A, and 10 B shared race bases. It contains no individually named rank B Pet cards.",
@@ -11186,6 +11262,11 @@
     },
     {
       "id": "VL-199",
+      "alphaLocalCoopEvidence": {
+        "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
+        "review": "artifacts/product-playable/index.html",
+        "scope": "Optional authenticated room UI and local extra Guest windows share one loopback campaign authority. Four fresh hosts were denied at 0 of 5,000 AP. Four admitted players on the same board remain unverified."
+      },
       "strictTimedRecoveryFollowup": {
         "harnessRevision": "16002d0105774ab4e676c84f4cda516053ec4fa3",
         "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
@@ -11988,6 +12069,11 @@
     },
     {
       "id": "VL-209",
+      "alphaInventoryEvidence": {
+        "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
+        "review": "artifacts/product-playable/index.html",
+        "scope": "Guest selection, Artifact equip/upgrade, skill-level UI and returning from a settled battle are connected to existing authority. See the exact-revision checklist for observed actions."
+      },
       "mvpMilestone": "M3",
       "mvpScope": "MVP",
       "mvpCriticalPath": true,
@@ -12151,6 +12237,11 @@
     },
     {
       "id": "VL-211",
+      "alphaBalanceEvidence": {
+        "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
+        "review": "artifacts/product-playable/index.html",
+        "scope": "24 paired seeds, 48 matches with both seat orientations, same visible policy. Water first 14/24, Ghost first 11/24. The optional offline schema-7 recruitment draft f04fdb91ce2d62fb7e3a4d862c227ffbb8a90c80ed75b76e4b5ae1eecf8de0d3 was engine-validated; all routes disabled. Publishing or enabling requires a separately approved decision."
+      },
       "campaignV4CandidateReview": {"sourceRevision": "ddfe5dbdc70c390ecaa12f958c8a6cbadf8abf47", "verifiedScope": "349adf3a\u2026 six-region fixed candidate passed Rust validation. In 3456 matched-cohort samples across two configurations, co-op won 20 times, solo once, and vitality-only controls had zero wins. No unresolved matches or production changes."},
       "campaignV4November28Qualification": {"sourceRevision": "93c64cf224e34b1062db5e0eed3091f079be4529", "verifiedScope": "Quarter-vitality candidate yielded seven level-cap co-op Warden wins across 96 samples, versus zero baseline. Candidate remains unpublished."},
       "campaignV4ContinuationVerification": {"sourceRevision": "7950040eae45ebc555d6d36570d78433f340c7dc", "verifiedScope": "Two paired solo regular control cohorts won all 384 samples apiece. No Warden victories. Unpublished survival candidate improved cooperative phase reach."},
