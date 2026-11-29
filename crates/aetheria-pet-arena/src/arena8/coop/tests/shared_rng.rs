@@ -481,6 +481,47 @@ fn private_duel_binds_two_canonical_kits_and_commits_the_legal_reply() {
                 .projections
                 .contains(&ProjectionIntent::ParticipantChanged(1))
         );
+
+        for left_loses_health in [Some(true), Some(false), None] {
+            let mut deciding = start.state.clone();
+            deciding.active_seat = 1;
+            deciding.round_index = 24;
+            if let Some(left) = left_loses_health {
+                let seat = if left { 0 } else { 1 };
+                deciding.participants[seat].hp /= 2;
+            }
+            rules.project_duel_opponent(&mut deciding);
+            let stream = || {
+                seed.stream(Value::Text("private-duel-cap".into()), 0)
+                    .unwrap()
+            };
+            let mut roll = stream();
+            let outcome = rules
+                .reduce_observed(
+                    &deciding,
+                    CoopAction::EndTurn,
+                    Some(1500),
+                    &mut roll,
+                    &mut TurnObservation::default(),
+                )
+                .unwrap();
+            let won = match left_loses_health {
+                Some(value) => !value,
+                None => stream().below(2).unwrap() == 0,
+            };
+            assert_eq!(
+                outcome.state.phase,
+                if won { CoopPhase::Won } else { CoopPhase::Lost }
+            );
+            assert!(outcome.state.participants.iter().all(|seat| seat.alive));
+            assert_eq!(outcome.state.turn_deadline_ms, None);
+            rules.validate(&outcome.state).unwrap();
+            if left_loses_health.is_some() {
+                let mut incorrect = outcome.state;
+                incorrect.phase = if won { CoopPhase::Lost } else { CoopPhase::Won };
+                assert!(rules.validate(&incorrect).is_err());
+            }
+        }
     }
 
     candidate["privateDuel"]["petIds"][1] = json!("electric-zipspool");

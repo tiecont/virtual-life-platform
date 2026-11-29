@@ -1,6 +1,13 @@
 //! Private solo PvE. The server opponent uses the same board and reducer as the
 //! authenticated player, with no access to unseen tile or combat entropy.
 use super::*;
+use std::cmp::Ordering;
+
+fn remaining_health(player: &Participant, opponent: &Participant) -> Ordering {
+    let player_score = u64::from(player.hp) * u64::from(opponent.max_hp);
+    let opponent_score = u64::from(opponent.hp) * u64::from(player.max_hp);
+    player_score.cmp(&opponent_score)
+}
 
 impl CoopRules {
     pub(super) fn valid_duel_state(&self, state: &CoopState) -> bool {
@@ -51,8 +58,18 @@ impl CoopRules {
                         && state.board.iter().all(Option::is_some)
                         && !matched_cells(&state.board).into_iter().any(|marked| marked)
                 }
-                CoopPhase::Won => player.alive && !opponent.alive,
-                CoopPhase::Lost => !player.alive || state.round_index > config.max_rounds,
+                CoopPhase::Won => {
+                    player.alive
+                        && (!opponent.alive
+                            || state.round_index > config.max_rounds
+                                && remaining_health(player, opponent) != Ordering::Less)
+                }
+                CoopPhase::Lost => {
+                    opponent.alive
+                        && (!player.alive
+                            || state.round_index > config.max_rounds
+                                && remaining_health(player, opponent) != Ordering::Greater)
+                }
             }
     }
 
@@ -131,6 +148,7 @@ impl CoopRules {
     pub(super) fn complete_duel_turn(
         &self,
         state: &mut CoopState,
+        rng: &mut TurnRng,
         events: &mut Vec<Value>,
     ) -> Result<(), CoreError> {
         state.turn_index = state.turn_index.saturating_add(1);
@@ -167,8 +185,28 @@ impl CoopRules {
         if target == 0 {
             state.round_index = state.round_index.saturating_add(1);
             if self.max_rounds().is_some_and(|max| state.round_index > max) {
-                state.phase = CoopPhase::Lost;
-                events.push(event("round-limit", None, u64::from(state.round_index)));
+                // Prefer the higher fraction of starting HP. A fair host-owned
+                // roll resolves an exact tie, including an untouched board.
+                let winner = match remaining_health(&state.participants[0], &state.participants[1])
+                {
+                    Ordering::Greater => 0,
+                    Ordering::Less => 1,
+                    Ordering::Equal => {
+                        let winner = rng.below(2)? as u8;
+                        events.push(event("duel-round-tie", Some(winner), 0));
+                        winner
+                    }
+                };
+                state.phase = if winner == 0 {
+                    CoopPhase::Won
+                } else {
+                    CoopPhase::Lost
+                };
+                events.push(event(
+                    "round-limit",
+                    Some(winner),
+                    u64::from(state.round_index),
+                ));
             }
         }
         Ok(())

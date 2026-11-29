@@ -1422,7 +1422,7 @@ impl CoopRules {
         }
         if !matches!(action, CoopAction::Start) {
             if self.private_duel {
-                self.complete_duel_turn(&mut next, &mut events)?;
+                self.complete_duel_turn(&mut next, rng, &mut events)?;
             } else {
                 observation.shield_absorbed = self.complete_turn(&mut next, rng, &mut events);
             }
