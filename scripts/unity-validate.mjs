@@ -2,9 +2,10 @@ import {spawn, spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {hashRegularFile, unityDataDigest} from './private-linux-player-files.mjs';
 
 const action = process.argv[2] ?? 'tests';
-if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
+if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable', 'pet-duel-linux'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
 const project = resolve('apps/unity-client');
 const directory = resolve('artifacts/unity', new Date().toISOString().replaceAll(/[:.]/g, '-') + '-' + randomUUID().slice(0, 8));
 await mkdir(directory, {recursive: true});
@@ -125,6 +126,13 @@ try {
         throw Error('Both actual Linux player blockout tests must pass without skips');
     } else if (action === 'world') {
       await runWorldEvidence();
+    } else if (action === 'pet-duel-linux') {
+      const target = resolve(project, 'Builds/PrivateDuel');
+      await run(['-executeMethod', 'Aetheria.Editor.ProjectBuild.PrivateDuelLinux', '-quit'], action);
+      const receipt = {revision: report.sourceRevision, mode: 'private-pet-duel',
+        executableSha256: await hashRegularFile(resolve(target, 'Aetheria')),
+        dataPackageSha256: await unityDataDigest(resolve(target, 'Aetheria_Data'))};
+      await writeFile(resolve(target, 'assembly.json'), JSON.stringify(receipt, null, 2) + '\n');
     } else if (action === 'icarus-first-playable') {
       process.env.AETHERIA_ICARUS_BUILD_REVISION = report.sourceRevision;
       await run(['-executeMethod', 'Aetheria.Editor.IcarusFirstPlayableBuild.Linux', '-quit'], action);

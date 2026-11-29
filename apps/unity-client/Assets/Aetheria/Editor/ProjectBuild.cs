@@ -63,6 +63,11 @@ namespace Aetheria.Editor
             Build(BuildTarget.StandaloneLinux64, "Builds/Linux/Aetheria");
         }
 
+        public static void PrivateDuelLinux()
+        {
+            Build(BuildTarget.StandaloneLinux64, "Builds/PrivateDuel/Aetheria", new[] { PetArenaScene });
+        }
+
         public static void WindowsMono()
         {
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone, ScriptingImplementation.Mono2x);
