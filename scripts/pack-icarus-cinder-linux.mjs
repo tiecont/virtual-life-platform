@@ -32,9 +32,9 @@ const blockedPath = /(^|\/)(\.env[^/]*|\.git[^/]*|\.npmrc|\.pnpmfile\.cjs|[^/]+\
 const within = (parent, child) => child === parent || child.startsWith(parent + sep);
 const linux = process.platform === 'linux' && process.arch === 'x64';
 
-function run(command, args, cwd = root, output = true) {
+function run(command, args, cwd = root, stdout = 'pipe') {
   const result = spawnSync(command, args, { cwd, encoding: 'utf8',
-    stdio: output ? ['ignore', 'pipe', 'inherit'] : 'inherit' });
+    stdio: ['ignore', stdout, 'inherit'] });
   if (result.error || result.status !== 0) throw Error(command + ' failed: ' + (result.error?.code ?? result.status));
   return result.stdout?.trim();
 }
@@ -223,8 +223,8 @@ async function main() {
   const nodeLicense = resolve(dirname(process.execPath), '..', 'LICENSE');
   assert.ok(await exists(nodeLicense), 'The pinned Node distribution license is required beside its binary.');
 
-  run('pnpm', ['build:packages'], root, false);
-  run('pnpm', ['--filter', '@aetheria/platform-api', 'build'], root, false);
+  run('pnpm', ['build:packages'], root, 'inherit');
+  run('pnpm', ['--filter', '@aetheria/platform-api', 'build'], root, 'inherit');
   const temp = await mkdtemp(join(tmpdir(), 'icarus-linux-package-'));
   const name = 'Aetheria-Icarus-Cinder-' + receipt.revision.slice(0, 8);
   const target = join(temp, name);
@@ -261,10 +261,10 @@ async function main() {
       unityDataPackageSha256: receipt.dataPackageSha256, gameplayDigest: engineDigest,
       node: process.versions.node, postgresImage: 'postgres:17.7-alpine', packages, ...launch, files,
     }, null, 2) + '\n');
-    run(join(target, 'bin', 'node'), ['scripts/pack-icarus-cinder-linux-start.mjs', '--check-files'], target, false);
+    run(join(target, 'bin', 'node'), ['scripts/pack-icarus-cinder-linux-start.mjs', '--check-files'], target, 'inherit');
     await mkdir(dirname(output), { recursive: true });
-    run('tar', ['--no-same-owner', '-czf', partialArchive, '-C', temp, name], root, false);
-    run('tar', ['-tzf', partialArchive], root);
+    run('tar', ['--no-same-owner', '-czf', partialArchive, '-C', temp, name], root, 'inherit');
+    run('tar', ['-tzf', partialArchive], root, 'ignore');
     // Link is atomic and preserves the no-overwrite contract even under concurrent packaging.
     const { link } = await import('node:fs/promises');
     await link(partialArchive, output);
