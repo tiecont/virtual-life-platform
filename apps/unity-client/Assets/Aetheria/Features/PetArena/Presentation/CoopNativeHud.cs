@@ -115,7 +115,8 @@ namespace Aetheria.PetArena.Presentation
             var expired = remaining == 0;
             var canActNow = view.ActiveSeat == view.You && !expired;
             var reading = sharedBoardRead is { IsCompleted: false };
-            if (!view.Terminal && !canActNow && session.NeedsRefresh && !session.HasPendingCommand && !reading)
+            if (!view.Terminal && (!canActNow || view.Phase == "playing") &&
+                session.NeedsRefresh && !session.HasPendingCommand && !reading)
             {
                 _ = RecoverAsync(renewal: true);
                 return;
@@ -555,7 +556,8 @@ namespace Aetheria.PetArena.Presentation
                 // background read completes, then check the original target version.
                 if (sharedBoardRead is { IsCompleted: false }) await sharedBoardRead;
                 if (this == null || session != current || leaving || recovering || current.HasTransportFault) return;
-                if (current.State.Version != requested.Version || current.State.Epoch != requested.Epoch ||
+                var latest = current.State;
+                if (latest == null || latest.Version != requested.Version || latest.Epoch != requested.Epoch ||
                     current.RemainingTurnMilliseconds == 0)
                 {
                     feedback = "Action was not committed · The turn moved on";
