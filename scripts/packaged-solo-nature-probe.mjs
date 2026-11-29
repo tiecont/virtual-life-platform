@@ -273,6 +273,47 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.ok(sample.cooldownAfter>0&&sample.cooldownAfter<=ultimate.cooldownTurns);
  assert.ok(sample.bossHealthAfter<sample.bossHealthBefore);
 
+ const receipt=await verifyGhostAbilityJournal(pool,sample,published,fixture);
+ const frames=await committedFrames(directory,'ultimate-solo');
+ await writeFile(join(directory,'solo-shared-ultimate-verification.json'),
+  JSON.stringify({candidate,receipt,mapAccess:fixture.purpose,playerLevel:fixture.playerLevel,levelFixture:fixture.levelFixture,sample,frames},null,2)+'\n',{mode:0o600});
+}
+
+export async function verifyGhostFireZoneReceipt(pool,directory,published,fixture,bundle,candidate){
+ const read=async name=>JSON.parse(await readFile(join(directory,name),'utf8'));
+ const player=await read('native-facts.json');
+ const sample=await read('fire-zone-receipt.json');
+ assert.equal(player.status,'ok');
+ assert.equal(player.ruleset,'arena8-functional-pve');
+ assert.equal(player.participantCount,1);
+ assert.equal(player.boardTiles,64);
+ assert.equal(sample.matchId,player.matchId);
+ assert.equal(sample.version,player.version);
+ assert.equal(sample.configDigest,published.digest);
+ assert.equal(sample.version,sample.beforeVersion+1);
+ assert.equal(sample.refreshedVersion,sample.version);
+ assert.ok(sample.committedDeadlineUnixMs>0);
+
+ assert.equal(sample.pet,'pet-v3-fire-icarus');
+ const pet=bundle.pets.find(row=>row.id===sample.pet);
+ const ability=bundle.skills.find(row=>row.id===pet.fireZone);
+ assert.equal(ability.kind,'fire-zone');
+ assert.equal(ability.effect.kind,'damage-over-time');
+ assert.equal(sample.ability,ability.id);
+ assert.equal(sample.manaBefore-sample.manaAfter,ability.manaCost);
+ assert.ok(sample.cooldownAfter>0&&sample.cooldownAfter<=ability.cooldownTurns);
+ assert.equal(sample.activeTurns,ability.effect.durationTurns-1);
+ assert.equal(sample.hudLabel,'Fire Zone · '+sample.activeTurns+(sample.activeTurns===1?' turn':' turns'));
+ // The projected zone is the engine's centered four-by-four region on the eight-by-eight board.
+ assert.deepEqual(sample.cells,Array.from({length:16},(_,index)=>18+Math.floor(index/4)*8+index%4));
+
+ const receipt=await verifyGhostAbilityJournal(pool,sample,published,fixture);
+ const frames=await committedFrames(directory,'fire-zone-solo');
+ await writeFile(join(directory,'solo-shared-fire-zone-verification.json'),
+  JSON.stringify({candidate,receipt,mapAccess:fixture.purpose,playerLevel:fixture.playerLevel,sample,frames},null,2)+'\n',{mode:0o600});
+}
+
+async function verifyGhostAbilityJournal(pool,sample,published,fixture){
  const {rows:[receipt]}=await pool.query(
   `SELECT m.account_id,m.content_hash,m.level::int AS level,m.functional_config_version::int AS version,m.functional_config_digest AS digest,
      m.functional_allocation->>'bossId' AS encounter,r.actor_id,encode(r.receipt_hash,'hex') AS hash,
@@ -289,8 +330,12 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.equal(receipt.encounter,encounter);
  assert.equal(receipt.receipt_count,sample.version);
 
+ return receipt;
+}
+
+async function committedFrames(directory,prefix){
  const frames=[];
- for(const name of ['ultimate-solo-01-ready.png','ultimate-solo-02-committed.png','ultimate-solo-03-readmitted.png']){
+ for(const name of ['01-ready','02-committed','03-readmitted'].map(suffix=>prefix+'-'+suffix+'.png')){
   const image=await readFile(join(directory,name));
   assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(image.readUInt32BE(16),1280);
@@ -298,6 +343,5 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
   frames.push({name,sha256:createHash('sha256').update(image).digest('hex')});
  }
  assert.equal(new Set(frames.map(frame=>frame.sha256)).size,frames.length);
- await writeFile(join(directory,'solo-shared-ultimate-verification.json'),
-  JSON.stringify({candidate,receipt,mapAccess:fixture.purpose,playerLevel:fixture.playerLevel,levelFixture:fixture.levelFixture,sample,frames},null,2)+'\n',{mode:0o600});
+ return frames;
 }

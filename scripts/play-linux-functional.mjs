@@ -9,7 +9,7 @@ import {resolve} from 'node:path';
 import {Pool} from 'pg';
 import {toolEnvironment,validateTestDatabaseURL} from './test-environment.mjs';
 import {prepareAdmissionTestTls} from './runtime-admission-test-tls.mjs';
-import {prepareGhostNatureMap,verifyGhostNatureReceipt,verifyGhostAdvancedReceipts,verifyGhostUltimateReceipt} from './packaged-solo-nature-probe.mjs';
+import {prepareGhostNatureMap,verifyGhostNatureReceipt,verifyGhostAdvancedReceipts,verifyGhostUltimateReceipt,verifyGhostFireZoneReceipt} from './packaged-solo-nature-probe.mjs';
 
 const require=createRequire(import.meta.url);
 const {createApp}=require('../apps/platform-api/src/app.ts');
@@ -62,8 +62,9 @@ try{
  const mode=process.argv[2]??'functional';
  const capture=mode==='--shared-capture';
  const captureNature=mode==='--shared-nature-capture';
- const captureIcarus=mode==='--icarus-ultimate-capture';
- const captureUltimate=captureIcarus||mode==='--shared-ultimate-capture';
+ const captureFireZone=mode==='--icarus-fire-zone-capture';
+ const captureUltimate=mode==='--icarus-ultimate-capture'||mode==='--shared-ultimate-capture';
+ const captureIcarus=captureFireZone||mode==='--icarus-ultimate-capture';
  const captureExtended=mode==='--shared-frost-astral-extended-capture';
  const captureAdvanced=mode==='--shared-frost-astral-capture'||captureExtended;
  const candidates={
@@ -72,6 +73,7 @@ try{
   '--shared':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-nature-capture':'arena8-coop-shared-rng-v1.candidate.json',
+  '--icarus-fire-zone-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-capture':'arena8-coop-shared-rng-v1.candidate.json',
@@ -148,12 +150,13 @@ try{
  const endpoint=await app.http.listen({host:'127.0.0.1',port:0});
  if(!stopping){
   phase='Unity development player';
-  console.log((captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
+  console.log((captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
   player=spawn(playerBinary,[
    '-force-glcore','-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
-   ...(captureIcarus?['-aetheria-icarus-ultimate']:[]),
-   ...(captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
+   ...(captureIcarus&&!captureFireZone?['-aetheria-icarus-ultimate']:[]),
+   ...(captureFireZone?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-fire-zone']:
+    captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
     captureAdvanced?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-frost-astral']:
     captureNature?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-nature']:
     capture?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-functional-turn','-aetheria-arena8-functional-regular']:[]),
@@ -163,7 +166,7 @@ try{
   },stdio:'ignore'});
   const exited=new Promise((done,fail)=>{player.once('error',fail);player.once('close',done);});
   let mapAccess;
-  if(captureNature||captureAdvanced||captureUltimate){
+  if(captureNature||captureAdvanced||captureUltimate||captureFireZone){
    phase='disposable Ghost map access fixture';
    try{
     mapAccess=await Promise.race([
@@ -183,6 +186,10 @@ try{
   }
   phase='Unity development player';
   if(!stopping&&code!==0)throw Error('Check the local player log');
+  if(captureFireZone&&!stopping){
+   phase='verify packaged committed FIRE_ZONE';
+   await verifyGhostFireZoneReceipt(pool,directory,published,mapAccess,bundle,candidate);
+  }
   if(captureUltimate&&!stopping){
    phase='verify packaged committed Ultimate';
    await verifyGhostUltimateReceipt(pool,directory,published,mapAccess,bundle,candidate);

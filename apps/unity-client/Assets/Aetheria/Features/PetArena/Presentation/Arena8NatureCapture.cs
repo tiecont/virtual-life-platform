@@ -121,7 +121,7 @@ namespace Aetheria.PetArena.Presentation
                 await Task.Delay(250, token);
             }
 
-            if (Environment.GetCommandLineArgs().Contains("-aetheria-icarus-ultimate"))
+            if (NativeArgument("-aetheria-icarus-ultimate") || NativeArgument("-aetheria-icarus-fire-zone"))
             {
                 state = await api.GetWave1State(token);
                 selectedPet = Aetheria.Icarus.IcarusSignaturePresentation.PetId;

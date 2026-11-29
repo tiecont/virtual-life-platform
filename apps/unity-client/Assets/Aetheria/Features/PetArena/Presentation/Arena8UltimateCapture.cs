@@ -21,6 +21,97 @@ namespace Aetheria.PetArena.Presentation
             public bool refreshSuppressed;
         }
 
+        [Serializable]
+        private sealed class FireZoneEvidence
+        {
+            public string matchId, configDigest, contentHash, pet, ability, receiptId, hudLabel;
+            public int beforeVersion, version, refreshedVersion, manaBefore, manaAfter, cooldownAfter, activeTurns;
+            public int[] cells;
+            public long committedDeadlineUnixMs;
+        }
+
+        private async Task CaptureCommittedFireZone()
+        {
+            if (!UsesFunctionalBoard)
+                throw new InvalidOperationException("FIRE_ZONE capture requires the shared functional board.");
+            var token = lifetime.Token;
+            var view = await StartGhostCapture("lantern-necropolis", token);
+            var root = GetComponent<UIDocument>().rootVisualElement;
+            // Charge with ordinary jewel matches, preferring mana and special jewels.
+            for (var step = 0; step < 12 && !view.Terminal &&
+                !view.Abilities.Single(skill => skill.Kind == CoopNativeView.FireZone).Ready; step++)
+            {
+                if (functionalSession.RequiresReconnect)
+                    view = (await functionalSession.ReconnectAsync(token)).Coop;
+                var kinds = view.Board.Select(tile => tile.Kind).ToArray();
+                var identities = kinds.Distinct().ToList();
+                var board = kinds.Select(kind => identities.IndexOf(kind)).ToArray();
+                var move = FindNativeSwaps(board)
+                    .Where(swap => board[swap.first] != board[swap.second])
+                    .OrderByDescending(swap => MatchedKind(kinds, swap, "mana"))
+                    .ThenByDescending(swap => MatchedKind(kinds, swap, "special"))
+                    .ThenBy(swap => MatchedKind(kinds, swap, "sword")).First();
+                view = (await functionalSession.SwapAsync(move.first, move.second, token)).Coop;
+                functionalHud.Refresh();
+            }
+            var ability = view.Abilities.Single(skill => skill.Kind == CoopNativeView.FireZone);
+            if (view.Terminal || !ability.Ready || view.FireZoneActiveTurns != 0)
+                throw new InvalidOperationException("The board did not reach an inactive, ready FIRE_ZONE.");
+            if (functionalSession.RequiresReconnect)
+                view = (await functionalSession.ReconnectAsync(token)).Coop;
+            var prior = view;
+            functionalHud.Refresh();
+            Debug.developerConsoleVisible = false;
+            await CaptureNative("fire-zone-solo-01-ready.png");
+            var receipt = await functionalSession.FireZoneAsync(token);
+            view = receipt.Coop;
+            functionalHud.Refresh();
+            var label = root.Q<Label>("coop-fire-zone");
+            var displayedCells = root.Query<Button>(className: "coop-fire-zone-tile").ToList();
+            if (!receipt.HasCommittedFireZone || receipt.HasCommittedUltimate || string.IsNullOrEmpty(receipt.ReceiptId) ||
+                view.Version != prior.Version + 1 || view.FireZoneActiveTurns == 0 ||
+                view.FireZoneCells.Count == 0 || label == null || root.Q("coop-ultimate-cue") != null ||
+                displayedCells.Count != view.FireZoneCells.Count ||
+                !view.FireZoneCells.All(cell =>
+                    displayedCells.Any(button => button.name == CoopNativePresentation.CellPrefix + cell)))
+                throw new InvalidOperationException("The committed FIRE_ZONE did not present its projected cells and duration.");
+            Debug.developerConsoleVisible = false;
+            await CaptureNative("fire-zone-solo-02-committed.png");
+
+            functionalHud.enabled = false;
+            await Task.Delay(1550, token);
+            var refreshed = await functionalSession.ReconnectAsync(token);
+            var restored = refreshed.Coop;
+            functionalHud.Refresh();
+            if (refreshed.Version != receipt.Version || refreshed.Epoch != receipt.Epoch ||
+                refreshed.HasCommittedFireZone || refreshed.HasCommittedUltimate || refreshed.ReceiptId != null ||
+                restored.ConfigDigest != view.ConfigDigest || restored.ContentHash != view.ContentHash ||
+                restored.TurnDeadlineUnixMs != view.TurnDeadlineUnixMs ||
+                restored.FireZoneActiveTurns != view.FireZoneActiveTurns ||
+                !restored.FireZoneCells.SequenceEqual(view.FireZoneCells) ||
+                root.Q("coop-ultimate-cue") != null || root.Q("coop-fire-zone") == null)
+                throw new InvalidOperationException("Readmission must retain FIRE_ZONE state without replaying its commit.");
+            Debug.developerConsoleVisible = false;
+            await CaptureNative("fire-zone-solo-03-readmitted.png");
+            var evidence = new FireZoneEvidence {
+                matchId = matchId, configDigest = view.ConfigDigest, contentHash = view.ContentHash,
+                pet = prior.Own.PetId, ability = ability.Id, receiptId = receipt.ReceiptId, hudLabel = label.text,
+                beforeVersion = checked((int)prior.Version), version = checked((int)view.Version),
+                refreshedVersion = checked((int)restored.Version), manaBefore = prior.Own.Mana,
+                manaAfter = view.Own.Mana, cooldownAfter = view.Abilities.Single(skill => skill.Kind == CoopNativeView.FireZone).Cooldown,
+                activeTurns = view.FireZoneActiveTurns, cells = view.FireZoneCells.ToArray(),
+                committedDeadlineUnixMs = checked((long)(view.TurnDeadlineUnixMs ?? 0))
+            };
+            File.WriteAllText(Path.Combine(nativeCaptureDirectory, "fire-zone-receipt.json"), JsonUtility.ToJson(evidence, true));
+            nativeFacts.status = "ok";
+            nativeFacts.matchId = matchId;
+            nativeFacts.phase = view.Phase;
+            nativeFacts.version = evidence.version;
+            nativeFacts.ruleset = view.RulesetId;
+            nativeFacts.participantCount = view.Participants.Count;
+            nativeFacts.boardTiles = view.Board.Count;
+        }
+
         private async Task CaptureCommittedUltimate()
         {
             if (!UsesFunctionalBoard)
