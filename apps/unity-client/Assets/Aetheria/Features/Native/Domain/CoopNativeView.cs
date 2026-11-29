@@ -383,7 +383,11 @@ namespace Aetheria.Networking
             if (advanced && play.Element("jewelFeedback") is XElement jewelFeedback)
                 fields.JewelFeedback = ReadJewelFeedback(jewelFeedback, fields.Board, seatCount, fields.You);
             if (shared && play.Element("boardMotion") is XElement boardMotion)
+            {
                 fields.BoardMotion = ReadBoardMotion(boardMotion);
+                if (fields.BoardMotion.Steps.Last().Board == null && fields.Phase != "won" && fields.Phase != "lost")
+                    throw new FormatException("A live cascade requires a refill board");
+            }
             fields.Participants = ReadParticipants(play.Element("participants"), seatCount, timed);
             fields.Pending = ReadPending(play.Element("pending"), seatCount);
             if (timed) ValidateTimedFields(fields);
@@ -459,7 +463,8 @@ namespace Aetheria.Networking
                 var mask = ProjectionJson.Scalar(step.Element("clear"), "string");
                 if (mask.Length != 16 || !ulong.TryParse(mask, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var cleared))
                     throw new FormatException("Invalid cascade clear mask");
-                var packed = ProjectionJson.OptionalString(step.Element("board"));
+                var boardField = step.Element("board") ?? throw new FormatException("Missing cascade board");
+                var packed = ProjectionJson.OptionalString(boardField);
                 if (packed == null && (cleared == 0 || i != steps.Length - 1))
                     throw new FormatException("Invalid terminal cascade");
                 Tile[] board = null;

@@ -19,7 +19,9 @@ namespace Aetheria.PetArena.Presentation
         private Button[] cells;
         private int stageIndex;
         private float elapsed;
+        private float waitingForLayout;
         private float playbackRate;
+        private bool hidesGrid;
 
         private readonly struct Move
         {
@@ -70,7 +72,7 @@ namespace Aetheria.PetArena.Presentation
             board.Add(overlay);
             playbackRate = Mathf.Max(1, stages.Sum(stage => stage.Duration) / 2.15f);
             BindStage();
-            if (cells[0].layout.width > 0) Draw();
+            if (cells[0].layout.width > 0 && cells[Side].layout.y > cells[0].layout.y) Draw();
             return true;
         }
 
@@ -127,7 +129,13 @@ namespace Aetheria.PetArena.Presentation
 
         public void Update(float delta, int speed)
         {
-            if (!IsPlaying || cells[0].layout.width <= 0 || float.IsNaN(cells[0].layout.width)) return;
+            if (!IsPlaying) return;
+            if (!(cells[0].layout.width > 0) || !(cells[Side].layout.y > cells[0].layout.y))
+            {
+                waitingForLayout += delta;
+                if (waitingForLayout > .5f) Clear();
+                return;
+            }
             elapsed += delta * speed * playbackRate;
             while (elapsed >= stages[stageIndex].Duration)
             {
@@ -175,7 +183,11 @@ namespace Aetheria.PetArena.Presentation
             var phase = Mathf.Clamp01(elapsed / stage.Duration);
             var travel = Mathf.SmoothStep(0, 1, phase);
             var stride = cells[Side].layout.y - cells[0].layout.y;
-            foreach (var cell in cells) cell.style.visibility = Visibility.Hidden;
+            if (!hidesGrid)
+            {
+                foreach (var cell in cells) cell.style.visibility = Visibility.Hidden;
+                hidesGrid = true;
+            }
             for (var index = 0; index < stage.Moves.Length; index++)
             {
                 var move = stage.Moves[index];
@@ -194,13 +206,15 @@ namespace Aetheria.PetArena.Presentation
 
         public void Clear()
         {
-            if (cells != null)
+            if (hidesGrid)
                 foreach (var cell in cells) cell.style.visibility = StyleKeyword.Null;
+            hidesGrid = false;
             cells = null;
             overlay.RemoveFromHierarchy();
             stages.Clear();
             stageIndex = 0;
             elapsed = 0;
+            waitingForLayout = 0;
         }
     }
 }
