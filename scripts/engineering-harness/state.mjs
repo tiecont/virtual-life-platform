@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { checkId, initializeState, MAX_STATE_BYTES, StateError, summarizeState, updateState } from './state-contract.mjs'
+import { checkId, initializeState, MAX_STATE_BYTES, requireValue, StateError, summarizeState, updateState } from './state-contract.mjs'
 import { advanceCheckpoint, createCheckpoint, listIncompleteCheckpoints, readCheckpoint } from './state-store.mjs'
 import { currentRevision, exportPortable, inspectPortable, MAX_PORTABLE_BYTES, validatePortable } from './state-portable.mjs'
 
@@ -52,20 +52,31 @@ async function executionSupport() {
   return import('./state-execution.mjs')
 }
 
+async function recoveryStatus(summary, state) {
+  const { supersededTasks } = await executionSupport()
+  const superseded = supersededTasks(repoRoot, state)
+  if (!superseded.length) return summary
+  const retired = new Set(superseded.map(({ id }) => id))
+  return { ...summary, superseded, ready: summary.ready.filter(id => !retired.has(id)),
+    active: summary.active.filter(({ id }) => !retired.has(id)) }
+}
+
 async function main([command, id, ...args]) {
   if (command === undefined || (command === '--help' && id === undefined)) return help
   if (command === 'list' && id === undefined) {
-    return { runs: listIncompleteCheckpoints(repoRoot).map(({ state, stateSha256 }) => {
-      const { id, version, baseRevision, active, ready, blocked } = summarizeState(state, stateSha256)
-      return { id, version, baseRevision, active, ready, blocked: blocked.map(({ id }) => id) }
-    }) }
+    return { runs: await Promise.all(listIncompleteCheckpoints(repoRoot).map(async ({ state, stateSha256 }) => {
+      const summary = await recoveryStatus(summarizeState(state, stateSha256), state)
+      const { id, version, baseRevision, active, ready, blocked, superseded } = summary
+      return { id, version, baseRevision, active, ready, blocked: blocked.map(({ id }) => id),
+        ...(superseded ? { superseded } : {}) }
+    })) }
   }
   if ((command === 'init' || command === 'start') && id !== undefined && args.length === 1) {
     const base = currentRevision(repoRoot)
     const loadPolicy = command === 'start' ? (await executionSupport()).executionPolicy(repoRoot, base) : undefined
     const plan = initializeState(checkId(id, 'run ID'), await readInput(args[0]), base, loadPolicy)
     const { state, stateSha256 } = createCheckpoint(repoRoot, plan)
-    return summarizeState(state, stateSha256)
+    return recoveryStatus(summarizeState(state, stateSha256), state)
   }
   if (command === 'show' && id !== undefined && args.length < 2) {
     return readCheckpoint(repoRoot, checkId(id, 'run ID'), args.length ? version(args[0]) : undefined)
@@ -73,7 +84,7 @@ async function main([command, id, ...args]) {
   if (command === 'recover' && id !== undefined && args.length < 2) {
     const taskId = args.length ? checkId(args[0], 'task ID') : undefined
     const { state, stateSha256 } = readCheckpoint(repoRoot, checkId(id, 'run ID'))
-    return summarizeState(state, stateSha256, taskId)
+    return recoveryStatus(summarizeState(state, stateSha256, taskId), state)
   }
   if (command === 'export' && id !== undefined && args.length < 2) {
     const { state } = readCheckpoint(repoRoot, checkId(id, 'run ID'), args.length ? version(args[0]) : undefined)
@@ -88,7 +99,7 @@ async function main([command, id, ...args]) {
         const { validateExecution } = await executionSupport()
         validateExecution(repoRoot, portable.state, { proofs: false })
       }
-      return summary
+      return recoveryStatus(summary, portable.state)
     }
     if (['DIVERGED', 'MISSING_SOURCE'].includes(summary.target.relation) || summary.missingRevisions.length) {
       throw new StateError('INVALID_STATE', 'import requires the source history and recorded revisions in the destination checkout')
@@ -98,7 +109,7 @@ async function main([command, id, ...args]) {
       validateExecution(repoRoot, portable.state, { allowMissingEvidence: true })
     }
     const { state, stateSha256 } = createCheckpoint(repoRoot, portable.state)
-    return { ...summary, ...summarizeState(state, stateSha256) }
+    return recoveryStatus({ ...summary, ...summarizeState(state, stateSha256) }, state)
   }
   if (command === 'update' && args.length === 3) {
     const runId = checkId(id, 'run ID')
@@ -107,13 +118,17 @@ async function main([command, id, ...args]) {
     const patch = await readInput(args[2])
     const snapshot = readCheckpoint(repoRoot, runId)
     if (snapshot.state.version !== expectedVersion) throw new StateError('CONFLICT', 'checkpoint version changed, recover before retrying')
+    const { supersededTasks, validateExecution } = await executionSupport()
+    const superseded = supersededTasks(repoRoot, snapshot.state).find(({ id }) => id === taskId)
+    requireValue(!superseded || (patch?.status === 'BLOCKED' &&
+      Object.keys(patch).every(key => ['status', 'blockers', 'remainingActions'].includes(key))), superseded &&
+      `current owner policy supersedes this task; start a new checkpoint using the ${superseded.route} route`)
     const next = updateState(snapshot.state, taskId, patch)
     if (next.schemaVersion === 2) {
-      const { validateExecution } = await executionSupport()
       validateExecution(repoRoot, next, { taskId, allowMissingEvidence: !Object.hasOwn(patch, 'execution') })
     }
     const { state, stateSha256 } = advanceCheckpoint(repoRoot, runId, expectedVersion, () => next)
-    return summarizeState(state, stateSha256, taskId)
+    return recoveryStatus(summarizeState(state, stateSha256, taskId), state)
   }
   throw new StateError('INVALID_STATE', 'invalid state command or argument count, use --help')
 }

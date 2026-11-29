@@ -8,12 +8,13 @@ export const MAX_PORTABLE_BYTES = MAX_STATE_BYTES + 4096
 const gitId = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/
 const digest = (content) => createHash('sha256').update(content).digest('hex')
 
-export function git(root, args, maxBuffer = 65536) {
+export function git(root, args, maxBuffer = 65536, binary = false) {
   try {
-    return execFileSync('git', ['--no-replace-objects', '-c', 'core.fsmonitor=false', ...args], {
-      cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000, maxBuffer,
+    const result = execFileSync('git', ['--no-replace-objects', '-c', 'core.fsmonitor=false', ...args], {
+      cwd: root, encoding: binary ? 'buffer' : 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000, maxBuffer,
       env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_NO_LAZY_FETCH: '1', GIT_OPTIONAL_LOCKS: '0' },
-    }).trim()
+    })
+    return binary ? result : result.trim()
   } catch (error) {
     if (Number.isInteger(error.status)) return null
     throw new StateError('STORAGE_ERROR', 'could not inspect the local Git checkout')
@@ -77,7 +78,7 @@ export function revisionExists(root, revision) {
   return gitId.test(revision) && git(root, ['cat-file', '-t', revision]) === 'commit'
 }
 
-export function inspectEvidence(root, ref, reportLimit = 0) {
+export function inspectEvidence(root, ref, reportLimit = 0, headerSize = 0) {
   if (git(root, ['check-ignore', '-q', '--', ref.path]) === null) return { status: 'UNSAFE' }
   let current = root
   let file
@@ -94,17 +95,20 @@ export function inspectEvidence(root, ref, reportLimit = 0) {
     const hash = createHash('sha256')
     const buffer = Buffer.alloc(Math.min(1024 * 1024, opened.size))
     const chunks = []
+    let header = Buffer.alloc(0)
     for (let offset = 0; offset < opened.size;) {
       const count = readSync(file, buffer, 0, Math.min(buffer.length, opened.size - offset), offset)
       if (count === 0) return { status: 'CHANGED' }
       const chunk = buffer.subarray(0, count)
       hash.update(chunk)
+      if (!offset && headerSize) header = Buffer.from(chunk.subarray(0, headerSize))
       if (reportLimit) chunks.push(Buffer.from(chunk))
       offset += count
     }
     const final = fstatSync(file)
     if (final.size !== opened.size || final.mtimeMs !== opened.mtimeMs || hash.digest('hex') !== ref.sha256) return { status: 'CHANGED' }
-    return { status: 'MATCH', ...(reportLimit ? { bytes: Buffer.concat(chunks) } : {}) }
+    return { status: 'MATCH', ...(reportLimit ? { bytes: Buffer.concat(chunks) } : {}),
+      ...(headerSize ? { header } : {}) }
   } catch (error) {
     return { status: error.code === 'ENOENT' ? 'MISSING' : 'UNSAFE' }
   } finally {

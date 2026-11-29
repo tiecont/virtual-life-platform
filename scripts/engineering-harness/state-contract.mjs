@@ -65,7 +65,7 @@ function containsPath(scope, file) {
   return folder === target || target.startsWith(`${folder}/`)
 }
 
-function checkEvidence(ref) {
+export function checkEvidence(ref) {
   exactKeys(ref, ['path', 'sha256'], [], 'evidence')
   checkPath(ref.path, 'evidence.path')
   requireValue(ref.path.startsWith('artifacts/'), 'evidence.path must be under artifacts/')
@@ -99,11 +99,12 @@ function checkHandoff(handoff, writePaths) {
 }
 
 function checkGate(gate) {
-  exactKeys(gate, ['id', 'kind', 'stage'], ['workflow', 'input', 'revisionPolicy'], 'required gate')
+  exactKeys(gate, ['id', 'kind', 'stage'], ['workflow', 'input', 'revisionPolicy', 'evidenceContract'], 'required gate')
   checkId(gate.id, 'required gate.id')
   checkId(gate.stage, 'required gate.stage')
   requireValue(['workflow', 'technical', 'review', 'owner'].includes(gate.kind), 'required gate.kind is invalid')
   requireValue(gate.revisionPolicy === undefined || gate.revisionPolicy === 'stage', 'required gate revision policy is invalid')
+  if (Object.hasOwn(gate, 'evidenceContract')) checkId(gate.evidenceContract, 'required gate.evidenceContract')
   if (gate.kind === 'workflow') {
     checkId(gate.workflow, 'required gate.workflow')
     if (Object.hasOwn(gate, 'input')) {
@@ -158,6 +159,10 @@ function checkExecution(task) {
     const index = stages.indexOf(gate.stage)
     if (index < current || status === 'REVIEW' || status === 'DONE') {
       requireValue(results.get(gate.id)?.status === 'PASS', `required gate ${gate.id} must pass`)
+    }
+    if (gate.evidenceContract && results.get(gate.id)?.status === 'PASS') {
+      requireValue(results.get(gate.id).revision === execution.revision,
+        `required gate ${gate.id} must match the execution revision`)
     }
     if ((status === 'REVIEW' || status === 'DONE') && gate.revisionPolicy !== 'stage') {
       requireValue(results.get(gate.id)?.revision === handoff.revision, `required gate ${gate.id} must match the handoff revision`)
