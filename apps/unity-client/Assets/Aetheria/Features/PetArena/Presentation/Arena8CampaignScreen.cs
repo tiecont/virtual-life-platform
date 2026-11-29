@@ -120,6 +120,11 @@ namespace Aetheria.PetArena.Presentation
             root = document.rootVisualElement;
             var stylesheet = Resources.Load<StyleSheet>("Wave1");
             if (stylesheet != null) root.styleSheets.Add(stylesheet);
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                root.AddToClassList("alpha-ui");
+                if (Resources.Load<StyleSheet>("AlphaPlaza") is { } alphaSheet) root.styleSheets.Add(alphaSheet);
+            }
             root.style.flexGrow = 1;
         }
 

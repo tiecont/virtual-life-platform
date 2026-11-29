@@ -31,6 +31,94 @@
     flex-wrap: wrap;
     margin-top: 5px;
 }
-.alpha-plaza-actions Button {
-    min-height: 28px;
+
+.alpha-ui .alpha-panel Label,
+.alpha-ui .alpha-plaza-hud Label {
+    background-color: transparent;
+    padding-left: 0;
+    font-size: 15px;
+    color: rgb(245, 240, 226);
+}
+.alpha-ui .alpha-panel .arena-title,
+.alpha-ui .alpha-plaza-hud #alpha-plaza-title {
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+.alpha-ui .alpha-plaza-hud #alpha-portal-hint {
+    color: rgb(244, 215, 150);
+}
+.alpha-ui .arena-panel .unity-base-field__label {
+    color: rgb(245, 240, 226);
+    font-size: 15px;
+    min-width: 97px;
+}
+.alpha-ui .arena-panel .unity-base-text-field__input {
+    min-height: 34px;
+    background-color: rgb(12, 22, 32);
+    background-image: none;
+    color: rgb(250, 247, 233);
+    border-width: 1px;
+    border-color: rgb(113, 141, 163);
+    border-radius: 5px;
+    font-size: 16px;
+    --unity-cursor-color: rgb(255, 231, 162);
+    --unity-selection-color: rgb(44, 79, 104);
+}
+.alpha-ui .arena-panel .unity-base-text-field__input .unity-text-element {
+    color: rgb(250, 247, 233);
+}
+.alpha-ui .arena-panel .unity-base-text-field__input:hover {
+    border-color: rgb(166, 188, 208);
+}
+.alpha-ui .arena-panel .unity-base-text-field__input:focus,
+.alpha-ui .arena-panel .unity-text-field:focus .unity-base-text-field__input {
+    border-color: rgb(255, 211, 131);
+}
+.alpha-ui .arena-panel .unity-base-text-field__input:disabled {
+    background-color: rgb(32, 44, 56);
+    color: rgb(162, 179, 194);
+}
+.alpha-ui .alpha-plaza-actions Button,
+.alpha-ui .arena-panel Button,
+.alpha-ui .coop-footer Button,
+.alpha-ui > Button.battle-primary-action {
+    background-image: none;
+    background-color: rgb(33, 54, 73);
+    color: rgb(250, 247, 233);
+    border-width: 1px;
+    border-color: rgb(105, 135, 160);
+    border-radius: 5px;
+    min-height: 34px;
+    padding: 4px 11px;
+    font-size: 15px;
+    white-space: normal;
+}
+.alpha-ui .alpha-plaza-actions Button:enabled:hover,
+.alpha-ui .arena-panel Button:enabled:hover,
+.alpha-ui .coop-footer Button:enabled:hover,
+.alpha-ui > Button.battle-primary-action:enabled:hover {
+    background-color: rgb(55, 79, 102);
+    border-color: rgb(166, 188, 208);
+}
+.alpha-ui .alpha-plaza-actions Button:enabled:focus,
+.alpha-ui .arena-panel Button:enabled:focus,
+.alpha-ui .coop-footer Button:enabled:focus,
+.alpha-ui > Button.battle-primary-action:enabled:focus {
+    border-color: rgb(255, 211, 131);
+}
+.alpha-ui .alpha-plaza-actions Button:disabled,
+.alpha-ui .arena-panel Button:disabled,
+.alpha-ui .coop-footer Button:disabled,
+.alpha-ui > Button.battle-primary-action:disabled {
+    background-color: rgb(36, 47, 59);
+    color: rgb(159, 175, 192);
+    border-color: rgb(76, 91, 108);
+    opacity: 1;
+}
+.alpha-ui #coop-feedback,
+.alpha-ui #coop-reward,
+.alpha-ui #coop-reward-pending {
+    font-size: 16px;
+    color: rgb(250, 247, 233);
+    background-color: rgb(22, 35, 49);
 }

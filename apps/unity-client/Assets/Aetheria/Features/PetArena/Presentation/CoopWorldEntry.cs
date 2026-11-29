@@ -63,8 +63,12 @@ namespace Aetheria.PetArena.Presentation
             document.panelSettings = panel;
             var sheet = Resources.Load<StyleSheet>("Wave1");
             if (sheet != null) document.rootVisualElement.styleSheets.Add(sheet);
-            if (IsAlphaCampaign && Resources.Load<StyleSheet>("AlphaPlaza") is { } alphaSheet)
-                document.rootVisualElement.styleSheets.Add(alphaSheet);
+            if (IsAlphaCampaign)
+            {
+                document.rootVisualElement.AddToClassList("alpha-ui");
+                if (Resources.Load<StyleSheet>("AlphaPlaza") is { } alphaSheet)
+                    document.rootVisualElement.styleSheets.Add(alphaSheet);
+            }
             document.rootVisualElement.AddToClassList("coop-world");
             SceneManager.sceneLoaded += SceneLoaded;
             if (SceneManager.GetActiveScene().name == WorldMapCatalog.CentralPlazaSceneName)
