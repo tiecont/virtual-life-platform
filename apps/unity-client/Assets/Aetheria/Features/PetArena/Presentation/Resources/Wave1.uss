@@ -257,8 +257,9 @@
     font-size: 12px;
     padding: 3px;
 }
-.coop-fire-zone-tile .coop-functional-icon {
-    -unity-background-image-tint-color: rgb(255, 187, 152);
+.battle-board .coop-fire-zone-tile {
+    border-color: rgb(229, 117, 67);
+    background-color: rgb(75, 37, 41);
 }
 .battle-actions Button:disabled { opacity: 0.64; }
 .tile-fire { background-color: rgb(142, 58, 37); }

@@ -37,6 +37,7 @@ namespace Aetheria.PetArena.Presentation
         private float ultimateCueUntil;
         private ArenaAudioDirector battleAudio;
         private CoopJewelHudEffects jewelEffects;
+        private CoopFireZoneHudEffects fireZoneEffects;
         private CoopBoardMotion boardMotion;
         private int jewelFeedbackSpeed = 1;
         private const string JewelSpeedPreference = "aetheria.campaign.jewel_feedback_speed";
@@ -65,6 +66,7 @@ namespace Aetheria.PetArena.Presentation
             previous = null;
             ClearUltimateCue();
             jewelEffects?.Clear();
+            fireZoneEffects?.Clear();
             boardMotion?.Clear();
             jewelFeedbackSpeed = PlayerPrefs.GetInt(JewelSpeedPreference, 1) == 2 ? 2 : 1;
             feedback = null;
@@ -95,6 +97,7 @@ namespace Aetheria.PetArena.Presentation
         private void OnDestroy()
         {
             jewelEffects?.Clear();
+            fireZoneEffects?.Clear();
             boardMotion?.Clear();
             ClearUltimateCue();
             if (battleAudio != null) Destroy(battleAudio.gameObject);
@@ -275,6 +278,18 @@ namespace Aetheria.PetArena.Presentation
             renderedVersion = view.Version;
             Render(view);
             var target = document != null ? document.rootVisualElement : null;
+            if (target != null && priorBoard != null && !view.Terminal && !WorldPresentationSettings.ReducedMotion &&
+                state.ReceiptId != null && view.Version == priorBoard.Version + 1)
+            {
+                var activation = state.HasCommittedFireZone && view.FireZoneCells.Count > 0;
+                var cells = activation ? view.FireZoneCells.ToArray() :
+                    priorBoard.FireZoneCells.Except(view.FireZoneCells).ToArray();
+                if (cells.Length > 0)
+                {
+                    fireZoneEffects ??= new CoopFireZoneHudEffects();
+                    fireZoneEffects.Play(target, cells, activation, jewelFeedbackSpeed);
+                }
+            }
             if (playBoardMotion && target != null)
             {
                 boardMotion ??= new CoopBoardMotion();
@@ -334,6 +349,7 @@ namespace Aetheria.PetArena.Presentation
             var target = document != null ? document.rootVisualElement : null;
             if (target == null) return;
             jewelEffects?.Clear();
+            fireZoneEffects?.Clear();
             boardMotion?.Clear();
             var body = target.Q<ScrollView>("coop-hud-scroll");
             if (body == null)
