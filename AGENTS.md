@@ -112,6 +112,43 @@ processing to extracting, resizing and packing generated pixels. All new artwork
 must come from reference-based generation; hand drawing and procedural redraws
 are outside the owner's production workflow.
 
+## Owner decision: Icarus first playable (2026-11-29)
+
+The first Icarus gameplay trial is visual-fidelity-first. Use the exact
+retained Charakuru VRM and owner-reviewed native Tripo textured wing and bow
+masters. Verify their identity, hashes, actual materials and import; keep the
+masters immutable. This decision supersedes all historical Icarus LOD, polygon,
+joint-count, material-count, texture-size and performance budget requirements
+for the first playable. Do not create or select reduced-detail derivatives,
+LODGroups, decimation, remeshing, texture downsampling or geometry changes to
+satisfy a budget. Measure actual resource use as information only. Do not
+invoke the historical optimized-FBX import contract as a first-playable gate.
+Optimization is a separate task only after a new explicit owner decision.
+
+Preserve the approved anatomy, silhouette, costume layers, feather proportions,
+bow and their UVs/materials/textures. Do not use Python, Blender, Unity scripts,
+blendshape/vertex caches or other procedural edits to shrink, stretch, inflate,
+delete, conceal or reshape skin, thighs, limbs, clothing, feathers or weapon
+geometry to remove clipping or fake motion. Rejected geometry corrections and
+LOD studies are historical evidence, not reusable candidates. Do not promote,
+reapply or rename them as a new correction without explicit owner authorization.
+
+Solve hand/garment and thigh/garment contacts through authored joint poses,
+animation, IK and appropriate garment rig/collision; solve wing and weapon
+motion through properly placed joints, rigid transforms, sockets and authored
+articulation without part scaling or visual distortion. Lossless format
+adaptation and separate attachment markers may be used only with equivalence
+evidence. If the source lacks suitable articulation or an essential expression,
+report the missing capability and request a separately scoped owner-approved
+derivative; never redraw or substitute the master. Keep experimental derivatives
+private, isolated and out of the gameplay assembly until explicitly approved.
+Show matched rest and motion captures with the complete character visible;
+lower intersection counts never override visible anatomy or surface fidelity.
+If a correct solution is not ready, retain the original and report the defect.
+Continue independent gameplay work using the original development assets;
+the existing H1-H4 production/art acceptance and rights/release gates remain.
+Recovering an old checkpoint does not override this owner decision.
+
 ## Gameplay Configuration Authority
 
 PostgreSQL is the single source of truth for supported gameplay configuration

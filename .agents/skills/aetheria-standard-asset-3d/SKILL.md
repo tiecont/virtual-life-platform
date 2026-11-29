@@ -119,7 +119,15 @@ Reopen the exported geometry and verify:
 
 For a source with a usable physical string, preserve the approved profile, pin both nocks and measure draw and return. On the reconstructed Phoenix Bow, compare both upper joins against the source in the same side cameras. Use the original material and inspect the held wrist separately. Use a LineRenderer replacement only when the character contract allows it and the physical source is unusable. Apply the [class-specific visual rubric](../../../specs/acceptance/character-visual-fidelity.md) to each candidate.
 
-## 4. Enforce poly and quality budgets
+## 4. Enforce poly and quality budgets (except Icarus first playable)
+
+The root AGENTS.md owner decision dated 2026-11-29 explicitly excludes
+Icarus first-playable accessories from the budgets below. Use the retained
+native owner-reviewed textured Tripo GLBs without reduction, new UVs,
+retexturing, or procedural shape edits; preserve feather and bow proportions.
+Do not reuse rejected derivatives. Measure the native imports as information.
+A separately approved optimization task is required before applying these
+historical targets to Icarus.
 
 Raw or brute-force reduced AI meshes are forbidden in Unity `Assets/`.
 
@@ -138,8 +146,7 @@ baking without collapsing detail or material separation.
 
 The 28K hero-wing figure is an upstream candidate ceiling, not an assembled
 character allowance. Retopology, baking and final integration must still satisfy
-the current per-character LOD contract; for Icarus that is 26,000-29,500
-triangles for the complete LOD0 assembly including approved modular accessories.
+the current per-character LOD contract; Icarus first playable is explicitly exempt from all LOD and asset budgets.
 
 ## 5. Hard Unity admission gate
 
