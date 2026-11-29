@@ -16,6 +16,7 @@ import {createRequire} from 'node:module';
 import {prepareAdmissionTestTls} from './runtime-admission-test-tls.mjs';
 import {verifySoloCampaign} from './solo-water-campaign-probe.mjs';
 import {verifyAdvancedSoloJewel} from './solo-advanced-jewel-probe.mjs';
+import {installPrivateDuelRoster} from './private-pet-duel-config.mjs';
 import {privateDuelFixture,verifyPrivatePetDuel} from './private-pet-duel-probe.mjs';
 import {verifyTimedSoloPublication} from './solo-timed-publication-probe.mjs';
 import {pureSwap} from './coop-visible-kind-swap.mjs';
@@ -559,16 +560,21 @@ try{
  }else{
  const A=privateDuel||unchangedCandidate?{version:installed.version,digest:installed.digest,bundle:seed}:await publish('A');
  let addressIndex=1;
- async function guest(name,petId){
+ async function guest(name,petId,duelRoster=null){
   const response=await app.http.inject({method:'POST',url:'/v1/session/guest',remoteAddress:'127.214.1.'+addressIndex++,headers:{origin},payload:{requestId:randomUUID(),displayName:name,avatarKey:'mint'}});
   assert.equal(response.statusCode,201,JSON.stringify(response.json()));
   const body=response.json(),accountId=body.profile.id;
   const auth={cookie:String(response.headers['set-cookie']).split(';')[0],csrf:body.csrfToken,accountId,petId};
-  if(campaignMode){
+  if(campaignMode||duelRoster){
    const state=await app.http.inject({url:'/v1/pets/wave1/state',headers:{cookie:auth.cookie}});
    assert.equal(state.statusCode,200,state.body);
    const owned=state.json().pets.find(row=>row.petId===petId);
-   assert.equal(owned?.level,1);
+   assert.equal(owned?.level,duelRoster?.level??1);
+   if(duelRoster)for(const id of duelRoster.petIds){
+    const matches=state.json().pets.filter(pet=>pet.petId===id);
+    assert.equal(matches.length,1);
+    assert.equal(matches[0].level,duelRoster.level);
+   }
    return {...auth,instanceId:owned.ownedPetInstanceId};
   }
   if(naturalCampaign)return auth;
@@ -904,6 +910,9 @@ try{
    pool, published:A, verdict:await validator.validate(ruleset,seed), members, connections,
    post, soloAdmission, native, closeMatch, legalSwap, mark,
   });
+  await installPrivateDuelRoster(pool,A.bundle.privateDuel);
+  await guest('Private duel launcher guest',A.bundle.privateDuel.petIds[0],A.bundle.privateDuel);
+  mark('First authenticated roster includes both private duel choices at the published level', {petIds:A.bundle.privateDuel.petIds});
  }else if(unchangedCandidate){
   async function replaceActive(mapId){
    const active=await dbActive();

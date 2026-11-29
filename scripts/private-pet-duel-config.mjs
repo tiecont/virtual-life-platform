@@ -21,6 +21,7 @@ export async function installPrivateDuelRoster(pool, duel) {
   await pool.query('CREATE TABLE local_duel_choices (pet_id text PRIMARY KEY, level integer NOT NULL)');
   await pool.query('INSERT INTO local_duel_choices SELECT pet_id, $2 FROM unnest($1::text[]) AS pet_id',
     [duel.petIds, duel.level]);
+  // Slot zero is inserted after all starter pets, before the response roster is read.
   await pool.query(`CREATE FUNCTION local_duel_grant() RETURNS trigger LANGUAGE plpgsql AS $grant$
     BEGIN
       INSERT INTO pet_wave_one_owned(account_id,pet_id,owned_pet_instance_id,level,exp,source)
@@ -29,6 +30,6 @@ export async function installPrivateDuelRoster(pool, duel) {
       ON CONFLICT (account_id,pet_id) DO UPDATE SET level=EXCLUDED.level;
       RETURN NEW;
     END; $grant$;
-    CREATE CONSTRAINT TRIGGER local_duel_roster AFTER INSERT ON pet_wave_one_players
-    DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION local_duel_grant()`);
+    CREATE TRIGGER local_duel_roster AFTER INSERT ON pet_wave_one_party
+    FOR EACH ROW WHEN (NEW.slot = 0) EXECUTE FUNCTION local_duel_grant()`);
 }
