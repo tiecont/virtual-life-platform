@@ -5,9 +5,10 @@ import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {constants} from 'node:fs';
 import {access,mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:net';
-import {resolve} from 'node:path';
+import {isAbsolute,resolve} from 'node:path';
 import {Pool} from 'pg';
 import {privatePetDuelBundle, installPrivateDuelRoster} from './private-pet-duel-config.mjs';
+import {privateDirectory as ensurePrivateDirectory,readAlphaProfile} from './private-alpha-profile.mjs';
 import {toolEnvironment,validateTestDatabaseURL} from './test-environment.mjs';
 import {prepareAdmissionTestTls} from './runtime-admission-test-tls.mjs';
 import {prepareGhostNatureMap,verifyGhostNatureReceipt,verifyGhostAdvancedReceipts,verifyGhostUltimateReceipt,verifyGhostFireZoneReceipt} from './packaged-solo-nature-probe.mjs';
@@ -196,7 +197,9 @@ process.once('SIGTERM',stop);
 
 try{
  const mode=process.argv[2]??'functional';
- const privateDuel=mode==='--pet-b-duel';
+ const alphaMode=mode==='--private-alpha-campaign'||mode==='--private-alpha-duel';
+ const privateDuel=mode==='--pet-b-duel'||mode==='--private-alpha-duel';
+ const alphaCampaign=alphaMode&&!privateDuel;
  const interactiveIcarus=mode==='--icarus-cinder-campaign';
  const captureCinderFixture=mode==='--icarus-cinder-capture-fixture';
  const captureCinder=mode==='--icarus-cinder-capture'||captureCinderFixture;
@@ -210,6 +213,8 @@ try{
  const candidates={
   functional:'arena8-coop-functional-v1.candidate.json',
   '--pet-b-duel':'private/pet-b-duel.candidate.json',
+  '--private-alpha-campaign':'arena8-coop-shared-rng-v1.candidate.json',
+  '--private-alpha-duel':'private/pet-b-duel.candidate.json',
   '--timed':'arena8-coop-functional-v2.candidate.json',
   '--shared':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-cinder-campaign':'arena8-coop-shared-rng-v1.candidate.json',
@@ -227,23 +232,30 @@ try{
   throw Error('Use a supported functional, timed or shared Linux play mode');
  if(!/^aetheria-soulbound-test-[a-f0-9]{8}$/.test(process.env.AETHERIA_TEST_DB_PROJECT??''))
   throw Error('The launcher needs a fresh wrapper-owned Docker database');
+ const alpha=alphaMode?await readAlphaProfile(process.env.AETHERIA_PRIVATE_ALPHA_PROFILE??''):null;
+ if(alpha&&alpha.project!==process.env.AETHERIA_TEST_DB_PROJECT)
+  throw Error('Private alpha must use its own wrapper-managed database profile');
+ if(alpha&&!isAbsolute(process.env.AETHERIA_ALPHA_ROUTE_REQUEST??''))
+  throw Error('Private alpha requires a launcher-owned mode request file');
+
  const privatePlayer=interactiveIcarus||captureCinder||captureIcarus;
  if(privatePlayer&&!process.env.AETHERIA_ICARUS_PLAYER_OUTPUT)
   throw Error('Set AETHERIA_ICARUS_PLAYER_OUTPUT to the directory of the private Icarus Linux build');
- const playerBinary=privateDuel ? resolve(process.env.AETHERIA_DUEL_PLAYER_OUTPUT || 'apps/unity-client/Builds/PrivateDuel','Aetheria') : privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
- const binary=privateDuel && process.env.AETHERIA_DUEL_RUNTIME ? resolve(process.env.AETHERIA_DUEL_RUNTIME) : privatePlayer && process.env.AETHERIA_ICARUS_RUNTIME
+ const playerBinary=alpha ? resolve(process.env.AETHERIA_ALPHA_PLAYER_OUTPUT,'Aetheria') : privateDuel ? resolve(process.env.AETHERIA_DUEL_PLAYER_OUTPUT || 'apps/unity-client/Builds/PrivateDuel','Aetheria') : privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
+ const binary=alpha ? resolve(process.env.AETHERIA_ALPHA_RUNTIME) : privateDuel && process.env.AETHERIA_DUEL_RUNTIME ? resolve(process.env.AETHERIA_DUEL_RUNTIME) : privatePlayer && process.env.AETHERIA_ICARUS_RUNTIME
   ? resolve(process.env.AETHERIA_ICARUS_RUNTIME) : resolve('artifacts/rust/target/debug/aetheria-game-runtime');
  await Promise.all([access(playerBinary,constants.X_OK),access(playerBinary+'.config'),access(binary,constants.X_OK)]);
- const directoryRoot=resolve('artifacts/functional-linux-play');
+ const directoryRoot=alpha?resolve(alpha.directory,'runs'):resolve('artifacts/functional-linux-play');
  await mkdir(directoryRoot,{recursive:true,mode:0o700});
  const directory=await mkdtemp(directoryRoot+'/run-');
  privateDirectory=await mkdtemp(directory+'/private-');
- const profile=resolve(privateDirectory,'profile');
- await mkdir(profile,{mode:0o700});
+ const profile=alpha?resolve(alpha.directory,'unity'):resolve(privateDirectory,'profile');
+ if(alpha)await ensurePrivateDirectory(profile);
+ else await mkdir(profile,{mode:0o700});
 
- phase='disposable database';
+ phase='local database';
  const database=validateTestDatabaseURL(process.env.TEST_DATABASE_URL);
- // The wrapper owns this empty database and removes its volume on exit.
+ // The wrapper owns the database and applies the selected profile's retention.
  pool=new Pool({connectionString:database});
  await migrate(pool);
  if(interactiveIcarus||captureCinder){
@@ -260,11 +272,19 @@ try{
     FOR EACH ROW EXECUTE FUNCTION local_play_grant_icarus()`);
   if(interactiveIcarus)console.log('Private guest roster includes level 60 Icarus. Select Cinder Terraces Boss for the Warden.');
  }
- const role='functional_play_'+randomUUID().replaceAll('-','');
- const password=randomBytes(32).toString('hex');
- await pool.query(`CREATE ROLE ${identifier(role)} LOGIN PASSWORD '${password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 8`);
+ const role=alpha?.role??'functional_play_'+randomUUID().replaceAll('-','');
+ const password=alpha?.runtimePassword??randomBytes(32).toString('hex');
+ const {rows:[existingRole]}=alpha?await pool.query(
+  'SELECT rolcanlogin,rolsuper,rolcreatedb,rolcreaterole,rolinherit,rolreplication,rolbypassrls,rolconnlimit FROM pg_roles WHERE rolname=$1',[role]
+ ):{rows:[]};
+ if(existingRole){
+  assert.deepEqual(existingRole,{rolcanlogin:true,rolsuper:false,rolcreatedb:false,rolcreaterole:false,
+   rolinherit:false,rolreplication:false,rolbypassrls:false,rolconnlimit:8});
+ }else{
+  await pool.query(`CREATE ROLE ${identifier(role)} LOGIN PASSWORD '${password}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 8`);
+ }
  await grantRuntimeAccess(pool,role);
- const tls=await prepareAdmissionTestTls(privateDirectory,pool);
+ const tls=await prepareAdmissionTestTls(alpha?.directory??privateDirectory,pool,{persistent:!!alpha});
  await tls.enable();
  const runtimeDatabase=new URL(database);
  runtimeDatabase.username=role;
@@ -317,19 +337,24 @@ try{
  }
  const published=await installGameplayConfig(pool,ruleset,bundle,validator,
   captureCinderFixture?'system:private-icarus-cinder-capture':'system:local-functional-play');
+ if(alpha){
+  const expected=await validator.validate(ruleset,bundle);
+  if(published.digest!==expected.digest||published.engineCapability!==expected.engineCapability)
+   throw Error('This alpha profile has a different published gameplay digest');
+ }else if(!published.created)throw Error('Expected an empty local gameplay configuration store');
  if(privateDuel)await installPrivateDuelRoster(pool,bundle.privateDuel);
- if(!published.created)throw Error('Expected an empty local gameplay configuration store');
- console.log('Published local functional gameplay version '+published.version+' ('+published.digest+')');
+ console.log((published.created?'Published':'Resumed')+' local functional gameplay version '+published.version+' ('+published.digest+')');
 
  phase='loopback Arena8 API';
- const httpsOrigin='https://127.0.0.1:'+(await loopbackPort());
+ const httpsOrigin='https://127.0.0.1:'+(alpha?.nativePort??await loopbackPort());
  const runtime={
   enabled:true,binary,databaseUrl:runtimeDatabase.toString(),role,caFile:tls.caFile,
-  storageKey:randomBytes(32).toString('hex'),storageKeyId:'local-v1',httpsOrigin,
-  certFile:resolve(privateDirectory,'tls/server.pem'),keyFile:resolve(privateDirectory,'tls/server.key'),
+  storageKey:alpha?.storageKey??randomBytes(32).toString('hex'),storageKeyId:'local-v1',httpsOrigin,
+  certFile:tls.certFile,keyFile:tls.keyFile,
  };
  const config=readConfig({
-  NODE_ENV:'test',HOST:'127.0.0.1',DATABASE_URL:database,SESSION_SECRET:randomBytes(48).toString('base64url'),
+  NODE_ENV:'test',HOST:'127.0.0.1',DATABASE_URL:database,SESSION_SECRET:alpha?.sessionSecret??randomBytes(48).toString('base64url'),
+  ...(alphaCampaign?{LOCAL_COOP_ROOMS:'1',LOCAL_COOP_NATIVE:'1'}:{}),
   LOCAL_ARENA8_NATIVE:'1',GAMEPLAY_CONFIG_VALIDATOR_BINARY:binary,
   LOCAL_ARENA8_NATIVE_BINARY:binary,LOCAL_ARENA8_NATIVE_DATABASE_URL:runtime.databaseUrl,
   LOCAL_ARENA8_NATIVE_DB_ROLE:role,LOCAL_ARENA8_NATIVE_CA_FILE:runtime.caFile,
@@ -340,14 +365,15 @@ try{
  app=await createApp(config,pool,false,{
   petArenaWave1:{enabled:true},petArtifacts:{enabled:true},petArena8Native:privateDuel ? {...runtime,privateDuel:true} : runtime,
  });
- const endpoint=await app.http.listen({host:'127.0.0.1',port:0});
+ const endpoint=await app.http.listen({host:'127.0.0.1',port:alpha?.apiPort??0});
  if(!stopping){
   phase='Unity development player';
-  const hdDuel=privateDuel&&process.env.AETHERIA_DUEL_RESOLUTION==='1080p';
+  const hdDuel=(privateDuel||alphaMode)&&process.env.AETHERIA_DUEL_RESOLUTION==='1080p';
   console.log((captureCinderFixture?'Recording fixture-assisted Icarus versus Pyrecrown with accelerated resources and adjusted Boss stats.':captureCinder?'Recording the packaged native Icarus Cinder Warden battle.':captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
   player=spawn(playerBinary,[
    '-force-glcore','-screen-width',hdDuel?'1920':'1280','-screen-height',hdDuel?'1080':'720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
+   ...(alphaMode?['-aetheria-private-alpha']:[]),
    ...(privateDuel?['-aetheria-pet-b-duel','-aetheria-duel-profile',resolve(directory,'duel-profile.json')]:[]),
    ...(interactiveIcarus?['-aetheria-icarus-cinder-campaign']:[]),
    ...(captureCinder?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-cinder-capture']:[]),
@@ -360,6 +386,7 @@ try{
     capture?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-functional-turn','-aetheria-arena8-functional-regular']:[]),
   ],{env:{
    ...toolEnvironment(process.env),XDG_CONFIG_HOME:profile,
+   ...(alphaMode?{AETHERIA_ALPHA_ROUTE_REQUEST:process.env.AETHERIA_ALPHA_ROUTE_REQUEST}:{}),
    ...(privateDuel?{AETHERIA_DUEL_CHOICES:bundle.privateDuel.petIds.join(',')}:{}),
    AETHERIA_ARENA8_NATIVE:endpoint,AETHERIA_ARENA8_NATIVE_CA:tls.caFile,AETHERIA_ARENA8_FUNCTIONAL:'1',
   },stdio:'ignore'});

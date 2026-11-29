@@ -7,7 +7,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toolEnvironment,testEnvironment,validateTestDatabaseURL } from './test-environment.mjs';
 import { validateDockerEndpoint } from './postgres-backup.mjs';
-const root=fileURLToPath(new URL('../',import.meta.url)),args=process.argv.slice(2),project='aetheria-soulbound-test-'+randomUUID().slice(0,8),compose=['compose','-p',project,'-f','infra/compose/test.yml'];
+import { readAlphaProfile } from './private-alpha-profile.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),args=process.argv.slice(2);
+let alpha,project='aetheria-soulbound-test-'+randomUUID().slice(0,8),compose;
 const tools={...toolEnvironment(process.env),AETHERIA_TEST_DB_PASSWORD:randomUUID()};
 let overrideDirectory,active,started=false,cleaning=false,cancelled=0,phase='validate',stopping=Promise.resolve();
 function killGroup(pid,signal){try{process.kill(-pid,signal);}catch{ /* Already exited group. */ }}
@@ -88,7 +90,7 @@ async function startDatabase() {
     if (!/all predefined address pools have been fully subnetted|could not find an available, non-overlapping IPv4 address pool among the defaults/i.test(error.diagnostics ?? '')) throw error;
   }
   console.error('Docker default address pools exhausted. Retrying with an isolated test subnet.');
-  overrideDirectory = await mkdtemp(join(tmpdir(), 'aetheria-test-db-'));
+  overrideDirectory ??= await mkdtemp(join(tmpdir(), 'aetheria-test-db-'));
   const override = join(overrideDirectory, 'network.json');
 
   const attempted = [];
@@ -110,7 +112,25 @@ async function startDatabase() {
 }
 
 try {
+  if(args[0]==='--private-alpha-profile'){
+    args.shift();
+    if(process.env.TEST_DATABASE_URL||process.env.DATABASE_URL)throw Error('Private alpha requires its own database');
+    alpha=await readAlphaProfile(args.shift());
+    project=alpha.project;
+    tools.AETHERIA_TEST_DB_PASSWORD=alpha.databasePassword;
+  }
   if(!args.length)throw Error('Test command required');
+  compose=['compose','-p',project,'-f','infra/compose/test.yml'];
+  if(alpha){
+    // The disposable base tmpfs stays outside this profile's persisted PGDATA.
+    overrideDirectory=await mkdtemp(join(tmpdir(),'aetheria-alpha-db-'));
+    const file=join(overrideDirectory,'persistence.json');
+    await writeFile(file,JSON.stringify({
+      services:{db:{environment:{PGDATA:'/var/lib/postgresql/alpha-data'},volumes:['alpha-pgdata:/var/lib/postgresql/alpha-data']}},
+      volumes:{'alpha-pgdata':{}},
+    }),{mode:0o600});
+    compose.push('-f',file);
+  }
   let url = process.env.TEST_DATABASE_URL?validateTestDatabaseURL(process.env.TEST_DATABASE_URL):undefined;
   if (!url) {
     if(tools.DOCKER_HOST)validateDockerEndpoint(tools.DOCKER_HOST);validateDockerEndpoint(JSON.parse(await run('docker',['context','inspect','--format','{{json .Endpoints.docker.Host}}'],tools,true)));
@@ -120,12 +140,15 @@ try {
     phase='mapping';const mapping = (await run('docker', [...compose, 'port', 'db', '5432'], tools, true)).trim(),matched=/^127\.0\.0\.1:(\d+)$/.exec(mapping);if(!matched)throw Error('Invalid owned DB mapping');
     url = validateTestDatabaseURL(`postgresql://aetheria_soulbound_test:${tools.AETHERIA_TEST_DB_PASSWORD}@127.0.0.1:${matched[1]}/aetheria_soulbound_test`);
   }
-  phase='command';await run(args[0], args.slice(1), testEnvironment(process.env,url,started?project:'external'));
+  phase='command';
+  const childEnv=testEnvironment(process.env,url,started?project:'external');
+  if(alpha)childEnv.AETHERIA_PRIVATE_ALPHA_PROFILE=alpha.directory;
+  await run(args[0],args.slice(1),childEnv);
 } catch (error) {
   console.error('Test harness failed during '+phase+';no raw URL or configuration emitted');process.exitCode=cancelled||(Number.isInteger(error.exitCode)?error.exitCode:1);
 } finally {
   if (started) {
-    cleaning=true;phase='cleanup';try { await run('docker', [...compose, 'down', '--volumes','--timeout','5'], tools); }
+    cleaning=true;phase='cleanup';try { await run('docker', [...compose, 'down', ...(alpha?[]:['--volumes']),'--timeout','5'], tools); }
     catch { console.error('Test database cleanup failed for ' + project); process.exitCode = 1; }
   }
   if (overrideDirectory) {
