@@ -20,6 +20,7 @@ namespace Aetheria.Editor
             public int wristCrossings, palmCrossings, fingerCrossings, ornamentCrossings, stringCrossings;
             public int backOfHandCrossings;
             public int[] digitCrossings = new int[5];
+            public float[] digitHandlePenetrationMeters = new float[5];
             public float nearestPalmToRiserSampleMeters;
             public float nearestThumbWebToRiserSurfaceMeters;
             public float[] nearestDistalToRiserSamplesMeters;
@@ -39,6 +40,9 @@ namespace Aetheria.Editor
             public float metacarpalSpanMeters, handleOffsetAlongBowMeters, outwardAdjustmentMeters, fingerCurlDegrees, riserPlacementErrorMeters;
             public float bowLengthMeters, placementAlongGripMeters, placementAheadOfPalmMeters, bowTiltDegrees;
             public float bowRollDegrees;
+            public int handleIslandTriangles, adjacentSectionTriangles;
+            public Vector3 handleSectionCenterNative, handleSectionSizeNative, adjacentSectionCenterNative,
+                adjacentSectionSizeNative, stringSideNative;
         }
 
         enum HandRegion { Wrist, Palm, Finger }
@@ -112,6 +116,7 @@ namespace Aetheria.Editor
             readonly int[] palmIndices;
             readonly int[] webIndices;
             readonly int[][] tipIndices;
+            readonly int[][] digitIndices;
             readonly Quaternion[,] original = new Quaternion[5, 3];
 
             internal Hand(Vrm10Instance vrm)
@@ -186,6 +191,9 @@ namespace Aetheria.Editor
                     .OrderBy(i => (initial[i] - webCenter).sqrMagnitude).Take(12).ToArray();
                 tipIndices = Enumerable.Range(0, 5).Select(finger => Enumerable.Range(0, initial.Length)
                     .Where(i => dominant[i] == digits[finger, 2]).ToArray()).ToArray();
+                digitIndices = Enumerable.Range(0, 5).Select(finger => Enumerable.Range(0, initial.Length)
+                    .Where(i => dominant[i] != null && boneDigits.TryGetValue(dominant[i], out int owner) &&
+                        owner == finger).ToArray()).ToArray();
                 if (handFaces.Length == 0 || palmIndices.Length == 0 || tipIndices.Any(tip => tip.Length == 0))
                     throw new InvalidDataException("The skinned source lacks measurable right-hand surface regions.");
             }
@@ -258,6 +266,12 @@ namespace Aetheria.Editor
                 contact.nearestPalmToRiserSurfaceMeters = SurfaceGap(palmIndices, points, riser);
                 contact.nearestThumbWebToRiserSurfaceMeters = SurfaceGap(webIndices, points, riser);
                 contact.nearestDistalToRiserSurfaceMeters = tipIndices.Select(indices => SurfaceGap(indices, points, riser)).ToArray();
+            }
+
+            internal void MeasureHandlePenetration(Contact contact, Vector3[] points, Func<Vector3, float> penetration)
+            {
+                for (int finger = 0; finger < 5; finger++)
+                    contact.digitHandlePenetrationMeters[finger] = digitIndices[finger].Max(i => penetration(points[i]));
             }
 
             // Use a real skinned thumb-pad vertex and a point on the exposed handle.
@@ -420,13 +434,18 @@ namespace Aetheria.Editor
             var stringSource = Source(bowString);
             var stringFaces = RestMesh(bowString).triangles;
             float handleHeight = wrapped ? NativeHandleHeight : ReviewRiserHeight;
-            var band = wrapped ? CrossSection(source, faces, handleHeight) :
+            var handleFaces = wrapped ? SelectInnerHandle(source, faces, handleHeight) : faces;
+            var handleTriangles = Enumerable.Range(0, handleFaces.Length / 3)
+                .Select(i => (handleFaces[i * 3], handleFaces[i * 3 + 1], handleFaces[i * 3 + 2])).ToHashSet();
+            var band = wrapped ? CrossSection(source, handleFaces, handleHeight).SelectMany(s => new[] { s.a, s.b }).ToArray() :
                 source.Where(p => Mathf.Abs(p.y - handleHeight) < .012f).ToArray();
             if (band.Length < 8) throw new InvalidDataException("Missing the measured grip surface below the ornament.");
             float halfKnuckleSpan = Vector3.Distance(hand.digits[0, 0].position, hand.digits[3, 0].position) / 2;
             float sampleHalfSpan = (halfKnuckleSpan + .004f) / model.transform.lossyScale.y;
-            var contactBand = source.Where(p => Mathf.Abs(p.y - handleHeight) < sampleHalfSpan && p.y < .010f).ToArray();
-            var riserFaces = Enumerable.Range(0, faces.Length / 3).Select(i => (a: faces[i * 3], b: faces[i * 3 + 1], c: faces[i * 3 + 2]))
+            var contactBand = handleFaces.Distinct().Select(index => source[index])
+                .Where(p => Mathf.Abs(p.y - handleHeight) < sampleHalfSpan && p.y < .010f).ToArray();
+            var riserFaces = Enumerable.Range(0, handleFaces.Length / 3)
+                .Select(i => (a: handleFaces[i * 3], b: handleFaces[i * 3 + 1], c: handleFaces[i * 3 + 2]))
                 .Where(t =>
                 {
                     float y = (source[t.a].y + source[t.b].y + source[t.c].y) / 3;
@@ -435,9 +454,34 @@ namespace Aetheria.Editor
             if (riserFaces.Length == 0) throw new InvalidDataException("The measured grip has no contact triangles.");
             var center = new Vector3((band.Max(v => v.x) + band.Min(v => v.x)) / 2, handleHeight,
                 (band.Max(v => v.z) + band.Min(v => v.z)) / 2);
+            var handleBounds = SectionBounds(band);
+            var adjacent = wrapped ? Enumerable.Range(0, faces.Length / 3)
+                .Select(i => (faces[i * 3], faces[i * 3 + 1], faces[i * 3 + 2]))
+                .Where(face => !handleTriangles.Contains(face)).SelectMany(face => new[] { face.Item1, face.Item2, face.Item3 })
+                .ToArray() : Array.Empty<int>();
+            var adjacentSection = CrossSection(source, adjacent, handleHeight);
+            var adjacentBounds = SectionBounds(adjacentSection.SelectMany(s => new[] { s.a, s.b }));
+            var stringNearHandle = stringSource.Where(v => Mathf.Abs(v.y - handleHeight) <= .08f).ToArray();
+            var stringSide = stringNearHandle.Length > 0
+                ? Vector3.ProjectOnPlane(SectionBounds(stringNearHandle).center - center, Vector3.up).normalized
+                : Vector3.zero;
+            if (wrapped && (handleBounds.size.x < .01f || handleBounds.size.x > .025f || handleBounds.size.z < .01f ||
+                handleBounds.size.z > .025f || adjacentSection.Length == 0 ||
+                Vector3.Distance(SectionBounds(stringNearHandle).center, center) < .10f))
+                throw new InvalidDataException("The recovered mesh has no identifiable narrow handle opposite its original string.");
             var initial = hand.Vertices();
             float palmDepth = hand.PalmDepth(initial);
             Vector3 World(Vector3 point) => model.transform.TransformPoint(point + markerLocal);
+            const float sliceStart = -.052f, sliceStep = .004f;
+            var signedSlices = wrapped ? Enumerable.Range(0, 15).Select(i =>
+                ClosedSection(source, handleFaces, sliceStart + i * sliceStep)).ToArray() : null;
+            float Penetration(Vector3 worldPoint)
+            {
+                var point = model.transform.InverseTransformPoint(worldPoint) - markerLocal;
+                int slice = Mathf.RoundToInt((point.y - sliceStart) / sliceStep);
+                if (slice < 0 || slice >= signedSlices.Length) return 0;
+                return SectionInteriorDepth(point, signedSlices[slice]) * model.transform.lossyScale.x;
+            }
             var window = new Bounds(hand.knuckles, Vector3.one * (hand.palmLength * 3));
             void MeasureGaps(Contact metrics, Vector3[] points, Vector3[] posedBody, bool includeVertexSamples)
             {
@@ -448,6 +492,8 @@ namespace Aetheria.Editor
                     metrics.nearestDistalToRiserSamplesMeters = hand.TipGaps(points, riser);
                 }
                 hand.MeasureSurface(metrics, points, riserFaces.Select(t => new Triangle(posedBody[t.a], posedBody[t.b], posedBody[t.c])).ToArray());
+                if (includeVertexSamples && wrapped)
+                    hand.MeasureHandlePenetration(metrics, points, Penetration);
             }
             Contact MeasureCrossings(Triangle[] handMesh, Vector3[] posedBody)
             {
@@ -466,7 +512,8 @@ namespace Aetheria.Editor
                             if (handFace.minY > bowFace.maxY) break;
                             if (handFace.maxY < bowFace.minY || !Crosses(bowFace, handFace)) continue;
                             if (isString) metrics.stringCrossings++;
-                            else if (y >= .010f && y <= .105f) metrics.ornamentCrossings++;
+                            else if (y >= .010f && y <= .105f || wrapped && !handleTriangles.Contains((a, b, c)))
+                                metrics.ornamentCrossings++;
                             if (wrapped)
                             {
                                 var handCenter = (handFace.a + handFace.b + handFace.c) / 3f;
@@ -513,6 +560,11 @@ namespace Aetheria.Editor
                     handleOffsetAlongBowMeters = handleHeight, outwardAdjustmentMeters = outward, fingerCurlDegrees = curl,
                     placementAlongGripMeters = along, placementAheadOfPalmMeters = ahead, bowTiltDegrees = tilt,
                     bowRollDegrees = roll,
+                    handleIslandTriangles = handleFaces.Length / 3,
+                    adjacentSectionTriangles = adjacentSection.Length,
+                    handleSectionCenterNative = handleBounds.center, handleSectionSizeNative = handleBounds.size,
+                    adjacentSectionCenterNative = adjacentBounds.center, adjacentSectionSizeNative = adjacentBounds.size,
+                    stringSideNative = stringSide,
                     bowLengthMeters = (source.Max(p => p.y) - source.Min(p => p.y)) * model.transform.lossyScale.y,
                     riserPlacementErrorMeters = Vector3.Distance(target, World(center)),
                 };
@@ -621,11 +673,14 @@ namespace Aetheria.Editor
                     var sampled = hand.Vertices();
                     var contact = MeasureCrossings(hand.Surface(sampled), fittedBody);
                     MeasureGaps(contact, sampled, fittedBody, false);
+                    hand.MeasureHandlePenetration(contact, sampled, Penetration);
                     return contact;
                 }
                 float DigitScore(Contact contact, int digit) =>
                     contact.digitCrossings[digit] * 4f +
-                    Mathf.Abs(contact.nearestDistalToRiserSurfaceMeters[digit] - .0025f) * 93000;
+                    Mathf.Abs(contact.nearestDistalToRiserSurfaceMeters[digit] - .0025f) * 93000 +
+                    contact.digitHandlePenetrationMeters[digit] * 380000;
+                best.result = ReadContact();
                 void SelectRotation(Transform joint, int digit, IEnumerable<Quaternion> candidates)
                 {
                     var selected = joint.rotation;
@@ -673,20 +728,100 @@ namespace Aetheria.Editor
             return Report(baseline, best.result, best.outward, best.along, best.ahead, best.curl, best.tilt, best.roll, best.center);
         }
 
-        static Vector3[] CrossSection(Vector3[] vertices, int[] indices, float height)
+        static int[] SelectInnerHandle(Vector3[] vertices, int[] indices, float height)
         {
-            var points = new List<Vector3>();
+            // Weld exact position duplicates only for inspection, so UV seams do not
+            // split a continuous component. The imported mesh is never rewritten.
+            var incident = new Dictionary<Vector3, List<int>>();
+            int seed = -1;
+            float best = float.PositiveInfinity;
             for (int start = 0; start < indices.Length; start += 3)
             {
-                for (int edge = 0; edge < 3; edge++)
+                for (int offset = 0; offset < 3; offset++)
                 {
-                    var a = vertices[indices[start + edge]];
-                    var b = vertices[indices[start + (edge + 1) % 3]];
-                    if ((a.y < height) == (b.y < height)) continue;
-                    points.Add(Vector3.LerpUnclamped(a, b, (height - a.y) / (b.y - a.y)));
+                    var a = vertices[indices[start + offset]];
+                    var b = vertices[indices[start + (offset + 1) % 3]];
+                    if (!incident.TryGetValue(a, out var faces))
+                        incident.Add(a, faces = new List<int>());
+                    faces.Add(start);
+                    if (!TrySlice(a, b, height, out var point)) continue;
+                    float radial = point.x * point.x + point.z * point.z;
+                    if (radial >= best) continue;
+                    best = radial;
+                    seed = start;
                 }
             }
-            return points.ToArray();
+            if (seed < 0) throw new InvalidDataException("The native bow has no central handle section.");
+            var starts = new HashSet<int>();
+            var pending = new Stack<int>();
+            pending.Push(seed);
+            while (pending.Count != 0)
+            {
+                int start = pending.Pop();
+                if (!starts.Add(start)) continue;
+                for (int offset = 0; offset < 3; offset++)
+                    foreach (int neighbor in incident[vertices[indices[start + offset]]])
+                        if (!starts.Contains(neighbor)) pending.Push(neighbor);
+            }
+            return starts.OrderBy(i => i).SelectMany(i => new[] { indices[i], indices[i + 1], indices[i + 2] }).ToArray();
+        }
+
+        static bool TrySlice(Vector3 a, Vector3 b, float height, out Vector3 point)
+        {
+            point = default;
+            if ((a.y < height) == (b.y < height)) return false;
+            point = Vector3.LerpUnclamped(a, b, (height - a.y) / (b.y - a.y));
+            return true;
+        }
+
+        static (Vector3 a, Vector3 b)[] CrossSection(Vector3[] vertices, int[] indices, float height)
+        {
+            var segments = new List<(Vector3 a, Vector3 b)>();
+            var hits = new Vector3[2];
+            for (int start = 0; start < indices.Length; start += 3)
+            {
+                int count = 0;
+                for (int edge = 0; edge < 3; edge++)
+                    if (TrySlice(vertices[indices[start + edge]], vertices[indices[start + (edge + 1) % 3]], height, out var hit))
+                        hits[count++] = hit;
+                if (count == 2) segments.Add((hits[0], hits[1]));
+            }
+            return segments.ToArray();
+        }
+
+        static (Vector3 a, Vector3 b)[] ClosedSection(Vector3[] vertices, int[] indices, float height)
+        {
+            var segments = CrossSection(vertices, indices, height);
+            var ends = segments.SelectMany(s => new[] { s.a, s.b }).GroupBy(v =>
+                new Vector2Int(Mathf.RoundToInt(v.x * 100000), Mathf.RoundToInt(v.z * 100000)));
+            return ends.All(group => group.Count() == 2) ? segments : Array.Empty<(Vector3, Vector3)>();
+        }
+
+        static Bounds SectionBounds(IEnumerable<Vector3> points)
+        {
+            using var iterator = points.GetEnumerator();
+            if (!iterator.MoveNext()) return new Bounds();
+            var bounds = new Bounds(iterator.Current, Vector3.zero);
+            while (iterator.MoveNext()) bounds.Encapsulate(iterator.Current);
+            return bounds;
+        }
+
+        static float SectionInteriorDepth(Vector3 point, (Vector3 a, Vector3 b)[] segments)
+        {
+            bool inside = false;
+            float nearest = float.PositiveInfinity;
+            var sample = new Vector2(point.x, point.z);
+            foreach (var (a, b) in segments)
+            {
+                var start = new Vector2(a.x, a.z);
+                var edge = new Vector2(b.x - a.x, b.z - a.z);
+                if (edge.sqrMagnitude < 1e-12f) continue;
+                float t = Mathf.Clamp01(Vector2.Dot(sample - start, edge) / edge.sqrMagnitude);
+                nearest = Mathf.Min(nearest, Vector2.Distance(sample, start + edge * t));
+                if ((a.z > point.z) != (b.z > point.z) && point.x < a.x + (point.z - a.z) * edge.x / edge.y)
+                    inside = !inside;
+            }
+            return inside ? nearest : 0;
         }
     }
 }
