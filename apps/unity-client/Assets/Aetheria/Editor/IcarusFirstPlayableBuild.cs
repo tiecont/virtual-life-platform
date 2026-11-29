@@ -35,6 +35,7 @@ namespace Aetheria.Editor
             public string revision, bodySha256 = BodyHash, wingNativeSha256 = WingsHash, bowNativeSha256 = BowHash;
             public string wingImportedSha256 = ExpandedWings, bowImportedSha256 = ExpandedBow, motionSha256 = WalkHash;
             public string executableSha256, dataPackageSha256, unity, wingAnchor, bowAnchor;
+            public string privateBowProfileSha256;
             public IcarusBowGripFit.Evidence gripFit;
             public IcarusRigidWingPose.Evidence wingArticulation;
             public string privateCinderWardenSha256 = WardenHash;
@@ -179,6 +180,21 @@ namespace Aetheria.Editor
                 var originalBowMesh = nativeBowBody is SkinnedMeshRenderer bowSkin ? bowSkin.sharedMesh :
                     nativeBowBody.GetComponent<MeshFilter>().sharedMesh;
                 var grip = IcarusBowGripFit.FitPlayable(bow, vrm, animator, heldIdle, heldWalk);
+                // The decoded native GLB and Unity mesh share vertex order. Persist the
+                // fitted X offsets to reproduce this exact copy with its original texture.
+                var importedPoints = originalBowMesh.vertices;
+                var stagedPoints = nativeBowBody.GetComponent<MeshFilter>().sharedMesh.vertices;
+                byte[] profile;
+                using (var stream = new MemoryStream())
+                {
+                    using (var writer = new BinaryWriter(stream, System.Text.Encoding.UTF8, true))
+                        for (int i = 0; i < stagedPoints.Length; i++)
+                        {
+                            var delta = nativeBowBody.transform.TransformVector(stagedPoints[i] - importedPoints[i]);
+                            writer.Write(bow.transform.InverseTransformVector(delta).x);
+                        }
+                    profile = stream.ToArray();
+                }
                 foreach (var clip in new[] { heldIdle, heldWalk })
                 {
                     foreach (var joint in armJoints)
@@ -230,7 +246,10 @@ namespace Aetheria.Editor
                 var scenes = new[] { privateScene }.Concat(ProjectScenes.PlayerScenes.Where(
                     path => path != PetArenaMvpSceneBuilder.ScenePath)).ToArray();
                 var report = ProjectBuild.Build(BuildTarget.StandaloneLinux64, executable, scenes);
+                var profilePath = Path.Combine(target, "bow-rear-profile.f32");
+                File.WriteAllBytes(profilePath, profile);
                 var record = new AssemblyRecord {
+                    privateBowProfileSha256 = Hash(profilePath),
                     privateCinderScoreSha256 = scoreHash, privateSolarArrowSha256 = arrowHash,
                     privatePlazaCompanion = true,
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
