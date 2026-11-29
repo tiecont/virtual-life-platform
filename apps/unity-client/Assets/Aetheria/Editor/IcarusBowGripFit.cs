@@ -19,6 +19,7 @@ namespace Aetheria.Editor
         {
             public int wristCrossings, palmCrossings, fingerCrossings, ornamentCrossings, stringCrossings;
             public int backOfHandCrossings;
+            public int palmarSampleCount;
             public int[] digitCrossings = new int[5];
             public float[] digitHandlePenetrationMeters = new float[5];
             public float nearestPalmToRiserSampleMeters;
@@ -263,7 +264,7 @@ namespace Aetheria.Editor
                         Mathf.Abs(Vector3.Dot(points[i] - knuckles, across)) <= .60f * span &&
                         Vector3.Dot(fromWrist, normal) > -.009f;
                 }).ToArray();
-                if (selected.Length < 8) throw new InvalidDataException("Cannot measure the palmar surface separately from digits.");
+                if (selected.Length == 0) throw new InvalidDataException("Cannot measure the palmar surface separately from digits.");
                 return selected;
             }
 
@@ -286,7 +287,9 @@ namespace Aetheria.Editor
 
             internal void MeasureSurface(Contact contact, Vector3[] points, Triangle[] riser)
             {
-                contact.nearestPalmToRiserSurfaceMeters = SurfaceGap(PalmarPatch(points), points, riser);
+                var palmar = PalmarPatch(points);
+                contact.palmarSampleCount = palmar.Length;
+                contact.nearestPalmToRiserSurfaceMeters = SurfaceGap(palmar, points, riser);
                 contact.nearestThumbWebToRiserSurfaceMeters = SurfaceGap(webIndices, points, riser);
                 contact.nearestDistalToRiserSurfaceMeters = tipIndices.Select(indices => SurfaceGap(indices, points, riser)).ToArray();
             }
