@@ -8,7 +8,7 @@ using UnityEngine.UIElements;
 namespace Aetheria.PetArena.Presentation
 {
     // Receives committed data from the private duel route. The layout review has no session.
-    public sealed class PrivateDuelStage : IDisposable
+    public sealed partial class PrivateDuelStage : IDisposable
     {
         private const double InputReserveMilliseconds = 3000;
         private const float FadeSeconds = .12f;
@@ -351,6 +351,8 @@ namespace Aetheria.PetArena.Presentation
             private readonly Label name = new();
             private readonly Label health = new() { name = "private-duel-health" };
             private readonly Label status = new() { name = "private-duel-status" };
+            private readonly ProgressBar healthBar = new() { lowValue = 0, focusable = false, pickingMode = PickingMode.Ignore };
+            private readonly VisualElement shadow = new() { pickingMode = PickingMode.Ignore };
             private readonly VisualElement sprite = new() { pickingMode = PickingMode.Ignore };
             private readonly VisualElement effect = new() { pickingMode = PickingMode.Ignore };
             private Sprite shown, shownEffect, held;
@@ -366,14 +368,18 @@ namespace Aetheria.PetArena.Presentation
                 name.AddToClassList("private-duel-name");
                 health.AddToClassList("private-duel-stats");
                 status.AddToClassList("private-duel-stats");
+                healthBar.AddToClassList("private-duel-health-bar");
+                shadow.AddToClassList("private-duel-contact-shadow");
                 var pose = new VisualElement { pickingMode = PickingMode.Ignore };
                 pose.AddToClassList("private-duel-pose");
                 sprite.AddToClassList("private-duel-actor-art");
                 effect.AddToClassList("private-duel-effect");
+                pose.Add(shadow);
                 pose.Add(sprite);
                 pose.Add(effect);
                 Panel.Add(name);
                 Panel.Add(health);
+                Panel.Add(healthBar);
                 Panel.Add(status);
                 Panel.Add(pose);
                 AttachArt();
@@ -384,6 +390,7 @@ namespace Aetheria.PetArena.Presentation
                 if (Art == null)
                     name.text = facingRight ? "Left Pet art pending" : "Right Pet art pending";
                 else name.text = Art.DisplayName;
+                shadow.style.display = Art == null ? DisplayStyle.None : DisplayStyle.Flex;
                 var sign = Art == null || Art.SourceFacesRight == facingRight ? 1f : -1f;
                 sprite.style.scale = new Scale(new Vector3(sign, 1, 1));
                 idle = Art?.Find(PrivateDuelPose.Idle);
@@ -395,12 +402,15 @@ namespace Aetheria.PetArena.Presentation
                 health.text = hp ?? "";
                 status.text = details ?? "";
                 health.style.display = string.IsNullOrEmpty(hp) ? DisplayStyle.None : DisplayStyle.Flex;
+                healthBar.style.display = health.style.display;
                 status.style.display = string.IsNullOrEmpty(details) ? DisplayStyle.None : DisplayStyle.Flex;
             }
 
             public void ShowStats(CoopNativeView.Participant participant)
             {
                 var effects = string.Join(" · ", participant.Statuses.Select(item => item.Kind + " " + item.Turns));
+                healthBar.highValue = participant.MaxHealth;
+                healthBar.value = participant.Health;
                 ShowStats(participant.Health + " / " + participant.MaxHealth,
                     "MP " + participant.Mana + " · Rage " + participant.Rage +
                     (participant.Shield > 0 ? " · Shield " + participant.Shield : "") +

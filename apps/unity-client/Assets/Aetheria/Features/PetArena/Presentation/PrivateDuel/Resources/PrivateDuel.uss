@@ -54,3 +54,36 @@
     background-color: rgb(37, 52, 61);
     color: rgb(241, 243, 235);
 }
+
+.private-duel-health-bar,
+.private-duel-health-bar .unity-progress-bar__container,
+.private-duel-health-bar .unity-progress-bar__background {
+    height: 6px;
+    min-height: 6px;
+    flex-shrink: 0;
+}
+.private-duel-health-bar .unity-progress-bar__background {
+    background-color: rgb(52, 66, 72);
+    border-width: 0;
+    border-radius: 3px;
+}
+.private-duel-health-bar .unity-progress-bar__progress {
+    background-color: rgb(153, 208, 180);
+    border-width: 0;
+    border-radius: 3px;
+}
+.private-duel .battle-enemy-side .unity-progress-bar__progress {
+    background-color: rgb(225, 168, 147);
+}
+.private-duel-health-bar .unity-progress-bar__title-container {
+    display: none;
+}
+.private-duel-contact-shadow {
+    position: absolute;
+    left: 17%;
+    right: 17%;
+    bottom: 10px;
+    height: 17px;
+    border-radius: 9px;
+    background-color: rgba(10, 16, 20, 0.44);
+}
