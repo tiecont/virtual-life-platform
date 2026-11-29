@@ -281,13 +281,13 @@ namespace Aetheria.PetArena.Presentation
                 return;
             }
 
-            content.Add(Label("Three slots: Core / Aegis / Rune. Equip by Pet level, never by presentation power class.", "arena-meta"));
+            content.Add(Label("Equip a Core, Aegis or Rune when your Pet reaches its required level.", "arena-meta"));
             content.Add(Label(artifacts.materials + " materials · " + (artifacts.inventory?.Length ?? 0) + " owned artifacts", "arena-notice"));
             var pet = artifacts.FindPet(selectedPet);
             var petName = pet == null ? "No owned Pet" : PetLabel(state?.FindPet(selectedPet));
             if (pet != null)
             {
-                content.Add(Label(petName + " · Lv " + pet.level + " · power " + pet.powerClass, "arena-title"));
+                content.Add(Label(petName + " · Rank " + pet.powerClass, "arena-title"));
                 content.Add(Label("Core: " + ArtifactName(pet.slots?.core)));
                 content.Add(Label("Aegis: " + ArtifactName(pet.slots?.aegis)));
                 content.Add(Label("Rune: " + ArtifactName(pet.slots?.rune)));
@@ -345,7 +345,7 @@ namespace Aetheria.PetArena.Presentation
             {
                 var response = await api.EquipArtifact(request, lifetime.Token);
                 artifacts = response.state;
-                notice = "Loadout saved. A new Arena8 match allocation will snapshot it; an active match cannot be changed.";
+                notice = "Loadout saved. The new stats take effect in your next battle.";
             });
         }
 

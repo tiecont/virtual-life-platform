@@ -117,14 +117,15 @@ namespace Aetheria.PetArena.Presentation
             ShowStats(before);
             foreach (var beat in verifiedBeats) beats.Enqueue(beat);
             center.SetEnabled(false);
-            host.Add(returnBoard);
+            if (after.Terminal) turnLabel.text = "Resolving turn";
+            else host.Add(returnBoard);
         }
 
         public void Tick(float unscaledDelta, double? remainingMilliseconds, bool reducedMotion, bool vfxEnabled)
         {
             this.reducedMotion = reducedMotion;
             var seconds = remainingMilliseconds.HasValue ? Math.Ceiling(remainingMilliseconds.Value / 1000) : (double?)null;
-            if (turnLabel != null && shownSeconds != seconds)
+            if (turnLabel != null && renderedView?.Terminal == false && shownSeconds != seconds)
             {
                 turnLabel.text = TurnText(renderedView, seconds);
                 shownSeconds = seconds;
@@ -132,7 +133,7 @@ namespace Aetheria.PetArena.Presentation
             left.Idle(unscaledDelta, reducedMotion);
             right.Idle(unscaledDelta, reducedMotion);
             // The authoritative deadline can expire while this client is resuming a turn.
-            if (remainingMilliseconds <= 0)
+            if (remainingMilliseconds <= 0 && renderedView?.Terminal != true)
             {
                 if (IsPlaying) ResetPresentation();
                 return;
@@ -292,6 +293,7 @@ namespace Aetheria.PetArena.Presentation
             {
                 DisplayBoard(renderedView?.Board);
                 ShowStats(renderedView);
+                if (renderedView?.Terminal == true) turnLabel.text = TurnText(renderedView, null);
                 SetBoard(1);
                 center.SetEnabled(true);
             }
@@ -342,7 +344,11 @@ namespace Aetheria.PetArena.Presentation
         private void BeginNext()
         {
             var beat = beats.Dequeue();
-            if (beat.Pose is PrivateDuelPose.Victory or PrivateDuelPose.Defeat) ShowStats(renderedView);
+            if (beat.Pose is PrivateDuelPose.Victory or PrivateDuelPose.Defeat)
+            {
+                turnLabel.text = TurnText(renderedView, null);
+                ShowStats(renderedView);
+            }
             activeBeat = beat;
             source = beat.Source == PrivateDuelSide.Left ? left : right;
             target = beat.Source == PrivateDuelSide.Left ? right : left;
