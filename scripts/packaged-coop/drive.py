@@ -312,6 +312,7 @@ def walk_four_client_to_portal(water=False):
     shot = 'water-plaza' if water else '03-plaza'
     sign = 'water-plaza-portal-sign' if water else '03-plaza-fire-sign'
     waypoints = [(0,side*10.2),(1,4.6),(0,side*8.1),(1,6.6)]
+    last_position = None
     for index, (axis, target) in enumerate(waypoints):
         previous, stalls = None, 0
         for attempt in range(24):
@@ -323,11 +324,13 @@ def walk_four_client_to_portal(water=False):
                 return
             position = plaza_position(image)
             if position is None:
-                # The portal arch can cover the figure a frame before or after
-                # its entry prompt. Step south to get the marker back in view.
-                key('s',.30)
+                # Near the spawn, a south step moves the avatar out of frame.
+                # Near the gate, the arch can hide it until it steps south.
+                near_spawn = water and (last_position is None or last_position[1] < -6)
+                key('w' if near_spawn else 's', .18 if near_spawn else .30)
                 sleep(.4)
                 continue
+            last_position = position
             error = target-position[axis]
             print(f'Plaza waypoint {index} attempt {attempt}: position={position} error={error:.2f}', flush=True)
             if abs(error) < .55:
@@ -337,6 +340,12 @@ def walk_four_client_to_portal(water=False):
             else:
                 stalls = 0
             previous = position[axis]
+            if water and index == 0 and stalls >= 2 and 4 < position[0] < 8 and position[1] > -9.3:
+                # Clear the front edge of the east bench before resuming east.
+                key('s', .23)
+                sleep(.35)
+                stalls = 0
+                continue
             if index == 1 and stalls >= 2:
                 # Shift away from the lamp and diagonal bench colliders.
                 aisle = side * 9.4
