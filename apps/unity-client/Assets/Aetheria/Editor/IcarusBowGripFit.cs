@@ -454,7 +454,7 @@ namespace Aetheria.Editor
             // intended grip. The core anchors placement, while the skin contacts
             // only the exterior sleeve and avoids the other adjacent surfaces.
             var sleeveFaces = wrapped ? SelectHandleComponent(source, adjacent, handleHeight) : faces;
-            var adjacentSection = wrapped ? ClosedSection(source, sleeveFaces, handleHeight) : Array.Empty<(Vector3, Vector3)>();
+            var adjacentSection = wrapped ? ClosedSection(source, sleeveFaces, handleHeight) : Array.Empty<(Vector3 a, Vector3 b)>();
             var adjacentBounds = SectionBounds(adjacentSection.SelectMany(s => new[] { s.a, s.b }));
             var stringNearHandle = stringSource.Where(v => Mathf.Abs(v.y - handleHeight) <= .08f).ToArray();
             var stringSide = stringNearHandle.Length > 0
@@ -808,7 +808,7 @@ namespace Aetheria.Editor
             var segments = CrossSection(vertices, indices, height);
             var ends = segments.SelectMany(s => new[] { s.a, s.b }).GroupBy(v =>
                 new Vector2Int(Mathf.RoundToInt(v.x * 100000), Mathf.RoundToInt(v.z * 100000)));
-            return ends.All(group => group.Count() == 2) ? segments : Array.Empty<(Vector3, Vector3)>();
+            return ends.All(group => group.Count() == 2) ? segments : Array.Empty<(Vector3 a, Vector3 b)>();
         }
 
         static Bounds SectionBounds(IEnumerable<Vector3> points)
