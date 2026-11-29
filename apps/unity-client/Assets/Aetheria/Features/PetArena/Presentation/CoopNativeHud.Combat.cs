@@ -25,17 +25,26 @@ namespace Aetheria.PetArena.Presentation
             !(session.RemainingTurnMilliseconds <= CombatInputReserveMs);
 
         private IEnumerator ShowCombatBeat(VisualElement root, IcarusFirstPlayableActor actor,
-            PetArenaMvpController stage, Action present)
+            PetArenaMvpController stage, Action present, Action onReturn)
         {
             // Refresh owns the committed view. Only the audiovisual response waits for gravity/refill.
             yield return null;
             while (boardMotion?.IsPlaying == true && CanShowCombatBeat) yield return null;
+            if (session?.State?.Version != renderedVersion || session.HasTransportFault || recovering || leaving)
+            {
+                combatBeat = null;
+                yield break;
+            }
             present();
             combatCenter = root.Q("battle-center");
             if (combatCenter != null && CanShowCombatBeat)
             {
                 combatCenter.SetEnabled(false);
-                skipBeat = new Button(CancelCombatBeat) { name = "coop-skip-beat",
+                skipBeat = new Button(() =>
+                {
+                    CancelCombatBeat();
+                    onReturn();
+                }) { name = "coop-skip-beat",
                     text = CampaignLocale.Text("battle.return_board", "Return to board") };
                 skipBeat.AddToClassList("battle-return-board");
                 root.Add(skipBeat);
@@ -57,6 +66,7 @@ namespace Aetheria.PetArena.Presentation
             }
             RestoreCombatBoard();
             combatBeat = null;
+            onReturn();
         }
 
         private void SetBoardPresence(float weight)
