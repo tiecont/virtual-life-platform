@@ -180,7 +180,7 @@ namespace Aetheria.Icarus
                 Still("assembly-grip", gripBounds, gripFront);
                 Still("assembly-grip-inside", gripBounds, gripRear);
                 Still("assembly-grip-outside", gripBounds, outside);
-                var rig = body.GetComponent<UniVRM10.Vrm10Instance>();
+                var rig = body.GetComponentsInChildren<UniVRM10.Vrm10Instance>(true).Single();
                 void ThumbStill(string label)
                 {
                     if (!rig.TryGetBoneTransform(HumanBodyBones.RightThumbDistal, out var thumb) ||
