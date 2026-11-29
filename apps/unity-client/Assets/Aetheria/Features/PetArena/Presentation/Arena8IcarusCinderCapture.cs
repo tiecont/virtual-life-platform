@@ -97,6 +97,10 @@ namespace Aetheria.PetArena.Presentation
                 var introStarted = Time.realtimeSinceStartupAsDouble;
                 await Task.Delay(480, token);
                 await Frame("cinder-02-intro.png", introStarted);
+                await WaitForCinderBeat(introStarted, .93, token);
+                await Frame("cinder-02-warden.png", introStarted);
+                await WaitForCinderBeat(introStarted, 1.49, token);
+                await Frame("cinder-02-duel.png", introStarted);
                 await WaitForCinderBeat(introStarted, 1.94, token);
                 await Frame("cinder-02a-battle-ready.png", introStarted);
                 await WaitForCinderBeat(introStarted, 3.42, token);
