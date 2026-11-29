@@ -15,11 +15,14 @@ namespace Aetheria.Icarus
         private readonly GameObject body, wing, bow;
         private readonly Animator animator;
 
-        internal IcarusFirstPlayableGallery(GameObject body, GameObject wing, GameObject bow, Animator animator)
+        private readonly IcarusFirstPlayableActor.AssetBinding[] assets;
+
+        internal IcarusFirstPlayableGallery(IcarusFirstPlayableActor.AssetBinding[] assets, Animator animator)
         {
-            this.body = body;
-            this.wing = wing;
-            this.bow = bow;
+            this.assets = assets;
+            body = assets[0].root;
+            wing = assets[1].root;
+            bow = assets[2].root;
             this.animator = animator;
         }
 
@@ -110,9 +113,34 @@ namespace Aetheria.Icarus
                 for (int i = 0; i < faces.Length; i++) Still("source-body-" + names[i], whole, faces[i]);
                 wing.SetActive(true);
                 bow.SetActive(true);
+                // The two passes share one frozen pose, camera setup, light rig and render target.
+                var changedSlots = new List<(Renderer renderer, Material[] slots)>();
+                try
+                {
+                    foreach (var binding in assets.Where(asset => asset.root != body))
+                    {
+                        var native = binding.nativeMaterial;
+                        if (!native) throw new InvalidDataException("Missing imported material for " + binding.id);
+                        var changed = false;
+                        foreach (var renderer in binding.root.GetComponentsInChildren<Renderer>().Where(r => r.enabled))
+                        {
+                            var slots = renderer.sharedMaterials;
+                            if (!slots.Any(slot => slot.name == native.name)) continue;
+                            changedSlots.Add((renderer, slots));
+                            renderer.sharedMaterials = slots.Select(slot => slot.name == native.name ? native : slot).ToArray();
+                            changed = true;
+                        }
+                        if (!changed) throw new InvalidDataException("Missing displayed surface for " + binding.id);
+                    }
+                    for (int i = 0; i < faces.Length; i++) Still("A-assembly-" + names[i], whole, faces[i]);
+                }
+                finally
+                {
+                    foreach (var (renderer, slots) in changedSlots) renderer.sharedMaterials = slots;
+                }
                 for (int i = 0; i < faces.Length; i++)
                 {
-                    Still("A-assembly-" + names[i], whole, faces[i]);
+                    Still("B-color-" + names[i], whole, faces[i]);
                     Still("B-supersampled-" + names[i], whole, faces[i], true);
                 }
 

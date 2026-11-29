@@ -91,8 +91,8 @@ namespace Aetheria.Editor
                 wing.transform.position += chest.position - body.transform.forward * .10f - wingMount.position;
                 var hand = Bone(HumanBodyBones.RightHand);
                 var bow = Instantiate(bowPath, hand);
-                MatchAccessoryColor(wing, "Material_WingSurface", staging, 1.09f);
-                MatchAccessoryColor(bow, "Material_BowBody", staging, 1.14f);
+                var nativeWingMaterial = MatchAccessoryColor(wing, "Material_WingSurface", staging, 1.09f);
+                var nativeBowMaterial = MatchAccessoryColor(bow, "Material_BowBody", staging, 1.14f);
                 var source = Instantiate(walkPath, actor.transform);
                 AnimationClip walkClip;
                 try
@@ -116,8 +116,8 @@ namespace Aetheria.Editor
                 audio.volume = .78f;
                 var bindings = new[] {
                     Binding("body", BodyHash, BodyHash, body),
-                    Binding("wings", ExpandedWings, WingsHash, wing),
-                    Binding("bow", ExpandedBow, BowHash, bow)
+                    Binding("wings", ExpandedWings, WingsHash, wing, nativeWingMaterial),
+                    Binding("bow", ExpandedBow, BowHash, bow, nativeBowMaterial)
                 };
                 RequireImportedVisuals("body", Asset<GameObject>(Body), 101991);
                 RequireImportedVisuals("wings", wing, 17782);
@@ -192,8 +192,8 @@ namespace Aetheria.Editor
                     ": " + string.Join(", ", dimensions));
         }
 
-        static IcarusFirstPlayableActor.AssetBinding Binding(string id, string digest, string native, GameObject root) =>
-            new IcarusFirstPlayableActor.AssetBinding { id = id, sha256 = digest, nativeSha256 = native, root = root };
+        static IcarusFirstPlayableActor.AssetBinding Binding(string id, string digest, string native, GameObject root, Material nativeMaterial = null) =>
+            new IcarusFirstPlayableActor.AssetBinding { id = id, sha256 = digest, nativeSha256 = native, root = root, nativeMaterial = nativeMaterial };
 
         static AnimatorController CreateLocomotion(string staging, AnimationClip idle, AnimationClip walk)
         {
@@ -227,7 +227,7 @@ namespace Aetheria.Editor
 
         // The provider atlas already contains painted shading. Keep its local color readable
         // in shadow while retaining directional highlights from the scene's URP lighting.
-        static void MatchAccessoryColor(GameObject root, string materialName, string staging, float midtoneLift)
+        static Material MatchAccessoryColor(GameObject root, string materialName, string staging, float midtoneLift)
         {
             var renderers = root.GetComponentsInChildren<Renderer>(true);
             var source = renderers.SelectMany(renderer => renderer.sharedMaterials)
@@ -243,6 +243,7 @@ namespace Aetheria.Editor
             AssetDatabase.CreateAsset(material, staging + "/" + materialName + ".mat");
             foreach (var renderer in renderers)
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(slot => slot == source ? material : slot).ToArray();
+            return source;
         }
 
         static string RequireAbsolute(string variable)

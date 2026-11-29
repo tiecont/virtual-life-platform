@@ -23,6 +23,7 @@ namespace Aetheria.Icarus
         {
             public string id, sha256, nativeSha256;
             public GameObject root;
+            public Material nativeMaterial;
         }
 
         [Serializable]
@@ -91,7 +92,7 @@ namespace Aetheria.Icarus
             var index = Array.IndexOf(args, "-aetheria-icarus-gallery");
             if (index < 0 || index + 1 >= args.Length) return;
             galleryOutput = args[index + 1];
-            gallery = new IcarusFirstPlayableGallery(assets[0].root, Wings, assets[2].root, animator);
+            gallery = new IcarusFirstPlayableGallery(assets, animator);
         }
 #endif
 
