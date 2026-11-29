@@ -11,11 +11,14 @@ namespace Aetheria.Editor
 {
     internal static class IcarusBowGripFit
     {
-        const float RiserHeight = -.036f; // The central handle, 36 mm below the source origin beside the jewel.
+        const float ReviewRiserHeight = -.036f;
+        // BowBody's narrow wrapped neck next to the jewel, measured in native mesh space.
+        const float NativeHandleHeight = -.024f;
 
         [Serializable] internal sealed class Contact
         {
             public int wristCrossings, palmCrossings, fingerCrossings, ornamentCrossings, stringCrossings;
+            public int backOfHandCrossings;
             public float nearestPalmToRiserSampleMeters;
             public float[] nearestDistalToRiserSamplesMeters;
             public float nearestPalmToRiserSurfaceMeters;
@@ -394,19 +397,21 @@ namespace Aetheria.Editor
             var faces = RestMesh(body).triangles;
             var stringSource = Source(bowString);
             var stringFaces = RestMesh(bowString).triangles;
-            var band = source.Where(p => Mathf.Abs(p.y - RiserHeight) < .012f).ToArray();
+            float handleHeight = wrapped ? NativeHandleHeight : ReviewRiserHeight;
+            var band = wrapped ? CrossSection(source, faces, handleHeight) :
+                source.Where(p => Mathf.Abs(p.y - handleHeight) < .012f).ToArray();
             if (band.Length < 8) throw new InvalidDataException("Missing the measured grip surface below the ornament.");
             float halfKnuckleSpan = Vector3.Distance(hand.digits[0, 0].position, hand.digits[3, 0].position) / 2;
             float sampleHalfSpan = (halfKnuckleSpan + .004f) / model.transform.lossyScale.y;
-            var contactBand = source.Where(p => Mathf.Abs(p.y - RiserHeight) < sampleHalfSpan && p.y < .010f).ToArray();
+            var contactBand = source.Where(p => Mathf.Abs(p.y - handleHeight) < sampleHalfSpan && p.y < .010f).ToArray();
             var riserFaces = Enumerable.Range(0, faces.Length / 3).Select(i => (a: faces[i * 3], b: faces[i * 3 + 1], c: faces[i * 3 + 2]))
                 .Where(t =>
                 {
                     float y = (source[t.a].y + source[t.b].y + source[t.c].y) / 3;
-                    return Mathf.Abs(y - RiserHeight) < sampleHalfSpan && y < .010f;
+                    return Mathf.Abs(y - handleHeight) < sampleHalfSpan && y < .010f;
                 }).ToArray();
             if (riserFaces.Length == 0) throw new InvalidDataException("The measured grip has no contact triangles.");
-            var center = new Vector3((band.Max(v => v.x) + band.Min(v => v.x)) / 2, RiserHeight,
+            var center = new Vector3((band.Max(v => v.x) + band.Min(v => v.x)) / 2, handleHeight,
                 (band.Max(v => v.z) + band.Min(v => v.z)) / 2);
             var initial = hand.Vertices();
             float palmDepth = hand.PalmDepth(initial);
@@ -440,6 +445,15 @@ namespace Aetheria.Editor
                             if (handFace.maxY < bowFace.minY || !Crosses(bowFace, handFace)) continue;
                             if (isString) metrics.stringCrossings++;
                             else if (y >= .010f && y <= .105f) metrics.ornamentCrossings++;
+                            if (wrapped)
+                            {
+                                var handCenter = (handFace.a + handFace.b + handFace.c) / 3f;
+                                var relative = handCenter - hand.palmCenter;
+                                // Protect the dorsal knuckles even when their surface carries finger weights.
+                                if (Vector3.Dot(relative, hand.distal) < .018f &&
+                                    Vector3.Dot(relative, hand.normal) < 0)
+                                    metrics.backOfHandCrossings++;
+                            }
                             switch (handFace.region)
                             {
                                 case HandRegion.Wrist: metrics.wristCrossings++; break;
@@ -470,7 +484,7 @@ namespace Aetheria.Editor
                     bowSocketLocalPosition = model.transform.localPosition, bowSocketLocalRotation = model.transform.localRotation,
                     fingerLocalRotations = hand.LocalPose(), usesFixedSocketPose = fixedPose != null,
                     metacarpalSpanMeters = halfKnuckleSpan * 2,
-                    handleOffsetAlongBowMeters = RiserHeight, outwardAdjustmentMeters = outward, fingerCurlDegrees = curl,
+                    handleOffsetAlongBowMeters = handleHeight, outwardAdjustmentMeters = outward, fingerCurlDegrees = curl,
                     placementAlongGripMeters = along, placementAheadOfPalmMeters = ahead, bowTiltDegrees = tilt,
                     bowLengthMeters = (source.Max(p => p.y) - source.Min(p => p.y)) * model.transform.lossyScale.y,
                     riserPlacementErrorMeters = Vector3.Distance(target, World(center)),
@@ -504,6 +518,8 @@ namespace Aetheria.Editor
                 var measure = MeasureCrossings(handMesh, posedBody);
                 float crossingScore = (measure.ornamentCrossings + measure.stringCrossings) * 10000 + measure.wristCrossings * 9 +
                     measure.palmCrossings * 1.25f + measure.fingerCrossings * .65f;
+                if (wrapped)
+                    crossingScore += measure.backOfHandCrossings * 900 + measure.fingerCrossings * 2f;
                 if (crossingScore >= best.score) return;
                 MeasureGaps(measure, points, posedBody, false);
                 // Keep contact in the palm and at every fingertip while favoring fewer surface crossings.
@@ -514,15 +530,19 @@ namespace Aetheria.Editor
                     : tipGaps.Sum() * 9000 + Mathf.Max(0, tipGaps.Max() - .008f) * 250000;
                 float score = crossingScore + contactScore + palmGap * 36000 +
                     Mathf.Max(0, palmGap - .004f) * 400000;
+                if (wrapped) score += Mathf.Abs(along) * 46000;
                 if (score < best.score) best = (score, outward, along, ahead, curl, tilt, target, measure);
             }
-            foreach (float curl in new[] { 30f, 37f, 44f, 51f, 58f })
+            var curlSamples = wrapped ? new[] { 40f, 46f, 52f, 58f, 64f } : new[] { 30f, 37f, 44f, 51f, 58f };
+            var alongSamples = wrapped ? new[] { -.008f, 0f, .008f, .012f } : new[] { -.007f, 0f, .007f, .012f, .017f, .022f };
+            var outwardSamples = wrapped ? new[] { .003f, .008f, .013f, .018f, .023f } : new[] { 0f, .004f, .008f, .012f, .016f };
+            foreach (float curl in curlSamples)
             {
                 hand.Curl(curl, wrapped);
                 var points = hand.Vertices();
                 var handMesh = hand.Surface(points);
-                foreach (float along in new[] { -.007f, 0f, .007f, .012f, .017f, .022f })
-                foreach (float outward in new[] { 0f, .004f, .008f, .012f, .016f })
+                foreach (float along in alongSamples)
+                foreach (float outward in outwardSamples)
                 foreach (float tilt in new[] { -8f, 0f, 8f })
                 foreach (float ahead in wrapped ? new[] { .006f, .017f, .028f } : new[] { 0f })
                     Consider(points, handMesh, curl, along, outward, ahead, tilt);
@@ -566,6 +586,7 @@ namespace Aetheria.Editor
                         var contact = MeasureCrossings(hand.Surface(sampled), fittedBody);
                         MeasureGaps(contact, sampled, fittedBody, false);
                         if (contact.fingerCrossings <= best.result.fingerCrossings &&
+                            contact.backOfHandCrossings <= best.result.backOfHandCrossings &&
                             contact.ornamentCrossings <= best.result.ornamentCrossings &&
                             contact.stringCrossings <= best.result.stringCrossings &&
                             contact.nearestDistalToRiserSurfaceMeters[4] < best.result.nearestDistalToRiserSurfaceMeters[4])
@@ -582,6 +603,22 @@ namespace Aetheria.Editor
             }
             MeasureGaps(best.result, hand.Vertices(), fittedBody, true);
             return Report(baseline, best.result, best.outward, best.along, best.ahead, best.curl, best.tilt, best.center);
+        }
+
+        static Vector3[] CrossSection(Vector3[] vertices, int[] indices, float height)
+        {
+            var points = new List<Vector3>();
+            for (int start = 0; start < indices.Length; start += 3)
+            {
+                for (int edge = 0; edge < 3; edge++)
+                {
+                    var a = vertices[indices[start + edge]];
+                    var b = vertices[indices[start + (edge + 1) % 3]];
+                    if ((a.y < height) == (b.y < height)) continue;
+                    points.Add(Vector3.LerpUnclamped(a, b, (height - a.y) / (b.y - a.y)));
+                }
+            }
+            return points.ToArray();
         }
     }
 }
