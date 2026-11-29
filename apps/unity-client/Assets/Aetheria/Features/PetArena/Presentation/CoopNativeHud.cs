@@ -18,6 +18,8 @@ namespace Aetheria.PetArena.Presentation
     {
         [SerializeField] private UIDocument document;
         private CoopNativePlaySession session;
+        // The capture driver delivers receipts explicitly. The visual clock still advances every frame.
+        internal bool ExternallyDriven { get; set; }
         private int selected = -1;
         private Action returnToHub;
         private float nextRefresh;
@@ -131,7 +133,7 @@ namespace Aetheria.PetArena.Presentation
                 renderedSeconds = seconds;
                 turnHeader.text = CoopNativePresenter.TurnLabel(view, remaining);
             }
-            if (recovering || leaving || submitting) return;
+            if (ExternallyDriven || recovering || leaving || submitting) return;
             var expired = remaining == 0;
             var canActNow = view.ActiveSeat == view.You && !expired;
             var reading = sharedBoardRead is { IsCompleted: false };

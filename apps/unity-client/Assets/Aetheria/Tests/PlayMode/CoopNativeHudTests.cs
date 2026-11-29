@@ -537,6 +537,7 @@ namespace Aetheria.Tests
         public void BossImpactPlaysForAnImmediateHitAndForShieldAbsorption()
         {
             AssertBossAudio(Projection(), Projection(health: 380), 4, 1, ArenaAudioCue.Impact);
+            AssertBossAudio(Projection(), Projection(health: 380), 4, 0, ArenaAudioCue.None, keyedWarden: true);
             AssertBossAudio(Projection(shield: 40, shieldTurns: 2),
                 Projection(shield: 20, shieldTurns: 1), 4, 1, ArenaAudioCue.Impact);
         }
@@ -559,7 +560,7 @@ namespace Aetheria.Tests
         }
 
         private static void AssertBossAudio(string before, string after, ulong afterVersion,
-            int expectedCues, ArenaAudioCue expectedLastCue)
+            int expectedCues, ArenaAudioCue expectedLastCue, bool keyedWarden = false)
         {
             var go = new GameObject("coop-boss-audio-test");
             var audioHost = new GameObject("coop-boss-audio-test-director");
@@ -572,7 +573,7 @@ namespace Aetheria.Tests
                 directorField.SetValue(hud, director);
                 var prior = CoopNativeView.Decode(3, System.Text.Encoding.UTF8.GetBytes(before));
                 var next = CoopNativeView.Decode(afterVersion, System.Text.Encoding.UTF8.GetBytes(after));
-                typeof(CoopNativeHud).GetMethod("PlayBossAudio", instance).Invoke(hud, new object[] { prior, next });
+                typeof(CoopNativeHud).GetMethod("PlayBossAudio", instance).Invoke(hud, new object[] { prior, next, keyedWarden });
                 Assert.That(director.PlayedCueCount, Is.EqualTo(expectedCues));
                 Assert.That(director.LastCue, Is.EqualTo(expectedLastCue));
             }
