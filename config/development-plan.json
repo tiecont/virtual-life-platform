@@ -11039,6 +11039,73 @@
         "scope": "Two opposing canonical rank B Pets in private solo 8x8 combat. Both selectable, server-controlled legal opposing turns and validated isolated configuration. Lead reviews working candidates and owner accepts the final match.",
         "sourceAudit": "The supplied Wave 1 HTML has 41 cards, including 25 active individual identities. The map gallery has 228 concepts, including the other 30 active identities. All 55 canonical images were decoded and their recorded hashes verified across these two source documents.",
         "identityEvidence": "artifacts/private-workspace/b-pet-pilot/55-active-identity-verification.json",
+        "candidateSourceScope": "Engineering fixtures and source review candidates only. These two appear in the map gallery. The single requested 55-Pet HTML has not been identified. The supplied Wave 1 gallery contains shared body bases rather than these individual designs. Owner can identify that document or authorize the two verified galleries for this pilot.",
+        "candidates": [
+          {"id": "water-dewskip", "name": "Dewskip", "rank": "B", "element": "water", "reference": "artifacts/pet-design-images/batch-v1/images/water-dewskip.png", "referenceSha256": "7553ac3f90fa0503cbac0da48478654079f576ed9d769f0dfd95b8f2d404e259", "abilities": ["water-dewskip-guard", "water-dewskip-tide-lance", "water-dewskip-springwell", "water-dewskip-tide-deep-current"]},
+          {"id": "ghost-wickrift", "name": "Wickrift", "rank": "B", "element": "ghost", "reference": "artifacts/pet-design-images/batch-v1/images/ghost-wickrift.png", "referenceSha256": "e40f66b00777f1c37050d09edefc9195cadfda8651cc77bc6a49b2e402f3fd81", "abilities": ["ghost-wickrift-guard", "ghost-wickrift-shade-lance", "ghost-wickrift-shade-phantom-grasp", "ghost-wickrift-shade-void-walker"]}
+        ],
+        "pairRationale": "Low water slime with a pouch versus a hovering violet lantern. Each has a typed damage skill and their effectiveness is 1000 per mille in both directions. The canonical signature gives Dewskip self-heal in solo and Wickrift a two-turn curse.",
+        "nativeVerification": {
+          "sourceRevision": "78dc3e1f92a0bb772d5ab450459bd37cde7abad6",
+          "commands": [
+            "node scripts/unity-validate.mjs pet-duel-layout",
+            "node scripts/unity-validate.mjs tests"
+          ],
+          "result": "Freshly extracted Linux x86-64 build replays a committed Rust swap (45 to 46) and two cascades on the R04 board. 108 EditMode tests passed. PlayMode passed 62 with two skipped. SHA256SUMS verified after unpacking. No actors are bundled.",
+          "package": "artifacts/pet-b-duel/qa/board-replay-78dc3e1f-linux.tar.gz",
+          "packageSha256": "250f0874825926025ec616d1b1af95e7a551021a5d48f389129bde6e25ba69cc",
+          "video": "artifacts/pet-b-duel/qa/replay-78dc-720-retry/board-replay-78dc3e1f.mp4",
+          "videoSha256": "6b3005577484f06040a3b973fdadbd4599e22f6ff7d3b079ebea644d50dd524b",
+          "review": "artifacts/pet-b-duel/review/index.html",
+          "frameMeasurements": [
+            {
+              "width": 1280,
+              "height": 720,
+              "samples": 599,
+              "seconds": 10.011132279000002,
+              "averageFps": 59.83339179889783,
+              "frameTimeP50Ms": 16.67907499999899,
+              "frameTimeP95Ms": 17.354020999999165,
+              "peakUnityAllocatedBytes": 97807115,
+              "drawCalls": {
+                "samples": 599,
+                "mean": 66.82637729549249,
+                "peak": 134
+              }
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "samples": 600,
+              "seconds": 10.010230279000009,
+              "averageFps": 59.938681056989445,
+              "frameTimeP50Ms": 16.6606370000002,
+              "frameTimeP95Ms": 17.377837999999812,
+              "peakUnityAllocatedBytes": 97811136,
+              "drawCalls": {
+                "samples": 600,
+                "mean": 108.99666666666667,
+                "peak": 134
+              }
+            }
+          ],
+          "frameWorkload": "Two replay clicks, separate consecutive ten-second runs on Ryzen 7 4800HS / Radeon OpenGLCore. MP4 capture is 24 fps.",
+          "audio": "Ten CC0 Kenney sources. Recorded Unity mix reached -17.0 dBTP and -32.5 integrated LUFS. The muted replay interval was silent. Direct listening acceptance over complete matches is outstanding."
+        },
+        "transportVerification": {
+          "sourceRevision": "e7f53b070143a24d34892e8a96ebc4a052439d2f",
+          "command": "node scripts/admin-gameplay-publication.mjs --private-duel",
+          "result": "PASS. First guest roster exposes exactly one of each fixture choice at published level one. A separate WSS fixture played both orientations from zero resources: Dewskip lost and Wickrift won. Both used a legal skill. The server reconnected to the committed board. Settlement retried with zero coins, EXP or clears. No native UI matches counted.",
+          "fixtureDigest": "923187e29b0318b00e0ed288d65ff8ef52f45f74a144b0c842c14b6ddbed398d",
+          "evidence": "artifacts/pet-b-duel/qa/authoritative-e7f53b07.json"
+        },
+        "pilotCosts": {
+          "newProviderJobs": 0,
+          "creditsConsumedOnSubmittedJobs": 0,
+          "purchases": 0,
+          "note": "Existing catalog art, board and backdrop reused. Per-skill production labor was not measured."
+        },
+        "outstanding": "0/6 native UI fights. The selected-source art, private encounter tuning, skill-specific action frames, two complete uncut match recordings, in-match settings and final listening review remain open.",
         "acceptance": "At least three actual UI fights in each direction. Inspect continuous uncut play and sound, settlement, replay, resources, reconnect, reduced motion, volume, both resolutions and measured rendering cost before final review."
       },
       "campaignV3Verification": {
