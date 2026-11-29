@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using Aetheria.PetArena.Infrastructure;
 using Aetheria.World.Presentation;
@@ -12,6 +13,7 @@ namespace Aetheria.PetArena.Presentation
     {
         internal const string SpeedPreference = "aetheria.campaign.jewel_feedback_speed";
         private static readonly string[] Palettes = { "fern", "amber", "indigo", "rose", "cloud", "cocoa", "mint", "plum" };
+        internal static IReadOnlyList<string> AvatarPalettes { get; } = Array.AsReadOnly(Palettes);
         private static readonly Sprite[] Faces = new Sprite[8];
         private static AlphaPlayerPresentation current;
         internal static AlphaPlayerPresentation Current => current ??= Load();
@@ -79,9 +81,11 @@ namespace Aetheria.PetArena.Presentation
         }
 
         // Idle head frames from the existing project-owned starter-v1 casual avatar atlas.
-        internal Sprite Portrait()
+        internal Sprite Portrait() => Portrait(avatarKey);
+
+        internal static Sprite Portrait(string palette)
         {
-            var index = Array.IndexOf(Palettes, avatarKey);
+            var index = Array.IndexOf(Palettes, palette);
             if (index < 0) return null;
             if (Faces[index] == null)
             {

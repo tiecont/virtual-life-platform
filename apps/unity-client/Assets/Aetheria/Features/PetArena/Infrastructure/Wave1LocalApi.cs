@@ -75,6 +75,15 @@ namespace Aetheria.PetArena.Infrastructure
         public async Task<Wave1PlayerProfile> GetPlayerProfile(CancellationToken cancellation) =>
             (await Request<SessionView>("/v1/me", null, cancellation)).profile;
 
+        public async Task<Wave1PlayerProfile> UpdatePlayerProfile(string displayName, string avatarKey,
+            string requestId, CancellationToken cancellation)
+        {
+            var body = new ProfileInput { displayName = displayName, avatarKey = avatarKey };
+            var result = await Request<SessionView>("/v1/me", body, cancellation,
+                method: new HttpMethod("PATCH"), idempotencyKey: requestId);
+            return result.profile ?? throw new InvalidDataException("The profile update returned no player.");
+        }
+
         public Task<Wave1State> GetWave1State(CancellationToken cancellation) =>
             Request<Wave1State>(Prefix + "/state", null, cancellation);
 
@@ -153,14 +162,16 @@ namespace Aetheria.PetArena.Infrastructure
             Request<string>(route, json, cancellation);
 
         private async Task<T> Request<T>(string route, object body, CancellationToken cancellation,
-            bool rememberSession = false, int retry = 0) where T : class
+            bool rememberSession = false, int retry = 0, HttpMethod method = null,
+            string idempotencyKey = null) where T : class
         {
-            using var request = new HttpRequestMessage(body == null ? HttpMethod.Get : HttpMethod.Post, route);
+            using var request = new HttpRequestMessage(method ?? (body == null ? HttpMethod.Get : HttpMethod.Post), route);
             if (cookie != null) request.Headers.TryAddWithoutValidation("Cookie", cookie);
             if (body != null)
             {
                 request.Headers.TryAddWithoutValidation("Origin", webOrigin);
                 if (csrf != null) request.Headers.TryAddWithoutValidation("X-CSRF-Token", csrf);
+                if (idempotencyKey != null) request.Headers.TryAddWithoutValidation("Idempotency-Key", idempotencyKey);
                 request.Content = new StringContent(body is string jsonBody ? jsonBody : JsonUtility.ToJson(body), Encoding.UTF8, "application/json");
             }
 
@@ -169,10 +180,10 @@ namespace Aetheria.PetArena.Infrastructure
             if (!response.IsSuccessStatusCode)
             {
                 var status = (int)response.StatusCode;
-                if (status == 429 && retry < 2)
+                if (status == 429 && retry < 2 && idempotencyKey == null)
                 {
                     await Task.Delay(65_000, cancellation);
-                    return await Request<T>(route, body, cancellation, rememberSession, retry + 1);
+                    return await Request<T>(route, body, cancellation, rememberSession, retry + 1, method);
                 }
                 var message = "HTTP " + status;
                 if (response.Content.Headers.ContentType?.MediaType == "application/json")
@@ -239,6 +250,7 @@ namespace Aetheria.PetArena.Infrastructure
 
         [Serializable] private sealed class GuestInput { public string requestId, displayName, avatarKey; }
         [Serializable] private sealed class LoginInput { public string loginName, password, requestId; }
+        [Serializable] private sealed class ProfileInput { public string displayName, avatarKey; }
         [Serializable] private sealed class SessionView { public string csrfToken = null; public Wave1PlayerProfile profile = null; }
         [Serializable] private sealed class ErrorEnvelope { public ErrorView error = null; }
         [Serializable] private sealed class ErrorView { public string message = null; }
