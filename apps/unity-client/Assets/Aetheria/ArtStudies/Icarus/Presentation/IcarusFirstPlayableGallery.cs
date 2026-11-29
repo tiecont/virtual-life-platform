@@ -112,7 +112,12 @@ namespace Aetheria.Icarus
                 Still("assembly-skirt-and-thighs", new Bounds(waist, Vector3.one * height * .38f), faces[3]);
                 Still("assembly-wings", BoundsOf(wing), faces[1]);
                 Still("assembly-bow", BoundsOf(bow), faces[2]);
-                Still("assembly-grip", new Bounds(bow.transform.position, Vector3.one * height * .16f), faces[3]);
+                var grip = bow.transform.Find("BowHandleContact");
+                var gripBounds = new Bounds(grip != null ? grip.position : bow.transform.position,
+                    Vector3.one * height * .16f);
+                Still("assembly-grip", gripBounds, faces[3]);
+                Still("assembly-grip-inside", gripBounds, -bow.transform.right + faces[0] * .25f);
+                Still("assembly-grip-outside", gripBounds, bow.transform.right + faces[0] * .25f);
             }
             finally
             {

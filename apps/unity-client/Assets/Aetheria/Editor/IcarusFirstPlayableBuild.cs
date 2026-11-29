@@ -32,6 +32,7 @@ namespace Aetheria.Editor
             public string revision, bodySha256 = BodyHash, wingNativeSha256 = WingsHash, bowNativeSha256 = BowHash;
             public string wingImportedSha256 = ExpandedWings, bowImportedSha256 = ExpandedBow, motionSha256 = WalkHash;
             public string executableSha256, dataPackageSha256, unity, wingAnchor, bowAnchor;
+            public IcarusBowGripFit.Evidence gripFit;
             public string[] bodyClips, outstandingCombatClips, limitations;
             public double buildSeconds;
         }
@@ -89,12 +90,7 @@ namespace Aetheria.Editor
                 var chest = Bone(HumanBodyBones.UpperChest);
                 wing.transform.position += chest.position - body.transform.forward * .10f - wingMount.position;
                 var hand = Bone(HumanBodyBones.RightHand);
-                var middle = Bone(HumanBodyBones.RightMiddleProximal);
                 var bow = Instantiate(bowPath, hand);
-                bow.transform.rotation = body.transform.rotation * Quaternion.Euler(0, 65, 0);
-                // The provider drops the identity-space grip marker at export.
-                // Preserve the checked upstream marker position and move only the attachment root.
-                bow.transform.position = Vector3.Lerp(hand.position, middle.position, .67f);
                 var source = Instantiate(walkPath, actor.transform);
                 AnimationClip walkClip;
                 try
@@ -110,6 +106,7 @@ namespace Aetheria.Editor
                 finally { Object.DestroyImmediate(source); }
 
                 var idle = IcarusBodyPerformance.BakeIdle(animator, vrm);
+                var grip = IcarusBowGripFit.FitPlayable(bow, vrm, animator, idle, walkClip);
                 animator.runtimeAnimatorController = CreateLocomotion(staging, idle, walkClip);
                 var audio = actor.gameObject.AddComponent<AudioSource>();
                 audio.playOnAwake = false;
@@ -138,7 +135,8 @@ namespace Aetheria.Editor
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
                     dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
                     wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",
-                    bowAnchor = "RightHand / origin mapped toward middle proximal / unscaled provider mesh",
+                    bowAnchor = "RightHand / central inner riser beside jewel / BowHandleContact",
+                    gripFit = grip,
                     bodyClips = new[] {"private idle/breathing", "Charakuru retargeted walk"},
                     outstandingCombatClips = new[] {"intro", "normal", "rage", "signature", "ultimate/FIRE_ZONE",
                         "damage", "victory", "defeat"},
