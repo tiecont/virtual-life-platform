@@ -170,7 +170,8 @@ namespace Aetheria.Icarus
 
                 Still("assembly-bow", BoundsOf(bow), faces[2]);
                 var grip = bow.transform.Find("BowHandleContact");
-                var gripBounds = new Bounds(grip != null ? grip.position : bow.transform.position,
+                if (grip == null) throw new InvalidDataException("The native bow has no grip marker.");
+                var gripBounds = new Bounds(grip.position,
                     Vector3.one * height * .16f);
                 var side = Mathf.Sign(Vector3.Dot(bow.transform.parent.position - body.transform.position, body.transform.right));
                 var outside = body.transform.right * side;
@@ -179,6 +180,18 @@ namespace Aetheria.Icarus
                 Still("assembly-grip", gripBounds, gripFront);
                 Still("assembly-grip-inside", gripBounds, gripRear);
                 Still("assembly-grip-outside", gripBounds, outside);
+                var rig = body.GetComponent<UniVRM10.Vrm10Instance>();
+                void ThumbStill(string label)
+                {
+                    if (!rig.TryGetBoneTransform(HumanBodyBones.RightThumbDistal, out var thumb) ||
+                        !rig.TryGetBoneTransform(HumanBodyBones.RightLittleProximal, out var little))
+                        throw new InvalidDataException("The native grip review requires the thumb and little finger.");
+                    var thumbSide = (thumb.position - little.position).normalized;
+                    var center = (thumb.position + grip.position) * .5f;
+                    Still(label, new Bounds(center, Vector3.one * height * .13f),
+                        thumbSide - bow.transform.up * .45f);
+                }
+                ThumbStill("assembly-grip-thumb");
 
                 // Fixed action camera and sampled source clips use the same pipeline as
                 // the comparison stills. Only the private inspection camera sees these passes.
@@ -204,6 +217,7 @@ namespace Aetheria.Icarus
                 var normal = IcarusFirstPlayableActor.ActionCue.Normal;
                 ActionStill(normal, "03-normal-anticipation", .22f);
                 ActionStill(normal, "04-normal-hold", .48f);
+                ThumbStill("action-grip-at-full-draw");
                 ActionStill(normal, "05-normal-release", .64f);
                 ActionStill(normal, "06-normal-recovery", 1.18f);
                 ActionStill(IcarusFirstPlayableActor.ActionCue.Victory, "07-victory", .63f);
