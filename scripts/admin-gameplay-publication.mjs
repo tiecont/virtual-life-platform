@@ -226,7 +226,8 @@ try{
  });
  async function startApi(){
   const config=configForRuntime();
-  app=await createApp(config,pool,false,solo?{...(naturalCampaign||campaignMode?{petArenaWave1:{enabled:true}}:{}),petArtifacts:{enabled:unchangedCandidate||Boolean(campaignMode)},petArena8Native:{
+  const wave1Enabled=privateDuel||naturalCampaign||Boolean(campaignMode);
+  app=await createApp(config,pool,false,solo?{...(wave1Enabled?{petArenaWave1:{enabled:true}}:{}),petArtifacts:{enabled:privateDuel||unchangedCandidate||Boolean(campaignMode)},petArena8Native:{
    enabled:true,...(privateDuel?{privateDuel:true}:{}),binary:runtimeBinary,databaseUrl:runtime.toString(),role,caFile:tls.caFile,
    storageKey:config.LOCAL_ARENA8_NATIVE_STORAGE_KEY,storageKeyId:config.LOCAL_ARENA8_NATIVE_STORAGE_KEY_ID,
    httpsOrigin:nativeOrigin,certFile:config.LOCAL_ARENA8_NATIVE_TLS_CERT_FILE,keyFile:config.LOCAL_ARENA8_NATIVE_TLS_KEY_FILE,
@@ -568,12 +569,18 @@ try{
   if(campaignMode||duelRoster){
    const state=await app.http.inject({url:'/v1/pets/wave1/state',headers:{cookie:auth.cookie}});
    assert.equal(state.statusCode,200,state.body);
-   const owned=state.json().pets.find(row=>row.petId===petId);
+   assert.equal(state.headers['cache-control'],'private, no-store');
+   const {pets}=state.json();
+   assert.ok(Array.isArray(pets),'Wave 1 response must expose the authenticated Pet collection');
+   const owned=pets.find(row=>row.petId===petId);
    assert.equal(owned?.level,duelRoster?.level??1);
    if(duelRoster)for(const id of duelRoster.petIds){
-    const matches=state.json().pets.filter(pet=>pet.petId===id);
-    assert.equal(matches.length,1);
-    assert.equal(matches[0].level,duelRoster.level);
+    const matches=pets.filter(pet=>pet.petId===id);
+    assert.equal(matches.length,1,'Expected one owned instance in first roster for '+id);
+    const [pet]=matches;
+    assert.equal(pet.level,duelRoster.level);
+    assert.ok(typeof pet.name==='string'&&pet.name.length>0);
+    assert.match(pet.ownedPetInstanceId,/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
    }
    return {...auth,instanceId:owned.ownedPetInstanceId};
   }
