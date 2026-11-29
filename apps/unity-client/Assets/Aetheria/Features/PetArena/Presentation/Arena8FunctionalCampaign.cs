@@ -46,7 +46,7 @@ namespace Aetheria.PetArena.Presentation
                 var document = GetComponent<UIDocument>();
                 functionalHud = gameObject.AddComponent<CoopNativeHud>();
                 // Capture drives the same admitted session and renders each receipt explicitly.
-                functionalHud.ExternallyDriven = automated;
+                functionalHud.enabled = !automated;
                 functionalHud.Attach(document);
                 stage?.PresentFixedNativeBattle(map);
                 functionalHud.Bind(session, ReturnFromFunctionalBattle,

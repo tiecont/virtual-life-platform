@@ -190,6 +190,8 @@ namespace Aetheria.PetArena.Presentation
             try
             {
                 await AllocateFunctional("cinder-terraces", "cinder-terraces-boss", automated: true);
+                functionalHud.ExternallyDriven = true;
+                functionalHud.enabled = true;
                 var view = functionalSession.State.Coop;
                 if (view.BossId != CinderBossId || view.Own.PetId != selectedPet || view.Own.Level != 60 ||
                     view.Participants.Count != 1 || view.RulesetVersion != CoopNativeView.SoloSharedJewelVersion)
