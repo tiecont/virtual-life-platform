@@ -65,10 +65,14 @@ function containsPath(scope, file) {
   return folder === target || target.startsWith(`${folder}/`)
 }
 
+export function checkEvidencePath(path) {
+  checkPath(path, 'evidence.path')
+  requireValue(path.startsWith('artifacts/'), 'evidence.path must be under artifacts/')
+}
+
 export function checkEvidence(ref) {
   exactKeys(ref, ['path', 'sha256'], [], 'evidence')
-  checkPath(ref.path, 'evidence.path')
-  requireValue(ref.path.startsWith('artifacts/'), 'evidence.path must be under artifacts/')
+  checkEvidencePath(ref.path)
   requireValue(typeof ref.sha256 === 'string' && digestPattern.test(ref.sha256), 'evidence.sha256 must be SHA-256')
 }
 

@@ -202,8 +202,15 @@ another checkout.
   `observation`. The latter two are file references to the actual executable
   and its runtime observation JSON. The observation contains `schemaVersion:
   1`, `mode: "packaged-player"`, the full `revision`, `executableSha256`,
-  and three `selectedAssets` entries with `id` and observed input `sha256`.
-  Generate the observation from loading the actor in the packaged client. Copying
+  and `dataPackageSha256`. Compute the data digest over UTF-8 lines with a
+  slash-normalized path relative to Unity's `Application.dataPath`, a tab,
+  the lowercase SHA-256 of the file and LF. Sort paths ordinally before hashing.
+  The route rehashes the data directory adjacent to the executable.
+  Emit three `selectedAssets` entries with `id`, observed imported `sha256`,
+  `nativeSha256`, loaded `triangles` and `baseColorMaps` with each distinct base
+  map's `width` and `height`. Compare counts and dimensions with the exact
+  native identity fields in the source manifest. Generate the observation from
+  loading the actor in the packaged client. Copying
   the expected values from the manifest leaves runtime evidence outstanding.
 - `icarus-rendered-review` uses normal review fields `mode: "INDEPENDENT"`
   and `summary`. It adds `reviewer`, `runtimeReceiptSha256`, an empty

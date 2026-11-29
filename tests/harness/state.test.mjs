@@ -356,8 +356,13 @@ test('Icarus first playable binds native inputs, packaged runtime, independent r
     schemaVersion: 1, sourceSha256: approvedMasters[1].master.sha256, outputSha256: experimental.sha256,
     verified: { topology: true, uvs: true, normals: true, materialAssignments: true, textureContent: true, restPose: true },
   })
+  const nativeVisuals = {
+    body: { triangles: 101991, baseColorDimensions: [[4096, 4096], [4096, 4096]] },
+    wings: { triangles: 17782, baseColorDimensions: [[4096, 4096]] },
+    bow: { triangles: 4989, baseColorDimensions: [[4096, 4096], [512, 512]] },
+  }
   const pin = ({ id, master }) => ({
-    id, sha256: master.sha256, approvalReceiptSha256: approvalReceipt.sha256,
+    id, sha256: master.sha256, approvalReceiptSha256: approvalReceipt.sha256, nativeVisuals: nativeVisuals[id],
     approvalReceiptPath: approvalReceipt.path, approvalReceiptRevision,
     ...(id === 'wings' ? { losslessAdaptations: [
       { method: 'wing-feather-decimation', sha256: experimental.sha256, equivalenceReceiptSha256: equivalenceReceipt.sha256 },
@@ -379,14 +384,24 @@ test('Icarus first playable binds native inputs, packaged runtime, independent r
   const receipt = (id, content, extra) => ({ id, status: 'PASS', revision, evidence: artifact(`artifacts/${id}.json`,
     { schemaVersion: 1, gate: id, revision, status: 'PASS', ...content }), ...extra })
   const nativeProof = (assets = approvedMasters) => receipt(nativeGate, { checks, ownerDecisionRevision, assets })
+  const packagedData = { globalgamemanagers: 'built manager', level0: 'packaged scene', 'sharedassets0.assets': 'packed assets' }
+  function writePackagedData(data) {
+    for (const [path, bytes] of Object.entries(data)) artifact(`artifacts/playable_Data/${path}`, bytes)
+  }
+  writePackagedData(packagedData)
+  const dataPackageSha256 = hash(Object.keys(packagedData).sort()
+    .map(path => `${path}\t${hash(packagedData[path])}\n`).join(''))
   const runtime = (native, selectedAssets, mode = 'packaged-player') => {
     const executable = artifact('artifacts/playable.x86_64', Buffer.from('7f454c46', 'hex'))
     const observation = artifact('artifacts/player-runtime.json', {
-      schemaVersion: 1, revision, mode, executableSha256: executable.sha256, selectedAssets,
+      schemaVersion: 1, revision, mode, executableSha256: executable.sha256, dataPackageSha256, selectedAssets,
     })
     return receipt(runtimeGate, { checks, executable, observation, nativeReceiptSha256: native.evidence.sha256 })
   }
-  const observe = assets => assets.map(({ id, unityInput }) => ({ id, sha256: unityInput.sha256 }))
+  const observe = assets => assets.map(({ id, master, unityInput }) => ({
+    id, sha256: unityInput.sha256, nativeSha256: master.sha256, triangles: nativeVisuals[id].triangles,
+    baseColorMaps: nativeVisuals[id].baseColorDimensions.map(([width, height]) => ({ width, height })).reverse(),
+  }))
   const wrong = approvedMasters.map(asset => asset.id === 'wings' ? { ...asset, unityInput: experimental } : asset)
   rejects(update(2, { execution: { results: [receipt(nativeGate, { checks })] } }, run), 'INVALID_STATE', /typed evidence/)
   rejects(update(2, { execution: { results: [nativeProof(wrong)] } }, run), 'INVALID_STATE', /Unity input must match/)
@@ -400,6 +415,14 @@ test('Icarus first playable binds native inputs, packaged runtime, independent r
   })
   rejects(update(2, attemptRuntime(observe(wrong)), run), 'INVALID_STATE', /runtime assets differ/)
   rejects(update(2, attemptRuntime(observe(approvedMasters), 'unity-import'), run), 'INVALID_STATE', /packaged player observation/)
+  const relabelledMesh = observe(approvedMasters).map(asset => asset.id === 'wings' ? { ...asset, triangles: 999 } : asset)
+  rejects(update(2, attemptRuntime(relabelledMesh), run), 'INVALID_STATE', /runtime wings topology/)
+  const relabelledTextures = observe(approvedMasters).map(asset => asset.id === 'body' ? { ...asset,
+    baseColorMaps: [{ width: 2048, height: 2048 }, { width: 2048, height: 2048 }] } : asset)
+  rejects(update(2, attemptRuntime(relabelledTextures), run), 'INVALID_STATE', /runtime body topology/)
+  writePackagedData({ ...packagedData, 'sharedassets0.assets': 'another package with the same executable' })
+  rejects(update(2, attemptRuntime(observe(approvedMasters)), run), 'INVALID_STATE', /built Unity data package/)
+  writePackagedData(packagedData)
   const goodRuntime = runtime(native, observe(approvedMasters))
   update(2, { execution: { stage: 'review', results: [goodRuntime, native] } })
 

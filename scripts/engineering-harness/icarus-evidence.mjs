@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto'
+import { lstatSync, readdirSync } from 'node:fs'
+import { join, posix } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { repositoryPath } from './execution-contract.mjs'
-import { checkEvidence, exactKeys, MAX_STATE_BYTES, requireValue, StateError } from './state-contract.mjs'
-import { currentRevision, git, inspectEvidence, revisionExists } from './state-portable.mjs'
+import { checkEvidence, checkEvidencePath, exactKeys, MAX_STATE_BYTES, requireValue, StateError } from './state-contract.mjs'
+import { currentRevision, git, inspectEvidence, measureEvidence, revisionExists } from './state-portable.mjs'
 
 const sourceManifest = 'config/icarus-first-playable-sources.json'
 const rejectionLedger = 'config/icarus-first-playable-rejections.json'
@@ -109,6 +111,46 @@ function selectedAssets(root, result, record) {
   }
 }
 
+function dataPackageDigest(root, executable) {
+  const { dir, name } = posix.parse(executable.path)
+  const relative = posix.join(dir, name + '_Data')
+  const data = join(root, relative)
+  const files = []
+  function collect(directory) {
+    for (const entry of readdirSync(join(data, directory), { withFileTypes: true })) {
+      const path = posix.join(directory, entry.name)
+      requireValue(entry.isDirectory() || entry.isFile(), 'Icarus Unity data package must contain only regular files and directories')
+      if (entry.isDirectory()) collect(path)
+      else files.push(path)
+    }
+  }
+  try {
+    requireValue(lstatSync(data).isDirectory(), 'Icarus Unity data package must be an existing regular directory')
+    collect('')
+  } catch (error) {
+    if (error instanceof StateError) throw error
+    throw new StateError('INVALID_STATE', 'Icarus Unity data package is missing or unreadable')
+  }
+  requireValue(files.includes('globalgamemanagers') && files.some(path => /(?:^|\/)level\d+$/.test(path)),
+    'Icarus Unity data package must contain the built scene and global managers')
+  const hash = createHash('sha256')
+  for (const path of files.sort()) {
+    const artifactPath = posix.join(relative, path)
+    checkEvidencePath(artifactPath)
+    const measured = measureEvidence(root, artifactPath)
+    requireValue(measured.status === 'MATCH', 'Icarus Unity data package contains missing or unsafe evidence')
+    hash.update(`${path}\t${measured.sha256}\n`)
+  }
+  return hash.digest('hex')
+}
+
+function dimensionsEqual(actual, expected) {
+  return Array.isArray(actual) && actual.length > 0 && Array.isArray(expected) &&
+    expected.every(pair => Array.isArray(pair) && pair.length === 2 &&
+      pair.every(size => Number.isSafeInteger(size) && size > 0)) &&
+    isDeepStrictEqual(actual.map(map => [map?.width, map?.height]).sort(), [...expected].sort())
+}
+
 function checkVisualFile(root, { kind, evidence }) {
   const header = proofFile(root, evidence, evidence?.sha256, kind, { headerSize: 12 })
   const hex = header.toString('hex')
@@ -144,9 +186,20 @@ export function validateIcarusReceipt(root, gate, result, receipt, receipts) {
     requireValue(report?.schemaVersion === 1 && report.revision === result.revision &&
       report.mode === 'packaged-player' && report.executableSha256 === executable.sha256,
     'Icarus packaged player observation must match the candidate executable and exact source revision')
+    requireValue(sha256.test(report.dataPackageSha256) && report.dataPackageSha256 === dataPackageDigest(root, executable),
+      'Icarus packaged player observation must match the built Unity data package')
     const observed = assetMap(report.selectedAssets)
-    requireValue(ids.every(id => observed.get(id).sha256 === native.record.assets.find(asset => asset.id === id).unityInput.sha256),
-      'Icarus runtime assets differ from the verified Unity inputs')
+    const originals = assetMap(approvedConfig(root, result.revision, sourceManifest).assets)
+    for (const asset of native.record.assets) {
+      const actual = observed.get(asset.id)
+      const original = originals.get(asset.id)
+      const identity = original.nativeVisuals
+      requireValue(actual.sha256 === asset.unityInput.sha256 && actual.nativeSha256 === original.sha256,
+        'Icarus runtime assets differ from the verified Unity inputs')
+      requireValue(Number.isSafeInteger(identity?.triangles) && identity.triangles > 0 &&
+        actual.triangles === identity.triangles && dimensionsEqual(actual.baseColorMaps, identity.baseColorDimensions),
+      `Icarus runtime ${asset.id} topology or base color texture dimensions differ from the native master`)
+    }
   }
   if (contract === 'icarus-rendered-review') {
     const { runtimeReceiptSha256, captures, reviewer, defects, matchedSettings } = receipt
