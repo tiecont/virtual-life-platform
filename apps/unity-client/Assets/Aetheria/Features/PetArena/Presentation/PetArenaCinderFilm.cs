@@ -58,6 +58,19 @@ namespace Aetheria.PetArena.Presentation
             PresentFixedNativeBattle("cinder-terraces");
             ShowCinderWarden(true);
             cinderAura = new CinderBattleAura(playerRoot, enemyRoot, wardenCrest);
+            var effects = PrivateEffects();
+            ConfigurePrivateBossScore(effects.Audio, WardenId);
+            effects.SetArenaAmbience(ArenaAmbience.Fire);
+            // Cold shader and texture uploads can span several seconds on software
+            // rendering. Wait for the splash and the actual stage to reach the screen.
+            StartCoroutine(WaitForFilmStage());
+        }
+
+        private System.Collections.IEnumerator WaitForFilmStage()
+        {
+            while (!UnityEngine.Rendering.SplashScreen.isFinished) yield return null;
+            yield return new WaitForEndOfFrame();
+            yield return new WaitForEndOfFrame();
             filmReady = true;
         }
 
@@ -71,8 +84,6 @@ namespace Aetheria.PetArena.Presentation
             firstPlayableIcarus.BeginCinematicStudy(camera, CampaignEffectPosition);
             var effects = PrivateEffects();
             effects.BeginCombat(ArenaCombatScore.None);
-            ConfigurePrivateBossScore(effects.Audio, WardenId);
-            effects.SetArenaAmbience(ArenaAmbience.Fire);
             effects.BeginCombat(ArenaCombatScore.Boss);
             cinderAura.Present(false, false, false);
             telegraph = false;

@@ -98,7 +98,8 @@ function playCinderFilm() {
   const env = { ...process.env };
   for (const key of ['AETHERIA_WAVE1_API', 'AETHERIA_ARENA8_API', 'AETHERIA_ARENA8_NATIVE', 'AETHERIA_ARENA8_FUNCTIONAL'])
     delete env[key];
-  const filmArgs = ['-aetheria-icarus-cinder-film'];
+  const filmArgs = ['-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '720',
+    '-aetheria-icarus-cinder-film'];
   if (mode === '--cinematic-once') filmArgs.push('-aetheria-icarus-film-once');
   return waitForPlayer(spawn(join(root, 'player', 'Aetheria'), filmArgs,
     { cwd: root, env, stdio: 'inherit' }));
