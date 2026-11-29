@@ -132,7 +132,10 @@ impl Game for Rules {
                 Ok(CoopCommand::timed(command.action, now_ms))
             }
             _ if expired => Err(Error::TurnExpired),
-            _ => Ok(CoopCommand::timed(command.action, now_ms)),
+            _ => Ok(CoopCommand {
+                board_motion: command.board_motion,
+                ..CoopCommand::timed(command.action, now_ms)
+            }),
         }
     }
 
@@ -159,10 +162,28 @@ impl Game for Rules {
         }
         let mut result: serde_json::Value =
             serde_json::from_slice(&projection).map_err(|_| Error::Integrity)?;
-        let rows = feedback
+        let mut motion = None;
+        let rows: Vec<_> = feedback
             .iter()
             .filter_map(|e| {
                 let Value::List(row) = e else { return None };
+                if let [Value::Text(kind), Value::Uint(first), Value::Uint(second), Value::List(steps)] =
+                    row.as_slice()
+                    && kind == "board-motion-v1"
+                {
+                    let steps: Vec<_> = steps.iter().filter_map(|entry| {
+                        let Value::List(step) = entry else { return None };
+                        let [Value::Uint(clear), board] = step.as_slice() else { return None };
+                        let board = match board {
+                            Value::Null => None,
+                            Value::Text(board) => Some(board),
+                            _ => return None,
+                        };
+                        Some(serde_json::json!({"clear":format!("{clear:016x}"),"board":board}))
+                    }).collect();
+                    motion = Some(serde_json::json!({"first":first,"second":second,"steps":steps}));
+                    return None;
+                }
                 let [Value::Text(kind), seat, Value::Uint(value), cell] = row.as_slice() else {
                     return None;
                 };
@@ -178,7 +199,19 @@ impl Game for Rules {
                 Some(entry)
             })
             .collect();
-        result["jewelFeedback"] = serde_json::Value::Array(rows);
+        if !rows.is_empty() {
+            result["jewelFeedback"] = serde_json::Value::Array(rows);
+        }
+        if let Some(motion) = motion {
+            result["boardMotion"] = motion;
+            let animated = serde_json::to_vec(&result).map_err(|_| Error::Invalid)?;
+            if animated.len() <= aetheria_persistence::MAX_PROJECTION {
+                return Ok(animated);
+            }
+            if let Some(fields) = result.as_object_mut() {
+                fields.remove("boardMotion");
+            }
+        }
         let enriched = serde_json::to_vec(&result).map_err(|_| Error::Invalid)?;
         // Purely presentational detail must never prevent a valid commitment.
         Ok(if enriched.len() <= aetheria_persistence::MAX_PROJECTION {

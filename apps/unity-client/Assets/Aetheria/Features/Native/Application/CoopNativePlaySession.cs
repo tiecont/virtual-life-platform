@@ -13,6 +13,7 @@ namespace Aetheria.Networking
     public sealed class CoopNativePlaySession : NativePlaySession
     {
         private readonly string expectedRuleset, expectedEncounter;
+        private bool requestBoardMotion = true;
 
         public CoopNativePlaySession(PlatformSession platform, NativeConnection connection, Guid match,
             string expectedRuleset = CoopNativeView.Ruleset, string expectedEncounter = null) : base(platform, connection, match)
@@ -83,8 +84,25 @@ namespace Aetheria.Networking
 
         public override Task<PlayState> AdvanceAsync(CancellationToken cancellation = default) => StartAsync(cancellation);
         public Task<PlayState> StartAsync(CancellationToken cancellation = default) => Intent(CoopNativeIntent.Start, -1, -1, 0, cancellation);
-        public Task<PlayState> SwapAsync(int first, int second, CancellationToken cancellation = default) =>
-            Intent(CoopNativeIntent.Swap, first, second, -1, cancellation);
+        public async Task<PlayState> SwapAsync(int first, int second, CancellationToken cancellation = default)
+        {
+            var before = State;
+            var animated = requestBoardMotion && before?.Coop?.HasSharedJewelBoard == true;
+            try
+            {
+                return await Intent(CoopNativeIntent.Swap, first, second, -1, cancellation,
+                    animated ? CoopNativeIntent.MotionKind : CoopNativeIntent.Kind).ConfigureAwait(false);
+            }
+            catch (NativeFailure failure) when (animated && failure.Reason == Failure.Rejected &&
+                failure.Code == Aetheria.Native.Public.V1.ErrorCode.UnsupportedClient)
+            {
+                // The earlier runtime explicitly rejected the optional request type.
+                // A lost or ambiguous receipt stays pending under the usual retry path.
+                requestBoardMotion = false;
+                if (State?.Version != before.Version || State?.Epoch != before.Epoch) throw;
+                return await Intent(CoopNativeIntent.Swap, first, second, -1, cancellation).ConfigureAwait(false);
+            }
+        }
         public Task<PlayState> GuardAsync(CancellationToken cancellation = default) => Intent(CoopNativeIntent.Guard, -1, -1, 0, cancellation);
         public Task<PlayState> SkillAsync(CancellationToken cancellation = default) => Intent(CoopNativeIntent.Skill, -1, -1, 1, cancellation);
         public Task<PlayState> SignatureAsync(CancellationToken cancellation = default) => Intent(CoopNativeIntent.Signature, -1, -1, 2, cancellation);
@@ -94,7 +112,8 @@ namespace Aetheria.Networking
         public Task<PlayState> EndTurnAsync(CancellationToken cancellation = default) =>
             Intent(CoopNativeIntent.EndTurn, -1, -1, -1, cancellation);
 
-        private Task<PlayState> Intent(string kind, int first, int second, int slot, CancellationToken cancellation) =>
+        private Task<PlayState> Intent(string kind, int first, int second, int slot, CancellationToken cancellation,
+            string intentKind = CoopNativeIntent.Kind) =>
             SubmitPending((current, match) =>
             {
                 var view = current.Coop;
@@ -118,7 +137,7 @@ namespace Aetheria.Networking
                         if (!ready) throw new NativeFailure(Failure.Rejected);
                     }
                 }
-                return new GameCommand(Guid.NewGuid(), match, current.Version, CoopNativeIntent.Kind,
+                return new GameCommand(Guid.NewGuid(), match, current.Version, intentKind,
                     CoopNativeIntent.Create(view.Epoch, kind, first, second));
             }, cancellation, renewAdmissionBeforeSubmit: true);
     }

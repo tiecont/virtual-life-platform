@@ -37,6 +37,7 @@ namespace Aetheria.PetArena.Presentation
         private float ultimateCueUntil;
         private ArenaAudioDirector battleAudio;
         private CoopJewelHudEffects jewelEffects;
+        private CoopBoardMotion boardMotion;
         private int jewelFeedbackSpeed = 1;
         private const string JewelSpeedPreference = "aetheria.campaign.jewel_feedback_speed";
         public void SetRewardLoader(Func<Task<CoopLobbyClient.Reward>> loader) =>
@@ -64,6 +65,7 @@ namespace Aetheria.PetArena.Presentation
             previous = null;
             ClearUltimateCue();
             jewelEffects?.Clear();
+            boardMotion?.Clear();
             jewelFeedbackSpeed = PlayerPrefs.GetInt(JewelSpeedPreference, 1) == 2 ? 2 : 1;
             feedback = null;
             recovering = false;
@@ -93,13 +95,17 @@ namespace Aetheria.PetArena.Presentation
         private void OnDestroy()
         {
             jewelEffects?.Clear();
+            boardMotion?.Clear();
             ClearUltimateCue();
             if (battleAudio != null) Destroy(battleAudio.gameObject);
         }
 
         private void Update()
         {
-            jewelEffects?.Update(Time.unscaledDeltaTime, jewelFeedbackSpeed, WorldPresentationSettings.ReducedMotion);
+            var reducedMotion = WorldPresentationSettings.ReducedMotion;
+            jewelEffects?.Update(Time.unscaledDeltaTime, jewelFeedbackSpeed, reducedMotion);
+            if (reducedMotion) boardMotion?.Clear();
+            else boardMotion?.Update(Time.unscaledDeltaTime, jewelFeedbackSpeed);
             if (ultimateCue != null)
             {
                 var left = ultimateCueUntil - Time.unscaledTime;
@@ -197,6 +203,10 @@ namespace Aetheria.PetArena.Presentation
                         actor.PlayAction(Cue.Damage);
                 }
             }
+            var priorBoard = previous;
+            var playBoardMotion = priorBoard != null && view.Version > priorBoard.Version &&
+                view.Version - priorBoard.Version == 1 && state.ReceiptId != null && view.BoardMotion != null &&
+                !WorldPresentationSettings.ReducedMotion;
             var playJewelFeedback = previous != null && view.Version > previous.Version &&
                 view.Version - previous.Version == 1 && state.ReceiptId != null && view.JewelFeedback.Count > 0;
             if (previous != null && view.Version > previous.Version)
@@ -253,6 +263,11 @@ namespace Aetheria.PetArena.Presentation
             renderedVersion = view.Version;
             Render(view);
             var target = document != null ? document.rootVisualElement : null;
+            if (playBoardMotion && target != null)
+            {
+                boardMotion ??= new CoopBoardMotion();
+                boardMotion.Play(target, priorBoard, view);
+            }
             if (playJewelFeedback && target != null)
             {
                 jewelEffects ??= new CoopJewelHudEffects();
@@ -307,6 +322,7 @@ namespace Aetheria.PetArena.Presentation
             var target = document != null ? document.rootVisualElement : null;
             if (target == null) return;
             jewelEffects?.Clear();
+            boardMotion?.Clear();
             var body = target.Q<ScrollView>("coop-hud-scroll");
             if (body == null)
             {
@@ -538,6 +554,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void Select(int cell)
         {
+            if (boardMotion?.IsPlaying == true) return;
             if (!CanSubmit || session.RemainingTurnMilliseconds == 0) return;
             var view = session.State?.Coop;
             if (view == null || view.Terminal || !CoopNativePresenter.CanAct(view)) return;

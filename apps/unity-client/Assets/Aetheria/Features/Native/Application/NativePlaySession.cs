@@ -174,6 +174,8 @@ namespace Aetheria.Networking
                 !receipt.Receipt.Committed || !receipt.CommandId.Equals(command.Id))
                 throw new NativeFailure(Failure.Protocol);
             var result = Decode(receipt.CanonicalVersion, receipt.Receipt.AuthorizedProjection.ToByteArray());
+            if (result.Coop?.BoardMotion != null && command.Kind != CoopNativeIntent.MotionKind)
+                throw new NativeFailure(Failure.Protocol);
             result.ReceiptId = Convert.ToBase64String(receipt.CommandId.ToByteArray());
             AnnotateCommitted(result, command);
             return result;
@@ -188,7 +190,8 @@ namespace Aetheria.Networking
             var receipt = await connection.SubmitAsync(new GameCommand(Guid.NewGuid(), match, 0, ViewKind, Array.Empty<byte>()), token).ConfigureAwait(false);
             if (receipt.Receipt.Committed) throw new NativeFailure(Failure.Protocol);
             var view = Decode(receipt.CanonicalVersion, receipt.Receipt.AuthorizedProjection.ToByteArray());
-            if (view.Coop?.JewelFeedback.Count > 0) throw new NativeFailure(Failure.Protocol);
+            if (view.Coop?.JewelFeedback.Count > 0 || view.Coop?.BoardMotion != null)
+                throw new NativeFailure(Failure.Protocol);
             return view;
         }
         private async Task<PlayState> Exclusive(Func<CancellationToken, Task<PlayState>> work, CancellationToken cancellation)

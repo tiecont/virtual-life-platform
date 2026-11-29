@@ -9,6 +9,7 @@ namespace Aetheria.Networking
     public static class CoopNativeIntent
     {
         public const string Kind = "arena8-coop.intent.v1";
+        public const string MotionKind = "arena8-coop.motion-intent.v1";
         public const string Start = "start";
         public const string Swap = "swap";
         public const string Guard = "guard";

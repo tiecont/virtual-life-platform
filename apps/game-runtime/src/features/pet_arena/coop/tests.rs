@@ -1177,3 +1177,71 @@ fn campaign_route_proposal_names_the_pinned_encounter_in_both_modes() {
         assert_eq!(proposal["participants"].as_array().unwrap().len(), count);
     }
 }
+
+#[test]
+fn opted_in_shared_swap_receipt_carries_authoritative_board_motion() {
+    use aetheria_game_core::{LogicalClock, Reducer, canonical::Canonical};
+
+    let bytes = include_bytes!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../config/gameplay/arena8-coop-shared-rng-v1.candidate.json"
+    ));
+    let roster = seats();
+    let binding = bindings(bytes, &roster);
+    let rules = Rules::load(bytes, roster, "cinder-terraces-warden".into(), Some(&binding)).unwrap();
+    let seed = SecretSeed::from_host_entropy([8; 32]);
+    let stream = || seed.stream(Value::Text("board-motion".into()), 0).unwrap();
+    let state = rules
+        .engine()
+        .reduce(&rules.initial(), CoopAction::Start, &mut stream())
+        .unwrap()
+        .state;
+    let (first, second) = rules.engine().legal_swap(&state).unwrap();
+    let body = serde_json::to_vec(&serde_json::json!({
+        "epoch": 1, "action": {"kind": "swap", "first": first, "second": second},
+    }))
+    .unwrap();
+    let normal = rules.parse("arena8-coop.intent.v1", &body).unwrap().1;
+    let animated = rules.parse("arena8-coop.motion-intent.v1", &body).unwrap().1;
+    assert_eq!(normal.canonical(), animated.canonical());
+    assert_eq!(
+        rules.interaction("arena8-coop.motion-intent.v1"),
+        rules.interaction("arena8-coop.intent.v1")
+    );
+    assert!(rules.parse("arena8-coop.motion-intent.v1", br#"{"epoch":1,"action":{"kind":"guard"}}"#).is_err());
+
+    let clock = LogicalClock {
+        server_tick: 1,
+        logical_time_ms: 1,
+    };
+    let actor = &state.participants[state.active_seat].account;
+    let execute = |action| {
+        let mut feedback = Vec::new();
+        let mut rng = stream();
+        let decision = rules
+            .reduce_for_receipt(&state, &action, clock, &mut rng, &mut feedback)
+            .unwrap();
+        let receipt: serde_json::Value =
+            serde_json::from_slice(&rules.project_receipt(&decision.state, actor, &feedback).unwrap())
+                .unwrap();
+        (decision, rng.cursor(), receipt)
+    };
+    let (old, old_cursor, old_receipt) = execute(normal);
+    let (new, new_cursor, new_receipt) = execute(animated);
+    assert_eq!(old.state, new.state);
+    assert_eq!(old.events, new.events);
+    assert_eq!(old_cursor, new_cursor);
+    assert!(old_receipt.get("boardMotion").is_none());
+    assert_eq!(old_receipt["jewelFeedback"], new_receipt["jewelFeedback"]);
+    assert_eq!(old_receipt["board"], new_receipt["board"]);
+    let motion = &new_receipt["boardMotion"];
+    assert_eq!(motion["first"], first);
+    assert_eq!(motion["second"], second);
+    let first_step = &motion["steps"][0];
+    let cleared = u64::from_str_radix(first_step["clear"].as_str().unwrap(), 16).unwrap();
+    assert!(cleared.count_ones() >= 3);
+    assert_eq!(first_step["board"].as_str().unwrap().len(), 128);
+    let plain_view: serde_json::Value =
+        serde_json::from_slice(&rules.project(&new.state, actor).unwrap()).unwrap();
+    assert!(plain_view.get("boardMotion").is_none());
+}

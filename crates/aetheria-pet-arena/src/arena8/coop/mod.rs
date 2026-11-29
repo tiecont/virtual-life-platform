@@ -337,6 +337,7 @@ impl Canonical for CoopAction {
 pub struct CoopCommand {
     pub action: CoopAction,
     pub server_timestamp_ms: Option<u64>,
+    pub board_motion: bool,
 }
 
 impl CoopCommand {
@@ -344,6 +345,7 @@ impl CoopCommand {
         Self {
             action,
             server_timestamp_ms: None,
+            board_motion: false,
         }
     }
 
@@ -351,6 +353,7 @@ impl CoopCommand {
         Self {
             action,
             server_timestamp_ms: Some(server_timestamp_ms),
+            board_motion: false,
         }
     }
 }
@@ -1932,6 +1935,7 @@ impl CoopRules {
                 events.push(event("critical", Some(seat as u8), 0));
             }
             if state.phase.terminal() {
+                observation.record_motion(empty_cells(&state.board), None);
                 return Ok(());
             }
             let board_entropy = board_rng.as_deref_mut().unwrap_or(rng);
@@ -1959,6 +1963,7 @@ impl CoopRules {
                     self.dead_board(state, board_entropy)?;
                     observation.forced_cascade_regenerations += 1;
                     observation.record_recovery(&state.board);
+                    observation.record_motion(0, Some(&state.board));
                     survivors = 0;
                 }
                 break;
@@ -2151,6 +2156,9 @@ impl CoopRules {
                 next[row * SIDE + column] = Some(tile);
             }
         }
+        if observation.board_motion.is_some() {
+            observation.record_motion(empty_cells(&state.board), Some(&next));
+        }
         state.board = next;
         *surviving_cells = moved_survivors;
         let still_matching =
@@ -2162,6 +2170,7 @@ impl CoopRules {
                 *surviving_cells = 0;
                 observation.dead_board_regenerations += 1;
                 observation.record_recovery(&state.board);
+                observation.record_motion(0, Some(&state.board));
             }
         }
         Ok(())
@@ -2631,7 +2640,7 @@ struct MatchOutcome {
 }
 
 /// Measurements outside the durable state and event stream.
-#[derive(Clone, Copy, Default)]
+#[derive(Default)]
 struct TurnObservation {
     // Mana, Rage, Special Mana, Special Rage. Actual gains never exceed the resource cap.
     jewel_resources: [u16; 4],
@@ -2641,9 +2650,49 @@ struct TurnObservation {
     shield_absorbed: u64,
     amplified_cells: u64,
     natural_spawns: Option<simulation::NaturalSpawnDiagnostics>,
+    board_motion: Option<Vec<Value>>,
+}
+
+const MAX_MOTION_STEPS: usize = 32;
+
+fn empty_cells(board: &[Option<Tile>; CELLS]) -> u64 {
+    board.iter().enumerate().fold(0, |mask, (cell, tile)| {
+        mask | (u64::from(tile.is_none()) << cell)
+    })
 }
 
 impl TurnObservation {
+    fn record_motion(&mut self, clear: u64, board: Option<&[Option<Tile>; CELLS]>) {
+        let Some(steps) = self.board_motion.as_mut() else {
+            return;
+        };
+        if steps.len() == MAX_MOTION_STEPS {
+            // In a pathological chain omit presentation. The committed board
+            // remains the fallback and the observer never affects a decision.
+            self.board_motion = None;
+            return;
+        }
+        let packed = board.and_then(|board| {
+            let mut packed = String::with_capacity(CELLS * 2);
+            for tile in board {
+                let Some(Tile { identity: TileIdentity::Kind(kind), multiplier }) = tile else {
+                    return None;
+                };
+                packed.push(char::from(b'0' + kind.index() as u8));
+                packed.push(char::from(b'0' + *multiplier));
+            }
+            Some(packed)
+        });
+        if board.is_some() && packed.is_none() {
+            self.board_motion = None;
+            return;
+        }
+        steps.push(list([
+            Value::Uint(clear),
+            packed.map_or(Value::Null, Value::Text),
+        ]));
+    }
+
     fn record_recovery(&mut self, board: &[Option<Tile>; CELLS]) {
         if let Some(spawns) = self.natural_spawns.as_mut() {
             tally_board(&mut spawns.recovery, board);
