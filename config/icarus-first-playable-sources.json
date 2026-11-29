@@ -22,7 +22,16 @@
       "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
       "approvalReceiptPath": "specs/media/tripo-build-refine.md",
       "approvalReceiptSha256": "0331f4bb2a153327dd64b9debd68bf515372747ed8d20d708cd94eda0b592691",
-      "approvalScope": "Owner-reviewed native textured surface"
+      "approvalScope": "Owner-reviewed native textured surface",
+      "losslessAdaptations": [
+        {
+          "method": "meshopt-buffer-expansion",
+          "sha256": "633440588129f67dac15147b7dfdde9bc29506d11ee1f1f5c456486a7f84812e",
+          "equivalenceReceiptSha256": "7ea2962e57db672d46d80322c172135290643e0dd37b6b3d9de0f236af0c4144"
+        }
+      ],
+      "providerTaskId": "01a222bc-3040-7e55-a413-ddd015bbb1c5",
+      "providerModelId": "01a222bc-cc44-7d15-a27c-74963b429a8d"
     },
     {
       "id": "bow",
@@ -33,7 +42,16 @@
       "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
       "approvalReceiptPath": "specs/media/tripo-build-refine.md",
       "approvalReceiptSha256": "0331f4bb2a153327dd64b9debd68bf515372747ed8d20d708cd94eda0b592691",
-      "approvalScope": "Owner-reviewed native textured surface"
+      "approvalScope": "Owner-reviewed native textured surface",
+      "losslessAdaptations": [
+        {
+          "method": "meshopt-buffer-expansion",
+          "sha256": "c0649c387d03e862149f702c7f6d3f8018cd234bf05be5f283084e942dc76823",
+          "equivalenceReceiptSha256": "4c72a0b0cbf95a5910bab642e5f4acc7be421c5fe570beafa265f731e0132e68"
+        }
+      ],
+      "providerTaskId": "01a222bc-ad76-770c-8e58-3ea1ea698ccb",
+      "providerModelId": "01a222bd-6397-74f9-aaad-c93976c36cca"
     }
   ]
 }
