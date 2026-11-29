@@ -201,8 +201,19 @@ namespace Aetheria.PetArena.Presentation
                     switch (state.CommittedCoopAction)
                     {
                         case CoopNativeIntent.Start:
+                        {
                             actor.PlayAction(Cue.Intro);
+                            if (!view.Terminal && view.BossId == "cinder-terraces-warden" &&
+                                !WorldPresentationSettings.ReducedMotion)
+                            {
+                                var admission = presentationAdmission;
+                                Aetheria.Icarus.IcarusUltimateCinematic.BeginEncounter(actor,
+                                    stage.CampaignEffectPosition, document?.rootVisualElement,
+                                    () => this == null || admission != presentationAdmission || leaving ||
+                                        WorldPresentationSettings.ReducedMotion);
+                            }
                             break;
+                        }
                         case CoopNativeIntent.Guard:
                             actor.PlayAction(Cue.Guard, stage.CampaignEffectPosition);
                             break;

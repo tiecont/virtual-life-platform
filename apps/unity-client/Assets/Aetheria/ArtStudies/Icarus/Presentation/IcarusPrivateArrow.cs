@@ -69,6 +69,14 @@ namespace Aetheria.Icarus
             if (age >= 1f) Complete();
         }
 
+        internal bool TryGetFlightTip(out Vector3 tip)
+        {
+            tip = default;
+            if (!flying || ribbon == null || !ribbon.activeSelf) return false;
+            tip = ribbon.transform.TransformPoint(Vector3.right);
+            return true;
+        }
+
         internal void Complete()
         {
             var readyImpact = impact;

@@ -317,7 +317,7 @@ namespace Aetheria.Icarus
                 ultimateImpactAt = Time.time + UltimateImpactSeconds;
             }
             if (reducedMotion) return;
-            ultimateCinematic ??= gameObject.AddComponent<IcarusUltimateCinematic>();
+            ultimateCinematic ??= GetComponent<IcarusUltimateCinematic>() ?? gameObject.AddComponent<IcarusUltimateCinematic>();
             ultimateCinematic.Begin(Camera.main, forwardFrame, PracticeHeadHeight(), target, battleHud, presentImpact != null);
         }
 
