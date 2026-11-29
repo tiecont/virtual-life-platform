@@ -16,13 +16,17 @@ if [[ ${1:-} == "--inside-disposable-db" ]]; then
   export PACKAGED_QA_FOUR_ROTATION="${11:?missing rotation flag}"
 fi
 case "${PACKAGED_QA_FOUR_ROTATION:-0}" in
-  0|1) ;;
+  0|1|2) ;;
   *) echo "Invalid four-client rotation flag" >&2; exit 2 ;;
 esac
 case "${PACKAGED_QA_SCOPE:-full}" in
   full|board|feedback|four-clients) export PACKAGED_QA_SCOPE="${PACKAGED_QA_SCOPE:-full}" ;;
   *) echo "Unsupported packaged acceptance scope" >&2; exit 2 ;;
 esac
+if [[ "${PACKAGED_QA_FOUR_ROTATION:-0}" == 2 && "$PACKAGED_QA_SCOPE" != four-clients ]]; then
+  echo "Forced four-player recovery requires four-clients scope" >&2
+  exit 2
+fi
 case "${PACKAGED_QA_SIZE:-1024x768}" in
   1024x768|1280x720|1920x1080|2560x1440|3840x2160) export PACKAGED_QA_SIZE="${PACKAGED_QA_SIZE:-1024x768}" ;;
   *) echo "Unsupported packaged player resolution" >&2; exit 2 ;;

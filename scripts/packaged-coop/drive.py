@@ -458,7 +458,9 @@ elif stage == 'four-battle':
     assert started.exists(), 'Four native HUDs and live game tickets did not become ready together'
 
     assigned = int((output/'assigned-seat').read_text())
-    rotating = environ.get('PACKAGED_QA_FOUR_ROTATION') == '1'
+    rotation = environ.get('PACKAGED_QA_FOUR_ROTATION')
+    rotating = rotation in ('1', '2')
+    forced_recovery = rotation == '2'
     clicks = []
 
     def now_ms():
@@ -501,17 +503,59 @@ elif stage == 'four-battle':
         position = action_button(image, 'end', bounds) if look_for_action else None
         return image, interval, bounds, position
 
+    def recover_after_restart(turn, window):
+        common = {'clientSlot': seat, 'assignedSeat': assigned}
+        deadline = window['deadlineUnixMs']
+        offline = None
+        while now_ms() < deadline:
+            interval = {}
+            image = capture('forced-reconnect', interval)
+            control = status_button(image, with_word=True)
+            if control:
+                offline = {**common, **interval, 'picture': image.name}
+                write_marker(output/'forced-offline.json', offline)
+                break
+        if offline is None:
+            raise RuntimeError(f'Seat {assigned} did not observe the forced outage')
+        while now_ms() < deadline:
+            if read_marker(output.parent/'four-runtime-restarted.json'):
+                break
+            sleep(.10)
+        else:
+            raise RuntimeError('Runtime did not restart before the held turn deadline')
+
+        action, position = control
+        record_click(action, position, turn, image, interval)
+        while now_ms() < deadline:
+            observation = observe_handoff(turn, window, look_for_action=(assigned == turn % 4))
+            if observation:
+                image, interval, bounds, _ = observation
+                copyfile(image, output/'forced-rejoined.png')
+                write_marker(output/'forced-rejoined.json', {
+                    **common, **interval, 'turn': turn, 'activeSeat': turn % 4, 'bounds': list(bounds),
+                    'picture': 'forced-rejoined.png',
+                })
+                break
+        else:
+            raise RuntimeError(f'Seat {assigned} did not recover the held board')
+        while now_ms() < deadline:
+            if read_marker(output.parent/'four-forced-recovery.json'):
+                return observation
+            sleep(.10)
+        raise RuntimeError('Backend did not confirm the recovered board before the held turn expired')
+
     def drive_rotation():
         inputs = output/'rotation-input.json'
         write_marker(inputs, clicks)
         previous = None
-        for turn in range(5):
+        turn_count = 8 if forced_recovery else 4
+        for turn in range(turn_count + 1):
             window_path = output.parent/f'four-turn-{turn}.json'
             until = previous['deadlineUnixMs'] + 2_000 if previous else now_ms() + 15_000
             while not (window := read_marker(window_path)):
                 if now_ms() >= until:
                     raise RuntimeError(f'Missing committed rotation receipt for turn {turn}')
-                if previous and assigned == turn - 1:
+                if previous and assigned == (turn - 1) % 4:
                     interval = {}
                     image = capture('rotation-observe', interval)
                     recover_rotation(image, turn - 1, interval)
@@ -520,7 +564,7 @@ elif stage == 'four-battle':
             deadline = window['deadlineUnixMs']
             marker = 'board.json' if turn == 0 else f'handoff-{turn}.json'
             filename = '09-native-jewel-board.png' if turn == 0 else f'10-team-turn-{turn}.png'
-            owner = assigned == turn
+            owner = turn < turn_count and assigned == turn % 4
             markers = [output.parent/f'client-{slot}'/marker for slot in range(4)]
             observed = None
             while now_ms() < deadline:
@@ -538,6 +582,8 @@ elif stage == 'four-battle':
             else:
                 payload.update(turn=turn, activeSeat=turn % 4)
             write_marker(output/marker, payload)
+            if forced_recovery and turn == 4:
+                image, interval, bounds, position = recover_after_restart(turn, window)
             if owner:
                 while not all(path.is_file() for path in markers) and now_ms() < deadline:
                     sleep(.05)

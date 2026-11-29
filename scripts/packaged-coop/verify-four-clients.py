@@ -70,9 +70,12 @@ assert acceptance['playerRevision'] == (run/'player-source-sha.txt').read_text()
 assert acceptance['accounts'] == acceptance['sessions'] == 4
 assert acceptance['distinctTickets'] >= 4
 assert acceptance['startVersion'] == 1
+rotation_mode = os.environ.get('PACKAGED_QA_FOUR_ROTATION')
+forced_recovery = rotation_mode == '2'
+turn_count = 8 if forced_recovery else 4
 opening_started = acceptance['openingStartedUnixMs']
 opening_ended = acceptance['openingEndedUnixMs']
-assert 0 < opening_ended - opening_started <= 15_000
+assert 0 < opening_ended - opening_started <= (acceptance['turnTimeoutMs'] if forced_recovery else 15_000)
 assert [item['seat'] for item in acceptance['seats']] == [0, 1, 2, 3]
 displays, processes, assigned = set(), set(), set()
 clients = []
@@ -111,12 +114,12 @@ for slot in range(4):
 assert len(displays) == len(processes) == 4
 assert assigned == {0, 1, 2, 3}
 assert clients[0]['assignedSeat'] == 0
-if os.environ.get('PACKAGED_QA_FOUR_ROTATION') == '1':
+if rotation_mode in ('1', '2'):
     rotation = json.loads((run/'four-rotation-journal.json').read_text())
     assert rotation['matchId'] == acceptance['matchId']
-    assert [row['issuerSeat'] for row in rotation['turns']] == [0, 1, 2, 3]
-    assert [row['version'] for row in rotation['turns']] == [2, 3, 4, 5]
-    assert len({row['commandId'] for row in rotation['turns']}) == 4
+    assert [row['issuerSeat'] for row in rotation['turns']] == list(range(4)) * (turn_count // 4)
+    assert [row['version'] for row in rotation['turns']] == list(range(2, turn_count + 2))
+    assert len({row['commandId'] for row in rotation['turns']}) == turn_count
     windows = [clients]
     opening_ended = min(opening_ended, rotation['turns'][0]['startedUnixMs'])
     assert all(opening_started <= client['captureStartedUnixMs'] <= client['capturedUnixMs'] < opening_ended
@@ -164,21 +167,53 @@ if os.environ.get('PACKAGED_QA_FOUR_ROTATION') == '1':
                      'picture': f'client-{slot}/{name}',
                      'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
             if action == 'end-turn':
-                assert seat == item['turn'] and seat not in submissions
-                assert max(frame['capturedUnixMs'] for frame in windows[seat]) <= at
-                assert at <= rotation['turns'][seat]['startedUnixMs']
+                turn = item['turn']
+                assert seat == turn % 4 and 0 <= turn < turn_count and turn not in submissions
+                assert max(frame['capturedUnixMs'] for frame in windows[turn]) <= at
+                assert at <= rotation['turns'][turn]['startedUnixMs']
                 assert populated_board(path) is not None
-                submissions[seat] = entry
+                submissions[turn] = entry
             else:
                 recoveries.append(entry)
-    assert set(submissions) == {0, 1, 2, 3}
-    for seat, row in enumerate(rotation['turns']):
-        row['input'] = submissions[seat]
+    assert set(submissions) == set(range(turn_count))
+    for turn, row in enumerate(rotation['turns']):
+        row['input'] = submissions[turn]
+    if forced_recovery:
+        recovery = json.loads((run/'four-forced-recovery.json').read_text())
+        assert recovery['matchId'] == acceptance['matchId']
+        assert recovery['before'] == recovery['after']
+        assert recovery['before']['version'] == rotation['turns'][3]['version']
+        assert recovery['before']['contentHash'] == acceptance['contentHash']
+        assert recovery['generationAfter'] > recovery['generationBefore']
+        assert [item['seat'] for item in recovery['admissions']] == list(range(4))
+        recovery['clients'] = []
+        for slot, client in enumerate(clients):
+            local = run/f'client-{slot}'
+            seat = client['assignedSeat']
+            offline = json.loads((local/'forced-offline.json').read_text())
+            joined = json.loads((local/'forced-rejoined.json').read_text())
+            admit_at = recovery['admissions'][seat]['consumedUnixMs']
+            click = next(entry for entry in recoveries if entry['clientSlot'] == slot
+                         and entry['picture'].endswith(('-reconnect.png', '-retry.png'))
+                         and entry['capturedUnixMs'] == offline['capturedUnixMs'])
+            for frame in (offline, joined):
+                assert frame['clientSlot'] == slot and frame['assignedSeat'] == seat
+                with Image.open(local/frame['picture']) as image:
+                    assert image.format == 'PNG' and list(image.size) == expected_size
+            assert windows[4][slot]['capturedUnixMs'] <= offline['capturedUnixMs'] <= recovery['restartedUnixMs']
+            assert recovery['restartedUnixMs'] <= click['clickedUnixMs'] <= admit_at <= joined['captureStartedUnixMs']
+            assert (joined['turn'], joined['activeSeat']) == (4, 0)
+            assert list(populated_board(local/joined['picture']) or []) == joined['bounds']
+            assert joined['capturedUnixMs'] < rotation['turns'][4]['startedUnixMs']
+            assert joined['capturedUnixMs'] <= submissions[4 + seat]['clickedUnixMs']
+            recovery['clients'].append({'seat': seat, 'input': click, 'after': joined})
+        acceptance['forcedRecovery'] = recovery
     for slot in {entry['clientSlot'] for entry in recoveries}:
         seat = clients[slot]['assignedSeat']
         first_click = min(entry['clickedUnixMs'] for entry in recoveries if entry['clientSlot'] == slot)
+        admissions = [*rotation['admissions'], *recovery['admissions']] if forced_recovery else rotation['admissions']
         assert any(admission['seat'] == seat and first_click <= admission['consumedUnixMs'] <= windows[-1][slot]['capturedUnixMs']
-                   for admission in rotation['admissions']), f'Visible recovery for seat {seat} had no subsequent consumed admission'
+                   for admission in admissions), f'Visible recovery for seat {seat} had no subsequent consumed admission'
     rotation['visibleRecovery'] = {'exercised': bool(recoveries),
                                    'inputs': sorted(recoveries, key=lambda entry: entry['clickedUnixMs'])}
     acceptance['rotation'] = rotation

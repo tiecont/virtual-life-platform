@@ -35,6 +35,7 @@ assert.ok(['functional','elemental','advanced-water','shared-rng'].includes(boar
 const advancedWater=boardMode==='advanced-water';
 const sharedRng=boardMode==='shared-rng';
 const fourClients=process.env.PACKAGED_QA_SCOPE==='four-clients';
+const forceFourRecovery=fourClients&&process.env.PACKAGED_QA_FOUR_ROTATION==='2';
 const isFunctional=boardMode!=='elemental';
 function helloMessage(ticket,contentHash,build){return Buffer.concat([stringField(1,ticket),stringField(2,build??(isFunctional?'unity-native-v2':'coop-process-v1')),bytesField(3,contentHash)]);}
 function intentMessage(sessionId,expectedVersion,action,kind='arena8-coop.intent.v1'){return Buffer.concat([bytesField(1,sessionId),uintField(2,BigInt(expectedVersion)),stringField(3,kind),bytesField(4,Buffer.from(action,'utf8'))]);}
@@ -150,6 +151,9 @@ try{
  if(sharedRng){
   assert.equal(bundle.schemaVersion,6);
   fire.requiredRoomPoints=0;
+  // The disposable four-window fixture allows time to observe offline controls
+  // and re-admit four seats before the unchanged durable turn expires.
+  if(forceFourRecovery)bundle.party.turnTimeoutMs=60_000;
  }else{
   // Historical captures use the elemental QA publication at content revision 4.
   bundle.contentRevision=isFunctional?bundle.contentRevision+1:4;
@@ -322,7 +326,7 @@ try{
   assert.equal(worldSessions.sessions,4);
   assert.ok(worldSessions.tickets>=4);
   await json('four-native-ready.json',{accounts:tickets.length,sessions:worldSessions.sessions});
-  const rotating=process.env.PACKAGED_QA_FOUR_ROTATION==='1';
+  const rotating=forceFourRecovery||process.env.PACKAGED_QA_FOUR_ROTATION==='1';
   const receiptQuery=`SELECT actor_id::text AS actor,command_id::text AS command,epoch::int,committed_version::int AS version,
       encode(payload_fingerprint,'hex') AS fingerprint,created_at AS "createdAt"
       FROM game_native_receipts WHERE match_id=$1 AND committed_version=$2`;
@@ -340,7 +344,7 @@ try{
   const openingEvidence=async()=> {
    const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,2]);
    await json('four-native-run.json',{harnessRevision:facts.backendSource,playerRevision:facts.unitySource,roomId:room.roomId,matchId:allocation.match_id,configVersion:created.version,
-    digest:verdict.digest,contentHash:verdict.contentHash,accounts:tickets.length,sessions:worldSessions.sessions,
+    digest:verdict.digest,contentHash:verdict.contentHash,turnTimeoutMs:bundle.party.turnTimeoutMs,accounts:tickets.length,sessions:worldSessions.sessions,
     distinctTickets:worldSessions.tickets,seats:seats.map(seat=>({seat:seat.seat,petId:seat.pet_id})),startVersion:start.version,
     openingStartedUnixMs:opening.startedUnixMs,openingEndedUnixMs:Math.min(opening.deadlineUnixMs,next?.createdAt.getTime()??Infinity)});
   };
@@ -348,10 +352,51 @@ try{
   facts.scenarios.push('four-actual-packaged-clients-consumed-session-bound-tickets-and-rendered-the-shared-board');
   if(rotating){
    const turns=[];
-   for(const {seat,account_id} of seats){
-    const version=seat+2;
+   const turnCount=forceFourRecovery?8:4;
+   async function allClientsObserved(marker){
+    await Promise.all(seats.map(({seat})=>waitForFile('client-'+seat+'/'+marker)));
+   }
+   async function observeRecovery(expectedVersion){
+    async function matchCommitment(){
+     const {rows:[row]}=await pool.query(
+      `SELECT state_version::int AS version, encode(audit_hash,'hex') AS "auditHash",
+       rng_cursor::text AS "rngCursor", encode(content_hash,'hex') AS "contentHash"
+       FROM game_native_matches WHERE id=$1`,[allocation.match_id]);
+     return row;
+    }
+    const before=await matchCommitment();
+    assert.equal(before.version,expectedVersion);
+    assert.equal(before.contentHash,verdict.contentHash);
+    await app.app.close();
+    await allClientsObserved('forced-offline.json');
+    const restartedUnixMs=Date.now();
+    app=await createApp(config,pool,false,{petArenaWave1:{enabled:true},petArtifacts:{enabled:true}});
+    await app.http.listen({host:'127.0.0.1',port:Number(new URL(endpoint).port)});
+    await json('four-runtime-restarted.json',{restartedUnixMs});
+    await allClientsObserved('forced-rejoined.json');
+
+    const {rows:[owner]}=await pool.query(
+     'SELECT generation,boot_id FROM coop_allocations WHERE match_id=$1',[allocation.match_id]);
+    assert.ok(Number(owner.generation)>Number(allocation.generation));
+    assert.notEqual(owner.boot_id,allocation.boot_id);
+    const {rows:fresh}=await pool.query(
+     `SELECT s.seat, min(t.consumed_at) AS "consumedAt"
+       FROM platform_native_ticket_uses t JOIN coop_room_seats s ON s.account_id=t.account_id AND s.room_id=$2
+       WHERE t.world_id=$1 AND t.boot_id=$3 GROUP BY s.seat ORDER BY s.seat`,
+     [allocation.world_id,room.roomId,owner.boot_id]);
+    assert.deepEqual(fresh.map(row=>row.seat),[0,1,2,3]);
+    const after=await matchCommitment();
+    assert.deepEqual(after,before);
+    await json('four-forced-recovery.json',{matchId:allocation.match_id,before,after,restartedUnixMs,
+     generationBefore:Number(allocation.generation),generationAfter:Number(owner.generation),
+     admissions:fresh.map(row=>({seat:row.seat,consumedUnixMs:row.consumedAt.getTime()}))});
+    facts.scenarios.push('four-packaged-clients-rejoined-the-same-durable-board-after-forced-restart');
+   }
+   for(let turn=0;turn<turnCount;turn++){
+    const {seat,account_id}=seats[turn%seats.length];
+    const version=turn+2;
     const row=await until(receiptQuery,[allocation.match_id,version]);
-    const window=receiptWindow(row,seat+1);
+    const window=receiptWindow(row,turn+1);
     if(row.actor!==account_id||row.fingerprint!==journalFingerprint(row,allocation.match_id,{kind:'endTurn'})){
      await json('four-rotation-unexpected-receipt.json',{...window,expectedIssuerSeat:seat,
       observedIssuerSeat:seats.find(seat=>seat.account_id===row.actor)?.seat??null,
@@ -360,9 +405,13 @@ try{
     }
     turns.push({...window,issuerSeat:seat,commandId:row.command,fingerprint:row.fingerprint});
     await json('four-turn-'+window.turn+'.json',window);
+    if(forceFourRecovery&&window.turn===4){
+     await allClientsObserved('handoff-4.json');
+     await observeRecovery(version);
+    }
    }
-   await Promise.all(seats.map(seat=>waitForFile('client-'+seat.seat+'/handoff-4.json')));
-   const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,6]);
+   await allClientsObserved('handoff-'+turnCount+'.json');
+   const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,turnCount+2]);
    for(const [index,row] of turns.entries()){
     row.endedUnixMs=Math.min(row.deadlineUnixMs,turns[index+1]?.startedUnixMs??next?.createdAt.getTime()??Infinity);
    }
