@@ -162,13 +162,14 @@ namespace Aetheria.PetArena.Presentation
             var view = state?.Coop;
             if (view == null) return;
             var stage = GetComponent<PetArenaMvpController>();
-            stage?.PresentPrivateNativeCombat(previous, view,
-                state.ReceiptId != null && state.HasCommittedFireZone,
-                state.ReceiptId != null && state.HasCommittedUltimate);
             var actor = stage?.FirstPlayableIcarus;
-            if (actor != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset)
+            bool privateSolo = actor != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset;
+            bool isIcarus = privateSolo && view.Own.PetId == Aetheria.Icarus.IcarusSignaturePresentation.PetId;
+            bool committedUltimate = isIcarus && state.ReceiptId != null && state.HasCommittedUltimate;
+            stage?.PresentPrivateNativeCombat(previous, view,
+                state.ReceiptId != null && state.HasCommittedFireZone, committedUltimate);
+            if (privateSolo)
             {
-                bool isIcarus = view.Own.PetId == Aetheria.Icarus.IcarusSignaturePresentation.PetId;
                 actor.gameObject.SetActive(isIcarus);
                 if (isIcarus && previous != null && view.Version > previous.Version &&
                     view.Version - previous.Version == 1 && state.ReceiptId != null)
@@ -185,10 +186,19 @@ namespace Aetheria.PetArena.Presentation
                             actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
                             break;
                         case CoopNativeIntent.Ultimate:
+                        {
+                            bool phaseChanged = view.BossState.Phase > previous.BossState.Phase;
+                            bool impactCommitted = phaseChanged || view.BossState.Health < previous.BossState.Health ||
+                                view.BossState.Shield < previous.BossState.Shield;
+                            var admitted = session;
                             actor.PlayCommittedUltimate(stage.CampaignEffectPosition, document?.rootVisualElement,
-                                WorldPresentationSettings.ReducedMotion, view.BossState.Health < previous.BossState.Health ||
-                                view.BossState.Shield < previous.BossState.Shield || view.BossState.Phase > previous.BossState.Phase);
+                                WorldPresentationSettings.ReducedMotion, impactCommitted ? () =>
+                                {
+                                    if (this != null && session == admitted)
+                                        stage.PresentPrivateUltimateImpact(phaseChanged);
+                                } : null);
                             break;
+                        }
                         case CoopNativeIntent.FireZone:
                             actor.SetCommittedWingCue();
                             actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);

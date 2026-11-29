@@ -96,7 +96,7 @@ namespace Aetheria.Editor
                 [Cue.Normal] = Shot(1.18f, .38f, .57f, .65f, .09f),
                 [Cue.Rage] = Shot(1.39f, .48f, .75f, .85f, .19f),
                 [Cue.Signature] = Shot(1.58f, .54f, .91f, .94f, .31f),
-                [Cue.Ultimate] = Shot(1.78f, .63f, 1.06f, 1f, .44f),
+                [Cue.Ultimate] = Shot(1.78f, .63f, IcarusFirstPlayableActor.UltimateReleaseSeconds, 1f, .44f),
                 [Cue.Damage] = new[] { new Mark(0, 0, 0), new Mark(.12f, 0, 0, torso: -.46f),
                     new Mark(.29f, 0, 0, torso: -.28f), new Mark(.59f, 0, 0) },
                 [Cue.Victory] = new[] { new Mark(0, 0, 0), new Mark(.28f, .19f, 0, torso: .12f),

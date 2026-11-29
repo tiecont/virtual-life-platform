@@ -126,8 +126,11 @@ namespace Aetheria.Icarus
             }
             UpdateHud();
             if (elapsed < .26f) Move(original, reveal, 0, .26f);
-            else if (elapsed < 1.08f) Move(reveal, draw, .26f, 1.08f);
-            else if (elapsed < ReturnStart) Move(draw, impact, 1.08f, 1.48f);
+            else if (elapsed < IcarusFirstPlayableActor.UltimateReleaseSeconds)
+                Move(reveal, draw, .26f, IcarusFirstPlayableActor.UltimateReleaseSeconds);
+            else if (elapsed < ReturnStart)
+                Move(draw, impact, IcarusFirstPlayableActor.UltimateReleaseSeconds,
+                    IcarusFirstPlayableActor.UltimateImpactSeconds);
             else Move(impact, original, ReturnStart, End);
 
             void Move(Shot from, Shot to, float first, float last) =>

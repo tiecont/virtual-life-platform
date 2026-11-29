@@ -190,12 +190,12 @@ namespace Aetheria.PetArena.Presentation
                 PlayWarden(wardenAttack);
                 effects.Vfx.Impact(playerRoot.position + Vector3.up * .8f);
             }
-            else if (warning || view.BossState.Phase > before.BossState.Phase)
+            else if (warning || !committedUltimate && view.BossState.Phase > before.BossState.Phase)
                 PlayWarden(wardenSkill);
-            else if (view.BossState.Health < before.BossState.Health)
+            else if (!committedUltimate && view.BossState.Health < before.BossState.Health)
                 PlayWarden(wardenHit);
 
-            if (view.BossState.DotTurns > 0 && view.BossState.Health < before.BossState.Health)
+            if (!committedUltimate && view.BossState.DotTurns > 0 && view.BossState.Health < before.BossState.Health)
                 effects.Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Weak);
             if (warning) effects.Vfx.BossWarning(playerRoot.position);
             if (committedFireZone && view.FireZoneActiveTurns > 0)
@@ -203,8 +203,13 @@ namespace Aetheria.PetArena.Presentation
                 effects.Audio.Play(ArenaAudioCue.FireZone);
                 effects.Vfx.PlayElement(ArenaElement.Fire, CampaignEffectPosition);
             }
-            else if (committedUltimate)
-                effects.Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Strong);
+        }
+
+        internal void PresentPrivateUltimateImpact(bool phaseChanged)
+        {
+            if (this == null || !isActiveAndEnabled) return;
+            PlayWarden(phaseChanged ? wardenSkill : wardenHit);
+            PrivateEffects().Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Strong);
         }
     }
 }
