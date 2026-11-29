@@ -1,0 +1,17 @@
+Kenney Interface Sounds and Impact Sounds, CC0 1.0.
+Original official asset pages: https://kenney.nl/assets/interface-sounds and https://kenney.nl/assets/impact-sounds
+Original official page returned HTTP 403 on this host; these copies were obtained from redistributable mirrors:
+https://github.com/Calinou/kenney-interface-sounds at 4596a49eaf5a533948d49a47467f606bcdea70ff
+https://github.com/Boyquotes/kenney-impact-sounds-for-godot at 999dd1684873f8b020a3aa5b26e713da21688924
+Interface mirror converts OGG to WAV. Impact mirror supplies OGG. No modifications applied.
+
+select <- select_001.wav sha256 3d9e86003f8ebd1a3f6f3d8af65b6b682562a46d532ccd204dcba21305b950ff
+swap <- switch_002.wav sha256 57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086
+match <- glass_002.wav sha256 bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f
+cascade <- glass_004.wav sha256 54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7
+attack <- impact_generic_light_001.ogg sha256 c3cd1c073d186ae8fa35788ba94de581f1826e7427a7bb26490b2695fac18efa
+skill <- bong_001.wav sha256 f5d5f83b13edc5321352c2ba57972d1400151e3f27f1c18fcda07d261358511a
+impact <- impact_generic_light_003.ogg sha256 0e8896706130f6bc88cdf1f0157aaacdbe88dce86cf0330f9136e44eb1209e81
+status <- pluck_002.wav sha256 f8ad032b27cb79a66aec1d5994c88167e5fa87ccbb9dbab2f1658f8fcb06413e
+victory <- confirmation_003.wav sha256 d9b3719731a409c8109c5a049aceffbff9ff6c0ffe074a02fe52664393139b79
+defeat <- error_004.wav sha256 3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984
