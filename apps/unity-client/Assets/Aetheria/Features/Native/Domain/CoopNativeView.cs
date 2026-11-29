@@ -338,6 +338,21 @@ namespace Aetheria.Networking
             DuelEffects = Array.AsReadOnly(fields.DuelEffects);
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public static (IReadOnlyList<Tile> Before, IReadOnlyList<Tile> After, BoardTransition Motion)
+            DecodeBoardReplay(byte[] bytes)
+        {
+            var root = ProjectionJson.Parse(bytes, 8);
+            ProjectionJson.ObjectFields(root, "boardBefore", "boardAfter", "boardMotion");
+            var before = ReadPackedBoard(Text(root.Element("boardBefore"), Cells * 2, Cells * 2));
+            var after = ReadPackedBoard(Text(root.Element("boardAfter"), Cells * 2, Cells * 2));
+            var motion = ReadBoardMotion(root.Element("boardMotion"));
+            if (motion.Steps.Any(step => step.Board == null))
+                throw new FormatException("A private board replay requires a fully refilled board.");
+            return (Array.AsReadOnly(before), Array.AsReadOnly(after), motion);
+        }
+#endif
+
         public static CoopNativeView Decode(ulong version, byte[] bytes)
         {
             var root = ProjectionJson.Parse(bytes, 20);

@@ -13,18 +13,6 @@ namespace Aetheria.PetArena.Presentation
         private const double InputReserveMilliseconds = 3000;
         private const float FadeSeconds = .12f;
         private const float MaxCombatSeconds = 2.65f;
-        private static readonly string[][] LayoutReviewRows =
-        {
-            new[] { "mana", "heart", "shield", "rage", "frost", "sword", "astral", "mana" },
-            new[] { "sword", "nature", "rage", "shield", "mana", "heart", "frost", "rage" },
-            new[] { "heart", "shield", "special", "sword", "rage", "nature", "heart", "shield" },
-            new[] { "rage", "frost", "mana", "nature", "sword", "heart", "mana", "frost" },
-            new[] { "shield", "mana", "astral", "heart", "special", "mana", "sword", "nature" },
-            new[] { "nature", "sword", "heart", "frost", "shield", "rage", "shield", "heart" },
-            new[] { "frost", "special", "shield", "rage", "heart", "nature", "mana", "sword" },
-            new[] { "mana", "shield", "sword", "astral", "rage", "frost", "nature", "shield" }
-        };
-
         private readonly VisualElement host = new() { name = "private-duel-stage" };
         private readonly CoopBoardMotion boardMotion = new();
         private readonly CoopJewelHudEffects jewelFeedback = new();
@@ -63,7 +51,6 @@ namespace Aetheria.PetArena.Presentation
             returnBoard.AddToClassList("battle-return-board");
             host.RegisterCallback<GeometryChangedEvent>(_ => Size());
             mount.Add(host);
-            ShowLayoutReview();
         }
 
         public void BindActors(PrivateDuelActorArt leftActor, PrivateDuelActorArt rightActor)
@@ -75,33 +62,6 @@ namespace Aetheria.PetArena.Presentation
             right.Art = rightActor;
             left.AttachArt();
             right.AttachArt();
-        }
-
-        public void ShowLayoutReview()
-        {
-            ResetPresentation();
-            renderedView = null;
-            playedReceipt = null;
-            var review = BattleScreenLayout.Stage();
-            var boardCenter = BattleScreenLayout.Center("coop-board");
-            var board = boardCenter[0];
-            board.AddToClassList("functional-gem-board");
-            for (var index = 0; index < CoopNativeView.Cells; index++)
-            {
-                var kind = LayoutReviewRows[index / 8][index % 8];
-                var tile = new Button { tooltip = kind, focusable = false };
-                tile.AddToClassList("coop-functional-tile");
-                tile.AddToClassList("functional-gem-cell");
-                var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-                icon.AddToClassList("functional-gem-art");
-                icon.style.backgroundImage = new StyleBackground(FunctionalGemArt.Get(kind));
-                tile.Add(icon);
-                BattleScreenLayout.AddCell(board, tile, index);
-            }
-            review.Add(boardCenter);
-            Mount(review);
-            left.ShowStats(null, null);
-            right.ShowStats(null, null);
         }
 
         public void Render(CoopNativeView view, bool inputAvailable, int selected = -1)

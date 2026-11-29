@@ -94,3 +94,7 @@
     border-radius: 9px;
     background-color: rgba(10, 16, 20, 0.44);
 }
+.private-duel .battle-board .private-duel-replay-origin {
+    border-width: 2px;
+    border-color: rgb(224, 199, 114);
+}
