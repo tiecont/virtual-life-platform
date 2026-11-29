@@ -518,10 +518,13 @@ namespace Aetheria.Icarus
             PlayAction(ActionCue.Intro);
             facts.atIntroStart = Bow.activeSelf;
             yield return new WaitForSeconds(SummonSeconds + .15f);
+            // The summon and dismissal both take effect in LateUpdate. Read the rendered frame.
+            yield return new WaitForEndOfFrame();
             facts.afterSummon = Bow.activeSelf;
             PlayAction(ActionCue.Defeat);
             yield return new WaitForSeconds(actionClips[(int)ActionCue.Intro].length +
                 actionClips[(int)ActionCue.Defeat].length + .65f);
+            yield return new WaitForEndOfFrame();
             facts.afterDefeat = Bow.activeSelf;
             facts.dismissedFingerErrorDegrees = fingers.Select((joint, i) =>
                 Quaternion.Angle(joint.localRotation, original[i])).Max();
