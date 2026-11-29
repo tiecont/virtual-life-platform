@@ -65,6 +65,8 @@ namespace Aetheria.Editor
             public int sourceVertexCount, movedVertices, protectedRubyVertices, protectedCoreVertices;
             public int sourceTriangles, deliveredTriangles, unchangedExteriorFacingTriangles;
             public float maximumNativeXDeltaMeters, maximumYZDeltaMeters, maximumProtectedVertexDeltaMeters;
+            public float minimumCoreToRearShellGapMeters, maximumCoreToRearShellGapMeters;
+            public int rearShellGapSamples;
             public bool originalMeshKept, originalUvAndIndicesKept;
             public int occlusionSamples;
         }
@@ -505,7 +507,7 @@ namespace Aetheria.Editor
             {
                 int a = sourceIndices[start], b = sourceIndices[start + 1], c = sourceIndices[start + 2];
                 var center = (native[a] + native[b] + native[c]) / 3;
-                if (center.x < .025f || Mathf.Abs(center.y - RubyHeight) > .039f || Mathf.Abs(center.z) > .041f)
+                if (center.x < .029f || Mathf.Abs(center.y - RubyHeight) > .039f || Mathf.Abs(center.z) > .041f)
                     continue;
                 frontVertices.Add(a);
                 frontVertices.Add(b);
@@ -522,14 +524,15 @@ namespace Aetheria.Editor
                 unchangedExteriorFacingTriangles = exteriorFacets,
                 originalMeshKept = true
             };
+            const float rearPlane = .028f;
             for (int i = 0; i < native.Length; i++)
             {
                 var point = native[i];
-                if (coreVertices.Contains(i) || frontVertices.Contains(i) || point.x >= .010f) continue;
+                if (coreVertices.Contains(i) || frontVertices.Contains(i) || point.x >= rearPlane) continue;
                 float blend = 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.038f, .082f, Mathf.Abs(point.y - RubyHeight)));
                 if (blend <= 0) continue;
                 // Positive, monotone X compression of the rear surface only.
-                float x = Mathf.Lerp(point.x, .010f + (point.x - .010f) * .10f, blend);
+                float x = Mathf.Lerp(point.x, rearPlane + (point.x - rearPlane) * .035f, blend);
                 if (Mathf.Abs(x - point.x) <= 1e-6f) continue;
                 native[i].x = x;
                 privateVertices[i] = body.transform.InverseTransformPoint(bow.transform.TransformPoint(native[i]));
@@ -558,9 +561,36 @@ namespace Aetheria.Editor
             }
             if (facts.maximumProtectedVertexDeltaMeters != 0 || facts.maximumYZDeltaMeters > .00001f)
                 throw new InvalidDataException("The private rear recess moved the outward ruby, native shaft or broad profile.");
+            var shaftSection = CrossSection(native, core, RubyHeight);
+            var shellSection = CrossSection(native, sourceIndices, RubyHeight);
+            float[] sectionSamples = { -.008f, -.005f, -.002f, .001f, .004f, .007f };
+            var gaps = new List<float>();
+            foreach (float z in sectionSamples)
+            {
+                var shaft = SectionIntersections(shaftSection, z);
+                if (shaft.Length == 0) continue;
+                float near = shaft.Max();
+                var rearShell = SectionIntersections(shellSection, z).Where(x => x > near + .00001f).ToArray();
+                if (rearShell.Length != 0) gaps.Add(rearShell.Min() - near);
+            }
+            if (gaps.Count == 0) throw new InvalidDataException("No central gap separates the native shaft and rear shell.");
+            facts.rearShellGapSamples = gaps.Count;
+            facts.minimumCoreToRearShellGapMeters = gaps.Min();
+            facts.maximumCoreToRearShellGapMeters = gaps.Max();
             AssetDatabase.CreateAsset(corrected, Path.GetDirectoryName(path) + "/PhoenixBowRearRecess.asset");
             filter.sharedMesh = corrected;
             return facts;
+        }
+
+        static float[] SectionIntersections((Vector3 a, Vector3 b)[] segments, float z)
+        {
+            var result = new List<float>();
+            foreach (var (a, b) in segments)
+            {
+                if ((a.z < z) == (b.z < z)) continue;
+                result.Add(Mathf.LerpUnclamped(a.x, b.x, (z - a.z) / (b.z - a.z)));
+            }
+            return result.ToArray();
         }
 
         static Evidence FitBehindRuby(GameObject bow, Vrm10Instance vrm, Vector3 actorForward, Vector3 actorUp)
