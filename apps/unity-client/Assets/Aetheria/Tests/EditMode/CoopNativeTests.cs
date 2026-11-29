@@ -217,6 +217,28 @@ namespace Aetheria.Tests
         }
 
         [Test]
+        public void BoardMotionIsOptionalAndStrictlyBoundedOnSharedJewelReceipts()
+        {
+            string Advanced(string json) => Timed(json, false).Replace("\"version\":3", "\"version\":4")
+                .Replace("\"pending\":null", "\"pending\":null,\"chillReductionPm\":0");
+            string Shared(string json) => Advanced(json).Replace("\"version\":4", "\"version\":5");
+            var packed = string.Concat(Enumerable.Repeat("01", CoopNativeView.Cells));
+            var motion = "\"boardMotion\":{\"first\":2,\"second\":10,\"steps\":[{\"clear\":\"0000000000000007\",\"board\":\"" +
+                packed + "\"}]},";
+            var receipt = Coop(phase: "playing", extra: motion, customize: Shared);
+            Assert.That(receipt.BoardMotion.First, Is.EqualTo(2));
+            Assert.That(receipt.BoardMotion.Second, Is.EqualTo(10));
+            Assert.That(receipt.BoardMotion.Steps[0].Cleared, Is.EqualTo(7ul));
+            Assert.That(receipt.BoardMotion.Steps[0].Board[63].Kind, Is.EqualTo("sword"));
+            Assert.That(Coop(phase: "playing", customize: Shared).BoardMotion, Is.Null);
+            Assert.Throws<FormatException>(() => Coop(phase: "playing", extra: motion, customize: Advanced));
+            Assert.Throws<FormatException>(() => Coop(phase: "playing", extra: motion.Replace("\"second\":10", "\"second\":63"),
+                customize: Shared));
+            Assert.Throws<FormatException>(() => Coop(phase: "playing", extra: motion.Replace(packed, "99"),
+                customize: Shared));
+        }
+
+        [Test]
         public void BasicJewelReceiptsPreserveWideDamageAndEnforcePerSourceBounds()
         {
             string Advanced(string json) => Timed(json, false).Replace("\"version\":3", "\"version\":4")
