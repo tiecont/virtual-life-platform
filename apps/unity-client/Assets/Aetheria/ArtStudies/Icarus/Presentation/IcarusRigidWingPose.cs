@@ -32,11 +32,12 @@ namespace Aetheria.Icarus
             public int wingJoints, leftJoints, rightJoints, fixedJoints, nativeSharedTriangles, crossSideTriangles;
             public string hingeA, hingeB, fixedMount;
             public float foldedDegrees, maximumIntermediateEdgeDelta, maximumFoldedEdgeDelta, recoveredVertexDelta;
-            public float spreadWidth, intermediateWidth, foldedWidth;
+            public float spreadWidth, intermediateWidth, foldedWidth, importedRearDirection, meanJointDepth;
         }
 
         [SerializeField] private Joint[] joints;
         [SerializeField] private Vector3 leftHinge, rightHinge;
+        [SerializeField] private float rearDirection;
 
         public IcarusRigidWingPose(SkinnedMeshRenderer skin, out Evidence evidence)
         {
@@ -56,11 +57,18 @@ namespace Aetheria.Icarus
                 bone = bone, side = bone == center ? 0 : bone.localPosition.x < 0 ? -1 : 1,
                 position = bone.localPosition, rotation = bone.localRotation
             }).ToArray();
+            // UniGLTF can reflect either Z or X during import. Sample the
+            // native hinge-to-feather direction in the imported rig space.
+            float meanJointDepth = joints.Where(joint => joint.side != 0).Average(joint =>
+                joint.position.z - (joint.side < 0 ? leftHinge.z : rightHinge.z));
+            if (Mathf.Abs(meanJointDepth) < .005f)
+                throw new InvalidDataException("The imported wing does not have a supported hinge-to-feather direction.");
+            rearDirection = Mathf.Sign(meanJointDepth);
             evidence = new Evidence {
                 wingJoints = joints.Length, leftJoints = joints.Count(joint => joint.side < 0),
                 rightJoints = joints.Count(joint => joint.side > 0), fixedJoints = 1,
                 hingeA = sideA.name, hingeB = sideB.name, fixedMount = center.name,
-                foldedDegrees = FoldAngleDegrees
+                foldedDegrees = FoldAngleDegrees, importedRearDirection = rearDirection, meanJointDepth = meanJointDepth
             };
             var mesh = skin.sharedMesh;
             var weights = mesh.boneWeights;
@@ -96,7 +104,7 @@ namespace Aetheria.Icarus
 
         public void Pose(float fold, float lift = 0)
         {
-            float turn = FoldAngleDegrees * Mathf.Clamp01(fold);
+            float turn = rearDirection * FoldAngleDegrees * Mathf.Clamp01(fold);
             var left = Quaternion.AngleAxis(lift, Vector3.forward) * Quaternion.AngleAxis(turn, Vector3.up);
             var right = Quaternion.AngleAxis(-lift, Vector3.forward) * Quaternion.AngleAxis(-turn, Vector3.up);
             foreach (var joint in joints)
@@ -144,7 +152,8 @@ namespace Aetheria.Icarus
                 }
                 if (evidence.maximumIntermediateEdgeDelta > .0001f || evidence.maximumFoldedEdgeDelta > .0001f ||
                     evidence.recoveredVertexDelta > .0001f || evidence.foldedWidth > evidence.spreadWidth * .86f)
-                    throw new InvalidDataException("The native wing sample failed rigid motion or did not visibly fold.");
+                    throw new InvalidDataException(FormattableString.Invariant(
+                        $"The imported wing sample failed: widths spread={evidence.spreadWidth:R}, intermediate={evidence.intermediateWidth:R}, folded={evidence.foldedWidth:R}, rear={evidence.importedRearDirection:R}; edge deltas intermediate={evidence.maximumIntermediateEdgeDelta:R}, folded={evidence.maximumFoldedEdgeDelta:R}, recovery displacement={evidence.recoveredVertexDelta:R}."));
             }
             finally
             {
