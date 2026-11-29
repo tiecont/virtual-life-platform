@@ -463,8 +463,9 @@ try{
      await allClientsObserved('water-host-gate.json');
      const {rows:balances}=await pool.query(
       `SELECT s.seat,COALESCE(SUM(a.points),0)::int AS points
-       FROM coop_room_seats s LEFT JOIN coop_achievement_ledger a ON a.account_id=s.account_id
-       WHERE s.room_id=$1 GROUP BY s.seat ORDER BY s.seat`,[room.roomId]);
+        FROM unnest($1::smallint[],$2::uuid[]) AS s(seat,account_id)
+       LEFT JOIN coop_achievement_ledger a ON a.account_id=s.account_id
+       GROUP BY s.seat ORDER BY s.seat`,[seats.map(row=>row.seat),seats.map(row=>row.account_id)]);
      assert.deepEqual(balances.map(row=>row.seat),[0,1,2,3]);
      assert.ok(balances.every(row=>row.points===fire.rewardPolicy.firstClear.achievementPoints&&row.points<water.requiredRoomPoints));
      await json('four-water-host-gate.json',{mapId:water.mapId,requiredPoints:water.requiredRoomPoints,balances});
