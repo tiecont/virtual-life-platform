@@ -75,13 +75,13 @@ namespace Aetheria.Editor
             if (Directory.Exists(target) || File.Exists(target))
                 throw new IOException("Choose a new output directory for the private player.");
             var presentation = Asset<GameObject>(ArenaAudioAssetBuilder.PrefabPath);
-            var audio = presentation.GetComponent<ArenaAudioDirector>();
-            if (audio == null || audio.Mixer == null || audio.Library == null ||
+            var arenaAudio = presentation.GetComponent<ArenaAudioDirector>();
+            if (arenaAudio == null || arenaAudio.Mixer == null || arenaAudio.Library == null ||
                 presentation.GetComponent<ArenaVfxDirector>() == null ||
                 presentation.GetComponent<ArenaPresentationBridge>() == null)
                 throw new InvalidDataException("Reimport the arena presentation prefab, scripts, mixer and library before building.");
             foreach (var cue in new[] { ArenaAudioCue.TileMatch, ArenaAudioCue.Impact, ArenaAudioCue.BossWarning })
-                if (!audio.Library.TryGetCue(cue, out var assignedCue, out _, out _) || assignedCue == null)
+                if (!arenaAudio.Library.TryGetCue(cue, out var assignedCue, out _, out _) || assignedCue == null)
                     throw new InvalidDataException("The private arena is missing its assigned sound for " + cue);
             RequireHash(AbsoluteAsset(Body), BodyHash);
             RequireHash(Path.Combine(intake, "wings-tripo-surface.glb"), WingsHash);
