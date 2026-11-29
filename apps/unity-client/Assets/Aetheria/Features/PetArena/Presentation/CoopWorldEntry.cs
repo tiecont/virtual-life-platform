@@ -307,6 +307,16 @@ namespace Aetheria.PetArena.Presentation
                         (IsAlphaCampaign ? pet.exp + " / " + pet.expToNext + " EXP" : pet.exp + " EXP"));
                     summary.AddToClassList("arena-meta");
                     row.Add(summary);
+                    if (IsAlphaCampaign && AlphaCampaignPortraits.Race(pet.petId) is { } racePortrait)
+                    {
+                        var image = new Image { image = racePortrait, scaleMode = ScaleMode.ScaleToFit };
+                        image.style.height = 84;
+                        image.style.alignSelf = Align.FlexStart;
+                        image.style.width = 84;
+                        image.pickingMode = PickingMode.Ignore;
+                        row.Add(image);
+                        row.Add(new Label("Race portrait") { pickingMode = PickingMode.Ignore });
+                    }
                     if (IcarusCinderCampaign || IsAlphaCampaign)
                         row.Add(new Button(() =>
                         {

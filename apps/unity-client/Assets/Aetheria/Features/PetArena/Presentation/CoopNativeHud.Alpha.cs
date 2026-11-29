@@ -10,15 +10,15 @@ namespace Aetheria.PetArena.Presentation
     public sealed partial class CoopNativeHud
     {
         private Wave1Pet alphaPet;
-        private Sprite alphaPetPortrait;
+        private Texture2D alphaPetPortrait, alphaOpponentPortrait;
+        private string alphaOpponentId;
 
         internal void ConfigureAlphaCampaign(Wave1Pet pet)
         {
             alphaPet = pet;
-            if (pet == null) return;
-            var approved = Resources.Load<PrivateDuelActorArt>("PrivateDuelActors/" + pet.petId);
-            if (approved != null && approved.PetId == pet.petId)
-                alphaPetPortrait = approved.Find(PrivateDuelPose.Idle)?.Sample(0, false);
+            alphaPetPortrait = AlphaCampaignPortraits.Race(pet?.petId);
+            alphaOpponentId = null;
+            alphaOpponentPortrait = null;
         }
 
         private bool IsAlphaCampaignView(CoopNativeView view) =>
@@ -48,9 +48,8 @@ namespace Aetheria.PetArena.Presentation
             presentation.Q("coop-seat-contribution-" + seat)?.RemoveFromHierarchy();
             if (alphaPetPortrait != null)
             {
-                var portrait = new Image { sprite = alphaPetPortrait, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
-                portrait.style.height = 134;
-                member.Add(portrait);
+                member.Add(Portrait(alphaPetPortrait));
+                member.Add(new Label("Race portrait"));
             }
 
             var opponent = presentation.Q<Label>(CoopNativePresentation.BossName);
@@ -58,6 +57,19 @@ namespace Aetheria.PetArena.Presentation
             var title = Title(view.BossId, "Opponent");
             opponent.text = title + $" · {enemy.Health}/{enemy.MaxHealth} HP" +
                 (enemy.Phase > 1 ? $" · Phase {enemy.Phase}" : "") + (enemy.Shield > 0 ? $" · Shield {enemy.Shield}" : "");
+            if (view.BossId != alphaOpponentId)
+            {
+                alphaOpponentId = view.BossId;
+                alphaOpponentPortrait = AlphaCampaignPortraits.Warden(alphaOpponentId);
+            }
+            if (alphaOpponentPortrait != null) opponent.parent.Add(Portrait(alphaOpponentPortrait));
+        }
+
+        private static Image Portrait(Texture2D texture)
+        {
+            var image = new Image { image = texture, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+            image.style.height = 134;
+            return image;
         }
 
         private static string Title(string id, string fallback) => string.IsNullOrEmpty(id) ? fallback :
