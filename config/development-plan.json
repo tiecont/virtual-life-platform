@@ -1183,6 +1183,85 @@
     {
       "id": "VL-171",
       "privateCinderProduction": {
+        "hybridCombat": {
+          "sourceRevision": "ba48f5b33b474f37850630f78abe3d692ac3fbed",
+          "baseRevision": "26293c31d105dff08fc953b3b485192f2cd7b74e",
+          "comparisonLinuxRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+          "archive": "artifacts/icarus-first-playable/Icarus-Cinder-P0-ba48f5b3-linux.tar.gz",
+          "archiveSha256": "bbcd2a08280af6db4f41f9ed49a68e23d248f81e99776459e7eb1dfa3f97b2c4",
+          "reviewPage": "artifacts/icarus-first-playable/hybrid-review-ba48f5b3/index.html",
+          "referenceReview": "artifacts/private-workspace/pokiwar-combat-reference/phan-tich-chuyen-dong.md",
+          "authored": {
+            "publishedDigest": "3869f10f06bb024cc117a8bbebccde8fec1d82dffd48a206cb03d713728fe54e",
+            "outcome": "lost",
+            "terminalVersion": 4,
+            "coverage": {
+              "normalAttackVersion": 3,
+              "bossAttackVersion": 3,
+              "multiWaveCascadeVersion": 3,
+              "fireZoneCommitted": true,
+              "fireZoneActiveAfterCommit": false,
+              "fireZoneTerminalCommit": true,
+              "fireZonePresented": false,
+              "ultimateCommitted": false,
+              "ultimatePresented": false
+            },
+            "settlement": "Rust FINISHED, Nest CLOSED. EXP 0, coins 0.",
+            "verification": "artifacts/icarus-first-playable/extracted-ba48f5b3/Aetheria-Icarus-Cinder-ba48f5b3/artifacts/functional-linux-play/run-NkfaGo/icarus-cinder-verification.json",
+            "film": "artifacts/icarus-first-playable/hybrid-review-ba48f5b3/Icarus-Pyrecrown-do-kho-goc.mp4",
+            "filmSha256": "2d94681864c17e837738c4daf1e101d7170efb7a99d9c3d59350381c840c3120",
+            "unitySamples": 722,
+            "averageFps": 57.83,
+            "frameMsP50": 16.65,
+            "frameMsP95": 17.8,
+            "peakUnityMiB": 555.7,
+            "meanDrawCalls": 89.5,
+            "meanTriangles": 131173
+          },
+          "fixture": {
+            "publishedDigest": "6bde9160ca15535d9330525ecc7ca51ff3ecf0e186b8289775c079cdb4b02c48",
+            "outcome": "lost",
+            "terminalVersion": 10,
+            "coverage": {
+              "normalAttackVersion": 2,
+              "skillVersion": 3,
+              "bossAttackVersion": 3,
+              "multiWaveCascadeVersion": 2,
+              "fireZoneCommitted": true,
+              "fireZoneActiveAfterCommit": true,
+              "fireZoneTerminalCommit": false,
+              "fireZonePresented": true,
+              "ultimateCommitted": true,
+              "ultimatePresented": true
+            },
+            "settlement": "Rust FINISHED, Nest CLOSED. EXP 0, coins 0.",
+            "verification": "artifacts/icarus-first-playable/extracted-ba48f5b3/Aetheria-Icarus-Cinder-ba48f5b3/artifacts/functional-linux-play/run-Qz6SNa/icarus-cinder-verification.json",
+            "film": "artifacts/icarus-first-playable/hybrid-review-ba48f5b3/Icarus-Pyrecrown-fixture.mp4",
+            "filmSha256": "545af404d9ab0c9c9f8e4755f677d42616ae8b9326b36fc8264ec91c28097eb0",
+            "unitySamples": 1639,
+            "averageFps": 58.52,
+            "frameMsP50": 16.66,
+            "frameMsP95": 17.99,
+            "peakUnityMiB": 563.2,
+            "meanDrawCalls": 77.2,
+            "meanTriangles": 131753
+          },
+          "machine": "Ryzen 7 4800HS / Radeon Renoir, OpenGLCore URP, vSync 1, 1280x720. Videos encode the player and its own mix at 24 fps. Before and after use the same machine and resolution.",
+          "performanceReview": "Visual self-review of the recorded fights. The swap cascade completes before Icarus shoots, the HUD shows Burn, the original phoenix travels toward Pyrecrown, impacts and returns control. The small bow-hand movement at standard play distance still merits owner review.",
+          "art": "Reused native Icarus, bow and wings, four Pyrecrown clips, nine accepted jewels, solar arrow and mixer. One reference-based Gemini Pro Images / Neon High request delivered the new flight sprite in 54 seconds. No purchase or incremental charge shown; no invoice inspected. Private receipt artifacts/private-workspace/characters/icarus/phoenix-ultimate-2.5d/gemini-receipt.json.",
+          "costMeasurement": "Review page records overlapping elapsed time from branch creation to the first final verified receipt for each move. Per-skill labor was not independently timed. Zero owner interventions during the implementation.",
+          "checks": {
+            "source": "ba48f5b33b474f37850630f78abe3d692ac3fbed",
+            "unity": "node scripts/unity-validate.mjs tests with the installed Unity 6000.3.14f1. EditMode 108 passed. PlayMode 62 passed and 2 skipped. Zero failed.",
+            "unityEvidence": "artifacts/icarus-first-playable/final-8345293d-source/artifacts/unity/2026-11-29T08-53-12-310Z-e532d751/result.json",
+            "governance": "pnpm governance:check passed, 219 governance tests passed, review-range source scan passed (26 files).",
+            "reconnect": "Extracted --ultimate in a separate Ghost encounter. A terminal win in the first run closed readmission. On an active encounter the retry committed v8 to v9 and restored v9 with unchanged deadline, Rage 100 to 5, cooldown 0 to 5 and Boss HP 620 to 271. No replay of the committed cue.",
+            "reconnectEvidence": "artifacts/icarus-first-playable/extracted-ba48f5b3/Aetheria-Icarus-Cinder-ba48f5b3/artifacts/functional-linux-play/run-SrL9W0/solo-shared-ultimate-verification.json",
+            "manual": "Default packaged launcher on ba48f5b3. Guest entry, Plaza, collection, select level-60 Icarus, Cinder Terraces, arena and start battle. An automated UI click on adjacent jewels advanced round 2, turn 1 and dealt 492 damage (12000 to 11508 HP) on the authored digest. Wrapper manually stopped after the swap and cleaned its disposable database.",
+            "manualEvidence": "artifacts/icarus-first-playable/hybrid-manual-ba48f5b3/after-swap.png",
+            "independentReview": "Separate Linux execution and governance/manual UI verification. Visual acceptance, H1–H4, media rights and release remain with the owner."
+          }
+        },
         "stage": "P0 private candidate; owner H1–H4 review remains open",
         "sourceRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
         "priorLinuxVerification": {
@@ -2139,7 +2218,7 @@
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
-      "remaining": "Review the new native hand/string movement, rigid wing hinges, animated board and Warden in the actual packaged fight. Resolve thumb and garment contacts, facial deformation and outstanding context-specific actions. Owner review, Windows and release qualification remain open."
+      "remaining": "Owner review of the private Linux hybrid fight and H1–H4 remains open. Check the bow release and garment contacts at play distance, facial deformation and the remaining context-specific actions. The existing Standard Pet pilot follows acceptance of Icarus. Windows, rights, signing and release qualification remain open."
     },
     {
       "id": "VL-172",
@@ -11527,7 +11606,7 @@
       "verificationRequirements": [
         "Run the task-specific acceptance checks on committed source and record the revision, results, review mode and CI."
       ],
-      "remaining": "Review the new native hand/string movement, rigid wing hinges, animated board and Warden in the actual packaged fight. Resolve thumb and garment contacts, facial deformation and outstanding context-specific actions. Owner review, Windows and release qualification remain open.",
+      "remaining": "Owner review of the private Linux hybrid fight and H1–H4 remains open. Check the bow release and garment contacts at play distance, facial deformation and the remaining context-specific actions. The existing Standard Pet pilot follows acceptance of Icarus. Windows, rights, signing and release qualification remain open.",
       "implementation": {
         "reviewCandidateStorage": {
           "sourceRevision": "c7c7ea9fc03204009abe70a118306a843f34f906",

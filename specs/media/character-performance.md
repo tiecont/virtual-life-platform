@@ -18,6 +18,8 @@ Use the authoritative swap and clear masks to animate gravity and refill. Keep t
 
 Build with `node scripts/unity-validate.mjs icarus-first-playable`. Set `UNITY_EDITOR` to the licensed project Editor, `AETHERIA_ICARUS_ACCESSORY_INTAKE` to the folder holding both native Tripo GLBs and their losslessly expanded inputs, `AETHERIA_ICARUS_REVIEW_MOTION` to the approved walk VRMA, and `AETHERIA_ICARUS_PLAYER_OUTPUT` to a new absolute output directory. The build writes the Linux executable, its adjacent data and libraries, and `assembly.json` with the verified source hashes and motion coverage.
 
+For the hybrid Cinder candidate, set `AETHERIA_ICARUS_CINDER_WARDEN` to the pinned Pyrecrown GLB. Set `AETHERIA_ICARUS_ULTIMATE_PHOENIX` to the transparent flight PNG and `AETHERIA_ICARUS_ULTIMATE_PHOENIX_SHA256` to its verified digest. The private production record at `Aetheria-Workspace/characters/icarus/phoenix-ultimate-2.5d/gemini-receipt.json` identifies the generated master, the two Aetheria visual inputs and the runtime derivative. The candidate uses the derivative in flight and retains the source arrow during the bow draw.
+
 Launch `Aetheria` from that directory with the campaign service environment variables unset to enter offline practice. Use WASD or the arrow keys to move. Press C for a close view that follows the character and press C again to restore the board and controls. Press 1 for the introduction, N for a normal action, R for Rage, F for the offline signature action and X to reset. The packaged online solo flow separately exercises committed FIRE_ZONE and Ultimate events.
 
 ## Shot and asset review
