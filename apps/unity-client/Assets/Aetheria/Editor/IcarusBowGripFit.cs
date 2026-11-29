@@ -368,6 +368,29 @@ namespace Aetheria.Editor
                     digits[4, 2].rotation = Quaternion.AngleAxis(amount * .48f, thumbHinge) * digits[4, 2].rotation;
             }
 
+            internal void FlexForRubyGrip()
+            {
+                Restore();
+                // A single relaxed grip shape for the long digits. Axes come
+                // from the native bone chains and the inner palm direction.
+                float[] bend = { 16f, 22f, 12f };
+                for (int digit = 0; digit < 4; digit++)
+                {
+                    var direction = digits[digit, 1].position - digits[digit, 0].position;
+                    var flexion = Vector3.Cross(direction, normal).normalized;
+                    for (int joint = 0; joint < 3; joint++)
+                        digits[digit, joint].rotation = Quaternion.AngleAxis(bend[joint], flexion) * digits[digit, joint].rotation;
+                }
+
+                // The thumb folds toward the opposing pad using its own knuckle
+                // axis. No joint translation, scale, or arbitrary axial roll.
+                var thumbDirection = digits[4, 1].position - digits[4, 0].position;
+                var opposition = Vector3.Cross(thumbDirection, normal - across * .32f).normalized;
+                float[] thumbBend = { 7f, 11f, 6f };
+                for (int joint = 0; joint < 3; joint++)
+                    digits[4, joint].rotation = Quaternion.AngleAxis(thumbBend[joint], opposition) * digits[4, joint].rotation;
+            }
+
             public void Dispose() => Object.DestroyImmediate(sample);
         }
 
@@ -448,6 +471,7 @@ namespace Aetheria.Editor
         {
             using var hand = new Hand(vrm, usePalmarPatch: true);
             var unaltered = hand.LocalPose();
+            hand.FlexForRubyGrip();
             var handVertices = hand.Vertices();
             var handMesh = hand.Surface(handVertices);
             var samples = hand.OcclusionSamples(handVertices);
@@ -582,8 +606,8 @@ namespace Aetheria.Editor
                     best = (score, bow.transform.position, rotation, outsideSign, slot, coverage, insertion, measured);
             }
 
-            // Move only the rigid bow socket. Sweep both real broad faces while
-            // keeping the hand anchor inside the measured central opening.
+            // Given the composed grip pose, move only the rigid bow socket.
+            // Keep its hand anchor inside the measured central opening.
             foreach (var inward in new[] { -hand.distal, hand.normal, -hand.normal })
             {
                 var reference = Quaternion.LookRotation(inward * stringSide, hand.across);
