@@ -5,6 +5,10 @@
     "level": 1,
     "maxRounds": 24
   },
+  "maxHp": {
+    "water-dewskip": 570,
+    "ghost-wickrift": 555
+  },
   "damage": {
     "contributionScalePm": 3
   }
