@@ -1,12 +1,14 @@
 """Re-qualify four X11 window captures against the one native PG journal."""
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
+from subprocess import run as run_command
 import sys
 
 from PIL import Image, ImageChops
-from board_capture import populated_board
+from board_capture import enabled_coop_exit, populated_board
 
 
 def max_rgb(image):
@@ -215,9 +217,10 @@ if rotation_mode in ('1', '2', '3'):
                     assert image.format == 'PNG' and list(image.size) == expected_size
             assert windows[4][slot]['capturedUnixMs'] <= recovery['stoppedUnixMs'] <= offline['captureStartedUnixMs']
             assert offline['capturedUnixMs'] <= recovery['restartedUnixMs']
-            assert recovery['restartedUnixMs'] <= click['clickedUnixMs'] <= admit_at <= joined['capturedUnixMs']
+            assert recovery['restartedUnixMs'] <= click['clickedUnixMs'] <= admit_at <= joined['captureStartedUnixMs']
             assert (joined['turn'], joined['activeSeat']) == (4, 0)
             assert list(populated_board(local/joined['picture']) or []) == joined['bounds']
+            assert enabled_coop_exit(local/joined['picture'])
             assert joined['capturedUnixMs'] < rotation['turns'][3]['deadlineUnixMs']
             assert joined['capturedUnixMs'] <= submissions[8 if settle_fire and seat == 0 else seat + 4]['clickedUnixMs']
             recovery['clients'].append({'seat': seat, 'input': click, 'after': joined})
@@ -240,6 +243,13 @@ if rotation_mode in ('1', '2', '3'):
             assert frame['picture'] == image_path.name
             with Image.open(image_path) as image:
                 assert image.format == 'PNG' and list(image.size) == expected_size
+                footer = image.convert('RGB').crop((0, image.height - 119, image.width, image.height - 31))
+                payload = BytesIO()
+                footer.resize((footer.width * 2, footer.height * 2), Image.Resampling.LANCZOS).save(payload, format='PNG')
+            text = run_command(['tesseract', 'stdin', 'stdout', '--tessdata-dir',
+                                os.environ['PACKAGED_QA_TESSDATA'], '--psm', '6'],
+                               input=payload.getvalue(), capture_output=True, check=True).stdout.decode().lower()
+            assert 'rewards received' in text
             settlement['captures'].append({**frame, 'sha256': hashlib.sha256(image_path.read_bytes()).hexdigest()})
         acceptance['fireSettlement'] = settlement
     for slot in {entry['clientSlot'] for entry in recoveries}:

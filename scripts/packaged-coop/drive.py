@@ -1,7 +1,7 @@
 from pathlib import Path
 from os import environ
 from PIL import Image, ImageOps
-from board_capture import board_bounds, cell_center, enabled_action_frames, populated_board
+from board_capture import board_bounds, cell_center, enabled_action_frames, enabled_coop_exit, populated_board
 from subprocess import run
 from time import monotonic, sleep, time_ns
 import json
@@ -487,9 +487,11 @@ elif stage == 'four-battle':
             sleep(.30)
         return control
 
-    def observe_handoff(turn, window, look_for_action=False):
+    def observe_handoff(turn, window, look_for_action=False, require_rejoined=False):
         interval = {}
         image = capture('rotation-observe', interval)
+        if require_rejoined and not enabled_coop_exit(image):
+            return None
         if recover_rotation(image, turn, interval):
             return None
         visible, heard = shared_hud_turn(image)
@@ -532,7 +534,13 @@ elif stage == 'four-battle':
         action, position = control
         record_click(action, position, turn, image, interval)
         while now_ms() < deadline:
-            observation = observe_handoff(turn, window, look_for_action=(assigned == turn % 4))
+            if read_marker(output.parent/'four-fresh-admissions.json'):
+                break
+            sleep(.05)
+        else:
+            raise RuntimeError('Four fresh admissions did not complete before the held turn expired')
+        while now_ms() < deadline:
+            observation = observe_handoff(turn, window, require_rejoined=True)
             if observation:
                 image, interval, bounds, _ = observation
                 copyfile(image, output/'forced-rejoined.png')

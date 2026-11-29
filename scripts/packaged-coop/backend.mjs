@@ -389,27 +389,29 @@ try{
     const stoppedUnixMs=Date.now();
     await json('four-runtime-stopped.json',{stoppedUnixMs});
     await allClientsObserved('forced-offline.json');
-    const restartedUnixMs=Date.now();
     app=await createApp(config,pool,false,{petArenaWave1:{enabled:true},petArtifacts:{enabled:true}});
     await app.http.listen({host:'127.0.0.1',port:Number(new URL(endpoint).port)});
+    const restartedUnixMs=Date.now();
     await json('four-runtime-restarted.json',{restartedUnixMs});
-    await allClientsObserved('forced-rejoined.json');
 
     const {rows:[owner]}=await pool.query(
      'SELECT generation,boot_id FROM coop_allocations WHERE match_id=$1',[allocation.match_id]);
     assert.ok(Number(owner.generation)>Number(allocation.generation));
     assert.equal(owner.boot_id,allocation.boot_id);
-    const {rows:fresh}=await pool.query(
-     `SELECT s.seat, min(t.consumed_at) AS "consumedAt"
+    const {admissions}=await until(
+     `SELECT COALESCE(jsonb_agg(jsonb_build_object('seat',seat,'consumedUnixMs',consumed_ms) ORDER BY seat),'[]') AS admissions
+       FROM (SELECT s.seat,floor(extract(epoch FROM min(t.consumed_at))*1000)::bigint AS consumed_ms
        FROM platform_native_ticket_uses t JOIN coop_room_seats s ON s.account_id=t.account_id AND s.room_id=$2
-       WHERE t.world_id=$1 AND t.boot_id=$3 AND t.consumed_at >= $4 GROUP BY s.seat ORDER BY s.seat`,
-     [allocation.world_id,room.roomId,owner.boot_id,new Date(restartedUnixMs)]);
-    assert.deepEqual(fresh.map(row=>row.seat),[0,1,2,3]);
+       WHERE t.world_id=$1 AND t.boot_id=$3 AND t.consumed_at >= $4 GROUP BY s.seat) recent`,
+     [allocation.world_id,room.roomId,owner.boot_id,new Date(restartedUnixMs)],
+     value=>value.admissions.length===4);
+    assert.deepEqual(admissions.map(row=>row.seat),[0,1,2,3]);
+    await json('four-fresh-admissions.json',{admissions});
+    await allClientsObserved('forced-rejoined.json');
     const after=await matchCommitment();
     assert.deepEqual(after,before);
     await json('four-forced-recovery.json',{matchId:allocation.match_id,before,after,stoppedUnixMs,restartedUnixMs,
-     generationBefore:Number(allocation.generation),generationAfter:Number(owner.generation),
-     admissions:fresh.map(row=>({seat:row.seat,consumedUnixMs:row.consumedAt.getTime()}))});
+     generationBefore:Number(allocation.generation),generationAfter:Number(owner.generation),admissions});
     facts.scenarios.push('four-packaged-clients-rejoined-the-same-durable-board-after-forced-restart');
    }
    for(let turn=0;turn<turnCount;turn++){

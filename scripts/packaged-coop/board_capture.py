@@ -60,6 +60,14 @@ def populated_board(filename):
     return bounds
 
 
+def enabled_coop_exit(filename):
+    # The HUD disables its Return button throughout reconnect, including
+    # frames where OCR misses the dark disabled Reconnect label.
+    with Image.open(filename) as frame:
+        rgb = frame.convert('RGB')
+        return all(rgb.getpixel((x, frame.height - 21)) == (188, 188, 188) for x in (32, 48, 64))
+
+
 def enabled_action_frames(filename, bounds):
     # Text interrupts the fill on individual rows at compact viewport sizes.
     # An enabled frame still has enough fill in each column to recover its crop.
