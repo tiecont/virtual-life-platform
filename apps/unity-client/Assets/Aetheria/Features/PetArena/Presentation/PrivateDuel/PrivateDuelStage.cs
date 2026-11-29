@@ -51,6 +51,13 @@ namespace Aetheria.PetArena.Presentation
             mount.Add(host);
         }
 
+        public void BindTamers(string playerName, Sprite playerAvatar, Sprite rivalAvatar)
+        {
+            var visibleName = string.IsNullOrWhiteSpace(playerName) ? "You" : playerName.Trim();
+            left.BindTamer(visibleName, playerAvatar);
+            right.BindTamer("CPU rival", rivalAvatar);
+        }
+
         public void BindActors(PrivateDuelActorArt leftActor, PrivateDuelActorArt rightActor)
         {
             leftActor?.RequireUsableBinding();
@@ -84,7 +91,8 @@ namespace Aetheria.PetArena.Presentation
             stage.Q("coop-opponents")?.RemoveFromHierarchy();
             stage.Q("coop-seats")?.RemoveFromHierarchy();
             Mount(content);
-            turnLabel.text = TurnText(view, view.TurnRemainingMs.HasValue ? Math.Ceiling(view.TurnRemainingMs.Value / 1000d) : null);
+            shownSeconds = view.TurnRemainingMs.HasValue ? Math.Ceiling(view.TurnRemainingMs.Value / 1000d) : null;
+            PresentTurn();
             foreach (var ability in view.Abilities)
             {
                 var button = content.Q<Button>(CoopNativePresentation.ActionPrefix + ability.Kind);
@@ -98,12 +106,44 @@ namespace Aetheria.PetArena.Presentation
             ShowStats(view);
         }
 
-        private static string TurnText(CoopNativeView view, double? seconds)
+        private void PresentTurn()
         {
-            if (view.Terminal) return view.Phase == "won" ? "Victory" : "Defeat";
-            if (view.Phase == "ready") return "Get ready";
-            var turn = view.ActiveSeat == view.You ? "Your turn" : "Opponent’s turn";
-            return "Round " + view.Round + "  ·  " + turn + (seconds.HasValue ? "  ·  " + seconds.Value + " s" : "");
+            if (turnLabel == null || renderedView == null) return;
+            string text;
+            PrivateDuelSide? acting = null;
+            if (activeBeat is { } beat && beat.Pose is not (PrivateDuelPose.Victory or PrivateDuelPose.Defeat))
+            {
+                acting = beat.Source;
+                var who = beat.Source == PrivateDuelSide.Left ? "Your move" : "CPU rival's move";
+                var action = boardMotion.IsPlaying ? "Matching jewels" : beat.Pose switch
+                {
+                    PrivateDuelPose.Normal => source.DisplayName + " attacks",
+                    PrivateDuelPose.Skill => source.DisplayName + " uses " + source.SkillTitle(beat.SkillId),
+                    _ => "Resolving"
+                };
+                text = who + " · " + action;
+            }
+            else if (renderedView.Terminal)
+            {
+                text = activeBeat.HasValue || !IsPlaying
+                    ? renderedView.Phase == "won" ? "Victory" : "Defeat"
+                    : "Resolving turn";
+            }
+            else if (renderedView.Phase == "ready") text = "Get ready";
+            else if (IsPlaying) text = "Resolving turn";
+            else if (shownSeconds == 0) text = "Waiting for the next turn";
+            else
+            {
+                acting = renderedView.ActiveSeat == renderedView.You ? PrivateDuelSide.Left : PrivateDuelSide.Right;
+                var who = acting == PrivateDuelSide.Left ? "Your turn" : "CPU rival's turn";
+                text = "Round " + renderedView.Round + " · " + who + (shownSeconds.HasValue ? " · " + shownSeconds.Value + " s" : "");
+            }
+
+            if (turnLabel.text != text) turnLabel.text = text;
+            turnLabel.EnableInClassList("private-duel-turn-own", acting == PrivateDuelSide.Left);
+            turnLabel.EnableInClassList("private-duel-turn-rival", acting == PrivateDuelSide.Right);
+            left.SetTurnActive(acting == PrivateDuelSide.Left);
+            right.SetTurnActive(acting == PrivateDuelSide.Right);
         }
 
         public void PlayReceipt(CoopNativeView before, CoopNativeView after, IReadOnlyList<PrivateDuelBeat> verifiedBeats)
@@ -117,18 +157,18 @@ namespace Aetheria.PetArena.Presentation
             ShowStats(before);
             foreach (var beat in verifiedBeats) beats.Enqueue(beat);
             center.SetEnabled(false);
-            if (after.Terminal) turnLabel.text = "Resolving turn";
-            else host.Add(returnBoard);
+            if (!after.Terminal) host.Add(returnBoard);
+            PresentTurn();
         }
 
         public void Tick(float unscaledDelta, double? remainingMilliseconds, bool reducedMotion, bool vfxEnabled)
         {
             this.reducedMotion = reducedMotion;
             var seconds = remainingMilliseconds.HasValue ? Math.Ceiling(remainingMilliseconds.Value / 1000) : (double?)null;
-            if (turnLabel != null && renderedView?.Terminal == false && shownSeconds != seconds)
+            if (shownSeconds != seconds)
             {
-                turnLabel.text = TurnText(renderedView, seconds);
                 shownSeconds = seconds;
+                PresentTurn();
             }
             left.Idle(unscaledDelta, reducedMotion);
             right.Idle(unscaledDelta, reducedMotion);
@@ -157,6 +197,7 @@ namespace Aetheria.PetArena.Presentation
                 else boardMotion.Update(unscaledDelta, 1);
                 if (boardMotion.IsPlaying) return;
                 DisplayBoard(activeBeat.Value.BoardAfter ?? renderedView.Board);
+                PresentTurn();
             }
             if (!showJewelFeedback)
             {
@@ -293,7 +334,7 @@ namespace Aetheria.PetArena.Presentation
             {
                 DisplayBoard(renderedView?.Board);
                 ShowStats(renderedView);
-                if (renderedView?.Terminal == true) turnLabel.text = TurnText(renderedView, null);
+                PresentTurn();
                 SetBoard(1);
                 center.SetEnabled(true);
             }
@@ -311,6 +352,7 @@ namespace Aetheria.PetArena.Presentation
             host.Clear();
             host.Add(content);
             turnLabel = content.Q<Label>(CoopNativePresentation.TurnName);
+            turnLabel?.AddToClassList("private-duel-turn");
             shownSeconds = null;
             var stage = content.Q("battle-stage") ?? content;
             stage.Add(left.Panel);
@@ -323,7 +365,8 @@ namespace Aetheria.PetArena.Presentation
         {
             var viewport = host.contentRect.size;
             if (center == null || viewport.x <= 0 || viewport.y <= 0) return;
-            BattleScreenLayout.Size(host, viewport, fillViewport: false);
+            var layoutViewport = renderedView == null ? viewport : viewport - new Vector2(0, 20);
+            BattleScreenLayout.Size(host, layoutViewport, fillViewport: false);
             var boardHeight = center[0].style.height.value.value;
             const float turnAndActionSpace = 104f;
             const float bottomInset = 16f;
@@ -332,6 +375,9 @@ namespace Aetheria.PetArena.Presentation
             center.parent.style.paddingTop = top;
             left.Panel.style.top = top;
             right.Panel.style.top = top;
+            var poseHeight = Mathf.Clamp(boardHeight * .52f, 200, 290);
+            left.SetStageHeight(poseHeight);
+            right.SetStageHeight(poseHeight);
         }
 
         private void SetBoard(float opacity)
@@ -345,10 +391,7 @@ namespace Aetheria.PetArena.Presentation
         {
             var beat = beats.Dequeue();
             if (beat.Pose is PrivateDuelPose.Victory or PrivateDuelPose.Defeat)
-            {
-                turnLabel.text = TurnText(renderedView, null);
                 ShowStats(renderedView);
-            }
             activeBeat = beat;
             source = beat.Source == PrivateDuelSide.Left ? left : right;
             target = beat.Source == PrivateDuelSide.Left ? right : left;
@@ -370,6 +413,7 @@ namespace Aetheria.PetArena.Presentation
             if (beat.BoardMotion == null)
             {
                 DisplayBoard(beat.BoardAfter);
+                PresentTurn();
                 return;
             }
             SetBoard(1);
@@ -383,6 +427,7 @@ namespace Aetheria.PetArena.Presentation
                 DisplayBoard(beat.BoardAfter ?? renderedView.Board);
                 if (reducedMotion) playSound?.Invoke(PrivateDuelSound.Match);
             }
+            PresentTurn();
         }
 
         private void DisplayBoard(IReadOnlyList<CoopNativeView.Tile> board)
@@ -465,6 +510,11 @@ namespace Aetheria.PetArena.Presentation
             public bool Posing;
             private readonly bool facingRight;
             private readonly Label name = new();
+            private readonly Label tamer = new() { enableRichText = false };
+            private readonly Image tamerAvatar = new() { scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+            private readonly VisualElement identity = new(), vitals = new(), resources = new();
+            private readonly Label mana = new(), rage = new();
+            private readonly VisualElement pose = new() { pickingMode = PickingMode.Ignore };
             private readonly Label health = new() { name = "private-duel-health" };
             private readonly Label impactLabel = new() { pickingMode = PickingMode.Ignore };
             private readonly Label status = new() { name = "private-duel-status" };
@@ -483,11 +533,15 @@ namespace Aetheria.PetArena.Presentation
                 Panel = BattleScreenLayout.Side(panelName, facingRight ? "battle-player-side" : "battle-enemy-side");
                 Panel.AddToClassList("private-duel-side");
                 name.AddToClassList("private-duel-name");
-                health.AddToClassList("private-duel-stats");
+                identity.AddToClassList("private-duel-identity");
+                tamer.AddToClassList("private-duel-tamer");
+                tamerAvatar.AddToClassList("private-duel-avatar");
+                vitals.AddToClassList("private-duel-vitals");
+                resources.AddToClassList("private-duel-resources");
+                health.AddToClassList("private-duel-health-value");
                 status.AddToClassList("private-duel-stats");
                 healthBar.AddToClassList("private-duel-health-bar");
                 shadow.AddToClassList("private-duel-contact-shadow");
-                var pose = new VisualElement { pickingMode = PickingMode.Ignore };
                 pose.AddToClassList("private-duel-pose");
                 sprite.AddToClassList("private-duel-actor-art");
                 effect.AddToClassList("private-duel-effect");
@@ -497,12 +551,56 @@ namespace Aetheria.PetArena.Presentation
                 impactLabel.AddToClassList("private-duel-impact");
                 impactLabel.style.display = DisplayStyle.None;
                 pose.Add(impactLabel);
-                Panel.Add(name);
-                Panel.Add(health);
-                Panel.Add(healthBar);
-                Panel.Add(status);
+                identity.Add(tamerAvatar);
+                identity.Add(tamer);
+                vitals.Add(identity);
+                vitals.Add(name);
+                vitals.Add(health);
+                vitals.Add(healthBar);
+                resources.Add(ResourceChip("mana", mana));
+                resources.Add(ResourceChip("rage", rage));
+                vitals.Add(resources);
+                vitals.Add(status);
+                Panel.Add(vitals);
                 Panel.Add(pose);
+                BindTamer(facingRight ? "You" : "CPU rival", null);
                 AttachArt();
+            }
+
+            public string DisplayName => Art != null ? Art.DisplayName : facingRight ? "Your Pet" : "Rival Pet";
+
+            public void BindTamer(string visibleName, Sprite avatar)
+            {
+                tamer.text = visibleName;
+                tamer.tooltip = visibleName;
+                tamerAvatar.sprite = avatar;
+                tamerAvatar.style.display = avatar == null ? DisplayStyle.None : DisplayStyle.Flex;
+            }
+
+            public void SetTurnActive(bool active) => vitals.EnableInClassList("private-duel-vitals-active", active);
+            public void SetStageHeight(float height) => pose.style.height = height;
+
+            private static VisualElement ResourceChip(string kind, Label value)
+            {
+                var chip = new VisualElement();
+                chip.AddToClassList("private-duel-resource");
+                var art = FunctionalGemArt.Get(kind);
+                if (art != null)
+                {
+                    var icon = new Image { sprite = art, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+                    icon.AddToClassList("private-duel-resource-icon");
+                    chip.Add(icon);
+                }
+                chip.Add(value);
+                return chip;
+            }
+
+            public string SkillTitle(string skillId)
+            {
+                if (string.IsNullOrEmpty(skillId)) return "a skill";
+                var prefix = Art?.PetId + "-";
+                var name = skillId.StartsWith(prefix, StringComparison.Ordinal) ? skillId.Substring(prefix.Length) : skillId;
+                return name.Replace('-', ' ');
             }
 
             public void AttachArt()
@@ -510,6 +608,7 @@ namespace Aetheria.PetArena.Presentation
                 if (Art == null)
                     name.text = facingRight ? "Left Pet art pending" : "Right Pet art pending";
                 else name.text = Art.DisplayName;
+                identity.style.display = Art == null ? DisplayStyle.None : DisplayStyle.Flex;
                 shadow.style.display = Art == null ? DisplayStyle.None : DisplayStyle.Flex;
                 var sign = Art == null || Art.SourceFacesRight == facingRight ? 1f : -1f;
                 sprite.style.scale = new Scale(new Vector3(sign, 1, 1));
@@ -523,12 +622,15 @@ namespace Aetheria.PetArena.Presentation
                 status.text = details ?? "";
                 health.style.display = string.IsNullOrEmpty(hp) ? DisplayStyle.None : DisplayStyle.Flex;
                 healthBar.style.display = health.style.display;
+                resources.style.display = health.style.display;
                 status.style.display = string.IsNullOrEmpty(details) ? DisplayStyle.None : DisplayStyle.Flex;
             }
 
             public void ShowParticipantStats(CoopNativeView.Participant participant, CoopNativeView.DuelEffect duelEffect, CoopNativeView.DuelHud hud = null)
             {
-                var details = new List<string> { "MP " + (hud?.Mana ?? participant.Mana), "Rage " + (hud?.Rage ?? participant.Rage) };
+                var details = new List<string>();
+                mana.text = "MP " + (hud?.Mana ?? participant.Mana);
+                rage.text = "Rage " + (hud?.Rage ?? participant.Rage);
                 var hp = hud?.Health ?? participant.Health;
                 var shield = hud?.Shield ?? participant.Shield;
                 if (shield > 0) details.Add("Shield " + shield);
@@ -539,7 +641,7 @@ namespace Aetheria.PetArena.Presentation
                 if (duelEffect.ChillReductionPm > 0) details.Add("Chill");
                 healthBar.highValue = participant.MaxHealth;
                 healthBar.value = hp;
-                ShowStats(hp + " / " + participant.MaxHealth, string.Join(" · ", details));
+                ShowStats("HP " + hp + " / " + participant.MaxHealth, string.Join(" · ", details));
             }
 
             public void ShowImpact(uint damage, ulong shieldDamage)
