@@ -91,8 +91,8 @@ namespace Aetheria.Editor
                 wing.transform.position += chest.position - body.transform.forward * .10f - wingMount.position;
                 var hand = Bone(HumanBodyBones.RightHand);
                 var bow = Instantiate(bowPath, hand);
-                MatchAccessoryColor(wing, "Material_WingSurface", staging, new Color(.52f, .50f, .51f));
-                MatchAccessoryColor(bow, "Material_BowBody", staging, new Color(.60f, .51f, .43f));
+                MatchAccessoryColor(wing, "Material_WingSurface", staging, 1.09f);
+                MatchAccessoryColor(bow, "Material_BowBody", staging, 1.14f);
                 var source = Instantiate(walkPath, actor.transform);
                 AnimationClip walkClip;
                 try
@@ -227,20 +227,19 @@ namespace Aetheria.Editor
 
         // The provider atlas already contains painted shading. Keep its local color readable
         // in shadow while retaining directional highlights from the scene's URP lighting.
-        static void MatchAccessoryColor(GameObject root, string materialName, string staging, Color paintedLight)
+        static void MatchAccessoryColor(GameObject root, string materialName, string staging, float midtoneLift)
         {
             var renderers = root.GetComponentsInChildren<Renderer>(true);
             var source = renderers.SelectMany(renderer => renderer.sharedMaterials)
                 .Distinct().Single(material => material.name == materialName);
             var texture = source.GetTexture("_BaseMap");
-            if (!texture || !source.HasProperty("_EmissionMap"))
-                throw new InvalidDataException("Missing native URP color map on " + materialName);
-            var material = new Material(source) { name = source.name };
-            material.SetTexture("_EmissionMap", texture);
-            material.SetColor("_EmissionColor", paintedLight);
-            material.SetColor("_BaseColor", source.GetColor("_BaseColor") * new Color(.68f, .68f, .68f, 1));
-            material.EnableKeyword("_EMISSION");
-            material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
+            if (!texture) throw new InvalidDataException("Missing native URP color map on " + materialName);
+            var material = new Material(Asset<Shader>(
+                "Assets/Aetheria/ArtStudies/Icarus/NativeAccessoryColor.shader")) { name = source.name };
+            material.mainTexture = texture;
+            material.mainTextureScale = source.GetTextureScale("_BaseMap");
+            material.mainTextureOffset = source.GetTextureOffset("_BaseMap");
+            material.SetFloat("_MidtoneLift", midtoneLift);
             AssetDatabase.CreateAsset(material, staging + "/" + materialName + ".mat");
             foreach (var renderer in renderers)
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(slot => slot == source ? material : slot).ToArray();
