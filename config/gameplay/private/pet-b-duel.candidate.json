@@ -1,0 +1,11 @@
+{
+  "configId": "private-pet-duel-dewskip-wickrift-v1",
+  "privateDuel": {
+    "petIds": ["water-dewskip", "ghost-wickrift"],
+    "level": 1,
+    "maxRounds": 24
+  },
+  "damage": {
+    "contributionScalePm": 3
+  }
+}

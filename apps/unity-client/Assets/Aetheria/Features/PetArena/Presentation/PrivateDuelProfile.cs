@@ -8,9 +8,11 @@ namespace Aetheria.PetArena.Presentation
 {
     internal sealed class PrivateDuelProfile : MonoBehaviour
     {
+        private static PrivateDuelProfile active;
         private ArenaFrameSampler sampler;
         private Coroutine recording;
         private string output;
+        private bool started;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Open()
@@ -23,13 +25,21 @@ namespace Aetheria.PetArena.Presentation
             var host = new GameObject("Private duel frame measurements");
             var profile = host.AddComponent<PrivateDuelProfile>();
             profile.output = args[index + 1];
-            profile.StartCoroutine(profile.Measure(layout));
+            active = profile;
+            if (layout) profile.StartCoroutine(profile.Measure(true));
+        }
+
+        internal static void OnLiveReceipt(bool effectsEnabled)
+        {
+            if (!effectsEnabled || active == null || active.started) return;
+            active.started = true;
+            active.StartCoroutine(active.Measure(false));
         }
 
         private IEnumerator Measure(bool layout)
         {
-            yield return new WaitForSecondsRealtime(1);
-            sampler = new ArenaFrameSampler(layout ? "Private board replay" : "Private duel player");
+            if (layout) yield return new WaitForSecondsRealtime(1);
+            sampler = new ArenaFrameSampler(layout ? "Private board replay" : "Private duel with effects during a committed turn");
             recording = StartCoroutine(sampler.Record());
             yield return new WaitForSecondsRealtime(10);
             Finish();
@@ -48,7 +58,11 @@ namespace Aetheria.PetArena.Presentation
             finally { sampler.Dispose(); sampler = null; }
         }
 
-        private void OnDestroy() => Finish();
+        private void OnDestroy()
+        {
+            if (active == this) active = null;
+            Finish();
+        }
     }
 }
 #endif

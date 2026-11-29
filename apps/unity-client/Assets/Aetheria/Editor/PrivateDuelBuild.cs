@@ -15,7 +15,7 @@ namespace Aetheria.Editor
         [Serializable] private sealed class Intake { public Actor[] actors; public ImageSource[] images; }
         [Serializable] private sealed class ImageSource { public string file, sha256; }
         [Serializable] private sealed class Actor { public string petId, displayName; public bool sourceFacesRight; public Pose[] clips; }
-        [Serializable] private sealed class Pose { public string pose, skillId; public float fps; public int contactFrame; public string[] frames, impacts; }
+        [Serializable] private sealed class Pose { public string pose, skillId; public float fps; public int contactFrame; public bool impactOnOpponent; public string[] frames, impacts; }
 
         private const string Parent = "Assets/Aetheria/Resources";
         private const string Folder = Parent + "/PrivateDuelActors";
@@ -42,7 +42,7 @@ namespace Aetheria.Editor
                     var clips = actor.clips.Select(p => new PrivateDuelActorArt.Clip(
                         (PrivateDuelPose)Enum.Parse(typeof(PrivateDuelPose), p.pose), p.skillId,
                         p.fps, p.contactFrame, p.frames.Select(f => sprites[f]).ToArray(),
-                        p.impacts?.Select(f => sprites[f]).ToArray())).ToArray();
+                        p.impacts?.Select(f => sprites[f]).ToArray(), p.impactOnOpponent)).ToArray();
                     var binding = ScriptableObject.CreateInstance<PrivateDuelActorArt>();
                     binding.Configure(actor.petId, actor.displayName, actor.sourceFacesRight, clips);
                     AssetDatabase.CreateAsset(binding, Folder + "/" + actor.petId + ".asset");

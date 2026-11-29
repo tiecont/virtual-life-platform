@@ -10,9 +10,7 @@ namespace Aetheria.PetArena.Presentation
     // Receives committed data from the private duel route. The layout review has no session.
     public sealed partial class PrivateDuelStage : IDisposable
     {
-        private const double InputReserveMilliseconds = 3000;
         private const float FadeSeconds = .12f;
-        private const float MaxCombatSeconds = 2.65f;
         private readonly VisualElement host = new() { name = "private-duel-stage" };
         private readonly CoopBoardMotion boardMotion = new();
         private readonly CoopJewelHudEffects jewelFeedback = new();
@@ -86,8 +84,7 @@ namespace Aetheria.PetArena.Presentation
             stage.Q("coop-opponents")?.RemoveFromHierarchy();
             stage.Q("coop-seats")?.RemoveFromHierarchy();
             Mount(content);
-            left.ShowParticipantStats(view.Own, view.DuelEffects[view.You]);
-            right.ShowParticipantStats(opponent, view.DuelEffects[opponent.Seat]);
+            ShowStats(view);
         }
 
         public void PlayReceipt(CoopNativeView before, CoopNativeView after, IReadOnlyList<PrivateDuelBeat> verifiedBeats)
@@ -98,6 +95,7 @@ namespace Aetheria.PetArena.Presentation
                 playedReceipt == (after.Epoch, after.Version) || verifiedBeats == null || verifiedBeats.Count == 0)
                 return;
             playedReceipt = (after.Epoch, after.Version);
+            ShowStats(before);
             foreach (var beat in verifiedBeats) beats.Enqueue(beat);
             center.SetEnabled(false);
             host.Add(returnBoard);
@@ -114,7 +112,8 @@ namespace Aetheria.PetArena.Presentation
             }
             left.Idle(unscaledDelta, reducedMotion);
             right.Idle(unscaledDelta, reducedMotion);
-            if (remainingMilliseconds <= InputReserveMilliseconds)
+            // The authoritative deadline can expire while this client is resuming a turn.
+            if (remainingMilliseconds <= 0)
             {
                 if (IsPlaying) ResetPresentation();
                 return;
@@ -162,21 +161,23 @@ namespace Aetheria.PetArena.Presentation
             {
                 contact = true;
                 if (reaction) playSound?.Invoke(PrivateDuelSound.Impact);
+                else if (activeBeat.Value.StatusCue) playSound?.Invoke(PrivateDuelSound.Status);
                 else if (clip.Pose == PrivateDuelPose.Victory) playSound?.Invoke(PrivateDuelSound.Victory);
                 else if (clip.Pose == PrivateDuelPose.Defeat) playSound?.Invoke(PrivateDuelSound.Defeat);
             }
             if (contact && hit != null) target.Show(hit.Sample(reducedMotion ? hit.Contact : beatAge - clip.Contact, false));
-            var effectTarget = reaction ? target : source;
-            effectTarget.ShowEffect(vfxEnabled && !reducedMotion ? clip.SampleImpact(beatAge - clip.Contact) : null);
+            var effectTarget = clip.ImpactOnOpponent ? target : source;
+            var impactAge = beatAge - clip.Contact;
+            var impactProgress = Mathf.Clamp01(impactAge / Mathf.Max(.05f, clip.Duration - clip.Contact));
+            effectTarget.ShowEffect(vfxEnabled && !reducedMotion ? clip.SampleImpact(impactAge) : null, impactProgress);
             var duration = reducedMotion ? .28f : Mathf.Max(clip.Duration, hit == null ? 0 : clip.Contact + hit.Duration);
-            if (combatAge < MaxCombatSeconds && beatAge < duration) return;
+            if (beatAge < duration) return;
             if (clip.Pose is PrivateDuelPose.Victory or PrivateDuelPose.Defeat)
             {
                 source.Hold(clip.Sample(clip.Duration, false));
                 if (hit != null) target.Hold(hit.Sample(hit.Duration, false));
             }
             EndBeat();
-            if (combatAge >= MaxCombatSeconds) beats.Clear();
             if (beats.Count == 0)
             {
                 restoreBoard = true;
@@ -195,6 +196,14 @@ namespace Aetheria.PetArena.Presentation
             RestoreBoard();
         }
 
+        private void ShowStats(CoopNativeView view)
+        {
+            if (view?.DuelEffects.Count != 2) return;
+            var opponent = view.Participants[1 - view.You];
+            left.ShowParticipantStats(view.Own, view.DuelEffects[view.You]);
+            right.ShowParticipantStats(opponent, view.DuelEffects[opponent.Seat]);
+        }
+
         private void RestoreBoard()
         {
             restoreBoard = false;
@@ -202,6 +211,7 @@ namespace Aetheria.PetArena.Presentation
             if (center != null)
             {
                 DisplayBoard(renderedView?.Board);
+                ShowStats(renderedView);
                 SetBoard(1);
                 center.SetEnabled(true);
             }
@@ -252,6 +262,7 @@ namespace Aetheria.PetArena.Presentation
         private void BeginNext()
         {
             var beat = beats.Dequeue();
+            if (beat.Pose is PrivateDuelPose.Victory or PrivateDuelPose.Defeat) ShowStats(renderedView);
             activeBeat = beat;
             source = beat.Source == PrivateDuelSide.Left ? left : right;
             target = beat.Source == PrivateDuelSide.Left ? right : left;
@@ -276,7 +287,11 @@ namespace Aetheria.PetArena.Presentation
             if (!reducedMotion && boardMotion.Play(host, beat.BoardBefore, beat.BoardMotion,
                 () => playSound?.Invoke(clears++ == 0 ? PrivateDuelSound.Match : PrivateDuelSound.Cascade)))
                 playSound?.Invoke(PrivateDuelSound.Swap);
-            else DisplayBoard(activeBeat.Value.BoardAfter ?? renderedView.Board);
+            else
+            {
+                DisplayBoard(beat.BoardAfter ?? renderedView.Board);
+                if (reducedMotion) playSound?.Invoke(PrivateDuelSound.Match);
+            }
         }
 
         private void DisplayBoard(IReadOnlyList<CoopNativeView.Tile> board)
@@ -446,11 +461,17 @@ namespace Aetheria.PetArena.Presentation
                 sprite.style.backgroundImage = new StyleBackground(pose);
             }
 
-            public void ShowEffect(Sprite frame)
+            public void ShowEffect(Sprite frame, float progress = 0)
             {
-                if (shownEffect == frame) return;
-                shownEffect = frame;
-                effect.style.backgroundImage = new StyleBackground(frame);
+                if (shownEffect != frame)
+                {
+                    shownEffect = frame;
+                    effect.style.backgroundImage = new StyleBackground(frame);
+                }
+                if (frame == null) return;
+                var scale = Mathf.Lerp(.75f, 1.1f, progress);
+                effect.style.scale = new Scale(new Vector3(scale, scale, 1));
+                effect.style.opacity = 1 - progress * progress;
             }
         }
     }

@@ -257,7 +257,8 @@ async function main() {
       'Giải nén rồi chạy ./start-duel.sh. Chọn một Pet để vào đấu trường. Đổi hai ngọc liền kề hoặc dùng kỹ năng khi đủ tài nguyên.',
       'Chọn Play again ở màn kết quả để chơi lại hoặc đổi bên. Mute, Volume, Effects và Reduced motion ở thanh điều khiển.',
       'Gói phát triển riêng cho Linux x86-64 dùng Docker Engine/Compose, image postgres:17.7-alpine đã có sẵn, OpenSSL và iproute2.',
-      'Chạy ./start-duel.sh --check để kiểm tra gói và phụ thuộc. Dữ liệu trong phiên nằm trong cơ sở dữ liệu cục bộ dùng một lần.',
+      'Chạy ./start-duel.sh --play-1080p để mở cửa sổ 1920 × 1080 hoặc dùng --check để kiểm tra phụ thuộc.',
+      'Dữ liệu trong phiên nằm trong cơ sở dữ liệu cục bộ dùng một lần.',
       privateMode, '',
     ] : [
       '# Aetheria · Icarus và Cinder Warden', '',

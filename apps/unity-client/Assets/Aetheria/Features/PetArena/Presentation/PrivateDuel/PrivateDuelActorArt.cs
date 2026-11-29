@@ -13,7 +13,7 @@ namespace Aetheria.PetArena.Presentation
         public readonly PrivateDuelSide Source;
         public readonly PrivateDuelPose? Pose;
         public readonly string SkillId;
-        public readonly bool TargetReacts;
+        public readonly bool TargetReacts, StatusCue;
         public readonly IReadOnlyList<CoopNativeView.Tile> BoardBefore, BoardAfter;
         public readonly CoopNativeView.BoardTransition BoardMotion;
         public readonly IReadOnlyList<CoopNativeView.JewelEffect> JewelFeedback;
@@ -21,12 +21,13 @@ namespace Aetheria.PetArena.Presentation
         public PrivateDuelBeat(PrivateDuelSide source, PrivateDuelPose? pose, string skillId = null,
             bool targetReacts = false, IReadOnlyList<CoopNativeView.Tile> boardBefore = null,
             CoopNativeView.BoardTransition boardMotion = null, IReadOnlyList<CoopNativeView.JewelEffect> jewelFeedback = null,
-            IReadOnlyList<CoopNativeView.Tile> boardAfter = null)
+            IReadOnlyList<CoopNativeView.Tile> boardAfter = null, bool statusCue = false)
         {
             Source = source;
             Pose = pose;
             SkillId = skillId;
             TargetReacts = targetReacts;
+            StatusCue = statusCue;
             BoardBefore = boardBefore;
             BoardAfter = boardAfter;
             BoardMotion = boardMotion;
@@ -46,8 +47,9 @@ namespace Aetheria.PetArena.Presentation
             [SerializeField, Min(0)] private int contactFrame;
             [SerializeField] private Sprite[] frames;
             [SerializeField] private Sprite[] impactFrames;
+            [SerializeField] private bool impactOnOpponent;
             public Clip(PrivateDuelPose pose, string skillId, float framesPerSecond, int contactFrame,
-                Sprite[] frames, Sprite[] impactFrames = null)
+                Sprite[] frames, Sprite[] impactFrames = null, bool impactOnOpponent = false)
             {
                 this.pose = pose;
                 this.skillId = skillId;
@@ -55,19 +57,21 @@ namespace Aetheria.PetArena.Presentation
                 this.contactFrame = contactFrame;
                 this.frames = frames;
                 this.impactFrames = impactFrames;
+                this.impactOnOpponent = impactOnOpponent;
             }
 
             internal PrivateDuelPose Pose => pose;
             internal string SkillId => skillId;
             internal float Duration => frames.Length / framesPerSecond;
             internal float Contact => contactFrame / framesPerSecond;
+            internal bool ImpactOnOpponent => impactOnOpponent;
             internal Sprite Sample(float elapsed, bool loop) => frames[FrameIndex(frames, elapsed, loop)];
 
             internal Sprite SampleImpact(float elapsed)
             {
                 if (impactFrames == null || elapsed < 0) return null;
                 var index = Mathf.FloorToInt(elapsed * framesPerSecond);
-                return index < impactFrames.Length ? impactFrames[index] : null;
+                return impactFrames.Length == 0 ? null : impactFrames[Mathf.Min(index, impactFrames.Length - 1)];
             }
 
             private int FrameIndex(Sprite[] sprites, float elapsed, bool loop)

@@ -343,11 +343,12 @@ try{
  const endpoint=await app.http.listen({host:'127.0.0.1',port:0});
  if(!stopping){
   phase='Unity development player';
+  const hdDuel=privateDuel&&process.env.AETHERIA_DUEL_RESOLUTION==='1080p';
   console.log((captureCinderFixture?'Recording fixture-assisted Icarus versus Pyrecrown with accelerated resources and adjusted Boss stats.':captureCinder?'Recording the packaged native Icarus Cinder Warden battle.':captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
   player=spawn(playerBinary,[
-   '-force-glcore','-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
+   '-force-glcore','-screen-width',hdDuel?'1920':'1280','-screen-height',hdDuel?'1080':'720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
-   ...(privateDuel?['-aetheria-pet-b-duel']:[]),
+   ...(privateDuel?['-aetheria-pet-b-duel','-aetheria-duel-profile',resolve(directory,'duel-profile.json')]:[]),
    ...(interactiveIcarus?['-aetheria-icarus-cinder-campaign']:[]),
    ...(captureCinder?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-cinder-capture']:[]),
    ...(captureCinderFixture?['-aetheria-icarus-cinder-capture-fixture']:[]),
@@ -375,6 +376,17 @@ try{
   }
   phase='Unity development player';
   const code=await exited;
+  if(privateDuel&&!stopping){
+   const {rows:matches}=await pool.query(`SELECT p.match_id AS "matchId", p.pet_id AS "petId",
+      p.functional_config_digest AS "configDigest", p.status AS "allocationStatus",
+      n.status AS "runtimeStatus", n.state_version::int AS "version",
+      encode(n.seed_commitment,'hex') AS "seedCommitment",
+      encode(n.audit_hash,'hex') AS "auditHash", s.proposal->>'outcome' AS outcome
+     FROM platform_native_arena8_matches p LEFT JOIN game_native_matches n ON n.id=p.match_id
+     LEFT JOIN game_native_settlements s ON s.match_id=p.match_id
+     WHERE p.encounter_id='private-pet-duel' ORDER BY p.created_at,p.match_id`);
+   await writeFile(resolve(directory,'duel-matches.json'),JSON.stringify({exitCode:code,matches},null,2)+'\n',{mode:0o600});
+  }
   if(captureAdvanced&&!stopping&&(code===0||await access(resolve(directory,'advanced-samples.json')).then(()=>true,error=>{
    if(error.code==='ENOENT')return false;
    throw error;

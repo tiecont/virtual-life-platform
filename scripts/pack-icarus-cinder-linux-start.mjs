@@ -20,7 +20,7 @@ const args = process.argv.slice(2);
 const inside = args[0] === '--inside';
 const mode = inside ? args[1] : args[0] ?? '--play';
 const duel = manifest.mode === 'private-pet-duel';
-const sessions = new Map(duel ? [['--play', '--pet-b-duel']] : [
+const sessions = new Map(duel ? [['--play', '--pet-b-duel'], ['--play-1080p', '--pet-b-duel']] : [
   ['--play', '--icarus-cinder-campaign'],
   ['--capture', '--icarus-cinder-capture'],
   ['--capture-fixture', '--icarus-cinder-capture-fixture'],
@@ -135,6 +135,7 @@ try {
     assert.ok(sessions.has(mode));
     process.env[duel ? 'AETHERIA_DUEL_PLAYER_OUTPUT' : 'AETHERIA_ICARUS_PLAYER_OUTPUT'] = join(root, 'player');
     process.env[duel ? 'AETHERIA_DUEL_RUNTIME' : 'AETHERIA_ICARUS_RUNTIME'] = binary;
+    if (duel) process.env.AETHERIA_DUEL_RESOLUTION = mode === '--play-1080p' ? '1080p' : '720p';
     process.argv = [process.execPath, launcher, sessions.get(mode)];
     await import('./play-linux-functional.mjs');
   } else {

@@ -11039,7 +11039,7 @@
         "scope": "Two opposing canonical rank B Pets in private solo 8x8 combat. Both selectable, server-controlled legal opposing turns and validated isolated configuration. Lead reviews working candidates and owner accepts the final match.",
         "sourceAudit": "The supplied Wave 1 HTML has 41 cards, including 25 active individual identities. The map gallery has 228 concepts, including the other 30 active identities. All 55 canonical images were decoded and their recorded hashes verified across these two source documents.",
         "identityEvidence": "artifacts/private-workspace/b-pet-pilot/55-active-identity-verification.json",
-        "candidateSourceScope": "Engineering fixtures and source review candidates only. These two appear in the map gallery. The single requested 55-Pet HTML has not been identified. The supplied Wave 1 gallery contains shared body bases rather than these individual designs. Owner can identify that document or authorize the two verified galleries for this pilot.",
+        "candidateSourceScope": "Owner approved the verified Wave 1 and map galleries together as the source for this pilot on 2026-11-29. Both Dewskip and Wickrift individually trace to the map gallery. Their ranks in the V3.1 roster and all four ability slots in the canonical shared bundle were verified separately.",
         "candidates": [
           {"id": "water-dewskip", "name": "Dewskip", "rank": "B", "element": "water", "reference": "artifacts/pet-design-images/batch-v1/images/water-dewskip.png", "referenceSha256": "7553ac3f90fa0503cbac0da48478654079f576ed9d769f0dfd95b8f2d404e259", "abilities": ["water-dewskip-guard", "water-dewskip-tide-lance", "water-dewskip-springwell", "water-dewskip-tide-deep-current"]},
           {"id": "ghost-wickrift", "name": "Wickrift", "rank": "B", "element": "ghost", "reference": "artifacts/pet-design-images/batch-v1/images/ghost-wickrift.png", "referenceSha256": "e40f66b00777f1c37050d09edefc9195cadfda8651cc77bc6a49b2e402f3fd81", "abilities": ["ghost-wickrift-guard", "ghost-wickrift-shade-lance", "ghost-wickrift-shade-phantom-grasp", "ghost-wickrift-shade-void-walker"]}
@@ -11105,7 +11105,7 @@
           "purchases": 0,
           "note": "Existing catalog art, board and backdrop reused. Per-skill production labor was not measured."
         },
-        "outstanding": "0/6 native UI fights. The selected-source art, private encounter tuning, skill-specific action frames, two complete uncut match recordings, in-match settings and final listening review remain open.",
+        "outstanding": "The selectable private bundle now binds the two approved IDs at level 1 with zero starting resources and a 24-round limit. Native match acceptance remains open until the authored actor intake, six UI fights, two continuous recordings, live performance and direct listening are verified in one Linux package.",
         "acceptance": "At least three actual UI fights in each direction. Inspect continuous uncut play and sound, settlement, replay, resources, reconnect, reduced motion, volume, both resolutions and measured rendering cost before final review."
       },
       "campaignV3Verification": {

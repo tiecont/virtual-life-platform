@@ -158,6 +158,9 @@ namespace Aetheria.PetArena.Presentation
                 duelCell = -1;
                 duelStage.Render(result.Coop, !result.Coop.Terminal);
                 duelStage.PlayDuelReceipt(before, result.Coop);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                if (duelStage.IsPlaying) PrivateDuelProfile.OnLiveReceipt(duelVfx);
+#endif
                 duelNotice.text = "";
             }
             catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
@@ -172,10 +175,13 @@ namespace Aetheria.PetArena.Presentation
             duelStage.ResetPresentation();
             try
             {
-                var restored = functionalSession.HasPendingCommand ? await functionalSession.RetryAsync(lifetime.Token) :
+                var before = functionalSession.State.Coop;
+                var retryingIntent = functionalSession.HasPendingCommand;
+                var restored = retryingIntent ? await functionalSession.RetryAsync(lifetime.Token) :
                     await functionalSession.ReconnectAsync(lifetime.Token);
                 duelCell = -1;
                 duelStage.Render(restored.Coop, !restored.Coop.Terminal);
+                if (retryingIntent) duelStage.PlayDuelReceipt(before, restored.Coop);
                 duelNotice.text = "";
             }
             catch (Exception ex) { if (duelNotice != null) duelNotice.text = ex.Message; }

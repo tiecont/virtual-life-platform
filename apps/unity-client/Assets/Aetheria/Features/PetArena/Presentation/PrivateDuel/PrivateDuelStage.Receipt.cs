@@ -18,7 +18,8 @@ namespace Aetheria.PetArena.Presentation
                     !string.IsNullOrEmpty(action.SkillId) ? PrivateDuelPose.Skill : null;
                 sequence.Add(new PrivateDuelBeat(side, pose, action.SkillId,
                     action.Damage > 0 || action.ShieldDamage > 0, action.BoardBefore,
-                    action.BoardMotion, action.JewelFeedback, action.BoardAfter));
+                    action.BoardMotion, action.JewelFeedback, action.BoardAfter,
+                    statusCue: action.Action is "guard" or "signature"));
             }
 
             if (!before.Terminal && after.Terminal)
