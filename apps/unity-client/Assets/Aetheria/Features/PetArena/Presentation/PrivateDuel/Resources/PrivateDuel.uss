@@ -1,6 +1,8 @@
 .private-duel {
     flex-grow: 1;
     background-color: rgb(30, 40, 48);
+    -unity-background-scale-mode: scale-and-crop;
+    -unity-background-image-tint-color: rgb(110, 132, 139);
     color: rgb(241, 243, 235);
 }
 .private-duel .coop-panel {
@@ -25,6 +27,11 @@
 .private-duel .private-duel-side {
     padding: 12px;
     align-items: stretch;
+}
+.private-duel .private-duel-name,
+.private-duel .private-duel-stats {
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgb(23, 35, 43);
 }
 .private-duel-name {
     color: rgb(238, 240, 231);

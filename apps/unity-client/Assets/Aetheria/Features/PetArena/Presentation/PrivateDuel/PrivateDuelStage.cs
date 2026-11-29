@@ -54,6 +54,8 @@ namespace Aetheria.PetArena.Presentation
             this.cast = cast ?? throw new ArgumentNullException(nameof(cast));
             this.playSound = playSound;
             host.AddToClassList("private-duel");
+            if (Resources.Load<Texture2D>("BattleBackdrops/tideglass-lagoon") is { } backdrop)
+                host.style.backgroundImage = new StyleBackground(backdrop);
             CampaignLocale.ApplyFont(host);
             foreach (var path in new[] { "Wave1", "FunctionalTiles/FunctionalGemStates", "PrivateDuel" })
                 if (Resources.Load<StyleSheet>(path) is { } sheet) host.styleSheets.Add(sheet);
@@ -124,8 +126,8 @@ namespace Aetheria.PetArena.Presentation
             stage.Q("coop-opponents")?.RemoveFromHierarchy();
             stage.Q("coop-seats")?.RemoveFromHierarchy();
             Mount(content);
-            left.ShowStats(view.Own, view.DuelEffects[view.You]);
-            right.ShowStats(opponent, view.DuelEffects[opponent.Seat]);
+            left.ShowParticipantStats(view.Own, view.DuelEffects[view.You]);
+            right.ShowParticipantStats(opponent, view.DuelEffects[opponent.Seat]);
         }
 
         public void PlayReceipt(CoopNativeView before, CoopNativeView after, IReadOnlyList<PrivateDuelBeat> verifiedBeats)
@@ -265,7 +267,20 @@ namespace Aetheria.PetArena.Presentation
             Size();
         }
 
-        private void Size() => BattleScreenLayout.Size(host, host.contentRect.size, fillViewport: false);
+        private void Size()
+        {
+            var viewport = host.contentRect.size;
+            if (center == null || viewport.x <= 0 || viewport.y <= 0) return;
+            BattleScreenLayout.Size(host, viewport, fillViewport: false);
+            var boardHeight = center[0].style.height.value.value;
+            const float turnAndActionSpace = 104f;
+            const float bottomInset = 16f;
+            var boardArea = viewport.y - (renderedView == null ? bottomInset : turnAndActionSpace);
+            var top = Mathf.Max(14f, (boardArea - boardHeight) * .5f);
+            center.parent.style.paddingTop = top;
+            left.Panel.style.top = top;
+            right.Panel.style.top = top;
+        }
 
         private void SetBoard(float opacity)
         {
@@ -428,7 +443,7 @@ namespace Aetheria.PetArena.Presentation
                 status.style.display = string.IsNullOrEmpty(details) ? DisplayStyle.None : DisplayStyle.Flex;
             }
 
-            public void ShowStats(CoopNativeView.Participant participant, CoopNativeView.DuelEffect duelEffect)
+            public void ShowParticipantStats(CoopNativeView.Participant participant, CoopNativeView.DuelEffect duelEffect)
             {
                 var details = new List<string> { "MP " + participant.Mana, "Rage " + participant.Rage };
                 if (participant.Shield > 0) details.Add("Shield " + participant.Shield);
