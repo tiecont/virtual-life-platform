@@ -2024,7 +2024,7 @@
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
-      "remaining": "Verify native body and accessories in the actual packaged gameplay client. Review grip, wrist, hem and thigh contacts at matched phases, wing poses and return to rest. H1–H4 and the final artistic decision remain open."
+      "remaining": "The native body and textured accessories run in the private Linux player. Review residual thumb and finger contacts, the wing mount, hem and thigh across motion. Owner visual gates, two-handed draw, articulated wings, facial geometry and remaining body combat clips are open."
     },
     {
       "id": "VL-172",
@@ -10882,6 +10882,12 @@
     },
     {
       "id": "VL-199",
+      "fourNativeRestart": {
+        "playerRevision": "5a737a3c",
+        "harnessRevision": "bc86a6b6",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-PV295kE9/four-forced-recovery.json",
+        "result": "On a disposable Warden fixture all four packaged seats submitted End Turn. Restart retained v5, the audit hash, RNG cursor, content hash and match ID. Four fresh tickets were consumed on the new allocation generation. The first post-restart turn expired before seat zero's next player input. Full two-cycle acceptance failed."
+      },
       "fireWaterRecoveryVerification": {"playerAndGameplayRevision": "2effb99744da1be12a8e85d50d09f3512ddb7370", "offlineVerifierRevision": "5bf02bc8b80fae5843adbdfeecda2302ef0e3ca2", "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-LEFkyaPX/acceptance-verifier-5bf02bc8.json", "result": "One packaged player and three protocol peers. Replayed verification passed on retained native screenshots, backend journal and settlement evidence. Fire restart, readmission, four reward rows, level 2 Core and Water swap passed. Four-window restart through settlement remains open."},
       "fourPlayerRotationVerification": {"harnessAndPlayerRevision": "ac74aa8ab5acb1c6b69c968194ef725981120965", "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-aPgvhoZj/four-client-acceptance.json", "result": "Four packaged Linux clients joined through four separate accounts, sessions and tickets. The journal recorded end-turn inputs from seats 0, 1, 2 and 3 on the same board. Deliberate reconnect and four-window settlement remain open."},
       "reviewBranchQualification": {"branch": "codex/v4-parallel-integration", "sourceRevision": "5616845f", "evidence": "artifacts/campaign-v4/feedback-capture-qa/artifacts/packaged-coop-runs/run-2bXjXhkf", "result": "Four authenticated sessions, three healthy HUDs; client 3 showed Reconnect and transport close PolicyViolation. No four-seat turn rotation qualified."},
@@ -11307,6 +11313,29 @@
     },
     {
       "id": "VL-204",
+      "runtimeNativeEvidence": {
+        "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
+        "technicalGates": "Both native-source and runtime-selection passed against real master bytes, allowed lossless meshopt expansion, the private executable, its data package and the measured renderers. Temporarily removing the staged wing made the validator fail as expected.",
+        "receipts": "artifacts/icarus-first-playable/ueqs-270e2e26/runtime-output.txt",
+        "runtime": "artifacts/icarus-first-playable/runtime-270e2e26.json",
+        "measurements": "1280 x 720, Linux, Ryzen 7 4800HS / Radeon Renoir. Across 240 measured frames p50/p95/p99 were 16.63/19.51/20.87 ms. First frame 4.54 s. RSS 812126208 bytes, Unity-reported graphics memory 418654277 bytes. The older diagnostic build was compiling shaders concurrently.",
+        "motion": "artifacts/icarus-first-playable/movement-final-270e2e26/idle-walk-idle.mkv",
+        "review": "Real keyboard input turns and moves the character in offline training. This wide view does not resolve hem or finger contacts. The player log reports two unidentified missing-script pairs and headless FMOD output fallback, also present on the prior package."
+      },
+      "matchedAccessoryAndGripReview": {
+        "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
+        "comparison": "The packaged player captured native Tripo materials and the in-game color treatment on one frozen idle pose in four directions, with the same lighting, framing and sampling. Smart UVs and embedded colors are retained. Supersampled output is labelled separately.",
+        "evidence": "artifacts/icarus-first-playable/gallery-270e2e26/reference-tripo-player.jpg",
+        "matchedFrames": "artifacts/icarus-first-playable/gallery-270e2e26/native-and-painted.jpg",
+        "assembly": "artifacts/icarus-first-playable/player-270e2e26/assembly.json",
+        "grip": "The right hand is fitted against the inner handle beside the jewel. Against c4455ec9 the distal thumb gap decreased from 13.98 to 9.76 mm and intersecting finger triangle pairs from 499 to 494. The other four fingertips are within 1.55 mm of the shaft. Wrist, palm, ornament and string crossings are zero.",
+        "independentReview": "The color treatment brightens the ivory and peach feathers and gold and ruby bow. Two grip close-ups show four curled fingers. The thumb is partly occluded and its contact remains unqualified. The center wing mount is partly hidden by the hair. H2 remains open."
+      },
+      "firstPlayableSourceChecks": {
+        "sourceRevision": "c8002ad7d9a7c779a9f5e7d681ae24d33c3b868b",
+        "checks": ["pnpm governance:check passed", "pnpm test:governance passed 219/219", "pnpm test:harness passed 26/26", "Focused Icarus native source, import and accessories passed 12/12", "Packaged Python regression tests passed 2/2", "pnpm plan:status --summary passed"]
+      },
+      "committedIcarusFireZoneVerification": {"sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320", "verification": "Packaged Linux Icarus on a disposable solo allocation. A legal swap charged mana, FIRE_ZONE committed from v2 to v3, consumed 30 mana, and marked the central 16 cells for two turns. Readmission retained v3, the tiles and the original deadline. Journal and HUD evidence passed independently of the Ultimate path.", "fixture": "Disposable published configuration and QA account progression. No public deployment.", "evidence": "artifacts/icarus-first-playable/ultimate-runner-ac74aa8a/artifacts/functional-linux-play/run-fqJope/solo-shared-fire-zone-verification.json"},
       "committedIcarusUltimateVerification": {"sourceRevision": "c4455ec9dfec7bb3531cc95cb6c49bfc1b14feae", "receipt": "artifacts/icarus-first-playable/ultimate-runner-ac74aa8a/artifacts/functional-linux-play/run-BtnPIh/solo-shared-ultimate-verification.json", "footage": "artifacts/icarus-first-playable/ultimate-c4455ec9/c4455ec9-ultimate.mp4", "result": "The solo player committed the Icarus ultimate at v9 and retained v9 on readmission. Wings appeared in the committed screenshot. HP 620 to 271 and rage 100 to 5. Headless capture is silent. FIRE_ZONE is a separate action with no receipt from this run."},
       "accessoryColorVerification": {"sourceRevision": "c4455ec9dfec7bb3531cc95cb6c49bfc1b14feae", "verification": "Unity 6000.3.14f1 private Linux build and actual gallery passed. node --test tests/governance/icarus-native-sources.test.mjs tests/governance/icarus-import.test.mjs passed all 9. Independent review compared the original detached bow and wings with matched player captures. Ivory/peach feathers and gold/ruby bow colors are restored. ac74aa8a was visually rejected.", "gallery": "artifacts/icarus-first-playable/gallery-c4455ec9/accessory-color-comparison.jpg", "runtime": "artifacts/icarus-first-playable/runtime-c4455ec9.json", "remaining": "Rear jewel partly concealed by hair. Thumb contact, articulated wing motion, bow draw and owner H2 visual approval remain open."},
       "reviewBranchQualification": {"branch": "codex/character-performance", "sourceRevision": "eb9a8165", "evidence": "artifacts/character-performance/hem-evidence/ribbon-review/icarus-motion-review.json", "result": "The source-matched Icarus ornament and side ribbon derivative closes the visible holes at 10% and 60% of the supplied walk. Broad Body strain check remains false. Fixed-socket bow e32402e8 still intersects fingers. H2 open."},
@@ -11342,7 +11371,7 @@
       "verificationRequirements": [
         "Run the task-specific acceptance checks on committed source and record the revision, results, review mode and CI."
       ],
-      "remaining": "Verify native body and accessories in the actual packaged gameplay client. Review grip, wrist, hem and thigh contacts at matched phases, wing poses and return to rest. H1–H4 and the final artistic decision remain open.",
+      "remaining": "The native body and textured accessories run in the private Linux player. Review residual thumb and finger contacts, the wing mount, hem and thigh across motion. Owner visual gates, two-handed draw, articulated wings, facial geometry and remaining body combat clips are open.",
       "implementation": {
         "reviewCandidateStorage": {
           "sourceRevision": "c7c7ea9fc03204009abe70a118306a843f34f906",
