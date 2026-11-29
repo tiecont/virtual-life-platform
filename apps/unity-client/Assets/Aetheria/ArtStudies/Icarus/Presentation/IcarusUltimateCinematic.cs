@@ -58,7 +58,7 @@ namespace Aetheria.Icarus
         private VisualElement hud;
         private Button skip;
         private Shot original;
-        private Transform subject, head;
+        private Transform subject, head, gripHand;
         private IcarusPrivateArrow arrow;
         private NativeEye leftEye, rightEye;
         private Func<bool> encounterEnded;
@@ -106,6 +106,7 @@ namespace Aetheria.Icarus
             arrow = GetComponent<IcarusPrivateArrow>();
             var vrm = actor.GetComponentInChildren<Vrm10Instance>(true);
             head = Bone(vrm, HumanBodyBones.Head);
+            gripHand = Bone(vrm, HumanBodyBones.RightHand);
             leftEye = new NativeEye(Bone(vrm, HumanBodyBones.LeftEye));
             rightEye = new NativeEye(Bone(vrm, HumanBodyBones.RightEye));
             started = Time.unscaledTime;
@@ -231,6 +232,8 @@ namespace Aetheria.Icarus
             var duoSize = Mathf.Max(.98f, (horizontalGap * .5f + .90f) / Mathf.Max(view.aspect, .6f));
             var duo = Frame(duoCenter, cameraSide * Mathf.Max(3.2f, duoSize * 2.9f), duoSize);
 
+            // Keep the upper face and both feather fans visible across the draw.
+            var shootingSide = (faceForward * .84f + cameraSide * .49f).normalized;
             // Cut between subjects. The face push, projectile tracking and Warden
             // hold each keep their own subject centered throughout the shot.
             if (study)
@@ -244,8 +247,14 @@ namespace Aetheria.Icarus
                     observedFlight = true;
                     StudyCut("solar arrow flight", Frame(studyTip, cameraSide * 2.35f, .70f), elapsed);
                 }
+                else if (elapsed < StudyShotTime + 1.52f)
+                    StudyCut("wing spread", Frame(drawCenter, shootingSide * 2.8f, .76f), elapsed);
                 else if (elapsed < StudyGuardTime)
-                    StudyCut("bow charge and wings", Frame(drawCenter, cameraSide * 2.8f, .85f), elapsed);
+                {
+                    var grip = gripHand != null ? gripHand.position : drawCenter;
+                    var tension = Vector3.Lerp(eyeLine, grip, .62f);
+                    StudyCut("bowstring tension", Frame(tension, (shootingSide + cameraSide).normalized * 2.2f, .42f), elapsed);
+                }
                 else if (!observedFlight && elapsed < StudyShotTime +
                     IcarusFirstPlayableActor.UltimateImpactSeconds / StudyPlaybackRate)
                     StudyCut("Warden braces", boss, elapsed);
@@ -265,7 +274,7 @@ namespace Aetheria.Icarus
             else if (elapsed < IcarusFirstPlayableActor.UltimateReleaseSeconds ||
                 (!observedFlight && elapsed < IcarusFirstPlayableActor.UltimateImpactSeconds))
             {
-                Frame(bodyFocus + Vector3.up * (height * .05f), cameraSide * 2.6f, .77f).Apply(view);
+                Frame(bodyFocus + Vector3.up * (height * .05f), shootingSide * 2.6f, .77f).Apply(view);
             }
             else
             {
