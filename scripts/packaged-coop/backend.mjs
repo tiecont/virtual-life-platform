@@ -167,7 +167,7 @@ try{
   if(settleFourFire){
    fire.maxHp=10;
    fire.defense=1;
-   fire.phase.currentBp=1;
+   fire.phase.currentBp=5000;
    fire.phase.excessDamage='carry';
    bundle.skills.find(skill=>skill.id==='fire-coalwhisk-ember-lance').manaCost=0;
   }
