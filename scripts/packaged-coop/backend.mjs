@@ -378,12 +378,12 @@ try{
     const {rows:[owner]}=await pool.query(
      'SELECT generation,boot_id FROM coop_allocations WHERE match_id=$1',[allocation.match_id]);
     assert.ok(Number(owner.generation)>Number(allocation.generation));
-    assert.notEqual(owner.boot_id,allocation.boot_id);
+    assert.equal(owner.boot_id,allocation.boot_id);
     const {rows:fresh}=await pool.query(
      `SELECT s.seat, min(t.consumed_at) AS "consumedAt"
        FROM platform_native_ticket_uses t JOIN coop_room_seats s ON s.account_id=t.account_id AND s.room_id=$2
-       WHERE t.world_id=$1 AND t.boot_id=$3 GROUP BY s.seat ORDER BY s.seat`,
-     [allocation.world_id,room.roomId,owner.boot_id]);
+       WHERE t.world_id=$1 AND t.boot_id=$3 AND t.consumed_at >= $4 GROUP BY s.seat ORDER BY s.seat`,
+     [allocation.world_id,room.roomId,owner.boot_id,new Date(restartedUnixMs)]);
     assert.deepEqual(fresh.map(row=>row.seat),[0,1,2,3]);
     const after=await matchCommitment();
     assert.deepEqual(after,before);
