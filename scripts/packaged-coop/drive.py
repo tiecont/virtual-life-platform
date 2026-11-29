@@ -310,19 +310,20 @@ def walk_four_client_to_portal(water=False):
     side = 1 if water else -1
     portal = 'tideglass lagoon' if water else 'cinder terraces'
     shot = 'water-plaza' if water else '03-plaza'
+    sign = 'water-plaza-portal-sign' if water else '03-plaza-fire-sign'
     waypoints = [(0,side*10.2),(1,4.6),(0,side*8.1),(1,6.6)]
     for index, (axis, target) in enumerate(waypoints):
         previous, stalls = None, 0
         for attempt in range(24):
             image = capture(f'{shot}-waypoint-{index}')
             prompt = ocr(image,(24,88,415,120),'7').lower()
-            if ' '.join(prompt.split()).find(portal) >= 0:
-                copyfile(image,output/f'{shot}-portal-sign.png')
+            if portal in ' '.join(prompt.split()):
+                copyfile(image,output/f'{sign}.png')
                 key('e',.18)
                 return
             position = plaza_position(image)
             if position is None:
-                # The fire arch can cover the figure a frame before or after
+                # The portal arch can cover the figure a frame before or after
                 # its entry prompt. Step south to get the marker back in view.
                 key('s',.30)
                 sleep(.4)
@@ -337,8 +338,7 @@ def walk_four_client_to_portal(water=False):
                 stalls = 0
             previous = position[axis]
             if index == 1 and stalls >= 2:
-                # Move toward the west aisle at x=-9.4, clear of both the
-                # x=-11 lamp foot and the x=-6.2 diagonal plaza benches.
+                # Shift away from the lamp and diagonal bench colliders.
                 aisle = side * 9.4
                 key('d' if position[0] < aisle else 'a', min(.35, max(.12, abs(position[0]-aisle)/4.2)))
                 sleep(.35)
@@ -348,7 +348,7 @@ def walk_four_client_to_portal(water=False):
             sleep(.4)
         else:
             raise RuntimeError(f'Plaza waypoint {index} stalled around {position}')
-    text(f'{shot}-portal-sign',portal,(24,88,415,120))
+    text(sign,portal,(24,88,415 if water else 365,120))
     key('e',.18)
 
 stage = sys.argv[1]
