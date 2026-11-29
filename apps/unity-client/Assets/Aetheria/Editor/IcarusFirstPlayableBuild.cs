@@ -106,6 +106,7 @@ namespace Aetheria.Editor
                 finally { Object.DestroyImmediate(source); }
 
                 var idle = IcarusBodyPerformance.BakeIdle(animator, vrm);
+                idle.SampleAnimation(animator.gameObject, 0f);
                 var grip = IcarusBowGripFit.FitPlayable(bow, vrm, animator, idle, walkClip);
                 animator.runtimeAnimatorController = CreateLocomotion(staging, idle, walkClip);
                 var audio = actor.gameObject.AddComponent<AudioSource>();
