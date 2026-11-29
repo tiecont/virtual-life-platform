@@ -164,14 +164,15 @@ namespace Aetheria.Icarus
             if (hud == null) return;
             foreach (var item in hud.Children())
             {
-                if (item == skip) continue;
+                if (item == skip || item.name == "coop-turn" || item.name == "coop-footer" ||
+                    item.name == "coop-network" || item.name == "coop-reward") continue;
                 if (!hidden.ContainsKey(item)) hidden.Add(item, item.style.visibility);
                 item.style.visibility = Visibility.Hidden;
             }
             if (skip.parent != hud) hud.Add(skip);
         }
 
-        internal void Finish()
+        public void Finish()
         {
             if (!running) return;
             running = false;

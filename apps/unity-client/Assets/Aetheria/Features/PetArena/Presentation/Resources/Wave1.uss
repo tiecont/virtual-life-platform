@@ -173,6 +173,15 @@
 .battle-compact .battle-side { width: 21%; font-size: 11px; }
 
 .battle-center { width: 52%; }
+.battle-return-board {
+    position: absolute;
+    align-self: center;
+    bottom: 14px;
+    padding: 5px 16px;
+    background-color: rgb(35, 30, 47);
+    color: rgb(255, 228, 174);
+    border-radius: 6px;
+}
 .battle-board {
     padding: 5px;
     background-color: rgba(17, 16, 29, 0.97);

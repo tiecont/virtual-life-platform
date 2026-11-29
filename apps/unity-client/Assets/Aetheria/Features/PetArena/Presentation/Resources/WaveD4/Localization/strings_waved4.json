@@ -202,6 +202,13 @@
       "ko": "턴 종료 >>",
       "zh": "结束回合 >>"
     },
+    "battle.return_board": {
+      "vi": "Trở lại bàn đấu",
+      "en": "Return to board",
+      "ja": "盤面に戻る",
+      "ko": "보드로 돌아가기",
+      "zh": "返回棋盘"
+    },
     "battle.speed_1x": {
       "vi": "Tốc độ ×1",
       "en": "Speed ×1",

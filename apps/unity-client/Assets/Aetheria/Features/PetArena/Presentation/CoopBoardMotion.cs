@@ -54,6 +54,10 @@ namespace Aetheria.PetArena.Presentation
 
         public bool IsPlaying => cells != null;
 
+        // Each cell is laid out inside its own row. Compare the two rows in board space.
+        private float RowStride => overlay.WorldToLocal(cells[Side].worldBound.position).y -
+            overlay.WorldToLocal(cells[0].worldBound.position).y;
+
         public bool Play(VisualElement root, CoopNativeView previous, CoopNativeView next)
         {
             Clear();
@@ -72,7 +76,7 @@ namespace Aetheria.PetArena.Presentation
             board.Add(overlay);
             playbackRate = Mathf.Max(1, stages.Sum(stage => stage.Duration) / 2.15f);
             BindStage();
-            if (cells[0].layout.width > 0 && cells[Side].layout.y > cells[0].layout.y) Draw();
+            if (cells[0].layout.width > 0 && RowStride > 0) Draw();
             return true;
         }
 
@@ -130,7 +134,7 @@ namespace Aetheria.PetArena.Presentation
         public void Update(float delta, int speed)
         {
             if (!IsPlaying) return;
-            if (!(cells[0].layout.width > 0) || !(cells[Side].layout.y > cells[0].layout.y))
+            if (!(cells[0].layout.width > 0) || !(RowStride > 0))
             {
                 waitingForLayout += delta;
                 if (waitingForLayout > .5f) Clear();
@@ -182,7 +186,7 @@ namespace Aetheria.PetArena.Presentation
             var stage = stages[stageIndex];
             var phase = Mathf.Clamp01(elapsed / stage.Duration);
             var travel = Mathf.SmoothStep(0, 1, phase);
-            var stride = cells[Side].layout.y - cells[0].layout.y;
+            var stride = RowStride;
             if (!hidesGrid)
             {
                 foreach (var cell in cells) cell.style.visibility = Visibility.Hidden;
@@ -201,6 +205,11 @@ namespace Aetheria.PetArena.Presentation
                 node.style.width = cells[move.To].layout.width;
                 node.style.height = cells[move.To].layout.height;
                 node.style.opacity = Mathf.Lerp(move.StartOpacity, move.EndOpacity, phase);
+                var size = move.EndOpacity == 0
+                    ? (phase < .32f ? Mathf.Lerp(1f, 1.13f, phase / .32f) :
+                        Mathf.Lerp(1.13f, .42f, (phase - .32f) / .68f))
+                    : 1f;
+                node.style.scale = new Scale(new Vector3(size, size, 1f));
             }
         }
 
