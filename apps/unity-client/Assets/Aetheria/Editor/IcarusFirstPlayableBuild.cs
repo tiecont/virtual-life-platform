@@ -175,6 +175,9 @@ namespace Aetheria.Editor
                 var unarmedHand = armJoints.ToDictionary(joint => joint, joint => joint.localRotation);
                 var heldIdle = Object.Instantiate(idle);
                 var heldWalk = Object.Instantiate(walkClip);
+                var nativeBowBody = bow.GetComponentsInChildren<Renderer>(true).Single(surface => surface.name == "BowBody");
+                var originalBowMesh = nativeBowBody is SkinnedMeshRenderer bowSkin ? bowSkin.sharedMesh :
+                    nativeBowBody.GetComponent<MeshFilter>().sharedMesh;
                 var grip = IcarusBowGripFit.FitPlayable(bow, vrm, animator, heldIdle, heldWalk);
                 foreach (var clip in new[] { heldIdle, heldWalk })
                 {
@@ -206,7 +209,7 @@ namespace Aetheria.Editor
                 RequireImportedVisuals("bow", bow, 4989);
                 wing.SetActive(false);
                 actor.Bind(animator, vrm, audio, bindings, revision, body.transform,
-                    Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray(), wingPose, idle, heldIdle);
+                    Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray(), wingPose, idle, heldIdle, originalBowMesh);
                 actor.SetBowEquipped(false);
                 if (!string.IsNullOrEmpty(arrowArtwork))
                     StageSolarArrow(arrowArtwork, arrowHash, staging, actor, bow);

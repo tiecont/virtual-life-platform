@@ -16,6 +16,7 @@ namespace Aetheria.Icarus
         private readonly Animator animator;
         private readonly AnimationClip relaxedIdle, equippedIdle;
         private readonly Action<bool> setBowEquipped;
+        private readonly Mesh originalBowMesh;
 
         [Serializable]
         private sealed class HandStates
@@ -30,7 +31,7 @@ namespace Aetheria.Icarus
 
         internal IcarusFirstPlayableGallery(IcarusFirstPlayableActor.AssetBinding[] assets, Animator animator,
             AnimationClip[] actions, IcarusRigidWingPose wingPose, AnimationClip relaxedIdle, AnimationClip equippedIdle,
-            Action<bool> setBowEquipped)
+            Action<bool> setBowEquipped, Mesh originalBowMesh)
         {
             this.assets = assets;
             body = assets[0].root;
@@ -42,6 +43,7 @@ namespace Aetheria.Icarus
             this.relaxedIdle = relaxedIdle;
             this.equippedIdle = equippedIdle;
             this.setBowEquipped = setBowEquipped;
+            this.originalBowMesh = originalBowMesh;
         }
 
         internal void Capture(string output)
@@ -246,6 +248,37 @@ namespace Aetheria.Icarus
                     Still(prefix + "-edge", frame, bow.transform.forward);
                 }
                 RubyPhotos("hand-02-equipped");
+                // Shoot the approved gem and the fitted copy with identical optics, material and lights.
+                var bodySurface = bow.GetComponentsInChildren<Renderer>(true).Single(surface => surface.name == "BowBody");
+                var staticFilter = bodySurface.GetComponent<MeshFilter>();
+                var bowSkin = bodySurface as SkinnedMeshRenderer;
+                var fittedMesh = bowSkin ? bowSkin.sharedMesh : staticFilter.sharedMesh;
+                void ShowBowMesh(Mesh mesh)
+                {
+                    if (bowSkin)
+                    {
+                        bowSkin.sharedMesh = mesh;
+                        var snapshot = snapshots.Single(row => row.source == bowSkin);
+                        bowSkin.BakeMesh(snapshot.mesh, false);
+                    }
+                    else staticFilter.sharedMesh = mesh;
+                }
+                var otherSurfaces = body.GetComponentsInChildren<Renderer>().Where(surface =>
+                    surface.enabled && !surface.transform.IsChildOf(bow.transform)).ToArray();
+                var jewelFrame = new Bounds(ruby.position, Vector3.one * height * .11f);
+                try
+                {
+                    foreach (var surface in otherSurfaces) surface.enabled = false;
+                    ShowBowMesh(originalBowMesh);
+                    Still("jewel-original-exterior", jewelFrame, bow.transform.right);
+                    ShowBowMesh(fittedMesh);
+                    Still("jewel-trial-exterior", jewelFrame, bow.transform.right);
+                }
+                finally
+                {
+                    ShowBowMesh(fittedMesh);
+                    foreach (var surface in otherSurfaces) surface.enabled = true;
+                }
                 void ThumbStill(string label)
                 {
                     if (!rig.TryGetBoneTransform(HumanBodyBones.RightThumbDistal, out var thumb) ||

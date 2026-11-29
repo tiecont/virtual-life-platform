@@ -72,6 +72,7 @@ namespace Aetheria.Icarus
         [SerializeField] private Transform forwardFrame;
         [SerializeField] private AnimationClip[] actionClips;
         [SerializeField] private AnimationClip relaxedIdle, equippedIdle;
+        [SerializeField] private Mesh originalBowMesh;
         [SerializeField] private IcarusPrivateArrow privateArrow;
         [SerializeField] private bool privatePlazaCompanion;
         private readonly Queue<(ActionCue cue, Vector3? target, Action impact)> pendingActions = new();
@@ -92,7 +93,7 @@ namespace Aetheria.Icarus
 
         public void Bind(Animator bodyAnimator, Vrm10Instance modelVrm, AudioSource source, AssetBinding[] sourceAssets, string sourceRevision,
             Transform modelFrame, AnimationClip[] presentationClips, IcarusRigidWingPose wingArticulation,
-            AnimationClip relaxed, AnimationClip equipped)
+            AnimationClip relaxed, AnimationClip equipped, Mesh sourceBowMesh)
         {
             animator = bodyAnimator;
             vrm = modelVrm;
@@ -104,6 +105,7 @@ namespace Aetheria.Icarus
             wingPose = wingArticulation;
             relaxedIdle = relaxed;
             equippedIdle = equipped;
+            originalBowMesh = sourceBowMesh;
         }
 
         public bool HasPrivateArrow => privateArrow != null && privateArrow.Ready;
@@ -168,7 +170,7 @@ namespace Aetheria.Icarus
             var index = Array.IndexOf(args, "-aetheria-icarus-gallery");
             if (index < 0 || index + 1 >= args.Length) return;
             galleryOutput = args[index + 1];
-            gallery = new IcarusFirstPlayableGallery(assets, animator, actionClips, wingPose, relaxedIdle, equippedIdle, SetBowEquipped);
+            gallery = new IcarusFirstPlayableGallery(assets, animator, actionClips, wingPose, relaxedIdle, equippedIdle, SetBowEquipped, originalBowMesh);
         }
 #endif
 
