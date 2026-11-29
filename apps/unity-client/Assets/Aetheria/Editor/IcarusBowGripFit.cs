@@ -252,7 +252,7 @@ namespace Aetheria.Editor
                 foreach (var joint in digits) joint.localRotation = rotations[index++];
             }
 
-            internal void Curl(float amount)
+            internal void Curl(float amount, bool wrapped)
             {
                 Restore();
                 for (int finger = 0; finger < 4; finger++)
@@ -260,15 +260,18 @@ namespace Aetheria.Editor
                     var proximal = digits[finger, 0];
                     var proximalAxis = (digits[finger, 1].position - proximal.position).normalized;
                     var hinge = Vector3.Cross(proximalAxis, normal).normalized;
-                    for (int joint = 0; joint < 3; joint++)
-                        digits[finger, joint].rotation = Quaternion.AngleAxis(amount * (joint == 0 ? 1 : joint == 1 ? 1.1f : .65f), hinge)
-                            * digits[finger, joint].rotation;
+                    float flexion = amount * (wrapped ? .94f + finger * .05f : 1);
+                    digits[finger, 0].rotation = Quaternion.AngleAxis(flexion, hinge) * digits[finger, 0].rotation;
+                    digits[finger, 1].rotation = Quaternion.AngleAxis(flexion * 1.1f, hinge) * digits[finger, 1].rotation;
+                    digits[finger, 2].rotation = Quaternion.AngleAxis(flexion * (wrapped ? .95f : .65f), hinge) * digits[finger, 2].rotation;
                 }
                 var thumb = digits[4, 0];
                 var thumbDirection = (digits[4, 1].position - thumb.position).normalized;
-                var thumbHinge = Vector3.Cross(thumbDirection, normal - across * .6f).normalized;
+                var thumbHinge = Vector3.Cross(thumbDirection, normal - across * (wrapped ? .95f : .6f)).normalized;
                 thumb.rotation = Quaternion.AngleAxis(amount * .53f, thumbHinge) * thumb.rotation;
-                digits[4, 1].rotation = Quaternion.AngleAxis(amount * .42f, thumbHinge) * digits[4, 1].rotation;
+                digits[4, 1].rotation = Quaternion.AngleAxis(amount * (wrapped ? .63f : .42f), thumbHinge) * digits[4, 1].rotation;
+                if (wrapped)
+                    digits[4, 2].rotation = Quaternion.AngleAxis(amount * .48f, thumbHinge) * digits[4, 2].rotation;
             }
 
             public void Dispose() => Object.DestroyImmediate(sample);
@@ -304,27 +307,50 @@ namespace Aetheria.Editor
         internal static Evidence FitPlayable(GameObject bow, Vrm10Instance vrm, Animator animator,
             AnimationClip idle, AnimationClip walk)
         {
+            Transform Bone(HumanBodyBones bone) => vrm.TryGetBoneTransform(bone, out var found) && found
+                ? found : throw new InvalidDataException($"Original Icarus lacks mapped {bone}.");
+            var wrist = Bone(HumanBodyBones.RightHand);
+            var elbow = Bone(HumanBodyBones.RightLowerArm);
+            var index = Bone(HumanBodyBones.RightIndexProximal);
+            var middle = Bone(HumanBodyBones.RightMiddleProximal);
+            var little = Bone(HumanBodyBones.RightLittleProximal);
+            var forward = animator.transform.forward;
+            var up = animator.transform.up;
+            var lateral = animator.transform.right;
+            var outside = lateral * Mathf.Sign(Vector3.Dot(elbow.position - animator.transform.position, lateral));
+            var forearmDirection = (forward * .78f - up * .55f + outside * .28f).normalized;
+            elbow.rotation = Quaternion.FromToRotation(wrist.position - elbow.position, forearmDirection) * elbow.rotation;
+            var raisedKnuckles = Vector3.ProjectOnPlane(up, forearmDirection).normalized;
+            var currentAcross = Vector3.ProjectOnPlane(index.position - little.position, forearmDirection);
+            float roll = Vector3.SignedAngle(currentAcross, raisedKnuckles, forearmDirection);
+            elbow.rotation = Quaternion.AngleAxis(Mathf.Clamp(roll, -65f, 65f), forearmDirection) * elbow.rotation;
+            var across = (index.position - little.position).normalized;
+            var distal = Vector3.ProjectOnPlane(middle.position - wrist.position, across).normalized;
+            wrist.rotation = Quaternion.LookRotation(forearmDirection, raisedKnuckles) *
+                Quaternion.Inverse(Quaternion.LookRotation(distal, across)) * wrist.rotation;
+
             // The Tripo export keeps the original coordinates and omits the empty BowGrip node.
             var contact = new GameObject("BowHandleContact").transform;
             contact.SetParent(bow.transform, false);
-            var fit = Fit(bow, contact, vrm);
+            var fit = Fit(bow, contact, vrm, wrapped: true);
             contact.position = fit.riserCenter;
 
             var bindings = new List<EditorCurveBinding>();
             var rotations = new List<float>();
-            for (int finger = 0; finger < Digits.GetLength(0); finger++)
-            for (int joint = 0; joint < Digits.GetLength(1); joint++)
+            void BindJoint(Transform joint, Quaternion rotation)
             {
-                if (!vrm.TryGetBoneTransform(Digits[finger, joint], out var digit))
-                    throw new InvalidDataException($"Original Icarus lacks mapped {Digits[finger, joint]}.");
-                var path = AnimationUtility.CalculateTransformPath(digit, animator.transform);
-                var rotation = fit.fingerLocalRotations[finger * Digits.GetLength(1) + joint];
+                var path = AnimationUtility.CalculateTransformPath(joint, animator.transform);
                 for (int axis = 0; axis < 4; axis++)
                 {
                     bindings.Add(EditorCurveBinding.FloatCurve(path, typeof(Transform), "m_LocalRotation." + "xyzw"[axis]));
                     rotations.Add(rotation[axis]);
                 }
             }
+            BindJoint(elbow, elbow.localRotation);
+            BindJoint(wrist, wrist.localRotation);
+            for (int finger = 0; finger < Digits.GetLength(0); finger++)
+            for (int joint = 0; joint < Digits.GetLength(1); joint++)
+                BindJoint(Bone(Digits[finger, joint]), fit.fingerLocalRotations[finger * Digits.GetLength(1) + joint]);
             var curves = bindings.ToArray();
             foreach (var clip in new[] { idle, walk })
             {
@@ -336,7 +362,8 @@ namespace Aetheria.Editor
             return fit;
         }
 
-        internal static Evidence Fit(GameObject model, Transform marker, Vrm10Instance vrm, Evidence fixedPose = null)
+        internal static Evidence Fit(GameObject model, Transform marker, Vrm10Instance vrm, Evidence fixedPose = null,
+            bool wrapped = false)
         {
             using var hand = new Hand(vrm);
             var parts = model.GetComponentsInChildren<Renderer>();
@@ -466,33 +493,39 @@ namespace Aetheria.Editor
                 // Keep contact in the palm and at every fingertip while favoring fewer surface crossings.
                 float palmGap = measure.nearestPalmToRiserSurfaceMeters;
                 float[] tipGaps = measure.nearestDistalToRiserSurfaceMeters;
-                float score = crossingScore + (tipGaps.Sum() + palmGap * 4) * 9000 +
-                    Mathf.Max(0, palmGap - .004f) * 400000 + Mathf.Max(0, tipGaps.Max() - .008f) * 250000;
+                float contactScore = wrapped
+                    ? tipGaps.Sum() * 30000 + tipGaps.Take(4).Sum(gap => Mathf.Max(0, gap - .005f)) * 95000
+                    : tipGaps.Sum() * 9000 + Mathf.Max(0, tipGaps.Max() - .008f) * 250000;
+                float score = crossingScore + contactScore + palmGap * 36000 +
+                    Mathf.Max(0, palmGap - .004f) * 400000;
                 if (score < best.score) best = (score, outward, along, ahead, curl, tilt, target, measure);
             }
             foreach (float curl in new[] { 30f, 37f, 44f, 51f, 58f })
             {
-                hand.Curl(curl);
+                hand.Curl(curl, wrapped);
                 var points = hand.Vertices();
                 var handMesh = hand.Surface(points);
                 foreach (float along in new[] { -.007f, 0f, .007f, .012f, .017f, .022f })
                 foreach (float outward in new[] { 0f, .004f, .008f, .012f, .016f })
                 foreach (float tilt in new[] { -8f, 0f, 8f })
-                    Consider(points, handMesh, curl, along, outward, 0, tilt);
+                foreach (float ahead in wrapped ? new[] { .006f, .017f, .028f } : new[] { 0f })
+                    Consider(points, handMesh, curl, along, outward, ahead, tilt);
             }
             var coarse = best;
             foreach (float curl in new[] { coarse.curl - 3f, coarse.curl, coarse.curl + 3f })
             {
-                hand.Curl(curl);
+                hand.Curl(curl, wrapped);
                 var points = hand.Vertices();
                 var handMesh = hand.Surface(points);
                 foreach (float along in new[] { coarse.along - .0025f, coarse.along, coarse.along + .0025f })
                 foreach (float outward in new[] { coarse.outward - .002f, coarse.outward, coarse.outward + .002f })
-                foreach (float ahead in new[] { -.004f, 0f, .004f, .008f })
+                foreach (float ahead in wrapped
+                    ? new[] { coarse.ahead - .006f, coarse.ahead, coarse.ahead + .006f }
+                    : new[] { -.004f, 0f, .004f, .008f })
                 foreach (float tilt in new[] { coarse.tilt - 3f, coarse.tilt, coarse.tilt + 3f })
                     Consider(points, handMesh, curl, along, outward, ahead, tilt);
             }
-            hand.Curl(best.curl);
+            hand.Curl(best.curl, wrapped);
             model.transform.rotation = Quaternion.AngleAxis(best.tilt, hand.normal) * gripRotation;
             model.transform.position += best.center - World(center);
             MeasureGaps(best.result, hand.Vertices(), source.Select(World).ToArray(), true);
