@@ -547,6 +547,9 @@ namespace Aetheria.PetArena.Presentation
 
         private void OnGUI()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (PrivateDuelLayoutReview.IsRequested) return;
+#endif
             if (CinderFilmRequested)
             {
                 DrawCinderFilmLabel();

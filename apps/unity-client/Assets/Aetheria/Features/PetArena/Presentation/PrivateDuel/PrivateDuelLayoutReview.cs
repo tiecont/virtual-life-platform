@@ -7,14 +7,16 @@ namespace Aetheria.PetArena.Presentation
 {
     public sealed class PrivateDuelLayoutReview : MonoBehaviour
     {
+        internal static bool IsRequested { get; } =
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-b-duel-layout") >= 0;
+
         private PanelSettings settings;
         private PrivateDuelStage stage;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Open()
         {
-            if (!Array.Exists(Environment.GetCommandLineArgs(), value => value == "-aetheria-b-duel-layout"))
-                return;
+            if (!IsRequested) return;
             var host = new GameObject("Private duel layout review");
             DontDestroyOnLoad(host);
             host.AddComponent<PrivateDuelLayoutReview>();
