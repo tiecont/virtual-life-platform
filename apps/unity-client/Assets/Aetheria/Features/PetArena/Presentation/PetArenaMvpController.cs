@@ -364,7 +364,19 @@ namespace Aetheria.PetArena.Presentation
 
         private void BuildLightingAndCamera()
         {
-            if (FindFirstObjectByType<Light>() == null)
+            if (firstPlayableIcarus != null)
+            {
+                // A broad neutral fill keeps the native pink, ivory and gold readable
+                // on the underside of the feathers and around the inset bow grip.
+                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+                RenderSettings.ambientLight = new Color(.66f, .65f, .68f);
+                var probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
+                probe.AddAmbientLight(RenderSettings.ambientLight.linear);
+                RenderSettings.ambientProbe = probe;
+                AddPortraitLight("Icarus key", new Vector3(32, -25, 0), new Color(1f, .97f, .94f), 1.65f);
+                AddPortraitLight("Icarus fill", new Vector3(16, 142, 0), new Color(.92f, .96f, 1f), .75f);
+            }
+            else if (FindFirstObjectByType<Light>() == null)
             {
                 var lightObject = new GameObject("Arena Key Light");
                 lightObject.transform.SetParent(transform, false);
@@ -391,6 +403,17 @@ namespace Aetheria.PetArena.Presentation
                 camera.orthographic = true;
                 camera.orthographicSize = 2.65f;
             }
+        }
+
+        private void AddPortraitLight(string name, Vector3 rotation, Color color, float intensity)
+        {
+            var lightObject = new GameObject(name);
+            lightObject.transform.SetParent(transform, false);
+            lightObject.transform.localRotation = Quaternion.Euler(rotation);
+            var light = lightObject.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.color = color;
+            light.intensity = intensity;
         }
 
         private GameObject CreatePart(Transform parent, string name, PrimitiveType primitive,
