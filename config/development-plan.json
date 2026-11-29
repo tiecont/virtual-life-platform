@@ -1175,6 +1175,7 @@
         "stage": "P0 private candidate; owner H1–H4 review remains open",
         "sourceRevision": "556a70e8ae81b5afe6a35bb4b2f11b6f32c203cd",
         "sourceScope": "Private owned Icarus, fixed Cinder Warden, signed-in session, optional committed swap motion, separate FIRE_ZONE and Ultimate, synchronized impact and settlement. The published bundle controls combat.",
+        "soloDifficulty": "Owner retained the fixed Warden difficulty for solo on 2026-11-29. Use the unchanged published bundle with digest 3869f10f06bb024cc117a8bbebccde8fec1d82dffd48a206cb03d713728fe54e. Level-60 solo Icarus lost all 48 measured Prismheart/Temporal simulations across six seeds and four policies. Keep private participant fixtures, measured simulations and actual outcomes separately labeled.",
         "assetRoute": "Retain the full native body and both textured accessories for this candidate. The VRM contains mapped eye bones, zero morph targets and zero bound facial presets. For final facial performance compare an editable facial rig or a Unity Humanoid/FBX candidate against the approved portrait and speech/blink tests. Any new geometry goes through the relevant owner gate.",
         "assetEvidence": "artifacts/icarus-first-playable/provider-campaign/provider-manifest.json",
         "flow": {
