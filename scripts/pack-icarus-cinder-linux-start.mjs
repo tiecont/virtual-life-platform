@@ -17,10 +17,15 @@ const args = process.argv.slice(2);
 
 const inside = args[0] === '--inside';
 const mode = inside ? args[1] : args[0] ?? '--play';
-const allowed = ['--play', '--capture', '--check', '--check-files'];
+const sessions = new Map([
+  ['--play', '--icarus-cinder-campaign'],
+  ['--capture', '--icarus-cinder-capture'],
+  ['--ultimate', '--icarus-ultimate-capture'],
+]);
+const allowed = [...sessions.keys(), '--check', '--check-files'];
 const within = path => path.startsWith(root + sep);
 assert.ok(process.platform === 'linux' && process.arch === 'x64', 'Gói này dành cho Linux x86-64.');
-assert.ok(allowed.includes(mode) && args.length <= (inside ? 2 : 1), 'Dùng ./start-icarus.sh [--check|--capture]');
+assert.ok(allowed.includes(mode) && args.length <= (inside ? 2 : 1), 'Dùng ./start-icarus.sh [--check|--capture|--ultimate]');
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.classification, 'DRAFT_ONLY / OFFLINE_ONLY / NO_GO_PUBLIC');
 assert.equal(process.versions.node, manifest.node);
@@ -103,10 +108,10 @@ function withDisposableDatabase() {
 try {
   if (inside) {
     assert.match(process.env.AETHERIA_TEST_DB_PROJECT ?? '', /^aetheria-soulbound-test-[a-f0-9]{8}$/);
-    assert.ok(mode === '--play' || mode === '--capture');
+    assert.ok(sessions.has(mode));
     process.env.AETHERIA_ICARUS_PLAYER_OUTPUT = join(root, 'player');
     process.env.AETHERIA_ICARUS_RUNTIME = binary;
-    process.argv = [process.execPath, launcher, mode === '--capture' ? '--icarus-cinder-capture' : '--icarus-cinder-campaign'];
+    process.argv = [process.execPath, launcher, sessions.get(mode)];
     await import('./play-linux-functional.mjs');
   } else {
     await verifyPackage();

@@ -250,6 +250,7 @@ async function main() {
       'Cần Linux x86-64, đồ họa Unity Linux, Docker Engine/Compose cục bộ, image `postgres:17.7-alpine` đã có sẵn, OpenSSL và iproute2.',
       'Docker tạo cơ sở dữ liệu dùng một lần trên loopback. Nhân vật và tiến độ trong lần chơi này được dọn khi thoát sạch.',
       'Vào Central Plaza, đi tới Cinder Terraces, chọn Icarus và Cinder Warden.',
+      'Chạy `./start-icarus.sh --ultimate` để xem Icarus tích nộ và dùng Ultimate trong trận Ghost tự chơi. Chế độ này dùng cùng nhân vật và camera chiến đấu.',
       'Bản riêng cho người sở hữu. ' + privateMode, '',
     ].join('\n'));
     const files = await fileIndex(target);
