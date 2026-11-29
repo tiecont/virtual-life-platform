@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using Aetheria.Networking;
 using Aetheria.PetArena.Infrastructure;
@@ -12,6 +13,9 @@ namespace Aetheria.PetArena.Presentation
         private Wave1Pet alphaPet;
         private Texture2D alphaPetPortrait, alphaOpponentPortrait;
         private string alphaOpponentId;
+        private CoopNativeView alphaDisplayedView;
+        private string alphaPetContact, alphaEnemyContact;
+        private float alphaContactUntil;
 
         internal void ConfigureAlphaCampaign(Wave1Pet pet)
         {
@@ -19,58 +23,189 @@ namespace Aetheria.PetArena.Presentation
             alphaPetPortrait = AlphaCampaignPortraits.Race(pet?.petId);
             alphaOpponentId = null;
             alphaOpponentPortrait = null;
+            alphaDisplayedView = null;
+            alphaContactUntil = 0;
         }
 
         private bool IsAlphaCampaignView(CoopNativeView view) =>
-            alphaPet != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset && view.Own.PetId == alphaPet.petId;
+            alphaPet != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset &&
+            view.Participants.Count == 1 && view.Own.PetId == alphaPet.petId;
 
         private string BattleTurnLabel(CoopNativeView view, double? remaining)
         {
             if (!IsAlphaCampaignView(view)) return CoopNativePresenter.TurnLabel(view, remaining);
             if (view.Terminal) return view.Phase == "won" ? "Victory" : "Defeat";
             if (view.Phase == "ready") return "Ready to fight";
-            if (remaining == 0 || view.ActiveSeat != view.You) return "Waiting for the next turn";
-            var round = FormattableString.Invariant($"Round {view.Round} · Your turn");
+            if (session?.HasTransportFault == true) return "Connection interrupted";
+            var round = FormattableString.Invariant($"Round {view.Round} · Turn {view.Turn}");
+            if (remaining == 0 || view.ActiveSeat != view.You) return round + " · Waiting for the next turn";
+            round += " · Your turn";
             return remaining.HasValue ? round + FormattableString.Invariant($" · {Math.Ceiling(remaining.Value / 1000):0} s") : round;
         }
 
         private void ApplyAlphaCampaignPortraits(VisualElement presentation, CoopNativeView view)
         {
-            if (!IsAlphaCampaignView(view)) return;
+            var alpha = IsAlphaCampaignView(view);
+            var documentRoot = document.rootVisualElement;
+            documentRoot.EnableInClassList("alpha-battle-ui", alpha);
+            if (!alpha) return;
+            var sheet = Resources.Load<StyleSheet>("AlphaBattle");
+            if (sheet != null && !documentRoot.styleSheets.Contains(sheet)) documentRoot.styleSheets.Add(sheet);
+
+            var turn = presentation.Q<Label>(CoopNativePresentation.TurnName);
+            turn.EnableInClassList("alpha-turn-ready", view.Phase == "ready");
+            turn.EnableInClassList("alpha-turn-won", view.Phase == "won");
+            turn.EnableInClassList("alpha-turn-lost", view.Phase == "lost");
+            UpdateAlphaContact(view);
+
             var seat = view.You;
-            var name = presentation.Q<Label>("coop-seat-label-" + seat);
-            name.text = $"{alphaPet.name} · Lv {alphaPet.level} · {Title(alphaPet.element, "Pet")}";
-            var health = presentation.Q<ProgressBar>("coop-seat-health-" + seat);
-            health.title = $"{alphaPet.name} · {view.Own.Health}/{view.Own.MaxHealth} HP";
-            health.tooltip = health.title;
+            var own = view.Own;
             var member = presentation.Q(CoopNativePresentation.SeatPrefix + seat);
-            member.Insert(1, new Label($"{view.Own.Health}/{view.Own.MaxHealth} HP"));
-            presentation.Q("coop-seat-contribution-" + seat)?.RemoveFromHierarchy();
-            if (alphaPetPortrait != null)
+            SetAlphaCombatant(member, alphaPet.element);
+            var displayName = string.IsNullOrWhiteSpace(alphaPet.name) ? Title(own.PetId, "Your Pet") : alphaPet.name;
+            var name = member.Q<Label>("coop-seat-label-" + seat);
+            name.text = displayName;
+            name.enableRichText = false;
+            name.AddToClassList("alpha-combat-name");
+
+            var player = AlphaPlayerPresentation.Current;
+            var tamer = new VisualElement();
+            tamer.AddToClassList("alpha-tamer");
+            var avatar = player.Portrait();
+            if (avatar != null)
             {
-                member.Add(Portrait(alphaPetPortrait));
-                member.Add(new Label("Race portrait"));
+                var image = new Image { sprite = avatar, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+                image.AddToClassList("alpha-tamer-avatar");
+                tamer.Add(image);
             }
+            tamer.Add(AlphaLabel(string.IsNullOrWhiteSpace(player.displayName) ? "You" : player.displayName, "alpha-tamer-name"));
+            member.Insert(0, tamer);
+            member.Insert(2, AlphaLabel($"Lv {own.Level} · {Title(alphaPet.element, "Pet")}", "alpha-combat-detail"));
+
+            var health = member.Q<ProgressBar>("coop-seat-health-" + seat);
+            SetAlphaHealth(member, health, own.Health, own.MaxHealth);
+            var resources = member.Q<Label>("coop-seat-resources-" + seat);
+            resources.text = $"Mana {own.Mana}     Rage {own.Rage}" +
+                (own.Shield > 0 ? $"\nShield {own.Shield}" : "") + (own.UltimateReady ? "\nUltimate ready" : "");
+            resources.AddToClassList("alpha-combat-resources");
+            member.Q("coop-seat-contribution-" + seat)?.RemoveFromHierarchy();
 
             var opponent = presentation.Q<Label>(CoopNativePresentation.BossName);
             var enemy = view.BossState;
-            var title = Title(view.BossId, "Opponent");
-            opponent.text = title + $" · {enemy.Health}/{enemy.MaxHealth} HP" +
-                (enemy.Phase > 1 ? $" · Phase {enemy.Phase}" : "") + (enemy.Shield > 0 ? $" · Shield {enemy.Shield}" : "");
+            var enemyPanel = opponent.parent;
+            var element = OpponentElement(view.BossId);
+            SetAlphaCombatant(enemyPanel, element);
+            var scout = view.BossId?.EndsWith("-regular", StringComparison.Ordinal) == true;
+            opponent.text = Title(scout ? view.BossId.Substring(0, view.BossId.Length - "-regular".Length) + "-scout" : view.BossId, "Opponent");
+            opponent.AddToClassList("alpha-combat-name");
+            enemyPanel.Insert(0, AlphaLabel(scout ? "Scout encounter" : "Warden encounter", "alpha-combat-role"));
+            enemyPanel.Insert(2, AlphaLabel((element == null ? "" : Title(element, "") + " · ") +
+                $"Phase {enemy.Phase}" + (enemy.Shield > 0 ? $" · Shield {enemy.Shield}" : ""), "alpha-combat-detail"));
+            SetAlphaHealth(enemyPanel, enemyPanel.Q<ProgressBar>(CoopNativePresentation.BossName + "-meter"), enemy.Health, enemy.MaxHealth);
+            var telegraph = enemyPanel.Q<Label>("coop-telegraph");
+            if (!view.Terminal && view.PendingAttack != null && telegraph != null)
+            {
+                var attack = view.PendingAttack;
+                var timing = attack.Remaining == 1 ? "In 1 turn" : $"In {attack.Remaining} turns";
+                telegraph.text = $"Incoming attack\n{timing} · {attack.Damage} base damage each\nTarget: " +
+                    (attack.Targets == 1 ? displayName : $"{attack.Targets} targets");
+                telegraph.enableRichText = false;
+                telegraph.AddToClassList("alpha-telegraph");
+                member.EnableInClassList("alpha-combat-targeted", attack.Targets == 1);
+            }
+            else telegraph?.RemoveFromHierarchy();
+
             if (view.BossId != alphaOpponentId)
             {
                 alphaOpponentId = view.BossId;
-                alphaOpponentPortrait = AlphaCampaignPortraits.Warden(alphaOpponentId);
+                // The Fire Scout uses the exact shipped Wave D4 developer encounter portrait.
+                alphaOpponentPortrait = view.BossId switch
+                {
+                    "cinder-terraces-regular" => Resources.Load<Texture2D>("WaveD4/Portraits/cinder-terraces-regular"),
+                    "tideglass-lagoon-regular" => Resources.Load<Texture2D>("WaveD4/Icons/element_water"),
+                    _ => AlphaCampaignPortraits.Warden(view.BossId)
+                };
             }
-            if (alphaOpponentPortrait != null) opponent.parent.Add(Portrait(alphaOpponentPortrait));
+            AddAlphaPortrait(presentation.Q("coop-seats"), alphaPetPortrait, "Race portrait");
+            var waterScout = view.BossId == "tideglass-lagoon-regular";
+            AddAlphaPortrait(presentation.Q("coop-opponents"), alphaOpponentPortrait, waterScout ? "Water" : null, waterScout);
+            AddAlphaContact(member, alphaPetContact);
+            AddAlphaContact(enemyPanel, alphaEnemyContact);
         }
 
-        private static Image Portrait(Texture2D texture)
+        private void UpdateAlphaContact(CoopNativeView view)
         {
-            var image = new Image { image = texture, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
-            image.style.height = 134;
-            return image;
+            var before = alphaDisplayedView;
+            if (ReferenceEquals(before, view)) return;
+            alphaDisplayedView = view;
+            if (before?.Version == view.Version && before.Epoch == view.Epoch && before.BossId == view.BossId) return;
+            alphaContactUntil = 0;
+            if (before == null || before.Epoch != view.Epoch || before.BossId != view.BossId ||
+                before.Version + 1 != view.Version || session?.State?.ReceiptId == null) return;
+
+            var damage = view.Own.Contribution.Damage;
+            var healing = view.Own.Contribution.Healing;
+            var playerChanges = new List<string>(2);
+            if (before.Own.Health > view.Own.Health) playerChanges.Add($"−{before.Own.Health - view.Own.Health} HP");
+            if (healing > before.Own.Contribution.Healing) playerChanges.Add($"+{healing - before.Own.Contribution.Healing} healed");
+            alphaPetContact = string.Join(" · ", playerChanges);
+            alphaEnemyContact = damage > before.Own.Contribution.Damage
+                ? $"{damage - before.Own.Contribution.Damage} damage dealt"
+                : view.BossState.Health < before.BossState.Health
+                    ? $"−{before.BossState.Health - view.BossState.Health} HP"
+                    : "";
+            alphaContactUntil = Time.unscaledTime + 2f;
         }
+
+        private void AddAlphaContact(VisualElement panel, string text)
+        {
+            var remaining = alphaContactUntil - Time.unscaledTime;
+            if (remaining <= 0 || string.IsNullOrEmpty(text)) return;
+            var tag = AlphaLabel(text, "alpha-combat-contact");
+            panel.Add(tag);
+            tag.schedule.Execute(tag.RemoveFromHierarchy).StartingIn(Mathf.CeilToInt(remaining * 1000));
+        }
+
+        private static void SetAlphaHealth(VisualElement panel, ProgressBar bar, uint hp, uint max)
+        {
+            var text = $"{hp} / {max} HP";
+            bar.title = text;
+            bar.tooltip = text;
+            bar.AddToClassList("alpha-combat-health");
+            panel.Insert(panel.IndexOf(bar), AlphaLabel(text, "alpha-combat-hp"));
+        }
+
+        private static void SetAlphaCombatant(VisualElement panel, string element)
+        {
+            panel.AddToClassList("alpha-combat-card");
+            if (element is "fire" or "water" or "ground") panel.AddToClassList("alpha-combat-" + element);
+        }
+
+        private static void AddAlphaPortrait(VisualElement side, Texture2D texture, string caption, bool sigil = false)
+        {
+            if (texture == null) return;
+            var art = new VisualElement { pickingMode = PickingMode.Ignore };
+            art.AddToClassList("alpha-combat-art");
+            var image = new Image { image = texture, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+            image.AddToClassList(sigil ? "alpha-combat-sigil" : "alpha-combat-portrait");
+            art.Add(image);
+            if (caption != null) art.Add(AlphaLabel(caption, "alpha-combat-caption"));
+            side.Add(art);
+        }
+
+        private static Label AlphaLabel(string text, string className)
+        {
+            var label = new Label(text) { enableRichText = false, pickingMode = PickingMode.Ignore };
+            label.AddToClassList(className);
+            return label;
+        }
+
+        private static string OpponentElement(string opponent) => opponent switch
+        {
+            "cinder-terraces-regular" or "cinder-terraces-warden" => "fire",
+            "tideglass-lagoon-regular" or "tideglass-lagoon-warden" => "water",
+            _ => null
+        };
 
         private static string Title(string id, string fallback) => string.IsNullOrEmpty(id) ? fallback :
             CultureInfo.InvariantCulture.TextInfo.ToTitleCase(id.Replace('-', ' '));
