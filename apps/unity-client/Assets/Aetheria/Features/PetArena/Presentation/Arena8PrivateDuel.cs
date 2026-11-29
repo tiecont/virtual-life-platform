@@ -111,6 +111,7 @@ namespace Aetheria.PetArena.Presentation
             duelControls.Add(duelRecover);
             duelControls.Add(new Button(Application.Quit) { text = "Exit" });
             duelCell = -1;
+            duelNextRead = 0;
             duelSettled = false;
             duelSettleRequest = NewRequestId();
             duelStage.Render(functionalSession.State.Coop, false);
@@ -129,7 +130,6 @@ namespace Aetheria.PetArena.Presentation
                 return;
             }
             duelCell = duelCell == cell ? -1 : cell;
-            duelAudio.PlaySelect();
             duelStage.Render(view, true, duelCell);
         }
 

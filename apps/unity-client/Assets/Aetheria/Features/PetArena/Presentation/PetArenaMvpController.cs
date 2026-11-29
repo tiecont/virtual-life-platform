@@ -78,6 +78,24 @@ namespace Aetheria.PetArena.Presentation
 
         private void Awake()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            bool duel = Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-pet-b-duel") >= 0;
+            if (duel || PrivateDuelLayoutReview.IsRequested)
+            {
+                var camera = new GameObject("Private arena camera", typeof(Camera), typeof(AudioListener)).GetComponent<Camera>();
+                camera.transform.SetParent(transform, false);
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = new Color32(29, 42, 49, 255);
+                camera.cullingMask = 0;
+                if (duel)
+                {
+                    campaignMode = true;
+                    var origin = Environment.GetEnvironmentVariable(Arena8CampaignScreen.NativeOriginVariable);
+                    gameObject.AddComponent<Arena8CampaignScreen>().Initialize(this, origin);
+                }
+                return;
+            }
+#endif
             properties = new MaterialPropertyBlock();
             runtimeMaterial = CreateRuntimeMaterial();
             if (CinderFilmRequested)
