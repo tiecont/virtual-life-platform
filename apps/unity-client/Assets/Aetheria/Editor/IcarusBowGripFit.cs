@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UniVRM10;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -10,7 +11,7 @@ namespace Aetheria.Editor
 {
     internal static class IcarusBowGripFit
     {
-        const float RiserHeight = -.036f; // The stable fitted band below BowGrip and its upper ornament.
+        const float RiserHeight = -.036f; // The central handle, 36 mm below the source origin beside the jewel.
 
         [Serializable] internal sealed class Contact
         {
@@ -298,6 +299,41 @@ namespace Aetheria.Editor
         {
             using var hand = new Hand(vrm);
             return hand.Isolate();
+        }
+
+        internal static Evidence FitPlayable(GameObject bow, Vrm10Instance vrm, Animator animator,
+            AnimationClip idle, AnimationClip walk)
+        {
+            // The Tripo export keeps the original coordinates and omits the empty BowGrip node.
+            var contact = new GameObject("BowHandleContact").transform;
+            contact.SetParent(bow.transform, false);
+            var fit = Fit(bow, contact, vrm);
+            contact.position = fit.riserCenter;
+
+            var bindings = new List<EditorCurveBinding>();
+            var rotations = new List<float>();
+            for (int finger = 0; finger < Digits.GetLength(0); finger++)
+            for (int joint = 0; joint < Digits.GetLength(1); joint++)
+            {
+                if (!vrm.TryGetBoneTransform(Digits[finger, joint], out var digit))
+                    throw new InvalidDataException($"Original Icarus lacks mapped {Digits[finger, joint]}.");
+                var path = AnimationUtility.CalculateTransformPath(digit, animator.transform);
+                var rotation = fit.fingerLocalRotations[finger * Digits.GetLength(1) + joint];
+                for (int axis = 0; axis < 4; axis++)
+                {
+                    bindings.Add(EditorCurveBinding.FloatCurve(path, typeof(Transform), "m_LocalRotation." + "xyzw"[axis]));
+                    rotations.Add(rotation[axis]);
+                }
+            }
+            var curves = bindings.ToArray();
+            foreach (var clip in new[] { idle, walk })
+            {
+                float duration = clip.length;
+                AnimationUtility.SetEditorCurves(clip, curves, rotations
+                    .Select(value => AnimationCurve.Constant(0, duration, value)).ToArray());
+                clip.EnsureQuaternionContinuity();
+            }
+            return fit;
         }
 
         internal static Evidence Fit(GameObject model, Transform marker, Vrm10Instance vrm, Evidence fixedPose = null)
