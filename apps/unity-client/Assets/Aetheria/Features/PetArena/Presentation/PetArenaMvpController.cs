@@ -512,6 +512,8 @@ namespace Aetheria.PetArena.Presentation
             if (target != null) target.SetActive(visible);
         }
 
+        private GUIStyle barLabel;
+
         private void OnGUI()
         {
             if (battle == null || campaignMode || inspectPracticeMotion) return;
@@ -603,15 +605,26 @@ namespace Aetheria.PetArena.Presentation
                     " for " + battle.FireZoneTurnsRemaining + " turns.");
         }
 
-        private static void Bar(Rect rect, string label, float value, Color color)
+        private void Bar(Rect rect, string label, float value, Color color)
         {
-            GUI.Box(rect, label);
+            barLabel ??= new GUIStyle(GUI.skin.label) {
+                alignment = TextAnchor.MiddleCenter,
+                padding = new RectOffset(0, 0, 0, 0),
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = Color.white }
+            };
+            GUI.Box(rect, GUIContent.none);
             var fill = new Rect(rect.x + 2, rect.y + 2, Mathf.Max(0, rect.width - 4) * Mathf.Clamp01(value),
                 rect.height - 4);
             var old = GUI.color;
             GUI.color = color;
             GUI.DrawTexture(fill, Texture2D.whiteTexture);
+            var shadow = rect;
+            shadow.position += Vector2.one;
+            GUI.color = Color.black;
+            GUI.Label(shadow, label, barLabel);
             GUI.color = old;
+            GUI.Label(rect, label, barLabel);
         }
 
         private void OnDestroy()
