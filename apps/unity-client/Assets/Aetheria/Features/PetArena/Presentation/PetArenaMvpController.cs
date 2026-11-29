@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 
 namespace Aetheria.PetArena.Presentation
 {
-    public sealed class PetArenaMvpController : MonoBehaviour
+    public sealed partial class PetArenaMvpController : MonoBehaviour
     {
         [SerializeField] private PetEvolutionController playerEvolution;
         [SerializeField] private PetEvolutionProfile evolutionProfile;
@@ -144,8 +144,9 @@ namespace Aetheria.PetArena.Presentation
         {
             if (!initialized) return;
             presentationPulse = Mathf.Max(0, presentationPulse - Time.unscaledDeltaTime);
-            if (!reducedMotion && enemyRoot != null)
+            if (!reducedMotion && enemyRoot != null && !ShowingWarden)
                 enemyRoot.localScale = Vector3.one * (1f + presentationPulse * .08f);
+            UpdateWardenMotion();
             if (!campaignMode)
             {
                 HandleKeyboard();
@@ -250,6 +251,7 @@ namespace Aetheria.PetArena.Presentation
         public void ResetBattle()
         {
             battle.Reset(battle.EnemyElement);
+            ResetPrivateEncounter();
             firstPlayableIcarus?.ReturnToIdle(true);
             combatLog.Clear();
             status = "Ready. Choose an opponent element, then press Intro.";
@@ -279,6 +281,7 @@ namespace Aetheria.PetArena.Presentation
         private void ApplyPresentation()
         {
             if (battle == null) return;
+            if (!campaignMode) ShowCinderWarden(battle.EnemyElement == PetElement.Fire);
             if (enemyRenderer != null) SetColor(enemyRenderer, campaignMode ? campaignEnemyColor : elementColors[(int)battle.EnemyElement]);
             if (playerEvolution != null && playerRenderer != null)
                 SetColor(playerRenderer, campaignMode ? campaignPlayerColor : elementColors[(int)battle.PlayerElement]);
@@ -400,6 +403,7 @@ namespace Aetheria.PetArena.Presentation
                     new Color(.9f, .9f, .82f));
                 horn.transform.localRotation = Quaternion.Euler(0, 0, side * -20);
             }
+            BuildPrivateWarden();
         }
 
         private void BuildLightingAndCamera()

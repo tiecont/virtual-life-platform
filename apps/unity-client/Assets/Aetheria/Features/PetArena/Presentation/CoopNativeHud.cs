@@ -77,6 +77,8 @@ namespace Aetheria.PetArena.Presentation
                 battleAudio?.StopAll();
             }
             else if (battleAudio != null) battleAudio.StopAll();
+            var stage = GetComponent<PetArenaMvpController>();
+            stage?.ResetPrivateEncounter();
             session = admitted;
             returnToHub = returnAction;
             exitLabel = returnLabel;
@@ -151,7 +153,11 @@ namespace Aetheria.PetArena.Presentation
             var state = session?.State;
             var view = state?.Coop;
             if (view == null) return;
-            var actor = GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus;
+            var stage = GetComponent<PetArenaMvpController>();
+            stage?.PresentPrivateNativeCombat(previous, view,
+                state.ReceiptId != null && state.HasCommittedFireZone,
+                state.ReceiptId != null && state.HasCommittedUltimate);
+            var actor = stage?.FirstPlayableIcarus;
             if (actor != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset)
             {
                 bool isIcarus = view.Own.PetId == Aetheria.Icarus.IcarusSignaturePresentation.PetId;
@@ -162,7 +168,7 @@ namespace Aetheria.PetArena.Presentation
                     if (state.HasCommittedUltimate || state.HasCommittedFireZone)
                     {
                         actor.SetCommittedWingCue();
-                        actor.PlayVoice("ultimate");
+                        actor.PlayVoice(state.HasCommittedFireZone ? "kit_signature" : "ultimate");
                     }
                     if (view.Terminal)
                         actor.PlayVoice(view.Phase == "won" ? "victory" : "defeat");
