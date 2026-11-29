@@ -220,7 +220,7 @@ namespace Aetheria.PetArena.Presentation
                 if (firstPlayableIcarus != null)
                 {
                     var cue = action switch {
-                        ArenaAction.Intro => Cue.Intro, ArenaAction.Signature => Cue.Ultimate,
+                        ArenaAction.Intro => Cue.Intro, ArenaAction.Signature => Cue.Signature,
                         ArenaAction.Rage => Cue.Rage, _ => Cue.Normal
                     };
                     firstPlayableIcarus.PlayAction(cue, cue == Cue.Intro ? null : CampaignEffectPosition);

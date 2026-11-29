@@ -12,6 +12,7 @@ namespace Aetheria.PetArena.Presentation
     {
         private const string WardenId = "cinder-terraces-warden";
         [SerializeField] private GameObject privateWardenPrefab;
+        [SerializeField] private AudioClip privateCinderScore;
         [SerializeField] private AnimationClip[] privateWardenClips;
         private GameObject warden;
         private GameObject[] fallbackOpponent;
@@ -42,6 +43,11 @@ namespace Aetheria.PetArena.Presentation
             privateWardenPrefab = prefab;
             privateWardenClips = clips;
         }
+
+        public void InstallPrivateCinderScore(AudioClip clip) => privateCinderScore = clip;
+
+        internal void ConfigurePrivateBossScore(ArenaAudioDirector audio, string encounter) =>
+            audio.SetPrivateBossScore(firstPlayableIcarus != null && encounter == WardenId ? privateCinderScore : null);
 
         private static AnimationClip Clip(AnimationClip[] clips, string role) =>
             clips.Single(clip => clip.name == WardenId + "_" + role && clip.length > 0);
@@ -167,6 +173,7 @@ namespace Aetheria.PetArena.Presentation
             if (action == ArenaAction.Intro)
             {
                 effects.SetArenaAmbience(ArenaAmbience.Fire);
+                ConfigurePrivateBossScore(effects.Audio, ShowingWarden ? WardenId : null);
                 if (ShowingWarden) effects.BeginBossEncounter(ArenaCombatScore.Boss);
                 else effects.BeginCombat(ArenaCombatScore.Regular);
                 return;

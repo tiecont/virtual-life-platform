@@ -38,6 +38,7 @@ namespace Aetheria.Editor
             public IcarusBowGripFit.Evidence gripFit;
             public IcarusRigidWingPose.Evidence wingArticulation;
             public string privateCinderWardenSha256 = WardenHash;
+            public string privateCinderScoreSha256;
             public IcarusFirstPlayablePerformance.ClipEvidence[] actionClipEvidence;
             public string[] bodyClips, outstandingCombatClips, limitations;
             public double buildSeconds;
@@ -50,6 +51,17 @@ namespace Aetheria.Editor
             string intake = RequireAbsolute("AETHERIA_ICARUS_ACCESSORY_INTAKE");
             string walk = RequireAbsolute("AETHERIA_ICARUS_REVIEW_MOTION");
             string warden = RequireAbsolute("AETHERIA_ICARUS_CINDER_WARDEN");
+            const string scorePathVariable = "AETHERIA_ICARUS_CINDER_SCORE";
+            const string scoreHashVariable = "AETHERIA_ICARUS_CINDER_SCORE_SHA256";
+            string score = Environment.GetEnvironmentVariable(scorePathVariable);
+            string scoreHash = Environment.GetEnvironmentVariable(scoreHashVariable);
+            if (!string.IsNullOrEmpty(score) || !string.IsNullOrEmpty(scoreHash))
+            {
+                score = RequireAbsolute(scorePathVariable);
+                if (!System.Text.RegularExpressions.Regex.IsMatch(scoreHash ?? "", "^[0-9a-f]{64}$"))
+                    throw new ArgumentException("Provide the verified SHA-256 in " + scoreHashVariable);
+                RequireHash(score, scoreHash);
+            }
             string revision = Environment.GetEnvironmentVariable("AETHERIA_ICARUS_BUILD_REVISION");
             if (!System.Text.RegularExpressions.Regex.IsMatch(revision ?? "", "^[0-9a-f]{40}$"))
                 throw new ArgumentException("Provide the full source revision.");
@@ -110,6 +122,15 @@ namespace Aetheria.Editor
                 var wardenPath = Stage(warden, WardenHash, staging + "/CinderWarden.glb");
                 controller.InstallPrivateCinderWarden(Asset<GameObject>(wardenPath),
                     AssetDatabase.LoadAllAssetsAtPath(wardenPath).OfType<AnimationClip>().ToArray());
+                if (!string.IsNullOrEmpty(score))
+                {
+                    var extension = Path.GetExtension(score).ToLowerInvariant();
+                    if (extension != ".wav" && extension != ".ogg" && extension != ".mp3")
+                        throw new InvalidDataException("The private Cinder score must be a WAV, OGG, or MP3 audio file.");
+                    var clip = Asset<AudioClip>(Stage(score, scoreHash, staging + "/CinderBossScore" + extension));
+                    if (clip.samples <= 0) throw new InvalidDataException("The imported Cinder score is empty.");
+                    controller.InstallPrivateCinderScore(clip);
+                }
                 var wing = Instantiate(wingPath, Bone(HumanBodyBones.UpperChest));
                 wing.transform.rotation = body.transform.rotation * Quaternion.Euler(0, 180, 0);
                 var wingMount = wing.GetComponentsInChildren<Transform>(true).Single(joint => joint.name == "tripo_part_56");
@@ -171,6 +192,7 @@ namespace Aetheria.Editor
                     path => path != PetArenaMvpSceneBuilder.ScenePath)).ToArray();
                 var report = ProjectBuild.Build(BuildTarget.StandaloneLinux64, executable, scenes);
                 var record = new AssemblyRecord {
+                    privateCinderScoreSha256 = scoreHash,
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
                     dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
                     wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",

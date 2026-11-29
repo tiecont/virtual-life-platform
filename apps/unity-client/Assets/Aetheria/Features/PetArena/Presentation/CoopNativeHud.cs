@@ -260,6 +260,7 @@ namespace Aetheria.PetArena.Presentation
             }
             if (previous == null && !view.Terminal && battleAudio != null)
             {
+                stage?.ConfigurePrivateBossScore(battleAudio, view.BossId);
                 var regular = view.BossId?.EndsWith("-regular", StringComparison.Ordinal) == true;
                 battleAudio.SetCombatScore(regular ? ArenaCombatScore.Regular :
                     view.BossState.Phase >= 2 ? ArenaCombatScore.BossPhaseTwo : ArenaCombatScore.Boss);
