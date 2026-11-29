@@ -608,20 +608,28 @@ elif stage == 'water':
     click(*label('13-plaza-after-fire-clear','collection',collection))
     click(*label('14-plaza-collection','artifacts',(35,87,395,152)))
     # Wrapped pet and inventory labels shift the action rows inside the scroll panel.
-    gear_actions = (35, screen_height // 2 + 65, 395, screen_height - 30)
-    gear_slots = (35, 300, 395, 435)
+    gear_actions = (35, 425, 395, screen_height - 30)
+    gear_slots = (35, 300, 395, 450)
+    def artifact_button(shot, word):
+        def locate(img):
+            position = word_button(img, {word}, (35, 200, 395, screen_height - 30))
+            if position is None:
+                run(['python3', root/'x11.py', 'scroll', 'down'], check=True)
+            return position
+        return wait_for(shot, locate, tries=12)[0]
+
     text('15-plaza-gear-before-equip','unequipped',gear_actions)
-    click(*label('15-plaza-gear-before-equip','equip',gear_actions))
+    click(*artifact_button('15-plaza-gear-before-equip', 'equip'))
     text('16-plaza-gear-equipped','core: emberglass',gear_slots)
-    click(*label('16-plaza-gear-equipped','upgrade',gear_actions))
-    text('17-plaza-gear-upgraded','lv2',gear_slots)
-    def artifact_back(img):
-        back = word_button(img, {'back'}, (38, 560, 370, screen_height))
-        if back is None:
-            run(['python3', root/'x11.py', 'scroll', 'down'], check=True)
-        return back
-    back, _ = wait_for('17b-plaza-artifact-back', artifact_back, tries=8)
-    click(*back)
+    click(*artifact_button('16-plaza-gear-equipped', 'upgrade'))
+    def upgraded_core(img):
+        for line in ocr(img, (35, 160, 395, screen_height - 30), '6').lower().splitlines():
+            if 'core:' in line and 'emberglass' in line and 'lv2' in line.replace(' ', ''):
+                return True
+        run(['python3', root/'x11.py', 'scroll', 'up'], check=True)
+        return False
+    wait_for('17-plaza-gear-upgraded', upgraded_core)
+    click(*artifact_button('17b-plaza-artifact-back', 'back'))
     sleep(.7)
     for symbol,duration in [('d',1.88),('w',3.8),('e',.14)]:
         key(symbol,duration)
