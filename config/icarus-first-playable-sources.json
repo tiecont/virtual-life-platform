@@ -65,6 +65,11 @@
             4096
           ]
         ]
+      },
+      "colorReference": {
+        "intakeRelativePath": "wing/front | Mặt sau (mặt chính hiển thị huy hiệu vàng & ngọc ruby):.png",
+        "sha256": "801b8b3a06cba1bae66baf1059de3b43984b9fa60fe18d094ee8bc2f9cae21d4",
+        "scope": "Detached accessory color comparison in the private player"
       }
     },
     {
@@ -98,6 +103,11 @@
             512
           ]
         ]
+      },
+      "colorReference": {
+        "intakeRelativePath": "bow/left.png",
+        "sha256": "f5166e719fb6a8858f46a4cfc3f4269986384a69700d9cf3e88909cc2fde4ab3",
+        "scope": "Detached accessory color comparison in the private player"
       }
     }
   ],
