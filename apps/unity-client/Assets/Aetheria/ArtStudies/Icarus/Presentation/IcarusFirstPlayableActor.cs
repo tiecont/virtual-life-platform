@@ -20,6 +20,8 @@ namespace Aetheria.Icarus
     public sealed class IcarusFirstPlayableActor : MonoBehaviour
     {
         public enum ActionCue { Intro, Normal, Rage, Signature, Ultimate, Damage, Victory, Defeat }
+        public const float NormalReleaseSeconds = .57f;
+        public const float RageReleaseSeconds = .75f;
         public const float UltimateReleaseSeconds = 1.06f;
         internal const float UltimateImpactSeconds = UltimateReleaseSeconds + .30f;
 
@@ -67,8 +69,11 @@ namespace Aetheria.Icarus
         [SerializeField] private string revision;
         [SerializeField] private Transform forwardFrame;
         [SerializeField] private AnimationClip[] actionClips;
-        private readonly Queue<(ActionCue cue, Vector3? target)> pendingActions = new();
+        [SerializeField] private IcarusPrivateArrow privateArrow;
+        private readonly Queue<(ActionCue cue, Vector3? target, Action impact)> pendingActions = new();
         private float actionEndsAt, summonAt, ultimateImpactAt;
+        private int arrowState;
+        private float arrowClipLength;
         private Action presentUltimateImpact;
         private IcarusUltimateCinematic ultimateCinematic;
         private Vector3 offset;
@@ -90,6 +95,18 @@ namespace Aetheria.Icarus
             forwardFrame = modelFrame;
             actionClips = presentationClips;
             wingPose = wingArticulation;
+        }
+
+        public bool HasPrivateArrow => privateArrow != null && privateArrow.Ready;
+
+        public void BindPrivateArrow(IcarusPrivateArrow arrow) => privateArrow = arrow;
+
+        public void CancelPrivateArrow()
+        {
+            if (!HasPrivateArrow) return;
+            privateArrow.Cancel();
+            arrowState = 0;
+            pendingActions.Clear();
         }
 
         private GameObject Wings => assets[1].root;
@@ -176,6 +193,8 @@ namespace Aetheria.Icarus
         public void ReturnToIdle(bool resetPracticePosition)
         {
             pendingActions.Clear();
+            privateArrow?.Cancel();
+            arrowState = 0;
             actionEndsAt = 0;
             ultimateImpactAt = 0;
             presentUltimateImpact = null;
@@ -193,22 +212,29 @@ namespace Aetheria.Icarus
             offset = Vector3.zero;
         }
 
-        public void PlayAction(ActionCue cue, Vector3? target = null)
+        public void PlayAction(ActionCue cue, Vector3? target = null, Action presentImpact = null)
         {
-            if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)cue) return;
+            if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)cue)
+            {
+                presentImpact?.Invoke();
+                return;
+            }
             if (actionEndsAt == 0)
             {
-                StartAction(cue, target);
+                StartAction(cue, target, presentImpact);
                 return;
             }
             if (cue is ActionCue.Victory or ActionCue.Defeat)
             {
+                var committedShot = pendingActions.LastOrDefault(action => action.impact != null);
                 pendingActions.Clear();
-                pendingActions.Enqueue((cue, target));
+                if (committedShot.impact != null) pendingActions.Enqueue(committedShot);
+                pendingActions.Enqueue((cue, target, presentImpact));
             }
             else if (pendingActions.Count < 4 && (cue != ActionCue.Damage ||
                 !pendingActions.Any(action => action.cue == ActionCue.Damage)))
-                pendingActions.Enqueue((cue, target));
+                pendingActions.Enqueue((cue, target, presentImpact));
+            else presentImpact?.Invoke();
         }
 
         public void PlayCommittedUltimate(Vector3 target, VisualElement battleHud, bool reducedMotion, Action presentImpact)
@@ -217,16 +243,20 @@ namespace Aetheria.Icarus
             pendingActions.Clear();
             CompleteSummon();
             SetCommittedWingCue(reducedMotion);
-            StartAction(ActionCue.Ultimate, target);
+            privateArrow?.Complete();
             PresentPendingUltimateImpact();
-            presentUltimateImpact = presentImpact;
-            if (presentImpact != null) ultimateImpactAt = Time.time + UltimateImpactSeconds;
+            StartAction(ActionCue.Ultimate, target, HasPrivateArrow ? presentImpact : null);
+            if (!HasPrivateArrow && presentImpact != null)
+            {
+                presentUltimateImpact = presentImpact;
+                ultimateImpactAt = Time.time + UltimateImpactSeconds;
+            }
             if (reducedMotion) return;
             ultimateCinematic ??= gameObject.AddComponent<IcarusUltimateCinematic>();
             ultimateCinematic.Begin(Camera.main, forwardFrame, PracticeHeadHeight(), target, battleHud, presentImpact != null);
         }
 
-        private void StartAction(ActionCue cue, Vector3? target)
+        private void StartAction(ActionCue cue, Vector3? target, Action presentImpact)
         {
             animator.SetBool(Walking, false);
             if (target.HasValue)
@@ -240,7 +270,27 @@ namespace Aetheria.Icarus
                 Bow.SetActive(false);
                 summonAt = Time.time + .24f;
             }
-            animator.CrossFadeInFixedTime("Base Layer." + cue, .12f);
+            var state = "Base Layer." + cue;
+            animator.CrossFadeInFixedTime(state, .12f);
+            privateArrow?.Cancel();
+            var release = cue switch {
+                ActionCue.Normal => NormalReleaseSeconds,
+                ActionCue.Rage => RageReleaseSeconds,
+                ActionCue.Ultimate => UltimateReleaseSeconds,
+                _ => 0
+            };
+            if (HasPrivateArrow && target.HasValue && release > 0)
+            {
+                arrowState = Animator.StringToHash(state);
+                arrowClipLength = actionClips[(int)cue].length;
+                var travel = cue == ActionCue.Ultimate ? UltimateImpactSeconds - UltimateReleaseSeconds : .23f;
+                privateArrow.Load(target.Value, release, travel, presentImpact);
+            }
+            else
+            {
+                arrowState = 0;
+                presentImpact?.Invoke();
+            }
             actionEndsAt = Time.time + actionClips[(int)cue].length + .08f;
             PlayVoice(cue switch {
                 ActionCue.Intro => "entry", ActionCue.Normal => "attack", ActionCue.Rage => "skill",
@@ -272,6 +322,8 @@ namespace Aetheria.Icarus
         private void OnDisable()
         {
             pendingActions.Clear();
+            privateArrow?.Cancel();
+            arrowState = 0;
             actionEndsAt = 0;
             ultimateImpactAt = 0;
             presentUltimateImpact = null;
@@ -288,13 +340,22 @@ namespace Aetheria.Icarus
                 if (Time.unscaledTime >= revealUntil) FinishCommittedWingCue();
                 else if (!staticWingCue) wingPose.SampleCue(Time.unscaledTime - revealStartedAt);
             }
+            if (arrowState != 0 && privateArrow != null)
+            {
+                var state = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0) :
+                    animator.GetCurrentAnimatorStateInfo(0);
+                privateArrow.Tick(state.fullPathHash == arrowState ? state.normalizedTime * arrowClipLength : 0,
+                    actionEndsAt > 0 && Time.time >= actionEndsAt);
+            }
             if (actionEndsAt > 0 && Time.time >= actionEndsAt)
             {
+                privateArrow?.Complete();
+                arrowState = 0;
                 actionEndsAt = 0;
                 if (pendingActions.Count > 0)
                 {
                     var next = pendingActions.Dequeue();
-                    StartAction(next.cue, next.target);
+                    StartAction(next.cue, next.target, next.impact);
                 }
             }
             // Run only the provider's spring chains after the locomotion Animator.

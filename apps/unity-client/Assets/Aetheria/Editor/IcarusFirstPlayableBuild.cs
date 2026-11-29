@@ -38,7 +38,7 @@ namespace Aetheria.Editor
             public IcarusBowGripFit.Evidence gripFit;
             public IcarusRigidWingPose.Evidence wingArticulation;
             public string privateCinderWardenSha256 = WardenHash;
-            public string privateCinderScoreSha256;
+            public string privateCinderScoreSha256, privateSolarArrowSha256;
             public IcarusFirstPlayablePerformance.ClipEvidence[] actionClipEvidence;
             public string[] bodyClips, outstandingCombatClips, limitations;
             public double buildSeconds;
@@ -61,6 +61,18 @@ namespace Aetheria.Editor
                 if (!System.Text.RegularExpressions.Regex.IsMatch(scoreHash ?? "", "^[0-9a-f]{64}$"))
                     throw new ArgumentException("Provide the verified SHA-256 in " + scoreHashVariable);
                 RequireHash(score, scoreHash);
+            }
+            const string arrowPathVariable = "AETHERIA_ICARUS_SOLAR_ARROW";
+            const string arrowHashVariable = "AETHERIA_ICARUS_SOLAR_ARROW_SHA256";
+            string arrowArtwork = Environment.GetEnvironmentVariable(arrowPathVariable);
+            string arrowHash = Environment.GetEnvironmentVariable(arrowHashVariable);
+            if (!string.IsNullOrEmpty(arrowArtwork) || !string.IsNullOrEmpty(arrowHash))
+            {
+                arrowArtwork = RequireAbsolute(arrowPathVariable);
+                if (!System.Text.RegularExpressions.Regex.IsMatch(arrowHash ?? "", "^[0-9a-f]{64}$") ||
+                    !string.Equals(Path.GetExtension(arrowArtwork), ".png", StringComparison.OrdinalIgnoreCase))
+                    throw new ArgumentException("Provide the solar arrow PNG and its verified SHA-256.");
+                RequireHash(arrowArtwork, arrowHash);
             }
             string revision = Environment.GetEnvironmentVariable("AETHERIA_ICARUS_BUILD_REVISION");
             if (!System.Text.RegularExpressions.Regex.IsMatch(revision ?? "", "^[0-9a-f]{40}$"))
@@ -175,6 +187,8 @@ namespace Aetheria.Editor
                 wing.SetActive(false);
                 actor.Bind(animator, vrm, audio, bindings, revision, body.transform,
                     Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray(), wingPose);
+                if (!string.IsNullOrEmpty(arrowArtwork))
+                    StageSolarArrow(arrowArtwork, arrowHash, staging, actor, bow);
                 controller.InstallPrivateIcarus(actor);
                 if (actor.gameObject.scene != scene)
                     throw new InvalidDataException("Icarus was assembled outside the private arena scene.");
@@ -192,7 +206,7 @@ namespace Aetheria.Editor
                     path => path != PetArenaMvpSceneBuilder.ScenePath)).ToArray();
                 var report = ProjectBuild.Build(BuildTarget.StandaloneLinux64, executable, scenes);
                 var record = new AssemblyRecord {
-                    privateCinderScoreSha256 = scoreHash,
+                    privateCinderScoreSha256 = scoreHash, privateSolarArrowSha256 = arrowHash,
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
                     dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
                     wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",
@@ -315,6 +329,65 @@ namespace Aetheria.Editor
             foreach (var renderer in renderers)
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(slot => slot == source ? material : slot).ToArray();
             return source;
+        }
+
+        static void StageSolarArrow(string source, string digest, string staging,
+            IcarusFirstPlayableActor actor, GameObject bow)
+        {
+            var path = Stage(source, digest, staging + "/SolarArrow.png");
+            if (AssetImporter.GetAtPath(path) is not TextureImporter importer)
+                throw new InvalidDataException("The solar arrow did not import as a texture.");
+            importer.isReadable = true;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.maxTextureSize = 8192;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+            var texture = Asset<Texture2D>(path);
+            var pixels = texture.GetPixels32();
+            var transparent = pixels.Any(pixel => pixel.a < 16);
+            int minX = texture.width, minY = texture.height, maxX = -1, maxY = -1;
+            for (var index = 0; index < pixels.Length; index++)
+            {
+                var color = pixels[index];
+                if (transparent ? color.a < 16 : Mathf.Max(color.r, Mathf.Max(color.g, color.b)) < 32) continue;
+                var x = index % texture.width;
+                var y = index / texture.width;
+                minX = Mathf.Min(minX, x);
+                minY = Mathf.Min(minY, y);
+                maxX = Mathf.Max(maxX, x);
+                maxY = Mathf.Max(maxY, y);
+            }
+            int width = maxX - minX + 1, height = maxY - minY + 1;
+            if (width <= 0 || height <= 0 || width <= height)
+                throw new InvalidDataException("The solar arrow must contain a horizontal, visible shot on transparency or black.");
+            var textureWidth = texture.width;
+            var textureHeight = texture.height;
+            importer.isReadable = false;
+            importer.SaveAndReimport();
+            var shader = Asset<Shader>("Assets/Aetheria/ArtStudies/Icarus/PrivateSolarArrow.shader");
+            var material = new Material(shader) { name = "Icarus solar arrow" };
+            material.SetTexture("_BaseMap", Asset<Texture2D>(path));
+            material.SetVector("_Crop", new Vector4((float)minX / textureWidth, (float)minY / textureHeight,
+                (float)width / textureWidth, (float)height / textureHeight));
+            material.SetFloat("_MaskBlack", transparent ? 0 : 1);
+            material.SetFloat("_Aspect", (float)height / width);
+            AssetDatabase.CreateAsset(material, staging + "/SolarArrow.mat");
+
+            var stringRenderer = bow.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+                .Single(renderer => renderer.name == "BowString" && renderer.sharedMesh.blendShapeCount == 1);
+            var rest = stringRenderer.sharedMesh.vertices;
+            var deltas = new Vector3[rest.Length];
+            stringRenderer.sharedMesh.GetBlendShapeFrameVertices(0, 0, deltas, null, null);
+            var peak = deltas.Max(delta => delta.magnitude);
+            var nock = Enumerable.Range(0, rest.Length).Where(index => deltas[index].magnitude >= peak * .97f).ToArray();
+            var drawWeight = stringRenderer.sharedMesh.GetBlendShapeFrameWeight(0, 0);
+            if (peak <= .0001f || nock.Length == 0 || drawWeight <= 0)
+                throw new InvalidDataException("The native bowstring has no measured nock.");
+            var effect = actor.gameObject.AddComponent<IcarusPrivateArrow>();
+            effect.Bind(material, stringRenderer, nock.Aggregate(Vector3.zero, (sum, index) => sum + rest[index]) / nock.Length,
+                nock.Aggregate(Vector3.zero, (sum, index) => sum + deltas[index]) / nock.Length, drawWeight);
+            actor.BindPrivateArrow(effect);
         }
 
         static string RequireAbsolute(string variable)

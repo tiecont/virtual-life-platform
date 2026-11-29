@@ -33,6 +33,7 @@ namespace Aetheria.PetArena.Presentation
         private bool terminalExitOnly;
         private string exitLabel;
         private CoopNativeView previous;
+        private uint presentationAdmission;
         private Label ultimateCue;
         private float ultimateCueUntil;
         private ArenaAudioDirector battleAudio;
@@ -85,6 +86,8 @@ namespace Aetheria.PetArena.Presentation
             else if (battleAudio != null) battleAudio.StopAll();
             var stage = GetComponent<PetArenaMvpController>();
             stage?.ResetPrivateEncounter();
+            stage?.FirstPlayableIcarus?.CancelPrivateArrow();
+            presentationAdmission++;
             session = admitted;
             returnToHub = returnAction;
             exitLabel = returnLabel;
@@ -168,9 +171,27 @@ namespace Aetheria.PetArena.Presentation
             var actor = stage?.FirstPlayableIcarus;
             bool privateSolo = actor != null && view.RulesetId == CoopNativeView.FunctionalSoloRuleset;
             bool isIcarus = privateSolo && view.Own.PetId == Aetheria.Icarus.IcarusSignaturePresentation.PetId;
-            bool committedUltimate = isIcarus && state.ReceiptId != null && state.HasCommittedUltimate;
+            bool freshReceipt = previous != null && view.Version == previous.Version + 1 && state.ReceiptId != null;
+            bool committedUltimate = isIcarus && freshReceipt && state.HasCommittedUltimate;
+            bool phaseChanged = freshReceipt && view.BossState.Phase > previous.BossState.Phase;
+            bool targetAffected = freshReceipt && (phaseChanged ||
+                view.BossState.Health < previous.BossState.Health || view.BossState.Shield < previous.BossState.Shield);
+            bool committedNormal = freshReceipt && view.JewelFeedback.Any(effect =>
+                effect.Kind == "sword-damage" && effect.Seat == view.You);
+            bool usesArrow = isIcarus && actor.HasPrivateArrow && (committedNormal ||
+                state.CommittedCoopAction == CoopNativeIntent.Skill);
+            Action arrowImpact = null;
+            if (usesArrow && targetAffected)
+            {
+                var admission = presentationAdmission;
+                arrowImpact = () =>
+                {
+                    if (this != null && admission == presentationAdmission && !leaving)
+                        stage.PresentPrivateBowImpact(phaseChanged);
+                };
+            }
             stage?.PresentPrivateNativeCombat(previous, view,
-                state.ReceiptId != null && state.HasCommittedFireZone, committedUltimate);
+                freshReceipt && state.HasCommittedFireZone, committedUltimate || arrowImpact != null);
             if (privateSolo)
             {
                 actor.gameObject.SetActive(isIcarus);
@@ -183,21 +204,18 @@ namespace Aetheria.PetArena.Presentation
                             actor.PlayAction(Cue.Intro);
                             break;
                         case CoopNativeIntent.Skill:
-                            actor.PlayAction(Cue.Rage, stage.CampaignEffectPosition);
+                            actor.PlayAction(Cue.Rage, stage.CampaignEffectPosition, arrowImpact);
                             break;
                         case CoopNativeIntent.Signature:
                             actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
                             break;
                         case CoopNativeIntent.Ultimate:
                         {
-                            bool phaseChanged = view.BossState.Phase > previous.BossState.Phase;
-                            bool impactCommitted = phaseChanged || view.BossState.Health < previous.BossState.Health ||
-                                view.BossState.Shield < previous.BossState.Shield;
-                            var admitted = session;
+                            var admission = presentationAdmission;
                             actor.PlayCommittedUltimate(stage.CampaignEffectPosition, document?.rootVisualElement,
-                                WorldPresentationSettings.ReducedMotion, impactCommitted ? () =>
+                                WorldPresentationSettings.ReducedMotion, targetAffected ? () =>
                                 {
-                                    if (this != null && session == admitted)
+                                    if (this != null && admission == presentationAdmission && !leaving)
                                         stage.PresentPrivateUltimateImpact(phaseChanged);
                                 } : null);
                             break;
@@ -207,8 +225,8 @@ namespace Aetheria.PetArena.Presentation
                             actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
                             break;
                         default:
-                            if (view.JewelFeedback.Any(effect => effect.Kind == "sword-damage" && effect.Seat == view.You))
-                                actor.PlayAction(Cue.Normal, stage.CampaignEffectPosition);
+                            if (committedNormal)
+                                actor.PlayAction(Cue.Normal, stage.CampaignEffectPosition, arrowImpact);
                             break;
                     }
                     if (view.Terminal)
@@ -257,7 +275,8 @@ namespace Aetheria.PetArena.Presentation
                     if (!PlayBossAudio(previous, view))
                     {
                         if (feedback != null) battleAudio?.Play(ArenaAudioCue.UiConfirm);
-                        else if (view.BossState.Health < previous.BossState.Health) battleAudio?.Play(ArenaAudioCue.Attack);
+                        else if (!committedUltimate && arrowImpact == null && view.BossState.Health < previous.BossState.Health)
+                            battleAudio?.Play(ArenaAudioCue.Attack);
                     }
                 }
             }
@@ -515,6 +534,7 @@ namespace Aetheria.PetArena.Presentation
             var exit = returnToHub;
             if (exit == null || recovering || leaving) return;
             leaving = true;
+            GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus?.CancelPrivateArrow();
             Refresh();
             exit();
         }
@@ -552,6 +572,8 @@ namespace Aetheria.PetArena.Presentation
             recovering = true;
             if (!renewal)
             {
+                presentationAdmission++;
+                GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus?.CancelPrivateArrow();
                 selected = -1;
                 Refresh();
             }

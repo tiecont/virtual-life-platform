@@ -166,7 +166,7 @@ namespace Aetheria.PetArena.Presentation
             PlayWarden(wardenIdle);
         }
 
-        private void PresentPrivatePracticeCombat(ArenaAction action, ArenaActionResult result)
+        private void PresentPrivatePracticeCombat(ArenaAction action, ArenaActionResult result, bool stagedShot)
         {
             if (firstPlayableIcarus == null) return;
             var effects = PrivateEffects();
@@ -179,16 +179,7 @@ namespace Aetheria.PetArena.Presentation
                 return;
             }
 
-            if (result.Damage > 0)
-            {
-                effects.NotifyAttack(ArenaElement.Fire, CampaignEffectPosition);
-                PlayWarden(wardenHit);
-            }
-            if (result.Retaliation > 0)
-            {
-                if (ShowingWarden) retaliateAt = Time.unscaledTime + wardenHit.length * .6f;
-                else effects.NotifyImpact(playerRoot.position + Vector3.up * .8f);
-            }
+            if (!stagedShot) PresentPrivatePracticeImpact(result);
             var victory = battle.Phase == ArenaPhase.Victory;
             if (victory && ShowingWarden)
             {
@@ -215,6 +206,18 @@ namespace Aetheria.PetArena.Presentation
             retaliateAt = 0;
             effects.BeginCombat(ArenaCombatScore.None);
             effects.Audio.Play(wardenDown ? ArenaAudioCue.Victory : ArenaAudioCue.Defeat);
+        }
+
+        private void PresentPrivatePracticeImpact(ArenaActionResult result)
+        {
+            if (result.Damage > 0)
+            {
+                PrivateEffects().NotifyAttack(ArenaElement.Fire, CampaignEffectPosition);
+                PlayWarden(wardenHit);
+            }
+            if (result.Retaliation <= 0) return;
+            if (ShowingWarden) retaliateAt = Time.unscaledTime + wardenHit.length * .6f;
+            else PrivateEffects().NotifyImpact(playerRoot.position + Vector3.up * .8f);
         }
 
         private void ProjectWardenSurface(int burnTurns, uint burnDamage, int phase, bool defeated)
@@ -255,7 +258,7 @@ namespace Aetheria.PetArena.Presentation
         }
 
         internal void PresentPrivateNativeCombat(CoopNativeView before, CoopNativeView view,
-            bool committedFireZone, bool committedUltimate)
+            bool committedFireZone, bool delayedBowImpact)
         {
             if (firstPlayableIcarus == null || view.RulesetId != CoopNativeView.FunctionalSoloRuleset) return;
             ShowCinderWarden(view.BossId == WardenId);
@@ -277,12 +280,12 @@ namespace Aetheria.PetArena.Presentation
                 PlayWarden(wardenAttack);
                 effects.Vfx.Impact(playerRoot.position + Vector3.up * .8f);
             }
-            else if (!view.Terminal && (warning || !committedUltimate && view.BossState.Phase > before.BossState.Phase))
+            else if (!view.Terminal && (warning || !delayedBowImpact && view.BossState.Phase > before.BossState.Phase))
                 PlayWarden(wardenSkill);
-            else if (!committedUltimate && view.BossState.Health < before.BossState.Health)
+            else if (!delayedBowImpact && view.BossState.Health < before.BossState.Health)
                 PlayWarden(wardenHit);
 
-            if (!committedUltimate && view.BossState.DotTurns > 0 && view.BossState.Health < before.BossState.Health)
+            if (!delayedBowImpact && view.BossState.DotTurns > 0 && view.BossState.Health < before.BossState.Health)
                 effects.Vfx.AttackImpact(ArenaElement.Fire, CampaignEffectPosition, ArenaImpactStrength.Weak);
             if (warning && !view.Terminal) effects.Vfx.BossWarning(playerRoot.position);
             if (committedFireZone && view.FireZoneActiveTurns > 0)
@@ -290,6 +293,13 @@ namespace Aetheria.PetArena.Presentation
                 effects.Audio.Play(ArenaAudioCue.FireZone);
                 effects.Vfx.PlayElement(ArenaElement.Fire, CampaignEffectPosition);
             }
+        }
+
+        internal void PresentPrivateBowImpact(bool phaseChanged)
+        {
+            if (this == null || !isActiveAndEnabled) return;
+            PlayWarden(phaseChanged ? wardenSkill : wardenHit);
+            PrivateEffects().NotifyAttack(ArenaElement.Fire, CampaignEffectPosition);
         }
 
         internal void PresentPrivateUltimateImpact(bool phaseChanged)

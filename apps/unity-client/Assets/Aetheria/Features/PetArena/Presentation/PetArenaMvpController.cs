@@ -217,19 +217,22 @@ namespace Aetheria.PetArena.Presentation
             {
                 AppendLog(result.Message + "  Damage " + result.Damage +
                     (result.Retaliation > 0 ? " / retaliation " + result.Retaliation : string.Empty));
+                bool stagedShot = firstPlayableIcarus != null && firstPlayableIcarus.HasPrivateArrow &&
+                    result.Damage > 0 && (action is ArenaAction.Normal or ArenaAction.Rage);
                 if (firstPlayableIcarus != null)
                 {
                     var cue = action switch {
                         ArenaAction.Intro => Cue.Intro, ArenaAction.Signature => Cue.Signature,
                         ArenaAction.Rage => Cue.Rage, _ => Cue.Normal
                     };
-                    firstPlayableIcarus.PlayAction(cue, cue == Cue.Intro ? null : CampaignEffectPosition);
+                    firstPlayableIcarus.PlayAction(cue, cue == Cue.Intro ? null : CampaignEffectPosition,
+                        stagedShot ? () => PresentPrivatePracticeImpact(result) : null);
                     if (battle.Terminal)
                         firstPlayableIcarus.PlayAction(battle.Phase == ArenaPhase.Victory ? Cue.Victory : Cue.Defeat);
                     else if (result.Retaliation > 0)
                         firstPlayableIcarus.PlayAction(Cue.Damage);
                 }
-                PresentPrivatePracticeCombat(action, result);
+                PresentPrivatePracticeCombat(action, result, stagedShot);
                 if (action == ArenaAction.Signature && !reducedMotion) presentationPulse = .28f;
                 if (action == ArenaAction.Intro)
                     status = "Icarus enters. Select a skill or press N for a normal attack.";
