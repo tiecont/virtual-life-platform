@@ -11,6 +11,7 @@ namespace Aetheria.Icarus
 {
     internal sealed class IcarusFirstPlayableGallery
     {
+        private const int InspectionLayer = 31;
         private readonly GameObject body, wing, bow;
         private readonly Animator animator;
 
@@ -26,12 +27,15 @@ namespace Aetheria.Icarus
         {
             if (!Path.IsPathFullyQualified(output) || Directory.Exists(output) || File.Exists(output))
                 throw new IOException("Provide a fresh Icarus visual inspection directory.");
-            if (!animator.isInitialized)
-                throw new InvalidOperationException("Capture requires an evaluated Icarus animator.");
+            if (!animator.isInitialized || !animator.GetCurrentAnimatorStateInfo(0).IsName("Idle") ||
+                animator.IsInTransition(0))
+                throw new InvalidOperationException("Capture requires Icarus to be in the idle state.");
+            var idle = animator.GetCurrentAnimatorClipInfo(0).Single().clip;
             Directory.CreateDirectory(output);
             const int size = 960;
             var camera = new GameObject("Private Icarus inspection camera").AddComponent<Camera>();
             camera.enabled = false;
+            camera.cullingMask = 1 << InspectionLayer;
             camera.orthographic = true;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(.09f, .10f, .13f);
@@ -41,14 +45,20 @@ namespace Aetheria.Icarus
             var supersampled = new RenderTexture(size * 2, size * 2, 24) { filterMode = FilterMode.Bilinear };
             var pixels = new Texture2D(size, size, TextureFormat.RGB24, false);
             bool wingActive = wing.activeSelf, bowActive = bow.activeSelf;
+            var currentPose = body.GetComponentsInChildren<Transform>(true)
+                .Select(joint => (joint, joint.localPosition, joint.localRotation)).ToArray();
+            var layers = body.GetComponentsInChildren<Renderer>(true).Select(renderer => renderer.gameObject).Distinct()
+                .Select(surface => (surface, surface.layer)).ToArray();
             var snapshots = new List<(SkinnedMeshRenderer source, GameObject surface, Mesh mesh)>();
             var activeTarget = RenderTexture.active;
             try
             {
                 wing.SetActive(true);
                 bow.SetActive(true);
-                // These camera renders share a player-loop frame. Bake the current
-                // skin matrices once so the body and sockets use the same evaluated pose.
+                idle.SampleAnimation(animator.gameObject, 0);
+                foreach (var (surface, _) in layers) surface.layer = InspectionLayer;
+                // These synchronous renders share a player-loop frame. Bake the sampled
+                // skin matrices once so the skin and the rigid attachments use the same pose.
                 foreach (var skin in body.GetComponentsInChildren<SkinnedMeshRenderer>().Where(skin => skin.enabled))
                 {
                     var mesh = new Mesh { name = skin.name + " inspection pose" };
@@ -116,9 +126,13 @@ namespace Aetheria.Icarus
                 var grip = bow.transform.Find("BowHandleContact");
                 var gripBounds = new Bounds(grip != null ? grip.position : bow.transform.position,
                     Vector3.one * height * .16f);
-                Still("assembly-grip", gripBounds, faces[3]);
-                Still("assembly-grip-inside", gripBounds, -bow.transform.right + faces[0] * .25f);
-                Still("assembly-grip-outside", gripBounds, bow.transform.right + faces[0] * .25f);
+                var side = Mathf.Sign(Vector3.Dot(bow.transform.parent.position - body.transform.position, body.transform.right));
+                var outside = body.transform.right * side;
+                var gripFront = outside + faces[0] * .70f - Vector3.up * .12f;
+                var gripRear = outside - faces[0] * .85f - Vector3.up * .42f;
+                Still("assembly-grip", gripBounds, gripFront);
+                Still("assembly-grip-inside", gripBounds, gripRear);
+                Still("assembly-grip-outside", gripBounds, outside);
             }
             finally
             {
@@ -130,6 +144,8 @@ namespace Aetheria.Icarus
                     UnityEngine.Object.Destroy(surface);
                     UnityEngine.Object.Destroy(mesh);
                 }
+                foreach (var (surface, layer) in layers) surface.layer = layer;
+                foreach (var (joint, position, rotation) in currentPose) joint.SetLocalPositionAndRotation(position, rotation);
                 wing.SetActive(wingActive);
                 bow.SetActive(bowActive);
                 target.Release();
