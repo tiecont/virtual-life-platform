@@ -17,6 +17,7 @@ namespace Aetheria.PetArena.Vfx
         private ArenaAudioSettings settings;
         private AudioSource[] voices;
         private AudioSource musicSource;
+        private AudioClip privateBossScore;
         private AudioSource ambienceSource;
         private Transform audioRoot;
         private AudioClip[] cueFallbacks;
@@ -97,6 +98,8 @@ namespace Aetheria.PetArena.Vfx
         {
             library = audioLibrary;
         }
+
+        public void SetPrivateBossScore(AudioClip clip) => privateBossScore = clip;
 
         public bool ApplySettings()
         {
@@ -256,6 +259,7 @@ namespace Aetheria.PetArena.Vfx
         {
             if (value == ArenaCombatScore.None) return null;
             EnsureInitialized();
+            if (value == ArenaCombatScore.Boss && privateBossScore != null) return privateBossScore;
             if (library != null && library.TryGetMusic(value, out var overrideClip, out _) &&
                 overrideClip != null)
                 return overrideClip;

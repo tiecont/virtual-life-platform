@@ -6,7 +6,7 @@ import {setTimeout as pause} from 'node:timers/promises';
 
 const encounter='lantern-necropolis-regular';
 
-export async function prepareGhostNatureMap(pool,directory,stopped,level){
+export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=false){
  const ready=join(directory,'nature-guest-ready');
  const deadline=Date.now()+60_000;
  for(;;){
@@ -31,14 +31,17 @@ export async function prepareGhostNatureMap(pool,directory,stopped,level){
  // receives the unmodified published opponent, allocation and starter stats.
  await pool.query('INSERT INTO pet_wave_one_map_clears(account_id,map_id) VALUES($1,$2)',
   [account.account_id,'stormcoil-fields']);
- if(level!==1){
+ if(icarus){
+  assert.equal(level,60);
+  await pool.query("INSERT INTO pet_wave_one_owned(account_id,pet_id,level,exp,source) VALUES($1,'pet-v3-fire-icarus',$2,0,'gacha')",[account.account_id,level]);
+ }else if(level!==1){
   assert.equal(level,60);
   const boosted=await pool.query("UPDATE pet_wave_one_owned SET level=$2 WHERE account_id=$1 AND pet_id='fire-coalwhisk'",
    [account.account_id,level]);
   assert.equal(boosted.rowCount,1);
  }
- const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:'Ghost chapter access only',owned,
-  playerLevel:level,levelFixture:level===1?null:'Coalwhisk at supported level 60 with published growth'};
+ const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:icarus?'Private owned Icarus and Ghost chapter access':'Ghost chapter access only',owned,
+  playerLevel:level,levelFixture:icarus?'Private test-owned Icarus level 60, published growth':level===1?null:'Coalwhisk at supported level 60 with published growth'};
 
  await writeFile(join(directory,'nature-map-access.json'),JSON.stringify(fixture,null,2)+'\n',{mode:0o600});
  await writeFile(join(directory,'nature-map-access-ready'),'fixture recorded\n',{mode:0o600});
@@ -142,55 +145,73 @@ export async function verifyGhostNatureReceipt(pool,directory,published,fixture,
  await writeFile(join(directory,'solo-shared-nature-verification.json'),JSON.stringify(verified,null,2)+'\n',{mode:0o600});
 }
 
-export async function verifyGhostAdvancedReceipts(pool,directory,published,fixture,bundle,candidate){
+export async function verifyGhostAdvancedReceipts(pool,directory,published,fixture,bundle,candidate,encounterDurationFixture,complete){
  const read=async name=>JSON.parse(await readFile(join(directory,name),'utf8'));
  const player=await read('native-facts.json');
- assert.equal(player.status,'ok');
+ assert.equal(player.status,complete?'ok':'partial');
  assert.equal(player.ruleset,'arena8-functional-pve');
  assert.equal(player.participantCount,1);
- const {samples}=await read('advanced-samples.json');
- assert.deepEqual(samples.map(sample=>sample.kind),['chill-armed','chill-consumed','astral-upgrade']);
+ const {samples,encounterMaxHp}=await read('advanced-samples.json');
+ if(encounterDurationFixture)assert.equal(encounterMaxHp,encounterDurationFixture.fixtureMaxHp);
+ assert.equal(bundle.bosses.find(boss=>boss.regular?.id===encounter).regular.maxHp,encounterMaxHp);
+ assert.ok(complete?samples.length===3:samples.length>=1&&samples.length<=2);
+ assert.deepEqual(samples.map(sample=>sample.kind),['chill-armed','chill-consumed','astral-upgrade'].slice(0,samples.length));
  const [armed,consumed,astral]=samples;
  assert.ok(bundle.advancedJewels.frostReductionPm.includes(armed.value));
- assert.equal(consumed.value,armed.value);
- assert.equal(consumed.afterChill,0);
- const sameReceipt=armed.version===consumed.version;
- if(sameReceipt){
-  assert.equal(armed.afterChill,0);
-  assert.equal(armed.receiptId,consumed.receiptId);
- }else{
-  assert.equal(armed.afterChill,armed.value);
-  assert.equal(consumed.beforeChill,armed.value);
-  assert.equal(consumed.first,-1);
- }
  const matched=await receiptEvents(pool,player.matchId,armed.version);
- const applied=await receiptEvents(pool,player.matchId,consumed.version);
  const frostSizes=Array.from({length:62},(_,index)=>index+3).filter(size=>
   bundle.advancedJewels.frostReductionPm[Math.min(size,5)-3]===armed.value);
  const possibleArms=new Set(frostSizes.map(size=>nativeEventHash('matched-frost',0,size)));
  const frostMatch=matched.find(row=>possibleArms.has(row.hash));
- const frostConsumed=applied.find(row=>row.hash===nativeEventHash('chill-consumed',null,consumed.value));
- assert.ok(frostMatch&&frostConsumed,'Expected journal commitments to matching and consuming Frost');
- assert.ok(!sameReceipt||frostMatch.event_index<frostConsumed.event_index);
- assert.ok(astral.value>=2&&astral.cell>=0&&astral.cell<64);
- assert.equal(astral.afterMultipliers[astral.cell],astral.value);
- const earlyMax=Math.max(...bundle.multiplier.schedule.filter(stage=>stage.from<=astral.beforeTurn)
-  .flatMap(stage=>stage.tiers.map(row=>row.multiplier)));
- assert.ok(astral.value<=earlyMax);
- assert.deepEqual(samples.map(sample=>sample.hudLabel),
-  ['−'+armed.value/10+'%','−'+armed.value/10+'%','×'+astral.value]);
+ assert.ok(frostMatch,'Expected a committed Frost match');
+ assert.equal(armed.hudLabel,'−'+armed.value/10+'%');
+ const journalOrder={frostMatch};
+ if(consumed){
+  assert.equal(consumed.value,armed.value);
+  assert.equal(consumed.afterChill,0);
+  assert.equal(consumed.hudLabel,armed.hudLabel);
+  const sameReceipt=armed.version===consumed.version;
+  if(sameReceipt){
+   assert.equal(armed.afterChill,0);
+   assert.equal(armed.receiptId,consumed.receiptId);
+  }else{
+   assert.equal(armed.afterChill,armed.value);
+   assert.equal(consumed.beforeChill,armed.value);
+   assert.equal(consumed.first,-1);
+  }
+  const applied=sameReceipt?matched:await receiptEvents(pool,player.matchId,consumed.version);
+  const frostConsumed=applied.find(row=>row.hash===nativeEventHash('chill-consumed',null,consumed.value));
+  assert.ok(frostConsumed,'Expected a committed Chill consumption');
+  assert.ok(!sameReceipt||frostMatch.event_index<frostConsumed.event_index);
+  Object.assign(journalOrder,{frostConsumed,sameReceipt});
+ }else assert.equal(armed.afterChill,armed.value);
+ if(astral){
+  assert.ok(astral.value>=2&&astral.cell>=0&&astral.cell<64);
+  assert.equal(astral.afterMultipliers[astral.cell],astral.value);
+  assert.equal(astral.hudLabel,'×'+astral.value);
+  const amplified=await receiptEvents(pool,player.matchId,astral.version);
+  const astralGroups=new Set(Array.from({length:62},(_,index)=>nativeEventHash('matched-astral',0,index+3)));
+  const astralMatch=amplified.find(row=>astralGroups.has(row.hash));
+  const astralUpgrade=amplified.find(row=>row.event_index>astralMatch?.event_index
+   &&row.hash===nativeEventHash('astral-upgrade',0,astral.value));
+  assert.ok(astralMatch&&astralUpgrade,'Expected journal commitments to matching and upgrading Astral');
+  const earlyMax=Math.max(...bundle.multiplier.schedule.filter(stage=>stage.from<=astral.beforeTurn)
+   .flatMap(stage=>stage.tiers.map(row=>row.multiplier)));
+  assert.ok(astral.value<=earlyMax);
+  Object.assign(journalOrder,{astralMatch,astralUpgrade});
+ }
 
  const {rows:[match]}=await pool.query(
   `SELECT account_id,content_hash,level::int AS level,functional_config_version::int AS version,functional_config_digest AS digest,
      functional_allocation->>'bossId' AS encounter FROM platform_native_arena8_matches WHERE match_id=$1`,[player.matchId]);
  assert.deepEqual(match,{
-  account_id:fixture.accountId,content_hash:astral.contentHash,level:fixture.playerLevel,
+  account_id:fixture.accountId,content_hash:armed.contentHash,level:fixture.playerLevel,
   version:published.version,digest:published.digest,encounter,
  });
  const {rows:receipts}=await pool.query(
   `SELECT committed_version::int AS version,actor_id,command_id,encode(receipt_hash,'hex') AS hash
-     FROM game_native_receipts WHERE match_id=$1 ORDER BY committed_version`,[player.matchId]);
- assert.deepEqual(receipts.map(row=>row.version),Array.from({length:astral.version},(_,index)=>index+1));
+     FROM game_native_receipts WHERE match_id=$1 AND committed_version<=$2 ORDER BY committed_version`,[player.matchId,player.version]);
+ assert.deepEqual(receipts.map(row=>row.version),Array.from({length:player.version},(_,index)=>index+1));
  assert.ok(receipts.every(row=>row.actor_id===fixture.accountId));
  const known=new Set(bundle.board.functionalTiles.spawnWeights.map(row=>row.kind));
  const frames=[];
@@ -200,10 +221,11 @@ export async function verifyGhostAdvancedReceipts(pool,directory,published,fixtu
   assert.equal(sample.contentHash,match.content_hash);
   assert.equal(sample.version,sample.beforeVersion+1);
   assert.equal(receipts[sample.version-1].command_id,commandUuid(sample.receiptId));
-  for(const board of [sample.beforeKinds,sample.afterKinds]){
-   assert.equal(board.length,64);
-   assert.ok(board.every(kind=>known.has(kind)||kind===null&&['won','lost'].includes(sample.phase)));
-  }
+  assert.equal(sample.beforeKinds.length,64);
+  assert.equal(sample.afterKinds.length,64);
+  assert.ok(sample.beforeKinds.every(kind=>known.has(kind)));
+  const terminal=['won','lost'].includes(sample.phase);
+  assert.ok(sample.afterKinds.every(kind=>known.has(kind)||terminal&&(kind===null||kind==='')));
   for(const multipliers of [sample.beforeMultipliers,sample.afterMultipliers])
    assert.equal(multipliers.length,64);
   const name='advanced-solo-'+sample.kind+'.png';
@@ -213,11 +235,14 @@ export async function verifyGhostAdvancedReceipts(pool,directory,published,fixtu
   assert.equal(image.readUInt32BE(20),720);
   frames.push({name,sha256:createHash('sha256').update(image).digest('hex')});
  }
- assert.equal(astral.version,player.version);
- const verified={candidate,match,mapAccess:fixture.purpose,clearedMapFixture:fixture.mapClear,
+ assert.ok(samples.at(-1).version<=player.version);
+ if(complete)assert.equal(astral.version,player.version);
+ const qualification=encounterDurationFixture?'extended-duration-technical':'authored-encounter';
+ const verified={result:complete?'PASS':'PARTIAL',candidate,qualification,match,mapAccess:fixture.purpose,clearedMapFixture:fixture.mapClear,
   playerLevel:fixture.playerLevel,levelFixture:fixture.levelFixture,
-  samples,journalOrder:{frostMatch,frostConsumed,sameReceipt},receipts,frames};
- await writeFile(join(directory,'solo-shared-frost-astral-verification.json'),JSON.stringify(verified,null,2)+'\n',{mode:0o600});
+  encounterDurationFixture,samples,journalOrder,receipts,frames};
+ await writeFile(join(directory,complete?'solo-shared-frost-astral-verification.json':'solo-shared-frost-astral-partial.json'),
+  JSON.stringify(verified,null,2)+'\n',{mode:0o600});
 }
 
 export async function verifyGhostUltimateReceipt(pool,directory,published,fixture,bundle,candidate){
@@ -234,7 +259,11 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.equal(sample.guardTurns,sample.beforeVersion-1);
  assert.equal(sample.turnTimeoutMilliseconds,15000);
  assert.equal(sample.refreshSuppressed,true);
+ assert.equal(sample.refreshedVersion,sample.version);
+ assert.ok(sample.committedDeadlineUnixMs>0);
+ assert.equal(sample.refreshedDeadlineUnixMs,sample.committedDeadlineUnixMs);
  assert.equal(sample.hudLabel,'Ultimate Skill');
+ if(fixture.purpose==='Private owned Icarus and Ghost chapter access') assert.equal(sample.pet,'pet-v3-fire-icarus');
  const pet=bundle.pets.find(row=>row.id===sample.pet);
  const ultimate=bundle.skills.find(row=>row.id===pet.ultimate);
  assert.equal(sample.ability,ultimate.id);
@@ -244,6 +273,47 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.ok(sample.cooldownAfter>0&&sample.cooldownAfter<=ultimate.cooldownTurns);
  assert.ok(sample.bossHealthAfter<sample.bossHealthBefore);
 
+ const receipt=await verifyGhostAbilityJournal(pool,sample,published,fixture);
+ const frames=await committedFrames(directory,'ultimate-solo');
+ await writeFile(join(directory,'solo-shared-ultimate-verification.json'),
+  JSON.stringify({candidate,receipt,mapAccess:fixture.purpose,playerLevel:fixture.playerLevel,levelFixture:fixture.levelFixture,sample,frames},null,2)+'\n',{mode:0o600});
+}
+
+export async function verifyGhostFireZoneReceipt(pool,directory,published,fixture,bundle,candidate){
+ const read=async name=>JSON.parse(await readFile(join(directory,name),'utf8'));
+ const player=await read('native-facts.json');
+ const sample=await read('fire-zone-receipt.json');
+ assert.equal(player.status,'ok');
+ assert.equal(player.ruleset,'arena8-functional-pve');
+ assert.equal(player.participantCount,1);
+ assert.equal(player.boardTiles,64);
+ assert.equal(sample.matchId,player.matchId);
+ assert.equal(sample.version,player.version);
+ assert.equal(sample.configDigest,published.digest);
+ assert.equal(sample.version,sample.beforeVersion+1);
+ assert.equal(sample.refreshedVersion,sample.version);
+ assert.ok(sample.committedDeadlineUnixMs>0);
+
+ assert.equal(sample.pet,'pet-v3-fire-icarus');
+ const pet=bundle.pets.find(row=>row.id===sample.pet);
+ const ability=bundle.skills.find(row=>row.id===pet.fireZone);
+ assert.equal(ability.kind,'fire-zone');
+ assert.equal(ability.effect.kind,'damage-over-time');
+ assert.equal(sample.ability,ability.id);
+ assert.equal(sample.manaBefore-sample.manaAfter,ability.manaCost);
+ assert.ok(sample.cooldownAfter>0&&sample.cooldownAfter<=ability.cooldownTurns);
+ assert.equal(sample.activeTurns,ability.effect.durationTurns-1);
+ assert.equal(sample.hudLabel,'Fire Zone · '+sample.activeTurns+(sample.activeTurns===1?' turn':' turns'));
+ // The projected zone is the engine's centered four-by-four region on the eight-by-eight board.
+ assert.deepEqual(sample.cells,Array.from({length:16},(_,index)=>18+Math.floor(index/4)*8+index%4));
+
+ const receipt=await verifyGhostAbilityJournal(pool,sample,published,fixture);
+ const frames=await committedFrames(directory,'fire-zone-solo');
+ await writeFile(join(directory,'solo-shared-fire-zone-verification.json'),
+  JSON.stringify({candidate,receipt,mapAccess:fixture.purpose,playerLevel:fixture.playerLevel,sample,frames},null,2)+'\n',{mode:0o600});
+}
+
+async function verifyGhostAbilityJournal(pool,sample,published,fixture){
  const {rows:[receipt]}=await pool.query(
   `SELECT m.account_id,m.content_hash,m.level::int AS level,m.functional_config_version::int AS version,m.functional_config_digest AS digest,
      m.functional_allocation->>'bossId' AS encounter,r.actor_id,encode(r.receipt_hash,'hex') AS hash,
@@ -260,15 +330,18 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.equal(receipt.encounter,encounter);
  assert.equal(receipt.receipt_count,sample.version);
 
+ return receipt;
+}
+
+async function committedFrames(directory,prefix){
  const frames=[];
- for(const name of ['ultimate-solo-01-ready.png','ultimate-solo-02-committed.png']){
+ for(const name of ['01-ready','02-committed','03-readmitted'].map(suffix=>prefix+'-'+suffix+'.png')){
   const image=await readFile(join(directory,name));
   assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(image.readUInt32BE(16),1280);
   assert.equal(image.readUInt32BE(20),720);
   frames.push({name,sha256:createHash('sha256').update(image).digest('hex')});
  }
- assert.notEqual(frames[0].sha256,frames[1].sha256);
- await writeFile(join(directory,'solo-shared-ultimate-verification.json'),
-  JSON.stringify({candidate,receipt,mapAccess:fixture.purpose,playerLevel:fixture.playerLevel,levelFixture:fixture.levelFixture,sample,frames},null,2)+'\n',{mode:0o600});
+ assert.equal(new Set(frames.map(frame=>frame.sha256)).size,frames.length);
+ return frames;
 }

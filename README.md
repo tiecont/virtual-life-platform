@@ -36,6 +36,10 @@ Prism Sanctum.
 Closing the player removes the disposable campaign.
 [Build prerequisites and campaign controls](apps/unity-client/README.md#play-the-functional-solo-campaign)
 
+For the private **Icarus vs. Cinder Warden** build, point `AETHERIA_ICARUS_PLAYER_OUTPUT` at the extracted player directory containing `Aetheria`. Run `pnpm play:linux:functional --icarus-cinder-campaign` from this checkout. The launcher uses local Docker, the validated shared-jewel bundle and the Rust binary under `artifacts/rust/target/debug`. Set `AETHERIA_ICARUS_RUNTIME` to use the matching packaged binary. Enter Central Plaza as a guest, choose Icarus under Pet collection and open Cinder Terraces. The arena roster starts with level 60 Icarus and the Cinder Boss selected for this private trial. Collect the result to return to the Plaza. Guest progress lasts until this local session closes.
+
+In the extracted private Linux package, run `./start-icarus.sh --cinematic` to open the offline Icarus and Cinder Warden film in Unity. Select **Xem phim** or press Space on the stage to start it. Run `./start-icarus.sh` to play the Cinder encounter, or `./start-icarus.sh --ultimate` to watch Icarus earn and use her Ultimate against the Ghost test encounter.
+
 The earlier `pnpm play:linux` prototype opens Pet Arena with disposable loopback Nest/Rust/PostgreSQL services. The
 launcher prints the path to a private local login file. Closing the player
 removes those services and the disposable match. See the Unity README for build
@@ -43,9 +47,10 @@ prerequisites and controls.
 
 ## Engineering Harness
 
-Use the [engineering harness runbook](specs/engineering/harness.md) to start a
-Codex session, run scoped verification workflows, or recover a task after a
-restart. The workflow and recovery CLIs also run directly under other harnesses.
+Start with the [Universal Execution contract](specs/engineering/execution.md)
+to discover project skills, task routes, evidence and recovery. The
+[engineering harness runbook](specs/engineering/harness.md) documents the
+underlying verification and checkpoint commands.
 
 ## Local UI Preview
 

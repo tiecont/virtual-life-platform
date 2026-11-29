@@ -51,6 +51,16 @@ namespace Aetheria.PetArena.Presentation
                     loadedSession = true;
                 }
                 await LoadLobby();
+                if (NativeArgument("-aetheria-icarus-cinder-capture"))
+                {
+                    await CaptureIcarusCinder();
+                    return;
+                }
+                if (NativeArgument("-aetheria-icarus-fire-zone"))
+                {
+                    await CaptureCommittedFireZone();
+                    return;
+                }
                 if (NativeArgument("-aetheria-arena8-shared-ultimate"))
                 {
                     await CaptureCommittedUltimate();

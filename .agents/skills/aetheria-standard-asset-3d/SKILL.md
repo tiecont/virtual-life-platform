@@ -1,6 +1,6 @@
 ---
 name: aetheria-standard-asset-3d
-description: Produce or normalize Aetheria detached accessories, standard and common Pets, weapons, map environments, and props through Tripo Studio, optional Meshy, Blender 5.3, and a strict Unity asset-admission gate. Use when no Charakuru full-hero VRM workflow is required.
+description: Produce or normalize Aetheria detached accessories, standard and common Pets, weapons, map environments, and props through Tripo Studio, optional Meshy, Blender 5.3, and a strict Unity asset-admission gate. Use for standalone 3D production and modular attachments.
 ---
 
 # Aetheria Standard Asset 3D
@@ -11,7 +11,7 @@ For Tripo production and asset refinement use the [Build & Refine capability mat
 Use this skill for detached character accessories such as wings, bows, and
 halos; standard/common Pets; weapons; map environments; and props. For
 flagship/Limited S humanoids or key NPCs requiring a high-likeness face,
-expressions, or a complete VRM Humanoid, use `aetheria-hero-character-vrm`.
+expressions, or a complete authored combat rig, use `aetheria-hero-character-vrm`.
 These two are the only canonical Aetheria 3D-production skills.
 
 Do not invoke Charakuru for this route. Speed comes from direct Tripo/Meshy
@@ -21,6 +21,8 @@ Read the root `AGENTS.md`, applicable art/asset specification, import and
 animation contracts, and release state before production. Run
 `pnpm plan:status`. Preserve canonical IDs, scale, pivots, provenance, material
 ownership, server-authoritative behavior, and owner-only art gates.
+
+For Wave 1, open the on-disk gallery at `artifacts/private-workspace/mvp-wave1/review-all.html` and match the encounter ID, pet ID and display name before preparing a provider brief. Its 40 concepts and Icarus include the Cinder Warden design under `fire-pyrecrown`. For Ignivar and Cinderquill inspect `segmented-uv-132a40c9` and `wingbeat-qa-522058f7` in the same directory. Record the first missing production stage for that identity and start there.
 
 ## Existing textured wing, weapon or creature
 
@@ -39,7 +41,7 @@ each source and identify exact design details, hidden surfaces, material
 partitions, expected attachment, gameplay orientation, target platform, and
 delivery format.
 
-For missing references use the [Hydrogen production workflow](../../../specs/media/hydrogen-production.md) to request individual silhouettes, material plates, turnaround studies or environment views keyed to the asset ID. Review the result against the map or morphology contract before geometry production.
+Use the authorized Gemini route for missing silhouettes, material plates, turnarounds and environment views. Use Flow for staged motion or cinematic reference and Hydrogen when its supplemental capability fits. Review actual outputs against the map or morphology contract before geometry production. Follow the [media production workflow](../../../specs/media/hydrogen-production.md).
 
 The free alternative is the authenticated English **Tripo
 Studio Image** tab with the exact model **`GPT Image 2.5`** and its free image
@@ -72,33 +74,30 @@ and review packages under `/home/tiecont/Projects/Aetheria-Workspace/`. The
 repository carries source, schema, scripts and small JSON manifests; do not add
 new binaries larger than 500 KiB to Git.
 
-## 2. Produce with Tripo Studio as the default
+## 2. Select the qualified 3D route
 
-Use the official Tripo Studio MCP or the authenticated Studio fallback for Wings, Weapons, Standard
-Pets, and every asset needing multiple materials or detailed part separation.
+Prefer the official Tripo Studio MCP or the authenticated Studio fallback for wings, weapons, standard Pets and assets needing multiple materials or detailed separation. Select the tool from actual geometry, UV, surface, rig and export quality. Reuse existing qualified provider jobs and record equivalent physical, visual and import evidence for an approved alternate route.
 Reuse the authenticated English Tripo tab and a locale-neutral URL.
 
 For new assets, complete these production stages:
 
 1. Generate geometry with the approved triangle budget. Use **Generate in Parts** for the articulated rebuild above or **Smart Mesh** for conventional assets.
 2. Verify separate mechanical components and material regions. Use **Segment** for a suitable untextured mesh when the provider has not already produced usable parts.
-3. **Smart UV** with checked islands, seams, texel density, and no accidental
-   overlap.
-4. **Retexture** at 4K for the detailed master, or 2K only when the approved
-   asset contract explicitly permits it.
+3. Unwrap through **Smart UV** on Tripo or an approved equivalent tool. Check
+   islands, seams, texel density and accidental overlap.
+4. **Retexture** or bake the approved PBR surface at 4K for the detailed master,
+   or 2K only when the asset contract permits it.
 5. **Export GLB or FBX** using the contract, then inspect the actual downloaded
    file. Do not accept an on-screen preview as delivery.
 
-Do not bypass Segmentation or Smart UV to accelerate a detailed asset. Keep
-provider job IDs, settings, credits, candidate choice, and source/output hashes.
-Reconcile ambiguous jobs rather than resubmitting them.
+Require evaluated part separation, UVs, PBR surface and export for detailed
+assets. Inspect required rig joints and animation in the actual geometry
+handoff. Meshy or another authorized tool may supply a better qualified
+candidate when capability and shape fidelity suit the brief. Keep job IDs,
+settings, credits, candidate choice and source/output hashes. Reconcile
+existing jobs before a retry.
 
-**Meshy MCP is secondary.** Use it only for fast simple props/environment
-objects such as rocks, chests, foliage, or furniture, or for authorized
-reference-image generation. It does not replace the full Tripo chain for
-multi-material Wings, Weapons, or Standard Pets.
-
-For a part-generated asset with Texture off, label an atlas projected from the approved concept in Blender as a local color projection. On Icarus the owner approved that palette for a private fitting. Record the separate Tripo Smart UV and 4K texture operation IDs, driving reference, settings, exported GLB and embedded-image hashes when those steps run. Compare the returned UV and part mapping with the corrected source and transfer the verified maps to the articulated LOD when necessary. Inspect both feather faces, string, grip, ornaments and silhouettes before production fitting. Keep a local material preview identifiable in its receipt and screenshots.
+For a part-generated asset with Texture off, label an atlas projected from the approved concept in Blender as a local color projection. On Icarus the owner approved that palette for a private fitting. The later Tripo Smart UV and texture deliveries supply both first-playable masters. Check their recorded job IDs, exact returned GLBs, UVs, material assignments and embedded image hashes against the native source manifest. Preserve the separate 512-square bowstring map. Inspect both feather faces, string, grip, ornaments and silhouettes before production fitting. Keep a local material preview identifiable in its receipt and screenshots.
 
 ## 3. Normalize in Blender 5.3
 
@@ -119,7 +118,15 @@ Reopen the exported geometry and verify:
 
 For a source with a usable physical string, preserve the approved profile, pin both nocks and measure draw and return. On the reconstructed Phoenix Bow, compare both upper joins against the source in the same side cameras. Use the original material and inspect the held wrist separately. Use a LineRenderer replacement only when the character contract allows it and the physical source is unusable. Apply the [class-specific visual rubric](../../../specs/acceptance/character-visual-fidelity.md) to each candidate.
 
-## 4. Enforce poly and quality budgets
+## 4. Enforce poly and quality budgets (except Icarus first playable)
+
+The root AGENTS.md owner decision dated 2026-11-29 explicitly excludes
+Icarus first-playable accessories from the budgets below. Use the retained
+native owner-reviewed textured Tripo GLBs without reduction, new UVs,
+retexturing, or procedural shape edits; preserve feather and bow proportions.
+Do not reuse rejected derivatives. Measure the native imports as information.
+A separately approved optimization task is required before applying these
+historical targets to Icarus.
 
 Raw or brute-force reduced AI meshes are forbidden in Unity `Assets/`.
 
@@ -138,8 +145,7 @@ baking without collapsing detail or material separation.
 
 The 28K hero-wing figure is an upstream candidate ceiling, not an assembled
 character allowance. Retopology, baking and final integration must still satisfy
-the current per-character LOD contract; for Icarus that is 26,000-29,500
-triangles for the complete LOD0 assembly including approved modular accessories.
+the current per-character LOD contract; Icarus first playable is explicitly exempt from all LOD and asset budgets.
 
 ## 5. Hard Unity admission gate
 

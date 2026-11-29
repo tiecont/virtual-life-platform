@@ -1,7 +1,7 @@
 from pathlib import Path
 from os import environ
 from PIL import Image, ImageOps
-from board_capture import board_bounds, cell_center, enabled_action_frames, populated_board
+from board_capture import board_bounds, cell_center, enabled_action_frames, enabled_coop_exit, populated_board
 from subprocess import run
 from time import monotonic, sleep, time_ns
 import json
@@ -21,21 +21,27 @@ screen_middle = screen_width // 2
 def center_band(top, bottom, half_width=170):
     return (screen_middle - half_width, top, screen_middle + half_width, bottom)
 
-def capture(name):
+def capture(name, interval=None):
     # A hovered jewel opens a tooltip over the board frame. Observe the HUD
     # with the pointer parked in the window margin between real clicks.
     if stage in ('first', 'recover', 'resume', 'water', 'shared-board', 'four-battle'):
         run(['python3', root / 'x11.py', 'move', '3', '3'], check=True)
         sleep(.15)
+    before = time_ns() // 1_000_000
     run([root / 'capture.sh', name], check=True)
+    if interval is not None:
+        interval.update(captureStartedUnixMs=before, capturedUnixMs=time_ns() // 1_000_000)
     return output / (name + '.png')
 
 def click(x, y):
     run(['python3',root / 'x11.py','click',str(x),str(y)], check=True)
 
 def read(name):
+    return read_marker(output / (name + '.json'))
+
+def read_marker(path):
     try:
-        return json.loads((output / (name + '.json')).read_text())
+        return json.loads(path.read_text())
     except (FileNotFoundError, json.JSONDecodeError):
         return None
 
@@ -57,7 +63,7 @@ def ocr(image, box, mode='7', fmt=None):
         argv.extend(('-c','tessedit_create_tsv=1'))
     return run(argv,input=data.getvalue(),capture_output=True,check=True).stdout.decode()
 
-def word_button(image, words, box, mode='11'):
+def word_button(image, words, box, mode='11', with_word=False):
     lines=ocr(image,box,mode,'tsv').splitlines()[1:]
     for line in lines:
         cells=line.split('\t')
@@ -66,7 +72,8 @@ def word_button(image, words, box, mode='11'):
         word=cells[-1].lower().strip()
         if word in words:
             x,y,width,height=map(int,cells[6:10])
-            return box[0]+(x+width//2)//2, box[1]+(y+height//2)//2
+            position = (box[0]+(x+width//2)//2, box[1]+(y+height//2)//2)
+            return (word, position) if with_word else position
     return None
 
 def join_button(image, field_y):
@@ -122,8 +129,16 @@ def action_button(image, word, board):
     return None
 
 
-def status_button(image):
-    return word_button(image, {'reconnect', 'retry'}, (screen_middle + 30, screen_height - 37, screen_width - 10, screen_height))
+def status_button(image, with_word=False):
+    return word_button(image, {'reconnect', 'retry'},
+                       (screen_middle + 30, screen_height - 37, screen_width - 10, screen_height),
+                       with_word=with_word)
+
+
+def write_marker(path, payload):
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(payload) + '\n')
+    temp.replace(path)
 
 
 def live_turn(image):
@@ -145,9 +160,9 @@ def shared_hud_turn(image):
     hud.save(data, format='PNG')
     args = ['tesseract', 'stdin', 'stdout', '--tessdata-dir', environ['PACKAGED_QA_TESSDATA'], '--psm', '7']
     heard = run(args, input=data.getvalue(), capture_output=True, check=True).stdout.decode().strip()
-    # The centered dot may be read as punctuation or attach to the preceding
-    # glyph. Accept joined label/digit text and normalize zero-shaped glyphs.
-    match = re.search(r'\bturn\s*([0-9oq]+)[^a-z0-9]*seat\s*([0-3oq])(?=\W|$)', heard.lower())
+    # OCR can attach the centered separator to the seat as O or Q, as in
+    # "seat0O". The HUD has one seat digit, so ignore that trailing glyph.
+    match = re.search(r'\bturn\s*([0-9oq]+)[^a-z0-9]*seat\s*([0-3oq])[oq]?(?=\W|$)', heard.lower())
     if match:
         return tuple(int(value.translate(str.maketrans('oq', '00'))) for value in match.groups()), heard
     return None, heard
@@ -234,26 +249,28 @@ lobby_buttons = center_band(185, 520)
 pet_selection = (165, 67, 430, 101)
 pet_options = (165, 106, 430, 220)
 
+def room_control(image, word):
+    # UI Toolkit row heights change with the packaged theme scale. Recover
+    # the actual OCR coordinates from the lobby instead of clipping one row.
+    return word_button(image, {word}, lobby_buttons)
+
 def room_ready(map_name, filename):
-    box = (2, 215, 140, 242)
+    # Read the full seat label across the supported lobby layouts.
+    box = (0, 185, 190, 300)
     for _ in range(20):
         img = capture(filename)
-        if re.search(r'4\s*/\s*4', ocr(img, box, '7')):
+        if re.search(r'seats?\s*[:.]?\s*4\s*/\s*4\b', ocr(img, box, '6'), re.I):
             break
-        # The native lobby uses fixed-height rows at all supported resolutions.
-        # Read only the Refresh row so the labels on adjacent rows cannot win OCR.
-        refresh = word_button(img, {'refresh'}, center_band(362, 396, 90), mode='7')
-        if refresh is None:
-            refresh = word_button(img, {'refresh'}, lobby_buttons)
+        refresh = room_control(img, 'refresh')
         if refresh:
             click(*refresh)
         sleep(.4)
     else:
         raise RuntimeError(f'{map_name} room did not render four seats')
-    click(*label(filename, 'ready', center_band(265, 319)))
+    click(*wait_for(filename, lambda img: room_control(img, 'ready'))[0])
     for attempt in range(18):
         img = capture(map_name + '-room-ready')
-        start = word_button(img, {'start'}, center_band(315, 360))
+        start = room_control(img, 'start')
         if start and min(Image.open(img).convert('RGB').getpixel((40, start[1]))) >= 130:
             click(*start)
             return
@@ -287,34 +304,60 @@ def plaza_position(image):
     depth = -slope*dy+forward_z*dz
     return (x-screen_middle)*depth/focal, dz-22.5
 
-def walk_four_client_to_fire():
-    # Follow the outer west lane, then turn inward while south of the north
-    # bench. Accept the actual portal label before interacting through E.
-    waypoints = [(0,-10.2),(1,4.6),(0,-8.1),(1,6.6)]
+def walk_four_client_to_portal(water=False):
+    # Follow the outer lane, then turn inward while south of the north bench.
+    # The Fire and Water portals have mirrored positions in Central Plaza.
+    side = 1 if water else -1
+    portal = 'tideglass lagoon' if water else 'cinder terraces'
+    shot = 'water-plaza' if water else '03-plaza'
+    sign = 'water-plaza-portal-sign' if water else '03-plaza-fire-sign'
+    waypoints = [(0,side*10.2),(1,4.6),(0,side*8.1),(1,6.6)]
+    last_position = None
     for index, (axis, target) in enumerate(waypoints):
-        for attempt in range(14):
-            image = capture(f'03-plaza-waypoint-{index}')
+        previous, stalls = None, 0
+        for attempt in range(24):
+            image = capture(f'{shot}-waypoint-{index}')
             prompt = ocr(image,(24,88,415,120),'7').lower()
-            if re.search(r'\bcinder\s+terraces\b',prompt):
-                copyfile(image,output/'03-plaza-fire-sign.png')
+            if portal in ' '.join(prompt.split()):
+                copyfile(image,output/f'{sign}.png')
                 key('e',.18)
                 return
             position = plaza_position(image)
             if position is None:
-                # The fire arch can cover the figure a frame before or after
-                # its entry prompt. Step south to get the marker back in view.
-                key('s',.30)
+                # Near the spawn, a south step moves the avatar out of frame.
+                # Near the gate, the arch can hide it until it steps south.
+                near_spawn = water and (last_position is None or last_position[1] < -6)
+                key('w' if near_spawn else 's', .18 if near_spawn else .30)
                 sleep(.4)
                 continue
+            last_position = position
             error = target-position[axis]
-            if abs(error) < .42:
+            print(f'Plaza waypoint {index} attempt {attempt}: position={position} error={error:.2f}', flush=True)
+            if abs(error) < .55:
                 break
+            if previous is not None and abs(position[axis] - previous) < .12:
+                stalls += 1
+            else:
+                stalls = 0
+            previous = position[axis]
+            if water and index == 0 and stalls >= 2 and 4 < position[0] < 8 and position[1] > -9.3:
+                # Clear the front edge of the east bench before resuming east.
+                key('s', .23)
+                sleep(.35)
+                stalls = 0
+                continue
+            if index == 1 and stalls >= 2:
+                # Shift away from the lamp and diagonal bench colliders.
+                aisle = side * 9.4
+                key('d' if position[0] < aisle else 'a', min(.35, max(.12, abs(position[0]-aisle)/4.2)))
+                sleep(.35)
+                stalls = 0
             negative, positive = ('a','d') if axis == 0 else ('s','w')
-            key(negative if error < 0 else positive, min(1.3,max(.24,abs(error)/4.2)))
+            key(negative if error < 0 else positive, min(1.3,max(.10,abs(error)/4.2)))
             sleep(.4)
         else:
             raise RuntimeError(f'Plaza waypoint {index} stalled around {position}')
-    text('03-plaza-fire-sign','cinder terraces',(24,88,365,120))
+    text(sign,portal,(24,88,415 if water else 365,120))
     key('e',.18)
 
 stage = sys.argv[1]
@@ -344,7 +387,7 @@ elif stage == 'four-lobby':
     click(*label('02-plaza','collection',collection, tries=45))
     click(*label('02b-owned-collection','back',plaza_back))
     sleep(.45)
-    walk_four_client_to_fire()
+    walk_four_client_to_portal()
     label('03-fire-portal','coalwhisk',pet_selection, tries=45)
     if seat == 0:
         click(*label('04-host-room','create',head))
@@ -361,22 +404,24 @@ elif stage == 'four-lobby':
         print(f'Join room recognized at x={position[0]} y={position[1]} ({method}, field_y={room_label[1]})', flush=True)
         click(*position)
     def visible_seat(img):
-        match = re.search(r'you\s+are\s+seat\s*([0-3])', ocr(img,(0,225,360,286),'6').lower())
+        match = re.search(r'you\s+are\s+seat\s*([0-3])', ocr(img,(0,195,360,325),'6').lower())
         return match.group(1) if match else None
     assigned, _ = wait_for('05-assigned-lobby-seat', visible_seat)
     (output/'assigned-seat').write_text(assigned + '\n')
-    click(*label('06-ready','ready',center_band(265,319)))
+    click(*wait_for('06-ready', lambda image: room_control(image, 'ready'))[0])
 elif stage == 'four-host-room-start':
     def ready_start(img):
-        start = word_button(img, {'start'}, center_band(315,360))
+        start = room_control(img, 'start')
         if start and min(Image.open(img).convert('RGB').getpixel((40,start[1]))) >= 130:
             return start
-        refresh = word_button(img, {'refresh'}, center_band(360,399))
+        refresh = room_control(img, 'refresh')
         if refresh:
             click(*refresh)
         return None
     click(*wait_for('07-fully-ready-room',ready_start, tries=45)[0])
 elif stage == 'four-battle':
+    # Four simultaneous OCR processes should not each claim a thread pool.
+    environ.setdefault('OMP_THREAD_LIMIT', '1')
     seat = int(environ['PACKAGED_QA_SEAT'])
     condition = lambda name: (output.parent / name).is_file()
     until = monotonic() + 100
@@ -386,53 +431,284 @@ elif stage == 'four-battle':
 
     def admit(img):
         if 'cooperative' in ocr(img, (0,0,290,34), '7').lower():
-            # Refresh moves from y379 to y336 when the server marks the room
-            # started. Enter then occupies y379. Read complete, centered rows.
-            for top in (360, 317, 403):
-                row = center_band(top, top + 37, 170)
-                enter = word_button(img, {'enter'}, row, mode='7')
-                if enter:
-                    click(*enter)
-                    return
-            for top in (360, 317):
-                refresh = word_button(img, {'refresh'}, center_band(top, top + 37), mode='7')
-                if refresh:
-                    click(*refresh)
-                    return
+            enter = room_control(img, 'enter')
+            if enter:
+                click(*enter)
+                return None
+            refresh = room_control(img, 'refresh')
+            if refresh:
+                click(*refresh)
             return None
         if recover := status_button(img):
             click(*recover)
             return None
         return start_button(img) if seat == 0 else None
 
-    if seat == 0:
-        wait_for('08-native-admission', admit, tries=45)
-        until = monotonic() + 100
-        while not condition('four-native-ready.json') and monotonic() < until:
-            admit(capture('08a-waiting-for-native-members'))
-            sleep(.4)
-        assert condition('four-native-ready.json'), 'Missing four actual player tickets'
-        start, _ = wait_for('08b-native-start', admit, tries=40)
-        print(f'Client 0: Start battle at {start}', flush=True)
-        click(*start)
+    # Ticket consumption precedes the first readable native HUD. Wait for all
+    # four real windows to finish transitioning from the lobby before Start.
+    started = output.parent/'four-host-starting'
+    until = monotonic() + 100
+    while not started.exists() and monotonic() < until:
+        image = capture('08-native-admission')
+        start = admit(image)
+        ready = output/'native-hud-ready'
+        if status_button(image) is None and shared_hud_turn(image)[0] == (0, 0):
+            ready.touch()
+        else:
+            ready.unlink(missing_ok=True)
+        if seat == 0 and start and condition('four-native-ready.json'):
+            markers = [output.parent/f'client-{slot}'/'native-hud-ready' for slot in range(4)]
+            try:
+                observed_ns = [marker.stat().st_mtime_ns for marker in markers]
+                now_ns = time_ns()
+                fresh = all(0 <= now_ns - observed < 5_000_000_000 for observed in observed_ns)
+            except FileNotFoundError:
+                fresh = False
+            if fresh:
+                copyfile(image, output/'08b-native-start.png')
+                started.touch()
+                click(*start)
+                break
+        sleep(.15)
+    assert started.exists(), 'Four native HUDs and live game tickets did not become ready together'
+
+    assigned = int((output/'assigned-seat').read_text())
+    rotation = environ.get('PACKAGED_QA_FOUR_ROTATION')
+    rotating = rotation in ('1', '2', '3', '4')
+    forced_recovery = rotation in ('2', '3', '4')
+    settle_fire = rotation in ('3', '4')
+    clicks = []
+
+    def now_ms():
+        return time_ns() // 1_000_000
+
+    def record_click(action, position, turn, image, interval):
+        evidence = output/f'rotation-input-{len(clicks)+1:02d}-{action}.png'
+        copyfile(image, evidence)
+        at = now_ms()
+        click(*position)
+        clicks.append({'action': action, 'turn': turn, 'position': list(position),
+                       'picture': evidence.name, 'clickedUnixMs': at, **interval})
+        write_marker(output/'rotation-input.json', clicks)
+        print(f'Four-client turn {turn}: clicked {action} at {position}', flush=True)
+
+    def recover_rotation(image, turn, interval):
+        control = status_button(image, with_word=True)
+        if control:
+            action, position = control
+            record_click(action, position, turn, image, interval)
+            sleep(.30)
+        return control
+
+    def observe_handoff(turn, window, look_for_action=False, require_rejoined=False):
+        interval = {}
+        image = capture('rotation-observe', interval)
+        if require_rejoined and not enabled_coop_exit(image):
+            return None
+        if recover_rotation(image, turn, interval):
+            return None
+        visible, heard = shared_hud_turn(image)
+        if visible and visible[0] > turn:
+            raise RuntimeError(f'Missed turn {turn}: {heard}')
+        if visible != (turn, turn % 4) or 'awaiting' in heard.lower():
+            print(f'Four-client turn {turn} at {interval["capturedUnixMs"]}: HUD read {heard!r}', flush=True)
+            return None
+        if not window['startedUnixMs'] <= interval['captureStartedUnixMs'] <= interval['capturedUnixMs'] < window['deadlineUnixMs']:
+            return None
+        bounds = populated_board(image)
+        if bounds is None:
+            return None
+        position = action_button(image, 'end', bounds) if look_for_action else None
+        return image, interval, bounds, position
+
+    def recover_after_restart(turn, window):
+        common = {'clientSlot': seat, 'assignedSeat': assigned}
+        deadline = window['deadlineUnixMs'] + (6_000 if settle_fire else 0)
+        while not (output.parent/'four-runtime-stopped.json').is_file() and now_ms() < deadline:
+            sleep(.05)
+        offline = None
+        while now_ms() < deadline:
+            interval = {}
+            image = capture('forced-reconnect', interval)
+            control = status_button(image, with_word=True)
+            if control:
+                offline = {**common, **interval, 'picture': image.name}
+                write_marker(output/'forced-offline.json', offline)
+                break
+        if offline is None:
+            raise RuntimeError(f'Seat {assigned} did not observe the forced outage')
+        while now_ms() < deadline:
+            if read_marker(output.parent/'four-runtime-restarted.json'):
+                break
+            sleep(.10)
+        else:
+            raise RuntimeError('Runtime did not restart before the held turn deadline')
+
+        action, position = control
+        record_click(action, position, turn, image, interval)
+        while now_ms() < deadline:
+            if read_marker(output.parent/'four-fresh-admissions.json'):
+                break
+            sleep(.05)
+        else:
+            raise RuntimeError('Four fresh admissions did not complete within the recovery window')
+        if settle_fire:
+            return None
+        while now_ms() < deadline:
+            observation = observe_handoff(turn, window, require_rejoined=True)
+            if observation:
+                image, interval, bounds, _ = observation
+                copyfile(image, output/'forced-rejoined.png')
+                write_marker(output/'forced-rejoined.json', {
+                    **common, **interval, 'turn': turn, 'activeSeat': turn % 4, 'bounds': list(bounds),
+                    'picture': 'forced-rejoined.png',
+                })
+                break
+        else:
+            raise RuntimeError(f'Seat {assigned} did not recover the held board')
+        while now_ms() < deadline:
+            if read_marker(output.parent/'four-forced-recovery.json'):
+                return observation
+            sleep(.10)
+        raise RuntimeError('Backend did not confirm the recovered board before the held turn expired')
+
+    def ready_rotation_action(window, bounds, word):
+        # The four HUD captures already establish the version and active seat.
+        # Read only enabled action frames so OCR leaves time for the click.
+        while now_ms() < window['deadlineUnixMs']:
+            interval = {}
+            image = capture('rotation-action', interval)
+            frames = list(enabled_action_frames(image, bounds))
+            if word == 'end':
+                frames = frames[-1:]
+            for left, top, right, bottom in frames:
+                heard = ocr(image, (left, top, right, bottom), '6').lower()
+                if re.search(r'\b' + word + r'\b', heard) and now_ms() < window['deadlineUnixMs']:
+                    return image, interval, ((left + right) // 2, (top + bottom) // 2)
+        raise RuntimeError(f'Seat {assigned}: {word} action unavailable on turn {window["turn"]}')
+
+    def observe_fire_reward():
+        deadline = now_ms() + 30_000
+        while now_ms() < deadline:
+            interval = {}
+            image = capture('forced-fire-reward', interval)
+            control = status_button(image)
+            if control:
+                click(*control)
+                continue
+            seen = ocr(image, (0, screen_height - 119, screen_width, screen_height - 31), '6').lower()
+            if 'rewards received' in seen:
+                write_marker(output/'forced-fire-reward.json', {
+                    'clientSlot': seat, 'assignedSeat': assigned, 'picture': image.name, **interval,
+                })
+                return
+            if 'settlement' in seen:
+                retry = word_button(image, {'settlement'}, (0, screen_height - 119, screen_width, screen_height - 31))
+                if retry:
+                    click(*retry)
+        raise RuntimeError(f'Seat {assigned} did not observe Fire rewards after recovery')
+
+    def drive_rotation():
+        inputs = output/'rotation-input.json'
+        write_marker(inputs, clicks)
+        previous = None
+        turn_count = 9 if settle_fire else 8 if forced_recovery else 4
+        for turn in range(turn_count + 1):
+            window_path = output.parent/f'four-turn-{turn}.json'
+            until = previous['deadlineUnixMs'] + (7_000 if settle_fire and turn == 5 else 2_000) if previous else now_ms() + 15_000
+            while not (window := read_marker(window_path)):
+                if now_ms() >= until:
+                    raise RuntimeError(f'Missing committed rotation receipt for turn {turn}')
+                if previous and assigned == (turn - 1) % 4:
+                    interval = {}
+                    image = capture('rotation-observe', interval)
+                    recover_rotation(image, turn - 1, interval)
+                else:
+                    sleep(.10)
+            deadline = window['deadlineUnixMs']
+            if settle_fire and turn == 4:
+                recover_after_restart(turn, window)
+                previous = window
+                continue
+            marker = 'board.json' if turn == 0 else f'handoff-{turn}.json'
+            filename = '09-native-jewel-board.png' if turn == 0 else f'10-team-turn-{turn}.png'
+            finishing = settle_fire and turn == turn_count
+            owner = assigned == turn % 4 and (turn < turn_count or finishing) and not (settle_fire and turn == 4)
+            markers = [output.parent/f'client-{slot}'/marker for slot in range(4)]
+            observed = None
+            while now_ms() < deadline:
+                observed = observe_handoff(turn, window, look_for_action=owner, require_rejoined=(settle_fire and turn == 5))
+                if observed:
+                    break
+            if not observed:
+                raise RuntimeError(f'Client {seat} (seat {assigned}) did not observe live turn {turn} inside its receipt window')
+            image, interval, bounds, position = observed
+            copyfile(image, output/filename)
+            payload = {'clientSlot': seat, 'assignedSeat': assigned, 'bounds': list(bounds),
+                       'picture': filename, **interval}
+            if turn == 0:
+                payload.update(visibleTurn=0, visibleActiveSeat=0)
+            else:
+                payload.update(turn=turn, activeSeat=turn % 4)
+            write_marker(output/marker, payload)
+            if forced_recovery and turn == 4:
+                recovery = recover_after_restart(turn, window)
+                if owner:
+                    image, interval, position = ready_rotation_action(window, recovery[2], 'end')
+                    record_click('end-turn', position, turn, image, interval)
+                previous = window
+                continue
+            if owner:
+                while not all(path.is_file() for path in markers) and now_ms() < deadline:
+                    sleep(.05)
+                if not all(path.is_file() for path in markers) or now_ms() >= deadline:
+                    missing = [path.parent.name for path in markers if not path.is_file()]
+                    raise RuntimeError(f'Seat {assigned} reached the deadline on turn {turn}; missing captures: {missing}')
+                if finishing or position is None or now_ms() - interval['capturedUnixMs'] > 1_500:
+                    image, interval, position = ready_rotation_action(window, bounds, 'lance' if finishing else 'end')
+                record_click('skill' if finishing else 'end-turn', position, turn, image, interval)
+            previous = window
+        if settle_fire:
+            observe_fire_reward()
+        if rotation == '4':
+            return_box = (0, screen_height - 37, screen_middle, screen_height)
+            click(*label('return-after-fire', 'return', return_box))
+            label('plaza-after-fire', 'collection', collection, tries=60)
+            walk_four_client_to_portal(water=True)
+            interval = {}
+            for _ in range(32):
+                image = capture('water-host-gate', interval)
+                heard = ocr(image, head, '6').lower()
+                if 'tideglass lagoon' in heard and re.search(r'250\s*/\s*5[,]?000', heard) and 'room hosting locked' in heard:
+                    write_marker(output/'water-host-gate.json', {
+                        'clientSlot': seat, 'assignedSeat': assigned, 'picture': image.name, **interval,
+                    })
+                    return
+                sleep(.30)
+            raise RuntimeError(f'Seat {assigned} did not observe the earned Water hosting gate')
+
 
     def board_evidence(img):
+        captured_at = time_ns() // 1_000_000
         board = populated_board(img)
         if board is not None:
-            turn, _ = shared_hud_turn(img)
-            if turn is not None:
-                return board, turn
+            turn, heard = shared_hud_turn(img)
+            if turn == (0, 0) and "awaiting" not in heard.lower() and status_button(img) is None:
+                return board, turn, captured_at
+            if turn is not None and turn[0] > 0:
+                raise RuntimeError(f'The packaged client missed the shared opening: visible turn and seat {turn}')
         if seat != 0:
             admit(img)
         return None
 
-    (board, turn), image = wait_for('09-native-jewel-board', board_evidence, tries=80)
-    (output/'board.json').write_text(json.dumps({
-        'clientSlot': seat, 'assignedSeat': int((output/'assigned-seat').read_text()),
-        'picture': image.name, 'bounds': list(board),
-        'visibleTurn': turn[0], 'visibleActiveSeat': turn[1],
-        'capturedUnixMs': time_ns() // 1_000_000,
-    }) + '\n')
+    if rotating:
+        drive_rotation()
+    else:
+        (board, turn, captured_at), image = wait_for('09-native-jewel-board', board_evidence, tries=80)
+        write_marker(output/'board.json', {
+            'clientSlot': seat, 'assignedSeat': assigned, 'picture': image.name, 'bounds': list(board),
+            'visibleTurn': turn[0], 'visibleActiveSeat': turn[1], 'capturedUnixMs': captured_at,
+        })
 elif stage == 'fire':
     label('01-guest-login','guest',center_band(74,116,65))
     click(screen_middle,96)
@@ -464,18 +740,29 @@ elif stage == 'water':
     click(screen_width // 4, screen_height - 20)
     click(*label('13-plaza-after-fire-clear','collection',collection))
     click(*label('14-plaza-collection','artifacts',(35,87,395,152)))
-    text('15-plaza-gear-before-equip','unequipped',(35,485,395,548))
-    click(*label('15-plaza-gear-before-equip','equip',(35,539,400,585)))
-    text('16-plaza-gear-equipped','core: emberglass',(35,350,395,396))
-    click(*label('16-plaza-gear-equipped','upgrade',(35,592,400,704)))
-    text('17-plaza-gear-upgraded','lv2',(35,338,395,394))
-    def artifact_back(img):
-        back = word_button(img, {'back'}, (38, 560, 370, screen_height))
-        if back is None:
-            run(['python3', root/'x11.py', 'scroll', 'down'], check=True)
-        return back
-    back, _ = wait_for('17b-plaza-artifact-back', artifact_back, tries=8)
-    click(*back)
+    # Wrapped pet and inventory labels shift the action rows inside the scroll panel.
+    gear_actions = (35, 425, 395, screen_height - 30)
+    gear_slots = (35, 300, 395, 450)
+    def artifact_button(shot, word):
+        def locate(img):
+            position = word_button(img, {word}, (35, 200, 395, screen_height - 30))
+            if position is None:
+                run(['python3', root/'x11.py', 'scroll', 'down'], check=True)
+            return position
+        return wait_for(shot, locate, tries=12)[0]
+
+    text('15-plaza-gear-before-equip','unequipped',gear_actions)
+    click(*artifact_button('15-plaza-gear-before-equip', 'equip'))
+    text('16-plaza-gear-equipped','core: emberglass',gear_slots)
+    click(*artifact_button('16-plaza-gear-equipped', 'upgrade'))
+    def upgraded_core(img):
+        for line in ocr(img, (35, 160, 395, screen_height - 30), '6').lower().splitlines():
+            if 'core:' in line and 'emberglass' in line and 'lv2' in line.replace(' ', ''):
+                return True
+        run(['python3', root/'x11.py', 'scroll', 'up'], check=True)
+        return False
+    wait_for('17-plaza-gear-upgraded', upgraded_core)
+    click(*artifact_button('17b-plaza-artifact-back', 'back'))
     sleep(.7)
     for symbol,duration in [('d',1.88),('w',3.8),('e',.14)]:
         key(symbol,duration)
@@ -650,7 +937,22 @@ elif stage == 'shared-board':
             for cell in (turn['move']['first'], turn['move']['second']):
                 click_record(name + '-cell', cell_center(board, cell), cell)
                 sleep(.20)
-            capture(name + '-after')
+            committed = expect(name + '-committed', lambda row: row['version'] == turn['version'] + 1, timeout=8)
+            if committed['phase'] == 'playing':
+                target = (committed['turn'], committed['activeSeat'])
+                while time_ns() // 1_000_000 < committed['deadlineUnixMs']:
+                    interval = {}
+                    image = capture(name + '-after', interval)
+                    visible, _ = shared_hud_turn(image)
+                    if (visible == target and populated_board(image) is not None and
+                            interval['capturedUnixMs'] < committed['deadlineUnixMs']):
+                        write_marker(output / (name + '-frame.json'), {**interval, 'turn': visible[0],
+                                     'activeSeat': visible[1], 'version': committed['version']})
+                        break
+                else:
+                    raise RuntimeError(f'{name} committed but its next live HUD was not captured')
+            else:
+                capture(name + '-after')
             (output / (name + '-observed')).touch()
 
 

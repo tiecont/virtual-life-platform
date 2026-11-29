@@ -11,7 +11,7 @@
     "independentReviewRequired": false,
     "verification": "Exact committed source, actual checks, self-audit honestly labeled, actual CI before merge",
     "qualification": "Hardware, content rights, signing and deployment requirements apply to their own acceptance or release; do not gate unrelated implementation",
-    "priority": "Current-wave engineering comes first at the same priority, followed by independent critical-path MVP work. Deferred expansion is outside active recommendations.",
+    "priority": "Prioritize the private Icarus product slice, followed by ready current-wave engineering and independent critical-path MVP work. Deferred expansion is outside active recommendations.",
     "release": "OFFLINE_ONLY / NO_GO_PUBLIC; source or CI acceptance never authorizes PUBLISHED content, public registration, purchases, signing or deployment"
   },
   "initiatives": [
@@ -35,6 +35,15 @@
     }
   ],
   "mvpProgram": {
+    "productMilestones": [
+      {"id": "P0", "title": "Icarus vs. Cinder Warden", "tasks": ["VL-171", "VL-186", "VL-187", "VL-209"], "exit": "In one Linux run, walk through Plaza, choose owned Icarus, fight the Warden on the R04 board, use FIRE_ZONE and Ultimate, settle and return. Review synced motion, acting, effects and actual audio against the visual targets."},
+      {"id": "P1", "title": "Reusable character, animation, VFX and cinematic production", "tasks": ["VL-204", "VL-198"], "exit": "After Icarus review, admit one representative Standard Pet and Boss with independent footage. Measure authoring hours, provider cost, revision count and accepted runtime assets per staffed week."},
+      {"id": "P2", "title": "Campaign V4 content production", "tasks": ["VL-182", "VL-183", "VL-184", "VL-205", "VL-206", "VL-207", "VL-208"], "exit": "Populate and play the 55 active identities, six maps and Boss encounters under the validated content and progression contracts; retain media provenance."},
+      {"id": "P3", "title": "Integrated Alpha", "tasks": ["VL-189", "VL-199", "VL-203", "VL-209", "VL-210"], "exit": "Play the entire progression on one integrated client and server revision and recover active sessions and rewards."},
+      {"id": "P4", "title": "Windows, multiplayer and balance qualification", "tasks": ["VL-211", "VL-212", "VL-213"], "exit": "Measure the real Windows build on named hardware, play with four humans and review balance against the published bundle."},
+      {"id": "P5", "title": "Closed Beta readiness", "tasks": ["VL-212", "VL-213", "VL-214"], "exit": "Qualify installation, recovery, rights, privacy, moderation and support; obtain owner acceptance of the exact candidate."},
+      {"id": "P6", "title": "Owner-authorized release", "tasks": ["VL-214"], "exit": "Record owner authorization for the exact release, content rights, signing and deployment before any external distribution."}
+    ],
     "criticalPath": ["M0", "M1", "M2", "M3", "M4", "M5", "M6"],
     "schemaVersion": 1,
     "wave": "Wave D3",
@@ -60,6 +69,16 @@
         "renderReviewed": 0,
         "rightsCleared": 0
       },
+      "existingDesignReferences": {
+        "verifiedActiveIdentities": 55,
+        "wave1IndividualDesigns": 25,
+        "mapRegularIndividualDesigns": 30,
+        "wave1AdditionalCards": {"gatedOffRateCandidates": 6, "sharedRaceBases": 10},
+        "wave1Gallery": "artifacts/private-workspace/mvp-wave1/review-all.html",
+        "mapPetGallery": "artifacts/pet-design-images/batch-v1/index.html",
+        "identityAndHashEvidence": "artifacts/icarus-first-playable/evidence/roster-existing-designs.json",
+        "scope": "All active identities have an individual local design reference verified against the gallery SHA-256 or map batch SHA256SUMS. Resolve the existing identity and source art before commissioning production work."
+      },
       "missingAssets": "0 of 55 active identities have an owner-accepted production model, rig, animation, Unity prefab or rights-cleared asset. Every PetVisualAsset right is still PENDING_REVIEW; Icarus has a developer-substitute study only.",
       "developerSubstitutes": [
         {
@@ -81,6 +100,7 @@
       "title": "Cooperative full-stack repair and playable vertical slice",
       "status": "IN_PROGRESS",
       "workstreams": [
+        "Icarus Production",
         "D3-A",
         "D3-B",
         "D4",
@@ -1161,6 +1181,99 @@
     },
     {
       "id": "VL-171",
+      "privateCinderProduction": {
+        "stage": "P0 private candidate; owner H1–H4 review remains open",
+        "sourceRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+        "priorLinuxVerification": {
+          "playerBuild": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166. Unity 6000.3.14f1 preparation and private Linux build passed with the fitted Icarus and Pyrecrown Warden. The packer verified the executable and packaged data against assembly.json.",
+          "rustBuild": "73f7a7259027871c868c1ffabf479a98f30f2baf",
+          "archive": "artifacts/icarus-first-playable/Icarus-Cinder-P0-5ae4f6f9-linux.tar.gz",
+          "archiveSha256": "67dabbbe386ebd3813da7be446f049f7ee4f4e53a4575a1a12b4fe444327801c",
+          "nativeMatch": "208a2ba8 run-4kzT4r. Authenticated level-60 Icarus swapped, cast FIRE_ZONE on 16 visible cells and lost on the following swap. Rust FINISHED, Nest CLOSED, zero rewards, final version 4. Phase 2 and Ultimate were not reached.",
+          "matchEvidence": "artifacts/icarus-first-playable/qa-campaign-8f235d7d/artifacts/functional-linux-play/run-4kzT4r/icarus-cinder-verification.json",
+          "interactive": "61f5cf4e private extracted package. Guest selected Icarus, observed companion in Central Plaza, entered Cinder, saw defeat and returned to Plaza using the settlement button.",
+          "plazaMovement": "208a2ba8 actual Linux player, focused X11 window. Held D and W for eight seconds each through XTest. Screenshots 03, 04, 06 and 07 in qa-campaign-8f235d7d/artifacts/plaza-wasd-208 show the owner and selected Icarus moving right and then toward the rear.",
+          "portableRun": "5ae4f6f9 extracted archive. ./start-icarus.sh --check passed. ./start-icarus.sh --capture, run-SCxAHo, admitted level-60 Icarus and rendered the new Warden. Three native swaps ended in defeat at v4. Rust FINISHED, Nest CLOSED, and the settlement credited zero rewards. The published digest remained 3869f10f06bb024cc117a8bbebccde8fec1d82dffd48a206cb03d713728fe54e. No FIRE_ZONE or Ultimate in this run.",
+          "portableFootage": "artifacts/icarus-first-playable/cinder-portable-5ae4f6f9/cinder-fight-5ae4f6f9.mp4",
+          "portableFireZone": "A second launch from the extracted archive, run-CTJWkp, showed FIRE_ZONE on the active board at version 3. A swap ended the fight in defeat at version 4 and the match settled. The terminal-turn-only FIRE_ZONE capture correction has receipt-based regression coverage; these two portable runs did not exercise that branch.",
+          "otherUltimate": "61f5cf4e native Ghost encounter. Server committed Ultimate and HUD returned. Separate 4.625-second focused recording with captured game audio.",
+          "localChecks": "Unity 5ae4f6f9 EditMode 108 passed. PlayMode 62 passed and two disposable-database smoke tests skipped. Focused governance 12/12. Integration checkout governance consistency and plan summary passed, all 219 governance and 26 harness tests passed after building the workspace packages."
+        },
+        "battlePresentationTrial": {
+          "unityRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+          "launcherRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+          "archive": "artifacts/icarus-first-playable/Icarus-Cinder-P0-351eea02-linux.tar.gz",
+          "archiveSha256": "347c6173a72bfbf7af3dff4ceed5c893bcb1ec71bc2584ba141c611df9fcdb01",
+          "offlineFilm": "The private --cinematic launcher opens a native Unity stage with both source characters, the solar arrow and the Cinder score. Click Play or press Space on the visible stage, R replays and Esc exits. It runs outside the match session.",
+          "scope": "Private Cinder framing, native eye tracking, armed battle idle, bow draw and recoil, Warden breathing and crown movement, phoenix lights and embers. Camera and HUD follow committed Start and Ultimate. The turn clock and solo rules still use the published gameplay bundle.",
+          "liveCinder": "Extracted --capture. Level-60 Icarus fought Pyrecrown on the unchanged published 3869f10f bundle. The fight ended in a settled defeat. FIRE_ZONE committed on the terminal action, so no continuing zone or earned Ultimate was shown. Footage and the Nest/Rust settlement receipt are in artifacts/icarus-first-playable/cinder-portable-351eea02/.",
+          "earnedUltimate": "The extracted --ultimate launcher ran a real Ghost test encounter. Version 8 advanced to 9, rage fell from 100 to 5 and target HP from 620 to 271. Reconnect read version 9. The Ghost opponent is a temporary mesh. Footage and the server receipt are in artifacts/icarus-first-playable/ghost-portable-351eea02/.",
+          "ownerReview": "artifacts/icarus-first-playable/Icarus-Pyrecrown-351eea02.html",
+          "battleCameraComparison": "artifacts/icarus-first-playable/evidence/cinder-board-before-after-351eea02.jpg",
+          "filmRecording": "artifacts/icarus-first-playable/film-portable-351eea02/cinematic-study-351eea02.mp4",
+          "filmVerification": "First take from the extracted 351eea02 Linux launcher at 1280x720. Space started from the visible stage. Native face, Warden, both actors, wing spread, tight draw, actual arrow flight, guarded impact and return were observed. R replayed, Esc exited with status 0. H.264/AAC 11.708s with the captured game mix raised 28dB. SHA-256 c6a7a759babcb5b010c7b9fcd122d6a06e71efb09118aa78fae582c5f5f82c90.",
+          "localVerification": "351eea02 direct Unity 6000.3.14f1 development build and extracted launcher check passed. EditMode 108 passed; PlayMode 62 passed and 2 disposable-database tests skipped. Governance 219/219 and harness 26/26. Both packaging scripts passed node --check. Gallery live summon and defeat restored the original finger pose (0 degrees).",
+          "h1Scope": "Owner authorized blink and focused expression on a private copy of the f1d2b65d native face for H1 review. The running battle uses the source head and eye bones.",
+          "facialStudy": "Private Blender 5.3 trial on the exact f1d2b65d source with separate Blink and Focus controls. The 18-frame close/reopen movie is 06b5e3a77fc32b1959a178f3b8bd2fb01a89da1b19b47cdafde5cf53c9cf8d68. Small iris flecks, an exaggerated lash curve, side seams and one near-collapsed triangle require a new orbital and lid topology pass. Not admitted.",
+          "handoffLocation": "Aetheria-Workspace/characters/icarus/h1-blink-focus-trial/lid-focus-motion.blend",
+          "approval": "H1 facial refinement and H2 accessory review open. The complete 16-action catalogue and the final flagship cinematic still require artistic review."
+        },
+        "sourceScope": "Private owned Icarus, fixed Cinder Warden, signed-in session, optional committed swap motion, separate FIRE_ZONE and Ultimate, synchronized impact and settlement. The published bundle controls combat.",
+        "soloDifficulty": "Owner retained the fixed Warden difficulty for solo on 2026-11-29. Use the unchanged published bundle with digest 3869f10f06bb024cc117a8bbebccde8fec1d82dffd48a206cb03d713728fe54e. Level-60 solo Icarus lost all 48 measured Prismheart/Temporal simulations across six seeds and four policies. Keep private participant fixtures, measured simulations and actual outcomes separately labeled.",
+        "existingArt": {"gallery":"artifacts/private-workspace/mvp-wave1/review-all.html","cards":41,"localImages":41,"warden":{"encounterId":"cinder-terraces-warden","petId":"fire-pyrecrown","reference":"artifacts/private-workspace/mvp-wave1/concepts-v2/boss-pyrecrown.png","sha256":"ee9071cdd3fdff3f7b8b329d3b9d194fb33f5451c768968702c4c2d5474240a3"},"rule":"Use the existing Pyrecrown master for Warden production. The Flow guardian supplies impact timing only. A second Gemini Warden concept requested before gallery reconciliation is redundant and excluded."},
+        "pyrecrownRework": {
+          "identity": "fire-pyrecrown",
+          "sourceReferenceSha256": "ee9071cdd3fdff3f7b8b329d3b9d194fb33f5451c768968702c4c2d5474240a3",
+          "sourceRigSha256": "b97caddd3fe76c4b38f4dcbf8156944a9ea2c7fb0be45370c971c1433cffd435",
+          "route": "Retained the existing Pyrecrown painting and the original Warden four-joint rig and Idle, Attack, Hit and Skill tracks. Reconstructed the surface locally using TripoSR and projected the painting onto camera-visible geometry. No new Pet concept or paid job.",
+          "runtimeGlbSha256": "c09a5ca0ea986d306fec987387dc5f84ea83d08f6de281d640dc37ed872dc347",
+          "runtimeTriangleCounts": [27906, 14901, 4895],
+          "sharedColorAtlas": "One 2048px atlas for all three skinned LODs. Blender 5.3 reimport found four clips. Silhouette overlap with the full mesh at the reference quarter view is 98.14%, 97.31% and 96.34%.",
+          "evidence": "artifacts/private-workspace/mvp-wave1/pyrecrown-warden-rework/private-runtime-lods-v2/runtime-receipt.json",
+          "nativeCheck": "49ae34f65b149b5ba198654beb3e9f8679f67ce5. Direct Unity 6000.3.14f1 Linux build passed. Normal authenticated Cinder encounter rendered the projected Warden, both sampled matches settled as defeats, and run-mAX63S showed 16 active FIRE_ZONE cells. Matched original and player frames: artifacts/icarus-first-playable/cinder-49ae34f6/pyrecrown-before-after.jpg.",
+          "audioCheck": "The opening phrase of Embers on the Gale was matched in two unamplified independent Cinder mixer captures at fixed sample offsets. The same half-second source excerpt correlated 0.81 and 0.87. See artifacts/icarus-first-playable/cinder-49ae34f6/score-match.json.",
+          "review": "The rear surface is inferred from the single original painting. The owner reviews this candidate in motion."
+        },
+        "handleGrip": {
+          "privateDerivativeScope": "Owner approved a trial widening only the interior of a copy of the Phoenix Bow, with the front jewel face, texture and source file preserved. Visual approval of the result remains separate.",
+          "ownerReview": "The owner rejected the lower sleeve grip and finger deformation in the 5ae4f6f9 candidate. The hand goes inside the middle of the bow at ruby height, behind the visible ruby. When the bow vanishes, the native unarmed hand returns.",
+          "currentTrial": {
+            "unityRevision": "351eea029a81688ddf79cb5cdbfa106081e43df4",
+            "model": "Private copy of the Phoenix Bow with the rear shell relieved at the central ruby. The original front jewel and shaft, UV and index buffers were retained.",
+            "nativeReadback": "Index and thumb pads within 1.22 mm of the central gold shaft on the same rear side. All measured knuckles and palm samples concealed in the exterior projection. Palm clearance is 42.4 mm. This is two-pad support; a full opposing grip remains open.",
+            "privateCopySha256": "bbc6c44e36c70ee53b7aa91419ddbd473c6da643cabd51c1a7a4746edeed942b",
+            "assembly": "artifacts/icarus-first-playable/player-351eea02/assembly.json"
+          },
+          "historicalRejectedSleeveSource": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166",
+          "historicalRejectedSleeveFit": "The central shaft beside the ruby is 18.39 by 19.03 mm inside an exposed 51.04 by 39.41 mm sleeve. The retained right-hand rig wraps the sleeve with an authored socket and 15 calibrated finger joints. The bow and hand source meshes are preserved.",
+          "calibration": "Unity 6000.3.14f1 replay of the selected pose on the actual source meshes found zero wrist, palm, finger, back-of-hand, string or ornament intersections. All five fingertips were within 1.70 to 2.10 mm of the exposed sleeve, and the thumb web was 1.65 mm away.",
+          "assembly": "artifacts/icarus-first-playable/player-5ae4f6f9/assembly.json",
+          "poseGallery": "At df96567d the private Linux review camera shows the grip from three angles at full draw. All grip, art and animation receipt fields match the packaged 5ae4f6f9 player. Rest and full draw: artifacts/icarus-first-playable/evidence/icarus-grip-5ae4f6f9.jpg. The numeric clearance is measured at rest. Owner H2 visual review is outstanding.",
+          "player": "The normal private Linux build used the original bow and wings, the calibrated grip, and the pinned Pyrecrown GLB. Its 22 palmar samples gave 3.016 mm minimum sleeve clearance. The center anchor sits 24 mm below the model origin beside the ruby. All measured contact groups were clear.",
+          "evidence": "artifacts/icarus-first-playable/evidence/grip-native-fit-04.json"
+        },
+        "assetRoute": "Retain the full native body and both textured accessories for this candidate. The VRM contains mapped eye bones, zero morph targets and zero bound facial presets. For final facial performance compare an editable facial rig or a Unity Humanoid/FBX candidate against the approved portrait and speech/blink tests. Any new geometry goes through the relevant owner gate.",
+        "assetEvidence": "artifacts/icarus-first-playable/provider-campaign/provider-manifest.json",
+        "flow": {
+          "model": "Omni 1.2 Flash",
+          "newJobs": 1,
+          "quotedCredits": 24,
+          "impactExportSha256": "67697caf4209a7599e15bfa8f5c9004220d5fe217043691575c3f26acac7edc5",
+          "durationSeconds": 8,
+          "previsSeconds": 19.208,
+          "review": "Guard holds, phoenix hits, camera reveals the board. Runtime geometry and game results are assessed separately."
+        },
+        "gemini": {
+          "bossCue": "Embers on the Gale",
+          "seconds": 62.72,
+          "masterSha256": "3f80606660a958c72271a17d7327ff36384c562822a24862135c8b14cdfba54d",
+          "arrowCropSha256": "e754a6a1cb47a04eb8e1a1b187b101eee2ca3d2c827d5bd5f89881e92880835b",
+          "gripStudySha256": "3b5a5a78051875be2d66e9c266ef7dc9c1b4a9388ebab7f3cf5edb92ca36da7b"
+        },
+        "tripo": "Studio returned success for both uv_unwrap and both texture jobs. Preserve original masters; the native wing uses 104 sibling joints, grouped across the two physical hinges.",
+        "provenance": "All new media is private. No external publication or production spend beyond the quoted Flow job was requested.",
+        "actionAudit": "artifacts/icarus-first-playable/evidence/canonical-16-action-audit.md"
+      },
       "characterPerformanceCampaign": {
         "architecture": "specs/media/character-performance.md",
         "workflow": "character-performance",
@@ -1208,17 +1321,18 @@
       "mvpCriticalPath": true,
       "mvpScope": "MVP",
       "feature": "Avatar-Art",
-      "title": "PR-C: Icarus Blender to Unity vertical slice",
+      "title": "Icarus vs. Cinder Warden private production vertical slice",
       "objective": "Produce the first Limited S end-to-end from kit references, preserving canonical identity and FIRE_ZONE semantics; contributes to VL-149, not the Standard S roster.",
-      "priority": 1,
+      "workstream": "Icarus Production",
+      "priority": 0,
       "dependsOn": [],
       "acceptance": [
         "Owner selected_design_01.png remains the primary appearance reference. Stop for owner review of hashed visual evidence after H1 face/hair, H2 costume/wings/bow, H3 rig/motion and H4 Unity presentation. Generated supplements remain proposals. Technical checks and self-review cannot approve a gate.",
         "Editable Blender source with purposeful joint topology, separate articulated wings and usable five-finger hands; actual bow grip, draw and fold clearance pass before downstream animation acceptance.",
-        "LOD0 including bow/accessories has 26000-29500 triangles, 74 Icarus bones and at most 3 materials; LOD1/LOD2 meet current kit budgets. Correct UVs and isolated component bakes preserve focal detail; whole-mesh decimation or triangle totals alone do not pass.",
-        "High-resolution authoring PBR channel dimensions and provenance are measured against the owner 4K/8K request; runtime texture budgets, channel packing and color spaces are validated separately. Upscaling does not establish source detail.",
+        "First playable uses the immutable native VRM and owner-reviewed native textured wing and bow. Preserve geometry, original UVs, normals, textures and materials. Verify runtime selection, full-body and detail views, and rest and motion against the originals.",
+        "Measure actual source and imported texture dimensions, assignments and provenance. Preserve native resolution.",
         "All 16 canonical actions from specs/pet-arena/v3.1/data/limited_animation_profiles.json for pet-v3-fire-icarus exist as distinct authored motion with tested contacts, loops and transitions. The historical five kit authoring clips are not the complete gameplay contract; canonical sword-named keys retain Icarus bow visuals without protocol changes.",
-        "Actual licensed Unity import/reimport of FBX/GLB, URP materials, LODs, prefab, Animator, FIRE_ZONE VFX and requested cinematic preview; inspect moving body geometry in encoded footage and reduced-motion output. Presentation never decides Rust outcomes.",
+        "Actual licensed Unity import/reimport of native VRM/GLB or verified lossless adaptations, URP materials, prefab, Animator, FIRE_ZONE VFX and requested cinematic preview; inspect moving body geometry in encoded footage and reduced-motion output. Presentation never decides Rust outcomes.",
         "Self-contained Blender/export/runtime files reopen with actual reference/source/import hashes and complete Limited asset bindings. Measure loading, memory and frame time on named test hardware; offline art qualification, Windows qualification, rights and public release stay separate.",
         "Upload only the qualified art package using the existing private storage pipeline and verify remote bytes/hash; no public publication or production-ready promotion from CI alone. Other five Limited remain held for owner design; ordinary/map pets remain image-only."
       ],
@@ -2024,7 +2138,7 @@
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
-      "remaining": "Produce the first Limited S end-to-end from kit references, preserving canonical identity and FIRE_ZONE semantics; contributes to VL-149, not the Standard S roster."
+      "remaining": "Review the new native hand/string movement, rigid wing hinges, animated board and Warden in the actual packaged fight. Resolve thumb and garment contacts, facial deformation and outstanding context-specific actions. Owner review, Windows and release qualification remain open."
     },
     {
       "id": "VL-172",
@@ -10882,7 +10996,37 @@
     },
     {
       "id": "VL-199",
+      "strictTimedRecoveryFollowup": {
+        "harnessRevision": "16002d0105774ab4e676c84f4cda516053ec4fa3",
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-rAxDtggq/backend.log",
+        "result": "Interrupted before the strict restart check. Only seats 0, 2 and 3 consumed their opening tickets. Reconnect and a second rotation after the native timeout were separately verified in run-gatjAMWe."
+      },
+      "fourNativeWaterHostingGate": {
+        "harnessRevision": "16002d0105774ab4e676c84f4cda516053ec4fa3",
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-gatjAMWe/four-client-acceptance.json",
+        "result": "PASS. Four packaged accounts won Fire in the disposable recovery profile, received one payout each, returned to Central Plaza and reached the Tideglass Lagoon portal. Each of their four screens showed 250 / 5000 achievement points and Room hosting locked. Their durable balances matched the settled Fire roster. The authored Water hosting threshold was retained. No Water match was opened on these accounts."
+      },
+      "fourNativeFireSettlement": {
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "harnessRevision": "304271bb544a09ae72d8590d8489e854d9405061",
+        "configDigest": "6654b5f9eeacfbbd03af6e8adc5fb0dc80b452a63ff92d44e02533a7663d7aed",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-w2nMkGce/four-client-acceptance.json",
+        "result": "PASS. Four actual Linux windows, four accounts and scoped sessions. Each seat ended a turn, the runtime restarted at v5, and the recovered journal preserved its version, audit hash, RNG cursor and content hash. After four fresh admissions and a native deadline expiry at v6, the four seats entered another full rotation. Seat 1 cast Ember Lance to win at v11. Each account received one row awarding 250 AP, 120 coins and 90 Pet EXP. Four saved screens show Rewards received.",
+        "fixture": "The disposable Admin-published configuration reduced Warden health and damage and allowed Ember Lance with zero mana. The original 15-second deadline, reward amounts and Water host threshold were retained.",
+        "remaining": "Submitting before expiry of the held v5 turn remains open. One Fire first-clear awards 250 AP toward the 5000 AP required to host the Water Warden. Natural Water progression and four-window Water settlement remain open."
+      },
+      "fourNativeRestart": {
+        "playerRevision": "5a737a3c",
+        "harnessRevision": "bc86a6b6",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-PV295kE9/four-forced-recovery.json",
+        "result": "On a disposable Warden fixture all four packaged seats submitted End Turn. Restart retained v5, the audit hash, RNG cursor, content hash and match ID. Four fresh tickets were consumed on the new allocation generation. The first post-restart turn expired before seat zero's next player input. Full two-cycle acceptance failed."
+      },
+      "fireWaterRecoveryVerification": {"playerAndGameplayRevision": "2effb99744da1be12a8e85d50d09f3512ddb7370", "offlineVerifierRevision": "5bf02bc8b80fae5843adbdfeecda2302ef0e3ca2", "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-LEFkyaPX/acceptance-verifier-5bf02bc8.json", "result": "One packaged player and three protocol peers. Replayed verification passed on retained native screenshots, backend journal and settlement evidence. Fire restart, readmission, four reward rows, level 2 Core and Water swap passed. Four-window restart through settlement remains open."},
+      "fourPlayerRotationVerification": {"harnessAndPlayerRevision": "ac74aa8ab5acb1c6b69c968194ef725981120965", "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-aPgvhoZj/four-client-acceptance.json", "result": "Four packaged Linux clients joined through four separate accounts, sessions and tickets. The journal recorded end-turn inputs from seats 0, 1, 2 and 3 on the same board. Deliberate reconnect and four-window settlement remain open."},
       "reviewBranchQualification": {"branch": "codex/v4-parallel-integration", "sourceRevision": "5616845f", "evidence": "artifacts/campaign-v4/feedback-capture-qa/artifacts/packaged-coop-runs/run-2bXjXhkf", "result": "Four authenticated sessions, three healthy HUDs; client 3 showed Reconnect and transport close PolicyViolation. No four-seat turn rotation qualified."},
+      "fourClientReceiptReview": {"harnessRevision":"135b120e","playerRevision":"f56a9e75","evidence":"artifacts/campaign-v4/rotation-qa/artifacts/packaged-coop-runs/run-wiSwnOGK","result":"Four accounts and four live sessions. Turn 0 committed; client 1 screenshot shows opening board, but the QA OCR misread the seat label. Run exited before a player input. Four-client rotation and reconnect remain open."},
       "mvpMilestone": "M3",
       "mvpCriticalPath": true,
       "mvpScope": "MVP",
@@ -10905,11 +11049,21 @@
         "Run the packaged Linux executable in the licensed build environment."
       ],
       "workstream": "D3-B",
-      "remaining": "8ad6e6e6 packaged Fire and Water regular starts and swaps passed after fixing camera initialization. On 4fea54bb a disposable Admin fixture unlocked Water only after both Fire wins settled through Rust and Nest. On 8c69d12c a 1280×720 packaged four-seat acceptance run restored the functional board, won Fire v37, awarded each seat once, upgraded Emberglass to level 2, and admitted four seats to Water with the equipped +5 HP. Uses a disposable acceptance balance profile. On 824ea699 the host started and swapped in Water (v1/v2); the four-seat allocation retained the upgraded Core and all 64 jewels. Verify full Water settlement on authored campaign balance and hosted CI.",
+      "remaining": "Four-window forced recovery through Fire victory, individual settlement and normal return to the Water hosting gate passed on 16002d01. Prove the stricter action before the original turn expires. Natural earned progression to 5000 AP, four-window Water admission and Water settlement remain open. Fire-to-Water on a deliberately unlocked fixture is separate evidence.",
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
       "implementation": {
+        "fourNativeOpening": {
+          "sourceRevision": "65ee6e0e18a3d26429a12a6b253508c2aef01b05",
+          "verification": "Four 1280×720 Linux clients on player f56a9e75 rendered the same opening on time in run-KN5DZkKm, with distinct authenticated sessions.",
+          "remaining": "Prove subsequent seat handoffs and settlement on four actual players."
+        },
+        "waitingRoomRefresh": {
+          "sourceRevision": "f56a9e75db3637145002dd62d4140cc83d021778",
+          "verification": "Direct Unity PlayMode: 18 of 18 passed. Linux development player built. Four real packaged clients with the 7c68e227 capture harness did not reach the opening; host Ready control was not found in run-wrAAGgE2.",
+          "remaining": "Reproduce the host Ready failure and verify the same committed opening on four distinct player surfaces."
+        },
         "compactFireSkillInput": {
           "sourceRevision": "80c76ae9d4602f945c63e4e1cd1a234b3d870e0f",
           "integratedRevision": "095cdf37",
@@ -11187,6 +11341,7 @@
     },
     {
       "id": "VL-203",
+      "november28HostedShardReconciliation": {"hostedHead": "fa0f816575997b1e10ca8f7c2a34e66dad27337a", "run": "46146889629", "failedJob": "140990739736", "reason": "The unchanged four integration shards passed six new route and settlement cases, but aggregation expected the previous 910 tests.", "localFix": "1092f9a5", "check": "The unchanged verify-vitest-reports.mjs verified the four original hosted JSON reports against 916 required tests. All 916 passed with zero skipped, pending or todo. The local fix awaits hosted verification."},
       "campaignV4ContinuationVerification": {"sourceRevision": "f675c641ba7b443fcc44fafdd2aead74c8a7d422", "verifiedScope": "Hosted architecture failure diagnosed. Local architecture and Portal production build passed after moving shared localization to specs."},
       "campaignV4Verification": {
         "sourceRevision": "973c55a619eac42014f814b01557547738463191",
@@ -11293,6 +11448,51 @@
     },
     {
       "id": "VL-204",
+      "playableCameraAndHud": {
+        "sourceRevision": "da4a14969985c9514bde9742e25ecee194f02488",
+        "build": "artifacts/icarus-first-playable/final-754c1cc7-source/artifacts/unity/2026-11-29T03-28-51-754Z-f43848e4/result.json",
+        "ownerPackage": "artifacts/icarus-first-playable/Icarus-First-Playable-da4a1496-linux.tar.gz",
+        "archiveSha256": "220aeb43c78b289163061246020d16edca3dade51b33388280844f42117b57d9",
+        "runtime": "artifacts/icarus-first-playable/runtime-da4a1496.json",
+        "technicalVerification": "Private Linux build passed with Unity 6000.3.14f1. Actual native-source and runtime-selection UEQS gates passed against this player. The archive executable mode, top-level dependencies and all 320 packaged data file contents match the build.",
+        "motion": "artifacts/icarus-first-playable/movement-da4a1496/practice-camera.mkv",
+        "ownerVideo": "artifacts/icarus-first-playable/owner-video-da4a1496/icarus-practice-da4a1496.mp4",
+        "ownerVideoReview": "35 seconds with real in-game sound captured on a private sink, peak -12.1 dB. Normal offline inputs show close-up steps, idle and two normal attacks after Intro, Icarus HP 120 to 110. Feet and hem were clear in the inspected frames.",
+        "color": "artifacts/icarus-first-playable/gallery-da4a1496/reference-tripo-player.jpg",
+        "observation": "C toggled the practice camera. Real keyboard input moved and turned Icarus, then the normal board and controls were restored. The filled HP bars displayed the original 120/120 and updated values 115/120 and 102/120 after a normal attack and retaliation. Independent review of 14 close frames saw no large thigh collapse; the headless console partially obscured the feet. Minor cloth contacts and thumb contact remain open.",
+        "checks": "Scoped ESLint passed. Direct Unity PlayMode CoopNativeHudTests passed 25/25, with zero skipped, on this exact revision.",
+        "hudTestResults": "artifacts/icarus-first-playable/hud-tests-da4a1496/artifacts/hud-tests/playmode.xml"
+      },
+      "offlinePracticeAudio": {
+        "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
+        "clip": "artifacts/icarus-first-playable/practice-audio-270e2e26/icarus-practice-270e2e26.mp4",
+        "result": "The packaged offline practice HUD and in-game audio were recorded with real input for Intro, Normal, Rage and Victory. The private Pulse sink captured audible output. Peak reached 0 dB; slight clipping remains in the capture. Combat-specific body clips remain unauthored."
+      },
+      "runtimeNativeEvidence": {
+        "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
+        "technicalGates": "Both native-source and runtime-selection passed against real master bytes, allowed lossless meshopt expansion, the private executable, its data package and the measured renderers. Temporarily removing the staged wing made the validator fail as expected.",
+        "receipts": "artifacts/icarus-first-playable/ueqs-270e2e26/runtime-output.txt",
+        "runtime": "artifacts/icarus-first-playable/runtime-270e2e26.json",
+        "measurements": "1280 x 720, Linux, Ryzen 7 4800HS / Radeon Renoir. Across 240 measured frames p50/p95/p99 were 16.63/19.51/20.87 ms. First frame 4.54 s. RSS 812126208 bytes, Unity-reported graphics memory 418654277 bytes. The older diagnostic build was compiling shaders concurrently.",
+        "motion": "artifacts/icarus-first-playable/movement-final-270e2e26/idle-walk-idle.mkv",
+        "review": "Real keyboard input turns and moves the character in offline training. This wide view does not resolve hem or finger contacts. The player log reports two unidentified missing-script pairs and headless FMOD output fallback, also present on the prior package."
+      },
+      "matchedAccessoryAndGripReview": {
+        "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
+        "comparison": "The packaged player captured native Tripo materials and the in-game color treatment on one frozen idle pose in four directions, with the same lighting, framing and sampling. Smart UVs and embedded colors are retained. Supersampled output is labelled separately.",
+        "evidence": "artifacts/icarus-first-playable/gallery-270e2e26/reference-tripo-player.jpg",
+        "matchedFrames": "artifacts/icarus-first-playable/gallery-270e2e26/native-and-painted.jpg",
+        "assembly": "artifacts/icarus-first-playable/player-270e2e26/assembly.json",
+        "grip": "The right hand is fitted against the inner handle beside the jewel. Against c4455ec9 the distal thumb gap decreased from 13.98 to 9.76 mm and intersecting finger triangle pairs from 499 to 494. The other four fingertips are within 1.55 mm of the shaft. Wrist, palm, ornament and string crossings are zero.",
+        "independentReview": "The color treatment brightens the ivory and peach feathers and gold and ruby bow. Two grip close-ups show four curled fingers. The thumb is partly occluded and its contact remains unqualified. The center wing mount is partly hidden by the hair. H2 remains open."
+      },
+      "firstPlayableSourceChecks": {
+        "sourceRevision": "c8002ad7d9a7c779a9f5e7d681ae24d33c3b868b",
+        "checks": ["pnpm governance:check passed", "pnpm test:governance passed 219/219", "pnpm test:harness passed 26/26", "Focused Icarus native source, import and accessories passed 12/12", "Packaged Python regression tests passed 2/2", "pnpm plan:status --summary passed"]
+      },
+      "committedIcarusFireZoneVerification": {"sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320", "verification": "Packaged Linux Icarus on a disposable solo allocation. A legal swap charged mana, FIRE_ZONE committed from v2 to v3, consumed 30 mana, and marked the central 16 cells for two turns. Readmission retained v3, the tiles and the original deadline. Journal and HUD evidence passed independently of the Ultimate path.", "fixture": "Disposable published configuration and QA account progression. No public deployment.", "evidence": "artifacts/icarus-first-playable/ultimate-runner-ac74aa8a/artifacts/functional-linux-play/run-fqJope/solo-shared-fire-zone-verification.json"},
+      "committedIcarusUltimateVerification": {"sourceRevision": "c4455ec9dfec7bb3531cc95cb6c49bfc1b14feae", "receipt": "artifacts/icarus-first-playable/ultimate-runner-ac74aa8a/artifacts/functional-linux-play/run-BtnPIh/solo-shared-ultimate-verification.json", "footage": "artifacts/icarus-first-playable/ultimate-c4455ec9/c4455ec9-ultimate.mp4", "result": "The solo player committed the Icarus ultimate at v9 and retained v9 on readmission. Wings appeared in the committed screenshot. HP 620 to 271 and rage 100 to 5. Headless capture is silent. FIRE_ZONE is a separate action with no receipt from this run."},
+      "accessoryColorVerification": {"sourceRevision": "c4455ec9dfec7bb3531cc95cb6c49bfc1b14feae", "verification": "Unity 6000.3.14f1 private Linux build and actual gallery passed. node --test tests/governance/icarus-native-sources.test.mjs tests/governance/icarus-import.test.mjs passed all 9. Independent review compared the original detached bow and wings with matched player captures. Ivory/peach feathers and gold/ruby bow colors are restored. ac74aa8a was visually rejected.", "gallery": "artifacts/icarus-first-playable/gallery-c4455ec9/accessory-color-comparison.jpg", "runtime": "artifacts/icarus-first-playable/runtime-c4455ec9.json", "remaining": "Rear jewel partly concealed by hair. Thumb contact, articulated wing motion, bow draw and owner H2 visual approval remain open."},
       "reviewBranchQualification": {"branch": "codex/character-performance", "sourceRevision": "eb9a8165", "evidence": "artifacts/character-performance/hem-evidence/ribbon-review/icarus-motion-review.json", "result": "The source-matched Icarus ornament and side ribbon derivative closes the visible holes at 10% and 60% of the supplied walk. Broad Body strain check remains false. Fixed-socket bow e32402e8 still intersects fingers. H2 open."},
       "fixedGripReview": {"sourceRevision":"e32402e8","evidence":"artifacts/character-performance/qa/native-grip-e32402e8/fitting.json","result":"Direct Unity exit 0, 11 images. Fixed local mount across phases. Wrist/palm/fingers 16/48/371 then 21/41/371 intersecting triangle pairs. Ornament and string zero. Walk target error 0.739 mm. First-phase palm count increased from 38. H2 open."},
       "ribbonNativeQualification": {"generator":"790d90d0","captureRevision":"eb9a8165","evidence":"artifacts/character-performance/hem-evidence/ribbon-review/icarus-motion-review.json","result":"Direct Unity exit 0. The 165 right and 152 left changed ribbon weights close the visible skin breakthroughs at 10% and 60% of the matched original walk. Central trim stays intact. Global Body strain maximum remains 22.351, and the OpenGLCore log reports shader link errors. Full pose and artistic qualification open."},
@@ -11316,7 +11516,8 @@
       "dependsOn": [],
       "acceptance": [
         "Icarus passes independent blink, smile, shout and frown deformation checks, modular turnaround, authored rig and URP review at H1 through H4.",
-        "Reusable profiles document skeleton, deformation, animation, import budgets and technical admission with sample Unity results."
+        "Reusable profiles document skeleton, deformation, animation, import budgets and technical admission with sample Unity results.",
+        "Inspect the native Icarus assembly and observed motion independently. Exclude undercloth shrinkage, arbitrary skirt displacement, reconstructed accessory surfaces and historical LOD derivatives from first-playable A/B/C/D. Record missing facial geometry for separately scoped approval."
       ],
       "status": "IN_PROGRESS",
       "qualificationRequirements": [
@@ -11325,7 +11526,7 @@
       "verificationRequirements": [
         "Run the task-specific acceptance checks on committed source and record the revision, results, review mode and CI."
       ],
-      "remaining": "Use the existing Charakuru Icarus export f1d2b65d as the development baseline. Qualify retargeting and runtime use of the existing rig. H1 R3 is a separate historical face/hair proposal; new visual changes and release rights retain their own gates.",
+      "remaining": "Review the new native hand/string movement, rigid wing hinges, animated board and Warden in the actual packaged fight. Resolve thumb and garment contacts, facial deformation and outstanding context-specific actions. Owner review, Windows and release qualification remain open.",
       "implementation": {
         "reviewCandidateStorage": {
           "sourceRevision": "c7c7ea9fc03204009abe70a118306a843f34f906",
@@ -11353,6 +11554,8 @@
     },
     {
       "id": "VL-205",
+      "existingSegmentedAssets": {"gallery":"artifacts/private-workspace/mvp-wave1/review-all.html","root":"artifacts/private-workspace/mvp-wave1/segmented-uv-132a40c9/","dragon":{"id":"dragon-fire-ignivar","providerParts":38,"triangles":11016,"recordedSegmentationId":"4d720de7-8ec0-45c4-ac9c-73bf0c9b7ee4"},"bird":{"id":"bird-fire-cinderquill","providerParts":25,"triangles":8386,"recordedSegmentationId":"5b62b24a-463f-4d94-860a-02be5f080617"},"next":"Reuse the reviewed segmented meshes, UVs and private wingbeat samples. Evaluate materials, rig and actual player motion from those files."},
+      "nativePetLoopReview": {"sourceRevision":"ab1945ec","evidence":"artifacts/campaign-v4/pet-unity-admission/artifacts/pet-wingbeat-unity-admission/review-LWu4tb/unity-facts.json","result":"Native Unity, 49 frames per model. Ignivar and Cinderquill had zero coincident seam gaps and no torso motion. Repeated-phase discrepancies 1.905 / 2.236 mm exceed the pinned threshold. Both import Standard fallback and have no texture subassets. Native technical admission failed."},
       "campaignPrivateEyeQualification": {"sourceRevision": "5bdf49ce", "verifiedScope": "Original Charakuru VRM 10-degree single-eye probes in the real Unity Editor moved 84 left / 92 right skin vertices, up to 2.10 / 2.70 mm. All 18 existing expression presets remain unbound."},
       "campaignV4CandidateReview": {"sourceRevision": "3035d7a85a28a86ff59713e50cd70e289ee18151", "verifiedScope": "Ignivar and Cinderquill original GLBs verified, 11016 and 8386 triangles respectively, reference hashes and Tripo jobs recorded. No UVs, textures, rig or motion. Coalwhisk/Warden importer and animation probes passed at 33bb547a."},
       "campaignV4ContinuationVerification": {"sourceRevision": "9d824f915549d28e91cce7dd8ef0e5a000d0637c", "verifiedScope": "Blender 5.3 reimport and action deformation passed for Coalwhisk and Cinder Warden. Prototype material and silhouette review remains."},
@@ -11411,6 +11614,16 @@
         "VL-184"
       ],
       "implementation": {
+        "recruitmentHostPoints": {
+          "sourceRevision": "2eb7d6ae0c6be16ecf946b05e844ab5c05320069",
+          "verification": "Contracts build and all 20 disposable PostgreSQL cooperative settlement cases passed on detached source. The route response exposes remaining host points for cooperative encounters.",
+          "remaining": "Packaged multi-language recruitment presentation remains under visual review."
+        },
+        "routePolicyOperator": {
+          "sourceRevision": "beb5e795ec96905aea0ca703e9dafe92f282eb15",
+          "verification": "Admin typecheck passed. Isolated actual Chromium/Next/Nest/PostgreSQL operator session covered 48 authored routes, rejected a cycle with 422, published v2 and rolled back to v1. Anonymous overview returned 401. Schema-7 engine validated publication.",
+          "remaining": "Local verification. Production publication requires the owner."
+        },
         "naturalSoloCampaign": {
           "sourceRevision": "4bae21f514aae4f51519a77f7a6c8e2631af2256",
           "integratedRevision": "562fc8dba22c17410d6ce7cad52ab2bbc85fc481",
@@ -11635,7 +11848,18 @@
     },
     {
       "id": "VL-210",
+      "ghostFrostHudReview": {
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "harnessRevision": "596705d9a2c90c529fca6428a99db2a1bdf0d3f4",
+        "evidence": "artifacts/icarus-first-playable/verify-596705d9-source/artifacts/functional-linux-play/run-RJxwxw/solo-shared-frost-astral-partial.json",
+        "result": "Partial. A real solo Linux player armed Chill at v2 and consumed it at v3. Two captured HUD frames display the 15% reduction and the journal verifier matched both events. The Ghost encounter defeated the pet at v17 before a qualifying Astral upgrade.",
+        "secondReceipt": "artifacts/icarus-first-playable/verify-596705d9-source/artifacts/functional-linux-play/run-LaA8Dh/solo-shared-frost-astral-partial.json",
+        "secondResult": "A second allocation with a different initial board confirmed Frost and ended in defeat at turn 19. Reviewing legal adjacent swaps on the retained committed boards found no Astral-producing move on eligible turns 12 to 15 or 12 to 18 across the two samples. Astral remains unqualified.",
+        "fixture": "Disposable technical encounter with the published Ghost HP raised from 620 to 4960 and level 60 Coalwhisk. Ordinary encounter qualification is tracked separately."
+      },
       "reviewBranchQualification": {"branch": "codex/v4-parallel-integration", "sourceRevision": "5616845f", "evidence": "artifacts/campaign-v4/feedback-capture-qa/artifacts/packaged-coop-runs/run-suc5d4ie/board-acceptance.json", "result": "One packaged Linux player and three protocol peers: board acceptance PASS, Heart move v6 linked to turn 5. No visible effect trace, post-turn-12 or natural Frost/Astral qualification."},
+      "feedbackReceiptQualification": {"harnessRevision":"5616845f","playerRevision":"f56a9e75","evidence":"artifacts/campaign-v4/feedback-capture-qa/artifacts/packaged-coop-runs/run-suc5d4ie/board-acceptance.json","result":"Native packaged shared RNG feedback passed on one Linux player and three protocol peers. Host Heart swap receipt v6 links to visible turn 5 seat 1; no displayed effect trace, Frost/Astral match or post-turn-12 frame qualified."},
+      "feedbackLobbyVerification": {"sourceRevision":"eb92a293","result":"Packaged f56a9e75 feedback run-e3VNDr5H reached a real Fire lobby with four occupants. Corrected OCR region and scaled controls. Tesseract psm 6 on original frame read Seats: 4/4. End-to-end post-turn-12 multiplier evidence remains open.","evidence":"artifacts/campaign-v4/continuation-gameplay/artifacts/packaged-coop-runs/run-e3VNDr5H/04-four-seats-ready.png"},
       "campaignV4ContinuationVerification": {"sourceRevision": "a65b01075f43ddcfdbcdedeca2539f04b123cca3", "verifiedScope": "Private 720p Linux player and three authenticated peers passed the natural nine-kind board opening, two committed commands and Sword damage HUD trace. Nature, Frost and Astral effects remain under qualification."},
       "campaignV4Verification": {
         "sourceRevision": "f9e5b78099c45fbb4ce5a40a639ab762e8250921",
@@ -11673,6 +11897,16 @@
       ],
       "remaining": "The 8ad6e6e6 Linux package showed the six Gemini Neon High jewels at 720p and 1080p in authenticated combat. Co-op Start v1 at 1080p exposed all four skills without clipping. Verify terminal reconnect, Ghost vulnerability and owner visual review. At 763461ac the packaged Linux solo HUD accepted an End Turn click at 1280×720, advanced from round 1 to 2 and advanced again after idle expiry. At eb7314d1, all nine R04-derived jewel icons matched provider pixels, 85 EditMode and 43 PlayMode cases passed with two skips. The Linux package at ae93b774 rendered all six functional designs in a four-seat Fire fixture at 1280×720. The host swapped, rejoined the pinned board across restart and committed skill and signature actions. At e9aacee9 the packaged Fire-to-Water verifier passed end to end, including all five host action types, Fire victory at v46, four reward rows and the Water start and swap at v1 and v2. Four-seat timed player recovery and owner art approval remain open.",
       "implementation": {
+        "localizedAbilityControls": {
+          "sourceRevision": "e01446a973df6b49f3ac67132a0211274088cc2b",
+          "verification": "Direct Unity 6000.3.14f1 PlayMode CoopNativeHudTests: 25 passed, zero failed or skipped. Shared skill and training controls include EN/VI/JA/KO/ZH.",
+          "remaining": "Ability names still fall back to stable IDs where authored translations are absent. Font and visual layout acceptance on target hardware remains open."
+        },
+        "frostAstralEncounterEvidence": {
+          "sourceRevision": "9c45f3da8b379adf5f3ce42d06b7785ceebc140d",
+          "verification": "The ordinary Ghost encounter in the f56a9e75 Linux player finished before its natural Frost and Astral cues in run-TbomSA. A separate optional technical encounter can extend only the local Ghost HP when testing the native effects.",
+          "remaining": "Record ordinary-encounter and extended-fixture results separately; verify effects against the committed Rust journal."
+        },
         "battleSettlementHud": {
           "sourceRevision": "c1c5b3434ba7aaea38d47abacd1dae20683a3605",
           "testRevision": "f78f723c9ea827c15f22ff3e3d9a072d05332e4e",

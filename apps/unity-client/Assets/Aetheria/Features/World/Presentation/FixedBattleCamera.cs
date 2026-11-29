@@ -19,7 +19,7 @@ namespace Aetheria.World.Presentation
 
         public bool HasBackdrop => backdrop != null;
 
-        public void Frame(Vector3 center, Transform playerActor, Transform enemyActor, string mapId)
+        public void Frame(Vector3 center, Transform playerActor, Transform enemyActor, string mapId, float halfHeight = 4.5f)
         {
             if (backdrop != null)
             {
@@ -37,7 +37,7 @@ namespace Aetheria.World.Presentation
             if (pet != null) petAnchor = pet.position;
             if (enemy != null) enemyAnchor = enemy.position;
             view.orthographic = true;
-            view.orthographicSize = 4.5f;
+            view.orthographicSize = halfHeight;
             transform.position = center + new Vector3(0f, 4.8f, -16f);
             transform.LookAt(center);
             view.clearFlags = CameraClearFlags.SolidColor;

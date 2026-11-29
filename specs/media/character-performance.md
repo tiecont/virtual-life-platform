@@ -1,8 +1,16 @@
 # Character performance and cinematic production
 
+For the private first playable, stage the pinned original VRM and both native textured accessories. Inspect actual selected meshes, rest pose, materials and animated contacts in the packaged client. Preserve canonical action keys and report each unfinished action. Record resource measurements as diagnostics. H1–H4 remain owner decisions.
+
 The Icarus study uses the existing Charakuru VRM, its Humanoid mapping and the approved game audio. The private performance scene binds the original actor to a living idle and retargeted locomotion. A second Animator owns the camera rig. A Timeline AudioTrack owns voice playback through the Voice mixer group and a synchronized control track owns the particle cue. Keep the actor, prop contact points, camera and effects on the same scene clock. The private take can be evaluated at fixed times, independent of playback frame rate.
 
 A production combat view consumes an existing committed gameplay event. Nest authorizes the action, Rust executes its published configuration and Unity presents the result. Cinematic tracks have no authority over hits, elemental strength, cooldowns or rewards. An offline performance can prototype anticipation, contact and recovery before game integration.
+
+## Private Icarus player
+
+Build with `node scripts/unity-validate.mjs icarus-first-playable`. Set `UNITY_EDITOR` to the licensed project Editor, `AETHERIA_ICARUS_ACCESSORY_INTAKE` to the folder holding both native Tripo GLBs and their losslessly expanded inputs, `AETHERIA_ICARUS_REVIEW_MOTION` to the approved walk VRMA, and `AETHERIA_ICARUS_PLAYER_OUTPUT` to a new absolute output directory. The build writes the Linux executable, its adjacent data and libraries, and `assembly.json` with the verified source hashes and motion coverage.
+
+Launch `Aetheria` from that directory with the campaign service environment variables unset to enter offline practice. Use WASD or the arrow keys to move. Press C for a close view that follows the character and press C again to restore the board and controls. Press 1 for the introduction, N for a normal action, R for Rage, F for the offline signature action and X to reset. The packaged online solo flow separately exercises committed FIRE_ZONE and Ultimate events.
 
 ## Shot and asset review
 

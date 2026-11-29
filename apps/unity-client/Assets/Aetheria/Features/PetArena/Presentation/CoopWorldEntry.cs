@@ -19,12 +19,18 @@ namespace Aetheria.PetArena.Presentation
         private UIDocument document;
         private CoopNativeCampaignScreen campaign;
         private Wave1CampaignScreen artifactScreen;
+        private GameObject plazaCompanion;
+        private uint companionRequest;
+        internal static bool IcarusCinderCampaign =>
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-icarus-cinder-campaign") >= 0;
+
+        internal string SelectedCampaignPet { get; private set; }
         private bool signedIn, savedSession, busy;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Open()
         {
-            var origin = Environment.GetEnvironmentVariable("AETHERIA_COOP_API");
+            var origin = Environment.GetEnvironmentVariable(IcarusCinderCampaign ? "AETHERIA_ARENA8_NATIVE" : "AETHERIA_COOP_API");
             if (string.IsNullOrWhiteSpace(origin) || Application.isEditor) return;
             var host = new GameObject("Cooperative Campaign");
             DontDestroyOnLoad(host);
@@ -52,6 +58,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void SceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            companionRequest++;
             CloseArtifacts();
             document.rootVisualElement.Clear();
             var hud = GetComponent<CoopNativeHud>();
@@ -77,6 +84,15 @@ namespace Aetheria.PetArena.Presentation
             }
             if (!signedIn) { ReturnToHub(); return; }
             SetOverlay(world, true);
+            if (IcarusCinderCampaign)
+            {
+                var root = document.rootVisualElement;
+                root.Add(new Label(map.DisplayName));
+                if (map.Id == WorldMapCatalog.CinderTerracesId)
+                    root.Add(new Button(() => WorldSceneFlow.Load("PetArenaPve")) { text = "Enter Cinder Warden arena" });
+                root.Add(new Button(ReturnToHub) { text = "Return to Central Plaza" });
+                return;
+            }
             _ = OpenArenaAsync(map);
         }
 
@@ -102,6 +118,7 @@ namespace Aetheria.PetArena.Presentation
                     await api.GetWave1State(lifetime.Token);
                 else
                     await api.CreateGuest(name, Guid.NewGuid().ToString(), lifetime.Token);
+                SelectedCampaignPet = null;
                 signedIn = true;
                 ShowHub(world);
             }
@@ -121,11 +138,14 @@ namespace Aetheria.PetArena.Presentation
         private void ShowHub(WorldSceneControllerBase world)
         {
             SetOverlay(world, false);
+            _ = RefreshPlazaCompanionAsync(world);
             var root = document.rootVisualElement;
             root.Clear();
             var actions = new VisualElement();
             actions.AddToClassList("coop-hub-actions");
-            actions.Add(new Button(() => _ = OpenCampaignAsync(world))
+            if (IcarusCinderCampaign && WorldMapCatalog.TryGet(WorldMapCatalog.CinderTerracesId, out var cinder))
+                actions.Add(new Button(() => WorldSceneFlow.Load(cinder.SceneName)) { text = cinder.DisplayName });
+            else actions.Add(new Button(() => _ = OpenCampaignAsync(world))
             {
                 name = "coop-campaign", text = "Cooperative campaign"
             });
@@ -134,6 +154,45 @@ namespace Aetheria.PetArena.Presentation
                 name = "coop-pet-collection", text = "Pet collection"
             });
             root.Add(actions);
+        }
+
+        private async Task RefreshPlazaCompanionAsync(WorldSceneControllerBase world)
+        {
+            var request = ++companionRequest;
+            if (!IcarusCinderCampaign || !signedIn || world == null || world.Player == null ||
+                world.gameObject.scene.name != WorldMapCatalog.CentralPlazaSceneName ||
+                SelectedCampaignPet != Aetheria.Icarus.IcarusSignaturePresentation.PetId)
+            {
+                if (plazaCompanion != null) Destroy(plazaCompanion);
+                plazaCompanion = null;
+                return;
+            }
+            var prefab = Resources.Load<GameObject>("PrivateIcarus/PlazaCompanion");
+            if (prefab == null) return;
+            try
+            {
+                var collection = await api.GetWave1State(lifetime.Token);
+                if (this == null || request != companionRequest || world == null) return;
+                if (!Array.Exists(collection.pets, pet => pet.petId == SelectedCampaignPet))
+                {
+                    if (plazaCompanion != null) Destroy(plazaCompanion);
+                    plazaCompanion = null;
+                    return;
+                }
+                if (plazaCompanion != null) return;
+                plazaCompanion = Instantiate(prefab, world.transform);
+                var follow = plazaCompanion.AddComponent<PrivateIcarusPlazaCompanion>();
+                plazaCompanion.SetActive(true);
+                follow.Bind(world.Player);
+            }
+            catch (OperationCanceledException) { }
+            catch (Exception error)
+            {
+                if (request != companionRequest) return;
+                if (plazaCompanion != null) Destroy(plazaCompanion);
+                plazaCompanion = null;
+                Debug.LogWarning("Private Plaza companion unavailable: " + error.GetType().Name);
+            }
         }
 
         private async Task OpenCampaignAsync(WorldSceneControllerBase world)
@@ -193,6 +252,12 @@ namespace Aetheria.PetArena.Presentation
                     var summary = new Label(pet.name + " · " + pet.element + " · Lv " + pet.level + " · " + pet.exp + " EXP");
                     summary.AddToClassList("arena-meta");
                     row.Add(summary);
+                    if (IcarusCinderCampaign)
+                        row.Add(new Button(() =>
+                        {
+                            SelectedCampaignPet = pet.petId;
+                            ShowHub(world);
+                        }) { name = "cinder-select-" + pet.petId, text = "Choose " + pet.name });
                     row.Add(new Button(() => OpenArtifacts(world, collection, pet.petId))
                     {
                         name = "coop-artifacts-" + pet.petId,

@@ -186,6 +186,33 @@ namespace Aetheria.Tests
             }
         }
 
+        [TestCase("en", "Guard", "Lv 1 · 180 MP / 160 rage", "Cooldown 5")]
+        [TestCase("vi", "Phòng thủ", "Cấp 1 · 180 NL / 160 nộ", "Hồi chiêu 5")]
+        [TestCase("ja", "防御", "Lv 1 · MP 180 / 怒り 160", "再使用まで 5")]
+        [TestCase("ko", "방어", "Lv 1 · MP 180 / 분노 160", "재사용 대기 5")]
+        [TestCase("zh", "防御", "等级 1 · 180 法力 / 160 怒气", "冷却 5")]
+        public void AbilityControlsLocalizeTheirCommittedCostsAndCooldown(string language, string guard, string cost, string cooldown)
+        {
+            const string key = "aetheria.campaign.language";
+            var previous = PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;
+            try
+            {
+                PlayerPrefs.SetString(key, language);
+                var view = CoopNativeView.Decode(3, Encoding.UTF8.GetBytes(AdvancedProjection(JewelKinds)));
+                var hud = CoopNativePresentation.Build(view, _ => { }, _ => { });
+                Assert.That(hud.Q<Button>("coop-action-guard").text, Is.EqualTo(guard + "\n" + cost + "\n" + cooldown));
+                var skill = hud.Q<Button>("coop-action-skill");
+                Assert.That(skill.text, Is.EqualTo("Ember lance\n" + cost + "\n" + cooldown));
+                Assert.That(skill.tooltip, Is.EqualTo(skill.text));
+                Assert.That(skill.enabledSelf, Is.False);
+            }
+            finally
+            {
+                if (previous == null) PlayerPrefs.DeleteKey(key);
+                else PlayerPrefs.SetString(key, previous);
+            }
+        }
+
         private static readonly string[] JewelKinds =
             { "sword", "mana", "rage", "heart", "shield", "special", "nature", "frost", "astral" };
 
@@ -622,7 +649,9 @@ namespace Aetheria.Tests
                 rejected = Assert.Throws<TargetInvocationException>(() => Commit(Command(1, ultimate)));
                 Assert.That(rejected.InnerException, Is.TypeOf<NativeFailure>(), "Another command cannot authorize the cue.");
                 envelope.CommandId = expectedId;
-                Deliver(Commit(Command(1, CoopNativeIntent.SignatureAction(1))));
+                var signature = Commit(Command(1, CoopNativeIntent.SignatureAction(1)));
+                Assert.That(signature.HasCommittedFireZone, Is.False);
+                Deliver(signature);
                 Assert.That(root.Q(name), Is.Null);
 
                 envelope.CanonicalVersion = 3;
@@ -641,10 +670,24 @@ namespace Aetheria.Tests
                 typeof(CoopNativeHud).GetMethod("Update", instance).Invoke(hud, null);
                 Deliver(accepted);
                 Assert.That(root.Q(name), Is.Null);
-                Deliver(Read(4));
+                Assert.That(Read(4).CommittedCoopAction, Is.Null, "A snapshot alone cannot play Guard.");
+                envelope.CanonicalVersion = 4;
+                var guard = Commit(Command(3, CoopNativeIntent.GuardAction(1)));
+                Assert.That(guard.CommittedCoopAction, Is.EqualTo(CoopNativeIntent.Guard));
+                Assert.That(guard.HasCommittedUltimate, Is.False);
+                Assert.That(guard.HasCommittedFireZone, Is.False);
+                Deliver(guard);
                 Assert.That(root.Q(name), Is.Null);
-                envelope.CanonicalVersion = 6;
-                Deliver(Commit(Command(4, ultimate)));
+                envelope.CanonicalVersion = 5;
+                var fireZone = Commit(Command(4, CoopNativeIntent.FireZoneAction(1)));
+                Assert.That(fireZone.HasCommittedFireZone, Is.True);
+                Assert.That(fireZone.HasCommittedUltimate, Is.False);
+                Deliver(fireZone);
+                Assert.That(root.Q(name), Is.Null, "The existing generic ultimate cue is separate from FIRE_ZONE.");
+                envelope.CanonicalVersion = 7;
+                var skipped = Commit(Command(5, CoopNativeIntent.FireZoneAction(1)));
+                Assert.That(skipped.HasCommittedFireZone, Is.False);
+                Deliver(skipped);
                 Assert.That(root.Q(name), Is.Null, "Skipped versions are not a freshly observed commit.");
             }
             finally

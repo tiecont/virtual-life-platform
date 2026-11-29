@@ -35,6 +35,10 @@ assert.ok(['functional','elemental','advanced-water','shared-rng'].includes(boar
 const advancedWater=boardMode==='advanced-water';
 const sharedRng=boardMode==='shared-rng';
 const fourClients=process.env.PACKAGED_QA_SCOPE==='four-clients';
+const rotationMode=process.env.PACKAGED_QA_FOUR_ROTATION;
+const forceFourRecovery=fourClients&&['2','3','4'].includes(rotationMode);
+const settleFourFire=forceFourRecovery&&['3','4'].includes(rotationMode);
+const observeWaterGate=settleFourFire&&rotationMode==='4';
 const isFunctional=boardMode!=='elemental';
 function helloMessage(ticket,contentHash,build){return Buffer.concat([stringField(1,ticket),stringField(2,build??(isFunctional?'unity-native-v2':'coop-process-v1')),bytesField(3,contentHash)]);}
 function intentMessage(sessionId,expectedVersion,action,kind='arena8-coop.intent.v1'){return Buffer.concat([bytesField(1,sessionId),uintField(2,BigInt(expectedVersion)),stringField(3,kind),bytesField(4,Buffer.from(action,'utf8'))]);}
@@ -100,7 +104,10 @@ function journalFingerprint(row,matchId,action){
   header.writeUInt32BE(values.length,1);
   return Buffer.concat([header,...values]);
  };
- const canonicalAction=action.kind==='start'?text('start'):list([1,action.first,action.second].map(cell=>number(3,cell)));
+ const canonicalAction=action.kind==='endTurn'?number(3,7):action.kind==='start'?text('start'):
+  action.kind==='expireTurn'?list([number(3,8),number(3,action.turn)]):
+  action.kind==='skill'?number(3,3):
+  list([1,action.first,action.second].map(cell=>number(3,cell)));
  const payload=list([text(row.actor),uuid(matchId),uuid(row.command),number(2,row.epoch),number(2,row.version-1),canonicalAction]);
  return createHash('sha256').update(Buffer.from('VL-CANON\x01')).update(list([text('vl.command.v1'),payload])).digest('hex');
 }
@@ -150,6 +157,21 @@ try{
  if(sharedRng){
   assert.equal(bundle.schemaVersion,6);
   fire.requiredRoomPoints=0;
+  if(forceFourRecovery){
+   // A disposable recovery fixture must leave all four starter Pets alive
+   // long enough to each submit an input on both sides of the restart.
+   fire.attack=1;
+   fire.attackModel.baseDamage=1;
+   fire.attackModel.perRoundDamage=0;
+   fire.attackModel.minimumDamage=1;
+  }
+  if(settleFourFire){
+   fire.maxHp=10;
+   fire.defense=1;
+   fire.phase.currentBp=5000;
+   fire.phase.excessDamage='carry';
+   bundle.skills.find(skill=>skill.id==='fire-coalwhisk-ember-lance').manaCost=0;
+  }
  }else{
   // Historical captures use the elemental QA publication at content revision 4.
   bundle.contentRevision=isFunctional?bundle.contentRevision+1:4;
@@ -234,10 +256,11 @@ try{
  console.log('endpoint',endpoint);
  const present=file=>access(join(root,file)).then(()=>true,()=>false);
  const json=(file,value)=>writeFile(join(root,file),JSON.stringify(value,null,2)+'\n');
- async function waitForFile(file){
-  for(let attempt=0;attempt<720&&!stopping;attempt++){
+ async function waitForFile(file,interval=500){
+  const deadline=performance.now()+360_000;
+  while(performance.now()<deadline&&!stopping){
    if(await present(file))return;
-   await new Promise(resolve=>setTimeout(resolve,500));
+   await new Promise(resolve=>setTimeout(resolve,interval));
   }
   throw Error('Timed out waiting for '+file);
  }
@@ -322,17 +345,148 @@ try{
   assert.equal(worldSessions.sessions,4);
   assert.ok(worldSessions.tickets>=4);
   await json('four-native-ready.json',{accounts:tickets.length,sessions:worldSessions.sessions});
-  const start=await until(
-   `SELECT actor_id::text AS actor,command_id::text AS command,epoch::int,committed_version::int AS version,
-      encode(payload_fingerprint,'hex') AS fingerprint FROM game_native_receipts WHERE match_id=$1 AND committed_version=1`,
-   [allocation.match_id]);
+  const rotating=forceFourRecovery||process.env.PACKAGED_QA_FOUR_ROTATION==='1';
+  const receiptQuery=`SELECT actor_id::text AS actor,command_id::text AS command,epoch::int,committed_version::int AS version,
+      encode(payload_fingerprint,'hex') AS fingerprint,created_at AS "createdAt"
+      FROM game_native_receipts WHERE match_id=$1 AND committed_version=$2`;
+  const start=await until(receiptQuery,[allocation.match_id,1]);
   assert.equal(start.actor,host);
   assert.equal(start.fingerprint,journalFingerprint(start,allocation.match_id,{kind:'start'}));
+  function receiptWindow(row,turn){
+   const startedUnixMs=row.createdAt.getTime();
+   return {turn,activeSeat:turn%4,version:row.version,startedUnixMs,
+    deadlineUnixMs:startedUnixMs+bundle.party.turnTimeoutMs};
+  }
+  const opening=receiptWindow(start,0);
+  if(rotating)await json('four-turn-0.json',opening);
   await Promise.all(seats.map(seat=>waitForFile('client-'+seat.seat+'/board.json')));
-  await json('four-native-run.json',{harnessRevision:facts.backendSource,playerRevision:facts.unitySource,roomId:room.roomId,matchId:allocation.match_id,configVersion:created.version,
-   digest:verdict.digest,contentHash:verdict.contentHash,accounts:tickets.length,sessions:worldSessions.sessions,
-   distinctTickets:worldSessions.tickets,seats:seats.map(seat=>({seat:seat.seat,petId:seat.pet_id})),startVersion:start.version});
+  const openingEvidence=async()=> {
+   const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,2]);
+   await json('four-native-run.json',{harnessRevision:facts.backendSource,playerRevision:facts.unitySource,roomId:room.roomId,matchId:allocation.match_id,configVersion:created.version,
+    digest:verdict.digest,contentHash:verdict.contentHash,accounts:tickets.length,sessions:worldSessions.sessions,
+    distinctTickets:worldSessions.tickets,seats:seats.map(seat=>({seat:seat.seat,petId:seat.pet_id})),startVersion:start.version,
+    openingStartedUnixMs:opening.startedUnixMs,openingEndedUnixMs:Math.min(opening.deadlineUnixMs,next?.createdAt.getTime()??Infinity)});
+  };
+  await openingEvidence();
   facts.scenarios.push('four-actual-packaged-clients-consumed-session-bound-tickets-and-rendered-the-shared-board');
+  if(rotating){
+   const turns=[];
+   const turnCount=settleFourFire?9:forceFourRecovery?8:4;
+   async function allClientsObserved(marker){
+    await Promise.all(seats.map(({seat})=>waitForFile('client-'+seat+'/'+marker,forceFourRecovery?100:500)));
+   }
+   async function observeRecovery(expectedVersion){
+    async function matchCommitment(){
+     const {rows:[row]}=await pool.query(
+      `SELECT state_version::int AS version, encode(audit_hash,'hex') AS "auditHash",
+       rng_cursor::text AS "rngCursor", encode(content_hash,'hex') AS "contentHash"
+       FROM game_native_matches WHERE id=$1`,[allocation.match_id]);
+     return row;
+    }
+    const before=await matchCommitment();
+    assert.equal(before.version,expectedVersion);
+    assert.equal(before.contentHash,verdict.contentHash);
+    await app.app.close();
+    const stoppedUnixMs=Date.now();
+    await json('four-runtime-stopped.json',{stoppedUnixMs});
+    await allClientsObserved('forced-offline.json');
+    app=await createApp(config,pool,false,{petArenaWave1:{enabled:true},petArtifacts:{enabled:true}});
+    await app.http.listen({host:'127.0.0.1',port:Number(new URL(endpoint).port)});
+    const restartedUnixMs=Date.now();
+    const after=settleFourFire?await matchCommitment():null;
+    if(settleFourFire)assert.deepEqual(after,before);
+    await json('four-runtime-restarted.json',{restartedUnixMs});
+
+    const {rows:[owner]}=await pool.query(
+     'SELECT generation,boot_id FROM coop_allocations WHERE match_id=$1',[allocation.match_id]);
+    assert.ok(Number(owner.generation)>Number(allocation.generation));
+    assert.equal(owner.boot_id,allocation.boot_id);
+    const {admissions}=await until(
+     `SELECT COALESCE(jsonb_agg(jsonb_build_object('seat',seat,'consumedUnixMs',consumed_ms) ORDER BY seat),'[]') AS admissions
+       FROM (SELECT s.seat,floor(extract(epoch FROM min(t.consumed_at))*1000)::bigint AS consumed_ms
+       FROM platform_native_ticket_uses t JOIN coop_room_seats s ON s.account_id=t.account_id AND s.room_id=$2
+       WHERE t.world_id=$1 AND t.boot_id=$3 AND t.consumed_at >= $4 GROUP BY s.seat) recent`,
+     [allocation.world_id,room.roomId,owner.boot_id,new Date(restartedUnixMs)],
+     value=>value.admissions.length===4);
+    assert.deepEqual(admissions.map(row=>row.seat),[0,1,2,3]);
+    await json('four-fresh-admissions.json',{admissions});
+    if(!settleFourFire)await allClientsObserved('forced-rejoined.json');
+    const restored=after??await matchCommitment();
+    assert.deepEqual(restored,before);
+    await json('four-forced-recovery.json',{matchId:allocation.match_id,before,after:restored,stoppedUnixMs,restartedUnixMs,
+     generationBefore:Number(allocation.generation),generationAfter:Number(owner.generation),admissions});
+    facts.scenarios.push('four-packaged-clients-rejoined-the-same-durable-board-after-forced-restart');
+   }
+   for(let turn=0;turn<turnCount;turn++){
+    const {seat,account_id}=seats[turn%seats.length];
+    const version=turn+2;
+    const row=await until(receiptQuery,[allocation.match_id,version]);
+    const window=receiptWindow(row,turn+1);
+    const heldExpiry=settleFourFire&&turn===4;
+    const action=heldExpiry?{kind:'expireTurn',turn}:{kind:'endTurn'};
+    const issuer=heldExpiry?'00000000-0000-0000-0000-000000000000':account_id;
+    if(row.actor!==issuer||row.fingerprint!==journalFingerprint(row,allocation.match_id,action)){
+     await json('four-rotation-unexpected-receipt.json',{...window,expectedIssuerSeat:seat,
+      observedIssuerSeat:seats.find(seat=>seat.account_id===row.actor)?.seat??null,
+      commandId:row.command, fingerprint:row.fingerprint});
+     throw Error('Expected '+action.kind+' at version '+version+' for seat '+seat);
+    }
+    turns.push({...window,issuerSeat:heldExpiry?null:seat,action:action.kind,commandId:row.command,fingerprint:row.fingerprint});
+    await json('four-turn-'+window.turn+'.json',window);
+    if(forceFourRecovery&&window.turn===4){
+     if(!settleFourFire)await allClientsObserved('handoff-4.json');
+     await observeRecovery(version);
+    }
+   }
+   await allClientsObserved('handoff-'+turnCount+'.json');
+   if(settleFourFire){
+    // Turn 9 belongs to seat 1 after the explicit, separately verified timeout.
+    const finisher=seats[turnCount%seats.length];
+    const row=await until(receiptQuery,[allocation.match_id,turnCount+2]);
+    assert.equal(row.actor,finisher.account_id);
+    assert.equal(row.fingerprint,journalFingerprint(row,allocation.match_id,{kind:'skill'}));
+    await Promise.all([new CoopSettlement(pool).drain(),new CoopSettlement(pool).drain()]);
+    await new CoopSettlement(pool).drain();
+    const {rows:rewards}=await pool.query(
+     `SELECT r.seat,r.account_id,r.outcome,r.achievement_points,r.coins,r.exp
+      FROM coop_settlement_rewards r JOIN coop_settlement_inbox i USING(settlement_id)
+      WHERE i.match_id=$1 ORDER BY r.seat`,[allocation.match_id]);
+    assert.deepEqual(rewards.map(row=>row.account_id),seats.map(row=>row.account_id));
+    assert.ok(rewards.every(row=>row.outcome==='won'&&row.achievement_points===fire.rewardPolicy.firstClear.achievementPoints
+     &&row.coins===fire.rewardPolicy.firstClear.coins&&row.exp===fire.rewardPolicy.firstClear.exp));
+    await allClientsObserved('forced-fire-reward.json');
+    await json('four-forced-fire-settlement.json',{matchId:allocation.match_id,terminalVersion:row.version,
+     committedUnixMs:row.createdAt.getTime(),issuerSeat:finisher.seat,commandId:row.command,fingerprint:row.fingerprint,
+     rewards:rewards.map(({seat,outcome,achievement_points,coins,exp})=>({seat,outcome,achievementPoints:achievement_points,coins,exp}))});
+    facts.scenarios.push('four-recovered-packaged-clients-observed-fire-victory-and-one-reward-per-seat');
+    if(observeWaterGate){
+     await allClientsObserved('water-host-gate.json');
+     const {rows:balances}=await pool.query(
+      `SELECT s.seat,COALESCE(SUM(a.points),0)::int AS points
+        FROM unnest($1::smallint[],$2::uuid[]) AS s(seat,account_id)
+       LEFT JOIN coop_achievement_ledger a ON a.account_id=s.account_id
+       GROUP BY s.seat ORDER BY s.seat`,[seats.map(row=>row.seat),seats.map(row=>row.account_id)]);
+     assert.deepEqual(balances.map(row=>row.seat),[0,1,2,3]);
+     assert.ok(balances.every(row=>row.points===fire.rewardPolicy.firstClear.achievementPoints&&row.points<water.requiredRoomPoints));
+     await json('four-water-host-gate.json',{mapId:water.mapId,requiredPoints:water.requiredRoomPoints,balances});
+     facts.scenarios.push('the-same-four-packaged-players-observed-the-natural-water-hosting-gate-after-fire');
+    }
+
+   }
+
+   const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,turnCount+2]);
+   for(const [index,row] of turns.entries()){
+    row.endedUnixMs=Math.min(row.deadlineUnixMs,turns[index+1]?.startedUnixMs??next?.createdAt.getTime()??Infinity);
+   }
+   const {rows:admissions}=await pool.query(
+    `SELECT s.seat,t.consumed_at FROM platform_native_ticket_uses t
+      JOIN coop_room_seats s ON s.account_id=t.account_id AND s.room_id=$2
+      WHERE t.world_id=$1 AND t.boot_id=$3 AND t.consumed_at >= $4 ORDER BY t.consumed_at`,
+    [allocation.world_id,room.roomId,allocation.boot_id,start.createdAt]);
+   await openingEvidence();
+   await json('four-rotation-journal.json',{matchId:allocation.match_id,turns,
+    admissions:admissions.map(row=>({seat:row.seat,consumedUnixMs:row.consumed_at.getTime()}))});
+  }
  }else{
  const fireTarget={room,allocation,boss};
  async function freshTicket(seat,{room,allocation,boss}=fireTarget){

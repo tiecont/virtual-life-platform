@@ -40,7 +40,7 @@ done
 
 drive() (
   seat="$1" phase="$2" limit=180s
-  if [[ "$phase" == four-lobby ]]; then limit=360s; fi
+  if [[ "$phase" == four-lobby || ( "$phase" == four-battle && "${PACKAGED_QA_FOUR_ROTATION:-0}" == 4 ) ]]; then limit=360s; fi
   export PACKAGED_QA_RUN="$run/client-$seat" PACKAGED_QA_SEAT="$seat"
   exec timeout "$limit" python3 "$driver_dir/drive.py" "$phase" >> "$run/client-$seat/ui.log" 2>&1
 )

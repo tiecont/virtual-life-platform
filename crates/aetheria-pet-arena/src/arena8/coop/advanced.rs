@@ -179,7 +179,13 @@ impl CoopRules {
         let Some(policy) = &self.config.advanced_jewels else {
             return self.reduce_stamped(state, command.action, command.server_timestamp_ms, rng);
         };
-        let mut observed = super::TurnObservation::default();
+        let mut observed = super::TurnObservation {
+            board_motion: (command.board_motion
+                && self.config.shared_jewel_rng()
+                && matches!(command.action, super::CoopAction::Swap { .. }))
+            .then(Vec::new),
+            ..Default::default()
+        };
         let decision = self.reduce_observed(
             state,
             command.action,
@@ -256,6 +262,17 @@ impl CoopRules {
         for seat in 0..state.participants.len() {
             chip("heart-heal", seat, healing[seat]);
             chip("shield-grant", seat, shields[seat]);
+        }
+        if let (super::CoopAction::Swap { first, second }, Some(steps)) =
+            (command.action, observed.board_motion)
+            && !steps.is_empty()
+        {
+            feedback.push(list([
+                Value::Text("board-motion-v1".into()),
+                Value::Uint(u64::from(first)),
+                Value::Uint(u64::from(second)),
+                Value::List(steps),
+            ]));
         }
         Ok(decision)
     }

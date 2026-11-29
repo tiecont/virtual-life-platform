@@ -1,9 +1,9 @@
 ---
 name: aetheria-hero-character-vrm
-description: Produce or revise Aetheria flagship and Limited S humanoid characters and key NPCs that need high-likeness faces, expressive VRM Humanoid rigs, modular accessories, controlled visual refinement and Unity URP delivery. Use for complete hero character production, not detached props, standard Pets, environments, or gameplay code.
+description: Produce or revise Aetheria flagship and Limited S humanoid characters and key NPCs that need high-likeness faces, expressive authored combat rigs, modular accessories, controlled visual refinement and Unity URP delivery. Use for complete hero character production, not detached props, standard Pets, environments, or gameplay code.
 ---
 
-# Aetheria Hero Character VRM
+# Aetheria Hero Character Production
 
 For Tripo production and asset refinement use the [Build & Refine capability matrix](../../../specs/media/tripo-build-refine.md). Prefer supported Studio MCP operations, route H3.5 generation through Studio, and reuse validated parts, UVs, textures and rigs.
 
@@ -24,7 +24,7 @@ publishable rights, or deployment permission.
 
 ## Existing character performance
 
-For motion fixes or a showcase on an existing VRM, start with the actual bindings and approved source. Use [character performance](references/character-performance.md) for inspection, matched-pose comparisons, facial/audio capability, camera takes and frame-time evidence.
+For motion fixes or a showcase, start with the actual bindings and approved source. Use [character performance](references/character-performance.md) for inspection, matched-pose comparisons, facial/audio capability, camera takes and frame-time evidence.
 
 For an approved asset with a visible defect, use the [controlled refinement workflow](references/asset-refinement.md). It covers the original-source audit, matched rendering and geometry variants, independent visual review and rollback.
 
@@ -35,7 +35,7 @@ For an approved asset with a visible defect, use the [controlled refinement work
    wings, halo, and weapon references separately for modular production.
 2. Reconcile the exact character ID, design revision, target height, palette,
    required expressions, animation profile, Unity/URP version, and current
-   per-character LOD/import contract. Hash every accepted source.
+   per-character import contract. For Icarus first playable, apply the root owner override; LOD budgets are deferred. Hash every accepted source.
 3. Treat unseen angles and generated details as design proposals. Stop on an
    identity, anatomy, attire, provenance, or material conflict that cannot be
    resolved from an owner-authorized reference.
@@ -52,33 +52,29 @@ For an approved asset with a visible defect, use the [controlled refinement work
 
 ## Reference concept inputs
 
-Use the [Hydrogen production workflow](../../../specs/media/hydrogen-production.md) for optional clean plates, pose studies, reference gaps and cinematic keyframes. Preserve the approved H0 identity and each dependent H1–H4 gate.
+Use the owner-authorized Gemini tab for clean plates, expression sheets,
+turnarounds, modular design and keyframes. Use Google Flow for action
+blocking and cinematic previsualization, including complete Icarus Ultimate
+previs before finalizing dependent animation. Use Hydrogen as supplemental
+production when its live capability fits. Follow the [media workflow](../../../specs/media/hydrogen-production.md)
+for quota, reference rights, cost and provenance. Preserve H0 identity and the
+dependent H1–H4 owner gates.
 
-For the free Tripo alternative, use the authenticated English Tripo Studio Image tab.
-Select the exact model **`GPT Image 2.5`** and use the free image quota only.
-Before each submission, visibly verify the model and that the run has zero paid
-credit cost; use one submitted prompt per generated file so provenance and
-canonical identity cannot be mixed. Stop when the free quota is exhausted,
-authentication changes, or the UI would charge credits. Never fall back to a
-paid run without a new explicit model, quote, and budget approval.
+The free Tripo Studio Image option uses the authorized English session with
+the exact **`GPT Image 2.5`** model. Verify zero paid credits and available quota
+before each submission. Use one prompt per file. Preserve the canonical ID,
+prior reference hash, model, job receipt and generated output SHA-256. Treat
+generated angles as proposals until approved. Seek owner authorization for
+paid calls beyond the approved scope and reconcile jobs before resubmitting.
 
-Save concept PNGs with descriptive canonical IDs in the production workspace and
-record the actual prompt, free-quota counter, task ID when exposed, file SHA-256,
-and review state. A generated concept is an unapproved design proposal. It does
-not replace an owner-authorized A-pose body reference, approve likeness, or
-replace the mandatory 11-view Meshy gate below. Generic or invented views remain
-proposals until the owner accepts them.
+## Registered views for the Charakuru route
 
-## Mandatory 11-view Meshy gate
-
-Use the connected **Meshy MCP `image-to-image`** workflow and the model ID
-`nano-banana-pro` only. Never substitute a Lite model. If `nano-banana-pro` is
-not available, stop and report the connector gap.
-
-Before spending, state the exact model, credits per call, and total estimate
-for all 11 views. Obtain explicit confirmation once for that request and
-budget. A timeout, interrupted poll, or ambiguous result requires job-history
-reconciliation, not a duplicate paid submission or an unauthorized top-up.
+When Charakuru is selected, keep its 11-view input contract and registered
+view approval. Use an already-approved set when it fits. Otherwise generate
+the missing approved-reference views through an authorized provider, prefer
+Gemini where suitable, and check the decoded images against the requirements
+below. If using the high-fidelity Meshy MCP image-to-image route, use
+`nano-banana-pro` only and record the quote, authorized total and actual cost.
 
 Generate one view per call from the approved A-pose source and save the
 decoded RGB PNGs under:
@@ -106,10 +102,29 @@ weapons from these baseline images. Decode every file, inspect subject,
 direction, framing, background, asymmetry, and source fidelity, and preserve
 the actual prompts, task IDs, and SHA-256 values.
 
-## Mandatory Charakuru to VRM pipeline
+## Select the production rig
+
+Evaluate the existing rig before authoring a replacement. Test the full action
+sequence on the same character, camera and target player using the original
+design and approved surfaces. Compare the actual skeleton, weights and
+deformation, facial controls, hair and cloth, weapon grips and string release,
+wing fold and spread, retargeting, URP compatibility and cinematic controls.
+Open the result in Blender and reimport it into the target Unity version.
+
+Select a maintainable Blender production rig with authored IK/FK, constraints and
+actions, exported through the admitted VRM, FBX, GLB, Unity Humanoid or Generic
+route suited to the candidate. Keep the original Charakuru VRM and native
+accessory masters immutable. If the existing rig cannot meet the action
+contract, document the missing controls and evaluate a private candidate under
+the existing scope and owner gates. Use separately approved derivatives for
+any design or surface changes beyond that scope. Keep retargeting, constraint
+and normalization scripts repeatable. Reject local skin or vertex edits that
+simulate motion or hide clipping instead of correcting the rig or contact.
+
+## Charakuru to VRM route
 
 Operate Charakuru at `http://127.0.0.1:8766` using the installation returned by
-the fresh app request. Use this exact sequence:
+the fresh app request when choosing the Charakuru route. Use this sequence for that route:
 
 **Charakuru registration → Tripo Smart Mesh → Segment → Smart UV → 4K
 Retexture → Blender 5.3 weight transfer → SpringBone → Expressions → VRM 1.0**
@@ -121,8 +136,9 @@ an explicit owner/technical decision and a new hash. Do not silently replace the
 pinned source.
 
 1. Run `node scripts/agent-session.mjs begin <url> <exact_request_id>` exactly
-   **once only per request ID**. Require a confirmed save and the returned
-   instructions before work. Never invent a request ID, repeat `begin` after a
+   from the installed Charakuru directory **once only per request ID**.
+   Resolve that directory from the fresh app request. Require a confirmed save
+   and the returned instructions before work. Never invent a request ID, repeat `begin` after a
    successful response, or create a duplicate `project.charakit`; update the
    single canonical file and report progress with the same request ID.
 2. Register the 11 verified views, reopen the project, and stop for the
@@ -153,7 +169,7 @@ for Icarus presentation bindings.
 | Gate | Stop condition |
 | --- | --- |
 | H1 Face and hair | Owner reviews wireframe/shaded face, neutral and independent blink/smile/shout/frown deformation, hair roots, normals, and likeness before body polish or rig completion. |
-| H2 Modular turnaround | Owner reviews front/right/back/three-quarter renders, layered costume, UV/seams, feather roots, folded/spread wings, detached bow, and measured budgets before dependent rig work. |
+| H2 Modular turnaround | Owner reviews front/right/back/three-quarter renders, layered costume, UV/seams, feather roots, folded/spread wings, detached bow, and measured budgets before dependent rig work, with the applicable per-asset contract. |
 | H3 Rig and extreme poses | Owner reviews hands/weapon contact, shoulder/draw/release, wing fold, cloth/hair penetration, weights, actual reimport, and controls before final Unity effects. |
 | H4 Unity URP | Owner reviews actual materials/shaders, cloth, four VFX tiers, normal/reduced-motion `FIRE_ZONE`, readable board, footage, and measured runtime before production reuse. |
 
@@ -164,32 +180,40 @@ reopens every affected downstream gate.
 
 ## Hard Unity admission gate
 
-Only stage a `.vrm` 1.0 file into `apps/unity-client` when all of these are
-true:
+Stage only an owner-reviewed, rights-qualified export supported by the
+selected Unity import contract:
 
-- Load the VRM metadata and verify `allowModification` is enabled, the required
-  commercial-use rights are enabled, and `redistribution` is **false**. Filename
-  or manifest text is not proof; inspect the exported metadata.
-- Record and re-verify the `.vrm` SHA-256, source revision, design approval,
-  provider task/credit record, rig/import mode, and exact staging path.
-- Reopen the VRM, confirm Humanoid bone mapping, expressions, springs,
-  scale/orientation, materials, and required actions. Do not stage a corrupt,
-  unlicensed, redistribution-enabled, or unverified export.
+- Record the exact export SHA-256, editable source revision, provider job and
+  credit record, approved design, rig and import mode, rights and staging
+  path. Inspect license evidence for each format and dependency.
+- For VRM 1.0, inspect the actual metadata for permitted modification and
+  required commercial-use rights. Require `redistribution` to be false.
+- Reopen the export and reimport it through the agreed importer. Verify actual
+  bones and retargeting where applicable, expressions, springs or authored
+  secondary motion, scale, axes, surfaces, contacts, sockets and playable
+  fixture actions. Resolve importer warnings that affect those checks.
+- Reconcile any change of format with the owner decision, target importer and
+  tests before staging. Review exact renders or motion evidence at the
+  affected H1–H4 gates before dependent production reuse.
 
-If an existing per-character Unity contract names a different import mode,
-do not silently migrate it. Reconcile and validate the contract, importer,
-tests, and owner decision before staging.
+## Icarus first playable — owner override (2026-11-29)
+
+Apply the root AGENTS.md owner decision before any Icarus work. Use full-quality
+immutable native VRM and textured GLB sources, no mandatory LOD or asset
+budgets, no reduced-detail derivatives, and no procedural body, costume,
+feather or bow reshaping. Keep the rejected trials out of the assembly.
+Animation/contact work must preserve approved shape and surface; if a new
+geometry, skin or expression derivative is required, stop that dependent art
+work for explicit owner approval. Measure rather than constrain runtime cost.
 
 ## Unity URP assembly
 
 - Keep wings, halo, and held weapons as separate modular assets. Attach wings to
   `UpperChest`, the floating halo to `Head`, and weapons to the approved hand
   socket (`Hand`; use the right/left hand required by the action contract).
-- Cap a separately generated Hero/Limited S wing candidate at **28,000
-  triangles** at LOD0. Measure and report wing-only versus assembled totals;
-  28K is a provider candidate ceiling, not an assembled-character allowance.
-  Retopology must still meet the current per-character contract. Icarus remains
-  26,000-29,500 assembled LOD0 triangles including approved modular accessories.
+- Historical optimized-production wing/assembly budgets apply only to a
+  separately owner-authorized optimization task. They do not apply to the
+  Icarus first playable. Report actual counts without changing the masters.
 - Wings default **OFF**. Enable them only while the authoritative Ultimate
   presentation is active (`Signature` / `FIRE_ZONE`). Do not invent an event,
   damage state, target, or gameplay outcome in VFX.
@@ -199,8 +223,10 @@ tests, and owner decision before staging.
 - Preserve the current server-authoritative `FIRE_ZONE` state and board
   readability. Presentation may never mutate combat state.
 
-Use [unity-delivery.md](references/unity-delivery.md) for current Icarus LOD,
-joint, material, texture, import, action, and verification contracts. For tool
+Use [unity-delivery.md](references/unity-delivery.md) for first-playable and deferred optimization,
+joint, material, texture, import, action and verification contracts. Its original
+VRM clauses govern the preserved first-playable baseline and the Charakuru
+route. Use the agreed format and importer for a separately reviewed production rig. For tool
 selection and owner-assembly sequencing, use
 [source-routing.md](references/source-routing.md); for rework/artist handoff use
 [style-and-rework.md](references/style-and-rework.md), and for technical
@@ -208,9 +234,9 @@ stages use [production-gates.md](references/production-gates.md).
 
 ## Finish
 
-Verify actual files rather than labels: reopen `.blend`, `.charakit`, VRM,
-textures, and Unity assets; inspect skinned motion and encoded video; measure
-budgets on named hardware when claimed. Run the relevant repository,
+Reopen the editable rig, applicable `.charakit`, selected export, textures and
+Unity assets. Inspect skinned motion, clip timing, encoded video and playable
+actions. Measure budget and frame time on named hardware when claimed. Run the relevant repository,
 governance, validator, art, and Unity checks without weakening assertions.
 
 Report in Vietnamese: source revision; task IDs; exact artifact paths and

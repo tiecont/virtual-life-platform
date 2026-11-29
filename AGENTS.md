@@ -1,5 +1,8 @@
 # Repository Instructions
 
+Use the [Universal Execution contract](specs/engineering/execution.md) to
+select a route, discover required skills and gates, and resume substantial work.
+
 At the start of an implementation session, inspect `git status --short --branch`,
 `git worktree list` and the relevant branch and PR revisions. Read README.md
 and the relevant entries in `config/development-plan.json` before editing code.
@@ -42,7 +45,7 @@ signing and release qualification apply to their own acceptance and deployment,
 and must not delay unrelated source work. Never claim a check ran when it did not.
 
 For flagship or Limited S humanoids and key NPCs needing high-likeness faces,
-expressions, VRM Humanoid rigs, and Unity art delivery, read and apply
+expressions, authored combat rigs, and Unity art delivery, read and apply
 `.agents/skills/aetheria-hero-character-vrm/SKILL.md`; invoke it as
 `$aetheria-hero-character-vrm`. For detached accessories, standard/common Pets,
 weapons, environments, and props, read and apply
@@ -90,27 +93,92 @@ one authorized Chrome debugging connection throughout a browser-based production
 If Chrome asks for permission, preserve its consent boundary and continue
 independent production work. Reconcile the existing chat before resubmitting.
 
-## Hydrogen for visual and audiovisual production
+## Visual and audiovisual production
 
-Use Hydrogen for every workflow previously assigned to Gemini, including 3D
-reference plates, jewel art, battle backgrounds, character studies, storyboards
-and supported music inputs. Build briefs from the canonical asset identity, its
-in-game purpose, approved references and Aetheria's gentle anime-fantasy direction.
-Verify available capabilities in the authorized Hydrogen session and record the
-actual provider, mode and costs. Reconcile outstanding jobs before resubmission.
-If Hydrogen is unavailable, keep the brief and continue independent work.
-Obtain owner direction before substituting a different provider. Keep historical
-Gemini outputs attributed to the provider that produced them.
+Use the owner-authorized **Gemini** tab as the preferred route for
+reference-based concept art, expressions and turnarounds, weapons, Bosses,
+environments, UI, textures, VFX art, storyboards, keyframes and supported
+music or audio candidates. Use **Google Flow** for motion studies and
+cinematic previsualization. Build a complete Icarus Ultimate previs from
+permitted references before finalizing its authored Unity animation. Use
+Hydrogen as an authorized supplement when its verified capability fits.
+Follow [the media production workflow](specs/media/hydrogen-production.md).
 
-The owner approved the two exact R04 sheets for all nine current jewel roles.
-Reuse their recorded master hashes and preserve their sprite identifiers when
-repacking. For a new jewel design, use the owner's R04 battle image as a visual input to the
-generator. Hydrogen, the authorized Gemini tab and repository-listed image tools
-are permitted for this workflow. Use Meshy only when a 3D deliverable is needed.
-Keep the reference hash, actual provider master and atlas mapping. Limit local
-processing to extracting, resizing and packing generated pixels. All new artwork
-must come from reference-based generation; hand drawing and procedural redraws
-are outside the owner's production workflow.
+Check the live capabilities, model, available quota, reference-processing
+permission and cost before submitting. Reconcile existing jobs before
+resubmitting. Preserve briefs when a tool is unavailable and continue
+independent work. Provider changes require actual authorization. Do not buy
+credits, upgrade subscriptions or incur unapproved costs. Keep provider
+attribution, private source hashes and rights records. Flow footage guides
+animation, cameras, lighting, VFX and timing. Qualify rights, skip, fallback
+and gameplay synchronization separately for any Unity video playback.
+Provider footage does not establish a playable skeletal animation.
+
+Keep the exact two approved R04 jewel masters and their sprite identifiers.
+Use the owner’s R04 battle image as input for any new jewel design and record
+its hash with the actual provider master and atlas mapping. Use the authorized
+Gemini tab and eligible repository-listed image tools, including supplemental
+Hydrogen. Use Meshy for this workflow only when it needs a 3D deliverable.
+Limit local sprite processing to extraction, resizing and packing. Produce
+new artwork from approved references. Hand-drawn or procedural redraws and
+synthetic placeholder music do not qualify as production assets.
+
+## Owner decision: Icarus first playable (2026-11-29)
+
+The first Icarus gameplay trial is visual-fidelity-first. Use the exact
+retained Charakuru VRM and owner-reviewed native Tripo textured wing and bow
+masters. Verify their identity, hashes, actual materials and import; keep the
+masters immutable. This decision supersedes all historical Icarus LOD, polygon,
+joint-count, material-count, texture-size and performance budget requirements
+for the first playable. Do not create or select reduced-detail derivatives,
+LODGroups, decimation, remeshing, texture downsampling or geometry changes to
+satisfy a budget. Measure actual resource use as information only. Do not
+invoke the historical optimized-FBX import contract as a first-playable gate.
+Optimization is a separate task only after a new explicit owner decision.
+
+Preserve the approved anatomy, silhouette, costume layers, feather proportions,
+bow and their UVs/materials/textures. Do not use Python, Blender, Unity scripts,
+blendshape/vertex caches or other procedural edits to shrink, stretch, inflate,
+delete, conceal or reshape skin, thighs, limbs, clothing, feathers or weapon
+geometry to remove clipping or fake motion. Rejected geometry corrections and
+LOD studies are historical evidence, not reusable candidates. Do not promote,
+reapply or rename them as a new correction without explicit owner authorization.
+
+Solve hand/garment and thigh/garment contacts through authored joint poses,
+animation, IK and appropriate garment rig/collision; solve wing and weapon
+motion through properly placed joints, rigid transforms, sockets and authored
+articulation without part scaling or visual distortion. Lossless format
+adaptation and separate attachment markers may be used only with equivalence
+evidence. If the source lacks suitable articulation or an essential expression,
+report the missing capability and request a separately scoped owner-approved
+derivative; never redraw or substitute the master. Keep experimental derivatives
+private, isolated and out of the gameplay assembly until explicitly approved.
+Show matched rest and motion captures with the complete character visible;
+lower intersection counts never override visible anatomy or surface fidelity.
+If a correct solution is not ready, retain the original and report the defect.
+Continue independent gameplay work using the original development assets;
+the existing H1-H4 production/art acceptance and rights/release gates remain.
+Recovering an old checkpoint does not override this owner decision.
+
+## Production rig evaluation
+
+Keep the first-playable native sources as the immutable baseline. For the
+production vertical slice, compare authored deformation, expressions, hair
+and cloth, weapon contacts, wing articulation, retargeting, Unity materials,
+cinematic controls and maintainability. Evaluate Blender production rigs,
+FBX, GLB, VRM, Unity Humanoid or Generic imports where the candidate supports
+the required actions. Select the route with usable results on the original
+Icarus design. An import check alone provides no action or visual acceptance.
+
+Author motion with rig joints, IK/FK, constraints, animation curves and the
+Unity presentation tools appropriate to the product. Use scripts for
+repeatable import, normalization, retargeting, validation, rendering and
+packaging. Preserve the original Charakuru VRM and native textured masters
+when evaluating a private candidate. Obtain separate approval for design
+changes, derivatives or spending outside the authorized scope. Submit
+reviewable H1–H4 packages with actual timed motion, renders or playable
+evidence before dependent production stages. Keep existing admission and
+release controls in force.
 
 ## Gameplay Configuration Authority
 

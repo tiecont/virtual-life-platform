@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Aetheria.Icarus;
+using Cue = Aetheria.Icarus.IcarusFirstPlayableActor.ActionCue;
 using Aetheria.PetArena.Domain;
 using Aetheria.PetArena.Vfx;
 using Aetheria.Pets.Presentation;
@@ -10,13 +12,14 @@ using UnityEngine.SceneManagement;
 
 namespace Aetheria.PetArena.Presentation
 {
-    public sealed class PetArenaMvpController : MonoBehaviour
+    public sealed partial class PetArenaMvpController : MonoBehaviour
     {
         [SerializeField] private PetEvolutionController playerEvolution;
         [SerializeField] private PetEvolutionProfile evolutionProfile;
         [SerializeField] private R2RemoteContentSettings remoteSettings;
         [SerializeField] private bool reducedMotion = true;
         [SerializeField] private bool buildDeveloperStage = true;
+        [SerializeField] private IcarusFirstPlayableActor firstPlayableIcarus;
 
         private readonly List<Renderer> arenaTiles = new List<Renderer>();
         private readonly Queue<string> combatLog = new Queue<string>();
@@ -33,7 +36,12 @@ namespace Aetheria.PetArena.Presentation
         private Transform developerBoard;
         private FixedBattleCamera fixedCamera;
         private string fixedMap;
+        private bool inspectPracticeMotion, practiceCameraWasOrthographic;
+        private Vector3 practiceCameraPosition;
+        private Quaternion practiceCameraRotation;
+        private float practiceCameraSize, reviewBodyHeight;
         private Transform playerRoot;
+        private Vector3 privateActorScale;
         private Transform enemyRoot;
         private Renderer enemyRenderer;
         private Renderer playerRenderer;
@@ -54,6 +62,9 @@ namespace Aetheria.PetArena.Presentation
         public PetEvolutionController PlayerEvolution => playerEvolution;
         public bool ReducedMotion => reducedMotion;
         public string Status => status;
+        internal IcarusFirstPlayableActor FirstPlayableIcarus => firstPlayableIcarus;
+
+        public void InstallPrivateIcarus(IcarusFirstPlayableActor actor) => firstPlayableIcarus = actor;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void OpenCampaignInPlayer()
@@ -69,6 +80,11 @@ namespace Aetheria.PetArena.Presentation
         {
             properties = new MaterialPropertyBlock();
             runtimeMaterial = CreateRuntimeMaterial();
+            if (CinderFilmRequested)
+            {
+                OpenCinderFilm();
+                return;
+            }
             battle = new ArenaBattle(PetElement.Grass, PetElement.Fire, 120, 120, 7);
             if (buildDeveloperStage && arenaTiles.Count == 0) BuildDeveloperStage();
             playerEvolution = playerEvolution != null
@@ -108,7 +124,17 @@ namespace Aetheria.PetArena.Presentation
             if (camera == null) return;
             if (developerBoard != null) developerBoard.gameObject.SetActive(false);
             if (fixedCamera == null) fixedCamera = camera.gameObject.AddComponent<FixedBattleCamera>();
-            fixedCamera.Frame(transform.TransformPoint(3.5f, 2f, 3.5f), playerRoot, enemyRoot, mapId);
+            var cinderDuel = firstPlayableIcarus != null && mapId == "cinder-terraces";
+            if (firstPlayableIcarus != null)
+            {
+                playerRoot.localScale = privateActorScale * (cinderDuel ? 1.16f : 1f);
+                // Both fighters meet on the foreground terrace.
+                var anchor = enemyRoot.localPosition;
+                anchor.z = cinderDuel ? 3.8f : 6f;
+                enemyRoot.localPosition = anchor;
+            }
+            var center = transform.TransformPoint(3.5f, cinderDuel ? 1.35f : 2f, 3.5f);
+            fixedCamera.Frame(center, playerRoot, enemyRoot, mapId, cinderDuel ? 2.85f : 4.5f);
             fixedMap = mapId;
         }
 
@@ -133,11 +159,57 @@ namespace Aetheria.PetArena.Presentation
 
         private void Update()
         {
+            if (CinderFilmRequested)
+            {
+                UpdateCinderFilm();
+                return;
+            }
             if (!initialized) return;
             presentationPulse = Mathf.Max(0, presentationPulse - Time.unscaledDeltaTime);
-            if (!reducedMotion && enemyRoot != null)
+            if (!reducedMotion && enemyRoot != null && !ShowingWarden)
                 enemyRoot.localScale = Vector3.one * (1f + presentationPulse * .08f);
-            if (!campaignMode) HandleKeyboard();
+            UpdateWardenMotion();
+            if (!campaignMode)
+            {
+                HandleKeyboard();
+                if (firstPlayableIcarus != null)
+                {
+                    var camera = Camera.main;
+                    firstPlayableIcarus.PracticeMotion(camera);
+                    if (camera != null) UpdatePracticeCamera(camera);
+                }
+            }
+        }
+
+        private void UpdatePracticeCamera(Camera camera)
+        {
+            if (Input.GetKeyDown(KeyCode.C))
+            {
+                inspectPracticeMotion = !inspectPracticeMotion;
+                if (inspectPracticeMotion)
+                {
+                    practiceCameraPosition = camera.transform.position;
+                    practiceCameraRotation = camera.transform.rotation;
+                    practiceCameraWasOrthographic = camera.orthographic;
+                    practiceCameraSize = camera.orthographicSize;
+                    reviewBodyHeight = firstPlayableIcarus.PracticeHeadHeight();
+                    camera.orthographic = true;
+                    camera.orthographicSize = reviewBodyHeight * .70f;
+                    var forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
+                    camera.transform.rotation = Quaternion.LookRotation(forward.normalized + Vector3.down * .10f);
+                }
+                else
+                {
+                    camera.transform.SetPositionAndRotation(practiceCameraPosition, practiceCameraRotation);
+                    camera.orthographic = practiceCameraWasOrthographic;
+                    camera.orthographicSize = practiceCameraSize;
+                }
+            }
+            if (inspectPracticeMotion)
+            {
+                var target = firstPlayableIcarus.PracticeRoot + Vector3.up * (reviewBodyHeight * .54f);
+                camera.transform.position = target - camera.transform.forward * 3f;
+            }
         }
 
         private void HandleKeyboard()
@@ -166,6 +238,22 @@ namespace Aetheria.PetArena.Presentation
             {
                 AppendLog(result.Message + "  Damage " + result.Damage +
                     (result.Retaliation > 0 ? " / retaliation " + result.Retaliation : string.Empty));
+                bool stagedShot = firstPlayableIcarus != null && firstPlayableIcarus.HasPrivateArrow &&
+                    result.Damage > 0 && (action is ArenaAction.Normal or ArenaAction.Rage);
+                if (firstPlayableIcarus != null)
+                {
+                    var cue = action switch {
+                        ArenaAction.Intro => Cue.Intro, ArenaAction.Signature => Cue.Signature,
+                        ArenaAction.Rage => Cue.Rage, _ => Cue.Normal
+                    };
+                    firstPlayableIcarus.PlayAction(cue, cue == Cue.Intro ? null : CampaignEffectPosition,
+                        stagedShot ? () => PresentPrivatePracticeImpact(result) : null);
+                    if (battle.Terminal)
+                        firstPlayableIcarus.PlayAction(battle.Phase == ArenaPhase.Victory ? Cue.Victory : Cue.Defeat);
+                    else if (result.Retaliation > 0)
+                        firstPlayableIcarus.PlayAction(Cue.Damage);
+                }
+                PresentPrivatePracticeCombat(action, result, stagedShot);
                 if (action == ArenaAction.Signature && !reducedMotion) presentationPulse = .28f;
                 if (action == ArenaAction.Intro)
                     status = "Icarus enters. Select a skill or press N for a normal attack.";
@@ -189,6 +277,8 @@ namespace Aetheria.PetArena.Presentation
         public void ResetBattle()
         {
             battle.Reset(battle.EnemyElement);
+            ResetPrivateEncounter();
+            firstPlayableIcarus?.ReturnToIdle(true);
             combatLog.Clear();
             status = "Ready. Choose an opponent element, then press Intro.";
             ApplyPresentation();
@@ -217,6 +307,7 @@ namespace Aetheria.PetArena.Presentation
         private void ApplyPresentation()
         {
             if (battle == null) return;
+            if (!campaignMode) ShowCinderWarden(battle.EnemyElement == PetElement.Fire);
             if (enemyRenderer != null) SetColor(enemyRenderer, campaignMode ? campaignEnemyColor : elementColors[(int)battle.EnemyElement]);
             if (playerEvolution != null && playerRenderer != null)
                 SetColor(playerRenderer, campaignMode ? campaignPlayerColor : elementColors[(int)battle.PlayerElement]);
@@ -272,6 +363,12 @@ namespace Aetheria.PetArena.Presentation
 
         private void BuildPlayer()
         {
+            if (firstPlayableIcarus != null)
+            {
+                playerRoot = firstPlayableIcarus.transform;
+                privateActorScale = playerRoot.localScale;
+                return;
+            }
             var root = new GameObject("Icarus Evolution Reference").transform;
             root.SetParent(transform, false);
             root.localPosition = new Vector3(2.5f, 1.15f, 6.6f);
@@ -321,7 +418,8 @@ namespace Aetheria.PetArena.Presentation
         {
             enemyRoot = new GameObject("Training Opponent").transform;
             enemyRoot.SetParent(transform, false);
-            enemyRoot.localPosition = new Vector3(6.2f, 1.05f, 1.5f);
+            enemyRoot.localPosition = firstPlayableIcarus == null
+                ? new Vector3(6.2f, 1.05f, 1.5f) : new Vector3(5.7f, 1.05f, 6f);
             var body = CreatePart(enemyRoot, "Opponent Core", PrimitiveType.Sphere, Vector3.zero,
                 new Vector3(1.15f, 1.05f, 1f), elementColors[(int)PetElement.Grass]);
             enemyRenderer = body.GetComponent<Renderer>();
@@ -332,11 +430,24 @@ namespace Aetheria.PetArena.Presentation
                     new Color(.9f, .9f, .82f));
                 horn.transform.localRotation = Quaternion.Euler(0, 0, side * -20);
             }
+            BuildPrivateWarden();
         }
 
         private void BuildLightingAndCamera()
         {
-            if (FindFirstObjectByType<Light>() == null)
+            if (firstPlayableIcarus != null)
+            {
+                // A broad neutral fill keeps the native pink, ivory and gold readable
+                // on the underside of the feathers and around the inset bow grip.
+                RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+                RenderSettings.ambientLight = new Color(.43f, .43f, .45f);
+                var probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
+                probe.AddAmbientLight(RenderSettings.ambientLight.linear);
+                RenderSettings.ambientProbe = probe;
+                AddPortraitLight("Icarus key", new Vector3(32, -25, 0), new Color(1f, .98f, .96f), .64f);
+                AddPortraitLight("Icarus fill", new Vector3(16, 142, 0), new Color(.94f, .97f, 1f), .24f);
+            }
+            else if (FindFirstObjectByType<Light>() == null)
             {
                 var lightObject = new GameObject("Arena Key Light");
                 lightObject.transform.SetParent(transform, false);
@@ -356,6 +467,24 @@ namespace Aetheria.PetArena.Presentation
             camera.fieldOfView = 48f;
             camera.backgroundColor = new Color(.025f, .04f, .08f);
             camera.clearFlags = CameraClearFlags.SolidColor;
+            if (firstPlayableIcarus != null)
+            {
+                cameraObject.transform.position = new Vector3(3.45f, 3.05f, -.35f);
+                cameraObject.transform.LookAt(new Vector3(3.45f, 1.05f, 4.3f));
+                camera.orthographic = true;
+                camera.orthographicSize = 2.65f;
+            }
+        }
+
+        private void AddPortraitLight(string name, Vector3 rotation, Color color, float intensity)
+        {
+            var lightObject = new GameObject(name);
+            lightObject.transform.SetParent(transform, false);
+            lightObject.transform.localRotation = Quaternion.Euler(rotation);
+            var light = lightObject.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.color = color;
+            light.intensity = intensity;
         }
 
         private GameObject CreatePart(Transform parent, string name, PrimitiveType primitive,
@@ -414,9 +543,16 @@ namespace Aetheria.PetArena.Presentation
             if (target != null) target.SetActive(visible);
         }
 
+        private GUIStyle barLabel;
+
         private void OnGUI()
         {
-            if (battle == null || campaignMode) return;
+            if (CinderFilmRequested)
+            {
+                DrawCinderFilmLabel();
+                return;
+            }
+            if (battle == null || campaignMode || inspectPracticeMotion) return;
             DrawHeader();
             DrawBars();
             DrawOpponentChoice();
@@ -431,7 +567,10 @@ namespace Aetheria.PetArena.Presentation
                 fontSize = 22, fontStyle = FontStyle.Bold,
                 normal = {textColor = new Color(1f, .85f, .52f)}
             };
-            GUI.Label(new Rect(24, 18, 900, 34), "AETHERIA / PET ARENA PvE / OFFLINE MVP", header);
+            GUI.Label(new Rect(24, 18, 900, 34), firstPlayableIcarus == null
+                ? "AETHERIA / PET ARENA PvE / OFFLINE MVP" : "AETHERIA / ICARUS / OFFLINE TRAINING", header);
+            if (firstPlayableIcarus != null)
+                GUI.Label(new Rect(24, 375, 480, 24), "WASD / arrows to move. C to toggle the close-up camera.");
             GUI.Label(new Rect(24, 50, 820, 26), status);
         }
 
@@ -502,19 +641,31 @@ namespace Aetheria.PetArena.Presentation
                     " for " + battle.FireZoneTurnsRemaining + " turns.");
         }
 
-        private static void Bar(Rect rect, string label, float value, Color color)
+        private void Bar(Rect rect, string label, float value, Color color)
         {
-            GUI.Box(rect, label);
+            barLabel ??= new GUIStyle(GUI.skin.label) {
+                alignment = TextAnchor.MiddleCenter,
+                padding = new RectOffset(0, 0, 0, 0),
+                fontStyle = FontStyle.Bold,
+                normal = { textColor = Color.white }
+            };
+            GUI.Box(rect, GUIContent.none);
             var fill = new Rect(rect.x + 2, rect.y + 2, Mathf.Max(0, rect.width - 4) * Mathf.Clamp01(value),
                 rect.height - 4);
             var old = GUI.color;
             GUI.color = color;
             GUI.DrawTexture(fill, Texture2D.whiteTexture);
+            var shadow = rect;
+            shadow.position += Vector2.one;
+            GUI.color = Color.black;
+            GUI.Label(shadow, label, barLabel);
             GUI.color = old;
+            GUI.Label(rect, label, barLabel);
         }
 
         private void OnDestroy()
         {
+            cinderAura?.Dispose();
             if (runtimeMaterial != null) Destroy(runtimeMaterial);
         }
     }

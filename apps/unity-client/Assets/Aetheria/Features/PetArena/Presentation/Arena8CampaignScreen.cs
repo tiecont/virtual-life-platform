@@ -39,6 +39,11 @@ namespace Aetheria.PetArena.Presentation
         public void Initialize(PetArenaMvpController arena, string origin)
         {
             stage = arena;
+            if (CoopWorldEntry.IcarusCinderCampaign)
+            {
+                selectedPet = FindFirstObjectByType<CoopWorldEntry>()?.SelectedCampaignPet ?? "pet-v3-fire-icarus";
+                boss = true;
+            }
             webOrigin = Environment.GetEnvironmentVariable("AETHERIA_WAVE1_WEB_ORIGIN") ?? "http://127.0.0.1:3300";
             ArenaPresentationKit.Ensure(gameObject).PlayBgm(ArenaBgm.Lobby);
             BuildDocument();

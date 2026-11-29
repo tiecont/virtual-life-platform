@@ -10,6 +10,7 @@ use serde::Deserialize;
 use std::sync::Arc;
 
 pub const INTENT_KIND: &str = "arena8-coop.intent.v1";
+pub const MOTION_INTENT_KIND: &str = "arena8-coop.motion-intent.v1";
 pub const VIEW_KIND: &str = "arena8-coop.view.v1";
 pub const INTERACTION: &str = "pet-arena";
 
@@ -35,13 +36,13 @@ enum IntentAction {
 
 impl NativeGame for Rules {
     fn interaction(&self, kind: &str) -> Option<&'static str> {
-        (kind == INTENT_KIND).then_some(INTERACTION)
+        matches!(kind, INTENT_KIND | MOTION_INTENT_KIND).then_some(INTERACTION)
     }
     fn view_kind(&self) -> &'static str {
         VIEW_KIND
     }
     fn parse(&self, kind: &str, payload: &[u8]) -> Result<(i64, CoopCommand), Error> {
-        if kind != INTENT_KIND {
+        if !matches!(kind, INTENT_KIND | MOTION_INTENT_KIND) {
             return Err(Error::Invalid);
         }
         let intent: Intent = serde_json::from_slice(payload).map_err(|_| Error::Invalid)?;
@@ -55,7 +56,14 @@ impl NativeGame for Rules {
             IntentAction::FireZone {} => CoopAction::FireZone,
             IntentAction::EndTurn {} => CoopAction::EndTurn,
         };
-        Ok((intent.epoch, CoopCommand::new(action)))
+        let mut command = CoopCommand::new(action);
+        if kind == MOTION_INTENT_KIND {
+            if !matches!(action, CoopAction::Swap { .. }) || !self.engine().config().shared_jewel_rng() {
+                return Err(Error::Invalid);
+            }
+            command.board_motion = true;
+        }
+        Ok((intent.epoch, command))
     }
     fn timed_turns(&self) -> bool {
         self.engine().is_v3()

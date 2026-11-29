@@ -1,6 +1,16 @@
 # Aetheria production roadmap
 
+For the Icarus first playable, apply the native-source override in AGENTS.md to every checklist row. Preserve anatomy, feathers, textures and weapon geometry. Retire LOD and corrective-shrinkage work from the active schedule. Hardware measurements are diagnostic. A visual regression keeps the affected gate open.
+
 This is the working plan for Wave D3 closure, Wave D4, Campaign V2–V4, Character Performance, AAA Asset Refinement, and the Tripo and Charakuru integration. Resume the existing tasks from their latest evidence. The [gameplay acceptance ledger](wave-d4-production-acceptance.md) owns the individual D4 and V3/V4 acceptance decisions. The [development backlog](../../config/development-plan.json) owns task IDs, dependencies and source-specific verification. Consult the [character acceptance ledger](character-visual-fidelity.md) for evidence and open acceptance in each of the 16 groups and the [Tripo and Charakuru matrix](../media/tripo-build-refine.md) for native operation compatibility. The two harness run IDs are `master-campaign-v4` and `character-performance-cinematic`.
+
+## Product milestones and release forecast
+
+The active product milestone is **P0, Icarus vs. Cinder Warden**. Its playable route starts in Central Plaza, enters Cinder Terraces with an owned Icarus, resolves the 8×8 encounter through Rust and returns to the Plaza after settlement. The Linux package, continuous player footage with game audio, separate runtime Ultimate capture and the owner’s H1–H4 decisions establish completion. Keep the Google Flow cut alongside the runtime take for comparison.
+
+Use the P0–P6 milestones and task IDs in the [canonical plan](../../config/development-plan.json). P1 uses a Standard Pet and a Boss to measure whether the Icarus pipeline works for a second morphology. P2 expands to the active roster and six maps after that evidence. P3 joins the playable campaign and persistent services. P4 qualifies Windows, multiplayer and balance. P5 covers closed-beta readiness and P6 requires an explicit release decision.
+
+The content ledger currently records 55 combat-bound active identities and zero fully reviewed, rights-cleared runtime identities. Accepted production throughput is therefore unmeasured. Time P0 and the P1 pilots from approved references to admitted playable assets, recording staffed artist hours, provider waiting time, rework and final acceptance. Forecast P2 separately for each morphology and map family from remaining units divided by accepted units per staffed week. Schedule P3–P6 from their verified dependencies, including Windows hardware, four-person playtests and rights/signing decisions. A calendar release estimate awaits those observations. Distribution stays OFFLINE_ONLY / NO_GO_PUBLIC.
 
 ## Plans and their relationship
 

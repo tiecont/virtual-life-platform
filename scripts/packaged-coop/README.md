@@ -92,6 +92,23 @@ are admitted. Each client contributes its own rendered 8×8 board capture.
 The acceptance JSON binds the four windows and observed seats to one allocation
 and the digest published through the existing operator fixture.
 
+Set `PACKAGED_QA_FOUR_ROTATION=1` to verify one full cycle of End Turn
+inputs. Set it to `2` to stop and restart the disposable runtime after that
+cycle. The recovery report ties each observed Reconnect click to a fresh
+admission, verifies that the durable board version, audit hash and RNG cursor
+are identical after recovery, then checks a second cycle of End Turn inputs.
+The disposable recovery fixture lowers Warden damage to keep all four
+starter Pets alive across both cycles. The live match keeps its original
+15-second turn deadline. Mode `3` verifies the held turn's natural timeout
+separately, then captures four usable HUDs on the next committed turn and
+checks a second full cycle of live inputs, a finishing Ember
+Lance and four visible Fire rewards. Its disposable publication lowers boss
+HP and the mana cost of Ember Lance. Timeout receipts never count as player
+input. Mode `4` continues after the four verified Fire rewards. Each player
+returns to Plaza and approaches Tideglass Lagoon under their existing guest
+session. The verifier checks the visible Water hosting lock and earned 250
+of the required 5,000 Achievement Points for each seat.
+
 For a longer schema 6 HUD sample, use `PACKAGED_QA_SCOPE=feedback` with
 `PACKAGED_QA_BOARD=shared-rng`. After the regular opening checks, the three
 protocol peers advance their own turns and the packaged host plays up to six

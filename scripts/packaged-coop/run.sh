@@ -13,11 +13,20 @@ export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0=
 if [[ ${1:-} == "--inside-disposable-db" ]]; then
   export PACKAGED_QA_SIZE="${7:?missing player size}" PACKAGED_QA_BOARD="${8:?missing board contract}"
   export PACKAGED_QA_SCOPE="${9:?missing acceptance scope}" PACKAGED_QA_PLAYER_REVISION="${10:?missing package source}"
+  export PACKAGED_QA_FOUR_ROTATION="${11:?missing rotation flag}"
 fi
+case "${PACKAGED_QA_FOUR_ROTATION:-0}" in
+  0|1|2|3|4) ;;
+  *) echo "Invalid four-client rotation flag" >&2; exit 2 ;;
+esac
 case "${PACKAGED_QA_SCOPE:-full}" in
   full|board|feedback|four-clients) export PACKAGED_QA_SCOPE="${PACKAGED_QA_SCOPE:-full}" ;;
   *) echo "Unsupported packaged acceptance scope" >&2; exit 2 ;;
 esac
+if [[ "${PACKAGED_QA_FOUR_ROTATION:-0}" =~ ^[234]$ && "$PACKAGED_QA_SCOPE" != four-clients ]]; then
+  echo "Forced four-player recovery requires four-clients scope" >&2
+  exit 2
+fi
 case "${PACKAGED_QA_SIZE:-1024x768}" in
   1024x768|1280x720|1920x1080|2560x1440|3840x2160) export PACKAGED_QA_SIZE="${PACKAGED_QA_SIZE:-1024x768}" ;;
   *) echo "Unsupported packaged player resolution" >&2; exit 2 ;;
@@ -63,7 +72,7 @@ if [[ ${1:-} != "--inside-disposable-db" ]]; then
     process.stdout.write(receipt.sourceRevision);
   ' "$qa_report")
   if [[ "$qa_build_revision" != "$qa_revision" ]]; then
-    [[ "$PACKAGED_QA_SCOPE" == four-clients ]] || { echo "Linux package requires current source SHA" >&2; exit 2; }
+    [[ "$PACKAGED_QA_SCOPE" == four-clients || "$PACKAGED_QA_SCOPE" == feedback ]] || { echo "Linux package requires current source SHA" >&2; exit 2; }
     # Driver-only corrections affect the fixture and its evidence, not the
     # packaged game under test. Reject any other source-tree difference.
     git diff --no-ext-diff --exit-code "$qa_build_revision" "$qa_revision" -- . ':(top,exclude)scripts/packaged-coop/**'
@@ -85,7 +94,7 @@ if [[ ${1:-} != "--inside-disposable-db" ]]; then
   sha256sum "$qa_run/player-package.sha256" "$qa_engine" > "$qa_run/build.sha256"
   printf 'Acceptance evidence will be saved in %s\n' "$qa_run"
   exec node scripts/with-test-db.mjs bash "$driver_dir/run.sh" --inside-disposable-db \
-    "$qa_run" "$qa_engine" "$qa_revision" "$qa_player" "$qa_tessdata" "$PACKAGED_QA_SIZE" "${PACKAGED_QA_BOARD:-functional}" "$PACKAGED_QA_SCOPE" "$qa_build_revision"
+    "$qa_run" "$qa_engine" "$qa_revision" "$qa_player" "$qa_tessdata" "$PACKAGED_QA_SIZE" "${PACKAGED_QA_BOARD:-functional}" "$PACKAGED_QA_SCOPE" "$qa_build_revision" "${PACKAGED_QA_FOUR_ROTATION:-0}"
 fi
 
 shift
@@ -114,13 +123,18 @@ trap 'exit 143' TERM
 qa_run="$PACKAGED_QA_RUN"
 node --import tsx "$driver_dir/backend.mjs" > "$qa_run/backend.log" 2>&1 &
 qa_backend_pid=$!
-for ((attempt=0; attempt<120; attempt++)); do
+for ((attempt=0; attempt<360; attempt++)); do
   if [[ -s "$qa_run/game-endpoint" && -s "$qa_run/game-ca" ]]; then break; fi
   kill -0 "$qa_backend_pid"
   sleep .25
 done
-export AETHERIA_COOP_API="$(cat "$qa_run/game-endpoint")"
-export AETHERIA_ARENA8_NATIVE_CA="$(cat "$qa_run/game-ca")"
+if [[ ! -s "$qa_run/game-endpoint" || ! -s "$qa_run/game-ca" ]]; then
+  echo "Packaged backend did not publish its loopback endpoint and CA. See backend.log." >&2
+  exit 1
+fi
+AETHERIA_COOP_API="$(cat "$qa_run/game-endpoint")"
+AETHERIA_ARENA8_NATIVE_CA="$(cat "$qa_run/game-ca")"
+export AETHERIA_COOP_API AETHERIA_ARENA8_NATIVE_CA
 qa_pulse="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/pulse/native"
 if [[ -z "${PULSE_SERVER:-}" && -S "$qa_pulse" ]]; then export PULSE_SERVER="unix:$qa_pulse"; fi
 if [[ "$PACKAGED_QA_SCOPE" == four-clients ]]; then

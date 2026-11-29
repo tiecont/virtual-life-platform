@@ -1,11 +1,13 @@
-# Hydrogen production inputs
+# Visual and audiovisual production
 
-Use the authorized Hydrogen workflow for images, storyboards, video and music
-inputs that previously used Gemini. Start from a specific gap in a named asset
-or playable scene. Verify the available tool, model, entitlement and cost before
-submitting. Preserve the brief if access or capability is unavailable. Record
-the actual provider on each new receipt and retain the original attribution on
-earlier work.
+Use the owner-authorized Gemini workstation tab for reference-based visual
+production, storyboards, keyframes and supported audio. Use Google Flow for
+motion studies and cinematic previsualization. Use Hydrogen to supplement a
+task when its verified capabilities fit. Start from a specific gap in a named
+asset or playable scene. Check each provider's live model, capabilities,
+quota, reference-processing rights and permitted cost before submitting.
+Reconcile existing jobs, keep unavailable briefs intact and pursue
+independent work. Retain actual provider attribution on all earlier work.
 
 ## Build a brief from Aetheria
 
@@ -13,7 +15,7 @@ Read the [Wave 1 art bible](../pet-arena/art-bible-mvp-wave1.md), [Dragon and Bi
 
 Use gentle fantasy in the lighting, pacing and character acting. Preserve the original anime monster-tamer silhouettes, the element's material and motion cues, and one readable focal point. A calm Water scene can still use saturated wet blues, pale mint caustics and crisply separated masses. Give every prompt an asset ID, purpose, one concrete composition or action, identity constraints, deliverable format and a visible or audible success condition.
 
-| Input needed | Request in Hydrogen | Handoff and review |
+| Input needed | Production brief | Handoff and review |
 | --- | --- | --- |
 | Standard Pet or hero reference | A clean plate for one canonical ID with an exact limb count, neutral pose, scale and material boundaries. Request a separate profile or rear view to resolve a specific ambiguity. For Icarus preserve her adult human identity, 168 cm body, pastel-pink hair, white/gold costume, and separate wing, halo and bow studies. | Compare front/profile landmarks, folds and contact points against approved references. Mark inferred surfaces. Route the accepted reference through the applicable 3D skill. |
 | Environment, prop or UI artwork | Ask for the actual map landmark, camera and interaction footprint. For a symbol specify the distinct silhouette at final display size. The [Coalwhisk action sheet brief](gemini-briefs/coalwhisk-actions.txt) uses the published actions to distinguish personal Guard, party shielding and two attacks at 32 pixels. For battle use the [Tideglass](gemini-briefs/tideglass-battle.txt) and [Stormcoil](gemini-briefs/stormcoil-battle.txt) fixed-camera briefs. The earlier arrival-path study belongs to navigation development. | Identify materials, modular pieces, negative space, value contrast and Unity camera scale. Check the new in-game render beside the original. |
@@ -21,13 +23,37 @@ Use gentle fantasy in the lighting, pacing and character acting. Preserve the or
 | Music or ambience | Name the map, emotion, motif, arrangement, requested length, loop point and transition cue. Example: “Central Plaza at first light in Aetheria: SoulBound. Let a flute sing a rising fourth answered by two descending steps. Soft plucked strings keep a walking pulse. End on a sustained open fifth that can meet the first bar. Instrumental, no voices.” | Save the original audio before editing. Listen to the seam twice, measure peaks and duration, compare loudness to dialogue and UI. Carry the motif into the Boss phase with a new rhythm. |
 | Character action blocking | Ask for anticipation, contact and recovery poses with a fixed camera, joint orientation and weapon socket. For wing folds show the back attachment and tip clearance. | The animator checks reference frames against the actual rig in Blender and tests the clip on its Unity avatar. |
 
+## Route cinematic and audio candidates into Unity
+
+Build the Icarus Ultimate Flow previs from the exact approved reference
+images, then select one complete take with anticipation, draw, release,
+impact and recovery. Record shot timing, camera, silhouettes, lighting,
+wing and weapon continuity, Boss response and the readable board. Apply the
+reviewed take as a reference to authored skeletal motion, camera, Timeline
+and synchronized VFX and audio. Inspect real start, peak impact, recovery,
+reduced-motion and skip behavior in the playable Unity candidate.
+
+For optional video playback in Unity, verify usage rights, encode a usable
+master and playback copy, then exercise transitions, skip, fallback and
+synchronization against the committed gameplay action. A provider video
+receipt establishes the previs or playback asset. The Unity action receives
+its own rig and motion acceptance.
+
+Use the authorized Gemini audio capabilities and permitted audio tools for
+music, battle, Boss, ambience and sound design candidates as supported. Keep
+the original, recorded input rights and lossless working master, then verify
+loops, level and actual Audio Mixer routing in the Unity scene. Keep an
+unavailable brief pending and continue independently. Production media
+requires reference-based output that passes actual visual or listening
+review. Procedural redraws and synthetic placeholder music do not qualify.
+
 ## From a submission to a candidate
 
-1. Record the brief revision, canonical input IDs, permitted reference hashes, selected tool and any displayed model name. Keep private account information out of the record.
+1. Record the brief revision, canonical input IDs, permitted reference hashes, selected tool, displayed model, available quota and authorized cost. Keep private account information out of the record.
 2. Submit once. If interrupted, inspect the existing result in the same conversation before retrying. If the feature is absent, preserve the brief for that production step.
 3. Retain the actual downloaded original in the private production workspace. Record the displayed task/output ID when available, SHA-256, source format, dimensions or sample rate, duration and one specific defect or review finding. Record unknown fields explicitly.
 4. Put the candidate through visual, deformation, playback or loop review as applicable. Record provider provenance and rights separately. Route a reduced public-safe preview through the review gallery only when permitted. Use private versioned storage for approved originals.
-5. Keep the approved design and current in-game asset available for comparison. A concept, staging frame, technical import, rights decision and owner acceptance have separate entries. Icarus requires an explicit decision for each H1–H4 gate.
+5. Keep the approved design and current in-game asset available for comparison. A concept, previs, technical import, rights decision and owner acceptance have separate entries. Package actual renders, playable motion or audio evidence for each applicable owner review. Icarus requires an explicit decision for each H1–H4 gate.
 
 ## R04 functional jewels
 

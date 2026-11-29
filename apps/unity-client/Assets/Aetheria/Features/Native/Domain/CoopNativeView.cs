@@ -62,6 +62,32 @@ namespace Aetheria.Networking
             }
         }
 
+        public sealed class BoardTransition
+        {
+            public int First { get; }
+            public int Second { get; }
+            public IReadOnlyList<CascadeStep> Steps { get; }
+
+            internal BoardTransition(int first, int second, CascadeStep[] steps)
+            {
+                First = first;
+                Second = second;
+                Steps = Array.AsReadOnly(steps);
+            }
+        }
+
+        public sealed class CascadeStep
+        {
+            public ulong Cleared { get; }
+            public IReadOnlyList<Tile> Board { get; }
+
+            internal CascadeStep(ulong cleared, Tile[] board)
+            {
+                Cleared = cleared;
+                Board = board == null ? null : Array.AsReadOnly(board);
+            }
+        }
+
         public sealed class JewelEffect
         {
             public string Kind { get; }
@@ -227,6 +253,9 @@ namespace Aetheria.Networking
         public int ChillReductionPm { get; }
         public IReadOnlyList<int> FireZoneCells { get; }
         public IReadOnlyList<JewelEffect> JewelFeedback { get; }
+        public BoardTransition BoardMotion { get; }
+        public bool HasSharedJewelBoard => RulesetVersion >= (RulesetId == FunctionalSoloRuleset
+            ? SoloSharedJewelVersion : SharedJewelVersion);
         public bool Terminal => Phase == "won" || Phase == "lost";
         public Participant Own => Participants[You];
 
@@ -249,6 +278,7 @@ namespace Aetheria.Networking
             ChillReductionPm = fields.ChillReductionPm;
             FireZoneCells = Array.AsReadOnly(fields.FireZoneCells ?? Array.Empty<int>());
             JewelFeedback = Array.AsReadOnly(fields.JewelFeedback);
+            BoardMotion = fields.BoardMotion;
         }
 
         public static CoopNativeView Decode(ulong version, byte[] bytes)
@@ -274,6 +304,7 @@ namespace Aetheria.Networking
             var advancedVersion = solo ? SoloAdvancedFunctionalVersion : AdvancedFunctionalVersion;
             fields.RulesetVersion = Bounded(ruleset.Element("version"), ElementalVersion, solo ? SoloSharedJewelVersion : SharedJewelVersion);
             var advanced = fields.RulesetVersion >= advancedVersion;
+            var shared = fields.RulesetVersion >= (solo ? SoloSharedJewelVersion : SharedJewelVersion);
             var timed = fields.RulesetVersion >= (solo ? SoloTimedFunctionalVersion : TimedFunctionalVersion);
             var allowedFields = new[]
             {
@@ -288,6 +319,7 @@ namespace Aetheria.Networking
                 }).ToArray();
             if (advanced)
                 allowedFields = allowedFields.Concat(new[] { "chillReductionPm", "jewelFeedback" }).ToArray();
+            if (shared) allowedFields = allowedFields.Append("boardMotion").ToArray();
             ProjectionJson.ObjectFields(play, allowedFields);
 
             if (ProjectionJson.Integer(play.Element("schemaVersion")) != 1) throw new FormatException("Invalid coop schema");
@@ -350,6 +382,12 @@ namespace Aetheria.Networking
             fields.Board = ReadBoard(play.Element("board"), solo || fields.RulesetVersion >= FunctionalVersion, advanced);
             if (advanced && play.Element("jewelFeedback") is XElement jewelFeedback)
                 fields.JewelFeedback = ReadJewelFeedback(jewelFeedback, fields.Board, seatCount, fields.You);
+            if (shared && play.Element("boardMotion") is XElement boardMotion)
+            {
+                fields.BoardMotion = ReadBoardMotion(boardMotion);
+                if (fields.BoardMotion.Steps.Last().Board == null && fields.Phase != "won" && fields.Phase != "lost")
+                    throw new FormatException("A live cascade requires a refill board");
+            }
             fields.Participants = ReadParticipants(play.Element("participants"), seatCount, timed);
             fields.Pending = ReadPending(play.Element("pending"), seatCount);
             if (timed) ValidateTimedFields(fields);
@@ -404,6 +442,49 @@ namespace Aetheria.Networking
                     Bounded(item.Element("multiplier"), 1, advanced ? AdvancedMaxMultiplier : Cells), functional);
             }
             return tiles;
+        }
+
+        private static BoardTransition ReadBoardMotion(XElement field)
+        {
+            const int maxSteps = 32;
+            const int side = 8;
+            ProjectionJson.ObjectFields(field, "first", "second", "steps");
+            var first = Bounded(field.Element("first"), 0, Cells - 1);
+            var second = Bounded(field.Element("second"), 0, Cells - 1);
+            if (Math.Abs(first / side - second / side) + Math.Abs(first % side - second % side) != 1)
+                throw new FormatException("Invalid animated swap cells");
+            var steps = ProjectionJson.Array(field.Element("steps"), maxSteps);
+            if (steps.Length == 0) throw new FormatException("Empty board transition");
+            var result = new CascadeStep[steps.Length];
+            for (var i = 0; i < steps.Length; i++)
+            {
+                var step = steps[i];
+                ProjectionJson.ObjectFields(step, "clear", "board");
+                var mask = ProjectionJson.Scalar(step.Element("clear"), "string");
+                if (mask.Length != 16 || !ulong.TryParse(mask, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out var cleared))
+                    throw new FormatException("Invalid cascade clear mask");
+                var boardField = step.Element("board") ?? throw new FormatException("Missing cascade board");
+                var packed = ProjectionJson.OptionalString(boardField);
+                if (packed == null && (cleared == 0 || i != steps.Length - 1))
+                    throw new FormatException("Invalid terminal cascade");
+                Tile[] board = null;
+                if (packed != null)
+                {
+                    if (packed.Length != Cells * 2) throw new FormatException("Invalid cascade board size");
+                    board = new Tile[Cells];
+                    for (var cell = 0; cell < Cells; cell++)
+                    {
+                        var kind = packed[cell * 2] - '0';
+                        var multiplier = packed[cell * 2 + 1] - '0';
+                        if (kind < 0 || kind >= AdvancedTileKinds.Length || multiplier < 1 || multiplier > AdvancedMaxMultiplier)
+                            throw new FormatException("Invalid cascade tile");
+                        board[cell] = new Tile(AdvancedTileKinds[kind], multiplier, true);
+                    }
+                }
+                result[i] = new CascadeStep(cleared, board);
+            }
+            if (result[0].Cleared == 0) throw new FormatException("Missing first match");
+            return new BoardTransition(first, second, result);
         }
 
         private static JewelEffect[] ReadJewelFeedback(XElement field, Tile[] board, int seats, int you)
@@ -613,6 +694,7 @@ namespace Aetheria.Networking
             public int ChillReductionPm;
             public int[] FireZoneCells;
             public JewelEffect[] JewelFeedback = Array.Empty<JewelEffect>();
+            public BoardTransition BoardMotion;
         }
     }
 }
