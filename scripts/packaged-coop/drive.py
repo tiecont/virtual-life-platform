@@ -607,11 +607,14 @@ elif stage == 'water':
     click(screen_width // 4, screen_height - 20)
     click(*label('13-plaza-after-fire-clear','collection',collection))
     click(*label('14-plaza-collection','artifacts',(35,87,395,152)))
-    text('15-plaza-gear-before-equip','unequipped',(35,485,395,548))
-    click(*label('15-plaza-gear-before-equip','equip',(35,539,400,585)))
-    text('16-plaza-gear-equipped','core: emberglass',(35,350,395,396))
-    click(*label('16-plaza-gear-equipped','upgrade',(35,592,400,704)))
-    text('17-plaza-gear-upgraded','lv2',(35,338,395,394))
+    # Wrapped pet and inventory labels shift the action rows inside the scroll panel.
+    gear_actions = (35, screen_height // 2 + 65, 395, screen_height - 30)
+    gear_slots = (35, 300, 395, 435)
+    text('15-plaza-gear-before-equip','unequipped',gear_actions)
+    click(*label('15-plaza-gear-before-equip','equip',gear_actions))
+    text('16-plaza-gear-equipped','core: emberglass',gear_slots)
+    click(*label('16-plaza-gear-equipped','upgrade',gear_actions))
+    text('17-plaza-gear-upgraded','lv2',gear_slots)
     def artifact_back(img):
         back = word_button(img, {'back'}, (38, 560, 370, screen_height))
         if back is None:
