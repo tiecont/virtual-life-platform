@@ -23,7 +23,8 @@ namespace Aetheria.PetArena.Presentation
         private Label turnHeader;
         private double? renderedSeconds;
         private bool renderedExpired;
-        private bool reading, renderedReconnect, renderedRecovery, loadingReward;
+        private Task sharedBoardRead;
+        private bool renderedReconnect, renderedRecovery, loadingReward;
         private bool recovering, leaving, submitting;
         private Func<Task<string>> loadReward;
         private string reward, rewardNotice, feedback;
@@ -56,7 +57,7 @@ namespace Aetheria.PetArena.Presentation
             reward = null; rewardNotice = null; loadReward = null;
             loadingReward = false;
             submitting = false;
-            reading = false;
+            sharedBoardRead = null;
             nextRefresh = 0;
             previous = null;
             ClearUltimateCue();
@@ -113,6 +114,7 @@ namespace Aetheria.PetArena.Presentation
             if (recovering || leaving || submitting) return;
             var expired = remaining == 0;
             var canActNow = view.ActiveSeat == view.You && !expired;
+            var reading = sharedBoardRead is { IsCompleted: false };
             if (!view.Terminal && !canActNow && session.NeedsRefresh && !session.HasPendingCommand && !reading)
             {
                 _ = RecoverAsync(renewal: true);
@@ -120,15 +122,17 @@ namespace Aetheria.PetArena.Presentation
             }
             if (view.Version != renderedVersion || session.HasTransportFault != renderedReconnect ||
                 expired != renderedExpired) Refresh();
-            if (view.Terminal || reading || !CanSubmit || Time.unscaledTime < nextRefresh || canActNow) return;
+            if (view.Terminal || reading || !CanSubmit || Time.unscaledTime < nextRefresh ||
+                (canActNow && view.Phase != "playing")) return;
             nextRefresh = Time.unscaledTime + 1f;
-            _ = ReadSharedBoardAsync();
+            // Idle players can discover a closed transport through the projection read,
+            // including the active seat while it waits for the player's choice.
+            sharedBoardRead = ReadSharedBoardAsync();
         }
 
         private async System.Threading.Tasks.Task ReadSharedBoardAsync()
         {
             var current = session;
-            reading = true;
             try { await current.RefreshAsync(); }
             catch (NativeFailure failure) when (failure.Reason == Failure.Busy) { }
             catch (NativeFailure)
@@ -136,10 +140,6 @@ namespace Aetheria.PetArena.Presentation
                 if (this != null && session == current) Refresh();
             }
             catch (OperationCanceledException) { }
-            finally
-            {
-                if (session == current) reading = false;
-            }
         }
 
         internal void Refresh()
@@ -546,9 +546,23 @@ namespace Aetheria.PetArena.Presentation
         {
             if (!CanSubmit || session.RemainingTurnMilliseconds == 0) return;
             var current = session;
+            var requested = current.State;
             submitting = true;
             Refresh();
-            try { await send(current); }
+            try
+            {
+                // The transport serializes exchanges. Preserve the click while a
+                // background read completes, then check the original target version.
+                if (sharedBoardRead is { IsCompleted: false }) await sharedBoardRead;
+                if (this == null || session != current || leaving || recovering || current.HasTransportFault) return;
+                if (current.State.Version != requested.Version || current.State.Epoch != requested.Epoch ||
+                    current.RemainingTurnMilliseconds == 0)
+                {
+                    feedback = "Action was not committed · The turn moved on";
+                    return;
+                }
+                await send(current);
+            }
             catch (NativeFailure failure)
             {
                 if (this != null && session == current)
