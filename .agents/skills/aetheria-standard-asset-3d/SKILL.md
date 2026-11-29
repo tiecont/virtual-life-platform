@@ -22,6 +22,8 @@ animation contracts, and release state before production. Run
 `pnpm plan:status`. Preserve canonical IDs, scale, pivots, provenance, material
 ownership, server-authoritative behavior, and owner-only art gates.
 
+For Wave 1, open the on-disk gallery at `artifacts/private-workspace/mvp-wave1/review-all.html` and match the encounter ID, pet ID and display name before preparing a provider brief. Its 40 concepts and Icarus include the Cinder Warden design under `fire-pyrecrown`. For Ignivar and Cinderquill inspect `segmented-uv-132a40c9` and `wingbeat-qa-522058f7` in the same directory. Record the first missing production stage for that identity and start there.
+
 ## Existing textured wing, weapon or creature
 
 When the design is locked, compare the exported part count with the requested physical components. Retain the original GLB and atlas. A UV seam may split vertex indices on one continuous surface. Use [the character performance review](../aetheria-hero-character-vrm/references/character-performance.md) for shape-preserving separation, material controls, attachment and deforming-clip evidence.
