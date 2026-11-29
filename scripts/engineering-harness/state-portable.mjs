@@ -78,7 +78,7 @@ export function revisionExists(root, revision) {
   return gitId.test(revision) && git(root, ['cat-file', '-t', revision]) === 'commit'
 }
 
-export function inspectEvidence(root, ref, reportLimit = 0, headerSize = 0) {
+export function inspectEvidence(root, ref, reportLimit = 0, headerSize = 0, observeDigest = false) {
   if (git(root, ['check-ignore', '-q', '--', ref.path]) === null) return { status: 'UNSAFE' }
   let current = root
   let file
@@ -106,14 +106,21 @@ export function inspectEvidence(root, ref, reportLimit = 0, headerSize = 0) {
       offset += count
     }
     const final = fstatSync(file)
-    if (final.size !== opened.size || final.mtimeMs !== opened.mtimeMs || hash.digest('hex') !== ref.sha256) return { status: 'CHANGED' }
+    const sha256 = hash.digest('hex')
+    if (final.size !== opened.size || final.mtimeMs !== opened.mtimeMs || (!observeDigest && sha256 !== ref.sha256)) {
+      return { status: 'CHANGED' }
+    }
     return { status: 'MATCH', ...(reportLimit ? { bytes: Buffer.concat(chunks) } : {}),
-      ...(headerSize ? { header } : {}) }
+      ...(headerSize ? { header } : {}), ...(observeDigest ? { sha256 } : {}) }
   } catch (error) {
     return { status: error.code === 'ENOENT' ? 'MISSING' : 'UNSAFE' }
   } finally {
     if (file !== undefined) closeSync(file)
   }
+}
+
+export function measureEvidence(root, path) {
+  return inspectEvidence(root, { path }, 0, 0, true)
 }
 
 export function inspectPortable(root, input, taskId) {
