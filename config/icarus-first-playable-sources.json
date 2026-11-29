@@ -100,5 +100,11 @@
         ]
       }
     }
-  ]
+  ],
+  "appearanceReference": {
+    "authority": "specs/pet-arena/references/icarus/production-v3-pilot.json",
+    "selectedSource": "references/selected_design_01.png",
+    "sha256": "6bb497272dde6d6fa74a1eb4fccf88a60ae147ed529bd894f23e86441623c7fc",
+    "scope": "Owner-selected design direction"
+  }
 }
