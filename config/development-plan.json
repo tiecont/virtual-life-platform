@@ -11330,6 +11330,8 @@
         "runtime": "artifacts/icarus-first-playable/runtime-da4a1496.json",
         "technicalVerification": "Private Linux build passed with Unity 6000.3.14f1. Actual native-source and runtime-selection UEQS gates passed against this player. The archive executable mode, top-level dependencies and all 320 packaged data file contents match the build.",
         "motion": "artifacts/icarus-first-playable/movement-da4a1496/practice-camera.mkv",
+        "ownerVideo": "artifacts/icarus-first-playable/owner-video-da4a1496/icarus-practice-da4a1496.mp4",
+        "ownerVideoReview": "35 seconds with real in-game sound captured on a private sink, peak -12.1 dB. Normal offline inputs show close-up steps, idle and two normal attacks after Intro, Icarus HP 120 to 110. Feet and hem were clear in the inspected frames.",
         "color": "artifacts/icarus-first-playable/gallery-da4a1496/reference-tripo-player.jpg",
         "observation": "C toggled the practice camera. Real keyboard input moved and turned Icarus, then the normal board and controls were restored. The filled HP bars displayed the original 120/120 and updated values 115/120 and 102/120 after a normal attack and retaliation. Independent review of 14 close frames saw no large thigh collapse; the headless console partially obscured the feet. Minor cloth contacts and thumb contact remain open.",
         "checks": "Scoped ESLint passed. Direct Unity PlayMode CoopNativeHudTests passed 25/25, with zero skipped, on this exact revision.",
