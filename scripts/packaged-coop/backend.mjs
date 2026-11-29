@@ -35,7 +35,9 @@ assert.ok(['functional','elemental','advanced-water','shared-rng'].includes(boar
 const advancedWater=boardMode==='advanced-water';
 const sharedRng=boardMode==='shared-rng';
 const fourClients=process.env.PACKAGED_QA_SCOPE==='four-clients';
-const forceFourRecovery=fourClients&&process.env.PACKAGED_QA_FOUR_ROTATION==='2';
+const rotationMode=process.env.PACKAGED_QA_FOUR_ROTATION;
+const forceFourRecovery=fourClients&&['2','3'].includes(rotationMode);
+const settleFourFire=forceFourRecovery&&rotationMode==='3';
 const isFunctional=boardMode!=='elemental';
 function helloMessage(ticket,contentHash,build){return Buffer.concat([stringField(1,ticket),stringField(2,build??(isFunctional?'unity-native-v2':'coop-process-v1')),bytesField(3,contentHash)]);}
 function intentMessage(sessionId,expectedVersion,action,kind='arena8-coop.intent.v1'){return Buffer.concat([bytesField(1,sessionId),uintField(2,BigInt(expectedVersion)),stringField(3,kind),bytesField(4,Buffer.from(action,'utf8'))]);}
@@ -103,6 +105,7 @@ function journalFingerprint(row,matchId,action){
  };
  const canonicalAction=action.kind==='endTurn'?number(3,7):action.kind==='start'?text('start'):
   action.kind==='expireTurn'?list([number(3,8),number(3,action.turn)]):
+  action.kind==='skill'?number(3,3):
   list([1,action.first,action.second].map(cell=>number(3,cell)));
  const payload=list([text(row.actor),uuid(matchId),uuid(row.command),number(2,row.epoch),number(2,row.version-1),canonicalAction]);
  return createHash('sha256').update(Buffer.from('VL-CANON\x01')).update(list([text('vl.command.v1'),payload])).digest('hex');
@@ -160,6 +163,13 @@ try{
    fire.attackModel.baseDamage=1;
    fire.attackModel.perRoundDamage=0;
    fire.attackModel.minimumDamage=1;
+  }
+  if(settleFourFire){
+   fire.maxHp=10;
+   fire.defense=1;
+   fire.phase.currentBp=1;
+   fire.phase.excessDamage='carry';
+   bundle.skills.find(skill=>skill.id==='fire-coalwhisk-ember-lance').manaCost=0;
   }
  }else{
   // Historical captures use the elemental QA publication at content revision 4.
@@ -360,7 +370,7 @@ try{
   facts.scenarios.push('four-actual-packaged-clients-consumed-session-bound-tickets-and-rendered-the-shared-board');
   if(rotating){
    const turns=[];
-   const turnCount=forceFourRecovery?9:4;
+   const turnCount=settleFourFire?9:forceFourRecovery?8:4;
    async function allClientsObserved(marker){
     await Promise.all(seats.map(({seat})=>waitForFile('client-'+seat+'/'+marker,forceFourRecovery?100:500)));
    }
@@ -407,7 +417,7 @@ try{
     const version=turn+2;
     const row=await until(receiptQuery,[allocation.match_id,version]);
     const window=receiptWindow(row,turn+1);
-    const heldExpiry=forceFourRecovery&&turn===4;
+    const heldExpiry=settleFourFire&&turn===4;
     const action=heldExpiry?{kind:'expireTurn',turn}:{kind:'endTurn'};
     const issuer=heldExpiry?'00000000-0000-0000-0000-000000000000':account_id;
     if(row.actor!==issuer||row.fingerprint!==journalFingerprint(row,allocation.match_id,action)){
@@ -424,6 +434,28 @@ try{
     }
    }
    await allClientsObserved('handoff-'+turnCount+'.json');
+   if(settleFourFire){
+    // Turn 9 belongs to seat 1 after the explicit, separately verified timeout.
+    const finisher=seats[turnCount%seats.length];
+    const row=await until(receiptQuery,[allocation.match_id,turnCount+2]);
+    assert.equal(row.actor,finisher.account_id);
+    assert.equal(row.fingerprint,journalFingerprint(row,allocation.match_id,{kind:'skill'}));
+    await Promise.all([new CoopSettlement(pool).drain(),new CoopSettlement(pool).drain()]);
+    await new CoopSettlement(pool).drain();
+    const {rows:rewards}=await pool.query(
+     `SELECT r.seat,r.account_id,r.outcome,r.achievement_points,r.coins,r.exp
+      FROM coop_settlement_rewards r JOIN coop_settlement_inbox i USING(settlement_id)
+      WHERE i.match_id=$1 ORDER BY r.seat`,[allocation.match_id]);
+    assert.deepEqual(rewards.map(row=>row.account_id),seats.map(row=>row.account_id));
+    assert.ok(rewards.every(row=>row.outcome==='won'&&row.achievement_points===fire.rewardPolicy.firstClear.achievementPoints
+     &&row.coins===fire.rewardPolicy.firstClear.coins&&row.exp===fire.rewardPolicy.firstClear.exp));
+    await allClientsObserved('forced-fire-reward.json');
+    await json('four-forced-fire-settlement.json',{matchId:allocation.match_id,terminalVersion:row.version,
+     committedUnixMs:row.createdAt.getTime(),issuerSeat:finisher.seat,commandId:row.command,fingerprint:row.fingerprint,
+     rewards:rewards.map(({seat,outcome,achievement_points,coins,exp})=>({seat,outcome,achievementPoints:achievement_points,coins,exp}))});
+    facts.scenarios.push('four-recovered-packaged-clients-observed-fire-victory-and-one-reward-per-seat');
+   }
+
    const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,turnCount+2]);
    for(const [index,row] of turns.entries()){
     row.endedUnixMs=Math.min(row.deadlineUnixMs,turns[index+1]?.startedUnixMs??next?.createdAt.getTime()??Infinity);

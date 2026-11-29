@@ -461,8 +461,9 @@ elif stage == 'four-battle':
 
     assigned = int((output/'assigned-seat').read_text())
     rotation = environ.get('PACKAGED_QA_FOUR_ROTATION')
-    rotating = rotation in ('1', '2')
-    forced_recovery = rotation == '2'
+    rotating = rotation in ('1', '2', '3')
+    forced_recovery = rotation in ('2', '3')
+    settle_fire = rotation == '3'
     clicks = []
 
     def now_ms():
@@ -548,11 +549,46 @@ elif stage == 'four-battle':
             sleep(.10)
         raise RuntimeError('Backend did not confirm the recovered board before the held turn expired')
 
+    def held_end_turn(window, observation):
+        # The four recovered projections and the matching durable snapshot
+        # are already confirmed. Inspect only the current action region here.
+        _, _, bounds, _ = observation
+        while now_ms() < window['deadlineUnixMs']:
+            interval = {}
+            image = capture('forced-end-turn', interval)
+            frames = list(enabled_action_frames(image, bounds))
+            if frames:
+                left, top, right, bottom = frames[-1]
+                if re.search(r'\bend\b', ocr(image, frames[-1], '6').lower()):
+                    return image, interval, ((left + right) // 2, (top + bottom) // 2)
+        raise RuntimeError('Recovered host End Turn was unavailable before the held deadline')
+
+    def observe_fire_reward():
+        deadline = now_ms() + 30_000
+        while now_ms() < deadline:
+            interval = {}
+            image = capture('forced-fire-reward', interval)
+            control = status_button(image)
+            if control:
+                click(*control)
+                continue
+            seen = ocr(image, (0, screen_height - 119, screen_width, screen_height - 31), '6').lower()
+            if 'rewards received' in seen:
+                write_marker(output/'forced-fire-reward.json', {
+                    'clientSlot': seat, 'assignedSeat': assigned, 'picture': image.name, **interval,
+                })
+                return
+            if 'settlement' in seen:
+                retry = word_button(image, {'settlement'}, (0, screen_height - 119, screen_width, screen_height - 31))
+                if retry:
+                    click(*retry)
+        raise RuntimeError(f'Seat {assigned} did not observe Fire rewards after recovery')
+
     def drive_rotation():
         inputs = output/'rotation-input.json'
         write_marker(inputs, clicks)
         previous = None
-        turn_count = 9 if forced_recovery else 4
+        turn_count = 9 if settle_fire else 8 if forced_recovery else 4
         for turn in range(turn_count + 1):
             window_path = output.parent/f'four-turn-{turn}.json'
             until = previous['deadlineUnixMs'] + 2_000 if previous else now_ms() + 15_000
@@ -568,7 +604,8 @@ elif stage == 'four-battle':
             deadline = window['deadlineUnixMs']
             marker = 'board.json' if turn == 0 else f'handoff-{turn}.json'
             filename = '09-native-jewel-board.png' if turn == 0 else f'10-team-turn-{turn}.png'
-            owner = turn < turn_count and assigned == turn % 4 and not (forced_recovery and turn == 4)
+            finishing = settle_fire and turn == turn_count
+            owner = assigned == turn % 4 and (turn < turn_count or finishing) and not (settle_fire and turn == 4)
             markers = [output.parent/f'client-{slot}'/marker for slot in range(4)]
             observed = None
             while now_ms() < deadline:
@@ -587,23 +624,33 @@ elif stage == 'four-battle':
                 payload.update(turn=turn, activeSeat=turn % 4)
             write_marker(output/marker, payload)
             if forced_recovery and turn == 4:
-                image, interval, bounds, position = recover_after_restart(turn, window)
+                recovery = recover_after_restart(turn, window)
+                if owner:
+                    image, interval, position = held_end_turn(window, recovery)
+                    record_click('end-turn', position, turn, image, interval)
+                previous = window
+                continue
             if owner:
                 while not all(path.is_file() for path in markers) and now_ms() < deadline:
                     sleep(.05)
                 # Reuse a fresh observation to leave time for the real input.
                 # Check again if peers took longer or the control was disabled.
-                if position is None or now_ms() - interval['capturedUnixMs'] > 1_500:
+                if finishing or position is None or now_ms() - interval['capturedUnixMs'] > 1_500:
                     while now_ms() < deadline:
                         observed = observe_handoff(turn, window, look_for_action=True)
-                        if observed and observed[3] is not None:
-                            image, interval, _, position = observed
-                            break
+                        if observed:
+                            image, interval, bounds, position = observed
+                            if finishing:
+                                position = action_button(image, 'lance', bounds)
+                            if position is not None:
+                                break
                 if not all(path.is_file() for path in markers) or position is None or now_ms() >= deadline:
                     missing = [path.parent.name for path in markers if not path.is_file()]
                     raise RuntimeError(f'Seat {assigned} could not submit End Turn for turn {turn}; missing captures: {missing}')
-                record_click('end-turn', position, turn, image, interval)
+                record_click('skill' if finishing else 'end-turn', position, turn, image, interval)
             previous = window
+        if settle_fire:
+            observe_fire_reward()
 
     def board_evidence(img):
         captured_at = time_ns() // 1_000_000

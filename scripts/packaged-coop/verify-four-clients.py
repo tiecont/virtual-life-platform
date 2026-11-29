@@ -71,8 +71,9 @@ assert acceptance['accounts'] == acceptance['sessions'] == 4
 assert acceptance['distinctTickets'] >= 4
 assert acceptance['startVersion'] == 1
 rotation_mode = os.environ.get('PACKAGED_QA_FOUR_ROTATION')
-forced_recovery = rotation_mode == '2'
-turn_count = 9 if forced_recovery else 4
+forced_recovery = rotation_mode in ('2', '3')
+settle_fire = rotation_mode == '3'
+turn_count = 9 if settle_fire else 8 if forced_recovery else 4
 opening_started = acceptance['openingStartedUnixMs']
 opening_ended = acceptance['openingEndedUnixMs']
 assert 0 < opening_ended - opening_started <= 15_000
@@ -114,10 +115,10 @@ for slot in range(4):
 assert len(displays) == len(processes) == 4
 assert assigned == {0, 1, 2, 3}
 assert clients[0]['assignedSeat'] == 0
-if rotation_mode in ('1', '2'):
+if rotation_mode in ('1', '2', '3'):
     rotation = json.loads((run/'four-rotation-journal.json').read_text())
     assert rotation['matchId'] == acceptance['matchId']
-    issuers = [0, 1, 2, 3, None, 1, 2, 3, 0] if forced_recovery else [0, 1, 2, 3]
+    issuers = [0, 1, 2, 3, None, 1, 2, 3, 0] if settle_fire else [0, 1, 2, 3] * (turn_count // 4)
     assert [row['issuerSeat'] for row in rotation['turns']] == issuers
     assert [row['version'] for row in rotation['turns']] == list(range(2, turn_count + 2))
     assert len({row['commandId'] for row in rotation['turns']}) == turn_count
@@ -146,13 +147,14 @@ if rotation_mode in ('1', '2'):
         windows.append(row['captures'])
     recoveries = []
     submissions = {}
+    finish_input = None
     for slot, client in enumerate(clients):
         seat = client['assignedSeat']
         local = run/f'client-{slot}'
         inputs = json.loads((local/'rotation-input.json').read_text())
         for index, item in enumerate(inputs, start=1):
             action = item['action']
-            assert action in {'end-turn', 'reconnect', 'retry'}
+            assert action in {'end-turn', 'reconnect', 'retry'} or settle_fire and action == 'skill'
             name = f'rotation-input-{index:02d}-{action}.png'
             assert name == item['picture']
             path = local/name
@@ -163,7 +165,9 @@ if rotation_mode in ('1', '2'):
             at = item['clickedUnixMs']
             start = item['captureStartedUnixMs']
             end = item['capturedUnixMs']
-            assert opening_started <= start <= end <= at < windows[-1][slot]['capturedUnixMs']
+            assert opening_started <= start <= end <= at
+            if not settle_fire or item['turn'] != turn_count:
+                assert at < windows[-1][slot]['capturedUnixMs']
             entry = {**item, 'clientSlot': slot, 'assignedSeat': seat,
                      'picture': f'client-{slot}/{name}',
                      'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
@@ -174,13 +178,17 @@ if rotation_mode in ('1', '2'):
                 assert at <= rotation['turns'][turn]['startedUnixMs']
                 assert populated_board(path) is not None
                 submissions[turn] = entry
+            elif action == 'skill':
+                assert finish_input is None and item['turn'] == turn_count and seat == turn_count % 4
+                assert max(frame['capturedUnixMs'] for frame in windows[-1]) <= at
+                finish_input = entry
             else:
                 recoveries.append(entry)
     assert set(submissions) == {turn for turn, issuer in enumerate(issuers) if issuer is not None}
     for turn, row in enumerate(rotation['turns']):
         if turn in submissions:
             row['input'] = submissions[turn]
-    if forced_recovery:
+    if settle_fire:
         held, expired = rotation['turns'][3:5]
         assert expired['action'] == 'expireTurn' and expired['startedUnixMs'] >= held['deadlineUnixMs']
     if forced_recovery:
@@ -211,9 +219,29 @@ if rotation_mode in ('1', '2'):
             assert (joined['turn'], joined['activeSeat']) == (4, 0)
             assert list(populated_board(local/joined['picture']) or []) == joined['bounds']
             assert joined['capturedUnixMs'] < rotation['turns'][3]['deadlineUnixMs']
-            assert joined['capturedUnixMs'] <= submissions[seat + 4 if seat else 8]['clickedUnixMs']
+            assert joined['capturedUnixMs'] <= submissions[8 if settle_fire and seat == 0 else seat + 4]['clickedUnixMs']
             recovery['clients'].append({'seat': seat, 'input': click, 'after': joined})
         acceptance['forcedRecovery'] = recovery
+    if settle_fire:
+        settlement = json.loads((run/'four-forced-fire-settlement.json').read_text())
+        assert settlement['matchId'] == acceptance['matchId'] and settlement['issuerSeat'] == turn_count % 4
+        assert settlement['terminalVersion'] == turn_count + 2
+        assert finish_input is not None and finish_input['clickedUnixMs'] <= settlement['committedUnixMs']
+        assert [reward['seat'] for reward in settlement['rewards']] == list(range(4))
+        assert all(reward['outcome'] == 'won' for reward in settlement['rewards'])
+        settlement['input'] = finish_input
+        settlement['captures'] = []
+        for slot, client in enumerate(clients):
+            local = run/f'client-{slot}'
+            frame = json.loads((local/'forced-fire-reward.json').read_text())
+            assert frame['clientSlot'] == slot and frame['assignedSeat'] == client['assignedSeat']
+            assert settlement['committedUnixMs'] <= frame['captureStartedUnixMs'] <= frame['capturedUnixMs']
+            image_path = local/'forced-fire-reward.png'
+            assert frame['picture'] == image_path.name
+            with Image.open(image_path) as image:
+                assert image.format == 'PNG' and list(image.size) == expected_size
+            settlement['captures'].append({**frame, 'sha256': hashlib.sha256(image_path.read_bytes()).hexdigest()})
+        acceptance['fireSettlement'] = settlement
     for slot in {entry['clientSlot'] for entry in recoveries}:
         seat = clients[slot]['assignedSeat']
         first_click = min(entry['clickedUnixMs'] for entry in recoveries if entry['clientSlot'] == slot)
