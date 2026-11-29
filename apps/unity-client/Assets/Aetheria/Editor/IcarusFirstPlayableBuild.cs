@@ -81,7 +81,7 @@ namespace Aetheria.Editor
                 presentation.GetComponent<ArenaPresentationBridge>() == null)
                 throw new InvalidDataException("Reimport the arena presentation prefab, scripts, mixer and library before building.");
             foreach (var cue in new[] { ArenaAudioCue.TileMatch, ArenaAudioCue.Impact, ArenaAudioCue.BossWarning })
-                if (!audio.Library.TryGetCue(cue, out var clip, out _, out _) || clip == null)
+                if (!audio.Library.TryGetCue(cue, out var assignedCue, out _, out _) || assignedCue == null)
                     throw new InvalidDataException("The private arena is missing its assigned sound for " + cue);
             RequireHash(AbsoluteAsset(Body), BodyHash);
             RequireHash(Path.Combine(intake, "wings-tripo-surface.glb"), WingsHash);

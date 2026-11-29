@@ -10,7 +10,7 @@ Bind Blink_L, Blink_R, Smile, Frown and Shout to independent measured vertex del
 
 Use resolved server state to select pooled presentation layers. Summon handles reveal and dissolve, Normal handles weapon trails and impact, Rage handles the primary actor's empowered attack, and Signature handles the temporary caster and zone. Implement with Shader Graph and Unity particles or VFX Graph subject to actual package and device support. Stop transient effects on cancellation and despawn. Rebuild persistent markers from the authoritative snapshot on reconnect.
 
-Bind the server rectangle to 16 cells on the 10 by 10 grid for two server turns. Use a URP Decal Projector on a compatible world receiver or a board-local UI overlay below the icons on a Canvas. Off retains a static hazard shape and turn indicator. Reduced disables shake, flashes and camera moves. Keep icon IDs, glyphs and sort order identical across Celestial Palace, Moonlit Forest, Infernal Ember, Frost Cathedral and Arcane Astral.
+In the active 8×8 hybrid fight, bind the exact projected FIRE_ZONE cells and remaining turns to the board. The historical 10×10 fusion study uses its own rectangle contract. Use a URP Decal Projector on a compatible world receiver or a board-local UI overlay below the icons on a Canvas. Off retains a static hazard shape and turn indicator. Reduced disables shake, flashes and camera moves. Keep icon IDs, glyphs and sort order identical across Celestial Palace, Moonlit Forest, Infernal Ember, Frost Cathedral and Arcane Astral.
 
 ## Fusion and multiplayer acceptance
 
