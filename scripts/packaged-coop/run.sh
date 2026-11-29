@@ -123,13 +123,18 @@ trap 'exit 143' TERM
 qa_run="$PACKAGED_QA_RUN"
 node --import tsx "$driver_dir/backend.mjs" > "$qa_run/backend.log" 2>&1 &
 qa_backend_pid=$!
-for ((attempt=0; attempt<120; attempt++)); do
+for ((attempt=0; attempt<360; attempt++)); do
   if [[ -s "$qa_run/game-endpoint" && -s "$qa_run/game-ca" ]]; then break; fi
   kill -0 "$qa_backend_pid"
   sleep .25
 done
-export AETHERIA_COOP_API="$(cat "$qa_run/game-endpoint")"
-export AETHERIA_ARENA8_NATIVE_CA="$(cat "$qa_run/game-ca")"
+if [[ ! -s "$qa_run/game-endpoint" || ! -s "$qa_run/game-ca" ]]; then
+  echo "Packaged backend did not publish its loopback endpoint and CA. See backend.log." >&2
+  exit 1
+fi
+AETHERIA_COOP_API="$(cat "$qa_run/game-endpoint")"
+AETHERIA_ARENA8_NATIVE_CA="$(cat "$qa_run/game-ca")"
+export AETHERIA_COOP_API AETHERIA_ARENA8_NATIVE_CA
 qa_pulse="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/pulse/native"
 if [[ -z "${PULSE_SERVER:-}" && -S "$qa_pulse" ]]; then export PULSE_SERVER="unix:$qa_pulse"; fi
 if [[ "$PACKAGED_QA_SCOPE" == four-clients ]]; then
