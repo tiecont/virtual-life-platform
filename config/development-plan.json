@@ -11130,8 +11130,8 @@
             }
           },
           "evidence": "artifacts/pet-b-duel/acceptance/gui-runs.json",
-          "review": "artifacts/pet-b-duel/acceptance/index.html",
-          "checklist": "artifacts/pet-b-duel/acceptance/checklist.json"
+          "review": "artifacts/pet-b-duel/acceptance/review-ba954f61.html",
+          "checklist": "artifacts/pet-b-duel/acceptance/checklist-ba954f61.json"
         },
         "pilotCosts": {
           "wave1ProviderJobs": 4,
@@ -11141,7 +11141,7 @@
           "purchases": 0,
           "evidence": "artifacts/pet-b-duel/acceptance/foamcurl-bellshade-provider-ledger.json"
         },
-        "outstanding": "Final owner acceptance remains open. The two continuous recordings, motions, live performance and audited UI records are available. Direct listening across both Pet choices remains outstanding.",
+        "outstanding": "The owner reported that attacks were hard to read on ba954f61. Reassess movement and impact at normal speed on the current integrated build. Direct listening, human playtest and final owner acceptance remain open.",
         "acceptance": "At least three actual UI fights in each direction. Inspect continuous uncut play and sound, settlement, replay, resources, reconnect, reduced motion, volume, both resolutions and measured rendering cost before final review."
       },
       "campaignV3Verification": {
