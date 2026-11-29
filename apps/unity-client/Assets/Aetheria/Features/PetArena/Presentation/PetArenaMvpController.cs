@@ -348,7 +348,8 @@ namespace Aetheria.PetArena.Presentation
         {
             enemyRoot = new GameObject("Training Opponent").transform;
             enemyRoot.SetParent(transform, false);
-            enemyRoot.localPosition = new Vector3(6.2f, 1.05f, 1.5f);
+            enemyRoot.localPosition = firstPlayableIcarus == null
+                ? new Vector3(6.2f, 1.05f, 1.5f) : new Vector3(5.7f, 1.05f, 6f);
             var body = CreatePart(enemyRoot, "Opponent Core", PrimitiveType.Sphere, Vector3.zero,
                 new Vector3(1.15f, 1.05f, 1f), elementColors[(int)PetElement.Grass]);
             enemyRenderer = body.GetComponent<Renderer>();
@@ -383,6 +384,13 @@ namespace Aetheria.PetArena.Presentation
             camera.fieldOfView = 48f;
             camera.backgroundColor = new Color(.025f, .04f, .08f);
             camera.clearFlags = CameraClearFlags.SolidColor;
+            if (firstPlayableIcarus != null)
+            {
+                cameraObject.transform.position = new Vector3(3.45f, 3.05f, -.35f);
+                cameraObject.transform.LookAt(new Vector3(3.45f, 1.05f, 4.3f));
+                camera.orthographic = true;
+                camera.orthographicSize = 2.65f;
+            }
         }
 
         private GameObject CreatePart(Transform parent, string name, PrimitiveType primitive,
