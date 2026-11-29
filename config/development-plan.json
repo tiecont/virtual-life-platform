@@ -12,7 +12,7 @@
     "verification": "Exact committed source, actual checks, self-audit honestly labeled, actual CI before merge",
     "qualification": "Hardware, content rights, signing and deployment requirements apply to their own acceptance or release; do not gate unrelated implementation",
     "combatPresentation": "Fixed-camera 2.5D combat follows the private Pokiwar reference timings. Keep world and Plaza in 3D. Evaluate runtime candidates at play distance and preserve the original Icarus masters and H1–H4 gates.",
-    "priority": "Prioritize the private Icarus product slice, followed by ready current-wave engineering and independent critical-path MVP work. Deferred expansion is outside active recommendations.",
+    "priority": "Prioritize the Foamcurl and Bellshade combat benchmark and the playable Guest-to-next-map journey. Advance independent world, progression, campaign, cooperative and content preparation in parallel. Pause Icarus, Limited cinematics and complex hero rig production. Preserve their masters, task history and approval gates.",
     "release": "OFFLINE_ONLY / NO_GO_PUBLIC; source or CI acceptance never authorizes PUBLISHED content, public registration, purchases, signing or deployment"
   },
   "initiatives": [
@@ -37,12 +37,12 @@
   ],
   "mvpProgram": {
     "productMilestones": [
-      {"id": "P0", "title": "Icarus vs. Cinder Warden", "tasks": ["VL-171", "VL-186", "VL-187", "VL-209"], "exit": "Walk through Plaza, choose owned Icarus, fight Pyrecrown on the R04 board, settle and return. Review continuous Linux gameplay with sound covering cascade, Normal, Skill, FIRE_ZONE, Ultimate, Boss retaliation and return to input. Record natural progression and fixture-assisted coverage separately with the actual digests. Compare timing at play distance with the private Pokiwar pack."},
-      {"id": "P1", "title": "Reusable character, animation, VFX and cinematic production", "tasks": ["VL-204", "VL-198"], "exit": "The private rank B pilot proceeds independently of Icarus. Review both source designs in a complete reversible solo duel. Measure authoring hours, provider cost per skill, owner interventions, reused assets, frame timing, memory and rendering cost."},
-      {"id": "P2", "title": "Campaign V4 content production", "tasks": ["VL-182", "VL-183", "VL-184", "VL-205", "VL-206", "VL-207", "VL-208"], "exit": "Populate and play the 55 active identities, six maps and Boss encounters under the validated content and progression contracts; retain media provenance."},
-      {"id": "P3", "title": "Integrated Alpha", "tasks": ["VL-189", "VL-199", "VL-203", "VL-209", "VL-210"], "exit": "Play the entire progression on one integrated client and server revision and recover active sessions and rewards."},
-      {"id": "P4", "title": "Windows, multiplayer and balance qualification", "tasks": ["VL-211", "VL-212", "VL-213"], "exit": "Measure the real Windows build on named hardware, play with four humans and review balance against the published bundle."},
-      {"id": "P5", "title": "Closed Beta readiness", "tasks": ["VL-212", "VL-213", "VL-214"], "exit": "Qualify installation, recovery, rights, privacy, moderation and support; obtain owner acceptance of the exact candidate."},
+      {"id": "P0", "title": "First Playable", "tasks": ["VL-198"], "exit": "Select either rank B Pet, finish and replay a server-authoritative private Linux duel. Baseline ba954f61 is implemented with recorded UI outcomes."},
+      {"id": "P1", "title": "Combat Quality Benchmark", "tasks": ["VL-198", "VL-186", "VL-187", "VL-210"], "exit": "Play both seats through complete matches. Inspect silent and effects-off choreography, target-bound authoritative HUD feedback, all canonical skills, results, full-match performance at 720p and 1080p, and directly listen to multiple matches. Owner accepts the exact build."},
+      {"id": "P2", "title": "Fire and Water content preparation", "tasks": ["VL-182", "VL-183", "VL-184", "VL-205", "VL-206"], "exit": "Inventory canonical kits, art and environments now. After the benchmark is accepted, prove two to four representative additional Pets in packaged gameplay before batch production."},
+      {"id": "P3", "title": "Integrated Playable Alpha", "tasks": ["VL-177", "VL-188", "VL-189", "VL-197", "VL-199", "VL-203", "VL-207", "VL-208", "VL-209", "VL-210"], "exit": "One private Linux launcher, new guest, 3D Plaza, selection, real portal, regular and Boss battles, server rewards, upgrades, next map and relaunch with durable progress. Verify Fire and Water under canonical AP gates. Record continuous footage and a human playtest. Integrate four-seat play when technically ready."},
+      {"id": "P4", "title": "Full MVP", "tasks": ["VL-178", "VL-182", "VL-198", "VL-199", "VL-206", "VL-207", "VL-211", "VL-212"], "exit": "Deliver 55 active Pets, all six maps with regular encounters and Bosses, four-player cooperative PvE, Artifacts, Skill Level, recruitment, six-element balance, accessibility, audio and localization. Six Off-rate candidates stay gated."},
+      {"id": "P5", "title": "Closed Beta readiness", "tasks": ["VL-212", "VL-213", "VL-214"], "exit": "Qualify Windows hardware and installer, recovery, security, four-human cooperative play, balance, rights, privacy, moderation and support; obtain owner acceptance of the exact candidate."},
       {"id": "P6", "title": "Owner-authorized release", "tasks": ["VL-214"], "exit": "Record owner authorization for the exact release, content rights, signing and deployment before any external distribution."}
     ],
     "criticalPath": ["M0", "M1", "M2", "M3", "M4", "M5", "M6"],
@@ -51,7 +51,15 @@
     "release": "OFFLINE_ONLY / NO_GO_PUBLIC",
     "operatingRule": "Future development requests are executed as substantial, coordinated development waves: name the MVP milestone, split independent file-owned workstreams, integrate through one owner, and record measured acceptance. Do not substitute isolated microtasks, audits or documentation for playable progress.",
     "backlog": "config/development-plan.json",
+    "productEvidenceStates": {
+      "IMPLEMENTED": "A specific source revision provides the route.",
+      "VERIFIED": "The named checks or packaged flow passed on the recorded revision.",
+      "PRODUCT_ACCEPTED": "Owner accepted the exact playable build after product review.",
+      "RELEASE_QUALIFIED": "All distribution, hardware, rights, security and approval gates passed for the exact candidate."
+    },
     "contentReadiness": {
+      "routes": ["sprite", "layered-2D", "pre-rendered-animation", "lightweight-3D"],
+      "routeEvidence": "Record canonical identity, source and rights, editable master, applicable stages, Unity bindings, actual play-distance render and exact packaged evidence. Mark inapplicable mesh or rig stages explicitly. Track developer assets, production candidates, owner acceptance and rights clearance separately.",
       "schemaVersion": 1,
       "rule": "Per-stage production ledger. A readiness flag, roster entry, manifest entry, concept file or developer substitute is never a produced, admitted or accepted asset. Counts are production-qualified only; owner acceptance and rights clearance are separate gates.",
       "canonicalIdentities": 61,
@@ -98,20 +106,16 @@
     },
     "currentWave": {
       "id": "WAVE-D3",
-      "title": "Cooperative full-stack repair and playable vertical slice",
+      "title": "Two-Pet combat quality and integrated Fire/Water playable Alpha",
       "status": "IN_PROGRESS",
-      "workstreams": [
-        "Icarus Production",
-        "D3-A",
-        "D3-B",
-        "D4",
-        "E",
-        "F"
-      ],
-      "acceptanceTasks": [
-        "VL-203",
-        "VL-199"
-      ],
+      "workstreams": ["D4", "D3-B", "D3-A", "E", "F"],
+      "acceptanceTasks": ["VL-198", "VL-189", "VL-199", "VL-203", "VL-209", "VL-210"],
+      "parallelWork": {
+        "combat": ["VL-198", "VL-186", "VL-187", "VL-210"],
+        "worldAndProgression": ["VL-177", "VL-188", "VL-189", "VL-207", "VL-209"],
+        "campaignAndAuthority": ["VL-190", "VL-191", "VL-192", "VL-193", "VL-194", "VL-195", "VL-197", "VL-199", "VL-203", "VL-206", "VL-208", "VL-211"],
+        "content": ["VL-182", "VL-183", "VL-184", "VL-198", "VL-205", "VL-206"]
+      },
       "previousWave": {
         "id": "WAVE-D2",
         "pullRequest": 84,
@@ -1404,7 +1408,7 @@
       "title": "Icarus vs. Cinder Warden private production vertical slice",
       "objective": "Produce the first Limited S end-to-end from kit references, preserving canonical identity and FIRE_ZONE semantics; contributes to VL-149, not the Standard S roster.",
       "workstream": "Icarus Production",
-      "priority": 0,
+      "priority": 2,
       "dependsOn": [],
       "acceptance": [
         "Owner selected_design_01.png remains the primary appearance reference. Stop for owner review of hashed visual evidence after H1 face/hair, H2 costume/wings/bow, H3 rig/motion and H4 Unity presentation. Generated supplements remain proposals. Technical checks and self-review cannot approve a gate.",
@@ -9194,7 +9198,7 @@
       "mvpMilestone": "M2",
       "mvpCriticalPath": true,
       "mvpScope": "MVP",
-      "priority": 1,
+      "priority": 2,
       "feature": "Pet-Arena",
       "title": "Unity URP hero 3D pipeline and Icarus cinematic gate",
       "artDirection": {
@@ -10409,12 +10413,12 @@
       "mvpCriticalPath": false,
       "mvpScope": "MVP",
       "feature": "Avatar-Art",
-      "title": "M4: 55-Pet models, rigs, animation and VFX production",
+      "title": "M4: 55-Pet visual, animation and VFX production by content route",
       "objective": "Produce and admit the complete active-Pet content set using reusable morphology profiles and owner-gated asset production.",
       "priority": 2,
       "dependsOn": [],
       "acceptance": [
-        "Each of the 61 canonical identities (55 active + 6 gated candidates) carries an explicit per-stage state for concept, model, rig, animation, Unity admission, render review and rights; an unproduced stage is recorded as an explicit missing/not-produced status, never as an implied pass",
+        "Each canonical identity has a documented route, master and provenance, poses or clips, VFX, audio, Unity binding, play-distance review and rights. Record model and rig stages for applicable routes; distinguish missing from inapplicable.",
         "A model, rig, animation or Unity prefab counts toward this task only when the actual owner-accepted asset is admitted and its rights are cleared; a readiness field, manifest entry, concept file or developer substitute never satisfies acceptance",
         "Production counts are reported per stage (canonical identities, combat bound, combat verified, concept approved, model produced, rig validated, animation bound, Unity admitted, render reviewed, rights cleared) and match mvpProgram.contentReadiness",
         "Reusable humanoid/quadruped/avian/serpent/floating intakes are admitted through the asset gate",
@@ -10432,7 +10436,7 @@
       "qualificationDependencies": [
         "VL-204"
       ],
-      "remaining": "Prepare standard morphology and binding inventory. Record production model, textures, rig, animation, VFX, Unity admission, render and rights for each of 55 Pets and applicable H gates at each dependent stage.",
+      "remaining": "Prepare the 55-Pet morphology and kit inventory and prioritize Fire and Water. Admit applicable animation, sprite or model stages by route, verify the packaged render and record rights and approval.",
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ]
@@ -11153,14 +11157,14 @@
       "feature": "CONTENT",
       "title": "M4 production asset and content acceptance",
       "objective": "Track and accept the full production catalog, per-stage asset readiness, six maps, encounters, audio, progression and economy.",
-      "priority": 1,
+      "priority": 0,
       "dependsOn": [],
       "acceptance": [
         "Required M4 characters and assets pass their H1-H4 owner review gates with recorded decisions",
         "55 active Pet identities, six gated Off-rate candidates, six Dragons, six Birds and all approved identities remain intact",
         "Provider work uses expressly authorized account credits. Track usage, provenance and independent release rights."
       ],
-      "status": "TODO",
+      "status": "IN_PROGRESS",
       "qualificationRequirements": [
         "Owner H1-H4 asset acceptance"
       ],
@@ -11698,7 +11702,7 @@
       "feature": "D4",
       "title": "Complete Icarus and reusable production morphology intakes",
       "objective": "Prepare reusable humanoid, quadruped, avian, serpent and floating control rigs around the approved Icarus production path.",
-      "priority": 1,
+      "priority": 2,
       "dependsOn": [],
       "acceptance": [
         "Icarus passes independent blink, smile, shout and frown deformation checks, modular turnaround, authored rig and URP review at H1 through H4.",
