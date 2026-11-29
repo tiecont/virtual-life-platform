@@ -115,13 +115,16 @@ namespace Aetheria.Editor
             readonly Mesh sample = new();
             readonly (int a, int b, int c, HandRegion region, int digit)[] handFaces;
             readonly int[] palmIndices;
+            readonly int[] palmarCandidates;
+            readonly bool usePalmarPatch;
             readonly int[] webIndices;
             readonly int[][] tipIndices;
             readonly int[][] digitIndices;
             readonly Quaternion[,] original = new Quaternion[5, 3];
 
-            internal Hand(Vrm10Instance vrm)
+            internal Hand(Vrm10Instance vrm, bool usePalmarPatch = false)
             {
+                this.usePalmarPatch = usePalmarPatch;
                 Transform Bone(HumanBodyBones bone) => vrm.TryGetBoneTransform(bone, out var found) && found
                     ? found : throw new InvalidDataException($"Original Icarus lacks mapped {bone}.");
                 wrist = Bone(HumanBodyBones.RightHand);
@@ -185,6 +188,9 @@ namespace Aetheria.Editor
                 palmIndices = Enumerable.Range(0, initial.Length).Where(i => dominant[i] == wrist &&
                     Mathf.Abs(Vector3.Dot(initial[i] - palmCenter, distal)) < .022f &&
                     Mathf.Abs(Vector3.Dot(initial[i] - palmCenter, across)) < .028f).ToArray();
+                var proximalBones = Enumerable.Range(0, 4).Select(i => digits[i, 0]).ToHashSet();
+                palmarCandidates = handFaces.SelectMany(face => new[] { face.a, face.b, face.c }).Distinct()
+                    .Where(i => dominant[i] == wrist || proximalBones.Contains(dominant[i])).OrderBy(i => i).ToArray();
                 var webCenter = Vector3.Lerp(digits[0, 0].position, digits[4, 1].position, .48f);
                 webIndices = Enumerable.Range(0, initial.Length)
                     .Where(i => dominant[i] == wrist || dominant[i] == digits[0, 0] || dominant[i] == digits[4, 0] ||
@@ -245,7 +251,23 @@ namespace Aetheria.Editor
             static float NearestSample(int[] selected, Vector3[] points, Vector3[] riser) =>
                 selected.Min(i => riser.Min(point => Vector3.Distance(points[i], point)));
 
-            internal float PalmGap(Vector3[] points, Vector3[] riser) => NearestSample(palmIndices, points, riser);
+            int[] PalmarPatch(Vector3[] points)
+            {
+                if (!usePalmarPatch) return palmIndices;
+                float span = Vector3.Distance(digits[0, 0].position, digits[3, 0].position);
+                var selected = palmarCandidates.Where(i =>
+                {
+                    var fromWrist = points[i] - wrist.position;
+                    float along = Vector3.Dot(fromWrist, distal);
+                    return along >= .40f * palmLength && along <= .95f * palmLength &&
+                        Mathf.Abs(Vector3.Dot(points[i] - knuckles, across)) <= .60f * span &&
+                        Vector3.Dot(fromWrist, normal) > -.009f;
+                }).ToArray();
+                if (selected.Length < 8) throw new InvalidDataException("Cannot measure the palmar surface separately from digits.");
+                return selected;
+            }
+
+            internal float PalmGap(Vector3[] points, Vector3[] riser) => NearestSample(PalmarPatch(points), points, riser);
             internal float[] TipGaps(Vector3[] points, Vector3[] riser) =>
                 tipIndices.Select(indices => NearestSample(indices, points, riser)).ToArray();
 
@@ -264,7 +286,7 @@ namespace Aetheria.Editor
 
             internal void MeasureSurface(Contact contact, Vector3[] points, Triangle[] riser)
             {
-                contact.nearestPalmToRiserSurfaceMeters = SurfaceGap(palmIndices, points, riser);
+                contact.nearestPalmToRiserSurfaceMeters = SurfaceGap(PalmarPatch(points), points, riser);
                 contact.nearestThumbWebToRiserSurfaceMeters = SurfaceGap(webIndices, points, riser);
                 contact.nearestDistalToRiserSurfaceMeters = tipIndices.Select(indices => SurfaceGap(indices, points, riser)).ToArray();
             }
@@ -439,7 +461,7 @@ namespace Aetheria.Editor
         internal static Evidence Fit(GameObject model, Transform marker, Vrm10Instance vrm, Evidence fixedPose = null,
             bool wrapped = false)
         {
-            using var hand = new Hand(vrm);
+            using var hand = new Hand(vrm, usePalmarPatch: wrapped);
             var parts = model.GetComponentsInChildren<Renderer>();
             var body = parts.Single(r => r.name == "BowBody");
             var bowString = parts.Single(r => r.name == "BowString");
