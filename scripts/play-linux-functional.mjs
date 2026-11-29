@@ -47,6 +47,109 @@ async function grantRuntimeAccess(pool,role){
   await pool.query(`GRANT UPDATE (${columns.map(identifier).join(',')}) ON ${identifier(table)} TO ${grantee}`);
 }
 
+async function verifyIcarusCinder(pool,directory,published,candidate){
+ const read=async file=>JSON.parse(await readFile(resolve(directory,file),'utf8'));
+ const battle=await read('icarus-cinder-battle.json');
+ const facts=await read('native-facts.json');
+ assert.equal(facts.status,'ok');
+ assert.equal(facts.matchId,battle.matchId);
+ assert.equal(facts.ruleset,'arena8-functional-pve');
+ assert.equal(facts.participantCount,1);
+ assert.equal(facts.boardTiles,64);
+ assert.ok(['settled-full','settled-partial'].includes(battle.status));
+ assert.ok(['won','lost'].includes(battle.outcome));
+ assert.equal(facts.phase,battle.outcome);
+ assert.equal(facts.version,battle.terminalVersion);
+ assert.equal(battle.pet,'pet-v3-fire-icarus');
+ assert.equal(battle.boss,'cinder-terraces-warden');
+ assert.equal(battle.level,60);
+ assert.equal(battle.configDigest,published.digest);
+
+ const {rows:[match]}=await pool.query(
+  `SELECT m.account_id,m.status,m.pet_id,m.content_hash,m.level::int AS level,m.encounter_id,
+    m.functional_config_version::int AS version,m.functional_config_digest AS digest,
+    m.functional_allocation->>'bossId' AS boss, n.status AS runtime_status,n.ruleset_version,
+    s.state_version::int AS terminal_version,s.proposal->>'outcome' AS outcome,
+    encode(s.proposal_hash,'hex') AS proposal_hash, o.delivery_outcome,
+    (SELECT count(*)::int FROM pet_wave_one_owned p WHERE p.account_id=m.account_id AND p.pet_id=m.pet_id) AS owned,
+    r.response AS settlement
+   FROM platform_native_arena8_matches m JOIN game_native_matches n ON n.id=m.match_id
+   JOIN game_native_settlements s ON s.match_id=m.match_id
+   JOIN game_native_outbox o ON o.match_id=s.match_id AND o.settlement_id=s.settlement_id
+   JOIN pet_wave_one_requests r ON r.account_id=m.account_id AND r.request_id=m.match_id
+   WHERE m.match_id=$1`,[battle.matchId]);
+ assert.ok(match,'Both the Rust settlement and the Nest settlement must exist.');
+ assert.equal(match.status,'CLOSED');
+ assert.equal(match.runtime_status,'FINISHED');
+ assert.equal(match.delivery_outcome,'granted');
+ assert.equal(match.owned,1);
+ assert.equal(match.level,battle.level);
+ assert.equal(match.pet_id,battle.pet);
+ assert.equal(match.encounter_id,'cinder-terraces-boss');
+ assert.equal(match.boss,battle.boss);
+ assert.equal(match.content_hash,battle.contentHash);
+ assert.equal(match.version,published.version);
+ assert.equal(match.digest,published.digest);
+ assert.equal(match.ruleset_version,battle.rulesetVersion);
+ assert.equal(match.terminal_version,battle.terminalVersion);
+ assert.equal(match.outcome,battle.outcome);
+ for(const key of ['matchId','requestId','won','firstClear','coins','exp','materials','petLevel','petExp'])
+  assert.equal(match.settlement[key],battle.settlement[key]);
+ assert.equal(battle.settlement.won,battle.outcome==='won');
+
+ const {rows:journal}=await pool.query(
+  `SELECT actor_id,command_id,committed_version::int AS version,
+    encode(receipt_hash,'hex') AS hash,created_at
+   FROM game_native_receipts WHERE match_id=$1 ORDER BY committed_version`,[battle.matchId]);
+ const byVersion=new Map(journal.map(row=>[row.version,row]));
+ const observed=battle.receipts.map(receipt=>{
+  const raw=Buffer.from(receipt.receiptId,'base64');
+  assert.equal(raw.length,16);
+  const hex=raw.toString('hex');
+  const command=[hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+  const row=byVersion.get(receipt.version);
+  assert.equal(row?.command_id,command);
+  assert.equal(row.actor_id,match.account_id);
+  assert.equal(receipt.version,receipt.beforeVersion+1);
+  return {...receipt,receiptHash:row.hash,journalCreatedAt:row.created_at};
+ });
+ assert.equal(observed[0]?.action,'start');
+ assert.ok(observed.some(receipt=>receipt.action==='swap'));
+ assert.ok(byVersion.has(battle.terminalVersion));
+ const fire=observed.find(receipt=>receipt.action==='fireZone');
+ const ultimate=observed.find(receipt=>receipt.action==='ultimate');
+ if(fire?.liveActionCue){
+  assert.ok(fire.fireZoneTurns>0);
+  assert.deepEqual(fire.fireZoneCells,Array.from({length:16},(_,index)=>18+Math.floor(index/4)*8+index%4));
+ }
+ assert.equal(battle.status,fire?.liveActionCue&&ultimate?.liveActionCue?'settled-full':'settled-partial');
+
+ const frames=[];
+ for(const frame of battle.frames){
+  assert.match(frame.file,/^cinder-[a-z0-9-]+\.png$/);
+  const image=await readFile(resolve(directory,frame.file));
+  assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(image.readUInt32BE(16),1280);
+  assert.equal(image.readUInt32BE(20),720);
+  frames.push({...frame,sha256:createHash('sha256').update(image).digest('hex')});
+ }
+ assert.ok(frames.some(frame=>frame.file==='cinder-99-terminal.png'));
+ if(ultimate?.liveActionCue){
+  const cinematic=frames.filter(frame=>frame.file.startsWith('cinder-ultimate-'));
+  assert.equal(cinematic.length,5);
+  assert.ok(cinematic.filter(frame=>frame.cinematicVisible).length>=2);
+  assert.equal(cinematic.at(-1).cinematicVisible,false);
+ }
+ assert.ok(new Set(frames.map(frame=>frame.sha256)).size>=3);
+ await writeFile(resolve(directory,'icarus-cinder-verification.json'),JSON.stringify({
+  status:battle.status,candidate,published,match,outcome:battle.outcome,
+  coverage:{fireZoneCommitted:!!fire,fireZonePresented:!!fire?.liveActionCue,
+   ultimateCommitted:!!ultimate,ultimatePresented:!!ultimate?.liveActionCue},
+  observed,frames,
+ },null,2)+'\n',{mode:0o600});
+ console.log('Icarus Cinder '+battle.status+' ('+battle.outcome+'). Evidence: '+resolve(directory,'icarus-cinder-verification.json'));
+}
+
 let phase='preflight',pool,app,privateDirectory,player,killTimer,stopping=false;
 const stop=()=>{
  stopping=true;
@@ -61,6 +164,7 @@ process.once('SIGTERM',stop);
 try{
  const mode=process.argv[2]??'functional';
  const interactiveIcarus=mode==='--icarus-cinder-campaign';
+ const captureCinder=mode==='--icarus-cinder-capture';
  const capture=mode==='--shared-capture';
  const captureNature=mode==='--shared-nature-capture';
  const captureFireZone=mode==='--icarus-fire-zone-capture';
@@ -73,6 +177,7 @@ try{
   '--timed':'arena8-coop-functional-v2.candidate.json',
   '--shared':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-cinder-campaign':'arena8-coop-shared-rng-v1.candidate.json',
+  '--icarus-cinder-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-nature-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-fire-zone-capture':'arena8-coop-shared-rng-v1.candidate.json',
@@ -85,7 +190,7 @@ try{
   throw Error('Use a supported functional, timed or shared Linux play mode');
  if(!/^aetheria-soulbound-test-[a-f0-9]{8}$/.test(process.env.AETHERIA_TEST_DB_PROJECT??''))
   throw Error('The launcher needs a fresh wrapper-owned Docker database');
- const privatePlayer=interactiveIcarus||captureIcarus;
+ const privatePlayer=interactiveIcarus||captureCinder||captureIcarus;
  if(privatePlayer&&!process.env.AETHERIA_ICARUS_PLAYER_OUTPUT)
   throw Error('Set AETHERIA_ICARUS_PLAYER_OUTPUT to the directory of the private Icarus Linux build');
  const playerBinary=privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
@@ -103,7 +208,7 @@ try{
  // The wrapper owns this empty database and removes its volume on exit.
  pool=new Pool({connectionString:database});
  await migrate(pool);
- if(interactiveIcarus){
+ if(interactiveIcarus||captureCinder){
   // This trigger exists only for the lifetime of this disposable play database.
   // Install before guest creation so the first authenticated roster already includes Icarus.
   await pool.query(`CREATE FUNCTION local_play_grant_icarus() RETURNS trigger LANGUAGE plpgsql AS $grant$
@@ -115,7 +220,7 @@ try{
    END; $grant$;
    CREATE TRIGGER local_play_icarus AFTER INSERT ON pet_wave_one_players
     FOR EACH ROW EXECUTE FUNCTION local_play_grant_icarus()`);
-  console.log('Private guest roster includes level 60 Icarus. Select Cinder Terraces Boss for the Warden.');
+  if(interactiveIcarus)console.log('Private guest roster includes level 60 Icarus. Select Cinder Terraces Boss for the Warden.');
  }
  const role='functional_play_'+randomUUID().replaceAll('-','');
  const password=randomBytes(32).toString('hex');
@@ -169,11 +274,12 @@ try{
  const endpoint=await app.http.listen({host:'127.0.0.1',port:0});
  if(!stopping){
   phase='Unity development player';
-  console.log((captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
+  console.log((captureCinder?'Recording the packaged native Icarus Cinder Warden battle.':captureFireZone?'Recording a packaged committed FIRE_ZONE.':captureUltimate?'Recording a packaged committed Ultimate.':captureExtended?'Recording natural packaged Frost and Astral feedback with extended local encounter HP.':captureAdvanced?'Recording natural packaged Frost and Astral feedback on the authored encounter.':captureNature?'Recording a packaged natural Ghost Nature cleanse.':capture?'Recording a packaged guest turn.':'Create a guest with Enter local arena.')+' Player log: '+resolve(directory,'player.log'));
   player=spawn(playerBinary,[
    '-force-glcore','-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
    ...(interactiveIcarus?['-aetheria-icarus-cinder-campaign']:[]),
+   ...(captureCinder?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-cinder-capture']:[]),
    ...(captureIcarus&&!captureFireZone?['-aetheria-icarus-ultimate']:[]),
    ...(captureFireZone?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-fire-zone']:
     captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
@@ -206,6 +312,10 @@ try{
   }
   phase='Unity development player';
   if(!stopping&&code!==0)throw Error('Check the local player log');
+  if(captureCinder&&!stopping){
+   phase='verify packaged Icarus Cinder match and settlement';
+   await verifyIcarusCinder(pool,directory,published,candidate);
+  }
   if(captureFireZone&&!stopping){
    phase='verify packaged committed FIRE_ZONE';
    await verifyGhostFireZoneReceipt(pool,directory,published,mapAccess,bundle,candidate);
