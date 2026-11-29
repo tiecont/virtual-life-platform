@@ -62,7 +62,8 @@ try{
  const mode=process.argv[2]??'functional';
  const capture=mode==='--shared-capture';
  const captureNature=mode==='--shared-nature-capture';
- const captureUltimate=mode==='--shared-ultimate-capture';
+ const captureIcarus=mode==='--icarus-ultimate-capture';
+ const captureUltimate=captureIcarus||mode==='--shared-ultimate-capture';
  const captureExtended=mode==='--shared-frost-astral-extended-capture';
  const captureAdvanced=mode==='--shared-frost-astral-capture'||captureExtended;
  const candidates={
@@ -71,6 +72,7 @@ try{
   '--shared':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-nature-capture':'arena8-coop-shared-rng-v1.candidate.json',
+  '--icarus-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-extended-capture':'arena8-coop-shared-rng-v1.candidate.json',
@@ -79,7 +81,7 @@ try{
   throw Error('Use a supported functional, timed or shared Linux play mode');
  if(!/^aetheria-soulbound-test-[a-f0-9]{8}$/.test(process.env.AETHERIA_TEST_DB_PROJECT??''))
   throw Error('The launcher needs a fresh wrapper-owned Docker database');
- const playerBinary=resolve('apps/unity-client/Builds/Linux/Aetheria');
+ const playerBinary=captureIcarus ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
  const binary=resolve('artifacts/rust/target/debug/aetheria-game-runtime');
  await Promise.all([access(playerBinary,constants.X_OK),access(playerBinary+'.config'),access(binary,constants.X_OK)]);
  const directoryRoot=resolve('artifacts/functional-linux-play');
@@ -150,6 +152,7 @@ try{
   player=spawn(playerBinary,[
    '-force-glcore','-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
+   ...(captureIcarus?['-aetheria-icarus-ultimate']:[]),
    ...(captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
     captureAdvanced?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-frost-astral']:
     captureNature?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-nature']:
@@ -164,7 +167,7 @@ try{
    phase='disposable Ghost map access fixture';
    try{
     mapAccess=await Promise.race([
-     prepareGhostNatureMap(pool,directory,()=>stopping||player.exitCode!==null,captureNature?1:60),
+     prepareGhostNatureMap(pool,directory,()=>stopping||player.exitCode!==null,captureNature?1:60,captureIcarus),
      exited.then(()=>{throw Error('The player exited before starting the Ghost fixture');}),
     ]);
    }catch(error){stop();await exited.catch(()=>{});throw error;}

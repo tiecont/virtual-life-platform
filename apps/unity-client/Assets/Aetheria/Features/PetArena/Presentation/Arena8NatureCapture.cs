@@ -121,6 +121,13 @@ namespace Aetheria.PetArena.Presentation
                 await Task.Delay(250, token);
             }
 
+            if (Environment.GetCommandLineArgs().Contains("-aetheria-icarus-ultimate"))
+            {
+                state = await api.GetWave1State(token);
+                selectedPet = Aetheria.Icarus.IcarusSignaturePresentation.PetId;
+                if (GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus == null)
+                    throw new InvalidOperationException("The capture requires the native Icarus player build.");
+            }
             await AllocateFunctional(map, map + "-regular", automated: true);
             if (functionalSession.RequiresReconnect) await functionalSession.ReconnectAsync(token);
             var view = (await functionalSession.StartAsync(token)).Coop;
