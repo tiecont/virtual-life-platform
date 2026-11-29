@@ -72,3 +72,5 @@ node scripts/unity-validate.mjs tests
 ```
 
 Do not claim an audit/Unity/editor command has been executed unless it actually ran, with exact source revision and resulting logs. An `exit 0` draft manifest may still contain missing artwork; read status and missing list. First-playable delivery includes exact full-quality VRM/GLB source references, actual imports, named clips, PBR textures, Unity prefab/materials/shaders/Animator/VFX/Timeline if actually produced, previews off/on/reduced-motion, hashes/import facts, rights, scale and performance verdict. Keep `DRAFT_ONLY / OFFLINE_ONLY / NO_GO_PUBLIC` until separate approval.
+
+For a private build, run `node scripts/art/icarus-native-sources.mjs SOURCE_CHECKOUT` with the root holding the retained provider downloads. Its measurements cover selected input bytes. Inspect decoded/imported geometry, normals, UVs, textures, material slots and rest pose in Unity, then verify which assets the packaged player actually renders. Record technical and artistic findings separately.

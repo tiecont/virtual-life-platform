@@ -1,5 +1,7 @@
 # Tripo Studio Build & Refine
 
+For the first Icarus playable, retrieve the two already reviewed textured GLBs. Preserve the original UVs, surface maps and geometry. Any importer adaptation needs equivalence across geometry, normals, UVs, material assignments, textures and rest pose. The production geometry, remesh, bake and C-H35 stages below belong to separate work. New paid operations require separate owner authorization.
+
 Use this matrix from either of the two canonical asset skills. The harness records source, operation, derivative and acceptance at each transition. Reuse a completed step when its actual output meets the next step’s input contract. An unchanged geometry hash, compatible UV layout or matching skeleton can save another paid operation.
 
 | Stage | Provider and verified interface | Input, decision and output gate |

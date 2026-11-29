@@ -1215,10 +1215,10 @@
       "acceptance": [
         "Owner selected_design_01.png remains the primary appearance reference. Stop for owner review of hashed visual evidence after H1 face/hair, H2 costume/wings/bow, H3 rig/motion and H4 Unity presentation. Generated supplements remain proposals. Technical checks and self-review cannot approve a gate.",
         "Editable Blender source with purposeful joint topology, separate articulated wings and usable five-finger hands; actual bow grip, draw and fold clearance pass before downstream animation acceptance.",
-        "LOD0 including bow/accessories has 26000-29500 triangles, 74 Icarus bones and at most 3 materials; LOD1/LOD2 meet current kit budgets. Correct UVs and isolated component bakes preserve focal detail; whole-mesh decimation or triangle totals alone do not pass.",
-        "High-resolution authoring PBR channel dimensions and provenance are measured against the owner 4K/8K request; runtime texture budgets, channel packing and color spaces are validated separately. Upscaling does not establish source detail.",
+        "First playable uses the immutable native VRM and owner-reviewed native textured wing and bow. Preserve geometry, original UVs, normals, textures and materials. Verify runtime selection, full-body and detail views, and rest and motion against the originals.",
+        "Measure actual source and imported texture dimensions, assignments and provenance. Preserve native resolution.",
         "All 16 canonical actions from specs/pet-arena/v3.1/data/limited_animation_profiles.json for pet-v3-fire-icarus exist as distinct authored motion with tested contacts, loops and transitions. The historical five kit authoring clips are not the complete gameplay contract; canonical sword-named keys retain Icarus bow visuals without protocol changes.",
-        "Actual licensed Unity import/reimport of FBX/GLB, URP materials, LODs, prefab, Animator, FIRE_ZONE VFX and requested cinematic preview; inspect moving body geometry in encoded footage and reduced-motion output. Presentation never decides Rust outcomes.",
+        "Actual licensed Unity import/reimport of native VRM/GLB or verified lossless adaptations, URP materials, prefab, Animator, FIRE_ZONE VFX and requested cinematic preview; inspect moving body geometry in encoded footage and reduced-motion output. Presentation never decides Rust outcomes.",
         "Self-contained Blender/export/runtime files reopen with actual reference/source/import hashes and complete Limited asset bindings. Measure loading, memory and frame time on named test hardware; offline art qualification, Windows qualification, rights and public release stay separate.",
         "Upload only the qualified art package using the existing private storage pipeline and verify remote bytes/hash; no public publication or production-ready promotion from CI alone. Other five Limited remain held for owner design; ordinary/map pets remain image-only."
       ],
@@ -2024,7 +2024,7 @@
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
-      "remaining": "Produce the first Limited S end-to-end from kit references, preserving canonical identity and FIRE_ZONE semantics; contributes to VL-149, not the Standard S roster."
+      "remaining": "Verify native body and accessories in the actual packaged gameplay client. Review grip, wrist, hem and thigh contacts at matched phases, wing poses and return to rest. H1–H4 and the final artistic decision remain open."
     },
     {
       "id": "VL-172",
@@ -11316,7 +11316,8 @@
       "dependsOn": [],
       "acceptance": [
         "Icarus passes independent blink, smile, shout and frown deformation checks, modular turnaround, authored rig and URP review at H1 through H4.",
-        "Reusable profiles document skeleton, deformation, animation, import budgets and technical admission with sample Unity results."
+        "Reusable profiles document skeleton, deformation, animation, import budgets and technical admission with sample Unity results.",
+        "Inspect the native Icarus assembly and observed motion independently. Exclude undercloth shrinkage, arbitrary skirt displacement, reconstructed accessory surfaces and historical LOD derivatives from first-playable A/B/C/D. Record missing facial geometry for separately scoped approval."
       ],
       "status": "IN_PROGRESS",
       "qualificationRequirements": [
@@ -11325,7 +11326,7 @@
       "verificationRequirements": [
         "Run the task-specific acceptance checks on committed source and record the revision, results, review mode and CI."
       ],
-      "remaining": "Use the existing Charakuru Icarus export f1d2b65d as the development baseline. Qualify retargeting and runtime use of the existing rig. H1 R3 is a separate historical face/hair proposal; new visual changes and release rights retain their own gates.",
+      "remaining": "Verify native body and accessories in the actual packaged gameplay client. Review grip, wrist, hem and thigh contacts at matched phases, wing poses and return to rest. H1–H4 and the final artistic decision remain open.",
       "implementation": {
         "reviewCandidateStorage": {
           "sourceRevision": "c7c7ea9fc03204009abe70a118306a843f34f906",

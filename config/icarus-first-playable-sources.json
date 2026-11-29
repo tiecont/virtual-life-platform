@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "ownerDecisionRevision": "52643163c5e35fd2f2ec133e91d12361dfbd5cf6",
+  "assets": [
+    {
+      "id": "body",
+      "provider": "Charakuru",
+      "sourcePath": "apps/unity-client/Assets/Aetheria/ArtStudies/Icarus/Source/Icarus.vrm",
+      "sha256": "f1d2b65daca064e5e04af5c12235b5ea2bc6cb6a246399ec621723c575e0286a",
+      "bytes": 16892316,
+      "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
+      "approvalReceiptPath": "specs/pet-arena/icarus-art-direction.md",
+      "approvalReceiptSha256": "c28a979293102dd045f669e3bb609e7155f0867c8a7f82da2b358e6e68402d09",
+      "approvalScope": "Original development body"
+    },
+    {
+      "id": "wings",
+      "provider": "Tripo Studio",
+      "sourcePath": "artifacts/character-performance/tripo-surface-authorized/wings-tripo-surface.glb",
+      "sha256": "aecab581674c6ff7f788e1abebbba4e4bc3b3d570e5f41c0f4064634b4c0bbb1",
+      "bytes": 3263712,
+      "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
+      "approvalReceiptPath": "specs/media/tripo-build-refine.md",
+      "approvalReceiptSha256": "0331f4bb2a153327dd64b9debd68bf515372747ed8d20d708cd94eda0b592691",
+      "approvalScope": "Owner-reviewed native textured surface"
+    },
+    {
+      "id": "bow",
+      "provider": "Tripo Studio",
+      "sourcePath": "artifacts/character-performance/tripo-surface-authorized/bow-tripo-surface.glb",
+      "sha256": "663f63a3dc4948ae94f1a4e12e37db2339468c817ffbe7339ac433b695c01572",
+      "bytes": 3772796,
+      "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
+      "approvalReceiptPath": "specs/media/tripo-build-refine.md",
+      "approvalReceiptSha256": "0331f4bb2a153327dd64b9debd68bf515372747ed8d20d708cd94eda0b592691",
+      "approvalScope": "Owner-reviewed native textured surface"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Engineering harness source
 
+For Icarus first-playable recovery, validate current owner precedence and exact source identity before dispatch. Keep rejected LOD and body-correction trials out of runtime selection. Record import, visual inspection and owner decisions separately.
+
 Keep workflow and checkpoint JSON compatible with any caller of the Node CLI.
 Provider-specific Codex settings belong in `.codex/`. Use existing verification
 entrypoints with fixed arguments and explicit prerequisite checks.

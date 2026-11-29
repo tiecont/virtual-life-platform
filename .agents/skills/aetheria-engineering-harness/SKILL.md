@@ -1,4 +1,6 @@
 ---
+
+On recovery, reconcile Icarus assignments against the owner decision in AGENTS.md and the native source manifest. Retire superseded optimization and rejected geometry-correction work from first-playable dispatch. Preserve earlier receipts as historical evidence.
 name: aetheria-engineering-harness
 description: Execute and verify substantial Aetheria engineering tasks from INPUT and EXPECTED OUTPUT. Use for explicitly delegated work, workflow evidence, or recovery of an interrupted engineering run.
 ---

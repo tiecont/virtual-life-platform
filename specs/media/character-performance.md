@@ -1,5 +1,7 @@
 # Character performance and cinematic production
 
+For the private first playable, stage the pinned original VRM and both native textured accessories. Inspect actual selected meshes, rest pose, materials and animated contacts in the packaged client. Preserve canonical action keys and report each unfinished action. Record resource measurements as diagnostics. H1–H4 remain owner decisions.
+
 The Icarus study uses the existing Charakuru VRM, its Humanoid mapping and the approved game audio. The private performance scene binds the original actor to a living idle and retargeted locomotion. A second Animator owns the camera rig. A Timeline AudioTrack owns voice playback through the Voice mixer group and a synchronized control track owns the particle cue. Keep the actor, prop contact points, camera and effects on the same scene clock. The private take can be evaluated at fixed times, independent of playback frame rate.
 
 A production combat view consumes an existing committed gameplay event. Nest authorizes the action, Rust executes its published configuration and Unity presents the result. Cinematic tracks have no authority over hits, elemental strength, cooldowns or rewards. An offline performance can prototype anticipation, contact and recovery before game integration.

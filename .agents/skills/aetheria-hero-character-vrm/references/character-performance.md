@@ -23,9 +23,7 @@ The first command accepts an alternate private VRM via `--vrm` and additional in
 
 ### Outfit layers on an existing VRM
 
-Inspect the imported skin, material slots, original triangle connectivity and bone weights before changing an outfit. On Icarus the skirt already has its own skinned renderer. The lower-body material contains skin, boots and costume trim. The connected pelvis/thigh surface contains 2,532 triangles. Preserve the original indices, UVs, materials, bind poses and skeleton when assigning independent Unity submeshes to thighs, arms and the remaining outfit. Keep local corrections on their own Timeline track so the same walk can be reviewed with the track muted.
-
-Compare original and corrected materials on the same camera and animation frames. Inspect panel hems, silhouette and skin exposure, then count intersections against the actual thigh surface. On the Icarus walk, pulling skirt vertices outward reduced cardinally visible witnesses from 1,497 to 802 and produced wider gaps at pink panel edges in all four Unity close-ups. Keep that correction out of the fitted character. A private undercloth study can be rendered with `Aetheria.Editor.IcarusLocalizedGarmentStudy.BuildBodyLayersRendered` using the original VRM and the existing shoulder-clearance walk.
+Inspect the original skirt renderer, skin weights, garment controls and collisions on the pinned VRM. Compare the same walk phases from front, side and rear. Review the hands, thighs, hem and costume edges. The historical outward skirt displacement and undercloth body shrinkage are rejected for the first playable. Use pose, IK and garment motion to diagnose contact. Obtain owner scope for missing facial geometry or necessary skin derivatives.
 
 ## Material and performance review
 
