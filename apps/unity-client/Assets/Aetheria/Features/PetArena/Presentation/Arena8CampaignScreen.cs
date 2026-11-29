@@ -45,7 +45,7 @@ namespace Aetheria.PetArena.Presentation
                 boss = true;
             }
             webOrigin = Environment.GetEnvironmentVariable("AETHERIA_WAVE1_WEB_ORIGIN") ?? "http://127.0.0.1:3300";
-            ArenaPresentationKit.Ensure(gameObject).PlayBgm(ArenaBgm.Lobby);
+            if (!IsPrivatePetDuel) ArenaPresentationKit.Ensure(gameObject).PlayBgm(ArenaBgm.Lobby);
             BuildDocument();
             ConfigureTransport();
             if (nativeUnavailable) notice = UnconfiguredTransportNotice();
@@ -60,6 +60,11 @@ namespace Aetheria.PetArena.Presentation
                 {
                     notice = "Check the local API and session directory: " + exception.Message;
                 }
+            }
+            if (IsPrivatePetDuel)
+            {
+                StartPrivateDuelLobby();
+                return;
             }
             Draw();
             if (NativeCaptureDirectory() != null)
@@ -120,6 +125,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void Draw()
         {
+            if (IsPrivatePetDuel) { DrawPrivateDuel(); return; }
             if (functionalHud != null) return;
             root.Clear();
             CampaignLocale.ApplyFont(root);

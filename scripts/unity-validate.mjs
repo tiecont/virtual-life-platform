@@ -5,7 +5,7 @@ import {resolve} from 'node:path';
 import {hashRegularFile, unityDataDigest} from './private-linux-player-files.mjs';
 
 const action = process.argv[2] ?? 'tests';
-if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable', 'pet-duel-linux'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
+if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable', 'pet-duel-linux', 'pet-duel-layout'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
 const project = resolve('apps/unity-client');
 const directory = resolve('artifacts/unity', new Date().toISOString().replaceAll(/[:.]/g, '-') + '-' + randomUUID().slice(0, 8));
 await mkdir(directory, {recursive: true});
@@ -126,12 +126,18 @@ try {
         throw Error('Both actual Linux player blockout tests must pass without skips');
     } else if (action === 'world') {
       await runWorldEvidence();
-    } else if (action === 'pet-duel-linux') {
+    } else if (action === 'pet-duel-linux' || action === 'pet-duel-layout') {
       const target = resolve(project, 'Builds/PrivateDuel');
-      await run(['-executeMethod', 'Aetheria.Editor.ProjectBuild.PrivateDuelLinux', '-quit'], action);
-      const receipt = {revision: report.sourceRevision, mode: 'private-pet-duel',
+      const method = action === 'pet-duel-layout' ? 'ProjectBuild.PrivateDuelLinux' : 'PrivateDuelBuild.Linux';
+      await run(['-executeMethod', 'Aetheria.Editor.' + method, '-quit'], action);
+      const receipt = {revision: report.sourceRevision, mode: action === 'pet-duel-layout' ? 'layout-only' : 'private-pet-duel',
         executableSha256: await hashRegularFile(resolve(target, 'Aetheria')),
         dataPackageSha256: await unityDataDigest(resolve(target, 'Aetheria_Data'))};
+      if (action === 'pet-duel-linux') {
+        const intake = resolve(process.env.AETHERIA_DUEL_ART, 'duel-art.json');
+        receipt.artManifestSha256 = await hashRegularFile(intake);
+        receipt.petIds = JSON.parse(await readFile(intake, 'utf8')).actors.map(a => a.petId);
+      }
       await writeFile(resolve(target, 'assembly.json'), JSON.stringify(receipt, null, 2) + '\n');
     } else if (action === 'icarus-first-playable') {
       process.env.AETHERIA_ICARUS_BUILD_REVISION = report.sourceRevision;

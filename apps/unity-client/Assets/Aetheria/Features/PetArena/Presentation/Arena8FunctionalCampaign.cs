@@ -43,6 +43,7 @@ namespace Aetheria.PetArena.Presentation
 
                 functionalSession = session;
                 matchId = admission.MatchIdText;
+                if (IsPrivatePetDuel) { OpenPrivateDuelStage(); return; }
                 var document = GetComponent<UIDocument>();
                 functionalHud = gameObject.AddComponent<CoopNativeHud>();
                 // Capture drives the same admitted session and renders each receipt explicitly.
@@ -84,6 +85,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void DisposeFunctional()
         {
+            ClosePrivateDuelStage();
             if (functionalHud != null)
             {
                 functionalHud.Bind(null);

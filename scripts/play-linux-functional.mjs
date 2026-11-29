@@ -7,6 +7,7 @@ import {access,mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:net';
 import {resolve} from 'node:path';
 import {Pool} from 'pg';
+import {privatePetDuelBundle, installPrivateDuelRoster} from './private-pet-duel-config.mjs';
 import {toolEnvironment,validateTestDatabaseURL} from './test-environment.mjs';
 import {prepareAdmissionTestTls} from './runtime-admission-test-tls.mjs';
 import {prepareGhostNatureMap,verifyGhostNatureReceipt,verifyGhostAdvancedReceipts,verifyGhostUltimateReceipt,verifyGhostFireZoneReceipt} from './packaged-solo-nature-probe.mjs';
@@ -195,6 +196,7 @@ process.once('SIGTERM',stop);
 
 try{
  const mode=process.argv[2]??'functional';
+ const privateDuel=mode==='--pet-b-duel';
  const interactiveIcarus=mode==='--icarus-cinder-campaign';
  const captureCinderFixture=mode==='--icarus-cinder-capture-fixture';
  const captureCinder=mode==='--icarus-cinder-capture'||captureCinderFixture;
@@ -207,6 +209,7 @@ try{
  const captureAdvanced=mode==='--shared-frost-astral-capture'||captureExtended;
  const candidates={
   functional:'arena8-coop-functional-v1.candidate.json',
+  '--pet-b-duel':'private/pet-b-duel.candidate.json',
   '--timed':'arena8-coop-functional-v2.candidate.json',
   '--shared':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-cinder-campaign':'arena8-coop-shared-rng-v1.candidate.json',
@@ -227,8 +230,8 @@ try{
  const privatePlayer=interactiveIcarus||captureCinder||captureIcarus;
  if(privatePlayer&&!process.env.AETHERIA_ICARUS_PLAYER_OUTPUT)
   throw Error('Set AETHERIA_ICARUS_PLAYER_OUTPUT to the directory of the private Icarus Linux build');
- const playerBinary=privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
- const binary=privatePlayer && process.env.AETHERIA_ICARUS_RUNTIME
+ const playerBinary=privateDuel ? resolve(process.env.AETHERIA_DUEL_PLAYER_OUTPUT || 'apps/unity-client/Builds/PrivateDuel','Aetheria') : privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
+ const binary=privateDuel && process.env.AETHERIA_DUEL_RUNTIME ? resolve(process.env.AETHERIA_DUEL_RUNTIME) : privatePlayer && process.env.AETHERIA_ICARUS_RUNTIME
   ? resolve(process.env.AETHERIA_ICARUS_RUNTIME) : resolve('artifacts/rust/target/debug/aetheria-game-runtime');
  await Promise.all([access(playerBinary,constants.X_OK),access(playerBinary+'.config'),access(binary,constants.X_OK)]);
  const directoryRoot=resolve('artifacts/functional-linux-play');
@@ -270,7 +273,7 @@ try{
  phase='functional gameplay publication';
  const ruleset='arena8-coop-pve';
  const candidate=candidates[mode];
- const bundle=JSON.parse(await readFile('config/gameplay/'+candidate,'utf8'));
+ const bundle=privateDuel ? await privatePetDuelBundle(process.cwd()) : JSON.parse(await readFile('config/gameplay/'+candidate,'utf8'));
  let encounterDurationFixture=null;
  if(captureExtended){
   const ghost=bundle.bosses.find(boss=>boss.mapId==='lantern-necropolis')?.regular;
@@ -314,6 +317,7 @@ try{
  }
  const published=await installGameplayConfig(pool,ruleset,bundle,validator,
   captureCinderFixture?'system:private-icarus-cinder-capture':'system:local-functional-play');
+ if(privateDuel)await installPrivateDuelRoster(pool,bundle.privateDuel);
  if(!published.created)throw Error('Expected an empty local gameplay configuration store');
  console.log('Published local functional gameplay version '+published.version+' ('+published.digest+')');
 
@@ -334,7 +338,7 @@ try{
   LOCAL_ARENA8_NATIVE_TLS_CERT_FILE:runtime.certFile,LOCAL_ARENA8_NATIVE_TLS_KEY_FILE:runtime.keyFile,
  });
  app=await createApp(config,pool,false,{
-  petArenaWave1:{enabled:true},petArtifacts:{enabled:true},petArena8Native:runtime,
+  petArenaWave1:{enabled:true},petArtifacts:{enabled:true},petArena8Native:privateDuel ? {...runtime,privateDuel:true} : runtime,
  });
  const endpoint=await app.http.listen({host:'127.0.0.1',port:0});
  if(!stopping){
@@ -343,6 +347,7 @@ try{
   player=spawn(playerBinary,[
    '-force-glcore','-screen-width','1280','-screen-height','720','-screen-fullscreen','0',
    '-logFile',resolve(directory,'player.log'),
+   ...(privateDuel?['-aetheria-pet-b-duel']:[]),
    ...(interactiveIcarus?['-aetheria-icarus-cinder-campaign']:[]),
    ...(captureCinder?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-cinder-capture']:[]),
    ...(captureCinderFixture?['-aetheria-icarus-cinder-capture-fixture']:[]),
@@ -354,6 +359,7 @@ try{
     capture?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-functional-turn','-aetheria-arena8-functional-regular']:[]),
   ],{env:{
    ...toolEnvironment(process.env),XDG_CONFIG_HOME:profile,
+   ...(privateDuel?{AETHERIA_DUEL_CHOICES:bundle.privateDuel.petIds.join(',')}:{}),
    AETHERIA_ARENA8_NATIVE:endpoint,AETHERIA_ARENA8_NATIVE_CA:tls.caFile,AETHERIA_ARENA8_FUNCTIONAL:'1',
   },stdio:'ignore'});
   const exited=new Promise((done,fail)=>{player.once('error',fail);player.once('close',done);});

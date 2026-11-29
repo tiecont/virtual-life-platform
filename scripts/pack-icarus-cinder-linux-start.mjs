@@ -3,9 +3,11 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { createReadStream } from 'node:fs';
-import { lstat, readFile, readlink, realpath } from 'node:fs/promises';
+import { lstat, readFile, readlink, realpath, mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { isAbsolute, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
+import { privatePetDuelBundle } from './private-pet-duel-config.mjs';
 
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const candidate = 'config/gameplay/arena8-coop-shared-rng-v1.candidate.json';
@@ -17,14 +19,15 @@ const args = process.argv.slice(2);
 
 const inside = args[0] === '--inside';
 const mode = inside ? args[1] : args[0] ?? '--play';
-const sessions = new Map([
+const duel = manifest.mode === 'private-pet-duel';
+const sessions = new Map(duel ? [['--play', '--pet-b-duel']] : [
   ['--play', '--icarus-cinder-campaign'],
   ['--capture', '--icarus-cinder-capture'],
   ['--capture-fixture', '--icarus-cinder-capture-fixture'],
   ['--ultimate', '--icarus-ultimate-capture'],
 ]);
 const film = mode === '--cinematic' || mode === '--cinematic-once';
-const allowed = [...sessions.keys(), '--check', '--check-files', '--cinematic', '--cinematic-once'];
+const allowed = [...sessions.keys(), '--check', '--check-files', ...(duel ? [] : ['--cinematic', '--cinematic-once'])];
 const within = path => path.startsWith(root + sep);
 assert.ok(process.platform === 'linux' && process.arch === 'x64', 'Gói này dành cho Linux x86-64.');
 assert.ok(allowed.includes(mode) && args.length <= (inside ? 2 : 1), 'Dùng ./start-icarus.sh [--check|--capture|--capture-fixture|--ultimate|--cinematic]');
@@ -68,9 +71,13 @@ async function verifyPackage() {
   const dataIndex = dataFiles.map(file => file.path.slice(dataPrefix.length) + '\t' + file.sha256 + '\n').join('');
   assert.ok(dataFiles.length > 0 && dataFiles.every(file => file.sha256));
   assert.equal(createHash('sha256').update(dataIndex).digest('hex'), manifest.unityDataPackageSha256);
-  const check = run(binary, ['--check-gameplay-config', join(root, candidate)],
-    'Rust runtime không đọc được cấu hình gameplay đi kèm.');
-  assert.ok(check.includes(manifest.gameplayDigest), 'Digest của luật chơi không khớp manifest.');
+  const temp = await mkdtemp(join(tmpdir(), 'pet-arena-config-'));
+  try {
+    const input = duel ? join(temp, 'duel.json') : join(root, candidate);
+    if (duel) await writeFile(input, JSON.stringify(await privatePetDuelBundle(root)));
+    const check = run(binary, ['--check-gameplay-config', input], 'Rust could not validate the packaged rules.');
+    assert.ok(check.includes(manifest.gameplayDigest), 'Packaged gameplay digest differs.');
+  } finally { await rm(temp, {recursive: true, force: true}); }
   const require = createRequire(import.meta.url);
   for (const name of ['pg', '../apps/platform-api/dist/app.js',
     '../apps/platform-api/dist/shared/config/environment.js', '../apps/platform-api/dist/shared/database/migrations.js',
@@ -126,8 +133,8 @@ try {
   if (inside) {
     assert.match(process.env.AETHERIA_TEST_DB_PROJECT ?? '', /^aetheria-soulbound-test-[a-f0-9]{8}$/);
     assert.ok(sessions.has(mode));
-    process.env.AETHERIA_ICARUS_PLAYER_OUTPUT = join(root, 'player');
-    process.env.AETHERIA_ICARUS_RUNTIME = binary;
+    process.env[duel ? 'AETHERIA_DUEL_PLAYER_OUTPUT' : 'AETHERIA_ICARUS_PLAYER_OUTPUT'] = join(root, 'player');
+    process.env[duel ? 'AETHERIA_DUEL_RUNTIME' : 'AETHERIA_ICARUS_RUNTIME'] = binary;
     process.argv = [process.execPath, launcher, sessions.get(mode)];
     await import('./play-linux-functional.mjs');
   } else {
@@ -137,7 +144,7 @@ try {
     } else {
       if (mode !== '--check-files') verifyHost();
       if (mode === '--check' || mode === '--check-files')
-        console.log('Icarus private Linux verified · Unity ' + manifest.unityRevision + ' · Rust ' + manifest.runtimeRevision);
+        console.log((duel ? 'Pet Duel' : 'Icarus') + ' private Linux verified · Unity ' + manifest.unityRevision + ' · Rust ' + manifest.runtimeRevision);
       else process.exitCode = await withDisposableDatabase();
     }
   }
