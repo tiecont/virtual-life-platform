@@ -11721,6 +11721,13 @@
     },
     {
       "id": "VL-210",
+      "ghostFrostHudReview": {
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "harnessRevision": "596705d9a2c90c529fca6428a99db2a1bdf0d3f4",
+        "evidence": "artifacts/icarus-first-playable/verify-596705d9-source/artifacts/functional-linux-play/run-RJxwxw/solo-shared-frost-astral-partial.json",
+        "result": "Partial. A real solo Linux player armed Chill at v2 and consumed it at v3. Two captured HUD frames display the 15% reduction and the journal verifier matched both events. The Ghost encounter defeated the pet at v17 before a qualifying Astral upgrade.",
+        "fixture": "Disposable technical encounter with the published Ghost HP raised from 620 to 4960 and level 60 Coalwhisk. Ordinary encounter qualification is tracked separately."
+      },
       "reviewBranchQualification": {"branch": "codex/v4-parallel-integration", "sourceRevision": "5616845f", "evidence": "artifacts/campaign-v4/feedback-capture-qa/artifacts/packaged-coop-runs/run-suc5d4ie/board-acceptance.json", "result": "One packaged Linux player and three protocol peers: board acceptance PASS, Heart move v6 linked to turn 5. No visible effect trace, post-turn-12 or natural Frost/Astral qualification."},
       "feedbackReceiptQualification": {"harnessRevision":"5616845f","playerRevision":"f56a9e75","evidence":"artifacts/campaign-v4/feedback-capture-qa/artifacts/packaged-coop-runs/run-suc5d4ie/board-acceptance.json","result":"Native packaged shared RNG feedback passed on one Linux player and three protocol peers. Host Heart swap receipt v6 links to visible turn 5 seat 1; no displayed effect trace, Frost/Astral match or post-turn-12 frame qualified."},
       "feedbackLobbyVerification": {"sourceRevision":"eb92a293","result":"Packaged f56a9e75 feedback run-e3VNDr5H reached a real Fire lobby with four occupants. Corrected OCR region and scaled controls. Tesseract psm 6 on original frame read Seats: 4/4. End-to-end post-turn-12 multiplier evidence remains open.","evidence":"artifacts/campaign-v4/continuation-gameplay/artifacts/packaged-coop-runs/run-e3VNDr5H/04-four-seats-ready.png"},
