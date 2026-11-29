@@ -246,7 +246,7 @@ async function main() {
     await writeFile(join(target, 'PLAY.md'), [
       '# Aetheria · Icarus và Cinder Warden', '',
       'Giải nén thư mục vào vị trí có quyền ghi. Từ thư mục đã giải nén, chạy `./start-icarus.sh`.',
-      'Để xem phim Icarus và Pyrecrown dựng bằng nhân vật 3D trong Unity, chạy `./start-icarus.sh --cinematic`. Chế độ trình chiếu chạy cục bộ và không cần Docker.',
+      'Để xem phim Icarus và Pyrecrown dựng bằng nhân vật 3D trong Unity, chạy `./start-icarus.sh --cinematic`. Chọn Xem phim hoặc nhấn Space trên sân. Chế độ trình chiếu chạy cục bộ và không cần Docker.',
       'Để kiểm tra gói và phụ thuộc mà chưa mở game, chạy `./start-icarus.sh --check`.',
       'Cần Linux x86-64, đồ họa Unity Linux, Docker Engine/Compose cục bộ, image `postgres:17.7-alpine` đã có sẵn, OpenSSL và iproute2.',
       'Docker tạo cơ sở dữ liệu dùng một lần trên loopback. Nhân vật và tiến độ trong lần chơi này được dọn khi thoát sạch.',

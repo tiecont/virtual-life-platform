@@ -13,7 +13,7 @@ namespace Aetheria.PetArena.Presentation
         private static bool CinderFilmRequested { get; set; }
         private static bool CinderFilmOnce { get; set; }
 
-        private bool filmReady, filmRunning, filmGuarding, filmShot, filmEnded;
+        private bool filmReady, filmRunning, filmGuarding, filmShot, filmEnded, filmPlayRequested;
         private float filmStarted;
         private GUIStyle filmTitle, filmControls;
 
@@ -102,8 +102,10 @@ namespace Aetheria.PetArena.Presentation
                 return;
             }
             UpdateWardenMotion();
-            if ((!filmRunning && !filmEnded) || Input.GetKeyDown(KeyCode.R))
+            if (filmPlayRequested || Input.GetKeyDown(KeyCode.R) ||
+                (!filmRunning && (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))))
             {
+                filmPlayRequested = false;
                 StartCinderFilm();
                 return;
             }
@@ -160,7 +162,13 @@ namespace Aetheria.PetArena.Presentation
             GUI.DrawTexture(new Rect(0, barY, Screen.width, 44f), Texture2D.whiteTexture);
             GUI.color = tint;
             GUI.Label(new Rect(18f, barY + 8f, 430f, 28f), "Cinematic study · Icarus × Cinder Warden", filmTitle);
-            if (!CinderFilmOnce)
+            if (!filmRunning)
+            {
+                if (GUI.Button(new Rect(Screen.width - 198f, barY + 5f, 180f, 34f),
+                        filmEnded ? "Xem lại  ·  Space" : "Xem phim  ·  Space"))
+                    filmPlayRequested = true;
+            }
+            else if (!CinderFilmOnce)
                 GUI.Label(new Rect(Screen.width - 188f, barY + 8f, 170f, 28f), "R  Replay   ·   Esc  Exit", filmControls);
         }
     }
