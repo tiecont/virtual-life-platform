@@ -221,8 +221,7 @@ namespace Aetheria.PetArena.Presentation
             if (nearby != null && nearby != alphaDestinationPortal)
             {
                 var nearbyText = PortalBlockReason(nearby) ?? "Press E · Enter " + nearby.Label;
-                text = alphaDestinationPortal == null ? nearbyText : text + "
-" + nearbyText;
+                text = alphaDestinationPortal == null ? nearbyText : text + "\n" + nearbyText;
             }
             if (alphaPortalHint.text != text) alphaPortalHint.text = text;
         }
