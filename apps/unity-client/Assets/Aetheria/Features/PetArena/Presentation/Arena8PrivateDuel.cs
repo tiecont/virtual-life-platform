@@ -18,7 +18,8 @@ namespace Aetheria.PetArena.Presentation
         private Label duelNotice;
         private Button duelRecover;
         private bool duelOperation, duelSettled, duelVfx = true;
-        private int duelCell = -1;
+        private int duelCell = -1, duelRecoveryFailures;
+        private const int MaxDuelAutoRecovery = 3;
         private string duelSettleRequest;
         private float duelNextRead;
 
@@ -113,10 +114,11 @@ namespace Aetheria.PetArena.Presentation
             var effects = new Toggle("Effects") { value = duelVfx };
             effects.RegisterValueChangedCallback(change => duelVfx = change.newValue);
             duelControls.Add(effects);
-            duelRecover = new Button(() => _ = RecoverDuel()) { name = "duel-reconnect", text = "Reconnect" };
+            duelRecover = new Button(() => _ = RecoverDuel(manual: true)) { name = "duel-reconnect", text = "Reconnect" };
             duelControls.Add(duelRecover);
             duelControls.Add(new Button(Application.Quit) { text = "Exit" });
             duelCell = -1;
+            duelRecoveryFailures = 0;
             duelNextRead = 0;
             duelSettled = false;
             duelSettleRequest = NewRequestId();
@@ -129,7 +131,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void SelectDuelCell(int cell)
         {
-            if (duelOperation || duelStage.IsPlaying || functionalSession.State.Coop.Terminal) return;
+            if (duelOperation || duelStage.IsPlaying || functionalSession.State.Coop.Terminal || functionalSession.RemainingTurnMilliseconds <= 0) return;
             var view = functionalSession.State.Coop;
             if (duelCell >= 0 && view.CanSwap(duelCell, cell))
             {
@@ -144,7 +146,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void CastDuel(string kind)
         {
-            if (duelOperation || duelStage.IsPlaying) return;
+            if (duelOperation || duelStage.IsPlaying || functionalSession.RemainingTurnMilliseconds <= 0) return;
             var token = lifetime.Token;
             switch (kind)
             {
@@ -165,6 +167,7 @@ namespace Aetheria.PetArena.Presentation
             {
                 var result = await send();
                 duelCell = -1;
+                duelRecoveryFailures = 0;
                 duelStage.Render(result.Coop, !result.Coop.Terminal);
                 duelStage.PlayDuelReceipt(before, result.Coop);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -177,7 +180,7 @@ namespace Aetheria.PetArena.Presentation
             finally { duelOperation = false; }
         }
 
-        private async Task RecoverDuel()
+        private async Task RecoverDuel(bool manual = false)
         {
             if (duelOperation || functionalSession == null || functionalSession.State.Coop.Terminal) return;
             duelOperation = true;
@@ -186,14 +189,25 @@ namespace Aetheria.PetArena.Presentation
             {
                 var before = functionalSession.State.Coop;
                 var retryingIntent = functionalSession.HasPendingCommand;
-                var restored = retryingIntent ? await functionalSession.RetryAsync(lifetime.Token) :
-                    await functionalSession.ReconnectAsync(lifetime.Token);
+                PlayState restored;
+                if (retryingIntent) restored = await functionalSession.RetryAsync(lifetime.Token);
+                else if (manual || functionalSession.RequiresReconnect) restored = await functionalSession.ReconnectAsync(lifetime.Token);
+                else restored = await functionalSession.RefreshAsync(lifetime.Token);
                 duelCell = -1;
                 duelStage.Render(restored.Coop, !restored.Coop.Terminal);
                 if (retryingIntent) duelStage.PlayDuelReceipt(before, restored.Coop);
-                duelNotice.text = "";
+                duelRecoveryFailures = restored.Coop.Version == before.Version && functionalSession.RemainingTurnMilliseconds <= 0
+                    ? Mathf.Min(MaxDuelAutoRecovery, duelRecoveryFailures + 1) : 0;
+                duelNotice.text = duelRecoveryFailures >= MaxDuelAutoRecovery ? "Waiting for the server. Select Reconnect to retry." : "";
             }
-            catch (Exception ex) { Debug.LogWarning(ex.GetType().Name); if (duelNotice != null) duelNotice.text = "Connection interrupted. Reconnect to resume."; }
+            catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
+            catch (Exception ex)
+            {
+                duelRecoveryFailures = Mathf.Min(MaxDuelAutoRecovery, duelRecoveryFailures + 1);
+                Debug.LogWarning("Duel recovery: " + ex.GetType().Name);
+                if (duelNotice != null) duelNotice.text = duelRecoveryFailures >= MaxDuelAutoRecovery
+                    ? "Connection interrupted. Select Reconnect to retry." : "Restoring connection…";
+            }
             finally { duelNextRead = Time.unscaledTime + 2f; duelOperation = false; }
         }
 
@@ -208,7 +222,7 @@ namespace Aetheria.PetArena.Presentation
                 if (!duelStage.IsPlaying && Time.unscaledTime >= duelNextRead) _ = SettlePrivateDuel();
                 return;
             }
-            if (Time.unscaledTime >= duelNextRead && (functionalSession.RequiresReconnect || remaining <= 0))
+            if (duelRecoveryFailures < MaxDuelAutoRecovery && Time.unscaledTime >= duelNextRead && (functionalSession.RequiresReconnect || remaining <= 0))
                 _ = RecoverDuel();
         }
 
