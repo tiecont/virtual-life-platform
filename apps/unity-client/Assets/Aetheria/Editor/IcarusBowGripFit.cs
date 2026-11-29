@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UniVRM10;
-using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -14,6 +13,8 @@ namespace Aetheria.Editor
         const float ReviewRiserHeight = -.036f;
         // BowBody's narrow wrapped neck next to the jewel, measured in native mesh space.
         const float NativeHandleHeight = -.024f;
+        // The red ornament peaks around this axial height on the pinned BowBody.
+        const float RubyHeight = .046f;
 
         [Serializable] internal sealed class Contact
         {
@@ -46,32 +47,11 @@ namespace Aetheria.Editor
                 adjacentSectionSizeNative, stringSideNative;
             public int exposedSleeveTriangles;
             public Vector3 handleOffsetFromPalmWorld;
+            public string holdRegion;
+            public Vector3 rubyCenterNative, rubyCenterWorld, behindRubyCenterNative, behindRubyCenterWorld;
+            public float exteriorHandOcclusion, maximumFingerDeviationDegrees, rubyToHandDepthMeters;
+            public int occlusionSamples;
         }
-
-        // Pose solved against the exact native VRM and Phoenix Bow used by the private
-        // build. The rig-local transforms keep this grip stable across clean builds.
-        static readonly Evidence PlayableCarry = new Evidence
-        {
-            bowSocketLocalPosition = new Vector3(0.0429533765f, 0.111598919f, -0.029121559f),
-            bowSocketLocalRotation = new Quaternion(0.565532379f, 0.650808202f, -0.19162565f, 0.46893648f),
-            fingerLocalRotations = new[] {
-                new Quaternion(-0.136955849f, 0.026560962f, 0.20633402f, 0.968485355f),
-                new Quaternion(-0.480989858f, -0.117730917f, -0.0686001812f, 0.866072862f),
-                new Quaternion(-0.329049576f, -0.139152168f, -0.131603305f, 0.924685687f),
-                new Quaternion(0.107366707f, 0.0461830846f, 0.00383360661f, 0.993138871f),
-                new Quaternion(-0.646367504f, -0.0950596678f, 0.0279920775f, 0.756564044f),
-                new Quaternion(-0.468879669f, 0.0331382892f, -0.0567373377f, 0.880814728f),
-                new Quaternion(-0.147304175f, -0.216180838f, -0.217063596f, 0.940452402f),
-                new Quaternion(-0.398203926f, 0.00681150111f, -0.0268452892f, 0.916878709f),
-                new Quaternion(-0.236016313f, 0.00765863048f, -0.119988425f, 0.964282336f),
-                new Quaternion(0.097614698f, 0.0128522848f, -0.0367396142f, 0.994462865f),
-                new Quaternion(-0.32712926f, -0.0919304509f, -0.165950396f, 0.925740625f),
-                new Quaternion(-0.416379659f, -0.0766423916f, -0.235164934f, 0.874900781f),
-                new Quaternion(-0.199767916f, -0.366107614f, -0.0359435856f, 0.908166314f),
-                new Quaternion(-0.12408944f, 0.0178747793f, 0.517186725f, 0.846640534f),
-                new Quaternion(-0.00598607249f, -0.0477916549f, 0.00058394746f, 0.998839218f),
-            }
-        };
 
         enum HandRegion { Wrist, Palm, Finger }
 
@@ -326,6 +306,10 @@ namespace Aetheria.Editor
                     contact.digitHandlePenetrationMeters[finger] = digitIndices[finger].Max(i => penetration(points[i]));
             }
 
+            internal Vector3[] OcclusionSamples(Vector3[] points) => palmarCandidates
+                .Concat(digitIndices.SelectMany(indices => indices)).Distinct().OrderBy(i => i)
+                .Where((_, i) => i % 4 == 0).Select(i => points[i]).ToArray();
+
             // Use a real skinned thumb-pad vertex and a point on the exposed handle.
             internal (Vector3 pad, Vector3 surface) ThumbContact(Vector3[] points, Vector3[] handle)
             {
@@ -454,37 +438,159 @@ namespace Aetheria.Editor
             wrist.rotation = Quaternion.LookRotation(forearmDirection, raisedKnuckles) *
                 Quaternion.Inverse(Quaternion.LookRotation(distal, across)) * wrist.rotation;
 
-            // The Tripo export keeps the original coordinates and omits the empty BowGrip node.
-            var contact = new GameObject("BowHandleContact").transform;
-            contact.SetParent(bow.transform, false);
-            var fit = Fit(bow, contact, vrm, PlayableCarry, wrapped: true);
-            contact.position = fit.riserCenter;
+            return FitBehindRuby(bow, vrm, forward, up);
+        }
 
-            var bindings = new List<EditorCurveBinding>();
-            var rotations = new List<float>();
-            void BindJoint(Transform joint, Quaternion rotation)
+        static Evidence FitBehindRuby(GameObject bow, Vrm10Instance vrm, Vector3 actorForward, Vector3 actorUp)
+        {
+            using var hand = new Hand(vrm, usePalmarPatch: true);
+            var unaltered = hand.LocalPose();
+            var handVertices = hand.Vertices();
+            var handMesh = hand.Surface(handVertices);
+            var samples = hand.OcclusionSamples(handVertices);
+            if (samples.Length == 0) throw new InvalidDataException("The native grip hand has no visible skin samples.");
+
+            var parts = bow.GetComponentsInChildren<Renderer>(true);
+            var body = parts.Single(part => part.name == "BowBody");
+            var bowString = parts.Single(part => part.name == "BowString");
+            Mesh MeshOf(Renderer part) => part is SkinnedMeshRenderer skin
+                ? skin.sharedMesh : part.GetComponent<MeshFilter>().sharedMesh;
+            Vector3[] BowSpace(Renderer part) => MeshOf(part).vertices.Select(vertex =>
+                bow.transform.InverseTransformPoint(part.transform.TransformPoint(vertex))).ToArray();
+            var bodyVertices = BowSpace(body);
+            var stringVertices = BowSpace(bowString);
+            var bodyIndices = MeshOf(body).triangles;
+            var stringIndices = MeshOf(bowString).triangles;
+
+            // Unlike the lower sleeve, the occupied compartment shares the ruby's
+            // height and opens on the string side of the original assembly.
+            var rubyCenter = new Vector3(0, RubyHeight, 0);
+            var centerOrnament = Enumerable.Range(0, bodyIndices.Length / 3).Where(i =>
             {
-                var path = AnimationUtility.CalculateTransformPath(joint, animator.transform);
-                for (int axis = 0; axis < 4; axis++)
+                var center = (bodyVertices[bodyIndices[i * 3]] + bodyVertices[bodyIndices[i * 3 + 1]] +
+                    bodyVertices[bodyIndices[i * 3 + 2]]) / 3;
+                return center.y >= .016f && center.y <= .088f && Mathf.Abs(center.x) <= .058f;
+            }).ToArray();
+            var centerString = stringVertices.Where(point => Mathf.Abs(point.y - RubyHeight) < .075f).ToArray();
+            if (centerOrnament.Length == 0 || centerString.Length == 0)
+                throw new InvalidDataException("The bow has no native ruby compartment or adjacent string.");
+            float stringSide = Mathf.Sign(SectionBounds(centerString).center.z);
+            float stringDepth = centerString.Min(point => stringSide * point.z);
+            float insideGuard = centerOrnament.SelectMany(i =>
+                    new[] { bodyIndices[i * 3], bodyIndices[i * 3 + 1], bodyIndices[i * 3 + 2] })
+                .Max(i => stringSide * bodyVertices[i].z);
+            if (stringSide == 0 || stringDepth <= insideGuard)
+                throw new InvalidDataException("Cannot identify the original string-side space behind the ruby.");
+
+            var target = Vector3.Lerp(hand.palmCenter, hand.knuckles, .45f);
+            var best = (score: float.PositiveInfinity, position: Vector3.zero, rotation: Quaternion.identity,
+                depth: 0f, coverage: 0f, contact: (Contact)null);
+            var worldScale = bow.transform.lossyScale;
+            Vector3[] Pose(Vector3[] source) => source.Select(bow.transform.TransformPoint).ToArray();
+            Triangle AtFace(Vector3[] vertices, int[] indices, int face) =>
+                new Triangle(vertices[indices[face * 3]], vertices[indices[face * 3 + 1]], vertices[indices[face * 3 + 2]]);
+            var projected = centerOrnament.Select(i => AtFace(bodyVertices, bodyIndices, i)).ToArray();
+            float Coverage()
+            {
+                int count = 0;
+                foreach (var sample in samples)
                 {
-                    bindings.Add(EditorCurveBinding.FloatCurve(path, typeof(Transform), "m_LocalRotation." + "xyzw"[axis]));
-                    rotations.Add(rotation[axis]);
+                    var point = bow.transform.InverseTransformPoint(sample);
+                    if (stringSide * point.z <= 0) continue;
+                    var outside = point - Vector3.forward * (stringSide * .30f);
+                    if (projected.Any(face => point.x >= face.box.min.x && point.x <= face.box.max.x &&
+                        point.y >= face.minY && point.y <= face.maxY && SegmentHits(outside, point, face, out _)))
+                        count++;
                 }
+                return count / (float)samples.Length;
             }
-            BindJoint(elbow, elbow.localRotation);
-            BindJoint(wrist, wrist.localRotation);
-            for (int finger = 0; finger < Digits.GetLength(0); finger++)
-            for (int joint = 0; joint < Digits.GetLength(1); joint++)
-                BindJoint(Bone(Digits[finger, joint]), fit.fingerLocalRotations[finger * Digits.GetLength(1) + joint]);
-            var curves = bindings.ToArray();
-            foreach (var clip in new[] { idle, walk })
+
+            var window = new Bounds(hand.knuckles, Vector3.one * (hand.palmLength * 3f));
+            Contact MeasureCrossings()
             {
-                float duration = clip.length;
-                AnimationUtility.SetEditorCurves(clip, curves, rotations
-                    .Select(value => AnimationCurve.Constant(0, duration, value)).ToArray());
-                clip.EnsureQuaternionContinuity();
+                var contact = new Contact();
+                void Measure(Vector3[] vertices, int[] indices, bool isString)
+                {
+                    for (int face = 0; face < indices.Length / 3; face++)
+                    {
+                        var surface = AtFace(vertices, indices, face);
+                        if (!surface.box.Intersects(window)) continue;
+                        foreach (var skin in handMesh)
+                        {
+                            if (skin.minY > surface.maxY) break;
+                            if (skin.maxY < surface.minY || !Crosses(surface, skin, null, out _)) continue;
+                            if (isString) contact.stringCrossings++;
+                            if (skin.region == HandRegion.Wrist) contact.wristCrossings++;
+                            else if (skin.region == HandRegion.Palm) contact.palmCrossings++;
+                            else
+                            {
+                                contact.fingerCrossings++;
+                                if (skin.digit >= 0) contact.digitCrossings[skin.digit]++;
+                            }
+                            var hit = bow.transform.InverseTransformPoint((surface.a + surface.b + surface.c) / 3);
+                            if (!isString && hit.y >= .016f && hit.y <= .088f) contact.ornamentCrossings++;
+                        }
+                    }
+                }
+                Measure(Pose(bodyVertices), bodyIndices, false);
+                Measure(Pose(stringVertices), stringIndices, true);
+                return contact;
             }
-            return fit;
+            void Consider(Quaternion rotation, float depth, float rise, float across)
+            {
+                var slot = rubyCenter + Vector3.forward * (stringSide * depth);
+                var offset = actorUp * rise + rotation * Vector3.right * across;
+                bow.transform.SetPositionAndRotation(target + offset - rotation * Vector3.Scale(slot, worldScale), rotation);
+                float coverage = Coverage();
+                var measured = MeasureCrossings();
+                float score = measured.stringCrossings * 100000 + (measured.wristCrossings + measured.palmCrossings) * 4000 +
+                    measured.fingerCrossings * 700 + (1 - coverage) * 320 + Mathf.Abs(rise) * 350 + Mathf.Abs(across) * 200 +
+                    (depth - insideGuard) * 180 + Quaternion.Angle(rotation, Quaternion.LookRotation(actorForward, actorUp)) * .06f;
+                if (score < best.score) best = (score, bow.transform.position, rotation, depth, coverage, measured);
+            }
+
+            // Search only the rigid attachment. The native fingers stay exactly
+            // where the source clip put them, including the unarmed/Intro pose.
+            foreach (var inward in new[] { hand.normal, -hand.normal })
+            {
+                var reference = Quaternion.LookRotation(inward * stringSide, hand.across);
+                foreach (float yaw in new[] { -25f, 0f, 25f })
+                foreach (float depth in new[] { insideGuard + .008f, insideGuard + .020f, stringDepth - .018f })
+                foreach (float rise in new[] { -.016f, 0f, .016f })
+                foreach (float across in new[] { -.012f, 0f, .012f })
+                    Consider(Quaternion.AngleAxis(yaw, actorUp) * reference, depth, rise, across);
+            }
+            bow.transform.SetPositionAndRotation(best.position, best.rotation);
+            var backCenter = rubyCenter + Vector3.forward * (best.depth * stringSide);
+            var worldRuby = bow.transform.TransformPoint(rubyCenter);
+            var worldGrip = bow.transform.TransformPoint(backCenter);
+            var marker = new GameObject("BowHandleContact").transform;
+            marker.SetParent(bow.transform, false);
+            marker.localPosition = backCenter;
+            var gem = new GameObject("BowRubyCenter").transform;
+            gem.SetParent(bow.transform, false);
+            gem.localPosition = rubyCenter;
+
+            var posedBody = Pose(bodyVertices);
+            var gripSurfaces = centerOrnament.Select(i => AtFace(posedBody, bodyIndices, i))
+                .Where(face => Vector3.Dot(face.box.center - worldRuby, bow.transform.forward * stringSide) > .008f)
+                .ToArray();
+            if (gripSurfaces.Length > 0) hand.MeasureSurface(best.contact, handVertices, gripSurfaces);
+            var fingers = hand.LocalPose();
+            return new Evidence {
+                fitted = best.contact, wrist = hand.wrist.position, knuckleCenter = hand.knuckles, palmNormal = hand.normal,
+                riserCenter = worldGrip, riserAxis = bow.transform.up, bowPlaneNormal = bow.transform.right,
+                gripMarker = marker.position, bowSocketLocalPosition = bow.transform.localPosition,
+                bowSocketLocalRotation = bow.transform.localRotation, fingerLocalRotations = fingers,
+                usesFixedSocketPose = false, metacarpalSpanMeters = Vector3.Distance(hand.digits[0, 0].position, hand.digits[3, 0].position),
+                handleOffsetAlongBowMeters = RubyHeight, bowLengthMeters = (bodyVertices.Max(v => v.y) - bodyVertices.Min(v => v.y)) * worldScale.y,
+                stringSideNative = Vector3.forward * stringSide, holdRegion = "ruby-center-string-side",
+                rubyCenterNative = rubyCenter, behindRubyCenterNative = backCenter, rubyCenterWorld = worldRuby,
+                behindRubyCenterWorld = worldGrip, rubyToHandDepthMeters = Vector3.Distance(worldRuby, worldGrip),
+                exteriorHandOcclusion = best.coverage, occlusionSamples = samples.Length,
+                maximumFingerDeviationDegrees = Enumerable.Range(0, fingers.Length)
+                    .Max(i => Quaternion.Angle(unaltered[i], fingers[i]))
+            };
         }
 
         internal static Evidence Fit(GameObject model, Transform marker, Vrm10Instance vrm, Evidence fixedPose = null,
