@@ -8,11 +8,17 @@ namespace Aetheria.PetArena.Vfx
         private readonly ParticleSystem feathers, embers;
         private readonly Material material;
         private readonly Texture2D mask;
+        private readonly Mesh shadowMesh;
+        private readonly GameObject heroShadow, wardenShadow;
 
         public CinderBattleAura(Transform hero, Transform opponent, Transform crown)
         {
             mask = ArenaRuntimeAssets.CreateParticleTexture(32);
             material = ArenaRuntimeAssets.CreateMaterial("Phoenix glow and Pyrecrown sparks", mask);
+            shadowMesh = ArenaRuntimeAssets.CreateQuad();
+            heroShadow = ContactShadow(hero, 0f, new Vector3(.95f, 1f, .76f));
+            wardenShadow = ContactShadow(opponent, -opponent.localPosition.y + .015f,
+                new Vector3(2.8f, 1f, 1.75f));
             feathers = Create("Phoenix feather lights", hero, .56f, new Color(1f, .78f, .38f),
                 new Color(1f, .40f, .55f), .36f);
             embers = Create("Pyrecrown rising embers", opponent, .30f, new Color(1f, .88f, .33f),
@@ -20,6 +26,22 @@ namespace Aetheria.PetArena.Vfx
             feathers.transform.position = hero.position + Vector3.up * .42f;
             embers.transform.position = new Vector3(crown.position.x,
                 opponent.position.y + .72f, crown.position.z);
+        }
+
+        private GameObject ContactShadow(Transform owner, float ground, Vector3 size)
+        {
+            var shadow = new GameObject("Soft contact shadow");
+            shadow.transform.SetParent(owner, false);
+            shadow.transform.localPosition = new Vector3(0, ground, 0);
+            shadow.transform.localScale = size;
+            shadow.AddComponent<MeshFilter>().sharedMesh = shadowMesh;
+            var renderer = shadow.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            var tint = new MaterialPropertyBlock();
+            ArenaRuntimeAssets.SetColor(tint, new Color(.18f, .08f, .09f, .60f));
+            renderer.SetPropertyBlock(tint);
+            return shadow;
         }
 
         private ParticleSystem Create(string name, Transform actor, float radius, Color hot, Color cool, float speed)
@@ -55,6 +77,8 @@ namespace Aetheria.PetArena.Vfx
 
         public void Present(bool warning, bool burning, bool reduced)
         {
+            heroShadow.SetActive(true);
+            wardenShadow.SetActive(true);
             float density = reduced ? .16f : 1f;
             SetRate(feathers, 7f * density);
             SetRate(embers, (burning ? 19f : warning ? 14f : 8f) * density);
@@ -69,12 +93,17 @@ namespace Aetheria.PetArena.Vfx
 
         public void Stop()
         {
+            heroShadow.SetActive(false);
+            wardenShadow.SetActive(false);
             feathers.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             embers.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
         }
 
         public void Dispose()
         {
+            ArenaRuntimeAssets.Destroy(heroShadow);
+            ArenaRuntimeAssets.Destroy(wardenShadow);
+            ArenaRuntimeAssets.Destroy(shadowMesh);
             if (feathers != null) ArenaRuntimeAssets.Destroy(feathers.gameObject);
             if (embers != null) ArenaRuntimeAssets.Destroy(embers.gameObject);
             ArenaRuntimeAssets.Destroy(material);

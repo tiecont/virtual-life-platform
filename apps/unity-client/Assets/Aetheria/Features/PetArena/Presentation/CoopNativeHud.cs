@@ -202,6 +202,8 @@ namespace Aetheria.PetArena.Presentation
                     {
                         case CoopNativeIntent.Start:
                         {
+                            if (view.BossId == "cinder-terraces-warden")
+                                actor.FaceCinderEntry(stage.CampaignEffectPosition, Camera.main);
                             actor.PlayAction(Cue.Intro);
                             if (!view.Terminal && view.BossId == "cinder-terraces-warden" &&
                                 !WorldPresentationSettings.ReducedMotion)

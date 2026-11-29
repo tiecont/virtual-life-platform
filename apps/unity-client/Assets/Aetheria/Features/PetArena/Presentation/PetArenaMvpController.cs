@@ -41,6 +41,7 @@ namespace Aetheria.PetArena.Presentation
         private Quaternion practiceCameraRotation;
         private float practiceCameraSize, reviewBodyHeight;
         private Transform playerRoot;
+        private Vector3 privateActorScale;
         private Transform enemyRoot;
         private Renderer enemyRenderer;
         private Renderer playerRenderer;
@@ -119,6 +120,14 @@ namespace Aetheria.PetArena.Presentation
             if (developerBoard != null) developerBoard.gameObject.SetActive(false);
             if (fixedCamera == null) fixedCamera = camera.gameObject.AddComponent<FixedBattleCamera>();
             var cinderDuel = firstPlayableIcarus != null && mapId == "cinder-terraces";
+            if (firstPlayableIcarus != null)
+            {
+                playerRoot.localScale = privateActorScale * (cinderDuel ? 1.16f : 1f);
+                // Both fighters meet on the foreground terrace.
+                var anchor = enemyRoot.localPosition;
+                anchor.z = cinderDuel ? 3.8f : 6f;
+                enemyRoot.localPosition = anchor;
+            }
             var center = transform.TransformPoint(3.5f, cinderDuel ? 1.35f : 2f, 3.5f);
             fixedCamera.Frame(center, playerRoot, enemyRoot, mapId, cinderDuel ? 2.85f : 4.5f);
             fixedMap = mapId;
@@ -347,6 +356,7 @@ namespace Aetheria.PetArena.Presentation
             if (firstPlayableIcarus != null)
             {
                 playerRoot = firstPlayableIcarus.transform;
+                privateActorScale = playerRoot.localScale;
                 return;
             }
             var root = new GameObject("Icarus Evolution Reference").transform;

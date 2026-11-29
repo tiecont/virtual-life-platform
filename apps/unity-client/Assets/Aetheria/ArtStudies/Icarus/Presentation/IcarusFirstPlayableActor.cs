@@ -302,6 +302,18 @@ namespace Aetheria.Icarus
             else presentImpact?.Invoke();
         }
 
+        public void FaceCinderEntry(Vector3 opponent, Camera arenaCamera)
+        {
+            if (arenaCamera == null) return;
+            var toOpponent = Vector3.ProjectOnPlane(opponent - PracticeRoot, Vector3.up);
+            var cameraSide = Vector3.ProjectOnPlane(-arenaCamera.transform.forward, Vector3.up);
+            if (toOpponent.sqrMagnitude < .01f || cameraSide.sqrMagnitude < .01f) return;
+            // Three-quarter staging keeps the eyes readable across the board.
+            forwardFrame.localRotation = restRotation;
+            var bearing = Vector3.Slerp(cameraSide.normalized, toOpponent.normalized, .33f);
+            forwardFrame.rotation = Quaternion.FromToRotation(cameraSide.normalized, bearing) * forwardFrame.rotation;
+        }
+
         public void PlayCommittedUltimate(Vector3 target, VisualElement battleHud, bool reducedMotion, Action presentImpact)
         {
             if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)ActionCue.Ultimate) return;
