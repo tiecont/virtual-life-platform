@@ -1183,24 +1183,47 @@
       "id": "VL-171",
       "privateCinderProduction": {
         "stage": "P0 private candidate; owner H1–H4 review remains open",
-        "sourceRevision": "208a2ba89a9d78c2ddbed1a08952c4a93e7955f8",
+        "sourceRevision": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166",
         "linuxVerification": {
-          "playerBuild": "208a2ba89a9d78c2ddbed1a08952c4a93e7955f8 — Unity 6000.3.14f1 prepare and Linux build passed. Executable and packaged data match assembly.json.",
+          "playerBuild": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166. Unity 6000.3.14f1 preparation and private Linux build passed with the fitted Icarus and Pyrecrown Warden. The packer verified the executable and packaged data against assembly.json.",
           "rustBuild": "73f7a7259027871c868c1ffabf479a98f30f2baf",
-          "archive": "artifacts/icarus-first-playable/Icarus-Cinder-P0-208a2ba8-linux.tar.gz",
-          "archiveSha256": "9f1dde0dff4c2d2f49a113f0ed5187372984ee9ed053bcf8e5f9cbe7f73ea30b",
+          "archive": "artifacts/icarus-first-playable/Icarus-Cinder-P0-5ae4f6f9-linux.tar.gz",
+          "archiveSha256": "67dabbbe386ebd3813da7be446f049f7ee4f4e53a4575a1a12b4fe444327801c",
           "nativeMatch": "208a2ba8 run-4kzT4r. Authenticated level-60 Icarus swapped, cast FIRE_ZONE on 16 visible cells and lost on the following swap. Rust FINISHED, Nest CLOSED, zero rewards, final version 4. Phase 2 and Ultimate were not reached.",
           "matchEvidence": "artifacts/icarus-first-playable/qa-campaign-8f235d7d/artifacts/functional-linux-play/run-4kzT4r/icarus-cinder-verification.json",
           "interactive": "61f5cf4e private extracted package. Guest selected Icarus, observed companion in Central Plaza, entered Cinder, saw defeat and returned to Plaza using the settlement button.",
           "plazaMovement": "208a2ba8 actual Linux player, focused X11 window. Held D and W for eight seconds each through XTest. Screenshots 03, 04, 06 and 07 in qa-campaign-8f235d7d/artifacts/plaza-wasd-208 show the owner and selected Icarus moving right and then toward the rear.",
-          "portableRun": "Extracted archive passed ./start-icarus.sh --check. ./start-icarus.sh --capture completed run-PUjZPG with three native swaps, defeat and settlement using the published digest. Captured 1280×720 H.264 video and actual stereo AAC audio in cinder-portable-208a2ba8/cinder-portable-208a2ba8.mp4.",
+          "portableRun": "5ae4f6f9 extracted archive. ./start-icarus.sh --check passed. ./start-icarus.sh --capture, run-SCxAHo, admitted level-60 Icarus and rendered the new Warden. Three native swaps ended in defeat at v4. Rust FINISHED, Nest CLOSED, and the settlement credited zero rewards. The published digest remained 3869f10f06bb024cc117a8bbebccde8fec1d82dffd48a206cb03d713728fe54e. No FIRE_ZONE or Ultimate in this run.",
+          "portableFootage": "artifacts/icarus-first-playable/cinder-portable-5ae4f6f9/cinder-fight-5ae4f6f9.mp4",
           "portableFireZone": "A second launch from the extracted archive, run-CTJWkp, showed FIRE_ZONE on the active board at version 3. A swap ended the fight in defeat at version 4 and the match settled. The terminal-turn-only FIRE_ZONE capture correction has receipt-based regression coverage; these two portable runs did not exercise that branch.",
           "otherUltimate": "61f5cf4e native Ghost encounter. Server committed Ultimate and HUD returned. Separate 4.625-second focused recording with captured game audio.",
-          "localChecks": "8f235d7d Unity EditMode 108 passed, PlayMode 62 passed with two explicit skips. 6bf60e74 governance and harness 245 passed. A separate disposable PostgreSQL guest-grant check passed at the same revision."
+          "localChecks": "Unity 5ae4f6f9 EditMode 108 passed. PlayMode 62 passed and two disposable-database smoke tests skipped. Focused governance 12/12. Integration checkout governance consistency and plan summary passed, all 219 governance and 26 harness tests passed after building the workspace packages."
         },
         "sourceScope": "Private owned Icarus, fixed Cinder Warden, signed-in session, optional committed swap motion, separate FIRE_ZONE and Ultimate, synchronized impact and settlement. The published bundle controls combat.",
         "soloDifficulty": "Owner retained the fixed Warden difficulty for solo on 2026-11-29. Use the unchanged published bundle with digest 3869f10f06bb024cc117a8bbebccde8fec1d82dffd48a206cb03d713728fe54e. Level-60 solo Icarus lost all 48 measured Prismheart/Temporal simulations across six seeds and four policies. Keep private participant fixtures, measured simulations and actual outcomes separately labeled.",
         "existingArt": {"gallery":"artifacts/private-workspace/mvp-wave1/review-all.html","cards":41,"localImages":41,"warden":{"encounterId":"cinder-terraces-warden","petId":"fire-pyrecrown","reference":"artifacts/private-workspace/mvp-wave1/concepts-v2/boss-pyrecrown.png","sha256":"ee9071cdd3fdff3f7b8b329d3b9d194fb33f5451c768968702c4c2d5474240a3"},"rule":"Use the existing Pyrecrown master for Warden production. The Flow guardian supplies impact timing only. A second Gemini Warden concept requested before gallery reconciliation is redundant and excluded."},
+        "pyrecrownRework": {
+          "identity": "fire-pyrecrown",
+          "sourceReferenceSha256": "ee9071cdd3fdff3f7b8b329d3b9d194fb33f5451c768968702c4c2d5474240a3",
+          "sourceRigSha256": "b97caddd3fe76c4b38f4dcbf8156944a9ea2c7fb0be45370c971c1433cffd435",
+          "route": "Retained the existing Pyrecrown painting and the original Warden four-joint rig and Idle, Attack, Hit and Skill tracks. Reconstructed the surface locally using TripoSR and projected the painting onto camera-visible geometry. No new Pet concept or paid job.",
+          "runtimeGlbSha256": "c09a5ca0ea986d306fec987387dc5f84ea83d08f6de281d640dc37ed872dc347",
+          "runtimeTriangleCounts": [27906, 14901, 4895],
+          "sharedColorAtlas": "One 2048px atlas for all three skinned LODs. Blender 5.3 reimport found four clips. Silhouette overlap with the full mesh at the reference quarter view is 98.14%, 97.31% and 96.34%.",
+          "evidence": "artifacts/private-workspace/mvp-wave1/pyrecrown-warden-rework/private-runtime-lods-v2/runtime-receipt.json",
+          "nativeCheck": "49ae34f65b149b5ba198654beb3e9f8679f67ce5. Direct Unity 6000.3.14f1 Linux build passed. Normal authenticated Cinder encounter rendered the projected Warden, both sampled matches settled as defeats, and run-mAX63S showed 16 active FIRE_ZONE cells. Matched original and player frames: artifacts/icarus-first-playable/cinder-49ae34f6/pyrecrown-before-after.jpg.",
+          "audioCheck": "The opening phrase of Embers on the Gale was matched in two unamplified independent Cinder mixer captures at fixed sample offsets. The same half-second source excerpt correlated 0.81 and 0.87. See artifacts/icarus-first-playable/cinder-49ae34f6/score-match.json.",
+          "review": "The rear surface is inferred from the single original painting. The owner reviews this candidate in motion."
+        },
+        "handleGrip": {
+          "nativeSource": "5ae4f6f93a0ebf54bb4c07ca9820eeb3b70ed166",
+          "fit": "The central shaft beside the ruby is 18.39 by 19.03 mm inside an exposed 51.04 by 39.41 mm sleeve. The retained right-hand rig wraps the sleeve with an authored socket and 15 calibrated finger joints. The bow and hand source meshes are preserved.",
+          "calibration": "Unity 6000.3.14f1 replay of the selected pose on the actual source meshes found zero wrist, palm, finger, back-of-hand, string or ornament intersections. All five fingertips were within 1.70 to 2.10 mm of the exposed sleeve, and the thumb web was 1.65 mm away.",
+          "assembly": "artifacts/icarus-first-playable/player-5ae4f6f9/assembly.json",
+          "poseGallery": "At df96567d the private Linux review camera shows the grip from three angles at full draw. All grip, art and animation receipt fields match the packaged 5ae4f6f9 player. Rest and full draw: artifacts/icarus-first-playable/evidence/icarus-grip-5ae4f6f9.jpg. The numeric clearance is measured at rest. Owner H2 visual review is outstanding.",
+          "player": "The normal private Linux build used the original bow and wings, the calibrated grip, and the pinned Pyrecrown GLB. Its 22 palmar samples gave 3.016 mm minimum sleeve clearance. The center anchor sits 24 mm below the model origin beside the ruby. All measured contact groups were clear.",
+          "evidence": "artifacts/icarus-first-playable/evidence/grip-native-fit-04.json"
+        },
         "assetRoute": "Retain the full native body and both textured accessories for this candidate. The VRM contains mapped eye bones, zero morph targets and zero bound facial presets. For final facial performance compare an editable facial rig or a Unity Humanoid/FBX candidate against the approved portrait and speech/blink tests. Any new geometry goes through the relevant owner gate.",
         "assetEvidence": "artifacts/icarus-first-playable/provider-campaign/provider-manifest.json",
         "flow": {
