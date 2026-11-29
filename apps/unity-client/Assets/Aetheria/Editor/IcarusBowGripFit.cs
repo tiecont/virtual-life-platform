@@ -45,7 +45,33 @@ namespace Aetheria.Editor
             public Vector3 handleSectionCenterNative, handleSectionSizeNative, adjacentSectionCenterNative,
                 adjacentSectionSizeNative, stringSideNative;
             public int exposedSleeveTriangles;
+            public Vector3 handleOffsetFromPalmWorld;
         }
+
+        // Pose solved against the exact native VRM and Phoenix Bow used by the private
+        // build. The rig-local transforms keep this grip stable across clean builds.
+        static readonly Evidence PlayableCarry = new Evidence
+        {
+            bowSocketLocalPosition = new Vector3(0.0429533765f, 0.111598919f, -0.029121559f),
+            bowSocketLocalRotation = new Quaternion(0.565532379f, 0.650808202f, -0.19162565f, 0.46893648f),
+            fingerLocalRotations = new[] {
+                new Quaternion(-0.136955849f, 0.026560962f, 0.20633402f, 0.968485355f),
+                new Quaternion(-0.480989858f, -0.117730917f, -0.0686001812f, 0.866072862f),
+                new Quaternion(-0.329049576f, -0.139152168f, -0.131603305f, 0.924685687f),
+                new Quaternion(0.107366707f, 0.0461830846f, 0.00383360661f, 0.993138871f),
+                new Quaternion(-0.646367504f, -0.0950596678f, 0.0279920775f, 0.756564044f),
+                new Quaternion(-0.468879669f, 0.0331382892f, -0.0567373377f, 0.880814728f),
+                new Quaternion(-0.147304175f, -0.216180838f, -0.217063596f, 0.940452402f),
+                new Quaternion(-0.398203926f, 0.00681150111f, -0.0268452892f, 0.916878709f),
+                new Quaternion(-0.236016313f, 0.00765863048f, -0.119988425f, 0.964282336f),
+                new Quaternion(0.097614698f, 0.0128522848f, -0.0367396142f, 0.994462865f),
+                new Quaternion(-0.32712926f, -0.0919304509f, -0.165950396f, 0.925740625f),
+                new Quaternion(-0.416379659f, -0.0766423916f, -0.235164934f, 0.874900781f),
+                new Quaternion(-0.199767916f, -0.366107614f, -0.0359435856f, 0.908166314f),
+                new Quaternion(-0.12408944f, 0.0178747793f, 0.517186725f, 0.846640534f),
+                new Quaternion(-0.00598607249f, -0.0477916549f, 0.00058394746f, 0.998839218f),
+            }
+        };
 
         enum HandRegion { Wrist, Palm, Finger }
 
@@ -431,7 +457,7 @@ namespace Aetheria.Editor
             // The Tripo export keeps the original coordinates and omits the empty BowGrip node.
             var contact = new GameObject("BowHandleContact").transform;
             contact.SetParent(bow.transform, false);
-            var fit = Fit(bow, contact, vrm, wrapped: true);
+            var fit = Fit(bow, contact, vrm, PlayableCarry, wrapped: true);
             contact.position = fit.riserCenter;
 
             var bindings = new List<EditorCurveBinding>();
@@ -628,6 +654,7 @@ namespace Aetheria.Editor
                     adjacentSectionCenterNative = adjacentBounds.center, adjacentSectionSizeNative = adjacentBounds.size,
                     stringSideNative = stringSide,
                     exposedSleeveTriangles = wrapped ? riserFaces.Length : 0,
+                    handleOffsetFromPalmWorld = World(center) - hand.palmCenter,
                     bowLengthMeters = (source.Max(p => p.y) - source.Min(p => p.y)) * model.transform.lossyScale.y,
                     riserPlacementErrorMeters = Vector3.Distance(target, World(center)),
                 };
@@ -640,6 +667,24 @@ namespace Aetheria.Editor
                 var posedBody = source.Select(World).ToArray();
                 var contact = MeasureCrossings(hand.Surface(points), posedBody);
                 MeasureGaps(contact, points, posedBody, true);
+                if (wrapped)
+                {
+                    var observed = World(center) - hand.palmCenter;
+                    float outward = Vector3.Dot(observed, hand.normal) - palmDepth +
+                        approachSection.Min(p => Vector3.Dot(World(p) - World(center), hand.normal));
+                    float along = Vector3.Dot(observed, hand.across);
+                    float ahead = Vector3.Dot(observed, hand.distal);
+                    float tilt = Vector3.SignedAngle(hand.across,
+                        Vector3.ProjectOnPlane(model.transform.up, hand.normal), hand.normal);
+                    var baseRotation = Quaternion.AngleAxis(tilt, hand.normal) * Quaternion.LookRotation(-hand.distal, hand.across);
+                    float roll = Vector3.SignedAngle(baseRotation * Vector3.forward, model.transform.forward, model.transform.up);
+                    var desiredInHand = fixedPose.bowSocketLocalPosition +
+                        fixedPose.bowSocketLocalRotation * Vector3.Scale(center + markerLocal, model.transform.localScale);
+                    // Fixed evidence reports the replay error of the native anchor,
+                    // rather than reconstructing a target from an obsolete search.
+                    return Report(null, contact, outward, along, ahead, 0, tilt, roll,
+                        model.transform.parent.TransformPoint(desiredInHand));
+                }
                 return Report(null, contact, fixedPose.outwardAdjustmentMeters, fixedPose.placementAlongGripMeters,
                     fixedPose.placementAheadOfPalmMeters, fixedPose.fingerCurlDegrees, fixedPose.bowTiltDegrees, fixedPose.bowRollDegrees,
                     Target(fixedPose.outwardAdjustmentMeters, fixedPose.placementAlongGripMeters, fixedPose.placementAheadOfPalmMeters));
