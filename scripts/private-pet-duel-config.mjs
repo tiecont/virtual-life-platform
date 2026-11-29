@@ -12,9 +12,6 @@ export async function privatePetDuelBundle(root) {
     ...shared,
     configId: patch.configId,
     damage: { ...shared.damage, ...patch.damage },
-    pets: shared.pets.map(pet => patch.privateDuel.petIds.includes(pet.id)
-      ? { ...pet, maxHp: patch.maxHp[pet.id] }
-      : pet),
     privateDuel: patch.privateDuel,
   };
 }
