@@ -115,8 +115,7 @@ namespace Aetheria.PetArena.Presentation
             var expired = remaining == 0;
             var canActNow = view.ActiveSeat == view.You && !expired;
             var reading = sharedBoardRead is { IsCompleted: false };
-            if (!view.Terminal && (!canActNow || view.Phase == "playing") &&
-                session.NeedsRefresh && !session.HasPendingCommand && !reading)
+            if (!view.Terminal && !canActNow && session.NeedsRefresh && !session.HasPendingCommand && !reading)
             {
                 _ = RecoverAsync(renewal: true);
                 return;
@@ -128,13 +127,17 @@ namespace Aetheria.PetArena.Presentation
             nextRefresh = Time.unscaledTime + 1f;
             // Idle players can discover a closed transport through the projection read,
             // including the active seat while it waits for the player's choice.
-            sharedBoardRead = ReadSharedBoardAsync();
+            sharedBoardRead = ReadSharedBoardAsync(renewAdmission: canActNow && session.NeedsRefresh);
         }
 
-        private async System.Threading.Tasks.Task ReadSharedBoardAsync()
+        private async Task ReadSharedBoardAsync(bool renewAdmission)
         {
             var current = session;
-            try { await current.RefreshAsync(); }
+            try
+            {
+                if (renewAdmission) await current.ReconnectAsync();
+                else await current.RefreshAsync();
+            }
             catch (NativeFailure failure) when (failure.Reason == Failure.Busy) { }
             catch (NativeFailure)
             {
