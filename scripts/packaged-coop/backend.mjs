@@ -151,6 +151,14 @@ try{
  if(sharedRng){
   assert.equal(bundle.schemaVersion,6);
   fire.requiredRoomPoints=0;
+  if(forceFourRecovery){
+   // A disposable recovery fixture must leave all four starter Pets alive
+   // long enough to each submit an input on both sides of the restart.
+   fire.attack=1;
+   fire.attackModel.baseDamage=1;
+   fire.attackModel.perRoundDamage=0;
+   fire.attackModel.minimumDamage=1;
+  }
  }else{
   // Historical captures use the elemental QA publication at content revision 4.
   bundle.contentRevision=isFunctional?bundle.contentRevision+1:4;

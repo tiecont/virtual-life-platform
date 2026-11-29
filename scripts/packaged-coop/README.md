@@ -97,7 +97,9 @@ inputs. Set it to `2` to stop and restart the disposable runtime after that
 cycle. The recovery report ties each observed Reconnect click to a fresh
 admission, verifies that the durable board version, audit hash and RNG cursor
 are identical after recovery, then checks a second cycle of End Turn inputs.
-The live match keeps its original 15-second turn deadline.
+The disposable recovery fixture lowers Warden damage to keep all four
+starter Pets alive across both cycles. The live match keeps its original
+15-second turn deadline.
 
 For a longer schema 6 HUD sample, use `PACKAGED_QA_SCOPE=feedback` with
 `PACKAGED_QA_BOARD=shared-rng`. After the regular opening checks, the three
