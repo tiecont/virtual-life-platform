@@ -101,7 +101,9 @@ function journalFingerprint(row,matchId,action){
   header.writeUInt32BE(values.length,1);
   return Buffer.concat([header,...values]);
  };
- const canonicalAction=action.kind==='endTurn'?number(3,7):action.kind==='start'?text('start'):list([1,action.first,action.second].map(cell=>number(3,cell)));
+ const canonicalAction=action.kind==='endTurn'?number(3,7):action.kind==='start'?text('start'):
+  action.kind==='expireTurn'?list([number(3,8),number(3,action.turn)]):
+  list([1,action.first,action.second].map(cell=>number(3,cell)));
  const payload=list([text(row.actor),uuid(matchId),uuid(row.command),number(2,row.epoch),number(2,row.version-1),canonicalAction]);
  return createHash('sha256').update(Buffer.from('VL-CANON\x01')).update(list([text('vl.command.v1'),payload])).digest('hex');
 }
@@ -358,7 +360,7 @@ try{
   facts.scenarios.push('four-actual-packaged-clients-consumed-session-bound-tickets-and-rendered-the-shared-board');
   if(rotating){
    const turns=[];
-   const turnCount=forceFourRecovery?8:4;
+   const turnCount=forceFourRecovery?9:4;
    async function allClientsObserved(marker){
     await Promise.all(seats.map(({seat})=>waitForFile('client-'+seat+'/'+marker,forceFourRecovery?100:500)));
    }
@@ -405,13 +407,16 @@ try{
     const version=turn+2;
     const row=await until(receiptQuery,[allocation.match_id,version]);
     const window=receiptWindow(row,turn+1);
-    if(row.actor!==account_id||row.fingerprint!==journalFingerprint(row,allocation.match_id,{kind:'endTurn'})){
+    const heldExpiry=forceFourRecovery&&turn===4;
+    const action=heldExpiry?{kind:'expireTurn',turn}:{kind:'endTurn'};
+    const issuer=heldExpiry?'00000000-0000-0000-0000-000000000000':account_id;
+    if(row.actor!==issuer||row.fingerprint!==journalFingerprint(row,allocation.match_id,action)){
      await json('four-rotation-unexpected-receipt.json',{...window,expectedIssuerSeat:seat,
       observedIssuerSeat:seats.find(seat=>seat.account_id===row.actor)?.seat??null,
       commandId:row.command, fingerprint:row.fingerprint});
-     throw Error('Expected a committed End Turn from seat '+seat+' at version '+version);
+     throw Error('Expected '+action.kind+' at version '+version+' for seat '+seat);
     }
-    turns.push({...window,issuerSeat:seat,commandId:row.command,fingerprint:row.fingerprint});
+    turns.push({...window,issuerSeat:heldExpiry?null:seat,action:action.kind,commandId:row.command,fingerprint:row.fingerprint});
     await json('four-turn-'+window.turn+'.json',window);
     if(forceFourRecovery&&window.turn===4){
      await allClientsObserved('handoff-4.json');

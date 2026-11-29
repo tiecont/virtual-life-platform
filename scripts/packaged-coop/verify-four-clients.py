@@ -72,7 +72,7 @@ assert acceptance['distinctTickets'] >= 4
 assert acceptance['startVersion'] == 1
 rotation_mode = os.environ.get('PACKAGED_QA_FOUR_ROTATION')
 forced_recovery = rotation_mode == '2'
-turn_count = 8 if forced_recovery else 4
+turn_count = 9 if forced_recovery else 4
 opening_started = acceptance['openingStartedUnixMs']
 opening_ended = acceptance['openingEndedUnixMs']
 assert 0 < opening_ended - opening_started <= 15_000
@@ -117,7 +117,8 @@ assert clients[0]['assignedSeat'] == 0
 if rotation_mode in ('1', '2'):
     rotation = json.loads((run/'four-rotation-journal.json').read_text())
     assert rotation['matchId'] == acceptance['matchId']
-    assert [row['issuerSeat'] for row in rotation['turns']] == list(range(4)) * (turn_count // 4)
+    issuers = [0, 1, 2, 3, None, 1, 2, 3, 0] if forced_recovery else [0, 1, 2, 3]
+    assert [row['issuerSeat'] for row in rotation['turns']] == issuers
     assert [row['version'] for row in rotation['turns']] == list(range(2, turn_count + 2))
     assert len({row['commandId'] for row in rotation['turns']}) == turn_count
     windows = [clients]
@@ -175,9 +176,13 @@ if rotation_mode in ('1', '2'):
                 submissions[turn] = entry
             else:
                 recoveries.append(entry)
-    assert set(submissions) == set(range(turn_count))
+    assert set(submissions) == {turn for turn, issuer in enumerate(issuers) if issuer is not None}
     for turn, row in enumerate(rotation['turns']):
-        row['input'] = submissions[turn]
+        if turn in submissions:
+            row['input'] = submissions[turn]
+    if forced_recovery:
+        held, expired = rotation['turns'][3:5]
+        assert expired['action'] == 'expireTurn' and expired['startedUnixMs'] >= held['deadlineUnixMs']
     if forced_recovery:
         recovery = json.loads((run/'four-forced-recovery.json').read_text())
         assert recovery['matchId'] == acceptance['matchId']
@@ -202,11 +207,11 @@ if rotation_mode in ('1', '2'):
                     assert image.format == 'PNG' and list(image.size) == expected_size
             assert windows[4][slot]['capturedUnixMs'] <= recovery['stoppedUnixMs'] <= offline['captureStartedUnixMs']
             assert offline['capturedUnixMs'] <= recovery['restartedUnixMs']
-            assert recovery['restartedUnixMs'] <= click['clickedUnixMs'] <= admit_at <= joined['captureStartedUnixMs']
+            assert recovery['restartedUnixMs'] <= click['clickedUnixMs'] <= admit_at <= joined['capturedUnixMs']
             assert (joined['turn'], joined['activeSeat']) == (4, 0)
             assert list(populated_board(local/joined['picture']) or []) == joined['bounds']
-            assert joined['capturedUnixMs'] < rotation['turns'][4]['startedUnixMs']
-            assert joined['capturedUnixMs'] <= submissions[4 + seat]['clickedUnixMs']
+            assert joined['capturedUnixMs'] < rotation['turns'][3]['deadlineUnixMs']
+            assert joined['capturedUnixMs'] <= submissions[seat + 4 if seat else 8]['clickedUnixMs']
             recovery['clients'].append({'seat': seat, 'input': click, 'after': joined})
         acceptance['forcedRecovery'] = recovery
     for slot in {entry['clientSlot'] for entry in recoveries}:

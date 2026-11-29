@@ -552,7 +552,7 @@ elif stage == 'four-battle':
         inputs = output/'rotation-input.json'
         write_marker(inputs, clicks)
         previous = None
-        turn_count = 8 if forced_recovery else 4
+        turn_count = 9 if forced_recovery else 4
         for turn in range(turn_count + 1):
             window_path = output.parent/f'four-turn-{turn}.json'
             until = previous['deadlineUnixMs'] + 2_000 if previous else now_ms() + 15_000
@@ -568,7 +568,7 @@ elif stage == 'four-battle':
             deadline = window['deadlineUnixMs']
             marker = 'board.json' if turn == 0 else f'handoff-{turn}.json'
             filename = '09-native-jewel-board.png' if turn == 0 else f'10-team-turn-{turn}.png'
-            owner = turn < turn_count and assigned == turn % 4
+            owner = turn < turn_count and assigned == turn % 4 and not (forced_recovery and turn == 4)
             markers = [output.parent/f'client-{slot}'/marker for slot in range(4)]
             observed = None
             while now_ms() < deadline:
