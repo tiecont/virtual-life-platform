@@ -11,7 +11,32 @@
       "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
       "approvalReceiptPath": "specs/pet-arena/icarus-art-direction.md",
       "approvalReceiptSha256": "c28a979293102dd045f669e3bb609e7155f0867c8a7f82da2b358e6e68402d09",
-      "approvalScope": "Original development body"
+      "approvalScope": "Original development body",
+      "nativeVisuals": {
+        "triangles": 101991,
+        "baseColorDimensions": [
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ]
+      }
     },
     {
       "id": "wings",
@@ -31,7 +56,16 @@
         }
       ],
       "providerTaskId": "01a222bc-3040-7e55-a413-ddd015bbb1c5",
-      "providerModelId": "01a222bc-cc44-7d15-a27c-74963b429a8d"
+      "providerModelId": "01a222bc-cc44-7d15-a27c-74963b429a8d",
+      "nativeVisuals": {
+        "triangles": 17782,
+        "baseColorDimensions": [
+          [
+            4096,
+            4096
+          ]
+        ]
+      }
     },
     {
       "id": "bow",
@@ -51,7 +85,20 @@
         }
       ],
       "providerTaskId": "01a222bc-ad76-770c-8e58-3ea1ea698ccb",
-      "providerModelId": "01a222bd-6397-74f9-aaad-c93976c36cca"
+      "providerModelId": "01a222bd-6397-74f9-aaad-c93976c36cca",
+      "nativeVisuals": {
+        "triangles": 4989,
+        "baseColorDimensions": [
+          [
+            4096,
+            4096
+          ],
+          [
+            512,
+            512
+          ]
+        ]
+      }
     }
   ]
 }
