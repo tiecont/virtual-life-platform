@@ -10895,7 +10895,7 @@
         "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-w2nMkGce/four-client-acceptance.json",
         "result": "PASS. Four actual Linux windows, four accounts and scoped sessions. Each seat ended a turn, the runtime restarted at v5, and the recovered journal preserved its version, audit hash, RNG cursor and content hash. After four fresh admissions and a native deadline expiry at v6, the four seats entered another full rotation. Seat 1 cast Ember Lance to win at v11. Each account received one row awarding 250 AP, 120 coins and 90 Pet EXP. Four saved screens show Rewards received.",
         "fixture": "The disposable Admin-published configuration reduced Warden health and damage and allowed Ember Lance with zero mana. The original 15-second deadline, reward amounts and Water host threshold were retained.",
-        "remaining": "Four-window forced recovery through Fire victory, individual settlement and normal return to the Water hosting gate passed on 16002d01. Prove the stricter action before the original turn expires. Natural earned progression to 5000 AP, four-window Water admission and Water settlement remain open. Fire-to-Water on a deliberately unlocked fixture is separate evidence.",
+        "remaining": "Submitting before expiry of the held v5 turn remains open. One Fire first-clear awards 250 AP toward the 5000 AP required to host the Water Warden. Natural Water progression and four-window Water settlement remain open."
       },
       "fourNativeRestart": {
         "playerRevision": "5a737a3c",
@@ -10929,7 +10929,7 @@
         "Run the packaged Linux executable in the licensed build environment."
       ],
       "workstream": "D3-B",
-      "remaining": "8ad6e6e6 packaged Fire and Water regular starts and swaps passed after fixing camera initialization. On 4fea54bb a disposable Admin fixture unlocked Water only after both Fire wins settled through Rust and Nest. On 8c69d12c a 1280×720 packaged four-seat acceptance run restored the functional board, won Fire v37, awarded each seat once, upgraded Emberglass to level 2, and admitted four seats to Water with the equipped +5 HP. Uses a disposable acceptance balance profile. On 824ea699 the host started and swapped in Water (v1/v2); the four-seat allocation retained the upgraded Core and all 64 jewels. Verify full Water settlement on authored campaign balance and hosted CI.",
+      "remaining": "Four-window forced recovery through Fire victory, individual settlement and normal return to the Water hosting gate passed on 16002d01. Prove the stricter action before the original turn expires. Natural earned progression to 5000 AP, four-window Water admission and Water settlement remain open. Fire-to-Water on a deliberately unlocked fixture is separate evidence.",
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
