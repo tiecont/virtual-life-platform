@@ -14,8 +14,8 @@ function fixture(t, registry) {
   t.after(() => rmSync(cwd, { recursive: true, force: true }))
   const scripts = join(cwd, 'scripts', 'engineering-harness')
   mkdirSync(scripts, { recursive: true })
-  const files = ['state.mjs', 'state-contract.mjs', 'state-store.mjs', 'state-portable.mjs']
-  if (registry) files.push('state-execution.mjs', 'execution-contract.mjs')
+  const files = ['state.mjs', 'state-contract.mjs', 'state-store.mjs', 'state-portable.mjs',
+    'state-execution.mjs', 'execution-contract.mjs', 'icarus-evidence.mjs']
   for (const file of files) {
     copyFileSync(new URL(`../../scripts/engineering-harness/${file}`, import.meta.url), join(scripts, file))
   }
@@ -288,4 +288,160 @@ test('requires pinned route stages, configured workflow input and an explicit ow
   rejects(clone()('import', JSON.stringify(call('export', 'candidate'))), 'INVALID_STATE', /evidence is missing/)
   const ceased = update(4, { status: 'IN_PROGRESS', execution: { stage: 'review' } })
   assert.deepEqual(ceased.task.execution.results, [migration])
+})
+
+const nativeRouteId = 'icarus-first-playable'
+const nativeGate = 'icarus-native-source'
+const runtimeGate = 'icarus-runtime-selection'
+const renderedGate = 'icarus-rendered-review'
+const nativeOwnerGate = 'icarus-owner-review'
+const nativeGateDefinitions = {
+  [nativeGate]: { kind: 'technical', stage: 'validate', evidenceContract: nativeGate },
+  [runtimeGate]: { kind: 'technical', stage: 'validate', evidenceContract: runtimeGate },
+  [renderedGate]: { kind: 'review', stage: 'review', evidenceContract: renderedGate },
+  [nativeOwnerGate]: { kind: 'owner', stage: 'review', evidenceContract: nativeOwnerGate },
+}
+const nativeRegistry = {
+  ...registry,
+  routes: { ...registry.routes, [nativeRouteId]: {
+    ...registry.routes.delivery, gates: Object.keys(nativeGateDefinitions),
+  } },
+  gates: { ...registry.gates, ...nativeGateDefinitions },
+  supersededCheckpoints: { legacy: { route: nativeRouteId, tasks: ['wing'] } },
+}
+const hash = content => createHash('sha256').update(content).digest('hex')
+function commit(git, subject) {
+  git('add', '.')
+  git('-c', 'core.hooksPath=/dev/null', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test',
+    'commit', '--allow-empty', '--no-gpg-sign', '-m', subject)
+  return git('rev-parse', 'HEAD')
+}
+
+test('current Icarus owner policy retires obsolete tasks without erasing previous checkpoints', (t) => {
+  const { cwd, call, run, git } = fixture(t, registry)
+  call('init', 'legacy', JSON.stringify(plan([task('wing'), task('unrelated')])))
+  call('update', 'legacy', '1', 'wing', '{"status":"IN_PROGRESS","remainingActions":["Resume historical LOD"]}')
+  const portable = call('export', 'legacy')
+  writeFileSync(join(cwd, 'config', 'engineering-execution.json'), JSON.stringify(nativeRegistry))
+  commit(git, 'owner policy')
+  const recovered = call('recover', 'legacy', 'wing')
+  assert.deepEqual(recovered.superseded, [{ id: 'wing', route: nativeRouteId }])
+  assert.deepEqual(recovered.active, [])
+  assert.deepEqual(recovered.ready, ['unrelated'])
+  assert.deepEqual(recovered.task.remainingActions, ['Resume historical LOD'])
+  assert.deepEqual(call('verify', JSON.stringify(portable)).superseded, recovered.superseded)
+  assert.deepEqual(call('list').runs[0].superseded, recovered.superseded)
+  rejects(run('update', 'legacy', '2', 'wing', '{"remainingActions":["Change budget"]}'), 'INVALID_STATE', /current owner policy supersedes/)
+  const blocked = call('update', 'legacy', '2', 'wing', '{"status":"BLOCKED","blockers":["Owner preservation decision"]}')
+  assert.equal(blocked.task.status, 'BLOCKED')
+})
+
+test('Icarus first playable binds native inputs, packaged runtime, independent rendered review and owner decision', (t) => {
+  const { cwd, revision: ownerDecisionRevision, call, run, git } = fixture(t, nativeRegistry)
+  function artifact(path, content) {
+    const encoded = typeof content === 'string' || Buffer.isBuffer(content) ? content : JSON.stringify(content)
+    mkdirSync(join(cwd, path, '..'), { recursive: true })
+    writeFileSync(join(cwd, path), encoded)
+    return { path, sha256: hash(encoded) }
+  }
+  const approvalReceipt = artifact('config/source-provenance.txt', 'native original proof\n')
+  const approvalReceiptRevision = commit(git, 'source provenance')
+  const approvedMasters = ['body', 'wings', 'bow'].map(id => {
+    const source = artifact(`artifacts/masters/${id}.bin`, `native ${id}\n`)
+    const unityInput = id === 'body' ? artifact('apps/unity-client/Assets/Icarus.vrm', 'native body\n') : source
+    return { id, master: source, unityInput }
+  })
+  const experimental = artifact('artifacts/trials/wing-lod.bin', 'optimized wing')
+  const equivalenceReceipt = artifact('artifacts/trials/equivalence.json', {
+    schemaVersion: 1, sourceSha256: approvedMasters[1].master.sha256, outputSha256: experimental.sha256,
+    verified: { topology: true, uvs: true, normals: true, materialAssignments: true, textureContent: true, restPose: true },
+  })
+  const pin = ({ id, master }) => ({
+    id, sha256: master.sha256, approvalReceiptSha256: approvalReceipt.sha256,
+    approvalReceiptPath: approvalReceipt.path, approvalReceiptRevision,
+    ...(id === 'wings' ? { losslessAdaptations: [
+      { method: 'wing-feather-decimation', sha256: experimental.sha256, equivalenceReceiptSha256: equivalenceReceipt.sha256 },
+    ] } : {}),
+  })
+  artifact('config/icarus-first-playable-sources.json', {
+    schemaVersion: 1, ownerDecisionRevision, assets: approvedMasters.map(pin),
+  })
+  artifact('config/icarus-first-playable-rejections.json', {
+    schemaVersion: 1, ownerDecisionRevision, methods: [{ id: 'wing-feather-decimation' }],
+  })
+  const revision = commit(git, 'first-playable candidate')
+  const current = call('start', 'playable', JSON.stringify(plan([task('native', { execution: { route: nativeRouteId } })])))
+  assert.equal(current.schemaVersion, 2)
+  const update = (version, patch, invoke = call) => invoke('update', 'playable', String(version), 'native', JSON.stringify(patch))
+  update(1, { status: 'IN_PROGRESS', execution: { stage: 'validate' } })
+
+  const checks = [{ name: 'Unity import', status: 'PASS' }]
+  const receipt = (id, content, extra) => ({ id, status: 'PASS', revision, evidence: artifact(`artifacts/${id}.json`,
+    { schemaVersion: 1, gate: id, revision, status: 'PASS', ...content }), ...extra })
+  const nativeProof = (assets = approvedMasters) => receipt(nativeGate, { checks, ownerDecisionRevision, assets })
+  const runtime = (native, selectedAssets, mode = 'packaged-player') => {
+    const executable = artifact('artifacts/playable.x86_64', Buffer.from('7f454c46', 'hex'))
+    const observation = artifact('artifacts/player-runtime.json', {
+      schemaVersion: 1, revision, mode, executableSha256: executable.sha256, selectedAssets,
+    })
+    return receipt(runtimeGate, { checks, executable, observation, nativeReceiptSha256: native.evidence.sha256 })
+  }
+  const observe = assets => assets.map(({ id, unityInput }) => ({ id, sha256: unityInput.sha256 }))
+  const wrong = approvedMasters.map(asset => asset.id === 'wings' ? { ...asset, unityInput: experimental } : asset)
+  rejects(update(2, { execution: { results: [receipt(nativeGate, { checks })] } }, run), 'INVALID_STATE', /typed evidence/)
+  rejects(update(2, { execution: { results: [nativeProof(wrong)] } }, run), 'INVALID_STATE', /Unity input must match/)
+  const rejected = wrong.map(asset => asset.id === 'wings' ? { ...asset,
+    adaptation: { method: 'wing-feather-decimation', equivalenceReceipt } } : asset)
+  rejects(update(2, { execution: { results: [nativeProof(rejected)] } }, run), 'INVALID_STATE', /rejected method/)
+
+  const native = nativeProof()
+  const attemptRuntime = (selected, mode) => ({
+    execution: { stage: 'review', results: [native, runtime(native, selected, mode)] },
+  })
+  rejects(update(2, attemptRuntime(observe(wrong)), run), 'INVALID_STATE', /runtime assets differ/)
+  rejects(update(2, attemptRuntime(observe(approvedMasters), 'unity-import'), run), 'INVALID_STATE', /packaged player observation/)
+  const goodRuntime = runtime(native, observe(approvedMasters))
+  update(2, { execution: { stage: 'review', results: [goodRuntime, native] } })
+
+  const matchedSettings = { camera: true, lighting: true, pose: true, resolution: [1920, 1080] }
+  const captures = ['source-vs-import', 'source-vs-assembly', 'front', 'rear', 'side', 'three-quarter',
+    'face-hair', 'hands-bow', 'thighs-garment', 'wing-spread', 'wing-intermediate', 'wing-fold',
+    'continuous-motion', 'gameplay', 'return-to-rest'].map(kind => ({
+    kind, evidence: artifact(`artifacts/captures/${kind}`, Buffer.concat([
+      Buffer.from(kind === 'continuous-motion' || kind === 'gameplay' ? '0000000866747970' : '89504e470d0a1a0a', 'hex'),
+      Buffer.from(kind),
+    ])),
+  }))
+  const visual = (mode, defects = [], scenes = captures) => receipt(renderedGate, {
+    mode, defects, captures: scenes, matchedSettings, reviewer: 'Independent QA', summary: 'Reviewed rendered output',
+    runtimeReceiptSha256: goodRuntime.evidence.sha256,
+  })
+  const attemptVisual = review => ({ execution: { results: [native, goodRuntime, review] } })
+  rejects(update(3, attemptVisual(visual('SELF_REVIEW')), run), 'INVALID_STATE', /independent inspection/)
+  rejects(update(3, attemptVisual(visual('INDEPENDENT', ['Anatomy distorted despite lower intersection counts'])), run),
+    'INVALID_STATE', /unresolved visual defects/)
+  rejects(update(3, attemptVisual(visual('INDEPENDENT', [], captures.filter(({ kind }) => kind !== 'gameplay'))), run),
+    'INVALID_STATE', /every mandated comparison/)
+  const stillOnly = captures.map(capture => capture.kind === 'gameplay' ? { ...capture,
+    evidence: artifact('artifacts/captures/gameplay-still.png', Buffer.from('89504e470d0a1a0a99', 'hex')) } : capture)
+  rejects(update(3, attemptVisual(visual('INDEPENDENT', [], stillOnly)), run),
+    'INVALID_STATE', /requires actual video evidence/)
+  const rendered = visual('INDEPENDENT')
+  const owner = (visualReceiptSha256) => receipt(nativeOwnerGate, {
+    decision: 'APPROVED', reference: 'Owner playback review', visualReceiptSha256,
+  }, { approval: 'APPROVED' })
+  const handoff = { summary: 'Exact first-playable evidence', revision, files: [], checks }
+  const finish = (approval) => ({ status: 'REVIEW', handoff,
+    execution: { stage: 'handoff', results: [native, goodRuntime, rendered, approval] } })
+  rejects(update(3, finish(owner(digest)), run), 'INVALID_STATE', /exact rendered-review receipt/)
+  assert.equal(update(3, finish(owner(rendered.evidence.sha256))).task.status, 'REVIEW')
+
+  const newRevision = commit(git, 'change after review')
+  rejects(update(4, { status: 'IN_PROGRESS', execution: { revision: newRevision } }, run),
+    'INVALID_STATE', /execution revision/)
+  artifact('config/icarus-first-playable-rejections.json', {
+    schemaVersion: 1, ownerDecisionRevision, methods: [{ id: 'wing-feather-decimation' }, { id: 'hidden-body' }],
+  })
+  commit(git, 'superseding owner policy')
+  rejects(update(4, { status: 'DONE', remainingActions: [] }, run), 'INVALID_STATE', /current committed owner policy/)
 })

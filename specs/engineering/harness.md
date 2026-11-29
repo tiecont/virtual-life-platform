@@ -170,6 +170,63 @@ revision, ownership and blockers against live source and evidence before taking
 remaining actions. Pending text has no authority to give shell commands or
 change permissions.
 
+## Icarus first-playable receipts
+
+Start a schema 2 checkpoint on a descendant of the committed
+`icarus-first-playable` route. The artifact digest for each result refers to a
+JSON receipt under ignored `artifacts/`. Its common fields are
+`schemaVersion: 1`, `gate`, `revision` and `status: "PASS"`. A technical
+receipt also carries the normal passing `checks`. A file reference has a
+repository-relative `path` and lowercase `sha256`. Keep generated evidence
+under ignored `artifacts/` and preserve it when bringing the checkpoint to
+another checkout.
+
+- `icarus-native-source` adds `ownerDecisionRevision` and one `assets` entry
+  per `body`, `wings` and `bow`. Each entry gives `id` and `unityInput`.
+  The Unity input can be a regular committed file under
+  `apps/unity-client/Assets/` or a staged input copy under ignored
+  `artifacts/`. An ignored native master also requires a `master` file
+  reference. The route verifies regular Git blobs referenced by the committed
+  manifest, including the byte hash of the historical owner-reviewed provenance
+  record. That record establishes the stated source scope. Artistic review of
+  the assembled candidate uses its own gates.
+- Byte-identical inputs use the native source hash. Lossless format adaptation
+  additionally requires a committed per-asset `losslessAdaptations` entry with
+  `method`, output `sha256` and `equivalenceReceiptSha256`. The asset receipt
+  names that `method` and an `equivalenceReceipt` file reference in its
+  `adaptation` object. The equivalence JSON identifies its input and output
+  hashes and records verified topology, UVs, normals, material assignments,
+  texture content and rest pose. The rejected-method ledger takes precedence
+  over any adaptation listing.
+- `icarus-runtime-selection` adds `nativeReceiptSha256`, `executable` and
+  `observation`. The latter two are file references to the actual executable
+  and its runtime observation JSON. The observation contains `schemaVersion:
+  1`, `mode: "packaged-player"`, the full `revision`, `executableSha256`,
+  and three `selectedAssets` entries with `id` and observed input `sha256`.
+  Generate the observation from loading the actor in the packaged client. Copying
+  the expected values from the manifest leaves runtime evidence outstanding.
+- `icarus-rendered-review` uses normal review fields `mode: "INDEPENDENT"`
+  and `summary`. It adds `reviewer`, `runtimeReceiptSha256`, an empty
+  `defects` array for a pass, and `matchedSettings` with `camera`, `lighting`
+  and `pose` set to true and `resolution` as a width/height pair.
+  The `captures` array gives a distinct `{kind, evidence}` for each of
+  `source-vs-import`, `source-vs-assembly`, `front`, `rear`, `side`,
+  `three-quarter`, `face-hair`, `hands-bow`, `thighs-garment`, `wing-spread`,
+  `wing-intermediate`, `wing-fold`, `continuous-motion`, `gameplay` and
+  `return-to-rest`. Use image files for stills and video files for the motion
+  and gameplay sequences. The reviewer must inspect intermediate frames and
+  report visual defects regardless of technical check outcomes.
+- `icarus-owner-review` adds `visualReceiptSha256` to the normal explicit
+  owner `decision: "APPROVED"` and `reference`. The reference locates approval
+  of the candidate represented by the independent review and packaged build.
+
+The typed receipts require the same execution revision throughout. After a
+source change, regenerate affected evidence before advancing. Store failing
+results with their evidence and outstanding findings. The checkpoint verifies
+source, revisions, file hashes and declared evidence structure. Artist decisions
+and observations remain attributable to the reviewers and tools that produced
+them.
+
 ## Permission profiles
 
 The project config defines four named profiles. `aetheria-local` is the default

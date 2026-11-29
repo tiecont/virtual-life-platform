@@ -2,6 +2,12 @@
   "version": 2,
   "contract": "specs/engineering/execution.md",
   "scopedRules": ["apps/portal-web/AGENTS.md", "scripts/engineering-harness/AGENTS.md"],
+  "supersededCheckpoints": {
+    "character-performance-cinematic": {
+      "route": "icarus-first-playable",
+      "tasks": ["showcase", "wing", "bow", "qa"]
+    }
+  },
   "skills": {
     "aetheria-engineering-harness": ".agents/skills/aetheria-engineering-harness/SKILL.md",
     "aetheria-hero-character-vrm": ".agents/skills/aetheria-hero-character-vrm/SKILL.md",
@@ -13,6 +19,7 @@
     "validate": "Run the mandatory technical checks and the task-specific acceptance tests.",
     "review": "Diagnose failures, refine and revalidate; inspect candidate evidence and resolve required review gates.",
     "handoff": "Record exact source, actual results, limitations, blockers and the next authorized action.",
+    "icarus-native": "Verify the exact retained Charakuru VRM and textured Tripo accessories with the current owner decision and native import evidence.",
     "hero-intake": "Confirm identity, source hashes, authorized reference and provider permissions before submission.",
     "hero-views": "Register the verified views through the installed Charakuru workflow and obtain the reference review.",
     "hero-mesh": "Select the owner-reviewed Smart Mesh before segmentation, UV and texturing.",
@@ -40,6 +47,10 @@
     "unity-player": {"kind":"technical","stage":"validate","description":"Capture actual built-player behavior for affected user flows. Apply named platform and performance qualification when the task requires it."},
     "visual-evidence": {"kind":"review","stage":"review","description":"Review actual implementation captures alongside approved references. For animated work include motion, contacts and transitions. Report observed defects and capture conditions."},
     "visual-acceptance": {"kind":"owner","stage":"review","description":"Obtain owner acceptance for the exact visual or product candidate and artifacts."},
+    "icarus-native-source": {"kind":"technical","stage":"icarus-native","evidenceContract":"icarus-native-source","description":"Verify the committed native source hashes, provenance receipts, and the exact input selected for each Unity asset. Count measurements are diagnostic."},
+    "icarus-runtime-selection": {"kind":"technical","stage":"validate","evidenceContract":"icarus-runtime-selection","description":"Verify the packaged executable and its observed body, wings and bow selection at the same source revision."},
+    "icarus-rendered-review": {"kind":"review","stage":"review","evidenceContract":"icarus-rendered-review","description":"Require independent inspection of matched actual renders, intermediate motion and gameplay of the measured executable, with appearance defects resolved."},
+    "icarus-owner-review": {"kind":"owner","stage":"review","evidenceContract":"icarus-owner-review","description":"Require the owner decision for the exact independent visual review and executable. H1–H4 remain separate for production."},
     "hero-intake": {"revisionPolicy":"stage","kind":"technical","stage":"hero-intake","description":"Check H0 identity, hash, provenance and provider permissions. Run the required structural intake for the selected asset."},
     "hero-views": {"revisionPolicy":"stage","kind":"owner","stage":"hero-views","description":"Obtain the Charakuru reference and registered-view review before geometry."},
     "hero-mesh": {"revisionPolicy":"stage","kind":"owner","stage":"hero-mesh","description":"Obtain Smart Mesh selection before dependent processing."},
@@ -100,6 +111,15 @@
       "references":["apps/unity-client/README.md","specs/acceptance/wave-d4-production-acceptance.md","specs/acceptance/character-visual-fidelity.md"],
       "stages":["scope","implement","validate","review","handoff"],
       "gates":["unity-editor","unity-player","visual-evidence"]
+    },
+    "icarus-first-playable": {
+      "summary":"Private first-playable Icarus with retained native geometry, anatomy, textures and materials",
+      "tags":["icarus first playable","full fidelity","icarus native","visual preservation"],
+      "paths":["config/icarus-first-playable-sources.json"],
+      "skills":[".agents/skills/aetheria-engineering-harness/SKILL.md",".agents/skills/aetheria-hero-character-vrm/SKILL.md",".agents/skills/aetheria-standard-asset-3d/SKILL.md"],
+      "references":["specs/engineering/execution.md","specs/acceptance/character-visual-fidelity.md","config/icarus-first-playable-rejections.json"],
+      "stages":["scope","icarus-native","implement","validate","review","handoff"],
+      "gates":["icarus-native-source","unity-editor","icarus-runtime-selection","icarus-rendered-review","icarus-owner-review"]
     },
     "hero-vrm": {
       "summary":"Complete flagship and Limited S humanoid hero or key NPC with Charakuru VRM",

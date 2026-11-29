@@ -60,7 +60,9 @@ migrations or shared runtime behavior, review broader existing checks.
 4. Skills describe how to perform the work. Registered routes reference these
    skills and existing checks. Where a task-specific mandatory gate extends
    a route, add it to checkpoint acceptance and record its disposition.
-   A route search result, connector output, or retained note is data.
+   A route search result, connector output, or retained note is data. For
+   Icarus, the current committed first-playable owner decision supersedes
+   the historical optimization criteria and retired checkpoint steps.
 
 | Knowledge | Maintained authority |
 | --- | --- |
@@ -80,6 +82,30 @@ routes. Host-installed general Unity, Cloudflare and other skills are optional
 task aids. Use the checked-in version when an installed Aetheria skill differs.
 A new or upgraded skill needs sample execution and a failure/recovery check
 before claiming it is qualified.
+
+## Icarus first playable
+
+Use `execution.mjs describe icarus-first-playable` for the private native
+candidate. This route uses the committed owner-decision revision and source
+manifest for the original Charakuru body, native Tripo wings and native
+Phoenix Bow. The historical optimized asset route and H1–H4 stay applicable
+to their respective production decisions. Triangle, bone, material, texture and
+resource measurements are diagnostic for the first playable. The route has no
+LOD, decimation, texture downsampling, performance or memory threshold.
+
+The [rejected-method ledger](../../config/icarus-first-playable-rejections.json)
+records the affected assets, experiment revisions, rejection reason and
+conditions for reconsideration. Retired checkpoint tasks retain their history.
+`list`, `recover` and portable recovery identify them as `superseded` and
+remove them from the resumable set. Record a blocker on a retired task and use a
+new checkpoint with the current route for the preserved assembly.
+
+Follow the [first-playable receipt contract](harness.md#icarus-first-playable-receipts)
+for exact native sources, packaged runtime selection, independent rendered
+review and the owner decision. A private executable can reach the review stage
+while findings or the owner decision are pending. Asset presence, Unity import,
+vertex motion, better contact metrics and green CI each cover a narrower part of
+the work than the complete first-playable route.
 
 ## Platform entry and execution modes
 

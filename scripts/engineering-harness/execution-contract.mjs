@@ -1,6 +1,12 @@
 const own = (value, id) => value && typeof id === 'string' && Object.hasOwn(value, id);
 const record = value => value && typeof value === 'object' && !Array.isArray(value);
 const idPattern = /^[a-z][a-z0-9-]*$/;
+export const evidenceContracts = {
+  'icarus-native-source': 'technical',
+  'icarus-runtime-selection': 'technical',
+  'icarus-rendered-review': 'review',
+  'icarus-owner-review': 'owner',
+};
 const gateKinds = new Set(['workflow', 'technical', 'review', 'owner']);
 
 function hasControlCharacter(value) {
@@ -39,9 +45,9 @@ export function checkpointRequirements(registry, id) {
   return {
     version: registry.version,
     stages: stages.map(stage => stage.id),
-    gates: gates.map(({id, kind, stage, workflow, input, revisionPolicy}) => ({
+    gates: gates.map(({id, kind, stage, workflow, input, revisionPolicy, evidenceContract}) => ({
       id, kind, stage, ...(workflow ? {workflow} : {}), ...(input ? {input} : {}),
-      ...(revisionPolicy ? {revisionPolicy} : {}),
+      ...(revisionPolicy ? {revisionPolicy} : {}), ...(evidenceContract ? {evidenceContract} : {}),
     })),
     rules,
     skills,
@@ -102,6 +108,8 @@ export function validateRegistry(registry, checkWorkflow) {
   for (const [id, gate] of Object.entries(registry.gates)) {
     if (!idPattern.test(id) || !gateKinds.has(gate?.kind) || !own(registry.stages, gate?.stage) ||
         typeof gate.description !== 'string' || !gate.description.trim() ||
+        (gate.evidenceContract !== undefined && (!own(evidenceContracts, gate.evidenceContract) ||
+          evidenceContracts[gate.evidenceContract] !== gate.kind || gate.revisionPolicy !== undefined)) ||
         (gate.revisionPolicy !== undefined && gate.revisionPolicy !== 'stage') ||
         (gate.kind === 'workflow' ? !checkWorkflow(gate.workflow, gate.input ?? {}) :
           ('workflow' in gate || 'input' in gate))) failures.push(id);
@@ -125,6 +133,10 @@ export function validateRegistry(registry, checkWorkflow) {
       last = next;
     }
   }
+  if (registry.supersededCheckpoints !== undefined && (!record(registry.supersededCheckpoints) ||
+      Object.entries(registry.supersededCheckpoints).some(([run, retirement]) =>
+        !idPattern.test(run) || !own(registry.routes, retirement?.route) ||
+        !uniqueStrings(retirement.tasks, task => idPattern.test(task))))) failures.push('supersededCheckpoints');
   if (failures.length || unusedGates.size) throw new Error('INVALID_EXECUTION_REGISTRY');
   return {
     version: registry.version,

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ownerDecisionRevision": "52643163c5e35fd2f2ec133e91d12361dfbd5cf6",
+  "methods": [
+    {
+      "id": "undercloth-body-shrink",
+      "defect": "Thigh and arm contact during the walk",
+      "technique": "Move body surfaces inward underneath the original garment using per-pose corrective displacement.",
+      "sourceRevision": "e2ee6ff5a88571ab5b082578bc730c90766d6ca8",
+      "outputRevision": "37e2e25fbeb8164c5c17c1d42cb8d5933cff41e8",
+      "affectedAssets": ["body"],
+      "reason": "Compressed anatomy is outside the first-playable asset-preservation decision.",
+      "reconsideration": "Requires a separate explicit owner decision that changes the anatomy preservation scope."
+    },
+    {
+      "id": "localized-vertex-clearance",
+      "defect": "Hand and thigh contact with clothing",
+      "technique": "Generate a local displacement mask from collision witnesses and replay the altered vertex positions.",
+      "sourceRevision": "887346fe5bd8948ad7b0fbfe99b54f0267cba502",
+      "outputRevision": "0a194a4cde10a601e846605c4c165c98eb7f0a48",
+      "affectedAssets": ["body"],
+      "reason": "The procedural shape change cannot serve as the owner-approved native clothing and anatomy.",
+      "reconsideration": "Requires a separately scoped owner-approved technical-art proposal with appearance and geometry review."
+    },
+    {
+      "id": "wing-feather-decimation",
+      "defect": "Historical accessory triangle target",
+      "technique": "Collapse feather geometry and remap UVs against the texture atlas.",
+      "sourceRevision": "f43ddec5a0a8d7e753f20e076fff6a986e6e1b5a",
+      "outputRevision": "5f592821e2aab175ddd112e7108586d289ac4e1f",
+      "affectedAssets": ["wings"],
+      "reason": "Reduced feather geometry and remapped UVs are excluded from the native assessment.",
+      "reconsideration": "Requires a separate explicit owner instruction for optimization."
+    },
+    {
+      "id": "wing-skin-lod",
+      "defect": "Need for animated feathers on the optimized assembly",
+      "technique": "Combine the reduced wings into one skinned surface with generated feather joints.",
+      "sourceRevision": "5f592821e2aab175ddd112e7108586d289ac4e1f",
+      "outputRevision": "eca933150c44e6ec8d5d0b8638d851d7b7753f18",
+      "affectedAssets": ["wings"],
+      "reason": "Preserves lineage from a reduced wing, which is excluded from the native assessment.",
+      "reconsideration": "Requires a separate explicit owner instruction for optimization. Native rigid articulation is a distinct implementation."
+    },
+    {
+      "id": "reduced-phoenix-bow",
+      "defect": "Historical bow triangle target and bowstring continuity",
+      "technique": "Reduce bow geometry, repair UVs and cover a bowstring gap in the reduced candidate.",
+      "sourceRevision": "b8917daf2cb9fb66fb4775573ef4d94016892229",
+      "outputRevision": "508c767b00ae36f40764f9c2ef608a937c327663",
+      "affectedAssets": ["bow"],
+      "reason": "The optimized result cannot replace the approved native bow body and ornaments.",
+      "reconsideration": "Requires a separate explicit owner instruction for optimization."
+    }
+  ]
+}
