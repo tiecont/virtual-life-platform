@@ -112,7 +112,7 @@ try{
      VALUES(NEW.account_id,'pet-v3-fire-icarus',
       aetheria_pet_instance_id(NEW.account_id::text || ':pet-v3-fire-icarus:v1'),60,0,'gacha');
     RETURN NEW;
-   END $grant$;
+   END; $grant$;
    CREATE TRIGGER local_play_icarus AFTER INSERT ON pet_wave_one_players
     FOR EACH ROW EXECUTE FUNCTION local_play_grant_icarus()`);
   console.log('Private guest roster includes level 60 Icarus. Select Cinder Terraces Boss for the Warden.');

@@ -185,8 +185,9 @@ namespace Aetheria.PetArena.Presentation
                             actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
                             break;
                         case CoopNativeIntent.Ultimate:
-                            actor.SetCommittedWingCue();
-                            actor.PlayAction(Cue.Ultimate, stage.CampaignEffectPosition);
+                            actor.PlayCommittedUltimate(stage.CampaignEffectPosition, document?.rootVisualElement,
+                                WorldPresentationSettings.ReducedMotion, view.BossState.Health < previous.BossState.Health ||
+                                view.BossState.Shield < previous.BossState.Shield || view.BossState.Phase > previous.BossState.Phase);
                             break;
                         case CoopNativeIntent.FireZone:
                             actor.SetCommittedWingCue();
