@@ -34,7 +34,7 @@ namespace Aetheria.Icarus
                 position = focus + offset;
                 rotation = Quaternion.LookRotation(-offset, Vector3.up);
                 orthographicSize = scale;
-                fov = 35;
+                fov = Mathf.Clamp(2 * Mathf.Atan2(scale, offset.magnitude) * Mathf.Rad2Deg, 10, 65);
                 near = .035f;
             }
 
@@ -198,15 +198,23 @@ namespace Aetheria.Icarus
             if (attack.sqrMagnitude < .1f) attack = subject.forward;
             var side = Vector3.Cross(Vector3.up, attack);
             var bodyFocus = subject.position + Vector3.up * (height * .67f);
-            var eyeLine = leftEye.Present && rightEye.Present ? (leftEye.Position + rightEye.Position) * .5f :
-                head != null ? head.position + Vector3.up * (height * .075f) : subject.position + Vector3.up * height;
+            var eyeLine = head != null ? head.position + Vector3.up * (height * .075f) :
+                subject.position + Vector3.up * height;
+            var faceForward = subject.forward;
+            if (leftEye.Present && rightEye.Present)
+            {
+                eyeLine = (leftEye.Position + rightEye.Position) * .5f;
+                var eyesForward = Vector3.Cross(rightEye.Position - leftEye.Position, Vector3.up).normalized;
+                if (eyesForward.sqrMagnitude > .5f)
+                    faceForward = Vector3.Dot(eyesForward, faceForward) > 0 ? eyesForward : -eyesForward;
+            }
             var opponentFocus = opponent + Vector3.up * (height * (encounter ? .78f : .47f));
-            var face = Frame(eyeLine - Vector3.up * (height * .045f), subject.forward * 1.62f - side * .42f, .175f);
+            var face = Frame(eyeLine - Vector3.up * (height * .045f), faceForward * 1.62f - side * .42f, .175f);
             var draw = Frame(bodyFocus + Vector3.up * (height * .055f), attack * 1.30f - side * 1.71f + Vector3.up * .12f, .70f);
             var focus = Frame(opponentFocus, -attack * 1.92f - side * 1.21f + Vector3.up * .37f, .81f);
             float gazeWeight = Blend(.10f, .32f) * (1 - Blend(.69f, .99f));
-            leftEye.Aim(subject.forward, opponentFocus, gazeWeight);
-            rightEye.Aim(subject.forward, opponentFocus, gazeWeight);
+            leftEye.Aim(faceForward, opponentFocus, gazeWeight);
+            rightEye.Aim(faceForward, opponentFocus, gazeWeight);
 
             if (encounter)
             {
