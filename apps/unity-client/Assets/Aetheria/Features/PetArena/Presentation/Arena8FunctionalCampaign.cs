@@ -49,6 +49,8 @@ namespace Aetheria.PetArena.Presentation
                 // Capture drives the same admitted session and renders each receipt explicitly.
                 functionalHud.enabled = !automated;
                 functionalHud.Attach(document);
+                if (CoopWorldEntry.IsAlphaCampaign)
+                    functionalHud.ConfigureAlphaCampaign(state.FindPet(selectedPet));
                 stage?.PresentFixedNativeBattle(map);
                 functionalHud.Bind(session, ReturnFromFunctionalBattle,
                     CoopWorldEntry.IcarusCinderCampaign || CoopWorldEntry.IsAlphaCampaign

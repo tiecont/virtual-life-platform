@@ -131,7 +131,7 @@ namespace Aetheria.PetArena.Presentation
             if (turnHeader != null && view.Version == renderedVersion && seconds != renderedSeconds)
             {
                 renderedSeconds = seconds;
-                turnHeader.text = CoopNativePresenter.TurnLabel(view, remaining);
+                turnHeader.text = BattleTurnLabel(view, remaining);
             }
             if (ExternallyDriven || recovering || leaving || submitting) return;
             var expired = remaining == 0;
@@ -390,8 +390,9 @@ namespace Aetheria.PetArena.Presentation
             if (renderedExpired) selected = -1;
             var presentation = CoopNativePresentation.Build(view, Select, Cast, selected,
                 inputAvailable: session == null || CanSubmit && !renderedExpired);
+            ApplyAlphaCampaignPortraits(presentation, view);
             turnHeader = presentation.Q<Label>(CoopNativePresentation.TurnName);
-            turnHeader.text = CoopNativePresenter.TurnLabel(view, remaining);
+            turnHeader.text = BattleTurnLabel(view, remaining);
             turnHeader.AddToClassList("battle-turn");
             if (view.HasAdvancedJewels) AddJewelSpeedControl(turnHeader);
             target.Insert(0, turnHeader);

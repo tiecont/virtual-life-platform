@@ -96,6 +96,11 @@ namespace Aetheria.PetArena.Presentation
                 }
                 return;
             }
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                OpenAlphaCampaignStage();
+                return;
+            }
 #endif
             properties = new MaterialPropertyBlock();
             runtimeMaterial = CreateRuntimeMaterial();
@@ -134,6 +139,22 @@ namespace Aetheria.PetArena.Presentation
                 campaignEnemyColor = Color.white;
                 gameObject.AddComponent<Wave1CampaignScreen>().Initialize(this, wave1Origin);
             }
+        }
+
+        private void OpenAlphaCampaignStage()
+        {
+            campaignMode = true;
+            playerRoot = new GameObject("Campaign Pet anchor").transform;
+            playerRoot.SetParent(transform, false);
+            playerRoot.localPosition = new Vector3(2.5f, 1.15f, 6.6f);
+            enemyRoot = new GameObject("Campaign opponent anchor").transform;
+            enemyRoot.SetParent(transform, false);
+            enemyRoot.localPosition = new Vector3(6.2f, 1.05f, 1.5f);
+            var camera = new GameObject("Campaign camera", typeof(Camera), typeof(AudioListener));
+            camera.tag = "MainCamera";
+            camera.transform.SetParent(transform, false);
+            var origin = Environment.GetEnvironmentVariable(Arena8CampaignScreen.NativeOriginVariable);
+            gameObject.AddComponent<Arena8CampaignScreen>().Initialize(this, origin);
         }
 
         public void PresentFixedNativeBattle(string mapId)
