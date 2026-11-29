@@ -200,7 +200,7 @@ namespace Aetheria.PetArena.Presentation
                             break;
                         }
                         case CoopNativeIntent.FireZone:
-                            actor.SetCommittedWingCue();
+                            actor.SetCommittedWingCue(WorldPresentationSettings.ReducedMotion);
                             actor.PlayAction(Cue.Signature, stage.CampaignEffectPosition);
                             break;
                         default:

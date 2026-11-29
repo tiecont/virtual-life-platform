@@ -36,6 +36,7 @@ namespace Aetheria.Editor
             public string wingImportedSha256 = ExpandedWings, bowImportedSha256 = ExpandedBow, motionSha256 = WalkHash;
             public string executableSha256, dataPackageSha256, unity, wingAnchor, bowAnchor;
             public IcarusBowGripFit.Evidence gripFit;
+            public IcarusRigidWingPose.Evidence wingArticulation;
             public string privateCinderWardenSha256 = WardenHash;
             public IcarusFirstPlayablePerformance.ClipEvidence[] actionClipEvidence;
             public string[] bodyClips, outstandingCombatClips, limitations;
@@ -147,10 +148,12 @@ namespace Aetheria.Editor
                 };
                 RequireImportedVisuals("body", Asset<GameObject>(Body), 101991);
                 RequireImportedVisuals("wings", wing, 17782);
+                var wingPose = new IcarusRigidWingPose(wing.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(),
+                    out var wingFacts);
                 RequireImportedVisuals("bow", bow, 4989);
                 wing.SetActive(false);
                 actor.Bind(animator, vrm, audio, bindings, revision, body.transform,
-                    Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray());
+                    Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray(), wingPose);
                 controller.InstallPrivateIcarus(actor);
                 if (actor.gameObject.scene != scene)
                     throw new InvalidDataException("Icarus was assembled outside the private arena scene.");
@@ -172,12 +175,13 @@ namespace Aetheria.Editor
                     dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
                     wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",
                     bowAnchor = "RightHand / central inner riser beside jewel / BowHandleContact",
-                    gripFit = grip,
+                    gripFit = grip, wingArticulation = wingFacts,
                     bodyClips = new[] {"private idle/breathing", "Charakuru retargeted walk"},
                     actionClipEvidence = actionFacts,
                     outstandingCombatClips = new[] {"The remaining canonical action set and final owner qualification"},
                     limitations = new[] {"Attachment contact and visual owner review open",
-                        "Private keyed candidate with native bowstring morph; no articulated wing fold or facial geometry",
+                        "Private keyed candidate with native bowstring morph and rigid side-wing articulation",
+                        "Extreme wing fold, individual feather control and facial geometry remain open",
                         "Offline practice uses the existing local training reducer",
                         "Functional solo uses the existing committed receipt path"},
                     buildSeconds = report.summary.totalTime.TotalSeconds

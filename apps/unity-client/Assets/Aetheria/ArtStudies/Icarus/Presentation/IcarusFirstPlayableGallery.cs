@@ -15,11 +15,12 @@ namespace Aetheria.Icarus
         private readonly GameObject body, wing, bow;
         private readonly Animator animator;
         private readonly AnimationClip[] actions;
+        private readonly IcarusRigidWingPose wingPose;
 
         private readonly IcarusFirstPlayableActor.AssetBinding[] assets;
 
         internal IcarusFirstPlayableGallery(IcarusFirstPlayableActor.AssetBinding[] assets, Animator animator,
-            AnimationClip[] actions)
+            AnimationClip[] actions, IcarusRigidWingPose wingPose)
         {
             this.assets = assets;
             body = assets[0].root;
@@ -27,6 +28,7 @@ namespace Aetheria.Icarus
             bow = assets[2].root;
             this.animator = animator;
             this.actions = actions;
+            this.wingPose = wingPose;
         }
 
         internal void Capture(string output)
@@ -153,6 +155,19 @@ namespace Aetheria.Icarus
                 var waist = bodyBounds.center + Vector3.up * height * .04f;
                 Still("assembly-skirt-and-thighs", new Bounds(waist, Vector3.one * height * .38f), faces[3]);
                 Still("assembly-wings", BoundsOf(wing), faces[1]);
+
+                var wingSnapshot = snapshots.Single(snapshot => snapshot.source.transform.IsChildOf(wing.transform));
+                void WingStill(string label, float fold)
+                {
+                    wingPose.Pose(fold);
+                    wingSnapshot.source.BakeMesh(wingSnapshot.mesh, false);
+                    Still("wing-" + label, whole, -faces[0] + faces[2] * .62f);
+                }
+                WingStill("01-spread", 0);
+                WingStill("02-intermediate", .5f);
+                WingStill("03-folded", 1);
+                WingStill("04-return-to-spread", 0);
+
                 Still("assembly-bow", BoundsOf(bow), faces[2]);
                 var grip = bow.transform.Find("BowHandleContact");
                 var gripBounds = new Bounds(grip != null ? grip.position : bow.transform.position,

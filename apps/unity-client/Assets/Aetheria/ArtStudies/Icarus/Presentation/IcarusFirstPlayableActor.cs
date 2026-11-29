@@ -73,12 +73,14 @@ namespace Aetheria.Icarus
         private IcarusUltimateCinematic ultimateCinematic;
         private Vector3 offset;
         private Quaternion restRotation;
-        private float revealUntil;
+        [SerializeField] private IcarusRigidWingPose wingPose;
+        private float revealUntil, revealStartedAt;
+        private bool staticWingCue;
         private int reveals;
         private static readonly int Walking = Animator.StringToHash("Walking");
 
         public void Bind(Animator bodyAnimator, Vrm10Instance modelVrm, AudioSource source, AssetBinding[] sourceAssets, string sourceRevision,
-            Transform modelFrame, AnimationClip[] presentationClips)
+            Transform modelFrame, AnimationClip[] presentationClips, IcarusRigidWingPose wingArticulation)
         {
             animator = bodyAnimator;
             vrm = modelVrm;
@@ -87,6 +89,7 @@ namespace Aetheria.Icarus
             revision = sourceRevision;
             forwardFrame = modelFrame;
             actionClips = presentationClips;
+            wingPose = wingArticulation;
         }
 
         private GameObject Wings => assets[1].root;
@@ -103,7 +106,7 @@ namespace Aetheria.Icarus
             var index = Array.IndexOf(args, "-aetheria-icarus-gallery");
             if (index < 0 || index + 1 >= args.Length) return;
             galleryOutput = args[index + 1];
-            gallery = new IcarusFirstPlayableGallery(assets, animator, actionClips);
+            gallery = new IcarusFirstPlayableGallery(assets, animator, actionClips, wingPose);
         }
 #endif
 
@@ -153,10 +156,13 @@ namespace Aetheria.Icarus
             return head.position.y - PracticeRoot.y;
         }
 
-        public void SetCommittedWingCue()
+        public void SetCommittedWingCue(bool reducedMotion)
         {
+            staticWingCue = reducedMotion;
+            revealStartedAt = Time.unscaledTime;
+            revealUntil = revealStartedAt + IcarusRigidWingPose.CueDurationSeconds;
+            wingPose.Pose(reducedMotion ? 0 : 1);
             Wings.SetActive(true);
-            revealUntil = Time.unscaledTime + 1.5f;
             reveals++;
         }
 
@@ -164,6 +170,7 @@ namespace Aetheria.Icarus
         {
             revealUntil = 0;
             if (assets?.Length > 1 && Wings != null) Wings.SetActive(false);
+            wingPose?.Pose(0);
         }
 
         public void ReturnToIdle(bool resetPracticePosition)
@@ -209,7 +216,7 @@ namespace Aetheria.Icarus
             if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)ActionCue.Ultimate) return;
             pendingActions.Clear();
             CompleteSummon();
-            SetCommittedWingCue();
+            SetCommittedWingCue(reducedMotion);
             StartAction(ActionCue.Ultimate, target);
             PresentPendingUltimateImpact();
             presentUltimateImpact = presentImpact;
@@ -276,7 +283,11 @@ namespace Aetheria.Icarus
         {
             if (summonAt > 0 && Time.time >= summonAt) CompleteSummon();
             if (ultimateImpactAt > 0 && Time.time >= ultimateImpactAt) PresentPendingUltimateImpact();
-            if (revealUntil > 0 && Time.unscaledTime >= revealUntil) FinishCommittedWingCue();
+            if (revealUntil > 0)
+            {
+                if (Time.unscaledTime >= revealUntil) FinishCommittedWingCue();
+                else if (!staticWingCue) wingPose.SampleCue(Time.unscaledTime - revealStartedAt);
+            }
             if (actionEndsAt > 0 && Time.time >= actionEndsAt)
             {
                 actionEndsAt = 0;
