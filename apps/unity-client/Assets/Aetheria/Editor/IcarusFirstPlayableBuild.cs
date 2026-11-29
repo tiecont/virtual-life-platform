@@ -66,7 +66,20 @@ namespace Aetheria.Editor
                 var controller = scene.GetRootGameObjects().SelectMany(root =>
                     root.GetComponentsInChildren<PetArenaMvpController>(true)).Single();
                 if (controller == null) throw new InvalidDataException("The maintained arena scene has no arena controller.");
-                var actor = new GameObject("Icarus").AddComponent<IcarusFirstPlayableActor>();
+                var actorRoot = new GameObject("Icarus");
+                var actor = actorRoot.AddComponent<IcarusFirstPlayableActor>();
+                // A relocated Editor library can return a transient MonoScript for AddComponent.
+                // Persist the project script so reopening the scene resolves the component by GUID.
+                var actorScript = Asset<MonoScript>("Assets/Aetheria/ArtStudies/Icarus/Presentation/IcarusFirstPlayableActor.cs");
+                if (MonoScript.FromMonoBehaviour(actor) != actorScript)
+                {
+                    var serialized = new SerializedObject(actor);
+                    serialized.FindProperty("m_Script").objectReferenceValue = actorScript;
+                    serialized.ApplyModifiedPropertiesWithoutUndo();
+                    actor = actorRoot.GetComponent<IcarusFirstPlayableActor>();
+                    if (!actor || MonoScript.FromMonoBehaviour(actor) != actorScript)
+                        throw new InvalidDataException("The retained actor MonoScript did not bind to its assembly.");
+                }
                 actor.transform.SetParent(controller.transform, false);
                 actor.transform.localPosition = new Vector3(2.8f, .05f, 2.95f);
                 var body = Instantiate(Body, actor.transform);
