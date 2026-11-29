@@ -10882,6 +10882,12 @@
     },
     {
       "id": "VL-199",
+      "strictTimedRecoveryFollowup": {
+        "harnessRevision": "16002d0105774ab4e676c84f4cda516053ec4fa3",
+        "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
+        "evidence": "artifacts/campaign-v4/coop-ac74aa8a/artifacts/packaged-coop-runs/run-rAxDtggq/backend.log",
+        "result": "Interrupted before the strict restart check. Only seats 0, 2 and 3 consumed their opening tickets. Reconnect and a second rotation after the native timeout were separately verified in run-gatjAMWe."
+      },
       "fourNativeWaterHostingGate": {
         "harnessRevision": "16002d0105774ab4e676c84f4cda516053ec4fa3",
         "playerRevision": "5a737a3cff0a61928e4ba4126e186a5daa42c586",
