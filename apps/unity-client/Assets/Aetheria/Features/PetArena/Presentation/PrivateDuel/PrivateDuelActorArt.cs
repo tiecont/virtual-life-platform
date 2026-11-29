@@ -14,6 +14,7 @@ namespace Aetheria.PetArena.Presentation
         public readonly PrivateDuelPose? Pose;
         public readonly string SkillId;
         public readonly bool TargetReacts, StatusCue;
+        public readonly CoopNativeView.DuelAction Action;
         public readonly IReadOnlyList<CoopNativeView.Tile> BoardBefore, BoardAfter;
         public readonly CoopNativeView.BoardTransition BoardMotion;
         public readonly IReadOnlyList<CoopNativeView.JewelEffect> JewelFeedback;
@@ -21,18 +22,20 @@ namespace Aetheria.PetArena.Presentation
         public PrivateDuelBeat(PrivateDuelSide source, PrivateDuelPose? pose, string skillId = null,
             bool targetReacts = false, IReadOnlyList<CoopNativeView.Tile> boardBefore = null,
             CoopNativeView.BoardTransition boardMotion = null, IReadOnlyList<CoopNativeView.JewelEffect> jewelFeedback = null,
-            IReadOnlyList<CoopNativeView.Tile> boardAfter = null, bool statusCue = false)
+            IReadOnlyList<CoopNativeView.Tile> boardAfter = null, bool statusCue = false, CoopNativeView.DuelAction action = null)
         {
             Source = source;
             Pose = pose;
             SkillId = skillId;
             TargetReacts = targetReacts;
             StatusCue = statusCue;
+            Action = action;
             BoardBefore = boardBefore;
             BoardAfter = boardAfter;
             BoardMotion = boardMotion;
             JewelFeedback = jewelFeedback;
             StatusCue = statusCue;
+            Action = action;
         }
     }
 

@@ -84,7 +84,26 @@ namespace Aetheria.PetArena.Presentation
             stage.Q("coop-opponents")?.RemoveFromHierarchy();
             stage.Q("coop-seats")?.RemoveFromHierarchy();
             Mount(content);
+            turnLabel.text = TurnText(view, view.TurnRemainingMs.HasValue ? Math.Ceiling(view.TurnRemainingMs.Value / 1000d) : null);
+            foreach (var ability in view.Abilities)
+            {
+                var button = content.Q<Button>(CoopNativePresentation.ActionPrefix + ability.Kind);
+                var art = left.Art?.Find(PrivateDuelPose.Skill, ability.Id)?.SampleImpact(0);
+                if (button == null || art == null) continue;
+                var icon = new Image { sprite = art, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
+                icon.AddToClassList("private-duel-skill-icon");
+                button.AddToClassList("private-duel-skill");
+                button.Insert(0, icon);
+            }
             ShowStats(view);
+        }
+
+        private static string TurnText(CoopNativeView view, double? seconds)
+        {
+            if (view.Terminal) return view.Phase == "won" ? "Victory" : "Defeat";
+            if (view.Phase == "ready") return "Get ready";
+            var turn = view.ActiveSeat == view.You ? "Your turn" : "Opponent’s turn";
+            return "Round " + view.Round + "  ·  " + turn + (seconds.HasValue ? "  ·  " + seconds.Value + " s" : "");
         }
 
         public void PlayReceipt(CoopNativeView before, CoopNativeView after, IReadOnlyList<PrivateDuelBeat> verifiedBeats)
@@ -107,7 +126,7 @@ namespace Aetheria.PetArena.Presentation
             var seconds = remainingMilliseconds.HasValue ? Math.Ceiling(remainingMilliseconds.Value / 1000) : (double?)null;
             if (turnLabel != null && shownSeconds != seconds)
             {
-                turnLabel.text = CoopNativePresenter.TurnLabel(renderedView, remainingMilliseconds);
+                turnLabel.text = TurnText(renderedView, seconds);
                 shownSeconds = seconds;
             }
             left.Idle(unscaledDelta, reducedMotion);
@@ -145,6 +164,7 @@ namespace Aetheria.PetArena.Presentation
             }
             if (clip == null)
             {
+                ShowActionStats(activeBeat.Value);
                 if (activeBeat.Value.Pose == PrivateDuelPose.Victory) playSound?.Invoke(PrivateDuelSound.Victory);
                 if (activeBeat.Value.Pose == PrivateDuelPose.Defeat) playSound?.Invoke(PrivateDuelSound.Defeat);
                 EndBeat();
@@ -164,6 +184,10 @@ namespace Aetheria.PetArena.Presentation
             if (!contact && (reducedMotion || beatAge >= contactAt))
             {
                 contact = true;
+                ShowActionStats(activeBeat.Value);
+                var action = activeBeat.Value.Action;
+                if (action != null && reaction)
+                    target.ShowImpact(action.Damage, action.ShieldDamage);
                 if (reaction) playSound?.Invoke(PrivateDuelSound.Impact);
                 if (activeBeat.Value.StatusCue) playSound?.Invoke(PrivateDuelSound.Status);
                 else if (clip.Pose == PrivateDuelPose.Victory) playSound?.Invoke(PrivateDuelSound.Victory);
@@ -249,6 +273,15 @@ namespace Aetheria.PetArena.Presentation
             var opponent = view.Participants[1 - view.You];
             left.ShowParticipantStats(view.Own, view.DuelEffects[view.You]);
             right.ShowParticipantStats(opponent, view.DuelEffects[opponent.Seat]);
+        }
+
+        private void ShowActionStats(PrivateDuelBeat beat)
+        {
+            var hud = beat.Action?.HudAfter;
+            if (hud == null) return;
+            int own = renderedView.You;
+            left.ShowParticipantStats(renderedView.Own, hud[own].Effects, hud[own]);
+            right.ShowParticipantStats(renderedView.Participants[1 - own], hud[1 - own].Effects, hud[1 - own]);
         }
 
         private void RestoreBoard()
@@ -378,7 +411,15 @@ namespace Aetheria.PetArena.Presentation
                 source.Posing = true;
                 target.Posing = hit != null;
                 if (clip.Pose == PrivateDuelPose.Normal) playSound?.Invoke(PrivateDuelSound.Attack);
-                if (clip.Pose == PrivateDuelPose.Skill) playSound?.Invoke(PrivateDuelSound.Skill);
+                if (clip.Pose == PrivateDuelPose.Skill)
+                {
+                    var cue = source.Art.PetId switch {
+                        "water-foamcurl" => PrivateDuelSound.WaterSkill,
+                        "ghost-bellshade" => PrivateDuelSound.GhostSkill,
+                        _ => PrivateDuelSound.Skill
+                    };
+                    playSound?.Invoke(cue);
+                }
             }
             if (beat.JewelFeedback == null || beat.JewelFeedback.Count == 0) return;
             if (beat.JewelFeedback.Any(effect => effect.Kind == "chill-armed" || effect.Kind == "nature-cleanse"))
@@ -399,6 +440,7 @@ namespace Aetheria.PetArena.Presentation
             }
             if (target != null)
             {
+                target.ShowImpact(0, 0);
                 target.Displace(Vector2.zero);
                 target.Posing = false;
                 target.ShowEffect(null);
@@ -418,6 +460,7 @@ namespace Aetheria.PetArena.Presentation
             private readonly bool facingRight;
             private readonly Label name = new();
             private readonly Label health = new() { name = "private-duel-health" };
+            private readonly Label impactLabel = new() { pickingMode = PickingMode.Ignore };
             private readonly Label status = new() { name = "private-duel-status" };
             private readonly ProgressBar healthBar = new() { lowValue = 0, focusable = false, pickingMode = PickingMode.Ignore };
             private readonly VisualElement shadow = new() { pickingMode = PickingMode.Ignore };
@@ -445,6 +488,9 @@ namespace Aetheria.PetArena.Presentation
                 pose.Add(shadow);
                 pose.Add(sprite);
                 pose.Add(effect);
+                impactLabel.AddToClassList("private-duel-impact");
+                impactLabel.style.display = DisplayStyle.None;
+                pose.Add(impactLabel);
                 Panel.Add(name);
                 Panel.Add(health);
                 Panel.Add(healthBar);
@@ -474,18 +520,27 @@ namespace Aetheria.PetArena.Presentation
                 status.style.display = string.IsNullOrEmpty(details) ? DisplayStyle.None : DisplayStyle.Flex;
             }
 
-            public void ShowParticipantStats(CoopNativeView.Participant participant, CoopNativeView.DuelEffect duelEffect)
+            public void ShowParticipantStats(CoopNativeView.Participant participant, CoopNativeView.DuelEffect duelEffect, CoopNativeView.DuelHud hud = null)
             {
-                var details = new List<string> { "MP " + participant.Mana, "Rage " + participant.Rage };
-                if (participant.Shield > 0) details.Add("Shield " + participant.Shield);
-                foreach (var effect in participant.Statuses) details.Add(effect.Kind + " " + effect.Turns);
+                var details = new List<string> { "MP " + (hud?.Mana ?? participant.Mana), "Rage " + (hud?.Rage ?? participant.Rage) };
+                var hp = hud?.Health ?? participant.Health;
+                var shield = hud?.Shield ?? participant.Shield;
+                if (shield > 0) details.Add("Shield " + shield);
+                foreach (var effect in hud?.Statuses ?? participant.Statuses) details.Add(effect.Kind + " " + effect.Turns);
                 if (duelEffect.ArmorBreakPm > 1000) details.Add("Armor break");
                 if (duelEffect.CurseTurns > 0) details.Add("Curse " + duelEffect.CurseTurns);
                 if (duelEffect.DotTurns > 0) details.Add("Periodic damage " + duelEffect.DotDamage + " × " + duelEffect.DotTurns);
                 if (duelEffect.ChillReductionPm > 0) details.Add("Chill");
                 healthBar.highValue = participant.MaxHealth;
-                healthBar.value = participant.Health;
-                ShowStats(participant.Health + " / " + participant.MaxHealth, string.Join(" · ", details));
+                healthBar.value = hp;
+                ShowStats(hp + " / " + participant.MaxHealth, string.Join(" · ", details));
+            }
+
+            public void ShowImpact(uint damage, ulong shieldDamage)
+            {
+                var shield = shieldDamage > 0 ? "Shield −" + shieldDamage : "";
+                impactLabel.text = damage == 0 ? shield : "−" + damage + (shield.Length == 0 ? "" : "  " + shield);
+                impactLabel.style.display = impactLabel.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             }
 
             public void Idle(float elapsed, bool reduced)

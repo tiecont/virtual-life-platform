@@ -99,6 +99,26 @@ namespace Aetheria.Networking
             { Kind = kind; Seat = seat; Value = value; Cell = cell; }
         }
 
+        public sealed class DuelHud
+        {
+            public readonly uint Health, Shield;
+            public readonly int Mana, Rage;
+            public readonly IReadOnlyList<Status> Statuses;
+            public readonly DuelEffect Effects;
+
+            internal DuelHud(XElement row, uint maxHealth)
+            {
+                ProjectionJson.ObjectFields(row, "hp", "mana", "rage", "shield", "statuses", "effects");
+                Health = CombatValue(row.Element("hp"), 0);
+                if (Health > maxHealth) throw new FormatException("Duel health exceeds maximum");
+                Mana = Bounded(row.Element("mana"), 0, MaxMana);
+                Rage = Bounded(row.Element("rage"), 0, MaxRage);
+                Shield = CombatValue(row.Element("shield"), 0);
+                Statuses = Array.AsReadOnly(ProjectionJson.Array(row.Element("statuses"), 4).Select(ReadStatus).ToArray());
+                Effects = new DuelEffect(row.Element("effects"));
+            }
+        }
+
         public sealed class DuelAction
         {
             public int Seat { get; }
@@ -107,15 +127,17 @@ namespace Aetheria.Networking
             public uint Damage { get; }
             public ulong ShieldDamage { get; }
             public bool NormalAttack { get; }
+            public IReadOnlyList<DuelHud> HudAfter { get; }
             public BoardTransition BoardMotion { get; }
             public IReadOnlyList<Tile> BoardBefore { get; }
             public IReadOnlyList<Tile> BoardAfter { get; }
             public IReadOnlyList<JewelEffect> JewelFeedback { get; }
 
             internal DuelAction(int seat, string action, string skillId, uint damage, ulong shieldDamage,
-                bool normalAttack, BoardTransition motion, Tile[] before, Tile[] after, JewelEffect[] jewels)
+                bool normalAttack, BoardTransition motion, Tile[] before, Tile[] after, JewelEffect[] jewels, DuelHud[] hud)
             {
                 Seat = seat; Action = action; SkillId = skillId; Damage = damage; ShieldDamage = shieldDamage;
+                HudAfter = hud == null ? null : Array.AsReadOnly(hud);
                 NormalAttack = normalAttack; BoardMotion = motion;
                 BoardBefore = before == null ? null : Array.AsReadOnly(before);
                 BoardAfter = after == null ? null : Array.AsReadOnly(after);
@@ -488,7 +510,7 @@ namespace Aetheria.Networking
             {
                 var row = items[seat];
                 ProjectionJson.ObjectFields(row, "seat", "action", "skillId", "damage", "shieldDamage", "normalAttack",
-                    "boardMotion", "boardBefore", "boardAfter", "jewelFeedback");
+                    "boardMotion", "boardBefore", "boardAfter", "jewelFeedback", "hudAfter");
                 var action = Token(row.Element("action"), "swap", Guard, Skill, Signature, Ultimate, "end-turn", "expire-turn");
                 var skillId = row.Element("skillId") is XElement id ? Text(id, 3, 64) : null;
                 var isSkill = action is Guard or Skill or Signature or Ultimate;
@@ -504,9 +526,16 @@ namespace Aetheria.Networking
                     throw new FormatException("Invalid private Pet duel action");
                 var jewels = row.Element("jewelFeedback") is XElement feedback
                     ? ReadJewelFeedback(feedback, after ?? fields.Board, 2, seat) : Array.Empty<JewelEffect>();
+                DuelHud[] hud = null;
+                if (row.Element("hudAfter") is XElement snapshot)
+                {
+                    var seats = ProjectionJson.Array(snapshot, 2);
+                    if (seats.Length != 2) throw new FormatException("Incomplete duel HUD");
+                    hud = seats.Select((item, i) => new DuelHud(item, fields.Participants[i].MaxHealth)).ToArray();
+                }
                 fields.DuelActions[seat] = new DuelAction(seat, action, skillId,
                     CombatValue(row.Element("damage"), 0), Unsigned(row.Element("shieldDamage")),
-                    normalAttack, motion, before, after, jewels);
+                    normalAttack, motion, before, after, jewels, hud);
             }
         }
 

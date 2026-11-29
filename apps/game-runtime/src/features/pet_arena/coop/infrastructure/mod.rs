@@ -257,6 +257,15 @@ impl Game for Rules {
                     "shieldDamage": shield_damage,
                     "normalAttack": normal_attack,
                 });
+                for entry in rows {
+                    if let Value::List(row) = entry
+                        && let [Value::Text(tag), Value::Text(json)] = row.as_slice()
+                        && tag == "duel-hud-v1"
+                    {
+                        view["hudAfter"] =
+                            serde_json::from_str(json).map_err(|_| Error::Integrity)?;
+                    }
+                }
                 if let Value::Text(skill) = skill {
                     view["skillId"] = skill.as_str().into();
                 }

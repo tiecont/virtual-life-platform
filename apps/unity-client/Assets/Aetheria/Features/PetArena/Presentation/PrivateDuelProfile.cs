@@ -25,27 +25,39 @@ namespace Aetheria.PetArena.Presentation
             var host = new GameObject("Private duel frame measurements");
             var profile = host.AddComponent<PrivateDuelProfile>();
             profile.output = args[index + 1];
+            DontDestroyOnLoad(host);
             active = profile;
             if (layout) profile.StartCoroutine(profile.Measure(true));
         }
 
-        internal static void OnLiveReceipt(bool effectsEnabled)
+        internal static void OnMatchOpened()
         {
-            if (!effectsEnabled || active == null || active.started) return;
+            if (active == null || active.started) return;
             active.started = true;
             active.StartCoroutine(active.Measure(false));
+        }
+
+        internal static void OnMatchSettled()
+        {
+            if (active?.sampler != null) active.Finish(completed: true);
+        }
+
+        internal static void OnLiveReceipt(bool effectsEnabled)
+        {
+            if (effectsEnabled) OnMatchOpened();
         }
 
         private IEnumerator Measure(bool layout)
         {
             if (layout) yield return new WaitForSecondsRealtime(1);
-            sampler = new ArenaFrameSampler(layout ? "Private board replay" : "Private duel with effects during a committed turn");
+            sampler = new ArenaFrameSampler(layout ? "Private board replay" : "Private duel from board opening through settlement");
             recording = StartCoroutine(sampler.Record());
+            if (!layout) yield break;
             yield return new WaitForSecondsRealtime(10);
             Finish();
         }
 
-        private void Finish()
+        private void Finish(bool completed = false)
         {
             if (sampler == null) return;
             StopCoroutine(recording);
@@ -53,7 +65,9 @@ namespace Aetheria.PetArena.Presentation
             {
                 using var stream = new FileStream(output, FileMode.CreateNew, FileAccess.Write);
                 using var writer = new StreamWriter(stream);
-                writer.Write(JsonUtility.ToJson(sampler.Finish(), true));
+                var report = sampler.Finish();
+                if (!completed && started) report.scope = "Partial private duel, exited before settlement";
+                writer.Write(JsonUtility.ToJson(report, true));
             }
             finally { sampler.Dispose(); sampler = null; }
         }

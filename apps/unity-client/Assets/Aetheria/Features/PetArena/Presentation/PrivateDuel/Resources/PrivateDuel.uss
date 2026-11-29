@@ -110,3 +110,25 @@
     border-width: 2px;
     border-color: rgb(224, 199, 114);
 }
+
+.private-duel-impact {
+    position: absolute;
+    top: -16px;
+    align-self: center;
+    color: rgb(255, 236, 191);
+    background-color: rgba(46, 26, 37, 0.94);
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.private-duel-skill { padding-left: 24px; }
+.private-duel-skill-icon {
+    position: absolute;
+    left: 2px;
+    top: 5px;
+    width: 22px;
+    height: 22px;
+}

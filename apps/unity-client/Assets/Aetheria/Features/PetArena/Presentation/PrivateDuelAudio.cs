@@ -5,7 +5,7 @@ using Aetheria.PetArena.Vfx;
 
 namespace Aetheria.PetArena.Presentation
 {
-    public enum PrivateDuelSound { Select, Swap, Match, Cascade, Attack, Skill, Impact, Status, Victory, Defeat }
+    public enum PrivateDuelSound { Select, Swap, Match, Cascade, Attack, Skill, Impact, Status, Victory, Defeat, WaterSkill, GhostSkill }
 
     // Private duel one-shots only. All clips are explicit CC0 assets; absent clips
     // remain absent and are reported rather than replaced by synthesized sounds.
@@ -14,11 +14,11 @@ namespace Aetheria.PetArena.Presentation
         private const string VolumeKey = "aetheria.private-duel.audio.volume";
         private const string MuteKey = "aetheria.private-duel.audio.mute";
         private static readonly string[] Names = {
-            "select", "swap", "match", "cascade", "attack", "skill", "impact", "status", "victory", "defeat"
+            "select", "swap", "match", "cascade", "attack", "skill", "impact", "status", "victory", "defeat", "water-skill", "ghost-skill"
         };
-        private readonly AudioClip[] clips = new AudioClip[10];
+        private readonly AudioClip[] clips = new AudioClip[Names.Length];
         private readonly AudioSource[] voices = new AudioSource[4];
-        private readonly float[] nextAt = new float[10];
+        private readonly float[] nextAt = new float[Names.Length];
         private float volume;
         private bool muted;
         private bool initialized;
@@ -99,6 +99,8 @@ namespace Aetheria.PetArena.Presentation
                 case PrivateDuelSound.Status: PlayStatus(); break;
                 case PrivateDuelSound.Victory: PlayVictory(); break;
                 case PrivateDuelSound.Defeat: PlayDefeat(); break;
+                case PrivateDuelSound.WaterSkill: Play((int)cue, .20f); break;
+                case PrivateDuelSound.GhostSkill: Play((int)cue, .20f); break;
                 default: throw new ArgumentOutOfRangeException(nameof(cue));
             }
         }

@@ -80,6 +80,8 @@ namespace Aetheria.PetArena.Presentation
                     choices.Add(button);
                 }
             }
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-private-alpha") >= 0)
+                menu.Add(new Button(() => CoopWorldEntry.RequestAlphaRoute("campaign")) { text = "Central Plaza" });
             menu.Add(new Button(Application.Quit) { text = "Exit" });
         }
 
@@ -119,6 +121,9 @@ namespace Aetheria.PetArena.Presentation
             duelSettled = false;
             duelSettleRequest = NewRequestId();
             duelStage.Render(functionalSession.State.Coop, false);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            PrivateDuelProfile.OnMatchOpened();
+#endif
             _ = RunDuelIntent(() => functionalSession.StartAsync(lifetime.Token));
         }
 
@@ -168,7 +173,7 @@ namespace Aetheria.PetArena.Presentation
                 duelNotice.text = "";
             }
             catch (OperationCanceledException) when (lifetime.IsCancellationRequested) { }
-            catch (Exception ex) { if (duelNotice != null) duelNotice.text = ex.Message; }
+            catch (Exception ex) { Debug.LogWarning(ex.GetType().Name); if (duelNotice != null) duelNotice.text = "Connection interrupted. Reconnect to resume."; }
             finally { duelOperation = false; }
         }
 
@@ -188,7 +193,7 @@ namespace Aetheria.PetArena.Presentation
                 if (retryingIntent) duelStage.PlayDuelReceipt(before, restored.Coop);
                 duelNotice.text = "";
             }
-            catch (Exception ex) { if (duelNotice != null) duelNotice.text = ex.Message; }
+            catch (Exception ex) { Debug.LogWarning(ex.GetType().Name); if (duelNotice != null) duelNotice.text = "Connection interrupted. Reconnect to resume."; }
             finally { duelNextRead = Time.unscaledTime + 2f; duelOperation = false; }
         }
 
@@ -215,6 +220,9 @@ namespace Aetheria.PetArena.Presentation
                 var result = await api.SettleArena8Native(matchId,
                     new Aetheria.PetArena.Infrastructure.Arena8SettleRequest { requestId = duelSettleRequest }, lifetime.Token);
                 if (result.matchId != matchId) throw new InvalidOperationException("Settlement scope mismatch.");
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                PrivateDuelProfile.OnMatchSettled();
+#endif
                 duelNotice.text = result.won ? "Victory" : "Defeat";
                 duelSettled = true;
                 duelRecover.SetEnabled(false);

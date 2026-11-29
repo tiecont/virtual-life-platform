@@ -15,3 +15,5 @@ impact <- impact_generic_light_003.ogg sha256 0e8896706130f6bc88cdf1f0157aaacdbe
 status <- pluck_002.wav sha256 f8ad032b27cb79a66aec1d5994c88167e5fa87ccbb9dbab2f1658f8fcb06413e
 victory <- confirmation_003.wav sha256 d9b3719731a409c8109c5a049aceffbff9ff6c0ffe074a02fe52664393139b79
 defeat <- error_004.wav sha256 3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984
+water-skill <- impact_glass_light_004.ogg sha256 f535b7cb7835400d8d28bcf9e1cf047ce3c0eb7a6456bdb1a4a27acbec1ed2cb
+ghost-skill <- impact_bell_heavy_002.ogg sha256 a4171ed1a4a17fb858a38de1c59b5b42e50d8f046c525706c0e3ac8671f189f5

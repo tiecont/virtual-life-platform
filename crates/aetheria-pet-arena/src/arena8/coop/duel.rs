@@ -238,7 +238,7 @@ impl CoopRules {
             u64::from(result.state.turn_index),
         ));
         if result.state.phase == CoopPhase::Playing {
-            let action = self.duel_opponent_action(&result.state);
+            let action = self.duel_visible_action(&result.state);
             let mut opponent_feedback = Vec::new();
             let reply = self.reduce_receipt_turn(
                 &result.state,
@@ -318,6 +318,27 @@ impl CoopRules {
         } else {
             (Value::Null, Value::Null)
         };
+        // Store only public HUD values at this action boundary. The second action
+        // can spend resources or expire a status before the final projection.
+        let mut feedback = feedback;
+        if let Some(effects) = after.duel_effects {
+            let hud: Vec<_> = after.participants.iter().zip(effects).map(|(pet, fx)| {
+                serde_json::json!({
+                    "hp": pet.hp, "mana": pet.mana, "rage": pet.rage, "shield": pet.shield,
+                    "statuses": pet.statuses.iter().flatten().collect::<Vec<_>>(),
+                    "effects": {
+                        "armorBreakPm": fx.armor_break_pm,
+                        "curse": fx.curse.map(|c| serde_json::json!({"bonusPm": c.bonus_pm, "turns": c.turns})),
+                        "dotDamage": fx.dot_damage, "dotTurns": fx.dot_turns,
+                        "chillReductionPm": fx.chill_reduction_pm.unwrap_or(0)
+                    }
+                })
+            }).collect();
+            feedback.push(list([
+                Value::Text("duel-hud-v1".into()),
+                Value::Text(serde_json::Value::Array(hud).to_string()),
+            ]));
+        }
         list([
             Value::Text("duel-action-v1".into()),
             Value::Uint(seat as u64),
@@ -351,17 +372,19 @@ impl CoopRules {
         ])
     }
 
-    pub(super) fn duel_opponent_action(&self, state: &CoopState) -> CoopAction {
+    /// Choose from the current seat's published, ready kit and visible board.
+    /// The offline paired cohort uses this same opponent policy for both seats.
+    pub fn duel_visible_action(&self, state: &CoopState) -> CoopAction {
         [
             CoopAction::Ultimate,
             CoopAction::Signature,
             CoopAction::Skill,
         ]
         .into_iter()
-        .find(|action| self.ability_ready(state, 1, *action))
+        .find(|action| self.ability_ready(state, state.active_seat, *action))
         .or_else(|| simulation::visible_swap(self, state).map(|(action, _)| action))
         .or_else(|| {
-            self.ability_ready(state, 1, CoopAction::Guard)
+            self.ability_ready(state, state.active_seat, CoopAction::Guard)
                 .then_some(CoopAction::Guard)
         })
         .unwrap_or(CoopAction::EndTurn)
