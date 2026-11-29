@@ -11732,6 +11732,8 @@
         "harnessRevision": "596705d9a2c90c529fca6428a99db2a1bdf0d3f4",
         "evidence": "artifacts/icarus-first-playable/verify-596705d9-source/artifacts/functional-linux-play/run-RJxwxw/solo-shared-frost-astral-partial.json",
         "result": "Partial. A real solo Linux player armed Chill at v2 and consumed it at v3. Two captured HUD frames display the 15% reduction and the journal verifier matched both events. The Ghost encounter defeated the pet at v17 before a qualifying Astral upgrade.",
+        "secondReceipt": "artifacts/icarus-first-playable/verify-596705d9-source/artifacts/functional-linux-play/run-LaA8Dh/solo-shared-frost-astral-partial.json",
+        "secondResult": "A second allocation with a different initial board confirmed Frost and ended in defeat at turn 19. Reviewing legal adjacent swaps on the retained committed boards found no Astral-producing move on eligible turns 12 to 15 or 12 to 18 across the two samples. Astral remains unqualified.",
         "fixture": "Disposable technical encounter with the published Ghost HP raised from 620 to 4960 and level 60 Coalwhisk. Ordinary encounter qualification is tracked separately."
       },
       "reviewBranchQualification": {"branch": "codex/v4-parallel-integration", "sourceRevision": "5616845f", "evidence": "artifacts/campaign-v4/feedback-capture-qa/artifacts/packaged-coop-runs/run-suc5d4ie/board-acceptance.json", "result": "One packaged Linux player and three protocol peers: board acceptance PASS, Heart move v6 linked to turn 5. No visible effect trace, post-turn-12 or natural Frost/Astral qualification."},
