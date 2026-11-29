@@ -236,10 +236,14 @@ namespace Aetheria.Icarus
                 if (ruby == null) throw new InvalidDataException("Missing central ruby for grip inspection.");
                 void RubyPhotos(string prefix)
                 {
-                    var outward = (ruby.position - grip.position).normalized;
+                    // The reference shows the ruby face together with the full bowstring.
+                    // Its broadside normal is perpendicular to the bow and string plane.
+                    var rubyNormal = Vector3.Dot(ruby.position - grip.position, bow.transform.right) < 0
+                        ? -bow.transform.right : bow.transform.right;
                     var frame = new Bounds((grip.position + ruby.position) * .5f, Vector3.one * height * .17f);
-                    Still(prefix + "-exterior", frame, outward);
-                    Still(prefix + "-opening", frame, -outward + bow.transform.right * .5f);
+                    Still(prefix + "-exterior", frame, rubyNormal);
+                    Still(prefix + "-opening", frame, -rubyNormal + bow.transform.forward * .7f);
+                    Still(prefix + "-edge", frame, bow.transform.forward);
                 }
                 RubyPhotos("hand-02-equipped");
                 void ThumbStill(string label)
