@@ -310,7 +310,7 @@ namespace Aetheria.PetArena.Presentation
         {
             if (firstPlayableIcarus == null || view.RulesetId != CoopNativeView.FunctionalSoloRuleset) return;
             ShowCinderWarden(view.BossId == WardenId);
-            if (!ShowingWarden || view.Terminal || view.Phase == "lobby") cinderAura?.Stop();
+            if (!ShowingWarden || view.Terminal || view.Phase == "ready") cinderAura?.Stop();
             else
             {
                 cinderAura ??= new CinderBattleAura(playerRoot, enemyRoot, wardenCrest);

@@ -54,7 +54,6 @@ namespace Aetheria.Editor
             public float exteriorHandOcclusion, maximumFingerDeviationDegrees, rubyToHandDepthMeters;
             public float knuckleRecessInsertion;
             public Vector3 knuckleCenterNative;
-            public int occlusionSamples;
             public float exteriorPalmOcclusion;
             public float exteriorKnuckleOcclusion;
             public RearRecessEvidence privateRearRecess;
