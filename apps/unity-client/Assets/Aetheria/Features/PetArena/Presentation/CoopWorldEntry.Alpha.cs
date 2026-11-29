@@ -21,8 +21,6 @@ namespace Aetheria.PetArena.Presentation
         internal const bool IsAlphaBenchmark = false;
 #endif
         internal static bool IsAlphaCampaign => PrivateAlpha && !IsAlphaBenchmark;
-        private const string MotionPreference = "aetheria.alpha.reduced-motion";
-        private const string VolumePreference = "aetheria.alpha.volume";
         private string alphaSelectionKey;
         private Wave1State alphaState;
         private bool triedAlphaResume;
@@ -66,8 +64,8 @@ namespace Aetheria.PetArena.Presentation
             alphaDestinationPortal = null;
             alphaPortalHint = alphaWaypoint = null;
             alphaHubHud = null;
-            world?.SetReducedMotion(PlayerPrefs.GetInt(MotionPreference, 0) != 0);
-            AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumePreference, 1));
+            AlphaPlayerPresentation.Current.Apply();
+            world?.SetReducedMotion(AlphaPlayerPresentation.Current.reducedMotion);
             SetAlphaOverlay(world, true);
             if (map.Id == WorldMapCatalog.CentralPlazaId)
             {
@@ -118,8 +116,12 @@ namespace Aetheria.PetArena.Presentation
             body.Add(status);
             try
             {
-                var collection = await api.GetWave1State(lifetime.Token);
+                var profileTask = api.GetPlayerProfile(lifetime.Token);
+                var rosterTask = api.GetWave1State(lifetime.Token);
+                await Task.WhenAll(profileTask, rosterTask);
+                var collection = await rosterTask;
                 if (body.panel == null) return;
+                AlphaPlayerPresentation.Current.Remember(await profileTask);
                 alphaState = collection;
                 SelectedCampaignPet = RestoreAlphaSelection(collection);
                 ShowAlphaHub(world);
@@ -345,20 +347,26 @@ namespace Aetheria.PetArena.Presentation
         {
             SetAlphaOverlay(world, true);
             var body = AlphaPanel("Settings");
-            var volume = new Slider("Volume", 0, 1) { value = AudioListener.volume };
-            volume.RegisterValueChangedCallback(change =>
-            {
-                AudioListener.volume = change.newValue;
-                PlayerPrefs.SetFloat(VolumePreference, change.newValue);
-            });
+            var prefs = AlphaPlayerPresentation.Current;
+            var volume = new Slider("Volume", 0, 1) { value = prefs.volume, name = "alpha-volume" };
+            volume.RegisterValueChangedCallback(change => { prefs.volume = change.newValue; prefs.Save(); });
             body.Add(volume);
-            var reduced = new Toggle("Reduced motion") { value = WorldPresentationSettings.ReducedMotion };
-            reduced.RegisterValueChangedCallback(change =>
+            void AddToggle(string title, string id, bool value, Action<bool> changed)
             {
-                world?.SetReducedMotion(change.newValue);
-                PlayerPrefs.SetInt(MotionPreference, change.newValue ? 1 : 0);
+                var toggle = new Toggle(title) { name = id, value = value };
+                toggle.RegisterValueChangedCallback(change => { changed(change.newValue); prefs.Save(); });
+                body.Add(toggle);
+            }
+            AddToggle("Mute", "alpha-mute", prefs.muted, value => prefs.muted = value);
+            AddToggle("Reduced motion", "alpha-reduced-motion", prefs.reducedMotion, value =>
+            {
+                prefs.reducedMotion = value;
+                world?.SetReducedMotion(value);
             });
-            body.Add(reduced);
+            AddToggle("Battle effects", "alpha-effects", prefs.effects, value => prefs.effects = value);
+            AddToggle("Double animation speed", "alpha-double-speed", prefs.speed == 2,
+                value => prefs.speed = value ? 2 : 1);
+            CampaignLocale.AddSelector(body, () => ShowAlphaSettings(world));
             body.Add(new Button(() =>
             {
                 PlayerPrefs.Save();

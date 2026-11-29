@@ -420,13 +420,14 @@ namespace Aetheria.Tests
                 hud.SetSettlementLoader(null);
                 yield return null;
                 yield return null;
-                var speedControl = root.Q<Button>("coop-jewel-speed");
-                using (var submit = NavigationSubmitEvent.GetPooled())
-                {
-                    submit.target = speedControl;
-                    speedControl.SendEvent(submit);
-                }
-                Assert.That(speedControl.text, Does.Contain("×2"));
+                Assert.That(root.Q<Button>("coop-jewel-speed"), Is.Null, "Speed belongs in Plaza Settings.");
+                PlayerPrefs.SetInt("aetheria.campaign.jewel_feedback_speed", 2);
+                hud.Bind(session);
+                Assert.That((int)speed.GetValue(hud), Is.EqualTo(2));
+                Deliver(5, true);
+                hud.SetSettlementLoader(null);
+                yield return null;
+                yield return null;
                 Advance(.2f);
                 Advance(0);
                 Assert.That(WithinTarget(Astral(), "coop-cell-3"), Is.True, "At x2 the same cue has reached its target");
@@ -435,7 +436,7 @@ namespace Aetheria.Tests
 
                 hud.Bind(session); // Re-attach after a reconnect with an already observed version.
                 Assert.That(root.Q(overlayName), Is.Null);
-                Deliver(5, true);
+                Deliver(6, true);
                 hud.SetSettlementLoader(null);
                 yield return null;
                 yield return null;

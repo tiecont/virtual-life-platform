@@ -24,7 +24,8 @@ namespace Aetheria.PetArena.Presentation
             return XDocument.Load(reader).Root;
         }
 
-        private static string Language => PlayerPrefs.GetString(Preference, "en");
+        private static string Language => CoopWorldEntry.IsAlphaCampaign || CoopWorldEntry.IsAlphaBenchmark
+            ? AlphaPlayerPresentation.Current.language ?? "en" : PlayerPrefs.GetString(Preference, "en");
 
         public static string Text(string key, string fallback)
         {
@@ -57,6 +58,11 @@ namespace Aetheria.PetArena.Presentation
             {
                 var choice = names.IndexOf(change.newValue);
                 if (choice < 0) return;
+                if (CoopWorldEntry.IsAlphaCampaign)
+                {
+                    AlphaPlayerPresentation.Current.language = codes[choice];
+                    AlphaPlayerPresentation.Current.Save();
+                }
                 PlayerPrefs.SetString(Preference, codes[choice]);
                 PlayerPrefs.Save();
                 redraw();

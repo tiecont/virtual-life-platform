@@ -35,6 +35,7 @@ namespace Aetheria.PetArena.Presentation
             initialized = true;
             volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 1f));
             muted = PlayerPrefs.GetInt(MuteKey, 0) != 0;
+            if (CoopWorldEntry.IsAlphaBenchmark) { volume = 1; muted = false; }
             for (int i = 0; i < Names.Length; i++)
             {
                 clips[i] = Resources.Load<AudioClip>("PrivateDuelAudio/" + Names[i]);

@@ -58,6 +58,7 @@ namespace Aetheria.PetArena.Presentation
             {
                 if (!TryDescribe(effect, out var kind, out var value, out var color, out var cue)) continue;
                 if (played.Add(cue)) sound(cue);
+                if (CoopWorldEntry.IsAlphaCampaign && !AlphaPlayerPresentation.Current.effects) continue;
                 if (next == MaxActive) continue;
                 var destination = effect.Cell.HasValue
                     ? root.Q(CoopNativePresentation.CellPrefix + effect.Cell.Value)

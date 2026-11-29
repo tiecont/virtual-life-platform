@@ -114,7 +114,8 @@ export async function startAlphaLocalPlayers({campaign,run,binary,args,environme
   await Promise.all(Object.values(profiles).map(privateDirectory));
   if(stopping)throw Error('Campaign closed');
   const player=spawn(binary,[...args,'-logFile',join(run,'player-'+seat+'.log')],
-   {env:{...clientEnvironment,...profiles,AETHERIA_ALPHA_LOCAL_SEAT:String(seat)},stdio:'ignore'});
+   {env:{...clientEnvironment,...profiles,AETHERIA_ALPHA_LOCAL_SEAT:String(seat),
+    AETHERIA_ALPHA_PRESENTATION_FILE:join(root,'presentation.json')},stdio:'ignore'});
   const exited=new Promise(done=>player.once('close',done));
   players.set(seat,{player,exited});
   void exited.then(()=>players.delete(seat));

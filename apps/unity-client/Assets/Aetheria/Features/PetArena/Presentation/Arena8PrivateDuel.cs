@@ -17,7 +17,7 @@ namespace Aetheria.PetArena.Presentation
         private VisualElement duelControls;
         private Label duelNotice;
         private Button duelRecover;
-        private bool duelOperation, duelSettled, duelVfx = true;
+        private bool duelOperation, duelSettled;
         private int duelCell = -1, duelRecoveryFailures;
         private const int MaxDuelAutoRecovery = 3;
         private string duelSettleRequest;
@@ -26,6 +26,7 @@ namespace Aetheria.PetArena.Presentation
         private void StartPrivateDuelLobby()
         {
             duelChoices = (Environment.GetEnvironmentVariable("AETHERIA_DUEL_CHOICES") ?? "").Split(',');
+            AlphaPlayerPresentation.Current.Apply();
             duelAudio = gameObject.AddComponent<PrivateDuelAudio>();
             if (duelChoices.Length != 2 || duelChoices.Any(string.IsNullOrWhiteSpace) ||
                 duelChoices.Distinct().Count() != 2 || api == null || !UsesFunctionalBoard || !duelAudio.IsReady)
@@ -38,9 +39,11 @@ namespace Aetheria.PetArena.Presentation
             {
                 if (!loadedSession)
                 {
-                    await api.CreateGuest(displayName, NewRequestId(), lifetime.Token);
+                    await api.CreateGuest(AlphaPlayerPresentation.Current.displayName ?? displayName, NewRequestId(), lifetime.Token);
                     loadedSession = true;
                 }
+                if (string.IsNullOrEmpty(AlphaPlayerPresentation.Current.displayName))
+                    AlphaPlayerPresentation.Current.Remember(await api.GetPlayerProfile(lifetime.Token));
                 state = await api.GetWave1State(lifetime.Token);
             }, "Opening the private arena…");
         }
@@ -95,25 +98,14 @@ namespace Aetheria.PetArena.Presentation
                 throw new InvalidOperationException("Missing private duel actor binding.");
             root.Clear();
             duelStage = new PrivateDuelStage(root, SelectDuelCell, CastDuel, cue => duelAudio.Play(cue));
+            var prefs = AlphaPlayerPresentation.Current;
+            duelStage.BindTamers(prefs.displayName, prefs.Portrait(), right.Find(PrivateDuelPose.Idle)?.Sample(0, false));
             duelStage.BindActors(left, right);
             duelControls = new VisualElement();
             duelControls.AddToClassList("duel-control-strip");
             root.Add(duelControls);
             duelNotice = Label("");
             duelControls.Add(duelNotice);
-            var mute = new Toggle("Mute") { value = duelAudio.Muted };
-            mute.RegisterValueChangedCallback(change => duelAudio.SetMuted(change.newValue));
-            duelControls.Add(mute);
-            var volume = new Slider("Volume", 0, 1) { value = duelAudio.Volume };
-            volume.style.width = 150;
-            volume.RegisterValueChangedCallback(change => duelAudio.SetVolume(change.newValue));
-            duelControls.Add(volume);
-            var reduced = new Toggle("Reduced motion") { value = WorldPresentationSettings.ReducedMotion };
-            reduced.RegisterValueChangedCallback(change => WorldPresentationSettings.ReducedMotion = change.newValue);
-            duelControls.Add(reduced);
-            var effects = new Toggle("Effects") { value = duelVfx };
-            effects.RegisterValueChangedCallback(change => duelVfx = change.newValue);
-            duelControls.Add(effects);
             duelRecover = new Button(() => _ = RecoverDuel(manual: true)) { name = "duel-reconnect", text = "Reconnect" };
             duelControls.Add(duelRecover);
             duelControls.Add(new Button(Application.Quit) { text = "Exit" });
@@ -171,7 +163,7 @@ namespace Aetheria.PetArena.Presentation
                 duelStage.Render(result.Coop, !result.Coop.Terminal);
                 duelStage.PlayDuelReceipt(before, result.Coop);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-                if (duelStage.IsPlaying) PrivateDuelProfile.OnLiveReceipt(duelVfx);
+                if (duelStage.IsPlaying) PrivateDuelProfile.OnLiveReceipt(AlphaPlayerPresentation.Current.effects);
 #endif
                 duelNotice.text = "";
             }
@@ -215,7 +207,8 @@ namespace Aetheria.PetArena.Presentation
         {
             if (duelStage == null || functionalSession?.State?.Coop == null) return;
             var remaining = functionalSession.RemainingTurnMilliseconds;
-            duelStage.Tick(Time.unscaledDeltaTime, remaining, WorldPresentationSettings.ReducedMotion, duelVfx);
+            var prefs = AlphaPlayerPresentation.Current;
+            duelStage.Tick(Time.unscaledDeltaTime * (prefs.speed == 2 ? 2 : 1), remaining, prefs.reducedMotion, prefs.effects);
             if (duelOperation || duelSettled) return;
             if (functionalSession.State.Coop.Terminal)
             {

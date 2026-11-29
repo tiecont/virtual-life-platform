@@ -10,6 +10,8 @@ using UnityEngine;
 
 namespace Aetheria.PetArena.Infrastructure
 {
+    [Serializable] public sealed class Wave1PlayerProfile { public string displayName, avatarKey; }
+
     public sealed class Wave1LocalApi : IDisposable
     {
         public const string Prefix = "/v1/pets/wave1";
@@ -69,6 +71,9 @@ namespace Aetheria.PetArena.Infrastructure
 
         public Task<T> Post<T>(string route, object body, CancellationToken cancellation) where T : class =>
             Request<T>(Prefix + route, body, cancellation);
+
+        public async Task<Wave1PlayerProfile> GetPlayerProfile(CancellationToken cancellation) =>
+            (await Request<SessionView>("/v1/me", null, cancellation)).profile;
 
         public Task<Wave1State> GetWave1State(CancellationToken cancellation) =>
             Request<Wave1State>(Prefix + "/state", null, cancellation);
@@ -234,7 +239,7 @@ namespace Aetheria.PetArena.Infrastructure
 
         [Serializable] private sealed class GuestInput { public string requestId, displayName, avatarKey; }
         [Serializable] private sealed class LoginInput { public string loginName, password, requestId; }
-        [Serializable] private sealed class SessionView { public string csrfToken = null; }
+        [Serializable] private sealed class SessionView { public string csrfToken = null; public Wave1PlayerProfile profile = null; }
         [Serializable] private sealed class ErrorEnvelope { public ErrorView error = null; }
         [Serializable] private sealed class ErrorView { public string message = null; }
     }

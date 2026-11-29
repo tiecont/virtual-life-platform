@@ -42,7 +42,6 @@ namespace Aetheria.PetArena.Presentation
         private CoopFireZoneHudEffects fireZoneEffects;
         private CoopBoardMotion boardMotion;
         private int jewelFeedbackSpeed = 1;
-        private const string JewelSpeedPreference = "aetheria.campaign.jewel_feedback_speed";
         public void SetRewardLoader(Func<Task<CoopLobbyClient.Reward>> loader) =>
             SetSettlementLoader(loader == null ? null : async () => (await loader()).Summary);
 
@@ -71,7 +70,7 @@ namespace Aetheria.PetArena.Presentation
             jewelEffects?.Clear();
             fireZoneEffects?.Clear();
             boardMotion?.Clear();
-            jewelFeedbackSpeed = PlayerPrefs.GetInt(JewelSpeedPreference, 1) == 2 ? 2 : 1;
+            jewelFeedbackSpeed = (CoopWorldEntry.IsAlphaCampaign ? AlphaPlayerPresentation.Current.speed : PlayerPrefs.GetInt(AlphaPlayerPresentation.SpeedPreference, 1)) == 2 ? 2 : 1;
             feedback = null;
             recovering = false;
             leaving = false;
@@ -303,6 +302,7 @@ namespace Aetheria.PetArena.Presentation
         {
             var view = state.Coop;
             if (root == null || before == null || view.Terminal || WorldPresentationSettings.ReducedMotion ||
+                (CoopWorldEntry.IsAlphaCampaign && !AlphaPlayerPresentation.Current.effects) ||
                 view.Version != session?.State?.Version) return;
             bool activation = state.HasCommittedFireZone && view.FireZoneCells.Count > 0;
             var cells = activation ? view.FireZoneCells.ToArray() : before.FireZoneCells.Except(view.FireZoneCells).ToArray();
@@ -394,7 +394,6 @@ namespace Aetheria.PetArena.Presentation
             turnHeader = presentation.Q<Label>(CoopNativePresentation.TurnName);
             turnHeader.text = BattleTurnLabel(view, remaining);
             turnHeader.AddToClassList("battle-turn");
-            if (view.HasAdvancedJewels) AddJewelSpeedControl(turnHeader);
             target.Insert(0, turnHeader);
             body.Add(presentation);
             var status = view.Terminal ? (view.Phase == "won" ? "Victory" : "Defeat") : feedback;
@@ -469,27 +468,6 @@ namespace Aetheria.PetArena.Presentation
 
         private static void SizeBattle(ScrollView scroll) =>
             BattleScreenLayout.Size(scroll, scroll.contentViewport.contentRect.size, fillViewport: false);
-
-        private void AddJewelSpeedControl(VisualElement header)
-        {
-            string SpeedLabel() => jewelFeedbackSpeed == 2
-                ? CampaignLocale.Text("battle.speed_2x", "Speed ×2")
-                : CampaignLocale.Text("battle.speed_1x", "Speed ×1");
-            var control = new Button { name = "coop-jewel-speed", text = SpeedLabel() };
-            control.clicked += () =>
-            {
-                jewelFeedbackSpeed = jewelFeedbackSpeed == 1 ? 2 : 1;
-                PlayerPrefs.SetInt(JewelSpeedPreference, jewelFeedbackSpeed);
-                PlayerPrefs.Save();
-                control.text = SpeedLabel();
-            };
-            control.style.position = Position.Absolute;
-            control.style.right = 6;
-            control.style.top = control.style.bottom = 3;
-            control.style.marginTop = control.style.marginBottom = 0;
-            CampaignLocale.ApplyFont(control);
-            header.Add(control);
-        }
 
         private bool CanSubmit => session != null && !recovering && !leaving && !submitting &&
             !session.HasTransportFault && !session.HasPendingCommand;

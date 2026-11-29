@@ -458,7 +458,8 @@ try{
   ],{env:{
    ...playerEnvironment,XDG_CONFIG_HOME:profile,
    ...(alphaCampaign?{AETHERIA_ALPHA_LOCAL_SEAT:'1'}:{}),
-   ...(alphaMode?{AETHERIA_ALPHA_ROUTE_REQUEST:process.env.AETHERIA_ALPHA_ROUTE_REQUEST}:{}),
+   ...(alphaMode?{AETHERIA_ALPHA_ROUTE_REQUEST:process.env.AETHERIA_ALPHA_ROUTE_REQUEST,
+    AETHERIA_ALPHA_PRESENTATION_FILE:resolve(alpha.directory,'..','presentation.json')}:{}),
    ...(privateDuel?{AETHERIA_DUEL_CHOICES:bundle.privateDuel.petIds.join(',')}:{}),
   },stdio:'ignore'});
   const exited=new Promise((done,fail)=>{player.once('error',fail);player.once('close',done);});
