@@ -133,6 +133,16 @@ namespace Aetheria.Icarus
             walking = moving;
         }
 
+        // Frame the current practice pose using the native model's scale. Track its
+        // root at a fixed height so the camera does not cancel the motion of its hips.
+        public Vector3 PracticeRoot => forwardFrame.position;
+
+        public float PracticeHeadHeight()
+        {
+            vrm.TryGetBoneTransform(HumanBodyBones.Head, out var head);
+            return head.position.y - PracticeRoot.y;
+        }
+
         public void SetCommittedWingCue()
         {
             Wings.SetActive(true);

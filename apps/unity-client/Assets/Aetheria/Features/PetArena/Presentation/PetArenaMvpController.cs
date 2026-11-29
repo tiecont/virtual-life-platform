@@ -35,6 +35,10 @@ namespace Aetheria.PetArena.Presentation
         private Transform developerBoard;
         private FixedBattleCamera fixedCamera;
         private string fixedMap;
+        private bool inspectPracticeMotion, practiceCameraWasOrthographic;
+        private Vector3 practiceCameraPosition;
+        private Quaternion practiceCameraRotation;
+        private float practiceCameraSize, reviewBodyHeight;
         private Transform playerRoot;
         private Transform enemyRoot;
         private Renderer enemyRenderer;
@@ -145,7 +149,43 @@ namespace Aetheria.PetArena.Presentation
             if (!campaignMode)
             {
                 HandleKeyboard();
-                if (firstPlayableIcarus != null) firstPlayableIcarus.PracticeMotion(Camera.main);
+                if (firstPlayableIcarus != null)
+                {
+                    var camera = Camera.main;
+                    firstPlayableIcarus.PracticeMotion(camera);
+                    if (camera != null) UpdatePracticeCamera(camera);
+                }
+            }
+        }
+
+        private void UpdatePracticeCamera(Camera camera)
+        {
+            if (Input.GetKeyDown(KeyCode.C))
+            {
+                inspectPracticeMotion = !inspectPracticeMotion;
+                if (inspectPracticeMotion)
+                {
+                    practiceCameraPosition = camera.transform.position;
+                    practiceCameraRotation = camera.transform.rotation;
+                    practiceCameraWasOrthographic = camera.orthographic;
+                    practiceCameraSize = camera.orthographicSize;
+                    reviewBodyHeight = firstPlayableIcarus.PracticeHeadHeight();
+                    camera.orthographic = true;
+                    camera.orthographicSize = reviewBodyHeight * .70f;
+                    var forward = Vector3.ProjectOnPlane(camera.transform.forward, Vector3.up);
+                    camera.transform.rotation = Quaternion.LookRotation(forward.normalized + Vector3.down * .10f);
+                }
+                else
+                {
+                    camera.transform.SetPositionAndRotation(practiceCameraPosition, practiceCameraRotation);
+                    camera.orthographic = practiceCameraWasOrthographic;
+                    camera.orthographicSize = practiceCameraSize;
+                }
+            }
+            if (inspectPracticeMotion)
+            {
+                var target = firstPlayableIcarus.PracticeRoot + Vector3.up * (reviewBodyHeight * .54f);
+                camera.transform.position = target - camera.transform.forward * 3f;
             }
         }
 
@@ -474,7 +514,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void OnGUI()
         {
-            if (battle == null || campaignMode) return;
+            if (battle == null || campaignMode || inspectPracticeMotion) return;
             DrawHeader();
             DrawBars();
             DrawOpponentChoice();
@@ -492,7 +532,7 @@ namespace Aetheria.PetArena.Presentation
             GUI.Label(new Rect(24, 18, 900, 34), firstPlayableIcarus == null
                 ? "AETHERIA / PET ARENA PvE / OFFLINE MVP" : "AETHERIA / ICARUS / OFFLINE TRAINING", header);
             if (firstPlayableIcarus != null)
-                GUI.Label(new Rect(24, 375, 350, 24), "Move with WASD or the arrow keys.");
+                GUI.Label(new Rect(24, 375, 480, 24), "WASD / arrows to move. C to toggle the close-up camera.");
             GUI.Label(new Rect(24, 50, 820, 26), status);
         }
 
