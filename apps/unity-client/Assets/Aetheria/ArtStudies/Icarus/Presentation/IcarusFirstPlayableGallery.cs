@@ -217,7 +217,17 @@ namespace Aetheria.Icarus
                 var normal = IcarusFirstPlayableActor.ActionCue.Normal;
                 ActionStill(normal, "03-normal-anticipation", .22f);
                 ActionStill(normal, "04-normal-hold", .48f);
-                ThumbStill("action-grip-at-full-draw");
+                // At full draw the hand rises in front of the face. Keep the camera on
+                // the hand side of the head so the hair cannot fill the close-up.
+                if (!rig.TryGetBoneTransform(HumanBodyBones.Head, out var drawnHead))
+                    throw new InvalidDataException("The full draw review requires the mapped head.");
+                var drawFrame = new Bounds(grip.position, Vector3.one * height * .16f);
+                var towardHand = (grip.position - drawnHead.position).normalized;
+                Still("action-grip-at-full-draw", drawFrame, towardHand);
+                Still("action-grip-at-full-draw-quarter", drawFrame,
+                    Quaternion.AngleAxis(40, Vector3.up) * towardHand);
+                Still("action-grip-at-full-draw-reverse-quarter", drawFrame,
+                    Quaternion.AngleAxis(-40, Vector3.up) * towardHand);
                 ActionStill(normal, "05-normal-release", .64f);
                 ActionStill(normal, "06-normal-recovery", 1.18f);
                 ActionStill(IcarusFirstPlayableActor.ActionCue.Victory, "07-victory", .63f);
