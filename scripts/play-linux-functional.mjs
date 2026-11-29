@@ -194,7 +194,8 @@ try{
  if(privatePlayer&&!process.env.AETHERIA_ICARUS_PLAYER_OUTPUT)
   throw Error('Set AETHERIA_ICARUS_PLAYER_OUTPUT to the directory of the private Icarus Linux build');
  const playerBinary=privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
- const binary=resolve('artifacts/rust/target/debug/aetheria-game-runtime');
+ const binary=privatePlayer && process.env.AETHERIA_ICARUS_RUNTIME
+  ? resolve(process.env.AETHERIA_ICARUS_RUNTIME) : resolve('artifacts/rust/target/debug/aetheria-game-runtime');
  await Promise.all([access(playerBinary,constants.X_OK),access(playerBinary+'.config'),access(binary,constants.X_OK)]);
  const directoryRoot=resolve('artifacts/functional-linux-play');
  await mkdir(directoryRoot,{recursive:true,mode:0o700});
