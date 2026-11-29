@@ -58,6 +58,7 @@ namespace Aetheria.Editor
             public float exteriorPalmOcclusion;
             public float exteriorKnuckleOcclusion;
             public RearRecessEvidence privateRearRecess;
+            public int occlusionSamples;
         }
 
         [Serializable] internal sealed class RearRecessEvidence
@@ -726,18 +727,14 @@ namespace Aetheria.Editor
                     : SectionInteriorDepth(point, coreSlices[slice]) * worldScale.x;
             }
 
-            void Consider(Quaternion rotation, float depth, float rise, float axial, float closure)
+            void ScorePose(Vector3 slot, float facing, float closure, float placementCost)
             {
-                float facing = Vector3.Dot(rotation * Vector3.right, actorForward);
                 if (facing < .31f) return;
-                var slot = rubyCenter - Vector3.right * depth + Vector3.forward * axial;
-                bow.transform.SetPositionAndRotation(target + actorUp * rise - rotation * Vector3.Scale(slot, worldScale), rotation);
                 float insertion = knuckleSamples.Count(InsideRecess) * .25f;
                 var measured = MeasureCrossings();
                 float score = measured.stringCrossings * 100000 + (measured.wristCrossings + measured.palmCrossings +
                     measured.backOfHandCrossings + measured.ornamentCrossings) * 6000 +
-                    measured.fingerCrossings * 2100 + (1 - insertion) * 1900 + Mathf.Abs(rise) * 500 +
-                    Mathf.Abs(axial) * 500 + (1 - facing) * 120;
+                    measured.fingerCrossings * 2100 + (1 - insertion) * 1900 + placementCost + (1 - facing) * 120;
                 if (score >= best.score) return;
                 var posed = Pose(bodyVertices);
                 var surfaces = core.Select(i => AtFace(posed, nativeCore, i)).ToArray();
@@ -752,9 +749,24 @@ namespace Aetheria.Editor
                     measured.nearestDistalToRiserSurfaceMeters.Sum(gap => Mathf.Max(0, gap - .005f)) * 18000 +
                     measured.digitHandlePenetrationMeters.Sum() * 260000 + Mathf.Abs(1.40f - closure) * 70;
                 if (score < best.score)
-                    best = (score, bow.transform.position, rotation, slot, coverage, palmCoverage, knuckleCoverage,
+                    best = (score, bow.transform.position, bow.transform.rotation, slot, coverage, palmCoverage, knuckleCoverage,
                         insertion, closure, measured);
             }
+            void Consider(Quaternion rotation, float depth, float rise, float axial, float closure)
+            {
+                float facing = Vector3.Dot(rotation * Vector3.right, actorForward);
+                if (facing < .31f) return;
+                var slot = rubyCenter - Vector3.right * depth + Vector3.forward * axial;
+                bow.transform.SetPositionAndRotation(target + actorUp * rise - rotation * Vector3.Scale(slot, worldScale), rotation);
+                ScorePose(slot, facing, closure, (Mathf.Abs(rise) + Mathf.Abs(axial)) * 500);
+            }
+
+            // Independently solved rigid seed for this exact private recess and
+            // the original mildly flexed native hand. Unity checks it anew.
+            bow.transform.SetLocalPositionAndRotation(
+                new Vector3(.010971558f, .097795825f, .066070697f),
+                new Quaternion(.746966504f, .367430156f, -.082241159f, -.547971271f));
+            ScorePose(bow.transform.InverseTransformPoint(target), Vector3.Dot(bow.transform.right, actorForward), 1f, 0);
 
             // Keep the ruby's actual +X ornament side facing the viewer while
             // the natural hand approaches its protected shaft from the rear.
