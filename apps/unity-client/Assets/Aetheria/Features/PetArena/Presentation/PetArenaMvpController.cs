@@ -369,12 +369,12 @@ namespace Aetheria.PetArena.Presentation
                 // A broad neutral fill keeps the native pink, ivory and gold readable
                 // on the underside of the feathers and around the inset bow grip.
                 RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
-                RenderSettings.ambientLight = new Color(.66f, .65f, .68f);
+                RenderSettings.ambientLight = new Color(.43f, .43f, .45f);
                 var probe = new UnityEngine.Rendering.SphericalHarmonicsL2();
                 probe.AddAmbientLight(RenderSettings.ambientLight.linear);
                 RenderSettings.ambientProbe = probe;
-                AddPortraitLight("Icarus key", new Vector3(32, -25, 0), new Color(1f, .97f, .94f), 1.65f);
-                AddPortraitLight("Icarus fill", new Vector3(16, 142, 0), new Color(.92f, .96f, 1f), .75f);
+                AddPortraitLight("Icarus key", new Vector3(32, -25, 0), new Color(1f, .98f, .96f), .64f);
+                AddPortraitLight("Icarus fill", new Vector3(16, 142, 0), new Color(.94f, .97f, 1f), .24f);
             }
             else if (FindFirstObjectByType<Light>() == null)
             {
