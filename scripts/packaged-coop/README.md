@@ -104,7 +104,10 @@ separately, then captures four usable HUDs on the next committed turn and
 checks a second full cycle of live inputs, a finishing Ember
 Lance and four visible Fire rewards. Its disposable publication lowers boss
 HP and the mana cost of Ember Lance. Timeout receipts never count as player
-input.
+input. Mode `4` continues after the four verified Fire rewards. Each player
+returns to Plaza and approaches Tideglass Lagoon under their existing guest
+session. The verifier checks the visible Water hosting lock and earned 250
+of the required 5,000 Achievement Points for each seat.
 
 For a longer schema 6 HUD sample, use `PACKAGED_QA_SCOPE=feedback` with
 `PACKAGED_QA_BOARD=shared-rng`. After the regular opening checks, the three

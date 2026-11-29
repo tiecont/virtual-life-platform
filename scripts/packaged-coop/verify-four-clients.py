@@ -3,6 +3,7 @@ import hashlib
 from io import BytesIO
 import json
 import os
+import re
 from pathlib import Path
 from subprocess import run as run_command
 import sys
@@ -73,8 +74,8 @@ assert acceptance['accounts'] == acceptance['sessions'] == 4
 assert acceptance['distinctTickets'] >= 4
 assert acceptance['startVersion'] == 1
 rotation_mode = os.environ.get('PACKAGED_QA_FOUR_ROTATION')
-forced_recovery = rotation_mode in ('2', '3')
-settle_fire = rotation_mode == '3'
+forced_recovery = rotation_mode in ('2', '3', '4')
+settle_fire = rotation_mode in ('3', '4')
 turn_count = 9 if settle_fire else 8 if forced_recovery else 4
 opening_started = acceptance['openingStartedUnixMs']
 opening_ended = acceptance['openingEndedUnixMs']
@@ -117,7 +118,7 @@ for slot in range(4):
 assert len(displays) == len(processes) == 4
 assert assigned == {0, 1, 2, 3}
 assert clients[0]['assignedSeat'] == 0
-if rotation_mode in ('1', '2', '3'):
+if rotation_mode in ('1', '2', '3', '4'):
     rotation = json.loads((run/'four-rotation-journal.json').read_text())
     assert rotation['matchId'] == acceptance['matchId']
     issuers = [0, 1, 2, 3, None, 1, 2, 3, 0] if settle_fire else [0, 1, 2, 3] * (turn_count // 4)
@@ -259,6 +260,31 @@ if rotation_mode in ('1', '2', '3'):
             assert 'rewards received' in text
             settlement['captures'].append({**frame, 'sha256': hashlib.sha256(image_path.read_bytes()).hexdigest()})
         acceptance['fireSettlement'] = settlement
+    if rotation_mode == '4':
+        water = json.loads((run/'four-water-host-gate.json').read_text())
+        assert water['mapId'] == 'tideglass-lagoon' and water['requiredPoints'] == 5000
+        assert water['balances'] == [{'seat': seat, 'points': 250} for seat in range(4)]
+        water['captures'] = []
+        for slot, client in enumerate(clients):
+            local = run/f'client-{slot}'
+            frame = json.loads((local/'water-host-gate.json').read_text())
+            assert frame['clientSlot'] == slot and frame['assignedSeat'] == client['assignedSeat']
+            assert settlement['captures'][slot]['capturedUnixMs'] < frame['captureStartedUnixMs'] <= frame['capturedUnixMs']
+            image_path = local/'water-host-gate.png'
+            assert frame['picture'] == image_path.name
+            with Image.open(image_path) as image:
+                assert image.format == 'PNG' and list(image.size) == expected_size
+                panel = image.convert('RGB').crop((0, 0, image.width, 400))
+                payload = BytesIO()
+                panel.resize((panel.width * 2, panel.height * 2), Image.Resampling.LANCZOS).save(payload, format='PNG')
+            text = run_command(['tesseract', 'stdin', 'stdout', '--tessdata-dir',
+                                os.environ['PACKAGED_QA_TESSDATA'], '--psm', '6'],
+                               input=payload.getvalue(), capture_output=True, check=True).stdout.decode().lower()
+            assert 'tideglass lagoon' in text and 'room hosting locked' in text
+            assert re.search(r'250\s*/\s*5[,]?000', text)
+            water['captures'].append({**frame, 'sha256': hashlib.sha256(image_path.read_bytes()).hexdigest()})
+        acceptance['waterHostingGate'] = water
+
     for slot in {entry['clientSlot'] for entry in recoveries}:
         seat = clients[slot]['assignedSeat']
         first_click = min(entry['clickedUnixMs'] for entry in recoveries if entry['clientSlot'] == slot)

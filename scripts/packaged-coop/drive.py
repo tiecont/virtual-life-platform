@@ -304,17 +304,20 @@ def plaza_position(image):
     depth = -slope*dy+forward_z*dz
     return (x-screen_middle)*depth/focal, dz-22.5
 
-def walk_four_client_to_fire():
-    # Follow the outer west lane, then turn inward while south of the north
-    # bench. Accept the actual portal label before interacting through E.
-    waypoints = [(0,-10.2),(1,4.6),(0,-8.1),(1,6.6)]
+def walk_four_client_to_portal(water=False):
+    # Follow the outer lane, then turn inward while south of the north bench.
+    # The Fire and Water portals have mirrored positions in Central Plaza.
+    side = 1 if water else -1
+    portal = 'tideglass lagoon' if water else 'cinder terraces'
+    shot = 'water-plaza' if water else '03-plaza'
+    waypoints = [(0,side*10.2),(1,4.6),(0,side*8.1),(1,6.6)]
     for index, (axis, target) in enumerate(waypoints):
         previous, stalls = None, 0
         for attempt in range(24):
-            image = capture(f'03-plaza-waypoint-{index}')
+            image = capture(f'{shot}-waypoint-{index}')
             prompt = ocr(image,(24,88,415,120),'7').lower()
-            if re.search(r'\bcinder\s+terraces\b',prompt):
-                copyfile(image,output/'03-plaza-fire-sign.png')
+            if ' '.join(prompt.split()).find(portal) >= 0:
+                copyfile(image,output/f'{shot}-portal-sign.png')
                 key('e',.18)
                 return
             position = plaza_position(image)
@@ -336,7 +339,8 @@ def walk_four_client_to_fire():
             if index == 1 and stalls >= 2:
                 # Move toward the west aisle at x=-9.4, clear of both the
                 # x=-11 lamp foot and the x=-6.2 diagonal plaza benches.
-                key('d' if position[0] < -9.4 else 'a', min(.35, max(.12, abs(position[0]+9.4)/4.2)))
+                aisle = side * 9.4
+                key('d' if position[0] < aisle else 'a', min(.35, max(.12, abs(position[0]-aisle)/4.2)))
                 sleep(.35)
                 stalls = 0
             negative, positive = ('a','d') if axis == 0 else ('s','w')
@@ -344,7 +348,7 @@ def walk_four_client_to_fire():
             sleep(.4)
         else:
             raise RuntimeError(f'Plaza waypoint {index} stalled around {position}')
-    text('03-plaza-fire-sign','cinder terraces',(24,88,365,120))
+    text(f'{shot}-portal-sign',portal,(24,88,415,120))
     key('e',.18)
 
 stage = sys.argv[1]
@@ -374,7 +378,7 @@ elif stage == 'four-lobby':
     click(*label('02-plaza','collection',collection, tries=45))
     click(*label('02b-owned-collection','back',plaza_back))
     sleep(.45)
-    walk_four_client_to_fire()
+    walk_four_client_to_portal()
     label('03-fire-portal','coalwhisk',pet_selection, tries=45)
     if seat == 0:
         click(*label('04-host-room','create',head))
@@ -461,9 +465,9 @@ elif stage == 'four-battle':
 
     assigned = int((output/'assigned-seat').read_text())
     rotation = environ.get('PACKAGED_QA_FOUR_ROTATION')
-    rotating = rotation in ('1', '2', '3')
-    forced_recovery = rotation in ('2', '3')
-    settle_fire = rotation == '3'
+    rotating = rotation in ('1', '2', '3', '4')
+    forced_recovery = rotation in ('2', '3', '4')
+    settle_fire = rotation in ('3', '4')
     clicks = []
 
     def now_ms():
@@ -657,6 +661,23 @@ elif stage == 'four-battle':
             previous = window
         if settle_fire:
             observe_fire_reward()
+        if rotation == '4':
+            return_box = (0, screen_height - 37, screen_middle, screen_height)
+            click(*label('return-after-fire', 'return', return_box))
+            label('plaza-after-fire', 'collection', collection, tries=60)
+            walk_four_client_to_portal(water=True)
+            interval = {}
+            for _ in range(32):
+                image = capture('water-host-gate', interval)
+                heard = ocr(image, head, '6').lower()
+                if 'tideglass lagoon' in heard and re.search(r'250\s*/\s*5[,]?000', heard) and 'room hosting locked' in heard:
+                    write_marker(output/'water-host-gate.json', {
+                        'clientSlot': seat, 'assignedSeat': assigned, 'picture': image.name, **interval,
+                    })
+                    return
+                sleep(.30)
+            raise RuntimeError(f'Seat {assigned} did not observe the earned Water hosting gate')
+
 
     def board_evidence(img):
         captured_at = time_ns() // 1_000_000

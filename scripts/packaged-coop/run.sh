@@ -16,14 +16,14 @@ if [[ ${1:-} == "--inside-disposable-db" ]]; then
   export PACKAGED_QA_FOUR_ROTATION="${11:?missing rotation flag}"
 fi
 case "${PACKAGED_QA_FOUR_ROTATION:-0}" in
-  0|1|2|3) ;;
+  0|1|2|3|4) ;;
   *) echo "Invalid four-client rotation flag" >&2; exit 2 ;;
 esac
 case "${PACKAGED_QA_SCOPE:-full}" in
   full|board|feedback|four-clients) export PACKAGED_QA_SCOPE="${PACKAGED_QA_SCOPE:-full}" ;;
   *) echo "Unsupported packaged acceptance scope" >&2; exit 2 ;;
 esac
-if [[ "${PACKAGED_QA_FOUR_ROTATION:-0}" =~ ^[23]$ && "$PACKAGED_QA_SCOPE" != four-clients ]]; then
+if [[ "${PACKAGED_QA_FOUR_ROTATION:-0}" =~ ^[234]$ && "$PACKAGED_QA_SCOPE" != four-clients ]]; then
   echo "Forced four-player recovery requires four-clients scope" >&2
   exit 2
 fi

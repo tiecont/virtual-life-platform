@@ -36,8 +36,9 @@ const advancedWater=boardMode==='advanced-water';
 const sharedRng=boardMode==='shared-rng';
 const fourClients=process.env.PACKAGED_QA_SCOPE==='four-clients';
 const rotationMode=process.env.PACKAGED_QA_FOUR_ROTATION;
-const forceFourRecovery=fourClients&&['2','3'].includes(rotationMode);
-const settleFourFire=forceFourRecovery&&rotationMode==='3';
+const forceFourRecovery=fourClients&&['2','3','4'].includes(rotationMode);
+const settleFourFire=forceFourRecovery&&['3','4'].includes(rotationMode);
+const observeWaterGate=settleFourFire&&rotationMode==='4';
 const isFunctional=boardMode!=='elemental';
 function helloMessage(ticket,contentHash,build){return Buffer.concat([stringField(1,ticket),stringField(2,build??(isFunctional?'unity-native-v2':'coop-process-v1')),bytesField(3,contentHash)]);}
 function intentMessage(sessionId,expectedVersion,action,kind='arena8-coop.intent.v1'){return Buffer.concat([bytesField(1,sessionId),uintField(2,BigInt(expectedVersion)),stringField(3,kind),bytesField(4,Buffer.from(action,'utf8'))]);}
@@ -458,6 +459,18 @@ try{
      committedUnixMs:row.createdAt.getTime(),issuerSeat:finisher.seat,commandId:row.command,fingerprint:row.fingerprint,
      rewards:rewards.map(({seat,outcome,achievement_points,coins,exp})=>({seat,outcome,achievementPoints:achievement_points,coins,exp}))});
     facts.scenarios.push('four-recovered-packaged-clients-observed-fire-victory-and-one-reward-per-seat');
+    if(observeWaterGate){
+     await allClientsObserved('water-host-gate.json');
+     const {rows:balances}=await pool.query(
+      `SELECT s.seat,COALESCE(SUM(a.points),0)::int AS points
+       FROM coop_room_seats s LEFT JOIN coop_achievement_ledger a ON a.account_id=s.account_id
+       WHERE s.room_id=$1 GROUP BY s.seat ORDER BY s.seat`,[room.roomId]);
+     assert.deepEqual(balances.map(row=>row.seat),[0,1,2,3]);
+     assert.ok(balances.every(row=>row.points===fire.rewardPolicy.firstClear.achievementPoints&&row.points<water.requiredRoomPoints));
+     await json('four-water-host-gate.json',{mapId:water.mapId,requiredPoints:water.requiredRoomPoints,balances});
+     facts.scenarios.push('the-same-four-packaged-players-observed-the-natural-water-hosting-gate-after-fire');
+    }
+
    }
 
    const {rows:[next]}=await pool.query(receiptQuery,[allocation.match_id,turnCount+2]);
