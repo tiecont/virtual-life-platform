@@ -392,6 +392,8 @@ try{
     app=await createApp(config,pool,false,{petArenaWave1:{enabled:true},petArtifacts:{enabled:true}});
     await app.http.listen({host:'127.0.0.1',port:Number(new URL(endpoint).port)});
     const restartedUnixMs=Date.now();
+    const after=settleFourFire?await matchCommitment():null;
+    if(settleFourFire)assert.deepEqual(after,before);
     await json('four-runtime-restarted.json',{restartedUnixMs});
 
     const {rows:[owner]}=await pool.query(
@@ -407,10 +409,10 @@ try{
      value=>value.admissions.length===4);
     assert.deepEqual(admissions.map(row=>row.seat),[0,1,2,3]);
     await json('four-fresh-admissions.json',{admissions});
-    await allClientsObserved('forced-rejoined.json');
-    const after=await matchCommitment();
-    assert.deepEqual(after,before);
-    await json('four-forced-recovery.json',{matchId:allocation.match_id,before,after,stoppedUnixMs,restartedUnixMs,
+    if(!settleFourFire)await allClientsObserved('forced-rejoined.json');
+    const restored=after??await matchCommitment();
+    assert.deepEqual(restored,before);
+    await json('four-forced-recovery.json',{matchId:allocation.match_id,before,after:restored,stoppedUnixMs,restartedUnixMs,
      generationBefore:Number(allocation.generation),generationAfter:Number(owner.generation),admissions});
     facts.scenarios.push('four-packaged-clients-rejoined-the-same-durable-board-after-forced-restart');
    }
@@ -431,7 +433,7 @@ try{
     turns.push({...window,issuerSeat:heldExpiry?null:seat,action:action.kind,commandId:row.command,fingerprint:row.fingerprint});
     await json('four-turn-'+window.turn+'.json',window);
     if(forceFourRecovery&&window.turn===4){
-     await allClientsObserved('handoff-4.json');
+     if(!settleFourFire)await allClientsObserved('handoff-4.json');
      await observeRecovery(version);
     }
    }

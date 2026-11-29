@@ -132,6 +132,9 @@ if rotation_mode in ('1', '2', '3'):
         turn = row['turn']
         assert (turn, row['activeSeat']) == (row['version'] - 1, turn % 4)
         row['captures'] = []
+        if settle_fire and turn == 4:
+            windows.append(row['captures'])
+            continue
         for slot, client in enumerate(clients):
             local = run/f'client-{slot}'
             screen = json.loads((local/f'handoff-{turn}.json').read_text())
@@ -206,24 +209,28 @@ if rotation_mode in ('1', '2', '3'):
             local = run/f'client-{slot}'
             seat = client['assignedSeat']
             offline = json.loads((local/'forced-offline.json').read_text())
-            joined = json.loads((local/'forced-rejoined.json').read_text())
+            joined = (windows[5][slot] if settle_fire else json.loads((local/'forced-rejoined.json').read_text()))
+            joined_image = local/Path(joined['picture']).name
             admit_at = recovery['admissions'][seat]['consumedUnixMs']
             click = next(entry for entry in recoveries if entry['clientSlot'] == slot
                          and entry['picture'].endswith(('-reconnect.png', '-retry.png'))
                          and entry['capturedUnixMs'] == offline['capturedUnixMs'])
             for frame in (offline, joined):
                 assert frame['clientSlot'] == slot and frame['assignedSeat'] == seat
-                with Image.open(local/frame['picture']) as image:
+                with Image.open(local/Path(frame['picture']).name) as image:
                     assert image.format == 'PNG' and list(image.size) == expected_size
-            assert windows[4][slot]['capturedUnixMs'] <= recovery['stoppedUnixMs'] <= offline['captureStartedUnixMs']
+            last_pre_restart = 3 if settle_fire else 4
+            assert windows[last_pre_restart][slot]['capturedUnixMs'] <= recovery['stoppedUnixMs'] <= offline['captureStartedUnixMs']
             assert offline['capturedUnixMs'] <= recovery['restartedUnixMs']
             assert recovery['restartedUnixMs'] <= click['clickedUnixMs'] <= admit_at <= joined['captureStartedUnixMs']
-            assert (joined['turn'], joined['activeSeat']) == (4, 0)
-            assert list(populated_board(local/joined['picture']) or []) == joined['bounds']
-            assert enabled_coop_exit(local/joined['picture'])
-            assert joined['capturedUnixMs'] < rotation['turns'][3]['deadlineUnixMs']
+            assert (joined['turn'], joined['activeSeat']) == ((5, 1) if settle_fire else (4, 0))
+            assert list(populated_board(joined_image) or []) == joined['bounds']
+            assert enabled_coop_exit(joined_image)
+            if not settle_fire:
+                assert joined['capturedUnixMs'] < rotation['turns'][3]['deadlineUnixMs']
             assert joined['capturedUnixMs'] <= submissions[8 if settle_fire and seat == 0 else seat + 4]['clickedUnixMs']
-            recovery['clients'].append({'seat': seat, 'input': click, 'after': joined})
+            recovery['clients'].append({'seat': seat, 'input': click, 'after': joined,
+                                        'admissionToUsableHudMs': joined['capturedUnixMs'] - admit_at})
         acceptance['forcedRecovery'] = recovery
     if settle_fire:
         settlement = json.loads((run/'four-forced-fire-settlement.json').read_text())

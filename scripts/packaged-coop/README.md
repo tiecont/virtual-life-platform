@@ -100,7 +100,8 @@ are identical after recovery, then checks a second cycle of End Turn inputs.
 The disposable recovery fixture lowers Warden damage to keep all four
 starter Pets alive across both cycles. The live match keeps its original
 15-second turn deadline. Mode `3` verifies the held turn's natural timeout
-separately, then checks a second full cycle of live inputs, a finishing Ember
+separately, then captures four usable HUDs on the next committed turn and
+checks a second full cycle of live inputs, a finishing Ember
 Lance and four visible Fire rewards. Its disposable publication lowers boss
 HP and the mana cost of Ember Lance. Timeout receipts never count as player
 input.

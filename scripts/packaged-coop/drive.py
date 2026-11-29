@@ -510,7 +510,7 @@ elif stage == 'four-battle':
 
     def recover_after_restart(turn, window):
         common = {'clientSlot': seat, 'assignedSeat': assigned}
-        deadline = window['deadlineUnixMs']
+        deadline = window['deadlineUnixMs'] + (6_000 if settle_fire else 0)
         while not (output.parent/'four-runtime-stopped.json').is_file() and now_ms() < deadline:
             sleep(.05)
         offline = None
@@ -538,7 +538,9 @@ elif stage == 'four-battle':
                 break
             sleep(.05)
         else:
-            raise RuntimeError('Four fresh admissions did not complete before the held turn expired')
+            raise RuntimeError('Four fresh admissions did not complete within the recovery window')
+        if settle_fire:
+            return None
         while now_ms() < deadline:
             observation = observe_handoff(turn, window, require_rejoined=True)
             if observation:
@@ -599,7 +601,7 @@ elif stage == 'four-battle':
         turn_count = 9 if settle_fire else 8 if forced_recovery else 4
         for turn in range(turn_count + 1):
             window_path = output.parent/f'four-turn-{turn}.json'
-            until = previous['deadlineUnixMs'] + 2_000 if previous else now_ms() + 15_000
+            until = previous['deadlineUnixMs'] + (7_000 if settle_fire and turn == 5 else 2_000) if previous else now_ms() + 15_000
             while not (window := read_marker(window_path)):
                 if now_ms() >= until:
                     raise RuntimeError(f'Missing committed rotation receipt for turn {turn}')
@@ -610,6 +612,10 @@ elif stage == 'four-battle':
                 else:
                     sleep(.10)
             deadline = window['deadlineUnixMs']
+            if settle_fire and turn == 4:
+                recover_after_restart(turn, window)
+                previous = window
+                continue
             marker = 'board.json' if turn == 0 else f'handoff-{turn}.json'
             filename = '09-native-jewel-board.png' if turn == 0 else f'10-team-turn-{turn}.png'
             finishing = settle_fire and turn == turn_count
@@ -617,7 +623,7 @@ elif stage == 'four-battle':
             markers = [output.parent/f'client-{slot}'/marker for slot in range(4)]
             observed = None
             while now_ms() < deadline:
-                observed = observe_handoff(turn, window, look_for_action=owner)
+                observed = observe_handoff(turn, window, look_for_action=owner, require_rejoined=(settle_fire and turn == 5))
                 if observed:
                     break
             if not observed:
