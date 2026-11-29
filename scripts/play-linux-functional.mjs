@@ -118,11 +118,19 @@ async function verifyIcarusCinder(pool,directory,published,candidate){
  assert.ok(byVersion.has(battle.terminalVersion));
  const fire=observed.find(receipt=>receipt.action==='fireZone');
  const ultimate=observed.find(receipt=>receipt.action==='ultimate');
- if(fire?.liveActionCue){
-  assert.ok(fire.fireZoneTurns>0);
+ const fireZoneTerminalCommit=!!fire&&['won','lost'].includes(fire.phase);
+ const fireZoneActiveAfterCommit=!!fire&&!fireZoneTerminalCommit&&fire.fireZoneTurns>0;
+ const fireZonePresented=!!fire?.liveActionCue&&fireZoneActiveAfterCommit;
+ if(fireZoneTerminalCommit){
+  assert.equal(fire.phase,battle.outcome);
+  assert.equal(fire.version,battle.terminalVersion);
+  assert.equal(fire.fireZoneTurns,0);
+  assert.deepEqual(fire.fireZoneCells,[]);
+ }else if(fire?.liveActionCue){
+  assert.ok(fireZoneActiveAfterCommit);
   assert.deepEqual(fire.fireZoneCells,Array.from({length:16},(_,index)=>18+Math.floor(index/4)*8+index%4));
  }
- assert.equal(battle.status,fire?.liveActionCue&&ultimate?.liveActionCue?'settled-full':'settled-partial');
+ assert.equal(battle.status,fireZonePresented&&ultimate?.liveActionCue?'settled-full':'settled-partial');
 
  const frames=[];
  for(const frame of battle.frames){
@@ -134,6 +142,11 @@ async function verifyIcarusCinder(pool,directory,published,candidate){
   frames.push({...frame,sha256:createHash('sha256').update(image).digest('hex')});
  }
  assert.ok(frames.some(frame=>frame.file==='cinder-99-terminal.png'));
+ if(fire?.liveActionCue){
+  const capture=fireZoneTerminalCommit?'cinder-fire-zone-terminal-commit.png':'cinder-fire-zone-committed.png';
+  assert.ok(frames.some(frame=>frame.file===capture&&frame.version===fire.version),
+   'FIRE_ZONE evidence must show its own active or terminal projection.');
+ }
  if(ultimate?.liveActionCue){
   const cinematic=frames.filter(frame=>frame.file.startsWith('cinder-ultimate-'));
   assert.equal(cinematic.length,5);
@@ -143,7 +156,7 @@ async function verifyIcarusCinder(pool,directory,published,candidate){
  assert.ok(new Set(frames.map(frame=>frame.sha256)).size>=3);
  await writeFile(resolve(directory,'icarus-cinder-verification.json'),JSON.stringify({
   status:battle.status,candidate,published,match,outcome:battle.outcome,
-  coverage:{fireZoneCommitted:!!fire,fireZonePresented:!!fire?.liveActionCue,
+  coverage:{fireZoneCommitted:!!fire,fireZoneActiveAfterCommit,fireZoneTerminalCommit,fireZonePresented,
    ultimateCommitted:!!ultimate,ultimatePresented:!!ultimate?.liveActionCue},
   observed,frames,
  },null,2)+'\n',{mode:0o600});

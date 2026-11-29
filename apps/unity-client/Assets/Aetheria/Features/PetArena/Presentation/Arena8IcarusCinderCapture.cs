@@ -31,7 +31,7 @@ namespace Aetheria.PetArena.Presentation
         [Serializable]
         private sealed class CinderReceipt
         {
-            public string action, receiptId, phase;
+            public string action, receiptId, phase, fireZonePresentation;
             public int beforeVersion, version, first = -1, second = -1, turn, fireZoneTurns;
             public int mana, rage, manaBefore, rageBefore, bossPhase, bossPhaseBefore;
             public int[] fireZoneCells;
@@ -184,11 +184,26 @@ namespace Aetheria.PetArena.Presentation
 
                     if (action == CoopNativeIntent.FireZone && accepted.HasCommittedFireZone)
                     {
-                        if (view.FireZoneActiveTurns <= 0 || view.FireZoneCells.Count == 0)
-                            throw new InvalidOperationException("FIRE_ZONE commit did not project active cells.");
-                        fireZoneShown = true;
                         await WaitForCinderBeat(presentationStarted, .53, token);
-                        await Frame("cinder-fire-zone-committed.png", presentationStarted);
+                        if (view.Terminal)
+                        {
+                            // The reducer may apply Burn and end the match in the same
+                            // command. Retain the receipt and settle the terminal state.
+                            receipt.fireZonePresentation = "terminal-outcome";
+                            await Frame("cinder-fire-zone-terminal-commit.png", presentationStarted);
+                        }
+                        else
+                        {
+                            var displayed = document.Query<Button>(className: "coop-fire-zone-tile").ToList();
+                            if (view.FireZoneActiveTurns <= 0 || view.FireZoneCells.Count == 0 ||
+                                document.Q<Label>("coop-fire-zone") == null || displayed.Count != view.FireZoneCells.Count ||
+                                !view.FireZoneCells.All(cell => displayed.Any(button =>
+                                    button.name == CoopNativePresentation.CellPrefix + cell)))
+                                throw new InvalidOperationException("FIRE_ZONE did not display its committed active cells.");
+                            await Frame("cinder-fire-zone-committed.png", presentationStarted);
+                            receipt.fireZonePresentation = "active-board";
+                            fireZoneShown = true;
+                        }
                     }
                     else if (action == CoopNativeIntent.Ultimate && accepted.HasCommittedUltimate)
                     {
