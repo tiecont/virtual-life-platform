@@ -1171,6 +1171,32 @@
     },
     {
       "id": "VL-171",
+      "privateCinderProduction": {
+        "stage": "P0 private candidate; owner H1–H4 review remains open",
+        "sourceRevision": "556a70e8ae81b5afe6a35bb4b2f11b6f32c203cd",
+        "sourceScope": "Private owned Icarus, fixed Cinder Warden, signed-in session, optional committed swap motion, separate FIRE_ZONE and Ultimate, synchronized impact and settlement. The published bundle controls combat.",
+        "assetRoute": "Retain the full native body and both textured accessories for this candidate. The VRM contains mapped eye bones, zero morph targets and zero bound facial presets. For final facial performance compare an editable facial rig or a Unity Humanoid/FBX candidate against the approved portrait and speech/blink tests. Any new geometry goes through the relevant owner gate.",
+        "assetEvidence": "artifacts/icarus-first-playable/provider-campaign/provider-manifest.json",
+        "flow": {
+          "model": "Omni 1.2 Flash",
+          "newJobs": 1,
+          "quotedCredits": 24,
+          "impactExportSha256": "67697caf4209a7599e15bfa8f5c9004220d5fe217043691575c3f26acac7edc5",
+          "durationSeconds": 8,
+          "previsSeconds": 19.208,
+          "review": "Guard holds, phoenix hits, camera reveals the board. Runtime geometry and game results are assessed separately."
+        },
+        "gemini": {
+          "bossCue": "Embers on the Gale",
+          "seconds": 62.72,
+          "masterSha256": "3f80606660a958c72271a17d7327ff36384c562822a24862135c8b14cdfba54d",
+          "arrowCropSha256": "e754a6a1cb47a04eb8e1a1b187b101eee2ca3d2c827d5bd5f89881e92880835b",
+          "gripStudySha256": "3b5a5a78051875be2d66e9c266ef7dc9c1b4a9388ebab7f3cf5edb92ca36da7b"
+        },
+        "tripo": "Studio returned success for both uv_unwrap and both texture jobs. Preserve original masters; the native wing uses 104 sibling joints, grouped across the two physical hinges.",
+        "provenance": "All new media is private. No external publication or production spend beyond the quoted Flow job was requested.",
+        "actionAudit": "artifacts/icarus-first-playable/evidence/canonical-16-action-audit.md"
+      },
       "characterPerformanceCampaign": {
         "architecture": "specs/media/character-performance.md",
         "workflow": "character-performance",
@@ -2035,7 +2061,7 @@
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
-      "remaining": "The native body and textured accessories run in the private Linux player. Review residual thumb and finger contacts, the wing mount, hem and thigh across motion. Owner visual gates, two-handed draw, articulated wings, facial geometry and remaining body combat clips are open."
+      "remaining": "Review the new native hand/string movement, rigid wing hinges, animated board and Warden in the actual packaged fight. Resolve thumb and garment contacts, facial deformation and outstanding context-specific actions. Owner review, Windows and release qualification remain open."
     },
     {
       "id": "VL-172",
@@ -11423,7 +11449,7 @@
       "verificationRequirements": [
         "Run the task-specific acceptance checks on committed source and record the revision, results, review mode and CI."
       ],
-      "remaining": "The native body and textured accessories run in the private Linux player. Review residual thumb and finger contacts, the wing mount, hem and thigh across motion. Owner visual gates, two-handed draw, articulated wings, facial geometry and remaining body combat clips are open.",
+      "remaining": "Review the new native hand/string movement, rigid wing hinges, animated board and Warden in the actual packaged fight. Resolve thumb and garment contacts, facial deformation and outstanding context-specific actions. Owner review, Windows and release qualification remain open.",
       "implementation": {
         "reviewCandidateStorage": {
           "sourceRevision": "c7c7ea9fc03204009abe70a118306a843f34f906",
