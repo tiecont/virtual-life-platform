@@ -207,8 +207,9 @@ namespace Aetheria.Editor
                     }
                     clip.EnsureQuaternionContinuity();
                 }
-                var actionClips = IcarusFirstPlayablePerformance.Bake(animator, vrm, heldIdle, heldWalk, bow, unarmedHand, out var actionFacts);
-                animator.runtimeAnimatorController = CreateAnimator(staging, idle, walkClip, heldIdle, heldWalk, actionClips);
+                var battleIdle = IcarusBodyPerformance.BakeBattleIdle(animator, vrm, heldIdle);
+                var actionClips = IcarusFirstPlayablePerformance.Bake(animator, vrm, battleIdle, heldWalk, bow, unarmedHand, out var actionFacts);
+                animator.runtimeAnimatorController = CreateAnimator(staging, idle, walkClip, battleIdle, heldWalk, actionClips);
                 idle.SampleAnimation(animator.gameObject, 0);
                 var audio = actor.gameObject.AddComponent<AudioSource>();
                 audio.playOnAwake = false;

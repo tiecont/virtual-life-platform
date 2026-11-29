@@ -129,6 +129,16 @@ namespace Aetheria.Editor
                     foreach (var (joint, rotation) in restRotation) joint.localRotation = rotation;
                     hips.localPosition = restHips;
                     var mark = Interpolate(marks, t);
+                    // Anticipation and recoil use the authored shot marks; the release
+                    // timestamps and hand-contact solver remain unchanged.
+                    if (isShot)
+                    {
+                        hips.rotation = Quaternion.AngleAxis((mark.Draw * 2.2f - mark.Loose * 3f) * strengthFor(cue), model.up) * hips.rotation;
+                        if (joints.TryGetValue(HumanBodyBones.Spine, out var spine))
+                            spine.rotation = Quaternion.AngleAxis((mark.Draw * -2f + mark.Loose * 3f), model.right) * spine.rotation;
+                        if (joints.TryGetValue(HumanBodyBones.Neck, out var neck))
+                            neck.rotation = Quaternion.AngleAxis((mark.Draw * -1.5f + mark.Loose * 1.2f), model.right) * neck.rotation;
+                    }
                     chest.rotation = Quaternion.AngleAxis(mark.Torso * 24, model.up) *
                         Quaternion.AngleAxis(mark.Torso * -18, model.right) * chest.rotation;
                     head.rotation = Quaternion.AngleAxis(
@@ -259,6 +269,8 @@ namespace Aetheria.Editor
             evidence = evidenceList.ToArray();
             return output;
         }
+
+        static float strengthFor(Cue cue) => cue switch { Cue.Normal => .7f, Cue.Rage => .85f, Cue.Signature => .95f, _ => 1f };
 
         static Mark[] Shot(float length, float drawTime, float release, float strength, float turn) =>
             new[] { new Mark(0, 0, 0), new Mark(drawTime * .53f, .88f, 0, torso: turn * .68f),
