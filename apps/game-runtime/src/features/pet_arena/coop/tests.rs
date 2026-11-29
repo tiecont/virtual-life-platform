@@ -1188,7 +1188,13 @@ fn opted_in_shared_swap_receipt_carries_authoritative_board_motion() {
     ));
     let roster = seats();
     let binding = bindings(bytes, &roster);
-    let rules = Rules::load(bytes, roster, "cinder-terraces-warden".into(), Some(&binding)).unwrap();
+    let rules = Rules::load(
+        bytes,
+        roster,
+        "cinder-terraces-warden".into(),
+        Some(&binding),
+    )
+    .unwrap();
     let seed = SecretSeed::from_host_entropy([8; 32]);
     let stream = || seed.stream(Value::Text("board-motion".into()), 0).unwrap();
     let state = rules
@@ -1202,13 +1208,23 @@ fn opted_in_shared_swap_receipt_carries_authoritative_board_motion() {
     }))
     .unwrap();
     let normal = rules.parse("arena8-coop.intent.v1", &body).unwrap().1;
-    let animated = rules.parse("arena8-coop.motion-intent.v1", &body).unwrap().1;
+    let animated = rules
+        .parse("arena8-coop.motion-intent.v1", &body)
+        .unwrap()
+        .1;
     assert_eq!(normal.canonical(), animated.canonical());
     assert_eq!(
         rules.interaction("arena8-coop.motion-intent.v1"),
         rules.interaction("arena8-coop.intent.v1")
     );
-    assert!(rules.parse("arena8-coop.motion-intent.v1", br#"{"epoch":1,"action":{"kind":"guard"}}"#).is_err());
+    assert!(
+        rules
+            .parse(
+                "arena8-coop.motion-intent.v1",
+                br#"{"epoch":1,"action":{"kind":"guard"}}"#
+            )
+            .is_err()
+    );
 
     let clock = LogicalClock {
         server_tick: 1,
@@ -1221,9 +1237,12 @@ fn opted_in_shared_swap_receipt_carries_authoritative_board_motion() {
         let decision = rules
             .reduce_for_receipt(&state, &action, clock, &mut rng, &mut feedback)
             .unwrap();
-        let receipt: serde_json::Value =
-            serde_json::from_slice(&rules.project_receipt(&decision.state, actor, &feedback).unwrap())
-                .unwrap();
+        let receipt: serde_json::Value = serde_json::from_slice(
+            &rules
+                .project_receipt(&decision.state, actor, &feedback)
+                .unwrap(),
+        )
+        .unwrap();
         (decision, rng.cursor(), receipt)
     };
     let (old, old_cursor, old_receipt) = execute(normal);

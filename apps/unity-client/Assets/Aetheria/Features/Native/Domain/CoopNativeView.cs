@@ -99,6 +99,57 @@ namespace Aetheria.Networking
             { Kind = kind; Seat = seat; Value = value; Cell = cell; }
         }
 
+        public sealed class DuelAction
+        {
+            public int Seat { get; }
+            public string Action { get; }
+            public string SkillId { get; }
+            public uint Damage { get; }
+            public ulong ShieldDamage { get; }
+            public bool NormalAttack { get; }
+            public BoardTransition BoardMotion { get; }
+            public IReadOnlyList<Tile> BoardBefore { get; }
+            public IReadOnlyList<Tile> BoardAfter { get; }
+            public IReadOnlyList<JewelEffect> JewelFeedback { get; }
+
+            internal DuelAction(int seat, string action, string skillId, uint damage, ulong shieldDamage,
+                bool normalAttack, BoardTransition motion, Tile[] before, Tile[] after, JewelEffect[] jewels)
+            {
+                Seat = seat; Action = action; SkillId = skillId; Damage = damage; ShieldDamage = shieldDamage;
+                NormalAttack = normalAttack; BoardMotion = motion;
+                BoardBefore = before == null ? null : Array.AsReadOnly(before);
+                BoardAfter = after == null ? null : Array.AsReadOnly(after);
+                JewelFeedback = Array.AsReadOnly(jewels);
+            }
+        }
+
+        public sealed class DuelEffect
+        {
+            public int ArmorBreakPm { get; }
+            public int CurseBonusPm { get; }
+            public int CurseTurns { get; }
+            public uint DotDamage { get; }
+            public int DotTurns { get; }
+            public int ChillReductionPm { get; }
+
+            internal DuelEffect(XElement effect)
+            {
+                ProjectionJson.ObjectFields(effect, "armorBreakPm", "curse", "dotDamage", "dotTurns", "chillReductionPm");
+                ArmorBreakPm = Bounded(effect.Element("armorBreakPm"), 1000, 10_000);
+                DotDamage = CombatValue(effect.Element("dotDamage"), 0);
+                DotTurns = Bounded(effect.Element("dotTurns"), 0, 32);
+                ChillReductionPm = Bounded(effect.Element("chillReductionPm"), 0, MaxChillReductionPm);
+                var curse = effect.Element("curse") ?? throw new FormatException("Missing duel curse");
+                if (ProjectionJson.Type(curse) != "null")
+                {
+                    ProjectionJson.ObjectFields(curse, "bonusPm", "turns");
+                    CurseBonusPm = Bounded(curse.Element("bonusPm"), 1, 9000);
+                    CurseTurns = Bounded(curse.Element("turns"), 1, 32);
+                }
+                if ((DotDamage == 0) != (DotTurns == 0)) throw new FormatException("Invalid duel damage-over-time status");
+            }
+        }
+
         public sealed class Status
         {
             public string Kind { get; }
@@ -254,6 +305,9 @@ namespace Aetheria.Networking
         public IReadOnlyList<int> FireZoneCells { get; }
         public IReadOnlyList<JewelEffect> JewelFeedback { get; }
         public BoardTransition BoardMotion { get; }
+        public bool IsPrivateDuel { get; }
+        public IReadOnlyList<DuelAction> DuelActions { get; }
+        public IReadOnlyList<DuelEffect> DuelEffects { get; }
         public bool HasSharedJewelBoard => RulesetVersion >= (RulesetId == FunctionalSoloRuleset
             ? SoloSharedJewelVersion : SharedJewelVersion);
         public bool Terminal => Phase == "won" || Phase == "lost";
@@ -279,6 +333,9 @@ namespace Aetheria.Networking
             FireZoneCells = Array.AsReadOnly(fields.FireZoneCells ?? Array.Empty<int>());
             JewelFeedback = Array.AsReadOnly(fields.JewelFeedback);
             BoardMotion = fields.BoardMotion;
+            IsPrivateDuel = fields.IsPrivateDuel;
+            DuelActions = Array.AsReadOnly(fields.DuelActions);
+            DuelEffects = Array.AsReadOnly(fields.DuelEffects);
         }
 
         public static CoopNativeView Decode(ulong version, byte[] bytes)
@@ -300,7 +357,8 @@ namespace Aetheria.Networking
             var fields = new Fields { Epoch = epoch, Reward = reward };
             fields.RulesetId = Token(ruleset.Element("id"), Ruleset, FunctionalSoloRuleset);
             var solo = fields.RulesetId == FunctionalSoloRuleset;
-            var seatCount = solo ? 1 : Seats;
+            fields.IsPrivateDuel = play.Element("duel") is XElement duel && ProjectionJson.Boolean(duel);
+            var seatCount = fields.IsPrivateDuel ? 2 : solo ? 1 : Seats;
             var advancedVersion = solo ? SoloAdvancedFunctionalVersion : AdvancedFunctionalVersion;
             fields.RulesetVersion = Bounded(ruleset.Element("version"), ElementalVersion, solo ? SoloSharedJewelVersion : SharedJewelVersion);
             var advanced = fields.RulesetVersion >= advancedVersion;
@@ -320,6 +378,8 @@ namespace Aetheria.Networking
             if (advanced)
                 allowedFields = allowedFields.Concat(new[] { "chillReductionPm", "jewelFeedback" }).ToArray();
             if (shared) allowedFields = allowedFields.Append("boardMotion").ToArray();
+            if (fields.IsPrivateDuel && solo && shared)
+                allowedFields = allowedFields.Concat(new[] { "duel", "duelEffects", "duelActions" }).ToArray();
             ProjectionJson.ObjectFields(play, allowedFields);
 
             if (ProjectionJson.Integer(play.Element("schemaVersion")) != 1) throw new FormatException("Invalid coop schema");
@@ -390,8 +450,49 @@ namespace Aetheria.Networking
             }
             fields.Participants = ReadParticipants(play.Element("participants"), seatCount, timed);
             fields.Pending = ReadPending(play.Element("pending"), seatCount);
+            if (fields.IsPrivateDuel) ReadPrivateDuel(play, fields);
             if (timed) ValidateTimedFields(fields);
             return new CoopNativeView(version, epoch, reward, fields);
+        }
+
+        private static void ReadPrivateDuel(XElement play, Fields fields)
+        {
+            if (fields.You != 0 || fields.BossId != "private-pet-duel" || fields.Pending != null ||
+                fields.BoardMotion != null || fields.JewelFeedback.Length != 0 ||
+                (fields.Phase is "ready" or "playing") && fields.ActiveSeat != 0)
+                throw new FormatException("Invalid private Pet duel");
+            var effects = ProjectionJson.Array(play.Element("duelEffects"), 2);
+            if (effects.Length != 2) throw new FormatException("Missing duel statuses");
+            fields.DuelEffects = effects.Select(item => new DuelEffect(item)).ToArray();
+            if (play.Element("duelActions") is not XElement actions) return;
+            var items = ProjectionJson.Array(actions, 2);
+            if (items.Length == 0 || fields.Phase == "ready" || fields.Phase == "playing" && items.Length != 2)
+                throw new FormatException("Invalid ordered duel actions");
+            fields.DuelActions = new DuelAction[items.Length];
+            for (int seat = 0; seat < items.Length; seat++)
+            {
+                var row = items[seat];
+                ProjectionJson.ObjectFields(row, "seat", "action", "skillId", "damage", "shieldDamage", "normalAttack",
+                    "boardMotion", "boardBefore", "boardAfter", "jewelFeedback");
+                var action = Token(row.Element("action"), "swap", Guard, Skill, Signature, Ultimate, "end-turn", "expire-turn");
+                var skillId = row.Element("skillId") is XElement id ? Text(id, 3, 64) : null;
+                var isSkill = action is Guard or Skill or Signature or Ultimate;
+                var normalAttack = ProjectionJson.Boolean(row.Element("normalAttack"));
+                var motion = row.Element("boardMotion") is XElement transition ? ReadBoardMotion(transition) : null;
+                var before = row.Element("boardBefore") is XElement pre ? ReadPackedBoard(Text(pre, Cells * 2, Cells * 2)) : null;
+                var terminal = fields.Phase is "won" or "lost";
+                var after = row.Element("boardAfter") is XElement post ? ReadPackedBoard(Text(post, Cells * 2, Cells * 2),
+                    allowEmpty: terminal && seat == items.Length - 1) : null;
+                if (Bounded(row.Element("seat"), 0, 1) != seat || (skillId != null) != isSkill ||
+                    (before == null) != (after == null) || (motion != null && before == null) ||
+                    (action != "swap" && (motion != null || before != null || normalAttack)))
+                    throw new FormatException("Invalid private Pet duel action");
+                var jewels = row.Element("jewelFeedback") is XElement feedback
+                    ? ReadJewelFeedback(feedback, after ?? fields.Board, 2, seat) : Array.Empty<JewelEffect>();
+                fields.DuelActions[seat] = new DuelAction(seat, action, skillId,
+                    CombatValue(row.Element("damage"), 0), Unsigned(row.Element("shieldDamage")),
+                    normalAttack, motion, before, after, jewels);
+            }
         }
 
         private static void ValidateTimedFields(Fields fields)
@@ -467,24 +568,27 @@ namespace Aetheria.Networking
                 var packed = ProjectionJson.OptionalString(boardField);
                 if (packed == null && (cleared == 0 || i != steps.Length - 1))
                     throw new FormatException("Invalid terminal cascade");
-                Tile[] board = null;
-                if (packed != null)
-                {
-                    if (packed.Length != Cells * 2) throw new FormatException("Invalid cascade board size");
-                    board = new Tile[Cells];
-                    for (var cell = 0; cell < Cells; cell++)
-                    {
-                        var kind = packed[cell * 2] - '0';
-                        var multiplier = packed[cell * 2 + 1] - '0';
-                        if (kind < 0 || kind >= AdvancedTileKinds.Length || multiplier < 1 || multiplier > AdvancedMaxMultiplier)
-                            throw new FormatException("Invalid cascade tile");
-                        board[cell] = new Tile(AdvancedTileKinds[kind], multiplier, true);
-                    }
-                }
+                var board = packed == null ? null : ReadPackedBoard(packed);
                 result[i] = new CascadeStep(cleared, board);
             }
             if (result[0].Cleared == 0) throw new FormatException("Missing first match");
             return new BoardTransition(first, second, result);
+        }
+
+        private static Tile[] ReadPackedBoard(string packed, bool allowEmpty = false)
+        {
+            if (packed.Length != Cells * 2) throw new FormatException("Invalid packed board size");
+            var board = new Tile[Cells];
+            for (var cell = 0; cell < Cells; cell++)
+            {
+                var kind = packed[cell * 2] - '0';
+                var multiplier = packed[cell * 2 + 1] - '0';
+                if (allowEmpty && packed[cell * 2] == 'x' && packed[cell * 2 + 1] == 'x') continue;
+                if (kind < 0 || kind >= AdvancedTileKinds.Length || multiplier < 1 || multiplier > AdvancedMaxMultiplier)
+                    throw new FormatException("Invalid packed board tile");
+                board[cell] = new Tile(AdvancedTileKinds[kind], multiplier, true);
+            }
+            return board;
         }
 
         private static JewelEffect[] ReadJewelFeedback(XElement field, Tile[] board, int seats, int you)
@@ -695,6 +799,9 @@ namespace Aetheria.Networking
             public int[] FireZoneCells;
             public JewelEffect[] JewelFeedback = Array.Empty<JewelEffect>();
             public BoardTransition BoardMotion;
+            public bool IsPrivateDuel;
+            public DuelAction[] DuelActions = Array.Empty<DuelAction>();
+            public DuelEffect[] DuelEffects = Array.Empty<DuelEffect>();
         }
     }
 }

@@ -393,3 +393,99 @@ fn shared_rules_require_fifteen_seconds_and_preserve_historical_timeouts() {
         assert_eq!(parse(&historical).unwrap().party.turn_timeout_ms, duration);
     }
 }
+
+#[test]
+fn private_duel_binds_two_canonical_kits_and_commits_the_legal_reply() {
+    let original: Json = serde_json::from_slice(BUNDLE).unwrap();
+    let mut candidate = original.clone();
+    candidate["configId"] = json!("private-pet-duel-unit-proof");
+    candidate["damage"]["contributionScalePm"] = json!(3);
+    candidate["privateDuel"] = json!({
+        "petIds": ["water-dewskip", "ghost-wickrift"],
+        "level": 1,
+        "maxRounds": 24
+    });
+    let candidate_bytes = serde_json::to_vec(&candidate).unwrap();
+    let id = PrivateDuelConfig::ENCOUNTER_ID;
+    assert!(CoopRules::load_solo(BUNDLE, id.into()).is_err());
+    let rules = CoopRules::load_solo(&candidate_bytes, id.into()).unwrap();
+    assert_ne!(rules.digest(), parse(&original).unwrap().digest());
+    let ordinary = CoopRules::load_solo(BUNDLE, FIRE.into()).unwrap();
+    assert_ne!(
+        rules.ruleset().content_hash,
+        ordinary.ruleset().content_hash
+    );
+
+    for (mine, other) in [
+        ("water-dewskip", "ghost-wickrift"),
+        ("ghost-wickrift", "water-dewskip"),
+    ] {
+        let mine = SeatInput {
+            account: "pet-duel-player".into(),
+            pet_id: mine.into(),
+            owned_pet_instance_id: "owned-pet-duel-instance".into(),
+            level: 1,
+            artifact_power_pm: 0,
+        };
+        let loadout = ArtifactLoadout {
+            digest: ArtifactLoadout::digest(rules.digest(), &mine, &[]),
+            entries: Vec::new(),
+        };
+        let initial = rules.allocate_solo(mine.clone(), &loadout).unwrap();
+        let opponent = &initial.participants[1];
+        assert_eq!(initial.participants[0].pet_id, mine.pet_id);
+        assert_eq!(opponent.pet_id, other);
+        assert_eq!(opponent.max_hp, rules.config().pet(other).unwrap().max_hp);
+        for side in &initial.participants {
+            assert_eq!((side.level, side.mana, side.rage), (1, 0, 0));
+        }
+        let seed = SecretSeed::from_host_entropy([42; 32]);
+        let mut rng = seed.stream(Value::Text("private-duel".into()), 0).unwrap();
+        let start = rules
+            .reduce_stamped(&initial, CoopAction::Start, Some(1000), &mut rng)
+            .unwrap();
+        let (first, second) = rules.legal_swap(&start.state).unwrap();
+        let mut feedback = Vec::new();
+        let round = rules
+            .reduce_for_member_receipt(
+                &start.state,
+                CoopCommand {
+                    action: CoopAction::Swap { first, second },
+                    server_timestamp_ms: Some(1500),
+                    board_motion: true,
+                },
+                &mut rng,
+                &mut feedback,
+            )
+            .unwrap();
+        assert_eq!(round.state.active_seat, 0);
+        assert_eq!(round.state.turn_index, 2);
+        assert_eq!(round.state.round_index, 2);
+        assert_eq!(round.state.turn_started_ms, Some(1500));
+        assert_eq!(feedback.len(), 2);
+        for (seat, entry) in feedback.iter().enumerate() {
+            let Value::List(row) = entry else {
+                panic!("missing ordered action")
+            };
+            assert_eq!(row[0], Value::Text("duel-action-v1".into()));
+            assert_eq!(row[1], Value::Uint(seat as u64));
+            assert_eq!(row[2], Value::Text("swap".into()));
+            assert!(matches!(row[7], Value::Text(_)));
+        }
+        let restored: CoopState =
+            serde_json::from_slice(&serde_json::to_vec(&round.state).unwrap()).unwrap();
+        assert_eq!(state_digest(&restored), state_digest(&round.state));
+        rules.validate(&restored).unwrap();
+        assert!(
+            !round
+                .projections
+                .contains(&ProjectionIntent::ParticipantChanged(1))
+        );
+    }
+
+    candidate["privateDuel"]["petIds"][1] = json!("electric-zipspool");
+    assert!(
+        parse(&candidate).is_err(),
+        "the canonical rage transfer needs an ally"
+    );
+}

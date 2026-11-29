@@ -190,7 +190,7 @@ namespace Aetheria.Networking
             var receipt = await connection.SubmitAsync(new GameCommand(Guid.NewGuid(), match, 0, ViewKind, Array.Empty<byte>()), token).ConfigureAwait(false);
             if (receipt.Receipt.Committed) throw new NativeFailure(Failure.Protocol);
             var view = Decode(receipt.CanonicalVersion, receipt.Receipt.AuthorizedProjection.ToByteArray());
-            if (view.Coop?.JewelFeedback.Count > 0 || view.Coop?.BoardMotion != null)
+            if (view.Coop?.JewelFeedback.Count > 0 || view.Coop?.BoardMotion != null || view.Coop?.DuelActions.Count > 0)
                 throw new NativeFailure(Failure.Protocol);
             return view;
         }

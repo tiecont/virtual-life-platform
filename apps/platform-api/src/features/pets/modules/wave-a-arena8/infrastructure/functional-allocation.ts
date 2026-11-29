@@ -6,7 +6,7 @@ import type {GameplayBundleValidator} from '../../../../gameplay/modules/config/
 import {GameplayConfigStore,type GameplayVersion} from '../../../../gameplay/modules/config/infrastructure/version-store';
 import {readOwnedArtifactLoadouts} from '../../wave-a-artifacts/infrastructure/store';
 import type {NativeArena8MatchRecord} from '../application/native-provisioner';
-import {forbidden,invalid,readOwnedArena8Allocation,unavailable,type AllocateInput} from '../application/allocation';
+import {PRIVATE_DUEL_ENCOUNTER,forbidden,invalid,readOwnedArena8Allocation,unavailable,type AllocateInput} from '../application/allocation';
 
 import {campaignRoute,isCampaignRoute} from '../../campaign-routes/domain/published-route';
 import {assertCampaignPrerequisite} from '../../campaign-routes/infrastructure/progress-store';
@@ -14,7 +14,12 @@ import {assertCampaignPrerequisite} from '../../campaign-routes/infrastructure/p
 const RULESET='arena8-coop-pve';
 const stableId=/^[a-z][a-z0-9-]{2,63}$/;
 
-function soloEncounter(bundle:Record<string,unknown>,mapId:string,encounterId:string):string{
+function soloEncounter(bundle:Record<string,unknown>,mapId:string,encounterId:string,allowPrivateDuel:boolean):string{
+  if(bundle.privateDuel!==undefined||encounterId===PRIVATE_DUEL_ENCOUNTER||mapId===PRIVATE_DUEL_ENCOUNTER){
+    if(!allowPrivateDuel||!bundle.privateDuel||mapId!==PRIVATE_DUEL_ENCOUNTER||encounterId!==PRIVATE_DUEL_ENCOUNTER)
+      throw unavailable('Private Pet duel configuration is unavailable');
+    return PRIVATE_DUEL_ENCOUNTER;
+  }
   if(isCampaignRoute(encounterId))return campaignRoute(bundle,encounterId,'solo',mapId).id;
   const catalog=Array.isArray(bundle.bosses)?bundle.bosses:[];
   const selected=catalog.find(candidate=>candidate?.mapId===mapId);
@@ -32,6 +37,7 @@ export class FunctionalSoloAllocation {
     private readonly skills:CoopSkillService,
     private readonly validator:GameplayBundleValidator,
     private readonly store=new GameplayConfigStore(),
+    private readonly allowPrivateDuel=false,
   ){}
 
   private async verify(published:GameplayVersion|undefined){
@@ -48,13 +54,16 @@ export class FunctionalSoloAllocation {
 
   async allocate(accountId:string,input:AllocateInput){
     const routeRequested=isCampaignRoute(input.encounterId);
-    if(!routeRequested&&input.encounterId!==input.mapId+'-boss'&&input.encounterId!==input.mapId+'-regular')
+    const duelRequested=input.mapId===PRIVATE_DUEL_ENCOUNTER&&input.encounterId===PRIVATE_DUEL_ENCOUNTER;
+    if(duelRequested&&!this.allowPrivateDuel)throw unavailable('Private Pet duel is unavailable');
+    if(!duelRequested&&!routeRequested&&input.encounterId!==input.mapId+'-boss'&&input.encounterId!==input.mapId+'-regular')
       throw invalid('Encounter does not belong to the functional solo map');
     const tx=await this.db.connect();
-    let published:GameplayVersion|undefined,seat:Awaited<ReturnType<typeof readOwnedArtifactLoadouts>>[number],skillLevels;
+    let published:GameplayVersion|undefined,seat:Awaited<ReturnType<typeof readOwnedArtifactLoadouts>>[number];
+    let skillLevels:Awaited<ReturnType<CoopSkillService['allocationLevels']>>[number]|undefined;
     try{
       await tx.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-      if(!routeRequested)await readOwnedArena8Allocation(tx,accountId,input);
+      if(!duelRequested&&!routeRequested)await readOwnedArena8Allocation(tx,accountId,input);
       const selection=await this.store.active(tx,RULESET);
       published=selection?await this.store.read(tx,RULESET,selection.version):undefined;
       if(!published||!gameplayEngineBinding(published.bundle.schemaVersion)?.soloVersion)throw unavailable('Published functional solo configuration is unavailable');
@@ -65,10 +74,18 @@ export class FunctionalSoloAllocation {
         [accountId,input.petId],
       )).rows[0];
       if(!owner)throw forbidden('Pet is not owned');
-      const [owned]=await readOwnedArtifactLoadouts(tx,[{account:accountId,petId:input.petId,ownedPetInstanceId:owner.id}]);
-      if(!owned)throw forbidden('Pet is not owned');
-      seat=owned;
-      [skillLevels]=await this.skills.allocationLevels(published.bundle,[{instanceId:owner.id,petId:input.petId}],tx);
+      if(duelRequested){
+        const duel=published.bundle.privateDuel as {petIds?:unknown;level?:unknown}|undefined;
+        if(!duel||!Array.isArray(duel.petIds)||!duel.petIds.includes(input.petId))
+          throw forbidden('Pet is outside the private match roster');
+        if(typeof duel.level!=='number')throw unavailable('Private Pet duel level is unavailable');
+        seat={account:accountId,petId:input.petId,ownedPetInstanceId:owner.id,petLevel:duel.level,entries:[]};
+      }else{
+        const [owned]=await readOwnedArtifactLoadouts(tx,[{account:accountId,petId:input.petId,ownedPetInstanceId:owner.id}]);
+        if(!owned)throw forbidden('Pet is not owned');
+        seat=owned;
+        [skillLevels]=await this.skills.allocationLevels(published.bundle,[{instanceId:owner.id,petId:input.petId}],tx);
+      }
       await tx.query('COMMIT');
     }catch(error){
       await tx.query('ROLLBACK');throw error;
@@ -79,7 +96,7 @@ export class FunctionalSoloAllocation {
       ...identity,...(skillLevels?.length?{skillLevels}:{}),loadout:bindArtifactLoadout(configDigest,identity,entries),
     },configDigest);
     return {
-      contentHash,bundle,pin:{configVersion,configDigest,bossId:soloEncounter(bundle,input.mapId,input.encounterId),seat:bound},
+      contentHash,bundle,pin:{configVersion,configDigest,bossId:soloEncounter(bundle,input.mapId,input.encounterId,this.allowPrivateDuel),seat:bound},
     };
   }
 
@@ -87,7 +104,7 @@ export class FunctionalSoloAllocation {
     const pin=record.functional;
     if(!pin)throw unavailable('Pinned functional solo configuration is unavailable');
     const verified=await this.verify(await this.store.read(this.db,RULESET,pin.configVersion));
-    if(verified.configDigest!==pin.configDigest||verified.contentHash!==record.contentHash||soloEncounter(verified.bundle,record.mapId,record.encounterId)!==pin.bossId)
+    if(verified.configDigest!==pin.configDigest||verified.contentHash!==record.contentHash||soloEncounter(verified.bundle,record.mapId,record.encounterId,this.allowPrivateDuel)!==pin.bossId)
       throw unavailable('Pinned functional solo configuration does not match the allocation');
     return verified.bundle;
   }

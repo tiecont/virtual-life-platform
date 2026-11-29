@@ -16,6 +16,7 @@
 pub mod advanced;
 pub mod campaign_routes;
 pub mod config;
+mod duel;
 mod functional;
 mod loadout;
 mod opening_board;
@@ -52,7 +53,7 @@ mod board_cells {
     }
 }
 
-pub use config::{ConfigError, CoopConfig};
+pub use config::{ConfigError, CoopConfig, PrivateDuelConfig};
 pub use functional::{FunctionalTiles, TileKind};
 pub use loadout::{ArtifactLoadout, EquippedArtifact};
 
@@ -273,6 +274,8 @@ pub struct CoopState {
     pub round_index: u16,
     pub pending: Option<PendingAttack>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub duel_effects: Option<[DuelEffects; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chill_reduction_pm: Option<u16>,
     /// Independent board entropy position for shared-jewel matches.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -283,13 +286,23 @@ pub struct CoopState {
     pub turn_deadline_ms: Option<u64>,
 }
 
-// Historical records remain arrays of four participants on the wire. Only the
-// new solo ruleset may use an array of one, checked again against the bound game.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct DuelEffects {
+    sword_matches: u32,
+    shield_damage_taken: u64,
+    pub chill_reduction_pm: Option<u16>,
+    pub armor_break_pm: u16,
+    pub curse: Option<BossCurse>,
+    pub dot_damage: u32,
+    pub dot_turns: u8,
+}
+
+// The configured ruleset independently verifies the exact seat count.
 fn deserialize_party<'de, D: serde::Deserializer<'de>>(
     deserializer: D,
 ) -> Result<Vec<Participant>, D::Error> {
     let participants = Vec::<Participant>::deserialize(deserializer)?;
-    if !matches!(participants.len(), 1 | SEATS) {
+    if !matches!(participants.len(), 1 | 2 | SEATS) {
         return Err(serde::de::Error::custom("invalid Arena8 party length"));
     }
     Ok(participants)
@@ -426,6 +439,7 @@ pub struct CoopRules {
     boss_profile: BossConfig,
     regular_profile: Option<RegularEncounterConfig>,
     solo: bool,
+    private_duel: bool,
     solo_round_limit: Option<u16>,
 }
 
@@ -518,7 +532,13 @@ impl CoopRules {
 
     fn bind(config: CoopConfig, encounter_id: &str, solo: bool) -> Result<Self, ConfigError> {
         config.validate()?;
-        let selected = if let Some(route) = config.campaign_route(encounter_id) {
+        let private_duel = solo && encounter_id == PrivateDuelConfig::ENCOUNTER_ID;
+        let selected = if private_duel {
+            if config.private_duel.is_none() {
+                return Err(ConfigError::Party);
+            }
+            config.bosses().first().ok_or(ConfigError::Boss)?
+        } else if let Some(route) = config.campaign_route(encounter_id) {
             route
                 .selectable_profile(solo)
                 .ok_or(ConfigError::CampaignRoute)?
@@ -572,6 +592,7 @@ impl CoopRules {
             boss_profile,
             regular_profile,
             solo,
+            private_duel,
             solo_round_limit,
         })
     }
@@ -584,7 +605,14 @@ impl CoopRules {
         &self.boss_profile
     }
 
+    pub fn is_private_duel(&self) -> bool {
+        self.private_duel
+    }
+
     pub fn encounter_id(&self) -> &str {
+        if self.private_duel {
+            return PrivateDuelConfig::ENCOUNTER_ID;
+        }
         self.regular_profile
             .as_ref()
             .map_or(self.boss_profile.id.as_str(), |regular| &regular.id)
@@ -646,6 +674,20 @@ impl CoopRules {
     }
 
     pub fn ruleset(&self) -> Ruleset {
+        if self.private_duel {
+            return Ruleset {
+                id: FUNCTIONAL_SOLO_RULESET_ID.into(),
+                version: SHARED_RNG_SOLO_RULESET_VERSION,
+                rng_version: RNG_VERSION,
+                content_hash: native_content_hash(
+                    self.digest,
+                    SHARED_RNG_SOLO_RULESET_VERSION,
+                    "aetheria.arena8-private-pet-duel.v1",
+                    "timed-turns-v1;shared-nine-jewel-rng-v1;server-opponent-v1",
+                    self.seat_count(),
+                ),
+            };
+        }
         if self.config.shared_jewel_rng() {
             let (id, version, domain) = if self.solo {
                 (
@@ -753,11 +795,22 @@ impl CoopRules {
     }
 
     fn seat_count(&self) -> usize {
-        if self.solo { 1 } else { SEATS }
+        if self.private_duel {
+            2
+        } else if self.solo {
+            1
+        } else {
+            SEATS
+        }
     }
 
     pub fn max_rounds(&self) -> Option<u16> {
-        if self.solo {
+        if self.private_duel {
+            self.config
+                .private_duel
+                .as_ref()
+                .map(|duel| duel.max_rounds)
+        } else if self.solo {
             self.solo_round_limit
         } else {
             self.config.party.max_rounds
@@ -808,7 +861,32 @@ impl CoopRules {
         if !self.solo || !self.config.has_artifact_catalog() || seat.artifact_power_pm != 0 {
             return Err(CoopError::InvalidSeat);
         }
-        self.allocate_bound([seat], Some(std::slice::from_ref(loadout)))
+        if !self.private_duel {
+            return self.allocate_bound([seat], Some(std::slice::from_ref(loadout)));
+        }
+        let duel = self
+            .config
+            .private_duel
+            .as_ref()
+            .ok_or(CoopError::InvalidSeat)?;
+        let opponent_id = duel
+            .opponent_of(&seat.pet_id)
+            .ok_or(CoopError::InvalidSeat)?;
+        if seat.level != duel.level || !loadout.entries.is_empty() {
+            return Err(CoopError::InvalidSeat);
+        }
+        let opponent = SeatInput {
+            account: "server-pet-opponent".into(),
+            owned_pet_instance_id: "private-server-opponent".into(),
+            pet_id: opponent_id.into(),
+            level: duel.level,
+            artifact_power_pm: 0,
+        };
+        let opponent_loadout = ArtifactLoadout {
+            digest: ArtifactLoadout::digest(self.digest, &opponent, &[]),
+            entries: Vec::new(),
+        };
+        self.allocate_bound([seat, opponent], Some(&[loadout.clone(), opponent_loadout]))
     }
 
     fn allocate_bound<const N: usize>(
@@ -836,7 +914,7 @@ impl CoopRules {
             participants.push(self.participant(seat, loadouts.map(|loadouts| &loadouts[index]))?);
         }
         let opponent = self.opponent();
-        let state = CoopState {
+        let mut state = CoopState {
             config_digest: self.digest,
             boss_id: self
                 .config
@@ -860,11 +938,23 @@ impl CoopRules {
             turn_index: 0,
             round_index: 1,
             pending: None,
+            duel_effects: self.private_duel.then_some(
+                [DuelEffects {
+                    armor_break_pm: 1_000,
+                    curse: None,
+                    dot_damage: 0,
+                    dot_turns: 0,
+                    chill_reduction_pm: None,
+                    sword_matches: 0,
+                    shield_damage_taken: 0,
+                }; 2],
+            ),
             chill_reduction_pm: None,
             board_rng_cursor: self.config.shared_jewel_rng().then_some(0),
             turn_started_ms: None,
             turn_deadline_ms: None,
         };
+        self.project_duel_opponent(&mut state);
         // The board is generated by `Start` from host-owned entropy. Allocating
         // must not derive a stream from the public configuration digest.
         Ok(state)
@@ -1006,7 +1096,7 @@ impl CoopRules {
             attack,
             defense,
             crit_rate_bp: pet.crit_rate_bp,
-            crit_damage_bp: if self.regular_encounter() {
+            crit_damage_bp: if self.regular_encounter() || self.private_duel {
                 pet.crit_damage_bp
             } else {
                 pet.crit_damage_bp
@@ -1035,6 +1125,7 @@ impl CoopRules {
                 .board_rng_cursor
                 .is_some_and(|cursor| (cursor == 0) != (state.phase == CoopPhase::Ready))
             || !self.valid_advanced_state(state)
+            || state.duel_effects.is_some() != self.private_duel
             || state.config_digest != self.digest
             || state.boss.curse.is_some_and(|curse| {
                 !(1..=32).contains(&curse.turns)
@@ -1089,7 +1180,11 @@ impl CoopRules {
         }) {
             return Err(CoreError::InvalidState);
         }
+        if self.private_duel && !self.valid_duel_state(state) {
+            return Err(CoreError::InvalidState);
+        }
         if self.functional_board()
+            && !self.private_duel
             && (state.boss.max_hp
                 != match state.boss.phase {
                     1 if !state.boss.transformed => self.opponent().max_hp,
@@ -1182,6 +1277,18 @@ impl CoopRules {
         server_timestamp_ms: Option<u64>,
         rng: &mut TurnRng,
     ) -> Result<Decision<CoopState>, CoreError> {
+        if self.private_duel {
+            return self.reduce_duel_receipt(
+                state,
+                CoopCommand {
+                    action,
+                    server_timestamp_ms,
+                    board_motion: false,
+                },
+                rng,
+                &mut Vec::new(),
+            );
+        }
         self.reduce_observed(
             state,
             action,
@@ -1314,8 +1421,13 @@ impl CoopRules {
             next.board_rng_cursor = Some(board_rng.cursor());
         }
         if !matches!(action, CoopAction::Start) {
-            observation.shield_absorbed = self.complete_turn(&mut next, rng, &mut events);
+            if self.private_duel {
+                self.complete_duel_turn(&mut next, &mut events)?;
+            } else {
+                observation.shield_absorbed = self.complete_turn(&mut next, rng, &mut events);
+            }
         }
+        self.project_duel_opponent(&mut next);
         if self.is_v3() {
             if next.phase.terminal() {
                 next.turn_deadline_ms = None;
@@ -1498,7 +1610,11 @@ impl CoopRules {
             }
             config::EffectKind::Curse => {
                 let amount = scale_effect(effect.value, power_pm)?;
-                if state.boss.curse.is_some_and(|active| {
+                let curse = state
+                    .duel_effects
+                    .as_ref()
+                    .map_or(state.boss.curse, |rows| rows[1 - actor].curse);
+                if curse.is_some_and(|active| {
                     u32::from(active.bonus_pm) > amount
                         || (u32::from(active.bonus_pm) == amount
                             && active.turns >= effect.duration_turns)
@@ -1632,9 +1748,7 @@ impl CoopRules {
                     .pet(&state.participants[actor].pet_id)
                     .and_then(|pet| pet.element().ok())
                     .ok_or(CoreError::InvalidState)?;
-                let boss_element = self
-                    .opponent_element()
-                    .map_err(|_| CoreError::InvalidState)?;
+                let boss_element = self.target_element(state, actor)?;
                 damage = u32::try_from(
                     u64::from(damage) * u64::from(self.effectiveness(attacker, boss_element))
                         / 1_000,
@@ -1642,8 +1756,14 @@ impl CoopRules {
                 .map_err(|_| CoreError::Arithmetic)?;
                 match effect.kind {
                     config::EffectKind::DamageOverTime => {
-                        state.boss.dot_damage = state.boss.dot_damage.saturating_add(damage);
-                        state.boss.dot_turns = effect.duration_turns.max(1);
+                        if let Some(effects) = state.duel_effects.as_mut() {
+                            effects[1 - actor].dot_damage =
+                                effects[1 - actor].dot_damage.saturating_add(damage);
+                            effects[1 - actor].dot_turns = effect.duration_turns.max(1);
+                        } else {
+                            state.boss.dot_damage = state.boss.dot_damage.saturating_add(damage);
+                            state.boss.dot_turns = effect.duration_turns.max(1);
+                        }
                         if self.is_v3() && skill.kind == config::SkillKind::FireZone {
                             state.participants[actor].fire_zone_turns =
                                 effect.duration_turns.max(1);
@@ -1718,7 +1838,11 @@ impl CoopRules {
                     bonus_pm,
                     turns: effect.duration_turns + 1,
                 };
-                state.boss.curse = Some(curse);
+                if let Some(effects) = state.duel_effects.as_mut() {
+                    effects[1 - actor].curse = Some(curse);
+                } else {
+                    state.boss.curse = Some(curse);
+                }
                 events.push(event("curse", Some(actor as u8), u64::from(bonus_pm)));
             }
             config::EffectKind::Buff | config::EffectKind::Debuff => {
@@ -1731,11 +1855,12 @@ impl CoopRules {
                     }
                     // Boss-facing debuffs raise incoming damage. The authored
                     // permille is authoritative and bounded by validation.
-                    state.boss.armor_break_pm = state
-                        .boss
-                        .armor_break_pm
-                        .saturating_add(u16::try_from(value).map_err(|_| CoreError::Arithmetic)?)
-                        .min(10_000);
+                    let amount = u16::try_from(value).map_err(|_| CoreError::Arithmetic)?;
+                    let armor = match state.duel_effects.as_mut() {
+                        Some(effects) => &mut effects[1 - actor].armor_break_pm,
+                        None => &mut state.boss.armor_break_pm,
+                    };
+                    *armor = armor.saturating_add(amount).min(10_000);
                     events.push(event("boss-debuff", Some(actor as u8), 0));
                 } else {
                     let targets = self.targets(state, actor, effect.target);
@@ -1792,6 +1917,14 @@ impl CoopRules {
     }
 
     fn targets(&self, state: &CoopState, actor: usize, target: config::EffectTarget) -> Vec<usize> {
+        if self.private_duel {
+            return match target {
+                config::EffectTarget::SelfActor
+                | config::EffectTarget::Allies
+                | config::EffectTarget::LowestAlly => vec![actor],
+                _ => Vec::new(),
+            };
+        }
         match target {
             config::EffectTarget::Boss => Vec::new(),
             config::EffectTarget::SelfActor => vec![actor],
@@ -1829,6 +1962,9 @@ impl CoopRules {
     /// threshold transforms the Boss exactly once. Whether the remainder of that
     /// hit carries into phase 2 is the authored `excessDamage` policy.
     fn damage_boss(&self, state: &mut CoopState, damage: u32) -> Result<u32, CoreError> {
+        if self.private_duel {
+            return self.damage_duelist(state, 1 - state.active_seat, damage);
+        }
         let mut remaining = u32::try_from(
             u64::from(damage)
                 .checked_mul(u64::from(state.boss.incoming_damage_pm()))
@@ -2082,10 +2218,16 @@ impl CoopRules {
             / 1_000;
         let mut damage = u32::try_from(raw).map_err(|_| CoreError::Arithmetic)?;
         // Boss defense mitigation uses the authored divisor.
-        let mitigation = u32::try_from(
-            u64::from(self.opponent().defense) / u64::from(self.config.damage.defense_divisor),
-        )
-        .unwrap_or(u32::MAX);
+        let defense = if self.private_duel {
+            let defender = &state.participants[1 - seat_index];
+            u64::from(defender.defense)
+                * u64::from(self.status_permille(defender, StatusKind::DefenseBuff))
+                / 1_000
+        } else {
+            u64::from(self.opponent().defense)
+        };
+        let mitigation = u32::try_from(defense / u64::from(self.config.damage.defense_divisor))
+            .unwrap_or(u32::MAX);
         damage = damage.saturating_sub(mitigation).max(1);
         let crit_rate = participant.crit_rate_bp;
         let crit_damage = participant.crit_damage_bp;
@@ -2095,9 +2237,7 @@ impl CoopRules {
             damage = u32::try_from(u64::from(damage) * u64::from(crit_damage) / 10_000)
                 .map_err(|_| CoreError::Arithmetic)?;
         }
-        let boss_element = self
-            .opponent_element()
-            .map_err(|_| CoreError::InvalidState)?;
+        let boss_element = self.target_element(state, seat_index)?;
         damage = u32::try_from(
             u64::from(damage) * u64::from(self.effectiveness(element, boss_element)) / 1_000,
         )
@@ -2614,7 +2754,18 @@ impl CoopRules {
             Value::Bytes(ruleset.content_hash.to_vec()),
             Value::Text(phase_name(state.phase).into()),
             Value::Text(self.encounter_id().into()),
-            Value::List(state.participants.iter().map(participant_value).collect()),
+            Value::List(
+                state
+                    .participants
+                    .iter()
+                    .take(if self.private_duel {
+                        1
+                    } else {
+                        self.seat_count()
+                    })
+                    .map(participant_value)
+                    .collect(),
+            ),
             Value::Uint(u64::from(state.round_index)),
             Value::Uint(u64::from(state.turn_index)),
         ])
@@ -2675,7 +2826,11 @@ impl TurnObservation {
         let packed = board.and_then(|board| {
             let mut packed = String::with_capacity(CELLS * 2);
             for tile in board {
-                let Some(Tile { identity: TileIdentity::Kind(kind), multiplier }) = tile else {
+                let Some(Tile {
+                    identity: TileIdentity::Kind(kind),
+                    multiplier,
+                }) = tile
+                else {
                     return None;
                 };
                 packed.push(char::from(b'0' + kind.index() as u8));
@@ -2953,6 +3108,34 @@ impl Canonical for CoopState {
             fields.push(list([
                 Value::Text("board-rng-cursor".into()),
                 Value::Uint(cursor),
+            ]));
+        }
+        if let Some(effects) = self.duel_effects {
+            fields.push(list([
+                Value::Text("private-duel-effects-v1".into()),
+                Value::List(
+                    effects
+                        .into_iter()
+                        .map(|effect| {
+                            list([
+                                Value::Uint(effect.armor_break_pm.into()),
+                                effect.curse.map_or(Value::Null, |curse| {
+                                    list([
+                                        Value::Uint(curse.bonus_pm.into()),
+                                        Value::Uint(curse.turns.into()),
+                                    ])
+                                }),
+                                Value::Uint(effect.dot_damage.into()),
+                                Value::Uint(effect.dot_turns.into()),
+                                effect
+                                    .chill_reduction_pm
+                                    .map_or(Value::Null, |amount| Value::Uint(amount.into())),
+                                Value::Uint(effect.sword_matches.into()),
+                                Value::Uint(effect.shield_damage_taken),
+                            ])
+                        })
+                        .collect(),
+                ),
             ]));
         }
         Value::List(fields)

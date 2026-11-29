@@ -204,6 +204,7 @@ export class OperatorGameplayConfig{
   return prior.detail.result as Record<string,unknown>;
  }
  private async verify(ruleset:GameplayRuleset,bundle:GameplayBundle){
+  if(bundle.privateDuel!==undefined)throw invalid();
   if(!this.validator)throw unavailable();
   try{return await this.validator.validate(ruleset,bundle);}
   catch(error){

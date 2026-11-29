@@ -105,9 +105,15 @@ impl Rules {
                 CoopError::Config(error) => error,
                 _ => ConfigError::Party,
             })?;
-        engine
-            .bind_skill_levels(&mut initial, &[skill_levels])
-            .map_err(|_| ConfigError::Skill)?;
+        if engine.is_private_duel() {
+            if !skill_levels.is_empty() {
+                return Err(ConfigError::Skill);
+            }
+        } else {
+            engine
+                .bind_skill_levels(&mut initial, &[skill_levels])
+                .map_err(|_| ConfigError::Skill)?;
+        }
         Ok(Self {
             engine: Arc::new(engine),
             initial,
@@ -165,16 +171,21 @@ impl Rules {
     }
 
     pub fn member(&self, state: &CoopState, account: &str) -> bool {
-        state
-            .participants
-            .iter()
-            .any(|participant| !participant.account.is_empty() && participant.account == account)
+        self.seat(state, account).is_some()
     }
 
     pub fn seat(&self, state: &CoopState, account: &str) -> Option<usize> {
-        state.participants.iter().position(|participant| {
-            !participant.account.is_empty() && participant.account == account
-        })
+        state
+            .participants
+            .iter()
+            .take(if self.engine.is_private_duel() {
+                1
+            } else {
+                state.participants.len()
+            })
+            .position(|participant| {
+                !participant.account.is_empty() && participant.account == account
+            })
     }
 }
 

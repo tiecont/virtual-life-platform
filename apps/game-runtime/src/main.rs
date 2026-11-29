@@ -49,18 +49,20 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         if rules.functional_board() {
             receipt["rulesetVersion"] = ruleset.version.into();
         }
-        let solo_encounter = if config.shared_jewel_rng() {
-            config.bosses().first().map(|boss| &boss.id)
+        let solo_encounter = if config.private_duel.is_some() {
+            Some(aetheria_pet_arena::arena8::coop::PrivateDuelConfig::ENCOUNTER_ID)
+        } else if config.shared_jewel_rng() {
+            config.bosses().first().map(|boss| boss.id.as_str())
         } else {
             config.bosses().iter().find_map(|boss| {
                 boss.solo
                     .as_ref()
-                    .map(|_| &boss.id)
-                    .or_else(|| boss.regular.as_ref().map(|r| &r.id))
+                    .map(|_| boss.id.as_str())
+                    .or_else(|| boss.regular.as_ref().map(|r| r.id.as_str()))
             })
         };
         if let Some(encounter_id) = solo_encounter {
-            let solo = CoopRules::load_solo(&bytes, encounter_id.clone())?.ruleset();
+            let solo = CoopRules::load_solo(&bytes, encounter_id.to_owned())?.ruleset();
             receipt["soloContentHash"] = hex(&solo.content_hash).into();
             receipt["soloRulesetVersion"] = solo.version.into();
         }

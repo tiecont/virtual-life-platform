@@ -59,6 +59,8 @@ pub struct CoopConfig {
     pub advanced_jewels: Option<super::advanced::AdvancedJewels>,
     #[serde(default, deserialize_with = "super::advanced::present_value")]
     pub campaign_routes: Option<Vec<CampaignRoute>>,
+    #[serde(default, deserialize_with = "super::advanced::present_value")]
+    pub private_duel: Option<PrivateDuelConfig>,
     pub party: PartyConfig,
     pub resources: ResourceConfig,
     pub damage: DamageConfig,
@@ -72,6 +74,67 @@ pub struct CoopConfig {
     pub pets: Vec<PetConfig>,
     pub rewards: RewardsConfig,
     pub(super) terminal_outcome_policy: Option<TerminalOutcomePolicy>,
+}
+
+/// Private server-controlled one-on-one encounter over two canonical Pet kits.
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PrivateDuelConfig {
+    pub pet_ids: [String; 2],
+    pub level: u8,
+    pub max_rounds: u16,
+}
+
+impl PrivateDuelConfig {
+    pub const ENCOUNTER_ID: &str = "private-pet-duel";
+
+    fn validate(&self, bundle: &CoopConfig) -> Result<(), ConfigError> {
+        if bundle.schema_version != SHARED_RNG_SCHEMA_VERSION
+            || !bundle.config_id.starts_with("private-pet-duel-")
+            || !(1..=60).contains(&self.level)
+            || self.max_rounds == 0
+            || self.max_rounds >= super::TECHNICAL_MAX_TURNS_V3 / 2
+            || self.pet_ids[0] == self.pet_ids[1]
+        {
+            return Err(ConfigError::Party);
+        }
+        for id in &self.pet_ids {
+            let pet = bundle.pet(id).ok_or(ConfigError::Pet)?;
+            if pet.power_class != "b"
+                || pet.fire_zone.is_some()
+                || pet.skill_ids().into_iter().flatten().any(|id| {
+                    bundle.skill(id).is_some_and(|skill| {
+                        matches!(
+                            skill.effect.kind,
+                            EffectKind::ManaRestore | EffectKind::RageTransfer
+                        )
+                    })
+                })
+            {
+                return Err(ConfigError::Pet);
+            }
+        }
+        Ok(())
+    }
+
+    fn to_value(&self) -> Value {
+        list([
+            Value::Text("private-pet-duel-v1".into()),
+            Value::List(self.pet_ids.iter().cloned().map(Value::Text).collect()),
+            Value::Uint(self.level.into()),
+            Value::Uint(self.max_rounds.into()),
+        ])
+    }
+
+    pub fn opponent_of(&self, pet_id: &str) -> Option<&str> {
+        if pet_id == self.pet_ids[0] {
+            Some(&self.pet_ids[1])
+        } else if pet_id == self.pet_ids[1] {
+            Some(&self.pet_ids[0])
+        } else {
+            None
+        }
+    }
 }
 
 /// Opt-in turn ordering for new bundles. An omitted policy preserves replay
@@ -900,6 +963,9 @@ impl CoopConfig {
         }
         let skills = self.skill_index()?;
         self.pets_validate(elements, &skills)?;
+        if let Some(duel) = &self.private_duel {
+            duel.validate(self)?;
+        }
         validate_routes(self, elements, &boss_ids)?;
         if let Some(advanced) = &self.advanced_jewels {
             advanced.validate(self)?;
@@ -948,6 +1014,9 @@ impl CoopConfig {
                 Value::Text("campaign-routes-v1".into()),
                 list(routes.iter().map(CampaignRoute::to_value)),
             ]));
+        }
+        if let Some(duel) = &self.private_duel {
+            fields.push(duel.to_value());
         }
         Value::List(fields)
     }
