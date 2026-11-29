@@ -28,7 +28,10 @@ namespace Aetheria.PetArena.Presentation
         private bool triedAlphaResume;
         private (string MapId, string EncounterId, string PetId)? alphaEncounter;
         private WorldSceneControllerBase alphaPlaza;
-        private Label alphaPortalHint;
+        private WorldPortalGate alphaDestinationPortal;
+        private VisualElement alphaHubHud;
+        private Label alphaPortalHint, alphaWaypoint;
+        private string alphaDestinationName;
 
         internal static bool RequestAlphaRoute(string mode)
         {
@@ -60,7 +63,9 @@ namespace Aetheria.PetArena.Presentation
         private void EnterAlphaWorld(WorldSceneControllerBase world, WorldMapDefinition map)
         {
             alphaPlaza = null;
-            alphaPortalHint = null;
+            alphaDestinationPortal = null;
+            alphaPortalHint = alphaWaypoint = null;
+            alphaHubHud = null;
             world?.SetReducedMotion(PlayerPrefs.GetInt(MotionPreference, 0) != 0);
             AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumePreference, 1));
             SetAlphaOverlay(world, true);
@@ -143,17 +148,16 @@ namespace Aetheria.PetArena.Presentation
             if (world != null) world.PortalBlockReason = PortalBlockReason;
             var root = document.rootVisualElement;
             root.Clear();
-            var hud = new VisualElement();
+            var hud = alphaHubHud = new VisualElement();
             hud.AddToClassList("alpha-plaza-hud");
             root.Add(hud);
             hud.Add(new Label("Central Plaza") { name = "alpha-plaza-title" });
             var selected = alphaState?.FindPet(SelectedCampaignPet);
             hud.Add(new Label(selected == null ? "Choose a Pet for your next battle."
                 : $"{selected.name} · Lv {selected.level} · {alphaState.wallet.coins} coins"));
-            if (WorldMapCatalog.TryGet(alphaState?.campaign?.nextMapId, out var next))
-                hud.Add(new Label("Next chapter · " + next.DisplayName));
             alphaPortalHint = new Label("WASD to move · E at a portal") { name = "alpha-portal-hint" };
             hud.Add(alphaPortalHint);
+            SetNextPortalWaypoint(world, root);
             var actions = new VisualElement();
             actions.AddToClassList("alpha-plaza-actions");
             hud.Add(actions);
@@ -180,14 +184,88 @@ namespace Aetheria.PetArena.Presentation
             alphaState?.campaign?.nextMapId == mapId ||
             Array.Exists(alphaState?.campaign?.clearedMaps ?? Array.Empty<string>(), id => id == mapId);
 
+        private void SetNextPortalWaypoint(WorldSceneControllerBase world, VisualElement root)
+        {
+            alphaDestinationPortal = null;
+            if (world == null || !WorldMapCatalog.TryGet(alphaState?.campaign?.nextMapId, out var next)) return;
+            foreach (var gate in world.Portals)
+            {
+                if (gate == null || !gate.Interactable || gate.TargetScene != next.SceneName) continue;
+                alphaDestinationPortal = gate;
+                alphaDestinationName = next.DisplayName;
+                alphaWaypoint = new Label(next.DisplayName) {
+                    name = "alpha-next-portal-waypoint", pickingMode = PickingMode.Ignore
+                };
+                alphaWaypoint.AddToClassList("alpha-portal-waypoint");
+                alphaWaypoint.style.visibility = Visibility.Hidden;
+                root.Add(alphaWaypoint);
+                break;
+            }
+        }
+
         private void Update()
         {
             if (alphaPlaza == null || alphaPortalHint?.panel == null) return;
-            var portal = alphaPlaza.FindPortalInRange();
-            var text = portal == null
-                ? "WASD to move · E at a portal"
-                : PortalBlockReason(portal) ?? "E · Enter " + portal.Label;
+            var nearby = alphaPlaza.FindPortalInRange();
+            string text = "WASD to move · E at a portal";
+            if (alphaDestinationPortal != null && alphaPlaza.Player != null)
+            {
+                var offset = alphaDestinationPortal.transform.position - alphaPlaza.Player.transform.position;
+                offset.y = 0;
+                var distance = Mathf.CeilToInt(offset.magnitude);
+                text = nearby == alphaDestinationPortal
+                    ? "Press E · Enter " + alphaDestinationName
+                    : alphaDestinationName + " · " + MoveDirections(offset) + " · " + distance + " m";
+                PlacePortalWaypoint(nearby == alphaDestinationPortal);
+            }
+            if (nearby != null && nearby != alphaDestinationPortal)
+            {
+                var nearbyText = PortalBlockReason(nearby) ?? "Press E · Enter " + nearby.Label;
+                text = alphaDestinationPortal == null ? nearbyText : text + "
+" + nearbyText;
+            }
             if (alphaPortalHint.text != text) alphaPortalHint.text = text;
+        }
+
+        private static string MoveDirections(Vector3 offset)
+        {
+            // WorldPlayerMotor uses +Z=W, +X=D regardless of the camera view.
+            var x = Mathf.Abs(offset.x);
+            var z = Mathf.Abs(offset.z);
+            if (x < z * .42f) return offset.z > 0 ? "Hold W" : "Hold S";
+            if (z < x * .42f) return offset.x > 0 ? "Hold D" : "Hold A";
+            var longitudinal = offset.z > 0 ? "W" : "S";
+            var lateral = offset.x > 0 ? "D" : "A";
+            return "Hold " + longitudinal + " + " + lateral;
+        }
+
+        private void PlacePortalWaypoint(bool inRange)
+        {
+            if (alphaWaypoint?.panel == null) return;
+            var camera = alphaPlaza.CameraRig?.Camera;
+            var position = alphaDestinationPortal.transform.position;
+            alphaWaypoint.text = inRange ? "E · " + alphaDestinationName : alphaDestinationName;
+            bool placed = camera != null &&
+                (TryPositionWaypoint(camera, position + Vector3.up * 2.9f) ||
+                    TryPositionWaypoint(camera, position + Vector3.up * .45f));
+            alphaWaypoint.style.visibility = placed ? Visibility.Visible : Visibility.Hidden;
+        }
+
+        private bool TryPositionWaypoint(Camera camera, Vector3 anchor)
+        {
+            var viewport = camera.WorldToViewportPoint(anchor);
+            if (viewport.z <= 0 || viewport.x < 0 || viewport.x > 1 || viewport.y < 0 || viewport.y > 1) return false;
+            var root = document.rootVisualElement;
+            var point = RuntimePanelUtils.CameraTransformWorldToPanel(alphaWaypoint.panel, anchor, camera);
+            var local = root.WorldToLocal(point);
+            // Match the fixed marker size in the stylesheet when checking the HUD and view edges.
+            var bounds = new Rect(local.x - 94, local.y - 29, 188, 29);
+            if (bounds.xMin < 4 || bounds.yMin < 4 || bounds.xMax > root.layout.width - 4 ||
+                bounds.yMax > root.layout.height - 4 || alphaHubHud.worldBound.Overlaps(root.LocalToWorld(bounds)))
+                return false;
+            alphaWaypoint.style.left = bounds.x;
+            alphaWaypoint.style.top = bounds.y;
+            return true;
         }
 
         private async Task OpenAlphaArenaAsync(WorldSceneControllerBase world, WorldMapDefinition map)
@@ -220,6 +298,11 @@ namespace Aetheria.PetArena.Presentation
                 boss.SetEnabled(pet != null);
                 body.Add(normal);
                 body.Add(boss);
+                body.Add(new Button(() =>
+                {
+                    document.rootVisualElement.Clear();
+                    _ = OpenArenaAsync(map);
+                }) { name = "alpha-arena-coop", text = "Cooperative rooms" });
                 await AddAlphaRecruitmentAsync(body, map.Id, pet);
             }
             catch (OperationCanceledException) { }

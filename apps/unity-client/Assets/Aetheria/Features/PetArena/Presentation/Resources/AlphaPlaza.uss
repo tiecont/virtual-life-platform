@@ -122,3 +122,18 @@
     color: rgb(250, 247, 233);
     background-color: rgb(22, 35, 49);
 }
+
+.alpha-ui .alpha-portal-waypoint {
+    position: absolute;
+    width: 188px;
+    height: 29px;
+    padding: 2px 5px;
+    -unity-text-align: middle-center;
+    font-size: 15px;
+    -unity-font-style: bold;
+    background-color: rgb(17, 26, 38);
+    color: rgb(255, 225, 149);
+    border-width: 1px;
+    border-color: rgb(239, 197, 112);
+    border-radius: 5px;
+}
