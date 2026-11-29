@@ -123,6 +123,10 @@ Limit local sprite processing to extraction, resizing and packing. Produce
 new artwork from approved references. Hand-drawn or procedural redraws and
 synthetic placeholder music do not qualify as production assets.
 
+## Private rank B pilot
+
+Prioritize one reversible solo duel between two source-traced rank B Pets. Pause Icarus, its accessories and Pyrecrown production while retaining their source, history and review status. The pilot proceeds independently of Icarus review. The lead reviews intermediate designs against the original references and the owner reviews the final product. Existing account credits are authorized within account limits. Record actual jobs, assets and credits. Purchases, subscription changes, rights clearance and production release retain their own gates.
+
 ## Owner decision: Icarus first playable (2026-11-29)
 
 World exploration, Central Plaza and social scenes use 3D. Combat uses a fixed

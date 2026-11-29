@@ -27,9 +27,9 @@ For Wave 1, open the on-disk gallery at `artifacts/private-workspace/mvp-wave1/r
 For a combat-only Standard Pet, first review the silhouette at the fixed
 battle-camera distance. Choose a sprite/flipbook or the existing 3D rig
 according to motion, deformation, frame time and reuse across the morphology.
-Apply the 3D intake below when delivering a mesh. Use the Icarus/Pyrecrown
-shot timings, shared impacts and mixer cues for the second Pet after Icarus
-review. Record time and incremental provider cost for each skill alongside
+Apply the 3D intake below when delivering a mesh. For the two-rank-B pilot, use ordinary Pokiwar attacks, counters and board
+returns as timing references. The lead verifies all intermediate poses and
+bindings against the original designs. The owner reviews the final match. Record time and incremental provider cost for each skill alongside
 the comparison. [Hybrid battle direction](../../../specs/media/character-performance.md)
 
 ## Existing textured wing, weapon or creature

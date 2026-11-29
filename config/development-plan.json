@@ -38,7 +38,7 @@
   "mvpProgram": {
     "productMilestones": [
       {"id": "P0", "title": "Icarus vs. Cinder Warden", "tasks": ["VL-171", "VL-186", "VL-187", "VL-209"], "exit": "Walk through Plaza, choose owned Icarus, fight Pyrecrown on the R04 board, settle and return. Review continuous Linux gameplay with sound covering cascade, Normal, Skill, FIRE_ZONE, Ultimate, Boss retaliation and return to input. Record natural progression and fixture-assisted coverage separately with the actual digests. Compare timing at play distance with the private Pokiwar pack."},
-      {"id": "P1", "title": "Reusable character, animation, VFX and cinematic production", "tasks": ["VL-204", "VL-198"], "exit": "After Icarus review, admit one representative Standard Pet and Boss with independent footage. Measure authoring hours, provider cost per skill, owner interventions, reused assets, frame timing, memory and rendering cost."},
+      {"id": "P1", "title": "Reusable character, animation, VFX and cinematic production", "tasks": ["VL-204", "VL-198"], "exit": "The private rank B pilot proceeds independently of Icarus. Review both source designs in a complete reversible solo duel. Measure authoring hours, provider cost per skill, owner interventions, reused assets, frame timing, memory and rendering cost."},
       {"id": "P2", "title": "Campaign V4 content production", "tasks": ["VL-182", "VL-183", "VL-184", "VL-205", "VL-206", "VL-207", "VL-208"], "exit": "Populate and play the 55 active identities, six maps and Boss encounters under the validated content and progression contracts; retain media provenance."},
       {"id": "P3", "title": "Integrated Alpha", "tasks": ["VL-189", "VL-199", "VL-203", "VL-209", "VL-210"], "exit": "Play the entire progression on one integrated client and server revision and recover active sessions and rewards."},
       {"id": "P4", "title": "Windows, multiplayer and balance qualification", "tasks": ["VL-211", "VL-212", "VL-213"], "exit": "Measure the real Windows build on named hardware, play with four humans and review balance against the published bundle."},
@@ -2218,7 +2218,7 @@
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ],
-      "remaining": "Owner review of the private Linux hybrid fight and H1–H4 remains open. Check the bow release and garment contacts at play distance, facial deformation and the remaining context-specific actions. The existing Standard Pet pilot follows acceptance of Icarus. Windows, rights, signing and release qualification remain open."
+      "remaining": "Owner review of the private Linux hybrid fight and H1–H4 remains open. Check the bow release and garment contacts at play distance, facial deformation and the remaining context-specific actions. The two-rank-B pilot proceeds independently under VL-198. Windows, rights, signing and release qualification remain open."
     },
     {
       "id": "VL-172",
@@ -11034,6 +11034,13 @@
     },
     {
       "id": "VL-198",
+      "privateRankBDuel": {
+        "baseRevision": "5ef73807a9acbc3b3058477720d11208686b35ca",
+        "scope": "Two opposing canonical rank B Pets in private solo 8x8 combat. Both selectable, server-controlled legal opposing turns and validated isolated configuration. Lead reviews working candidates and owner accepts the final match.",
+        "sourceAudit": "The supplied Wave 1 HTML has 41 cards, including 25 active individual identities. The map gallery has 228 concepts, including the other 30 active identities. All 55 canonical images were decoded and their recorded hashes verified across these two source documents.",
+        "identityEvidence": "artifacts/private-workspace/b-pet-pilot/55-active-identity-verification.json",
+        "acceptance": "At least three actual UI fights in each direction. Inspect continuous uncut play and sound, settlement, replay, resources, reconnect, reduced motion, volume, both resolutions and measured rendering cost before final review."
+      },
       "campaignV3Verification": {
         "sourceRevision": "ec4b2cfe598069c83998c9fc54201f85396abe0f",
         "command": "sha256sum provider-master.png reference-jewels.png FunctionalGems.png; packaged Linux Fire screenshot inspection",
@@ -11052,7 +11059,7 @@
       "acceptance": [
         "Required M4 characters and assets pass their H1-H4 owner review gates with recorded decisions",
         "55 active Pet identities, six gated Off-rate candidates, six Dragons, six Birds and all approved identities remain intact",
-        "No paid generation, unauthorized media or production claim is made"
+        "Provider work uses expressly authorized account credits. Track usage, provenance and independent release rights."
       ],
       "status": "TODO",
       "qualificationRequirements": [
@@ -11606,7 +11613,7 @@
       "verificationRequirements": [
         "Run the task-specific acceptance checks on committed source and record the revision, results, review mode and CI."
       ],
-      "remaining": "Owner review of the private Linux hybrid fight and H1–H4 remains open. Check the bow release and garment contacts at play distance, facial deformation and the remaining context-specific actions. The existing Standard Pet pilot follows acceptance of Icarus. Windows, rights, signing and release qualification remain open.",
+      "remaining": "Owner review of the private Linux hybrid fight and H1–H4 remains open. Check the bow release and garment contacts at play distance, facial deformation and the remaining context-specific actions. The two-rank-B pilot proceeds independently under VL-198. Windows, rights, signing and release qualification remain open.",
       "implementation": {
         "reviewCandidateStorage": {
           "sourceRevision": "c7c7ea9fc03204009abe70a118306a843f34f906",
