@@ -169,9 +169,28 @@ namespace Aetheria.Editor
 
                 var idle = IcarusBodyPerformance.BakeIdle(animator, vrm);
                 idle.SampleAnimation(animator.gameObject, 0f);
-                var grip = IcarusBowGripFit.FitPlayable(bow, vrm, animator, idle, walkClip);
-                var actionClips = IcarusFirstPlayablePerformance.Bake(animator, vrm, idle, walkClip, bow, out var actionFacts);
-                animator.runtimeAnimatorController = CreateAnimator(staging, idle, walkClip, actionClips);
+                var armJoints = Enumerable.Range((int)HumanBodyBones.RightThumbProximal, 15)
+                    .Select(index => Bone((HumanBodyBones)index))
+                    .Prepend(hand).Prepend(Bone(HumanBodyBones.RightLowerArm)).ToArray();
+                var unarmedHand = armJoints.ToDictionary(joint => joint, joint => joint.localRotation);
+                var heldIdle = Object.Instantiate(idle);
+                var heldWalk = Object.Instantiate(walkClip);
+                var grip = IcarusBowGripFit.FitPlayable(bow, vrm, animator, heldIdle, heldWalk);
+                foreach (var clip in new[] { heldIdle, heldWalk })
+                {
+                    foreach (var joint in armJoints)
+                    {
+                        var path = AnimationUtility.CalculateTransformPath(joint, animator.transform);
+                        var rotation = joint.localRotation;
+                        for (var axis = 0; axis < 4; axis++)
+                            clip.SetCurve(path, typeof(Transform), "m_LocalRotation." + "xyzw"[axis],
+                                AnimationCurve.Constant(0, clip.length, rotation[axis]));
+                    }
+                    clip.EnsureQuaternionContinuity();
+                }
+                var actionClips = IcarusFirstPlayablePerformance.Bake(animator, vrm, heldIdle, heldWalk, bow, unarmedHand, out var actionFacts);
+                animator.runtimeAnimatorController = CreateAnimator(staging, idle, walkClip, heldIdle, heldWalk, actionClips);
+                idle.SampleAnimation(animator.gameObject, 0);
                 var audio = actor.gameObject.AddComponent<AudioSource>();
                 audio.playOnAwake = false;
                 audio.volume = .78f;
@@ -187,7 +206,8 @@ namespace Aetheria.Editor
                 RequireImportedVisuals("bow", bow, 4989);
                 wing.SetActive(false);
                 actor.Bind(animator, vrm, audio, bindings, revision, body.transform,
-                    Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray(), wingPose);
+                    Enum.GetValues(typeof(Cue)).Cast<Cue>().Select(cue => actionClips[cue]).ToArray(), wingPose, idle, heldIdle);
+                actor.SetBowEquipped(false);
                 if (!string.IsNullOrEmpty(arrowArtwork))
                     StageSolarArrow(arrowArtwork, arrowHash, staging, actor, bow);
                 controller.InstallPrivateIcarus(actor);
@@ -213,7 +233,7 @@ namespace Aetheria.Editor
                     revision = revision, executableSha256 = Hash(executable), unity = Application.unityVersion,
                     dataPackageSha256 = IcarusFirstPlayableActor.DataPackageHash(Path.Combine(target, "Aetheria_Data")),
                     wingAnchor = "UpperChest / tripo_part_56 / unscaled provider mesh",
-                    bowAnchor = "RightHand / central inner riser beside jewel / BowHandleContact",
+                    bowAnchor = "RightHand / opening behind central ruby / BowHandleContact",
                     gripFit = grip, wingArticulation = wingFacts,
                     bodyClips = new[] {"private idle/breathing", "Charakuru retargeted walk"},
                     actionClipEvidence = actionFacts,
@@ -272,23 +292,33 @@ namespace Aetheria.Editor
             new IcarusFirstPlayableActor.AssetBinding { id = id, sha256 = digest, nativeSha256 = native, root = root, nativeMaterial = nativeMaterial };
 
         static AnimatorController CreateAnimator(string staging, AnimationClip idle, AnimationClip walk,
-            Dictionary<Cue, AnimationClip> actions)
+            AnimationClip heldIdle, AnimationClip heldWalk, Dictionary<Cue, AnimationClip> actions)
         {
-            foreach (var clip in new[] { idle, walk })
+            foreach (var (clip, name) in new[] { (idle, "Idle"), (walk, "Walk"), (heldIdle, "ArmedIdle"), (heldWalk, "ArmedWalk") })
             {
                 var settings = AnimationUtility.GetAnimationClipSettings(clip);
                 settings.loopTime = true;
                 AnimationUtility.SetAnimationClipSettings(clip, settings);
-                AssetDatabase.CreateAsset(clip, staging + "/" + (clip == idle ? "Idle" : "Walk") + ".anim");
+                AssetDatabase.CreateAsset(clip, staging + "/" + name + ".anim");
             }
             var controller = AnimatorController.CreateAnimatorControllerAtPath(staging + "/Locomotion.controller");
             controller.AddParameter("Walking", AnimatorControllerParameterType.Bool);
+            controller.AddParameter(IcarusFirstPlayableActor.BowEquippedParameter, AnimatorControllerParameterType.Float);
+            BlendTree EquipmentMotion(string label, Motion unarmed, Motion equipped)
+            {
+                var tree = new BlendTree { name = label, blendType = BlendTreeType.Simple1D,
+                    blendParameter = IcarusFirstPlayableActor.BowEquippedParameter, useAutomaticThresholds = false };
+                AssetDatabase.AddObjectToAsset(tree, controller);
+                tree.AddChild(unarmed, 0f);
+                tree.AddChild(equipped, 1f);
+                return tree;
+            }
             var machine = controller.layers[0].stateMachine;
             var idleState = machine.AddState("Idle");
-            idleState.motion = idle;
+            idleState.motion = EquipmentMotion("Idle equipment poses", idle, heldIdle);
             machine.defaultState = idleState;
             var walkState = machine.AddState("Walk");
-            walkState.motion = walk;
+            walkState.motion = EquipmentMotion("Walk equipment poses", walk, heldWalk);
             void Connect(AnimatorState from, AnimatorState to, AnimatorConditionMode condition)
             {
                 var change = from.AddTransition(to);

@@ -33,7 +33,8 @@ namespace Aetheria.Editor
         }
 
         internal static Dictionary<Cue, AnimationClip> Bake(Animator animator, Vrm10Instance vrm,
-            AnimationClip idle, AnimationClip walk, GameObject bow, out ClipEvidence[] evidence)
+            AnimationClip idle, AnimationClip walk, GameObject bow, IReadOnlyDictionary<Transform, Quaternion> unarmedHand,
+            out ClipEvidence[] evidence)
         {
             var model = animator.transform;
             var joints = Enumerable.Range(0, (int)HumanBodyBones.LastBone).Select(index => (HumanBodyBones)index)
@@ -205,6 +206,13 @@ namespace Aetheria.Editor
                         }
                     }
 
+                    if (cue == Cue.Intro && t < IcarusFirstPlayableActor.SummonSeconds + .14f)
+                    {
+                        float equipped = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(
+                            IcarusFirstPlayableActor.SummonSeconds, IcarusFirstPlayableActor.SummonSeconds + .14f, t));
+                        foreach (var (joint, relaxed) in unarmedHand)
+                            joint.localRotation = Quaternion.Slerp(relaxed, joint.localRotation, equipped);
+                    }
                     foreach (var (joint, keys) in rotations)
                     {
                         keys.Add((t, joint.localRotation));

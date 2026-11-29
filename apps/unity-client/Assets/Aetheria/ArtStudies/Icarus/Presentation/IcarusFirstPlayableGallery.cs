@@ -14,13 +14,23 @@ namespace Aetheria.Icarus
         private const int InspectionLayer = 31;
         private readonly GameObject body, wing, bow;
         private readonly Animator animator;
+        private readonly AnimationClip relaxedIdle, equippedIdle;
+        private readonly Action<bool> setBowEquipped;
+
+        [Serializable]
+        private sealed class HandStates
+        {
+            public float beforeSummonDegrees, heldFingerDegrees, afterDismissalDegrees;
+            public bool bowVisibleBefore, bowVisibleEquipped, bowVisibleAfter;
+        }
         private readonly AnimationClip[] actions;
         private readonly IcarusRigidWingPose wingPose;
 
         private readonly IcarusFirstPlayableActor.AssetBinding[] assets;
 
         internal IcarusFirstPlayableGallery(IcarusFirstPlayableActor.AssetBinding[] assets, Animator animator,
-            AnimationClip[] actions, IcarusRigidWingPose wingPose)
+            AnimationClip[] actions, IcarusRigidWingPose wingPose, AnimationClip relaxedIdle, AnimationClip equippedIdle,
+            Action<bool> setBowEquipped)
         {
             this.assets = assets;
             body = assets[0].root;
@@ -29,6 +39,9 @@ namespace Aetheria.Icarus
             this.animator = animator;
             this.actions = actions;
             this.wingPose = wingPose;
+            this.relaxedIdle = relaxedIdle;
+            this.equippedIdle = equippedIdle;
+            this.setBowEquipped = setBowEquipped;
         }
 
         internal void Capture(string output)
@@ -38,7 +51,7 @@ namespace Aetheria.Icarus
             if (!animator.isInitialized || !animator.GetCurrentAnimatorStateInfo(0).IsName("Idle") ||
                 animator.IsInTransition(0))
                 throw new InvalidOperationException("Capture requires Icarus to be in the idle state.");
-            var idle = animator.GetCurrentAnimatorClipInfo(0).Single().clip;
+            var idle = equippedIdle;
             Directory.CreateDirectory(output);
             const int size = 960;
             var camera = new GameObject("Private Icarus inspection camera").AddComponent<Camera>();
@@ -62,7 +75,7 @@ namespace Aetheria.Icarus
             try
             {
                 wing.SetActive(true);
-                bow.SetActive(true);
+                setBowEquipped(true);
                 idle.SampleAnimation(animator.gameObject, 0);
                 foreach (var (surface, _) in layers) surface.layer = InspectionLayer;
                 // These synchronous renders share a player-loop frame. Bake the sampled
@@ -113,11 +126,50 @@ namespace Aetheria.Icarus
                     File.WriteAllBytes(Path.Combine(output, label + ".png"), bytes);
                 }
 
+                void RefreshSkin()
+                {
+                    foreach (var (source, _, mesh) in snapshots)
+                    {
+                        source.BakeMesh(mesh, false);
+                        source.enabled = false;
+                    }
+                }
+                void SampleIdle(bool equipped)
+                {
+                    setBowEquipped(equipped);
+                    animator.Play("Base Layer.Idle", 0, 0);
+                    animator.Update(0);
+                    RefreshSkin();
+                }
+                var rig = body.GetComponentsInChildren<UniVRM10.Vrm10Instance>(true).Single();
+                Transform Bone(HumanBodyBones kind) => rig.TryGetBoneTransform(kind, out var joint) && joint ? joint :
+                    throw new InvalidDataException("Missing right hand joint for review: " + kind);
+                var fingers = Enumerable.Range((int)HumanBodyBones.RightThumbProximal, 15)
+                    .Select(i => Bone((HumanBodyBones)i)).ToArray();
+                var wrist = Bone(HumanBodyBones.RightHand);
+                var forearm = Bone(HumanBodyBones.RightLowerArm);
+                var rightArm = new[] { forearm, wrist }.Concat(fingers).ToArray();
+                relaxedIdle.SampleAnimation(animator.gameObject, 0f);
+                var original = rightArm.ToDictionary(joint => joint, joint => joint.localRotation);
+                float Error(IEnumerable<Transform> bones) => bones.Max(joint => Quaternion.Angle(original[joint], joint.localRotation));
+                void HandPhoto(string label)
+                {
+                    var knuckles = (fingers[3].position + fingers[12].position) * .5f;
+                    var center = (wrist.position + knuckles * 2) / 3;
+                    var outside = Vector3.Dot(wrist.position - bodyBounds.center, body.transform.right) >= 0
+                        ? body.transform.right : -body.transform.right;
+                    Still(label, new Bounds(center, Vector3.one * bodyBounds.size.y * .14f),
+                        outside + body.transform.forward * .55f);
+                }
                 wing.SetActive(false);
-                bow.SetActive(false);
+                SampleIdle(false);
+                HandPhoto("hand-01-unarmed");
+                var handStates = new HandStates { beforeSummonDegrees = Error(rightArm), bowVisibleBefore = bow.activeSelf };
                 for (int i = 0; i < faces.Length; i++) Still("source-body-" + names[i], whole, faces[i]);
                 wing.SetActive(true);
-                bow.SetActive(true);
+                SampleIdle(true);
+                handStates.heldFingerDegrees = Error(fingers);
+                handStates.bowVisibleEquipped = bow.activeSelf;
                 // The two passes share one frozen pose, camera setup, light rig and render target.
                 var changedSlots = new List<(Renderer renderer, Material[] slots)>();
                 try
@@ -180,7 +232,16 @@ namespace Aetheria.Icarus
                 Still("assembly-grip", gripBounds, gripFront);
                 Still("assembly-grip-inside", gripBounds, gripRear);
                 Still("assembly-grip-outside", gripBounds, outside);
-                var rig = body.GetComponentsInChildren<UniVRM10.Vrm10Instance>(true).Single();
+                var ruby = bow.transform.Find("BowRubyCenter");
+                if (ruby == null) throw new InvalidDataException("Missing central ruby for grip inspection.");
+                void RubyPhotos(string prefix)
+                {
+                    var outward = (ruby.position - grip.position).normalized;
+                    var frame = new Bounds((grip.position + ruby.position) * .5f, Vector3.one * height * .17f);
+                    Still(prefix + "-exterior", frame, outward);
+                    Still(prefix + "-opening", frame, -outward + bow.transform.right * .5f);
+                }
+                RubyPhotos("hand-02-equipped");
                 void ThumbStill(string label)
                 {
                     if (!rig.TryGetBoneTransform(HumanBodyBones.RightThumbDistal, out var thumb) ||
@@ -201,14 +262,9 @@ namespace Aetheria.Icarus
                     .Single(skin => skin.sharedMesh.blendShapeCount == 1);
                 void ActionStill(IcarusFirstPlayableActor.ActionCue cue, string beat, float time, bool summon = false)
                 {
-                    bow.SetActive(true);
+                    setBowEquipped(!summon);
                     actions[(int)cue].SampleAnimation(animator.gameObject, time);
-                    foreach (var (source, _, mesh) in snapshots)
-                    {
-                        source.BakeMesh(mesh, false);
-                        source.enabled = false;
-                    }
-                    bow.SetActive(!summon);
+                    RefreshSkin();
                     Still("action-" + beat, actionFrame, faces[3]);
                 }
                 var intro = IcarusFirstPlayableActor.ActionCue.Intro;
@@ -217,6 +273,7 @@ namespace Aetheria.Icarus
                 var normal = IcarusFirstPlayableActor.ActionCue.Normal;
                 ActionStill(normal, "03-normal-anticipation", .22f);
                 ActionStill(normal, "04-normal-hold", .48f);
+                RubyPhotos("hand-03-full-draw");
                 // At full draw the hand rises in front of the face. Keep the camera on
                 // the hand side of the head so the hair cannot fill the close-up.
                 if (!rig.TryGetBoneTransform(HumanBodyBones.Head, out var drawnHead))
@@ -235,7 +292,11 @@ namespace Aetheria.Icarus
                 ActionStill(IcarusFirstPlayableActor.ActionCue.Guard, "09-guard-brace", .28f);
                 ActionStill(IcarusFirstPlayableActor.ActionCue.Guard, "10-guard-recovery", .90f);
                 ActionStill(IcarusFirstPlayableActor.ActionCue.Vulnerability, "11-vulnerability", .28f);
-                idle.SampleAnimation(animator.gameObject, 0);
+                SampleIdle(false);
+                HandPhoto("hand-04-dismissed");
+                handStates.afterDismissalDegrees = Error(rightArm);
+                handStates.bowVisibleAfter = bow.activeSelf;
+                File.WriteAllText(Path.Combine(output, "hand-states.json"), JsonUtility.ToJson(handStates, true));
                 stringSkin.SetBlendShapeWeight(0, 0);
 
             }
@@ -252,7 +313,7 @@ namespace Aetheria.Icarus
                 foreach (var (surface, layer) in layers) surface.layer = layer;
                 foreach (var (joint, position, rotation) in currentPose) joint.SetLocalPositionAndRotation(position, rotation);
                 wing.SetActive(wingActive);
-                bow.SetActive(bowActive);
+                setBowEquipped(bowActive);
                 target.Release();
                 supersampled.Release();
                 UnityEngine.Object.Destroy(target);

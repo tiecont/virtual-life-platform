@@ -20,6 +20,8 @@ namespace Aetheria.Icarus
     public sealed class IcarusFirstPlayableActor : MonoBehaviour
     {
         public enum ActionCue { Intro, Normal, Rage, Signature, Ultimate, Damage, Victory, Defeat, Guard, Vulnerability }
+        public const string BowEquippedParameter = "BowEquipped";
+        public const float SummonSeconds = .24f;
         public const float NormalReleaseSeconds = .57f;
         public const float RageReleaseSeconds = .75f;
         public const float UltimateReleaseSeconds = 1.06f;
@@ -69,11 +71,13 @@ namespace Aetheria.Icarus
         [SerializeField] private string revision;
         [SerializeField] private Transform forwardFrame;
         [SerializeField] private AnimationClip[] actionClips;
+        [SerializeField] private AnimationClip relaxedIdle, equippedIdle;
         [SerializeField] private IcarusPrivateArrow privateArrow;
         [SerializeField] private bool privatePlazaCompanion;
         private readonly Queue<(ActionCue cue, Vector3? target, Action impact)> pendingActions = new();
         private float actionEndsAt, summonAt, ultimateImpactAt;
         private int arrowState;
+        private bool dismissAfterAction;
         private float arrowClipLength;
         private Action presentUltimateImpact;
         private IcarusUltimateCinematic ultimateCinematic;
@@ -87,7 +91,8 @@ namespace Aetheria.Icarus
         private static readonly int Walking = Animator.StringToHash("Walking");
 
         public void Bind(Animator bodyAnimator, Vrm10Instance modelVrm, AudioSource source, AssetBinding[] sourceAssets, string sourceRevision,
-            Transform modelFrame, AnimationClip[] presentationClips, IcarusRigidWingPose wingArticulation)
+            Transform modelFrame, AnimationClip[] presentationClips, IcarusRigidWingPose wingArticulation,
+            AnimationClip relaxed, AnimationClip equipped)
         {
             animator = bodyAnimator;
             vrm = modelVrm;
@@ -97,6 +102,8 @@ namespace Aetheria.Icarus
             forwardFrame = modelFrame;
             actionClips = presentationClips;
             wingPose = wingArticulation;
+            relaxedIdle = relaxed;
+            equippedIdle = equipped;
         }
 
         public bool HasPrivateArrow => privateArrow != null && privateArrow.Ready;
@@ -138,6 +145,15 @@ namespace Aetheria.Icarus
             pendingActions.Clear();
         }
 
+        public void SetBowEquipped(bool equipped)
+        {
+            summonAt = 0;
+            if (assets == null || assets.Length < 3 || Bow == null) return;
+            Bow.SetActive(equipped);
+            if (animator != null && animator.isActiveAndEnabled && animator.runtimeAnimatorController != null)
+                animator.SetFloat(BowEquippedParameter, equipped ? 1f : 0f);
+        }
+
         private GameObject Wings => assets[1].root;
         private GameObject Bow => assets[2].root;
 
@@ -152,7 +168,7 @@ namespace Aetheria.Icarus
             var index = Array.IndexOf(args, "-aetheria-icarus-gallery");
             if (index < 0 || index + 1 >= args.Length) return;
             galleryOutput = args[index + 1];
-            gallery = new IcarusFirstPlayableGallery(assets, animator, actionClips, wingPose);
+            gallery = new IcarusFirstPlayableGallery(assets, animator, actionClips, wingPose, relaxedIdle, equippedIdle, SetBowEquipped);
         }
 #endif
 
@@ -229,7 +245,8 @@ namespace Aetheria.Icarus
             ultimateImpactAt = 0;
             presentUltimateImpact = null;
             ultimateCinematic?.Finish();
-            CompleteSummon();
+            dismissAfterAction = false;
+            SetBowEquipped(false);
             if (animator != null && animator.isActiveAndEnabled)
             {
                 animator.SetBool(Walking, false);
@@ -287,7 +304,7 @@ namespace Aetheria.Icarus
         {
             if (!isActiveAndEnabled || actionClips == null || actionClips.Length <= (int)ActionCue.Ultimate) return;
             pendingActions.Clear();
-            CompleteSummon();
+            SetBowEquipped(true);
             SetCommittedWingCue(reducedMotion);
             privateArrow?.Complete();
             PresentPendingUltimateImpact();
@@ -311,11 +328,9 @@ namespace Aetheria.Icarus
                 if (direction.sqrMagnitude > .01f)
                     forwardFrame.rotation = Quaternion.LookRotation(direction);
             }
-            if (cue == ActionCue.Intro)
-            {
-                Bow.SetActive(false);
-                summonAt = Time.time + .24f;
-            }
+            SetBowEquipped(cue != ActionCue.Intro);
+            if (cue == ActionCue.Intro) summonAt = Time.time + SummonSeconds;
+            dismissAfterAction = cue is ActionCue.Defeat or ActionCue.Victory;
             var state = "Base Layer." + cue;
             animator.CrossFadeInFixedTime(state, .12f);
             privateArrow?.Cancel();
@@ -361,12 +376,6 @@ namespace Aetheria.Icarus
             impact?.Invoke();
         }
 
-        private void CompleteSummon()
-        {
-            summonAt = 0;
-            if (assets?.Length > 2 && Bow != null) Bow.SetActive(true);
-        }
-
         private void OnDisable()
         {
             pendingActions.Clear();
@@ -376,13 +385,14 @@ namespace Aetheria.Icarus
             actionEndsAt = 0;
             ultimateImpactAt = 0;
             presentUltimateImpact = null;
-            CompleteSummon();
+            dismissAfterAction = false;
+            SetBowEquipped(false);
             FinishCommittedWingCue();
         }
 
         private void LateUpdate()
         {
-            if (summonAt > 0 && Time.time >= summonAt) CompleteSummon();
+            if (summonAt > 0 && Time.time >= summonAt) SetBowEquipped(true);
             if (ultimateImpactAt > 0 && Time.time >= ultimateImpactAt) PresentPendingUltimateImpact();
             if (revealUntil > 0)
             {
@@ -401,6 +411,8 @@ namespace Aetheria.Icarus
                 privateArrow?.Complete();
                 arrowState = 0;
                 actionEndsAt = 0;
+                if (dismissAfterAction) SetBowEquipped(false);
+                dismissAfterAction = false;
                 if (pendingActions.Count > 0)
                 {
                     var next = pendingActions.Dequeue();
