@@ -466,10 +466,36 @@ namespace Aetheria.Icarus
         private static string DescribeTexture(Texture texture) => $"{texture.name} {texture.width}x{texture.height}";
 
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
+        [Serializable]
+        private sealed class BowLifecycle
+        {
+            public bool beforeIntro, atIntroStart, afterSummon, afterDefeat;
+            public float dismissedFingerErrorDegrees;
+        }
+
         private System.Collections.IEnumerator CaptureGallery()
         {
             yield return new WaitForEndOfFrame();
             gallery.Capture(galleryOutput);
+            var fingers = Enumerable.Range((int)HumanBodyBones.RightThumbProximal, 15)
+                .Select(i => vrm.TryGetBoneTransform((HumanBodyBones)i, out var joint) ? joint :
+                    throw new InvalidDataException("Missing Icarus right finger " + i)).ToArray();
+            var original = fingers.Select(joint => joint.localRotation).ToArray();
+            var facts = new BowLifecycle { beforeIntro = Bow.activeSelf };
+            PlayAction(ActionCue.Intro);
+            facts.atIntroStart = Bow.activeSelf;
+            yield return new WaitForSeconds(SummonSeconds + .15f);
+            facts.afterSummon = Bow.activeSelf;
+            PlayAction(ActionCue.Defeat);
+            yield return new WaitForSeconds(actionClips[(int)ActionCue.Intro].length +
+                actionClips[(int)ActionCue.Defeat].length + .65f);
+            facts.afterDefeat = Bow.activeSelf;
+            facts.dismissedFingerErrorDegrees = fingers.Select((joint, i) =>
+                Quaternion.Angle(joint.localRotation, original[i])).Max();
+            File.WriteAllText(Path.Combine(galleryOutput, "bow-lifecycle.json"), JsonUtility.ToJson(facts, true));
+            if (facts.beforeIntro || facts.atIntroStart || !facts.afterSummon || facts.afterDefeat ||
+                facts.dismissedFingerErrorDegrees > .1f)
+                throw new InvalidDataException("The live action sequence left the bow or holding hand in the wrong state.");
         }
 #endif
 
@@ -511,7 +537,7 @@ namespace Aetheria.Icarus
             using (var output = new StreamWriter(new FileStream(path, FileMode.CreateNew)))
                 output.Write(JsonUtility.ToJson(report, true));
 #if DEVELOPMENT_BUILD || UNITY_EDITOR
-            if (gallery != null) gallery.Capture(galleryOutput);
+            if (gallery != null) yield return CaptureGallery();
 #endif
             if (quit) Application.Quit(0);
         }
