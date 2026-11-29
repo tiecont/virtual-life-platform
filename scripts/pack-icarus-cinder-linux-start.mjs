@@ -20,13 +20,14 @@ const mode = inside ? args[1] : args[0] ?? '--play';
 const sessions = new Map([
   ['--play', '--icarus-cinder-campaign'],
   ['--capture', '--icarus-cinder-capture'],
+  ['--capture-fixture', '--icarus-cinder-capture-fixture'],
   ['--ultimate', '--icarus-ultimate-capture'],
 ]);
 const film = mode === '--cinematic' || mode === '--cinematic-once';
 const allowed = [...sessions.keys(), '--check', '--check-files', '--cinematic', '--cinematic-once'];
 const within = path => path.startsWith(root + sep);
 assert.ok(process.platform === 'linux' && process.arch === 'x64', 'Gói này dành cho Linux x86-64.');
-assert.ok(allowed.includes(mode) && args.length <= (inside ? 2 : 1), 'Dùng ./start-icarus.sh [--check|--capture|--ultimate|--cinematic]');
+assert.ok(allowed.includes(mode) && args.length <= (inside ? 2 : 1), 'Dùng ./start-icarus.sh [--check|--capture|--capture-fixture|--ultimate|--cinematic]');
 assert.equal(manifest.schemaVersion, 1);
 assert.equal(manifest.classification, 'DRAFT_ONLY / OFFLINE_ONLY / NO_GO_PUBLIC');
 assert.equal(process.versions.node, manifest.node);

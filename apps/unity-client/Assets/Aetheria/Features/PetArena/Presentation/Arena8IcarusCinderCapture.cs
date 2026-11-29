@@ -22,6 +22,7 @@ namespace Aetheria.PetArena.Presentation
         {
             public string status = "incomplete", matchId, pet, boss, configDigest, contentHash;
             public int rulesetVersion, level, terminalVersion;
+            public bool fixtureAssisted;
             public string outcome;
             public CinderReceipt[] receipts;
             public CinderFrame[] frames;
@@ -33,10 +34,10 @@ namespace Aetheria.PetArena.Presentation
         {
             public string action, receiptId, phase, fireZonePresentation;
             public int beforeVersion, version, first = -1, second = -1, turn, fireZoneTurns;
-            public int mana, rage, manaBefore, rageBefore, bossPhase, bossPhaseBefore;
+            public int mana, rage, manaBefore, rageBefore, bossPhase, bossPhaseBefore, cascades;
             public int[] fireZoneCells;
             public uint bossHealthBefore, bossHealth, playerHealth, bossShield, bossShieldBefore;
-            public bool liveActionCue;
+            public bool liveActionCue, normalAttack, bossAttack;
             public long utcMs;
         }
 
@@ -60,7 +61,8 @@ namespace Aetheria.PetArena.Presentation
             selectedPet = IcarusSignaturePresentation.PetId;
             if (state?.FindPet(selectedPet)?.level != 60)
                 throw new InvalidOperationException("The disposable launch must already grant exactly one level-60 Icarus.");
-            var proof = new CinderProof { pet = selectedPet, boss = CinderBossId };
+            bool fixtureAssisted = NativeArgument("-aetheria-icarus-cinder-capture-fixture");
+            var proof = new CinderProof { pet = selectedPet, boss = CinderBossId, fixtureAssisted = fixtureAssisted };
             var receipts = new List<CinderReceipt>();
             var frames = new List<CinderFrame>();
             var document = GetComponent<UIDocument>().rootVisualElement;
@@ -108,6 +110,7 @@ namespace Aetheria.PetArena.Presentation
 
                 bool fireZoneCommitted = false, ultimateCommitted = false;
                 bool fireZoneShown = false, ultimateShown = false;
+                bool normalCommitted = false, skillCommitted = false;
                 var guards = 0;
                 for (int step = 0; step < 100 && !view.Terminal; step++)
                 {
@@ -120,22 +123,29 @@ namespace Aetheria.PetArena.Presentation
                     bool chargeMana = !fireZoneCommitted;
                     bool chargeRage = !ultimateCommitted;
                     var previous = view;
-                    var best = BestCinderSwap(view, chargeMana, chargeRage);
+                    bool findNormal = fixtureAssisted && !normalCommitted;
+                    var best = BestCinderSwap(view, chargeMana, chargeRage, findNormal);
                     var first = -1;
                     var second = -1;
                     string action;
                     Func<Task<PlayState>> submit;
-                    if (chargeMana && Ready(CoopNativeView.FireZone))
+                    if (fixtureAssisted && normalCommitted && !skillCommitted && Ready(CoopNativeView.Skill))
+                    {
+                        action = CoopNativeIntent.Skill;
+                        submit = () => functionalSession.SkillAsync(token);
+                    }
+                    else if (chargeMana && (!fixtureAssisted || skillCommitted) && Ready(CoopNativeView.FireZone))
                     {
                         action = CoopNativeIntent.FireZone;
                         submit = () => functionalSession.FireZoneAsync(token);
                     }
-                    else if (chargeRage && view.Own.UltimateReady && (!chargeMana || best.mana == 0))
+                    else if (chargeRage && view.Own.UltimateReady &&
+                        (fixtureAssisted ? fireZoneCommitted : !chargeMana || best.mana == 0))
                     {
                         action = CoopNativeIntent.Ultimate;
                         submit = () => functionalSession.UltimateAsync(token);
                     }
-                    else if (!chargeMana && !chargeRage && Ready(CoopNativeView.Signature))
+                    else if (!fixtureAssisted && !chargeMana && !chargeRage && Ready(CoopNativeView.Signature))
                     {
                         action = CoopNativeIntent.Signature;
                         submit = () => functionalSession.SignatureAsync(token);
@@ -182,6 +192,8 @@ namespace Aetheria.PetArena.Presentation
                         ultimateCommitted = true;
                         receipt.liveActionCue = accepted.HasCommittedUltimate;
                     }
+                    normalCommitted |= receipt.normalAttack;
+                    skillCommitted |= action == CoopNativeIntent.Skill;
                     receipts.Add(receipt);
                     view = accepted.Coop;
                     double presentationStarted = Time.realtimeSinceStartupAsDouble;
@@ -191,7 +203,7 @@ namespace Aetheria.PetArena.Presentation
 
                     if (action == CoopNativeIntent.FireZone && accepted.HasCommittedFireZone)
                     {
-                        await WaitForCinderBeat(presentationStarted, .53, token);
+                        await WaitForCinderBeat(presentationStarted, .28, token);
                         if (view.Terminal)
                         {
                             // The reducer may apply Burn and end the match in the same
@@ -201,6 +213,8 @@ namespace Aetheria.PetArena.Presentation
                         }
                         else
                         {
+                            await Frame("cinder-fire-zone-cast.png", presentationStarted);
+                            await WaitForCommittedCinderPresentation(presentationStarted, .72, token);
                             var displayed = document.Query<Button>(className: "coop-fire-zone-tile").ToList();
                             if (view.FireZoneActiveTurns <= 0 || view.FireZoneCells.Count == 0 ||
                                 document.Q<Label>("coop-fire-zone") == null || displayed.Count != view.FireZoneCells.Count ||
@@ -231,7 +245,7 @@ namespace Aetheria.PetArena.Presentation
                         await Frame("cinder-ultimate-restored-hud.png", presentationStarted);
                     }
                     else if (!view.Terminal)
-                        await Task.Delay(125, token);
+                        await WaitForCommittedCinderPresentation(presentationStarted, fixtureAssisted ? .9 : .5, token);
                 }
 
                 if (!view.Terminal) throw new InvalidOperationException("The Cinder run reached its bounded action limit.");
@@ -267,6 +281,14 @@ namespace Aetheria.PetArena.Presentation
             return Task.Delay(Math.Max(0, milliseconds), token);
         }
 
+        private async Task WaitForCommittedCinderPresentation(double started, double minimum, CancellationToken token)
+        {
+            bool HasTime() => functionalSession.RemainingTurnMilliseconds is not double remaining || remaining > 750;
+            while (HasTime() && Time.realtimeSinceStartupAsDouble - started < 4 &&
+                (Time.realtimeSinceStartupAsDouble - started < minimum || functionalHud.IsPresentingCombatBeat))
+                await Task.Delay(32, token);
+        }
+
         private async Task<PlayState> SubmitCinder(Func<Task<PlayState>> submit, CancellationToken token)
         {
             try { return await submit(); }
@@ -290,12 +312,16 @@ namespace Aetheria.PetArena.Presentation
                 bossPhaseBefore = previous.BossState.Phase, bossPhase = view.BossState.Phase,
                 manaBefore = previous.Own.Mana, rageBefore = previous.Own.Rage, mana = view.Own.Mana, rage = view.Own.Rage,
                 fireZoneTurns = view.FireZoneActiveTurns, fireZoneCells = view.FireZoneCells.ToArray(),
+                normalAttack = action == CoopNativeIntent.Swap && view.JewelFeedback.Any(
+                    effect => effect.Kind == "sword-damage" && effect.Seat == view.You),
+                bossAttack = view.Own.Health < previous.Own.Health,
+                cascades = view.BoardMotion?.Steps.Count(step => step.Cleared != 0) ?? 0,
                 utcMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
             };
         }
 
         private static (int first, int second, int mana, int rage) BestCinderSwap(CoopNativeView view,
-            bool chargeMana, bool chargeRage)
+            bool chargeMana, bool chargeRage, bool findNormal)
         {
             var kinds = view.Board.Select(tile => tile?.Kind).ToArray();
             if (kinds.Any(kind => kind == null)) return (-1, -1, 0, 0);
@@ -312,6 +338,7 @@ namespace Aetheria.PetArena.Presentation
                 int sword = MatchedKind(kinds, move, "sword");
                 int sustain = MatchedKind(kinds, move, "heart") * 2 + MatchedKind(kinds, move, "shield");
                 int score = threatened ? sustain * 120 : sustain * 2;
+                score += findNormal ? sword * 250 : 0;
                 score += chargeMana ? mana * 32 : mana;
                 score += chargeRage ? rage * 19 : rage;
                 score += chargeMana || chargeRage ? sword : sword * 26;
