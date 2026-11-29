@@ -333,8 +333,9 @@ namespace Aetheria.Editor
             public void Dispose() => Object.DestroyImmediate(sample);
         }
 
-        static bool SegmentHits(Vector3 start, Vector3 end, Triangle triangle)
+        static bool SegmentHits(Vector3 start, Vector3 end, Triangle triangle, out Vector3 point)
         {
+            point = default;
             var direction = end - start;
             var ab = triangle.b - triangle.a;
             var ac = triangle.c - triangle.a;
@@ -347,12 +348,29 @@ namespace Aetheria.Editor
             var cross = Vector3.Cross(fromA, ab);
             float v = Vector3.Dot(direction, cross) / denominator;
             float distance = Vector3.Dot(ac, cross) / denominator;
-            return v >= 0 && u + v <= 1 && distance > 1e-4f && distance < 1 - 1e-4f;
+            if (v < 0 || u + v > 1 || distance <= 1e-4f || distance >= 1 - 1e-4f) return false;
+            point = start + direction * distance;
+            return true;
         }
 
-        static bool Crosses(Triangle a, Triangle b) => a.box.Intersects(b.box) &&
-            (SegmentHits(a.a, a.b, b) || SegmentHits(a.b, a.c, b) || SegmentHits(a.c, a.a, b) ||
-             SegmentHits(b.a, b.b, a) || SegmentHits(b.b, b.c, a) || SegmentHits(b.c, b.a, a));
+        static bool Crosses(Triangle a, Triangle b, Func<Vector3, bool> inContactBand, out bool outside)
+        {
+            outside = false;
+            if (!a.box.Intersects(b.box)) return false;
+            bool hit = false, missedBand = false;
+            bool Check(Vector3 start, Vector3 end, Triangle triangle)
+            {
+                if (!SegmentHits(start, end, triangle, out var point)) return false;
+                hit = true;
+                if (inContactBand == null) return true;
+                missedBand |= !inContactBand(point);
+                return missedBand;
+            }
+            _ = Check(a.a, a.b, b) || Check(a.b, a.c, b) || Check(a.c, a.a, b) ||
+                Check(b.a, b.b, a) || Check(b.b, b.c, a) || Check(b.c, b.a, a);
+            outside = missedBand;
+            return hit;
+        }
 
         internal static (GameObject surface, Mesh mesh, int triangles) Isolate(Vrm10Instance vrm)
         {
@@ -454,6 +472,8 @@ namespace Aetheria.Editor
             // intended grip. The core anchors placement, while the skin contacts
             // only the exterior sleeve and avoids the other adjacent surfaces.
             var sleeveFaces = wrapped ? SelectHandleComponent(source, adjacent, handleHeight) : faces;
+            var sleeveTriangles = Enumerable.Range(0, sleeveFaces.Length / 3)
+                .Select(i => (sleeveFaces[i * 3], sleeveFaces[i * 3 + 1], sleeveFaces[i * 3 + 2])).ToHashSet();
             var adjacentSection = wrapped ? ClosedSection(source, sleeveFaces, handleHeight) : Array.Empty<(Vector3 a, Vector3 b)>();
             var adjacentBounds = SectionBounds(adjacentSection.SelectMany(s => new[] { s.a, s.b }));
             var stringNearHandle = stringSource.Where(v => Mathf.Abs(v.y - handleHeight) <= .08f).ToArray();
@@ -483,6 +503,8 @@ namespace Aetheria.Editor
             var initial = hand.Vertices();
             float palmDepth = hand.PalmDepth(initial);
             Vector3 World(Vector3 point) => model.transform.TransformPoint(point + markerLocal);
+            Vector3 Native(Vector3 point) => model.transform.InverseTransformPoint(point) - markerLocal;
+            bool WorldContactBand(Vector3 point) => InSleeve(Native(point));
             const float sliceStep = .003f;
             // Evaluate radial signed depth at the nearest closed sleeve section.
             // Triangle-crossing measurements still check the exact 3D surfaces.
@@ -490,7 +512,7 @@ namespace Aetheria.Editor
                 ClosedSection(source, sleeveFaces, sleeveBottom + i * sliceStep)).ToArray() : null;
             float Penetration(Vector3 worldPoint)
             {
-                var point = model.transform.InverseTransformPoint(worldPoint) - markerLocal;
+                var point = Native(worldPoint);
                 int slice = Mathf.RoundToInt((point.y - sleeveBottom) / sliceStep);
                 if (slice < 0 || slice >= signedSlices.Length) return 0;
                 return SectionInteriorDepth(point, signedSlices[slice]) * model.transform.lossyScale.x;
@@ -520,12 +542,14 @@ namespace Aetheria.Editor
                         var bowFace = new Triangle(posed[a], posed[b], posed[c]);
                         if (!bowFace.box.Intersects(window)) continue;
                         float y = (positions[a].y + positions[b].y + positions[c].y) / 3;
+                        bool sleeveSurface = wrapped && !isString && sleeveTriangles.Contains((a, b, c));
+                        Func<Vector3, bool> contactZone = sleeveSurface ? WorldContactBand : null;
                         foreach (var handFace in handMesh)
                         {
                             if (handFace.minY > bowFace.maxY) break;
-                            if (handFace.maxY < bowFace.minY || !Crosses(bowFace, handFace)) continue;
+                            if (handFace.maxY < bowFace.minY || !Crosses(bowFace, handFace, contactZone, out bool outside)) continue;
                             if (isString) metrics.stringCrossings++;
-                            else if (wrapped ? !exposedTriangles.Contains((a, b, c)) : y >= .010f && y <= .105f)
+                            else if (wrapped ? !sleeveSurface || outside : y >= .010f && y <= .105f)
                                 metrics.ornamentCrossings++;
                             if (wrapped)
                             {
