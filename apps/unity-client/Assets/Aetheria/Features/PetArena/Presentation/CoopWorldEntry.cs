@@ -22,6 +22,7 @@ namespace Aetheria.PetArena.Presentation
         internal static bool IcarusCinderCampaign =>
             Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-icarus-cinder-campaign") >= 0;
 
+        internal string SelectedCampaignPet { get; private set; }
         private bool signedIn, savedSession, busy;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -207,6 +208,12 @@ namespace Aetheria.PetArena.Presentation
                     var summary = new Label(pet.name + " · " + pet.element + " · Lv " + pet.level + " · " + pet.exp + " EXP");
                     summary.AddToClassList("arena-meta");
                     row.Add(summary);
+                    if (IcarusCinderCampaign)
+                        row.Add(new Button(() =>
+                        {
+                            SelectedCampaignPet = pet.petId;
+                            ShowHub(world);
+                        }) { name = "cinder-select-" + pet.petId, text = "Choose " + pet.name });
                     row.Add(new Button(() => OpenArtifacts(world, collection, pet.petId))
                     {
                         name = "coop-artifacts-" + pet.petId,
