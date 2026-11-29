@@ -11322,6 +11322,19 @@
     },
     {
       "id": "VL-204",
+      "playableCameraAndHud": {
+        "sourceRevision": "da4a14969985c9514bde9742e25ecee194f02488",
+        "build": "artifacts/icarus-first-playable/final-754c1cc7-source/artifacts/unity/2026-11-29T03-28-51-754Z-f43848e4/result.json",
+        "ownerPackage": "artifacts/icarus-first-playable/Icarus-First-Playable-da4a1496-linux.tar.gz",
+        "archiveSha256": "220aeb43c78b289163061246020d16edca3dade51b33388280844f42117b57d9",
+        "runtime": "artifacts/icarus-first-playable/runtime-da4a1496.json",
+        "technicalVerification": "Private Linux build passed with Unity 6000.3.14f1. Actual native-source and runtime-selection UEQS gates passed against this player. The archive executable mode, top-level dependencies and all 320 packaged data file contents match the build.",
+        "motion": "artifacts/icarus-first-playable/movement-da4a1496/practice-camera.mkv",
+        "color": "artifacts/icarus-first-playable/gallery-da4a1496/reference-tripo-player.jpg",
+        "observation": "C toggled the practice camera. Real keyboard input moved and turned Icarus, then the normal board and controls were restored. The filled HP bars displayed the original 120/120 and updated values 115/120 and 102/120 after a normal attack and retaliation. Independent review of 14 close frames saw no large thigh collapse; the headless console partially obscured the feet. Minor cloth contacts and thumb contact remain open.",
+        "checks": "Scoped ESLint passed. Direct Unity PlayMode CoopNativeHudTests passed 25/25, with zero skipped, on this exact revision.",
+        "hudTestResults": "artifacts/icarus-first-playable/hud-tests-da4a1496/artifacts/hud-tests/playmode.xml"
+      },
       "offlinePracticeAudio": {
         "sourceRevision": "270e2e26f6bfd040e6046d8b1401563b41634320",
         "clip": "artifacts/icarus-first-playable/practice-audio-270e2e26/icarus-practice-270e2e26.mp4",
