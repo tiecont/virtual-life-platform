@@ -346,7 +346,11 @@ namespace Aetheria.PetArena.Presentation
         private void ShowAlphaSettings(WorldSceneControllerBase world)
         {
             SetAlphaOverlay(world, true);
-            var body = AlphaPanel("Settings");
+            var panel = AlphaPanel("Settings");
+            panel.AddToClassList("alpha-settings-panel");
+            var body = new ScrollView(ScrollViewMode.Vertical);
+            panel.Add(body);
+            AddAvatarSettings(body);
             var prefs = AlphaPlayerPresentation.Current;
             var volume = new Slider("Volume", 0, 1) { value = prefs.volume, name = "alpha-volume" };
             volume.RegisterValueChangedCallback(change => { prefs.volume = change.newValue; prefs.Save(); });
