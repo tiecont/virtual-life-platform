@@ -207,6 +207,8 @@ namespace Aetheria.Editor
                     }
                     clip.EnsureQuaternionContinuity();
                 }
+                // Gallery retains the original fitted pose as a separate persisted asset.
+                AssetDatabase.CreateAsset(heldIdle, staging + "/GalleryArmedIdle.anim");
                 var battleIdle = IcarusBodyPerformance.BakeBattleIdle(animator, vrm, heldIdle);
                 var actionClips = IcarusFirstPlayablePerformance.Bake(animator, vrm, battleIdle, heldWalk, bow, unarmedHand, out var actionFacts);
                 animator.runtimeAnimatorController = CreateAnimator(staging, idle, walkClip, battleIdle, heldWalk, actionClips);
