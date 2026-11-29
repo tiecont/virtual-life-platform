@@ -16,7 +16,8 @@ namespace Aetheria.PetArena.Presentation
         [SerializeField] private AnimationClip[] privateWardenClips;
         private GameObject warden;
         private GameObject[] fallbackOpponent;
-        private Transform wardenMount;
+        private Transform wardenMount, wardenHead, wardenSpine, wardenCrest;
+        private CinderBattleAura cinderAura;
         private Vector3 wardenRestPosition;
         private SkinnedMeshRenderer[] wardenSkins;
         private Material[] wardenMaterials;
@@ -91,6 +92,9 @@ namespace Aetheria.PetArena.Presentation
             foreach (var animation in warden.GetComponentsInChildren<Animation>(true)) animation.enabled = false;
             wardenSkins = GetWardenLods(warden);
             var skin = wardenSkins[0];
+            wardenSpine = skin.bones.Single(bone => bone.name == "Spine");
+            wardenHead = skin.bones.Single(bone => bone.name == "Head");
+            wardenCrest = skin.bones.Single(bone => bone.name == "CrestOrTail");
             var group = warden.AddComponent<LODGroup>();
             group.SetLODs(new[] {
                 new LOD(.13f, new Renderer[] { skin }),
@@ -173,6 +177,16 @@ namespace Aetheria.PetArena.Presentation
             {
                 var rest = campaignMode ? WorldPresentationSettings.ReducedMotion : reducedMotion;
                 wardenIdle.SampleAnimation(warden, rest ? 0 : age % wardenIdle.length);
+                if (!rest)
+                {
+                    // The source clips key each joint. Layer the breath and delayed
+                    // crest follow-through on the freshly sampled pose, with feet planted.
+                    var breath = Mathf.Sin(age * 2.15f);
+                    var look = Mathf.Sin(age * .91f);
+                    wardenSpine.localRotation *= Quaternion.Euler(2.4f * breath, 1.7f * look, 0f);
+                    wardenHead.localRotation *= Quaternion.Euler(-3.2f * breath, 6f * look - 3f, 1.3f * look);
+                    wardenCrest.localRotation *= Quaternion.Euler(4.1f * Mathf.Sin(age * 2.15f - .55f), 0f, 1.6f * look);
+                }
             }
             else if (age < currentWardenClip.length)
                 currentWardenClip.SampleAnimation(warden, age);
@@ -184,6 +198,7 @@ namespace Aetheria.PetArena.Presentation
         {
             retaliateAt = wardenDefeatAt = 0;
             telegraph = zoneVisible = false;
+            cinderAura?.Stop();
             if (wardenMount != null)
             {
                 wardenMount.localPosition = wardenRestPosition;
@@ -295,6 +310,13 @@ namespace Aetheria.PetArena.Presentation
         {
             if (firstPlayableIcarus == null || view.RulesetId != CoopNativeView.FunctionalSoloRuleset) return;
             ShowCinderWarden(view.BossId == WardenId);
+            if (!ShowingWarden || view.Terminal || view.Phase == "lobby") cinderAura?.Stop();
+            else
+            {
+                cinderAura ??= new CinderBattleAura(playerRoot, enemyRoot, wardenCrest);
+                cinderAura.Present(view.PendingAttack != null, view.BossState.DotTurns > 0,
+                    campaignMode ? WorldPresentationSettings.ReducedMotion : reducedMotion);
+            }
             if (ShowingWarden)
             {
                 var defeated = view.Phase == "won";

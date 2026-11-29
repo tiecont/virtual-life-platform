@@ -118,7 +118,9 @@ namespace Aetheria.PetArena.Presentation
             if (camera == null) return;
             if (developerBoard != null) developerBoard.gameObject.SetActive(false);
             if (fixedCamera == null) fixedCamera = camera.gameObject.AddComponent<FixedBattleCamera>();
-            fixedCamera.Frame(transform.TransformPoint(3.5f, 2f, 3.5f), playerRoot, enemyRoot, mapId);
+            var cinderDuel = firstPlayableIcarus != null && mapId == "cinder-terraces";
+            var center = transform.TransformPoint(3.5f, cinderDuel ? 1.35f : 2f, 3.5f);
+            fixedCamera.Frame(center, playerRoot, enemyRoot, mapId, cinderDuel ? 2.85f : 4.5f);
             fixedMap = mapId;
         }
 
@@ -638,6 +640,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void OnDestroy()
         {
+            cinderAura?.Dispose();
             if (runtimeMaterial != null) Destroy(runtimeMaterial);
         }
     }
