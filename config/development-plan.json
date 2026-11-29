@@ -11044,7 +11044,7 @@
           {"id": "water-foamcurl", "name": "Foamcurl", "baseId": "base-rig-aquatic", "sourceImageSha256": "73d9663e90c7dd71e3e09180b46776b637c5a10fa11eff76707d2aa626cd00b5", "abilities": ["water-foamcurl-guard", "water-foamcurl-tide-lance", "water-foamcurl-foam-salve", "water-foamcurl-tide-deep-current"]},
           {"id": "ghost-bellshade", "name": "Bellshade", "baseId": "base-rig-spectral", "sourceImageSha256": "b34701fac3c6bb8c6623a76c4571160eddc2a32d1b2652854b0c22a87dc4390f", "abilities": ["ghost-bellshade-guard", "ghost-bellshade-shade-lance", "ghost-bellshade-shade-phantom-grasp", "ghost-bellshade-shade-void-walker"]}
         ],
-        "nativeVerification": {
+        "historicalBoardReplay": {
           "sourceRevision": "78dc3e1f92a0bb772d5ab450459bd37cde7abad6",
           "commands": [
             "node scripts/unity-validate.mjs pet-duel-layout",
@@ -11092,19 +11092,52 @@
           "audio": "Ten CC0 Kenney sources. Recorded Unity mix reached -17.0 dBTP and -32.5 integrated LUFS. The muted replay interval was silent. Direct listening acceptance over complete matches is outstanding."
         },
         "transportVerification": {
-          "sourceRevision": "e7f53b070143a24d34892e8a96ebc4a052439d2f",
+          "sourceRevision": "c38c71f9706454624932f0f9b25163fa122434e3",
           "command": "node scripts/admin-gameplay-publication.mjs --private-duel",
-          "result": "PASS. First guest roster exposes exactly one of each fixture choice at published level one. A separate WSS fixture played both orientations from zero resources: Dewskip lost and Wickrift won. Both used a legal skill. The server reconnected to the committed board. Settlement retried with zero coins, EXP or clears. No native UI matches counted.",
-          "fixtureDigest": "923187e29b0318b00e0ed288d65ff8ef52f45f74a144b0c842c14b6ddbed398d",
-          "evidence": "artifacts/pet-b-duel/qa/authoritative-e7f53b07.json"
+          "result": "PASS. Both seat orders settled and the first guest roster exposed both level-one choices. Separate WSS fixture. Governance 219/219 on c38c71f9.",
+          "digest": "06470de6959b442c5df1021472b19ca893fb8fbe152b2d9983eea49982739c65",
+          "evidence": "artifacts/pet-b-duel/acceptance/fixture-c38c71f9.json"
+        },
+        "packagedDuelVerification": {
+          "sourceRevision": "ba954f61ac95ff79c0ceb8dc8f14449af456b126",
+          "package": "artifacts/pet-b-duel/qa/Aetheria-Pet-Duel-ba954f61-linux.tar.gz",
+          "packageSha256": "f3c394bd5eae12fe0a776d7b18d492d4560d5d02454411f32ee5c4e3da40843b",
+          "configDigest": "d580b8c36b98d7648e2dac62db41208a07d53eedda234428a0512f7defdf5002",
+          "result": "Fresh extraction passed launcher check. Unity EditMode 108 passed and PlayMode 62 passed with two skips on the packaged source. 720p and 1080p native games ran on this package. Private DB removed after a normal UI Exit.",
+          "directListening": "Not verified. Both game-only recordings have actual audio with −14.9 dBTP true peak. The audio input in this session does not support direct listening.",
+          "uiMatchResults": {
+            "water-foamcurl": {
+              "completed": 6,
+              "audited": 3,
+              "auditedOutcomes": [
+                "won",
+                "won",
+                "won"
+              ]
+            },
+            "ghost-bellshade": {
+              "completed": 3,
+              "audited": 3,
+              "auditedOutcomes": [
+                "lost",
+                "lost",
+                "lost"
+              ]
+            }
+          },
+          "evidence": "artifacts/pet-b-duel/acceptance/gui-runs.json",
+          "review": "artifacts/pet-b-duel/acceptance/index.html",
+          "checklist": "artifacts/pet-b-duel/acceptance/checklist.json"
         },
         "pilotCosts": {
-          "previousBoardReviewJobs": 0,
-          "submissionsBeforeScopeCorrection": 4,
-          "perJobCreditUsage": "Gemini web did not display a per-job credit amount.",
-          "purchases": 0
+          "wave1ProviderJobs": 4,
+          "priorExcludedJobs": 4,
+          "provider": "Gemini web Images / Neon High",
+          "actualPerJobCredits": "Not shown in the provider UI",
+          "purchases": 0,
+          "evidence": "artifacts/pet-b-duel/acceptance/foamcurl-bellshade-provider-ledger.json"
         },
-        "outstanding": "0/6 native UI fights for Foamcurl and Bellshade. New poses and effects from the Wave 1 bases, Linux package, continuous footage, live profiling and listening are outstanding.",
+        "outstanding": "Final owner acceptance remains open. The two continuous recordings, motions, live performance and audited UI records are available. Direct listening across both Pet choices remains outstanding.",
         "acceptance": "At least three actual UI fights in each direction. Inspect continuous uncut play and sound, settlement, replay, resources, reconnect, reduced motion, volume, both resolutions and measured rendering cost before final review."
       },
       "campaignV3Verification": {
