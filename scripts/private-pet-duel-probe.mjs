@@ -8,7 +8,7 @@ const kinds=['sword','mana','rage','heart','shield','special','nature','frost','
 // Engineering fixture only. The published release candidates are unmodified.
 export function privateDuelFixture(bundle){
  bundle.configId='private-pet-duel-engineering-fixture';
- bundle.privateDuel={petIds:['water-dewskip','ghost-wickrift'],level:1,maxRounds:18};
+ bundle.privateDuel={petIds:['water-foamcurl','ghost-bellshade'],level:1,maxRounds:18};
  bundle.damage.contributionScalePm=3;
 }
 

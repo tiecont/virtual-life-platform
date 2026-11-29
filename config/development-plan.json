@@ -11039,7 +11039,11 @@
         "scope": "Two opposing canonical rank B Pets in private solo 8x8 combat. Both selectable, server-controlled legal opposing turns and validated isolated configuration. Lead reviews working candidates and owner accepts the final match.",
         "sourceAudit": "The owner restricted visual production to the supplied Wave 1 review-all.html. The embedded gallery data has 41 cards: 19 S, 12 A, and 10 B shared race bases. It contains no individually named rank B Pet cards.",
         "identityEvidence": "artifacts/pet-b-duel/acceptance/wave1-source-only.json",
-        "candidateSourceScope": "Production is held at source selection. The previously considered Dewskip and Wickrift appear by name in the catalog but have no individual design cards in the allowed HTML. The map-gallery pose candidates are excluded from this pilot.",
+        "candidateSourceScope": "The Wave 1 HTML is the sole visual source. The Wave 1 catalog links its shared bases to individual collectible identities. Foamcurl and Bellshade are canonical rank B members of the Aquatic and Spectral bases. Their gallery images agree with the HTML SHA-256. Both effectiveness values are 1000 per mille.",
+        "selectedPair": [
+          {"id": "water-foamcurl", "name": "Foamcurl", "baseId": "base-rig-aquatic", "sourceImageSha256": "73d9663e90c7dd71e3e09180b46776b637c5a10fa11eff76707d2aa626cd00b5", "abilities": ["water-foamcurl-guard", "water-foamcurl-tide-lance", "water-foamcurl-foam-salve", "water-foamcurl-tide-deep-current"]},
+          {"id": "ghost-bellshade", "name": "Bellshade", "baseId": "base-rig-spectral", "sourceImageSha256": "b34701fac3c6bb8c6623a76c4571160eddc2a32d1b2652854b0c22a87dc4390f", "abilities": ["ghost-bellshade-guard", "ghost-bellshade-shade-lance", "ghost-bellshade-shade-phantom-grasp", "ghost-bellshade-shade-void-walker"]}
+        ],
         "nativeVerification": {
           "sourceRevision": "78dc3e1f92a0bb772d5ab450459bd37cde7abad6",
           "commands": [
@@ -11100,7 +11104,7 @@
           "perJobCreditUsage": "Gemini web did not display a per-job credit amount.",
           "purchases": 0
         },
-        "outstanding": "0/6 native UI fights. A source decision is required to bind two rank B identities using only review-all.html. The private candidate has been withdrawn. The Linux match, finished poses and effects, continuous footage, live profiling and listening are outstanding.",
+        "outstanding": "0/6 native UI fights for Foamcurl and Bellshade. New poses and effects from the Wave 1 bases, Linux package, continuous footage, live profiling and listening are outstanding.",
         "acceptance": "At least three actual UI fights in each direction. Inspect continuous uncut play and sound, settlement, replay, resources, reconnect, reduced motion, volume, both resolutions and measured rendering cost before final review."
       },
       "campaignV3Verification": {

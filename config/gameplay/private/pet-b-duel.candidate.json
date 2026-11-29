@@ -1,0 +1,15 @@
+{
+  "configId": "private-pet-duel-foamcurl-bellshade-v1",
+  "privateDuel": {
+    "petIds": ["water-foamcurl", "ghost-bellshade"],
+    "level": 1,
+    "maxRounds": 24
+  },
+  "maxHp": {
+    "water-foamcurl": 618,
+    "ghost-bellshade": 603
+  },
+  "damage": {
+    "contributionScalePm": 3
+  }
+}
