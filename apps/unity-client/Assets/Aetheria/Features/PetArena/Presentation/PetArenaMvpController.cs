@@ -80,6 +80,11 @@ namespace Aetheria.PetArena.Presentation
         {
             properties = new MaterialPropertyBlock();
             runtimeMaterial = CreateRuntimeMaterial();
+            if (CinderFilmRequested)
+            {
+                OpenCinderFilm();
+                return;
+            }
             battle = new ArenaBattle(PetElement.Grass, PetElement.Fire, 120, 120, 7);
             if (buildDeveloperStage && arenaTiles.Count == 0) BuildDeveloperStage();
             playerEvolution = playerEvolution != null
@@ -154,6 +159,11 @@ namespace Aetheria.PetArena.Presentation
 
         private void Update()
         {
+            if (CinderFilmRequested)
+            {
+                UpdateCinderFilm();
+                return;
+            }
             if (!initialized) return;
             presentationPulse = Mathf.Max(0, presentationPulse - Time.unscaledDeltaTime);
             if (!reducedMotion && enemyRoot != null && !ShowingWarden)
@@ -537,6 +547,11 @@ namespace Aetheria.PetArena.Presentation
 
         private void OnGUI()
         {
+            if (CinderFilmRequested)
+            {
+                DrawCinderFilmLabel();
+                return;
+            }
             if (battle == null || campaignMode || inspectPracticeMotion) return;
             DrawHeader();
             DrawBars();

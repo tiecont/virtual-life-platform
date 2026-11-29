@@ -85,7 +85,7 @@ namespace Aetheria.Icarus
         private Vector3 offset;
         private Quaternion restRotation;
         [SerializeField] private IcarusRigidWingPose wingPose;
-        private float revealUntil, revealStartedAt;
+        private float revealUntil, revealStartedAt, wingPlaybackRate = 1f;
         private bool staticWingCue;
         private bool vulnerabilityActive;
         private int reveals;
@@ -221,11 +221,14 @@ namespace Aetheria.Icarus
             return head.position.y - PracticeRoot.y;
         }
 
-        public void SetCommittedWingCue(bool reducedMotion)
+        public void SetCommittedWingCue(bool reducedMotion) => ShowWingCue(reducedMotion, 1f);
+
+        private void ShowWingCue(bool reducedMotion, float playbackRate)
         {
             staticWingCue = reducedMotion;
             revealStartedAt = Time.unscaledTime;
-            revealUntil = revealStartedAt + IcarusRigidWingPose.CueDurationSeconds;
+            wingPlaybackRate = playbackRate;
+            revealUntil = revealStartedAt + IcarusRigidWingPose.CueDurationSeconds / playbackRate;
             wingPose.Pose(reducedMotion ? 0 : 1);
             Wings.SetActive(true);
             reveals++;
@@ -252,6 +255,7 @@ namespace Aetheria.Icarus
             if (animator != null && animator.isActiveAndEnabled)
             {
                 animator.SetBool(Walking, false);
+                animator.speed = 1f;
                 animator.CrossFadeInFixedTime("Base Layer.Idle", .13f);
             }
             FinishCommittedWingCue();
@@ -333,9 +337,23 @@ namespace Aetheria.Icarus
             ultimateCinematic.Begin(Camera.main, forwardFrame, PracticeHeadHeight(), target, battleHud, presentImpact != null);
         }
 
-        private void StartAction(ActionCue cue, Vector3? target, Action presentImpact)
+        public void BeginCinematicStudy(Camera camera, Vector3 opponent)
+        {
+            ultimateCinematic ??= GetComponent<IcarusUltimateCinematic>() ?? gameObject.AddComponent<IcarusUltimateCinematic>();
+            ultimateCinematic.BeginStudy(camera, forwardFrame, PracticeHeadHeight(), opponent);
+        }
+
+        public void PlayCinematicStudyShot(Vector3 target, float playbackRate, Action presentImpact)
+        {
+            pendingActions.Clear();
+            ShowWingCue(false, playbackRate);
+            StartAction(ActionCue.Ultimate, target, presentImpact, playbackRate);
+        }
+
+        private void StartAction(ActionCue cue, Vector3? target, Action presentImpact, float playbackRate = 1f)
         {
             animator.SetBool(Walking, false);
+            animator.speed = playbackRate;
             if (target.HasValue)
             {
                 var direction = Vector3.ProjectOnPlane(target.Value - forwardFrame.position, Vector3.up);
@@ -359,14 +377,14 @@ namespace Aetheria.Icarus
                 arrowState = Animator.StringToHash(state);
                 arrowClipLength = actionClips[(int)cue].length;
                 var travel = cue == ActionCue.Ultimate ? UltimateImpactSeconds - UltimateReleaseSeconds : .23f;
-                privateArrow.Load(target.Value, release, travel, presentImpact);
+                privateArrow.Load(target.Value, release, travel / playbackRate, presentImpact);
             }
             else
             {
                 arrowState = 0;
                 presentImpact?.Invoke();
             }
-            actionEndsAt = Time.time + actionClips[(int)cue].length + .08f;
+            actionEndsAt = Time.time + actionClips[(int)cue].length / playbackRate + .08f;
             var voiceCue = cue switch {
                 ActionCue.Intro => "entry", ActionCue.Normal => "attack", ActionCue.Rage => "skill",
                 ActionCue.Signature => "kit_signature", ActionCue.Ultimate => "ultimate",
@@ -411,7 +429,7 @@ namespace Aetheria.Icarus
             if (revealUntil > 0)
             {
                 if (Time.unscaledTime >= revealUntil) FinishCommittedWingCue();
-                else if (!staticWingCue) wingPose.SampleCue(Time.unscaledTime - revealStartedAt);
+                else if (!staticWingCue) wingPose.SampleCue((Time.unscaledTime - revealStartedAt) * wingPlaybackRate);
             }
             if (arrowState != 0 && privateArrow != null)
             {
@@ -425,6 +443,7 @@ namespace Aetheria.Icarus
                 privateArrow?.Complete();
                 arrowState = 0;
                 actionEndsAt = 0;
+                animator.speed = 1f;
                 if (dismissAfterAction) SetBowEquipped(false);
                 dismissAfterAction = false;
                 if (pendingActions.Count > 0)

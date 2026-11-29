@@ -15,6 +15,10 @@ namespace Aetheria.Icarus
         private const float UltimateFaceEnd = .52f;
         private const float UltimateImpactEnd = 1.66f;
         private const float UltimateEnd = 2.02f;
+        public const float StudyShotTime = 4.40f;
+        public const float StudyGuardTime = 6.52f;
+        public const float StudyPlaybackRate = .43f;
+        public const float StudyEnd = 10.65f;
 
         private readonly struct Shot
         {
@@ -60,7 +64,8 @@ namespace Aetheria.Icarus
         private Func<bool> encounterEnded;
         private Vector3 opponent;
         private float started, height;
-        private bool running, encounter, impactCommitted, observedFlight;
+        private bool running, encounter, impactCommitted, observedFlight, study;
+        private string studyBeat;
 
         public static void BeginEncounter(IcarusFirstPlayableActor actor, Vector3 opponent,
             VisualElement battleHud, Func<bool> encounterEnded)
@@ -78,8 +83,11 @@ namespace Aetheria.Icarus
             VisualElement battleHud, bool impactCommitted) =>
             StartSequence(camera, actor, headHeight, opponent, battleHud, impactCommitted, false, null);
 
+        internal void BeginStudy(Camera camera, Transform actor, float headHeight, Vector3 target) =>
+            StartSequence(camera, actor, headHeight, target, null, false, false, null, true);
+
         private void StartSequence(Camera camera, Transform actor, float headHeight, Vector3 target,
-            VisualElement battleHud, bool affectsTarget, bool isEncounter, Func<bool> shouldRestore)
+            VisualElement battleHud, bool affectsTarget, bool isEncounter, Func<bool> shouldRestore, bool cinematicStudy = false)
         {
             Finish();
             if (camera == null || actor == null || headHeight < .15f) return;
@@ -90,6 +98,8 @@ namespace Aetheria.Icarus
             height = headHeight;
             opponent = target;
             encounter = isEncounter;
+            study = cinematicStudy;
+            studyBeat = null;
             impactCommitted = affectsTarget;
             encounterEnded = shouldRestore;
             observedFlight = false;
@@ -100,7 +110,7 @@ namespace Aetheria.Icarus
             rightEye = new NativeEye(Bone(vrm, HumanBodyBones.RightEye));
             started = Time.unscaledTime;
             running = true;
-            Debug.Log($"[Icarus cinematic] {(encounter ? "Cinder encounter" : "Ultimate")} started; native eyes={leftEye.Present && rightEye.Present}");
+            Debug.Log($"[Icarus cinematic] {(study ? "Offline study" : encounter ? "Cinder encounter" : "Ultimate")} started; native eyes={leftEye.Present && rightEye.Present}");
             if (hud != null)
             {
                 skip = new Button(Finish) { name = "icarus-ultimate-skip", text = "Skip cinematic · Esc" };
@@ -169,7 +179,7 @@ namespace Aetheria.Icarus
             leftEye.Restore();
             rightEye.Restore();
             encounterEnded = null;
-            Debug.Log($"[Icarus cinematic] {(encounter ? "Cinder encounter" : "Ultimate")} restored camera and HUD; tracked arrow={observedFlight}");
+            Debug.Log($"[Icarus cinematic] {(study ? "Offline study" : encounter ? "Cinder encounter" : "Ultimate")} restored camera and HUD; tracked arrow={observedFlight}");
             foreach (var (item, visibility) in hidden) item.style.visibility = visibility;
             hidden.Clear();
             if (skip != null)
@@ -186,8 +196,9 @@ namespace Aetheria.Icarus
         {
             if (!running) return;
             float elapsed = Time.unscaledTime - started;
-            if (elapsed >= (encounter ? EncounterEnd : UltimateEnd) || view == null || subject == null ||
-                encounterEnded?.Invoke() == true || Input.GetKeyDown(KeyCode.Escape))
+            float end = study ? StudyEnd : encounter ? EncounterEnd : UltimateEnd;
+            if (elapsed >= end || view == null || subject == null ||
+                encounterEnded?.Invoke() == true || (!study && Input.GetKeyDown(KeyCode.Escape)))
             {
                 Finish();
                 return;
@@ -208,6 +219,7 @@ namespace Aetheria.Icarus
                     faceForward = Vector3.Dot(eyesForward, faceForward) > 0 ? eyesForward : -eyesForward;
             }
             var faceEnd = encounter ? EncounterFaceEnd : UltimateFaceEnd;
+            if (study) faceEnd = 1.95f;
             float gazeWeight = Mathf.SmoothStep(0, 1, elapsed / .32f) *
                 (1 - Mathf.SmoothStep(0, 1, (elapsed - faceEnd) / .22f));
             leftEye.Aim(faceForward, opponent, gazeWeight);
@@ -221,14 +233,26 @@ namespace Aetheria.Icarus
 
             // Cut between subjects. The face push, projectile tracking and Warden
             // hold each keep their own subject centered throughout the shot.
-            if (elapsed < faceEnd)
+            if (study)
             {
-                var push = Mathf.SmoothStep(0, 1, elapsed / faceEnd);
-                var towardCamera = Vector3.ProjectOnPlane(cameraSide, Vector3.up).normalized;
-                var offset = (faceForward * 1.62f + towardCamera * .28f).normalized;
-                Frame(eyeLine - Vector3.up * (height * .045f), offset * Mathf.Lerp(1.72f, 1.62f, push),
-                    Mathf.Lerp(.20f, .17f, push)).Apply(view);
+                var drawCenter = bodyFocus + Vector3.up * (height * .06f);
+                if (elapsed < faceEnd) StudyCut("native gaze", Portrait(), elapsed);
+                else if (elapsed < 3.40f) StudyCut("Warden breath", boss, elapsed);
+                else if (elapsed < StudyShotTime) StudyCut("faceoff", duo, elapsed);
+                else if (arrow != null && arrow.TryGetFlightTip(out var studyTip))
+                {
+                    observedFlight = true;
+                    StudyCut("solar arrow flight", Frame(studyTip, cameraSide * 2.35f, .70f), elapsed);
+                }
+                else if (elapsed < StudyGuardTime)
+                    StudyCut("bow charge and wings", Frame(drawCenter, cameraSide * 2.8f, .85f), elapsed);
+                else if (!observedFlight && elapsed < StudyShotTime +
+                    IcarusFirstPlayableActor.UltimateImpactSeconds / StudyPlaybackRate)
+                    StudyCut("Warden braces", boss, elapsed);
+                else if (elapsed < 9.10f) StudyCut("Warden guard and flame", boss, elapsed);
+                else StudyCut("wide return", duo, elapsed);
             }
+            else if (elapsed < faceEnd) Portrait().Apply(view);
             else if (encounter)
             {
                 (elapsed < EncounterBossEnd ? boss : duo).Apply(view);
@@ -248,7 +272,24 @@ namespace Aetheria.Icarus
                 (elapsed < UltimateImpactEnd && impactCommitted ? boss : duo).Apply(view);
             }
 
+            Shot Portrait()
+            {
+                var push = Mathf.SmoothStep(0, 1, elapsed / faceEnd);
+                var towardCamera = Vector3.ProjectOnPlane(cameraSide, Vector3.up).normalized;
+                var offset = (faceForward * 1.62f + towardCamera * .28f).normalized;
+                return Frame(eyeLine - Vector3.up * (height * .045f),
+                    offset * Mathf.Lerp(1.72f, 1.62f, push), Mathf.Lerp(.20f, .17f, push));
+            }
+
             Shot Frame(Vector3 center, Vector3 offset, float size) => new(center, offset * height, size * height);
+        }
+
+        private void StudyCut(string name, Shot shot, float elapsed)
+        {
+            shot.Apply(view);
+            if (studyBeat == name) return;
+            studyBeat = name;
+            Debug.Log(FormattableString.Invariant($"[Icarus film] {elapsed:F2}s {name}"));
         }
     }
 }
