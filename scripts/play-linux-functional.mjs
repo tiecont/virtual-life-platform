@@ -65,6 +65,12 @@ async function verifyIcarusCinder(pool,directory,published,candidate,fixture){
  assert.equal(battle.level,60);
  assert.equal(battle.configDigest,published.digest);
  assert.equal(battle.fixtureAssisted,fixture!==null);
+ const performance=battle.performance;
+ assert.ok(performance?.samples>0&&performance.frameTimeP50Ms>0&&
+  performance.frameTimeP95Ms>=performance.frameTimeP50Ms&&performance.averageFps>0,
+  'The measured Cinder battle must contain positive wall-clock frame samples.');
+ assert.equal(performance.width,1280);
+ assert.equal(performance.height,720);
  if(fixture)assert.notEqual(fixture.authoredDigest,published.digest);
 
  const {rows:[match]}=await pool.query(
@@ -165,7 +171,7 @@ async function verifyIcarusCinder(pool,directory,published,candidate,fixture){
   coverage:{normalAttackVersion:normal?.version,skillVersion:skill?.version,bossAttackVersion:bossAttack?.version,
    multiWaveCascadeVersion:cascade?.version,fireZoneCommitted:!!fire,fireZoneActiveAfterCommit,fireZoneTerminalCommit,fireZonePresented,
    ultimateCommitted:!!ultimate,ultimatePresented:!!ultimate?.liveActionCue},
-  observed,frames,
+  observed,frames,performance,
  },null,2)+'\n',{mode:0o600});
  if(fixture){
   assert.ok(normal&&skill&&fireZonePresented&&ultimate?.liveActionCue&&bossAttack&&cascade,
