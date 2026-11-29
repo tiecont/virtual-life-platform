@@ -10,14 +10,16 @@ using Aetheria.Native.Public.V1;
 namespace Aetheria.Networking
 {
     public enum ConnectionState { Disconnected, Connecting, Ready, Faulted, Disposed }
-    public enum Failure { Busy, Transport, Timeout, Authentication, Protocol, Scope, Rejected }
+    public enum Failure { Busy, Transport, Timeout, Authentication, Protocol, Scope, Rejected, AdmissionUnavailable }
 
     public sealed class NativeFailure : Exception
     {
         public Failure Reason { get; }
         public ErrorCode Code { get; }
         public NativeFailure(Failure reason, ErrorCode code = ErrorCode.ErrorUnspecified)
-            : base("Native connection: " + reason) { Reason = reason; Code = code; }
+            : base(reason == Failure.AdmissionUnavailable ? "The arena is temporarily unavailable. Try reconnecting."
+                : "Native connection: " + reason)
+        { Reason = reason; Code = code; }
     }
 
     // Credentials intentionally have neither public fields nor a useful ToString.

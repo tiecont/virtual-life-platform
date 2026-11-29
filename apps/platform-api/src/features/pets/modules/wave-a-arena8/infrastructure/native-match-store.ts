@@ -97,6 +97,14 @@ export class NativeArena8MatchStore implements NativeArena8MatchRegistry {
     return rows.map(map);
   }
 
+  async functionalForRecovery(accountId:string,matchId:string){
+    const row=(await this.db.query<Row>(`SELECT a.*,encode(n.engine_hash,'hex') AS engine_hash
+      FROM platform_native_arena8_matches a LEFT JOIN game_native_matches n ON n.id=a.match_id
+      WHERE a.account_id=$1 AND a.match_id=$2 AND a.status='ACTIVE'
+        AND a.functional_config_version IS NOT NULL`,[accountId,matchId])).rows[0];
+    return row?map(row):undefined;
+  }
+
   async recovered(matchId:string,generation:number){
     const result=await this.db.query(`UPDATE platform_native_arena8_matches
       SET generation=$2,updated_at=clock_timestamp()

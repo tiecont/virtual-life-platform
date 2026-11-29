@@ -33,6 +33,7 @@ export type NativeArena8MatchRegistry={
   fail(matchId:string):Promise<void>;
   close(matchId:string):Promise<void>;
   functionalActive?():Promise<readonly NativeArena8MatchRecord[]>;
+  functionalForRecovery?(accountId:string,matchId:string):Promise<NativeArena8MatchRecord|undefined>;
   reconcileFunctionalStarting?():Promise<void>;
   recovered?(matchId:string,generation:number):Promise<void>;
 };
@@ -120,6 +121,9 @@ function expired(expiresAt:string,now:number){
 // it never exposes runtime configuration, credentials or storage keys.
 export class NativeArena8Provisioner {
   private readonly active=new Map<string,ActiveMatch>();
+  private readonly restoring=new Map<string,Promise<ActiveMatch|undefined>>();
+  private readonly retiring=new Map<string,Promise<void>>();
+  private readonly completing=new Map<string,Promise<void>>();
   private readonly now:()=>number;
   private readonly id:()=>string;
   private readonly capacity:number;
@@ -247,7 +251,10 @@ export class NativeArena8Provisioner {
   ):Promise<NativeArena8AllocationView>{
     if(record.contentHash!==contentHash)
       throw unavailable('Arena8 content changed while a match was active');
-    const current=this.active.get(record.matchId);
+    if(this.closing||this.completing.has(record.matchId))
+      throw unavailable('Arena8 native runtime is unavailable');
+    let current=this.active.get(record.matchId);
+    if(!current&&record.functional)current=await this.restore(record);
     if(!current){
       if(record.functional)throw unavailable('Functional solo Arena8 awaits recovery');
       // A journal row without a live local process (for example after an API
@@ -257,7 +264,8 @@ export class NativeArena8Provisioner {
         await this.options.admission.configure(scopeFor(record),record.generation,false,0).catch(()=>{});
       throw unavailable('Arena8 native runtime is unavailable');
     }
-    if(current.stopped||current.exited)
+    if(current.stopped||current.exited||current.record.accountId!==record.accountId||
+      this.closing||this.completing.has(record.matchId))
       throw unavailable('Arena8 native runtime is unavailable');
     if(record.status!=='ACTIVE')throw conflict('Arena8 allocation is still starting');
     // The admission lease and ticket TTL are intentionally short, so every
@@ -265,7 +273,7 @@ export class NativeArena8Provisioner {
     let allocation;
     try{allocation=await this.options.admission.allocate(credential,current.scope);}
     catch{throw unavailable('Arena8 native admission is unavailable');}
-    if(allocation.accountId!==record.accountId)
+    if(allocation.accountId!==record.accountId||current.stopped||this.closing||this.completing.has(record.matchId))
       throw unavailable('Arena8 native admission is unavailable');
     return this.issue(current,credential);
   }
@@ -361,32 +369,70 @@ export class NativeArena8Provisioner {
     const {functional,matches}=this.options;
     if(!functional||!matches.functionalActive||!matches.recovered)return;
     await matches.reconcileFunctionalStarting?.();
-    for(const record of await matches.functionalActive()){
+    for(const record of await matches.functionalActive())await this.restore(record);
+  }
+
+  private async restore(request:NativeArena8MatchRecord):Promise<ActiveMatch|undefined>{
+    if(this.closing||this.completing.has(request.matchId)||!request.functional||request.status!=='ACTIVE')
+      return undefined;
+    const current=this.active.get(request.matchId);
+    if(current)return current;
+    const pending=this.restoring.get(request.matchId);
+    if(pending)return pending;
+    const work=this.restorePinned(request).finally(()=>this.restoring.delete(request.matchId));
+    this.restoring.set(request.matchId,work);
+    return work;
+  }
+
+  private async restorePinned(request:NativeArena8MatchRecord):Promise<ActiveMatch|undefined>{
+    const {functional,matches}=this.options;
+    const pin=request.functional;
+    if(!pin||!functional||!matches.functionalForRecovery||!matches.recovered)return undefined;
+    let generation=0,lease:Lease|undefined,handle:NativeArena8RuntimeHandle|undefined;
+    let active:ActiveMatch|undefined,leaseFailed=false;
+    let record:NativeArena8MatchRecord|undefined;
+    try{
+      // Release the same loopback listener and persist its disabled generation
+      // before reopening the original boot. The account-scoped read also includes
+      // the persisted runtime engine identity used by startup recovery.
+      await this.retiring.get(request.matchId);
+      if(this.closing||this.completing.has(request.matchId))return undefined;
+      record=await matches.functionalForRecovery(request.accountId,request.matchId);
+      if(!record?.functional||record.status!=='ACTIVE'||record.accountId!==request.accountId||
+        record.matchId!==request.matchId||record.fingerprint!==request.fingerprint||
+        record.bootId!==request.bootId||record.worldId!==request.worldId||
+        record.contentHash!==request.contentHash||
+        record.functional.configDigest!==pin.configDigest||
+        record.functional.configVersion!==pin.configVersion)return undefined;
+      const bundle=await functional.load(record);
+      if(this.closing||this.completing.has(record.matchId))return undefined;
       const scope=scopeFor(record);
-      let generation=0,lease:Lease|undefined,handle:NativeArena8RuntimeHandle|undefined;
-      let active:ActiveMatch|undefined,leaseFailed=false;
-      try{
-        const bundle=await functional.load(record);
-        generation=await this.options.admission.configure(scope,record.generation,true,this.capacity);
-        lease=this.startLease(scope,generation,()=>{
-          leaseFailed=true;
-          if(active)this.abandon(active);
-        });
-        handle=await this.startRuntime(record,bundle);
-        await lease.work();
-        if(leaseFailed)throw new Error('Functional solo lease failed during recovery');
-        await matches.recovered(record.matchId,generation);
-        active={clientBuild:nativeClientBuildForBundle(bundle.schemaVersion),record,scope,generation,lease,handle,stopped:false,exited:false};
-        this.active.set(record.matchId,active);
-        handle.onExit(()=>this.runtimeExited(active!));
-      }catch{
-        lease?.stop();
-        await handle?.stop().catch(()=>{});
-        if(generation>0){
-          const disabled=await this.options.admission.configure(scope,generation,false,0).catch(()=>0);
-          if(disabled>0)await matches.recovered(record.matchId,disabled).catch(()=>{});
-        }
+      generation=await this.options.admission.configure(scope,record.generation,true,this.capacity);
+      lease=this.startLease(scope,generation,()=>{
+        leaseFailed=true;
+        if(active)this.abandon(active);
+      });
+      handle=await this.startRuntime(record,bundle);
+      await lease.work();
+      if(leaseFailed||this.closing||this.completing.has(record.matchId))
+        throw new Error('Functional solo lease ended during recovery');
+      await matches.recovered(record.matchId,generation);
+      if(leaseFailed||this.closing||this.completing.has(record.matchId))
+        throw new Error('Functional solo lease ended during recovery');
+      active={clientBuild:nativeClientBuildForBundle(bundle.schemaVersion),record,scope,generation,lease,handle,stopped:false,exited:false};
+      this.active.set(record.matchId,active);
+      const restored=active;
+      handle.onExit(()=>this.runtimeExited(restored));
+      return restored;
+    }catch{
+      lease?.stop();
+      await lease?.work().catch(()=>{});
+      await handle?.stop().catch(()=>{});
+      if(record&&generation>0){
+        const disabled=await this.options.admission.configure(scopeFor(record),generation,false,0).catch(()=>0);
+        if(disabled>0)await matches.recovered(record.matchId,disabled).catch(()=>{});
       }
+      return undefined;
     }
   }
 
@@ -400,12 +446,25 @@ export class NativeArena8Provisioner {
     if(active.stopped)return;
     active.stopped=true;
     active.lease.stop();
-    this.active.delete(active.record.matchId);
-    if(!active.record.functional)void this.options.matches.fail(active.record.matchId).catch(()=>{});
-    void this.options.admission.configure(active.scope,active.generation,false,0).then(generation=>{
-      if(active.record.functional)return this.options.matches.recovered?.(active.record.matchId,generation);
-    }).catch(()=>{});
-    void active.handle.stop().catch(()=>{});
+    const matchId=active.record.matchId;
+    this.active.delete(matchId);
+    if(!active.record.functional){
+      void this.options.matches.fail(matchId).catch(()=>{});
+      void this.options.admission.configure(active.scope,active.generation,false,0).catch(()=>{});
+      void active.handle.stop().catch(()=>{});
+      return;
+    }
+    const retirement=this.retireFunctional(active).finally(()=>this.retiring.delete(matchId));
+    this.retiring.set(matchId,retirement);
+  }
+
+  private async retireFunctional(active:ActiveMatch){
+    await active.lease.work().catch(()=>{});
+    const [disabled]=await Promise.all([
+      this.options.admission.configure(active.scope,active.generation,false,0).catch(()=>0),
+      active.handle.stop().catch(()=>{}),
+    ]);
+    if(disabled>0)await this.options.matches.recovered?.(active.record.matchId,disabled).catch(()=>{});
   }
 
   private async issue(
@@ -413,7 +472,8 @@ export class NativeArena8Provisioner {
   ):Promise<NativeArena8AllocationView>{
     const issued=await this.options.issuer.issue(credential,active.scope);
     const now=this.now();
-    if(typeof issued.ticket!=='string'||!issued.ticket||!Number.isSafeInteger(now)||now<0||
+    if(active.stopped||this.closing||this.completing.has(active.record.matchId)||
+      typeof issued.ticket!=='string'||!issued.ticket||!Number.isSafeInteger(now)||now<0||
       expired(issued.expiresAt,now))
       throw unavailable('Arena8 native ticket is unavailable');
     const record=active.record;
@@ -440,19 +500,34 @@ export class NativeArena8Provisioner {
   // releases the journal's active slot so the next match can be provisioned.
   async complete(accountId:string,matchId:string){
     const active=this.active.get(matchId);
-    if(!active||active.record.accountId!==accountId)return;
-    active.stopped=true;
-    this.active.delete(matchId);
-    active.lease.stop();
-    await active.lease.work().catch(()=>{});
-    await active.handle.stop().catch(()=>{});
+    if(active&&active.record.accountId!==accountId)return;
+    if(!active&&!await this.options.matches.functionalForRecovery?.(accountId,matchId))return;
+    const pending=this.completing.get(matchId);
+    if(pending)return pending;
+    const work=this.completeMatch(matchId).finally(()=>this.completing.delete(matchId));
+    this.completing.set(matchId,work);
+    await work;
+  }
+
+  private async completeMatch(matchId:string){
+    await this.restoring.get(matchId);
+    await this.retiring.get(matchId);
+    const active=this.active.get(matchId);
+    if(active){
+      active.stopped=true;
+      this.active.delete(matchId);
+      active.lease.stop();
+      await active.lease.work().catch(()=>{});
+      await active.handle.stop().catch(()=>{});
+    }
     await this.options.matches.close(matchId).catch(()=>{});
-    await this.options.admission.configure(active.scope,active.generation,false,0).catch(()=>{});
+    if(active)await this.options.admission.configure(active.scope,active.generation,false,0).catch(()=>{});
   }
 
   async close(){
     if(this.closing)return;
     this.closing=true;
+    await Promise.allSettled([...this.restoring.values(),...this.retiring.values(),...this.completing.values()]);
     const active=[...this.active.values()];
     this.active.clear();
     await Promise.allSettled(active.map(async match=>{

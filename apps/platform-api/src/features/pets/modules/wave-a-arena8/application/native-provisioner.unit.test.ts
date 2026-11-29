@@ -1,12 +1,13 @@
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import {DomainError} from '../../../../../shared/common/errors';
+import {bindArtifactLoadout} from '../../../../coop/modules/match/domain/loadout';
 import {
   arena8AllocationFingerprint,ownedPetUuid,type Arena8Artifact,type OwnedArena8Allocation,
 } from './allocation';
 import {
   NativeArena8Provisioner,
   type NativeArena8MatchRecord,NativeArena8MatchRegistry,
-  type NativeArena8RuntimeHandle,NativeArena8RuntimeRequest,
+  type NativeArena8RuntimeHandle,NativeArena8RuntimeRequest,type NativeArena8ProvisionerOptions,
 } from './native-provisioner';
 
 const ACCOUNT='11111111-1111-4111-8111-111111111111';
@@ -34,6 +35,15 @@ class MemoryRegistry implements NativeArena8MatchRegistry {
   async findActive(accountId:string){
     return [...this.records.values()].find(row=>row.accountId===accountId&&
       (row.status==='STARTING'||row.status==='ACTIVE'));
+  }
+  async functionalForRecovery(accountId:string,matchId:string){
+    const row=this.records.get(matchId);
+    return row?.status==='ACTIVE'&&row.functional&&row.accountId===accountId?row:undefined;
+  }
+  async recovered(matchId:string,generation:number){
+    const row=this.records.get(matchId);
+    if(!row?.functional||row.status!=='ACTIVE')throw new Error('Recovery conflict');
+    this.records.set(matchId,{...row,generation});
   }
   async create(record:NativeArena8MatchRecord){
     for(const row of this.records.values())if(row.accountId===record.accountId&&
@@ -109,6 +119,7 @@ function fixture(overrides:{
   ownership?:(accountId:string,input:{petId:string})=>Promise<OwnedArena8Allocation>;
   registry?:MemoryRegistry;admission?:FakeAdmission;runtime?:FakeRuntime;
   ids?:string[];
+  functional?:NativeArena8ProvisionerOptions['functional'];
 }={}){
   const registry=overrides.registry??new MemoryRegistry();
   const admission=overrides.admission??new FakeAdmission();
@@ -122,7 +133,7 @@ function fixture(overrides:{
   const ids=overrides.ids??[MATCH,BOOT];
   const provisioner=new NativeArena8Provisioner({
     ownership:overrides.ownership??(async()=>({level:12,artifacts:ARTIFACTS})),
-    matches:registry,admission,issuer,runtime,httpsOrigin:ORIGIN,
+    matches:registry,admission,issuer,runtime,httpsOrigin:ORIGIN,functional:overrides.functional,
     now:()=>1_700_000_000_000,id:()=>ids.shift()!,
   });
   return {provisioner,registry,admission,runtime,issuer,issued,ids};
@@ -279,6 +290,64 @@ describe('Native Arena8 provisioner',()=>{
     const next=await f.provisioner.allocate(ACCOUNT,CREDENTIAL,REQUEST2,input);
     expect(next.matchId).toBe(MATCH2);
     expect(f.runtime.requests).toHaveLength(2);
+  });
+});
+
+describe('Native functional recovery',()=>{
+  const input={petId:'ember-cub',mapId:'cinder-terraces',encounterId:'cinder-terraces-regular',boardRuleset:'functional' as const};
+  const configDigest='fa'.repeat(32),engineHash='dc'.repeat(32);
+  const identity={account:ACCOUNT,petId:input.petId,ownedPetInstanceId:ownedPetUuid(ACCOUNT,input.petId),petLevel:12};
+  const pin={configVersion:8,configDigest,bossId:'cinder-terraces-regular',
+    seat:{...identity,loadout:bindArtifactLoadout(configDigest,identity,[])}};
+  const bundle={schemaVersion:6};
+  function functionalFixture(){
+    const load=vi.fn(async()=>bundle);
+    return {...fixture({functional:{allocate:async()=>({pin,bundle,contentHash:CONTENT}),load}}),load};
+  }
+
+  it('waits for the old bridge and single-flights re-admission to the pinned runtime',async()=>{
+    const f=functionalFixture();
+    try{
+      const original=await f.provisioner.allocate(ACCOUNT,CREDENTIAL,REQUEST,input);
+      const pinned=f.registry.records.get(MATCH)!;
+      f.registry.records.set(MATCH,{...pinned,engineHash});
+      let releaseBridge:()=>void=()=>{};
+      f.runtime.stops.mockImplementationOnce(()=>new Promise<void>(resolve=>{releaseBridge=resolve;}));
+      (f.runtime.handles[0] as unknown as {triggerExit:()=>void}).triggerExit();
+      const twoTickets=Promise.all([
+        f.provisioner.allocate(ACCOUNT,CREDENTIAL,REQUEST,input),
+        f.provisioner.allocate(ACCOUNT,CREDENTIAL,REQUEST2,input),
+      ]);
+      await vi.waitFor(()=>expect(f.runtime.stops).toHaveBeenCalledTimes(1));
+      expect(f.runtime.requests).toHaveLength(1);
+      expect(f.load).not.toHaveBeenCalled();
+      releaseBridge();
+      const restored=await twoTickets;
+      expect(restored.map(ticket=>[ticket.matchId,ticket.bootId,ticket.contentHash]))
+        .toEqual(restored.map(()=>[original.matchId,original.bootId,original.contentHash]));
+      expect(new Set(restored.map(ticket=>ticket.ticket)).size).toBe(2);
+      expect(f.runtime.requests).toHaveLength(2);
+      expect(f.runtime.requests[1]).toEqual({...f.runtime.requests[0],engineHash});
+      expect(f.load).toHaveBeenCalledExactlyOnceWith({...pinned,generation:2,engineHash});
+      expect(f.registry.records.get(MATCH)).toMatchObject({status:'ACTIVE',generation:3,functional:pin});
+      expect(f.admission.configureCalls.map(call=>[call.expected,call.enabled])).toEqual([[0,true],[1,false],[2,true]]);
+    }finally{await f.provisioner.close();}
+  });
+
+  it('closes a settled, abandoned allocation and leaves no candidate to reopen',async()=>{
+    const f=functionalFixture();
+    try{
+      await f.provisioner.allocate(ACCOUNT,CREDENTIAL,REQUEST,input);
+      (f.runtime.handles[0] as unknown as {triggerExit:()=>void}).triggerExit();
+      await f.provisioner.complete(OTHER,MATCH);
+      expect(f.registry.records.get(MATCH)?.status).toBe('ACTIVE');
+      await f.provisioner.complete(ACCOUNT,MATCH);
+      expect(f.registry.records.get(MATCH)?.status).toBe('CLOSED');
+      await expect(f.provisioner.allocate(ACCOUNT,CREDENTIAL,REQUEST,input))
+        .rejects.toMatchObject({code:'REQUEST_CONFLICT'});
+      expect(f.runtime.requests).toHaveLength(1);
+      expect(f.load).not.toHaveBeenCalled();
+    }finally{await f.provisioner.close();}
   });
 });
 
