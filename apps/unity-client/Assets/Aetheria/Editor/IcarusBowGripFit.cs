@@ -20,6 +20,7 @@ namespace Aetheria.Editor
             public int wristCrossings, palmCrossings, fingerCrossings, ornamentCrossings, stringCrossings;
             public int backOfHandCrossings;
             public float nearestPalmToRiserSampleMeters;
+            public float nearestThumbWebToRiserSurfaceMeters;
             public float[] nearestDistalToRiserSamplesMeters;
             public float nearestPalmToRiserSurfaceMeters;
             public float[] nearestDistalToRiserSurfaceMeters;
@@ -36,6 +37,7 @@ namespace Aetheria.Editor
             public int isolatedHandTriangles;
             public float metacarpalSpanMeters, handleOffsetAlongBowMeters, outwardAdjustmentMeters, fingerCurlDegrees, riserPlacementErrorMeters;
             public float bowLengthMeters, placementAlongGripMeters, placementAheadOfPalmMeters, bowTiltDegrees;
+            public float bowRollDegrees;
         }
 
         enum HandRegion { Wrist, Palm, Finger }
@@ -105,6 +107,7 @@ namespace Aetheria.Editor
             readonly Mesh sample = new();
             readonly (int a, int b, int c, HandRegion region)[] handFaces;
             readonly int[] palmIndices;
+            readonly int[] webIndices;
             readonly int[][] tipIndices;
             readonly Quaternion[,] original = new Quaternion[5, 3];
 
@@ -163,6 +166,11 @@ namespace Aetheria.Editor
                 palmIndices = Enumerable.Range(0, initial.Length).Where(i => dominant[i] == wrist &&
                     Mathf.Abs(Vector3.Dot(initial[i] - palmCenter, distal)) < .022f &&
                     Mathf.Abs(Vector3.Dot(initial[i] - palmCenter, across)) < .028f).ToArray();
+                var webCenter = Vector3.Lerp(digits[0, 0].position, digits[4, 1].position, .48f);
+                webIndices = Enumerable.Range(0, initial.Length)
+                    .Where(i => dominant[i] == wrist || dominant[i] == digits[0, 0] || dominant[i] == digits[4, 0] ||
+                        dominant[i] == digits[4, 1])
+                    .OrderBy(i => (initial[i] - webCenter).sqrMagnitude).Take(12).ToArray();
                 tipIndices = Enumerable.Range(0, 5).Select(finger => Enumerable.Range(0, initial.Length)
                     .Where(i => dominant[i] == digits[finger, 2]).ToArray()).ToArray();
                 if (handFaces.Length == 0 || palmIndices.Length == 0 || tipIndices.Any(tip => tip.Length == 0))
@@ -235,6 +243,7 @@ namespace Aetheria.Editor
             internal void MeasureSurface(Contact contact, Vector3[] points, Triangle[] riser)
             {
                 contact.nearestPalmToRiserSurfaceMeters = SurfaceGap(palmIndices, points, riser);
+                contact.nearestThumbWebToRiserSurfaceMeters = SurfaceGap(webIndices, points, riser);
                 contact.nearestDistalToRiserSurfaceMeters = tipIndices.Select(indices => SurfaceGap(indices, points, riser)).ToArray();
             }
 
@@ -474,7 +483,8 @@ namespace Aetheria.Editor
                 float nearSide = band.Min(p => Vector3.Dot(World(p) - modeledCenter, hand.normal));
                 return hand.palmCenter + hand.normal * (palmDepth - nearSide + outward) + hand.across * along + hand.distal * ahead;
             }
-            Evidence Report(Contact baseline, Contact chosen, float outward, float along, float ahead, float curl, float tilt, Vector3 target)
+            Evidence Report(Contact baseline, Contact chosen, float outward, float along, float ahead, float curl, float tilt,
+                float roll, Vector3 target)
             {
                 return new Evidence
                 {
@@ -486,6 +496,7 @@ namespace Aetheria.Editor
                     metacarpalSpanMeters = halfKnuckleSpan * 2,
                     handleOffsetAlongBowMeters = handleHeight, outwardAdjustmentMeters = outward, fingerCurlDegrees = curl,
                     placementAlongGripMeters = along, placementAheadOfPalmMeters = ahead, bowTiltDegrees = tilt,
+                    bowRollDegrees = roll,
                     bowLengthMeters = (source.Max(p => p.y) - source.Min(p => p.y)) * model.transform.lossyScale.y,
                     riserPlacementErrorMeters = Vector3.Distance(target, World(center)),
                 };
@@ -499,7 +510,7 @@ namespace Aetheria.Editor
                 var contact = MeasureCrossings(hand.Surface(points), posedBody);
                 MeasureGaps(contact, points, posedBody, true);
                 return Report(null, contact, fixedPose.outwardAdjustmentMeters, fixedPose.placementAlongGripMeters,
-                    fixedPose.placementAheadOfPalmMeters, fixedPose.fingerCurlDegrees, fixedPose.bowTiltDegrees,
+                    fixedPose.placementAheadOfPalmMeters, fixedPose.fingerCurlDegrees, fixedPose.bowTiltDegrees, fixedPose.bowRollDegrees,
                     Target(fixedPose.outwardAdjustmentMeters, fixedPose.placementAlongGripMeters, fixedPose.placementAheadOfPalmMeters));
             }
 
@@ -507,11 +518,14 @@ namespace Aetheria.Editor
             var baseline = MeasureCrossings(hand.Surface(initial), initialBody);
             MeasureGaps(baseline, initial, initialBody, true);
             var gripRotation = Quaternion.LookRotation(-hand.distal, hand.across);
-            (float score, float outward, float along, float ahead, float curl, float tilt, Vector3 center, Contact result) best =
-                (float.PositiveInfinity, 0, 0, 0, 0, 0, Vector3.zero, null);
-            void Consider(Vector3[] points, Triangle[] handMesh, float curl, float along, float outward, float ahead, float tilt)
+            (float score, float outward, float along, float ahead, float curl, float tilt, float roll, Vector3 center, Contact result) best =
+                (float.PositiveInfinity, 0, 0, 0, 0, 0, 0, Vector3.zero, null);
+            Quaternion Rotation(float tilt, float roll) => Quaternion.AngleAxis(tilt, hand.normal) * gripRotation *
+                Quaternion.AngleAxis(roll, Vector3.up);
+            void Consider(Vector3[] points, Triangle[] handMesh, float curl, float along, float outward, float ahead, float tilt,
+                float roll = 0)
             {
-                model.transform.rotation = Quaternion.AngleAxis(tilt, hand.normal) * gripRotation;
+                model.transform.rotation = Rotation(tilt, roll);
                 var target = Target(outward, along, ahead);
                 model.transform.position += target - World(center);
                 var posedBody = source.Select(World).ToArray();
@@ -519,7 +533,7 @@ namespace Aetheria.Editor
                 float crossingScore = (measure.ornamentCrossings + measure.stringCrossings) * 10000 + measure.wristCrossings * 9 +
                     measure.palmCrossings * 1.25f + measure.fingerCrossings * .65f;
                 if (wrapped)
-                    crossingScore += measure.backOfHandCrossings * 900 + measure.fingerCrossings * 2f;
+                    crossingScore += measure.backOfHandCrossings * 180 + measure.fingerCrossings * 1.35f;
                 if (crossingScore >= best.score) return;
                 MeasureGaps(measure, points, posedBody, false);
                 // Keep contact in the palm and at every fingertip while favoring fewer surface crossings.
@@ -530,12 +544,17 @@ namespace Aetheria.Editor
                     : tipGaps.Sum() * 9000 + Mathf.Max(0, tipGaps.Max() - .008f) * 250000;
                 float score = crossingScore + contactScore + palmGap * 36000 +
                     Mathf.Max(0, palmGap - .004f) * 400000;
-                if (wrapped) score += Mathf.Abs(along) * 46000;
-                if (score < best.score) best = (score, outward, along, ahead, curl, tilt, target, measure);
+                if (wrapped)
+                {
+                    float webGap = measure.nearestThumbWebToRiserSurfaceMeters;
+                    score += Mathf.Abs(along) * 46000 + Mathf.Max(0, palmGap - .006f) * 1200000 +
+                        Mathf.Max(0, webGap - .006f) * 450000;
+                }
+                if (score < best.score) best = (score, outward, along, ahead, curl, tilt, roll, target, measure);
             }
-            var curlSamples = wrapped ? new[] { 40f, 46f, 52f, 58f, 64f } : new[] { 30f, 37f, 44f, 51f, 58f };
+            var curlSamples = wrapped ? new[] { 55f, 59f, 63f, 67f } : new[] { 30f, 37f, 44f, 51f, 58f };
             var alongSamples = wrapped ? new[] { -.008f, 0f, .008f, .012f } : new[] { -.007f, 0f, .007f, .012f, .017f, .022f };
-            var outwardSamples = wrapped ? new[] { .003f, .008f, .013f, .018f, .023f } : new[] { 0f, .004f, .008f, .012f, .016f };
+            var outwardSamples = wrapped ? new[] { -.008f, -.002f, .004f, .010f, .016f } : new[] { 0f, .004f, .008f, .012f, .016f };
             foreach (float curl in curlSamples)
             {
                 hand.Curl(curl, wrapped);
@@ -544,8 +563,9 @@ namespace Aetheria.Editor
                 foreach (float along in alongSamples)
                 foreach (float outward in outwardSamples)
                 foreach (float tilt in new[] { -8f, 0f, 8f })
-                foreach (float ahead in wrapped ? new[] { .006f, .017f, .028f } : new[] { 0f })
-                    Consider(points, handMesh, curl, along, outward, ahead, tilt);
+                foreach (float ahead in wrapped ? new[] { .002f, .010f, .018f } : new[] { 0f })
+                foreach (float roll in wrapped ? new[] { -14f, 0f, 14f } : new[] { 0f })
+                    Consider(points, handMesh, curl, along, outward, ahead, tilt, roll);
             }
             var coarse = best;
             foreach (float curl in new[] { coarse.curl - 3f, coarse.curl, coarse.curl + 3f })
@@ -559,10 +579,11 @@ namespace Aetheria.Editor
                     ? new[] { coarse.ahead - .006f, coarse.ahead, coarse.ahead + .006f }
                     : new[] { -.004f, 0f, .004f, .008f })
                 foreach (float tilt in new[] { coarse.tilt - 3f, coarse.tilt, coarse.tilt + 3f })
-                    Consider(points, handMesh, curl, along, outward, ahead, tilt);
+                foreach (float roll in wrapped ? new[] { coarse.roll - 5f, coarse.roll, coarse.roll + 5f } : new[] { 0f })
+                    Consider(points, handMesh, curl, along, outward, ahead, tilt, roll);
             }
             hand.Curl(best.curl, wrapped);
-            model.transform.rotation = Quaternion.AngleAxis(best.tilt, hand.normal) * gripRotation;
+            model.transform.rotation = Rotation(best.tilt, best.roll);
             model.transform.position += best.center - World(center);
             var fittedBody = source.Select(World).ToArray();
             if (wrapped)
@@ -602,7 +623,7 @@ namespace Aetheria.Editor
                 }
             }
             MeasureGaps(best.result, hand.Vertices(), fittedBody, true);
-            return Report(baseline, best.result, best.outward, best.along, best.ahead, best.curl, best.tilt, best.center);
+            return Report(baseline, best.result, best.outward, best.along, best.ahead, best.curl, best.tilt, best.roll, best.center);
         }
 
         static Vector3[] CrossSection(Vector3[] vertices, int[] indices, float height)
