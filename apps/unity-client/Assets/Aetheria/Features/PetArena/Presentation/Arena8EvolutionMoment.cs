@@ -1,5 +1,6 @@
 using System.Linq;
 using Aetheria.PetArena.Infrastructure;
+using Aetheria.PetArena.Vfx;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -55,9 +56,18 @@ namespace Aetheria.PetArena.Presentation
                 AlphaCampaignPortraits.Race(pending.Pet.petId));
         }
 
+        // The announcement reuses the authored reward cue. Scenes without an
+        // audio director keep the visual moment and play nothing.
+        public static void PlayCue()
+        {
+            var director = UnityEngine.Object.FindFirstObjectByType<ArenaAudioDirector>();
+            director?.Play(ArenaAudioCue.Reward);
+        }
+
         public static CombatCutIn Show(VisualElement host, Pending pending, bool reducedMotion)
         {
             if (pending == null || host == null) return null;
+            PlayCue();
             var card = CombatCutIn.Show(host, Model(pending), reducedMotion);
             MarkSeen(pending);
             return card;

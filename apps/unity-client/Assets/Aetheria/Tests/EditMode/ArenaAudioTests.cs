@@ -252,6 +252,25 @@ namespace Aetheria.Tests.EditMode
             }
         }
 
+
+        [Test]
+        public void EvolutionMomentPlaysTheAuthoredRewardCueOnce()
+        {
+            var host = new GameObject("evolution-cue-test");
+            try
+            {
+                var director = CreateDirector(host);
+                Assert.That(director.PlayedCueCount, Is.Zero);
+                Aetheria.PetArena.Presentation.Arena8EvolutionMoment.PlayCue();
+                Assert.That(director.PlayedCueCount, Is.EqualTo(1));
+                Assert.That(director.LastCue, Is.EqualTo(ArenaAudioCue.Reward));
+            }
+            finally
+            {
+                Object.DestroyImmediate(host);
+            }
+        }
+
         [Test]
         public void DirectorAppliesVolumeAndMuteToSourcesWithoutAMixer()
         {
