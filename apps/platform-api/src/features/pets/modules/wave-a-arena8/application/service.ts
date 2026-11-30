@@ -16,6 +16,7 @@ import {
   PRIVATE_DUEL_ENCOUNTER,assertUuid,conflict,encounterPairComplete,forbidden,
   readOwnedArena8Allocation,type AllocateInput,
 } from './allocation';
+import {evolutionCatalog,type EvolutionCatalog} from './evolution';
 
 export type {AllocateInput};
 export {encounterPairComplete};
@@ -76,6 +77,18 @@ export class Arena8Service {
     if(!supervisorUrl.startsWith('http://127.0.0.1:')&&!supervisorUrl.startsWith('http://[::1]:'))
       throw new Error('Arena8 supervisor must be loopback HTTP');
     if(supervisorToken.length<32)throw new Error('Arena8 supervisor token is too short');
+  }
+
+  // Player-facing evolution catalog read from the active published functional
+  // bundle. It is presentation data only; allocation still reads its own pin.
+  async evolution():Promise<EvolutionCatalog>{
+    const {rows}=await this.db.query<{bundle:unknown;content_digest:string}>(
+      `SELECT bundle,content_digest FROM gameplay_config_versions
+        WHERE ruleset='arena8-coop-pve' AND state='PUBLISHED' AND content_digest IS NOT NULL
+        ORDER BY version DESC LIMIT 1`);
+    const published=rows[0];
+    if(!published)throw new DomainError('WORLD_UNAVAILABLE',503,'Evolution catalog is unavailable');
+    return evolutionCatalog(published.bundle,published.content_digest);
   }
 
   async allocate(accountId:string,requestId:string,input:AllocateInput){

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Aetheria.PetArena.Infrastructure;
@@ -303,6 +304,14 @@ namespace Aetheria.PetArena.Presentation
                 if (collectionPanel.parent != root) return;
                 if (IsAlphaCampaign) alphaState = collection;
                 status.text = "Pet collection · " + collection.wallet.coins + " coins";
+                // Presentation-only evolution catalog from the published bundle.
+                Arena8EvolutionClient.Catalog evolution = null;
+                if (IcarusCinderCampaign || IsAlphaCampaign)
+                {
+                    try { evolution = await new Arena8EvolutionClient(api).ReadAsync(lifetime.Token); }
+                    catch (OperationCanceledException) { throw; }
+                    catch (Exception) { evolution = null; }
+                }
                 var list = new ScrollView();
                 foreach (var pet in collection.pets)
                 {
@@ -320,6 +329,20 @@ namespace Aetheria.PetArena.Presentation
                         image.pickingMode = PickingMode.Ignore;
                         row.Add(image);
                         row.Add(new Label("Race portrait") { pickingMode = PickingMode.Ignore });
+                    }
+                    var evolutionPet = evolution?.pets.FirstOrDefault(candidate => candidate.id == pet.petId);
+                    if (evolutionPet != null)
+                    {
+                        var stage = Arena8EvolutionClient.Stage(evolutionPet, pet.level);
+                        var next = Arena8EvolutionClient.Next(evolutionPet, pet.level);
+                        var formLine = new Label((stage > 0 ? CombatStatusText.Form(stage) : "Base form") +
+                            (next == null ? " · fully evolved" : " · next form at Lv" + next.unlockLevel));
+                        formLine.AddToClassList("arena-meta");
+                        row.Add(formLine);
+                        row.Add(new Button(() => OpenEvolution(world, pet, evolutionPet, returnTo))
+                        {
+                            name = "coop-evolution-" + pet.petId, text = "Evolution"
+                        });
                     }
                     if (IcarusCinderCampaign || IsAlphaCampaign)
                         row.Add(new Button(() =>
@@ -351,6 +374,20 @@ namespace Aetheria.PetArena.Presentation
             {
                 name = "coop-collection-back", text = returnTo == null ? "Back to Central Plaza" : "Back"
             });
+        }
+
+        // Requirements, availability and a before/after preview of every published
+        // form. Evolution itself stays the engine's level decision; this screen
+        // never grants it.
+        private void OpenEvolution(WorldSceneControllerBase world, Wave1Pet pet,
+            Arena8EvolutionClient.Pet evolution, Action returnTo)
+        {
+            var root = document.rootVisualElement;
+            root.Clear();
+            var panel = Arena8EvolutionPanel.Build(pet.name, pet.level, evolution);
+            root.Add(panel);
+            panel.Add(new Button(() => _ = OpenCollectionAsync(world, returnTo))
+                { name = "coop-evolution-back", text = "Back to collection" });
         }
 
         private void OpenSkills(WorldSceneControllerBase world, Wave1Pet pet, Guid instanceId, Action returnTo)
