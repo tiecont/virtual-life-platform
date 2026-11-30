@@ -112,7 +112,7 @@
           "The Pet collection compares each owned Pet's committed form stage with the stage the player has seen and presents the first unseen form with the shared Form Change card",
           "The card shows the Pet, the localized form, its level and the published stat gains; the seen stage is remembered per owned Pet so the moment plays once",
           "One model function builds both the in-game moment and the review capture",
-          "The announcement plays the authored Reward cue through the scene's Arena audio director; a scene without one keeps the visual moment"
+          "The announcement plays the authored Reward cue through the scene's Arena audio director; a scene without one receives the authored Arena presentation once, so the hub can announce without duplicating the battle audio setup"
         ],
         "VERIFIED": [
           "Unity EditMode 126/126 and PlayMode 65 passed, 2 skipped, 0 failed on e67e0517, including announce-once, below-threshold and missing-data cases",
