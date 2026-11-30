@@ -181,7 +181,11 @@ never gate the board, the deadline or settlement.
   ability title and level/element detail. It ignores pointer input, self-removes
   after its timeline (reduced motion shortens it), clears at the committed impact
   in the duel and survives frame rebuilds while it runs. A missing asset degrades
-  to the sigil instead of blocking the match.
+  to the sigil instead of blocking the match. The card reads the combatant's
+  published power class and catalog name from the committed projection, so an
+  S-rank Ultimate presents the gold signature treatment, the "SIGNATURE
+  ULTIMATE" label and the rank badge without depending on a locally loaded
+  roster. A packaged Linux capture of Icarus at Lv60 shows that card live.
 - **Boss Form II.** The engine already commits `boss.transformed` with the
   phase-two parameters and phase-two skills from the published bundle. The HUD
   presents the committed change as a Form Change card (localised label, Boss
