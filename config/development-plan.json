@@ -107,12 +107,25 @@
     "currentWave": {
       "targetedProductCompletion": {
         "tasks": ["VL-198", "VL-202", "VL-203", "VL-205", "VL-210"],
+        "gameplaySourceRevision": "af6eafa7a85e6ab217f366af9b24213c5cd9645b",
         "IMPLEMENTED": [
           "Skill Level training and allocations use the active Pet kit. Inactive upgrades stay on the owned Pet.",
           "Lantern Necropolis Warden publishes Lantern Strike for Form I and Vulnerability Strike for Form II.",
           "CombatCutIn queues Ultimate before transformation when the same action commits both.",
           "Fixed-camera presentation resolves form artwork and skill clips by identity. Missing assets use labeled development fallbacks."
         ],
+        "VERIFIED": [
+          "Pinned Rust 1.99.1 formatting and selected-crate Clippy passed. All 73 cooperative reducer tests passed on unchanged Rust source, including preserved historical digest/replay tests and the complete two-form Warden reducer encounter.",
+          "Three PostgreSQL/Nest cooperative integration tests passed, including active-form training and retention of the inactive upgrade. Three evolution-catalog unit tests and architecture checks passed.",
+          "Exact-revision Unity Linux player built with the SHA-256-verified private Alpha intake.",
+          "Packaged gameplay through the normal Nest allocation and Rust battle endpoints. Coalwhisk at Lv38 won the authored Fire regular and earned 500 EXP to reach Lv40, triggered the Form II announcement, trained Ember Nova to Lv2 and cast it with 1100 permille power on the next allocation. Both upgrades remained in PostgreSQL.",
+          "The bounded Lantern Warden encounter logged both form skills. Icarus's Ember Phoenix Ascendant committed at version 9 and the Ultimate and Form II cards played in sequence. Readmission preserved Form II. The encounter ended in a settled defeat at version 15."
+        ],
+        "verificationEvidence": {
+          "command": "node scripts/with-private-compositor.mjs node scripts/with-test-db.mjs node --import tsx scripts/play-linux-functional.mjs --shared-warden-form-capture",
+          "path": "artifacts/functional-linux-play/run-dKfljt/warden-form-verification.json",
+          "sha256": "3f47761e488fa662fb13582f11335a8f86e9cf883a73d72931dcfca17c3929cf"
+        },
         "artReview": "Owner approved the representative reference-based briefs for review. Coalwhisk and Foamcurl evolved artwork and clips, Lantern Warden form artwork and attacks, and Icarus's illustrated Signature Ultimate Card await asset approval.",
         "privateIntake": {
           "variant": "unity-intake-alpha/duel-art.json",
@@ -120,6 +133,11 @@
           "framesAndEffects": 63,
           "portraits": 5
         },
+        "remaining": [
+          "Verify every Foamcurl form in full gameplay. The unchanged private duel uses fixed Lv1 and preserves the Foamcurl/Bellshade baseline.",
+          "Verify authored form artwork, animation, effects and audio on the exact playable build. The headless gameplay run used emulated audio output.",
+          "Qualify Warden combat under the unmodified candidate balance and obtain owner product acceptance."
+        ],
         "PRODUCT_ACCEPTED": false
       },
       "mvpBuildEvidence": {
