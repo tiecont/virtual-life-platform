@@ -278,8 +278,12 @@ try{
   '--shared-frost-astral-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-extended-capture':'arena8-coop-shared-rng-v1.candidate.json',
  };
- if(process.platform!=='linux'||process.argv.length>3||!Object.hasOwn(candidates,mode))
+ if(process.platform!=='linux'||process.argv.length>4||!Object.hasOwn(candidates,mode))
   throw Error('Use a supported functional, timed or shared Linux play mode');
+ // Optional engineering fixture level for an Ultimate capture: 20, 40 or 60.
+ const captureLevel=process.argv[3]===undefined?60:Number(process.argv[3]);
+ if(process.argv.length===4&&![20,40,60].includes(captureLevel))
+  throw Error('The capture level fixture accepts 20, 40 or 60');
  if(!/^aetheria-soulbound-test-[a-f0-9]{8}$/.test(process.env.AETHERIA_TEST_DB_PROJECT??''))
   throw Error('The launcher needs a fresh wrapper-owned Docker database');
  const alpha=alphaMode?await readAlphaProfile(process.env.AETHERIA_PRIVATE_ALPHA_PROFILE??''):null;
@@ -480,7 +484,8 @@ try{
    phase='disposable Ghost map access fixture';
    try{
     mapAccess=await Promise.race([
-     prepareGhostNatureMap(pool,directory,()=>stopping||player.exitCode!==null,captureNature?1:60,captureIcarus),
+     prepareGhostNatureMap(pool,directory,()=>stopping||player.exitCode!==null,
+      captureNature?1:captureLevel,captureIcarus),
      exited.then(()=>{throw Error('The player exited before starting the Ghost fixture');}),
     ]);
    }catch(error){stop();await exited.catch(()=>{});throw error;}

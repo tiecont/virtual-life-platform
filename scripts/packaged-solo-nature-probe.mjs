@@ -35,12 +35,13 @@ export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=
   assert.equal(level,60);
   await pool.query("INSERT INTO pet_wave_one_owned(account_id,pet_id,level,exp,source) VALUES($1,'pet-v3-fire-icarus',$2,0,'gacha')",[account.account_id,level]);
  }else if(level!==1){
-  assert.equal(level,60);
+  // Engineering fixture: the published roster level for a form capture.
+  assert.ok(Number.isInteger(level)&&level>=1&&level<=60,'the fixture level must be a supported Pet level');
   const boosted=await pool.query("UPDATE pet_wave_one_owned SET level=$2 WHERE account_id=$1 AND pet_id='fire-coalwhisk'",
    [account.account_id,level]);
   assert.equal(boosted.rowCount,1);
  }
- const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:icarus?'Private owned Icarus and Ghost chapter access':'Ghost chapter access only',owned,
+ const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:icarus?'Private owned Icarus and Ghost chapter access':level===60?'Ghost chapter access only':'Ghost chapter access and Pet form level fixture',owned,
   playerLevel:level,levelFixture:icarus?'Private test-owned Icarus level 60, published growth':level===1?null:'Coalwhisk at supported level 60 with published growth'};
 
  await writeFile(join(directory,'nature-map-access.json'),JSON.stringify(fixture,null,2)+'\n',{mode:0o600});
@@ -268,7 +269,8 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.equal(sample.hudLabel,abilityTitle(sample.ability));
  if(fixture.purpose==='Private owned Icarus and Ghost chapter access') assert.equal(sample.pet,'pet-v3-fire-icarus');
  const pet=bundle.pets.find(row=>row.id===sample.pet);
- const ultimate=bundle.skills.find(row=>row.id===pet.ultimate);
+ const form=(pet.forms??[]).filter(row=>row.unlockLevel<=fixture.playerLevel).at(-1);
+ const ultimate=bundle.skills.find(row=>row.id===(form?.ultimate??pet.ultimate));
  assert.equal(sample.ability,ultimate.id);
  assert.equal(sample.rageBefore,ultimate.rageCost);
  assert.ok(sample.rageAfter<sample.rageBefore);

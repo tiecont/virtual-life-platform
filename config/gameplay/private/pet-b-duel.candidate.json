@@ -1,7 +1,10 @@
 {
   "configId": "private-pet-duel-foamcurl-bellshade-v1",
   "privateDuel": {
-    "petIds": ["water-foamcurl", "ghost-bellshade"],
+    "petIds": [
+      "water-foamcurl",
+      "ghost-bellshade"
+    ],
     "level": 1,
     "maxRounds": 24
   },
@@ -14,54 +17,84 @@
   },
   "skills": [
     {
-      "id": "water-foamcurl-form-ii-riptide",
+      "id": "water-foamcurl-riptide-lance",
       "kind": "skill",
       "manaCost": 24,
       "rageCost": 0,
       "cooldownTurns": 1,
       "powerPm": 1000,
       "critEligible": true,
-      "effect": { "kind": "damage", "target": "boss", "value": 150, "durationTurns": 0, "stackingPm": 1000 }
+      "effect": {
+        "kind": "damage",
+        "target": "boss",
+        "value": 150,
+        "durationTurns": 0,
+        "stackingPm": 1000
+      }
     },
     {
-      "id": "water-foamcurl-form-ii-bulwark",
+      "id": "water-foamcurl-tidal-bulwark",
       "kind": "signature",
       "manaCost": 0,
       "rageCost": 40,
       "cooldownTurns": 3,
       "powerPm": 1000,
       "critEligible": false,
-      "effect": { "kind": "buff", "target": "self-actor", "value": 350, "durationTurns": 2, "stackingPm": 1000 }
+      "effect": {
+        "kind": "buff",
+        "target": "self-actor",
+        "value": 350,
+        "durationTurns": 2,
+        "stackingPm": 1000
+      }
     },
     {
-      "id": "water-foamcurl-form-iii-lance",
+      "id": "water-foamcurl-abyss-lance",
       "kind": "skill",
       "manaCost": 30,
       "rageCost": 0,
       "cooldownTurns": 1,
       "powerPm": 1000,
       "critEligible": true,
-      "effect": { "kind": "damage", "target": "boss", "value": 210, "durationTurns": 0, "stackingPm": 1000 }
+      "effect": {
+        "kind": "damage",
+        "target": "boss",
+        "value": 210,
+        "durationTurns": 0,
+        "stackingPm": 1000
+      }
     },
     {
-      "id": "water-foamcurl-form-iii-tidewall",
+      "id": "water-foamcurl-tidal-wall",
       "kind": "signature",
       "manaCost": 0,
       "rageCost": 45,
       "cooldownTurns": 3,
       "powerPm": 1000,
       "critEligible": false,
-      "effect": { "kind": "shield", "target": "allies", "value": 260, "durationTurns": 2, "stackingPm": 1000 }
+      "effect": {
+        "kind": "shield",
+        "target": "allies",
+        "value": 260,
+        "durationTurns": 2,
+        "stackingPm": 1000
+      }
     },
     {
-      "id": "water-foamcurl-form-iii-abyss",
+      "id": "water-foamcurl-abyssal-tide",
       "kind": "ultimate",
       "manaCost": 0,
       "rageCost": 100,
       "cooldownTurns": 6,
       "powerPm": 1000,
       "critEligible": true,
-      "effect": { "kind": "damage", "target": "boss", "value": 460, "durationTurns": 0, "stackingPm": 1000 }
+      "effect": {
+        "kind": "damage",
+        "target": "boss",
+        "value": 460,
+        "durationTurns": 0,
+        "stackingPm": 1000
+      }
     }
   ],
   "forms": {
@@ -79,8 +112,8 @@
         "healthPm": 1150,
         "attackPm": 1220,
         "defensePm": 1080,
-        "skill": "water-foamcurl-form-ii-riptide",
-        "signature": "water-foamcurl-form-ii-bulwark"
+        "skill": "water-foamcurl-riptide-lance",
+        "signature": "water-foamcurl-tidal-bulwark"
       },
       {
         "id": "water-foamcurl-form-iii",
@@ -88,9 +121,9 @@
         "healthPm": 1280,
         "attackPm": 1400,
         "defensePm": 1120,
-        "skill": "water-foamcurl-form-iii-lance",
-        "signature": "water-foamcurl-form-iii-tidewall",
-        "ultimate": "water-foamcurl-form-iii-abyss"
+        "skill": "water-foamcurl-abyss-lance",
+        "signature": "water-foamcurl-tidal-wall",
+        "ultimate": "water-foamcurl-abyssal-tide"
       }
     ]
   }
