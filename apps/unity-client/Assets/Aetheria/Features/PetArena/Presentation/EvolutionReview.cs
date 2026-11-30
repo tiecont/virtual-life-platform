@@ -13,13 +13,17 @@ namespace Aetheria.PetArena.Presentation
     public sealed class EvolutionReview : MonoBehaviour
     {
         private string directory;
+        private bool momentOnly;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Open()
         {
             var args = Environment.GetCommandLineArgs();
             var index = Array.IndexOf(args, "-aetheria-evolution-capture");
-            if (index < 0 || index + 1 >= args.Length) return;
+            var moment = Array.IndexOf(args, "-aetheria-evolution-moment-capture");
+            var capture = index >= 0 && index + 1 < args.Length ? index
+                : moment >= 0 && moment + 1 < args.Length ? moment : -1;
+            if (capture < 0) return;
             var language = Array.IndexOf(args, "-aetheria-evolution-language");
             if (language >= 0 && language + 1 < args.Length)
             {
@@ -28,7 +32,9 @@ namespace Aetheria.PetArena.Presentation
             }
             var host = new GameObject("Evolution panel review");
             DontDestroyOnLoad(host);
-            host.AddComponent<EvolutionReview>().directory = args[index + 1];
+            var review = host.AddComponent<EvolutionReview>();
+            review.directory = args[capture + 1];
+            review.momentOnly = moment >= 0;
         }
 
         private void Start() => _ = CaptureAsync();
@@ -63,12 +69,26 @@ namespace Aetheria.PetArena.Presentation
             panel.style.paddingBottom = 24;
             panel.style.paddingLeft = 28;
             panel.style.paddingRight = 28;
-            root.Add(panel);
+            if (momentOnly)
+            {
+                var pet = new Wave1Pet
+                {
+                    petId = "fire-coalwhisk", name = "Coalwhisk", level = 40, element = "fire",
+                    ownedPetInstanceId = "11111111-1111-4111-8111-111111111111",
+                };
+                var evolution = Sample();
+                root.Add(CombatCutIn.Build(Arena8EvolutionMoment.Model(new Arena8EvolutionMoment.Pending
+                {
+                    Pet = pet, Evolution = evolution, Stage = 2, Form = evolution.forms[1],
+                })));
+            }
+            else root.Add(panel);
             CampaignLocale.ApplyFont(root);
             Debug.developerConsoleVisible = false;
-            await Task.Delay(600);
+            await Task.Delay(momentOnly ? 340 : 600);
             Debug.developerConsoleVisible = false;
-            ScreenCapture.CaptureScreenshot(Path.Combine(directory, "evolution-panel.png"));
+            ScreenCapture.CaptureScreenshot(Path.Combine(directory,
+                momentOnly ? "evolution-moment.png" : "evolution-panel.png"));
             await Task.Delay(600);
             Application.Quit();
         }

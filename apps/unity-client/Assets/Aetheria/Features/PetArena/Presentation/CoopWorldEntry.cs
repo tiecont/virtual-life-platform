@@ -366,6 +366,11 @@ namespace Aetheria.PetArena.Presentation
                     list.Add(row);
                 }
                 collectionPanel.Add(list);
+                // Present the first form the committed level unlocked since the
+                // last visit; the engine already scaled the Pet.
+                var pending = Arena8EvolutionMoment.Find(evolution, collection);
+                if (pending != null && collectionPanel.parent == root)
+                    Arena8EvolutionMoment.Show(root, pending, WorldPresentationSettings.ReducedMotion);
             }
             catch (OperationCanceledException) { return; }
             catch (Exception error) { status.text = error.Message; }
