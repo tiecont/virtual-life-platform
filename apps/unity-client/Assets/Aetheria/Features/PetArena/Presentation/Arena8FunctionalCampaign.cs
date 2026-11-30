@@ -43,14 +43,18 @@ namespace Aetheria.PetArena.Presentation
 
                 functionalSession = session;
                 matchId = admission.MatchIdText;
+                if (IsPrivatePetDuel) { OpenPrivateDuelStage(); return; }
                 var document = GetComponent<UIDocument>();
                 functionalHud = gameObject.AddComponent<CoopNativeHud>();
                 // Capture drives the same admitted session and renders each receipt explicitly.
                 functionalHud.enabled = !automated;
                 functionalHud.Attach(document);
+                if (CoopWorldEntry.IsAlphaCampaign)
+                    functionalHud.ConfigureAlphaCampaign(state.FindPet(selectedPet));
                 stage?.PresentFixedNativeBattle(map);
                 functionalHud.Bind(session, ReturnFromFunctionalBattle,
-                    CoopWorldEntry.IcarusCinderCampaign ? "Return to Central Plaza" : "Return to roster", requireSettlement: true);
+                    CoopWorldEntry.IcarusCinderCampaign || CoopWorldEntry.IsAlphaCampaign
+                        ? "Return to Central Plaza" : "Return to roster", requireSettlement: true);
                 var settle = new Arena8SettleRequest { requestId = NewRequestId() };
                 functionalHud.SetSettlementLoader(async () =>
                 {
@@ -76,7 +80,7 @@ namespace Aetheria.PetArena.Presentation
         private void ReturnFromFunctionalBattle()
         {
             DisposeNative();
-            if (CoopWorldEntry.IcarusCinderCampaign)
+            if (CoopWorldEntry.IcarusCinderCampaign || CoopWorldEntry.IsAlphaCampaign)
                 WorldSceneFlow.Load(WorldMapCatalog.CentralPlazaSceneName);
             else
                 Run(LoadLobby, "Loading roster");
@@ -84,6 +88,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void DisposeFunctional()
         {
+            ClosePrivateDuelStage();
             if (functionalHud != null)
             {
                 functionalHud.Bind(null);

@@ -27,7 +27,8 @@ namespace Aetheria.Networking
             if (view == null) throw new ArgumentNullException(nameof(view));
             if (seat < 0 || seat >= view.Participants.Count) throw new ArgumentOutOfRangeException(nameof(seat));
             var participant = view.Participants[seat];
-            return (seat == view.You ? "You · " : "") + participant.PetId + " · " +
+            var identity = string.IsNullOrWhiteSpace(participant.Name) ? participant.PetId : participant.Name;
+            return (seat == view.You ? "You · " : "") + identity + " · " +
                 participant.Health.ToString(CultureInfo.InvariantCulture) + "/" +
                 participant.MaxHealth.ToString(CultureInfo.InvariantCulture) +
                 (participant.Alive ? "" : " · down");

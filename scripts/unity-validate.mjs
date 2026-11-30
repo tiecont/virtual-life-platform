@@ -2,9 +2,11 @@ import {spawn, spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {hashRegularFile, unityDataDigest} from './private-linux-player-files.mjs';
+import {privatePetDuelBundle} from './private-pet-duel-config.mjs';
 
 const action = process.argv[2] ?? 'tests';
-if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
+if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable', 'pet-duel-linux', 'pet-duel-layout'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
 const project = resolve('apps/unity-client');
 const directory = resolve('artifacts/unity', new Date().toISOString().replaceAll(/[:.]/g, '-') + '-' + randomUUID().slice(0, 8));
 await mkdir(directory, {recursive: true});
@@ -13,6 +15,30 @@ const file = resolve(directory, 'result.json');
 async function save() {
   await writeFile(file, JSON.stringify(report, null, 2) + '\n');
 }
+async function checkDuelArt() {
+  const root = process.env.AETHERIA_DUEL_ART;
+  if (!root || resolve(root) !== root)
+    throw Error('AETHERIA_DUEL_ART must be the absolute directory of the private actor intake');
+  const bundle = await privatePetDuelBundle(process.cwd());
+  const intake = JSON.parse(await readFile(resolve(root, 'duel-art.json'), 'utf8'));
+  const {petIds} = bundle.privateDuel;
+  if (!Array.isArray(intake.actors) || intake.actors.length !== petIds.length)
+    throw Error('The private build must bind exactly the published Pet pair');
+  for (const petId of petIds) {
+    const pet = bundle.pets.find(entry => entry.id === petId);
+    const actor = intake.actors.find(entry => entry.petId === petId);
+    if (pet?.powerClass !== 'b' || !actor || actor.displayName !== pet.catalog.name || typeof actor.sourceFacesRight !== 'boolean')
+      throw Error('The private build must use the canonical rank B identity for ' + petId);
+    const expected = [pet.guard, pet.skill, pet.signature, pet.ultimate].filter(Boolean).sort();
+    const moves = actor.clips.filter(clip => clip.pose === 'Skill');
+    if (moves.some(move => !Array.isArray(move.impacts) || move.impacts.length === 0))
+      throw Error('Each canonical move needs its own authored visual effect for ' + petId);
+    const actual = moves.map(move => move.skillId).sort();
+    if (JSON.stringify(expected) !== JSON.stringify(actual))
+      throw Error('The private build must bind every canonical move exactly once for ' + petId);
+  }
+}
+
 async function run(args, name) {
   const command = [process.env.UNITY_EDITOR, '-batchmode', '-nographics', '-projectPath', project, '-logFile', resolve(directory, name + '.log'), ...args];
   const code = await new Promise(ok => {
@@ -125,6 +151,20 @@ try {
         throw Error('Both actual Linux player blockout tests must pass without skips');
     } else if (action === 'world') {
       await runWorldEvidence();
+    } else if (action === 'pet-duel-linux' || action === 'pet-duel-layout') {
+      if (action === 'pet-duel-linux') await checkDuelArt();
+      const target = resolve(project, 'Builds/PrivateDuel');
+      const method = action === 'pet-duel-layout' ? 'ProjectBuild.PrivateDuelLinux' : 'PrivateDuelBuild.Linux';
+      await run(['-executeMethod', 'Aetheria.Editor.' + method, '-quit'], action);
+      const receipt = {revision: report.sourceRevision, mode: action === 'pet-duel-layout' ? 'layout-only' : 'private-pet-duel',
+        executableSha256: await hashRegularFile(resolve(target, 'Aetheria')),
+        dataPackageSha256: await unityDataDigest(resolve(target, 'Aetheria_Data'))};
+      if (action === 'pet-duel-linux') {
+        const intake = resolve(process.env.AETHERIA_DUEL_ART, 'duel-art.json');
+        receipt.artManifestSha256 = await hashRegularFile(intake);
+        receipt.petIds = JSON.parse(await readFile(intake, 'utf8')).actors.map(a => a.petId);
+      }
+      await writeFile(resolve(target, 'assembly.json'), JSON.stringify(receipt, null, 2) + '\n');
     } else if (action === 'icarus-first-playable') {
       process.env.AETHERIA_ICARUS_BUILD_REVISION = report.sourceRevision;
       await run(['-executeMethod', 'Aetheria.Editor.IcarusFirstPlayableBuild.Linux', '-quit'], action);

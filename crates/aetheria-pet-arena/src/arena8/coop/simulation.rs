@@ -280,7 +280,7 @@ impl SplitMix {
 
 /// Rank only runs already visible after exchanging adjacent tiles. No refill,
 /// cascade, critical roll or future Boss action is sampled by the policy.
-fn visible_swap(rules: &CoopRules, state: &CoopState) -> Option<(CoopAction, bool)> {
+pub(super) fn visible_swap(rules: &CoopRules, state: &CoopState) -> Option<(CoopAction, bool)> {
     let own = rules
         .config()
         .pet(&state.participants[state.active_seat].pet_id)?
@@ -1053,7 +1053,7 @@ fn play(
                 CoopAction::Ultimate,
                 CoopAction::FireZone,
             ];
-            for (slot, skill_id) in pet.skill_ids().iter().enumerate().skip(1) {
+            for (slot, skill_id) in pet.skill_ids_for(seat.level).iter().enumerate().skip(1) {
                 let Some(skill) = skill_id.and_then(|id| rules.config().skill(id)) else {
                     continue;
                 };

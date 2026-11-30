@@ -15,12 +15,12 @@ const conflict=(message:string)=>new DomainError('REQUEST_CONFLICT',409,message)
 export class CoopSkillService {
  constructor(private readonly db:Pick<Pool,'connect'|'query'>,private readonly store=new CoopSkillStore()){}
 
- async allocationLevels(bundle:Record<string,unknown>,pets:readonly {instanceId:string;petId:string}[],db:Pick<PoolClient,'query'>=this.db){
-  const persisted=await this.store.levels(db,pets.map(pet=>pet.instanceId));
+ async allocationLevels(bundle:Record<string,unknown>,pets:readonly {ownedPetInstanceId:string;petId:string;petLevel:number}[],db:Pick<PoolClient,'query'>=this.db){
+  const persisted=await this.store.levels(db,pets.map(pet=>pet.ownedPetInstanceId));
   return pets.map(pet=>{
-   const skillIds=new Set(petSkillIds(bundle,pet.petId));
+   const skillIds=new Set(petSkillIds(bundle,pet.petId,pet.petLevel));
    return Object.freeze(persisted
-    .filter(row=>row.ownedPetInstanceId===pet.instanceId&&skillIds.has(row.skillId))
+    .filter(row=>row.ownedPetInstanceId===pet.ownedPetInstanceId&&skillIds.has(row.skillId))
     .map(({skillId,level})=>Object.freeze({skillId,level})));
   });
  }
@@ -39,14 +39,15 @@ export class CoopSkillService {
 
  async progression(accountId:string,ownedPetInstanceId:string){
   return this.transaction(true,async tx=>{
-   const petId=await this.store.pet(tx,accountId,ownedPetInstanceId);
-   if(!petId)throw notFound();
+   const pet=await this.store.pet(tx,accountId,ownedPetInstanceId);
+   if(!pet)throw notFound();
+   const {petId,petLevel}=pet;
    const config=await this.store.active(tx);
    if(!config)throw unavailable();
    const rows=await this.store.levels(tx,[ownedPetInstanceId]);
    const levels=new Map(rows.map(row=>[row.skillId,row.level]));
    const materials=await this.store.materials(tx,accountId);
-   const skills=publishedSkillCosts(config.bundle,petId).map(skill=>{
+   const skills=publishedSkillCosts(config.bundle,petId,petLevel).map(skill=>{
     const level=levels.get(skill.skillId)??1,maxLevel=skill.materials.length+1;
     return {skillId:skill.skillId,level,maxLevel,effectiveLevel:Math.min(level,maxLevel),nextMaterialCost:skill.materials[level-1]??null};
    });
@@ -65,12 +66,12 @@ export class CoopSkillService {
     if(prior.fingerprint!==fingerprint)throw conflict('Request key was used with different input');
     return CoopSkillUpgradeReceiptSchema.parse(prior.receipt);
    }
-   const petId=await this.store.pet(tx,accountId,ownedPetInstanceId,true);
-   if(!petId)throw notFound();
+   const pet=await this.store.pet(tx,accountId,ownedPetInstanceId,true);
+   if(!pet)throw notFound();
    const config=await this.store.active(tx,true);
    if(!config)throw unavailable();
    if(input.expectedConfigVersion!==config.version)throw conflict('Published skill configuration changed');
-   const skill=publishedSkillCosts(config.bundle,petId).find(skill=>skill.skillId===input.skillId);
+   const skill=publishedSkillCosts(config.bundle,pet.petId,pet.petLevel).find(skill=>skill.skillId===input.skillId);
    if(!skill)throw new DomainError('NOT_FOUND',404,'Skill is unavailable for this Pet');
    const rows=await this.store.levels(tx,[ownedPetInstanceId]);
    const current=rows.find(row=>row.skillId===input.skillId)?.level??1;

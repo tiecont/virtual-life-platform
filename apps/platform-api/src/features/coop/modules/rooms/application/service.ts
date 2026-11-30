@@ -379,7 +379,7 @@ export class CoopRoomService{
         account:seat.accountId,petId:seat.petId!,ownedPetInstanceId:seat.ownedPetInstanceId!,
        })));
        if(roster.length!==ROOM_LIMIT)throw conflict('A selected Pet is no longer owned');
-       const levels=await this.skills.allocationLevels(bundle,roster.map(seat=>({instanceId:seat.ownedPetInstanceId,petId:seat.petId})),tx);
+       const levels=await this.skills.allocationLevels(bundle,roster,tx);
        if(!Array.isArray(bundle.artifacts)&&roster.some(seat=>seat.entries.length))
         throw conflict('Equipped Artifacts require a room with a published Artifact catalog');
        const bound=roster.map(({entries,...seat},index)=>({

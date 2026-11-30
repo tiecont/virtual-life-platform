@@ -23,6 +23,116 @@ namespace Aetheria.Tests
     public sealed class CoopNativeHudTests
     {
         [Test]
+        public void CommittedPetFormDecodesAndDisplays()
+        {
+            const string locale = "aetheria.campaign.language";
+            var oldLocale = PlayerPrefs.GetString(locale);
+            var hadLocale = PlayerPrefs.HasKey(locale);
+            var go = new GameObject("committed-form-test");
+            var settings = ScriptableObject.CreateInstance<PanelSettings>();
+            try
+            {
+                PlayerPrefs.SetString(locale, "en");
+                var document = go.AddComponent<UIDocument>();
+                document.panelSettings = settings;
+                var hud = go.AddComponent<CoopNativeHud>();
+                hud.Attach(document);
+                hud.Bind(null, () => { });
+                var view = CoopNativeView.Decode(3, Encoding.UTF8.GetBytes(Projection(form: 2)));
+                Assert.That(view.Participants[0].Form, Is.EqualTo(2));
+                hud.Render(view);
+                var root = document.rootVisualElement;
+                Assert.That(root.Q<Label>("coop-seat-form-0")?.text, Is.EqualTo("Form II"));
+                Assert.That(root.Q<Label>("coop-seat-form-1"), Is.Null, "Only evolved Pets carry a form line.");
+            }
+            finally
+            {
+                if (hadLocale) PlayerPrefs.SetString(locale, oldLocale); else PlayerPrefs.DeleteKey(locale);
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
+        public void CommittedSRankMountsTheSignatureCard()
+        {
+            const string overlay = CombatCutInCatalog.OverlayName;
+            const string locale = "aetheria.campaign.language";
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var oldLocale = PlayerPrefs.GetString(locale);
+            var hadLocale = PlayerPrefs.HasKey(locale);
+            var oldMotion = WorldPresentationSettings.ReducedMotion;
+            var match = Guid.NewGuid();
+            var commandId = Guid.Parse("14141414-1414-1414-1414-141414141414");
+            var go = new GameObject("committed-signature-test");
+            var settings = ScriptableObject.CreateInstance<PanelSettings>();
+            var origin = new Uri("https://localhost");
+            using var session = new CoopNativePlaySession(new PlatformSession(origin),
+                new NativeConnection(new Uri("wss://localhost/rt/v1"), origin, Enumerable.Repeat((byte)1, 32).ToArray(), Guid.NewGuid(),
+                    _ => throw new AssertionException("This fixture only exercises projection and receipt consumption.")),
+                match, CoopNativeView.Ruleset);
+            try
+            {
+                PlayerPrefs.SetString(locale, "en");
+                WorldPresentationSettings.ReducedMotion = true;
+                var document = go.AddComponent<UIDocument>();
+                document.panelSettings = settings;
+                var hud = go.AddComponent<CoopNativeHud>();
+                hud.enabled = false;
+                hud.Attach(document);
+                var root = document.rootVisualElement;
+                var jewels = Enumerable.Range(0, 64).Select(index => JewelKinds[index % 6]).ToArray();
+                var stateField = typeof(NativePlaySession).GetField("state", instance);
+                var decode = typeof(CoopNativePlaySession).GetMethod("Decode", instance);
+                var decodeCommitted = typeof(NativePlaySession).GetMethod("DecodeCommitted", instance);
+                PlayState Read(string json, ulong version) =>
+                    (PlayState)decode.Invoke(session, new object[] { version, Encoding.UTF8.GetBytes(json) });
+                PlayState Commit(string json) => (PlayState)decodeCommitted.Invoke(session, new object[]
+                {
+                    new ServerEnvelope
+                    {
+                        CommandId = ByteString.CopyFrom(commandId.ToByteArray()),
+                        CanonicalVersion = 2,
+                        Receipt = new Receipt
+                        {
+                            Committed = true,
+                            AuthorizedProjection = ByteString.CopyFrom(Encoding.UTF8.GetBytes(json)),
+                        },
+                    },
+                    new GameCommand(commandId, match, 1, CoopNativeIntent.Kind, CoopNativeIntent.UltimateAction(1)),
+                });
+                void Deliver(PlayState state)
+                {
+                    stateField.SetValue(session, state);
+                    hud.SetSettlementLoader(null);
+                }
+
+                stateField.SetValue(session, Read(Projection(elements: jewels, withAbilities: true, timed: true,
+                    rank: "S", name: "Icarus"), 1));
+                hud.Bind(session);
+                Assert.That(root.Q(overlay), Is.Null);
+                Deliver(Commit(Projection(elements: jewels, withAbilities: true, timed: true, rank: "S", name: "Icarus")));
+                var card = root.Q(overlay);
+                Assert.That(card, Is.Not.Null, "An S-rank Ultimate mounts the signature card.");
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "SIGNATURE ULTIMATE"), Is.True,
+                    "The S card uses the signature label.");
+                var badge = card.Q(CombatCutInCatalog.RankName);
+                Assert.That(badge, Is.Not.Null);
+                Assert.That(badge.Q<Label>()?.text, Is.EqualTo("S"));
+                Assert.That(card.Q<Label>("combat-cut-in-title")?.text, Is.EqualTo("Blazing descent"));
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "Icarus"), Is.True,
+                    "The card uses the published Pet name.");
+            }
+            finally
+            {
+                WorldPresentationSettings.ReducedMotion = oldMotion;
+                if (hadLocale) PlayerPrefs.SetString(locale, oldLocale); else PlayerPrefs.DeleteKey(locale);
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
         public void HudMountsTheCommittedProjection()
         {
             var go = new GameObject("coop-hud-test");
@@ -420,13 +530,14 @@ namespace Aetheria.Tests
                 hud.SetSettlementLoader(null);
                 yield return null;
                 yield return null;
-                var speedControl = root.Q<Button>("coop-jewel-speed");
-                using (var submit = NavigationSubmitEvent.GetPooled())
-                {
-                    submit.target = speedControl;
-                    speedControl.SendEvent(submit);
-                }
-                Assert.That(speedControl.text, Does.Contain("×2"));
+                Assert.That(root.Q<Button>("coop-jewel-speed"), Is.Null, "Speed belongs in Plaza Settings.");
+                PlayerPrefs.SetInt("aetheria.campaign.jewel_feedback_speed", 2);
+                hud.Bind(session);
+                Assert.That((int)speed.GetValue(hud), Is.EqualTo(2));
+                Deliver(5, true);
+                hud.SetSettlementLoader(null);
+                yield return null;
+                yield return null;
                 Advance(.2f);
                 Advance(0);
                 Assert.That(WithinTarget(Astral(), "coop-cell-3"), Is.True, "At x2 the same cue has reached its target");
@@ -435,7 +546,7 @@ namespace Aetheria.Tests
 
                 hud.Bind(session); // Re-attach after a reconnect with an already observed version.
                 Assert.That(root.Q(overlayName), Is.Null);
-                Deliver(5, true);
+                Deliver(6, true);
                 hud.SetSettlementLoader(null);
                 yield return null;
                 yield return null;
@@ -590,7 +701,7 @@ namespace Aetheria.Tests
         [TestCase(true)]
         public void UltimateCueBelongsToTheExactCommittedLocalCommand(bool solo)
         {
-            const string name = "coop-ultimate-cue";
+            const string name = CombatCutInCatalog.OverlayName;
             const string locale = "aetheria.campaign.language";
             const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
             var oldLocale = PlayerPrefs.GetString(locale);
@@ -659,18 +770,21 @@ namespace Aetheria.Tests
                 var accepted = Commit(Command(2, ultimate));
                 Assert.That(accepted.HasCommittedUltimate, Is.True);
                 Deliver(accepted);
-                var cue = root.Q<Label>(name);
-                Assert.That(cue?.text, Is.EqualTo("Kỹ năng tối thượng"));
-                Assert.That(cue.pickingMode, Is.EqualTo(PickingMode.Ignore));
+                var cue = root.Q(name);
+                Assert.That(cue, Is.Not.Null, "A committed Ultimate mounts the signature card.");
+                Assert.That(cue.pickingMode, Is.EqualTo(PickingMode.Ignore), "The card never captures board input.");
+                Assert.That(cue.Q<Label>("combat-cut-in-title")?.text, Is.EqualTo("Blazing descent"));
+                Assert.That(cue.Q(CombatCutInCatalog.CardName), Is.Not.Null);
+                Assert.That(cue.Query<Label>().ToList().Any(label => label.text == "KỸ NĂNG TỐI THƯỢNG"), Is.True,
+                    "The card uses the localized ultimate label.");
                 Assert.That(root.Q<Label>(CoopNativePresentation.TurnName), Is.Not.Null);
                 Assert.That(Time.timeScale, Is.EqualTo(timeScale));
                 Deliver(accepted);
-                Assert.That(root.Q(name), Is.SameAs(cue), "The same version cannot replace or restart a cue.");
+                Assert.That(root.Query(name).ToList().Count, Is.EqualTo(1),
+                    "The same version cannot replace or restart the card.");
 
-                typeof(CoopNativeHud).GetField("ultimateCueUntil", instance).SetValue(hud, Time.unscaledTime);
-                typeof(CoopNativeHud).GetMethod("Update", instance).Invoke(hud, null);
-                Deliver(accepted);
-                Assert.That(root.Q(name), Is.Null);
+                typeof(CoopNativeHud).GetMethod("ClearUltimateCue", instance).Invoke(hud, null);
+                Assert.That(root.Q(name), Is.Null, "The card is removable when its timeline is cancelled.");
                 Assert.That(Read(4).CommittedCoopAction, Is.Null, "A snapshot alone cannot play Guard.");
                 envelope.CanonicalVersion = 4;
                 var guard = Commit(Command(3, CoopNativeIntent.GuardAction(1)));
@@ -706,9 +820,90 @@ namespace Aetheria.Tests
                 .Replace("\"version\":3", "\"version\":4")
                 .Replace("\"pending\":null", "\"pending\":null,\"chillReductionPm\":0");
 
+        [Test]
+        public void CommittedBossFormChangeMountsTheFormCard()
+        {
+            const string name = CombatCutInCatalog.OverlayName;
+            const string locale = "aetheria.campaign.language";
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var oldLocale = PlayerPrefs.GetString(locale);
+            var hadLocale = PlayerPrefs.HasKey(locale);
+            var oldMotion = WorldPresentationSettings.ReducedMotion;
+            var match = Guid.NewGuid();
+            var commandId = Guid.Parse("13131313-1313-1313-1313-131313131313");
+            var go = new GameObject("committed-form-change-test");
+            var settings = ScriptableObject.CreateInstance<PanelSettings>();
+            var origin = new Uri("https://localhost");
+            using var session = new CoopNativePlaySession(new PlatformSession(origin),
+                new NativeConnection(new Uri("wss://localhost/rt/v1"), origin, Enumerable.Repeat((byte)1, 32).ToArray(), Guid.NewGuid(),
+                    _ => throw new AssertionException("This fixture only exercises projection and receipt consumption.")),
+                match, CoopNativeView.Ruleset);
+            try
+            {
+                PlayerPrefs.SetString(locale, "en");
+                WorldPresentationSettings.ReducedMotion = true;
+                var document = go.AddComponent<UIDocument>();
+                document.panelSettings = settings;
+                var hud = go.AddComponent<CoopNativeHud>();
+                hud.enabled = false;
+                hud.Attach(document);
+                var root = document.rootVisualElement;
+                var jewels = Enumerable.Range(0, 64).Select(index => JewelKinds[index % 6]).ToArray();
+                var stateField = typeof(NativePlaySession).GetField("state", instance);
+                var decode = typeof(CoopNativePlaySession).GetMethod("Decode", instance);
+                var decodeCommitted = typeof(NativePlaySession).GetMethod("DecodeCommitted", instance);
+                PlayState Read(string json, ulong version) =>
+                    (PlayState)decode.Invoke(session, new object[] { version, Encoding.UTF8.GetBytes(json) });
+                PlayState Commit(string json) => (PlayState)decodeCommitted.Invoke(session, new object[]
+                {
+                    new ServerEnvelope
+                    {
+                        CommandId = ByteString.CopyFrom(commandId.ToByteArray()),
+                        CanonicalVersion = 2,
+                        Receipt = new Receipt
+                        {
+                            Committed = true,
+                            AuthorizedProjection = ByteString.CopyFrom(Encoding.UTF8.GetBytes(json)),
+                        },
+                    },
+                    new GameCommand(commandId, match, 1, CoopNativeIntent.Kind, CoopNativeIntent.GuardAction(1)),
+                });
+                void Deliver(PlayState state)
+                {
+                    stateField.SetValue(session, state);
+                    hud.SetSettlementLoader(null);
+                }
+
+                stateField.SetValue(session, Read(Projection(elements: jewels, withAbilities: true, timed: true), 1));
+                hud.Bind(session);
+                Assert.That(root.Q(name), Is.Null, "Form I does not mount the form-change card.");
+                Assert.That(root.Q<Label>("coop-boss-form")?.text, Is.EqualTo("Form I"));
+                Assert.That(root.Q("coop-boss").parent.ClassListContains("battle-form-two"), Is.False);
+
+                Deliver(Commit(Projection(elements: jewels, withAbilities: true, timed: true, bossPhase: 2, transformed: true)));
+                var card = root.Q(name);
+                Assert.That(card, Is.Not.Null, "The committed Boss form change mounts the global card.");
+                Assert.That(card.pickingMode, Is.EqualTo(PickingMode.Ignore), "The card never captures board input.");
+                Assert.That(card.Q<Label>("combat-cut-in-title")?.text, Is.EqualTo("Form II"));
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "FORM CHANGE"), Is.True);
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "Cinder Terraces Warden"), Is.True);
+                Assert.That(root.Q<Label>("coop-boss-form")?.text, Is.EqualTo("Form II"),
+                    "The committed form change keeps the combatant identity in Form II.");
+                Assert.That(root.Q("coop-boss").parent.ClassListContains("battle-form-two"), Is.True);
+            }
+            finally
+            {
+                WorldPresentationSettings.ReducedMotion = oldMotion;
+                if (hadLocale) PlayerPrefs.SetString(locale, oldLocale); else PlayerPrefs.DeleteKey(locale);
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
         private static string Projection(string pending = "null", int health = 400,
             int shield = 0, int shieldTurns = 0, int round = 1, string[] elements = null, int firstMultiplier = 2,
-            bool withAbilities = false, bool timed = false, int multiplierCell = 0, bool solo = false)
+            bool withAbilities = false, bool timed = false, int multiplierCell = 0, bool solo = false,
+            int bossPhase = 1, bool transformed = false, int form = 0, string rank = null, string name = null)
         {
             elements ??= new[] { "fire" };
             var board = new System.Text.StringBuilder();
@@ -727,6 +922,9 @@ namespace Aetheria.Tests
                 seats.Append("{\"seat\":").Append(index).Append(",\"petId\":\"").Append(pets[index])
                     .Append("\",\"level\":1,\"hp\":").Append(index == 0 ? health : 400)
                     .Append(",\"maxHp\":400,\"attack\":40,\"defense\":4")
+                    .Append(",\"form\":").Append(index == 0 ? form : 0)
+                    .Append(index == 0 && rank != null ? ",\"rank\":\"" + rank + "\"" : "")
+                    .Append(index == 0 && name != null ? ",\"name\":\"" + name + "\"" : "")
                     .Append(",\"critRateBp\":500,\"critDamageBp\":15000,\"mana\":0,\"rage\":0")
                     .Append(",\"shield\":").Append(index == 0 ? shield : 0)
                     .Append(",\"shieldTurns\":").Append(index == 0 ? shieldTurns : 0)
@@ -755,7 +953,7 @@ namespace Aetheria.Tests
                 (timed ? (solo ? 2 : 3) : 1) + "," +
                 "\"contentHash\":\"" + new string('a', 64) + "\",\"configDigest\":\"" + new string('b', 64) + "\"}," +
                 "\"you\":0,\"phase\":\"playing\",\"activeSeat\":0,\"turn\":0,\"round\":" + round + "," +
-                "\"boss\":{\"hp\":5000,\"maxHp\":5000,\"phase\":1,\"shield\":0,\"armorBreakPm\":0,\"dotDamage\":0,\"dotTurns\":0,\"transformed\":false}," +
+                "\"boss\":{\"hp\":5000,\"maxHp\":5000,\"phase\":" + bossPhase + ",\"shield\":0,\"armorBreakPm\":0,\"dotDamage\":0,\"dotTurns\":0,\"transformed\":" + (transformed ? "true" : "false") + "}," +
                 "\"board\":[" + board + "],\"participants\":[" + seats + "],\"pending\":" + pending + abilities + timer + "}," +
                 "\"epoch\":1,\"reward\":null}";
         }

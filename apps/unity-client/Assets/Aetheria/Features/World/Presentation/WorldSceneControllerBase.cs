@@ -33,6 +33,7 @@ namespace Aetheria.World.Presentation
         public string DefaultSpawnId => defaultSpawnId;
         public bool ReducedMotion => reducedMotion;
         public WorldPortalGate NearestPortal { get; private set; }
+        public Func<WorldPortalGate, string> PortalBlockReason { get; set; }
 
         public string Feedback
         {
@@ -184,6 +185,12 @@ namespace Aetheria.World.Presentation
             if (!portal.Interactable)
             {
                 feedback = portal.Label + " / " + portal.Status + " - the reusable kit is bound, the map is not playable yet.";
+                return false;
+            }
+            var blocked = PortalBlockReason?.Invoke(portal);
+            if (!string.IsNullOrEmpty(blocked))
+            {
+                feedback = blocked;
                 return false;
             }
             feedback = "Entering " + portal.Label + "...";

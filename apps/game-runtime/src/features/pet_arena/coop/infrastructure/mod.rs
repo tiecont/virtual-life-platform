@@ -35,6 +35,61 @@ fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
 
+fn project_turn_feedback(
+    feedback: &[aetheria_game_core::Value],
+) -> (Vec<serde_json::Value>, Option<serde_json::Value>) {
+    use aetheria_game_core::Value;
+    let mut motion = None;
+    let rows: Vec<_> = feedback
+        .iter()
+        .filter_map(|e| {
+            let Value::List(row) = e else { return None };
+            if let [
+                Value::Text(kind),
+                Value::Uint(first),
+                Value::Uint(second),
+                Value::List(steps),
+            ] = row.as_slice()
+                && kind == "board-motion-v1"
+            {
+                let steps: Vec<_> = steps
+                    .iter()
+                    .filter_map(|entry| {
+                        let Value::List(step) = entry else {
+                            return None;
+                        };
+                        let [Value::Uint(clear), board] = step.as_slice() else {
+                            return None;
+                        };
+                        let board = match board {
+                            Value::Null => None,
+                            Value::Text(board) => Some(board),
+                            _ => return None,
+                        };
+                        Some(serde_json::json!({"clear":format!("{clear:016x}"),"board":board}))
+                    })
+                    .collect();
+                motion = Some(serde_json::json!({"first":first,"second":second,"steps":steps}));
+                return None;
+            }
+            let [Value::Text(kind), seat, Value::Uint(value), cell] = row.as_slice() else {
+                return None;
+            };
+            let seat = match seat {
+                Value::Null => None,
+                Value::Uint(seat) => Some(*seat),
+                _ => return None,
+            };
+            let mut entry = serde_json::json!({"kind":kind, "seat":seat, "value":value});
+            if let Value::Uint(cell) = cell {
+                entry["cell"] = (*cell).into();
+            }
+            Some(entry)
+        })
+        .collect();
+    (rows, motion)
+}
+
 impl Game for Rules {
     fn completion(&self, state: &CoopState) -> aetheria_persistence::Result<Completion> {
         self.verify(state).map_err(|_| Error::Integrity)?;
@@ -50,6 +105,11 @@ impl Game for Rules {
         let participants = state
             .participants
             .iter()
+            .take(if self.engine().is_private_duel() {
+                1
+            } else {
+                state.participants.len()
+            })
             .map(|participant| {
                 serde_json::json!({
                     "account": participant.account,
@@ -74,7 +134,10 @@ impl Game for Rules {
             "rulesetVersion": ruleset.version,
             "turn": state.turn_index,
         });
-        if self.engine().regular_encounter() || self.engine().campaign_route_id().is_some() {
+        if self.engine().is_private_duel()
+            || self.engine().regular_encounter()
+            || self.engine().campaign_route_id().is_some()
+        {
             proposal["encounterId"] = self.engine().encounter_id().into();
         }
         Ok(Completion::Proposal(proposal))
@@ -162,43 +225,83 @@ impl Game for Rules {
         }
         let mut result: serde_json::Value =
             serde_json::from_slice(&projection).map_err(|_| Error::Integrity)?;
-        let mut motion = None;
-        let rows: Vec<_> = feedback
-            .iter()
-            .filter_map(|e| {
-                let Value::List(row) = e else { return None };
-                if let [Value::Text(kind), Value::Uint(first), Value::Uint(second), Value::List(steps)] =
-                    row.as_slice()
-                    && kind == "board-motion-v1"
+        if self.engine().is_private_duel() {
+            let mut actions = Vec::new();
+            for action in feedback {
+                let Value::List(action) = action else {
+                    continue;
+                };
+                let [
+                    Value::Text(kind),
+                    Value::Uint(seat),
+                    Value::Text(action),
+                    skill,
+                    Value::Uint(damage),
+                    Value::Uint(shield_damage),
+                    Value::Bool(normal_attack),
+                    before,
+                    after,
+                    Value::List(rows),
+                ] = action.as_slice()
+                else {
+                    continue;
+                };
+                if kind != "duel-action-v1" || *seat > 1 {
+                    continue;
+                }
+                let (jewels, motion) = project_turn_feedback(rows);
+                let mut view = serde_json::json!({
+                    "seat": seat,
+                    "action": action,
+                    "damage": damage,
+                    "shieldDamage": shield_damage,
+                    "normalAttack": normal_attack,
+                });
+                for entry in rows {
+                    if let Value::List(row) = entry
+                        && let [Value::Text(tag), Value::Text(json)] = row.as_slice()
+                        && tag == "duel-hud-v1"
+                    {
+                        view["hudAfter"] =
+                            serde_json::from_str(json).map_err(|_| Error::Integrity)?;
+                    }
+                }
+                if let Value::Text(skill) = skill {
+                    view["skillId"] = skill.as_str().into();
+                }
+                if let Value::Text(board) = before {
+                    view["boardBefore"] = board.as_str().into();
+                }
+                if let Value::Text(board) = after {
+                    view["boardAfter"] = board.as_str().into();
+                }
+                if !jewels.is_empty() {
+                    view["jewelFeedback"] = serde_json::Value::Array(jewels);
+                }
+                if let Some(motion) = motion {
+                    view["boardMotion"] = motion;
+                }
+                actions.push(view);
+            }
+            result["duelActions"] = serde_json::Value::Array(actions);
+            let enriched = serde_json::to_vec(&result).map_err(|_| Error::Invalid)?;
+            if enriched.len() <= aetheria_persistence::MAX_PROJECTION {
+                return Ok(enriched);
+            }
+            if let Some(actions) = result["duelActions"].as_array_mut() {
+                for action in actions
+                    .iter_mut()
+                    .filter_map(|action| action.as_object_mut())
                 {
-                    let steps: Vec<_> = steps.iter().filter_map(|entry| {
-                        let Value::List(step) = entry else { return None };
-                        let [Value::Uint(clear), board] = step.as_slice() else { return None };
-                        let board = match board {
-                            Value::Null => None,
-                            Value::Text(board) => Some(board),
-                            _ => return None,
-                        };
-                        Some(serde_json::json!({"clear":format!("{clear:016x}"),"board":board}))
-                    }).collect();
-                    motion = Some(serde_json::json!({"first":first,"second":second,"steps":steps}));
-                    return None;
+                    action.remove("boardMotion");
+                    action.remove("boardBefore");
+                    action.remove("boardAfter");
+                    action.remove("jewelFeedback");
                 }
-                let [Value::Text(kind), seat, Value::Uint(value), cell] = row.as_slice() else {
-                    return None;
-                };
-                let seat = match seat {
-                    Value::Null => None,
-                    Value::Uint(seat) => Some(*seat),
-                    _ => return None,
-                };
-                let mut entry = serde_json::json!({"kind":kind, "seat":seat, "value":value});
-                if let Value::Uint(cell) = cell {
-                    entry["cell"] = (*cell).into();
-                }
-                Some(entry)
-            })
-            .collect();
+            }
+            return serde_json::to_vec(&result).map_err(|_| Error::Invalid);
+        }
+        let (rows, motion) = project_turn_feedback(feedback);
         if !rows.is_empty() {
             result["jewelFeedback"] = serde_json::Value::Array(rows);
         }
@@ -259,12 +362,22 @@ impl Game for Rules {
                     },
                     "alive": participant.alive,
                 });
+                if participant.form > 0 {
+                    view["form"] = serde_json::json!(participant.form);
+                }
                 if let Some(levels) = participant.upgraded_skill_levels() {
                     view["skillLevels"] = serde_json::json!(levels);
                 }
                 if is_v3 {
                     let pet_cfg = config.pet(&participant.pet_id).ok_or(Error::Integrity)?;
-                    let has_ultimate = config.skill(&pet_cfg.ultimate).is_some();
+                    // Card and profile identity: the published power class and name.
+                    view["rank"] = serde_json::json!(pet_cfg.power_class.to_uppercase());
+                    view["name"] = serde_json::json!(pet_cfg
+                        .catalog
+                        .as_ref()
+                        .map_or_else(|| participant.pet_id.clone(), |catalog| catalog.name.clone()));
+                    let has_ultimate = pet_cfg.skill_ids_for(participant.level)[3]
+                        .is_some_and(|id| config.skill(id).is_some());
                     let ultimate_ready = self.engine().ultimate_charged(state, index);
                     let fire_zone_turns = if state.phase.terminal() {
                         0
@@ -310,8 +423,21 @@ impl Game for Rules {
                 "damage": pending.damage,
             })),
         });
+        if let Some(effects) = state.duel_effects {
+            projection["duel"] = true.into();
+            projection["duelEffects"] = serde_json::json!(effects.map(|effect| serde_json::json!({
+                "armorBreakPm": effect.armor_break_pm,
+                "curse": effect.curse.map(|curse| serde_json::json!({"bonusPm":curse.bonus_pm,"turns":curse.turns})),
+                "dotDamage": effect.dot_damage,
+                "dotTurns": effect.dot_turns,
+                "chillReductionPm": effect.chill_reduction_pm.unwrap_or(0),
+            })));
+        }
         if config.advanced_jewels.is_some() {
             projection["chillReductionPm"] = state.chill_reduction_pm.unwrap_or(0).into();
+        }
+        if let Some(skill) = self.engine().boss_form_skill(state.boss.phase) {
+            projection["boss"]["skillId"] = skill.id.clone().into();
         }
         // Older bundles retain the historical projection exactly. New local
         // catalog matches present the caller's own published abilities.
@@ -327,7 +453,11 @@ impl Game for Rules {
             ];
             let own_levels = own.skill_levels();
             let mut abilities = Vec::new();
-            for (slot, ((kind, action), id)) in slots.into_iter().zip(pet.skill_ids()).enumerate() {
+            for (slot, ((kind, action), id)) in slots
+                .into_iter()
+                .zip(pet.skill_ids_for(own.level))
+                .enumerate()
+            {
                 let Some(id) = id else { continue };
                 let skill = config.skill(id).ok_or(Error::Integrity)?;
                 let mut entry = serde_json::json!({

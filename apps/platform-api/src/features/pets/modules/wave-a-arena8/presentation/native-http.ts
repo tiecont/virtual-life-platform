@@ -51,6 +51,9 @@ export function registerNativeArena8(
       if(!limits.take('arena8-native-session:'+identity.hash(credential),60))
         throw new DomainError('RATE_LIMITED',429,'Please wait before retrying');
     });
+    // Player-facing evolution catalog for the Pet collection. Read-only,
+    // authenticated and served from the active published bundle.
+    api.get('/pets/wave-a/arena8/evolution',async()=>arena8.evolution());
     api.post('/pets/wave-a/arena8/native/allocate',{bodyLimit:1024},req=>{
       const credential=credentials.get(req);
       const accountId=accounts.get(req);

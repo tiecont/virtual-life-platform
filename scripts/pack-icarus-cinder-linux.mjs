@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {privatePetDuelBundle, privatePetDuelPatch} from './private-pet-duel-config.mjs';
+import {unityDataDigest} from './private-linux-player-files.mjs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { createReadStream, constants } from 'node:fs';
@@ -13,9 +15,9 @@ const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 process.umask(0o077);
 const options = parseArgs({ options: {
   player: { type: 'string' }, runtime: { type: 'string' },
-  'runtime-revision': { type: 'string' }, output: { type: 'string' }, help: { type: 'boolean' },
+  'runtime-revision': { type: 'string' }, output: { type: 'string' }, alpha: { type: 'boolean' }, help: { type: 'boolean' },
 } }).values;
-const usage = 'node scripts/pack-icarus-cinder-linux.mjs --player <built-player-directory> --runtime <rust-binary> --runtime-revision <full-source-sha> --output <new-archive.tar.gz>';
+const usage = 'node scripts/pack-icarus-cinder-linux.mjs --player <built-player-directory> --runtime <rust-binary> --runtime-revision <full-source-sha> --output <new-archive.tar.gz> [--alpha]';
 if (options.help) {
   console.log(usage);
   process.exit(0);
@@ -24,7 +26,8 @@ if (options.help) {
 const privateMode = 'DRAFT_ONLY / OFFLINE_ONLY / NO_GO_PUBLIC';
 const config = 'config/gameplay/arena8-coop-shared-rng-v1.candidate.json';
 const scripts = ['with-test-db.mjs', 'test-environment.mjs', 'postgres-backup.mjs',
-  'runtime-admission-test-tls.mjs', 'packaged-solo-nature-probe.mjs', 'pack-icarus-cinder-linux-start.mjs'];
+  'runtime-admission-test-tls.mjs', 'private-alpha-profile.mjs', 'private-alpha-local-players.mjs',
+  'private-pet-duel-config.mjs', 'packaged-solo-nature-probe.mjs', 'pack-icarus-cinder-linux-start.mjs'];
 const app = 'apps/platform-api';
 const git = args => run('git', args);
 const shaPattern = /^[0-9a-f]{40}$/;
@@ -69,12 +72,6 @@ async function fileIndex(dir, prefix = '') {
     else throw Error('Cannot index non-file package content: ' + name);
   }
   return files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
-}
-
-async function unityDataHash(dir) {
-  const index = await fileIndex(dir);
-  assert.ok(index.length && index.every(file => file.sha256), 'Unity data must contain only regular source files.');
-  return hashText(index.map(file => file.path + '\t' + file.sha256 + '\n').join(''));
 }
 
 async function copyRegular(source, target) {
@@ -161,7 +158,7 @@ async function packageModules(target) {
   return captured.size;
 }
 
-async function stageLaunchers(target) {
+async function stageLaunchers(target, duel, alpha) {
   for (const name of scripts) await copyRegular(join(root, 'scripts', name), join(target, 'scripts', name));
   const original = await readFile(join(root, 'scripts', 'play-linux-functional.mjs'), 'utf8');
   const compiled = original.replaceAll(/'\.\.\/apps\/platform-api\/src\/([^']+)\.ts'/g,
@@ -170,19 +167,31 @@ async function stageLaunchers(target) {
   assert.ok(!compiled.includes("require('../apps/platform-api/src/"));
   await writeFile(join(target, 'scripts', 'play-linux-functional.mjs'), compiled);
 
-  for (const path of [config, 'config/native-runtime-db-privileges.json', 'config/native-game-db-privileges.json'])
+  for (const path of [config, ...(duel ? [privatePetDuelPatch] : []), 'config/native-runtime-db-privileges.json', 'config/native-game-db-privileges.json'])
     await copyRegular(join(root, path), join(target, path));
   const compose = await readFile(join(root, 'infra/compose/test.yml'), 'utf8');
   assert.ok(compose.includes('    image: postgres:17.7-alpine\n'));
   await mkdir(join(target, 'infra', 'compose'), { recursive: true });
   await writeFile(join(target, 'infra/compose/test.yml'),
     compose.replace('    image: postgres:17.7-alpine\n', '    image: postgres:17.7-alpine\n    pull_policy: never\n'));
-  await writeFile(join(target, 'start-icarus.sh'), `#!/bin/sh
+  await writeFile(join(target, alpha ? 'start-alpha.sh' : duel ? 'start-duel.sh' : 'start-icarus.sh'), `#!/bin/sh
 set -eu
 cd -- "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)"
 unset TEST_DATABASE_URL DATABASE_URL NODE_OPTIONS NODE_PATH
 exec ./bin/node scripts/pack-icarus-cinder-linux-start.mjs "$@"
 `, { mode: 0o755 });
+  if(alpha)for(const [name,comment,argument] of [
+    ['Aetheria Alpha','Open the private Aetheria campaign',''],
+    ['Aetheria Add Local Player','Open another player in the running private campaign',' --local-player'],
+  ])await writeFile(join(target,name+'.desktop'),String.raw`#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=${name}
+Comment=${comment}
+Exec=sh -c "cd -- \\"\\$(dirname -- \\"\\$1\\")\\" && ./start-alpha.sh${argument} || { echo Press Enter to close.; read -r reply; }" aetheria %k
+Terminal=true
+Categories=Game;
+`, {mode:0o755});
   return { originalLauncherSha256: await hashText(original), compiledLauncherSha256: await hashText(compiled) };
 }
 
@@ -197,6 +206,17 @@ async function main() {
   await Promise.all([access(join(player, 'Aetheria'), constants.X_OK), access(runtime, constants.X_OK),
     requireElf(join(player, 'Aetheria')), requireElf(runtime), requireElf(process.execPath)]);
   const receipt = await readJson(join(player, 'assembly.json'));
+  assert.notEqual(receipt.mode, 'layout-only', 'A layout review cannot be packaged as a match.');
+  const duel = receipt.mode === 'private-pet-duel';
+  const alpha=options.alpha===true;
+  assert.ok(!alpha||duel,'Alpha needs a private duel player built with the existing campaign scenes.');
+  if(alpha){
+    // A private duel player before the integrated world scene build is not
+    // eligible for the combined package.
+    const builder=git(['show',receipt.revision+':apps/unity-client/Assets/Aetheria/Editor/ProjectBuild.cs']);
+    assert.match(builder,/PrivateDuelLinux\(\)[\s\S]*?Build\(BuildTarget\.StandaloneLinux64, "Builds\/PrivateDuel\/Aetheria", ProjectScenes\.PlayerScenes\)/,
+      'The alpha player must pack the common world and Pet Arena scenes.');
+  }
   const source = git(['rev-parse', 'HEAD']);
   const runtimeRevision = options['runtime-revision'];
   assert.match(receipt.revision, shaPattern);
@@ -205,7 +225,7 @@ async function main() {
   git(['cat-file', '-e', receipt.revision + '^{commit}']);
   const buildScope = ['apps/platform-api', 'apps/unity-client/Assets', 'apps/unity-client/Packages',
     'apps/unity-client/ProjectSettings', 'packages', 'package.json', 'pnpm-workspace.yaml',
-    'pnpm-lock.yaml', config, 'infra/compose/test.yml', 'config/native-runtime-db-privileges.json',
+    'pnpm-lock.yaml', config, ...(duel ? [privatePetDuelPatch] : []), 'infra/compose/test.yml', 'config/native-runtime-db-privileges.json',
     'config/native-game-db-privileges.json', 'scripts/play-linux-functional.mjs', ...scripts.filter(name =>
       !name.startsWith('pack-icarus')).map(name => 'scripts/' + name), 'scripts/copy-migrations.mjs'];
   git(['diff', '--exit-code', '--quiet', receipt.revision, source, '--', ...buildScope]);
@@ -214,10 +234,25 @@ async function main() {
   git(['diff', '--exit-code', '--quiet', runtimeRevision, receipt.revision, '--', ...runtimeScope]);
   const runtimeSha256 = await sha(runtime);
   assert.equal(await sha(join(player, 'Aetheria')), receipt.executableSha256);
-  assert.equal(await unityDataHash(join(player, 'Aetheria_Data')), receipt.dataPackageSha256);
-  const configCheck = run(runtime, ['--check-gameplay-config', join(root, config)]);
-  assert.match(configCheck, /\b[a-f0-9]{64}\b/, 'The matching Rust runtime must validate the published input.');
-  const engineDigest = configCheck.match(/\b[a-f0-9]{64}\b/)[0];
+  assert.equal(await unityDataDigest(join(player, 'Aetheria_Data')), receipt.dataPackageSha256);
+  const configTemp = await mkdtemp(join(tmpdir(), 'pet-arena-config-'));
+  let engineDigest,duelGameplayDigest;
+  try {
+    const input = duel ? join(configTemp, 'duel.json') : join(root, config);
+    if (duel) {
+      const bundle = await privatePetDuelBundle(root);
+      assert.match(receipt.artManifestSha256, /^[a-f0-9]{64}$/);
+      assert.deepEqual([...receipt.petIds].sort(), [...bundle.privateDuel.petIds].sort());
+      await writeFile(input, JSON.stringify(bundle));
+    }
+    const check=file=>{
+      const verdict=JSON.parse(run(runtime,['--check-gameplay-config',file]));
+      assert.match(verdict.digest,/^[a-f0-9]{64}$/,'The matching Rust runtime must validate the published input.');
+      return verdict.digest;
+    };
+    engineDigest=check(alpha?join(root,config):input);
+    if(alpha)duelGameplayDigest=check(input);
+  } finally { await rm(configTemp, {recursive: true, force: true}); }
   const requiredNode = (await readJson(join(root, 'package.json'))).engines.node.replace(/\.x$/, '.');
   assert.ok(process.versions.node.startsWith(requiredNode), 'Pack with the package.json Node version.');
   const nodeLicense = resolve(dirname(process.execPath), '..', 'LICENSE');
@@ -226,7 +261,7 @@ async function main() {
   run('pnpm', ['build:packages'], root, 'inherit');
   run('pnpm', ['--filter', '@aetheria/platform-api', 'build'], root, 'inherit');
   const temp = await mkdtemp(join(tmpdir(), 'icarus-linux-package-'));
-  const name = 'Aetheria-Icarus-Cinder-' + receipt.revision.slice(0, 8);
+  const name = (alpha ? 'Aetheria-Private-Alpha-' : duel ? 'Aetheria-Pet-Duel-' : 'Aetheria-Icarus-Cinder-') + receipt.revision.slice(0, 8);
   const target = join(temp, name);
   const partialArchive = output + '.partial-' + process.pid;
   try {
@@ -242,8 +277,27 @@ async function main() {
     for (const binary of ['bin/node', 'bin/aetheria-game-runtime', 'player/Aetheria'])
       await chmod(join(target, binary), 0o755);
     const packages = await packageModules(target);
-    const launch = await stageLaunchers(target);
-    await writeFile(join(target, 'PLAY.md'), [
+    const launch = await stageLaunchers(target, duel, alpha);
+    await writeFile(join(target, 'PLAY.md'), (alpha ? [
+      '# Aetheria · Private Playable Alpha','',
+      'Giải nén rồi nhấp đúp Aetheria Alpha.desktop. Nếu trình quản lý tệp hỏi quyền chạy, chọn cho phép. Có thể chạy ./start-alpha.sh.',
+      'Bắt đầu tại Central Plaza. Chọn Pet, vào Fire hoặc Water bằng portal và nhận phần thưởng trong game theo luật đang được công bố cục bộ.',
+      'Khi cửa sổ campaign chính đã mở, nhấp đúp Aetheria Add Local Player.desktop hoặc chạy ./start-alpha.sh --local-player để mở từng cửa sổ khách, tối đa bốn cửa sổ. Mỗi vị trí lưu phiên khách riêng. Đóng cửa sổ chính hoặc chuyển sang Pet Duel sẽ đóng các cửa sổ phụ.',
+      'Mở Settings tại Central Plaza để đổi tên, màu avatar, âm lượng, tắt tiếng, giảm chuyển động, hiệu ứng, tốc độ và ngôn ngữ.',
+      'Chọn Pet Duel trong menu để mở sân đấu hai Pet. Chọn Central Plaza để trở về campaign. Mỗi chế độ có phiên khách riêng.',
+      'Thoát sạch rồi mở lại để dùng phiên khách và tiến độ đã lưu. Dữ liệu campaign và duel được lưu trong hai Docker volumes riêng.',
+      'Cần Linux x86-64, đồ họa Unity Linux, Docker Engine/Compose, image postgres:17.7-alpine đã có sẵn, OpenSSL, iproute2 và flock.',
+      'Chạy ./start-alpha.sh --check để kiểm tra; --play-1080p cho cửa sổ 1920 × 1080; --duel mở thẳng sân đấu.',
+      privateMode,'',
+    ] : duel ? [
+      '# Aetheria · Pet Duel', '',
+      'Giải nén rồi chạy ./start-duel.sh. Chọn một Pet để vào đấu trường. Đổi hai ngọc liền kề hoặc dùng kỹ năng khi đủ tài nguyên.',
+      'Chọn Play again ở màn kết quả để chơi lại hoặc đổi bên. Trong gói Alpha, mở Settings từ Central Plaza để chỉnh âm thanh và hình ảnh.',
+      'Gói phát triển riêng cho Linux x86-64 dùng Docker Engine/Compose, image postgres:17.7-alpine đã có sẵn, OpenSSL và iproute2.',
+      'Chạy ./start-duel.sh --play-1080p để mở cửa sổ 1920 × 1080 hoặc dùng --check để kiểm tra phụ thuộc.',
+      'Dữ liệu trong phiên nằm trong cơ sở dữ liệu cục bộ dùng một lần.',
+      privateMode, '',
+    ] : [
       '# Aetheria · Icarus và Cinder Warden', '',
       'Giải nén thư mục vào vị trí có quyền ghi. Từ thư mục đã giải nén, chạy `./start-icarus.sh`.',
       'Để xem phim Icarus và Pyrecrown dựng bằng nhân vật 3D trong Unity, chạy `./start-icarus.sh --cinematic`. Chọn Xem phim hoặc nhấn Space trên sân. Chế độ trình chiếu chạy cục bộ và không cần Docker.',
@@ -256,12 +310,12 @@ async function main() {
       'Trong đòn đánh ngắn, chọn Trở lại bàn đấu hoặc nhấn Esc. Đồng hồ lượt tiếp tục chạy trong khi diễn đòn.',
       'Chạy `./start-icarus.sh --ultimate` để xem Icarus tích nộ và dùng Ultimate trong trận Ghost tự chơi. Chế độ này dùng cùng nhân vật và camera chiến đấu.',
       'Bản riêng cho người sở hữu. ' + privateMode, '',
-    ].join('\n'));
+    ]).join('\n'));
     const files = await fileIndex(target);
     assert.ok(files.every(file => !blockedPath.test(file.path) &&
       (file.sha256 || (!isAbsolute(file.link) && within(target, resolve(dirname(join(target, file.path)), file.link))))));
     await writeFile(join(target, 'distribution.json'), JSON.stringify({
-      schemaVersion: 1, classification: privateMode, source, unityRevision: receipt.revision,
+      schemaVersion: 1, classification: privateMode, ...(alpha ? {mode:'private-alpha',duelGameplayDigest} : duel ? {mode: 'private-pet-duel'} : {}), source, unityRevision: receipt.revision,
       runtimeRevision, runtimeSha256, unityExecutableSha256: receipt.executableSha256,
       unityDataPackageSha256: receipt.dataPackageSha256, gameplayDigest: engineDigest,
       node: process.versions.node, postgresImage: 'postgres:17.7-alpine', packages, ...launch, files,

@@ -42,21 +42,27 @@ namespace Aetheria.PetArena.Presentation
             root = null;
         }
 
-        public void Play(CoopNativeView view, Action<ArenaAudioCue> sound)
+        public void Play(CoopNativeView view, Action<ArenaAudioCue> sound) =>
+            Play(view.JewelFeedback, view.Version, sound);
+
+        public void Play(IReadOnlyList<CoopNativeView.JewelEffect> feedback, ulong version, Action<ArenaAudioCue> sound,
+            Func<CoopNativeView.JewelEffect, VisualElement> destinationFor = null)
         {
-            if (root == null || view.JewelFeedback.Count == 0) return;
+            if (root == null || feedback == null || feedback.Count == 0) return;
             foreach (var chip in chips) chip.Hide();
             var board = root.Q("coop-board");
             var played = new HashSet<ArenaAudioCue>();
             var destinationSlots = new Dictionary<VisualElement, int>();
             var next = 0;
-            foreach (var effect in view.JewelFeedback)
+            foreach (var effect in feedback)
             {
                 if (!TryDescribe(effect, out var kind, out var value, out var color, out var cue)) continue;
                 if (played.Add(cue)) sound(cue);
+                if (CoopWorldEntry.IsAlphaCampaign && !AlphaPlayerPresentation.Current.effects) continue;
                 if (next == MaxActive) continue;
                 var destination = effect.Cell.HasValue
                     ? root.Q(CoopNativePresentation.CellPrefix + effect.Cell.Value)
+                    : destinationFor != null ? destinationFor(effect)
                     : (kind == "frost" || kind == "sword") ? root.Q("coop-opponents")
                     : root.Q(CoopNativePresentation.SeatPrefix + effect.Seat.Value);
                 if (destination == null) continue;
@@ -68,7 +74,7 @@ namespace Aetheria.PetArena.Presentation
                 }
                 destinationSlots.TryGetValue(destination, out var slot);
                 destinationSlots[destination] = slot + 1;
-                chips[next++].Show(kind, value, color, board, destination, slot, traceFeedback ? effect : null, view.Version);
+                chips[next++].Show(kind, value, color, board, destination, slot, traceFeedback ? effect : null, version);
             }
         }
 

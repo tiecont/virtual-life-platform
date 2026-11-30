@@ -2,7 +2,7 @@
   "schemaVersion": 6,
   "engineCapability": "arena8-coop-v5",
   "configId": "arena8-coop-shared-rng-v1",
-  "contentRevision": 1,
+  "contentRevision": 2,
   "board": {
     "deadBoardPolicy": "regenerate",
     "generationAttempts": 64,
@@ -4795,6 +4795,98 @@
         "durationTurns": 2,
         "stackingPm": 1000
       }
+    },
+    {
+      "id": "fire-coalwhisk-ember-nova",
+      "kind": "skill",
+      "manaCost": 22,
+      "rageCost": 0,
+      "cooldownTurns": 1,
+      "powerPm": 1000,
+      "critEligible": true,
+      "upgradeLevels": [
+        {
+          "materials": 2,
+          "powerPm": 1100
+        },
+        {
+          "materials": 4,
+          "powerPm": 1200
+        }
+      ],
+      "effect": {
+        "kind": "damage",
+        "target": "boss",
+        "value": 150,
+        "durationTurns": 0,
+        "stackingPm": 1000
+      }
+    },
+    {
+      "id": "fire-coalwhisk-ember-bastion",
+      "kind": "signature",
+      "manaCost": 0,
+      "rageCost": 40,
+      "cooldownTurns": 2,
+      "powerPm": 1000,
+      "critEligible": false,
+      "effect": {
+        "kind": "shield",
+        "target": "allies",
+        "value": 220,
+        "durationTurns": 2,
+        "stackingPm": 1000,
+        "contribution": "caster"
+      }
+    },
+    {
+      "id": "fire-coalwhisk-cinder-storm",
+      "kind": "skill",
+      "manaCost": 26,
+      "rageCost": 0,
+      "cooldownTurns": 1,
+      "powerPm": 1000,
+      "critEligible": true,
+      "effect": {
+        "kind": "damage",
+        "target": "boss",
+        "value": 220,
+        "durationTurns": 0,
+        "stackingPm": 1000
+      }
+    },
+    {
+      "id": "fire-coalwhisk-cinder-aegis",
+      "kind": "signature",
+      "manaCost": 0,
+      "rageCost": 42,
+      "cooldownTurns": 2,
+      "powerPm": 1000,
+      "critEligible": false,
+      "effect": {
+        "kind": "shield",
+        "target": "allies",
+        "value": 320,
+        "durationTurns": 2,
+        "stackingPm": 1000,
+        "contribution": "caster"
+      }
+    },
+    {
+      "id": "fire-coalwhisk-cinder-ascendant",
+      "kind": "ultimate",
+      "manaCost": 0,
+      "rageCost": 100,
+      "cooldownTurns": 6,
+      "powerPm": 1000,
+      "critEligible": true,
+      "effect": {
+        "kind": "damage",
+        "target": "boss",
+        "value": 460,
+        "durationTurns": 0,
+        "stackingPm": 1000
+      }
     }
   ],
   "pets": [
@@ -5161,7 +5253,35 @@
         "attackBp": 100,
         "defenseBp": 90,
         "biasPm": 0
-      }
+      },
+      "forms": [
+        {
+          "id": "fire-coalwhisk-form-i",
+          "unlockLevel": 20,
+          "healthPm": 1060,
+          "attackPm": 1080,
+          "defensePm": 1040
+        },
+        {
+          "id": "fire-coalwhisk-form-ii",
+          "unlockLevel": 40,
+          "healthPm": 1150,
+          "attackPm": 1200,
+          "defensePm": 1100,
+          "skill": "fire-coalwhisk-ember-nova",
+          "signature": "fire-coalwhisk-ember-bastion"
+        },
+        {
+          "id": "fire-coalwhisk-form-iii",
+          "unlockLevel": 60,
+          "healthPm": 1300,
+          "attackPm": 1400,
+          "defensePm": 1160,
+          "skill": "fire-coalwhisk-cinder-storm",
+          "signature": "fire-coalwhisk-cinder-aegis",
+          "ultimate": "fire-coalwhisk-cinder-ascendant"
+        }
+      ]
     },
     {
       "id": "fire-emberloom",
@@ -6700,6 +6820,32 @@
         }
       },
       "telegraphTurns": 2,
+      "formSkills": [
+        {
+          "id": "lantern-strike",
+          "attackModel": {
+            "baseDamage": 60,
+            "perRoundDamage": 12,
+            "defenseDivisor": 8,
+            "minimumDamage": 5
+          },
+          "telegraphTurns": 2
+        },
+        {
+          "id": "vulnerability-strike",
+          "attackModel": {
+            "baseDamage": 60,
+            "perRoundDamage": 12,
+            "defenseDivisor": 8,
+            "minimumDamage": 5,
+            "vulnerability": {
+              "valuePm": 350,
+              "durationTurns": 3
+            }
+          },
+          "telegraphTurns": 2
+        }
+      ],
       "requiredRoomPoints": 5000,
       "mapId": "lantern-necropolis",
       "requiredMapClear": "stormcoil-fields",

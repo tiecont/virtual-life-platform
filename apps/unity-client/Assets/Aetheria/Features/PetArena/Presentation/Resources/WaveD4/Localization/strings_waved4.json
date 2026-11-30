@@ -265,6 +265,181 @@
       "ko": "궁극기",
       "zh": "终极技能"
     },
+    "battle.signature_ultimate": {
+      "vi": "Tuyệt kỹ đặc trưng",
+      "en": "Signature Ultimate",
+      "ja": "シグネチャー・アルティメット",
+      "ko": "시그니처 얼티밋",
+      "zh": "专属终极"
+    },
+    "battle.form_change": {
+      "vi": "Chuyển hóa",
+      "en": "Form Change",
+      "ja": "形態変化",
+      "ko": "형태 변화",
+      "zh": "形态变化"
+    },
+    "battle.form_one": {
+      "vi": "Dạng I",
+      "en": "Form I",
+      "ja": "第1形態",
+      "ko": "1형태",
+      "zh": "第一形态"
+    },
+    "battle.form_two": {
+      "vi": "Dạng II",
+      "en": "Form II",
+      "ja": "第2形態",
+      "ko": "2형태",
+      "zh": "第二形态"
+    },
+    "battle.form_three": {
+      "vi": "Dạng III",
+      "en": "Form III",
+      "ja": "第3形態",
+      "ko": "3형태",
+      "zh": "第三形态"
+    },
+    "evolution.title": {
+      "vi": "Tiến hóa",
+      "en": "Evolution",
+      "ja": "進化",
+      "ko": "진화",
+      "zh": "进化"
+    },
+    "evolution.auto": {
+      "vi": "tự động mở khóa khi Pet đạt cấp",
+      "en": "unlocks automatically when the Pet reaches its level",
+      "ja": "Petがそのレベルに達すると自動で解放",
+      "ko": "Pet이 해당 레벨에 도달하면 자동 해금",
+      "zh": "Pet达到该等级时自动解锁"
+    },
+    "evolution.base_form": {
+      "vi": "Dạng gốc",
+      "en": "Base form",
+      "ja": "基本形態",
+      "ko": "기본 형태",
+      "zh": "基础形态"
+    },
+    "evolution.unlocks_at": {
+      "vi": "Mở khóa ở Lv{0}",
+      "en": "Unlocks at Lv{0}",
+      "ja": "Lv{0}で解放",
+      "ko": "Lv{0}에 해금",
+      "zh": "Lv{0}解锁"
+    },
+    "evolution.unlocked": {
+      "vi": "Đã mở khóa",
+      "en": "Unlocked",
+      "ja": "解放済み",
+      "ko": "해금됨",
+      "zh": "已解锁"
+    },
+    "evolution.requires": {
+      "vi": "Cần Lv{0}",
+      "en": "Requires Lv{0}",
+      "ja": "Lv{0}が必要",
+      "ko": "Lv{0} 필요",
+      "zh": "需要Lv{0}"
+    },
+    "evolution.stats_unchanged": {
+      "vi": "Chỉ số không đổi",
+      "en": "Stats unchanged",
+      "ja": "ステータス変化なし",
+      "ko": "능력치 변화 없음",
+      "zh": "属性不变"
+    },
+    "evolution.kit_unchanged": {
+      "vi": "Bộ kỹ năng không đổi",
+      "en": "Kit unchanged",
+      "ja": "スキル変化なし",
+      "ko": "스킬 변화 없음",
+      "zh": "技能不变"
+    },
+    "evolution.note": {
+      "vi": "Dạng mới đổi chỉ số và bộ kỹ năng đã tạo. Trận kế tiếp dùng dạng theo cấp đã chốt của Pet.",
+      "en": "Forms change the authored stats and the battle kit. The next battle uses the form of the committed Pet level.",
+      "ja": "形態は設定されたステータスとスキルを切り替えます。次の戦闘では確定したPetのレベルに応じた形態を使います。",
+      "ko": "형태는 설정된 능력치와 스킬을 바꿉니다. 다음 전투에서는 확정된 Pet 레벨의 형태를 사용합니다.",
+      "zh": "形态会改变设定的属性与技能。下一场战斗使用已确定Pet等级对应的形态。"
+    },
+    "evolution.back": {
+      "vi": "Về bộ sưu tập",
+      "en": "Back to collection",
+      "ja": "図鑑に戻る",
+      "ko": "도감으로",
+      "zh": "返回图鉴"
+    },
+    "battle.status.attack_buff": {
+      "vi": "Tăng công",
+      "en": "Attack Up",
+      "ja": "攻撃上昇",
+      "ko": "공격 증가",
+      "zh": "攻击提升"
+    },
+    "battle.status.defense_buff": {
+      "vi": "Tăng thủ",
+      "en": "Defense Up",
+      "ja": "防御上昇",
+      "ko": "방어 증가",
+      "zh": "防御提升"
+    },
+    "battle.status.vulnerability": {
+      "vi": "Dễ tổn thương",
+      "en": "Vulnerable",
+      "ja": "脆弱",
+      "ko": "취약",
+      "zh": "易伤"
+    },
+    "battle.status.armor_break": {
+      "vi": "Phá giáp",
+      "en": "Armor Break",
+      "ja": "防御破壊",
+      "ko": "방어 파괴",
+      "zh": "破甲"
+    },
+    "battle.status.curse": {
+      "vi": "Lời nguyền",
+      "en": "Curse",
+      "ja": "呪い",
+      "ko": "저주",
+      "zh": "诅咒"
+    },
+    "battle.status.periodic": {
+      "vi": "Sát thương theo lượt",
+      "en": "Damage over time",
+      "ja": "継続ダメージ",
+      "ko": "지속 피해",
+      "zh": "持续伤害"
+    },
+    "battle.status.chill": {
+      "vi": "Tê buốt",
+      "en": "Chill",
+      "ja": "冷気",
+      "ko": "냉기",
+      "zh": "冰霜"
+    },
+    "battle.status.shield": {
+      "vi": "Khiên",
+      "en": "Shield",
+      "ja": "シールド",
+      "ko": "보호막",
+      "zh": "护盾"
+    },
+    "battle.status.turn": {
+      "vi": "lượt",
+      "en": "turn",
+      "ja": "ターン",
+      "ko": "턴",
+      "zh": "回合"
+    },
+    "battle.status.turns": {
+      "vi": "lượt",
+      "en": "turns",
+      "ja": "ターン",
+      "ko": "턴",
+      "zh": "回合"
+    },
     "battle.passive_badge": {
       "vi": "Bị động",
       "en": "Passive",

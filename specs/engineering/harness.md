@@ -96,6 +96,16 @@ detects mismatched bytes and does not establish who produced them.
 | Local assets and artifact retrieval | `pet-assets`, `pet-glb`, `meshy-task`, `minio-verify` |
 | Release evidence and owner gates | `release-source`, `release-readiness` |
 
+Rendered player acceptance must not appear on the workstation desktop. Wrap it
+in the private compositor, which starts `kwin_wayland --virtual` on a private
+Wayland socket and drops `DISPLAY`, so a Unity player selects its Wayland
+backend and writes its own frames off-screen:
+
+```sh
+node scripts/with-private-compositor.mjs \
+  node scripts/with-test-db.mjs node --import tsx scripts/play-linux-functional.mjs --shared-ultimate-capture 60
+```
+
 Runtime migration mode runs the current-source schema, native storage and
 admission integration suites against disposable PostgreSQL. The separate
 `pnpm game:migration:compat` command retains its pinned archived-runtime

@@ -38,6 +38,15 @@ namespace Aetheria.PetArena.Presentation
 
         private static bool NativeArgument(string name) => Environment.GetCommandLineArgs().Contains(name);
 
+        // Value that follows a named launch argument, or null when absent.
+        private static string NativeValue(string name)
+        {
+            var args = Environment.GetCommandLineArgs();
+            for (var index = 0; index < args.Length - 1; index++)
+                if (args[index] == name) return args[index + 1];
+            return null;
+        }
+
         private async Task AutomatedNativeAcceptance()
         {
             nativeCaptureDirectory = NativeCaptureDirectory();
@@ -64,6 +73,11 @@ namespace Aetheria.PetArena.Presentation
                 if (NativeArgument("-aetheria-arena8-shared-ultimate"))
                 {
                     await CaptureCommittedUltimate();
+                    return;
+                }
+                if (NativeArgument("-aetheria-arena8-shared-warden"))
+                {
+                    await CaptureWardenFormTwo();
                     return;
                 }
                 if (NativeArgument("-aetheria-arena8-shared-frost-astral"))

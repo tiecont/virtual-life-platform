@@ -45,11 +45,14 @@ namespace Aetheria.PetArena.Presentation
                 highValue = view.BossState.MaxHealth, value = view.BossState.Health
             };
             enemy.Add(Label(BossName, CoopNativePresenter.BossLabel(view)));
+            enemy.Add(Label("coop-boss-form", CombatStatusText.Form(view.BossState.Phase)));
+            enemy.EnableInClassList("battle-form-two", view.BossState.Phase >= 2);
             enemy.Add(bossMeter);
             if (view.BossState.ArmorBreakPm > 1000)
                 enemy.Add(Label("coop-boss-vulnerability", "Boss damage taken ×" + (view.BossState.ArmorBreakPm / 1000f).ToString("0.###")));
             if (view.BossState.DotTurns > 0)
-                enemy.Add(Label("coop-burn", "Burn · " + view.BossState.DotDamage + " damage · " + view.BossState.DotTurns + " turns"));
+                enemy.Add(Label("coop-burn", CombatStatusText.Name("damage-over-time") + " · " +
+                    view.BossState.DotDamage + " · " + CombatStatusText.Turns(view.BossState.DotTurns)));
             if (view.FireZoneActiveTurns > 0)
                 enemy.Add(Label("coop-fire-zone", "Fire Zone · " + view.FireZoneActiveTurns +
                     (view.FireZoneActiveTurns == 1 ? " turn" : " turns")));
@@ -78,11 +81,14 @@ namespace Aetheria.PetArena.Presentation
                 panel.AddToClassList("battle-combatant");
                 if (seat == view.ActiveSeat) panel.AddToClassList("coop-active-member");
                 var own = view.Participants[seat];
+                if (own.Form > 0)
+                    panel.Add(Label("coop-seat-form-" + seat, CombatStatusText.Form(own.Form)));
                 var seatLabel = "Seat " + seat.ToString(CultureInfo.InvariantCulture) + " · " +
                     CoopNativePresenter.SeatLabel(view, seat);
                 panel.Add(Label("coop-seat-label-" + seat, seatLabel));
                 var healthLabel = string.Format(CultureInfo.InvariantCulture,
-                    "Seat {0} · {1} health · {2}/{3} HP", seat, own.PetId, own.Health, own.MaxHealth);
+                    "Seat {0} · {1} health · {2}/{3} HP", seat,
+                    string.IsNullOrWhiteSpace(own.Name) ? own.PetId : own.Name, own.Health, own.MaxHealth);
                 var health = new ProgressBar
                 {
                     name = "coop-seat-health-" + seat,
@@ -97,13 +103,13 @@ namespace Aetheria.PetArena.Presentation
                 panel.Add(health);
                 panel.Add(Label("coop-seat-resources-" + seat,
                     "Mana " + own.Mana + " · Rage " + own.Rage +
-                    (own.Shield > 0 ? " · Shield " + own.Shield : "") +
+                    (own.Shield > 0 ? " · " + CombatStatusText.Shield(own.Shield) : "") +
                     (own.UltimateReady ? " · Ultimate ready" : "")));
                 panel.Add(Label("coop-seat-contribution-" + seat,
                     "dmg " + own.Contribution.Damage + " · heal " + own.Contribution.Healing +
                     " · shield " + own.Contribution.Shielding));
                 foreach (var status in own.Statuses)
-                    panel.Add(Label("coop-effect-" + seat, status.Kind + " · " + status.Turns + " turns"));
+                    panel.Add(Label("coop-effect-" + seat, CombatStatusText.WithTurns(status.Kind, status.Turns)));
                 seats.Add(panel);
             }
             stage.Add(seats);
@@ -196,6 +202,7 @@ namespace Aetheria.PetArena.Presentation
 
             var actions = new VisualElement { name = "coop-actions" };
             actions.AddToClassList("battle-actions");
+            if (view.IsPrivateDuel) actions.AddToClassList("alpha-ability-tray");
             var available = CoopNativePresenter.AvailableActions(view);
             var kinds = view.Abilities.Count == 0 ? new[] { "guard", "skill", "signature", "ultimate" } :
                 view.Abilities.Select(ability => ability.Kind).ToArray();
@@ -278,6 +285,15 @@ namespace Aetheria.PetArena.Presentation
                 case "fire-zone": return CampaignLocale.Text("battle.action.fire-zone", "Fire Zone");
                 default: return kind ?? "?";
             }
+        }
+
+        // Pet identities are prefixed by their published element.
+        public static string PetElement(string petId)
+        {
+            if (string.IsNullOrEmpty(petId)) return null;
+            foreach (var element in new[] { "fire", "water", "electric", "ghost", "ground", "light" })
+                if (petId.StartsWith(element + "-", StringComparison.Ordinal)) return element;
+            return null;
         }
 
         public static string ElementName(string element)

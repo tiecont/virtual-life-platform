@@ -13,7 +13,7 @@ namespace Aetheria.PetArena.Presentation
         [Serializable]
         private sealed class UltimateEvidence
         {
-            public string matchId, configDigest, contentHash, pet, ability, receiptId, hudLabel;
+            public string matchId, configDigest, contentHash, pet, ability, receiptId, hudLabel, eyebrow, cardEyebrow;
             public int beforeVersion, version, refreshedVersion, guardTurns, rageBefore, rageAfter, cooldownBefore, cooldownAfter;
             public uint bossHealthBefore, bossHealthAfter;
             public int turnTimeoutMilliseconds;
@@ -70,7 +70,7 @@ namespace Aetheria.PetArena.Presentation
             var displayedCells = root.Query<Button>(className: "coop-fire-zone-tile").ToList();
             if (!receipt.HasCommittedFireZone || receipt.HasCommittedUltimate || string.IsNullOrEmpty(receipt.ReceiptId) ||
                 view.Version != prior.Version + 1 || view.FireZoneActiveTurns == 0 ||
-                view.FireZoneCells.Count == 0 || label == null || root.Q("coop-ultimate-cue") != null ||
+                view.FireZoneCells.Count == 0 || label == null || root.Q(CombatCutInCatalog.OverlayName) != null ||
                 displayedCells.Count != view.FireZoneCells.Count ||
                 !view.FireZoneCells.All(cell =>
                     displayedCells.Any(button => button.name == CoopNativePresentation.CellPrefix + cell)))
@@ -89,7 +89,7 @@ namespace Aetheria.PetArena.Presentation
                 restored.TurnDeadlineUnixMs != view.TurnDeadlineUnixMs ||
                 restored.FireZoneActiveTurns != view.FireZoneActiveTurns ||
                 !restored.FireZoneCells.SequenceEqual(view.FireZoneCells) ||
-                root.Q("coop-ultimate-cue") != null || root.Q("coop-fire-zone") == null)
+                root.Q(CombatCutInCatalog.OverlayName) != null || root.Q("coop-fire-zone") == null)
                 throw new InvalidOperationException("Readmission must retain FIRE_ZONE state without replaying its commit.");
             Debug.developerConsoleVisible = false;
             await CaptureNative("fire-zone-solo-03-readmitted.png");
@@ -116,7 +116,7 @@ namespace Aetheria.PetArena.Presentation
         {
             if (!UsesFunctionalBoard)
                 throw new InvalidOperationException("The Ultimate capture requires the shared functional board.");
-            const string cue = "coop-ultimate-cue";
+            const string cue = CombatCutInCatalog.OverlayName;
             var token = lifetime.Token;
             var view = await StartGhostCapture("lantern-necropolis", token);
             functionalHud.Refresh();
@@ -127,7 +127,7 @@ namespace Aetheria.PetArena.Presentation
                 if (functionalSession.RequiresReconnect) view = (await functionalSession.ReconnectAsync(token)).Coop;
                 view = (await functionalSession.GuardAsync(token)).Coop;
                 functionalHud.Refresh();
-                if (root.Q(cue) != null) throw new InvalidOperationException("An ordinary Guard mounted the Ultimate cue.");
+                if (root.Q(cue) != null) throw new InvalidOperationException("An ordinary Guard mounted the Ultimate card.");
                 guards++;
             }
             if (view.Terminal || !view.Own.UltimateReady)
@@ -139,14 +139,23 @@ namespace Aetheria.PetArena.Presentation
             var receipt = await functionalSession.UltimateAsync(token);
             view = receipt.Coop;
             functionalHud.Refresh();
-            var label = root.Q<Label>(cue);
+            var card = root.Q(cue);
+            var cardTitle = card?.Q<Label>("combat-cut-in-title")?.text;
+            var cardEyebrow = card?.Q<Label>(CombatCutInCatalog.EyebrowName)?.text;
+            var expectedTitle = CoopNativePresentation.AbilityTitle(view, "ultimate",
+                view.Abilities.Single(skill => skill.Kind == "ultimate"));
+            var expectedEyebrow = (view.Own.Rank == "S"
+                ? CampaignLocale.Text("battle.signature_ultimate", "Signature Ultimate")
+                : CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill")).ToUpperInvariant();
             if (!receipt.HasCommittedUltimate || string.IsNullOrEmpty(receipt.ReceiptId) ||
-                view.Version != prior.Version + 1 || label == null ||
-                label.text != CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill") ||
-                label.pickingMode != PickingMode.Ignore || Time.timeScale != timeScale)
-                throw new InvalidOperationException("The committed Ultimate was not presented with the expected HUD and deadline behavior.");
+                view.Version != prior.Version + 1 || card == null || cardTitle != expectedTitle ||
+                cardEyebrow != expectedEyebrow ||
+                card.pickingMode != PickingMode.Ignore || Time.timeScale != timeScale)
+                throw new InvalidOperationException("The committed Ultimate was not presented with the expected card and deadline behavior.");
             functionalHud.enabled = true;
             Debug.developerConsoleVisible = false;
+            // Let the card's short entrance settle before the evidence frame.
+            await Task.Delay(260, token);
             await CaptureNative("ultimate-solo-02-committed.png");
             functionalHud.enabled = false;
 
@@ -169,7 +178,8 @@ namespace Aetheria.PetArena.Presentation
             var evidence = new UltimateEvidence {
                 matchId = matchId, configDigest = view.ConfigDigest, contentHash = view.ContentHash,
                 pet = prior.Own.PetId, ability = prior.Abilities.Single(skill => skill.Kind == "ultimate").Id,
-                receiptId = receipt.ReceiptId, hudLabel = label.text, guardTurns = guards,
+                receiptId = receipt.ReceiptId, hudLabel = cardTitle, cardEyebrow = cardEyebrow,
+                eyebrow = CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill"), guardTurns = guards,
                 beforeVersion = checked((int)prior.Version), version = checked((int)view.Version),
                 refreshedVersion = checked((int)restored.Version),
                 rageBefore = prior.Own.Rage, rageAfter = view.Own.Rage,

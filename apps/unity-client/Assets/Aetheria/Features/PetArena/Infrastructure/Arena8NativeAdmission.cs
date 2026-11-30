@@ -55,7 +55,15 @@ namespace Aetheria.PetArena.Infrastructure
         // a fresh ticket must still address the original match and boot incarnation.
         public async Task<AdmissionTicket> TicketAsync(CancellationToken cancellation = default)
         {
-            var response = await allocate(cancellation).ConfigureAwait(false);
+            Arena8NativeAllocation response;
+            try { response = await allocate(cancellation).ConfigureAwait(false); }
+            catch (Wave1ApiException failure)
+            {
+                // Preserve the admission boundary without exposing the HTTP body or session metadata.
+                Console.Error.WriteLine("Native admission request rejected (HTTP " + failure.Status + ").");
+                throw new NativeFailure(failure.Status == 401 || failure.Status == 403
+                    ? Failure.Authentication : Failure.AdmissionUnavailable);
+            }
             var scope = Scope.Parse(response, DateTimeOffset.UtcNow, expectedRuleset);
             if (scope.WssOrigin != WssOrigin || scope.HttpsOrigin != HttpsOrigin ||
                 scope.ClientBuild != ClientBuild || !scope.ContentHash.SequenceEqual(ContentHash) || scope.BootId != BootId || scope.MatchId != MatchId)

@@ -302,6 +302,9 @@ impl CoopRules {
             events,
         );
         let mut outcome = if has_sword {
+            if let Some(effects) = state.duel_effects.as_mut() {
+                effects[actor].sword_matches = effects[actor].sword_matches.saturating_add(1);
+            }
             self.resolve_normal_attack(state, actor, yields[TileKind::Sword.index()], rng)?
         } else {
             MatchOutcome {

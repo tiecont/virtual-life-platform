@@ -176,6 +176,19 @@ impl CoopRules {
         rng: &mut aetheria_game_core::TurnRng,
         feedback: &mut Vec<Value>,
     ) -> Result<aetheria_game_core::Decision<CoopState>, aetheria_game_core::Error> {
+        if self.is_private_duel() {
+            return self.reduce_duel_receipt(state, command, rng, feedback);
+        }
+        self.reduce_receipt_turn(state, command, rng, feedback)
+    }
+
+    pub(super) fn reduce_receipt_turn(
+        &self,
+        state: &CoopState,
+        command: super::CoopCommand,
+        rng: &mut aetheria_game_core::TurnRng,
+        feedback: &mut Vec<Value>,
+    ) -> Result<aetheria_game_core::Decision<CoopState>, aetheria_game_core::Error> {
         let Some(policy) = &self.config.advanced_jewels else {
             return self.reduce_stamped(state, command.action, command.server_timestamp_ms, rng);
         };
@@ -197,7 +210,12 @@ impl CoopRules {
         let mut healing = [0; super::SEATS];
         let mut shields = [0; super::SEATS];
         let mut cells = observed.amplified_cells;
-        let mut armed = state.chill_reduction_pm.unwrap_or(0);
+        let mut armed = state
+            .duel_effects
+            .as_ref()
+            .and_then(|rows| rows[state.active_seat].chill_reduction_pm)
+            .or(state.chill_reduction_pm)
+            .unwrap_or(0);
         for entry in &decision.events {
             let Value::List(row) = entry else { continue };
             let [Value::Text(kind), seat, Value::Uint(value)] = row.as_slice() else {
@@ -396,6 +414,7 @@ impl CoopRules {
                         events,
                     );
                     if tier == 2
+                        && !self.is_private_duel()
                         && let Some((seat, ally)) =
                             state
                                 .participants
@@ -411,12 +430,11 @@ impl CoopRules {
                     }
                 }
                 TileKind::Frost => {
-                    state.chill_reduction_pm = Some(
-                        state
-                            .chill_reduction_pm
-                            .unwrap_or(0)
-                            .max(policy.frost_reduction_pm[tier]),
-                    );
+                    let chill = match state.duel_effects.as_mut() {
+                        Some(effects) => &mut effects[actor].chill_reduction_pm,
+                        None => &mut state.chill_reduction_pm,
+                    };
+                    *chill = Some(chill.unwrap_or(0).max(policy.frost_reduction_pm[tier]));
                 }
                 TileKind::Astral => upgrades += usize::from(policy.astral_upgrade_limits[tier]),
                 _ => unreachable!(),

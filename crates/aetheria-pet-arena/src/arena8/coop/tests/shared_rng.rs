@@ -231,6 +231,123 @@ fn same_warden_statistics_and_policy_apply_to_solo_and_coop() {
 }
 
 #[test]
+fn coalwhisk_casts_the_active_form_skill_at_its_trained_level() {
+    let rules = CoopRules::load_solo(BUNDLE, FIRE.into()).unwrap();
+    let mut seat = seats()[0].clone();
+    seat.pet_id = "fire-coalwhisk".into();
+    let base = SkillLevelBinding {
+        skill_id: "fire-coalwhisk-ember-lance".into(),
+        level: 2,
+    };
+    let nova = SkillLevelBinding {
+        skill_id: "fire-coalwhisk-ember-nova".into(),
+        level: 2,
+    };
+    let mut damage = Vec::new();
+    for (level, bindings, expected_level) in [
+        (19, vec![base.clone()], 2),
+        (20, vec![base.clone()], 2),
+        (40, vec![base.clone()], 1),
+        (40, vec![base.clone(), nova.clone()], 2),
+        (60, vec![base, nova], 1),
+    ] {
+        seat.level = level;
+        let loadout = ArtifactLoadout {
+            digest: ArtifactLoadout::digest(rules.digest(), &seat, &[]),
+            entries: Vec::new(),
+        };
+        let mut initial = rules.allocate_solo(seat.clone(), &loadout).unwrap();
+        rules.bind_skill_levels(&mut initial, &[bindings]).unwrap();
+        let mut stream = rng(0);
+        let mut started = rules
+            .reduce_stamped(&initial, CoopAction::Start, Some(1000), &mut stream)
+            .unwrap()
+            .state;
+        started.participants[0].mana = rules.config().resources.mana_cap;
+        started.participants[0].crit_rate_bp = 0;
+        let cast = rules
+            .reduce_stamped(&started, CoopAction::Skill, Some(1500), &mut stream)
+            .unwrap();
+        assert_eq!(cast.state.participants[0].skill_levels()[1], expected_level);
+        assert!(cast.state.participants[0].contribution_damage > 0);
+        damage.push(cast.state.participants[0].contribution_damage);
+    }
+    assert!(
+        damage[3] > damage[2],
+        "training must improve the Form II cast"
+    );
+}
+
+#[test]
+fn lantern_warden_executes_both_form_skills_in_a_complete_encounter() {
+    let mut bundle: Json = serde_json::from_slice(BUNDLE).unwrap();
+    let boss_id = "lantern-necropolis-warden";
+    let boss = bundle["bosses"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|boss| boss["id"] == boss_id)
+        .unwrap();
+    // A bounded engine test fixture allows both telegraphs to resolve before
+    // the encounter ends, without changing either authored ability's effect.
+    boss["maxHp"] = 300.into();
+    boss["attack"] = 1.into();
+    for skill in boss["formSkills"].as_array_mut().unwrap() {
+        skill["attackModel"]["baseDamage"] = 1.into();
+        skill["attackModel"]["perRoundDamage"] = 0.into();
+    }
+    let rules =
+        CoopRules::load_solo(&serde_json::to_vec(&bundle).unwrap(), boss_id.into()).unwrap();
+    let mut seat = seats()[0].clone();
+    seat.pet_id = "fire-coalwhisk".into();
+    seat.level = 40;
+    let loadout = ArtifactLoadout {
+        digest: ArtifactLoadout::digest(rules.digest(), &seat, &[]),
+        entries: Vec::new(),
+    };
+    let ready = rules.allocate_solo(seat, &loadout).unwrap();
+    let mut stream = rng(0);
+    let mut state = rules
+        .reduce_stamped(&ready, CoopAction::Start, Some(1000), &mut stream)
+        .unwrap()
+        .state;
+    let mut used = [false; 2];
+    for turn in 1..=100 {
+        if state.phase.terminal() {
+            break;
+        }
+        let phase = usize::from(state.boss.phase - 1);
+        let skill = rules.boss_form_skill(state.boss.phase).unwrap();
+        let action = if !used[phase] {
+            CoopAction::Guard
+        } else if rules.ability_ready(&state, 0, CoopAction::Skill) {
+            CoopAction::Skill
+        } else {
+            let (first, second) = rules.legal_swap(&state).unwrap();
+            CoopAction::Swap { first, second }
+        };
+        let decision = rules
+            .reduce_stamped(&state, action, Some(1000 + turn * 500), &mut stream)
+            .unwrap();
+        if decision
+            .events
+            .contains(&event(&skill.id, None, u64::from(state.boss.phase)))
+        {
+            assert_eq!(
+                decision
+                    .events
+                    .contains(&event("vulnerability", Some(0), 350)),
+                phase == 1
+            );
+            used[phase] = true;
+        }
+        state = decision.state;
+    }
+    assert_eq!(used, [true, true]);
+    assert_eq!(state.phase, CoopPhase::Won);
+}
+
+#[test]
 fn icarus_fire_zone_retains_combat_effect_and_never_mutates_board() {
     let rules = load();
     let mut stream = rng(0);
@@ -392,4 +509,141 @@ fn shared_rules_require_fifteen_seconds_and_preserve_historical_timeouts() {
         assert_eq!(parse(&shared), Err(ConfigError::Party));
         assert_eq!(parse(&historical).unwrap().party.turn_timeout_ms, duration);
     }
+}
+
+#[test]
+fn private_duel_binds_two_canonical_kits_and_commits_the_legal_reply() {
+    let original: Json = serde_json::from_slice(BUNDLE).unwrap();
+    let mut candidate = original.clone();
+    candidate["configId"] = json!("private-pet-duel-unit-proof");
+    candidate["damage"]["contributionScalePm"] = json!(3);
+    candidate["privateDuel"] = json!({
+        "petIds": ["water-dewskip", "ghost-wickrift"],
+        "level": 1,
+        "maxRounds": 24
+    });
+    let candidate_bytes = serde_json::to_vec(&candidate).unwrap();
+    let id = PrivateDuelConfig::ENCOUNTER_ID;
+    assert!(CoopRules::load_solo(BUNDLE, id.into()).is_err());
+    let rules = CoopRules::load_solo(&candidate_bytes, id.into()).unwrap();
+    assert_ne!(rules.digest(), parse(&original).unwrap().digest());
+    let ordinary = CoopRules::load_solo(BUNDLE, FIRE.into()).unwrap();
+    assert_ne!(
+        rules.ruleset().content_hash,
+        ordinary.ruleset().content_hash
+    );
+
+    for (mine, other) in [
+        ("water-dewskip", "ghost-wickrift"),
+        ("ghost-wickrift", "water-dewskip"),
+    ] {
+        let mine = SeatInput {
+            account: "pet-duel-player".into(),
+            pet_id: mine.into(),
+            owned_pet_instance_id: "owned-pet-duel-instance".into(),
+            level: 1,
+            artifact_power_pm: 0,
+        };
+        let loadout = ArtifactLoadout {
+            digest: ArtifactLoadout::digest(rules.digest(), &mine, &[]),
+            entries: Vec::new(),
+        };
+        let initial = rules.allocate_solo(mine.clone(), &loadout).unwrap();
+        let opponent = &initial.participants[1];
+        assert_eq!(initial.participants[0].pet_id, mine.pet_id);
+        assert_eq!(opponent.pet_id, other);
+        assert_eq!(opponent.max_hp, rules.config().pet(other).unwrap().max_hp);
+        for side in &initial.participants {
+            assert_eq!((side.level, side.mana, side.rage), (1, 0, 0));
+        }
+        let seed = SecretSeed::from_host_entropy([42; 32]);
+        let mut rng = seed.stream(Value::Text("private-duel".into()), 0).unwrap();
+        let start = rules
+            .reduce_stamped(&initial, CoopAction::Start, Some(1000), &mut rng)
+            .unwrap();
+        let (first, second) = rules.legal_swap(&start.state).unwrap();
+        let mut feedback = Vec::new();
+        let round = rules
+            .reduce_for_member_receipt(
+                &start.state,
+                CoopCommand {
+                    action: CoopAction::Swap { first, second },
+                    server_timestamp_ms: Some(1500),
+                    board_motion: true,
+                },
+                &mut rng,
+                &mut feedback,
+            )
+            .unwrap();
+        assert_eq!(round.state.active_seat, 0);
+        assert_eq!(round.state.turn_index, 2);
+        assert_eq!(round.state.round_index, 2);
+        assert_eq!(round.state.turn_started_ms, Some(1500));
+        assert_eq!(feedback.len(), 2);
+        for (seat, entry) in feedback.iter().enumerate() {
+            let Value::List(row) = entry else {
+                panic!("missing ordered action")
+            };
+            assert_eq!(row[0], Value::Text("duel-action-v1".into()));
+            assert_eq!(row[1], Value::Uint(seat as u64));
+            assert_eq!(row[2], Value::Text("swap".into()));
+            assert!(matches!(row[7], Value::Text(_)));
+        }
+        let restored: CoopState =
+            serde_json::from_slice(&serde_json::to_vec(&round.state).unwrap()).unwrap();
+        assert_eq!(state_digest(&restored), state_digest(&round.state));
+        rules.validate(&restored).unwrap();
+        assert!(
+            !round
+                .projections
+                .contains(&ProjectionIntent::ParticipantChanged(1))
+        );
+
+        for left_loses_health in [Some(true), Some(false), None] {
+            let mut deciding = start.state.clone();
+            deciding.active_seat = 1;
+            deciding.round_index = 24;
+            if let Some(left) = left_loses_health {
+                let seat = if left { 0 } else { 1 };
+                deciding.participants[seat].hp /= 2;
+            }
+            rules.project_duel_opponent(&mut deciding);
+            let stream = || {
+                seed.stream(Value::Text("private-duel-cap".into()), 0)
+                    .unwrap()
+            };
+            let mut roll = stream();
+            let outcome = rules
+                .reduce_observed(
+                    &deciding,
+                    CoopAction::EndTurn,
+                    Some(1500),
+                    &mut roll,
+                    &mut TurnObservation::default(),
+                )
+                .unwrap();
+            let won = match left_loses_health {
+                Some(value) => !value,
+                None => stream().below(2).unwrap() == 0,
+            };
+            assert_eq!(
+                outcome.state.phase,
+                if won { CoopPhase::Won } else { CoopPhase::Lost }
+            );
+            assert!(outcome.state.participants.iter().all(|seat| seat.alive));
+            assert_eq!(outcome.state.turn_deadline_ms, None);
+            rules.validate(&outcome.state).unwrap();
+            if left_loses_health.is_some() {
+                let mut incorrect = outcome.state;
+                incorrect.phase = if won { CoopPhase::Lost } else { CoopPhase::Won };
+                assert!(rules.validate(&incorrect).is_err());
+            }
+        }
+    }
+
+    candidate["privateDuel"]["petIds"][1] = json!("electric-zipspool");
+    assert!(
+        parse(&candidate).is_err(),
+        "the canonical rage transfer needs an ally"
+    );
 }

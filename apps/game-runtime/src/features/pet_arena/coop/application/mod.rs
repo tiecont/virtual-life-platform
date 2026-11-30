@@ -58,7 +58,9 @@ impl NativeGame for Rules {
         };
         let mut command = CoopCommand::new(action);
         if kind == MOTION_INTENT_KIND {
-            if !matches!(action, CoopAction::Swap { .. }) || !self.engine().config().shared_jewel_rng() {
+            if !matches!(action, CoopAction::Swap { .. })
+                || !self.engine().config().shared_jewel_rng()
+            {
                 return Err(Error::Invalid);
             }
             command.board_motion = true;

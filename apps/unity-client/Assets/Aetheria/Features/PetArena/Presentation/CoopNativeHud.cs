@@ -1,5 +1,6 @@
 using System.Linq;
 using System;
+using System.Collections.Generic;
 using Aetheria.Networking;
 using Aetheria.PetArena.Vfx;
 using Aetheria.PetArena.Infrastructure;
@@ -35,14 +36,13 @@ namespace Aetheria.PetArena.Presentation
         private string exitLabel;
         private CoopNativeView previous;
         private uint presentationAdmission;
-        private Label ultimateCue;
-        private float ultimateCueUntil;
+        private readonly Queue<CombatCutInModel> cutInQueue = new();
+        private CombatCutIn combatCutIn;
         private ArenaAudioDirector battleAudio;
         private CoopJewelHudEffects jewelEffects;
         private CoopFireZoneHudEffects fireZoneEffects;
         private CoopBoardMotion boardMotion;
         private int jewelFeedbackSpeed = 1;
-        private const string JewelSpeedPreference = "aetheria.campaign.jewel_feedback_speed";
         public void SetRewardLoader(Func<Task<CoopLobbyClient.Reward>> loader) =>
             SetSettlementLoader(loader == null ? null : async () => (await loader()).Summary);
 
@@ -71,7 +71,7 @@ namespace Aetheria.PetArena.Presentation
             jewelEffects?.Clear();
             fireZoneEffects?.Clear();
             boardMotion?.Clear();
-            jewelFeedbackSpeed = PlayerPrefs.GetInt(JewelSpeedPreference, 1) == 2 ? 2 : 1;
+            jewelFeedbackSpeed = (CoopWorldEntry.IsAlphaCampaign ? AlphaPlayerPresentation.Current.speed : PlayerPrefs.GetInt(AlphaPlayerPresentation.SpeedPreference, 1)) == 2 ? 2 : 1;
             feedback = null;
             recovering = false;
             leaving = false;
@@ -99,7 +99,11 @@ namespace Aetheria.PetArena.Presentation
             Refresh();
         }
 
-        private void OnDisable() => CancelCombatBeat();
+        private void OnDisable()
+        {
+            CancelCombatBeat();
+            ClearUltimateCue();
+        }
 
         private void OnDestroy()
         {
@@ -118,12 +122,6 @@ namespace Aetheria.PetArena.Presentation
             jewelEffects?.Update(Time.unscaledDeltaTime, jewelFeedbackSpeed, reducedMotion);
             if (reducedMotion || session?.RemainingTurnMilliseconds <= CombatInputReserveMs) boardMotion?.Clear();
             else boardMotion?.Update(Time.unscaledDeltaTime, jewelFeedbackSpeed);
-            if (ultimateCue != null)
-            {
-                var left = ultimateCueUntil - Time.unscaledTime;
-                if (left <= 0) ClearUltimateCue();
-                else ultimateCue.style.opacity = WorldPresentationSettings.ReducedMotion ? 1 : Mathf.Min(1, left / .2f);
-            }
             var view = session?.State?.Coop;
             if (view == null) return;
             var remaining = session.RemainingTurnMilliseconds;
@@ -131,7 +129,7 @@ namespace Aetheria.PetArena.Presentation
             if (turnHeader != null && view.Version == renderedVersion && seconds != renderedSeconds)
             {
                 renderedSeconds = seconds;
-                turnHeader.text = CoopNativePresenter.TurnLabel(view, remaining);
+                turnHeader.text = BattleTurnLabel(view, remaining);
             }
             if (ExternallyDriven || recovering || leaving || submitting) return;
             var expired = remaining == 0;
@@ -200,24 +198,25 @@ namespace Aetheria.PetArena.Presentation
                 !WorldPresentationSettings.ReducedMotion;
             var playJewelFeedback = previous != null && view.Version > previous.Version &&
                 view.Version - previous.Version == 1 && state.ReceiptId != null && view.JewelFeedback.Count > 0;
+            var showUltimate = false;
+            var showTransformation = false;
             if (previous != null && view.Version > previous.Version)
             {
                 selected = -1;
                 feedback = null;
-                ClearUltimateCue();
                 if (view.Version - previous.Version == 1 && state.ReceiptId != null && state.HasCommittedUltimate)
-                    ultimateCueUntil = Time.unscaledTime + 1.5f;
+                    showUltimate = true;
+                showTransformation = view.BossState.Phase > previous.BossState.Phase;
                 if (view.Terminal)
                 {
                     battleAudio?.SetCombatScore(ArenaCombatScore.None);
                     if (!previous.Terminal)
                         battleAudio?.Play(view.Phase == "won" ? ArenaAudioCue.Victory : ArenaAudioCue.Defeat);
                 }
-                else if (view.BossState.Phase > previous.BossState.Phase)
+                else if (showTransformation)
                 {
                     feedback = "The Boss transformed";
                     battleAudio?.SetCombatScore(ArenaCombatScore.BossPhaseTwo);
-                    battleAudio?.Play(ArenaAudioCue.BossWarning);
                 }
                 else
                 {
@@ -255,6 +254,8 @@ namespace Aetheria.PetArena.Presentation
             renderedVersion = view.Version;
             renderedSubmitting = submitting;
             Render(view);
+            if (showUltimate) ShowUltimateCutIn(view);
+            if (showTransformation) ShowTransformationCutIn(view);
             var target = document != null ? document.rootVisualElement : null;
             bool animated = false;
             if (playBoardMotion && target != null && !(session.RemainingTurnMilliseconds <= CombatInputReserveMs))
@@ -303,6 +304,7 @@ namespace Aetheria.PetArena.Presentation
         {
             var view = state.Coop;
             if (root == null || before == null || view.Terminal || WorldPresentationSettings.ReducedMotion ||
+                (CoopWorldEntry.IsAlphaCampaign && !AlphaPlayerPresentation.Current.effects) ||
                 view.Version != session?.State?.Version) return;
             bool activation = state.HasCommittedFireZone && view.FireZoneCells.Count > 0;
             var cells = activation ? view.FireZoneCells.ToArray() : before.FireZoneCells.Except(view.FireZoneCells).ToArray();
@@ -381,7 +383,7 @@ namespace Aetheria.PetArena.Presentation
             {
                 body.Clear();
                 for (var index = target.childCount - 1; index >= 0; index--)
-                    if (target[index] != body) target.RemoveAt(index);
+                    if (target[index] != body && target[index].name != CombatCutInCatalog.OverlayName) target.RemoveAt(index);
             }
 
             var remaining = session?.RemainingTurnMilliseconds;
@@ -390,10 +392,10 @@ namespace Aetheria.PetArena.Presentation
             if (renderedExpired) selected = -1;
             var presentation = CoopNativePresentation.Build(view, Select, Cast, selected,
                 inputAvailable: session == null || CanSubmit && !renderedExpired);
+            ApplyAlphaCampaignPortraits(presentation, view);
             turnHeader = presentation.Q<Label>(CoopNativePresentation.TurnName);
-            turnHeader.text = CoopNativePresenter.TurnLabel(view, remaining);
+            turnHeader.text = BattleTurnLabel(view, remaining);
             turnHeader.AddToClassList("battle-turn");
-            if (view.HasAdvancedJewels) AddJewelSpeedControl(turnHeader);
             target.Insert(0, turnHeader);
             body.Add(presentation);
             var status = view.Terminal ? (view.Phase == "won" ? "Victory" : "Defeat") : feedback;
@@ -430,65 +432,66 @@ namespace Aetheria.PetArena.Presentation
             }
             if (returnToHub != null || session != null) target.Add(BuildFooter(view));
             SizeBattle(body);
-            if (ultimateCueUntil > Time.unscaledTime) MountUltimateCue(target);
             if (requestReward) _ = ReadRewardAsync();
         }
 
-        private void MountUltimateCue(VisualElement target)
+        // The committed Ultimate receipt resolves the card; presentation only.
+        private void ShowUltimateCutIn(CoopNativeView view)
         {
-            if (ultimateCue == null)
-            {
-                ultimateCue = new Label(CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill"))
-                {
-                    name = "coop-ultimate-cue",
-                    pickingMode = PickingMode.Ignore
-                };
-                CampaignLocale.ApplyFont(ultimateCue);
-                var style = ultimateCue.style;
-                style.position = Position.Absolute;
-                style.left = new Length(25, LengthUnit.Percent);
-                style.right = new Length(25, LengthUnit.Percent);
-                style.bottom = 64;
-                style.backgroundColor = new Color(.09f, .07f, .17f, .96f);
-                style.color = new Color(1f, .9f, .67f);
-                style.paddingTop = 8;
-                style.paddingBottom = 8;
-                style.unityTextAlign = TextAnchor.MiddleCenter;
-                style.unityFontStyleAndWeight = FontStyle.Bold;
-            }
-            target.Add(ultimateCue);
+            var own = view.Own;
+            var ability = view.Abilities?.FirstOrDefault(entry => entry.Kind == "ultimate");
+            var title = ability != null ? CoopNativePresentation.AbilityTitle(view, "ultimate", ability) : CoopNativePresentation.ActionName("ultimate");
+            var element = CoopNativePresentation.PetElement(own.PetId);
+            var name = !string.IsNullOrWhiteSpace(alphaPet?.name) ? alphaPet.name
+                : !string.IsNullOrWhiteSpace(own.Name) ? own.Name : Title(own.PetId, "Your Pet");
+            var rank = own.Rank ?? alphaPet?.rank;
+            var cardArt = CombatCutInCatalog.SignatureArt(own.PetId, ability?.Id, rank);
+            var portrait = cardArt ?? AlphaCampaignPortraits.Race(own.PetId, own.Form);
+            var detail = element == null ? $"Lv {own.Level}" : $"Lv {own.Level} · {CoopNativePresentation.ElementName(element)}";
+            if (CombatCutInCatalog.IsSignature(rank) && cardArt == null) detail += " · Signature artwork pending";
+            QueueCutIn(CombatCutInCatalog.Ultimate(name, title, element, detail, portrait, null, rank));
         }
+
+        // The engine durably commits the form change; the card narrates it.
+        private void ShowTransformationCutIn(CoopNativeView view)
+        {
+            var element = OpponentElement(view.BossId);
+            var name = Title(ScoutId(view.BossId), "Opponent");
+            QueueCutIn(CombatCutInCatalog.Transformation(
+                name, CampaignLocale.Text("battle.form_two", "Form II"), element,
+                CoopNativePresentation.ElementName(element) + " · " + CampaignLocale.Text("battle.form_change", "Form Change"),
+                AlphaCampaignPortraits.Warden(view.BossId, view.BossState.Phase)));
+        }
+
+        private void QueueCutIn(CombatCutInModel model)
+        {
+            cutInQueue.Enqueue(model);
+            if (combatCutIn == null) PlayNextCutIn();
+        }
+
+        private void PlayNextCutIn()
+        {
+            combatCutIn = null;
+            var target = document != null ? document.rootVisualElement : null;
+            if (target == null || !cutInQueue.TryDequeue(out var model)) return;
+            if (model.Kind == CombatCutInKind.Transformation && previous?.Terminal == false)
+                battleAudio?.Play(ArenaAudioCue.BossWarning);
+            combatCutIn = CombatCutIn.Show(target, model, WorldPresentationSettings.ReducedMotion, PlayNextCutIn);
+        }
+
+        private static string ScoutId(string bossId) =>
+            bossId != null && bossId.EndsWith("-regular", StringComparison.Ordinal)
+                ? bossId.Substring(0, bossId.Length - "-regular".Length) + "-scout" : bossId;
 
         private void ClearUltimateCue()
         {
-            ultimateCue?.RemoveFromHierarchy();
-            ultimateCue = null;
-            ultimateCueUntil = 0;
+            cutInQueue.Clear();
+            combatCutIn?.Dispose();
+            combatCutIn = null;
         }
 
         private static void SizeBattle(ScrollView scroll) =>
             BattleScreenLayout.Size(scroll, scroll.contentViewport.contentRect.size, fillViewport: false);
-
-        private void AddJewelSpeedControl(VisualElement header)
-        {
-            string SpeedLabel() => jewelFeedbackSpeed == 2
-                ? CampaignLocale.Text("battle.speed_2x", "Speed ×2")
-                : CampaignLocale.Text("battle.speed_1x", "Speed ×1");
-            var control = new Button { name = "coop-jewel-speed", text = SpeedLabel() };
-            control.clicked += () =>
-            {
-                jewelFeedbackSpeed = jewelFeedbackSpeed == 1 ? 2 : 1;
-                PlayerPrefs.SetInt(JewelSpeedPreference, jewelFeedbackSpeed);
-                PlayerPrefs.Save();
-                control.text = SpeedLabel();
-            };
-            control.style.position = Position.Absolute;
-            control.style.right = 6;
-            control.style.top = control.style.bottom = 3;
-            control.style.marginTop = control.style.marginBottom = 0;
-            CampaignLocale.ApplyFont(control);
-            header.Add(control);
-        }
 
         private bool CanSubmit => session != null && !recovering && !leaving && !submitting &&
             !session.HasTransportFault && !session.HasPendingCommand;

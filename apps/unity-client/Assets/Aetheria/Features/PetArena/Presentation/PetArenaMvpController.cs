@@ -69,6 +69,7 @@ namespace Aetheria.PetArena.Presentation
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void OpenCampaignInPlayer()
         {
+            if (CoopWorldEntry.IsAlphaCampaign) return;
             if (!Application.isEditor && SceneManager.GetActiveScene().name == "AuroraBlockout" &&
                 (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("AETHERIA_WAVE1_API")) ||
                  !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("AETHERIA_ARENA8_API")) ||
@@ -78,6 +79,29 @@ namespace Aetheria.PetArena.Presentation
 
         private void Awake()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            bool duel = Array.IndexOf(Environment.GetCommandLineArgs(), "-aetheria-pet-b-duel") >= 0;
+            if (duel || PrivateDuelLayoutReview.IsRequested)
+            {
+                var camera = new GameObject("Private arena camera", typeof(Camera), typeof(AudioListener)).GetComponent<Camera>();
+                camera.transform.SetParent(transform, false);
+                camera.clearFlags = CameraClearFlags.SolidColor;
+                camera.backgroundColor = new Color32(29, 42, 49, 255);
+                camera.cullingMask = 0;
+                if (duel)
+                {
+                    campaignMode = true;
+                    var origin = Environment.GetEnvironmentVariable(Arena8CampaignScreen.NativeOriginVariable);
+                    gameObject.AddComponent<Arena8CampaignScreen>().Initialize(this, origin);
+                }
+                return;
+            }
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                OpenAlphaCampaignStage();
+                return;
+            }
+#endif
             properties = new MaterialPropertyBlock();
             runtimeMaterial = CreateRuntimeMaterial();
             if (CinderFilmRequested)
@@ -115,6 +139,22 @@ namespace Aetheria.PetArena.Presentation
                 campaignEnemyColor = Color.white;
                 gameObject.AddComponent<Wave1CampaignScreen>().Initialize(this, wave1Origin);
             }
+        }
+
+        private void OpenAlphaCampaignStage()
+        {
+            campaignMode = true;
+            playerRoot = new GameObject("Campaign Pet anchor").transform;
+            playerRoot.SetParent(transform, false);
+            playerRoot.localPosition = new Vector3(2.5f, 1.15f, 6.6f);
+            enemyRoot = new GameObject("Campaign opponent anchor").transform;
+            enemyRoot.SetParent(transform, false);
+            enemyRoot.localPosition = new Vector3(6.2f, 1.05f, 1.5f);
+            var camera = new GameObject("Campaign camera", typeof(Camera), typeof(AudioListener));
+            camera.tag = "MainCamera";
+            camera.transform.SetParent(transform, false);
+            var origin = Environment.GetEnvironmentVariable(Arena8CampaignScreen.NativeOriginVariable);
+            gameObject.AddComponent<Arena8CampaignScreen>().Initialize(this, origin);
         }
 
         public void PresentFixedNativeBattle(string mapId)
@@ -547,6 +587,9 @@ namespace Aetheria.PetArena.Presentation
 
         private void OnGUI()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (PrivateDuelLayoutReview.IsRequested) return;
+#endif
             if (CinderFilmRequested)
             {
                 DrawCinderFilmLabel();

@@ -16,6 +16,8 @@ import {createRequire} from 'node:module';
 import {prepareAdmissionTestTls} from './runtime-admission-test-tls.mjs';
 import {verifySoloCampaign} from './solo-water-campaign-probe.mjs';
 import {verifyAdvancedSoloJewel} from './solo-advanced-jewel-probe.mjs';
+import {installPrivateDuelRoster} from './private-pet-duel-config.mjs';
+import {privateDuelFixture,verifyPrivatePetDuel} from './private-pet-duel-probe.mjs';
 import {verifyTimedSoloPublication} from './solo-timed-publication-probe.mjs';
 import {pureSwap} from './coop-visible-kind-swap.mjs';
 import {verifyAdvancedCoopPublication} from './coop-advanced-publication-probe.mjs';
@@ -64,6 +66,8 @@ function legalSwap(board){
  throw Error('Committed board has no legal swap');
 }
 
+const privateDuel=process.argv.includes('--private-duel');
+assert.ok(!privateDuel||process.argv.length===3,'Run the private duel regression on its own');
 const waterCampaign=process.argv.includes('--water-campaign');
 const naturalCampaign=process.argv.includes('--natural-campaign');
 assert.ok(!(waterCampaign&&naturalCampaign),'Select only one solo campaign probe');
@@ -91,7 +95,7 @@ assert.ok(!(authoredRoutes&&(sharedMode||advancedCoop||advancedSolo||sharedAdmin
 assert.ok(!(advancedSolo&&(timedSolo||unchangedCandidate||process.argv.includes('--solo'))),'Select only one solo fixture');
 assert.ok(!(advancedCoop&&timedCoop),'Select one cooperative fixture');
 assert.ok(!(timedSolo&&(unchangedCandidate||process.argv.includes('--solo'))),'Select only one solo fixture');
-const solo=campaignSolo||sharedMode==='shared-solo'||Boolean(advancedSolo)||timedSolo||unchangedCandidate||process.argv.includes('--solo');
+const solo=privateDuel||campaignSolo||sharedMode==='shared-solo'||Boolean(advancedSolo)||timedSolo||unchangedCandidate||process.argv.includes('--solo');
 assert.ok(!(solo&&(timedCoop||advancedCoop)),'Select either a solo fixture or the timed cooperative fixture');
 const direct=Boolean(campaignMode)||solo||timedCoop||advancedCoop||process.argv.includes('--direct');
 const functional=Boolean(campaignMode)||solo||timedCoop||advancedCoop||process.argv.includes('--functional');
@@ -103,8 +107,8 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 process.chdir(root);
 const evidence=resolve(root,'artifacts/admin-publication');
 await mkdir(evidence,{recursive:true});
-const artifact=await mkdtemp(join(evidence,routeAdmin?'route-admin-':campaignMode?campaignMode+'-':sharedMode?sharedMode+'-':advancedSolo?'advanced-solo-'+advancedSolo+'-':advancedCoop?'advanced-coop-':naturalCampaign?'natural-campaign-':waterCampaign?'water-campaign-':timedSolo?'timed-solo-':timedCoop?'timed-coop-':solo?'solo-':functional?'functional-':'run-'));
-const facts={result:'FAIL',board:(routeAdmin?'route-admin':campaignMode??(sharedAdmin?'shared-admin':sharedMode))??(advancedSolo?'advanced-functional-solo-'+advancedSolo:advancedCoop?'advanced-functional-coop':naturalCampaign?'natural-functional-solo-campaign':waterCampaign?'unchanged-functional-solo-campaign':timedSolo?'timed-functional-solo':timedCoop?'timed-functional-coop':solo?'functional-solo':functional?'functional':'elemental'),operatorTransport:direct?'nest-http':'chromium',upgradedRuntime:historicalBinary!==undefined,revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scenarios:[],browserRequests:[],allocations:[]};
+const artifact=await mkdtemp(join(evidence,privateDuel?'private-duel-fixture-':routeAdmin?'route-admin-':campaignMode?campaignMode+'-':sharedMode?sharedMode+'-':advancedSolo?'advanced-solo-'+advancedSolo+'-':advancedCoop?'advanced-coop-':naturalCampaign?'natural-campaign-':waterCampaign?'water-campaign-':timedSolo?'timed-solo-':timedCoop?'timed-coop-':solo?'solo-':functional?'functional-':'run-'));
+const facts={result:'FAIL',board:(privateDuel?'private-duel-fixture':routeAdmin?'route-admin':campaignMode??(sharedAdmin?'shared-admin':sharedMode))??(advancedSolo?'advanced-functional-solo-'+advancedSolo:advancedCoop?'advanced-functional-coop':naturalCampaign?'natural-functional-solo-campaign':waterCampaign?'unchanged-functional-solo-campaign':timedSolo?'timed-functional-solo':timedCoop?'timed-functional-coop':solo?'functional-solo':functional?'functional':'elemental'),operatorTransport:direct?'nest-http':'chromium',upgradedRuntime:historicalBinary!==undefined,revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scenarios:[],browserRequests:[],allocations:[]};
 function mark(scenario,details){
  facts.scenarios.push({scenario,details});
  console.log(JSON.stringify({scenario,details}));
@@ -123,7 +127,7 @@ const bindErrors=[];
 tracingChannel('net.server.listen').error.subscribe(({error})=>{
  if(error?.port===nativePort)bindErrors.push({code:error.code,syscall:error.syscall,port:error.port});
 });
-const binary=resolve('artifacts/rust/target/debug/aetheria-game-runtime'),ruleset='arena8-coop-pve';
+const binary=resolve(privateDuel&&process.env.AETHERIA_PRIVATE_DUEL_RUNTIME||'artifacts/rust/target/debug/aetheria-game-runtime'),ruleset='arena8-coop-pve';
 const directory=await mkdtemp(join(artifact,'tls-disposable-'));
 let browser,page,nextProcess,logFile,connections=[];
 const schema='coop_process_'+randomUUID().replaceAll('-',''),role='coop_runtime_'+randomUUID().replaceAll('-',''),password=randomBytes(32).toString('hex');
@@ -147,14 +151,16 @@ try{
  await admin.query('ALTER ROLE '+identifier(role)+' IN DATABASE '+identifier(database)+' SET search_path TO '+identifier(schema));
  const tls=await prepareAdmissionTestTls(directory,pool);await tls.enable();
  const runtime=new URL(process.env.TEST_DATABASE_URL);runtime.username=role;runtime.password=password;
- const seedPath=authoredRoutes||sharedMode||sharedAdmin?'config/gameplay/arena8-coop-shared-rng-v1.candidate.json':advanced?'config/gameplay/arena8-coop-advanced-v1.candidate.json':timedSolo||timedCoop?'config/gameplay/arena8-coop-functional-v2.candidate.json':functional?'config/gameplay/arena8-coop-functional-v1.candidate.json':'config/gameplay/arena8-coop-v2.seed.json';
+ const seedPath=privateDuel||authoredRoutes||sharedMode||sharedAdmin?'config/gameplay/arena8-coop-shared-rng-v1.candidate.json':advanced?'config/gameplay/arena8-coop-advanced-v1.candidate.json':timedSolo||timedCoop?'config/gameplay/arena8-coop-functional-v2.candidate.json':functional?'config/gameplay/arena8-coop-functional-v1.candidate.json':'config/gameplay/arena8-coop-v2.seed.json';
  const seedBytes=await readFile(seedPath);
  const shared=JSON.parse(seedBytes);
  const seed=authoredRoutes?routeCandidate(shared,...await Promise.all([
   'specs/pet-arena/campaign-v4-content.json','config/gameplay/candidates/map-encounters.json',
  ].map(async path=>JSON.parse(await readFile(path,'utf8'))))):shared;
  const boss=seed.bosses.find(value=>value.mapId==='cinder-terraces');
- if(timedCoop){
+ if(privateDuel){
+  privateDuelFixture(seed);
+ }else if(timedCoop){
   // Only this disposable copy uses reachable victory and defeat conditions.
   // Preserve the authored deadlines and uncapped rounds for both encounters.
   const water=seed.bosses.find(value=>value.mapId==='tideglass-lagoon');
@@ -195,7 +201,7 @@ try{
  }
  const validator=new EngineGameplayBundleValidator(binary);
  const baseline=advanced&&!authoredRoutes?JSON.parse(await readFile('config/gameplay/arena8-coop-functional-v2.candidate.json','utf8')):seed;
- const installed=await installGameplayConfig(pool,ruleset,baseline,validator,'system:disposable-admin-ab-fixture');
+ const installed=await installGameplayConfig(pool,ruleset,baseline,validator,privateDuel?'system:private-duel-regression-fixture':'system:disposable-admin-ab-fixture');
  assert.equal(installed.version,1);
  const operatorPassword='synthetic-local-ab-operator-only',operatorSecret='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',operatorKey=randomBytes(32).toString('hex');
  const bootstrapTime=Date.now()-60000;
@@ -209,7 +215,7 @@ try{
  const configForRuntime=()=>readConfig({
   NODE_ENV:'test',DATABASE_URL:address.toString(),SESSION_SECRET:sessionSecret,
   ADMIN_ORIGIN:adminOrigin,OPERATOR_AUTH_KEY:operatorKey,
-  LOCAL_COOP_ROOMS:campaignSolo?'0':'1',LOCAL_COOP_NATIVE:campaignSolo?'0':'1',GAMEPLAY_CONFIG_VALIDATOR_BINARY:binary,
+  LOCAL_COOP_ROOMS:campaignSolo||privateDuel?'0':'1',LOCAL_COOP_NATIVE:campaignSolo||privateDuel?'0':'1',GAMEPLAY_CONFIG_VALIDATOR_BINARY:binary,
   LOCAL_ARENA8_NATIVE_BINARY:runtimeBinary,LOCAL_ARENA8_NATIVE_DATABASE_URL:runtime.toString(),
   ...(historicalBinary?{LOCAL_COOP_HISTORICAL_RUNTIME_BINARY:historicalBinary}:{}),
   LOCAL_ARENA8_NATIVE_DB_ROLE:role,LOCAL_ARENA8_NATIVE_CA_FILE:tls.caFile,
@@ -220,8 +226,9 @@ try{
  });
  async function startApi(){
   const config=configForRuntime();
-  app=await createApp(config,pool,false,solo?{...(naturalCampaign||campaignMode?{petArenaWave1:{enabled:true}}:{}),petArtifacts:{enabled:unchangedCandidate||Boolean(campaignMode)},petArena8Native:{
-   enabled:true,binary:runtimeBinary,databaseUrl:runtime.toString(),role,caFile:tls.caFile,
+  const wave1Enabled=privateDuel||naturalCampaign||Boolean(campaignMode);
+  app=await createApp(config,pool,false,solo?{...(wave1Enabled?{petArenaWave1:{enabled:true}}:{}),petArtifacts:{enabled:privateDuel||unchangedCandidate||Boolean(campaignMode)},petArena8Native:{
+   enabled:true,...(privateDuel?{privateDuel:true}:{}),binary:runtimeBinary,databaseUrl:runtime.toString(),role,caFile:tls.caFile,
    storageKey:config.LOCAL_ARENA8_NATIVE_STORAGE_KEY,storageKeyId:config.LOCAL_ARENA8_NATIVE_STORAGE_KEY_ID,
    httpsOrigin:nativeOrigin,certFile:config.LOCAL_ARENA8_NATIVE_TLS_CERT_FILE,keyFile:config.LOCAL_ARENA8_NATIVE_TLS_KEY_FILE,
   }}:campaignMode?{petArenaWave1:{enabled:true},petArtifacts:{enabled:true}}:{});
@@ -552,18 +559,29 @@ try{
   mark('Pet stats and growth, Frost limits and first-clear rewards survived publication and audited rollback',{pet:icarus.id,coins,publishedVersion:created.version,restoredVersion:rolled.version});
   mark('shared nine weights, fixed Boss attack and matrix through Chromium, engine and PostgreSQL',{weight,digest:checked.contentDigest,invalidDiagonalStatus:422,originalDigest:installed.digest});
  }else{
- const A=unchangedCandidate?{version:installed.version,digest:installed.digest,bundle:seed}:await publish('A');
+ const A=privateDuel||unchangedCandidate?{version:installed.version,digest:installed.digest,bundle:seed}:await publish('A');
  let addressIndex=1;
- async function guest(name,petId){
+ async function guest(name,petId,duelRoster=null){
   const response=await app.http.inject({method:'POST',url:'/v1/session/guest',remoteAddress:'127.214.1.'+addressIndex++,headers:{origin},payload:{requestId:randomUUID(),displayName:name,avatarKey:'mint'}});
   assert.equal(response.statusCode,201,JSON.stringify(response.json()));
   const body=response.json(),accountId=body.profile.id;
   const auth={cookie:String(response.headers['set-cookie']).split(';')[0],csrf:body.csrfToken,accountId,petId};
-  if(campaignMode){
+  if(campaignMode||duelRoster){
    const state=await app.http.inject({url:'/v1/pets/wave1/state',headers:{cookie:auth.cookie}});
    assert.equal(state.statusCode,200,state.body);
-   const owned=state.json().pets.find(row=>row.petId===petId);
-   assert.equal(owned?.level,1);
+   assert.equal(state.headers['cache-control'],'private, no-store');
+   const {pets}=state.json();
+   assert.ok(Array.isArray(pets),'Wave 1 response must expose the authenticated Pet collection');
+   const owned=pets.find(row=>row.petId===petId);
+   assert.equal(owned?.level,duelRoster?.level??1);
+   if(duelRoster)for(const id of duelRoster.petIds){
+    const matches=pets.filter(pet=>pet.petId===id);
+    assert.equal(matches.length,1,'Expected one owned instance in first roster for '+id);
+    const [pet]=matches;
+    assert.equal(pet.level,duelRoster.level);
+    assert.ok(typeof pet.name==='string'&&pet.name.length>0);
+    assert.match(pet.ownedPetInstanceId,/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
+   }
    return {...auth,instanceId:owned.ownedPetInstanceId};
   }
   if(naturalCampaign)return auth;
@@ -582,7 +600,7 @@ try{
   return send();
  }
  const get=(auth,url)=>app.http.inject({url,headers:{cookie:auth.cookie}});
- const pets=campaignSolo?['water-dewskip']:campaignCoop?['water-dewskip','ground-clodkin','fire-coalwhisk','water-dewskip']
+ const pets=privateDuel?seed.privateDuel.petIds:campaignSolo?['water-dewskip']:campaignCoop?['water-dewskip','ground-clodkin','fire-coalwhisk','water-dewskip']
  :sharedMode==='shared-solo'||timedSolo||advancedSolo?['fire-coalwhisk']:unchangedCandidate?['water-dewskip','ground-clodkin']:['fire-coalwhisk','water-dewskip','fire-coalwhisk','ground-clodkin'],members=[];
  for(const [index,pet] of pets.entries())members.push(await guest('QA seat '+(index+1),pet));
  const host=members[0];
@@ -603,7 +621,7 @@ try{
   mark('Achievement Points gate used the active Admin version',{version:version.version,points,requiredPoints:eligibility.requiredPoints,eligible:allowed,createStatus:result?.statusCode});
   return result?.json();
  }
- if(!campaignMode&&!unchangedCandidate&&!timedSolo&&!advancedSolo&&sharedMode!=='shared-solo')await grant(host,timedCoop?6000:5250);
+ if(!privateDuel&&!campaignMode&&!unchangedCandidate&&!timedSolo&&!advancedSolo&&sharedMode!=='shared-solo')await grant(host,timedCoop?6000:5250);
  const caPem=await readFile(tls.caFile,'utf8');
  async function prepareRoom(version,room){
   if(!room){
@@ -624,12 +642,12 @@ try{
   }
   return room;
  }
- async function soloAdmission(input){
-  const result=await post(host,'/v1/pets/wave-a/arena8/native/allocate',input);
+ async function soloAdmission(input,owner=host){
+  const result=await post(owner,'/v1/pets/wave-a/arena8/native/allocate',input);
   assert.equal(result.statusCode,200,JSON.stringify(result.json()));
   const value=result.json();
   assert.equal(value.ruleset,'arena8-functional-pve');
-  assert.equal(value.principal,host.accountId);
+  assert.equal(value.principal,owner.accountId);
   return value;
  }
  const startRoom=(room,requestId)=>post(host,'/v1/coop/rooms/'+room.roomId+'/start',{requestId});
@@ -652,7 +670,7 @@ try{
  }
   async function freshTicket(match,seat){
   if(solo){
-   const ticket=match.admission??await soloAdmission(match.input);
+   const ticket=match.admission??await soloAdmission(match.input,match.host);
    match.admission=undefined;
    assert.equal(ticket.matchId,match.row.match_id);
    return {value:ticket.ticket,build:ticket.clientBuild,expiresAt:Date.parse(ticket.expiresAt),url:ticket.wssUrl};
@@ -698,6 +716,10 @@ try{
    ws.send(envelope(10,helloMessage(ticket.value,content,ticket.build),id,1));
    const hello=await next();
    assert.equal(hello.body.case,'hello');
+   if(privateDuel){
+    assert.equal(Buffer.from(hello.body.value.runtimeBootId).toString('hex'),match.row.boot_id.replaceAll('-',''));
+    assert.equal(Buffer.from(hello.body.value.contentHash).toString('hex'),match.row.content_hash);
+   }
    return {ws,next,sequence:2,expiresAt:ticket.expiresAt};
   }catch(error){ws.terminate();throw error;}
  }
@@ -730,7 +752,7 @@ try{
   }
   const session=Buffer.from(sessionId.replaceAll('-',''),'hex');
   const intent=action?JSON.stringify({epoch:1,action}):'';
-  const kind=action?'arena8-coop.intent.v1':'arena8-coop.view.v1';
+  const kind=privateDuel&&action?.kind==='swap'?'arena8-coop.motion-intent.v1':action?'arena8-coop.intent.v1':'arena8-coop.view.v1';
   connection.ws.send(envelope(11,intentMessage(session,expectedVersion,intent,kind),id,connection.sequence++));
   for(let i=0;i<16;i++){
    const response=await connection.next();
@@ -890,7 +912,15 @@ try{
   mark('all four receipts used the material award pinned at allocation',{version:match.version.version,materials:match.version.fields.materials});
   mark('disposable match settled to free the local runtime listener',{matchId:match.row.match_id,canonicalVersion:response.version});
  }
- if(unchangedCandidate){
+ if(privateDuel){
+  await verifyPrivatePetDuel({
+   pool, published:A, verdict:await validator.validate(ruleset,seed), members, connections,
+   post, soloAdmission, native, closeMatch, legalSwap, mark,
+  });
+  await installPrivateDuelRoster(pool,A.bundle.privateDuel);
+  await guest('Arena Guest 000001',A.bundle.privateDuel.petIds[0],A.bundle.privateDuel);
+  mark('First authenticated roster includes both private duel choices at the published level', {petIds:A.bundle.privateDuel.petIds});
+ }else if(unchangedCandidate){
   async function replaceActive(mapId){
    const active=await dbActive();
    const replacement=globalThis.structuredClone(A.bundle);

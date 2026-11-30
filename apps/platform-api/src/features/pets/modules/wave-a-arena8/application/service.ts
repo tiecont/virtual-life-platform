@@ -13,9 +13,10 @@ import {recordArena8MapClear} from '../../wave1/infrastructure/store';
 import {campaignRoute,isCampaignRoute} from '../../campaign-routes/domain/published-route';
 import {hasCampaignRouteClear,recordCampaignRouteClear,type RouteSettlementPin} from '../../campaign-routes/infrastructure/progress-store';
 import {
-  assertUuid,conflict,encounterPairComplete,forbidden,
+  PRIVATE_DUEL_ENCOUNTER,assertUuid,conflict,encounterPairComplete,forbidden,
   readOwnedArena8Allocation,type AllocateInput,
 } from './allocation';
+import {evolutionCatalog,type EvolutionCatalog} from './evolution';
 
 export type {AllocateInput};
 export {encounterPairComplete};
@@ -61,6 +62,7 @@ const policy=z.strictObject({
 type FunctionalSettlement={
  ownedPetInstanceId:string;settlementId:string;stateVersion:string;qualified:boolean;rewards:z.infer<typeof policy>;
  routePin?:RouteSettlementPin;
+ privateDuel?:boolean;
 };
 
 // Authenticated local Arena8 allocation/settlement coordinator. It is default-off
@@ -75,6 +77,18 @@ export class Arena8Service {
     if(!supervisorUrl.startsWith('http://127.0.0.1:')&&!supervisorUrl.startsWith('http://[::1]:'))
       throw new Error('Arena8 supervisor must be loopback HTTP');
     if(supervisorToken.length<32)throw new Error('Arena8 supervisor token is too short');
+  }
+
+  // Player-facing evolution catalog read from the active published functional
+  // bundle. It is presentation data only; allocation still reads its own pin.
+  async evolution():Promise<EvolutionCatalog>{
+    const {rows}=await this.db.query<{bundle:unknown;content_digest:string}>(
+      `SELECT bundle,content_digest FROM gameplay_config_versions
+        WHERE ruleset='arena8-coop-pve' AND state='PUBLISHED' AND content_digest IS NOT NULL
+        ORDER BY version DESC LIMIT 1`);
+    const published=rows[0];
+    if(!published)throw new DomainError('WORLD_UNAVAILABLE',503,'Evolution catalog is unavailable');
+    return evolutionCatalog(published.bundle,published.content_digest);
   }
 
   async allocate(accountId:string,requestId:string,input:AllocateInput){
@@ -132,7 +146,7 @@ export class Arena8Service {
       ?projection.encounter.id.slice(0,projection.encounter.id.lastIndexOf('-')):'';
     const mapId=functional?.routePin?.route.mapId??historicalMap;
     const mapIndex=MAPS.findIndex(map=>map.id===mapId);
-    if(!mapId||mapIndex<0)throw runtime('Match map is unknown');
+    if(!functional?.privateDuel&&(!mapId||mapIndex<0))throw runtime('Match map is unknown');
     const client=await this.db.connect();
     try{
       await client.query('BEGIN');
@@ -152,7 +166,7 @@ export class Arena8Service {
       if(!owned)throw forbidden('Pet is no longer owned');
       const encounterId=projection.encounter.id;
       const routePin=functional?.routePin;
-      const encounterCompleted=routePin?await hasCampaignRouteClear(client,accountId,routePin.route.id):
+      const encounterCompleted=functional?.privateDuel?true:routePin?await hasCampaignRouteClear(client,accountId,routePin.route.id):
         (await client.query(
           'SELECT 1 FROM pet_wave_one_encounters WHERE account_id=$1 AND map_id=$2 AND encounter_id=$3',
           [accountId,mapId,encounterId],
@@ -318,29 +332,39 @@ export class Arena8Service {
         parsed.data.participants[0].account!==accountId||parsed.data.participants[0].petId!==row.pet_id||
         row.proposal_hash.length!==32||!timingSafeEqual(row.proposal_hash,canonicalProposalHash(proposal)))
         throw runtime('Functional solo completion does not match the allocated match');
-      const bosses=Array.isArray(row.bundle.bosses)?row.bundle.bosses:[];
-      const map=bosses.find(candidate=>candidate?.mapId===row.map_id);
-      const route=isCampaignRoute(row.encounter_id)?campaignRoute(row.bundle,row.encounter_id,'solo',row.map_id):undefined;
-      const regular=row.encounter_id===row.map_id+'-regular';
-      const expectedEncounter=route?.id??(regular?row.encounter_id:undefined);
-      const expectedProfile=route?.profile.id??(regular?map?.regular?.id:map?.id);
-      if(parsed.data.encounterId!==expectedEncounter||expectedProfile!==pin.bossId||
-        (regular&&pin.bossId!==row.encounter_id))
-        throw runtime('Functional solo completion does not match the pinned encounter');
-      const rewards=policy.safeParse(route?.profile.rewardPolicy??(regular?map?.regular?.rewardPolicy:map?.rewardPolicy));
-      if(!rewards.success)throw runtime('Functional solo reward policy is unavailable');
-      const minimum=rewards.data.minimumActions?.[parsed.data.outcome==='won'?'victory':'defeat']??0;
-      const receipts=minimum===0?undefined:await this.db.query(
-        'SELECT 1 FROM game_native_receipts WHERE match_id=$1 AND actor_id=$2 AND committed_version>1 AND committed_version<=$3 LIMIT $4',
-        [matchId,accountId,row.state_version,minimum],
-      );
-      const routePin=route?{route,configVersion:Number(row.functional_config_version),configDigest:row.functional_config_digest,
-        settlementId:row.settlement_id,matchId}:undefined;
-      if(routePin&&(!Number.isSafeInteger(routePin.configVersion)||routePin.configVersion<1))
-        throw runtime('Campaign route completion has no published version');
-      functional={ownedPetInstanceId:pin.seat.ownedPetInstanceId,settlementId:row.settlement_id,
-        stateVersion:row.state_version,qualified:minimum===0||receipts?.rowCount===minimum,rewards:rewards.data,
-        ...(routePin?{routePin}:{})};
+      if(row.encounter_id===PRIVATE_DUEL_ENCOUNTER){
+        if(row.map_id!==PRIVATE_DUEL_ENCOUNTER||pin.bossId!==PRIVATE_DUEL_ENCOUNTER||
+          parsed.data.encounterId!==PRIVATE_DUEL_ENCOUNTER||!row.bundle.privateDuel)
+          throw runtime('Private Pet duel completion does not match the allocation');
+        const zero={achievementPoints:0,coins:0,exp:0,materials:0};
+        functional={ownedPetInstanceId:pin.seat.ownedPetInstanceId,settlementId:row.settlement_id,
+          stateVersion:row.state_version,qualified:false,privateDuel:true,
+          rewards:{firstClear:zero,repeatClear:zero,defeat:zero}};
+      }else{
+        const bosses=Array.isArray(row.bundle.bosses)?row.bundle.bosses:[];
+        const map=bosses.find(candidate=>candidate?.mapId===row.map_id);
+        const route=isCampaignRoute(row.encounter_id)?campaignRoute(row.bundle,row.encounter_id,'solo',row.map_id):undefined;
+        const regular=row.encounter_id===row.map_id+'-regular';
+        const expectedEncounter=route?.id??(regular?row.encounter_id:undefined);
+        const expectedProfile=route?.profile.id??(regular?map?.regular?.id:map?.id);
+        if(parsed.data.encounterId!==expectedEncounter||expectedProfile!==pin.bossId||
+          (regular&&pin.bossId!==row.encounter_id))
+          throw runtime('Functional solo completion does not match the pinned encounter');
+        const rewards=policy.safeParse(route?.profile.rewardPolicy??(regular?map?.regular?.rewardPolicy:map?.rewardPolicy));
+        if(!rewards.success)throw runtime('Functional solo reward policy is unavailable');
+        const minimum=rewards.data.minimumActions?.[parsed.data.outcome==='won'?'victory':'defeat']??0;
+        const receipts=minimum===0?undefined:await this.db.query(
+          'SELECT 1 FROM game_native_receipts WHERE match_id=$1 AND actor_id=$2 AND committed_version>1 AND committed_version<=$3 LIMIT $4',
+          [matchId,accountId,row.state_version,minimum],
+        );
+        const routePin=route?{route,configVersion:Number(row.functional_config_version),configDigest:row.functional_config_digest,
+          settlementId:row.settlement_id,matchId}:undefined;
+        if(routePin&&(!Number.isSafeInteger(routePin.configVersion)||routePin.configVersion<1))
+          throw runtime('Campaign route completion has no published version');
+        functional={ownedPetInstanceId:pin.seat.ownedPetInstanceId,settlementId:row.settlement_id,
+          stateVersion:row.state_version,qualified:minimum===0||receipts?.rowCount===minimum,rewards:rewards.data,
+          ...(routePin?{routePin}:{})};
+      }
     }else if(proposal?.ruleset!=='arena8-pve'||(proposal.outcome!=='won'&&proposal.outcome!=='lost')){
       throw runtime('Native completion proposal is invalid');
     }

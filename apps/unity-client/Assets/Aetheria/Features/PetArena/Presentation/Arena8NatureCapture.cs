@@ -128,6 +128,15 @@ namespace Aetheria.PetArena.Presentation
                 if (GetComponent<PetArenaMvpController>()?.FirstPlayableIcarus == null)
                     throw new InvalidOperationException("The capture requires the native Icarus player build.");
             }
+            // Engineering fixture: a granted S-rank Pet selected for the card capture.
+            var signaturePet = NativeValue("-aetheria-signature-pet");
+            if (signaturePet != null)
+            {
+                state = await api.GetWave1State(token);
+                selectedPet = signaturePet;
+                if (state.FindPet(signaturePet) == null)
+                    throw new InvalidOperationException("The signature fixture did not grant the requested Pet.");
+            }
             await AllocateFunctional(map, map + "-regular", automated: true);
             if (functionalSession.RequiresReconnect) await functionalSession.ReconnectAsync(token);
             var view = (await functionalSession.StartAsync(token)).Coop;
