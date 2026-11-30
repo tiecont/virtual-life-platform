@@ -105,6 +105,47 @@
       }
     },
     "currentWave": {
+      "mvpBuildEvidence": {
+        "sourceRevision": "5862282c",
+        "build": "apps/unity-client/Builds/Linux/Aetheria",
+        "IMPLEMENTED": [
+          "A Development Linux player built from the committed private-Alpha line at 5862282c",
+          "Three-form Pet evolution with a localized Evolution screen and a one-time form announcement with audio",
+          "Two-form Boss transformation with a Form Change card and a persistent Form II identity",
+          "An S-rank signature Ultimate card using the committed rank and Pet name"
+        ],
+        "VERIFIED": [
+          "Unity EditMode 127/127 and PlayMode 65 passed, 2 skipped, 0 failed on the committed line",
+          "Rust: 13 pet-arena suites green (102 engine tests and their suites) and the runtime crate green",
+          "Engine CLI validated both published candidates (shared digest 3e399c27, capability arena8-coop-v5)",
+          "Live packaged captures: forms at Lv20/40/60, Warden Form II, S-rank signature card, Evolution screen in Vietnamese and Japanese, form announcement card"
+        ],
+        "checks": [
+          {
+            "command": "node scripts/unity-validate.mjs tests",
+            "result": "PASS: EditMode 127/127; PlayMode 65 passed, 2 skipped"
+          },
+          {
+            "command": "node scripts/unity-validate.mjs linux",
+            "result": "PASS at 5862282c"
+          },
+          {
+            "command": "cargo test -p aetheria-pet-arena && cargo test -p aetheria-game-runtime",
+            "result": "PASS: all suites green"
+          }
+        ],
+        "limitations": [
+          "No human has playtested the build; the Product Owner acceptance is still open",
+          "Pet form artwork, S-card artwork and the private duel art intake are absent from this checkout",
+          "The packaged private-Alpha archive needs the art-gated private duel player"
+        ],
+        "PRODUCT_ACCEPTED": false,
+        "remaining": [
+          "Owner playtest and visual acceptance",
+          "Artwork production and admission",
+          "Packaging the private Alpha once the duel art intake exists"
+        ]
+      },
       "evolutionMomentEvidence": {
         "sourceRevision": "e67e051792015b10b2f0f84d119deb2e6c479f43",
         "review": "artifacts/product-playable/evolution-moment-e67e0517/evolution-moment.png",
