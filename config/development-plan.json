@@ -105,6 +105,46 @@
       }
     },
     "currentWave": {
+      "evolutionUiEvidence": {
+        "sourceRevision": "0726520403c5603aad097dde676f5f36d3378701",
+        "review": "artifacts/product-playable/evolution-panel-07265204/evolution-panel.png",
+        "IMPLEMENTED": [
+          "GET /v1/pets/wave-a/arena8/evolution returns the active published forms (thresholds, permille multipliers, per-slot kit) for authenticated players; the mapper rejects malformed forms and never invents a value",
+          "Unity catalog client with a strict decoder, active/next helpers, readable ability titles and multiplier formatting",
+          "Pet collection shows the committed form and the next threshold; an Evolution screen lists every form with availability, before/after stat preview and the abilities it brings",
+          "Evolution stays the engine's level decision: the screen is read-only and never grants or previews unapproved values"
+        ],
+        "VERIFIED": [
+          "Platform unit tests 40 passed, including evolutionCatalog mapping/fallback and the authenticated route contract (401 without a session)",
+          "Unity EditMode 122/122 and PlayMode 64 passed, 2 skipped, 0 failed on 07265204, including the catalog decoder, thresholds, titles and fail-closed cases",
+          "Packaged Linux player capture on the private compositor shows Coalwhisk at Lv40: Form II active with Ember Nova and Ember Bastion, Form III previewing Cinder Storm, Cinder Aegis and Cinder Ascendant"
+        ],
+        "checks": [
+          {
+            "command": "pnpm exec vitest run --project unit <wave-a-arena8>",
+            "result": "PASS: 40 tests across 6 files"
+          },
+          {
+            "command": "node scripts/unity-validate.mjs tests",
+            "result": "PASS on 07265204: EditMode 122/122; PlayMode 64 passed, 2 skipped, 0 failed"
+          },
+          {
+            "command": "node scripts/with-private-compositor.mjs apps/unity-client/Builds/Linux/Aetheria -aetheria-evolution-capture <dir>",
+            "result": "PASS: evolution-panel.png at 1280x720"
+          }
+        ],
+        "limitations": [
+          "The capture is a development review mode with a recorded catalog, not a scripted walk through the Plaza screens",
+          "No human has reviewed the screen's copy, hierarchy or localization; the panel is English with localized form labels",
+          "Evolution has no confirmation step because the level decision is automatic and irreversible by design"
+        ],
+        "PRODUCT_ACCEPTED": false,
+        "remaining": [
+          "Human UI review and full five-language copy",
+          "A scripted Plaza-to-collection-to-evolution walkthrough with the real authenticated catalog",
+          "S-rank Pet in the live flow with its signature card"
+        ]
+      },
       "bossFormEvidence": {
         "sourceRevision": "5c51e1d821abbe5259714d0aebe829581596f6d1",
         "review": "artifacts/product-playable/warden-form-5c51e1d8/warden-03-form-two.png",

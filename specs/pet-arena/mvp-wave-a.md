@@ -234,8 +234,13 @@ engine implements this as typed, versioned data rather than client rules.
   Ascendant. Packaged Linux captures at each level show the committed Form
   label, the evolved max HP and the form kit in the live campaign HUD.
 
-Open: form artwork, a Player-facing evolution UI (requirements, preview,
-confirmation), a human playtest, and an organic level-up path into forms II-III.
+The Pet collection exposes the published forms: current form, next threshold,
+before/after stat preview and the abilities each form brings, served from the
+active bundle by a read-only authenticated route. Evolution remains the engine's
+level decision; the screen cannot grant it.
+
+Open: form artwork, full five-language copy and human UI review, a human
+playtest, and an organic level-up path into forms II-III.
 Player-facing evolution UI (requirements, preview, confirmation). The draft
 catalog's 30/60 promotion and the frozen Wave 1 level gates do not apply to this
 system.
