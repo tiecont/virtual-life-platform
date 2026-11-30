@@ -145,12 +145,14 @@
         ]
       },
       "evolutionUiEvidence": {
-        "sourceRevision": "0726520403c5603aad097dde676f5f36d3378701",
-        "review": "artifacts/product-playable/evolution-panel-07265204/evolution-panel.png",
+        "sourceRevision": "296a47c06a11f461f505ca3c3f1381a23b06ce0c",
+        "review": "artifacts/product-playable/evolution-panel-296a47c0/evolution-panel-vi.png",
+        "reviewJapanese": "artifacts/product-playable/evolution-panel-296a47c0/evolution-panel-ja.png",
         "IMPLEMENTED": [
           "GET /v1/pets/wave-a/arena8/evolution returns the active published forms (thresholds, permille multipliers, per-slot kit) for authenticated players; the mapper rejects malformed forms and never invents a value",
           "Unity catalog client with a strict decoder, active/next helpers, readable ability titles and multiplier formatting",
           "Pet collection shows the committed form and the next threshold; an Evolution screen lists every form with availability, before/after stat preview and the abilities it brings",
+          "The Evolution screen is localized in all five supported languages, with CJK font application",
           "Evolution stays the engine's level decision: the screen is read-only and never grants or previews unapproved values"
         ],
         "VERIFIED": [
@@ -174,7 +176,7 @@
         ],
         "limitations": [
           "The capture is a development review mode with a recorded catalog, not a scripted walk through the Plaza screens",
-          "No human has reviewed the screen's copy, hierarchy or localization; the panel is English with localized form labels",
+          "No human has reviewed the screen's copy, hierarchy or the five-language wording",
           "Evolution has no confirmation step because the level decision is automatic and irreversible by design"
         ],
         "PRODUCT_ACCEPTED": false,
