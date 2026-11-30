@@ -106,14 +106,15 @@
     },
     "currentWave": {
       "signatureCardEvidence": {
-        "sourceRevision": "b5013b2925815412e0c0e12f07d4edc5e714077b",
-        "review": "artifacts/product-playable/signature-s-b5013b29/ultimate-solo-02-committed.png",
-        "evidence": "artifacts/product-playable/signature-s-b5013b29/solo-shared-ultimate-verification.json",
+        "sourceRevision": "5d63515765e249bc9ee36282b71f154db828bd95",
+        "review": "artifacts/product-playable/signature-s-5d635157/ultimate-solo-02-committed.png",
+        "evidence": "artifacts/product-playable/signature-s-5d635157/solo-shared-ultimate-verification.json",
         "IMPLEMENTED": [
           "The committed projection carries each combatant's published power class and catalog name; the card identity no longer depends on a locally loaded Alpha roster",
           "Cards use the rank for the signature treatment (gold rule, SIGNATURE ULTIMATE label, S badge) and the published name",
           "The rank badge sits beside the eyebrow when a card has no artwork",
-          "The capture receipt records the rendered eyebrow, and the host verifies it against the bundle's power class"
+          "The capture receipt records the rendered eyebrow, and the host verifies it against the bundle's power class",
+          "Seat labels and the health line show the published name instead of the raw Pet id"
         ],
         "VERIFIED": [
           "Live packaged Linux capture on b5013b29: Icarus at Lv60 commits Ember phoenix ascendant with a gold SIGNATURE ULTIMATE card, an inline S badge and Icarus as the name; boss 620 to 271",
