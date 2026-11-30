@@ -57,10 +57,24 @@ namespace Aetheria.PetArena.Presentation
         }
 
         // The announcement reuses the authored reward cue. Scenes without an
-        // audio director keep the visual moment and play nothing.
+        // audio director get the authored presentation once, so the hub can
+        // announce without duplicating the battle audio setup.
+        private static ArenaAudioDirector audio;
+
         public static void PlayCue()
         {
             var director = UnityEngine.Object.FindFirstObjectByType<ArenaAudioDirector>();
+            if (director == null)
+            {
+                if (audio == null)
+                {
+                    var prefab = Resources.Load<GameObject>("ArenaPresentation");
+                    if (prefab == null) return;
+                    audio = UnityEngine.Object.Instantiate(prefab).GetComponent<ArenaAudioDirector>();
+                    if (audio != null) UnityEngine.Object.DontDestroyOnLoad(audio.gameObject);
+                }
+                director = audio;
+            }
             director?.Play(ArenaAudioCue.Reward);
         }
 
