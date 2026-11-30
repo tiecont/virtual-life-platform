@@ -107,6 +107,7 @@
     "currentWave": {
       "combatClimaxEvidence": {
         "sourceRevision": "6b7c0b7a51ea42d1c48e6d8982cfea649b40de53",
+        "verifiedRevision": "ae1eb44ba398bc73530c707decb3e005415bfd03",
         "review": "artifacts/product-playable/ultimate-card-6b7c0b7a/ultimate-solo-02-committed.png",
         "evidence": "artifacts/product-playable/ultimate-card-6b7c0b7a/solo-shared-ultimate-verification.json",
         "IMPLEMENTED": [
@@ -115,7 +116,7 @@
           "Committed Boss phase changes present a Form II card in addition to the existing score switch and warning cue; the threshold and phase-two parameters stay in the published bundle"
         ],
         "VERIFIED": [
-          "Unity EditMode 112/112 passed; PlayMode 63 passed, 2 skipped, 0 failed on 6b7c0b7a, including the committed Boss form-change card test",
+          "Unity EditMode 112/112 passed; PlayMode 63 passed, 2 skipped, 0 failed on ae1eb44b, including the committed Boss form-change card test",
           "Packaged Linux player: seven ordinary Guard turns charged the Ultimate, the committed card matched the authored ability (Blazing descent / Ultimate Skill), and Rage 100 to 5, cooldown 0 to 5, boss 620 to 292, board and 15000 ms deadline were unchanged after reconnect",
           "Host probe verifies the card title against the committed ability id and the localized label in the evidence frame"
         ],
