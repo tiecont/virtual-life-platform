@@ -446,7 +446,7 @@ namespace Aetheria.PetArena.Presentation
             transformationCutIn = null;
             var detail = element == null ? $"Lv {own.Level}" : $"Lv {own.Level} · {CoopNativePresentation.ElementName(element)}";
             ultimateCutIn = CombatCutIn.Show(target, CombatCutInCatalog.Ultimate(
-                name, title, element, detail, portrait), WorldPresentationSettings.ReducedMotion);
+                name, title, element, detail, portrait, null, alphaPet?.rank), WorldPresentationSettings.ReducedMotion);
         }
 
         // The engine durably commits the form change; the card narrates it.

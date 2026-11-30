@@ -17,12 +17,13 @@ namespace Aetheria.PetArena.Presentation
         public readonly string Subtitle;
         public readonly string Detail;
         public readonly string Element;
+        public readonly string Rank;
         public readonly Color Accent;
         public readonly Texture2D Texture;
         public readonly Sprite Art;
 
         public CombatCutInModel(CombatCutInKind kind, string eyebrow, string title, string subtitle,
-            string detail, string element, Texture2D texture = null, Sprite art = null)
+            string detail, string element, string rank = null, Texture2D texture = null, Sprite art = null)
         {
             Kind = kind;
             Eyebrow = eyebrow ?? "";
@@ -30,6 +31,7 @@ namespace Aetheria.PetArena.Presentation
             Subtitle = subtitle ?? "";
             Detail = detail ?? "";
             Element = element;
+            Rank = rank ?? "";
             Accent = CombatCutInCatalog.Accent(element);
             Texture = texture;
             Art = art;
@@ -43,6 +45,8 @@ namespace Aetheria.PetArena.Presentation
         public const string OverlayName = "combat-cut-in";
         public const string CardName = "combat-cut-in-card";
         public const string ArtName = "combat-cut-in-art";
+        public const string RankName = "combat-cut-in-rank";
+        public static readonly Color SignatureGold = new(1f, .82f, .42f);
 
         // Element accents follow the published element identities. Unknown
         // elements fall back to the neutral Aetheria highlight.
@@ -64,13 +68,22 @@ namespace Aetheria.PetArena.Presentation
             ? CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill")
             : CampaignLocale.Text("battle.form_change", "Form Change");
 
+        // An S-rank Pet carries its own signature card identity: the localized
+        // Signature Ultimate label and the rank badge on the admitted artwork.
         public static CombatCutInModel Ultimate(string petName, string ability, string element, string detail,
-            Texture2D portrait = null, Sprite art = null) =>
-            new(CombatCutInKind.Ultimate, Eyebrow(CombatCutInKind.Ultimate), ability, petName, detail, element, portrait, art);
+            Texture2D portrait = null, Sprite art = null, string rank = null) =>
+            new(CombatCutInKind.Ultimate, IsSignature(rank)
+                    ? CampaignLocale.Text("battle.signature_ultimate", "Signature Ultimate")
+                    : Eyebrow(CombatCutInKind.Ultimate),
+                ability, petName, detail, element, rank, portrait, art);
+
+        public static bool IsSignature(string rank) =>
+            string.Equals(rank, "S", StringComparison.OrdinalIgnoreCase);
 
         public static CombatCutInModel Transformation(string bossName, string form, string element, string detail,
             Texture2D portrait = null, Sprite art = null) =>
-            new(CombatCutInKind.Transformation, Eyebrow(CombatCutInKind.Transformation), form, bossName, detail, element, portrait, art);
+            new(CombatCutInKind.Transformation, Eyebrow(CombatCutInKind.Transformation), form, bossName, detail,
+                element, null, portrait, art);
 
         // The card uses the Pet portrait when one is admitted; otherwise the
         // published element sigil keeps the identity readable without new art.
@@ -136,9 +149,10 @@ namespace Aetheria.PetArena.Presentation
             card.style.borderBottomLeftRadius = card.style.borderBottomRightRadius = 16;
             overlay.Add(card);
 
+            var signature = CombatCutInCatalog.IsSignature(model.Rank);
             var accentBar = new VisualElement { pickingMode = PickingMode.Ignore };
             accentBar.style.height = 4;
-            accentBar.style.backgroundColor = model.Accent;
+            accentBar.style.backgroundColor = signature ? CombatCutInCatalog.SignatureGold : model.Accent;
             accentBar.style.borderTopLeftRadius = accentBar.style.borderTopRightRadius = 16;
             card.Add(accentBar);
 
@@ -151,9 +165,10 @@ namespace Aetheria.PetArena.Presentation
             card.Add(body);
 
             var texture = model.Texture ?? (model.Art == null ? CombatCutInCatalog.Sigil(model.Element) : null);
+            VisualElement frame = null;
             if (texture != null || model.Art != null)
             {
-                var frame = new VisualElement { name = CombatCutInCatalog.ArtName, pickingMode = PickingMode.Ignore };
+                frame = new VisualElement { name = CombatCutInCatalog.ArtName, pickingMode = PickingMode.Ignore };
                 frame.style.width = new Length(28, LengthUnit.Percent);
                 frame.style.minWidth = 120;
                 frame.style.height = 150;
@@ -173,6 +188,30 @@ namespace Aetheria.PetArena.Presentation
                     image = new Image { sprite = model.Art, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
                 image.style.flexGrow = 1;
                 frame.Add(image);
+            }
+
+            if (!string.IsNullOrEmpty(model.Rank))
+            {
+                var badge = new VisualElement { name = CombatCutInCatalog.RankName, pickingMode = PickingMode.Ignore };
+                badge.style.position = Position.Absolute;
+                badge.style.left = 6;
+                badge.style.top = 6;
+                badge.style.paddingLeft = 7;
+                badge.style.paddingRight = 7;
+                badge.style.paddingTop = 1;
+                badge.style.paddingBottom = 1;
+                badge.style.borderTopLeftRadius = badge.style.borderTopRightRadius = 4;
+                badge.style.borderBottomLeftRadius = badge.style.borderBottomRightRadius = 4;
+                badge.style.backgroundColor = signature
+                    ? new Color(CombatCutInCatalog.SignatureGold.r, CombatCutInCatalog.SignatureGold.g, CombatCutInCatalog.SignatureGold.b, .92f)
+                    : new Color(model.Accent.r, model.Accent.g, model.Accent.b, .85f);
+                var rank = new Label(model.Rank.ToUpperInvariant()) { enableRichText = false, pickingMode = PickingMode.Ignore };
+                rank.style.fontSize = 12;
+                rank.style.unityFontStyleAndWeight = FontStyle.Bold;
+                rank.style.color = signature ? new Color(.12f, .09f, .03f) : Color.white;
+                badge.Add(rank);
+                if (frame != null) frame.Add(badge);
+                else overlay.Add(badge);
             }
 
             var text = new VisualElement { pickingMode = PickingMode.Ignore };

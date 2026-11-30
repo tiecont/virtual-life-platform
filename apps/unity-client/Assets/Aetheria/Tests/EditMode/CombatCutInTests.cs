@@ -9,6 +9,25 @@ namespace Aetheria.Tests.EditMode
     // without a session, a board or any combat authority.
     public sealed class CombatCutInTests
     {
+        private const string Language = "aetheria.campaign.language";
+        private string previousLanguage;
+        private bool hadLanguage;
+
+        [SetUp]
+        public void SetUp()
+        {
+            previousLanguage = PlayerPrefs.GetString(Language);
+            hadLanguage = PlayerPrefs.HasKey(Language);
+            PlayerPrefs.SetString(Language, "en");
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (hadLanguage) PlayerPrefs.SetString(Language, previousLanguage);
+            else PlayerPrefs.DeleteKey(Language);
+        }
+
         [Test]
         public void UltimateCardCarriesIdentityAndNeverAcceptsInput()
         {
@@ -41,6 +60,51 @@ namespace Aetheria.Tests.EditMode
                 Assert.That(card.Q<Label>("combat-cut-in-title").text, Is.EqualTo("Form II"));
                 Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "FORM CHANGE"), Is.True);
                 Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "Cinder Warden"), Is.True);
+            }
+            finally { card.RemoveFromHierarchy(); }
+        }
+
+        [Test]
+        public void SRankCarriesItsOwnSignatureCardIdentity()
+        {
+            var signature = CombatCutInCatalog.Ultimate("Icarus", "Phoenix descent", "fire", "Lv 60 · Fire", null, null, "S");
+            var card = CombatCutIn.Build(signature);
+            try
+            {
+                Assert.That(CombatCutInCatalog.IsSignature("S"), Is.True);
+                Assert.That(CombatCutInCatalog.IsSignature("s"), Is.True);
+                Assert.That(CombatCutInCatalog.IsSignature("B"), Is.False);
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "SIGNATURE ULTIMATE"), Is.True);
+                var badge = card.Q(CombatCutInCatalog.RankName);
+                Assert.That(badge, Is.Not.Null);
+                Assert.That(badge.Q<Label>()?.text, Is.EqualTo("S"));
+                Assert.That(badge.Q<Label>()?.pickingMode, Is.EqualTo(PickingMode.Ignore));
+                Assert.That(card.Q<Label>("combat-cut-in-title").text, Is.EqualTo("Phoenix descent"));
+            }
+            finally { card.RemoveFromHierarchy(); }
+        }
+
+        [Test]
+        public void OrdinaryRanksKeepTheSharedUltimateIdentity()
+        {
+            var ordinary = CombatCutInCatalog.Ultimate("Foamcurl", "Tide deep current", "water", "Lv 20 · Water", null, null, "B");
+            var card = CombatCutIn.Build(ordinary);
+            try
+            {
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "ULTIMATE SKILL"), Is.True);
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "SIGNATURE ULTIMATE"), Is.False);
+                Assert.That(card.Q(CombatCutInCatalog.RankName).Q<Label>()?.text, Is.EqualTo("B"));
+            }
+            finally { card.RemoveFromHierarchy(); }
+        }
+
+        [Test]
+        public void TransformationHasNoRankBadge()
+        {
+            var card = CombatCutIn.Build(CombatCutInCatalog.Transformation("Cinder Warden", "Form II", "fire", "Fire · Form Change"));
+            try
+            {
+                Assert.That(card.Q(CombatCutInCatalog.RankName), Is.Null);
             }
             finally { card.RemoveFromHierarchy(); }
         }

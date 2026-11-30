@@ -265,6 +265,13 @@
       "ko": "궁극기",
       "zh": "终极技能"
     },
+    "battle.signature_ultimate": {
+      "vi": "Tuyệt kỹ đặc trưng",
+      "en": "Signature Ultimate",
+      "ja": "シグネチャー・アルティメット",
+      "ko": "시그니처 얼티밋",
+      "zh": "专属终极"
+    },
     "battle.form_change": {
       "vi": "Chuyển hóa",
       "en": "Form Change",
