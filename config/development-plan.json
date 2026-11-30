@@ -105,6 +105,40 @@
       }
     },
     "currentWave": {
+      "evolutionMomentEvidence": {
+        "sourceRevision": "e67e051792015b10b2f0f84d119deb2e6c479f43",
+        "review": "artifacts/product-playable/evolution-moment-e67e0517/evolution-moment.png",
+        "IMPLEMENTED": [
+          "The Pet collection compares each owned Pet's committed form stage with the stage the player has seen and presents the first unseen form with the shared Form Change card",
+          "The card shows the Pet, the localized form, its level and the published stat gains; the seen stage is remembered per owned Pet so the moment plays once",
+          "One model function builds both the in-game moment and the review capture"
+        ],
+        "VERIFIED": [
+          "Unity EditMode 126/126 and PlayMode 65 passed, 2 skipped, 0 failed on e67e0517, including announce-once, below-threshold and missing-data cases",
+          "Packaged Linux capture of the Form Change card: Coalwhisk, Dạng II, Lv40, HP +15% · ATK +20% · DEF +10%, with the fire sigil"
+        ],
+        "checks": [
+          {
+            "command": "node scripts/unity-validate.mjs tests",
+            "result": "PASS on e67e0517: EditMode 126/126; PlayMode 65 passed, 2 skipped"
+          },
+          {
+            "command": "node scripts/with-private-compositor.mjs apps/unity-client/Builds/Linux/Aetheria -aetheria-evolution-moment-capture <dir>",
+            "result": "PASS: evolution-moment.png at 1280x720"
+          }
+        ],
+        "limitations": [
+          "The capture builds the card statically; the live collection path uses the same model and the animated shared card",
+          "No human has seen the moment in a real session, and there is no audio cue",
+          "The seen state is local to the device; another install would announce the form again"
+        ],
+        "PRODUCT_ACCEPTED": false,
+        "remaining": [
+          "Human review of the moment's timing and feel",
+          "An audio cue for the announcement",
+          "A server-side seen state if cross-device behaviour matters"
+        ]
+      },
       "signatureCardEvidence": {
         "sourceRevision": "5d63515765e249bc9ee36282b71f154db828bd95",
         "review": "artifacts/product-playable/signature-s-5d635157/ultimate-solo-02-committed.png",
