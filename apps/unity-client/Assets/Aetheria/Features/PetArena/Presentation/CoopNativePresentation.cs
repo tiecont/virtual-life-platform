@@ -281,6 +281,15 @@ namespace Aetheria.PetArena.Presentation
             }
         }
 
+        // Pet identities are prefixed by their published element.
+        public static string PetElement(string petId)
+        {
+            if (string.IsNullOrEmpty(petId)) return null;
+            foreach (var element in new[] { "fire", "water", "electric", "ghost", "ground", "light" })
+                if (petId.StartsWith(element + "-", StringComparison.Ordinal)) return element;
+            return null;
+        }
+
         public static string ElementName(string element)
         {
             switch (element)

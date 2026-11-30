@@ -265,6 +265,20 @@
       "ko": "궁극기",
       "zh": "终极技能"
     },
+    "battle.form_change": {
+      "vi": "Chuyển hóa",
+      "en": "Form Change",
+      "ja": "形態変化",
+      "ko": "형태 변화",
+      "zh": "形态变化"
+    },
+    "battle.form_two": {
+      "vi": "Dạng II",
+      "en": "Form II",
+      "ja": "第2形態",
+      "ko": "2형태",
+      "zh": "第二形态"
+    },
     "battle.passive_badge": {
       "vi": "Bị động",
       "en": "Passive",

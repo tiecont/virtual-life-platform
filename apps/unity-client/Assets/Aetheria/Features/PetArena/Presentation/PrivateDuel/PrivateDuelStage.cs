@@ -12,6 +12,8 @@ namespace Aetheria.PetArena.Presentation
     {
         private const float FadeSeconds = .12f;
         private readonly VisualElement host = new() { name = "private-duel-stage" };
+        private readonly VisualElement stageRoot;
+        private CombatCutIn cutIn;
         private readonly CoopBoardMotion boardMotion = new();
         private readonly CoopJewelHudEffects jewelFeedback = new();
         private readonly Queue<PrivateDuelBeat> beats = new();
@@ -39,6 +41,7 @@ namespace Aetheria.PetArena.Presentation
             this.select = select ?? throw new ArgumentNullException(nameof(select));
             this.cast = cast ?? throw new ArgumentNullException(nameof(cast));
             this.playSound = playSound;
+            stageRoot = mount;
             host.AddToClassList("private-duel");
             if (Resources.Load<Texture2D>("BattleBackdrops/tideglass-lagoon") is { } backdrop)
                 host.style.backgroundImage = new StyleBackground(backdrop);
@@ -226,6 +229,9 @@ namespace Aetheria.PetArena.Presentation
             if (!contact && (reducedMotion || beatAge >= contactAt))
             {
                 contact = true;
+                // The card narrates the charge; the committed impact stays visible.
+                cutIn?.Dispose();
+                cutIn = null;
                 ShowActionStats(activeBeat.Value);
                 var action = activeBeat.Value.Action;
                 if (action != null && reaction)
@@ -344,6 +350,8 @@ namespace Aetheria.PetArena.Presentation
         public void Dispose()
         {
             ResetPresentation();
+            cutIn?.Dispose();
+            cutIn = null;
             host.RemoveFromHierarchy();
         }
 
@@ -410,6 +418,7 @@ namespace Aetheria.PetArena.Presentation
             }
             showJewelFeedback = false;
             beatAge = 0;
+            PresentUltimateCard(beat);
             if (beat.BoardMotion == null)
             {
                 DisplayBoard(beat.BoardAfter);
@@ -428,6 +437,33 @@ namespace Aetheria.PetArena.Presentation
                 if (reducedMotion) playSound?.Invoke(PrivateDuelSound.Match);
             }
             PresentTurn();
+        }
+
+        // The receipt already committed the Ultimate. The card is presentation
+        // only and never gates the board, the beat clock or the resolution.
+        private void PresentUltimateCard(PrivateDuelBeat beat)
+        {
+            if (beat.Action?.Action != "ultimate" || stageRoot == null) return;
+            var pet = renderedView.Participants[beat.Action.Seat];
+            var element = CoopNativePresentation.PetElement(pet.PetId);
+            var actor = beat.Source == PrivateDuelSide.Left ? left : right;
+            var ability = CoopNativePresentation.ActionName("ultimate");
+            if (pet.Seat == renderedView.You && renderedView.Abilities != null)
+            {
+                foreach (var entry in renderedView.Abilities)
+                    if (entry.Kind == "ultimate") ability = CoopNativePresentation.AbilityTitle(renderedView, "ultimate", entry);
+            }
+            else if (!string.IsNullOrEmpty(beat.SkillId))
+            {
+                var prefix = pet.PetId + "-";
+                var name = beat.SkillId.StartsWith(prefix, StringComparison.Ordinal) ? beat.SkillId.Substring(prefix.Length) : beat.SkillId;
+                if (name.Length > 0) ability = char.ToUpperInvariant(name[0]) + name.Substring(1).Replace('-', ' ');
+            }
+            cutIn?.Dispose();
+            var detail = element == null ? $"Lv {pet.Level}" : $"Lv {pet.Level} · {CoopNativePresentation.ElementName(element)}";
+            cutIn = CombatCutIn.Show(stageRoot, CombatCutInCatalog.Ultimate(
+                string.IsNullOrWhiteSpace(actor.DisplayName) ? pet.PetId : actor.DisplayName, ability, element,
+                detail, null, actor.IdleSprite), reducedMotion);
         }
 
         private void DisplayBoard(IReadOnlyList<CoopNativeView.Tile> board)
@@ -507,6 +543,7 @@ namespace Aetheria.PetArena.Presentation
         {
             public readonly VisualElement Panel;
             public PrivateDuelActorArt Art;
+            public Sprite IdleSprite => Art?.Find(PrivateDuelPose.Idle)?.Sample(0, false);
             public bool Posing;
             private readonly bool facingRight;
             private readonly Label name = new();

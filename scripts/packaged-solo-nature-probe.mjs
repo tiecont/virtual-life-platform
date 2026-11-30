@@ -262,7 +262,10 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.equal(sample.refreshedVersion,sample.version);
  assert.ok(sample.committedDeadlineUnixMs>0);
  assert.equal(sample.refreshedDeadlineUnixMs,sample.committedDeadlineUnixMs);
- assert.equal(sample.hudLabel,'Ultimate Skill');
+ assert.equal(sample.eyebrow,'Ultimate Skill');
+ const abilityTitle=id=>{const prefix=sample.pet+'-';const name=id.startsWith(prefix)?id.slice(prefix.length):id;
+  const title=name.replaceAll('-',' ');return title.charAt(0).toUpperCase()+title.slice(1);};
+ assert.equal(sample.hudLabel,abilityTitle(sample.ability));
  if(fixture.purpose==='Private owned Icarus and Ghost chapter access') assert.equal(sample.pet,'pet-v3-fire-icarus');
  const pet=bundle.pets.find(row=>row.id===sample.pet);
  const ultimate=bundle.skills.find(row=>row.id===pet.ultimate);

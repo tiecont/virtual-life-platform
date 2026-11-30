@@ -169,6 +169,48 @@ The 8x8 HUD must remain readable at the target desktop resolutions and provide:
 Unity consumes committed gameplay events/projections only. Placeholders are
 allowed when approved assets are unavailable and must be labelled as placeholders.
 
+## Combat climax presentation
+
+The committed projection owns every result; these presentations render it and
+never gate the board, the deadline or settlement.
+
+- **Signature Ultimate card.** One reusable `CombatCutIn` overlay serves both the
+  Alpha campaign HUD and the private two-Pet duel. On a fresh committed Ultimate
+  it shows the localised ultimate label, the Pet's admitted portrait or, when no
+  portrait is admitted, the published element sigil, then the Pet name, authored
+  ability title and level/element detail. It ignores pointer input, self-removes
+  after its timeline (reduced motion shortens it), clears at the committed impact
+  in the duel and survives frame rebuilds while it runs. A missing asset degrades
+  to the sigil instead of blocking the match.
+- **Boss Form II.** The engine already commits `boss.transformed` with the
+  phase-two parameters and phase-two skills from the published bundle. The HUD
+  presents the committed change as a Form Change card (localised label, Boss
+  identity, element, "Form II") alongside the existing score switch and warning
+  cue. No client decides the threshold.
+- **Card illustration and per-Pet card art remain art-production items.** The
+  current card composes admitted Pet art inside a UI frame; it is not a finished
+  illustrated card.
+
+## Pet evolution — owner decision required
+
+The product directive requires three Pet forms at Lv20/40/60 with form-specific
+art, stats and skill sets. The current specifications disagree:
+
+- this Wave A document defers separate visual evolution forms;
+- the frozen Wave 1 compatibility slice grants Power/Signature/Ultimate at
+  20/40/60, which Wave A supersedes with "every authored skill available from
+  Pet Lv1";
+- `specs/pet-arena/catalog-v2.json` (draft) describes optional visual promotion
+  at 30 and 60 on a shared stat budget;
+- the reusable `PetEvolutionController`/`PetEvolutionProfile` implements
+  20/40/60 presentation stages for the Icarus 3D model only.
+
+No Pet is presented or claimed as having a second or third form until the owner
+records the level thresholds, whether a form changes stats, whether a form
+changes the skill set (and therefore the Lv1 skill rule), and the art-production
+route for forms II–III. The existing controller is the implementation starting
+point, not evidence of a delivered evolution system.
+
 ## Character, world, audio and VFX
 
 Icarus remains the flagship Limited S. Continue the existing approved modular
@@ -192,7 +234,7 @@ or owner-approved media only; placeholders are not finished sound production.
 - Ranked PvP, weekly bosses, friend assistance, seasons/leaderboards.
 - Maid Café, Card Lounge, seamless open world and social-world dependency.
 - Mobile/macOS platform ports.
-- Separate visual evolution forms at Lv20/40/60.
+- Mass production of Pet forms before the owner records the form rules above.
 
 Deferred work retains its design history and task IDs in
 `config/development-plan.json`; it is not an MVP dependency.
