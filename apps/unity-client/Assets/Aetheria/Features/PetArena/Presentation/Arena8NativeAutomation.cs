@@ -66,6 +66,11 @@ namespace Aetheria.PetArena.Presentation
                     await CaptureCommittedUltimate();
                     return;
                 }
+                if (NativeArgument("-aetheria-arena8-shared-warden"))
+                {
+                    await CaptureWardenFormTwo();
+                    return;
+                }
                 if (NativeArgument("-aetheria-arena8-shared-frost-astral"))
                 {
                     await CaptureNaturalFrostAndAstral();

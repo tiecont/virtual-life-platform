@@ -13,7 +13,7 @@ import {privateDirectory as ensurePrivateDirectory,readAlphaProfile} from './pri
 import {startAlphaLocalPlayers} from './private-alpha-local-players.mjs';
 import {toolEnvironment,validateTestDatabaseURL} from './test-environment.mjs';
 import {prepareAdmissionTestTls} from './runtime-admission-test-tls.mjs';
-import {prepareGhostNatureMap,verifyGhostNatureReceipt,verifyGhostAdvancedReceipts,verifyGhostUltimateReceipt,verifyGhostFireZoneReceipt} from './packaged-solo-nature-probe.mjs';
+import {prepareGhostNatureMap,verifyGhostNatureReceipt,verifyGhostAdvancedReceipts,verifyGhostUltimateReceipt,verifyGhostFireZoneReceipt,verifyWardenFormTwo} from './packaged-solo-nature-probe.mjs';
 
 const require=createRequire(import.meta.url);
 const {createApp}=require('../apps/platform-api/src/app.ts');
@@ -257,6 +257,7 @@ try{
  const captureNature=mode==='--shared-nature-capture';
  const captureFireZone=mode==='--icarus-fire-zone-capture';
  const captureUltimate=mode==='--icarus-ultimate-capture'||mode==='--shared-ultimate-capture';
+ const captureWarden=mode==='--shared-warden-form-capture';
  const captureIcarus=captureFireZone||mode==='--icarus-ultimate-capture';
  const captureExtended=mode==='--shared-frost-astral-extended-capture';
  const captureAdvanced=mode==='--shared-frost-astral-capture'||captureExtended;
@@ -275,6 +276,7 @@ try{
   '--icarus-fire-zone-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--icarus-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
+  '--shared-warden-form-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-extended-capture':'arena8-coop-shared-rng-v1.candidate.json',
  };
@@ -360,6 +362,28 @@ try{
   ghost.maxHp=encounterDurationFixture.fixtureMaxHp;
  }
  const validator=new EngineGameplayBundleValidator(binary);
+ let wardenFixture=null;
+ if(captureWarden){
+  const authored=await validator.validate(ruleset,bundle);
+  const warden=bundle.bosses.find(entry=>entry.id==='lantern-necropolis-warden');
+  assert.equal(bundle.schemaVersion,6);
+  assert.ok(warden&&warden.mapId==='lantern-necropolis');
+  const authoredInputs={configId:bundle.configId,bossMaxHp:warden.maxHp,bossAttack:warden.attack,
+   attackModel:{...warden.attackModel}};
+  // A bounded Warden keeps the authored threshold basis points and phase-two
+  // values while making the committed Form II reachable in the capture window.
+  bundle.configId='arena8-private-warden-form-capture-v1';
+  warden.maxHp=900;
+  warden.attack=12;
+  warden.attackModel.baseDamage=8;
+  warden.attackModel.perRoundDamage=1;
+  wardenFixture={
+   purpose:'Private capture: bound the Ghost Warden so the committed Form II is reachable',
+   authoredDigest:authored.digest, authoredInputs,
+   fixtureInputs:{configId:bundle.configId,bossMaxHp:warden.maxHp,bossAttack:warden.attack,
+    attackModel:{...warden.attackModel}},
+  };
+ }
  let cinderFixture=null;
  if(captureCinderFixture){
   const authored=await validator.validate(ruleset,bundle);
@@ -456,6 +480,7 @@ try{
    ...(captureIcarus&&!captureFireZone?['-aetheria-icarus-ultimate']:[]),
    ...(captureFireZone?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-fire-zone']:
     captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
+     captureWarden?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-warden']:
     captureAdvanced?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-frost-astral']:
     captureNature?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-nature']:
     capture?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-functional-turn','-aetheria-arena8-functional-regular']:[]),
@@ -480,7 +505,7 @@ try{
    });
   }
   let mapAccess;
-  if(captureNature||captureAdvanced||captureUltimate||captureFireZone){
+  if(captureNature||captureAdvanced||captureUltimate||captureFireZone||captureWarden){
    phase='disposable Ghost map access fixture';
    try{
     mapAccess=await Promise.race([
@@ -519,6 +544,10 @@ try{
   if(captureFireZone&&!stopping){
    phase='verify packaged committed FIRE_ZONE';
    await verifyGhostFireZoneReceipt(pool,directory,published,mapAccess,bundle,candidate);
+  }
+  if(captureWarden&&!stopping){
+   phase='verify committed Ghost Warden Form II';
+   await verifyWardenFormTwo(pool,directory,published,wardenFixture);
   }
   if(captureUltimate&&!stopping){
    phase='verify packaged committed Ultimate';

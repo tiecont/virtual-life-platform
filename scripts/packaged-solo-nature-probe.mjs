@@ -284,6 +284,50 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
   JSON.stringify({candidate,receipt,mapAccess:fixture.purpose,playerLevel:fixture.playerLevel,levelFixture:fixture.levelFixture,sample,frames},null,2)+'\n',{mode:0o600});
 }
 
+
+// A real Ghost Warden must commit exactly one Form II transformation and keep
+// the committed state across a fresh readmission.
+export async function verifyWardenFormTwo(pool,directory,published,fixture){
+ const read=async name=>JSON.parse(await readFile(join(directory,name),'utf8'));
+ const player=await read('native-facts.json');
+ const sample=await read('warden-form-receipt.json');
+ assert.equal(player.status,'ok');
+ assert.equal(player.ruleset,'arena8-functional-pve');
+ assert.equal(player.participantCount,1);
+ assert.equal(sample.matchId,player.matchId);
+ assert.equal(sample.configDigest,published.digest);
+ assert.equal(sample.boss,'lantern-necropolis-warden');
+ assert.equal(sample.level,60);
+ assert.equal(sample.beforePhase,1);
+ assert.equal(sample.afterPhase,2);
+ assert.equal(sample.refreshedPhase,2);
+ assert.equal(sample.transformations,1,'the Warden must transform exactly once');
+ assert.equal(sample.version,sample.triggerVersion+1,'the transformation must commit on exactly one action');
+ assert.ok(sample.beforeHealth>sample.thresholdHealth);
+ assert.ok(sample.afterHealth>0);
+ assert.ok(sample.cardMounted,'the committed form change must mount the card');
+ assert.ok(typeof sample.cardTitle==='string'&&sample.cardTitle.length>0);
+ assert.equal(sample.formLabel,'Form II');
+ assert.equal(sample.formLabelAfterReconnect,'Form II');
+ assert.equal(sample.cardGoneAfterReconnect,true,'the card must not replay on reconnect');
+ assert.notEqual(fixture.authoredDigest,published.digest);
+ const frames=[];
+ for(const name of ['warden-01-admitted.png','warden-02-phase-one.png','warden-03-form-two.png','warden-04-readmitted.png']){
+  const image=await readFile(join(directory,name));
+  assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  assert.equal(image.readUInt32BE(16),1280);
+  assert.equal(image.readUInt32BE(20),720);
+  frames.push({name,sha256:createHash('sha256').update(image).digest('hex')});
+ }
+ const {rows:[match]}=await pool.query(
+  'SELECT encounter_id, functional_config_digest AS digest FROM platform_native_arena8_matches WHERE match_id=$1',
+  [sample.matchId]);
+ assert.ok(['lantern-necropolis-boss','lantern-necropolis-warden'].includes(match.encounter_id));
+ assert.equal(match.digest,published.digest);
+ await writeFile(join(directory,'warden-form-verification.json'),
+  JSON.stringify({candidate:published.digest,fixture,sample,frames},null,2)+'\n',{mode:0o600});
+}
+
 export async function verifyGhostFireZoneReceipt(pool,directory,published,fixture,bundle,candidate){
  const read=async name=>JSON.parse(await readFile(join(directory,name),'utf8'));
  const player=await read('native-facts.json');
