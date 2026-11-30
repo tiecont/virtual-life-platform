@@ -187,6 +187,12 @@ never gate the board, the deadline or settlement.
   presents the committed change as a Form Change card (localised label, Boss
   identity, element, "Form II") alongside the existing score switch and warning
   cue. No client decides the threshold.
+- **Status and form identity.** Committed statuses use one localized vocabulary
+  (attack/defense buff, vulnerability, armor break, curse, damage over time,
+  chill, shield) with turn counts and a readable fallback for unknown kinds. The
+  committed Boss change reads Form I/Form II in the HUD, not only in the card.
+  Boss form-two art is still an art-production item; the current identity is
+  accent and label only.
 - **Card illustration and per-Pet card art remain art-production items.** The
   current card composes admitted Pet art inside a UI frame; it is not a finished
   illustrated card.

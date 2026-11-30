@@ -105,6 +105,36 @@
       }
     },
     "currentWave": {
+      "combatIdentityEvidence": {
+        "sourceRevision": "180e62db6172a43d2b8746a466a3fa07aea4dfda",
+        "review": "artifacts/product-playable/combat-identity-180e62db/ultimate-solo-02-committed.png",
+        "evidence": "artifacts/product-playable/combat-identity-180e62db/solo-shared-ultimate-verification.json",
+        "IMPLEMENTED": [
+          "CombatStatusText localizes attack buff, defense buff, vulnerability, armor break, curse, damage over time, chill, shield and turn counts; unknown engine kinds fall back to a readable token",
+          "The campaign HUD, the cooperative HUD and the private duel use the shared vocabulary; the committed Boss form change now reads Form I/Form II with a battle-form-two combatant identity and an Alpha accent",
+          "New form and status strings exist in vi, en, ja, ko and zh"
+        ],
+        "VERIFIED": [
+          "Unity EditMode 116/116 passed and PlayMode 63 passed, 2 skipped, 0 failed on 180e62db in a full batch run",
+          "The committed-receipt PlayMode test asserts Form I on the opening view and Form II plus battle-form-two after the committed phase change",
+          "The rebuilt packaged Linux player shows Form I under the committed Boss name and Vulnerable - 1 turn for the player status in the captured frame, next to the committed Ultimate card"
+        ],
+        "checks": [
+          {
+            "command": "node scripts/unity-validate.mjs tests",
+            "result": "PASS on 180e62db: EditMode 116/116; PlayMode 63 passed, 2 skipped, 0 failed"
+          }
+        ],
+        "limitations": [
+          "No human has reviewed the localized strings or the Form II combatant accent in motion",
+          "A live captured Warden phase transition is still missing; the identity change is covered by the projection test"
+        ],
+        "PRODUCT_ACCEPTED": false,
+        "remaining": [
+          "Capture a live Warden phase transition and review it with a human",
+          "Illustrated Boss form-two art instead of the accent-only identity"
+        ]
+      },
       "combatClimaxEvidence": {
         "sourceRevision": "6b7c0b7a51ea42d1c48e6d8982cfea649b40de53",
         "verifiedRevision": "ae1eb44ba398bc73530c707decb3e005415bfd03",
