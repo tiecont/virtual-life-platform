@@ -105,6 +105,37 @@
       }
     },
     "currentWave": {
+      "bossFormEvidence": {
+        "sourceRevision": "5c51e1d821abbe5259714d0aebe829581596f6d1",
+        "review": "artifacts/product-playable/warden-form-5c51e1d8/warden-03-form-two.png",
+        "evidence": "artifacts/product-playable/warden-form-5c51e1d8/warden-form-verification.json",
+        "IMPLEMENTED": [
+          "Automated live capture of the Ghost Warden on the shared functional board: allocate the map Boss slot, play ordinary committed actions, stop at the first committed phase two",
+          "Transformation receipt records phase before/after, the triggering action version, the committed version, before/after health, the mounted Form Change card title, the Form II combatant label before and after readmission, and that the card does not replay",
+          "Bounded Warden fixture records both the authored inputs (12500 HP, attack 115) and the fixture inputs (900 HP, attack 12); threshold basis points and phase-two values stay authored"
+        ],
+        "VERIFIED": [
+          "Live packaged Linux capture on 5c51e1d8: phase 1 to 2 on exactly one action (version 3 to 4), 900 to 1260 health against a 225 threshold, Form Change card mounted, Form II label preserved after readmission, card gone after its timeline",
+          "Host verification passed against the database match row, the receipt and four 1280x720 frames",
+          "The capture ran on the private virtual compositor, so no window appeared on the workstation desktop"
+        ],
+        "checks": [
+          {
+            "command": "node scripts/with-private-compositor.mjs node scripts/with-test-db.mjs node --import tsx scripts/play-linux-functional.mjs --shared-warden-form-capture",
+            "result": "PASS: committed one Form II transformation; receipt, database and frames verified"
+          }
+        ],
+        "limitations": [
+          "The encounter HP is an engineering fixture; the authored 12500 HP Warden was not fought to its threshold",
+          "Form-two art is accent and label only; no human has reviewed the transformation feel or audio"
+        ],
+        "PRODUCT_ACCEPTED": false,
+        "remaining": [
+          "Human review of the transformation presentation and audio",
+          "Form-two artwork and a longer authored encounter playtest",
+          "Reward and settlement presentation for a transformed Boss clear"
+        ]
+      },
       "petEvolutionEvidence": {
         "sourceRevision": "451b8e5a0dcdbd59808065b30957934979d4f130",
         "liveCaptureRevision": "9ebbeca73117503dc77ea3a3df02ac4eceb106f8",

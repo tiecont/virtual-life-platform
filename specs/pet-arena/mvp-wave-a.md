@@ -186,7 +186,12 @@ never gate the board, the deadline or settlement.
   phase-two parameters and phase-two skills from the published bundle. The HUD
   presents the committed change as a Form Change card (localised label, Boss
   identity, element, "Form II") alongside the existing score switch and warning
-  cue. No client decides the threshold.
+  cue, and keeps a Form II combatant identity. No client decides the threshold.
+  A packaged Linux capture of the Ghost Warden commits exactly one
+  transformation (version 3 → 4, 900 → 1260 health against a 225 threshold),
+  preserves the Form II label after readmission and does not replay the card.
+  The encounter HP there is a labelled engineering fixture; form-two artwork and
+  human review remain open.
 - **Status and form identity.** Committed statuses use one localized vocabulary
   (attack/defense buff, vulnerability, armor break, curse, damage over time,
   chill, shield) with turn counts and a readable fallback for unknown kinds. The
