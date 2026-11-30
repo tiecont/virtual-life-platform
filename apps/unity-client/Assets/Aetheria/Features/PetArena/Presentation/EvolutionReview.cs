@@ -20,6 +20,12 @@ namespace Aetheria.PetArena.Presentation
             var args = Environment.GetCommandLineArgs();
             var index = Array.IndexOf(args, "-aetheria-evolution-capture");
             if (index < 0 || index + 1 >= args.Length) return;
+            var language = Array.IndexOf(args, "-aetheria-evolution-language");
+            if (language >= 0 && language + 1 < args.Length)
+            {
+                PlayerPrefs.SetString("aetheria.campaign.language", args[language + 1]);
+                PlayerPrefs.Save();
+            }
             var host = new GameObject("Evolution panel review");
             DontDestroyOnLoad(host);
             host.AddComponent<EvolutionReview>().directory = args[index + 1];
@@ -58,6 +64,7 @@ namespace Aetheria.PetArena.Presentation
             panel.style.paddingLeft = 28;
             panel.style.paddingRight = 28;
             root.Add(panel);
+            CampaignLocale.ApplyFont(root);
             Debug.developerConsoleVisible = false;
             await Task.Delay(600);
             Debug.developerConsoleVisible = false;

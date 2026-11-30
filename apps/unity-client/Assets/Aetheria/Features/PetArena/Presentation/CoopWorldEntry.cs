@@ -387,7 +387,7 @@ namespace Aetheria.PetArena.Presentation
             var panel = Arena8EvolutionPanel.Build(pet.name, pet.level, evolution);
             root.Add(panel);
             panel.Add(new Button(() => _ = OpenCollectionAsync(world, returnTo))
-                { name = "coop-evolution-back", text = "Back to collection" });
+                { name = "coop-evolution-back", text = CampaignLocale.Text("evolution.back", "Back to collection") });
         }
 
         private void OpenSkills(WorldSceneControllerBase world, Wave1Pet pet, Guid instanceId, Action returnTo)
