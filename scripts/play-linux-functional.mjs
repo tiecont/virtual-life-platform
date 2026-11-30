@@ -379,10 +379,14 @@ try{
   // A bounded Warden keeps the authored threshold basis points and phase-two
   // values while making the committed Form II reachable in the capture window.
   bundle.configId='arena8-private-warden-form-capture-v1';
-  warden.maxHp=900;
+  warden.maxHp=360;
   warden.attack=12;
   warden.attackModel.baseDamage=8;
   warden.attackModel.perRoundDamage=1;
+  for(const skill of warden.formSkills){
+   skill.attackModel.baseDamage=warden.attackModel.baseDamage;
+   skill.attackModel.perRoundDamage=warden.attackModel.perRoundDamage;
+  }
   wardenFixture={
    purpose:'Private capture: bound the Ghost Warden so the committed Form II is reachable',
    authoredDigest:authored.digest, authoredInputs,
@@ -518,7 +522,8 @@ try{
    try{
     mapAccess=await Promise.race([
      prepareGhostNatureMap(pool,directory,()=>stopping||player.exitCode!==null,
-      captureSignature?60:captureNature?1:captureLevel,captureIcarus||captureSignature,signaturePet),
+      captureSignature||captureWarden?60:captureNature?1:captureLevel,
+      captureIcarus||captureSignature||captureWarden,signaturePet,captureWarden),
      exited.then(()=>{throw Error('The player exited before starting the Ghost fixture');}),
     ]);
    }catch(error){

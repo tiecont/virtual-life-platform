@@ -105,6 +105,23 @@
       }
     },
     "currentWave": {
+      "targetedProductCompletion": {
+        "tasks": ["VL-198", "VL-202", "VL-203", "VL-205", "VL-210"],
+        "IMPLEMENTED": [
+          "Skill Level training and allocations use the active Pet kit. Inactive upgrades stay on the owned Pet.",
+          "Lantern Necropolis Warden publishes Lantern Strike for Form I and Vulnerability Strike for Form II.",
+          "CombatCutIn queues Ultimate before transformation when the same action commits both.",
+          "Fixed-camera presentation resolves form artwork and skill clips by identity. Missing assets use labeled development fallbacks."
+        ],
+        "artReview": "Owner approved the representative reference-based briefs for review. Coalwhisk and Foamcurl evolved artwork and clips, Lantern Warden form artwork and attacks, and Icarus's illustrated Signature Ultimate Card await asset approval.",
+        "privateIntake": {
+          "variant": "unity-intake-alpha/duel-art.json",
+          "sha256": "afa966110a81dba6380675af977368b584f78dce7a9d19a493777c7d716be242",
+          "framesAndEffects": 63,
+          "portraits": 5
+        },
+        "PRODUCT_ACCEPTED": false
+      },
       "mvpBuildEvidence": {
         "sourceRevision": "5862282c",
         "build": "apps/unity-client/Builds/Linux/Aetheria",
@@ -1123,7 +1140,10 @@
           "Rune"
         ],
         "levelCap": 60,
-        "separateVisualEvolutionForms": false,
+        "separateVisualEvolutionForms": true,
+        "baseFormLevelRange": [1, 19],
+        "evolutionMilestones": [20, 40, 60],
+        "bossCombatForms": 2,
         "flagship": "Icarus"
       },
       "scope": [
@@ -1134,7 +1154,6 @@
         "Icarus, six dragons, six birds, Fire/Water arena foundations and reusable audio/VFX."
       ],
       "explicitExclusions": [
-        "No mandatory Lv20/40/60 visual evolution forms; preserve identity and base silhouette.",
         "No five additional Limited S, 19 maps, 240-Pet catalog, permanent fusion, PvP or social-world dependency in MVP.",
         "No public release, purchases, production deployment or signing."
       ]

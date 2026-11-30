@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using Aetheria.Networking;
 using Aetheria.PetArena.Infrastructure;
+using Aetheria.PetArena.Vfx;
+using Aetheria.World.Presentation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -11,8 +14,6 @@ namespace Aetheria.PetArena.Presentation
     public sealed partial class CoopNativeHud
     {
         private Wave1Pet alphaPet;
-        private Texture2D alphaPetPortrait, alphaOpponentPortrait;
-        private string alphaOpponentId;
         private CoopNativeView alphaDisplayedView;
         private string alphaPetContact, alphaEnemyContact;
         private float alphaContactUntil;
@@ -20,9 +21,6 @@ namespace Aetheria.PetArena.Presentation
         internal void ConfigureAlphaCampaign(Wave1Pet pet)
         {
             alphaPet = pet;
-            alphaPetPortrait = AlphaCampaignPortraits.Race(pet?.petId);
-            alphaOpponentId = null;
-            alphaOpponentPortrait = null;
             alphaDisplayedView = null;
             alphaContactUntil = 0;
         }
@@ -128,7 +126,7 @@ namespace Aetheria.PetArena.Presentation
             {
                 var attack = view.PendingAttack;
                 var timing = attack.Remaining == 1 ? "In 1 turn" : $"In {attack.Remaining} turns";
-                telegraph.text = $"Incoming attack\n{timing} · {attack.Damage} base damage each\nTarget: " +
+                telegraph.text = $"{Title(enemy.SkillId, "Incoming attack")}\n{timing} · {attack.Damage} base damage each\nTarget: " +
                     (attack.Targets == 1 ? displayName : $"{attack.Targets} targets");
                 telegraph.enableRichText = false;
                 telegraph.AddToClassList("alpha-telegraph");
@@ -136,25 +134,32 @@ namespace Aetheria.PetArena.Presentation
             }
             else telegraph?.RemoveFromHierarchy();
 
-            if (view.BossId != alphaOpponentId)
+            var petForm = AlphaCampaignPortraits.PetForm(own.PetId, own.Form);
+            var petPortrait = petForm ?? AlphaCampaignPortraits.Race(own.PetId);
+            var bossForm = scout ? null : AlphaCampaignPortraits.WardenForm(view.BossId, enemy.Phase);
+            var sigil = CombatCutInCatalog.Sigil(element);
+            var bossPortrait = scout ? sigil
+                : bossForm ?? AlphaCampaignPortraits.Warden(view.BossId, enemy.Phase) ?? sigil;
+            var petArt = AddAlphaPortrait(presentation.Q("coop-seats"), petPortrait ?? CombatCutInCatalog.Sigil(alphaPet.element),
+                own.Form > 0 && petForm == null ? "Form artwork pending" : null, petPortrait == null);
+            var bossArt = AddAlphaPortrait(presentation.Q("coop-opponents"), bossPortrait,
+                scout ? Title(element, "Element") : enemy.Phase > 1 && bossForm == null ? "Form artwork pending" : null,
+                bossPortrait == sigil);
+            if (alphaReceipt)
             {
-                alphaOpponentId = view.BossId;
-                // Regular encounters use their element until a finished canonical Scout portrait is available.
-                alphaOpponentPortrait = view.BossId switch
-                {
-                    "cinder-terraces-regular" => Resources.Load<Texture2D>("WaveD4/Icons/element_fire"),
-                    "tideglass-lagoon-regular" => Resources.Load<Texture2D>("WaveD4/Icons/element_water"),
-                    _ => AlphaCampaignPortraits.Warden(view.BossId)
-                };
+                var ability = view.Abilities.FirstOrDefault(entry => entry.Kind == session.State.CommittedCoopAction);
+                if (own.Form > 0 && ability != null)
+                    PresentAlphaSkill(petArt, bossArt, member, $"Pets/{own.PetId}/Form{own.Form}", ability.Id, alphaPet.element);
+                if (enemy.SkillId != null && alphaBossAttack)
+                    PresentAlphaSkill(bossArt, petArt, enemyPanel, $"Wardens/{view.BossId}/Form{enemy.Phase}", enemy.SkillId, element);
             }
-            AddAlphaPortrait(presentation.Q("coop-seats"), alphaPetPortrait, null);
-            AddAlphaPortrait(presentation.Q("coop-opponents"), alphaOpponentPortrait, scout ? Title(element, "Element") : null, scout);
             AddAlphaContact(member, alphaPetContact);
             AddAlphaContact(enemyPanel, alphaEnemyContact);
         }
 
         private void UpdateAlphaContact(CoopNativeView view)
         {
+            alphaReceipt = alphaBossAttack = false;
             var before = alphaDisplayedView;
             if (ReferenceEquals(before, view)) return;
             alphaDisplayedView = view;
@@ -163,6 +168,10 @@ namespace Aetheria.PetArena.Presentation
             if (before == null || before.Epoch != view.Epoch || before.BossId != view.BossId ||
                 before.Version + 1 != view.Version || session?.State?.ReceiptId == null) return;
 
+            alphaReceipt = true;
+            alphaBossAttack = before.BossState.Phase == view.BossState.Phase &&
+                (before.PendingAttack?.Remaining == 1 || view.Own.Health < before.Own.Health) &&
+                (!view.Terminal || view.Phase == "lost");
             var damage = view.Own.Contribution.Damage;
             var healing = view.Own.Contribution.Healing;
             var playerChanges = new List<string>(2);
@@ -175,6 +184,49 @@ namespace Aetheria.PetArena.Presentation
                     ? $"−{before.BossState.Health - view.BossState.Health} HP"
                     : "";
             alphaContactUntil = Time.unscaledTime + 2f;
+        }
+
+        private bool alphaReceipt, alphaBossAttack;
+
+        private void PresentAlphaSkill(Image source, Image target, VisualElement combatant, string artPath,
+            string skillId, string element)
+        {
+            var actor = Resources.Load<PrivateDuelActorArt>($"Arena8Art/{artPath}/Actor");
+            var clip = actor?.Find(PrivateDuelPose.Skill, skillId);
+            if (clip == null || source == null)
+            {
+                AddAlphaContact(combatant, Title(skillId, "Skill") + " · Animation pending");
+                if (Enum.TryParse<ArenaElement>(element, true, out var fallback)) battleAudio?.PlayElement(fallback);
+                return;
+            }
+            var recipient = clip.ImpactOnOpponent ? target : source;
+            var impact = new Image { pickingMode = PickingMode.Ignore, scaleMode = ScaleMode.ScaleToFit };
+            impact.style.position = Position.Absolute;
+            impact.style.left = impact.style.top = impact.style.right = impact.style.bottom = 0;
+            recipient?.parent?.Add(impact);
+            var portrait = source.image;
+            var began = Time.unscaledTime;
+            var contact = false;
+            var reduced = WorldPresentationSettings.ReducedMotion;
+            IVisualElementScheduledItem clock = null;
+            clock = source.schedule.Execute(() =>
+            {
+                var elapsed = reduced ? clip.Contact : Time.unscaledTime - began;
+                if (Time.unscaledTime - began >= (reduced ? .28f : clip.Duration))
+                {
+                    clock.Pause();
+                    impact.RemoveFromHierarchy();
+                    source.sprite = null;
+                    source.image = portrait;
+                    return;
+                }
+                source.sprite = clip.Sample(elapsed, false);
+                if (elapsed < clip.Contact) return;
+                impact.sprite = clip.SampleImpact(elapsed - clip.Contact);
+                if (contact) return;
+                contact = true;
+                if (Enum.TryParse<ArenaElement>(element, true, out var cue)) battleAudio?.PlayElement(cue);
+            }).Every(16);
         }
 
         private void AddAlphaContact(VisualElement panel, string text)
@@ -201,9 +253,9 @@ namespace Aetheria.PetArena.Presentation
             if (element is "fire" or "water" or "ground") panel.AddToClassList("alpha-combat-" + element);
         }
 
-        private static void AddAlphaPortrait(VisualElement side, Texture2D texture, string caption, bool sigil = false)
+        private static Image AddAlphaPortrait(VisualElement side, Texture2D texture, string caption, bool sigil = false)
         {
-            if (texture == null) return;
+            if (texture == null) return null;
             var art = new VisualElement { pickingMode = PickingMode.Ignore };
             art.AddToClassList("alpha-combat-art");
             var image = new Image { image = texture, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
@@ -211,6 +263,7 @@ namespace Aetheria.PetArena.Presentation
             art.Add(image);
             if (caption != null) art.Add(AlphaLabel(caption, "alpha-combat-caption"));
             side.Add(art);
+            return image;
         }
 
         private static Label AlphaLabel(string text, string className)
@@ -224,6 +277,10 @@ namespace Aetheria.PetArena.Presentation
         {
             "cinder-terraces-regular" or "cinder-terraces-warden" => "fire",
             "tideglass-lagoon-regular" or "tideglass-lagoon-warden" => "water",
+            "stormcoil-fields-regular" or "stormcoil-fields-warden" => "electric",
+            "lantern-necropolis-regular" or "lantern-necropolis-warden" => "ghost",
+            "ochre-labyrinth-regular" or "ochre-labyrinth-warden" => "ground",
+            "dawn-prism-sanctum-regular" or "dawn-prism-sanctum-warden" => "light",
             _ => null
         };
 

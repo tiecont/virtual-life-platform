@@ -376,11 +376,7 @@ impl Game for Rules {
                         .catalog
                         .as_ref()
                         .map_or_else(|| participant.pet_id.clone(), |catalog| catalog.name.clone()));
-                    let has_ultimate = pet_cfg
-                        .skill_ids_for(participant.level)
-                        .into_iter()
-                        .flatten()
-                        .last()
+                    let has_ultimate = pet_cfg.skill_ids_for(participant.level)[3]
                         .is_some_and(|id| config.skill(id).is_some());
                     let ultimate_ready = self.engine().ultimate_charged(state, index);
                     let fire_zone_turns = if state.phase.terminal() {
@@ -440,6 +436,9 @@ impl Game for Rules {
         if config.advanced_jewels.is_some() {
             projection["chillReductionPm"] = state.chill_reduction_pm.unwrap_or(0).into();
         }
+        if let Some(skill) = self.engine().boss_form_skill(state.boss.phase) {
+            projection["boss"]["skillId"] = skill.id.clone().into();
+        }
         // Older bundles retain the historical projection exactly. New local
         // catalog matches present the caller's own published abilities.
         if config.has_artifact_catalog() {
@@ -454,8 +453,10 @@ impl Game for Rules {
             ];
             let own_levels = own.skill_levels();
             let mut abilities = Vec::new();
-            for (slot, ((kind, action), id)) in
-                slots.into_iter().zip(pet.skill_ids_for(own.level)).enumerate()
+            for (slot, ((kind, action), id)) in slots
+                .into_iter()
+                .zip(pet.skill_ids_for(own.level))
+                .enumerate()
             {
                 let Some(id) = id else { continue };
                 let skill = config.skill(id).ok_or(Error::Integrity)?;

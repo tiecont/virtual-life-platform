@@ -2,7 +2,7 @@
   "schemaVersion": 6,
   "engineCapability": "arena8-coop-v5",
   "configId": "arena8-coop-shared-rng-v1",
-  "contentRevision": 1,
+  "contentRevision": 2,
   "board": {
     "deadBoardPolicy": "regenerate",
     "generationAttempts": 64,
@@ -4804,6 +4804,16 @@
       "cooldownTurns": 1,
       "powerPm": 1000,
       "critEligible": true,
+      "upgradeLevels": [
+        {
+          "materials": 2,
+          "powerPm": 1100
+        },
+        {
+          "materials": 4,
+          "powerPm": 1200
+        }
+      ],
       "effect": {
         "kind": "damage",
         "target": "boss",
@@ -6810,6 +6820,32 @@
         }
       },
       "telegraphTurns": 2,
+      "formSkills": [
+        {
+          "id": "lantern-strike",
+          "attackModel": {
+            "baseDamage": 60,
+            "perRoundDamage": 12,
+            "defenseDivisor": 8,
+            "minimumDamage": 5
+          },
+          "telegraphTurns": 2
+        },
+        {
+          "id": "vulnerability-strike",
+          "attackModel": {
+            "baseDamage": 60,
+            "perRoundDamage": 12,
+            "defenseDivisor": 8,
+            "minimumDamage": 5,
+            "vulnerability": {
+              "valuePm": 350,
+              "durationTurns": 3
+            }
+          },
+          "telegraphTurns": 2
+        }
+      ],
       "requiredRoomPoints": 5000,
       "mapId": "lantern-necropolis",
       "requiredMapClear": "stormcoil-fields",

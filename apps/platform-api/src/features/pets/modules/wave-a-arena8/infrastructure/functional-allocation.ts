@@ -84,7 +84,7 @@ export class FunctionalSoloAllocation {
         const [owned]=await readOwnedArtifactLoadouts(tx,[{account:accountId,petId:input.petId,ownedPetInstanceId:owner.id}]);
         if(!owned)throw forbidden('Pet is not owned');
         seat=owned;
-        [skillLevels]=await this.skills.allocationLevels(published.bundle,[{instanceId:owner.id,petId:input.petId}],tx);
+        [skillLevels]=await this.skills.allocationLevels(published.bundle,[seat],tx);
       }
       await tx.query('COMMIT');
     }catch(error){

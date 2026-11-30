@@ -49,7 +49,7 @@ owns entropy, the loadout snapshot, settlement and idempotent receipts.
   creates a match. Invalid swaps are rejected without mutating state.
 - Match-3 detection in rows and columns, deterministic clear, gravity/refill and
   bounded cascades. Dead boards recover through a bounded deterministic routine.
-- HP, defense, individual Mana, individual Rage and skill cooldowns (zero team Rage). Every authored skill is available from Pet Lv1 subject to its legitimate resource cost and cooldown; there is no level-based skill unlocking. Normal attacks, shared skills, Signature, Ultimate (displayed only when the Pet has an authored Ultimate) and Guard follow the committed skill definitions; passive abilities are displayed as non-castable indicators.
+- HP, defense, individual Mana, individual Rage and skill cooldowns (zero team Rage). Base abilities are available from Lv1. The active evolution form supplies the kit for each new allocation. Resource costs and cooldowns govern each cast. Normal attacks, Skill, Signature, Ultimate and Guard follow the committed kit. Passive abilities are displayed as non-castable indicators.
 - Every player turn lasts a maximum of **15,000 ms** (`turnTimeoutMs: 15000`), enforced by a durable server-authoritative deadline persisted across reconnects and runtime restarts. The active participant may submit **End Turn** as an explicit voluntary pass (granting zero free resources and never acting as Guard). Unused turns expire automatically without performing any automated swap, skill or Guard.
 - Active `arena8-coop-v3` matches have **no maximum-round or maximum-turn automatic combat defeat** (`maxRounds: null`); combat continues until all party combatants fall or the opponent/Boss HP reaches zero. Bounded simulations report evaluation-budget exhaustion as `unresolved` (censored), never as a combat defeat.
 - Player-facing **auto-battle** and **gameplay pause** are prohibited. The **`x1 / x2`** control adjusts client presentation speed only and never alters server deadlines, RNG, damage, resources or settlement.
@@ -96,8 +96,9 @@ tested events. No client-side tile mutation is authoritative.
 
 ## Artifact progression
 
-Artifacts replace mandatory visual evolution as the primary build-diversity axis.
-Pets retain their identity, silhouette and base model from Lv1 to Lv60.
+Artifacts provide independent build choices across Base and all three
+evolutionary forms. The Pet keeps its collectible identity and owned instance,
+with distinct artwork and a published combat kit for each evolved form.
 
 - Initial slots: **Core**, **Aegis**, **Rune**. Additional slots are deferred.
 - Candidate rank thresholds: **D Lv1, C Lv10, B Lv20, A Lv40, S Lv60**.
@@ -186,8 +187,11 @@ never gate the board, the deadline or settlement.
   S-rank Ultimate presents the gold signature treatment, the "SIGNATURE
   ULTIMATE" label and the rank badge without depending on a locally loaded
   roster. A packaged Linux capture of Icarus at Lv60 shows that card live.
-- **Boss Form II.** The engine already commits `boss.transformed` with the
-  phase-two parameters and phase-two skills from the published bundle. The HUD
+- **Boss Form II.** Bosses have two combat forms with independently authored
+  ability sets. The Lantern Necropolis Warden is the representative candidate.
+  Lantern Strike deals direct damage in Form I. Vulnerability Strike uses the
+  existing authored vulnerability in Form II. Transformation clears the pending
+  Form I attack. The HUD
   presents the committed change as a Form Change card (localised label, Boss
   identity, element, "Form II") alongside the existing score switch and warning
   cue, and keeps a Form II combatant identity. No client decides the threshold.
@@ -196,6 +200,9 @@ never gate the board, the deadline or settlement.
   preserves the Form II label after readmission and does not replay the card.
   The encounter HP there is a labelled engineering fixture; form-two artwork and
   human review remain open.
+- When one Ultimate triggers a transformation, the HUD queues the committed
+  Ultimate card first and the Form Change card second. Input, deadlines and
+  settlement continue while the cards play.
 - **Status and form identity.** Committed statuses use one localized vocabulary
   (attack/defense buff, vulnerability, armor break, curse, damage over time,
   chill, shield) with turn counts and a readable fallback for unknown kinds. The
@@ -208,8 +215,9 @@ never gate the board, the deadline or settlement.
 
 ## Pet evolution — three published forms
 
-Owner direction: each Pet may carry three evolutionary forms at Lv20/40/60. The
-engine implements this as typed, versioned data rather than client rules.
+Each Pet starts in **Base (Lv1–19)**. Form I begins at **Lv20**, Form II at
+**Lv40**, and Form III at **Lv60**. Base precedes the three evolutionary
+milestones. PostgreSQL publishes the form data validated by the engine.
 
 - `PetConfig.forms` authors up to three ordered forms. Each form declares
   `unlockLevel`, permille health/attack/defense multipliers and optional
@@ -221,8 +229,10 @@ engine implements this as typed, versioned data rather than client rules.
   the level cap.
 - Allocation selects the form from the committed Pet level. The form scales the
   grown stats before Artifacts and selects the Kit used by Normal/Skill/
-  Signature/Ultimate/Guard. Level still never gates an authored ability by
-  itself: the active form chooses which authored ability fills each slot.
+  Signature/Ultimate/Guard. Any unmodified slot inherits its Base binding.
+  Skill Level training uses the active kit. Prior training stays attached to
+  the owned Pet by skill identity and applies whenever that skill is active.
+  Active matches retain their pinned configuration, form and Skill Levels.
 - The committed projection carries `form` only when it is above the base
   (0 base, 1–3 forms), so historical projections and replays stay byte-identical.
   Unity decodes it for old projections without the field and shows the committed
@@ -247,11 +257,32 @@ unlocks a form the player has not seen, the collection presents it once with the
 shared Form Change card: the Pet, the localized form, its level and the published
 stat gains. The seen stage is local to the device.
 
-Open: form artwork, human review of the copy and hierarchy, a human playtest,
-and an organic level-up path into forms II-III.
-Player-facing evolution UI (requirements, preview, confirmation). The draft
-catalog's 30/60 promotion and the frozen Wave 1 level gates do not apply to this
-system.
+Coalwhisk is the campaign representative. Foamcurl is the private-duel
+representative, with the base-level Foamcurl/Bellshade benchmark retained. The
+2.5D combat view uses sprite and effect bindings by identity, form and skill.
+Central Plaza and the explorable world stay 3D. Missing form art and skill
+clips have labeled development fallbacks and remain pending for production.
+
+### Reference-based private art briefs
+
+The owner approved these briefs for review. Asset approval, admission and
+rights remain open.
+
+- **Coalwhisk and Foamcurl** — prepare distinct Form I–III artwork from each
+  Pet's source-traced design. Preserve its face, anatomy, elemental identity
+  and readable fixed-camera silhouette. Provide full-actor idle and reactions,
+  skill poses with visible wind-up/contact/recovery, and separate transparent
+  effect layers. Bind each published move to its own skill identity, including
+  Ember Nova and Ember Bastion for Coalwhisk Form II and Riptide Lance and Tidal
+  Bulwark for Foamcurl Form II. Match Form III casts to the published kit.
+- **Lantern Necropolis Warden** — use the existing Ghost Warden design to draw
+  both forms at matched battle scale. Show the change in silhouette and
+  Lantern energy during transformation. Make Lantern Strike and Vulnerability
+  Strike readable through different contact poses and mark effects.
+- **Icarus** — illustrate the Signature Ultimate Card from the approved native
+  character, wings and Phoenix Bow references. Use the authored Ultimate
+  identity and preserve the face, costume, weapon and feather proportions.
+  Leave space for the localized text and rank badge in `CombatCutIn`.
 
 ## Character, world, audio and VFX
 

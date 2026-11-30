@@ -320,20 +320,23 @@ namespace Aetheria.PetArena.Presentation
                         (IsAlphaCampaign ? pet.exp + " / " + pet.expToNext + " EXP" : pet.exp + " EXP"));
                     summary.AddToClassList("arena-meta");
                     row.Add(summary);
-                    if (IsAlphaCampaign && AlphaCampaignPortraits.Race(pet.petId) is { } racePortrait)
+                    var evolutionPet = evolution?.pets.FirstOrDefault(candidate => candidate.id == pet.petId);
+                    var stage = evolutionPet == null ? 0 : Arena8EvolutionClient.Stage(evolutionPet, pet.level);
+                    var formPortrait = AlphaCampaignPortraits.PetForm(pet.petId, stage);
+                    if (IsAlphaCampaign && (formPortrait ?? AlphaCampaignPortraits.Race(pet.petId)) is { } portrait)
                     {
-                        var image = new Image { image = racePortrait, scaleMode = ScaleMode.ScaleToFit };
+                        var image = new Image { image = portrait, scaleMode = ScaleMode.ScaleToFit };
                         image.style.height = 84;
                         image.style.alignSelf = Align.FlexStart;
                         image.style.width = 84;
                         image.pickingMode = PickingMode.Ignore;
                         row.Add(image);
-                        row.Add(new Label("Race portrait") { pickingMode = PickingMode.Ignore });
+                        if (formPortrait == null)
+                            row.Add(new Label(stage > 0 ? "Form artwork pending · Race portrait" : "Race portrait")
+                                { pickingMode = PickingMode.Ignore });
                     }
-                    var evolutionPet = evolution?.pets.FirstOrDefault(candidate => candidate.id == pet.petId);
                     if (evolutionPet != null)
                     {
-                        var stage = Arena8EvolutionClient.Stage(evolutionPet, pet.level);
                         var next = Arena8EvolutionClient.Next(evolutionPet, pet.level);
                         var formLine = new Label((stage > 0 ? CombatStatusText.Form(stage) : "Base form") +
                             (next == null ? " · fully evolved" : " · next form at Lv" + next.unlockLevel));

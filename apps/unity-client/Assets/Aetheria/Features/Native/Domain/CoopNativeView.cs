@@ -250,11 +250,13 @@ namespace Aetheria.Networking
             public uint DotDamage { get; }
             public int DotTurns { get; }
             public bool Transformed { get; }
+            public string SkillId { get; }
             internal Boss(uint health, uint maxHealth, int phase, uint shield, int armorBreakPm,
-                uint dotDamage, int dotTurns, bool transformed)
+                uint dotDamage, int dotTurns, bool transformed, string skillId)
             {
                 Health = health; MaxHealth = maxHealth; Phase = phase; Shield = shield;
                 ArmorBreakPm = armorBreakPm; DotDamage = dotDamage; DotTurns = dotTurns; Transformed = transformed;
+                SkillId = skillId;
             }
         }
 
@@ -567,14 +569,15 @@ namespace Aetheria.Networking
         private static Boss ReadBoss(XElement boss)
         {
             ProjectionJson.ObjectFields(boss, "hp", "maxHp", "phase", "shield", "armorBreakPm",
-                "dotDamage", "dotTurns", "transformed");
+                "dotDamage", "dotTurns", "transformed", "skillId");
             var maxHealth = CombatValue(boss.Element("maxHp"), 1);
             var health = CombatValue(boss.Element("hp"), 0);
             if (health > maxHealth) throw new FormatException("Boss health exceeds its maximum");
             return new Boss(health, maxHealth, Bounded(boss.Element("phase"), 1, 2),
                 CombatValue(boss.Element("shield"), 0), Bounded(boss.Element("armorBreakPm"), 0, 10_000),
                 CombatValue(boss.Element("dotDamage"), 0), Bounded(boss.Element("dotTurns"), 0, 100),
-                ProjectionJson.Boolean(boss.Element("transformed")));
+                ProjectionJson.Boolean(boss.Element("transformed")),
+                boss.Element("skillId") is { } skill ? Text(skill, 3, 64) : null);
         }
 
         private static Tile[] ReadBoard(XElement board, bool functional, bool advanced)

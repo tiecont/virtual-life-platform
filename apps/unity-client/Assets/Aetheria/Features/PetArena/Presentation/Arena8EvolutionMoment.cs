@@ -52,8 +52,9 @@ namespace Aetheria.PetArena.Presentation
             if (pending == null) throw new System.ArgumentNullException(nameof(pending));
             return CombatCutInCatalog.Transformation(pending.Pet.name,
                 CombatStatusText.Form(pending.Stage), pending.Evolution.element,
-                "Lv " + pending.Pet.level + Multipliers(pending.Form),
-                AlphaCampaignPortraits.Race(pending.Pet.petId));
+                "Lv " + pending.Pet.level + Multipliers(pending.Form) +
+                (AlphaCampaignPortraits.PetForm(pending.Pet.petId, pending.Stage) == null ? " · Form artwork pending" : ""),
+                AlphaCampaignPortraits.Race(pending.Pet.petId, pending.Stage));
         }
 
         // The announcement reuses the authored reward cue. Scenes without an

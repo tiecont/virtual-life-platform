@@ -66,10 +66,8 @@ namespace Aetheria.PetArena.Presentation
             leftActor?.RequireUsableBinding();
             rightActor?.RequireUsableBinding();
             ResetPresentation();
-            left.Art = leftActor;
-            right.Art = rightActor;
-            left.AttachArt();
-            right.AttachArt();
+            left.BindBase(leftActor);
+            right.BindBase(rightActor);
         }
 
         public void Render(CoopNativeView view, bool inputAvailable, int selected = -1)
@@ -83,6 +81,8 @@ namespace Aetheria.PetArena.Presentation
                 throw new InvalidOperationException("A duel visual binding does not match its admitted Pet.");
             if (renderedView != null && renderedView.Epoch != view.Epoch) playedReceipt = null;
             ResetPresentation();
+            left.SetForm(view.Own.Form);
+            right.SetForm(opponent.Form);
             renderedView = view;
             var content = CoopNativePresentation.Build(view, cell =>
             {
@@ -100,7 +100,12 @@ namespace Aetheria.PetArena.Presentation
             {
                 var button = content.Q<Button>(CoopNativePresentation.ActionPrefix + ability.Kind);
                 var art = left.Art?.Find(PrivateDuelPose.Skill, ability.Id)?.SampleImpact(0);
-                if (button == null || art == null) continue;
+                if (button == null) continue;
+                if (art == null)
+                {
+                    button.tooltip = "Development fallback · Skill animation pending";
+                    continue;
+                }
                 var icon = new Image { sprite = art, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore };
                 icon.AddToClassList("private-duel-skill-icon");
                 button.AddToClassList("private-duel-skill");
@@ -121,7 +126,8 @@ namespace Aetheria.PetArena.Presentation
                 var action = boardMotion.IsPlaying ? "Matching jewels" : beat.Pose switch
                 {
                     PrivateDuelPose.Normal => source.DisplayName + " attacks",
-                    PrivateDuelPose.Skill => source.DisplayName + " uses " + source.SkillTitle(beat.SkillId),
+                    PrivateDuelPose.Skill => source.DisplayName + " uses " + source.SkillTitle(beat.SkillId) +
+                        (clip == null ? " · Animation pending" : ""),
                     _ => "Resolving"
                 };
                 text = who + " · " + action;
@@ -210,6 +216,7 @@ namespace Aetheria.PetArena.Presentation
             if (clip == null)
             {
                 ShowActionStats(activeBeat.Value);
+                if (activeBeat.Value.Pose == PrivateDuelPose.Skill) playSound?.Invoke(PrivateDuelSound.Skill);
                 if (activeBeat.Value.Pose == PrivateDuelPose.Victory) playSound?.Invoke(PrivateDuelSound.Victory);
                 if (activeBeat.Value.Pose == PrivateDuelPose.Defeat) playSound?.Invoke(PrivateDuelSound.Defeat);
                 EndBeat();
@@ -545,6 +552,8 @@ namespace Aetheria.PetArena.Presentation
         {
             public readonly VisualElement Panel;
             public PrivateDuelActorArt Art;
+            private PrivateDuelActorArt baseArt;
+            private int form;
             public Sprite IdleSprite => Art?.Find(PrivateDuelPose.Idle)?.Sample(0, false);
             public bool Posing;
             private readonly bool facingRight;
@@ -642,7 +651,30 @@ namespace Aetheria.PetArena.Presentation
                 return name.Replace('-', ' ');
             }
 
-            public void AttachArt()
+            public void BindBase(PrivateDuelActorArt binding)
+            {
+                baseArt = Art = binding;
+                form = 0;
+                AttachArt();
+            }
+
+            public void SetForm(int stage)
+            {
+                if (stage == form || baseArt == null) return;
+                form = stage;
+                var authored = stage == 0 ? baseArt
+                    : Resources.Load<PrivateDuelActorArt>($"Arena8Art/Pets/{baseArt.PetId}/Form{stage}/Actor");
+                if (authored != null)
+                {
+                    authored.RequireUsableBinding();
+                    if (authored.PetId != baseArt.PetId) throw new InvalidOperationException("Invalid form art identity.");
+                }
+                Art = authored ?? baseArt;
+                AttachArt();
+                if (authored == null) name.text += " · Form artwork pending";
+            }
+
+            private void AttachArt()
             {
                 if (Art == null)
                     name.text = facingRight ? "Left Pet art pending" : "Right Pet art pending";

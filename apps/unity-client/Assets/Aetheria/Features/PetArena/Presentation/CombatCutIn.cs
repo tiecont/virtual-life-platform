@@ -81,6 +81,10 @@ namespace Aetheria.PetArena.Presentation
         public static bool IsSignature(string rank) =>
             string.Equals(rank, "S", StringComparison.OrdinalIgnoreCase);
 
+        public static Texture2D SignatureArt(string petId, string skillId, string rank) =>
+            IsSignature(rank) && !string.IsNullOrEmpty(petId) && !string.IsNullOrEmpty(skillId)
+                ? Resources.Load<Texture2D>($"Arena8Art/SignatureCards/{petId}/{skillId}") : null;
+
         public static CombatCutInModel Transformation(string bossName, string form, string element, string detail,
             Texture2D portrait = null, Sprite art = null) =>
             new(CombatCutInKind.Transformation, Eyebrow(CombatCutInKind.Transformation), form, bossName, detail,
@@ -103,14 +107,16 @@ namespace Aetheria.PetArena.Presentation
         private readonly IVisualElementScheduledItem clock;
         private readonly bool reduced;
         private readonly float startedAt;
+        private readonly Action completed;
         private bool disposed;
 
         public VisualElement Element => root;
         public bool IsPlaying => !disposed;
 
-        private CombatCutIn(VisualElement host, CombatCutInModel model, bool reducedMotion)
+        private CombatCutIn(VisualElement host, CombatCutInModel model, bool reducedMotion, Action completed)
         {
             reduced = reducedMotion;
+            this.completed = completed;
             root = Build(model);
             card = root.Q(CombatCutInCatalog.CardName);
             host.Add(root);
@@ -119,10 +125,10 @@ namespace Aetheria.PetArena.Presentation
             clock = root.schedule.Execute(Step).Every(16);
         }
 
-        public static CombatCutIn Show(VisualElement host, CombatCutInModel model, bool reducedMotion)
+        public static CombatCutIn Show(VisualElement host, CombatCutInModel model, bool reducedMotion, Action completed = null)
         {
             if (host == null) throw new ArgumentNullException(nameof(host));
-            return new CombatCutIn(host, model, reducedMotion);
+            return new CombatCutIn(host, model, reducedMotion, completed);
         }
 
         // Pure structure so EditMode tests and both HUDs share one layout.
@@ -313,7 +319,11 @@ namespace Aetheria.PetArena.Presentation
             }
             var fade = Mathf.Clamp01((elapsed - In - Hold) / Out);
             Apply(1f - fade, reduced ? 1f : Mathf.Lerp(1f, 1.04f, fade), Vector2.zero);
-            if (fade >= 1f) Dispose();
+            if (fade >= 1f)
+            {
+                Dispose();
+                completed?.Invoke();
+            }
         }
 
         public void Dispose()

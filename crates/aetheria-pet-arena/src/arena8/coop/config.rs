@@ -387,6 +387,7 @@ pub struct BossConfig {
     pub phase: PhaseConfig,
     pub attack_model: BossAttackModel,
     pub telegraph_turns: u8,
+    pub form_skills: Option<[BossFormSkill; 2]>,
     /// Achievement Points an account must hold to create a room for this Boss.
     /// Authored and published; the engine carries it into the content digest but
     /// does not spend it during combat.
@@ -394,6 +395,14 @@ pub struct BossConfig {
     pub reward_policy: Option<EncounterRewards>,
     pub solo: Option<SoloBossConfig>,
     pub regular: Option<RegularEncounterConfig>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct BossFormSkill {
+    pub id: String,
+    pub attack_model: BossAttackModel,
+    pub telegraph_turns: u8,
 }
 
 /// Encounter values for the independently versioned one-seat ruleset.
@@ -943,6 +952,9 @@ impl CoopConfig {
             if !stable_id(&boss.id) || !boss_ids.insert(boss.id.as_str()) {
                 return Err(ConfigError::Boss);
             }
+            if boss.form_skills.is_some() && !self.shared_jewel_rng() {
+                return Err(ConfigError::Boss);
+            }
             if self.schema_version == HISTORICAL_SCHEMA_VERSION
                 && (boss.attack_model.vulnerability.is_some()
                     || boss.attack_model.target_priority.is_some())
@@ -1340,7 +1352,7 @@ impl CoopConfig {
                             let skill = skills
                                 .get(binding.as_str())
                                 .ok_or(ConfigError::MissingReference)?;
-                            if skill.effect.kind.is_extended() && skill.kind != kind {
+                            if skill.kind != kind {
                                 return Err(ConfigError::Skill);
                             }
                         }
@@ -1891,7 +1903,24 @@ impl BossConfig {
             return Err(ConfigError::BossPhase);
         }
         self.attack_model.validate()?;
+        if let Some([first, second]) = &self.form_skills {
+            if first.id == second.id {
+                return Err(ConfigError::Boss);
+            }
+            for skill in [first, second] {
+                if !stable_id(&skill.id) || !(1..=8).contains(&skill.telegraph_turns) {
+                    return Err(ConfigError::Boss);
+                }
+                skill.attack_model.validate()?;
+            }
+        }
         Ok(())
+    }
+
+    pub fn form_skill(&self, phase: u8) -> Option<&BossFormSkill> {
+        self.form_skills
+            .as_ref()?
+            .get(usize::from(phase.checked_sub(1)?))
     }
 
     pub fn element(&self) -> Result<Element, ConfigError> {
@@ -1966,6 +1995,18 @@ impl BossConfig {
         }
         if let Some(regular) = &self.regular {
             fields.push(regular.to_value());
+        }
+        if let Some(skills) = &self.form_skills {
+            fields.push(list([
+                Value::Text("form-skills".into()),
+                list(skills.iter().map(|skill| {
+                    list([
+                        Value::Text(skill.id.clone()),
+                        skill.attack_model.to_value(),
+                        Value::Uint(skill.telegraph_turns.into()),
+                    ])
+                })),
+            ]));
         }
         Value::List(fields)
     }

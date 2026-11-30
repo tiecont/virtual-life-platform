@@ -15,11 +15,11 @@ export class CoopSkillStore {
  }
 
  async pet(tx:Queryable,accountId:string,ownedPetInstanceId:string,lock=false){
-  const result=await tx.query<{pet_id:string}>(
-   `SELECT p.pet_id FROM pet_wave_one_owned p JOIN identity_accounts a ON a.id=p.account_id
+  const result=await tx.query<{petId:string;petLevel:number}>(
+   `SELECT p.pet_id AS "petId",p.level AS "petLevel" FROM pet_wave_one_owned p JOIN identity_accounts a ON a.id=p.account_id
     WHERE p.account_id=$1 AND p.owned_pet_instance_id=$2 AND a.status='active' ${lock?'FOR UPDATE OF p':''}`,
    [accountId,ownedPetInstanceId]);
-  return result.rows[0]?.pet_id;
+  return result.rows[0];
  }
 
  async levels(tx:Queryable,ownedPetInstanceIds:readonly string[]){

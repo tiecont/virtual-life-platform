@@ -6,7 +6,7 @@ import {setTimeout as pause} from 'node:timers/promises';
 
 const encounter='lantern-necropolis-regular';
 
-export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=false,signaturePet=null){
+export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=false,signaturePet=null,evolutionFixture=false){
  const ready=join(directory,'nature-guest-ready');
  const deadline=Date.now()+60_000;
  for(;;){
@@ -45,6 +45,10 @@ export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=
   assert.match(signaturePet,/^[a-z][a-z0-9-]{2,63}$/);
   await pool.query("INSERT INTO pet_wave_one_owned(account_id,pet_id,level,exp,source) VALUES($1,$2,60,0,'gacha') ON CONFLICT (account_id,pet_id) DO UPDATE SET level=EXCLUDED.level",
    [account.account_id,signaturePet]);
+ }
+ if(evolutionFixture){
+  // Start one EXP below Form II. Only an ordinary victory can cross it.
+  await pool.query("UPDATE pet_wave_one_owned SET level=39,exp=219 WHERE account_id=$1 AND pet_id='fire-coalwhisk'",[account.account_id]);
  }
  const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:signaturePet?'Private granted S-rank Pet and Ghost chapter access':icarus?'Private owned Icarus and Ghost chapter access':level===60?'Ghost chapter access only':'Ghost chapter access and Pet form level fixture',owned,signaturePet,
   playerLevel:level,levelFixture:icarus?'Private test-owned Icarus level 60, published growth':level===1?null:'Coalwhisk at supported level 60 with published growth'};
@@ -303,6 +307,7 @@ export async function verifyWardenFormTwo(pool,directory,published,fixture){
  assert.equal(sample.matchId,player.matchId);
  assert.equal(sample.configDigest,published.digest);
  assert.equal(sample.boss,'lantern-necropolis-warden');
+ assert.equal(sample.pet,'pet-v3-fire-icarus');
  assert.equal(sample.level,60);
  assert.equal(sample.beforePhase,1);
  assert.equal(sample.afterPhase,2);
@@ -313,12 +318,43 @@ export async function verifyWardenFormTwo(pool,directory,published,fixture){
  assert.ok(sample.afterHealth>0);
  assert.ok(sample.cardMounted,'the committed form change must mount the card');
  assert.ok(typeof sample.cardTitle==='string'&&sample.cardTitle.length>0);
+ assert.ok(typeof sample.ultimateTitle==='string'&&sample.ultimateTitle.length>0);
  assert.equal(sample.formLabel,'Form II');
  assert.equal(sample.formLabelAfterReconnect,'Form II');
  assert.equal(sample.cardGoneAfterReconnect,true,'the card must not replay on reconnect');
  assert.notEqual(fixture.authoredDigest,published.digest);
+ assert.ok(['won','lost'].includes(sample.terminal));
+ assert.equal(player.phase,sample.terminal);
+ assert.ok(sample.terminalVersion>sample.version);
+ const {rows:attackEvents}=await pool.query(
+  'SELECT state_version::int AS version,encode(event_hash,\'hex\') AS hash FROM game_native_events WHERE match_id=$1',
+  [sample.matchId]);
+ assert.ok(attackEvents.some(row=>row.version<sample.version&&row.hash===nativeEventHash('lantern-strike',null,1)));
+ assert.ok(attackEvents.some(row=>row.version>sample.version&&row.hash===nativeEventHash('vulnerability-strike',null,2)));
+ assert.deepEqual([sample.settledLevel,sample.trainedSkill,sample.trainedLevel,sample.evolvedCastPowerPm],
+  [40,'fire-coalwhisk-ember-nova',2,1100]);
+ assert.ok(sample.earnedExp>0&&sample.evolvedCastVersion>1);
+ const {rows:[owned]}=await pool.query(
+  "SELECT owned_pet_instance_id AS id,level,exp FROM pet_wave_one_owned WHERE pet_id='fire-coalwhisk'");
+ assert.equal(owned.level,40);
+ const {rows:levels}=await pool.query(
+  'SELECT skill_id AS id,level FROM coop_skill_levels WHERE owned_pet_instance_id=$1 ORDER BY skill_id',[owned.id]);
+ assert.deepEqual(levels,[{id:'fire-coalwhisk-ember-lance',level:2},{id:'fire-coalwhisk-ember-nova',level:2}]);
+ const {rows:allocations}=await pool.query(
+  "SELECT match_id, functional_allocation->'seat' AS seat FROM platform_native_arena8_matches WHERE match_id=ANY($1::uuid[])",
+  [[sample.evolutionMatchId,sample.evolvedMatchId]]);
+ for(const [id,level,skillId] of [[sample.evolutionMatchId,39,'fire-coalwhisk-ember-lance'],
+  [sample.evolvedMatchId,40,'fire-coalwhisk-ember-nova']]){
+  const seat=allocations.find(row=>row.match_id===id)?.seat;
+  assert.equal(seat?.petLevel,level);
+  assert.deepEqual(seat.skillLevels,[{skillId,level:2}]);
+ }
+ const {rows:[evolutionReward]}=await pool.query('SELECT response FROM pet_wave_one_requests WHERE request_id=$1',[sample.evolutionMatchId]);
+ assert.equal(evolutionReward.response.won,true);
+ assert.equal(evolutionReward.response.exp,sample.earnedExp);
  const frames=[];
- for(const name of ['warden-01-admitted.png','warden-02-phase-one.png','warden-03-form-two.png','warden-04-readmitted.png']){
+ for(const name of ['evolution-01-form-two.png','evolution-02-ember-nova.png','warden-01-admitted.png','warden-02-phase-one.png',
+  'warden-03-ultimate.png','warden-03-form-two.png','warden-04-readmitted.png','warden-05-result.png']){
   const image=await readFile(join(directory,name));
   assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(image.readUInt32BE(16),1280);

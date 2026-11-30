@@ -231,6 +231,123 @@ fn same_warden_statistics_and_policy_apply_to_solo_and_coop() {
 }
 
 #[test]
+fn coalwhisk_casts_the_active_form_skill_at_its_trained_level() {
+    let rules = CoopRules::load_solo(BUNDLE, FIRE.into()).unwrap();
+    let mut seat = seats()[0].clone();
+    seat.pet_id = "fire-coalwhisk".into();
+    let base = SkillLevelBinding {
+        skill_id: "fire-coalwhisk-ember-lance".into(),
+        level: 2,
+    };
+    let nova = SkillLevelBinding {
+        skill_id: "fire-coalwhisk-ember-nova".into(),
+        level: 2,
+    };
+    let mut damage = Vec::new();
+    for (level, bindings, expected_level) in [
+        (19, vec![base.clone()], 2),
+        (20, vec![base.clone()], 2),
+        (40, vec![base.clone()], 1),
+        (40, vec![base.clone(), nova.clone()], 2),
+        (60, vec![base, nova], 1),
+    ] {
+        seat.level = level;
+        let loadout = ArtifactLoadout {
+            digest: ArtifactLoadout::digest(rules.digest(), &seat, &[]),
+            entries: Vec::new(),
+        };
+        let mut initial = rules.allocate_solo(seat.clone(), &loadout).unwrap();
+        rules.bind_skill_levels(&mut initial, &[bindings]).unwrap();
+        let mut stream = rng(0);
+        let mut started = rules
+            .reduce_stamped(&initial, CoopAction::Start, Some(1000), &mut stream)
+            .unwrap()
+            .state;
+        started.participants[0].mana = rules.config().resources.mana_cap;
+        started.participants[0].crit_rate_bp = 0;
+        let cast = rules
+            .reduce_stamped(&started, CoopAction::Skill, Some(1500), &mut stream)
+            .unwrap();
+        assert_eq!(cast.state.participants[0].skill_levels()[1], expected_level);
+        assert!(cast.state.participants[0].contribution_damage > 0);
+        damage.push(cast.state.participants[0].contribution_damage);
+    }
+    assert!(
+        damage[3] > damage[2],
+        "training must improve the Form II cast"
+    );
+}
+
+#[test]
+fn lantern_warden_executes_both_form_skills_in_a_complete_encounter() {
+    let mut bundle: Json = serde_json::from_slice(BUNDLE).unwrap();
+    let boss_id = "lantern-necropolis-warden";
+    let boss = bundle["bosses"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|boss| boss["id"] == boss_id)
+        .unwrap();
+    // A bounded engine test fixture allows both telegraphs to resolve before
+    // the encounter ends, without changing either authored ability's effect.
+    boss["maxHp"] = 300.into();
+    boss["attack"] = 1.into();
+    for skill in boss["formSkills"].as_array_mut().unwrap() {
+        skill["attackModel"]["baseDamage"] = 1.into();
+        skill["attackModel"]["perRoundDamage"] = 0.into();
+    }
+    let rules =
+        CoopRules::load_solo(&serde_json::to_vec(&bundle).unwrap(), boss_id.into()).unwrap();
+    let mut seat = seats()[0].clone();
+    seat.pet_id = "fire-coalwhisk".into();
+    seat.level = 40;
+    let loadout = ArtifactLoadout {
+        digest: ArtifactLoadout::digest(rules.digest(), &seat, &[]),
+        entries: Vec::new(),
+    };
+    let ready = rules.allocate_solo(seat, &loadout).unwrap();
+    let mut stream = rng(0);
+    let mut state = rules
+        .reduce_stamped(&ready, CoopAction::Start, Some(1000), &mut stream)
+        .unwrap()
+        .state;
+    let mut used = [false; 2];
+    for turn in 1..=100 {
+        if state.phase.terminal() {
+            break;
+        }
+        let phase = usize::from(state.boss.phase - 1);
+        let skill = rules.boss_form_skill(state.boss.phase).unwrap();
+        let action = if !used[phase] {
+            CoopAction::Guard
+        } else if rules.ability_ready(&state, 0, CoopAction::Skill) {
+            CoopAction::Skill
+        } else {
+            let (first, second) = rules.legal_swap(&state).unwrap();
+            CoopAction::Swap { first, second }
+        };
+        let decision = rules
+            .reduce_stamped(&state, action, Some(1000 + turn * 500), &mut stream)
+            .unwrap();
+        if decision
+            .events
+            .contains(&event(&skill.id, None, u64::from(state.boss.phase)))
+        {
+            assert_eq!(
+                decision
+                    .events
+                    .contains(&event("vulnerability", Some(0), 350)),
+                phase == 1
+            );
+            used[phase] = true;
+        }
+        state = decision.state;
+    }
+    assert_eq!(used, [true, true]);
+    assert_eq!(state.phase, CoopPhase::Won);
+}
+
+#[test]
 fn icarus_fire_zone_retains_combat_effect_and_never_mutates_board() {
     let rules = load();
     let mut stream = rng(0);

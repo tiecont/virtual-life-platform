@@ -53,7 +53,10 @@ export function evolutionCatalog(bundle: unknown, configDigest: string): Evoluti
       if (!form || typeof form.id !== 'string' || !stableId.test(form.id)) continue;
       if (!Number.isInteger(form.unlockLevel) || (form.unlockLevel as number) < 2 || (form.unlockLevel as number) > 100)
         continue;
-      const kitOf = (key: string) => (typeof form[key] === 'string' && (form[key] as string).length > 0 ? (form[key] as string) : null);
+      const kitOf = (key: string) => {
+        const binding = form[key] ?? pet[key];
+        return typeof binding === 'string' && binding.length > 0 ? binding : null;
+      };
       projectedForms.push({
         id: form.id,
         unlockLevel: form.unlockLevel as number,

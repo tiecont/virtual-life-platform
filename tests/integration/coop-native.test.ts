@@ -9,9 +9,16 @@ import {installGameplayConfig} from '../../apps/platform-api/src/features/gamepl
 import type {GameplayBundleValidator} from '../../apps/platform-api/src/features/gameplay/modules/config/infrastructure/engine-validator';
 import {CoopMatchProvisioner,type CoopRuntimeRequest} from '../../apps/platform-api/src/features/coop/modules/match/application/provisioner';
 import {CoopMatchStore} from '../../apps/platform-api/src/features/coop/modules/match/infrastructure/match-store';
+import {CoopSkillService} from '../../apps/platform-api/src/features/coop/modules/skills/application/service';
 
 const origin='http://127.0.0.1:3300',ruleset='arena8-coop-pve',HTTPS='https://127.0.0.1:4443';
 const bundle=JSON.parse(readFileSync(new URL('../../config/gameplay/arena8-coop-v2.seed.json',import.meta.url),'utf8'));
+const shared=JSON.parse(readFileSync(new URL('../../config/gameplay/arena8-coop-shared-rng-v1.candidate.json',import.meta.url),'utf8'));
+const coalwhisk=shared.pets.find((pet:{id:string})=>pet.id==='fire-coalwhisk');
+bundle.pets.find((pet:{id:string})=>pet.id===coalwhisk.id).forms=coalwhisk.forms;
+const formSkillIds=new Set<string>(coalwhisk.forms.flatMap((form:{skill?:string;signature?:string;ultimate?:string})=>
+ [form.skill,form.signature,form.ultimate].filter((id):id is string=>id!==undefined)));
+bundle.skills.push(...shared.skills.filter((skill:{id:string})=>formSkillIds.has(skill.id)));
 const digest=createHash('sha256').update(JSON.stringify(bundle)).digest('hex');
 const contentHash=createHash('sha256').update('content:'+JSON.stringify(bundle)).digest('hex');
 const engine:GameplayBundleValidator={async validate(){return {digest,engineCapability:'arena8-coop-v1',contentHash};}};
@@ -73,6 +80,36 @@ async function readyParticipant(name:string,petId:string,points=0){
 const post=(auth:Auth,url:string,body:Record<string,unknown>)=>server.http.inject({method:'POST',url,remoteAddress:'127.211.2.1',headers:{origin,cookie:auth.cookie,'x-csrf-token':auth.csrf},payload:body});
 
 describe('four-account cooperative native allocation',()=>{
+ it('trains the current form and preserves an inactive upgrade on the same owned Pet',async()=>{
+  const petId='fire-coalwhisk',baseSkill='fire-coalwhisk-ember-lance',formSkill='fire-coalwhisk-ember-nova';
+  const owner=await readyParticipant('Evolving skill owner',petId);
+  const {owned_pet_instance_id:ownedPetInstanceId}=(await pool.query(
+   'SELECT owned_pet_instance_id FROM pet_wave_one_owned WHERE account_id=$1',[owner.accountId],
+  )).rows[0];
+  await pool.query('INSERT INTO pet_artifact_players(account_id,materials) VALUES($1,6)',[owner.accountId]);
+  const route='/v1/coop/pets/'+ownedPetInstanceId;
+  const get=()=>server.http.inject({url:route+'/skills',headers:{cookie:owner.cookie}});
+  const upgrade=(skillId:string)=>post(owner,route+'/skill-upgrades',{
+   requestId:randomUUID(),skillId,expectedLevel:1,expectedConfigVersion:1,
+  });
+  const bindings=(petLevel:number)=>new CoopSkillService(pool).allocationLevels(bundle,[{ownedPetInstanceId,petId,petLevel}]);
+
+  expect((await upgrade(formSkill)).statusCode).toBe(404);
+  expect((await upgrade(baseSkill)).statusCode).toBe(200);
+  expect(await bindings(1)).toEqual([[{skillId:baseSkill,level:2}]]);
+  // Model the persisted level after settlement; the reducer test exercises the new ability.
+  await pool.query('UPDATE pet_wave_one_owned SET level=40 WHERE owned_pet_instance_id=$1',[ownedPetInstanceId]);
+  expect((await get()).json().skills.map((skill:{skillId:string})=>skill.skillId)).toEqual([
+   'fire-coalwhisk-guard',formSkill,'fire-coalwhisk-ember-bastion','fire-coalwhisk-blazing-descent',
+  ]);
+  expect(await bindings(40)).toEqual([[]]);
+  expect((await upgrade(baseSkill)).statusCode).toBe(404);
+  expect((await upgrade(formSkill)).json()).toMatchObject({skillId:formSkill,level:2,spentMaterials:2});
+  expect(await bindings(40)).toEqual([[{skillId:formSkill,level:2}]]);
+  expect(await bindings(20)).toEqual([[{skillId:baseSkill,level:2}]]);
+  expect(await bindings(60)).toEqual([[]]);
+ });
+
  it('upgrades only the selected owned instance and charges the published costs once',async()=>{
   const owner=await readyParticipant('Skill owner','fire-coalwhisk');
   const outsider=await readyParticipant('Other skill owner','fire-coalwhisk');

@@ -2343,10 +2343,25 @@ fn published_forms_scale_stats_and_select_the_authored_kit() {
         .expect("icarus");
     pet["forms"] = serde_json::json!([
         {"id": "icarus-form-i", "unlockLevel": 20, "healthPm": 1100, "attackPm": 1200,
-         "skill": "pet-v3-fire-icarus-guard"},
+         "skill": "pet-v3-fire-icarus-ember-lance"},
         {"id": "icarus-form-ii", "unlockLevel": 40, "healthPm": 1250, "attackPm": 1400},
         {"id": "icarus-form-iii", "unlockLevel": 60, "healthPm": 1400, "attackPm": 1700}
     ]);
+    let mut wrong_kind = value.clone();
+    let pet = wrong_kind["pets"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|pet| pet["id"] == "pet-v3-fire-icarus")
+        .unwrap();
+    pet["forms"][0]["skill"] = "pet-v3-fire-icarus-guard".into();
+    assert!(matches!(
+        CoopRules::load(
+            &serde_json::to_vec(&wrong_kind).unwrap(),
+            "cinder-terraces-warden".into()
+        ),
+        Err(ConfigError::Skill)
+    ));
     let bytes = serde_json::to_vec(&value).expect("json");
     let formed = CoopRules::load(&bytes, "cinder-terraces-warden".to_string()).expect("forms load");
     let authored = rules();
@@ -2358,7 +2373,10 @@ fn published_forms_scale_stats_and_select_the_authored_kit() {
     formed_seats[0].level = 20;
     let evolved = formed.allocate(formed_seats).expect("formed allocate");
 
-    assert_eq!(base.participants[0].form, 0, "the authored bundle has no forms");
+    assert_eq!(
+        base.participants[0].form, 0,
+        "the authored bundle has no forms"
+    );
     assert_eq!(evolved.participants[0].form, 1);
     assert_eq!(
         evolved.participants[0].max_hp,
@@ -2368,7 +2386,10 @@ fn published_forms_scale_stats_and_select_the_authored_kit() {
         evolved.participants[0].attack,
         base.participants[0].attack * 1_200 / 1_000
     );
-    assert_eq!(evolved.participants[0].defense, base.participants[0].defense);
+    assert_eq!(
+        evolved.participants[0].defense,
+        base.participants[0].defense
+    );
 
     let pet = formed.config().pet("pet-v3-fire-icarus").expect("pet");
     assert_eq!(pet.form_stage(19), 0);
@@ -2377,8 +2398,14 @@ fn published_forms_scale_stats_and_select_the_authored_kit() {
     assert_eq!(pet.form_stage(40), 2);
     assert_eq!(pet.form_stage(59), 2);
     assert_eq!(pet.form_stage(60), 3);
-    assert_eq!(pet.skill_ids_for(20)[1], Some("pet-v3-fire-icarus-guard"));
-    assert_eq!(pet.skill_ids_for(19)[1], Some("pet-v3-fire-icarus-ember-lance"));
+    assert_eq!(
+        pet.skill_ids_for(20)[1],
+        Some("pet-v3-fire-icarus-ember-lance")
+    );
+    assert_eq!(
+        pet.skill_ids_for(19)[1],
+        Some("pet-v3-fire-icarus-ember-lance")
+    );
 
     let mut tampered = evolved.clone();
     tampered.participants[0].form = 0;

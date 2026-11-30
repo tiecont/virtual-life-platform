@@ -47,9 +47,11 @@ namespace Aetheria.PetArena.Presentation
                     : "Stats " + string.Join(" · ", gains)));
                 var kit = new[]
                 {
+                    Arena8EvolutionClient.Title(evolution, form.kit.guard) is { } guard ? "Guard: " + guard : null,
                     Arena8EvolutionClient.Title(evolution, form.kit.skill) is { } skill ? "Skill: " + skill : null,
                     Arena8EvolutionClient.Title(evolution, form.kit.signature) is { } signature ? "Signature: " + signature : null,
                     Arena8EvolutionClient.Title(evolution, form.kit.ultimate) is { } ultimate ? "Ultimate: " + ultimate : null,
+                    Arena8EvolutionClient.Title(evolution, form.kit.fireZone) is { } zone ? "Fire Zone: " + zone : null,
                 }.Where(value => value != null).ToArray();
                 row.Add(new Label(kit.Length == 0
                     ? CampaignLocale.Text("evolution.kit_unchanged", "Kit unchanged")

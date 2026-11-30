@@ -625,6 +625,13 @@ impl CoopRules {
         self.regular_profile.is_some()
     }
 
+    pub fn boss_form_skill(&self, phase: u8) -> Option<&config::BossFormSkill> {
+        if self.regular_encounter() || self.private_duel {
+            return None;
+        }
+        self.selected_boss().form_skill(phase)
+    }
+
     pub fn campaign_route_id(&self) -> Option<&str> {
         self.config
             .campaign_route(self.encounter_id())
@@ -964,7 +971,8 @@ impl CoopRules {
     }
 
     /// Resolve the persisted bindings against this match's published cap.
-    /// Nest retains levels for skills absent from a newer publication.
+    /// Nest retains inactive upgrades for the owning Pet. Only active slots
+    /// are pinned into the battle state.
     pub fn bind_skill_levels(
         &self,
         state: &mut CoopState,
@@ -996,6 +1004,9 @@ impl CoopRules {
                     return Err(CoopError::InvalidSeat);
                 }
                 if !ids.contains(&Some(binding.skill_id.as_str())) {
+                    if pet.all_skill_ids().contains(&binding.skill_id.as_str()) {
+                        continue;
+                    }
                     return Err(CoopError::InvalidSeat);
                 }
                 let skill = self
@@ -1056,7 +1067,8 @@ impl CoopRules {
         // The published form scales the level-grown stats before Artifacts.
         let (form_hp_pm, form_attack_pm, form_defense_pm) = pet.stat_pm_for(seat.level);
         let apply_form = |value: u32, pm: u16| {
-            u32::try_from(u64::from(value) * u64::from(pm) / 1_000).map_err(|_| CoopError::Arithmetic)
+            u32::try_from(u64::from(value) * u64::from(pm) / 1_000)
+                .map_err(|_| CoopError::Arithmetic)
         };
         let (hp, atk, def) = (
             apply_form(hp, form_hp_pm)?,
@@ -1171,15 +1183,15 @@ impl CoopRules {
                 || !self.config.pet(&participant.pet_id).is_some_and(|pet| {
                     participant.form == pet.form_stage(participant.level)
                         && participant
-                        .skill_levels()
-                        .into_iter()
-                        .zip(pet.skill_ids_for(participant.level))
-                        .all(|(level, id)| {
-                            level == 1
-                                || id
-                                    .and_then(|id| self.config.skill(id))
-                                    .is_some_and(|skill| skill.power_at(level).is_some())
-                        })
+                            .skill_levels()
+                            .into_iter()
+                            .zip(pet.skill_ids_for(participant.level))
+                            .all(|(level, id)| {
+                                level == 1
+                                    || id
+                                        .and_then(|id| self.config.skill(id))
+                                        .is_some_and(|skill| skill.power_at(level).is_some())
+                            })
                 })
         }) {
             return Err(CoreError::InvalidState);
@@ -2599,7 +2611,9 @@ impl CoopRules {
             return 0;
         }
         let opponent = self.opponent();
-        let model = opponent.attack_model;
+        let skill = self.boss_form_skill(state.boss.phase);
+        let model = skill.map_or(opponent.attack_model, |skill| &skill.attack_model);
+        let telegraph_turns = skill.map_or(opponent.telegraph_turns, |skill| skill.telegraph_turns);
         let phase_scale = if state.boss.phase == 2 {
             u64::from(self.selected_boss().phase.phase2_attack_pm)
         } else {
@@ -2629,19 +2643,15 @@ impl CoopRules {
         } else {
             1
         };
-        if opponent.telegraph_turns <= 1 {
+        if telegraph_turns <= 1 {
             self.apply_boss_attack(state, targets, damage, events)
         } else {
             state.pending = Some(PendingAttack {
                 targets,
-                remaining: opponent.telegraph_turns - 1,
+                remaining: telegraph_turns - 1,
                 damage,
             });
-            events.push(event(
-                "boss-telegraph",
-                None,
-                u64::from(opponent.telegraph_turns),
-            ));
+            events.push(event("boss-telegraph", None, u64::from(telegraph_turns)));
             0
         }
     }
@@ -2669,7 +2679,11 @@ impl CoopRules {
         damage: u32,
         events: &mut Vec<Value>,
     ) -> u64 {
-        let model = self.opponent().attack_model;
+        let skill = self.boss_form_skill(state.boss.phase);
+        let model = skill.map_or(self.opponent().attack_model, |skill| &skill.attack_model);
+        if let Some(skill) = skill {
+            events.push(event(&skill.id, None, u64::from(state.boss.phase)));
+        }
         // Resolve from the committed party at impact. Historical bundles rank by HP ratio.
         let mut order: Vec<usize> = (0..state.participants.len())
             .filter(|seat| state.participants[*seat].alive)

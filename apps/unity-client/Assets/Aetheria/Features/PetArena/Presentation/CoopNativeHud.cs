@@ -1,5 +1,6 @@
 using System.Linq;
 using System;
+using System.Collections.Generic;
 using Aetheria.Networking;
 using Aetheria.PetArena.Vfx;
 using Aetheria.PetArena.Infrastructure;
@@ -35,7 +36,8 @@ namespace Aetheria.PetArena.Presentation
         private string exitLabel;
         private CoopNativeView previous;
         private uint presentationAdmission;
-        private CombatCutIn ultimateCutIn, transformationCutIn;
+        private readonly Queue<CombatCutInModel> cutInQueue = new();
+        private CombatCutIn combatCutIn;
         private ArenaAudioDirector battleAudio;
         private CoopJewelHudEffects jewelEffects;
         private CoopFireZoneHudEffects fireZoneEffects;
@@ -97,7 +99,11 @@ namespace Aetheria.PetArena.Presentation
             Refresh();
         }
 
-        private void OnDisable() => CancelCombatBeat();
+        private void OnDisable()
+        {
+            CancelCombatBeat();
+            ClearUltimateCue();
+        }
 
         private void OnDestroy()
         {
@@ -200,18 +206,17 @@ namespace Aetheria.PetArena.Presentation
                 feedback = null;
                 if (view.Version - previous.Version == 1 && state.ReceiptId != null && state.HasCommittedUltimate)
                     showUltimate = true;
+                showTransformation = view.BossState.Phase > previous.BossState.Phase;
                 if (view.Terminal)
                 {
                     battleAudio?.SetCombatScore(ArenaCombatScore.None);
                     if (!previous.Terminal)
                         battleAudio?.Play(view.Phase == "won" ? ArenaAudioCue.Victory : ArenaAudioCue.Defeat);
                 }
-                else if (view.BossState.Phase > previous.BossState.Phase)
+                else if (showTransformation)
                 {
                     feedback = "The Boss transformed";
                     battleAudio?.SetCombatScore(ArenaCombatScore.BossPhaseTwo);
-                    battleAudio?.Play(ArenaAudioCue.BossWarning);
-                    showTransformation = true;
                 }
                 else
                 {
@@ -250,7 +255,7 @@ namespace Aetheria.PetArena.Presentation
             renderedSubmitting = submitting;
             Render(view);
             if (showUltimate) ShowUltimateCutIn(view);
-            else if (showTransformation) ShowTransformationCutIn(view);
+            if (showTransformation) ShowTransformationCutIn(view);
             var target = document != null ? document.rootVisualElement : null;
             bool animated = false;
             if (playBoardMotion && target != null && !(session.RemainingTurnMilliseconds <= CombatInputReserveMs))
@@ -433,54 +438,56 @@ namespace Aetheria.PetArena.Presentation
         // The committed Ultimate receipt resolves the card; presentation only.
         private void ShowUltimateCutIn(CoopNativeView view)
         {
-            var target = document != null ? document.rootVisualElement : null;
-            if (target == null) return;
             var own = view.Own;
             var ability = view.Abilities?.FirstOrDefault(entry => entry.Kind == "ultimate");
             var title = ability != null ? CoopNativePresentation.AbilityTitle(view, "ultimate", ability) : CoopNativePresentation.ActionName("ultimate");
             var element = CoopNativePresentation.PetElement(own.PetId);
             var name = !string.IsNullOrWhiteSpace(alphaPet?.name) ? alphaPet.name
                 : !string.IsNullOrWhiteSpace(own.Name) ? own.Name : Title(own.PetId, "Your Pet");
-            var portrait = alphaPetPortrait != null && own.PetId == alphaPet?.petId ? alphaPetPortrait : AlphaCampaignPortraits.Race(own.PetId);
-            ultimateCutIn?.Dispose();
-            transformationCutIn?.Dispose();
-            transformationCutIn = null;
+            var rank = own.Rank ?? alphaPet?.rank;
+            var cardArt = CombatCutInCatalog.SignatureArt(own.PetId, ability?.Id, rank);
+            var portrait = cardArt ?? AlphaCampaignPortraits.Race(own.PetId, own.Form);
             var detail = element == null ? $"Lv {own.Level}" : $"Lv {own.Level} · {CoopNativePresentation.ElementName(element)}";
-            ultimateCutIn = CombatCutIn.Show(target, CombatCutInCatalog.Ultimate(
-                name, title, element, detail, portrait, null, alphaPet?.rank ?? own.Rank),
-                WorldPresentationSettings.ReducedMotion);
+            if (CombatCutInCatalog.IsSignature(rank) && cardArt == null) detail += " · Signature artwork pending";
+            QueueCutIn(CombatCutInCatalog.Ultimate(name, title, element, detail, portrait, null, rank));
         }
 
         // The engine durably commits the form change; the card narrates it.
         private void ShowTransformationCutIn(CoopNativeView view)
         {
-            var target = document != null ? document.rootVisualElement : null;
-            if (target == null) return;
             var element = OpponentElement(view.BossId);
             var name = Title(ScoutId(view.BossId), "Opponent");
-            ultimateCutIn?.Dispose();
-            ultimateCutIn = null;
-            transformationCutIn?.Dispose();
-            transformationCutIn = CombatCutIn.Show(target, CombatCutInCatalog.Transformation(
+            QueueCutIn(CombatCutInCatalog.Transformation(
                 name, CampaignLocale.Text("battle.form_two", "Form II"), element,
                 CoopNativePresentation.ElementName(element) + " · " + CampaignLocale.Text("battle.form_change", "Form Change"),
-                alphaOpponentPortrait != null && !IsScout(view.BossId) ? alphaOpponentPortrait : null),
-                WorldPresentationSettings.ReducedMotion);
+                AlphaCampaignPortraits.Warden(view.BossId, view.BossState.Phase)));
+        }
+
+        private void QueueCutIn(CombatCutInModel model)
+        {
+            cutInQueue.Enqueue(model);
+            if (combatCutIn == null) PlayNextCutIn();
+        }
+
+        private void PlayNextCutIn()
+        {
+            combatCutIn = null;
+            var target = document != null ? document.rootVisualElement : null;
+            if (target == null || !cutInQueue.TryDequeue(out var model)) return;
+            if (model.Kind == CombatCutInKind.Transformation && previous?.Terminal == false)
+                battleAudio?.Play(ArenaAudioCue.BossWarning);
+            combatCutIn = CombatCutIn.Show(target, model, WorldPresentationSettings.ReducedMotion, PlayNextCutIn);
         }
 
         private static string ScoutId(string bossId) =>
             bossId != null && bossId.EndsWith("-regular", StringComparison.Ordinal)
                 ? bossId.Substring(0, bossId.Length - "-regular".Length) + "-scout" : bossId;
 
-        private static bool IsScout(string bossId) =>
-            bossId != null && bossId.EndsWith("-regular", StringComparison.Ordinal);
-
         private void ClearUltimateCue()
         {
-            ultimateCutIn?.Dispose();
-            ultimateCutIn = null;
-            transformationCutIn?.Dispose();
-            transformationCutIn = null;
+            cutInQueue.Clear();
+            combatCutIn?.Dispose();
+            combatCutIn = null;
         }
 
         private static void SizeBattle(ScrollView scroll) =>
