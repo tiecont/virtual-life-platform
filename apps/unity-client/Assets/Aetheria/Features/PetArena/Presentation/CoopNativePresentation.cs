@@ -45,11 +45,14 @@ namespace Aetheria.PetArena.Presentation
                 highValue = view.BossState.MaxHealth, value = view.BossState.Health
             };
             enemy.Add(Label(BossName, CoopNativePresenter.BossLabel(view)));
+            enemy.Add(Label("coop-boss-form", CombatStatusText.Form(view.BossState.Phase)));
+            enemy.EnableInClassList("battle-form-two", view.BossState.Phase >= 2);
             enemy.Add(bossMeter);
             if (view.BossState.ArmorBreakPm > 1000)
                 enemy.Add(Label("coop-boss-vulnerability", "Boss damage taken ×" + (view.BossState.ArmorBreakPm / 1000f).ToString("0.###")));
             if (view.BossState.DotTurns > 0)
-                enemy.Add(Label("coop-burn", "Burn · " + view.BossState.DotDamage + " damage · " + view.BossState.DotTurns + " turns"));
+                enemy.Add(Label("coop-burn", CombatStatusText.Name("damage-over-time") + " · " +
+                    view.BossState.DotDamage + " · " + CombatStatusText.Turns(view.BossState.DotTurns)));
             if (view.FireZoneActiveTurns > 0)
                 enemy.Add(Label("coop-fire-zone", "Fire Zone · " + view.FireZoneActiveTurns +
                     (view.FireZoneActiveTurns == 1 ? " turn" : " turns")));
@@ -97,13 +100,13 @@ namespace Aetheria.PetArena.Presentation
                 panel.Add(health);
                 panel.Add(Label("coop-seat-resources-" + seat,
                     "Mana " + own.Mana + " · Rage " + own.Rage +
-                    (own.Shield > 0 ? " · Shield " + own.Shield : "") +
+                    (own.Shield > 0 ? " · " + CombatStatusText.Shield(own.Shield) : "") +
                     (own.UltimateReady ? " · Ultimate ready" : "")));
                 panel.Add(Label("coop-seat-contribution-" + seat,
                     "dmg " + own.Contribution.Damage + " · heal " + own.Contribution.Healing +
                     " · shield " + own.Contribution.Shielding));
                 foreach (var status in own.Statuses)
-                    panel.Add(Label("coop-effect-" + seat, status.Kind + " · " + status.Turns + " turns"));
+                    panel.Add(Label("coop-effect-" + seat, CombatStatusText.WithTurns(status.Kind, status.Turns)));
                 seats.Add(panel);
             }
             stage.Add(seats);

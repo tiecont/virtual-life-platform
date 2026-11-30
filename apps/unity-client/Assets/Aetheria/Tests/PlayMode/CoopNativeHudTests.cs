@@ -767,6 +767,8 @@ namespace Aetheria.Tests
                 stateField.SetValue(session, Read(Projection(elements: jewels, withAbilities: true, timed: true), 1));
                 hud.Bind(session);
                 Assert.That(root.Q(name), Is.Null, "Form I does not mount the form-change card.");
+                Assert.That(root.Q<Label>("coop-boss-form")?.text, Is.EqualTo("Form I"));
+                Assert.That(root.Q("coop-boss").parent.ClassListContains("battle-form-two"), Is.False);
 
                 Deliver(Commit(Projection(elements: jewels, withAbilities: true, timed: true, bossPhase: 2, transformed: true)));
                 var card = root.Q(name);
@@ -775,6 +777,9 @@ namespace Aetheria.Tests
                 Assert.That(card.Q<Label>("combat-cut-in-title")?.text, Is.EqualTo("Form II"));
                 Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "FORM CHANGE"), Is.True);
                 Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "Cinder Terraces Warden"), Is.True);
+                Assert.That(root.Q<Label>("coop-boss-form")?.text, Is.EqualTo("Form II"),
+                    "The committed form change keeps the combatant identity in Form II.");
+                Assert.That(root.Q("coop-boss").parent.ClassListContains("battle-form-two"), Is.True);
             }
             finally
             {

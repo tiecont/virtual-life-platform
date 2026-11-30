@@ -101,7 +101,8 @@ namespace Aetheria.PetArena.Presentation
             SetAlphaHealth(member, health, own.Health, own.MaxHealth);
             var resources = member.Q<Label>("coop-seat-resources-" + seat);
             resources.text = $"Mana {own.Mana}     Rage {own.Rage}" +
-                (own.Shield > 0 ? $"\nShield {own.Shield}" : "") + (own.UltimateReady ? "\nUltimate ready" : "");
+                (own.Shield > 0 ? "\n" + CombatStatusText.Shield(own.Shield) : "") +
+                (own.UltimateReady ? "\nUltimate ready" : "");
             resources.AddToClassList("alpha-combat-resources");
             member.Q("coop-seat-contribution-" + seat)?.RemoveFromHierarchy();
 
@@ -114,8 +115,12 @@ namespace Aetheria.PetArena.Presentation
             opponent.text = Title(scout ? view.BossId.Substring(0, view.BossId.Length - "-regular".Length) + "-scout" : view.BossId, "Opponent");
             opponent.AddToClassList("alpha-combat-name");
             enemyPanel.Insert(0, AlphaLabel(scout ? "Scout encounter" : "Warden encounter", "alpha-combat-role"));
+            enemyPanel.EnableInClassList("alpha-combat-form-two", enemy.Phase >= 2);
+            // The Alpha card owns the form line; the generic fallback label stays out.
+            enemyPanel.Q("coop-boss-form")?.RemoveFromHierarchy();
             enemyPanel.Insert(2, AlphaLabel((element == null ? "" : Title(element, "") + " · ") +
-                $"Phase {enemy.Phase}" + (enemy.Shield > 0 ? $" · Shield {enemy.Shield}" : ""), "alpha-combat-detail"));
+                CombatStatusText.Form(enemy.Phase) +
+                (enemy.Shield > 0 ? " · " + CombatStatusText.Shield(enemy.Shield) : ""), "alpha-combat-detail"));
             SetAlphaHealth(enemyPanel, enemyPanel.Q<ProgressBar>(CoopNativePresentation.BossName + "-meter"), enemy.Health, enemy.MaxHealth);
             var telegraph = enemyPanel.Q<Label>("coop-telegraph");
             if (!view.Terminal && view.PendingAttack != null && telegraph != null)

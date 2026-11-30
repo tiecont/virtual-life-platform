@@ -367,3 +367,20 @@
 .battle-stage .alpha-ability-tray .battle-primary-action {
     flex-grow: 0.7;
 }
+
+/* Boss Form II: the committed form change keeps a distinct combatant identity. */
+.battle-form-two {
+    border-left-width: 3px;
+    border-left-color: rgb(232, 118, 92);
+}
+.battle-form-two #coop-boss,
+.battle-form-two .alpha-combat-name {
+    color: rgb(255, 214, 199);
+}
+#coop-boss-form {
+    font-size: 12px;
+    color: rgb(255, 178, 150);
+}
+.alpha-combat-form-two {
+    border-color: rgb(232, 118, 92);
+}

@@ -272,12 +272,89 @@
       "ko": "형태 변화",
       "zh": "形态变化"
     },
+    "battle.form_one": {
+      "vi": "Dạng I",
+      "en": "Form I",
+      "ja": "第1形態",
+      "ko": "1형태",
+      "zh": "第一形态"
+    },
     "battle.form_two": {
       "vi": "Dạng II",
       "en": "Form II",
       "ja": "第2形態",
       "ko": "2형태",
       "zh": "第二形态"
+    },
+    "battle.status.attack_buff": {
+      "vi": "Tăng công",
+      "en": "Attack Up",
+      "ja": "攻撃上昇",
+      "ko": "공격 증가",
+      "zh": "攻击提升"
+    },
+    "battle.status.defense_buff": {
+      "vi": "Tăng thủ",
+      "en": "Defense Up",
+      "ja": "防御上昇",
+      "ko": "방어 증가",
+      "zh": "防御提升"
+    },
+    "battle.status.vulnerability": {
+      "vi": "Dễ tổn thương",
+      "en": "Vulnerable",
+      "ja": "脆弱",
+      "ko": "취약",
+      "zh": "易伤"
+    },
+    "battle.status.armor_break": {
+      "vi": "Phá giáp",
+      "en": "Armor Break",
+      "ja": "防御破壊",
+      "ko": "방어 파괴",
+      "zh": "破甲"
+    },
+    "battle.status.curse": {
+      "vi": "Lời nguyền",
+      "en": "Curse",
+      "ja": "呪い",
+      "ko": "저주",
+      "zh": "诅咒"
+    },
+    "battle.status.periodic": {
+      "vi": "Sát thương theo lượt",
+      "en": "Damage over time",
+      "ja": "継続ダメージ",
+      "ko": "지속 피해",
+      "zh": "持续伤害"
+    },
+    "battle.status.chill": {
+      "vi": "Tê buốt",
+      "en": "Chill",
+      "ja": "冷気",
+      "ko": "냉기",
+      "zh": "冰霜"
+    },
+    "battle.status.shield": {
+      "vi": "Khiên",
+      "en": "Shield",
+      "ja": "シールド",
+      "ko": "보호막",
+      "zh": "护盾"
+    },
+    "battle.status.turn": {
+      "vi": "lượt",
+      "en": "turn",
+      "ja": "ターン",
+      "ko": "턴",
+      "zh": "回合"
+    },
+    "battle.status.turns": {
+      "vi": "lượt",
+      "en": "turns",
+      "ja": "ターン",
+      "ko": "턴",
+      "zh": "回合"
     },
     "battle.passive_badge": {
       "vi": "Bị động",

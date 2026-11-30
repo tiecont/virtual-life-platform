@@ -670,12 +670,16 @@ namespace Aetheria.PetArena.Presentation
                 rage.text = "Rage " + (hud?.Rage ?? participant.Rage);
                 var hp = hud?.Health ?? participant.Health;
                 var shield = hud?.Shield ?? participant.Shield;
-                if (shield > 0) details.Add("Shield " + shield);
-                foreach (var effect in hud?.Statuses ?? participant.Statuses) details.Add(effect.Kind + " " + effect.Turns);
-                if (duelEffect.ArmorBreakPm > 1000) details.Add("Armor break");
-                if (duelEffect.CurseTurns > 0) details.Add("Curse " + duelEffect.CurseTurns);
-                if (duelEffect.DotTurns > 0) details.Add("Periodic damage " + duelEffect.DotDamage + " × " + duelEffect.DotTurns);
-                if (duelEffect.ChillReductionPm > 0) details.Add("Chill");
+                if (shield > 0) details.Add(CombatStatusText.Shield(shield));
+                foreach (var effect in hud?.Statuses ?? participant.Statuses)
+                    details.Add(CombatStatusText.WithTurns(effect.Kind, effect.Turns));
+                if (duelEffect.ArmorBreakPm > 1000) details.Add(CombatStatusText.Name("armor-break"));
+                if (duelEffect.CurseTurns > 0)
+                    details.Add(CombatStatusText.Name("curse") + " · " + CombatStatusText.Turns(duelEffect.CurseTurns));
+                if (duelEffect.DotTurns > 0)
+                    details.Add(CombatStatusText.Name("damage-over-time") + " · " + duelEffect.DotDamage +
+                        " × " + CombatStatusText.Turns(duelEffect.DotTurns));
+                if (duelEffect.ChillReductionPm > 0) details.Add(CombatStatusText.Name("chill"));
                 healthBar.highValue = participant.MaxHealth;
                 healthBar.value = hp;
                 ShowStats("HP " + hp + " / " + participant.MaxHealth, string.Join(" · ", details));
