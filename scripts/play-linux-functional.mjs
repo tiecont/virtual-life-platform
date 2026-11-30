@@ -303,7 +303,7 @@ try{
  const privatePlayer=interactiveIcarus||captureCinder||captureIcarus;
  if(privatePlayer&&!process.env.AETHERIA_ICARUS_PLAYER_OUTPUT)
   throw Error('Set AETHERIA_ICARUS_PLAYER_OUTPUT to the directory of the private Icarus Linux build');
- const playerBinary=alpha ? resolve(process.env.AETHERIA_ALPHA_PLAYER_OUTPUT,'Aetheria') : privateDuel ? resolve(process.env.AETHERIA_DUEL_PLAYER_OUTPUT || 'apps/unity-client/Builds/PrivateDuel','Aetheria') : privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
+ const playerBinary=alpha ? resolve(process.env.AETHERIA_ALPHA_PLAYER_OUTPUT,'Aetheria') : privateDuel || captureWarden ? resolve(process.env.AETHERIA_DUEL_PLAYER_OUTPUT || 'apps/unity-client/Builds/PrivateDuel','Aetheria') : privatePlayer ? resolve(process.env.AETHERIA_ICARUS_PLAYER_OUTPUT,'Aetheria') : resolve('apps/unity-client/Builds/Linux/Aetheria');
  const binary=alpha ? resolve(process.env.AETHERIA_ALPHA_RUNTIME) : privateDuel && process.env.AETHERIA_DUEL_RUNTIME ? resolve(process.env.AETHERIA_DUEL_RUNTIME) : privatePlayer && process.env.AETHERIA_ICARUS_RUNTIME
   ? resolve(process.env.AETHERIA_ICARUS_RUNTIME) : resolve('artifacts/rust/target/debug/aetheria-game-runtime');
  await Promise.all([access(playerBinary,constants.X_OK),access(playerBinary+'.config'),access(binary,constants.X_OK)]);
@@ -442,7 +442,8 @@ try{
  };
  const config=readConfig({
   NODE_ENV:'test',HOST:'127.0.0.1',DATABASE_URL:database,SESSION_SECRET:alpha?.sessionSecret??randomBytes(48).toString('base64url'),
-  ...(alphaCampaign?{LOCAL_COOP_ROOMS:'1',LOCAL_COOP_NATIVE:'1'}:{}),
+  ...(alphaCampaign||captureWarden?{LOCAL_COOP_ROOMS:'1'}:{}),
+  ...(alphaCampaign?{LOCAL_COOP_NATIVE:'1'}:{}),
   LOCAL_ARENA8_NATIVE:'1',GAMEPLAY_CONFIG_VALIDATOR_BINARY:binary,
   LOCAL_ARENA8_NATIVE_BINARY:binary,LOCAL_ARENA8_NATIVE_DATABASE_URL:runtime.databaseUrl,
   LOCAL_ARENA8_NATIVE_DB_ROLE:role,LOCAL_ARENA8_NATIVE_CA_FILE:runtime.caFile,

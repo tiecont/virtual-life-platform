@@ -38,6 +38,7 @@ namespace Aetheria.PetArena.Presentation
             if (!UsesFunctionalBoard)
                 throw new InvalidOperationException("The Warden form capture requires the shared functional board.");
             var token = lifetime.Token;
+            Debug.developerConsoleVisible = false;
             var proof = Path.Combine(nativeCaptureDirectory, "nature-map-access-ready");
             File.WriteAllText(Path.Combine(nativeCaptureDirectory, "nature-guest-ready"), "ordinary starter initialized\n");
             for (var wait = 0; !File.Exists(proof); wait++)
@@ -157,7 +158,7 @@ namespace Aetheria.PetArena.Presentation
             selectedPet = "fire-coalwhisk";
             state = await api.GetWave1State(token);
             var owned = state.FindPet(selectedPet);
-            if (owned.level != 39 || owned.exp != 219) throw new InvalidOperationException("Expected the near-threshold fixture.");
+            if (owned.level != 38 || owned.exp != 0) throw new InvalidOperationException("Expected the near-threshold fixture.");
             var instance = Guid.Parse(owned.ownedPetInstanceId);
             await api.GetArtifactState(token);
             var training = new CoopSkillClient(api);
@@ -171,12 +172,13 @@ namespace Aetheria.PetArena.Presentation
                 throw new InvalidOperationException("Base training failed.");
             const string fire = "cinder-terraces";
             await AllocateFunctional(fire, fire + "-regular", automated: true);
+            functionalHud.ConfigureAlphaCampaign(owned);
             var view = await PlayCaptureToResult((await functionalSession.StartAsync(token)).Coop, token);
             var evolutionMatch = matchId;
             var payout = await api.SettleArena8Native(matchId, new Arena8SettleRequest { requestId = NewRequestId() }, token);
             state = await api.GetWave1State(token);
             if (view.Phase != "won" || payout.exp < 1 || state.FindPet(selectedPet).level != 40)
-                throw new InvalidOperationException("Coalwhisk did not reach Form II from a real Fire victory.");
+                throw new InvalidOperationException($"Expected Form II after a Fire victory, observed {view.Phase}, {payout.exp} EXP and Lv{state.FindPet(selectedPet).level}.");
             var catalog = await new Arena8EvolutionClient(api).ReadAsync(token);
             var form = Arena8EvolutionMoment.Find(catalog, state);
             if (form?.Stage != 2) throw new InvalidOperationException("Form II was not available for its announcement.");
@@ -192,6 +194,7 @@ namespace Aetheria.PetArena.Presentation
             if (skillsAfterUpgrade.skills.Any(skill => skill.skillId == "fire-coalwhisk-ember-lance"))
                 throw new InvalidOperationException("The inactive skill is still offered for training.");
             await AllocateFunctional(fire, fire + "-regular", automated: true);
+            functionalHud.ConfigureAlphaCampaign(state.FindPet(selectedPet));
             view = (await functionalSession.StartAsync(token)).Coop;
             for (var turn = 0; turn < 20 && !view.Terminal &&
                 !view.Abilities.Any(ability => ability.Id == nova && ability.Ready); turn++)
@@ -248,15 +251,18 @@ namespace Aetheria.PetArena.Presentation
             var kinds = view.Board.Select(tile => tile?.Kind).ToArray();
             var identities = kinds.Where(kind => kind != null).Distinct().ToList();
             var board = kinds.Select(kind => kind == null ? -1 : identities.IndexOf(kind)).ToArray();
+            (int first, int second)? fallback = null;
             foreach (var move in FindNativeSwaps(board))
             {
                 if (board[move.first] < 0 || board[move.first] == board[move.second]) continue;
                 var remaining = (string[])kinds.Clone();
                 (remaining[move.first], remaining[move.second]) = (remaining[move.second], remaining[move.first]);
-                if (FindNativeMatches(remaining).Any(cell => remaining[cell] == preferred)) return move;
+                var matched = FindNativeMatches(remaining);
+                if (matched.Any(cell => remaining[cell] == preferred)) return move;
+                if (fallback == null || preferred == "mana" && !matched.Any(cell => remaining[cell] == "sword"))
+                    fallback = move;
             }
-            foreach (var move in FindNativeSwaps(board))
-                if (board[move.first] >= 0 && board[move.first] != board[move.second]) return move;
+            if (fallback.HasValue) return fallback.Value;
             throw new InvalidOperationException("The committed Warden board offered no legal swap.");
         }
     }

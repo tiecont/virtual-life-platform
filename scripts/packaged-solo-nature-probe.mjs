@@ -47,8 +47,9 @@ export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=
    [account.account_id,signaturePet]);
  }
  if(evolutionFixture){
-  // Start one EXP below Form II. Only an ordinary victory can cross it.
-  await pool.query("UPDATE pet_wave_one_owned SET level=39,exp=219 WHERE account_id=$1 AND pet_id='fire-coalwhisk'",[account.account_id]);
+  // The authored Fire first clear grants 500 EXP. Start at Lv38 so that
+  // this victory reaches exactly Lv40 on the unchanged progression curve.
+  await pool.query("UPDATE pet_wave_one_owned SET level=38,exp=0 WHERE account_id=$1 AND pet_id='fire-coalwhisk'",[account.account_id]);
  }
  const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:signaturePet?'Private granted S-rank Pet and Ghost chapter access':icarus?'Private owned Icarus and Ghost chapter access':level===60?'Ghost chapter access only':'Ghost chapter access and Pet form level fixture',owned,signaturePet,
   playerLevel:level,levelFixture:icarus?'Private test-owned Icarus level 60, published growth':level===1?null:'Coalwhisk at supported level 60 with published growth'};
@@ -343,7 +344,7 @@ export async function verifyWardenFormTwo(pool,directory,published,fixture){
  const {rows:allocations}=await pool.query(
   "SELECT match_id, functional_allocation->'seat' AS seat FROM platform_native_arena8_matches WHERE match_id=ANY($1::uuid[])",
   [[sample.evolutionMatchId,sample.evolvedMatchId]]);
- for(const [id,level,skillId] of [[sample.evolutionMatchId,39,'fire-coalwhisk-ember-lance'],
+ for(const [id,level,skillId] of [[sample.evolutionMatchId,38,'fire-coalwhisk-ember-lance'],
   [sample.evolvedMatchId,40,'fire-coalwhisk-ember-nova']]){
   const seat=allocations.find(row=>row.match_id===id)?.seat;
   assert.equal(seat?.petLevel,level);
