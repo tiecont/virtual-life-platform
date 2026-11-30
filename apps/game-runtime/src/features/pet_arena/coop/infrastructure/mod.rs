@@ -362,12 +362,20 @@ impl Game for Rules {
                     },
                     "alive": participant.alive,
                 });
+                if participant.form > 0 {
+                    view["form"] = serde_json::json!(participant.form);
+                }
                 if let Some(levels) = participant.upgraded_skill_levels() {
                     view["skillLevels"] = serde_json::json!(levels);
                 }
                 if is_v3 {
                     let pet_cfg = config.pet(&participant.pet_id).ok_or(Error::Integrity)?;
-                    let has_ultimate = config.skill(&pet_cfg.ultimate).is_some();
+                    let has_ultimate = pet_cfg
+                        .skill_ids_for(participant.level)
+                        .into_iter()
+                        .flatten()
+                        .last()
+                        .is_some_and(|id| config.skill(id).is_some());
                     let ultimate_ready = self.engine().ultimate_charged(state, index);
                     let fire_zone_turns = if state.phase.terminal() {
                         0
@@ -440,7 +448,9 @@ impl Game for Rules {
             ];
             let own_levels = own.skill_levels();
             let mut abilities = Vec::new();
-            for (slot, ((kind, action), id)) in slots.into_iter().zip(pet.skill_ids()).enumerate() {
+            for (slot, ((kind, action), id)) in
+                slots.into_iter().zip(pet.skill_ids_for(own.level)).enumerate()
+            {
                 let Some(id) = id else { continue };
                 let skill = config.skill(id).ok_or(Error::Integrity)?;
                 let mut entry = serde_json::json!({

@@ -81,6 +81,8 @@ namespace Aetheria.PetArena.Presentation
                 panel.AddToClassList("battle-combatant");
                 if (seat == view.ActiveSeat) panel.AddToClassList("coop-active-member");
                 var own = view.Participants[seat];
+                if (own.Form > 0)
+                    panel.Add(Label("coop-seat-form-" + seat, CombatStatusText.Form(own.Form)));
                 var seatLabel = "Seat " + seat.ToString(CultureInfo.InvariantCulture) + " · " +
                     CoopNativePresenter.SeatLabel(view, seat);
                 panel.Add(Label("coop-seat-label-" + seat, seatLabel));

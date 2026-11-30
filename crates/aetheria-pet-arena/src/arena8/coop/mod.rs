@@ -199,6 +199,9 @@ pub struct Participant {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub artifact_loadout_digest: Option<String>,
     pub level: u8,
+    /// Zero is the base roster entry; 1..=3 is the active evolutionary form.
+    #[serde(default, skip_serializing_if = "is_zero_u8")]
+    pub form: u8,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     skill_levels: Option<[u8; 5]>,
     pub hp: u32,
@@ -981,7 +984,7 @@ impl CoopRules {
                 .config
                 .pet(&participant.pet_id)
                 .ok_or(CoopError::InvalidSeat)?;
-            let ids = pet.skill_ids();
+            let ids = pet.skill_ids_for(participant.level);
             let mut seen = std::collections::BTreeSet::new();
             if bindings.len() > 5 {
                 return Err(CoopError::InvalidSeat);
@@ -1050,6 +1053,16 @@ impl CoopRules {
                     .saturating_add(profile.defense_growth.saturating_mul(steps)),
             )
         };
+        // The published form scales the level-grown stats before Artifacts.
+        let (form_hp_pm, form_attack_pm, form_defense_pm) = pet.stat_pm_for(seat.level);
+        let apply_form = |value: u32, pm: u16| {
+            u32::try_from(u64::from(value) * u64::from(pm) / 1_000).map_err(|_| CoopError::Arithmetic)
+        };
+        let (hp, atk, def) = (
+            apply_form(hp, form_hp_pm)?,
+            apply_form(atk, form_attack_pm)?,
+            apply_form(def, form_defense_pm)?,
+        );
         let (max_hp, attack, defense) = match (&self.config.artifacts, loadout) {
             (Some(catalog), Some(loadout)) => {
                 let stats = catalog
@@ -1090,6 +1103,7 @@ impl CoopRules {
                 .then_some(seat.owned_pet_instance_id),
             artifact_loadout_digest: loadout.map(|loadout| loadout.digest.clone()),
             level: seat.level,
+            form: pet.form_stage(seat.level),
             skill_levels: None,
             hp: max_hp,
             max_hp,
@@ -1155,10 +1169,11 @@ impl CoopRules {
                 || participant.hp > participant.max_hp
                 || participant.attack == 0
                 || !self.config.pet(&participant.pet_id).is_some_and(|pet| {
-                    participant
+                    participant.form == pet.form_stage(participant.level)
+                        && participant
                         .skill_levels()
                         .into_iter()
-                        .zip(pet.skill_ids())
+                        .zip(pet.skill_ids_for(participant.level))
                         .all(|(level, id)| {
                             level == 1
                                 || id
@@ -1535,8 +1550,9 @@ impl CoopRules {
             .config
             .pet(&seat.pet_id)
             .ok_or(CoreError::InvalidAction)?;
-        // Pet Level never gates a signature, ultimate or species ability. Level
-        // only scales stats.
+        // Pet Level never gates a signature, ultimate or species ability. The
+        // active published form selects which authored ability fills each slot;
+        // Level itself only scales stats and unlocks the form.
         let slot = match action {
             CoopAction::Guard => 0,
             CoopAction::Skill => 1,
@@ -1548,7 +1564,7 @@ impl CoopRules {
             | CoopAction::EndTurn
             | CoopAction::ExpireTurn { .. } => return Err(CoreError::InvalidAction),
         };
-        let skill_id = pet.skill_ids()[slot].ok_or(CoreError::InvalidAction)?;
+        let skill_id = pet.skill_ids_for(seat.level)[slot].ok_or(CoreError::InvalidAction)?;
         let skill = self.config.skill(skill_id).ok_or(CoreError::InvalidState)?;
         let level = seat.skill_levels()[slot];
         let power_pm = skill.power_at(level).ok_or(CoreError::InvalidState)?;

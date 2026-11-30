@@ -680,6 +680,7 @@ namespace Aetheria.PetArena.Presentation
                     details.Add(CombatStatusText.Name("damage-over-time") + " · " + duelEffect.DotDamage +
                         " × " + CombatStatusText.Turns(duelEffect.DotTurns));
                 if (duelEffect.ChillReductionPm > 0) details.Add(CombatStatusText.Name("chill"));
+                if (participant.Form > 0) details.Insert(0, CombatStatusText.Form(participant.Form));
                 healthBar.highValue = participant.MaxHealth;
                 healthBar.value = hp;
                 ShowStats("HP " + hp + " / " + participant.MaxHealth, string.Join(" · ", details));

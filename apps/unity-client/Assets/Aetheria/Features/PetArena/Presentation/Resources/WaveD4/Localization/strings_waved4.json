@@ -293,6 +293,13 @@
       "ko": "2형태",
       "zh": "第二形态"
     },
+    "battle.form_three": {
+      "vi": "Dạng III",
+      "en": "Form III",
+      "ja": "第3形態",
+      "ko": "3형태",
+      "zh": "第三形态"
+    },
     "battle.status.attack_buff": {
       "vi": "Tăng công",
       "en": "Attack Up",

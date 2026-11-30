@@ -63,7 +63,7 @@ namespace Aetheria.Tests.EditMode
         {
             Assert.That(CombatStatusText.Form(1), Is.EqualTo("Form I"));
             Assert.That(CombatStatusText.Form(2), Is.EqualTo("Form II"));
-            Assert.That(CombatStatusText.Form(3), Is.EqualTo("Form II"), "Only two combat forms are authored.");
+            Assert.That(CombatStatusText.Form(3), Is.EqualTo("Form III"), "Pets author three evolutionary forms.");
             PlayerPrefs.SetString("aetheria.campaign.language", "vi");
             Assert.That(CombatStatusText.Form(2), Is.EqualTo("Dạng II"));
             Assert.That(CombatStatusText.Name("defense-buff"), Is.EqualTo("Tăng thủ"));

@@ -1053,7 +1053,7 @@ fn play(
                 CoopAction::Ultimate,
                 CoopAction::FireZone,
             ];
-            for (slot, skill_id) in pet.skill_ids().iter().enumerate().skip(1) {
+            for (slot, skill_id) in pet.skill_ids_for(seat.level).iter().enumerate().skip(1) {
                 let Some(skill) = skill_id.and_then(|id| rules.config().skill(id)) else {
                     continue;
                 };

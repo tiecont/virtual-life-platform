@@ -102,7 +102,7 @@ impl PrivateDuelConfig {
             let pet = bundle.pet(id).ok_or(ConfigError::Pet)?;
             if pet.power_class != "b"
                 || pet.fire_zone.is_some()
-                || pet.skill_ids().into_iter().flatten().any(|id| {
+                || pet.all_skill_ids().into_iter().any(|id| {
                     bundle.skill(id).is_some_and(|skill| {
                         matches!(
                             skill.effect.kind,
@@ -649,6 +649,41 @@ pub enum EffectTarget {
     LowestManaAlly,
 }
 
+/// One published evolutionary form. A Pet owns at most three, unlocked at
+/// strictly increasing levels after the base roster entry. A form may scale the
+/// grown stats and bind a different authored ability into each slot; the engine
+/// never invents a value that the bundle does not carry.
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PetFormConfig {
+    pub id: String,
+    pub unlock_level: u8,
+    #[serde(default = "full_stat_pm")]
+    pub health_pm: u16,
+    #[serde(default = "full_stat_pm")]
+    pub attack_pm: u16,
+    #[serde(default = "full_stat_pm")]
+    pub defense_pm: u16,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub skill: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signature: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ultimate: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub guard: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fire_zone: Option<String>,
+}
+
+fn full_stat_pm() -> u16 {
+    1_000
+}
+
+pub const PET_FORM_COUNT: usize = 3;
+pub const PET_FORM_MIN_PM: u16 = 500;
+pub const PET_FORM_MAX_PM: u16 = 2_000;
+
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PetConfig {
@@ -669,6 +704,8 @@ pub struct PetConfig {
     pub guard: String,
     #[serde(default)]
     pub fire_zone: Option<String>,
+    #[serde(default)]
+    pub forms: Vec<PetFormConfig>,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
@@ -1271,6 +1308,67 @@ impl CoopConfig {
                         .ok_or(ConfigError::MissingReference)?;
                     if skill.effect.kind.is_extended() && skill.kind != kind {
                         return Err(ConfigError::Skill);
+                    }
+                }
+            }
+            if !pet.forms.is_empty() {
+                if pet.forms.len() != PET_FORM_COUNT {
+                    return Err(ConfigError::Pet);
+                }
+                let mut form_ids = BTreeSet::new();
+                let mut previous = 1u8;
+                for form in &pet.forms {
+                    if !stable_id(&form.id)
+                        || !form_ids.insert(form.id.as_str())
+                        || form.unlock_level <= previous
+                        || form.unlock_level > 100
+                        || [form.health_pm, form.attack_pm, form.defense_pm]
+                            .iter()
+                            .any(|&pm| !(PET_FORM_MIN_PM..=PET_FORM_MAX_PM).contains(&pm))
+                    {
+                        return Err(ConfigError::Pet);
+                    }
+                    previous = form.unlock_level;
+                    for (binding, kind) in [
+                        (form.guard.as_ref(), SkillKind::Guard),
+                        (form.skill.as_ref(), SkillKind::Skill),
+                        (form.signature.as_ref(), SkillKind::Signature),
+                        (form.ultimate.as_ref(), SkillKind::Ultimate),
+                        (form.fire_zone.as_ref(), SkillKind::FireZone),
+                    ] {
+                        if let Some(binding) = binding {
+                            let skill = skills
+                                .get(binding.as_str())
+                                .ok_or(ConfigError::MissingReference)?;
+                            if skill.effect.kind.is_extended() && skill.kind != kind {
+                                return Err(ConfigError::Skill);
+                            }
+                        }
+                    }
+                }
+                // Every evolved form must resolve a complete kit at its level.
+                for form in &pet.forms {
+                    if pet
+                        .skill_ids_for(form.unlock_level)
+                        .into_iter()
+                        .flatten()
+                        .any(|id| !skills.contains_key(id))
+                    {
+                        return Err(ConfigError::MissingReference);
+                    }
+                }
+                // Growing a form to the level cap must stay representable.
+                if let Some(growth) = &pet.growth {
+                    for form in &pet.forms {
+                        for (base, rate, pm) in [
+                            (pet.max_hp, growth.health_bp, form.health_pm),
+                            (pet.attack, growth.attack_bp, form.attack_pm),
+                            (pet.defense, growth.defense_bp, form.defense_pm),
+                        ] {
+                            let grown = growth.stat(base, rate, 99)?;
+                            u32::try_from(u64::from(grown) * u64::from(pm) / 1_000)
+                                .map_err(|_| ConfigError::Arithmetic)?;
+                        }
                     }
                 }
             }
@@ -2170,6 +2268,75 @@ impl PetConfig {
         ]
     }
 
+    /// Index of the active evolutionary form, zero-based, or None for the
+    /// base roster entry. Forms are validated to be ordered by unlock level.
+    pub fn form_index(&self, level: u8) -> Option<usize> {
+        let mut active = None;
+        for (index, form) in self.forms.iter().enumerate() {
+            if level < form.unlock_level {
+                break;
+            }
+            active = Some(index);
+        }
+        active
+    }
+
+    /// Zero for the base form and 1..=3 for the published evolutionary forms.
+    pub fn form_stage(&self, level: u8) -> u8 {
+        self.form_index(level)
+            .map_or(0, |index| u8::try_from(index + 1).unwrap_or(u8::MAX))
+    }
+
+    pub fn form(&self, level: u8) -> Option<&PetFormConfig> {
+        self.form_index(level)
+            .and_then(|index| self.forms.get(index))
+    }
+
+    /// The authored kit for the active form. A form that does not override a
+    /// slot keeps the base binding for that slot.
+    pub fn skill_ids_for(&self, level: u8) -> [Option<&str>; 5] {
+        let base = self.skill_ids();
+        let Some(form) = self.form(level) else {
+            return base;
+        };
+        [
+            form.guard.as_deref().or(base[0]),
+            form.skill.as_deref().or(base[1]),
+            form.signature.as_deref().or(base[2]),
+            form.ultimate.as_deref().or(base[3]),
+            form.fire_zone.as_deref().or(base[4]),
+        ]
+    }
+
+    /// Every authored ability binding, base kit and form overrides included.
+    pub fn all_skill_ids(&self) -> Vec<&str> {
+        let mut ids: Vec<&str> = self.skill_ids().into_iter().flatten().collect();
+        for form in &self.forms {
+            ids.extend(
+                [
+                    form.guard.as_deref(),
+                    form.skill.as_deref(),
+                    form.signature.as_deref(),
+                    form.ultimate.as_deref(),
+                    form.fire_zone.as_deref(),
+                ]
+                .into_iter()
+                .flatten(),
+            );
+        }
+        ids.sort_unstable();
+        ids.dedup();
+        ids
+    }
+
+    /// Permille multipliers applied to the level-grown stats. The base form is
+    /// always 1.000 so existing identities keep their published totals.
+    pub fn stat_pm_for(&self, level: u8) -> (u16, u16, u16) {
+        self.form(level).map_or((1_000, 1_000, 1_000), |form| {
+            (form.health_pm, form.attack_pm, form.defense_pm)
+        })
+    }
+
     fn to_value(&self) -> Value {
         let mut fields = vec![
             Value::Text(self.id.clone()),
@@ -2204,6 +2371,37 @@ impl PetConfig {
                 Value::Uint(u64::from(growth.defense_bp)),
                 Value::Int(i64::from(growth.bias_pm)),
             ]));
+        }
+        if !self.forms.is_empty() {
+            fields.push(Value::List(
+                self.forms
+                    .iter()
+                    .map(|form| {
+                        list([
+                            Value::Text(form.id.clone()),
+                            Value::Uint(u64::from(form.unlock_level)),
+                            Value::Uint(u64::from(form.health_pm)),
+                            Value::Uint(u64::from(form.attack_pm)),
+                            Value::Uint(u64::from(form.defense_pm)),
+                            form.guard
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.skill
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.signature
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.ultimate
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.fire_zone
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                        ])
+                    })
+                    .collect(),
+            ));
         }
         Value::List(fields)
     }

@@ -295,7 +295,7 @@ impl CoopRules {
         let skill = slot.and_then(|slot| {
             self.config
                 .pet(&before.participants[seat].pet_id)
-                .and_then(|pet| pet.skill_ids()[slot])
+                .and_then(|pet| pet.skill_ids_for(before.participants[seat].level)[slot])
         });
         let pack = |board: &[Option<Tile>; CELLS]| {
             let mut packed = String::with_capacity(CELLS * 2);

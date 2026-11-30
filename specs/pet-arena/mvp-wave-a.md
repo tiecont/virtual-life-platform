@@ -197,25 +197,37 @@ never gate the board, the deadline or settlement.
   current card composes admitted Pet art inside a UI frame; it is not a finished
   illustrated card.
 
-## Pet evolution — owner decision required
+## Pet evolution — three published forms
 
-The product directive requires three Pet forms at Lv20/40/60 with form-specific
-art, stats and skill sets. The current specifications disagree:
+Owner direction: each Pet may carry three evolutionary forms at Lv20/40/60. The
+engine implements this as typed, versioned data rather than client rules.
 
-- this Wave A document defers separate visual evolution forms;
-- the frozen Wave 1 compatibility slice grants Power/Signature/Ultimate at
-  20/40/60, which Wave A supersedes with "every authored skill available from
-  Pet Lv1";
-- `specs/pet-arena/catalog-v2.json` (draft) describes optional visual promotion
-  at 30 and 60 on a shared stat budget;
-- the reusable `PetEvolutionController`/`PetEvolutionProfile` implements
-  20/40/60 presentation stages for the Icarus 3D model only.
+- `PetConfig.forms` authors up to three ordered forms. Each form declares
+  `unlockLevel`, permille health/attack/defense multipliers and optional
+  per-slot ability bindings. The base roster entry is the level 1–19 form.
+- The canonical digest covers forms. `aetheria-game-runtime
+  --check-gameplay-config` rejects an invalid graph: exactly three forms,
+  strictly increasing unlock levels, stable unique ids, multipliers in
+  500–2000‰, resolvable skills of the matching kind, and representable stats at
+  the level cap.
+- Allocation selects the form from the committed Pet level. The form scales the
+  grown stats before Artifacts and selects the Kit used by Normal/Skill/
+  Signature/Ultimate/Guard. Level still never gates an authored ability by
+  itself: the active form chooses which authored ability fills each slot.
+- The committed projection carries `form` only when it is above the base
+  (0 base, 1–3 forms), so historical projections and replays stay byte-identical.
+  Unity decodes it for old projections without the field and shows the committed
+  Form I–III label in both battle HUDs.
+- Representative content: Foamcurl carries three forms in the private rank B
+  duel patch. Form II adds Riptide Lance and Bulwark; Form III adds Lance,
+  Tidewall and Abyss, with authored stat multipliers. The composed bundle
+  validates with engine digest `22ebf93728b249a5f48bfafdd79eedcc6e40743ff2c0ef07ccdd9f2d32f454f5`
+  (`arena8-coop-v5`, solo ruleset 4).
 
-No Pet is presented or claimed as having a second or third form until the owner
-records the level thresholds, whether a form changes stats, whether a form
-changes the skill set (and therefore the Lv1 skill rule), and the art-production
-route for forms II–III. The existing controller is the implementation starting
-point, not evidence of a delivered evolution system.
+Open: form artwork, a leveled private-duel capture and human playtest, and the
+Player-facing evolution UI (requirements, preview, confirmation). The draft
+catalog's 30/60 promotion and the frozen Wave 1 level gates do not apply to this
+system.
 
 ## Character, world, audio and VFX
 

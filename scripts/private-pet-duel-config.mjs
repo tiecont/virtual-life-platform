@@ -13,8 +13,13 @@ export async function privatePetDuelBundle(root) {
     ...shared,
     configId: patch.configId,
     damage: { ...shared.damage, ...patch.damage },
+    skills: patch.skills ? [...shared.skills, ...patch.skills] : shared.skills,
     pets: shared.pets.map(pet => patch.privateDuel.petIds.includes(pet.id)
-      ? { ...pet, maxHp: patch.maxHp[pet.id] }
+      ? {
+          ...pet,
+          maxHp: patch.maxHp[pet.id],
+          ...(patch.forms?.[pet.id] ? { forms: patch.forms[pet.id] } : {}),
+        }
       : pet),
     privateDuel: patch.privateDuel,
   };

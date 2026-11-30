@@ -95,7 +95,8 @@ namespace Aetheria.PetArena.Presentation
             }
             tamer.Add(AlphaLabel(string.IsNullOrWhiteSpace(player.displayName) ? "You" : player.displayName, "alpha-tamer-name"));
             member.Insert(0, tamer);
-            member.Insert(2, AlphaLabel($"Lv {own.Level} · {Title(alphaPet.element, "Pet")}", "alpha-combat-detail"));
+            member.Insert(2, AlphaLabel($"Lv {own.Level} · {Title(alphaPet.element, "Pet")}" +
+                (own.Form > 0 ? " · " + CombatStatusText.Form(own.Form) : ""), "alpha-combat-detail"));
 
             var health = member.Q<ProgressBar>("coop-seat-health-" + seat);
             SetAlphaHealth(member, health, own.Health, own.MaxHealth);

@@ -23,6 +23,37 @@ namespace Aetheria.Tests
     public sealed class CoopNativeHudTests
     {
         [Test]
+        public void CommittedPetFormDecodesAndDisplays()
+        {
+            const string locale = "aetheria.campaign.language";
+            var oldLocale = PlayerPrefs.GetString(locale);
+            var hadLocale = PlayerPrefs.HasKey(locale);
+            var go = new GameObject("committed-form-test");
+            var settings = ScriptableObject.CreateInstance<PanelSettings>();
+            try
+            {
+                PlayerPrefs.SetString(locale, "en");
+                var document = go.AddComponent<UIDocument>();
+                document.panelSettings = settings;
+                var hud = go.AddComponent<CoopNativeHud>();
+                hud.Attach(document);
+                hud.Bind(null, () => { });
+                var view = CoopNativeView.Decode(3, Encoding.UTF8.GetBytes(Projection(form: 2)));
+                Assert.That(view.Participants[0].Form, Is.EqualTo(2));
+                hud.Render(view);
+                var root = document.rootVisualElement;
+                Assert.That(root.Q<Label>("coop-seat-form-0")?.text, Is.EqualTo("Form II"));
+                Assert.That(root.Q<Label>("coop-seat-form-1"), Is.Null, "Only evolved Pets carry a form line.");
+            }
+            finally
+            {
+                if (hadLocale) PlayerPrefs.SetString(locale, oldLocale); else PlayerPrefs.DeleteKey(locale);
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
         public void HudMountsTheCommittedProjection()
         {
             var go = new GameObject("coop-hud-test");
@@ -793,7 +824,7 @@ namespace Aetheria.Tests
         private static string Projection(string pending = "null", int health = 400,
             int shield = 0, int shieldTurns = 0, int round = 1, string[] elements = null, int firstMultiplier = 2,
             bool withAbilities = false, bool timed = false, int multiplierCell = 0, bool solo = false,
-            int bossPhase = 1, bool transformed = false)
+            int bossPhase = 1, bool transformed = false, int form = 0)
         {
             elements ??= new[] { "fire" };
             var board = new System.Text.StringBuilder();
@@ -812,6 +843,7 @@ namespace Aetheria.Tests
                 seats.Append("{\"seat\":").Append(index).Append(",\"petId\":\"").Append(pets[index])
                     .Append("\",\"level\":1,\"hp\":").Append(index == 0 ? health : 400)
                     .Append(",\"maxHp\":400,\"attack\":40,\"defense\":4")
+                    .Append(",\"form\":").Append(index == 0 ? form : 0)
                     .Append(",\"critRateBp\":500,\"critDamageBp\":15000,\"mana\":0,\"rage\":0")
                     .Append(",\"shield\":").Append(index == 0 ? shield : 0)
                     .Append(",\"shieldTurns\":").Append(index == 0 ? shieldTurns : 0)

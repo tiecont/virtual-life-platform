@@ -11,5 +11,87 @@
   },
   "damage": {
     "contributionScalePm": 3
+  },
+  "skills": [
+    {
+      "id": "water-foamcurl-form-ii-riptide",
+      "kind": "skill",
+      "manaCost": 24,
+      "rageCost": 0,
+      "cooldownTurns": 1,
+      "powerPm": 1000,
+      "critEligible": true,
+      "effect": { "kind": "damage", "target": "boss", "value": 150, "durationTurns": 0, "stackingPm": 1000 }
+    },
+    {
+      "id": "water-foamcurl-form-ii-bulwark",
+      "kind": "signature",
+      "manaCost": 0,
+      "rageCost": 40,
+      "cooldownTurns": 3,
+      "powerPm": 1000,
+      "critEligible": false,
+      "effect": { "kind": "buff", "target": "self-actor", "value": 350, "durationTurns": 2, "stackingPm": 1000 }
+    },
+    {
+      "id": "water-foamcurl-form-iii-lance",
+      "kind": "skill",
+      "manaCost": 30,
+      "rageCost": 0,
+      "cooldownTurns": 1,
+      "powerPm": 1000,
+      "critEligible": true,
+      "effect": { "kind": "damage", "target": "boss", "value": 210, "durationTurns": 0, "stackingPm": 1000 }
+    },
+    {
+      "id": "water-foamcurl-form-iii-tidewall",
+      "kind": "signature",
+      "manaCost": 0,
+      "rageCost": 45,
+      "cooldownTurns": 3,
+      "powerPm": 1000,
+      "critEligible": false,
+      "effect": { "kind": "shield", "target": "allies", "value": 260, "durationTurns": 2, "stackingPm": 1000 }
+    },
+    {
+      "id": "water-foamcurl-form-iii-abyss",
+      "kind": "ultimate",
+      "manaCost": 0,
+      "rageCost": 100,
+      "cooldownTurns": 6,
+      "powerPm": 1000,
+      "critEligible": true,
+      "effect": { "kind": "damage", "target": "boss", "value": 460, "durationTurns": 0, "stackingPm": 1000 }
+    }
+  ],
+  "forms": {
+    "water-foamcurl": [
+      {
+        "id": "water-foamcurl-form-i",
+        "unlockLevel": 20,
+        "healthPm": 1060,
+        "attackPm": 1080,
+        "defensePm": 1040
+      },
+      {
+        "id": "water-foamcurl-form-ii",
+        "unlockLevel": 40,
+        "healthPm": 1150,
+        "attackPm": 1220,
+        "defensePm": 1080,
+        "skill": "water-foamcurl-form-ii-riptide",
+        "signature": "water-foamcurl-form-ii-bulwark"
+      },
+      {
+        "id": "water-foamcurl-form-iii",
+        "unlockLevel": 60,
+        "healthPm": 1280,
+        "attackPm": 1400,
+        "defensePm": 1120,
+        "skill": "water-foamcurl-form-iii-lance",
+        "signature": "water-foamcurl-form-iii-tidewall",
+        "ultimate": "water-foamcurl-form-iii-abyss"
+      }
+    ]
   }
 }

@@ -34,9 +34,12 @@ namespace Aetheria.PetArena.Presentation
         public static string Shield(uint shield) => shield == 0
             ? "" : CampaignLocale.Text("battle.status.shield", "Shield") + " " + shield.ToString(CultureInfo.InvariantCulture);
 
-        public static string Form(int phase) => phase >= 2
-            ? CampaignLocale.Text("battle.form_two", "Form II")
-            : CampaignLocale.Text("battle.form_one", "Form I");
+        public static string Form(int stage) => stage switch
+        {
+            >= 3 => CampaignLocale.Text("battle.form_three", "Form III"),
+            2 => CampaignLocale.Text("battle.form_two", "Form II"),
+            _ => CampaignLocale.Text("battle.form_one", "Form I"),
+        };
 
         private static string Title(string kind)
         {
