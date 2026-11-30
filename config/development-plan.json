@@ -105,6 +105,46 @@
       }
     },
     "currentWave": {
+      "combatClimaxEvidence": {
+        "sourceRevision": "6b7c0b7a51ea42d1c48e6d8982cfea649b40de53",
+        "review": "artifacts/product-playable/ultimate-card-6b7c0b7a/ultimate-solo-02-committed.png",
+        "evidence": "artifacts/product-playable/ultimate-card-6b7c0b7a/solo-shared-ultimate-verification.json",
+        "IMPLEMENTED": [
+          "Reusable CombatCutIn serves every Pet Ultimate and every Boss Form Change in the Alpha campaign HUD and the private two-Pet duel",
+          "Card shows the localized ultimate/form label, element accent, admitted portrait or published element sigil, Pet or Boss identity, authored ability title and level/element detail; pointer-transparent, reduced-motion aware, self-removing and cleared at the committed impact in the duel",
+          "Committed Boss phase changes present a Form II card in addition to the existing score switch and warning cue; the threshold and phase-two parameters stay in the published bundle"
+        ],
+        "VERIFIED": [
+          "Unity EditMode 112/112 passed; PlayMode 63 passed, 2 skipped, 0 failed on 6b7c0b7a, including the committed Boss form-change card test",
+          "Packaged Linux player: seven ordinary Guard turns charged the Ultimate, the committed card matched the authored ability (Blazing descent / Ultimate Skill), and Rage 100 to 5, cooldown 0 to 5, boss 620 to 292, board and 15000 ms deadline were unchanged after reconnect",
+          "Host probe verifies the card title against the committed ability id and the localized label in the evidence frame"
+        ],
+        "checks": [
+          {
+            "command": "node scripts/unity-validate.mjs tests",
+            "result": "PASS: EditMode 112/112; PlayMode 63 passed, 2 skipped, 0 failed"
+          },
+          {
+            "command": "node scripts/unity-validate.mjs linux",
+            "result": "PASS: Linux development player built from 6b7c0b7a"
+          },
+          {
+            "command": "node scripts/with-test-db.mjs node --import tsx scripts/play-linux-functional.mjs --shared-ultimate-capture",
+            "result": "PASS: committed Ultimate card presented with receipt and reconnect state verified"
+          }
+        ],
+        "limitations": [
+          "The private Pet and Warden models are absent from this checkout, so campaign actors remain developer primitives in the capture; the card shows the published element sigil",
+          "No human has reviewed the card motion, timing and audio feel; PRODUCT_ACCEPTED stays false",
+          "The Boss Form II card is covered by the PlayMode projection test, not yet by a captured live phase transition"
+        ],
+        "PRODUCT_ACCEPTED": false,
+        "remaining": [
+          "Human visual and audio review of the cut-in",
+          "Illustrated per-Pet card art and a captured live Warden phase transition",
+          "Pet evolution remains blocked on the owner decision recorded in specs/pet-arena/mvp-wave-a.md"
+        ]
+      },
       "privateAlphaEvidence": {
         "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
         "review": "artifacts/product-playable/index.html",
@@ -11102,6 +11142,12 @@
     {
       "id": "VL-198",
       "privateRankBDuel": {
+        "combatPresentation": {
+          "sourceRevision": "6b7c0b7a51ea42d1c48e6d8982cfea649b40de53",
+          "scope": "Committed Ultimate and Boss Form Change cut-in shared by the Alpha campaign HUD and the private two-Pet duel",
+          "evidence": "artifacts/product-playable/ultimate-card-6b7c0b7a/solo-shared-ultimate-verification.json",
+          "status": "IMPLEMENTED_AND_VERIFIED_NOT_PRODUCT_ACCEPTED"
+        },
         "combatQualityWave": {
           "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
           "review": "artifacts/product-playable/index.html",
