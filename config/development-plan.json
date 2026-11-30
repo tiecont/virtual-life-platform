@@ -105,6 +105,47 @@
       }
     },
     "currentWave": {
+      "petEvolutionEvidence": {
+        "sourceRevision": "451b8e5a0dcdbd59808065b30957934979d4f130",
+        "IMPLEMENTED": [
+          "PetConfig.forms: up to three ordered forms with unlock level, permille health/attack/defense multipliers and optional per-slot ability bindings; the base roster entry stays the level 1-19 form",
+          "Engine selects the form from the committed level, scales grown stats before Artifacts and uses the form kit for Guard/Skill/Signature/Ultimate/FireZone; a forged form stage fails closed",
+          "Forms are covered by the canonical digest and validated by the engine checker: exactly three, strictly increasing stable ids, 500-2000 permille multipliers, resolvable matching-kind skills, representable capped stats",
+          "Committed projection carries form only above the base so historical projections stay byte-identical; Unity decodes old projections without the field and shows Form I-III in the campaign, cooperative and private-duel HUDs",
+          "Representative Foamcurl three-form candidate in config/gameplay/private/pet-b-duel.candidate.json with five authored abilities (Riptide Lance, Bulwark, Lance, Tidewall, Abyss)"
+        ],
+        "VERIFIED": [
+          "cargo test -p aetheria-pet-arena: 102 lib tests plus suites pass, 0 failed, including the new published_forms_scale_stats_and_select_the_authored_kit",
+          "aetheria-game-runtime --check-gameplay-config on the composed private-duel bundle: exit 0, digest 22ebf93728b249a5f48bfafdd79eedcc6e40743ff2c0ef07ccdd9f2d32f454f5, engine arena8-coop-v5, solo ruleset 4",
+          "Unity EditMode 119/119 and PlayMode 64 passed, 2 skipped, 0 failed on 451b8e5a, including a committed form decode and display test"
+        ],
+        "checks": [
+          {
+            "command": "cargo test -p aetheria-pet-arena",
+            "result": "PASS: 102 lib tests and all integration suites"
+          },
+          {
+            "command": "aetheria-game-runtime --check-gameplay-config <composed private duel bundle>",
+            "result": "PASS: digest 22ebf937..., arena8-coop-v5, solo ruleset 4"
+          },
+          {
+            "command": "node scripts/unity-validate.mjs tests",
+            "result": "PASS on 451b8e5a: EditMode 119/119; PlayMode 64 passed, 2 skipped, 0 failed"
+          }
+        ],
+        "limitations": [
+          "The private duel publishes level 1, so forms II-III are authored and engine-verified but not yet shown in a live match",
+          "No form artwork, evolution UI (requirements/preview/confirm) or human playtest yet",
+          "Form stat and kit values are a private candidate, not owner-balanced production values"
+        ],
+        "PRODUCT_ACCEPTED": false,
+        "remaining": [
+          "Leveled private-duel capture at Lv20/40/60 with each form's kit and stats",
+          "Evolution UI: requirements, before/after preview, confirmation and persistence feedback",
+          "Form artwork production through the reference-based art route",
+          "Owner balance review of the candidate form values"
+        ]
+      },
       "combatIdentityEvidence": {
         "sourceRevision": "180e62db6172a43d2b8746a466a3fa07aea4dfda",
         "review": "artifacts/product-playable/combat-identity-180e62db/ultimate-solo-02-committed.png",
