@@ -13,7 +13,7 @@ namespace Aetheria.PetArena.Presentation
         [Serializable]
         private sealed class UltimateEvidence
         {
-            public string matchId, configDigest, contentHash, pet, ability, receiptId, hudLabel, eyebrow;
+            public string matchId, configDigest, contentHash, pet, ability, receiptId, hudLabel, eyebrow, cardEyebrow;
             public int beforeVersion, version, refreshedVersion, guardTurns, rageBefore, rageAfter, cooldownBefore, cooldownAfter;
             public uint bossHealthBefore, bossHealthAfter;
             public int turnTimeoutMilliseconds;
@@ -141,12 +141,15 @@ namespace Aetheria.PetArena.Presentation
             functionalHud.Refresh();
             var card = root.Q(cue);
             var cardTitle = card?.Q<Label>("combat-cut-in-title")?.text;
+            var cardEyebrow = card?.Q<Label>(CombatCutInCatalog.EyebrowName)?.text;
             var expectedTitle = CoopNativePresentation.AbilityTitle(view, "ultimate",
                 view.Abilities.Single(skill => skill.Kind == "ultimate"));
+            var expectedEyebrow = (view.Own.Rank == "S"
+                ? CampaignLocale.Text("battle.signature_ultimate", "Signature Ultimate")
+                : CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill")).ToUpperInvariant();
             if (!receipt.HasCommittedUltimate || string.IsNullOrEmpty(receipt.ReceiptId) ||
                 view.Version != prior.Version + 1 || card == null || cardTitle != expectedTitle ||
-                !card.Query<Label>().ToList().Exists(entry => entry.text ==
-                    CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill").ToUpperInvariant()) ||
+                cardEyebrow != expectedEyebrow ||
                 card.pickingMode != PickingMode.Ignore || Time.timeScale != timeScale)
                 throw new InvalidOperationException("The committed Ultimate was not presented with the expected card and deadline behavior.");
             functionalHud.enabled = true;
@@ -175,7 +178,7 @@ namespace Aetheria.PetArena.Presentation
             var evidence = new UltimateEvidence {
                 matchId = matchId, configDigest = view.ConfigDigest, contentHash = view.ContentHash,
                 pet = prior.Own.PetId, ability = prior.Abilities.Single(skill => skill.Kind == "ultimate").Id,
-                receiptId = receipt.ReceiptId, hudLabel = cardTitle,
+                receiptId = receipt.ReceiptId, hudLabel = cardTitle, cardEyebrow = cardEyebrow,
                 eyebrow = CampaignLocale.Text("battle.ultimate_skill", "Ultimate Skill"), guardTurns = guards,
                 beforeVersion = checked((int)prior.Version), version = checked((int)view.Version),
                 refreshedVersion = checked((int)restored.Version),

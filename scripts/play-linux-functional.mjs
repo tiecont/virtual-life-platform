@@ -258,6 +258,7 @@ try{
  const captureFireZone=mode==='--icarus-fire-zone-capture';
  const captureUltimate=mode==='--icarus-ultimate-capture'||mode==='--shared-ultimate-capture';
  const captureWarden=mode==='--shared-warden-form-capture';
+ const captureSignature=mode==='--shared-signature-capture';
  const captureIcarus=captureFireZone||mode==='--icarus-ultimate-capture';
  const captureExtended=mode==='--shared-frost-astral-extended-capture';
  const captureAdvanced=mode==='--shared-frost-astral-capture'||captureExtended;
@@ -277,14 +278,19 @@ try{
   '--icarus-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-ultimate-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-warden-form-capture':'arena8-coop-shared-rng-v1.candidate.json',
+  '--shared-signature-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-capture':'arena8-coop-shared-rng-v1.candidate.json',
   '--shared-frost-astral-extended-capture':'arena8-coop-shared-rng-v1.candidate.json',
  };
  if(process.platform!=='linux'||process.argv.length>4||!Object.hasOwn(candidates,mode))
   throw Error('Use a supported functional, timed or shared Linux play mode');
- // Optional engineering fixture level for an Ultimate capture: 20, 40 or 60.
+ // Optional engineering fixture for an Ultimate capture: a Pet level (20/40/60)
+ // or, for the signature capture, the granted S-rank Pet identity.
  const captureLevel=process.argv[3]===undefined?60:Number(process.argv[3]);
- if(process.argv.length===4&&![20,40,60].includes(captureLevel))
+ const signaturePet=captureSignature?process.argv[3]:null;
+ if(captureSignature&&!(typeof signaturePet==='string'&&/^[a-z][a-z0-9-]{2,63}$/.test(signaturePet)))
+  throw Error('The signature capture needs one published Pet identity');
+ if(!captureSignature&&process.argv.length===4&&![20,40,60].includes(captureLevel))
   throw Error('The capture level fixture accepts 20, 40 or 60');
  if(!/^aetheria-soulbound-test-[a-f0-9]{8}$/.test(process.env.AETHERIA_TEST_DB_PROJECT??''))
   throw Error('The launcher needs a fresh wrapper-owned Docker database');
@@ -479,7 +485,9 @@ try{
    ...(captureCinderFixture?['-aetheria-icarus-cinder-capture-fixture']:[]),
    ...(captureIcarus&&!captureFireZone?['-aetheria-icarus-ultimate']:[]),
    ...(captureFireZone?['-aetheria-arena8-native-capture',directory,'-aetheria-icarus-fire-zone']:
-    captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
+    captureSignature?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate',
+      '-aetheria-signature-pet',signaturePet]:
+     captureUltimate?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-ultimate']:
      captureWarden?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-warden']:
     captureAdvanced?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-frost-astral']:
     captureNature?['-aetheria-arena8-native-capture',directory,'-aetheria-arena8-shared-nature']:
@@ -505,15 +513,20 @@ try{
    });
   }
   let mapAccess;
-  if(captureNature||captureAdvanced||captureUltimate||captureFireZone||captureWarden){
+  if(captureNature||captureAdvanced||captureUltimate||captureSignature||captureFireZone||captureWarden){
    phase='disposable Ghost map access fixture';
    try{
     mapAccess=await Promise.race([
      prepareGhostNatureMap(pool,directory,()=>stopping||player.exitCode!==null,
-      captureNature?1:captureLevel,captureIcarus),
+      captureSignature?60:captureNature?1:captureLevel,captureIcarus||captureSignature,signaturePet),
      exited.then(()=>{throw Error('The player exited before starting the Ghost fixture');}),
     ]);
-   }catch(error){stop();await exited.catch(()=>{});throw error;}
+   }catch(error){
+    stop();await exited.catch(()=>{});
+    // Fixture assertions never carry credentials; surface them for diagnosis.
+    console.error('Ghost map access fixture:', error.message);
+    throw error;
+   }
   }
   phase='Unity development player';
   const code=await exited;
@@ -549,7 +562,7 @@ try{
    phase='verify committed Ghost Warden Form II';
    await verifyWardenFormTwo(pool,directory,published,wardenFixture);
   }
-  if(captureUltimate&&!stopping){
+  if((captureUltimate||captureSignature)&&!stopping){
    phase='verify packaged committed Ultimate';
    await verifyGhostUltimateReceipt(pool,directory,published,mapAccess,bundle,candidate);
   }

@@ -215,11 +215,16 @@ namespace Aetheria.Networking
             public int FireZoneTurns { get; }
             /// Zero is the base roster entry; 1..3 is the committed Pet form.
             public int Form { get; }
+            /// Published power class (S/A/B) used for card and profile identity.
+            public string Rank { get; }
+            /// Published catalog name for player-facing card identity.
+            public string Name { get; }
 
             internal Participant(int seat, string petId, int level, uint health, uint maxHealth, uint attack, uint defense,
                 int critRateBp, int critDamageBp, int mana, int rage, uint shield, int shieldTurns,
                 int[] cooldowns, int[] skillLevels, Status[] statuses, Contribution contribution, bool alive,
-                bool hasUltimate, bool ultimateReady, string[] passives, int fireZoneTurns, int form = 0)
+                bool hasUltimate, bool ultimateReady, string[] passives, int fireZoneTurns, int form = 0,
+                string rank = null, string name = null)
             {
                 Seat = seat; PetId = petId; Level = level; Health = health; MaxHealth = maxHealth;
                 Attack = attack; Defense = defense; CritRateBp = critRateBp; CritDamageBp = critDamageBp;
@@ -230,6 +235,8 @@ namespace Aetheria.Networking
                 Passives = Array.AsReadOnly(passives ?? Array.Empty<string>());
                 FireZoneTurns = fireZoneTurns;
                 Form = form;
+                Rank = rank;
+                Name = name;
             }
         }
 
@@ -688,12 +695,12 @@ namespace Aetheria.Networking
                 if (allowV3Fields)
                     ProjectionJson.ObjectFields(seat, "seat", "petId", "level", "hp", "maxHp", "attack", "defense",
                         "critRateBp", "critDamageBp", "mana", "rage", "shield", "shieldTurns", "cooldowns",
-                        "statuses", "contribution", "alive", "skillLevels", "form",
+                        "statuses", "contribution", "alive", "skillLevels", "form", "rank", "name",
                         "hasUltimate", "ultimateReady", "passives", "fireZoneTurns");
                 else
                     ProjectionJson.ObjectFields(seat, "seat", "petId", "level", "hp", "maxHp", "attack", "defense",
                         "critRateBp", "critDamageBp", "mana", "rage", "shield", "shieldTurns", "cooldowns",
-                        "statuses", "contribution", "alive", "skillLevels", "form");
+                        "statuses", "contribution", "alive", "skillLevels", "form", "rank", "name");
 
                 if (Bounded(seat.Element("seat"), 0, seatCount - 1) != index) throw new FormatException("Invalid coop seat");
                 var maxHealth = CombatValue(seat.Element("maxHp"), 1);
@@ -727,9 +734,18 @@ namespace Aetheria.Networking
                     CombatValue(seat.Element("shield"), 0), Bounded(seat.Element("shieldTurns"), 0, 100),
                     cooldowns, skillLevels, statuses, value, ProjectionJson.Boolean(seat.Element("alive")),
                     hasUltimate, ultimateReady, passives, fireZoneTurns,
-                    seat.Element("form") == null ? 0 : Bounded(seat.Element("form"), 0, 3));
+                    seat.Element("form") == null ? 0 : Bounded(seat.Element("form"), 0, 3),
+                    Rank(seat.Element("rank")),
+                    seat.Element("name") == null ? null : Text(seat.Element("name"), 1, 128));
             }
             return seats;
+        }
+
+        private static string Rank(XElement value)
+        {
+            if (value == null) return null;
+            var rank = Token(value, "S", "A", "B");
+            return rank;
         }
 
         private static Status ReadStatus(XElement status)

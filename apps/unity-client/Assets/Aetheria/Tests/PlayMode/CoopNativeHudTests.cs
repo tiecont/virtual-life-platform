@@ -54,6 +54,85 @@ namespace Aetheria.Tests
         }
 
         [Test]
+        public void CommittedSRankMountsTheSignatureCard()
+        {
+            const string overlay = CombatCutInCatalog.OverlayName;
+            const string locale = "aetheria.campaign.language";
+            const BindingFlags instance = BindingFlags.Instance | BindingFlags.NonPublic;
+            var oldLocale = PlayerPrefs.GetString(locale);
+            var hadLocale = PlayerPrefs.HasKey(locale);
+            var oldMotion = WorldPresentationSettings.ReducedMotion;
+            var match = Guid.NewGuid();
+            var commandId = Guid.Parse("14141414-1414-1414-1414-141414141414");
+            var go = new GameObject("committed-signature-test");
+            var settings = ScriptableObject.CreateInstance<PanelSettings>();
+            var origin = new Uri("https://localhost");
+            using var session = new CoopNativePlaySession(new PlatformSession(origin),
+                new NativeConnection(new Uri("wss://localhost/rt/v1"), origin, Enumerable.Repeat((byte)1, 32).ToArray(), Guid.NewGuid(),
+                    _ => throw new AssertionException("This fixture only exercises projection and receipt consumption.")),
+                match, CoopNativeView.Ruleset);
+            try
+            {
+                PlayerPrefs.SetString(locale, "en");
+                WorldPresentationSettings.ReducedMotion = true;
+                var document = go.AddComponent<UIDocument>();
+                document.panelSettings = settings;
+                var hud = go.AddComponent<CoopNativeHud>();
+                hud.enabled = false;
+                hud.Attach(document);
+                var root = document.rootVisualElement;
+                var jewels = Enumerable.Range(0, 64).Select(index => JewelKinds[index % 6]).ToArray();
+                var stateField = typeof(NativePlaySession).GetField("state", instance);
+                var decode = typeof(CoopNativePlaySession).GetMethod("Decode", instance);
+                var decodeCommitted = typeof(NativePlaySession).GetMethod("DecodeCommitted", instance);
+                PlayState Read(string json, ulong version) =>
+                    (PlayState)decode.Invoke(session, new object[] { version, Encoding.UTF8.GetBytes(json) });
+                PlayState Commit(string json) => (PlayState)decodeCommitted.Invoke(session, new object[]
+                {
+                    new ServerEnvelope
+                    {
+                        CommandId = ByteString.CopyFrom(commandId.ToByteArray()),
+                        CanonicalVersion = 2,
+                        Receipt = new Receipt
+                        {
+                            Committed = true,
+                            AuthorizedProjection = ByteString.CopyFrom(Encoding.UTF8.GetBytes(json)),
+                        },
+                    },
+                    new GameCommand(commandId, match, 1, CoopNativeIntent.Kind, CoopNativeIntent.UltimateAction(1)),
+                });
+                void Deliver(PlayState state)
+                {
+                    stateField.SetValue(session, state);
+                    hud.SetSettlementLoader(null);
+                }
+
+                stateField.SetValue(session, Read(Projection(elements: jewels, withAbilities: true, timed: true,
+                    rank: "S", name: "Icarus"), 1));
+                hud.Bind(session);
+                Assert.That(root.Q(overlay), Is.Null);
+                Deliver(Commit(Projection(elements: jewels, withAbilities: true, timed: true, rank: "S", name: "Icarus")));
+                var card = root.Q(overlay);
+                Assert.That(card, Is.Not.Null, "An S-rank Ultimate mounts the signature card.");
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "SIGNATURE ULTIMATE"), Is.True,
+                    "The S card uses the signature label.");
+                var badge = card.Q(CombatCutInCatalog.RankName);
+                Assert.That(badge, Is.Not.Null);
+                Assert.That(badge.Q<Label>()?.text, Is.EqualTo("S"));
+                Assert.That(card.Q<Label>("combat-cut-in-title")?.text, Is.EqualTo("Blazing descent"));
+                Assert.That(card.Query<Label>().ToList().Exists(label => label.text == "Icarus"), Is.True,
+                    "The card uses the published Pet name.");
+            }
+            finally
+            {
+                WorldPresentationSettings.ReducedMotion = oldMotion;
+                if (hadLocale) PlayerPrefs.SetString(locale, oldLocale); else PlayerPrefs.DeleteKey(locale);
+                UnityEngine.Object.DestroyImmediate(go);
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
         public void HudMountsTheCommittedProjection()
         {
             var go = new GameObject("coop-hud-test");
@@ -824,7 +903,7 @@ namespace Aetheria.Tests
         private static string Projection(string pending = "null", int health = 400,
             int shield = 0, int shieldTurns = 0, int round = 1, string[] elements = null, int firstMultiplier = 2,
             bool withAbilities = false, bool timed = false, int multiplierCell = 0, bool solo = false,
-            int bossPhase = 1, bool transformed = false, int form = 0)
+            int bossPhase = 1, bool transformed = false, int form = 0, string rank = null, string name = null)
         {
             elements ??= new[] { "fire" };
             var board = new System.Text.StringBuilder();
@@ -844,6 +923,8 @@ namespace Aetheria.Tests
                     .Append("\",\"level\":1,\"hp\":").Append(index == 0 ? health : 400)
                     .Append(",\"maxHp\":400,\"attack\":40,\"defense\":4")
                     .Append(",\"form\":").Append(index == 0 ? form : 0)
+                    .Append(index == 0 && rank != null ? ",\"rank\":\"" + rank + "\"" : "")
+                    .Append(index == 0 && name != null ? ",\"name\":\"" + name + "\"" : "")
                     .Append(",\"critRateBp\":500,\"critDamageBp\":15000,\"mana\":0,\"rage\":0")
                     .Append(",\"shield\":").Append(index == 0 ? shield : 0)
                     .Append(",\"shieldTurns\":").Append(index == 0 ? shieldTurns : 0)

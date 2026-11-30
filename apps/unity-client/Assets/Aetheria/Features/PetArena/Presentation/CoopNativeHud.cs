@@ -439,14 +439,16 @@ namespace Aetheria.PetArena.Presentation
             var ability = view.Abilities?.FirstOrDefault(entry => entry.Kind == "ultimate");
             var title = ability != null ? CoopNativePresentation.AbilityTitle(view, "ultimate", ability) : CoopNativePresentation.ActionName("ultimate");
             var element = CoopNativePresentation.PetElement(own.PetId);
-            var name = !string.IsNullOrWhiteSpace(alphaPet?.name) ? alphaPet.name : Title(own.PetId, "Your Pet");
+            var name = !string.IsNullOrWhiteSpace(alphaPet?.name) ? alphaPet.name
+                : !string.IsNullOrWhiteSpace(own.Name) ? own.Name : Title(own.PetId, "Your Pet");
             var portrait = alphaPetPortrait != null && own.PetId == alphaPet?.petId ? alphaPetPortrait : AlphaCampaignPortraits.Race(own.PetId);
             ultimateCutIn?.Dispose();
             transformationCutIn?.Dispose();
             transformationCutIn = null;
             var detail = element == null ? $"Lv {own.Level}" : $"Lv {own.Level} · {CoopNativePresentation.ElementName(element)}";
             ultimateCutIn = CombatCutIn.Show(target, CombatCutInCatalog.Ultimate(
-                name, title, element, detail, portrait, null, alphaPet?.rank), WorldPresentationSettings.ReducedMotion);
+                name, title, element, detail, portrait, null, alphaPet?.rank ?? own.Rank),
+                WorldPresentationSettings.ReducedMotion);
         }
 
         // The engine durably commits the form change; the card narrates it.

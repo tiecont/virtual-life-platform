@@ -461,9 +461,11 @@ namespace Aetheria.PetArena.Presentation
             }
             cutIn?.Dispose();
             var detail = element == null ? $"Lv {pet.Level}" : $"Lv {pet.Level} · {CoopNativePresentation.ElementName(element)}";
+            var combatant = !string.IsNullOrWhiteSpace(actor.DisplayName) ? actor.DisplayName
+                : !string.IsNullOrWhiteSpace(pet.Name) ? pet.Name : pet.PetId;
             cutIn = CombatCutIn.Show(stageRoot, CombatCutInCatalog.Ultimate(
-                string.IsNullOrWhiteSpace(actor.DisplayName) ? pet.PetId : actor.DisplayName, ability, element,
-                detail, null, actor.IdleSprite), reducedMotion);
+                combatant, ability, element,
+                detail, null, actor.IdleSprite, pet.Rank), reducedMotion);
         }
 
         private void DisplayBoard(IReadOnlyList<CoopNativeView.Tile> board)

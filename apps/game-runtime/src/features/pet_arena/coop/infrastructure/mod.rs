@@ -370,6 +370,12 @@ impl Game for Rules {
                 }
                 if is_v3 {
                     let pet_cfg = config.pet(&participant.pet_id).ok_or(Error::Integrity)?;
+                    // Card and profile identity: the published power class and name.
+                    view["rank"] = serde_json::json!(pet_cfg.power_class.to_uppercase());
+                    view["name"] = serde_json::json!(pet_cfg
+                        .catalog
+                        .as_ref()
+                        .map_or_else(|| participant.pet_id.clone(), |catalog| catalog.name.clone()));
                     let has_ultimate = pet_cfg
                         .skill_ids_for(participant.level)
                         .into_iter()

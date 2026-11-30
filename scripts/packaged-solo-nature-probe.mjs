@@ -6,7 +6,7 @@ import {setTimeout as pause} from 'node:timers/promises';
 
 const encounter='lantern-necropolis-regular';
 
-export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=false){
+export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=false,signaturePet=null){
  const ready=join(directory,'nature-guest-ready');
  const deadline=Date.now()+60_000;
  for(;;){
@@ -41,7 +41,12 @@ export async function prepareGhostNatureMap(pool,directory,stopped,level,icarus=
    [account.account_id,level]);
   assert.equal(boosted.rowCount,1);
  }
- const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:icarus?'Private owned Icarus and Ghost chapter access':level===60?'Ghost chapter access only':'Ghost chapter access and Pet form level fixture',owned,
+ if(signaturePet){
+  assert.match(signaturePet,/^[a-z][a-z0-9-]{2,63}$/);
+  await pool.query("INSERT INTO pet_wave_one_owned(account_id,pet_id,level,exp,source) VALUES($1,$2,60,0,'gacha') ON CONFLICT (account_id,pet_id) DO UPDATE SET level=EXCLUDED.level",
+   [account.account_id,signaturePet]);
+ }
+ const fixture={accountId:account.account_id,mapClear:'stormcoil-fields',purpose:signaturePet?'Private granted S-rank Pet and Ghost chapter access':icarus?'Private owned Icarus and Ghost chapter access':level===60?'Ghost chapter access only':'Ghost chapter access and Pet form level fixture',owned,signaturePet,
   playerLevel:level,levelFixture:icarus?'Private test-owned Icarus level 60, published growth':level===1?null:'Coalwhisk at supported level 60 with published growth'};
 
  await writeFile(join(directory,'nature-map-access.json'),JSON.stringify(fixture,null,2)+'\n',{mode:0o600});
@@ -269,6 +274,7 @@ export async function verifyGhostUltimateReceipt(pool,directory,published,fixtur
  assert.equal(sample.hudLabel,abilityTitle(sample.ability));
  if(fixture.purpose==='Private owned Icarus and Ghost chapter access') assert.equal(sample.pet,'pet-v3-fire-icarus');
  const pet=bundle.pets.find(row=>row.id===sample.pet);
+ assert.equal(sample.cardEyebrow,(pet.powerClass==='s'?'Signature Ultimate':'Ultimate Skill').toUpperCase());
  const form=(pet.forms??[]).filter(row=>row.unlockLevel<=fixture.playerLevel).at(-1);
  const ultimate=bundle.skills.find(row=>row.id===(form?.ultimate??pet.ultimate));
  assert.equal(sample.ability,ultimate.id);

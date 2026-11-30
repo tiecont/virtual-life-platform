@@ -46,6 +46,7 @@ namespace Aetheria.PetArena.Presentation
         public const string CardName = "combat-cut-in-card";
         public const string ArtName = "combat-cut-in-art";
         public const string RankName = "combat-cut-in-rank";
+        public const string EyebrowName = "combat-cut-in-eyebrow";
         public static readonly Color SignatureGold = new(1f, .82f, .42f);
 
         // Element accents follow the published element identities. Unknown
@@ -190,12 +191,10 @@ namespace Aetheria.PetArena.Presentation
                 frame.Add(image);
             }
 
+            VisualElement badge = null;
             if (!string.IsNullOrEmpty(model.Rank))
             {
-                var badge = new VisualElement { name = CombatCutInCatalog.RankName, pickingMode = PickingMode.Ignore };
-                badge.style.position = Position.Absolute;
-                badge.style.left = 6;
-                badge.style.top = 6;
+                badge = new VisualElement { name = CombatCutInCatalog.RankName, pickingMode = PickingMode.Ignore };
                 badge.style.paddingLeft = 7;
                 badge.style.paddingRight = 7;
                 badge.style.paddingTop = 1;
@@ -210,8 +209,13 @@ namespace Aetheria.PetArena.Presentation
                 rank.style.unityFontStyleAndWeight = FontStyle.Bold;
                 rank.style.color = signature ? new Color(.12f, .09f, .03f) : Color.white;
                 badge.Add(rank);
-                if (frame != null) frame.Add(badge);
-                else overlay.Add(badge);
+                if (frame != null)
+                {
+                    badge.style.position = Position.Absolute;
+                    badge.style.left = 6;
+                    badge.style.top = 6;
+                    frame.Add(badge);
+                }
             }
 
             var text = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -219,8 +223,17 @@ namespace Aetheria.PetArena.Presentation
             text.style.justifyContent = Justify.Center;
             body.Add(text);
 
+            var header = new VisualElement { pickingMode = PickingMode.Ignore };
+            header.style.flexDirection = FlexDirection.Row;
+            header.style.alignItems = Align.Center;
+            text.Add(header);
             var eyebrow = Chip(model.Eyebrow, model.Accent);
-            text.Add(eyebrow);
+            header.Add(eyebrow);
+            if (badge != null && frame == null)
+            {
+                badge.style.marginLeft = 10;
+                header.Add(badge);
+            }
 
             var subtitle = new Label(model.Subtitle) { enableRichText = false, pickingMode = PickingMode.Ignore };
             subtitle.style.fontSize = 15;
@@ -261,7 +274,12 @@ namespace Aetheria.PetArena.Presentation
             chip.style.backgroundColor = new Color(accent.r, accent.g, accent.b, .18f);
             chip.style.borderTopLeftRadius = chip.style.borderTopRightRadius = 4;
             chip.style.borderBottomLeftRadius = chip.style.borderBottomRightRadius = 4;
-            var label = new Label(text.ToUpperInvariant()) { enableRichText = false, pickingMode = PickingMode.Ignore };
+            var label = new Label(text.ToUpperInvariant())
+            {
+                name = CombatCutInCatalog.EyebrowName,
+                enableRichText = false,
+                pickingMode = PickingMode.Ignore,
+            };
             label.style.fontSize = 11;
             label.style.unityFontStyleAndWeight = FontStyle.Bold;
             label.style.color = accent;
