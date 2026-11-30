@@ -107,17 +107,22 @@
     "currentWave": {
       "petEvolutionEvidence": {
         "sourceRevision": "451b8e5a0dcdbd59808065b30957934979d4f130",
+        "liveCaptureRevision": "9ebbeca73117503dc77ea3a3df02ac4eceb106f8",
+        "review": "artifacts/product-playable/pet-forms-451b8e5a",
+        "evidence": "artifacts/product-playable/pet-forms-451b8e5a/form-iii-level-60-receipt.json",
         "IMPLEMENTED": [
           "PetConfig.forms: up to three ordered forms with unlock level, permille health/attack/defense multipliers and optional per-slot ability bindings; the base roster entry stays the level 1-19 form",
           "Engine selects the form from the committed level, scales grown stats before Artifacts and uses the form kit for Guard/Skill/Signature/Ultimate/FireZone; a forged form stage fails closed",
           "Forms are covered by the canonical digest and validated by the engine checker: exactly three, strictly increasing stable ids, 500-2000 permille multipliers, resolvable matching-kind skills, representable capped stats",
           "Committed projection carries form only above the base so historical projections stay byte-identical; Unity decodes old projections without the field and shows Form I-III in the campaign, cooperative and private-duel HUDs",
-          "Representative Foamcurl three-form candidate in config/gameplay/private/pet-b-duel.candidate.json with five authored abilities (Riptide Lance, Bulwark, Lance, Tidewall, Abyss)"
+          "Representative Foamcurl three-form candidate in config/gameplay/private/pet-b-duel.candidate.json with five authored abilities (Riptide Lance, Bulwark, Lance, Tidewall, Abyss)",
+          "Representative Coalwhisk forms in the shared functional candidate: Form I scales stats at Lv20, Form II adds Ember Nova and Ember Bastion at Lv40, Form III adds Cinder Storm, Cinder Aegis and Cinder Ascendant at Lv60"
         ],
         "VERIFIED": [
           "cargo test -p aetheria-pet-arena: 102 lib tests plus suites pass, 0 failed, including the new published_forms_scale_stats_and_select_the_authored_kit",
           "aetheria-game-runtime --check-gameplay-config on the composed private-duel bundle: exit 0, digest 22ebf93728b249a5f48bfafdd79eedcc6e40743ff2c0ef07ccdd9f2d32f454f5, engine arena8-coop-v5, solo ruleset 4",
-          "Unity EditMode 119/119 and PlayMode 64 passed, 2 skipped, 0 failed on 451b8e5a, including a committed form decode and display test"
+          "Unity EditMode 119/119 and PlayMode 64 passed, 2 skipped, 0 failed on 451b8e5a, including a committed form decode and display test",
+          "Packaged Linux player captures on 9ebbeca7: Lv20 Form I (234 max HP, base kit), Lv40 Form II (303 max HP, Ember Nova and Ember Bastion), Lv60 Form III (399 max HP, Cinder Storm, Cinder Aegis and Cinder Ascendant); every receipt keeps the Rage, cooldown, boss HP and 15000 ms deadline invariants"
         ],
         "checks": [
           {
@@ -131,10 +136,14 @@
           {
             "command": "node scripts/unity-validate.mjs tests",
             "result": "PASS on 451b8e5a: EditMode 119/119; PlayMode 64 passed, 2 skipped, 0 failed"
+          },
+          {
+            "command": "node scripts/with-test-db.mjs node --import tsx scripts/play-linux-functional.mjs --shared-ultimate-capture <20|40|60>",
+            "result": "PASS at all three levels on 9ebbeca7; frames and receipts retained"
           }
         ],
         "limitations": [
-          "The private duel publishes level 1, so forms II-III are authored and engine-verified but not yet shown in a live match",
+          "Captured form levels are an engineering fixture; the private duel still publishes level 1 and no campaign player has organically levelled into Form II or III",
           "No form artwork, evolution UI (requirements/preview/confirm) or human playtest yet",
           "Form stat and kit values are a private candidate, not owner-balanced production values"
         ],

@@ -223,8 +223,14 @@ engine implements this as typed, versioned data rather than client rules.
   Tidewall and Abyss, with authored stat multipliers. The composed bundle
   validates with engine digest `22ebf93728b249a5f48bfafdd79eedcc6e40743ff2c0ef07ccdd9f2d32f454f5`
   (`arena8-coop-v5`, solo ruleset 4).
+- Coalwhisk carries the live representative content in the shared functional
+  candidate: Form I (Lv20) scales stats, Form II (Lv40) adds Ember Nova and
+  Ember Bastion, Form III (Lv60) adds Cinder Storm, Cinder Aegis and Cinder
+  Ascendant. Packaged Linux captures at each level show the committed Form
+  label, the evolved max HP and the form kit in the live campaign HUD.
 
-Open: form artwork, a leveled private-duel capture and human playtest, and the
+Open: form artwork, a Player-facing evolution UI (requirements, preview,
+confirmation), a human playtest, and an organic level-up path into forms II-III.
 Player-facing evolution UI (requirements, preview, confirmation). The draft
 catalog's 30/60 promotion and the frozen Wave 1 level gates do not apply to this
 system.
