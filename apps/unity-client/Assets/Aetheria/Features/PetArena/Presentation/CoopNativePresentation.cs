@@ -87,7 +87,8 @@ namespace Aetheria.PetArena.Presentation
                     CoopNativePresenter.SeatLabel(view, seat);
                 panel.Add(Label("coop-seat-label-" + seat, seatLabel));
                 var healthLabel = string.Format(CultureInfo.InvariantCulture,
-                    "Seat {0} · {1} health · {2}/{3} HP", seat, own.PetId, own.Health, own.MaxHealth);
+                    "Seat {0} · {1} health · {2}/{3} HP", seat,
+                    string.IsNullOrWhiteSpace(own.Name) ? own.PetId : own.Name, own.Health, own.MaxHealth);
                 var health = new ProgressBar
                 {
                     name = "coop-seat-health-" + seat,
