@@ -242,7 +242,10 @@ The Pet collection exposes the published forms: current form, next threshold,
 before/after stat preview and the abilities each form brings, served from the
 active bundle by a read-only authenticated route. The screen is localized in
 all five supported languages with CJK font application. Evolution remains the
-engine's level decision; the screen cannot grant it.
+engine's level decision; the screen cannot grant it. When the committed level
+unlocks a form the player has not seen, the collection presents it once with the
+shared Form Change card: the Pet, the localized form, its level and the published
+stat gains. The seen stage is local to the device.
 
 Open: form artwork, human review of the copy and hierarchy, a human playtest,
 and an organic level-up path into forms II-III.
