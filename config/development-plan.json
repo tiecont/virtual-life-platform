@@ -11468,6 +11468,20 @@
           "docker compose -f infra/compose/assets.yml config --quiet": "PASS.",
           "node scripts/creative-catalog.mjs --check-local": "FAIL. Exact R04 provider-master.png and reference-jewels.png were absent. The retained runtime atlas matched its pinned SHA-256."
         },
+        "targetedReview": {
+          "verifiedSource": "4ba95718c2bb11097eb06794272f99a32ad82f53",
+          "reviewMode": "SINGLE_AGENT_AUDIT",
+          "checks": {
+            "pnpm creative:check": "PASS. 404 jobs, 474 requirements, zero unbound and 35 core combat audio slots.",
+            "node --test apps/asset-dashboard/library.test.mjs": "PASS. Six tests, including catalog regeneration with an owner override and same-size dependency replacement after approval.",
+            "pnpm exec eslint apps/asset-dashboard scripts/creative-catalog.mjs": "PASS.",
+            "docker compose -f infra/compose/assets.yml config --quiet": "PASS.",
+            "ffmpeg -v error -xerror -i SOURCE -f null -": "PASS for select.wav, swap.wav, match.wav, cascade.wav and defeat.wav. The invalid-swap use awaits audition.",
+            "node scripts/creative-catalog.mjs --check-local": "BLOCKED by the two absent R04 originals. Other catalog reuse hashes verified.",
+            "Representative motion": "Reviewed the existing Foamcurl core/skill sheets and native 720p duel images. Both sheets are 4×4 historical inputs. Current 6×4 and 6×3 sheets await production and review at play distance."
+          },
+          "remaining": "Approve the retained Foamcurl master to pin its digest, then generate and qualify its two pilot sheets, then release the bulk layout. Keep isolated-audio qualification, Icarus 2.5D route and H1–H4, and Pyrecrown pause open."
+        },
         "remaining": "Owner approval of masters and reuse candidates, isolated audio capability, Icarus/Pyrecrown holds, R04 private master access, artistic review, rights and packaged acceptance remain separate."
       },
       "privateRankBDuel": {
