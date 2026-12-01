@@ -1,31 +1,69 @@
 {
-  "name": "Flow · Standalone Sacred Gold Vortex & Charge Previs",
-  "prompt": "Create a 16:9 standalone VFX-only motion timing previs over a pure flat pitch-black stage (#000000) with a locked stationary camera and fixed framing scale. Show a clean two-beat timing sequence with zero actors: first, a low clockwise golden ground ring lifts smoothly into a spiraling three-layer Sacred Gold wind vortex (#FFF0BE inner edge, #E9C46A outer ribbon) leaving an uncluttered dark vertical center channel; next, the vortex strands tighten rapidly inward into a crisp glowing focal pearl charge point, hold briefly at peak tension (0.4s), and dissolve cleanly into sparse fading gold motes. Negative constraints: strictly NO character, NO sword or weapon, NO game HUD, NO text, and NO audio/music.",
-  "revision": "2d6cae32-ef21-4944-b559-98e4cb2fb4b1",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Sacred Gold vortex and charge previs (internal benchmark)",
+  "prompt": "Create a 16:9 standalone VFX-only motion timing previs over a pure flat pitch-black stage (#000000) with a locked stationary camera and fixed framing scale. Show a clean two-beat timing sequence with zero actors: first, a low clockwise golden ground ring lifts smoothly into a spiraling three-layer Sacred Gold wind vortex (#FFF0BE inner edge, #E9C46A outer ribbon) leaving an uncluttered dark vertical center channel; next, the vortex strands tighten rapidly inward into a crisp glowing focal pearl charge point, hold briefly at peak tension (0.4s), and dissolve cleanly into sparse fading gold motes. Negative constraints: strictly NO character, NO sword or weapon, NO game HUD, NO text, and NO audio/music.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/gold-vortex-and-charge-previs\nRequirements: REQ-VFX-SABER-BENCHMARK (Sacred Gold internal visual benchmark)\nPurpose: Sacred Gold vortex and charge previs (internal benchmark) — Review existing candidate artifacts/asset-factory/10_VIDEOS/video-gold-vortex/r01-original.mp4 first. Generate only if it cannot meet this contract.\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Owner Saber benchmark: Internal composition and effect benchmark\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 6–8 seconds\nTechnical output: MP4 H.264, 1920x1080, 24 fps, silent previs, no burned-in text or third-party footage.\nBackground / alpha: not applicable\nProcessing after download: Trim to the authored beat, keep the fixed camera, extract three keyframes, and keep the provider master. Previs guides timing and staging; it does not establish a playable animation or a gameplay rule.\nAcceptance criteria:\n  - One continuous fixed-camera shot with the approved composition.\n  - The approved character or benchmark identity is preserved in every frame.\n  - No cuts, UI, text, extra character or third-party footage.\nReject if: Free camera, cuts, identity drift, UI, text, or third-party footage.\nProduction disposition: optional-enhancement. Review existing candidate artifacts/asset-factory/10_VIDEOS/video-gold-vortex/r01-original.mp4 first. Generate only if it cannot meet this contract.\nSource filename → destination: gold-vortex-and-charge-previs.mp4 → assets/creative/video/gold-vortex-and-charge-previs/image.mp4\nPriority: P3",
+  "revision": "661562f1-b5d0-4c87-85d9-f9153b93917e",
+  "updatedAt": "2026-12-01T13:15:08.662Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "2d6cae32-ef21-4944-b559-98e4cb2fb4b1",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "377213ae-60fe-4061-852c-8f2d183c96dc",
+      "updatedAt": "2026-12-01T12:30:06.503Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "video",
-    "priority": "P1",
+    "mediaType": "video",
+    "priority": "P3",
     "provider": "Google Flow",
     "aspectRatio": "16:9",
-    "resolution": "5-8s · 24fps previs",
-    "background": "Previs tham chiếu chuyển động (không dùng trực tiếp thay animation skeletal nếu chưa qualify)",
-    "styleLock": "Luminous Tamer · Fixed-Camera Flow Previs",
-    "palette": [
-      "#1A1E28",
-      "#E9C46A",
-      "#40C9E8",
-      "#7FEBD3",
-      "#000000"
+    "resolution": "1920x1080 24fps",
+    "duration": "6–8 seconds",
+    "styleLock": "Flow · Sacred Gold benchmark previs",
+    "palette": [],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Owner Saber benchmark",
+        "role": "Internal composition and effect benchmark",
+        "assetId": "reference/combat-composition"
+      }
     ],
-    "references": [],
-    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video tạo ra làm bản tham chiếu timing/camera/VFX trước khi diễn hoạt xương chính thức trong Blender/Unity.",
+    "workflowNotes": "Saber remains an internal benchmark and is not added to the commercial roster.",
     "checklist": [
-      "Góc máy cố định rõ ràng, nhân vật không bị méo tay/đầu khi chuyển động.",
-      "Đủ 3 nhịp chuyển động: Chuẩn bị (Anticipation) → Đỉnh điểm (Impact) → Hồi về (Recovery).",
-      "Không phát sinh chữ, UI hay nhân vật lạ."
-    ]
+      "One continuous fixed-camera shot with the approved composition.",
+      "The approved character or benchmark identity is preserved in every frame.",
+      "No cuts, UI, text, extra character or third-party footage."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "MP4 H.264, 1920x1080, 24 fps, silent previs, no burned-in text or third-party footage.",
+    "processing": "Trim to the authored beat, keep the fixed camera, extract three keyframes, and keep the provider master. Previs guides timing and staging; it does not establish a playable animation or a gameplay rule.",
+    "sourceFile": "gold-vortex-and-charge-previs.mp4",
+    "destination": "assets/creative/video/gold-vortex-and-charge-previs/image.mp4",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/10_VIDEOS/video-gold-vortex/r01-original.mp4 first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/video/gold-vortex-and-charge-previs"
   }
 }

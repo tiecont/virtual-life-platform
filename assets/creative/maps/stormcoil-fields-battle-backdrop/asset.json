@@ -1,41 +1,94 @@
 {
-  "name": "Map · Stormcoil Fields Battle Backdrop (Electric)",
-  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Stormcoil Fields in gentle luminous anime-fantasy style. At lower left, place a firm wind-swept reed platform with stone-anchored timber planks facing a wider dry landing at lower right, giving each side clear actor footing and an uncluttered silhouette zone behind its combatant. Beyond the right landing rises the radial storm-crown mast with stacked ceramic insulators, crow-step pylons, and a small wind vane, while a low lacquered copper coil fence (#F2A93B) sweeps across the distant golden reed hills. Use soft late-afternoon mist and gently bent amber grass (#FFE066 highlights against deep plum-slate #2B1B33 shadows) to keep the central two-fifths low in contrast for the Match-3 board. Place a single restrained fork of violet static (#7A5CFF) high near the right mast only—never across the center sky. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no UI, no text, and no watermark.",
-  "revision": "5887af79-593d-48af-9f51-e34a9723cf9c",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Stormcoil Fields battle backdrop",
+  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Stormcoil Fields in gentle luminous anime-fantasy style. At lower left, place a firm wind-swept reed platform with stone-anchored timber planks facing a wider dry landing at lower right, giving each side clear actor footing and an uncluttered silhouette zone behind its combatant. Beyond the right landing rises the radial storm-crown mast with stacked ceramic insulators, crow-step pylons, and a small wind vane, while a low lacquered copper coil fence (#F2A93B) sweeps across the distant golden reed hills. Use soft late-afternoon mist and gently bent amber grass (#FFE066 highlights against deep plum-slate #2B1B33 shadows) to keep the central two-fifths low in contrast for the Match-3 board. Place a single restrained fork of violet static (#7A5CFF) high near the right mast only—never across the center sky. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no UI, no text, and no watermark.\n\nCATALOG DIRECTION. Use top-left origin on the 1920×1080 composition. Ally ground anchor x18% y91%, opponent ground anchor x86% y90%. Keep the board opening x32–68% y14–73% calm and matte. Keep mirrored top bars clear at x0–36% and x63–100%, y0–18%, plus status rows below to y23%. Preserve the vertical allied portrait rail at x0.5–9% y23–63% and the four card wells at x26–74% y73–98%. Keep landmarks and glare away from the rails, ground anchors and character silhouette.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: maps/stormcoil-fields-battle-backdrop\nRequirements: REQ-MAP-stormcoil-fields (Stormcoil Fields battle environment); REQ-MAP-SELECTION-stormcoil-fields (Stormcoil Fields menu and encounter crop)\nPurpose: Stormcoil Fields battle backdrop — Review existing candidate artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/stormcoil-fields.png — Stormcoil Fields approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png — Stormcoil Fields existing generation: Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse.\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, complete painted background with no characters or UI, board safe area detail-free.\nBackground / alpha: complete painted background, no transparency\nProcessing after download: Overlay the approved composition guide; verify the two ground anchors, board safe area and HUD clearance at 1920x1080 and 1280x720; darken the board backing if any detail competes with jewels; record sha256.\nAcceptance criteria:\n  - Allied landing, board backing and Boss dais are all present in one natural composition.\n  - Board safe area is low-contrast and free of faces, props and lettering.\n  - HUD and skill-card zones remain calm and uncluttered.\n  - Matches the approved master-combat composition and the map identity.\n  - No characters, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png first. Generate only if it cannot meet this contract.\nSource filename → destination: stormcoil-fields-battle-backdrop.png → assets/creative/maps/stormcoil-fields-battle-backdrop/image.png\nPriority: P2",
+  "revision": "5d8910e5-7db7-480c-860c-1b5da973b4e2",
+  "updatedAt": "2026-12-01T13:26:20.910Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "5887af79-593d-48af-9f51-e34a9723cf9c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "9c381ceb-e727-47f7-af18-11c6df56b0e5",
+      "updatedAt": "2026-12-01T12:30:06.441Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "0e95c70f-861b-4164-895b-317bd6dfba6c",
+      "updatedAt": "2026-12-01T13:15:08.601Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "maps",
-    "priority": "P1",
+    "mediaType": "image",
+    "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
-    "resolution": "1920x1080+",
-    "background": "Full-bleed 16:9 nền chiến trường 2.5D góc máy cố định",
-    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Composition",
+    "resolution": "1920x1080",
+    "background": "complete painted background, no transparency",
+    "styleLock": "Luminous Tamer · Stormcoil Fields environment",
     "palette": [
-      "#2B1B33",
-      "#F2A93B",
-      "#FFE066",
-      "#7A5CFF"
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4",
+      "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/map-current/stormcoil-fields.png",
-        "label": "Stormcoil Fields Current",
-        "role": "Bản đồ hiện tại trong Unity"
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/stormcoil-fields.png",
+        "label": "Stormcoil Fields approved map overview",
+        "role": "Location identity, material language and palette"
       },
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat HUD Contrast Guide",
-        "role": "Kiểm tra vùng trung tâm giữ tương phản thấp cho bàn cờ"
+        "path": "artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png",
+        "label": "Stormcoil Fields existing generation",
+        "role": "Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse."
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
       }
     ],
-    "workflowNotes": "Đính kèm ảnh map hiện tại của Stormcoil Fields để giữ đúng DNA cảnh quan. Vùng 40% giữa màn hình phải êm và tối/dịu để bàn cờ Match-3 nổi bật.",
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
     "checklist": [
-      "Hai bệ đứng trái (Pet ta) và phải (Boss) rõ ràng, vững chãi.",
-      "Khoảng 40% chính giữa đủ dịu, ít chi tiết gắt để không chọi viên ngọc bàn cờ.",
-      "Không vẽ bàn cờ Match-3, nhân vật, Boss hay HUD vào tranh."
-    ]
+      "Allied landing, board backing and Boss dais are all present in one natural composition.",
+      "Board safe area is low-contrast and free of faces, props and lettering.",
+      "HUD and skill-card zones remain calm and uncluttered.",
+      "Matches the approved master-combat composition and the map identity.",
+      "No characters, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-stormcoil-fields",
+      "REQ-MAP-SELECTION-stormcoil-fields"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, complete painted background with no characters or UI, board safe area detail-free.",
+    "processing": "Overlay the approved composition guide; verify the two ground anchors, board safe area and HUD clearance at 1920x1080 and 1280x720; darken the board backing if any detail competes with jewels; record sha256.",
+    "sourceFile": "stormcoil-fields-battle-backdrop.png",
+    "destination": "assets/creative/maps/stormcoil-fields-battle-backdrop/image.png",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/maps/stormcoil-fields-battle-backdrop"
   }
 }

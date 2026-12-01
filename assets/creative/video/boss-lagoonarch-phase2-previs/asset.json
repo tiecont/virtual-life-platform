@@ -1,37 +1,87 @@
 {
-  "name": "Flow · Boss Lagoonarch Phase 2 Awakening Previs",
-  "prompt": "Using the attached Lagoonarch Boss reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening previs facing left on a calm dark charcoal studio stage (#1A1E28). Keep Lagoonarch's heavy-bottomed abyssal-navy tide skirt firmly grounded throughout: begin in its poised Phase 1 stance (1.0s), draw its coral-antler arch inward in heavy anticipation (0.8s), unfurl its pearl-trimmed mantle fins outward with a restrained mint caustic rim flare along the coral arch and chest pearl core (1.2s), then hold the awakened Phase 2 silhouette cleanly (1.5s). Preserve exact anatomy, negative-space arch gaps, and non-human masked visage with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling water blur.",
-  "revision": "3ea1ee6e-6bfd-49bf-b1e0-1c750052e2a6",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Lagoonarch Phase 2 awakening previs (Flow)",
+  "prompt": "Using the attached Lagoonarch Boss reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening previs facing left on a calm dark charcoal studio stage (#1A1E28). Keep Lagoonarch's heavy-bottomed abyssal-navy tide skirt firmly grounded throughout: begin in its poised Phase 1 stance (1.0s), draw its coral-antler arch inward in heavy anticipation (0.8s), unfurl its pearl-trimmed mantle fins outward with a restrained mint caustic rim flare along the coral arch and chest pearl core (1.2s), then hold the awakened Phase 2 silhouette cleanly (1.5s). Preserve exact anatomy, negative-space arch gaps, and non-human masked visage with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling water blur.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/boss-lagoonarch-phase2-previs\nRequirements: REQ-WARDEN-tideglass-lagoon (Lagoonarch Warden combat presentation)\nPurpose: Lagoonarch Phase 2 awakening previs (Flow) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lagoonarch.png (asset bosses/tideglass-lagoon-lagoonarch-key-art) — Lagoonarch approved key art: Phase I look\n  [2] assets/creative/bosses/tideglass-lagoon-lagoonarch-phase2/image.png (asset bosses/tideglass-lagoon-lagoonarch-phase2) — Lagoonarch Phase 2 plate: Phase II look\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat composition: Fixed-camera layout and safe areas\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/tideglass-lagoon-lagoonarch-phase2\n  - bosses/tideglass-lagoon-lagoonarch-key-art\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 6 seconds\nTechnical output: MP4 H.264, 1920x1080, 24 fps, 6 seconds, silent previs, no burned-in text.\nBackground / alpha: not applicable\nProcessing after download: Trim to exactly 6 seconds; extract start, transformation and impact keyframes; keep the untouched provider master; document that this is previs, not a playable clip.\nAcceptance criteria:\n  - Fixed camera matching the approved composition for the whole clip.\n  - One documented transformation and one Phase II attack.\n  - No cut, text, subtitle, third-party footage or added character.\n  - Warden silhouette remains readable at 720p.\nReject if: Camera cuts, free camera, UI, subtitles, a different arena composition, extra characters or watermark.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: boss-lagoonarch-phase2-previs.mp4 → assets/creative/video/boss-lagoonarch-phase2-previs/image.mp4\nPriority: P3",
+  "revision": "135631c4-d414-47cc-801e-5e0672b7e53f",
+  "updatedAt": "2026-12-01T13:15:08.573Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "3ea1ee6e-6bfd-49bf-b1e0-1c750052e2a6",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "09f09d12-c577-401a-b1b5-bab3217bdac8",
+      "updatedAt": "2026-12-01T12:30:06.433Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "video",
-    "priority": "P2",
+    "mediaType": "video",
+    "priority": "P3",
     "provider": "Google Flow",
     "aspectRatio": "16:9",
-    "resolution": "5-8s · 24fps previs",
-    "background": "Previs tham chiếu chuyển động (không dùng trực tiếp thay animation skeletal nếu chưa qualify)",
-    "styleLock": "Luminous Tamer · Fixed-Camera Flow Previs",
+    "resolution": "1920x1080 24fps",
+    "duration": "6 seconds",
+    "styleLock": "Flow · fixed-camera combat previs",
     "palette": [
-      "#1A1E28",
-      "#E9C46A",
+      "#0C2C4A",
+      "#1B72C9",
       "#40C9E8",
-      "#7FEBD3",
-      "#000000"
+      "#A8F2DE"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/boss-lagoonarch.png",
-        "label": "Lagoonarch Master",
-        "role": "Bắt buộc đính kèm để Flow giữ đúng hình dáng Boss"
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lagoonarch.png",
+        "label": "Lagoonarch approved key art",
+        "role": "Phase I look",
+        "assetId": "bosses/tideglass-lagoon-lagoonarch-key-art"
+      },
+      {
+        "assetId": "bosses/tideglass-lagoon-lagoonarch-phase2",
+        "path": "assets/creative/bosses/tideglass-lagoon-lagoonarch-phase2/image.png",
+        "label": "Lagoonarch Phase 2 plate",
+        "role": "Phase II look",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat composition",
+        "role": "Fixed-camera layout and safe areas"
       }
     ],
-    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video tạo ra làm bản tham chiếu timing/camera/VFX trước khi diễn hoạt xương chính thức trong Blender/Unity.",
+    "workflowNotes": null,
     "checklist": [
-      "Góc máy cố định rõ ràng, nhân vật không bị méo tay/đầu khi chuyển động.",
-      "Đủ 3 nhịp chuyển động: Chuẩn bị (Anticipation) → Đỉnh điểm (Impact) → Hồi về (Recovery).",
-      "Không phát sinh chữ, UI hay nhân vật lạ."
-    ]
+      "Fixed camera matching the approved composition for the whole clip.",
+      "One documented transformation and one Phase II attack.",
+      "No cut, text, subtitle, third-party footage or added character.",
+      "Warden silhouette remains readable at 720p."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-tideglass-lagoon"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/tideglass-lagoon-lagoonarch-phase2",
+      "bosses/tideglass-lagoon-lagoonarch-key-art"
+    ],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "MP4 H.264, 1920x1080, 24 fps, 6 seconds, silent previs, no burned-in text.",
+    "processing": "Trim to exactly 6 seconds; extract start, transformation and impact keyframes; keep the untouched provider master; document that this is previs, not a playable clip.",
+    "sourceFile": "boss-lagoonarch-phase2-previs.mp4",
+    "destination": "assets/creative/video/boss-lagoonarch-phase2-previs/image.mp4",
+    "reuseJustification": null
   }
 }

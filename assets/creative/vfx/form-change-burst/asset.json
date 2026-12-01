@@ -1,0 +1,66 @@
+{
+  "name": "Form-change transformation VFX",
+  "prompt": "Create an isolated 2-by-1 form-change transformation VFX kit for Aetheria: Soulbound on a flat pure black #000000 field with two equal padded cells. Cell 1 — gather: a vertical ring of pearl-gold light closing around an empty central silhouette with rising element motes. Cell 2 — release: an expanding prismatic halo burst with a clean radial shock ring and a short outward feather of element sparks. The effect must read over the Cinder Terraces, Tideglass Lagoon and all six map palettes, so keep the core white-gold and let the outer ring carry only a thin element tint. Negative constraints: no character body, no UI, no text, no board jewels, no watermark. Place at the committed form-change character pivot. Gather upward for 150 ms, reveal the new form at commitment, fade an outward ring in 300 ms. Use a soft static gather rim in reduced motion. Keep board, UI and silhouette clear.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/form-change-burst\nRequirements: REQ-VFX-FORM-CHANGE (Form-change transformation VFX)\nPurpose: Form-change transformation VFX — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Effect scale against the character anchors\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 2:1 · Resolution/duration: 1024x512\nTechnical output: 1024x512 PNG, two 512 px effects on black, additive blend.\nBackground / alpha: pure black #000000 for additive blending\nProcessing after download: Slice two effects; bind gather and release; verify the effect centres on the character anchor and never covers the board; reduced motion uses the static gather frame only.\nAcceptance criteria:\n  - Two separated effects: gather and release.\n  - The burst reads over every map palette and does not hide the character silhouette.\n  - No character body, UI, text, board jewels or watermark.\nReject if: A screen-filling whiteout, a baked character, UI, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: form-change-burst.png → assets/creative/vfx/form-change-burst/image.png\nPriority: P1",
+  "revision": "64dae14b-7536-447b-b625-17176a71747d",
+  "updatedAt": "2026-12-01T13:15:08.618Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "a0dd0556-7f50-40db-9486-ff38a4cb4553",
+      "updatedAt": "2026-12-01T12:30:06.463Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "1024x512",
+    "background": "pure black #000000 for additive blending",
+    "styleLock": "Luminous Tamer · evolution VFX",
+    "palette": [
+      "#FFF0BE",
+      "#E9C46A",
+      "#40C9E8",
+      "#000000"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Effect scale against the character anchors"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Two separated effects: gather and release.",
+      "The burst reads over every map palette and does not hide the character silhouette.",
+      "No character body, UI, text, board jewels or watermark."
+    ],
+    "requirementIds": [
+      "REQ-VFX-FORM-CHANGE"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x512 PNG, two 512 px effects on black, additive blend.",
+    "processing": "Slice two effects; bind gather and release; verify the effect centres on the character anchor and never covers the board; reduced motion uses the static gather frame only.",
+    "sourceFile": "form-change-burst.png",
+    "destination": "assets/creative/vfx/form-change-burst/image.png",
+    "reuseJustification": null
+  }
+}

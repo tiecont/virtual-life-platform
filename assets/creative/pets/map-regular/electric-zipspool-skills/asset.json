@@ -1,37 +1,95 @@
 {
-  "name": "Map Pet B · Zipspool 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Zipspool (Electric) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Zipspool's wound copper-coil ear-fins and capacitor bulb subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): curved lacquered copper insulator plates locked inward around a quiet amber coil core; (Top-right — Volt Lance): a razor-sharp zigzagging amber-gold lightning dart edged in deep violet streaking upward-right; (Bottom-left — Voltage Transfer (Rage Transfer)): two copper coil nodes linked by an arched amber-and-violet lightning bridge transferring charge cleanly left to right; (Bottom-right — Volt Storm Crown (Ultimate)): a radial crown of five sharp copper-violet lightning prongs striking downward into a crisp shock ring. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "77294681-332d-4c13-9d6c-0c5c3fb1f531",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Zipspool skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID electric-zipspool, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard electric-zipspool-guard (Guard) — electric-zipspool-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill electric-zipspool-volt-lance (Volt Lance) — electric-zipspool-volt-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature electric-zipspool-voltage-transfer (Voltage Transfer) — electric-zipspool-voltage-transfer (rage-transfer on lowest-rage-ally: an amber resource ribbon from source to the selected ally); bottom-right Ultimate electric-zipspool-volt-storm-crown (Volt Storm Crown) — electric-zipspool-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/electric-zipspool-skills\nRequirements: REQ-SKILL-electric-zipspool-guard (Guard); REQ-SKILL-electric-zipspool-volt-lance (Volt Lance); REQ-SKILL-electric-zipspool-voltage-transfer (Voltage Transfer); REQ-SKILL-electric-zipspool-volt-storm-crown (Volt Storm Crown)\nPurpose: Zipspool skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/electric-zipspool/image.png (asset pets/map-regular/electric-zipspool) — Zipspool approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/electric-zipspool\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard electric-zipspool-guard; top-right Skill electric-zipspool-volt-lance; bottom-left Signature electric-zipspool-voltage-transfer; bottom-right Ultimate electric-zipspool-volt-storm-crown.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Electric palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: electric-zipspool-skills.png → assets/creative/pets/map-regular/electric-zipspool-skills/image.png\nPriority: P2",
+  "revision": "4769e79d-dc79-487c-bf9a-bc3ea62fb1d6",
+  "updatedAt": "2026-12-01T13:15:08.402Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "77294681-332d-4c13-9d6c-0c5c3fb1f531",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "d30702cf-0d2b-4632-8d92-0e8a4b63c48d",
+      "updatedAt": "2026-12-01T12:30:06.381Z"
+    },
+    {
+      "revision": "1768c1c7-0105-416f-9068-7a305ab961e7",
+      "updatedAt": "2026-12-01T12:30:39.906Z"
+    },
+    {
+      "revision": "233e3732-f80a-4f8b-bddb-901ccb4c4f4c",
+      "updatedAt": "2026-12-01T12:30:43.744Z"
+    },
+    {
+      "revision": "ecbb079c-3aa3-4b82-9f3b-7abad9b6694d",
+      "updatedAt": "2026-12-01T12:30:51.113Z"
+    },
+    {
+      "revision": "8d88f1ce-6921-4db9-8c2d-4c399293e218",
+      "updatedAt": "2026-12-01T12:31:04.648Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Electric)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
-      "#2B1B33",
-      "#F2A93B",
-      "#FFE066",
-      "#7A5CFF",
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4",
       "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/base-aquatic.png",
-        "label": "Aquatic Race Base",
-        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+        "assetId": "pets/map-regular/electric-zipspool",
+        "path": "assets/creative/pets/map-regular/electric-zipspool/image.png",
+        "label": "Zipspool approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Zipspool: Guard / Volt Lance / Voltage Transfer (Truyền Nộ đồng đội thấp nhất) / Volt Storm Crown.",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
-      "Phản ánh đúng motif của Zipspool (wound copper-coil ear-fins and capacitor bulb) và phân biệt rõ bằng hình khối ở 32 px.",
-      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard electric-zipspool-guard; top-right Skill electric-zipspool-volt-lance; bottom-left Signature electric-zipspool-voltage-transfer; bottom-right Ultimate electric-zipspool-volt-storm-crown.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Electric palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-electric-zipspool-guard",
+      "REQ-SKILL-electric-zipspool-volt-lance",
+      "REQ-SKILL-electric-zipspool-voltage-transfer",
+      "REQ-SKILL-electric-zipspool-volt-storm-crown"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/electric-zipspool"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "electric-zipspool-skills.png",
+    "destination": "assets/creative/pets/map-regular/electric-zipspool-skills/image.png",
+    "reuseJustification": null
   }
 }

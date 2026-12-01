@@ -118,13 +118,23 @@ synthetic placeholder music do not qualify as production assets.
 
 Prioritize one reversible solo duel between two source-traced rank B Pets. Pause Icarus, its accessories and Pyrecrown production while retaining their source, history and review status. The pilot proceeds independently of Icarus review. The lead reviews intermediate designs against the original references and the owner reviews the final product. Existing account credits are authorized within account limits. Record actual jobs, assets and credits. Purchases, subscription changes, rights clearance and production release retain their own gates.
 
+## Owner decision: Full MVP presentation (2026-12-01)
+
+Aetheria: Soulbound uses a static Main Lobby and menu-driven navigation.
+Solo and four-seat cooperative combat use the same fixed-camera 2.5D
+composition. Walkable Central Plaza, 3D world exploration, Plaza footage,
+and mandatory 3D turnarounds, meshes or rigs are outside the Full MVP
+production queue. Preserve historical scenes, captures and source.
+Use the [creative catalog](specs/pet-arena/mvp-creative-catalog.md) and its
+coverage matrix for manual Gemini Pro and Google Flow production. Icarus,
+Pyrecrown and their owner gates remain in the Full MVP.
+
 ## Owner decision: Icarus first playable (2026-11-29)
 
-World exploration, Central Plaza and social scenes use 3D. Combat uses a fixed
-2.5D view with readable silhouettes. Use the private Pokiwar reference pack
-for the timing of board cascades, attacks, counters and the return to input.
-Use Remielle for advanced acting studies. Keep third-party reference pixels,
-sound and footage outside the game. See the [production direction](specs/media/character-performance.md).
+Use the private Pokiwar reference pack for the timing of board cascades,
+attacks, counters and the return to input. Use Remielle for advanced acting
+studies. Keep third-party reference pixels, sound and footage outside the game.
+See the [production direction](specs/media/character-performance.md).
 
 Use the retained Charakuru VRM and native textured wing and bow as the Icarus
 baseline. Preserve the masters. Evaluate a geometry or optimization experiment

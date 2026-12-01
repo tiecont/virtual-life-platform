@@ -1,38 +1,94 @@
 {
-  "name": "Bird A · Tidewren 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Tidewren (Bird A, Water) in Aetheria: Soulbound, centered inside four equal well-padded quadrants on a uniform matte charcoal background (#1A1E28) with zero grid lines. Design four distinct 32-pixel-legible glyphs echoing Tidewren's cyan-glass heron beak and non-feathered fan-membrane wings: (Top-left — Guard): broad translucent fan-membrane wings folding inward over a calm pearl chest; (Top-right — Tide Lance): slender cyan-glass beak-jet water spear shooting diagonally upward-right; (Bottom-left — Rain Song (Party Heal)): graceful arched water-rib fan wings releasing three gentle falling mint rain-pearl drops; (Bottom-right — Tide Deep Current (Ultimate)): sweeping heron wing-fan deluge plunging diagonally with crisp mint seafoam arcs. Render with crisp three-value anime-fantasy bevels using the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) and consistent upper-left lighting. Negative constraints: no grid lines, no slot boxes, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "d89849de-26a6-4c43-8a14-f4404c164222",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Tidewren skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID bird-water-tidewren, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard bird-water-tidewren-guard (Water Tidewren Guard) — bird-water-tidewren-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill bird-water-tidewren-tide-lance (Water Tidewren Tide Lance) — bird-water-tidewren-tide-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature bird-water-tidewren-rain-song (Water Tidewren Rain Song) — bird-water-tidewren-rain-song (heal on allies: an inward restorative bloom at the affected ally); bottom-right Ultimate bird-water-tidewren-tide-deep-current (Water Tidewren Tide Deep Current) — bird-water-tidewren-tide-deep-current (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/bird-water-tidewren-skills\nRequirements: REQ-SKILL-bird-water-tidewren-guard (Water Tidewren Guard); REQ-SKILL-bird-water-tidewren-tide-lance (Water Tidewren Tide Lance); REQ-SKILL-bird-water-tidewren-rain-song (Water Tidewren Rain Song); REQ-SKILL-bird-water-tidewren-tide-deep-current (Water Tidewren Tide Deep Current)\nPurpose: Tidewren skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-water-tidewren\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard bird-water-tidewren-guard; top-right Skill bird-water-tidewren-tide-lance; bottom-left Signature bird-water-tidewren-rain-song; bottom-right Ultimate bird-water-tidewren-tide-deep-current.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Water palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-water-tidewren-skills.png → assets/creative/pets/families/bird-water-tidewren-skills/image.png\nPriority: P2",
+  "revision": "d52818fb-4478-4cd2-9f1f-dba628d105bc",
+  "updatedAt": "2026-12-01T13:15:08.559Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "d89849de-26a6-4c43-8a14-f4404c164222",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "33e60bf4-2702-484b-8f77-9b1fbfb6f21a",
+      "updatedAt": "2026-12-01T12:30:06.427Z"
+    },
+    {
+      "revision": "eab45c49-9a90-4460-bcb7-b75cfeccab08",
+      "updatedAt": "2026-12-01T12:30:40.007Z"
+    },
+    {
+      "revision": "5e79e024-d267-4e86-afca-73c97e0f446a",
+      "updatedAt": "2026-12-01T12:30:43.816Z"
+    },
+    {
+      "revision": "e0de6492-2c17-4b12-afa6-40ff6d28f776",
+      "updatedAt": "2026-12-01T12:30:51.237Z"
+    },
+    {
+      "revision": "9c77260f-5530-43ed-aaa6-0fa699f22407",
+      "updatedAt": "2026-12-01T12:31:04.764Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Icons (Tidewren)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
       "#0C2C4A",
       "#1B72C9",
       "#40C9E8",
       "#A8F2DE",
-      "#B9A6F2",
       "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v3/bird-water-tidewren.png",
-        "label": "Tidewren (Bird A) Reference",
-        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png",
+        "label": "Tidewren approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/bird-water-tidewren"
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Tidewren: Guard / Tide Lance / Rain Song (Party Heal) / Tide Deep Current (Ultimate).",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 icon tách bạch trong 4 góc phần tư, không có đường kẻ chia ô.",
-      "Mang dấu ấn hình khối của Tidewren (cyan-glass heron beak and non-feathered fan-membrane wings) và đọc rõ ở 32 px.",
-      "Không có chữ viết, số hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard bird-water-tidewren-guard; top-right Skill bird-water-tidewren-tide-lance; bottom-left Signature bird-water-tidewren-rain-song; bottom-right Ultimate bird-water-tidewren-tide-deep-current.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Water palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-bird-water-tidewren-guard",
+      "REQ-SKILL-bird-water-tidewren-tide-lance",
+      "REQ-SKILL-bird-water-tidewren-rain-song",
+      "REQ-SKILL-bird-water-tidewren-tide-deep-current"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/families/bird-water-tidewren"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "bird-water-tidewren-skills.png",
+    "destination": "assets/creative/pets/families/bird-water-tidewren-skills/image.png",
+    "reuseJustification": null
   }
 }

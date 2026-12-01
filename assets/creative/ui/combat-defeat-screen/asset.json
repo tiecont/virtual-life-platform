@@ -1,37 +1,88 @@
 {
-  "name": "UI · Combat Defeat Dusk Backdrop",
-  "prompt": "Paint a quiet, dignified 16:9 static Defeat screen backdrop for Aetheria: Soulbound in gentle anime-fantasy style. Compose a tranquil twilight horizon under deep indigo and muted plum clouds (#131822 and #241A3B), with soft silver-lavender mist (#B9A6F2 and #94A3B8) drifting gently over calm distant water and quiet stone silhouettes. Reserve a broad, serene, low-contrast midnight-slate center zone (#1F2735 atmosphere) with restrained silver-slate corner framing for runtime Retry and Return buttons. Include a few sparse, slowly fading pale-gold and lavender embers drifting downward without harsh contrast or visual clutter. Keep the lighting cool and restorative rather than grim. Negative constraints: no text, no 'DEFEAT' lettering, no numbers, no characters, no defeated creatures, no gore, no cracked glass over the center, and no watermark.",
-  "revision": "923b732b-ef5a-483e-9b7a-6843453e6442",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Combat defeat screen",
+  "prompt": "Paint a quiet, dignified 16:9 static Defeat screen backdrop for Aetheria: Soulbound in gentle anime-fantasy style. Compose a tranquil twilight horizon under deep indigo and muted plum clouds (#131822 and #241A3B), with soft silver-lavender mist (#B9A6F2 and #94A3B8) drifting gently over calm distant water and quiet stone silhouettes. Reserve a broad, serene, low-contrast midnight-slate center zone (#1F2735 atmosphere) with restrained silver-slate corner framing for runtime Retry and Return buttons. Include a few sparse, slowly fading pale-gold and lavender embers drifting downward without harsh contrast or visual clutter. Keep the lighting cool and restorative rather than grim. Negative constraints: no text, no 'DEFEAT' lettering, no numbers, no characters, no defeated creatures, no gore, no cracked glass over the center, and no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-defeat-screen\nRequirements: REQ-UI-DEFEAT (Defeat screen)\nPurpose: Combat defeat screen — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: combat-defeat-screen.png → assets/creative/ui/combat-defeat-screen/image.png\nPriority: P1",
+  "revision": "e7d6e847-adc0-4429-bc6a-4447f091984c",
+  "updatedAt": "2026-12-01T13:26:20.924Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "923b732b-ef5a-483e-9b7a-6843453e6442",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "ec71a4b2-068c-45ef-ba5b-f5a7dba01f80",
+      "updatedAt": "2026-12-01T12:30:06.458Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "bfa53735-b55c-44d0-9679-ef509d761eb6",
+      "updatedAt": "2026-12-01T13:15:08.614Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "ui",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
-    "resolution": "1920x1080+",
-    "background": "Full-bleed 16:9 màn hình thất bại êm dịu",
-    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
       "#1F2735",
-      "#241A3B",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
       "#B9A6F2",
-      "#94A3B8"
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
       }
     ],
-    "workflowNotes": "Tông hoàng hôn trầm lắng, không u ám hay bạo lực; chừa khoảng giữa thoáng cho nút Thử lại và Rút lui.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "Không khí hoàng hôn dịu nhẹ, sang trọng, đúng chất anime fantasy.",
-      "Vùng trung tâm sạch sẽ để hiển thị bảng tóm tắt và 2 nút điều hướng.",
-      "Không có chữ 'DEFEAT', không có máu me hay nhân vật gục ngã."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-DEFEAT"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "combat-defeat-screen.png",
+    "destination": "assets/creative/ui/combat-defeat-screen/image.png",
+    "reuseJustification": null
   }
 }

@@ -1,29 +1,60 @@
 {
-  "name": "Audio · Dawn Prism Sanctum Battle & Warden Suite",
-  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Dawn Prism Sanctum Battle & Warden Suite), targeting 60-90s loop with radiant crystalline majesty and soaring sacred clarity, 122 BPM in Bb Lydian. Layer crystalline glockenspiel and harp prism arpeggios with noble solo trumpet/horn melodies, agile upper strings carrying the rising-fourth and falling-answer motif, and luminous orchestral percussion that builds cleanly into a majestic Phase 2 climax with a smooth loop-end tail. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.",
-  "revision": "1f3e3346-e640-4be8-918d-52f1617b886f",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Dawn Prism Sanctum exploration and selection loop",
+  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Dawn Prism Sanctum Exploration & Selection Loop), targeting 60-90s loop with radiant crystalline majesty and soaring sacred clarity, 122 BPM in Bb Lydian. Layer crystalline glockenspiel and harp prism arpeggios with noble solo trumpet/horn melodies, agile upper strings carrying the rising-fourth and falling-answer motif, and luminous orchestral percussion that builds cleanly into a majestic Phase 2 climax with a smooth loop-end tail. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/dawn-prism-sanctum-score\nRequirements: REQ-MUSIC-MAP-dawn-prism-sanctum (Dawn Prism Sanctum exploration loop)\nPurpose: Dawn Prism Sanctum exploration and selection loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.\nBackground / alpha: not applicable\nProcessing after download: Trim and verify the loop; ensure no Warden escalation remains; measure loudness; keep the provider master.\nAcceptance criteria:\n  - A calm exploration/selection loop, not a boss or battle cue.\n  - Map identity is clear through instrumentation and material timbre.\n  - Loop returns cleanly and the shared motif is recognisable.\n  - No vocals, effects, third-party melody or abrupt cutoff.\nReject if: A duplicate boss theme, a battle escalation, vocals, effects or an unloopable tail.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: dawn-prism-sanctum-score.wav → assets/creative/audio/dawn-prism-sanctum-score/image.wav\nPriority: P2",
+  "revision": "67313526-5d8c-467a-8065-9a8cc02e13cc",
+  "updatedAt": "2026-12-01T13:15:08.636Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "1f3e3346-e640-4be8-918d-52f1617b886f",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "0dd5879a-60c0-4e58-b487-fe2f6e31e9cd",
+      "updatedAt": "2026-12-01T12:30:06.479Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
-    "category": "music",
+    "category": "audio",
+    "mediaType": "music",
     "priority": "P2",
     "provider": "Gemini Music",
-    "aspectRatio": "60-90s loop",
-    "resolution": "48 kHz WAV / MP3",
-    "background": "Instrumental thuần túy (không lời/giọng hát)",
-    "styleLock": "Aetheria Musical Identity · Rising-Fourth Motif",
-    "palette": [
-      "#131822",
-      "#E9C46A",
-      "#40C9E8"
-    ],
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
     "references": [],
-    "workflowNotes": "Nhạc nền gốc dùng motif đặc trưng: quãng 4 tăng (rising fourth) + 2 nốt đi xuống nhẹ. Luôn nghe thử điểm nối đầu-cuối (loop seam) 2 lần trước khi chốt.",
+    "workflowNotes": "Warden fights use the separate Warden themes; this cue must not duplicate them.",
     "checklist": [
-      "Hoàn toàn là nhạc cụ (không có giọng hát, hợp xướng có lời hay tiếng nói).",
-      "Nghe rõ nét nhạc cụ đặc trưng của từng vùng đất/bối cảnh.",
-      "Đoạn đầu và đoạn kết gọn gàng, không bị cắt cụt âm thanh đột ngột."
-    ]
+      "A calm exploration/selection loop, not a boss or battle cue.",
+      "Map identity is clear through instrumentation and material timbre.",
+      "Loop returns cleanly and the shared motif is recognisable.",
+      "No vocals, effects, third-party melody or abrupt cutoff."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-MAP-dawn-prism-sanctum"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.",
+    "processing": "Trim and verify the loop; ensure no Warden escalation remains; measure loudness; keep the provider master.",
+    "sourceFile": "dawn-prism-sanctum-score.wav",
+    "destination": "assets/creative/audio/dawn-prism-sanctum-score/image.wav",
+    "reuseJustification": null
   }
 }

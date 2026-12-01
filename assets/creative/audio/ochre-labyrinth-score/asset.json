@@ -1,29 +1,60 @@
 {
-  "name": "Audio · Ochre Labyrinth Battle & Warden Suite",
-  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Ochre Labyrinth Battle & Warden Suite), targeting 60-90s loop with grounded earthy weight and ancient stepped canyon grandeur, 110 BPM in D Dorian. Anchor the rhythm with deep stone-drum grooves, woody bassoon and low brass pulses, crisp acoustic frame taps, and warm alto-flute phrasing of the rising-fourth motif; escalate into bold tectonic horn unisons and tight percussive breaks for Phase 2. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.",
-  "revision": "cdf7acb1-4689-4808-bc08-e2149a5708ac",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Ochre Labyrinth exploration and selection loop",
+  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Ochre Labyrinth Exploration & Selection Loop), targeting 60-90s loop with grounded earthy weight and ancient stepped canyon grandeur, 110 BPM in D Dorian. Anchor the rhythm with deep stone-drum grooves, woody bassoon and low brass pulses, crisp acoustic frame taps, and warm alto-flute phrasing of the rising-fourth motif; escalate into bold tectonic horn unisons and tight percussive breaks for Phase 2. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/ochre-labyrinth-score\nRequirements: REQ-MUSIC-MAP-ochre-labyrinth (Ochre Labyrinth exploration loop)\nPurpose: Ochre Labyrinth exploration and selection loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.\nBackground / alpha: not applicable\nProcessing after download: Trim and verify the loop; ensure no Warden escalation remains; measure loudness; keep the provider master.\nAcceptance criteria:\n  - A calm exploration/selection loop, not a boss or battle cue.\n  - Map identity is clear through instrumentation and material timbre.\n  - Loop returns cleanly and the shared motif is recognisable.\n  - No vocals, effects, third-party melody or abrupt cutoff.\nReject if: A duplicate boss theme, a battle escalation, vocals, effects or an unloopable tail.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ochre-labyrinth-score.wav → assets/creative/audio/ochre-labyrinth-score/image.wav\nPriority: P2",
+  "revision": "65f642dd-96da-44d7-b7ed-1f34a668afa9",
+  "updatedAt": "2026-12-01T13:15:08.635Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "cdf7acb1-4689-4808-bc08-e2149a5708ac",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "260726d4-c69f-4374-a641-35fb955724de",
+      "updatedAt": "2026-12-01T12:30:06.477Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
-    "category": "music",
+    "category": "audio",
+    "mediaType": "music",
     "priority": "P2",
     "provider": "Gemini Music",
-    "aspectRatio": "60-90s loop",
-    "resolution": "48 kHz WAV / MP3",
-    "background": "Instrumental thuần túy (không lời/giọng hát)",
-    "styleLock": "Aetheria Musical Identity · Rising-Fourth Motif",
-    "palette": [
-      "#131822",
-      "#E9C46A",
-      "#40C9E8"
-    ],
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
     "references": [],
-    "workflowNotes": "Nhạc nền gốc dùng motif đặc trưng: quãng 4 tăng (rising fourth) + 2 nốt đi xuống nhẹ. Luôn nghe thử điểm nối đầu-cuối (loop seam) 2 lần trước khi chốt.",
+    "workflowNotes": "Warden fights use the separate Warden themes; this cue must not duplicate them.",
     "checklist": [
-      "Hoàn toàn là nhạc cụ (không có giọng hát, hợp xướng có lời hay tiếng nói).",
-      "Nghe rõ nét nhạc cụ đặc trưng của từng vùng đất/bối cảnh.",
-      "Đoạn đầu và đoạn kết gọn gàng, không bị cắt cụt âm thanh đột ngột."
-    ]
+      "A calm exploration/selection loop, not a boss or battle cue.",
+      "Map identity is clear through instrumentation and material timbre.",
+      "Loop returns cleanly and the shared motif is recognisable.",
+      "No vocals, effects, third-party melody or abrupt cutoff."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-MAP-ochre-labyrinth"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.",
+    "processing": "Trim and verify the loop; ensure no Warden escalation remains; measure loudness; keep the provider master.",
+    "sourceFile": "ochre-labyrinth-score.wav",
+    "destination": "assets/creative/audio/ochre-labyrinth-score/image.wav",
+    "reuseJustification": null
   }
 }

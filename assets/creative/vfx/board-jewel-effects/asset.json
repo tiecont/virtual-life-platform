@@ -1,0 +1,67 @@
+{
+  "name": "Board clear, selection and multiplier VFX",
+  "prompt": "Create a clean 2-by-2 board-state VFX kit for Aetheria: Soulbound on a flat pure black #000000 field with four equal padded cells and no divider lines. (1) Horizontal clear strip: a thin white-gold light band with a bright leading edge and a soft trailing glow, sized to sweep one board row. (2) Vertical clear strip: the same band rotated 90 degrees, identical thickness. (3) Selection rim: a compact rounded-square cyan-white focus ring with a soft inner glow, empty centre for one jewel. (4) Multiplied-jewel glow: a compact warm-gold aura ring around an empty jewel socket, no numeral and no jewel glyph. Keep the effect thickness constant across cells so the runtime can reuse one texture per orientation. Negative constraints: no jewels, no grid, no numbers, no text, no characters, no watermark. Use a 120 ms row or column pass and 180 ms fade, one tile-width ring for selection, and a low-alpha static rim for a multiplied jewel. Anchor to the committed jewel or clear path. Reduced motion skips travel and flashes, using a single soft outline. Do not obscure glyphs at 720p.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/board-jewel-effects\nRequirements: REQ-VFX-BOARD (Board clear, selection and multiplier VFX)\nPurpose: Board clear, selection and multiplier VFX — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Board frame and jewel scale\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px effects on black, additive blend, no numerals or jewels.\nBackground / alpha: pure black #000000 for additive blending, no alpha required\nProcessing after download: Slice four effects; verify black at 0; bind horizontal and vertical strips to row and column clears; the multiplier aura must sit behind the runtime number badge, never replace it.\nAcceptance criteria:\n  - Row and column strips share identical thickness and can be rotated from one texture.\n  - The selection rim has an empty centre and a crisp inner edge.\n  - The multiplier aura leaves the runtime numeral readable and does not obscure the jewel symbol.\n  - No jewels, numbers, text, grid or watermark.\nReject if: A baked jewel, a baked multiplier number, mismatched strip thickness, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: board-jewel-effects.png → assets/creative/vfx/board-jewel-effects/image.png\nPriority: P1",
+  "revision": "330dca6c-5bcd-4771-98c9-2893801592b2",
+  "updatedAt": "2026-12-01T13:15:08.617Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "e89de39c-c9cc-40a1-a2ee-c6e63fa2e1d2",
+      "updatedAt": "2026-12-01T12:30:06.463Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "pure black #000000 for additive blending, no alpha required",
+    "styleLock": "Luminous Tamer · board VFX",
+    "palette": [
+      "#FFF0BE",
+      "#38BDF8",
+      "#E9C46A",
+      "#000000"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Board frame and jewel scale"
+      }
+    ],
+    "workflowNotes": "Multiplier numbers, combo text and the 8x8 grid are runtime UI, never baked into this kit.",
+    "checklist": [
+      "Row and column strips share identical thickness and can be rotated from one texture.",
+      "The selection rim has an empty centre and a crisp inner edge.",
+      "The multiplier aura leaves the runtime numeral readable and does not obscure the jewel symbol.",
+      "No jewels, numbers, text, grid or watermark."
+    ],
+    "requirementIds": [
+      "REQ-VFX-BOARD"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px effects on black, additive blend, no numerals or jewels.",
+    "processing": "Slice four effects; verify black at 0; bind horizontal and vertical strips to row and column clears; the multiplier aura must sit behind the runtime number badge, never replace it.",
+    "sourceFile": "board-jewel-effects.png",
+    "destination": "assets/creative/vfx/board-jewel-effects/image.png",
+    "reuseJustification": null
+  }
+}

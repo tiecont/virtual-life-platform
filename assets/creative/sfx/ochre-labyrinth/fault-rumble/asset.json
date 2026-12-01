@@ -1,0 +1,66 @@
+{
+  "name": "Ochre Labyrinth · Fault rumble",
+  "prompt": "Delivery cue REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE. Play once on the committed fault rumble event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a low tectonic rumble without a quake. Transient: soft 50 ms onset. Duration: 1000–1500 ms. Layers: low rumble, stone creak, dust tail. Decay: long natural decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/ochre-labyrinth/fault-rumble\nRequirements: REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE (Ochre Labyrinth · fault rumble)\nPurpose: Ochre Labyrinth · Fault rumble — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 1000–1500 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: fault-rumble.wav → assets/creative/sfx/ochre-labyrinth/fault-rumble/image.wav\nPriority: P2",
+  "revision": "07b9146c-bfae-41fa-a3e5-8bc8ed772d53",
+  "updatedAt": "2026-12-01T13:26:20.945Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "4c7c2e28-d0c0-4324-a8e9-53b27e77adce",
+      "updatedAt": "2026-12-01T12:30:06.493Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "ebd922dd-8246-4b24-83eb-00fe833c9721",
+      "updatedAt": "2026-12-01T13:15:08.656Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "1000–1500 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "fault-rumble.wav",
+    "destination": "assets/creative/sfx/ochre-labyrinth/fault-rumble/image.wav",
+    "reuseJustification": null,
+    "ownerDecision": "Confirm an authorized isolated-audio route.",
+    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+  }
+}

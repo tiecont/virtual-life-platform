@@ -1,0 +1,81 @@
+{
+  "name": "Cinderquill base physical and reaction clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID bird-fire-cinderquill, Form ID base. Catalog rank null, acquisition rarity family-exploration, presentation class A. Reproduce exactly the attached approved form master. Preserve the exact Cinderquill face, markings, material placement and avian silhouette shown in the image. Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and talon grip, wing flare, head bob and a short powerful downstroke. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard bird-fire-cinderquill-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Use a 12 fps one-shot per row. Normal attack contacts on frame 4. Guard holds frame 3 and defeat holds frame 6. Skip empty cells. When no dedicated idle exists, hold the first Normal Attack frame and apply a shared restrained breathing or floating loop around the unchanged pivot. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/bird-fire-cinderquill-actions\nRequirements: REQ-PET-bird-fire-cinderquill (Cinderquill (fire avian))\nPurpose: Cinderquill base physical and reaction clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-fire-cinderquill.png (asset pets/families/bird-fire-cinderquill) — Cinderquill approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-fire-cinderquill\nAspect ratio: 3:2 · Resolution/duration: 2304x1536\nTechnical output: Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard bird-fire-cinderquill-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-fire-cinderquill-actions.png → assets/creative/pets/families/bird-fire-cinderquill-actions/image.png\nPriority: P2",
+  "revision": "25136ba3-89c0-400e-80e2-8963e90e6ec5",
+  "updatedAt": "2026-12-01T13:27:24.199Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "a3d1ff6d-d346-44bf-8897-1710ba73c613",
+      "updatedAt": "2026-12-01T12:30:06.425Z"
+    },
+    {
+      "revision": "7d01040c-2eb7-43aa-9777-6a5129b08ec7",
+      "updatedAt": "2026-12-01T12:30:40.005Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "e4d856c1-79c6-49ab-8663-a77ccaebf23a",
+      "updatedAt": "2026-12-01T13:15:08.557Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:2",
+    "resolution": "2304x1536",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-fire-cinderquill.png",
+        "label": "Cinderquill approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/bird-fire-cinderquill"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-fire-cinderquill"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-fire-cinderquill"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard bird-fire-cinderquill-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "bird-fire-cinderquill-actions.png",
+    "destination": "assets/creative/pets/families/bird-fire-cinderquill-actions/image.png",
+    "reuseJustification": null
+  }
+}

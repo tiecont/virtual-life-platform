@@ -1,0 +1,91 @@
+{
+  "name": "Combat multiplayer portrait rail kit",
+  "prompt": "Create a production-ready isolated multiplayer portrait-rail kit for Aetheria: Soulbound on a uniform deep midnight-slate #131822 field. Four vertical participant bays stacked with generous gaps. Each bay contains an empty square portrait well, a thin mini HP bar with a dark empty segment, a tiny status-dot row and a seat-number socket. Show five states as separate clearly spaced components: default, active-turn (cyan rim glow), ready (gold badge), defeated (desaturated grayscale), and empty seat (dashed slate socket with a small plus glyph). Keep the 9-slice frame language consistent with the top HUD. Isolated component kit on a uniform deep midnight-slate #131822 field with generous separation, clean alpha-friendly edges and no baked runtime text. Every component must 9-slice cleanly and stay legible at 720p. Negative constraints: no characters, no text, no names, no numbers, no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-multiplayer-kit\nRequirements: REQ-UI-MULTIPLAYER-HUD (Multiplayer portrait rail)\nPurpose: Combat multiplayer portrait rail kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/combat_multiplayer_kit.png (asset reference/combat-multiplayer) — Owner-approved multiplayer kit: Portrait rail geometry and state language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/combat-multiplayer\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: combat-multiplayer-kit.png → assets/creative/ui/combat-multiplayer-kit/image.png\nPriority: P1",
+  "revision": "eef03a13-2bfd-40d0-91bd-c1e32a73ce8f",
+  "updatedAt": "2026-12-01T13:26:20.919Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "5527a82c-b5bc-4916-813c-c059acd897b7",
+      "updatedAt": "2026-12-01T12:30:06.452Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "93c26b46-8b9e-4a11-aad0-83542c0d47e5",
+      "updatedAt": "2026-12-01T13:15:08.607Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_multiplayer_kit.png",
+        "label": "Owner-approved multiplayer kit",
+        "role": "Portrait rail geometry and state language",
+        "assetId": "reference/combat-multiplayer"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-MULTIPLAYER-HUD"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/combat-multiplayer"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "combat-multiplayer-kit.png",
+    "destination": "assets/creative/ui/combat-multiplayer-kit/image.png",
+    "reuseJustification": null
+  }
+}

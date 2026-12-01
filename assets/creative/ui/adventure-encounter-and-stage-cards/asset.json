@@ -1,38 +1,88 @@
 {
-  "name": "UI · Encounter Shell & Stage/Boss Cards",
-  "prompt": "Create an isolated 16:9 Adventure Encounter UI kit sheet on a flat dark slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and gold (#ECC987) UI style. On the left half, render a wide encounter selection panel shell with a slim vertical route rail, an open center stage card bay, and a separated bottom-right reward preview shelf. On the right half, arrange four isolated vertical stage cards in a clean 2-by-2 grid with generous margins: (1) Locked stage card in dimmed desaturated slate (#94A3B8) with a clean iron-prism padlock clasp across the top bezel; (2) Unlocked active stage card with bright cyan inner edge (#38BDF8) and open landscape art well; (3) Cleared stage card with a subtle warm-gold corner laurel notch (#ECC987); (4) Warden Boss stage card with a distinctive peaked gold-and-crimson crown bezel (#D8332A accent) and heavier double border. Leave every art well and title strip completely empty. Negative constraints: no text, no numbers, no stage art inside wells, no Boss portraits, and no watermark.",
-  "revision": "fc829c38-08d8-49f4-84be-a8b54ea63c1c",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Encounter selection and stage cards",
+  "prompt": "Create an isolated 16:9 Adventure Encounter UI kit sheet on a flat dark slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and gold (#ECC987) UI style. On the left half, render a wide encounter selection panel shell with a slim vertical route rail, an open center stage card bay, and a separated bottom-right reward preview shelf. On the right half, arrange four isolated vertical stage cards in a clean 2-by-2 grid with generous margins: (1) Locked stage card in dimmed desaturated slate (#94A3B8) with a clean iron-prism padlock clasp across the top bezel; (2) Unlocked active stage card with bright cyan inner edge (#38BDF8) and open landscape art well; (3) Cleared stage card with a subtle warm-gold corner laurel notch (#ECC987); (4) Warden Boss stage card with a distinctive peaked gold-and-crimson crown bezel (#D8332A accent) and heavier double border. Leave every art well and title strip completely empty. Negative constraints: no text, no numbers, no stage art inside wells, no Boss portraits, and no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/adventure-encounter-and-stage-cards\nRequirements: REQ-UI-ENCOUNTER (Encounter selection)\nPurpose: Encounter selection and stage cards — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: adventure-encounter-and-stage-cards.png → assets/creative/ui/adventure-encounter-and-stage-cards/image.png\nPriority: P1",
+  "revision": "94fb6670-3c5f-4322-8d87-c1b26253137e",
+  "updatedAt": "2026-12-01T13:26:20.921Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "fc829c38-08d8-49f4-84be-a8b54ea63c1c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "2c010663-9f64-45ed-8342-389b53f88f4e",
+      "updatedAt": "2026-12-01T12:30:06.454Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "56d8e774-1ae9-46a0-9f4b-41f67ad2cc37",
+      "updatedAt": "2026-12-01T13:15:08.608Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
-    "category": "adventure",
-    "priority": "P2",
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "Bảng layout + thẻ tách biệt trên #131822",
-    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
       "#1F2735",
-      "#ECC987",
       "#38BDF8",
-      "#94A3B8",
-      "#D8332A"
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
       }
     ],
-    "workflowNotes": "Cung cấp khung màn hình chọn ải và 4 trạng thái thẻ: Đã khoá, Đã mở, Hoàn thành, và Thẻ Boss.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "Phân biệt 4 trạng thái thẻ bằng hình khối & chất liệu, không chỉ đổi màu.",
-      "Vùng ảnh thumbnail và vùng tên ải trên mỗi thẻ đều để trống sạch.",
-      "Có khay phần thưởng dự kiến tách biệt rõ ràng."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-ENCOUNTER"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "adventure-encounter-and-stage-cards.png",
+    "destination": "assets/creative/ui/adventure-encounter-and-stage-cards/image.png",
+    "reuseJustification": null
   }
 }

@@ -36,6 +36,11 @@ Prism Sanctum.
 Closing the player removes the disposable campaign.
 [Build prerequisites and campaign controls](apps/unity-client/README.md#play-the-functional-solo-campaign)
 
+The Full MVP uses a static Main Lobby and menu-driven navigation with
+fixed-camera 2.5D combat. The [creative catalog](specs/pet-arena/mvp-creative-catalog.md)
+covers production prompts, references and owner review. The private Icarus
+build below retains its historical navigation.
+
 For the private **Icarus vs. Cinder Warden** build, point `AETHERIA_ICARUS_PLAYER_OUTPUT` at the extracted player directory containing `Aetheria`. Run `pnpm play:linux:functional --icarus-cinder-campaign` from this checkout. The launcher uses local Docker, the validated shared-jewel bundle and the Rust binary under `artifacts/rust/target/debug`. Set `AETHERIA_ICARUS_RUNTIME` to use the matching packaged binary. Enter Central Plaza as a guest, choose Icarus under Pet collection and open Cinder Terraces. The arena roster starts with level 60 Icarus and the Cinder Boss selected for this private trial. Collect the result to return to the Plaza. Guest progress lasts until this local session closes.
 
 In the extracted private Linux package, run `./start-icarus.sh --cinematic` to open the offline Icarus and Cinder Warden film in Unity. Select **Xem phim** or press Space on the stage to start it. Run `./start-icarus.sh` to play the Cinder encounter, or `./start-icarus.sh --ultimate` to watch Icarus earn and use her Ultimate against the Ghost test encounter.

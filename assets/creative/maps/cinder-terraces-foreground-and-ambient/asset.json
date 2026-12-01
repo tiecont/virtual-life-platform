@@ -1,37 +1,82 @@
 {
-  "name": "Map · Cinder Terraces Foreground & Ambient Sprites",
-  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Cinder Terraces in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge silhouette of a carved basalt kiln pillar with a glowing ember sconce, right-edge jagged charred volcanic stair corner, and six separated ambient sprites across the center: drifting apricot ember petals, curling kiln-heat wisps, and tiny cinder sparks, using the exact Cinder Terraces materials and Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.",
-  "revision": "92077a99-b919-4f50-8661-268dc93ecb08",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Cinder Terraces ambient and foreground kit",
+  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Cinder Terraces in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge silhouette of a carved basalt kiln pillar with a glowing ember sconce, right-edge jagged charred volcanic stair corner, and six separated ambient sprites across the center: drifting apricot ember petals, curling kiln-heat wisps, and tiny cinder sparks, using the exact Cinder Terraces materials and Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: maps/cinder-terraces-foreground-and-ambient\nRequirements: REQ-MAP-cinder-terraces (Cinder Terraces battle environment)\nPurpose: Cinder Terraces ambient and foreground kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/cinder-terraces.png — Cinder Terraces approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/01_REFERENCES/map-concepts/cinder-terraces-battle-concept.webp — Cinder Terraces battle concept: Supporting battle layout and lighting study\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.\nBackground / alpha: pure black #000000 for additive/alpha extraction\nProcessing after download: Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.\nAcceptance criteria:\n  - Four separated ambient effects with padding.\n  - Nothing overlaps the board safe area or HUD zones.\n  - Effects are subtle and loopable.\n  - No characters, architecture, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: cinder-terraces-foreground-and-ambient.png → assets/creative/maps/cinder-terraces-foreground-and-ambient/image.png\nPriority: P1",
+  "revision": "23e8a8e0-a964-485a-85e2-6472063ec7d5",
+  "updatedAt": "2026-12-01T13:15:08.600Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "92077a99-b919-4f50-8661-268dc93ecb08",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "abef9e57-889e-4a73-8e77-f6e1fe234c9a",
+      "updatedAt": "2026-12-01T12:30:06.440Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "maps",
-    "priority": "P2",
+    "mediaType": "image",
+    "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "Các lớp tiền cảnh & 6 hạt môi trường tách trên nền #000000",
-    "styleLock": "Luminous Tamer · 2.5D Parallax Props (Cinder Terraces)",
+    "background": "pure black #000000 for additive/alpha extraction",
+    "styleLock": "Luminous Tamer · Cinder Terraces environment",
     "palette": [
-      "#000000",
       "#4A1410",
       "#D8332A",
       "#FF7A3D",
-      "#FFD25E"
+      "#FFD25E",
+      "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/map-current/cinder-terraces.png",
-        "label": "Cinder Terraces Current",
-        "role": "Đồng bộ chất liệu kiến trúc với nền map"
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/cinder-terraces.png",
+        "label": "Cinder Terraces approved map overview",
+        "role": "Location identity, material language and palette"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/map-concepts/cinder-terraces-battle-concept.webp",
+        "label": "Cinder Terraces battle concept",
+        "role": "Supporting battle layout and lighting study"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
       }
     ],
-    "workflowNotes": "Lớp tiền cảnh (góc trái/phải) và 6 hạt môi trường (chính giữa) nằm tách biệt trên nền đen #000000 để cắt vào layer Parallax trước bàn cờ mà không che nhân vật hay ô ngọc.",
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
     "checklist": [
-      "Tiền cảnh trái/phải nằm gọn ở hai rìa, không lấn vào vùng 40% trung tâm.",
-      "6 hạt môi trường tách nhau rõ ràng trên nền #000000.",
-      "Không có nhân vật, thú cưng, chữ hay đường lưới chia ô."
-    ]
+      "Four separated ambient effects with padding.",
+      "Nothing overlaps the board safe area or HUD zones.",
+      "Effects are subtle and loopable.",
+      "No characters, architecture, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-cinder-terraces"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.",
+    "processing": "Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.",
+    "sourceFile": "cinder-terraces-foreground-and-ambient.png",
+    "destination": "assets/creative/maps/cinder-terraces-foreground-and-ambient/image.png",
+    "reuseJustification": null
   }
 }

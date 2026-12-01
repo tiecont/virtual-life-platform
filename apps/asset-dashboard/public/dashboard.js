@@ -15,7 +15,23 @@ let copyTimer = null;
 
 const endpoint = (route, path) => route + '?' + new URLSearchParams({ path });
 const stateLabels = { synced: 'Đã xác minh trên S3', pending: 'Chờ đồng bộ S3', missing: 'Thiếu tệp ảnh' };
-const validRefPath = /^01_REFERENCES\/[a-zA-Z0-9_./-]+$/;
+const validRefPath = /^(artifacts|assets)\/[a-zA-Z0-9_./-]+$/;
+const productionLabels = {
+  ready: 'Sẵn sàng', 'blocked-dependency': 'Chờ tham chiếu đã duyệt', 'blocked-owner-decision': 'Chờ chủ sở hữu',
+  'blocked-provider-capability': 'Công cụ chưa đáp ứng', 'paused-owner-direction': 'Tạm dừng',
+  'optional-enhancement': 'Tuỳ chọn', 'reuse-review': 'Duyệt để tái sử dụng', 'awaiting-review': 'Chờ duyệt',
+  'revision-requested': 'Cần sửa', approved: 'Đã duyệt', reused: 'Tái sử dụng', missing: 'Thiếu tệp',
+};
+
+function productionState(asset) {
+  if (asset.kind === 'reuse') return !asset.available ? 'missing' :
+    ({ approved: 'reused', rejected: 'revision-requested' }[asset.review?.status] ?? 'reuse-review');
+  return asset.productionState ?? (asset.review?.status === 'approved' ? 'approved' : asset.image ? 'awaiting-review' : 'ready');
+}
+
+function assetEntries() {
+  return [...library.assets, ...(library.reuse ?? [])];
+}
 const validHex = /^#[0-9a-fA-F]{6}$/;
 
 function loadChecklistState() {
@@ -53,22 +69,17 @@ function updatePromptStats() {
   byId('prompt-stats').textContent = `${text.length} ký tự · ${words} từ`;
 }
 
-function assetStatus(asset) {
-  if (!asset.image) return 'no-image';
-  return asset.image.status === 'synced' ? 'synced' : 'pending';
-}
-
 function populateFolderFilter() {
   const previous = folderFilter.value;
   const counts = new Map();
-  for (const asset of library.assets) {
+  for (const asset of assetEntries()) {
     const slash = asset.path.lastIndexOf('/');
     const topFolder = slash === -1 ? '' : asset.path.slice(0, slash);
     const rootFolder = asset.path.includes('/') ? asset.path.split('/')[0] : '';
     if (topFolder) counts.set(topFolder, (counts.get(topFolder) || 0) + 1);
     if (rootFolder && rootFolder !== topFolder) counts.set(rootFolder, (counts.get(rootFolder) || 0) + 1);
   }
-  const options = [new Option(`Tất cả thư mục (${library.assets.length})`, '')];
+  const options = [new Option(`Tất cả thư mục (${assetEntries().length})`, '')];
   for (const folder of [...counts.keys()].sort()) {
     options.push(new Option(`${folder} (${counts.get(folder)})`, folder));
   }
@@ -80,9 +91,9 @@ function renderList() {
   const query = byId('search').value.trim().toLowerCase();
   const folder = folderFilter.value;
   const status = statusFilter.value;
-  const items = library.assets.filter(asset => {
+  const items = assetEntries().filter(asset => {
     if (folder && !asset.path.startsWith(folder + '/')) return false;
-    if (status !== 'all' && assetStatus(asset) !== status) return false;
+    if (status !== 'all' && productionState(asset) !== status) return false;
     if (!query) return true;
     const haystack = [
       asset.name,
@@ -94,7 +105,10 @@ function renderList() {
     return haystack.includes(query);
   });
 
-  byId('list-count').textContent = `Hiển thị ${items.length} / ${library.assets.length} asset`;
+  const order = asset => asset.order ?? (asset.kind === 'reuse' ? 0 : 99999);
+  items.sort((a, b) => order(a) - order(b) || a.path.localeCompare(b.path));
+
+  byId('list-count').textContent = `Hiển thị ${items.length} / ${assetEntries().length} asset`;
 
   byId('asset-list').replaceChildren(...items.map(asset => {
     const item = document.createElement('li');
@@ -116,7 +130,7 @@ function renderList() {
     }
 
     const sub = document.createElement('span');
-    const statusText = asset.image ? stateLabels[asset.image.status] : 'Chưa có ảnh';
+    const statusText = productionLabels[productionState(asset)];
     const ratioText = asset.meta?.aspectRatio ? ` · ${asset.meta.aspectRatio}` : '';
     sub.textContent = `${asset.path}${ratioText} · ${statusText}`;
 
@@ -167,6 +181,9 @@ function renderMeta(asset) {
   if (meta.resolution) pills.push(makePill(meta.resolution));
   if (meta.background) pills.push(makePill('Nền: ' + meta.background));
   if (meta.styleLock) pills.push(makePill(meta.styleLock));
+  if (Array.isArray(meta.dependsOn) && meta.dependsOn.length) pills.push(makePill('Phụ thuộc: ' + meta.dependsOn.join(', ')));
+  pills.push(makePill(productionLabels[productionState(asset)]));
+  if (asset.prerequisites?.length) pills.push(makePill('Chờ duyệt: ' + asset.prerequisites.join(', ')));
   byId('meta-pills').replaceChildren(...pills);
 
   const palette = Array.isArray(meta.palette) ? meta.palette.filter(hex => validHex.test(hex)) : [];
@@ -187,7 +204,9 @@ function renderMeta(asset) {
     : [];
   byId('meta-refs-wrap').hidden = !refs.length;
   byId('meta-refs').replaceChildren(...refs.map(ref => {
-    const archiveUrl = '/archive/' + ref.path.split('/').map(encodeURIComponent).join('/');
+    const reused = ref.alternatePath && library.assets.find(asset => asset.path === ref.assetId)?.productionState === 'reused';
+    const archiveUrl = reused ? endpoint('/api/reference', ref.alternatePath) :
+      ref.path.startsWith('assets/creative/') ? endpoint('/api/image', ref.assetId) : endpoint('/api/reference', ref.path);
     const card = document.createElement('div');
     card.className = 'ref-card';
 
@@ -260,7 +279,7 @@ async function refresh(folder = folderPicker.value) {
   folderPicker.value = library.folders.includes(folder) ? folder : '';
   populateFolderFilter();
   renderList();
-  if (!initialized && !selected && library.assets.length > 0) {
+  if (!initialized && !selected && assetEntries().length > 0) {
     initialized = true;
     edit(library.assets[0]);
   }
@@ -288,16 +307,67 @@ function edit(asset = null) {
   renderMeta(asset);
   byId('current').hidden = !asset;
   const image = asset?.image;
-  byId('image-label').textContent = image ? 'Thay ảnh (tuỳ chọn)' : 'Ảnh tải lên (tuỳ chọn)';
-  byId('image-hint').textContent = image
-    ? 'Ảnh thay thế dùng cùng định dạng ' + image.extension.toUpperCase() + ' để giữ đường dẫn.'
-    : 'PNG, JPEG hoặc WebP · tối đa 20 MiB';
-  byId('image-path').textContent = asset ? (image?.path ?? 'assets/creative/' + asset.path + '/asset.json') : '';
+  const reuse = asset?.kind === 'reuse';
+  byId('creative-edit').hidden = reuse;
+  byId('copy').hidden = reuse;
+  openProvider.hidden = reuse || /^(blocked|paused)-/.test(productionState(asset ?? {}));
+  byId('image-hint').textContent = 'PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB';
+  byId('image-path').textContent = asset?.referencePath ?? image?.path ?? asset?.meta?.destination ?? '';
   byId('s3-key').textContent = image ? stateLabels[image.status] + (image.s3Key ? ' · ' + image.s3Key : '') : '';
-  byId('preview').hidden = !image?.sha256;
-  if (image?.sha256) byId('preview').src = endpoint('/api/image', asset.path) + '&sha=' + image.sha256;
-  else byId('preview').removeAttribute('src');
-  byId('retry').hidden = !image?.sha256;
+  byId('asset-note').textContent = asset?.notes ?? '';
+  const preview = byId('preview');
+  byId('media-preview')?.remove();
+  const extension = image?.extension ?? asset?.referencePath?.split('.').pop();
+  const imageAvailable = reuse ? asset.available && ['png', 'jpg', 'jpeg', 'webp', 'mp4', 'webm', 'ogg', 'wav', 'mp3'].includes(extension) : Boolean(image?.sha256);
+  const isVideo = ['mp4', 'webm'].includes(extension);
+  const isAudio = ['wav', 'mp3', 'ogg'].includes(extension);
+  const source = reuse ? endpoint('/api/reference', asset.referencePath) :
+    asset ? endpoint('/api/image', asset.path) + '&sha=' + (image?.sha256 ?? '') : '';
+  preview.hidden = !imageAvailable || isAudio || isVideo;
+  preview.removeAttribute('src');
+  if (imageAvailable && (isAudio || isVideo)) {
+    const media = document.createElement(isVideo ? 'video' : 'audio');
+    media.id = 'media-preview';
+    media.controls = true;
+    media.preload = 'metadata';
+    media.src = source;
+    preview.after(media);
+  } else if (imageAvailable) {
+    preview.src = source;
+  }
+  byId('retry').hidden = reuse || !image?.sha256;
+  byId('submit').hidden = reuse;
+  byId('review-panel').hidden = !asset || (reuse && !asset.available);
+  byId('review-status').value = asset?.review?.status ?? 'pending';
+  byId('review-note').value = asset?.review?.note ?? '';
+  const history = byId('revision-history');
+  history.hidden = !asset?.revisionHistory?.length;
+  byId('revision-list').replaceChildren(...(asset?.revisionHistory ?? []).slice().reverse().map(entry => {
+    const item = document.createElement('li');
+    item.textContent = [entry.updatedAt, entry.revision, entry.review?.status, entry.mediaSha256].filter(Boolean).join(' · ');
+    if (!reuse && entry.promptSha256) {
+      const download = document.createElement('a');
+      download.href = endpoint('/api/revision', asset.path) + '&revision=' + encodeURIComponent(entry.revision);
+      download.textContent = 'Tải phiên bản';
+      item.append(' · ', download);
+    }
+    return item;
+  }));
+  const candidate = byId('reuse-candidate');
+  candidate.hidden = !asset?.reuseCandidate;
+  candidate.onclick = () => edit(library.reuse.find(entry => entry.id === asset.reuseCandidate));
+  const commentsWrap = byId('comments-wrap');
+  if (asset) {
+    commentsWrap.hidden = false;
+    const list = byId('comments-list');
+    list.replaceChildren(...(asset.ownerComments ?? []).map(comment => {
+      const li = document.createElement('li');
+      li.textContent = comment.at + ' · ' + comment.text;
+      return li;
+    }));
+  } else {
+    commentsWrap.hidden = true;
+  }
   renderList();
   message('');
 }
@@ -307,6 +377,46 @@ byId('create').onclick = () => {
   edit();
   byId('asset-id').focus();
 };
+byId('export').onclick = async () => {
+  try {
+    const data = await api('/api/export');
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'aetheria-asset-manifest.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    message('Đã xuất manifest.');
+  } catch (error) {
+    message(error.message, true);
+  }
+};
+
+async function ownerUpdate(route, fields, success) {
+  if (!selected) return;
+  const current = selected;
+  const body = new FormData();
+  body.set('revision', current.revision);
+  for (const [key, value] of Object.entries(fields)) body.set(key, value);
+  try {
+    await api(endpoint(current.kind === 'reuse' ? '/api/reuse-review' : route, current.path), body);
+    await refresh();
+    edit(assetEntries().find(asset => asset.path === current.path));
+    message(success);
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+
+byId('add-comment').onclick = () => {
+  const comment = byId('comment').value.trim();
+  if (comment) void ownerUpdate('/api/comment', { comment }, 'Đã thêm nhận xét.');
+};
+byId('save-review').onclick = () => void ownerUpdate('/api/review', {
+  status: byId('review-status').value, note: byId('review-note').value.trim(),
+}, 'Đã lưu quyết định duyệt.');
+
 byId('search').oninput = renderList;
 folderFilter.onchange = renderList;
 statusFilter.onchange = renderList;
@@ -316,7 +426,7 @@ byId('copy').onclick = async () => {
   if (!byId('prompt').value) return message('Chưa có prompt để sao chép.');
   try {
     await navigator.clipboard.writeText(byId('prompt').value);
-    message('Đã sao chép prompt thuần (sẵn sàng dán vào Gemini).');
+    message('Đã sao chép prompt.');
     byId('copy').textContent = 'Đã sao chép ✓';
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => { byId('copy').textContent = 'Sao chép prompt'; }, 1600);
@@ -334,12 +444,12 @@ function busy(value) {
 
 async function save(url, body) {
   busy(true);
-  message('Đang lưu và kiểm tra S3…');
+  message('Đang xử lý…');
   try {
     const result = await api(url, body);
     await refresh();
-    edit(result.asset);
-    message(result.syncError ?? (result.asset.image ? 'Đã lưu vào repo và xác minh ảnh trên S3.' : 'Đã lưu prompt vào repo.'), !!result.syncError);
+    edit(assetEntries().find(asset => asset.path === result.asset.path) ?? result.asset);
+    message(result.syncError ?? (url.startsWith('/api/sync') ? 'Đã xác minh tệp trên S3.' : 'Đã lưu cục bộ.'), !!result.syncError);
   } catch (error) {
     message(error.message, true);
   } finally {

@@ -1,38 +1,94 @@
 {
-  "name": "Dragon S · Auroryx 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Auroryx (Dragon S, Light) in Aetheria: Soulbound, centered inside four equal well-padded quadrants on a uniform matte charcoal background (#1A1E28) with zero grid lines. Design four distinct 32-pixel-legible glyphs echoing Auroryx's branching antler halo and brass-ribbed prism-glass wing panels: (Top-left — Guard): segmented prism-glass wing panels folding forward into an angled crystal shield; (Top-right — Ray Lance): slender faceted pearl-and-sky-cyan prism spear piercing diagonally upward-right; (Bottom-left — Ray Prism Burst (Party Shield)): dual brass-ribbed prism-glass wings arching overhead to shelter three radiant light motes; (Bottom-right — Ray Dawn Prism (Ultimate)): ascending-to-descending faceted celestial prism beam splitting into a clean tri-ray flare. Render with crisp three-value anime-fantasy bevels using the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) and consistent upper-left lighting. Negative constraints: no grid lines, no slot boxes, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "4f3d1789-1201-4a8d-b504-7fd2103795e7",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Auroryx skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID dragon-light-auroryx, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard dragon-light-auroryx-guard (Light Auroryx Guard) — dragon-light-auroryx-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill dragon-light-auroryx-ray-lance (Light Auroryx Ray Lance) — dragon-light-auroryx-ray-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature dragon-light-auroryx-ray-prism-burst (Light Auroryx Ray Prism Burst) — dragon-light-auroryx-ray-prism-burst (shield on allies: a hollow protective shell around each affected ally); bottom-right Ultimate dragon-light-auroryx-ray-dawn-prism (Light Auroryx Ray Dawn Prism) — dragon-light-auroryx-ray-dawn-prism (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/dragon-light-auroryx-skills\nRequirements: REQ-SKILL-dragon-light-auroryx-guard (Light Auroryx Guard); REQ-SKILL-dragon-light-auroryx-ray-lance (Light Auroryx Ray Lance); REQ-SKILL-dragon-light-auroryx-ray-prism-burst (Light Auroryx Ray Prism Burst); REQ-SKILL-dragon-light-auroryx-ray-dawn-prism (Light Auroryx Ray Dawn Prism)\nPurpose: Auroryx skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-light-auroryx.png (asset pets/families/dragon-light-auroryx) — Auroryx approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/dragon-light-auroryx\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard dragon-light-auroryx-guard; top-right Skill dragon-light-auroryx-ray-lance; bottom-left Signature dragon-light-auroryx-ray-prism-burst; bottom-right Ultimate dragon-light-auroryx-ray-dawn-prism.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Light palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: dragon-light-auroryx-skills.png → assets/creative/pets/families/dragon-light-auroryx-skills/image.png\nPriority: P2",
+  "revision": "b656b2df-f632-49d8-ae7f-02a482563b2f",
+  "updatedAt": "2026-12-01T13:15:08.556Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "4f3d1789-1201-4a8d-b504-7fd2103795e7",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "737d043c-664d-4299-bda6-9ff5d0ccb659",
+      "updatedAt": "2026-12-01T12:30:06.423Z"
+    },
+    {
+      "revision": "4bb14510-9fda-4a26-ac6e-de0e30a06ce1",
+      "updatedAt": "2026-12-01T12:30:40.002Z"
+    },
+    {
+      "revision": "2308f8cc-a651-4b37-86c7-17bcf22df098",
+      "updatedAt": "2026-12-01T12:30:43.812Z"
+    },
+    {
+      "revision": "4d015293-9d35-4b55-8ed3-2fa3dfa14d4d",
+      "updatedAt": "2026-12-01T12:30:51.232Z"
+    },
+    {
+      "revision": "fd427983-ce24-4bcb-a38f-7a6008b3f40e",
+      "updatedAt": "2026-12-01T12:31:04.758Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Icons (Auroryx)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
       "#5A4726",
       "#E9CFA0",
       "#FFF0BE",
       "#6FD3FF",
-      "#E9C46A",
       "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v3/dragon-light-auroryx.png",
-        "label": "Auroryx (Dragon S) Reference",
-        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-light-auroryx.png",
+        "label": "Auroryx approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/dragon-light-auroryx"
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Auroryx: Guard / Ray Lance / Ray Prism Burst (Party Shield) / Ray Dawn Prism (Ultimate).",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 icon tách bạch trong 4 góc phần tư, không có đường kẻ chia ô.",
-      "Mang dấu ấn hình khối của Auroryx (branching antler halo and brass-ribbed prism-glass wing panels) và đọc rõ ở 32 px.",
-      "Không có chữ viết, số hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard dragon-light-auroryx-guard; top-right Skill dragon-light-auroryx-ray-lance; bottom-left Signature dragon-light-auroryx-ray-prism-burst; bottom-right Ultimate dragon-light-auroryx-ray-dawn-prism.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Light palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-dragon-light-auroryx-guard",
+      "REQ-SKILL-dragon-light-auroryx-ray-lance",
+      "REQ-SKILL-dragon-light-auroryx-ray-prism-burst",
+      "REQ-SKILL-dragon-light-auroryx-ray-dawn-prism"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/families/dragon-light-auroryx"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "dragon-light-auroryx-skills.png",
+    "destination": "assets/creative/pets/families/dragon-light-auroryx-skills/image.png",
+    "reuseJustification": null
   }
 }

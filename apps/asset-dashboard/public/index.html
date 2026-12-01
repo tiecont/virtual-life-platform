@@ -14,18 +14,28 @@
   </header>
   <main>
     <aside>
-      <div class="section-title"><h2>Thư viện</h2><button type="button" id="create">Tạo prompt asset</button></div>
+      <div class="section-title"><h2>Thư viện</h2><button type="button" id="create">Tạo prompt asset</button>
+      <button type="button" id="export">Xuất manifest</button></div>
       <label for="search">Tìm asset</label>
       <input id="search" type="search" placeholder="Tên, đường dẫn hoặc từ khoá prompt">
       <div class="filter-bar">
         <select id="folder-filter" aria-label="Lọc theo thư mục">
           <option value="">Tất cả thư mục</option>
         </select>
-        <select id="status-filter" aria-label="Lọc theo trạng thái ảnh">
+        <select id="status-filter" aria-label="Lọc theo tiến độ sản xuất">
           <option value="all">Mọi trạng thái</option>
-          <option value="no-image">Chưa có ảnh</option>
-          <option value="pending">Chờ đồng bộ S3</option>
-          <option value="synced">Đã xác minh trên S3</option>
+          <option value="ready">Sẵn sàng</option>
+          <option value="awaiting-review">Chờ duyệt</option>
+          <option value="reuse-review">Duyệt để tái sử dụng</option>
+          <option value="approved">Đã duyệt</option>
+          <option value="reused">Tái sử dụng</option>
+          <option value="blocked-dependency">Chờ tham chiếu đã duyệt</option>
+          <option value="blocked-owner-decision">Chờ chủ sở hữu</option>
+          <option value="blocked-provider-capability">Công cụ chưa đáp ứng</option>
+          <option value="paused-owner-direction">Tạm dừng</option>
+          <option value="revision-requested">Cần sửa</option>
+          <option value="optional-enhancement">Tuỳ chọn</option>
+          <option value="missing">Thiếu tệp</option>
         </select>
       </div>
       <p id="list-count" class="hint"></p>
@@ -47,11 +57,11 @@
           <div id="meta-palette" class="swatch-row"></div>
         </div>
         <div id="meta-refs-wrap" class="meta-block" hidden>
-          <span class="meta-label">Ảnh tham chiếu cần đính kèm vào Gemini</span>
+          <span class="meta-label">Tệp tham chiếu cần đính kèm</span>
           <div id="meta-refs" class="ref-grid"></div>
         </div>
         <div id="meta-workflow-wrap" class="meta-block" hidden>
-          <span class="meta-label">Hướng dẫn tạo trên Gemini</span>
+          <span class="meta-label">Hướng dẫn sản xuất</span>
           <p id="meta-workflow" class="hint"></p>
         </div>
         <div id="meta-checklist-wrap" class="meta-block" hidden>
@@ -66,22 +76,49 @@
           <label for="asset-id">ID asset</label>
           <input id="asset-id" name="id" maxlength="64" pattern="[a-z0-9][a-z0-9_\-]{0,63}" required placeholder="Ví dụ: fire-boss-portrait">
         </div>
+        <div id="creative-edit">
         <label for="name">Tên asset</label>
         <input id="name" name="name" maxlength="200" required>
         <label for="prompt">Prompt</label>
         <textarea id="prompt" name="prompt" rows="14" maxlength="25000" required placeholder="Nhập prompt của bạn"></textarea>
         <p id="prompt-stats" class="hint"></p>
-        <label for="image" id="image-label">Ảnh tải lên (tuỳ chọn)</label>
-        <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp">
-        <p class="hint" id="image-hint">PNG, JPEG hoặc WebP · tối đa 20 MiB</p>
+        <label for="image" id="image-label">Tệp tải lên (tuỳ chọn)</label>
+        <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,audio/ogg,video/mp4,video/webm">
+        <p class="hint" id="image-hint">PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB</p>
+        <label for="provenance">Nguồn và mã tác vụ (tuỳ chọn)</label>
+        <input id="provenance" name="provenance" maxlength="2000">
+        </div>
         <div id="current" hidden>
           <img id="preview" alt="Ảnh hiện tại" hidden>
           <p id="image-path" class="path"></p>
           <p id="s3-key" class="path"></p>
+          <p id="asset-note" class="hint"></p>
+          <button type="button" id="reuse-candidate" hidden>Xem tệp hiện có để duyệt</button>
+          <div id="review-panel" hidden>
+            <label for="review-status">Quyết định duyệt</label>
+            <select id="review-status">
+              <option value="pending">Chờ duyệt</option>
+              <option value="approved">Đã duyệt</option>
+              <option value="rejected">Cần sửa</option>
+            </select>
+            <label for="review-note">Ghi chú duyệt</label>
+            <textarea id="review-note" rows="2" maxlength="2000"></textarea>
+            <button type="button" id="save-review">Lưu quyết định</button>
+          </div>
+          <details id="revision-history" hidden>
+            <summary>Lịch sử phiên bản</summary>
+            <ul id="revision-list"></ul>
+          </details>
+        </div>
+        <div id="comments-wrap" hidden>
+          <label for="comment">Nhận xét của chủ sở hữu</label>
+          <textarea id="comment" rows="3" maxlength="2000" placeholder="Nhận xét"></textarea>
+          <div class="actions"><button type="button" id="add-comment">Thêm nhận xét</button></div>
+          <ul id="comments-list" class="checklist"></ul>
         </div>
         <div class="actions">
-          <button type="submit" class="primary" id="submit">Lưu và đồng bộ S3</button>
-          <button type="button" id="retry" hidden>Đồng bộ lại S3</button>
+          <button type="submit" class="primary" id="submit">Lưu cục bộ</button>
+          <button type="button" id="retry" hidden>Đồng bộ S3</button>
         </div>
       </form>
       <p role="status" id="message"></p>

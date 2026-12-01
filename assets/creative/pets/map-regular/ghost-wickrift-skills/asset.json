@@ -1,18 +1,57 @@
 {
-  "name": "Map Pet B · Wickrift 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Wickrift (Ghost) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Wickrift's shrine bell-roof lantern and floating scroll-tabs subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): a folded smoked-violet silk shroud hood sheltering a tiny glowing seafoam bell core; (Top-right — Shade Lance): a tapered lavender-cyan spirit needle piercing diagonally upward-right; (Bottom-left — Shade Phantom Grasp (Enemy Curse)): two curved smoked-crystal shroud ribbons curling tightly inward around a pulsing seafoam hex spark; (Bottom-right — Shade Void Walker (Ultimate)): a descending crescent spectral bell-blade trailing three concentric seafoam echo ripples. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "220470a8-6d32-4160-baaa-00dc80e2379a",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Wickrift skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID ghost-wickrift, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard ghost-wickrift-guard (Guard) — ghost-wickrift-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill ghost-wickrift-shade-lance (Shade Lance) — ghost-wickrift-shade-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature ghost-wickrift-shade-phantom-grasp (Shade Phantom Grasp) — ghost-wickrift-shade-phantom-grasp (curse on boss: a persistent broken-seal mark on the opponent); bottom-right Ultimate ghost-wickrift-shade-void-walker (Shade Void Walker) — ghost-wickrift-shade-void-walker (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/ghost-wickrift-skills\nRequirements: REQ-SKILL-ghost-wickrift-guard (Guard); REQ-SKILL-ghost-wickrift-shade-lance (Shade Lance); REQ-SKILL-ghost-wickrift-shade-phantom-grasp (Shade Phantom Grasp); REQ-SKILL-ghost-wickrift-shade-void-walker (Shade Void Walker)\nPurpose: Wickrift skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/ghost-wickrift/image.png (asset pets/map-regular/ghost-wickrift) — Wickrift approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/ghost-wickrift\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard ghost-wickrift-guard; top-right Skill ghost-wickrift-shade-lance; bottom-left Signature ghost-wickrift-shade-phantom-grasp; bottom-right Ultimate ghost-wickrift-shade-void-walker.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Ghost palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ghost-wickrift-skills.png → assets/creative/pets/map-regular/ghost-wickrift-skills/image.png\nPriority: P2",
+  "revision": "3b61a3af-69af-4726-a30a-e4cfab717985",
+  "updatedAt": "2026-12-01T13:15:08.464Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "220470a8-6d32-4160-baaa-00dc80e2379a",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "02fe41b9-4f0b-4141-b89c-02cd45b9e398",
+      "updatedAt": "2026-12-01T12:30:06.398Z"
+    },
+    {
+      "revision": "af2dbbd7-8250-4160-abcf-932aeda773ed",
+      "updatedAt": "2026-12-01T12:30:39.948Z"
+    },
+    {
+      "revision": "32dcfcee-0688-4032-a1a9-43211ac70e61",
+      "updatedAt": "2026-12-01T12:30:43.776Z"
+    },
+    {
+      "revision": "f1870696-6053-4df6-bb06-59cc2e59249b",
+      "updatedAt": "2026-12-01T12:30:51.160Z"
+    },
+    {
+      "revision": "c50d6061-5e9d-4e39-97ee-85b62be958a9",
+      "updatedAt": "2026-12-01T12:31:04.697Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Ghost)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
       "#241A3B",
       "#6C4BD6",
@@ -22,16 +61,35 @@
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/base-floating.png",
-        "label": "Living Artifact Race Base",
-        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+        "assetId": "pets/map-regular/ghost-wickrift",
+        "path": "assets/creative/pets/map-regular/ghost-wickrift/image.png",
+        "label": "Wickrift approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Wickrift: Guard / Shade Lance / Shade Phantom Grasp (Nguyền Boss) / Shade Void Walker.",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
-      "Phản ánh đúng motif của Wickrift (shrine bell-roof lantern and floating scroll-tabs) và phân biệt rõ bằng hình khối ở 32 px.",
-      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard ghost-wickrift-guard; top-right Skill ghost-wickrift-shade-lance; bottom-left Signature ghost-wickrift-shade-phantom-grasp; bottom-right Ultimate ghost-wickrift-shade-void-walker.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Ghost palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-ghost-wickrift-guard",
+      "REQ-SKILL-ghost-wickrift-shade-lance",
+      "REQ-SKILL-ghost-wickrift-shade-phantom-grasp",
+      "REQ-SKILL-ghost-wickrift-shade-void-walker"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/ghost-wickrift"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "ghost-wickrift-skills.png",
+    "destination": "assets/creative/pets/map-regular/ghost-wickrift-skills/image.png",
+    "reuseJustification": null
   }
 }

@@ -1,37 +1,82 @@
 {
-  "name": "Map · Lantern Necropolis Foreground & Ambient Sprites",
-  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Lantern Necropolis in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge draped twilight funerary banner corner, right-edge suspended bronze-and-crystal bell lantern silhouette, and six separated ambient sprites across the center: drifting seafoam lantern wisps, pale lavender spirit embers, and delicate chime ripple rings, using the exact Lantern Necropolis materials and Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.",
-  "revision": "3543d078-302c-4ec8-9c35-3da72ffd70bd",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Lantern Necropolis ambient and foreground kit",
+  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Lantern Necropolis in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge draped twilight funerary banner corner, right-edge suspended bronze-and-crystal bell lantern silhouette, and six separated ambient sprites across the center: drifting seafoam lantern wisps, pale lavender spirit embers, and delicate chime ripple rings, using the exact Lantern Necropolis materials and Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: maps/lantern-necropolis-foreground-and-ambient\nRequirements: REQ-MAP-lantern-necropolis (Lantern Necropolis battle environment)\nPurpose: Lantern Necropolis ambient and foreground kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/lantern-necropolis.png — Lantern Necropolis approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/07_MAPS/map-lantern-necropolis-battle/r01-original.png — Lantern Necropolis existing generation: Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse.\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.\nBackground / alpha: pure black #000000 for additive/alpha extraction\nProcessing after download: Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.\nAcceptance criteria:\n  - Four separated ambient effects with padding.\n  - Nothing overlaps the board safe area or HUD zones.\n  - Effects are subtle and loopable.\n  - No characters, architecture, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: lantern-necropolis-foreground-and-ambient.png → assets/creative/maps/lantern-necropolis-foreground-and-ambient/image.png\nPriority: P2",
+  "revision": "5d9b7d33-8ebe-4be3-9953-861e36e340b5",
+  "updatedAt": "2026-12-01T13:15:08.602Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "3543d078-302c-4ec8-9c35-3da72ffd70bd",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "6fa202e8-e509-43e1-81d3-703c12e6d76e",
+      "updatedAt": "2026-12-01T12:30:06.444Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "maps",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "Các lớp tiền cảnh & 6 hạt môi trường tách trên nền #000000",
-    "styleLock": "Luminous Tamer · 2.5D Parallax Props (Lantern Necropolis)",
+    "background": "pure black #000000 for additive/alpha extraction",
+    "styleLock": "Luminous Tamer · Lantern Necropolis environment",
     "palette": [
-      "#000000",
       "#241A3B",
       "#6C4BD6",
       "#B9A6F2",
-      "#7FEBD3"
+      "#7FEBD3",
+      "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/map-current/lantern-necropolis.png",
-        "label": "Lantern Necropolis Current",
-        "role": "Đồng bộ chất liệu kiến trúc với nền map"
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/lantern-necropolis.png",
+        "label": "Lantern Necropolis approved map overview",
+        "role": "Location identity, material language and palette"
+      },
+      {
+        "path": "artifacts/asset-factory/07_MAPS/map-lantern-necropolis-battle/r01-original.png",
+        "label": "Lantern Necropolis existing generation",
+        "role": "Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse."
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
       }
     ],
-    "workflowNotes": "Lớp tiền cảnh (góc trái/phải) và 6 hạt môi trường (chính giữa) nằm tách biệt trên nền đen #000000 để cắt vào layer Parallax trước bàn cờ mà không che nhân vật hay ô ngọc.",
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
     "checklist": [
-      "Tiền cảnh trái/phải nằm gọn ở hai rìa, không lấn vào vùng 40% trung tâm.",
-      "6 hạt môi trường tách nhau rõ ràng trên nền #000000.",
-      "Không có nhân vật, thú cưng, chữ hay đường lưới chia ô."
-    ]
+      "Four separated ambient effects with padding.",
+      "Nothing overlaps the board safe area or HUD zones.",
+      "Effects are subtle and loopable.",
+      "No characters, architecture, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-lantern-necropolis"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.",
+    "processing": "Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.",
+    "sourceFile": "lantern-necropolis-foreground-and-ambient.png",
+    "destination": "assets/creative/maps/lantern-necropolis-foreground-and-ambient/image.png",
+    "reuseJustification": null
   }
 }

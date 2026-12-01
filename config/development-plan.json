@@ -12,7 +12,7 @@
     "verification": "Exact committed source, actual checks, self-audit honestly labeled, actual CI before merge",
     "qualification": "Hardware, content rights, signing and deployment requirements apply to their own acceptance or release; do not gate unrelated implementation",
     "combatPresentation": "Fixed-camera 2.5D combat follows the private Pokiwar reference timings. Keep world and Plaza in 3D. Evaluate runtime candidates at play distance and preserve the original Icarus masters and H1–H4 gates.",
-    "priority": "Prioritize the Foamcurl and Bellshade combat benchmark and the playable Guest-to-next-map journey. Advance independent world, progression, campaign, cooperative and content preparation in parallel. Pause Icarus, Limited cinematics and complex hero rig production. Preserve their masters, task history and approval gates.",
+    "priority": "Prioritize the Foamcurl and Bellshade combat benchmark and the playable Guest-to-next-map journey. Advance independent menu, progression, campaign, cooperative and content preparation in parallel. Pause Icarus, Limited cinematics and complex hero rig production. Preserve their masters, task history and approval gates.",
     "release": "OFFLINE_ONLY / NO_GO_PUBLIC; source or CI acceptance never authorizes PUBLISHED content, public registration, purchases, signing or deployment"
   },
   "initiatives": [
@@ -36,11 +36,19 @@
     }
   ],
   "mvpProgram": {
+    "presentation": {
+      "ownerDecision": "2026-12-01",
+      "navigation": "Static Main Lobby and menu-driven Adventure, encounters, collection, progression and cooperative rooms",
+      "combat": "Fixed-camera 2.5D solo and four-seat PvE",
+      "authority": "specs/pet-arena/mvp-creative-catalog.md",
+      "coverage": "config/mvp-asset-coverage.json",
+      "scope": "Walkable Plaza, Plaza cinematic, compulsory 3D turnarounds and compulsory mesh or rig production are historical or optional. Preserve Icarus and Pyrecrown, their native sources and owner gates."
+    },
     "productMilestones": [
       {"id": "P0", "title": "First Playable", "tasks": ["VL-198"], "exit": "Select either rank B Pet, finish and replay a server-authoritative private Linux duel. Baseline ba954f61 is implemented with recorded UI outcomes."},
       {"id": "P1", "title": "Combat Quality Benchmark", "tasks": ["VL-198", "VL-186", "VL-187", "VL-210"], "exit": "Play both seats through complete matches. Inspect silent and effects-off choreography, target-bound authoritative HUD feedback, all canonical skills, results, full-match performance at 720p and 1080p, and directly listen to multiple matches. Owner accepts the exact build."},
       {"id": "P2", "title": "Fire and Water content preparation", "tasks": ["VL-182", "VL-183", "VL-184", "VL-205", "VL-206"], "exit": "Inventory canonical kits, art and environments now. After the benchmark is accepted, prove two to four representative additional Pets in packaged gameplay before batch production."},
-      {"id": "P3", "title": "Integrated Playable Alpha", "tasks": ["VL-177", "VL-188", "VL-189", "VL-197", "VL-199", "VL-203", "VL-207", "VL-208", "VL-209", "VL-210"], "exit": "One private Linux launcher, new guest, 3D Plaza, selection, real portal, regular and Boss battles, server rewards, upgrades, next map and relaunch with durable progress. Verify Fire and Water under canonical AP gates. Record continuous footage and a human playtest. Integrate four-seat play when technically ready."},
+      {"id": "P3", "title": "Integrated Playable Alpha", "tasks": ["VL-177", "VL-188", "VL-189", "VL-197", "VL-199", "VL-203", "VL-207", "VL-208", "VL-209", "VL-210"], "exit": "One private Linux launcher, new guest, static Main Lobby, owned Pet and encounter selection, regular and Boss battles, server rewards, upgrades, next map and relaunch with durable progress. Verify Fire and Water under canonical AP gates. Record continuous footage and a human playtest. Integrate four-seat play when technically ready."},
       {"id": "P4", "title": "Full MVP", "tasks": ["VL-178", "VL-182", "VL-198", "VL-199", "VL-206", "VL-207", "VL-211", "VL-212"], "exit": "Deliver 55 active Pets, all six maps with regular encounters and Bosses, four-player cooperative PvE, Artifacts, Skill Level, recruitment, six-element balance, accessibility, audio and localization. Six Off-rate candidates stay gated."},
       {"id": "P5", "title": "Closed Beta readiness", "tasks": ["VL-212", "VL-213", "VL-214"], "exit": "Qualify Windows hardware and installer, recovery, security, four-human cooperative play, balance, rights, privacy, moderation and support; obtain owner acceptance of the exact candidate."},
       {"id": "P6", "title": "Owner-authorized release", "tasks": ["VL-214"], "exit": "Record owner authorization for the exact release, content rights, signing and deployment before any external distribution."}
@@ -721,9 +729,9 @@
       {
         "id": "M3",
         "title": "Integrated playable vertical slice",
-        "objective": "Exercise the existing packaged Unity executable with four authenticated accounts from guest login and Central Plaza through cooperative Fire and Water PvE, durable progression and restart recovery.",
+        "objective": "Exercise the packaged Unity executable with four authenticated accounts from guest login and the static Main Lobby through cooperative Fire and Water PvE, durable progression and restart recovery.",
         "exitCriteria": [
-          "Real movement, portals, room creation and joining, legal four-seat combat and victory, return to Central Plaza and Fire-to-Water progression pass in a built Linux player.",
+          "Menu navigation, room creation and joining, legal four-seat combat and victory, return to the Main Lobby and Fire-to-Water progression pass in a built Linux player.",
           "Unity renders committed cooperative state. PostgreSQL, Nest and Rust preserve the pinned configuration and settle awards once across reconnect, retry and restart.",
           "Representative developer assets are sufficient for automated acceptance. Human playtesting and final content use separate M5 and M4 gates."
         ]
@@ -10819,7 +10827,7 @@
         "Each canonical identity has a documented route, master and provenance, poses or clips, VFX, audio, Unity binding, play-distance review and rights. Record model and rig stages for applicable routes; distinguish missing from inapplicable.",
         "A model, rig, animation or Unity prefab counts toward this task only when the actual owner-accepted asset is admitted and its rights are cleared; a readiness field, manifest entry, concept file or developer substitute never satisfies acceptance",
         "Production counts are reported per stage (canonical identities, combat bound, combat verified, concept approved, model produced, rig validated, animation bound, Unity admitted, render reviewed, rights cleared) and match mvpProgram.contentReadiness",
-        "Reusable humanoid/quadruped/avian/serpent/floating intakes are admitted through the asset gate",
+        "Qualify shared 2.5D clip and presentation conventions across applicable body plans. Admit 3D sources through the existing gates when the selected asset route requires them.",
         "The six Off-rate candidates remain content-gated until OD-1"
       ],
       "status": "TODO",
@@ -10846,13 +10854,13 @@
       "mvpScope": "MVP",
       "feature": "Avatar-Art",
       "title": "M4: six-map modular environment production",
-      "objective": "Extend the Central Plaza/Fire/Water foundation into the six approved MVP arena identities with reusable kits and qualification.",
+      "objective": "Deliver six approved fixed-camera battle environments using the shared combat composition and reuse them in Adventure and encounter menus.",
       "priority": 2,
       "dependsOn": [
         "VL-024"
       ],
       "acceptance": [
-        "All six map identities have reusable modular kits and functional arena compositions",
+        "All six battle plates satisfy the shared ally, Boss, board, HUD, roster and skill-card anchors",
         "Fire/Water are rendered and playable first; the other four reuse the same kit conventions",
         "No seamless open-world or social-world expansion is implied"
       ],
@@ -10865,7 +10873,7 @@
         "wave": "Wave B/M4"
       },
       "workstream": "D4",
-      "remaining": "Block out eligible production environments independently and preserve Fire/Water portal identity. Supply six lit maps with navigation, authored regular/Boss spawn points and Unity performance evidence.",
+      "remaining": "Review the existing map plates against the approved composition. Use the same plates for encounter selection, and qualify all six in fixed-camera combat at 720p and 1080p.",
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ]
@@ -11006,15 +11014,15 @@
       "mvpCriticalPath": false,
       "mvpScope": "MVP",
       "feature": "Avatar-Art",
-      "title": "Wave B: Central Plaza, Cinder Terraces and Tideglass Lagoon",
-      "objective": "Create functioning Unity hub/Fire/Water environments with walkable collision, camera framing, portals, ambient movement and return-to-hub flow.",
+      "title": "Wave B: Static Main Lobby, Cinder Terraces and Tideglass Lagoon",
+      "objective": "Connect the static Main Lobby through Adventure and encounter selection to the fixed-camera Fire and Water arenas and return flow.",
       "priority": 0,
       "dependsOn": [
         "VL-024"
       ],
       "acceptance": [
-        "Central Plaza and two distinct arena scenes/compositions load and render",
-        "Modular kits, collision, spawn points, portal and return flow work locally",
+        "The static Main Lobby and two distinct fixed-camera battle compositions render at target resolutions",
+        "Menu navigation, unlock/enabled states, allocation and return flow work locally",
         "Developer-intermediate art is labelled; no six-empty-scenes claim"
       ],
       "status": "IN_PROGRESS",
@@ -11027,7 +11035,7 @@
         "availableAt": "f0c7f507a2eb13c08ee87db25cd8cb6a1b1d5aea"
       },
       "workstream": "D3-B",
-      "remaining": "Complete testable hub movement, Fire and Water portals and return routes with representative geometry; rendered production environments belong to VL-183.",
+      "remaining": "Qualify the static lobby and both menu entry and return routes. VL-183 owns the production background qualification.",
       "verificationRequirements": [
         "Record exact committed source and actual outcomes for the listed acceptance criteria."
       ]
@@ -11055,10 +11063,10 @@
       ],
       "acceptance": [
         "The full local flow completes without duplicate settlement, unauthorized ownership or cross-account access",
-        "A built Linux development player authenticates a local guest, loads Central Plaza, selects an owned Pet, enters Cinder Terraces by portal, allocates arena8-pve, connects with a ticket, plays the authoritative 8x8 board, receives the terminal receipt and persists EXP/coins/Artifact progression",
+        "A built Linux development player authenticates a local guest, loads the Main Lobby, selects an owned Pet, chooses a Cinder Terraces encounter, allocates arena8-pve, connects with a ticket, plays the authoritative 8x8 board, receives the terminal receipt and persists EXP/coins/Artifact progression",
         "An earned Artifact is equipped in Unity and the next authorized match starts with changed authoritative effective stats, without manual infrastructure changes",
         "Fire map progression unlocks Tideglass Lagoon through the real game flow; client/API/runtime restart recovers Pets, equipment, wallet and progression with no duplicate rewards",
-        "The built executable includes and loads Central Plaza, Cinder Terraces, Tideglass Lagoon and the required MVP scenes outside the Unity Editor",
+        "The built executable renders the static Main Lobby, Cinder Terraces, Tideglass Lagoon and required menu and battle presentation outside the Unity Editor",
         "An active match cannot be mutated by an Artifact change; the next match uses the new snapshot",
         "Restart recovers inventory/progression and frozen replay compatibility remains intact"
       ],
@@ -11370,17 +11378,17 @@
       "mvpCriticalPath": true,
       "mvpScope": "MVP",
       "feature": "UNITY",
-      "title": "Wave D2: cooperative presentation and real world portal flow",
-      "objective": "Present the committed four-seat cooperative match in the existing Unity Arena8 infrastructure and complete the real portal flow from Central Plaza through Cinder Terraces to Tideglass Lagoon.",
+      "title": "Wave D2: cooperative presentation and menu entry",
+      "objective": "Present committed four-seat cooperative matches in the existing Unity Arena8 infrastructure and connect the Main Lobby through encounter selection to the Fire and Water rooms.",
       "priority": 0,
       "dependsOn": [
         "VL-193",
         "VL-194"
       ],
       "acceptance": [
-        "Active battle has a stable fixed camera, centered board, allies at left and enemy at right. Disable locomotion and portal navigation until return to the social world.",
+        "Active battle has a stable fixed camera, centered board, allies at left and enemy at right. Keep the battle camera fixed through settlement and allow return to the Main Lobby.",
         "Unity renders four combatants, the active seat, individual resources and skills, team status, the shared 8x8 board with multiplier labels, Boss HP/phase/telegraph, turn/round and contribution without hardcoding costs or caps",
-        "Guest login, Pet selection, portal interaction, native combat, settlement and return to hub work without direct PetArenaPve entry",
+        "Guest login, Pet and encounter selection, native combat, settlement and return to the Main Lobby work from the normal player entrypoint",
         "Reconnect and receipt replay never duplicate committed presentation events"
       ],
       "status": "IN_PROGRESS",
@@ -11446,6 +11454,14 @@
     },
     {
       "id": "VL-198",
+      "creativeCatalog": {
+        "source": "config/mvp-asset-coverage.json",
+        "review": "specs/pet-arena/mvp-creative-catalog.md",
+        "delivery": "PR #107",
+        "status": "PROMPT_LIBRARY_REVIEW_REQUIRED",
+        "checks": ["pnpm creative:check", "node --test apps/asset-dashboard/library.test.mjs"],
+        "remaining": "Owner approval of masters and reuse candidates, isolated audio capability, Icarus/Pyrecrown holds, R04 private master access, artistic review, rights and packaged acceptance remain separate."
+      },
       "privateRankBDuel": {
         "combatPresentation": {
           "sourceRevision": "6b7c0b7a51ea42d1c48e6d8982cfea649b40de53",
@@ -11662,9 +11678,9 @@
         "VL-210"
       ],
       "acceptance": [
-        "Start the normal packaged player signed out. Guest login, Central Plaza movement, Fire portal, collection and owned selection, room create/join, four-seat admission and committed 64-tile HUD all work.",
+        "Start the normal packaged player signed out. Exercise guest login, static Main Lobby, Fire encounter selection, owned collection, room create/join, four-seat admission, and the committed 64-tile HUD.",
         "Submit legal intents through the shared board, show multiplier tiles, Boss transformation and elemental skills, win through player actions and verify durable per-account awards.",
-        "Return to hub and enter Water through its portal. Reconnect and restart an active match and prove no duplicate payouts. Record build SHA, commands, evidence and automation roles."
+        "Return to the Main Lobby and select Water through Adventure. Reconnect and restart an active match and prove no duplicate payouts. Record build SHA, commands, evidence and automation roles."
       ],
       "status": "IN_PROGRESS",
       "qualificationRequirements": [
@@ -12429,15 +12445,15 @@
       "mvpScope": "MVP",
       "mvpCriticalPath": true,
       "feature": "D3-B",
-      "title": "Wire Central Plaza and cooperative portals into the existing Unity player",
-      "objective": "Connect signed-out guest login, movement and Fire/Water portal intents, owned collection and room selection in the normal executable.",
+      "title": "Wire the Main Lobby and cooperative encounter selection into the existing Unity player",
+      "objective": "Connect signed-out guest login, static Main Lobby, Fire/Water encounter selection, owned collection and room selection in the normal executable.",
       "priority": 0,
       "dependsOn": [
         "VL-196",
         "VL-188"
       ],
       "acceptance": [
-        "Walk into the scene portal and enter the published Fire or Water lobby without starting directly inside Pet Arena.",
+        "Choose a Fire or Water Boss encounter from Adventure and enter its published lobby from the normal entrypoint.",
         "Create/join by room identity and render owned selection, readiness and admission. Developer assets suffice for automation."
       ],
       "status": "IN_PROGRESS",
@@ -12515,7 +12531,7 @@
       "acceptance": [
         "Qualify the functional sprite atlas, skill feedback and centered fixed composition at 720p and 1080p in real solo and cooperative battle.",
         "Render the active seat, 64 tiles, multipliers, four players, skill/phase/telegraph and correct victory or defeat.",
-        "Return to Central Plaza with updated progression. Reconnect with renewed scoped admission at the committed version and avoid duplicate UI effects."
+        "Return to the Main Lobby with updated progression. Reconnect with renewed scoped admission at the committed version and avoid duplicate UI effects."
       ],
       "status": "IN_PROGRESS",
       "qualificationRequirements": [],

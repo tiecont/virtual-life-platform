@@ -1,42 +1,74 @@
 {
-  "name": "Artifact · Bastionplate Aegis",
-  "prompt": "Paint one isolated 1:1 original equipment icon for aegis-bastionplate, a canonical aegis Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center a stout heraldic shield-plate artifact forged from stepped ochre-terracotta stone (#3E2A18 and #C97A3C) with thick chalk-ivory chamfered rims (#EBC48A) and one crisp emerald-jade bastion diamond (#4FC79A) locked cleanly at the center boss. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.",
-  "revision": "402f4c0b-fd19-4f2f-b7c4-c26643b14d58",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Aegis · Bastionplate",
+  "prompt": "Paint one isolated 1:1 original equipment icon for aegis-bastionplate, a canonical aegis Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center a stout heraldic shield-plate artifact forged from stepped ochre-terracotta stone (#3E2A18 and #C97A3C) with thick chalk-ivory chamfered rims (#EBC48A) and one crisp emerald-jade bastion diamond (#4FC79A) locked cleanly at the center boss. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: items/aegis-bastionplate\nRequirements: REQ-ARTIFACT-aegis-bastionplate (Aegis · Bastionplate)\nPurpose: Aegis · Bastionplate — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/items/artifact_aegis.png — Aegis · Bastionplate slot reference: Slot silhouette and material family\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.\nBackground / alpha: isolated icon on a clean alpha-friendly field\nProcessing after download: Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.\nAcceptance criteria:\n  - The artifact reads by silhouette at 64 px.\n  - The slot identity (Core, Rune, Aegis) is visually distinct.\n  - No text, numerals, watermark or unrelated icon clutter.\nReject if: Slot ambiguity, text, watermark, or an icon that only reads at large size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: aegis-bastionplate.png → assets/creative/items/aegis-bastionplate/image.png\nPriority: P2",
+  "revision": "203af1e4-fb3f-4264-9741-62bccebf4c96",
+  "updatedAt": "2026-12-01T13:15:08.626Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "402f4c0b-fd19-4f2f-b7c4-c26643b14d58",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "4d554a3e-026b-48a2-a5c3-368345428e56",
+      "updatedAt": "2026-12-01T12:30:06.470Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "items",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 đồng nhất, chừa lề ~15%",
-    "styleLock": "Luminous Tamer · 32px Readable Artifact Icon",
+    "background": "isolated icon on a clean alpha-friendly field",
+    "styleLock": "Luminous Tamer · artifact icon",
     "palette": [
-      "#1A1E28",
-      "#3E2A18",
-      "#C97A3C",
-      "#EBC48A",
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
       "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/items/artifact_aegis.png",
-        "label": "Generic Aegis Icon",
-        "role": "Tham chiếu dáng khiên Aegis 1:1"
-      },
-      {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat HUD Style",
-        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+        "path": "artifacts/asset-factory/01_REFERENCES/items/artifact_aegis.png",
+        "label": "Aegis · Bastionplate slot reference",
+        "role": "Slot silhouette and material family"
       }
     ],
-    "workflowNotes": "Icon cho trang bị AEGIS (aegis-bastionplate). Sau khi tạo hãy thu nhỏ xem thử ở 32×32 px để chắc chắn hình khối trung tâm vẫn sắc nét.",
+    "workflowNotes": "Artifacts are data-driven; no bespoke 3D geometry is required.",
     "checklist": [
-      "Vật phẩm nằm chính giữa, chừa biên ~15% để cắt khung vuông sạch.",
-      "Hình khối phân biệt rõ với các món cùng khe, đọc nét ở 32 px.",
-      "Không có khung viền, số lượng, chữ hay bóng đổ cắt mép."
-    ]
+      "The artifact reads by silhouette at 64 px.",
+      "The slot identity (Core, Rune, Aegis) is visually distinct.",
+      "No text, numerals, watermark or unrelated icon clutter."
+    ],
+    "requirementIds": [
+      "REQ-ARTIFACT-aegis-bastionplate"
+    ],
+    "requirement": "REQ-ARTIFACT",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.",
+    "processing": "Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.",
+    "sourceFile": "aegis-bastionplate.png",
+    "destination": "assets/creative/items/aegis-bastionplate/image.png",
+    "reuseJustification": null
   }
 }

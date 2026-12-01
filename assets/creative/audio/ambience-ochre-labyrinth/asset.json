@@ -1,0 +1,57 @@
+{
+  "name": "Ochre Labyrinth ambience loop",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Ochre Labyrinth in Aetheria: Soulbound: fine dust motes, sparse falling grit, a low heat-haze band and two slow sand wisps, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: audio/ambience-ochre-labyrinth\nRequirements: REQ-AMBIENCE-ochre-labyrinth (Ochre Labyrinth ambience)\nPurpose: Ochre Labyrinth ambience loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nBackground / alpha: not applicable\nProcessing after download: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized nonmusical loop route.\nSource filename → destination: ambience-ochre-labyrinth.wav → assets/creative/audio/ambience-ochre-labyrinth/image.wav\nPriority: P2",
+  "revision": "30a28a60-c2d3-49ec-8255-84c91fde28b5",
+  "updatedAt": "2026-12-01T13:15:08.642Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "21203559-a5f7-4839-b048-b545a16ccba4",
+      "updatedAt": "2026-12-01T12:30:06.482Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60 second seamless loop",
+    "styleLock": "Aetheria ambience",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "A seamless 60-second ambience with no music, melody or rhythm.",
+      "Map identity is audible without masking music or SFX.",
+      "No voices, combat impacts or abrupt seam."
+    ],
+    "requirementIds": [
+      "REQ-AMBIENCE-ochre-labyrinth"
+    ],
+    "requirement": "REQ-AMBIENCE",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.",
+    "processing": "Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.",
+    "sourceFile": "ambience-ochre-labyrinth.wav",
+    "destination": "assets/creative/audio/ambience-ochre-labyrinth/image.wav",
+    "reuseJustification": null,
+    "ownerDecision": "Confirm an authorized nonmusical loop route.",
+    "statusNote": "Gemini music output and Flow shot audio do not establish a clean 60-second ambience loop."
+  }
+}

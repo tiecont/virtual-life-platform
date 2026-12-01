@@ -71,7 +71,7 @@ ul { padding: 0; list-style: none; }
 .check-row input[type="checkbox"] { width: auto; margin-top: 3px; flex-shrink: 0; }
 
 .hint, .path { color: #bbc7d8; font-size: .88rem; overflow-wrap: anywhere; margin-block: 4px; }
-#preview { max-width: 100%; max-height: 350px; object-fit: contain; margin-top: 12px; border-radius: 8px; }
+#preview, #media-preview { max-width: 100%; max-height: 350px; object-fit: contain; margin-top: 12px; border-radius: 8px; }
 #message { min-height: 1.5em; margin-bottom: 0; }
 .error, #folder-message { color: #ffb7a9; }
 dialog { width: min(440px, 94vw); color: inherit; }

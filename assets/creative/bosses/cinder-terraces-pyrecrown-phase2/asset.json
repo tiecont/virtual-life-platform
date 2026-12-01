@@ -1,18 +1,41 @@
 {
-  "name": "Boss · Pyrecrown (Cinder Terraces Warden) Phase 2 Awakening",
-  "prompt": "Using the attached Pyrecrown key art as the exact anatomical base, paint Pyrecrown's Phase 2 Awakened Boss form facing left in a 4:3 studio composition on deep charcoal (#1A1E28). Preserve the exact low caldera quadruped silhouette, limb count, and six chimney-horn crown—do not mutate it into a bipedal or winged form. Show the six chimney horns widening slightly as molten white-gold fissures (#F6E7B8) and concentrated apricot-amber heat ribbons (#FFD25E and #FF7A3D) ignite along the obsidian plate edges (#141016) and central chest furnace core. Maintain crisp upper-left key lighting, heavy grounded contact shadow, clear negative-space gaps between the horns, and strict aura discipline (under 15% of subject area) so the silhouette remains crystal clear at 512 pixels on the battle board. Negative constraints: no human face, no weapons, no screen-filling fire storm covering the body, no environment, no text, and no watermark.",
-  "revision": "809a0d2c-f84a-4d2b-a831-a2c2eaf790ed",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Pyrecrown Phase 2 awakening form",
+  "prompt": "Canonical Boss ID cinder-terraces-warden. Phase I committed Phase I attack uses its committed target. Phase II committed Phase II attack uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Paint Pyrecrown's Phase 2 Awakened Warden form facing left in a 4:3 studio composition on deep charcoal (#1A1E28), using the approved key art as the exact anatomical base. Preserve the exact silhouette, limb count and crown; show the transformation through the published material change: the six chimney vents ignite in sequence as the crown widens. Keep the glow confined to seams and the core (under 15% of the subject), preserve negative-space gaps, and keep the silhouette crisp at 512 px. Negative constraints: no human face, no held weapon, no environment, no screen-filling storm, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/cinder-terraces-pyrecrown-phase2\nRequirements: REQ-WARDEN-FORM-cinder-terraces-warden-2 (Pyrecrown Form 2)\nPurpose: Pyrecrown Phase 2 awakening form — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png (asset bosses/cinder-terraces-pyrecrown-key-art) — Pyrecrown approved key art: Exact anatomical base; preserve silhouette, limbs and crown\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/cinder-terraces-pyrecrown-key-art\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, one full-body view facing left, uniform #1A1E28 backdrop.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Compare the silhouette and crown with the key art at 100% and 512 px; confirm the transformation is legible without extra limbs; record the accepted sha256.\nAcceptance criteria:\n  - Same Warden identity, limb count and crown as the approved key art.\n  - The Phase 2 transformation is readable at 512 px through material and crown change, not by a colour wash.\n  - Glow stays subordinate and does not hide the silhouette.\n  - No human face, weapon, environment, text or watermark.\nReject if: A new species or silhouette, extra limbs, a full-screen effect, an environment plate, text or watermark.\nProduction disposition: paused-owner-direction. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner direction: production remains paused.\nSource filename → destination: cinder-terraces-pyrecrown-phase2.png → assets/creative/bosses/cinder-terraces-pyrecrown-phase2/image.png\nPriority: P3",
+  "revision": "fd544321-7fd4-469d-b538-4786369236d6",
+  "updatedAt": "2026-12-01T13:15:08.565Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "809a0d2c-f84a-4d2b-a831-a2c2eaf790ed",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "2d4bde90-b331-43cc-97d9-05afc331c616",
+      "updatedAt": "2026-12-01T12:30:06.431Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "bosses",
-    "priority": "P2",
+    "mediaType": "image",
+    "priority": "P3",
     "provider": "Gemini Image",
     "aspectRatio": "4:3",
-    "resolution": "1536x1152+",
-    "background": "Nền xám than studio #1A1E28 phẳng sạch",
-    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "resolution": "1536x1152",
+    "background": "uniform deep charcoal #1A1E28 studio backdrop",
+    "styleLock": "Luminous Tamer · Warden Phase 2",
     "palette": [
       "#4A1410",
       "#D8332A",
@@ -24,22 +47,32 @@
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/boss-pyrecrown.png",
-        "label": "Pyrecrown Master Concept",
-        "role": "Giữ nguyên hình dáng low caldera beast & 6 sừng ống khói"
-      },
-      {
-        "path": "01_REFERENCES/current-portraits/cinder-terraces-warden.png",
-        "label": "Warden Portrait Hiện Tại",
-        "role": "Tham chiếu nhận diện trong game"
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown approved key art",
+        "role": "Exact anatomical base; preserve silhouette, limbs and crown",
+        "assetId": "bosses/cinder-terraces-pyrecrown-key-art"
       }
     ],
-    "workflowNotes": "Đính kèm ảnh Key Art vừa tạo (hoặc concept gốc) của Pyrecrown (Cinder Terraces Warden) để giữ nguyên hình dáng cơ sở, chỉ mở rộng hào quang/vòm ở Phase 2.",
+    "workflowNotes": "Form II identity is presented by this plate plus the combat atlas and telegraph kit.",
     "checklist": [
-      "Giữ nguyên hình thể và bộ phận gốc của Key Art, không biến dạng thành loài khác.",
-      "Thể hiện rõ cơ chế mở/kích hoạt Phase 2 và màu hiếm đặc trưng của Boss.",
-      "Hào quang vẫn gọn trong biên (≤ 15%), silhouette vẫn đọc nét ở 512 px."
+      "Same Warden identity, limb count and crown as the approved key art.",
+      "The Phase 2 transformation is readable at 512 px through material and crown change, not by a colour wash.",
+      "Glow stays subordinate and does not hide the silhouette.",
+      "No human face, weapon, environment, text or watermark."
     ],
-    "statusNote": "Pyrecrown đang tạm dừng sản xuất theo quyết định owner (ưu tiên Private Rank B pilot). Giữ prompt để tham khảo/chuẩn bị."
+    "requirementIds": [
+      "REQ-WARDEN-FORM-cinder-terraces-warden-2"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/cinder-terraces-pyrecrown-key-art"
+    ],
+    "productionStatus": "paused-owner-direction",
+    "outputContract": "1536x1152 PNG, sRGB 8-bit, one full-body view facing left, uniform #1A1E28 backdrop.",
+    "processing": "Compare the silhouette and crown with the key art at 100% and 512 px; confirm the transformation is legible without extra limbs; record the accepted sha256.",
+    "sourceFile": "cinder-terraces-pyrecrown-phase2.png",
+    "destination": "assets/creative/bosses/cinder-terraces-pyrecrown-phase2/image.png",
+    "reuseJustification": null,
+    "statusNote": "Pyrecrown new production is paused by the owner's private rank-B pilot direction; this job remains in the Full MVP catalog and is not counted as completed."
   }
 }

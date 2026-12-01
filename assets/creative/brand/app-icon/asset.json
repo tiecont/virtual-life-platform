@@ -1,37 +1,72 @@
 {
-  "name": "Brand · Launcher App Icon (48px Legible)",
-  "prompt": "Create a single square 1:1 application launcher icon for Aetheria: Soulbound. Center an iconic paired-prism Soulbound emblem over a rich deep midnight-indigo radial backdrop (#131822 with subtle dark sapphire depth at center). The emblem consists of two bold interlocking crystalline diamonds angled slightly together: a larger faceted cyan water-prism (#1B72C9 body, #40C9E8 bright surface) paired with a crisp warm-gold dawn facet (#E9C46A with #FFF0BE specular edge), encircled by one clean minimal gold arc ring. Keep at least fifteen percent clean margin from all four edges so rounded-square mobile and desktop masks never clip the tips. Render with bold simplified anime-fantasy bevels, high three-value contrast, and razor-sharp geometric edges engineered to remain immediately recognizable at 48 by 48 pixels. Negative constraints: no letters, no words, no numbers, no tiny filigree, no faces, no characters, and no watermark.",
-  "revision": "6b9ab0da-a3d4-4308-b1c2-cc3f332bc554",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Launcher app icon",
+  "prompt": "Create a single square 1:1 application launcher icon for Aetheria: Soulbound. Center an iconic paired-prism Soulbound emblem over a rich deep midnight-indigo radial backdrop (#131822 with subtle dark sapphire depth at center). The emblem consists of two bold interlocking crystalline diamonds angled slightly together: a larger faceted cyan water-prism (#1B72C9 body, #40C9E8 bright surface) paired with a crisp warm-gold dawn facet (#E9C46A with #FFF0BE specular edge), encircled by one clean minimal gold arc ring. Keep at least fifteen percent clean margin from all four edges so rounded-square mobile and desktop masks never clip the tips. Render with bold simplified anime-fantasy bevels, high three-value contrast, and razor-sharp geometric edges engineered to remain immediately recognizable at 48 by 48 pixels. Negative constraints: no letters, no words, no numbers, no tiny filigree, no faces, no characters, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: brand/app-icon\nRequirements: REQ-UI-BRAND-ICON (Launcher icon)\nPurpose: Launcher app icon — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, sRGB, clean edges, no third-party mark or watermark.\nBackground / alpha: as described, no baked UI text beyond the wordmark\nProcessing after download: Export the stated resolution plus a 720p preview; verify the wordmark reads at 480 px wide and the icon at 48 px; record sha256.\nAcceptance criteria:\n  - The mark or screen reads at its smallest runtime size.\n  - No third-party logo, no watermark and no unintended text.\n  - Palette and lighting match the Midnight Prism/Elemental direction.\nReject if: Illegible small-size mark, unintended text, third-party logo or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: app-icon.png → assets/creative/brand/app-icon/image.png\nPriority: P1",
+  "revision": "d869612f-8a65-4f83-a72a-afe20d9c6eab",
+  "updatedAt": "2026-12-01T13:15:08.615Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "6b9ab0da-a3d4-4308-b1c2-cc3f332bc554",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "2fbcd5c4-5780-4c2e-aae4-2343cc7854b3",
+      "updatedAt": "2026-12-01T12:30:06.460Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "brand",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền indigo #131822 vuông bo an toàn",
-    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "background": "as described, no baked UI text beyond the wordmark",
+    "styleLock": "Luminous Tamer · brand",
     "palette": [
       "#131822",
+      "#1F2735",
+      "#38BDF8",
       "#E9C46A",
       "#FFF0BE",
       "#40C9E8",
-      "#1B72C9"
+      "#B9A6F2",
+      "#4FC79A",
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E"
     ],
-    "references": [
-      {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
-      }
-    ],
-    "workflowNotes": "Thu nhỏ thử xuống 48×48 px sau khi tải về: biểu tượng lăng kính đôi phải nhận ra ngay lập tức mà không bị dính bệt.",
+    "references": [],
+    "workflowNotes": null,
     "checklist": [
-      "Hình khối lăng kính đôi lớn, rành mạch, đọc rõ ở kích thước 48 px.",
-      "Biên ngoài chừa khoảng thở ~15% để hệ điều hành bo góc icon không cắt mất đỉnh.",
-      "Tuyệt đối không có chữ, số hay ký tự trang trí thừa."
-    ]
+      "The mark or screen reads at its smallest runtime size.",
+      "No third-party logo, no watermark and no unintended text.",
+      "Palette and lighting match the Midnight Prism/Elemental direction."
+    ],
+    "requirementIds": [
+      "REQ-UI-BRAND-ICON"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, sRGB, clean edges, no third-party mark or watermark.",
+    "processing": "Export the stated resolution plus a 720p preview; verify the wordmark reads at 480 px wide and the icon at 48 px; record sha256.",
+    "sourceFile": "app-icon.png",
+    "destination": "assets/creative/brand/app-icon/image.png",
+    "reuseJustification": null
   }
 }

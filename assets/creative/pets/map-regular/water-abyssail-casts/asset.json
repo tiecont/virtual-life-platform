@@ -1,0 +1,69 @@
+{
+  "name": "Abyssail base cast clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID water-abyssail, Form ID base. Catalog rank A, acquisition rarity map-regular, presentation class A. Reproduce exactly the attached approved form master. The attached Abyssail design sheet is the sole reference for this exact individual's face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and two grounded feet, hip and shoulder counter-rotation, readable arm arcs and cloth follow-through. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill water-abyssail-tide-lance (damage on boss: a directed hit with a distinct contact point): neutral, draw, charge, release, follow-through, recover. Signature water-abyssail-mana-current (mana-restore on lowest-mana-ally: a blue inward resource ribbon into the selected ally): neutral, gather, peak, release, hold, recover. Ultimate water-abyssail-tide-deep-current (damage on boss: a directed hit with a distinct contact point): neutral, wind-up, peak, release, follow-through, recover. Use a 12 fps one-shot per row with frame 4 as contact or release. Runtime applies only the committed target and event. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/water-abyssail-casts\nRequirements: REQ-PET-water-abyssail (Abyssail (water humanoid))\nPurpose: Abyssail base cast clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/water-abyssail/image.png (asset pets/map-regular/water-abyssail) — Abyssail approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/water-abyssail\nAspect ratio: 2:1 · Resolution/duration: 2304x1152\nTechnical output: Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill water-abyssail-tide-lance (damage on boss: a directed hit with a distinct contact point): neutral, draw, charge, release, follow-through, recover. Signature water-abyssail-mana-current (mana-restore on lowest-mana-ally: a blue inward resource ribbon into the selected ally): neutral, gather, peak, release, hold, recover. Ultimate water-abyssail-tide-deep-current (damage on boss: a directed hit with a distinct contact point): neutral, wind-up, peak, release, follow-through, recover. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-abyssail-casts.png → assets/creative/pets/map-regular/water-abyssail-casts/image.png\nPriority: P2",
+  "revision": "bf75923e-854d-4376-ad67-7c57817b83de",
+  "updatedAt": "2026-12-01T13:27:24.109Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "52d19dfc-e608-4701-8741-210dedb3a1b6",
+      "updatedAt": "2026-12-01T13:15:08.395Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "2304x1152",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/water-abyssail",
+        "path": "assets/creative/pets/map-regular/water-abyssail/image.png",
+        "label": "Abyssail approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-water-abyssail"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/map-regular/water-abyssail"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill water-abyssail-tide-lance (damage on boss: a directed hit with a distinct contact point): neutral, draw, charge, release, follow-through, recover. Signature water-abyssail-mana-current (mana-restore on lowest-mana-ally: a blue inward resource ribbon into the selected ally): neutral, gather, peak, release, hold, recover. Ultimate water-abyssail-tide-deep-current (damage on boss: a directed hit with a distinct contact point): neutral, wind-up, peak, release, follow-through, recover. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "water-abyssail-casts.png",
+    "destination": "assets/creative/pets/map-regular/water-abyssail-casts/image.png",
+    "reuseJustification": null
+  }
+}

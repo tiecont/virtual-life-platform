@@ -1,37 +1,81 @@
 {
-  "name": "VFX · Sacred Gold Standby Aura & Ground Ring",
-  "prompt": "Paint an isolated 1:1 standalone Sacred Gold VFX sheet with two separated elements stacked cleanly (top and bottom) over a flat pure pitch-black background (#000000) for Unity additive blending. Top half: a low, soft vertical golden standby aura rendered in three subtle ascending falloff layers (#FFD25E bright inner rim fading through #E9C46A to warm #5A4726 outer haze), framing a wide empty vertical actor silhouette space with zero glow clutter at center. Bottom half: an isolated perspective-tilted elliptical golden ground magic circle featuring crisp original geometric ticks, two fine concentric rings, and delicate corner prism notches—no occult runes or letters. Keep generous empty black margins around both assets so each slices cleanly. Negative constraints: no characters, no swords, no text, no letters, no third-party symbols, and no watermark.",
-  "revision": "169b78c2-1345-4fda-96ca-97d42e335a41",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Sacred Gold standby aura and ground circle",
+  "prompt": "Paint an isolated 1:1 standalone Sacred Gold VFX sheet with two separated elements stacked cleanly (top and bottom) over a flat pure pitch-black background (#000000) for Unity additive blending. Top half: a low, soft vertical golden standby aura rendered in three subtle ascending falloff layers (#FFD25E bright inner rim fading through #E9C46A to warm #5A4726 outer haze), framing a wide empty vertical actor silhouette space with zero glow clutter at center. Bottom half: an isolated perspective-tilted elliptical golden ground magic circle featuring crisp original geometric ticks, two fine concentric rings, and delicate corner prism notches—no occult runes or letters. Keep generous empty black margins around both assets so each slices cleanly. Negative constraints: no characters, no swords, no text, no letters, no third-party symbols, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/gold-standby-aura-and-ground-circle\nRequirements: REQ-VFX-SABER-BENCHMARK (Sacred Gold internal visual benchmark)\nPurpose: Sacred Gold standby aura and ground circle — Review existing candidate artifacts/asset-factory/09_VFX/vfx-golden-aura/r01-original.png first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Owner Saber composition: Scale and contrast only\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Owner Saber effect reference: Sacred charge and beam visual language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/saber-ultimate\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.\nBackground / alpha: flat black #000000 for additive extraction\nProcessing after download: Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.\nAcceptance criteria:\n  - The effect matches the approved Saber benchmark silhouette and gold craft.\n  - No character, UI, text or third-party mark is baked into the effect.\n  - The benchmark remains internal and is not bound to a playable roster Skill.\nReject if: A character or UI baked into the effect, third-party marks, or use as a commercial roster asset.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/09_VFX/vfx-golden-aura/r01-original.png first. Generate only if it cannot meet this contract.\nSource filename → destination: gold-standby-aura-and-ground-circle.png → assets/creative/vfx/gold-standby-aura-and-ground-circle/image.png\nPriority: P3",
+  "revision": "7120ab63-6d53-4a94-842c-3bc049a6de55",
+  "updatedAt": "2026-12-01T13:15:08.620Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "169b78c2-1345-4fda-96ca-97d42e335a41",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "53f09fc7-17c3-4c3b-8727-6198cdc9a3ca",
+      "updatedAt": "2026-12-01T12:30:06.463Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "vfx",
-    "priority": "P2",
+    "mediaType": "image",
+    "priority": "P3",
     "provider": "Gemini Image",
-    "aspectRatio": "1:1",
-    "resolution": "1024x1024",
-    "background": "Nền đen thuần #000000 (Standalone Sacred Gold VFX)",
-    "styleLock": "Luminous Tamer · Standalone Sacred Gold VFX",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "flat black #000000 for additive extraction",
+    "styleLock": "Sacred Gold benchmark (internal)",
     "palette": [
-      "#000000",
-      "#5A4726",
+      "#FFF0BE",
       "#E9C46A",
       "#FFD25E",
-      "#FFF0BE"
+      "#000000"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat HUD Style",
-        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Owner Saber composition",
+        "role": "Scale and contrast only",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "label": "Owner Saber effect reference",
+        "role": "Sacred charge and beam visual language",
+        "assetId": "reference/saber-ultimate"
       }
     ],
-    "workflowNotes": "Bộ VFX vàng thánh tách lập hoàn toàn khỏi nhân vật/vũ khí (dùng chung cho hiệu ứng skill/ultimate). Đảm bảo khoảng trống ở tâm các vòng/hào quang.",
+    "workflowNotes": "Saber is not a canonical commercial roster Pet. These assets calibrate the game VFX craft and the Ultimate intro language only.",
     "checklist": [
-      "Các hiệu ứng tách nhau rõ ràng trên nền đen #000000.",
-      "Không vẽ kiếm, nhân vật, bàn cờ hay chữ.",
-      "Vùng tâm hào quang/vòng tròn thoáng để ghép quanh nhân vật hoặc ô ngọc."
-    ]
+      "The effect matches the approved Saber benchmark silhouette and gold craft.",
+      "No character, UI, text or third-party mark is baked into the effect.",
+      "The benchmark remains internal and is not bound to a playable roster Skill."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/saber-ultimate"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.",
+    "processing": "Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.",
+    "sourceFile": "gold-standby-aura-and-ground-circle.png",
+    "destination": "assets/creative/vfx/gold-standby-aura-and-ground-circle/image.png",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/09_VFX/vfx-golden-aura/r01-original.png first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/vfx/gold-standby-aura-and-ground-circle"
   }
 }

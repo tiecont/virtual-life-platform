@@ -1,0 +1,91 @@
+{
+  "name": "Combat top HUD kit",
+  "prompt": "Create a production-ready isolated combat top-HUD component kit for Aetheria: Soulbound, derived from the owner-approved top-HUD sheet, on a uniform deep midnight-slate #131822 field with generous separation. Include: (1) a left ally octagonal portrait frame with a small rank socket; (2) three stacked mirrored resource bars — HP green, Mana blue, Rage amber — each with a bright filled segment, a dark empty segment and one numeric value well inside each bar, no resource-name label; (3) a right Boss portrait frame mirrored; (4) a separate one-row element/status strip with six small circular sockets; (5) a small numeric countdown plate with two digit wells. Keep the angled bevel language, cyan edge light #38BDF8 and gold rank sockets #E9C46A. Isolated component kit on a uniform deep midnight-slate #131822 field with generous separation, clean alpha-friendly edges and no baked runtime text. Every component must 9-slice cleanly and stay legible at 720p. Negative constraints: no characters, no text, no resource names, no End Turn, no x1/x2, no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-top-hud\nRequirements: REQ-UI-COMBAT-HUD (Combat top HUD)\nPurpose: Combat top HUD kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/combat_top_hud.png (asset reference/combat-top-hud) — Owner-approved top HUD kit: Bar geometry, bevels and rank socket language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/combat-top-hud\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: combat-top-hud.png → assets/creative/ui/combat-top-hud/image.png\nPriority: P1",
+  "revision": "5de43854-f7b2-448b-b910-017d017313ea",
+  "updatedAt": "2026-12-01T13:26:20.919Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "0848d9ed-faf3-4440-b7ea-8052b3a299aa",
+      "updatedAt": "2026-12-01T12:30:06.452Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "c2c248c1-c137-4642-8e62-cdd274e62786",
+      "updatedAt": "2026-12-01T13:15:08.606Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Owner-approved top HUD kit",
+        "role": "Bar geometry, bevels and rank socket language",
+        "assetId": "reference/combat-top-hud"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-COMBAT-HUD"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/combat-top-hud"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "combat-top-hud.png",
+    "destination": "assets/creative/ui/combat-top-hud/image.png",
+    "reuseJustification": null
+  }
+}

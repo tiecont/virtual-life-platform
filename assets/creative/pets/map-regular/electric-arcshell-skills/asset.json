@@ -1,37 +1,95 @@
 {
-  "name": "Map Pet B · Arcshell 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Arcshell (Electric) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Arcshell's ribbed ceramic insulator umbrella cap subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): curved lacquered copper insulator plates locked inward around a quiet amber coil core; (Top-right — Volt Lance): a razor-sharp zigzagging amber-gold lightning dart edged in deep violet streaking upward-right; (Bottom-left — Voltage Transfer (Rage Transfer)): two copper coil nodes linked by an arched amber-and-violet lightning bridge transferring charge cleanly left to right; (Bottom-right — Volt Storm Crown (Ultimate)): a radial crown of five sharp copper-violet lightning prongs striking downward into a crisp shock ring. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "df4da251-a775-4ecc-9d0c-ec584497b9e6",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Arcshell skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID electric-arcshell, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard electric-arcshell-guard (Guard) — electric-arcshell-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill electric-arcshell-volt-lance (Volt Lance) — electric-arcshell-volt-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature electric-arcshell-voltage-transfer (Voltage Transfer) — electric-arcshell-voltage-transfer (rage-transfer on lowest-rage-ally: an amber resource ribbon from source to the selected ally); bottom-right Ultimate electric-arcshell-volt-storm-crown (Volt Storm Crown) — electric-arcshell-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/electric-arcshell-skills\nRequirements: REQ-SKILL-electric-arcshell-guard (Guard); REQ-SKILL-electric-arcshell-volt-lance (Volt Lance); REQ-SKILL-electric-arcshell-voltage-transfer (Voltage Transfer); REQ-SKILL-electric-arcshell-volt-storm-crown (Volt Storm Crown)\nPurpose: Arcshell skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/electric-arcshell/image.png (asset pets/map-regular/electric-arcshell) — Arcshell approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/electric-arcshell\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard electric-arcshell-guard; top-right Skill electric-arcshell-volt-lance; bottom-left Signature electric-arcshell-voltage-transfer; bottom-right Ultimate electric-arcshell-volt-storm-crown.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Electric palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: electric-arcshell-skills.png → assets/creative/pets/map-regular/electric-arcshell-skills/image.png\nPriority: P2",
+  "revision": "944904b5-6563-4eba-a031-ed279390ce54",
+  "updatedAt": "2026-12-01T13:15:08.412Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "df4da251-a775-4ecc-9d0c-ec584497b9e6",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "2057db22-7a77-41d2-a2bc-8005d37c5f50",
+      "updatedAt": "2026-12-01T12:30:06.384Z"
+    },
+    {
+      "revision": "96ac7ae0-ea50-4adb-8a40-3d3649de399a",
+      "updatedAt": "2026-12-01T12:30:39.916Z"
+    },
+    {
+      "revision": "de39074c-52ca-4992-9a8b-2ac748003175",
+      "updatedAt": "2026-12-01T12:30:43.752Z"
+    },
+    {
+      "revision": "3fe4d255-4786-4b55-b1ac-3d45ba9bfb4d",
+      "updatedAt": "2026-12-01T12:30:51.121Z"
+    },
+    {
+      "revision": "b5e3dc70-a7ed-4118-9045-a8305dd1e03b",
+      "updatedAt": "2026-12-01T12:31:04.656Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Electric)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
-      "#2B1B33",
-      "#F2A93B",
-      "#FFE066",
-      "#7A5CFF",
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4",
       "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/base-flora.png",
-        "label": "Flora/Fungal Race Base",
-        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+        "assetId": "pets/map-regular/electric-arcshell",
+        "path": "assets/creative/pets/map-regular/electric-arcshell/image.png",
+        "label": "Arcshell approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Arcshell: Guard / Volt Lance / Voltage Transfer (Truyền Nộ đồng đội thấp nhất) / Volt Storm Crown.",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
-      "Phản ánh đúng motif của Arcshell (ribbed ceramic insulator umbrella cap) và phân biệt rõ bằng hình khối ở 32 px.",
-      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard electric-arcshell-guard; top-right Skill electric-arcshell-volt-lance; bottom-left Signature electric-arcshell-voltage-transfer; bottom-right Ultimate electric-arcshell-volt-storm-crown.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Electric palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-electric-arcshell-guard",
+      "REQ-SKILL-electric-arcshell-volt-lance",
+      "REQ-SKILL-electric-arcshell-voltage-transfer",
+      "REQ-SKILL-electric-arcshell-volt-storm-crown"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/electric-arcshell"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "electric-arcshell-skills.png",
+    "destination": "assets/creative/pets/map-regular/electric-arcshell-skills/image.png",
+    "reuseJustification": null
   }
 }

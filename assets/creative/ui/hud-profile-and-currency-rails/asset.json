@@ -1,37 +1,106 @@
 {
-  "name": "UI · Player Profile Frame & Currency Rails",
-  "prompt": "Using the attached top HUD reference for beveled midnight-blue armor (#1F2735), crisp cyan edge accents (#38BDF8), and subtle warm gold corner trim (#ECC987), paint an isolated 16:9 UI kit sheet on a flat dark slate background (#131822). On the upper left, draw one octagonal player portrait frame with an empty interior, an attached compact circular level badge pip, and a clean horizontal name plate extending right with an empty dark interior. On the upper right, draw a larger standalone player profile card shell with crisp header divider and clean empty content wells. Across the lower half, render three separated horizontal currency display rails in compact, medium, and wide proportions; each rail has a circular or diamond left icon socket and an elongated dark value pill with a tiny right '+' socket bezel. Keep every element cleanly separated by wide flat #131822 space for individual sprite slicing. Negative constraints: no portrait face inside the frame, no numbers, no currency icons inside sockets, no text, no '+' letters if messy, and no watermark.",
-  "revision": "f32d2bc7-0de6-47a7-bbfd-323192d06a5c",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Profile and currency rails",
+  "prompt": "Using the attached top HUD reference for beveled midnight-blue armor (#1F2735), crisp cyan edge accents (#38BDF8), and subtle warm gold corner trim (#ECC987), paint an isolated 16:9 UI kit sheet on a flat dark slate background (#131822). On the upper left, draw one octagonal player portrait frame with an empty interior, an attached compact circular level badge pip, and a clean horizontal name plate extending right with an empty dark interior. On the upper right, draw a larger standalone player profile card shell with crisp header divider and clean empty content wells. Across the lower half, render three separated horizontal currency display rails in compact, medium, and wide proportions; each rail has a circular or diamond left icon socket and an elongated dark value pill with a tiny right '+' socket bezel. Keep every element cleanly separated by wide flat #131822 space for individual sprite slicing. Negative constraints: no portrait face inside the frame, no numbers, no currency icons inside sockets, no text, no '+' letters if messy, and no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/hud-profile-and-currency-rails\nRequirements: REQ-UI-PROFILE (Profile and currency rails)\nPurpose: Profile and currency rails — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] assets/creative/ui/main-lobby/image.png (asset ui/main-lobby) — Approved static lobby screen: Spacing and component placement. If the dashboard lists this dependency as reused, attach artifacts/asset-factory/04_UI/ui-lobby/r01-original.png in place of that PNG.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - ui/main-lobby\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: hud-profile-and-currency-rails.png → assets/creative/ui/hud-profile-and-currency-rails/image.png\nPriority: P1",
+  "revision": "dc486701-74f6-499c-b5c7-78c443e82aa7",
+  "updatedAt": "2026-12-01T13:26:20.922Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "f32d2bc7-0de6-47a7-bbfd-323192d06a5c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "724d939c-9b0b-4b47-89be-feebc8404fec",
+      "updatedAt": "2026-12-01T12:30:06.456Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "0f08453d-2231-460b-953a-b397c11c05b9",
+      "updatedAt": "2026-12-01T13:15:08.609Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "31933628-6e0e-41b8-a769-b70bc25daa97",
+      "updatedAt": "2026-12-01T13:20:07.611Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "ui",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "Lưới tách biệt trên nền #131822",
-    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
       "#1F2735",
-      "#ECC987",
       "#38BDF8",
-      "#FFF0BE"
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "assetId": "ui/main-lobby",
+        "path": "assets/creative/ui/main-lobby/image.png",
+        "label": "Approved static lobby screen",
+        "role": "Spacing and component placement",
+        "library": true,
+        "alternatePath": "artifacts/asset-factory/04_UI/ui-lobby/r01-original.png"
       }
     ],
-    "workflowNotes": "Đính kèm combat_top_hud.png. Kiểm tra kỹ các ô số và tên đều trống hoàn toàn để Unity điền runtime text.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "Khung avatar, thanh tên, huy hiệu cấp độ và 3 thanh tiền tệ tách rời nhau hoàn toàn.",
-      "Vùng chứa số và tên tối sạch, không có chữ số giả.",
-      "Chất liệu đồng bộ 100% với combat_top_hud.png."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-PROFILE"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "ui/main-lobby"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "hud-profile-and-currency-rails.png",
+    "destination": "assets/creative/ui/hud-profile-and-currency-rails/image.png",
+    "reuseJustification": null
   }
 }

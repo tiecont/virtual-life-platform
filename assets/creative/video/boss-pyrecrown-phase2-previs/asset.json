@@ -1,39 +1,87 @@
 {
-  "name": "Flow · Boss Pyrecrown Phase 2 Awakening Previs",
-  "prompt": "Using the attached Pyrecrown Master reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening motion previs facing LEFT on a calm matte dark-charcoal studio stage (#1A1E28). Keep the heavy low-caldera quadruped Boss with six curved chimney horns and obsidian armor firmly grounded at consistent scale throughout: begin in its poised Phase 1 combat stance (1.0s), then it hunkers its broad obsidian shoulders downward in deep furnace tension (0.8s), then lifts its head and erupts crisp white-gold (#F6E7B8) and apricot (#FFD25E) heat plumes neatly from all six chimney-horn tips and chest core without covering its face or silhouette (1.2s), holding the awakened Phase 2 stance cleanly (1.5s). Maintain exact anatomy, non-human mask visage, clear negative-space openings inside its framing device, and restrained rim-confined glow with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling particle clutter.",
-  "revision": "360ae8f3-3223-43f2-912a-da4dc5b56b83",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Pyrecrown Phase 2 awakening previs (Flow)",
+  "prompt": "Using the attached Pyrecrown Master reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening motion previs facing LEFT on a calm matte dark-charcoal studio stage (#1A1E28). Keep the heavy low-caldera quadruped Boss with six curved chimney horns and obsidian armor firmly grounded at consistent scale throughout: begin in its poised Phase 1 combat stance (1.0s), then it hunkers its broad obsidian shoulders downward in deep furnace tension (0.8s), then lifts its head and erupts crisp white-gold (#F6E7B8) and apricot (#FFD25E) heat plumes neatly from all six chimney-horn tips and chest core without covering its face or silhouette (1.2s), holding the awakened Phase 2 stance cleanly (1.5s). Maintain exact anatomy, non-human mask visage, clear negative-space openings inside its framing device, and restrained rim-confined glow with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling particle clutter.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/boss-pyrecrown-phase2-previs\nRequirements: REQ-WARDEN-cinder-terraces (Pyrecrown Warden combat presentation)\nPurpose: Pyrecrown Phase 2 awakening previs (Flow) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png (asset bosses/cinder-terraces-pyrecrown-key-art) — Pyrecrown approved key art: Phase I look\n  [2] assets/creative/bosses/cinder-terraces-pyrecrown-phase2/image.png (asset bosses/cinder-terraces-pyrecrown-phase2) — Pyrecrown Phase 2 plate: Phase II look\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat composition: Fixed-camera layout and safe areas\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/cinder-terraces-pyrecrown-phase2\n  - bosses/cinder-terraces-pyrecrown-key-art\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 6 seconds\nTechnical output: MP4 H.264, 1920x1080, 24 fps, 6 seconds, silent previs, no burned-in text.\nBackground / alpha: not applicable\nProcessing after download: Trim to exactly 6 seconds; extract start, transformation and impact keyframes; keep the untouched provider master; document that this is previs, not a playable clip.\nAcceptance criteria:\n  - Fixed camera matching the approved composition for the whole clip.\n  - One documented transformation and one Phase II attack.\n  - No cut, text, subtitle, third-party footage or added character.\n  - Warden silhouette remains readable at 720p.\nReject if: Camera cuts, free camera, UI, subtitles, a different arena composition, extra characters or watermark.\nProduction disposition: paused-owner-direction. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner direction: production remains paused.\nSource filename → destination: boss-pyrecrown-phase2-previs.mp4 → assets/creative/video/boss-pyrecrown-phase2-previs/image.mp4\nPriority: P3",
+  "revision": "dded96ca-7c9b-41e3-8a5e-9baaeb170524",
+  "updatedAt": "2026-12-01T13:15:08.568Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "360ae8f3-3223-43f2-912a-da4dc5b56b83",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "055ad8bb-5b3e-49b8-941b-beef40d664a1",
+      "updatedAt": "2026-12-01T12:30:06.432Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "video",
-    "priority": "P2",
+    "mediaType": "video",
+    "priority": "P3",
     "provider": "Google Flow",
     "aspectRatio": "16:9",
-    "resolution": "5-8s · 24fps previs",
-    "background": "Previs chuyển pha Boss góc máy cố định",
-    "styleLock": "Luminous Tamer · Boss Phase 2 Flow Previs",
+    "resolution": "1920x1080 24fps",
+    "duration": "6 seconds",
+    "styleLock": "Flow · fixed-camera combat previs",
     "palette": [
       "#4A1410",
       "#D8332A",
-      "#FFD25E",
-      "#141016",
-      "#F6E7B8",
-      "#1A1E28"
+      "#FF7A3D",
+      "#FFD25E"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/boss-pyrecrown.png",
-        "label": "Pyrecrown Master",
-        "role": "Bắt buộc đính kèm để Flow giữ đúng hình dáng Boss"
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown approved key art",
+        "role": "Phase I look",
+        "assetId": "bosses/cinder-terraces-pyrecrown-key-art"
+      },
+      {
+        "assetId": "bosses/cinder-terraces-pyrecrown-phase2",
+        "path": "assets/creative/bosses/cinder-terraces-pyrecrown-phase2/image.png",
+        "label": "Pyrecrown Phase 2 plate",
+        "role": "Phase II look",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat composition",
+        "role": "Fixed-camera layout and safe areas"
       }
     ],
-    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video làm chuẩn timing/camera/VFX để diễn hoạt xương trong Blender/Unity.",
+    "workflowNotes": null,
     "checklist": [
-      "Boss quay mặt sang trái, chân/đế giữ vững trên mặt sàn suốt clip.",
-      "Hào quang Phase 2 bám rìa, không che mất mặt nạ hay lõi ngực.",
-      "Không rung lắc camera, không phát sinh chữ hay UI."
+      "Fixed camera matching the approved composition for the whole clip.",
+      "One documented transformation and one Phase II attack.",
+      "No cut, text, subtitle, third-party footage or added character.",
+      "Warden silhouette remains readable at 720p."
     ],
-    "statusNote": "Pyrecrown đang tạm dừng sản xuất theo quyết định owner (ưu tiên Private Rank B pilot). Giữ prompt để tham khảo/chuẩn bị."
+    "requirementIds": [
+      "REQ-WARDEN-cinder-terraces"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/cinder-terraces-pyrecrown-phase2",
+      "bosses/cinder-terraces-pyrecrown-key-art"
+    ],
+    "productionStatus": "paused-owner-direction",
+    "outputContract": "MP4 H.264, 1920x1080, 24 fps, 6 seconds, silent previs, no burned-in text.",
+    "processing": "Trim to exactly 6 seconds; extract start, transformation and impact keyframes; keep the untouched provider master; document that this is previs, not a playable clip.",
+    "sourceFile": "boss-pyrecrown-phase2-previs.mp4",
+    "destination": "assets/creative/video/boss-pyrecrown-phase2-previs/image.mp4",
+    "reuseJustification": null
   }
 }

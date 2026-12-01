@@ -1,69 +1,109 @@
 {
-  "name": "Items · Currencies, Scrolls & Upgrade Materials",
-  "prompt": "Create a cohesive 16:9 isolated RPG icon sheet containing seven cleanly spaced economy and progression items arranged in two tidy rows over a flat deep charcoal background (#1A1E28) for Aetheria: Soulbound. Top row (four currencies): (1) Gold Coin—stamped warm-gold medallion (#E9C46A) with a crisp diamond center notch; (2) Energy Bolt Orb—translucent cyan-gold lightning crystal (#40C9E8 and #E9C46A); (3) Luminous Stone—faceted ivory-cyan prism stone (#6FD3FF); (4) Premium Diamond—brilliant sky-blue and pearl star-cut gem. Bottom row (three upgrade materials): (5) Material Essence—sealed glass ampoule swirling with soft lavender-cyan essence (#B9A6F2 and #40C9E8); (6) Skill Tome—ornate midnight-and-vermilion leather grimoire (#D8332A clasp); (7) EXP Scroll—rolled cream parchment tied with a warm gold seal ribbon (#EBC48A). Render every icon with identical upper-left lighting, thick crisp anime-fantasy silhouettes, and generous black-charcoal padding so each remains unmistakable at 32 pixels. Negative constraints: no slot boxes, no grid lines, no text, no numbers, and no watermark.",
-  "revision": "32222d4d-2b44-4f22-b6f0-28b4b6fcb60c",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Four currencies and progression materials",
+  "prompt": "Paint eight original economy and progression icons for Aetheria: Soulbound. Landscape 1920×1080, 4 equal columns by 2 equal rows, deep charcoal #1A1E28, 10% inner cell margin, no rules or borders. Top row left to right: stacked gold Coins, teal winged Energy, blue-green Luminous Stone, colourless sharp Diamond. Bottom row: rough amber Artifact upgrade material chips, violet etched Skill upgrade material shard, rising white-green Pet EXP sigil, circular laureled Achievement Points crest. Last two are earned progress markers and carry no spend affordance. No scrolls, tomes, labels, digits, holder panels, gameplay grants or watermark. Use simple distinct silhouettes and retain all four approved currency icon identities.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: items/currencies-and-materials-sheet\nRequirements: REQ-CURRENCY-COINS (Coins); REQ-CURRENCY-ENERGY (Energy); REQ-CURRENCY-LUMINOUS-STONE (Luminous Stone); REQ-CURRENCY-DIAMOND (Diamond); REQ-MATERIAL-ARTIFACT-UPGRADE (Artifact upgrade materials); REQ-MATERIAL-SKILL-UPGRADE (Skill upgrade materials); REQ-PROGRESSION-EXP (Pet experience); REQ-PROGRESSION-ACHIEVEMENT (Achievement Points)\nPurpose: Four currencies and progression materials — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/items/currency_coin.png — Coin reference: Icon language\n  [2] artifacts/asset-factory/01_REFERENCES/items/currency_energy.png — Energy reference: Icon language\n  [3] artifacts/asset-factory/01_REFERENCES/items/currency_luminous_stone.png — Luminous Stone reference: Icon language and 1:1 Diamond conversion identity\n  [4] artifacts/asset-factory/01_REFERENCES/items/currency_premium_diamond.png — Diamond reference: Icon language\n  [5] artifacts/asset-factory/01_REFERENCES/items/material_essence.png — Material Essence reference: Icon language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, eight isolated icons with generous charcoal padding, no slot boxes or text.\nBackground / alpha: deep charcoal #1A1E28, isolated icons\nProcessing after download: Slice eight cells, export 256 px and 64 px, verify at 24 px, and record sha256.\nAcceptance criteria:\n  - Four currencies, two upgrade material balances, and two non-spendable progress markers are readable at 24–32 px.\n  - Diamond and Luminous Stone are visually related but unmistakable.\n  - No text, numbers, grid lines or slot boxes.\nReject if: Ambiguous currency silhouettes, text, numbers or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: currencies-and-materials-sheet.png → assets/creative/items/currencies-and-materials-sheet/image.png\nPriority: P2",
+  "revision": "98497022-c6b2-4ae4-b2bc-c32d869bb606",
+  "updatedAt": "2026-12-01T13:20:07.622Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "32222d4d-2b44-4f22-b6f0-28b4b6fcb60c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "f24fab02-c22a-440a-a6b9-b147b205276f",
+      "updatedAt": "2026-12-01T12:30:06.470Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "617576f7-cd5b-4974-aa58-401d692fa94d",
+      "updatedAt": "2026-12-01T13:15:08.627Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "items",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "7 icon tách rời trên nền #1A1E28",
-    "styleLock": "Luminous Tamer · 32px Readable Economy Icons",
+    "background": "deep charcoal #1A1E28, isolated icons",
+    "styleLock": "Luminous Tamer · economy icons",
     "palette": [
-      "#1A1E28",
       "#E9C46A",
       "#40C9E8",
       "#6FD3FF",
-      "#D8332A",
+      "#B9A6F2",
       "#EBC48A",
-      "#B9A6F2"
+      "#D8332A",
+      "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/items/currency_coin.png",
-        "label": "Coin",
-        "role": "Tham chiếu nhận diện cũ"
+        "path": "artifacts/asset-factory/01_REFERENCES/items/currency_coin.png",
+        "label": "Coin reference",
+        "role": "Icon language"
       },
       {
-        "path": "01_REFERENCES/items/currency_energy.png",
-        "label": "Energy",
-        "role": "Tham chiếu nhận diện cũ"
+        "path": "artifacts/asset-factory/01_REFERENCES/items/currency_energy.png",
+        "label": "Energy reference",
+        "role": "Icon language"
       },
       {
-        "path": "01_REFERENCES/items/currency_luminous_stone.png",
-        "label": "Luminous Stone",
-        "role": "Tham chiếu nhận diện cũ"
+        "path": "artifacts/asset-factory/01_REFERENCES/items/currency_luminous_stone.png",
+        "label": "Luminous Stone reference",
+        "role": "Icon language and 1:1 Diamond conversion identity"
       },
       {
-        "path": "01_REFERENCES/items/currency_premium_diamond.png",
-        "label": "Premium Diamond",
-        "role": "Tham chiếu nhận diện cũ"
+        "path": "artifacts/asset-factory/01_REFERENCES/items/currency_premium_diamond.png",
+        "label": "Diamond reference",
+        "role": "Icon language"
       },
       {
-        "path": "01_REFERENCES/items/material_essence.png",
-        "label": "Material Essence",
-        "role": "Tham chiếu nhận diện cũ"
-      },
-      {
-        "path": "01_REFERENCES/items/skill_tome.png",
-        "label": "Skill Tome",
-        "role": "Tham chiếu nhận diện cũ"
-      },
-      {
-        "path": "01_REFERENCES/items/exp_scroll.png",
-        "label": "EXP Scroll",
-        "role": "Tham chiếu nhận diện cũ"
+        "path": "artifacts/asset-factory/01_REFERENCES/items/material_essence.png",
+        "label": "Material Essence reference",
+        "role": "Icon language"
       }
     ],
-    "workflowNotes": "Đính kèm tối đa vài ảnh cũ làm tham chiếu tỉ lệ. Đảm bảo cả 7 biểu tượng (Coin, Energy, Luminous Stone, Diamond, Essence, Skill Tome, EXP Scroll) đồng bộ 1 phong cách vẽ tay sắc nét.",
+    "workflowNotes": "Display currency, upgrade materials and earned progress as separate quantities; values come from the committed projection.",
     "checklist": [
-      "Đủ 7 biểu tượng tách rời đều nhau, không dính mép nhau.",
-      "Mỗi icon đọc rõ ở kích thước thanh tiền tệ 24–32 px.",
-      "Không có chữ, số giá trị hay khung ô lưới."
-    ]
+      "Four currencies, two upgrade material balances, and two non-spendable progress markers are readable at 24–32 px.",
+      "Diamond and Luminous Stone are visually related but unmistakable.",
+      "No text, numbers, grid lines or slot boxes."
+    ],
+    "requirementIds": [
+      "REQ-CURRENCY-COINS",
+      "REQ-CURRENCY-ENERGY",
+      "REQ-CURRENCY-LUMINOUS-STONE",
+      "REQ-CURRENCY-DIAMOND",
+      "REQ-MATERIAL-ARTIFACT-UPGRADE",
+      "REQ-MATERIAL-SKILL-UPGRADE",
+      "REQ-PROGRESSION-EXP",
+      "REQ-PROGRESSION-ACHIEVEMENT"
+    ],
+    "requirement": "REQ-CURRENCY",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, eight isolated icons with generous charcoal padding, no slot boxes or text.",
+    "processing": "Slice eight cells, export 256 px and 64 px, verify at 24 px, and record sha256.",
+    "sourceFile": "currencies-and-materials-sheet.png",
+    "destination": "assets/creative/items/currencies-and-materials-sheet/image.png",
+    "reuseJustification": null
   }
 }

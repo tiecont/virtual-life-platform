@@ -1,6 +1,10 @@
 # Creative asset workspace
 
-The local Asset Dashboard writes owner-authored prompts and images here. Each
-asset has a folder containing `asset.json` and an optional `image.png`,
-`image.jpg`, or `image.webp`. Review the files before staging. The dashboard
-does not run Git or publish game assets.
+Each catalog job has an `asset.json` with the prompt, exact inputs, technical
+delivery contract and acceptance. The [coverage matrix](../../config/mvp-asset-coverage.json)
+ties jobs and reusable assets to canonical MVP requirements.
+
+The [local dashboard](../../apps/asset-dashboard/README.md) records uploaded
+media and artistic review. Original media and local review records remain
+private, and the dashboard keeps each media revision by SHA-256. Review
+`asset.json` changes before staging owner edits or production metadata.

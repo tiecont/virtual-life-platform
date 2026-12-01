@@ -1,38 +1,94 @@
 {
-  "name": "Bird A · Prismkite 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Prismkite (Bird A, Light) in Aetheria: Soulbound, centered inside four equal well-padded quadrants on a uniform matte charcoal background (#1A1E28) with zero grid lines. Design four distinct 32-pixel-legible glyphs echoing Prismkite's faceted glass wing panels on gold ribs and forked kite tail: (Top-left — Guard): angled faceted prism-glass wing panels closing smoothly into a crisp diamond shield; (Top-right — Ray Lance): slender crystal-prism swallow dart piercing diagonally upward-right; (Bottom-left — Ray Prism Burst (Party Shield)): twin spread prism-glass kite wings arching gracefully over three bright champagne motes; (Bottom-right — Ray Dawn Prism (Ultimate)): diving swallow prism-wing star burst splitting into a three-ray sky-cyan flare. Render with crisp three-value anime-fantasy bevels using the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) and consistent upper-left lighting. Negative constraints: no grid lines, no slot boxes, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "ea32659f-84ff-4ec8-b537-699993304cbd",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Prismkite skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID bird-light-prismkite, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard bird-light-prismkite-guard (Light Prismkite Guard) — bird-light-prismkite-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill bird-light-prismkite-ray-lance (Light Prismkite Ray Lance) — bird-light-prismkite-ray-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature bird-light-prismkite-ray-prism-burst (Light Prismkite Ray Prism Burst) — bird-light-prismkite-ray-prism-burst (shield on allies: a hollow protective shell around each affected ally); bottom-right Ultimate bird-light-prismkite-ray-dawn-prism (Light Prismkite Ray Dawn Prism) — bird-light-prismkite-ray-dawn-prism (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/bird-light-prismkite-skills\nRequirements: REQ-SKILL-bird-light-prismkite-guard (Light Prismkite Guard); REQ-SKILL-bird-light-prismkite-ray-lance (Light Prismkite Ray Lance); REQ-SKILL-bird-light-prismkite-ray-prism-burst (Light Prismkite Ray Prism Burst); REQ-SKILL-bird-light-prismkite-ray-dawn-prism (Light Prismkite Ray Dawn Prism)\nPurpose: Prismkite skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-light-prismkite.png (asset pets/families/bird-light-prismkite) — Prismkite approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-light-prismkite\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard bird-light-prismkite-guard; top-right Skill bird-light-prismkite-ray-lance; bottom-left Signature bird-light-prismkite-ray-prism-burst; bottom-right Ultimate bird-light-prismkite-ray-dawn-prism.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Light palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-light-prismkite-skills.png → assets/creative/pets/families/bird-light-prismkite-skills/image.png\nPriority: P2",
+  "revision": "ef26d53c-6523-4f87-9fe1-bb55624eebfe",
+  "updatedAt": "2026-12-01T13:15:08.564Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "ea32659f-84ff-4ec8-b537-699993304cbd",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "83c7dc6f-20e3-4316-b6d9-6fa369581300",
+      "updatedAt": "2026-12-01T12:30:06.431Z"
+    },
+    {
+      "revision": "a9ead596-04b4-4b78-bbad-18e284db4337",
+      "updatedAt": "2026-12-01T12:30:40.019Z"
+    },
+    {
+      "revision": "7c14789e-c320-4576-aa0b-cf926d385704",
+      "updatedAt": "2026-12-01T12:30:43.823Z"
+    },
+    {
+      "revision": "db522205-c89f-4495-b601-5c41eceb5db6",
+      "updatedAt": "2026-12-01T12:30:51.251Z"
+    },
+    {
+      "revision": "856a08e3-293b-4418-a810-bfa9a025247b",
+      "updatedAt": "2026-12-01T12:31:04.778Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Icons (Prismkite)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
       "#5A4726",
       "#E9CFA0",
       "#FFF0BE",
       "#6FD3FF",
-      "#B9A6F2",
       "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v3/bird-light-prismkite.png",
-        "label": "Prismkite (Bird A) Reference",
-        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-light-prismkite.png",
+        "label": "Prismkite approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/bird-light-prismkite"
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Prismkite: Guard / Ray Lance / Ray Prism Burst (Party Shield) / Ray Dawn Prism (Ultimate).",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 icon tách bạch trong 4 góc phần tư, không có đường kẻ chia ô.",
-      "Mang dấu ấn hình khối của Prismkite (faceted glass wing panels on gold ribs and forked kite tail) và đọc rõ ở 32 px.",
-      "Không có chữ viết, số hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard bird-light-prismkite-guard; top-right Skill bird-light-prismkite-ray-lance; bottom-left Signature bird-light-prismkite-ray-prism-burst; bottom-right Ultimate bird-light-prismkite-ray-dawn-prism.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Light palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-bird-light-prismkite-guard",
+      "REQ-SKILL-bird-light-prismkite-ray-lance",
+      "REQ-SKILL-bird-light-prismkite-ray-prism-burst",
+      "REQ-SKILL-bird-light-prismkite-ray-dawn-prism"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/families/bird-light-prismkite"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "bird-light-prismkite-skills.png",
+    "destination": "assets/creative/pets/families/bird-light-prismkite-skills/image.png",
+    "reuseJustification": null
   }
 }

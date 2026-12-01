@@ -1,38 +1,86 @@
 {
-  "name": "Map Pet A · Prismhalo (Light)",
-  "prompt": "Using the attached Serpentine Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Prismhalo, a Rank A Light Pet from Dawn Prism Sanctum in Aetheria: Soulbound. Design a agile wingless serpentine-lizard dawn guardian with a pearly opaque torso, articulated gripping limbs, and a split multi-branch crystal halo arching cleanly behind its sculpted head. Pose Prismhalo in a clear three-quarter front-facing alert three-quarter stance showing clean halo gaps around the head and crisp separation between gripping limbs and sweeping tail centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF). Keep materials elevated for Rank A craftsmanship without royal S-class gold crown trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
-  "revision": "1b7f0ed7-9b8c-419d-bcde-278504f0b3af",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Prismhalo identity master (Light serpentine)",
+  "prompt": "Canonical Pet ID light-prismhalo, Form ID base. Paint a clean 4:3 single-view studio identity master for Prismhalo, Rank A map Pet, presentation Power Class A Light serpentine Pet native to Dawn Prism Sanctum in Aetheria: Soulbound. The attached Prismhalo design sheet is the sole reference for this exact individual's face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template. The attached Prismhalo design sheet is the sole reference for this exact individual's face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template. Show one full-body three-quarter front view in a loose vertical S-coil with the head, chest and tapering tail cleanly separated, on a uniform deep charcoal backdrop (#1A1E28) with one soft grounded contact shadow and generous empty margin on all four sides. Use three-value anime-fantasy rendering with an upper-left key light, crisp painted edges and a silhouette readable at 128 px, using the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF). Keep craftsmanship at A-class level with no royal S-class gold crown trim. No second view, no callout circles, no annotation arrows, no habitat vignette, no text. Negative constraints: no generic race-base body, no redesign or recolour, no human face or bare human skin, no held weapon, no environment scenery, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/light-prismhalo\nRequirements: REQ-PET-light-prismhalo (Prismhalo (light serpentine))\nPurpose: Prismhalo identity master (Light serpentine) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/pet-design-images/batch-v1/images/light-prismhalo.png — Prismhalo design sheet: Sole identity reference for this exact individual; not a layout template\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, single full-body view, uniform #1A1E28 backdrop, no text or watermark.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Inspect at 100% and at 128 px; confirm the design-sheet identity, appendage count and palette; export a review crop and the full plate; record the sha256 of the accepted file before marking approved.\nAcceptance criteria:\n  - Matches the attached design sheet for face, markings, anatomy, appendage count, costume layers and colour placement.\n  - Exactly one full-body three-quarter view on a clean #1A1E28 studio field with a soft contact shadow.\n  - Silhouette reads at 128 px and the palette matches the canonical Light set.\n  - No generic race-base body, no human face, no held weapon, no scenery, no text.\nReject if: Identity drift or redesign, a generic race-base body, extra or missing limbs, another view or callout sheet, scenery, text, watermark, or a palette that ignores the canonical element set.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: light-prismhalo.png → assets/creative/pets/map-regular/light-prismhalo/image.png\nPriority: P2",
+  "revision": "e96f6395-9c5d-477c-a880-cc8796100212",
+  "updatedAt": "2026-12-01T13:20:42.454Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "1b7f0ed7-9b8c-419d-bcde-278504f0b3af",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "14478a68-7bdd-494f-9671-df00dff40e50",
+      "updatedAt": "2026-12-01T12:30:06.412Z"
+    },
+    {
+      "revision": "b08ce2ce-497c-4e45-9901-cb4bf391db43",
+      "updatedAt": "2026-12-01T12:30:39.985Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "8d541d6d-8ef8-4e09-92f5-0fee7953bd6d",
+      "updatedAt": "2026-12-01T13:15:08.512Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "4:3",
     "resolution": "1536x1152",
-    "background": "Nền xám than studio #1A1E28 sạch",
-    "styleLock": "Luminous Tamer · A-Class Light (dawn-prism-sanctum)",
+    "background": "uniform deep charcoal #1A1E28 studio backdrop",
+    "styleLock": "Luminous Tamer · Light identity master",
     "palette": [
       "#5A4726",
       "#E9CFA0",
       "#FFF0BE",
       "#6FD3FF",
-      "#B9A6F2",
       "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/base-serpentine.png",
-        "label": "Serpentine Race Base",
-        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Prismhalo"
+        "path": "artifacts/pet-design-images/batch-v1/images/light-prismhalo.png",
+        "label": "Prismhalo design sheet",
+        "role": "Sole identity reference for this exact individual; not a layout template"
       }
     ],
-    "workflowNotes": "Thuộc bản đồ dawn-prism-sanctum (bậc A). Đính kèm base-serpentine.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "workflowNotes": "Owner approval of this master is required before portrait, idle, action atlas or skill icons are produced. Record the approval in the dashboard review panel; S3 sync is not approval.",
     "checklist": [
-      "Đúng cấu trúc cơ thể (serpentine/prism climber) và tư thế A-pose/hover rõ chi để đưa vào rig.",
-      "Đúng bảng màu Light, không dùng vàng trang trí bậc S.",
-      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
-    ]
+      "Matches the attached design sheet for face, markings, anatomy, appendage count, costume layers and colour placement.",
+      "Exactly one full-body three-quarter view on a clean #1A1E28 studio field with a soft contact shadow.",
+      "Silhouette reads at 128 px and the palette matches the canonical Light set.",
+      "No generic race-base body, no human face, no held weapon, no scenery, no text."
+    ],
+    "requirementIds": [
+      "REQ-PET-light-prismhalo"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1536x1152 PNG, sRGB 8-bit, single full-body view, uniform #1A1E28 backdrop, no text or watermark.",
+    "processing": "Inspect at 100% and at 128 px; confirm the design-sheet identity, appendage count and palette; export a review crop and the full plate; record the sha256 of the accepted file before marking approved.",
+    "sourceFile": "light-prismhalo.png",
+    "destination": "assets/creative/pets/map-regular/light-prismhalo/image.png",
+    "reuseJustification": null,
+    "statusNote": "Dependents remain blocked until this master is owner-approved."
   }
 }

@@ -1,0 +1,57 @@
+{
+  "name": "Dawn Prism Sanctum ambience loop",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Dawn Prism Sanctum in Aetheria: Soulbound: slow prism dust, a soft dawn ray band, two drifting feather-light motes and a gentle gold shimmer, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: audio/ambience-dawn-prism-sanctum\nRequirements: REQ-AMBIENCE-dawn-prism-sanctum (Dawn Prism Sanctum ambience)\nPurpose: Dawn Prism Sanctum ambience loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nBackground / alpha: not applicable\nProcessing after download: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized nonmusical loop route.\nSource filename → destination: ambience-dawn-prism-sanctum.wav → assets/creative/audio/ambience-dawn-prism-sanctum/image.wav\nPriority: P2",
+  "revision": "b8a83a07-9498-4139-9203-cbc13b294f04",
+  "updatedAt": "2026-12-01T13:15:08.643Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "5d625650-e0cf-4d01-962e-56ceeedf6440",
+      "updatedAt": "2026-12-01T12:30:06.482Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60 second seamless loop",
+    "styleLock": "Aetheria ambience",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "A seamless 60-second ambience with no music, melody or rhythm.",
+      "Map identity is audible without masking music or SFX.",
+      "No voices, combat impacts or abrupt seam."
+    ],
+    "requirementIds": [
+      "REQ-AMBIENCE-dawn-prism-sanctum"
+    ],
+    "requirement": "REQ-AMBIENCE",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.",
+    "processing": "Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.",
+    "sourceFile": "ambience-dawn-prism-sanctum.wav",
+    "destination": "assets/creative/audio/ambience-dawn-prism-sanctum/image.wav",
+    "reuseJustification": null,
+    "ownerDecision": "Confirm an authorized nonmusical loop route.",
+    "statusNote": "Gemini music output and Flow shot audio do not establish a clean 60-second ambience loop."
+  }
+}

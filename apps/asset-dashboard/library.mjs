@@ -10,12 +10,18 @@ import { assetTargetFromEnvironment, sendAssetRequest, signedAssetRequest } from
 const exec = promisify(execFile);
 const slug = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const formats = {
-  png_pipe: { extension: 'png', contentType: 'image/png' },
-  jpeg_pipe: { extension: 'jpg', contentType: 'image/jpeg' },
-  webp_pipe: { extension: 'webp', contentType: 'image/webp' },
+  png: { extension: 'png', contentType: 'image/png' },
+  jpg: { extension: 'jpg', contentType: 'image/jpeg' },
+  jpeg: { extension: 'jpeg', contentType: 'image/jpeg' },
+  webp: { extension: 'webp', contentType: 'image/webp' },
+  wav: { extension: 'wav', contentType: 'audio/wav' },
+  mp3: { extension: 'mp3', contentType: 'audio/mpeg' },
+  ogg: { extension: 'ogg', contentType: 'audio/ogg' },
+  mp4: { extension: 'mp4', contentType: 'video/mp4' },
+  webm: { extension: 'webm', contentType: 'video/webm' },
 };
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-export const MAX_IMAGE = 20 * 1024 * 1024;
+export const MAX_MEDIA = 64 * 1024 * 1024;
 
 export class InputError extends Error {
   constructor(message, status = 400) {
@@ -56,7 +62,7 @@ async function readRegular(file, limit) {
   }
 }
 
-async function writeAtomic(destination, bytes) {
+export async function writeAtomic(destination, bytes) {
   const temporary = path.join(path.dirname(destination), '.' + randomUUID() + '.tmp');
   try {
     const file = await open(temporary, 'wx', 0o644);
@@ -88,39 +94,47 @@ function editableText(value, label, max) {
   return value;
 }
 
-async function inspectImage(file) {
-  if (typeof file?.arrayBuffer !== 'function' || !file.size || file.size > MAX_IMAGE) {
-    throw new InputError('Chọn ảnh PNG, JPEG hoặc WebP dưới 20 MiB.');
+async function inspectMedia(file) {
+  if (typeof file?.arrayBuffer !== 'function' || !file.size || file.size > MAX_MEDIA) {
+    throw new InputError('Chọn tệp PNG, JPEG, WebP, WAV, MP3, OGG, MP4 hoặc WebM dưới 64 MiB.');
   }
+  const extension = String(file.name ?? '').split('.').pop().toLowerCase();
+  const format = formats[extension];
+  if (!format) throw new InputError('Định dạng tệp không được hỗ trợ.');
   const bytes = Buffer.from(await file.arrayBuffer());
-  const png = bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'));
-  const jpeg = bytes.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex'));
-  const webp = bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP';
-  const demuxer = png ? 'png_pipe' : jpeg ? 'jpeg_pipe' : webp ? 'webp_pipe' : null;
-  if (!demuxer) throw new InputError('Tệp phải là ảnh PNG, JPEG hoặc WebP.');
-  const input = ['-protocol_whitelist', 'file', '-f', demuxer];
-  const directory = await mkdtemp(path.join(tmpdir(), 'aetheria-image-'));
-  const source = path.join(directory, 'input');
+  const directory = await mkdtemp(path.join(tmpdir(), 'aetheria-media-'));
+  const source = path.join(directory, 'input.' + extension);
   try {
     await writeAtomic(source, bytes);
     const { stdout } = await exec('ffprobe', [
-      '-v', 'error', ...input, '-show_entries', 'format=format_name:stream=width,height', '-of', 'json', source,
-    ], { timeout: 10000 });
+      '-v', 'error', '-show_entries', 'stream=codec_type,codec_name,width,height:format=format_name', '-of', 'json', source,
+    ], { timeout: 15000 });
     const probe = JSON.parse(stdout);
-    const format = formats[probe.format?.format_name];
-    const [{ width, height } = {}] = probe.streams ?? [];
-    if (!format || probe.streams.length !== 1 || !width || !height || width * height > 32_000_000) {
-      throw new InputError('Ảnh phải là PNG, JPEG hoặc WebP hợp lệ, tối đa 32 megapixel.');
+    const streams = probe.streams ?? [];
+    const isImage = ['png', 'jpg', 'jpeg', 'webp'].includes(extension);
+    const formatNames = probe.format?.format_name?.split(',') ?? [];
+    const container = { wav: 'wav', mp3: 'mp3', ogg: 'ogg', mp4: 'mp4', webm: 'webm' }[extension];
+    const imageCodec = { png: 'png', jpg: 'mjpeg', jpeg: 'mjpeg', webp: 'webp' }[extension];
+    const video = ['mp4', 'webm'].includes(extension);
+    if (isImage ? streams.length !== 1 || streams[0].codec_name !== imageCodec :
+      !formatNames.includes(container) || !streams.some(stream => stream.codec_type === (video ? 'video' : 'audio')) ||
+      (!video && streams.some(stream => stream.codec_type === 'video'))) {
+      throw new InputError('Nội dung tệp không khớp định dạng.');
     }
-    await exec('ffmpeg', ['-nostdin', '-v', 'error', '-xerror', ...input, '-i', source, '-f', 'null', '-'], { timeout: 15000 });
+    if (isImage) {
+      const [{ width, height } = {}] = streams;
+      if (!width || !height || width * height > 32_000_000) throw new InputError('Ảnh phải hợp lệ, tối đa 32 megapixel.');
+    }
+    await exec('ffmpeg', ['-nostdin', '-v', 'error', '-xerror', '-i', source, '-f', 'null', '-'], { timeout: 30000 });
     return { ...format, bytes };
   } catch (error) {
     if (error instanceof InputError) throw error;
-    throw new InputError('Không đọc được ảnh. Kiểm tra định dạng và nội dung tệp.');
+    throw new InputError('Không đọc được tệp media. Kiểm tra định dạng và nội dung.');
   } finally {
     await rm(directory, { force: true, recursive: true });
   }
 }
+
 
 export function createLibrary({ root, env, transport = sendAssetRequest }) {
   const prefix = 'assets/creative/';
@@ -133,16 +147,25 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
     const format = Object.values(formats).find(entry => entry.extension === record.image.extension);
     if (!format) throw new InputError('Định dạng ảnh trong hồ sơ không hợp lệ.');
     const name = 'image.' + format.extension;
-    const bytes = await readRegular(path.join(directory, name), MAX_IMAGE);
+    const original = record.image.sha256 && /^[a-f0-9]{64}$/.test(record.image.sha256)
+      ? path.join(await safeDirectory(directory, ['originals']), record.image.sha256 + '.' + format.extension) : path.join(directory, name);
+    const bytes = await readRegular(original, MAX_MEDIA);
     return { bytes, name, contentType: format.contentType, sha256: hash(bytes) };
   }
 
-  async function describe(directory, relative, record) {
+  async function describe(directory, relative, record, verify = false) {
     if (!record.image) return { ...record, path: relative, image: null };
-    const image = await imageAt(directory, record).catch(error => {
-      if (error.code === 'ENOENT') return null;
-      throw error;
-    });
+    let image;
+    try {
+      if (verify || !record.image.sha256) image = await imageAt(directory, record);
+      else {
+        const original = path.join(await safeDirectory(directory, ['originals']), record.image.sha256 + '.' + record.image.extension);
+        const info = await lstat(original);
+        if (info.isFile()) image = { sha256: record.image.sha256 };
+      }
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
     const synced = image && record.sync?.sha256 === image.sha256;
     return {
       ...record,
@@ -186,6 +209,33 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
     }
   }
 
+  function nextRevision(record, change) {
+    return {
+      ...record,
+      ...change,
+      revision: randomUUID(),
+      updatedAt: new Date().toISOString(),
+      revisionHistory: [...(record.revisionHistory ?? []), {
+        revision: record.revision, updatedAt: record.updatedAt, name: record.name,
+        promptSha256: hash(record.prompt), mediaSha256: record.image?.sha256 ?? null, review: record.review ?? null,
+      }],
+    };
+  }
+
+  function assertRevision(record, revision) {
+    if (revision !== record.revision) throw new InputError('Asset đã được cập nhật. Hãy tải lại danh sách.', 409);
+  }
+
+  async function archiveRevision(directory, record) {
+    if (!record || typeof record.revision !== 'string' || !/^[a-f0-9-]{36}$/.test(record.revision)) return;
+    const base = path.join(directory, 'revisions');
+    await mkdir(base, { recursive: true });
+    await safeDirectory(directory, ['revisions']);
+    const snapshot = { ...record };
+    delete snapshot.revisionHistory;
+    await writeAtomic(path.join(base, record.revision + '.json'), JSON.stringify(snapshot, null, 2) + '\n');
+  }
+
   async function locate(relative) {
     const directory = await safeDirectory(root, parts(relative));
     const record = await loadRecord(directory);
@@ -225,47 +275,106 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
       return { folder: [...segments, name].join('/') };
     },
 
-    async create({ folder, id, name, prompt, file }) {
+    async create({ folder, id, ...details }) {
       const segments = parts(folder, true);
       if (!slug.test(id ?? '')) throw new InputError('ID asset không hợp lệ.');
       const relative = [...segments, id].join('/');
       parts(relative);
       const parent = await safeDirectory(root, segments);
       if (await loadRecord(parent)) throw new InputError('Chọn thư mục bên ngoài asset.');
-      return this.save(relative, null, path.join(parent, id), { name, prompt, file });
+      return this.save(relative, null, path.join(parent, id), details);
     },
 
-    async update(relative, { name, prompt, file, revision }) {
+    async update(relative, { revision, ...details }) {
       const { directory, record } = await locate(relative);
-      if (revision !== record.revision) throw new InputError('Asset đã được cập nhật. Hãy tải lại danh sách.', 409);
-      return this.save(relative, record, directory, { name, prompt, file });
+      assertRevision(record, revision);
+      return this.save(relative, record, directory, details);
     },
 
-    async save(relative, previous, directory, { name, prompt, file }) {
+    async save(relative, previous, directory, { name, prompt, file, provenance }) {
       editableText(name, 'Tên asset', 200);
       editableText(prompt, 'Prompt', 25000);
-      const image = file ? await inspectImage(file) : null;
-      if (image && previous?.image && image.extension !== previous.image.extension) {
-        throw new InputError('Ảnh thay thế phải cùng định dạng ' + previous.image.extension.toUpperCase() + ' để giữ đường dẫn.');
+      if (provenance) editableText(provenance, 'Nguồn và mã tác vụ', 2000);
+      const media = file ? await inspectMedia(file) : null;
+      if (media && previous?.meta?.mediaType === 'image' && media.contentType !== 'image/png') {
+        throw new InputError('Dùng PNG cho asset hình ảnh trong catalog.');
+      }
+      if (media && ['audio', 'music'].includes(previous?.meta?.mediaType) && !media.contentType.startsWith('audio/')) {
+        throw new InputError('Asset này cần tệp âm thanh.');
+      }
+      if (media && previous?.meta?.mediaType === 'video' && !media.contentType.startsWith('video/')) {
+        throw new InputError('Asset này cần tệp video.');
       }
       if (!previous) await mkdir(directory);
-      const record = {
-        name, prompt,
-        revision: randomUUID(),
-        updatedAt: new Date().toISOString(),
-        image: image ? { extension: image.extension } : previous?.image ?? null,
-        sync: previous?.sync ?? null,
-        ...(previous?.meta ? { meta: previous.meta } : {}),
-      };
+      let image = previous?.image ?? null;
+      const uploads = [...(previous?.uploads ?? [])];
+      if (media) {
+        const digest = hash(media.bytes);
+        const originals = path.join(directory, 'originals');
+        await mkdir(originals, { recursive: true });
+        await safeDirectory(directory, ['originals']);
+        if (image && !image.sha256) {
+          try {
+            const old = await imageAt(directory, previous);
+            await writeAtomic(path.join(originals, old.sha256 + '.' + image.extension), old.bytes);
+            uploads.push({ sha256: old.sha256, file: 'originals/' + old.sha256 + '.' + image.extension, at: previous.updatedAt });
+          } catch (error) {
+            if (error.code !== 'ENOENT') throw error;
+          }
+        }
+        const original = digest + '.' + media.extension;
+        await writeAtomic(path.join(originals, original), media.bytes);
+        await writeAtomic(path.join(directory, 'image.' + media.extension), media.bytes);
+        image = { extension: media.extension, sha256: digest };
+        uploads.push({ sha256: digest, file: 'originals/' + original, originalName: path.basename(file.name).slice(0, 255),
+          provider: previous?.meta?.provider ?? null, provenance: provenance || null,
+          promptSha256: hash(prompt), references: previous?.meta?.references?.map(ref => ref.path) ?? [],
+          at: new Date().toISOString() });
+      }
+      const changes = { name, prompt, image, uploads };
+      if (media || previous?.prompt !== prompt) changes.review = { status: 'pending' };
+      const record = previous ? nextRevision(previous, changes) :
+        { ...changes, revision: randomUUID(), updatedAt: new Date().toISOString(), sync: null, ownerComments: [], revisionHistory: [] };
+      await archiveRevision(directory, previous);
       await saveRecord(directory, record);
-      if (image) await writeAtomic(path.join(directory, 'image.' + image.extension), image.bytes);
-      if (record.image) return sync(directory, relative, record);
       return { asset: await describe(directory, relative, record) };
+    },
+
+    async review(relative, { status, note, revision }) {
+      if (!['pending', 'approved', 'rejected'].includes(status)) throw new InputError('Trạng thái duyệt không hợp lệ.');
+      if (note) editableText(note, 'Ghi chú duyệt', 2000);
+      const { directory, record } = await locate(relative);
+      assertRevision(record, revision);
+      const media = await imageAt(directory, record);
+      if (status === 'approved' && !media) throw new InputError('Tải tệp lên trước khi phê duyệt.');
+      const updated = nextRevision(record, { review: { status, note: note || null, at: new Date().toISOString(), sha256: media?.sha256 ?? null } });
+      await archiveRevision(directory, record);
+      await saveRecord(directory, updated);
+      return { asset: await describe(directory, relative, updated, true) };
     },
 
     async retry(relative) {
       const { directory, record } = await locate(relative);
       return sync(directory, relative, record);
+    },
+
+    async comment(relative, text, revision) {
+      editableText(text, 'Nhận xét', 2000);
+      const { directory, record } = await locate(relative);
+      assertRevision(record, revision);
+      const updated = nextRevision(record, { ownerComments: [...(record.ownerComments ?? []), {
+        id: randomUUID(), text, at: new Date().toISOString(),
+      }] });
+      await archiveRevision(directory, record);
+      await saveRecord(directory, updated);
+      return { asset: await describe(directory, relative, updated) };
+    },
+
+    async revision(relative, revision) {
+      if (!/^[a-f0-9-]{36}$/.test(revision ?? '')) throw new InputError('Phiên bản không hợp lệ.', 404);
+      const { directory, record } = await locate(relative);
+      if (!record.revisionHistory?.some(entry => entry.revision === revision)) throw new InputError('Không tìm thấy phiên bản.', 404);
+      return readRegular(path.join(await safeDirectory(directory, ['revisions']), revision + '.json'), 256 * 1024);
     },
 
     async image(relative) {

@@ -1,29 +1,69 @@
 {
-  "name": "Audio · Pet Evolution Transformation Cue",
-  "prompt": "Compose an original instrumental cue for Aetheria: Soulbound (Audio · Pet Evolution Transformation Cue), targeting 15-25s cue with ascending radiant transformation cue with a triumphant clean finish, 112 BPM in F Lydian. Start with shimmering rising glass chimes and fluttering flute arpeggios, swell smoothly through soaring lyrical strings quoting Aetheria's rising fourth, and bloom into a bright resolved major-ninth chord with a clean acoustic decay tail. Preserve warm acoustic fidelity, clean stereo depth, uncluttered midrange so UI clicks remain audible above the mix, and a clean start and decay tail for Unity Audio Mixer routing. Negative constraints: strictly NO vocals, NO lyrics, NO speech, NO menu click SFX, NO third-party melodies, and NO abrupt audio cuts.",
-  "revision": "3a07c5e3-8a29-44f3-a6c4-0bda7dd92808",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Evolution ascension cue",
+  "prompt": "Compose an original instrumental cue for Aetheria: Soulbound (Audio · Pet Evolution Transformation Cue), targeting 15-25s cue with ascending radiant transformation cue with a triumphant clean finish, 112 BPM in F Lydian. Start with shimmering rising glass chimes and fluttering flute arpeggios, swell smoothly through soaring lyrical strings quoting Aetheria's rising fourth, and bloom into a bright resolved major-ninth chord with a clean acoustic decay tail. Preserve warm acoustic fidelity, clean stereo depth, uncluttered midrange so UI clicks remain audible above the mix, and a clean start and decay tail for Unity Audio Mixer routing. Negative constraints: strictly NO vocals, NO lyrics, NO speech, NO menu click SFX, NO third-party melodies, and NO abrupt audio cuts.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/evolution-ascension-cue\nRequirements: REQ-MUSIC-EVOLUTION (Evolution ascension cue)\nPurpose: Evolution ascension cue — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 15–25 second one-shot\nTechnical output: 15–25 second one-shot, stereo WAV, 48 kHz 24-bit, -16 LUFS integrated and -1 dBTP, clean resolved tail.\nBackground / alpha: not applicable\nProcessing after download: Select the ascension phrase, preserve its resolved tail, and trigger once on the earned form announcement.\nAcceptance criteria:\n  - Original instrumental with no vocals, lyrics, chanting or spoken word.\n  - The motif resolves once and leaves a clean tail.\n  - No third-party melody, no sound effects, no abrupt cutoff.\n  - Meets the stated loudness and format.\nReject if: Vocals, a lifted third-party melody, clipping or a hard cut at the edit boundary.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: evolution-ascension-cue.wav → assets/creative/audio/evolution-ascension-cue/image.wav\nPriority: P2",
+  "revision": "e77ababd-a922-4c71-88b1-0b18c21928b8",
+  "updatedAt": "2026-12-01T13:26:20.931Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "3a07c5e3-8a29-44f3-a6c4-0bda7dd92808",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "b99a2bf7-cfda-45c8-9c25-2ed4076902d6",
+      "updatedAt": "2026-12-01T12:30:06.473Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "49c996eb-c14b-49d4-bf86-bce2ea1ddcca",
+      "updatedAt": "2026-12-01T13:15:08.632Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
-    "category": "music",
+    "category": "audio",
+    "mediaType": "music",
     "priority": "P2",
     "provider": "Gemini Music",
-    "aspectRatio": "15-25s cue",
-    "resolution": "48 kHz WAV / MP3",
-    "background": "Instrumental thuần túy · không lời/giọng hát",
-    "styleLock": "Aetheria UI & Event Musical Identity",
-    "palette": [
-      "#131822",
-      "#E9C46A",
-      "#40C9E8"
-    ],
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "15–25 second one-shot",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
     "references": [],
-    "workflowNotes": "Nhạc nền riêng cho màn hình/sự kiện (15-25s cue). So sánh âm lượng thực tế để không lấn tiếng SFX bấm nút UI.",
+    "workflowNotes": "Shared motif: a rising fourth call answered by a short falling two-step response. Menu and map loops never include Warden phase escalation.",
     "checklist": [
-      "Thuần nhạc cụ 100%, không có giọng hát hay SFX giao diện trộn sẵn.",
-      "Âm sắc dịu, dễ chịu khi lặp lại lâu ở màn hình menu.",
-      "Đoạn mở đầu và đuôi sạch, không rè/clipping."
-    ]
+      "Original instrumental with no vocals, lyrics, chanting or spoken word.",
+      "The motif resolves once and leaves a clean tail.",
+      "No third-party melody, no sound effects, no abrupt cutoff.",
+      "Meets the stated loudness and format."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-EVOLUTION"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "15–25 second one-shot, stereo WAV, 48 kHz 24-bit, -16 LUFS integrated and -1 dBTP, clean resolved tail.",
+    "processing": "Select the ascension phrase, preserve its resolved tail, and trigger once on the earned form announcement.",
+    "sourceFile": "evolution-ascension-cue.wav",
+    "destination": "assets/creative/audio/evolution-ascension-cue/image.wav",
+    "reuseJustification": null
   }
 }

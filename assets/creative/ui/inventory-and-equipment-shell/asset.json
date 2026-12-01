@@ -1,37 +1,88 @@
 {
-  "name": "UI · Inventory Grid & Core/Rune/Aegis Sockets",
-  "prompt": "Design a clean 16:9 static Inventory and Artifact Equipment UI layout on a flat deep slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) UI language. On the left half, construct an inventory window featuring four blank top category tab headers and a neat four-by-four grid of empty square item frames with clean beveled borders. On the right half, render an upper Equipment Triad showing three interconnected blank Artifact sockets with distinct outer silhouettes—a circular Core socket at top, a diamond Rune socket at bottom-left, and a shield-shaped Aegis socket at bottom-right—linked by thin glowing cyan trace lines. Below the triad, place a clean two-column comparison and upgrade panel shell with two empty stat wells, a central gold upgrade arrow emblem, and one blank bottom action button plate. Negative constraints: no items inside slots, no text, no stat numbers, no currency digits, and no watermark.",
-  "revision": "631d401c-d61b-4c94-915e-7bf500c38297",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Inventory and artifact equipment shell",
+  "prompt": "Design a clean 16:9 static Inventory and Artifact Equipment UI layout on a flat deep slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) UI language. On the left half, construct an inventory window featuring four blank top category tab headers and a neat four-by-four grid of empty square item frames with clean beveled borders. On the right half, render an upper Equipment Triad showing three interconnected blank Artifact sockets with distinct outer silhouettes—a circular Core socket at top, a diamond Rune socket at bottom-left, and a shield-shaped Aegis socket at bottom-right—linked by thin glowing cyan trace lines. Below the triad, place a clean two-column comparison and upgrade panel shell with two empty stat wells, a central gold upgrade arrow emblem, and one blank bottom action button plate. Negative constraints: no items inside slots, no text, no stat numbers, no currency digits, and no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/inventory-and-equipment-shell\nRequirements: REQ-UI-INVENTORY (Inventory and Artifact equipment)\nPurpose: Inventory and artifact equipment shell — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: inventory-and-equipment-shell.png → assets/creative/ui/inventory-and-equipment-shell/image.png\nPriority: P1",
+  "revision": "4a8fc35d-d308-4f7c-b412-5d5d427442b4",
+  "updatedAt": "2026-12-01T13:26:20.922Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "631d401c-d61b-4c94-915e-7bf500c38297",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "3d343590-e702-4fce-abeb-90ce44bb8395",
+      "updatedAt": "2026-12-01T12:30:06.456Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "28bb5e62-0957-438a-9d8c-ea4022649aa3",
+      "updatedAt": "2026-12-01T13:15:08.609Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
-    "category": "items",
-    "priority": "P2",
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "Giao diện tách nền #131822",
-    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
       "#1F2735",
-      "#ECC987",
       "#38BDF8",
-      "#94A3B8"
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
       }
     ],
-    "workflowNotes": "Bao gồm lưới túi đồ bên trái, cụm 3 ổ trang bị Core / Rune / Aegis ở giữa-trên và bảng so sánh/nâng cấp ở bên phải.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "3 ổ Core (tròn), Rune (thoi), Aegis (khiên) có hình dáng phân biệt rõ.",
-      "Ô lưới túi đồ đều đặn, sạch sẽ, không vẽ sẵn icon vật phẩm.",
-      "Không có chỉ số +HP/+ATK hay chữ mẫu."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-INVENTORY"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "inventory-and-equipment-shell.png",
+    "destination": "assets/creative/ui/inventory-and-equipment-shell/image.png",
+    "reuseJustification": null
   }
 }

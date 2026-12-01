@@ -1,39 +1,87 @@
 {
-  "name": "Boss · Stormdiadem 4x2 Combat Action Sheet",
-  "prompt": "Using the attached Stormdiadem master concept as the exact anatomical model, create a clean 16:9 4-by-2 (eight-frame) anchored Boss combat action sheet facing LEFT toward allied Pets over a uniform deep charcoal studio backdrop (#1A1E28) with zero grid lines or borders. Maintain identical heavy-bottomed Boss scale, imposing radial storm-construct guardian with coiled copper arms and a brushed chrome insulator diadem, and exact palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF, #CBD5E1, #4C2A85) across all eight well-padded cells: Top row (Left to Right): (1) steady radial diadem hum & coil hover; (2) coiled copper arms pulled back charging violet static; (3) forward twin-coil discharge lunge left; (4) phase-2 flared chrome diadem lightning corona. Bottom row (Left to Right): (5) crossed copper-coil guard recoil; (6) staccato static jolt knockback; (7) slumped diadem dip; (8) de-energized grounded coil defeat settle. Keep every pose completely inside its cell over a consistent bottom-center ground anchor and keep rim-light aura subordinate so silhouettes read crisply at 512 pixels. Negative constraints: no human face, no held weapons, no grid divider lines, no frame numbers, no text, and no watermark.",
-  "revision": "b732393b-6a46-4c4c-9e28-4a1df3d84bfa",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Stormdiadem phase attack clips",
+  "prompt": "Canonical Boss ID stormcoil-fields-warden. Phase I committed Phase I attack uses its committed target. Phase II committed Phase II attack uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Draw the exact approved Warden forms, three-quarter front facing left. Fixed scale, feet or hover pivot (50%, 92%), 8% bottom and 6% side clearance. Render character only with no sparks, projectiles, telegraphs or scenery. Exact 6×2 grid, 3072×1024 source PNG, twelve 512×512 cells. Read each row independently, left to right. Phase I attack: neutral standby, anticipation, coil lightning lash that snaps across the floor contact pose, follow-through, recovery, standby. Phase II attack: neutral standby, charge, storm crown discharge that branches into three bolts contact pose, follow-through, recovery, standby. Keep the original limbs, crown, face and materials in every frame. No motion blur, grid lines, mixed backgrounds, frame numbers or watermark. Use the first attack pose as a standby hold for its matching phase.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/stormcoil-fields-stormdiadem-combat-sheet\nRequirements: REQ-WARDEN-FORM-stormcoil-fields-warden-1 (Stormdiadem Form 1); REQ-WARDEN-FORM-stormcoil-fields-warden-2 (Stormdiadem Form 2); REQ-WARDEN-stormcoil-fields (Stormdiadem Warden combat presentation)\nPurpose: Stormdiadem phase attack clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-stormdiadem.png (asset bosses/stormcoil-fields-stormdiadem-key-art) — Stormdiadem approved key art: Phase I identity and materials\n  [2] assets/creative/bosses/stormcoil-fields-stormdiadem-phase2/image.png (asset bosses/stormcoil-fields-stormdiadem-phase2) — Stormdiadem approved Phase II plate: Phase II identity and transformation\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Combat composition: Boss size and fixed camera only\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/stormcoil-fields-stormdiadem-key-art\n  - bosses/stormcoil-fields-stormdiadem-phase2\nAspect ratio: 3:1 · Resolution/duration: 3072x1024\nTechnical output: Exact 6×2 grid, 3072×1024 source PNG, twelve 512×512 cells. Read each row independently, left to right. Phase I attack: neutral standby, anticipation, coil lightning lash that snaps across the floor contact pose, follow-through, recovery, standby. Phase II attack: neutral standby, charge, storm crown discharge that branches into three bolts contact pose, follow-through, recovery, standby. Use straight alpha after keying. Use 10 fps one-shots, hold the last transformation or defeat pose, and preserve the two phase standby poses.\nBackground / alpha: straight alpha preferred or a single key color absent from both approved forms\nProcessing after download: Retain the provider file. Slice evenly, preserve the pivot and export 384 px runtime cells. Preview each row at 720p. Reduced motion selects standby, contact, reveal or defeat hold with timing driven by the committed event.\nAcceptance criteria:\n  - Exact phase identities and row order.\n  - Distinct contacts, stable pivot and readable final holds.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: stormcoil-fields-stormdiadem-combat-sheet.png → assets/creative/bosses/stormcoil-fields-stormdiadem-combat-sheet/image.png\nPriority: P3",
+  "revision": "8e811b98-f6ef-4f4c-8148-307e69af07f9",
+  "updatedAt": "2026-12-01T13:15:08.575Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "b732393b-6a46-4c4c-9e28-4a1df3d84bfa",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "74606ab2-a0e3-4671-ad80-8b01e8c46aa5",
+      "updatedAt": "2026-12-01T12:30:06.434Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "bosses",
-    "priority": "P2",
+    "mediaType": "image",
+    "priority": "P3",
     "provider": "Gemini Image",
-    "aspectRatio": "16:9",
-    "resolution": "1920x1080",
-    "background": "Lưới 4x2 (8 frame) quay mặt sang trái trên nền #1A1E28",
-    "styleLock": "Luminous Tamer · Boss 4x2 Combat Action Sheet (Stormdiadem)",
+    "aspectRatio": "3:1",
+    "resolution": "3072x1024",
+    "background": "straight alpha preferred or a single key color absent from both approved forms",
+    "styleLock": null,
     "palette": [
-      "#2B1B33",
-      "#F2A93B",
-      "#FFE066",
-      "#7A5CFF",
-      "#CBD5E1",
-      "#4C2A85",
-      "#1A1E28"
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/boss-stormdiadem.png",
-        "label": "Stormdiadem Master Concept",
-        "role": "Giữ đồng nhất 100% giải phẫu Boss qua cả 8 ô"
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-stormdiadem.png",
+        "label": "Stormdiadem approved key art",
+        "role": "Phase I identity and materials",
+        "assetId": "bosses/stormcoil-fields-stormdiadem-key-art"
+      },
+      {
+        "assetId": "bosses/stormcoil-fields-stormdiadem-phase2",
+        "path": "assets/creative/bosses/stormcoil-fields-stormdiadem-phase2/image.png",
+        "label": "Stormdiadem approved Phase II plate",
+        "role": "Phase II identity and transformation",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Combat composition",
+        "role": "Boss size and fixed camera only"
       }
     ],
-    "workflowNotes": "Sheet hành động 4×2 quay sang trái (hướng về đội hình người chơi). Đảm bảo tâm đáy giữ nguyên qua cả 8 ô để ghép animation Boss trong Unity.",
+    "workflowNotes": null,
     "checklist": [
-      "Đủ 8 ô (2 hàng × 4 cột): Idle (2), Telegraph/Strike (2), Hit/Stagger (2), Defeat (2).",
-      "Cả 8 ô quay mặt sang trái, tỷ lệ đồ sộ nhất quán, không có đường kẻ lưới.",
-      "Không vẽ mặt người, vũ khí cầm tay hay chữ đánh số ô."
-    ]
+      "Exact phase identities and row order.",
+      "Distinct contacts, stable pivot and readable final holds."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-FORM-stormcoil-fields-warden-1",
+      "REQ-WARDEN-FORM-stormcoil-fields-warden-2",
+      "REQ-WARDEN-stormcoil-fields"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/stormcoil-fields-stormdiadem-key-art",
+      "bosses/stormcoil-fields-stormdiadem-phase2"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Exact 6×2 grid, 3072×1024 source PNG, twelve 512×512 cells. Read each row independently, left to right. Phase I attack: neutral standby, anticipation, coil lightning lash that snaps across the floor contact pose, follow-through, recovery, standby. Phase II attack: neutral standby, charge, storm crown discharge that branches into three bolts contact pose, follow-through, recovery, standby. Use straight alpha after keying. Use 10 fps one-shots, hold the last transformation or defeat pose, and preserve the two phase standby poses.",
+    "processing": "Retain the provider file. Slice evenly, preserve the pivot and export 384 px runtime cells. Preview each row at 720p. Reduced motion selects standby, contact, reveal or defeat hold with timing driven by the committed event.",
+    "sourceFile": "stormcoil-fields-stormdiadem-combat-sheet.png",
+    "destination": "assets/creative/bosses/stormcoil-fields-stormdiadem-combat-sheet/image.png",
+    "reuseJustification": null
   }
 }

@@ -1,38 +1,106 @@
 {
-  "name": "UI · Common Windows, Tabs, Popups & Controls",
-  "prompt": "Create a clean 16:9 modular UI toolkit sheet on a flat dark slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) interface language. Arrange separated 9-slice-ready components with generous gaps: Top left: one clean rectangular modal dialog shell with chamfered gold-trimmed corners and an ornamental horizontal header divider. Top right: three horizontal tab headers stacked clearly to compare Active (gold/cyan lit), Normal (slate), and Disabled (muted #94A3B8) states, plus a compact dark tooltip card below. Bottom left: three action button plates—Primary Gold (#ECC987), Secondary Cyan-Slate (#1F2735 with #38BDF8 rim), and Destructive Ember-Red (#D8332A)—plus a square close 'X' icon button. Bottom right: one horizontal audio slider track with glowing cyan fill and diamond thumb, and one toggle switch shown in Off and On states. Negative constraints: no text, no placeholder words, no numbers, no overlapping elements, and no watermark.",
-  "revision": "b38b3fcc-4d30-4ecb-9c51-dbb383eed89d",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Common panels, tabs, popups and controls",
+  "prompt": "Create a clean 16:9 modular UI toolkit sheet on a flat dark slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) interface language. Arrange separated 9-slice-ready components with generous gaps: Top left: one clean rectangular modal dialog shell with chamfered gold-trimmed corners and an ornamental horizontal header divider. Top right: three horizontal tab headers stacked clearly to compare Active (gold/cyan lit), Normal (slate), and Disabled (muted #94A3B8) states, plus a compact dark tooltip card below. Bottom left: three action button plates—Primary Gold (#ECC987), Secondary Cyan-Slate (#1F2735 with #38BDF8 rim), and Destructive Ember-Red (#D8332A)—plus a square close 'X' icon button. Bottom right: one horizontal audio slider track with glowing cyan fill and diamond thumb, and one toggle switch shown in Off and On states. Negative constraints: no text, no placeholder words, no numbers, no overlapping elements, and no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/common-panels-tabs-popups\nRequirements: REQ-UI-COMMON (Common UI components)\nPurpose: Common panels, tabs, popups and controls — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] assets/creative/ui/main-lobby/image.png (asset ui/main-lobby) — Approved static lobby screen: Spacing and component placement. If the dashboard lists this dependency as reused, attach artifacts/asset-factory/04_UI/ui-lobby/r01-original.png in place of that PNG.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - ui/main-lobby\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: common-panels-tabs-popups.png → assets/creative/ui/common-panels-tabs-popups/image.png\nPriority: P2",
+  "revision": "efeb3279-99c1-4cae-af5b-431f80d77fa2",
+  "updatedAt": "2026-12-01T13:26:20.923Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "b38b3fcc-4d30-4ecb-9c51-dbb383eed89d",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "91d3ad81-9283-4c63-be8a-2d452b2451d3",
+      "updatedAt": "2026-12-01T12:30:06.457Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "53e00e66-ad76-45f6-84b9-be19b5632fc9",
+      "updatedAt": "2026-12-01T13:15:08.612Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "ed08194f-b0fa-47eb-a024-40e88e8169e2",
+      "updatedAt": "2026-12-01T13:20:07.614Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "ui",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "Bảng thành phần tách rời trên nền #131822",
-    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
       "#1F2735",
-      "#ECC987",
       "#38BDF8",
-      "#94A3B8",
-      "#D8332A"
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "assetId": "ui/main-lobby",
+        "path": "assets/creative/ui/main-lobby/image.png",
+        "label": "Approved static lobby screen",
+        "role": "Spacing and component placement",
+        "library": true,
+        "alternatePath": "artifacts/asset-factory/04_UI/ui-lobby/r01-original.png"
       }
     ],
-    "workflowNotes": "Dùng làm kit 9-slice trong Unity: khung cửa sổ, thanh chia, tab thường/chọn/khoá, nút xác nhận/huỷ, tooltip, thanh trượt và công tắc.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "Các thành phần bố trí gọn, tách rời để cắt 9-slice dễ dàng.",
-      "Thấy rõ 3 trạng thái tab và nút: bình thường, đang chọn, vô hiệu.",
-      "Không có chữ mẫu, tiêu đề hay giá trị số trên thanh trượt."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-COMMON"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "ui/main-lobby"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "common-panels-tabs-popups.png",
+    "destination": "assets/creative/ui/common-panels-tabs-popups/image.png",
+    "reuseJustification": null
   }
 }

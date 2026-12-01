@@ -1,39 +1,35 @@
 # Aetheria Asset Dashboard
 
-Từ thư mục gốc của repo, chạy:
+Start the local dashboard from the repository root.
 
 ```sh
 docker compose --env-file .env -f infra/compose/assets.yml up -d --build
 ```
 
-Mở [Asset Dashboard](http://127.0.0.1:8769/). Nếu dùng cổng khác, đặt
-`ASSET_DASHBOARD_PORT` khi chạy Compose và mở địa chỉ tương ứng.
-Trên Linux, người dùng có UID/GID khác 1000 có thể đặt
-`ASSET_DASHBOARD_UID=$(id -u) ASSET_DASHBOARD_GID=$(id -g)` khi chạy Compose.
+Open [Asset Dashboard](http://127.0.0.1:8769/). For another loopback port,
+set `ASSET_DASHBOARD_PORT`. Set `ASSET_DASHBOARD_UID` and
+`ASSET_DASHBOARD_GID` if your Linux account uses IDs other than 1000.
 
-1. Bấm **Tạo prompt asset**, chọn thư mục gốc hoặc thư mục đã có trong
-   `assets/creative/`. **Tạo thư mục con** tạo thư mục ngay dưới lựa chọn hiện tại.
-2. Nhập ID, tên và prompt. Chọn ảnh PNG, JPEG hoặc WebP nếu có. Giới hạn ảnh
-   là 20 MiB và 32 megapixel.
-3. **Lưu và đồng bộ S3** ghi `asset.json` và ảnh vào thư mục của asset.
-   Nếu có ảnh, dashboard tải ảnh lên bucket từ `S3_*` trong `.env` và đọc
-   lại từ bucket để so sánh nội dung. Với prompt chưa có ảnh, thao tác chỉ ghi
-   `asset.json`.
-4. Chọn một asset trong thư viện để chỉnh prompt hoặc thay ảnh. Ảnh thay
-   thế phải cùng định dạng để giữ nguyên đường dẫn. Mỗi nội dung ảnh có một
-   khóa S3 riêng theo SHA-256. Dashboard hiển thị khóa của bản đã xác minh.
-5. Nếu S3 báo lỗi, file vẫn có trong repo. Chọn **Đồng bộ lại S3** để gửi lại
-   ảnh hiện tại mà không cần chọn file lần nữa.
+1. Filter by **Sẵn sàng** to find jobs whose approved dependencies are clear.
+   An existing asset in **Duyệt để tái sử dụng** can be reviewed before
+   generating a replacement. Use **Sao chép prompt** and attach the exact
+   listed references in the provider conversation.
+2. Add PNG, JPEG, WebP, WAV, MP3, OGG, MP4 or WebM up to 64 MiB. Catalog
+   image jobs require PNG to keep dependent references stable. Save locally
+   with **Lưu cục bộ**. The dashboard retains original bytes, provider
+   filename, SHA-256, reference paths and the operator's provenance note.
+3. Review the current version with **Lưu quyết định**. Use owner comments
+   for revision notes. A changed prompt or new upload requires a new
+   review. **Lịch sử phiên bản** shows previous revisions.
+4. Use **Đồng bộ S3** only for files authorized for the configured private
+   bucket. Sync verifies an exact readback and leaves the review decision
+   unchanged.
+5. Use **Xuất manifest** to download coverage, production status, reuse,
+   review, provenance and revision data. The manifest includes private
+   relative paths and owner notes.
 
-Repo nhận các tệp trong working tree. Hãy xem lại trước khi stage hoặc commit.
-Các phiên bản S3 được lưu trong tiền tố `assets/creative/` với yêu cầu ghi và
-đọc object. Hãy dùng bucket riêng tư trong `.env`.
-
-**Thư viện sản xuất cũ** mở dashboard thủ công trong
-`artifacts/asset-factory/` nếu checkout có thư viện đó. Compose gắn thư mục cũ
-ở chế độ chỉ đọc. Tiến độ riêng của dashboard cũ dùng bộ nhớ trình duyệt.
-
-```sh
-docker compose --env-file .env -f infra/compose/assets.yml logs dashboard
-docker compose --env-file .env -f infra/compose/assets.yml down
-```
+The prior factory stays read-only. Local originals live in each asset's
+`originals/` directory. The `image.<ext>` file is the current upload alias.
+Older local prompt snapshots live in `revisions/`. Provider originals and
+owner reviews require their own private backup. Review source Git changes
+before staging `asset.json` files that contain local edits or decisions.

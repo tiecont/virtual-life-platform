@@ -1,0 +1,74 @@
+{
+  "name": "Foamcurl Form II skill icons",
+  "prompt": "Create a clean 2-by-2 form-skill icon sheet for Pet ID water-foamcurl, Form ID water-foamcurl-form-ii in Aetheria: Soulbound, on a flat deep charcoal field (#1A1E28) with generous padding and no divider lines. Identity lock — attach the approved Form II master and use only its published materials, regalia motif and canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE). Top-left — water-foamcurl-riptide-lance (damage on boss: a directed hit with a distinct contact point). Top-right — water-foamcurl-tidal-bulwark (buff on self-actor: a close protective or empowering ring at the affected actor). Bottom-left — leave this cell flat #1A1E28. Bottom-right — leave this cell flat #1A1E28. Crisp three-value anime-fantasy icon craft, upper-left lighting, silhouettes readable at 32 px. Negative constraints: no divider lines, no text, no cooldown numbers, no board jewels, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/water-foamcurl-form-ii-skills\nRequirements: REQ-FORM-water-foamcurl-form-2 (Foamcurl Form II); REQ-SKILL-water-foamcurl-riptide-lance (Riptide Lance); REQ-SKILL-water-foamcurl-tidal-bulwark (Tidal Bulwark)\nPurpose: Foamcurl Form II skill icons — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii/image.png (asset pets/pilot-rank-b/water-foamcurl-form-ii) — Foamcurl Form II approved master: Regalia and material authority for the icons\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/water-foamcurl-form-ii\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque tiles, sRGB, no alpha required, no text.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles; bind the nonempty cells to the named candidate Skill IDs in reading order; inherit all unchanged art from the base kit; inspect at 64 px and 32 px.\nAcceptance criteria:\n  - Each named form Skill is identifiable by its effect silhouette at 32 px.\n  - Unused cells are empty and the unchanged skills reuse their existing art.\n  - The form regalia materials are visible in every icon.\n  - No text, cooldown number, divider, board jewel or watermark.\nReject if: A generic elemental glyph set, the base-form palette only, a fourth invented Skill, text or divider lines.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-foamcurl-form-ii-skills.png → assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii-skills/image.png\nPriority: P1",
+  "revision": "f8dbc0eb-d3ea-432e-8240-a3cc244fc1dd",
+  "updatedAt": "2026-12-01T13:15:08.375Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "d7346755-6e51-4ef0-b1d1-b346ac65d8f6",
+      "updatedAt": "2026-12-01T12:30:06.376Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · form skill glyphs",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "assetId": "pets/pilot-rank-b/water-foamcurl-form-ii",
+        "path": "assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii/image.png",
+        "label": "Foamcurl Form II approved master",
+        "role": "Regalia and material authority for the icons",
+        "library": true
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Each named form Skill is identifiable by its effect silhouette at 32 px.",
+      "Unused cells are empty and the unchanged skills reuse their existing art.",
+      "The form regalia materials are visible in every icon.",
+      "No text, cooldown number, divider, board jewel or watermark."
+    ],
+    "requirementIds": [
+      "REQ-FORM-water-foamcurl-form-2",
+      "REQ-SKILL-water-foamcurl-riptide-lance",
+      "REQ-SKILL-water-foamcurl-tidal-bulwark"
+    ],
+    "requirement": "REQ-FORM",
+    "dependsOn": [
+      "pets/pilot-rank-b/water-foamcurl-form-ii"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque tiles, sRGB, no alpha required, no text.",
+    "processing": "Slice into four 512 px tiles; bind the nonempty cells to the named candidate Skill IDs in reading order; inherit all unchanged art from the base kit; inspect at 64 px and 32 px.",
+    "sourceFile": "water-foamcurl-form-ii-skills.png",
+    "destination": "assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii-skills/image.png",
+    "reuseJustification": null
+  }
+}

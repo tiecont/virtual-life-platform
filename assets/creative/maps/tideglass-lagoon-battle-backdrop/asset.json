@@ -1,46 +1,93 @@
 {
-  "name": "Map · Tideglass Lagoon Battle Backdrop (Water)",
-  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Tideglass Lagoon in gentle luminous anime-fantasy style. At lower left, place a smooth wet-limestone tideglass causeway shelf with a low shell rail offering clear footing for allied Pets. At lower right, mirror it with a broader elevated coral-antler tidal rotunda framed by pearl pylons and sculpted reef fans to stage the opposing Boss. Between both shelves, paint a serene sheltered aquamarine tidal pool (#0C2C4A deep ink fading to #1B72C9 and #40C9E8) kept calm and low in contrast across the middle two-fifths with only sparse, soft pale-mint caustic rings (#A8F2DE) near the shores so Match-3 jewel symbols never clash with busy water glare. Use crisp morning sunlight from the upper left, differentiating wet enamel water, warm pearl limestone, and translucent sea glass. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no UI, no portals, no text, and no watermark.",
-  "revision": "f97a7b18-a4a5-48fb-9f05-88f1461d7ac7",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Tideglass Lagoon battle backdrop",
+  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Tideglass Lagoon in gentle luminous anime-fantasy style. At lower left, place a smooth wet-limestone tideglass causeway shelf with a low shell rail offering clear footing for allied Pets. At lower right, mirror it with a broader elevated coral-antler tidal rotunda framed by pearl pylons and sculpted reef fans to stage the opposing Boss. Between both shelves, paint a serene sheltered aquamarine tidal pool (#0C2C4A deep ink fading to #1B72C9 and #40C9E8) kept calm and low in contrast across the middle two-fifths with only sparse, soft pale-mint caustic rings (#A8F2DE) near the shores so Match-3 jewel symbols never clash with busy water glare. Use crisp morning sunlight from the upper left, differentiating wet enamel water, warm pearl limestone, and translucent sea glass. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no UI, no portals, no text, and no watermark.\n\nCATALOG DIRECTION. Use top-left origin on the 1920×1080 composition. Ally ground anchor x18% y91%, opponent ground anchor x86% y90%. Keep the board opening x32–68% y14–73% calm and matte. Keep mirrored top bars clear at x0–36% and x63–100%, y0–18%, plus status rows below to y23%. Preserve the vertical allied portrait rail at x0.5–9% y23–63% and the four card wells at x26–74% y73–98%. Keep landmarks and glare away from the rails, ground anchors and character silhouette.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: maps/tideglass-lagoon-battle-backdrop\nRequirements: REQ-MAP-tideglass-lagoon (Tideglass Lagoon battle environment); REQ-MAP-SELECTION-tideglass-lagoon (Tideglass Lagoon menu and encounter crop)\nPurpose: Tideglass Lagoon battle backdrop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/tideglass-lagoon.png — Tideglass Lagoon approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/01_REFERENCES/map-concepts/tideglass-lagoon-battle-concept.webp — Tideglass Lagoon battle concept: Supporting battle layout and lighting study\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, complete painted background with no characters or UI, board safe area detail-free.\nBackground / alpha: complete painted background, no transparency\nProcessing after download: Overlay the approved composition guide; verify the two ground anchors, board safe area and HUD clearance at 1920x1080 and 1280x720; darken the board backing if any detail competes with jewels; record sha256.\nAcceptance criteria:\n  - Allied landing, board backing and Boss dais are all present in one natural composition.\n  - Board safe area is low-contrast and free of faces, props and lettering.\n  - HUD and skill-card zones remain calm and uncluttered.\n  - Matches the approved master-combat composition and the map identity.\n  - No characters, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: tideglass-lagoon-battle-backdrop.png → assets/creative/maps/tideglass-lagoon-battle-backdrop/image.png\nPriority: P1",
+  "revision": "0aa7abde-301a-462e-aa28-a2dad49c16f0",
+  "updatedAt": "2026-12-01T13:26:20.909Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "f97a7b18-a4a5-48fb-9f05-88f1461d7ac7",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "cbecd956-0795-48d2-bd1b-a5355c68bdd2",
+      "updatedAt": "2026-12-01T12:30:06.440Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "223e798d-fe38-4fc4-bfb4-c12e13569691",
+      "updatedAt": "2026-12-01T13:15:08.601Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "maps",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
-    "resolution": "1920x1080+",
-    "background": "Full-bleed 16:9 nền chiến trường 2.5D góc máy cố định",
-    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Composition",
+    "resolution": "1920x1080",
+    "background": "complete painted background, no transparency",
+    "styleLock": "Luminous Tamer · Tideglass Lagoon environment",
     "palette": [
       "#0C2C4A",
       "#1B72C9",
       "#40C9E8",
-      "#A8F2DE"
+      "#A8F2DE",
+      "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/map-current/tideglass-lagoon.png",
-        "label": "Tideglass Lagoon Current",
-        "role": "Bản đồ hiện tại trong Unity"
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/tideglass-lagoon.png",
+        "label": "Tideglass Lagoon approved map overview",
+        "role": "Location identity, material language and palette"
       },
       {
-        "path": "01_REFERENCES/map-concepts/tideglass-lagoon-battle-concept.webp",
-        "label": "Tideglass Lagoon Battle Concept",
-        "role": "Bố cục bờ san hô & mặt nước chuẩn"
+        "path": "artifacts/asset-factory/01_REFERENCES/map-concepts/tideglass-lagoon-battle-concept.webp",
+        "label": "Tideglass Lagoon battle concept",
+        "role": "Supporting battle layout and lighting study"
       },
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat HUD Contrast Guide",
-        "role": "Kiểm tra vùng trung tâm giữ tương phản thấp cho bàn cờ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
       }
     ],
-    "workflowNotes": "Đính kèm ảnh map hiện tại của Tideglass Lagoon để giữ đúng DNA cảnh quan. Vùng 40% giữa màn hình phải êm và tối/dịu để bàn cờ Match-3 nổi bật.",
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
     "checklist": [
-      "Hai bệ đứng trái (Pet ta) và phải (Boss) rõ ràng, vững chãi.",
-      "Khoảng 40% chính giữa đủ dịu, ít chi tiết gắt để không chọi viên ngọc bàn cờ.",
-      "Không vẽ bàn cờ Match-3, nhân vật, Boss hay HUD vào tranh."
-    ]
+      "Allied landing, board backing and Boss dais are all present in one natural composition.",
+      "Board safe area is low-contrast and free of faces, props and lettering.",
+      "HUD and skill-card zones remain calm and uncluttered.",
+      "Matches the approved master-combat composition and the map identity.",
+      "No characters, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-tideglass-lagoon",
+      "REQ-MAP-SELECTION-tideglass-lagoon"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, complete painted background with no characters or UI, board safe area detail-free.",
+    "processing": "Overlay the approved composition guide; verify the two ground anchors, board safe area and HUD clearance at 1920x1080 and 1280x720; darken the board backing if any detail competes with jewels; record sha256.",
+    "sourceFile": "tideglass-lagoon-battle-backdrop.png",
+    "destination": "assets/creative/maps/tideglass-lagoon-battle-backdrop/image.png",
+    "reuseJustification": null
   }
 }

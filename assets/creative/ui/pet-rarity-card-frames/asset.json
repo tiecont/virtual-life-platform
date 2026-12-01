@@ -1,38 +1,106 @@
 {
-  "name": "UI · Rarity Card Frames (B / A / S / Limited S)",
-  "prompt": "Create four isolated vertical 3:4 Pet rarity card frames lined up side by side with generous spacing on a flat deep midnight-slate background (#131822) for Aetheria: Soulbound. Differentiate all four tiers through both silhouette craftsmanship and exact canonical trim palette, keeping each center portrait well and bottom name strip completely dark and empty: (1) Rank B (far left): clean chamfered dark-slate bezel with simple matte teal corner ticks (#7FE0D0) and understated single rim; (2) Rank A (second): sculpted beveled frame with angled violet-amethyst side wings (#B9A6F2) and a crisp small top diamond notch; (3) Standard S (third): double-stepped luxury bezel with warm luminous gold corner prisms (#E9C46A) and fine cyan inner hairline (#38BDF8); (4) Limited S (far right): ornate white-gold and pearl-ivory crest (#FFF0BE and #E9C46A) crowning the top edge with twin floating side prism fins and subtle inner light refraction. Negative constraints: no Pet portraits, no rank letters 'B/A/S' drawn on the cards, no text, no stars, and no watermark.",
-  "revision": "57fcf949-2457-43f4-886a-94a3fcc8597d",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Rarity card frames (B / A / S / Limited S)",
+  "prompt": "Create four isolated vertical 3:4 Pet rarity card frames lined up side by side with generous spacing on a flat deep midnight-slate background (#131822) for Aetheria: Soulbound. Differentiate all four tiers through both silhouette craftsmanship and exact canonical trim palette, keeping each center portrait well and bottom name strip completely dark and empty: (1) Rank B (far left): clean chamfered dark-slate bezel with simple matte teal corner ticks (#7FE0D0) and understated single rim; (2) Rank A (second): sculpted beveled frame with angled violet-amethyst side wings (#B9A6F2) and a crisp small top diamond notch; (3) Standard S (third): double-stepped luxury bezel with warm luminous gold corner prisms (#E9C46A) and fine cyan inner hairline (#38BDF8); (4) Limited S (far right): ornate white-gold and pearl-ivory crest (#FFF0BE and #E9C46A) crowning the top edge with twin floating side prism fins and subtle inner light refraction. Negative constraints: no Pet portraits, no rank letters 'B/A/S' drawn on the cards, no text, no stars, and no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/pet-rarity-card-frames\nRequirements: REQ-UI-RARITY (Rarity card frames)\nPurpose: Rarity card frames (B / A / S / Limited S) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] assets/creative/ui/main-lobby/image.png (asset ui/main-lobby) — Approved static lobby screen: Spacing and component placement. If the dashboard lists this dependency as reused, attach artifacts/asset-factory/04_UI/ui-lobby/r01-original.png in place of that PNG.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - ui/main-lobby\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: pet-rarity-card-frames.png → assets/creative/ui/pet-rarity-card-frames/image.png\nPriority: P1",
+  "revision": "f9fd4fdf-d136-4cde-a74e-bf1216f37a54",
+  "updatedAt": "2026-12-01T13:26:20.923Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "57fcf949-2457-43f4-886a-94a3fcc8597d",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "cf7a70c6-510f-4ecb-9a4b-520fd200d22e",
+      "updatedAt": "2026-12-01T12:30:06.457Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "e98c402d-cb30-4087-aacc-1bcc49dfc257",
+      "updatedAt": "2026-12-01T13:15:08.611Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "62bbcb56-1cf9-4735-80dc-9d504c65ac98",
+      "updatedAt": "2026-12-01T13:20:07.613Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
-    "category": "collection",
+    "category": "ui",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",
-    "background": "4 khung dọc tách biệt trên nền #131822",
-    "styleLock": "Luminous Tamer · Power Class Trim Hierarchy",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
-      "#7FE0D0",
-      "#B9A6F2",
+      "#1F2735",
+      "#38BDF8",
       "#E9C46A",
       "#FFF0BE",
-      "#38BDF8"
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "assetId": "ui/main-lobby",
+        "path": "assets/creative/ui/main-lobby/image.png",
+        "label": "Approved static lobby screen",
+        "role": "Spacing and component placement",
+        "library": true,
+        "alternatePath": "artifacts/asset-factory/04_UI/ui-lobby/r01-original.png"
       }
     ],
-    "workflowNotes": "Đúng chuẩn Power Class trong art-bible-mvp-wave1.md: B dùng teal #7FE0D0, A dùng violet #B9A6F2, Standard S dùng vàng #E9C46A, Limited S dùng vương miện ngọc-vàng trắng.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "Cả 4 khung phân biệt rõ bằng cấu trúc viền (silhouette-based trim), không chỉ đổi màu.",
-      "Phần giữa để trống hoàn toàn cho ảnh portrait Pet và thanh tên dưới đáy.",
-      "Đúng tông màu chuẩn: B (#7FE0D0), A (#B9A6F2), S (#E9C46A), Limited S (ngọc-vàng trắng)."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-RARITY"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "ui/main-lobby"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "pet-rarity-card-frames.png",
+    "destination": "assets/creative/ui/pet-rarity-card-frames/image.png",
+    "reuseJustification": null
   }
 }

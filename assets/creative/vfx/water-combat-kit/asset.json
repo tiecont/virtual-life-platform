@@ -1,20 +1,42 @@
 {
-  "name": "VFX · Water Combat 2x2 Effect Kit",
-  "prompt": "Paint an isolated 1:1 2-by-2 anime-fantasy Water combat VFX asset sheet centered over a pure solid pitch-black background (#000000) for clean additive and alpha extraction in Unity. Divide cleanly into four equal well-padded quadrants without borders or lines: (Top-left, Tide Charge): swirling wet-enamel water ribbons (#1B72C9 and #40C9E8) and pale mint pearl droplets (#A8F2DE) spiraling into a calm droplet core; (Top-right, Tide Lance): a sleek hydro-jet crescent spear sweeping diagonally upward with sharp sculpted foam edges and crisp dark oceanic depth (#0C2C4A); (Bottom-left, Wave Impact): an outward elliptical splash crown of glassy cyan ribbons and refracted mint caustic droplets with an uncluttered center; (Bottom-right, Healing/Mending Aura): concentric translucent turquoise water rings rising gently like calm fountain ripples around an empty center. Keep every stroke crisp like hand-painted anime liquid enamel with clean dark-to-bright separation. Negative constraints: no characters, no fish, no board tiles, no divider lines, no text, and no watermark.",
-  "revision": "79d3d213-b298-4972-906e-85464593957d",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Water combat VFX kit",
+  "prompt": "Paint an isolated 1:1 2-by-2 anime-fantasy Water combat VFX asset sheet centered over a pure solid pitch-black background (#000000) for clean additive and alpha extraction in Unity. Divide cleanly into four equal well-padded quadrants without borders or lines: (Top-left, Tide Charge): swirling wet-enamel water ribbons (#1B72C9 and #40C9E8) and pale mint pearl droplets (#A8F2DE) spiraling into a calm droplet core; (Top-right, Tide Lance): a sleek hydro-jet crescent spear sweeping diagonally upward with sharp sculpted foam edges and crisp dark oceanic depth (#0C2C4A); (Bottom-left, Wave Impact): an outward elliptical splash crown of glassy cyan ribbons and refracted mint caustic droplets with an uncluttered center; (Bottom-right, Healing/Mending Aura): concentric translucent turquoise water rings rising gently like calm fountain ripples around an empty center. Keep every stroke crisp like hand-painted anime liquid enamel with clean dark-to-bright separation. Negative constraints: no characters, no fish, no board tiles, no divider lines, no text, and no watermark.\n\nCATALOG DIRECTION. Use element-specific decorative textures only. Runtime places cell 1 at the committed normal impact (120 ms hit, 220 ms tail), cell 2 from cast origin along the committed target path (160 ms travel, 100 ms impact, 180 ms decay), cell 3 around each affected actor (180 ms gather and 240 ms fade), cell 4 from Ultimate release to the committed target (160 ms lift, 120 ms contact, 320 ms recovery). Support uses inward or wrapped particles and an icon; no hostile decal on allies. Persistent statuses live in the HUD. Use low-opacity static target marks in reduced motion. Do not obscure the jewels or numbers.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/water-combat-kit\nRequirements: REQ-VFX-ELEMENT-water (Water elemental combat kit)\nPurpose: Water combat VFX kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Effect scale, contrast and board visibility\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px effects on black, additive/screen blend, 0 black level, no characters or UI.\nBackground / alpha: pure black #000000 for additive blending, no alpha required\nProcessing after download: Slice into four effects; verify black levels at 0; set additive blend; document duration, origin, target and reduced-motion substitution; export 512 px and 256 px.\nAcceptance criteria:\n  - Four effects in the fixed order: normal impact, skill burst, guard/shield, ultimate release.\n  - Each effect reads at 256 px and never hides the board grid or HP values at full alpha.\n  - Black background is clean at 0 and the palette matches the element.\n  - No characters, UI, board jewels, text or watermark.\nReject if: A single merged effect, baked characters or jewels, non-black background, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-combat-kit.png → assets/creative/vfx/water-combat-kit/image.png\nPriority: P1",
+  "revision": "9784d38c-bf60-4960-9d78-3bccebf8a221",
+  "updatedAt": "2026-12-01T13:15:08.616Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "79d3d213-b298-4972-906e-85464593957d",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "ec241c59-1250-4ebc-8581-dec61358359f",
+      "updatedAt": "2026-12-01T12:30:06.461Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "vfx",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền đen thuần #000000 (Additive / Screen blend)",
-    "styleLock": "Luminous Tamer · Water VFX 2x2 Sheet",
+    "background": "pure black #000000 for additive blending, no alpha required",
+    "styleLock": "Luminous Tamer · elemental combat VFX",
     "palette": [
-      "#000000",
       "#0C2C4A",
       "#1B72C9",
       "#40C9E8",
@@ -22,16 +44,28 @@
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat HUD Style",
-        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Effect scale, contrast and board visibility"
       }
     ],
-    "workflowNotes": "Lưới 2×2 sạch trên nền #000000 để cắt thành 4 sprite VFX riêng (Charge, Lance, Burst, Aura) trong Unity. Không để các góc chạm mép.",
+    "workflowNotes": "Origin is the acting Pet anchor; target is the opposing anchor. Reduced motion uses a single static impact frame.",
     "checklist": [
-      "Nền đen phẳng đồng nhất, không có đường kẻ chia 4 ô.",
-      "Mỗi ô nằm gọn trong góc phần tư của mình với khoảng đệm xung quanh.",
-      "Không vẽ kèm nhân vật, vũ khí hay chữ."
-    ]
+      "Four effects in the fixed order: normal impact, skill burst, guard/shield, ultimate release.",
+      "Each effect reads at 256 px and never hides the board grid or HP values at full alpha.",
+      "Black background is clean at 0 and the palette matches the element.",
+      "No characters, UI, board jewels, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-VFX-ELEMENT-water"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px effects on black, additive/screen blend, 0 black level, no characters or UI.",
+    "processing": "Slice into four effects; verify black levels at 0; set additive blend; document duration, origin, target and reduced-motion substitution; export 512 px and 256 px.",
+    "sourceFile": "water-combat-kit.png",
+    "destination": "assets/creative/vfx/water-combat-kit/image.png",
+    "reuseJustification": null
   }
 }

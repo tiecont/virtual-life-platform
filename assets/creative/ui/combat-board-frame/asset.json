@@ -1,37 +1,96 @@
 {
-  "name": "UI · Match-3 Combat Board Frame (8x8)",
-  "prompt": "Using the attached top HUD sheet as the material and trim reference, paint one isolated front-on centered square Match-3 board frame for Aetheria: Soulbound. Build a thin, evenly weighted beveled border in midnight-blue slate armor (#131822 to #1F2735) featuring restrained cyan inner edge lighting (#38BDF8), two subtle angled corner caps in warm matte gold (#E6C381 and #ECC987), and crisp bevel depth. Leave the entire square interior completely empty and unobstructed with strictly horizontal and vertical inner edges to frame an 8-by-8 runtime jewel grid. Center the square frame on a uniform pure dark slate backdrop (#131822) with generous empty margins outside all four edges for clean alpha extraction. The silhouette and cyan highlight must read crisply even at 400 pixels wide. Negative constraints: no jewels, no grid lines, no characters, no health bars, no numbers, no letters, no extra side panels, and no watermark.",
-  "revision": "8d1a56e5-18aa-4bbc-922d-1cf64ef1c46e",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "8x8 combat board frame",
+  "prompt": "Using the attached top HUD sheet as the material and trim reference, paint one isolated front-on centered square Match-3 board frame for Aetheria: Soulbound. Build a thin, evenly weighted beveled border in midnight-blue slate armor (#131822 to #1F2735) featuring restrained cyan inner edge lighting (#38BDF8), two subtle angled corner caps in warm matte gold (#E6C381 and #ECC987), and crisp bevel depth. Leave the entire square interior completely empty and unobstructed with strictly horizontal and vertical inner edges to frame an 8-by-8 runtime jewel grid. Center the square frame on a uniform pure dark slate backdrop (#131822) with generous empty margins outside all four edges for clean alpha extraction. The silhouette and cyan highlight must read crisply even at 400 pixels wide. Negative constraints: no jewels, no grid lines, no characters, no health bars, no numbers, no letters, no extra side panels, and no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-board-frame\nRequirements: REQ-UI-BOARD (8x8 board frame)\nPurpose: 8x8 combat board frame — Review existing candidate artifacts/asset-factory/13_PROCESSED/ui-combat-board-frame/r02/preview.png first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/combat_top_hud.png (asset reference/combat-top-hud) — Owner-approved top HUD kit: Bar geometry, bevels and rank socket language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/combat-top-hud\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/13_PROCESSED/ui-combat-board-frame/r02/preview.png first. Generate only if it cannot meet this contract.\nSource filename → destination: combat-board-frame.png → assets/creative/ui/combat-board-frame/image.png\nPriority: P1",
+  "revision": "c1703e8e-7c30-4e2a-9bbe-8d1cdf9477e5",
+  "updatedAt": "2026-12-01T13:26:20.922Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "8d1a56e5-18aa-4bbc-922d-1cf64ef1c46e",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "348920ec-c723-43cd-b2fc-2acd35bede51",
+      "updatedAt": "2026-12-01T12:30:06.456Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "87f2a3b5-e155-454e-87dd-f8505bed20ae",
+      "updatedAt": "2026-12-01T13:15:08.609Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "ui",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
-    "aspectRatio": "1:1",
-    "resolution": "1024x1024",
-    "background": "Nền tối phẳng / tách alpha trong & ngoài khung",
-    "styleLock": "Luminous Tamer · Midnight Blue & Cyan Armor Trim",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
       "#1F2735",
       "#38BDF8",
-      "#E6C381",
-      "#ECC987"
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Owner-approved top HUD kit",
+        "role": "Bar geometry, bevels and rank socket language",
+        "assetId": "reference/combat-top-hud"
       }
     ],
-    "workflowNotes": "Đính kèm combat_top_hud.png để Gemini bám đúng ngôn ngữ viền xanh đêm + tia sáng cyan + góc vàng mảnh. Lòng khung phải là hình vuông chuẩn cho bàn cờ 8×8.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "Lòng khung hoàn toàn vuông, 4 cạnh thẳng đứng/nằm ngang chuẩn xác.",
-      "Độ dày viền đều, mảnh, không che lấn diện tích bên trong.",
-      "Đọc rõ cạnh sáng cyan khi thu nhỏ về 400 px; không có ô cờ, chữ hay icon thừa."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-BOARD"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/combat-top-hud"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "combat-board-frame.png",
+    "destination": "assets/creative/ui/combat-board-frame/image.png",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/13_PROCESSED/ui-combat-board-frame/r02/preview.png first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/ui/combat-board-frame"
   }
 }

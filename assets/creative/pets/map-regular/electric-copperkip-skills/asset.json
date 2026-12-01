@@ -1,37 +1,95 @@
 {
-  "name": "Map Pet B · Copperkip 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Copperkip (Electric) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Copperkip's lacquered copper dome cap and ceramic insulators subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): curved lacquered copper insulator plates locked inward around a quiet amber coil core; (Top-right — Volt Lance): a razor-sharp zigzagging amber-gold lightning dart edged in deep violet streaking upward-right; (Bottom-left — Voltage Transfer (Rage Transfer)): two copper coil nodes linked by an arched amber-and-violet lightning bridge transferring charge cleanly left to right; (Bottom-right — Volt Storm Crown (Ultimate)): a radial crown of five sharp copper-violet lightning prongs striking downward into a crisp shock ring. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "99093173-efdc-412a-8e1a-c5b7fe646865",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Copperkip skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID electric-copperkip, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard electric-copperkip-guard (Guard) — electric-copperkip-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill electric-copperkip-volt-lance (Volt Lance) — electric-copperkip-volt-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature electric-copperkip-voltage-transfer (Voltage Transfer) — electric-copperkip-voltage-transfer (rage-transfer on lowest-rage-ally: an amber resource ribbon from source to the selected ally); bottom-right Ultimate electric-copperkip-volt-storm-crown (Volt Storm Crown) — electric-copperkip-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/electric-copperkip-skills\nRequirements: REQ-SKILL-electric-copperkip-guard (Guard); REQ-SKILL-electric-copperkip-volt-lance (Volt Lance); REQ-SKILL-electric-copperkip-voltage-transfer (Voltage Transfer); REQ-SKILL-electric-copperkip-volt-storm-crown (Volt Storm Crown)\nPurpose: Copperkip skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/electric-copperkip/image.png (asset pets/map-regular/electric-copperkip) — Copperkip approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/electric-copperkip\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard electric-copperkip-guard; top-right Skill electric-copperkip-volt-lance; bottom-left Signature electric-copperkip-voltage-transfer; bottom-right Ultimate electric-copperkip-volt-storm-crown.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Electric palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: electric-copperkip-skills.png → assets/creative/pets/map-regular/electric-copperkip-skills/image.png\nPriority: P2",
+  "revision": "452aaa56-c437-4d0b-8bad-cedea555da8f",
+  "updatedAt": "2026-12-01T13:15:08.407Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "99093173-efdc-412a-8e1a-c5b7fe646865",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "a0090b17-a8a8-4565-b28d-12a9a06b2dfd",
+      "updatedAt": "2026-12-01T12:30:06.383Z"
+    },
+    {
+      "revision": "f5eb86fd-4beb-473f-bf61-ca3842e8ea72",
+      "updatedAt": "2026-12-01T12:30:39.912Z"
+    },
+    {
+      "revision": "302fe076-cba5-4450-9e97-bfed651eff23",
+      "updatedAt": "2026-12-01T12:30:43.749Z"
+    },
+    {
+      "revision": "6932c11e-61db-4f63-8aef-00d123454ce5",
+      "updatedAt": "2026-12-01T12:30:51.118Z"
+    },
+    {
+      "revision": "afeb63b8-14eb-4307-87a6-6d5a45deb888",
+      "updatedAt": "2026-12-01T12:31:04.653Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Electric)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
-      "#2B1B33",
-      "#F2A93B",
-      "#FFE066",
-      "#7A5CFF",
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4",
       "#1A1E28"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/base-soft.png",
-        "label": "Soft Amorphous Race Base",
-        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+        "assetId": "pets/map-regular/electric-copperkip",
+        "path": "assets/creative/pets/map-regular/electric-copperkip/image.png",
+        "label": "Copperkip approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Copperkip: Guard / Volt Lance / Voltage Transfer (Truyền Nộ đồng đội thấp nhất) / Volt Storm Crown.",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
-      "Phản ánh đúng motif của Copperkip (lacquered copper dome cap and ceramic insulators) và phân biệt rõ bằng hình khối ở 32 px.",
-      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard electric-copperkip-guard; top-right Skill electric-copperkip-volt-lance; bottom-left Signature electric-copperkip-voltage-transfer; bottom-right Ultimate electric-copperkip-volt-storm-crown.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Electric palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-electric-copperkip-guard",
+      "REQ-SKILL-electric-copperkip-volt-lance",
+      "REQ-SKILL-electric-copperkip-voltage-transfer",
+      "REQ-SKILL-electric-copperkip-volt-storm-crown"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/electric-copperkip"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "electric-copperkip-skills.png",
+    "destination": "assets/creative/pets/map-regular/electric-copperkip-skills/image.png",
+    "reuseJustification": null
   }
 }

@@ -1,18 +1,57 @@
 {
-  "name": "Map Pet B · Burrowick 2x2 Skill Icons",
-  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Burrowick (Ground) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Burrowick's broad digging-spade gauntlets and chalk ears subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): interlocking stepped terracotta terrace slabs braced into a solid low dome; (Top-right — Stone Lance): a chiseled chalk-edged ochre rock wedge launching diagonally upward-right; (Bottom-left — Stone Fault Line (Enemy Debuff)): a fractured ochre stone slab split cleanly down the middle by a jagged glowing emerald-jade fissure; (Bottom-right — Stone Continental Slam (Ultimate)): a massive stepped canyon monolith slamming straight down with twin symmetrical ochre dust arcs. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Ground palette (#3E2A18, #C97A3C, #EBC48A, #4FC79A) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
-  "revision": "f754ac9f-6fd6-47be-8591-836a8a533140",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Burrowick skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID ground-burrowick, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard ground-burrowick-guard (Guard) — ground-burrowick-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill ground-burrowick-stone-lance (Stone Lance) — ground-burrowick-stone-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature ground-burrowick-stone-fault-line (Stone Fault Line) — ground-burrowick-stone-fault-line (debuff on boss: a fractured downward mark on the opponent); bottom-right Ultimate ground-burrowick-stone-continental-slam (Stone Continental Slam) — ground-burrowick-stone-continental-slam (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/ground-burrowick-skills\nRequirements: REQ-SKILL-ground-burrowick-guard (Guard); REQ-SKILL-ground-burrowick-stone-lance (Stone Lance); REQ-SKILL-ground-burrowick-stone-fault-line (Stone Fault Line); REQ-SKILL-ground-burrowick-stone-continental-slam (Stone Continental Slam)\nPurpose: Burrowick skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/ground-burrowick/image.png (asset pets/map-regular/ground-burrowick) — Burrowick approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/ground-burrowick\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard ground-burrowick-guard; top-right Skill ground-burrowick-stone-lance; bottom-left Signature ground-burrowick-stone-fault-line; bottom-right Ultimate ground-burrowick-stone-continental-slam.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Ground palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ground-burrowick-skills.png → assets/creative/pets/map-regular/ground-burrowick-skills/image.png\nPriority: P2",
+  "revision": "89103f57-266c-4983-96b3-2816d1d57992",
+  "updatedAt": "2026-12-01T13:15:08.436Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "f754ac9f-6fd6-47be-8591-836a8a533140",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "7f377365-48b7-4b2a-aeaa-a84fbfce8f1c",
+      "updatedAt": "2026-12-01T12:30:06.391Z"
+    },
+    {
+      "revision": "6a9fc04f-af10-40c8-9193-03b55c63acd6",
+      "updatedAt": "2026-12-01T12:30:39.932Z"
+    },
+    {
+      "revision": "a0033679-eafc-476e-b61b-9536c0b35baf",
+      "updatedAt": "2026-12-01T12:30:43.762Z"
+    },
+    {
+      "revision": "4719c601-ebee-476c-a0c2-c88c41f146b9",
+      "updatedAt": "2026-12-01T12:30:51.140Z"
+    },
+    {
+      "revision": "bebfbd15-a4d5-404e-acf0-4048359ce8f0",
+      "updatedAt": "2026-12-01T12:31:04.675Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "pets",
+    "mediaType": "image",
     "priority": "P2",
     "provider": "Gemini Image",
     "aspectRatio": "1:1",
     "resolution": "1024x1024",
-    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
-    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Ground)",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
     "palette": [
       "#3E2A18",
       "#C97A3C",
@@ -22,16 +61,35 @@
     ],
     "references": [
       {
-        "path": "01_REFERENCES/wave1-v2/base-humanoid.png",
-        "label": "Humanoid Race Base",
-        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+        "assetId": "pets/map-regular/ground-burrowick",
+        "path": "assets/creative/pets/map-regular/ground-burrowick/image.png",
+        "label": "Burrowick approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
-    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Burrowick: Guard / Stone Lance / Stone Fault Line (Debuff Boss) / Stone Continental Slam.",
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
     "checklist": [
-      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
-      "Phản ánh đúng motif của Burrowick (broad digging-spade gauntlets and chalk ears) và phân biệt rõ bằng hình khối ở 32 px.",
-      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
-    ]
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard ground-burrowick-guard; top-right Skill ground-burrowick-stone-lance; bottom-left Signature ground-burrowick-stone-fault-line; bottom-right Ultimate ground-burrowick-stone-continental-slam.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Ground palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-ground-burrowick-guard",
+      "REQ-SKILL-ground-burrowick-stone-lance",
+      "REQ-SKILL-ground-burrowick-stone-fault-line",
+      "REQ-SKILL-ground-burrowick-stone-continental-slam"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/ground-burrowick"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "ground-burrowick-skills.png",
+    "destination": "assets/creative/pets/map-regular/ground-burrowick-skills/image.png",
+    "reuseJustification": null
   }
 }

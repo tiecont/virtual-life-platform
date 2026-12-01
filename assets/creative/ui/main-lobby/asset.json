@@ -1,38 +1,89 @@
 {
-  "name": "UI · Main Lobby Screen Vista",
-  "prompt": "Paint a 16:9 static Main Lobby backdrop and subtle layout architecture for Aetheria: Soulbound in luminous anime-fantasy style. On the left-center third, place a sunlit carved limestone sanctuary terrace (#EBC48A) with a broad flat circular pedestal overlooking a tranquil distant vista of sparkling aquamarine channels (#40C9E8) and distant dawn cliffs—leaving generous uncluttered sky and terrace space above the pedestal where a runtime Pet character stands. Across the top edge, integrate subtle translucent midnight-slate header trim (#131822 and #1F2735) with restrained cyan edge seams (#38BDF8) leaving empty left portrait and right currency dock zones. Along the right third, frame the vista with quiet shaded architectural stone and a calm dark-indigo atmospheric zone (#131822) designed to host vertical menu buttons cleanly. Keep upper-left warm sunlight, strong value hierarchy, and clean empty control interiors without baked labels. Negative constraints: no characters, no Pets, no text, no numbers, no baked menu labels, no icons inside empty slots, and no watermark.",
-  "revision": "86776ee3-4cd2-461b-9e43-9d1b72ce140b",
-  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "name": "Main Lobby screen",
+  "prompt": "Paint a 16:9 static Main Lobby backdrop and subtle layout architecture for Aetheria: Soulbound in luminous anime-fantasy style. On the left-center third, place a sunlit carved limestone sanctuary terrace (#EBC48A) with a broad flat circular pedestal overlooking a tranquil distant vista of sparkling aquamarine channels (#40C9E8) and distant dawn cliffs—leaving generous uncluttered sky and terrace space above the pedestal where a runtime Pet character stands. Across the top edge, integrate subtle translucent midnight-slate header trim (#131822 and #1F2735) with restrained cyan edge seams (#38BDF8) leaving empty left portrait and right currency dock zones. Along the right third, frame the vista with quiet shaded architectural stone and a calm dark-indigo atmospheric zone (#131822) designed to host vertical menu buttons cleanly. Keep upper-left warm sunlight, strong value hierarchy, and clean empty control interiors without baked labels. Negative constraints: no characters, no Pets, no text, no numbers, no baked menu labels, no icons inside empty slots, and no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/main-lobby\nRequirements: REQ-UI-MAIN-LOBBY (Main Lobby screen)\nPurpose: Main Lobby screen — Review existing candidate artifacts/asset-factory/04_UI/ui-lobby/r01-original.png first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/04_UI/ui-lobby/r01-original.png first. Generate only if it cannot meet this contract.\nSource filename → destination: main-lobby.png → assets/creative/ui/main-lobby/image.png\nPriority: P1",
+  "revision": "e620df3d-df60-493e-9b77-fb98172494c8",
+  "updatedAt": "2026-12-01T13:26:20.920Z",
   "image": null,
+  "uploads": [],
   "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "86776ee3-4cd2-461b-9e43-9d1b72ce140b",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "c4414f85-cbb3-40dd-be78-c269012ecbbc",
+      "updatedAt": "2026-12-01T12:30:06.453Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "2f32334c-1e5c-49f5-985e-ea72b4081772",
+      "updatedAt": "2026-12-01T13:15:08.607Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
   "meta": {
     "category": "ui",
+    "mediaType": "image",
     "priority": "P1",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
-    "resolution": "1920x1080+",
-    "background": "Full-bleed 16:9 bố cục sảnh chính tĩnh",
-    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
     "palette": [
       "#131822",
       "#1F2735",
-      "#ECC987",
       "#38BDF8",
-      "#EBC48A",
-      "#40C9E8"
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
     ],
     "references": [
       {
-        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
-        "label": "Combat Top HUD",
-        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
       }
     ],
-    "workflowNotes": "Khu vực bên trái là bệ đứng cho Pet đang chọn; dải trên cùng chứa ô hồ sơ/tiền tệ; cột bên phải là vùng tối tĩnh để ghép các nút điều hướng.",
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
     "checklist": [
-      "Bệ đá sáng tự nhiên ở bên trái có không gian thoáng phía trên cho Pet.",
-      "Cột phải đủ tối và tĩnh để đặt menu điều hướng mà không rối chữ.",
-      "Không vẽ sẵn nhân vật, Pet, chữ cái hay con số tài nguyên."
-    ]
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-MAIN-LOBBY"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "main-lobby.png",
+    "destination": "assets/creative/ui/main-lobby/image.png",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/04_UI/ui-lobby/r01-original.png first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/ui/main-lobby"
   }
 }

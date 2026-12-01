@@ -1,0 +1,71 @@
+{
+  "name": "Dawnarchon battle idle loop (4 frames)",
+  "prompt": "Canonical Pet ID light-dawnarchon, Form ID base. Create a clean 2-by-2 four-frame seamless battle idle loop for Dawnarchon, Warden boss, presentation Power Class S Light Pet from Dawn Prism Sanctum in Aetheria: Soulbound. Identity lock — attach the approved identity master and reproduce that exact individual in every cell: Preserve the approved Dawnarchon crown, body and appendages.. This is an animation of the approved master, not a new design or a generic body. Facing screen-right in three-quarter front view at a fixed battle scale. Frames read left-to-right, top-to-bottom: (1) neutral rest; (2) inhale or lift with the core rising about 2%; (3) peak breath with the crest or tail at its widest; (4) exhale returning to frame 1. Use multi-limb scuttle, carapace shift, wing blur and angular joint stops. Each of the four 512 px cells uses the same body scale, same palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) and the same bottom-centre ground anchor with 8% bottom padding and 6% side padding; no limb, wing, cloth or tail may cross a cell boundary. Use a uniform chroma-key magenta background (#FF00FF) with no shadows cast onto it, no grid lines, no dividers and no frame numbers. Three-value anime-fantasy rendering, upper-left key light, silhouette readable at 128 px. Negative constraints: no attack, guard, hit or defeat pose, no new costume, no human face, no held weapon, no scenery, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/wardens/light-dawnarchon-idle\nRequirements: REQ-PET-light-dawnarchon (Dawnarchon (light insectoid))\nPurpose: Dawnarchon battle idle loop (4 frames) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png (asset bosses/dawn-prism-sanctum-dawnarchon-key-art) — Dawnarchon approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/dawn-prism-sanctum-dawnarchon-key-art\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px cells, chroma #FF00FF background, straight alpha after extraction, 6 fps seamless loop.\nBackground / alpha: uniform chroma-key magenta #FF00FF for alpha extraction\nProcessing after download: Slice into four 512 px cells; key #FF00FF at 6–12% tolerance; trim transparent padding uniformly; set pivot 50% width and 92% height; export 512 px source cells and 256 px runtime cells; verify frame 4 to frame 1 continuity.\nAcceptance criteria:\n  - Exactly four equal cells in a 2x2 grid, read left-to-right then top-to-bottom.\n  - All four frames show the same character at the same scale and palette as the approved master.\n  - Frame 4 returns cleanly to frame 1 with no pop in the crest, cloth or tail.\n  - No cell boundary contact, no grid, no cast shadow on the chroma field, no text.\nReject if: A new design or scale drift, a mixed-action sheet, non-looping frames, chroma spill inside the silhouette, grid lines, cropped limbs, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: light-dawnarchon-idle.png → assets/creative/pets/wardens/light-dawnarchon-idle/image.png\nPriority: P2",
+  "revision": "ea259cd7-3da1-4bd4-915c-1df46b70a269",
+  "updatedAt": "2026-12-01T13:20:42.477Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "d0d1bc50-6ba3-42f4-b7d1-3d80d242d0f4",
+      "updatedAt": "2026-12-01T13:15:08.596Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "uniform chroma-key magenta #FF00FF for alpha extraction",
+    "styleLock": "Luminous Tamer · 2.5D battle animation",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#FF00FF"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+      }
+    ],
+    "workflowNotes": "Only the idle loop lives here. Attacks, guard, skill, signature, ultimate and reactions live in the action atlas.",
+    "checklist": [
+      "Exactly four equal cells in a 2x2 grid, read left-to-right then top-to-bottom.",
+      "All four frames show the same character at the same scale and palette as the approved master.",
+      "Frame 4 returns cleanly to frame 1 with no pop in the crest, cloth or tail.",
+      "No cell boundary contact, no grid, no cast shadow on the chroma field, no text."
+    ],
+    "requirementIds": [
+      "REQ-PET-light-dawnarchon"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px cells, chroma #FF00FF background, straight alpha after extraction, 6 fps seamless loop.",
+    "processing": "Slice into four 512 px cells; key #FF00FF at 6–12% tolerance; trim transparent padding uniformly; set pivot 50% width and 92% height; export 512 px source cells and 256 px runtime cells; verify frame 4 to frame 1 continuity.",
+    "sourceFile": "light-dawnarchon-idle.png",
+    "destination": "assets/creative/pets/wardens/light-dawnarchon-idle/image.png",
+    "reuseJustification": null
+  }
+}

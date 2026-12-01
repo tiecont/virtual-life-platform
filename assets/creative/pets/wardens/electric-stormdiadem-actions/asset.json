@@ -1,0 +1,68 @@
+{
+  "name": "Stormdiadem base physical and reaction clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID electric-stormdiadem, Form ID base. Catalog rank S, acquisition rarity map-legendary, presentation class S. Reproduce exactly the attached approved form master. Preserve the approved Stormdiadem crown, body and appendages. Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and no rigid skeleton: gel compression, crest wobble, elastic recoil and a stable core mass. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard electric-stormdiadem-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Use a 12 fps one-shot per row. Normal attack contacts on frame 4. Guard holds frame 3 and defeat holds frame 6. Skip empty cells. When no dedicated idle exists, hold the first Normal Attack frame and apply a shared restrained breathing or floating loop around the unchanged pivot. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/wardens/electric-stormdiadem-actions\nRequirements: REQ-PET-electric-stormdiadem (Stormdiadem (electric amorphous))\nPurpose: Stormdiadem base physical and reaction clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-stormdiadem.png (asset bosses/stormcoil-fields-stormdiadem-key-art) — Stormdiadem approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/stormcoil-fields-stormdiadem-key-art\nAspect ratio: 3:2 · Resolution/duration: 2304x1536\nTechnical output: Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard electric-stormdiadem-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: electric-stormdiadem-actions.png → assets/creative/pets/wardens/electric-stormdiadem-actions/image.png\nPriority: P2",
+  "revision": "ab6982cb-15ac-4775-8650-c989370f0f36",
+  "updatedAt": "2026-12-01T13:27:24.218Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "b1f99244-727a-4b48-95ba-66b1537c02a5",
+      "updatedAt": "2026-12-01T13:15:08.578Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:2",
+    "resolution": "2304x1536",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-stormdiadem.png",
+        "label": "Stormdiadem approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "bosses/stormcoil-fields-stormdiadem-key-art"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-electric-stormdiadem"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "bosses/stormcoil-fields-stormdiadem-key-art"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard electric-stormdiadem-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "electric-stormdiadem-actions.png",
+    "destination": "assets/creative/pets/wardens/electric-stormdiadem-actions/image.png",
+    "reuseJustification": null
+  }
+}
