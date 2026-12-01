@@ -1,0 +1,100 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Dawnpurl base cast clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID light-dawnpurl, Form ID base. Catalog rank B, acquisition rarity map-regular, presentation class B. Reproduce exactly the attached approved form master. The attached Dawnpurl design sheet is the sole reference for this exact individual's face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and two grounded feet, hip and shoulder counter-rotation, readable arm arcs and cloth follow-through. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill light-dawnpurl-ray-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature light-dawnpurl-ray-prism-burst (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate light-dawnpurl-ray-dawn-prism (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Use a 12 fps one-shot per row with frame 4 as contact or release. Runtime applies only the committed target and event. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/light-dawnpurl-casts\nRequirements: REQ-PET-light-dawnpurl (Dawnpurl (light humanoid))\nPurpose: Dawnpurl base cast clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/light-dawnpurl/image.png (asset pets/map-regular/light-dawnpurl) — Dawnpurl approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/light-dawnpurl\nAspect ratio: 2:1 · Resolution/duration: 2304x1152\nTechnical output: Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill light-dawnpurl-ray-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature light-dawnpurl-ray-prism-burst (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate light-dawnpurl-ray-dawn-prism (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: light-dawnpurl-casts.png → assets/creative/pets/map-regular/light-dawnpurl-casts/image.png\nPriority: P2",
+  "revision": "79e66636-dd33-4fd3-9a0a-a798377ae006",
+  "updatedAt": "2026-12-01T13:48:49.315Z",
+  "revisionHistory": [
+    {
+      "revision": "6df76cfc-dc5f-4999-88ff-5a9f2346a354",
+      "updatedAt": "2026-12-01T13:15:08.498Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "a1990eb5-bf0e-4ce8-9a17-3438701a58de",
+      "updatedAt": "2026-12-01T13:27:24.163Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3e29629592ac0f0e5d1a7518ff5e4a880b4b7f3cf058069c2f8f722c185a14f7",
+      "catalogPromptSha256": "3e29629592ac0f0e5d1a7518ff5e4a880b4b7f3cf058069c2f8f722c185a14f7",
+      "mediaSha256": null
+    },
+    {
+      "revision": "ebf95ad6-3a3e-4003-8040-4115b7ed118f",
+      "updatedAt": "2026-12-01T13:41:24.210Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "c62d647c246c5d8df1f0fe74fe18f805743dc5e5f036697e53baec662343e168",
+      "catalogPromptSha256": "c62d647c246c5d8df1f0fe74fe18f805743dc5e5f036697e53baec662343e168",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "2304x1152",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/light-dawnpurl",
+        "path": "assets/creative/pets/map-regular/light-dawnpurl/image.png",
+        "label": "Dawnpurl approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-light-dawnpurl"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/map-regular/light-dawnpurl"
+    ],
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill light-dawnpurl-ray-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature light-dawnpurl-ray-prism-burst (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate light-dawnpurl-ray-dawn-prism (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "light-dawnpurl-casts.png",
+    "destination": "assets/creative/pets/map-regular/light-dawnpurl-casts/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

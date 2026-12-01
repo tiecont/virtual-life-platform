@@ -1,0 +1,99 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Pyrecrown base cast clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID fire-pyrecrown, Form ID base. Catalog rank S, acquisition rarity map-legendary, presentation class S. Reproduce exactly the attached approved form master. Preserve the approved Pyrecrown crown, body and appendages. Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and rooted stance with short weight shifts, frond unfurl and seed-pod recoil. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill fire-pyrecrown-ember-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then unfurl the original leading leaf or branch from the stationary base. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature fire-pyrecrown-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate fire-pyrecrown-blazing-descent (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Use a 12 fps one-shot per row with frame 4 as contact or release. Runtime applies only the committed target and event. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/wardens/fire-pyrecrown-casts\nRequirements: REQ-PET-fire-pyrecrown (Pyrecrown (fire plant))\nPurpose: Pyrecrown base cast clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png (asset bosses/cinder-terraces-pyrecrown-key-art) — Pyrecrown approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/cinder-terraces-pyrecrown-key-art\nAspect ratio: 2:1 · Resolution/duration: 2304x1152\nTechnical output: Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill fire-pyrecrown-ember-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then unfurl the original leading leaf or branch from the stationary base. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature fire-pyrecrown-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate fire-pyrecrown-blazing-descent (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: paused-owner-direction. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner direction: production remains paused.\nSource filename → destination: fire-pyrecrown-casts.png → assets/creative/pets/wardens/fire-pyrecrown-casts/image.png\nPriority: P2",
+  "revision": "9b2f3c13-87c2-4a5a-88db-892fe859682a",
+  "updatedAt": "2026-12-01T13:48:49.382Z",
+  "revisionHistory": [
+    {
+      "revision": "01b50666-0a9b-45f8-b656-f16a638234b5",
+      "updatedAt": "2026-12-01T13:15:08.567Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "20afadc4-9448-4886-8ba7-a040c43db368",
+      "updatedAt": "2026-12-01T13:27:24.212Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "361e818748bbad85989c77d7cecaceb15909aca60fa8b7a0668e7cf197361a01",
+      "catalogPromptSha256": "361e818748bbad85989c77d7cecaceb15909aca60fa8b7a0668e7cf197361a01",
+      "mediaSha256": null
+    },
+    {
+      "revision": "d5ffd5f5-126b-45dd-ade2-01f2cad242d0",
+      "updatedAt": "2026-12-01T13:41:24.388Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f2a47d06fdb33611063e4aae01365c2f34b3d64df1ce7e46447f1712eb8371c5",
+      "catalogPromptSha256": "f2a47d06fdb33611063e4aae01365c2f34b3d64df1ce7e46447f1712eb8371c5",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "2304x1152",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "bosses/cinder-terraces-pyrecrown-key-art"
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-fire-pyrecrown"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "bosses/cinder-terraces-pyrecrown-key-art"
+    ],
+    "productionStatus": "paused-owner-direction",
+    "outputContract": "Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill fire-pyrecrown-ember-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then unfurl the original leading leaf or branch from the stationary base. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature fire-pyrecrown-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate fire-pyrecrown-blazing-descent (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "fire-pyrecrown-casts.png",
+    "destination": "assets/creative/pets/wardens/fire-pyrecrown-casts/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

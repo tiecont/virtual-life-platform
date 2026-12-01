@@ -8,7 +8,7 @@ A production combat view consumes an existing committed gameplay event. Nest aut
 
 ## Hybrid battle direction
 
-Frame the hero and Boss on opposite sides of a fixed arena view. Judge the draw, launch, impact and recovery at normal playing distance. For each morphology, choose the existing 3D mesh, sprite, authored flipbook or combination that reads clearly in motion. Reuse an admitted charge, projectile, impact, persistent status and mixer cue wherever the action calls for the same effect. Reserve portrait cut-ins and changes of arena lighting for major skills. Exploration, Plaza and social spaces keep their 3D presentation.
+Frame the hero and Boss on opposite sides of a fixed arena view. Judge the draw, launch, impact and recovery at normal playing distance. For each morphology, choose the existing 3D mesh, sprite, authored flipbook or combination that reads clearly in motion. Reuse an admitted charge, projectile, impact, persistent status and mixer cue wherever the action calls for the same effect. Reserve portrait cut-ins and changes of arena lighting for major skills. The Full MVP enters combat through the static Main Lobby and menus. Historical private 3D work stays available for the Icarus review route.
 
 The private Pokiwar pack contains 20 silent clips. In clip 01 the grid leaves at about 1.4 seconds, the target flashes at 2.6 seconds and the grid returns around 3.9 seconds. Clip 02 resolves several falls before the attack and counter. In clip 16 the board returns around 4 seconds while the damage number is still visible. Use these beats to check legibility. Keep the pack in the private production workspace and source all game visuals and sound from Aetheria-authorized assets. The major-skill clips establish visual pacing only.
 

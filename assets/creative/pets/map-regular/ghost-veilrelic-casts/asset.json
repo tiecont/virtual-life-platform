@@ -1,0 +1,100 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Veilrelic base cast clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID ghost-veilrelic, Form ID base. Catalog rank A, acquisition rarity map-regular, presentation class A. Reproduce exactly the attached approved form master. The attached Veilrelic design sheet is the sole reference for this exact individual's face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and stacked coils that compress and release, head lead, tail follow-through and a stable central mass. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill ghost-veilrelic-shade-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then extend the head and front of the coil in order. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature ghost-veilrelic-shade-phantom-grasp (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate ghost-veilrelic-shade-void-walker (damage on boss: a directed hit with a distinct contact point). Acting: tighten lower coils and raise the head, then extend the head and front of the coil in order, with a pronounced recovery hold. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Use a 12 fps one-shot per row with frame 4 as contact or release. Runtime applies only the committed target and event. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/ghost-veilrelic-casts\nRequirements: REQ-PET-ghost-veilrelic (Veilrelic (ghost serpentine))\nPurpose: Veilrelic base cast clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/ghost-veilrelic/image.png (asset pets/map-regular/ghost-veilrelic) — Veilrelic approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/ghost-veilrelic\nAspect ratio: 2:1 · Resolution/duration: 2304x1152\nTechnical output: Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill ghost-veilrelic-shade-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then extend the head and front of the coil in order. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature ghost-veilrelic-shade-phantom-grasp (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate ghost-veilrelic-shade-void-walker (damage on boss: a directed hit with a distinct contact point). Acting: tighten lower coils and raise the head, then extend the head and front of the coil in order, with a pronounced recovery hold. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ghost-veilrelic-casts.png → assets/creative/pets/map-regular/ghost-veilrelic-casts/image.png\nPriority: P2",
+  "revision": "d36a0123-5a21-418c-af82-675981b33263",
+  "updatedAt": "2026-12-01T13:48:49.302Z",
+  "revisionHistory": [
+    {
+      "revision": "8ad5a8ee-a9e3-4263-a546-c9ce4da81f40",
+      "updatedAt": "2026-12-01T13:15:08.487Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "3f507688-527a-4d9e-9436-6cf32dfc55e8",
+      "updatedAt": "2026-12-01T13:27:24.157Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "be87bdb7567919aa067eea9e596ebd7c6a184eee35d01daafb53ade29f45ab08",
+      "catalogPromptSha256": "be87bdb7567919aa067eea9e596ebd7c6a184eee35d01daafb53ade29f45ab08",
+      "mediaSha256": null
+    },
+    {
+      "revision": "c25fc41b-4039-4e67-8722-cc3fa24f4a2e",
+      "updatedAt": "2026-12-01T13:41:24.187Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "783a9406d5cd6194d04b231af68bca36466c06bd1c171f48ae330f27f7d5814f",
+      "catalogPromptSha256": "783a9406d5cd6194d04b231af68bca36466c06bd1c171f48ae330f27f7d5814f",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "2304x1152",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/ghost-veilrelic",
+        "path": "assets/creative/pets/map-regular/ghost-veilrelic/image.png",
+        "label": "Veilrelic approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-ghost-veilrelic"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/map-regular/ghost-veilrelic"
+    ],
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill ghost-veilrelic-shade-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then extend the head and front of the coil in order. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature ghost-veilrelic-shade-phantom-grasp (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate ghost-veilrelic-shade-void-walker (damage on boss: a directed hit with a distinct contact point). Acting: tighten lower coils and raise the head, then extend the head and front of the coil in order, with a pronounced recovery hold. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "ghost-veilrelic-casts.png",
+    "destination": "assets/creative/pets/map-regular/ghost-veilrelic-casts/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

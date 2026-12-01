@@ -1,0 +1,89 @@
+{
+  "name": "Adventure world map",
+  "prompt": "Paint an illustrated 16:9 static Adventure World Map for Aetheria: Soulbound in warm luminous anime-fantasy cartography style, viewed from a gentle high isometric angle. Connect six visually unmistakable regions across a lush archipelago and highland continent linked by a subtle glowing stone-and-prism route: (1) Lower-left Cinder Terraces: terraced basalt kilns, glowing ember vents, and charred arches (#D8332A); (2) Mid-left Tideglass Lagoon: turquoise reef shallows, pearl pylons, and curved sandbars (#40C9E8 over #0C2C4A sea); (3) Upper-left Stormcoil Fields: golden wind-swept reed hills dotted with copper coil towers and tiny violet sparks (#F2A93B); (4) Upper-center Lantern Necropolis: misty twilight ridge with ivory bell colonnades and warm floating lanterns (#6C4BD6); (5) Lower-right Ochre Labyrinth: stepped sandstone canyons, chalk-inlaid maze walls, and jade fault fissures (#C97A3C); (6) Upper-right Dawn Prism Sanctum: elevated ivory cliff citadel crowned with refracting prism arches (#FFF0BE). Leave clean open visual node platforms at each region for runtime pins and keep outer borders calm for UI framing. Negative constraints: no text, no region names, no numbers, no UI pins or locks baked in, no characters, and no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/adventure-world-map\nRequirements: REQ-UI-ADVENTURE (Adventure world map)\nPurpose: Adventure world map — Review existing candidate artifacts/asset-factory/04_UI/adventure-world-map/r01-original.png first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/04_UI/adventure-world-map/r01-original.png first. Generate only if it cannot meet this contract.\nSource filename → destination: adventure-world-map.png → assets/creative/ui/adventure-world-map/image.png\nPriority: P1",
+  "revision": "1b1be04f-f0aa-4d2d-bac8-1447e15f99f1",
+  "updatedAt": "2026-12-01T13:26:20.921Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "d3d56f50-8c08-44b9-b9b7-4e68ce4cbe41",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "a7b93398-22e4-485d-b7f7-02946277f880",
+      "updatedAt": "2026-12-01T12:30:06.454Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "0290082b-d9c4-4f17-8855-579850509651",
+      "updatedAt": "2026-12-01T13:15:08.608Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-ADVENTURE"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "adventure-world-map.png",
+    "destination": "assets/creative/ui/adventure-world-map/image.png",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/04_UI/adventure-world-map/r01-original.png first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/ui/adventure-world-map"
+  }
+}

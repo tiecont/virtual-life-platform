@@ -1,0 +1,85 @@
+{
+  "name": "Icarus skill icon sheet (4 published Skills)",
+  "prompt": "Canon Pet ID pet-v3-fire-icarus, Base form. Create a single 2-by-2 illustrated skill icon sheet for Icarus, the Limited S Fire flagship of Aetheria: Soulbound, on a flat deep charcoal field (#1A1E28) with four equal padded quadrants and no divider lines. Identity lock — attach the approved native Icarus master, wing and Phoenix Bow references and use only their approved materials, feather motifs and Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E, #E9C46A). Top-left Guard: a compact wing-and-bow brace. Top-right Ember Lance (pet-v3-fire-icarus-ember-lance): a narrow phoenix-feather fire lance. Bottom-left Ember Solar Flare (pet-v3-fire-icarus-ember-solar-flare): a solar wing arc with a directed impact on the opponent. Bottom-right Ember Phoenix Ascendant (pet-v3-fire-icarus-ember-phoenix-ascendant): a resolving phoenix burst. Crisp three-value anime-fantasy icon craft, silhouettes readable at 32 px. Negative constraints: no text, no numbers, no divider lines, no board jewels, no redesign of Icarus, no watermark. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard pet-v3-fire-icarus-guard (Fire Icarus Guard) — pet-v3-fire-icarus-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill pet-v3-fire-icarus-ember-lance (Fire Icarus Ember Lance) — pet-v3-fire-icarus-ember-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature pet-v3-fire-icarus-ember-solar-flare (Fire Icarus Ember Solar Flare) — pet-v3-fire-icarus-ember-solar-flare (damage on boss: a directed hit with a distinct contact point); bottom-right Ultimate pet-v3-fire-icarus-ember-phoenix-ascendant (Fire Icarus Ember Phoenix Ascendant) — pet-v3-fire-icarus-ember-phoenix-ascendant (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/limited-s/icarus-skills\nRequirements: REQ-SKILL-pet-v3-fire-icarus-guard (Fire Icarus Guard); REQ-SKILL-pet-v3-fire-icarus-ember-lance (Fire Icarus Ember Lance); REQ-SKILL-pet-v3-fire-icarus-ember-solar-flare (Fire Icarus Ember Solar Flare); REQ-SKILL-pet-v3-fire-icarus-ember-phoenix-ascendant (Fire Icarus Ember Phoenix Ascendant)\nPurpose: Icarus skill icon sheet (4 published Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png (asset pets/limited-s/icarus) — Icarus retained identity card: Identity, face and costume authority\n  [2] artifacts/character-production/icarus/references/owner-review-v3/detail_crops/04_wings_open_folded.png — Native wing reference: Feather count, proportion and hinge placement\n  [3] artifacts/character-production/icarus/references/phoenix-bow-native.png — Native Phoenix Bow reference: Bow silhouette and material placement\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/limited-s/icarus\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque tiles, sRGB, no text.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice four tiles in the fixed order; bind Guard, Ember Lance, Ember Solar Flare and Ember Phoenix Ascendant; inspect at 64 px and 32 px.\nAcceptance criteria:\n  - The four published Icarus Skills are each identifiable by silhouette at 32 px.\n  - The approved Icarus materials and Fire palette are used.\n  - No text, numbers, divider lines, board jewels or watermark.\nReject if: A generic fire glyph set, a different character, text or divider lines.\nProduction disposition: blocked-owner-decision. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Approve the Icarus reference set before producing these icons.\nSource filename → destination: icarus-skills.png → assets/creative/pets/limited-s/icarus-skills/image.png\nPriority: P1",
+  "revision": "c7f05d1e-024e-4c47-8963-4968f2a72472",
+  "updatedAt": "2026-12-01T13:15:08.598Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "81f256b9-ad70-4115-9801-3d37cdd41ba8",
+      "updatedAt": "2026-12-01T12:30:06.438Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · Limited S skill glyphs",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png",
+        "label": "Icarus retained identity card",
+        "role": "Identity, face and costume authority",
+        "assetId": "pets/limited-s/icarus"
+      },
+      {
+        "path": "artifacts/character-production/icarus/references/owner-review-v3/detail_crops/04_wings_open_folded.png",
+        "label": "Native wing reference",
+        "role": "Feather count, proportion and hinge placement"
+      },
+      {
+        "path": "artifacts/character-production/icarus/references/phoenix-bow-native.png",
+        "label": "Native Phoenix Bow reference",
+        "role": "Bow silhouette and material placement"
+      }
+    ],
+    "workflowNotes": "Owner H1–H4 gates apply; not counted as completed production while blocked.",
+    "checklist": [
+      "The four published Icarus Skills are each identifiable by silhouette at 32 px.",
+      "The approved Icarus materials and Fire palette are used.",
+      "No text, numbers, divider lines, board jewels or watermark."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-pet-v3-fire-icarus-guard",
+      "REQ-SKILL-pet-v3-fire-icarus-ember-lance",
+      "REQ-SKILL-pet-v3-fire-icarus-ember-solar-flare",
+      "REQ-SKILL-pet-v3-fire-icarus-ember-phoenix-ascendant"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/limited-s/icarus"
+    ],
+    "productionStatus": "blocked-owner-decision",
+    "outputContract": "1024x1024 PNG, four 512 px opaque tiles, sRGB, no text.",
+    "processing": "Slice four tiles in the fixed order; bind Guard, Ember Lance, Ember Solar Flare and Ember Phoenix Ascendant; inspect at 64 px and 32 px.",
+    "sourceFile": "icarus-skills.png",
+    "destination": "assets/creative/pets/limited-s/icarus-skills/image.png",
+    "reuseJustification": null,
+    "ownerDecision": "Approve the Icarus reference set before producing these icons."
+  }
+}

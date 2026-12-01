@@ -1,0 +1,97 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Foamcurl water-foamcurl-form-ii physical and reaction clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID water-foamcurl, Form ID water-foamcurl-form-ii. Catalog rank B, acquisition rarity map-regular, presentation class B. Reproduce exactly the attached approved form master. riptide fin-blades extend from the forearms, a curved bulwark shell plate rises over the back, and two slow tide rings orbit the body in #40C9E8 Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and figure-eight hover, fin fan compression, tail propulsion and a readable splash ribbon. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; tuck the leading fin and pitch around the rigid body core; stronger load; sweep the fins and tail for short horizontal contact; follow through; recover. Guard water-foamcurl-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; turn the protected flank forward and fold the fins close; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; tip away and scull back with the trailing fins; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; lose lift and settle low with fins slack; settle; hold; repeat the exact hold. Use a 12 fps one-shot per row. Normal attack contacts on frame 4. Guard holds frame 3 and defeat holds frame 6. Skip empty cells. When no dedicated idle exists, hold the first Normal Attack frame and apply a shared restrained breathing or floating loop around the unchanged pivot. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Keep the shell rigid. On Tide Lance drive nose-first out of a narrow fin tuck. On Foam Salve open both fins with a gentle rise and hold the shell steady. On Deep Current unwind from a low tilt into a broad fin sweep. For evolved skills follow the exact form row and approved anatomy. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/water-foamcurl-form-ii-actions\nRequirements: REQ-FORM-water-foamcurl-form-2 (Foamcurl Form II)\nPurpose: Foamcurl water-foamcurl-form-ii physical and reaction clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii/image.png (asset pets/pilot-rank-b/water-foamcurl-form-ii) — Foamcurl Form II approved master: Exact identity and regalia for every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/water-foamcurl-form-ii\nAspect ratio: 3:2 · Resolution/duration: 2304x1536\nTechnical output: Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; tuck the leading fin and pitch around the rigid body core; stronger load; sweep the fins and tail for short horizontal contact; follow through; recover. Guard water-foamcurl-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; turn the protected flank forward and fold the fins close; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; tip away and scull back with the trailing fins; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; lose lift and settle low with fins slack; settle; hold; repeat the exact hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-foamcurl-form-ii-actions.png → assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii-actions/image.png\nPriority: P1",
+  "revision": "7ae5ad3c-795f-4f1f-9df3-a3c147b099ac",
+  "updatedAt": "2026-12-01T13:41:23.866Z",
+  "revisionHistory": [
+    {
+      "revision": "8042fce3-f764-4dc7-8a70-c7fb6f1c61fb",
+      "updatedAt": "2026-12-01T12:30:06.376Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f7c6a3ba-90e7-41a6-8079-7a430d423a55",
+      "updatedAt": "2026-12-01T13:15:08.372Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "27fc9e6c-39ba-484f-ab4e-555fa691090d",
+      "updatedAt": "2026-12-01T13:27:24.103Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "d36f5ecddbea53af54fc110f79bd4beb1ff626a624793c807de5783df30b85bc",
+      "catalogPromptSha256": "d36f5ecddbea53af54fc110f79bd4beb1ff626a624793c807de5783df30b85bc",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:2",
+    "resolution": "2304x1536",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE"
+    ],
+    "references": [
+      {
+        "assetId": "pets/pilot-rank-b/water-foamcurl-form-ii",
+        "path": "assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii/image.png",
+        "label": "Foamcurl Form II approved master",
+        "role": "Exact identity and regalia for every frame",
+        "library": true
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-FORM-water-foamcurl-form-2"
+    ],
+    "requirement": "REQ-FORM",
+    "dependsOn": [
+      "pets/pilot-rank-b/water-foamcurl-form-ii"
+    ],
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; tuck the leading fin and pitch around the rigid body core; stronger load; sweep the fins and tail for short horizontal contact; follow through; recover. Guard water-foamcurl-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; turn the protected flank forward and fold the fins close; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; tip away and scull back with the trailing fins; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; lose lift and settle low with fins slack; settle; hold; repeat the exact hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "water-foamcurl-form-ii-actions.png",
+    "destination": "assets/creative/pets/pilot-rank-b/water-foamcurl-form-ii-actions/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

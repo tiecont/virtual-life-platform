@@ -155,14 +155,25 @@ Rules:
 
 ## Unity and presentation
 
-Central Plaza remains a separate social and navigation experience. Active battle uses a dedicated fixed composition with a centered 8×8 board, allied Pet or four compact participant portraits on the left, and the enemy or Boss on the right. Keep HP, resources, active turn, telegraph and skill controls visible at 720p and 1080p. Suppress locomotion, portal interaction and free camera input for the lifetime of the battle. The interactive board is the only checkerboard. Authored character animation and bounded reduced-motion-aware cinematics may play within the scene.
+The Full MVP is a menu-driven match-3 RPG. The static Main Lobby leads to
+Adventure, encounter selection, collection, progression, and cooperative rooms.
+Combat uses the owner-approved fixed composition with a centered 8×8 board,
+an allied Pet on the left and one opponent or Boss on the right. Cooperative
+combat adds four vertical allied portraits with mini HP bars, an active glow,
+and defeated grayscale. Mirror three numeric resource bars across the top.
+Show the countdown as a number, status icons with runtime tooltips, and four
+illustrated skill cards. The approved primary layout excludes visible End Turn
+and x1/x2 controls. Their accessible placement remains an owner presentation
+decision. The voluntary pass, presentation-only speed, and server deadline
+retain their existing behavior.
+
 The 8x8 HUD must remain readable at the target desktop resolutions and provide:
 
 - tile selection, swaps, invalid-swap feedback and cascade/refill feedback;
 - Pet/enemy presentation, HP, Mana, Rage, cooldowns and status;
 - committed enemy telegraph and action preview;
 - normal/skill/Signature/Ultimate controls;
-- combat speed, reduced-motion and flash controls;
+- presentation speed, reduced-motion and flash settings;
 - victory/defeat and reconnect/persistence feedback;
 - collection/Pet profiles, Artifact inventory/equip/comparison, map progression;
 - CDN concept thumbnails with safe fallback when unavailable.
@@ -260,7 +271,7 @@ stat gains. The seen stage is local to the device.
 Coalwhisk is the campaign representative. Foamcurl is the private-duel
 representative, with the base-level Foamcurl/Bellshade benchmark retained. The
 2.5D combat view uses sprite and effect bindings by identity, form and skill.
-Central Plaza and the explorable world stay 3D. Missing form art and skill
+Main Lobby and menus use static 2.5D presentation; combat uses fixed-camera 2.5D. Missing form art and skill
 clips have labeled development fallbacks and remain pending for production.
 
 ### Reference-based private art briefs
@@ -290,10 +301,12 @@ Icarus remains the flagship Limited S. Continue the existing approved modular
 path (hair, costume, accessories, wings, arms, halo, Phoenix Bow) through the
 next H1–H4 owner gate. Do not claim a high-poly unrigged mesh as a production model.
 
-Establish reusable humanoid, quadruped, avian, serpent and floating intake
-profiles. The six maps retain their identities, but Wave A prioritizes **two
-fixed-camera battle backgrounds** (Cinder Terraces/Fire and Tideglass Lagoon/Water) plus the
-Central Plaza social space. Existing walkable arena scenes are DEVELOPMENT_BLOCKOUT references for navigation and regression. Fire establishes the representative playable composition before visual expansion to Water, Stormcoil Fields, Lantern Necropolis, Ochre Labyrinth and Dawn Prism Sanctum.
+The six maps use complete fixed-camera battle plates with shared screen-space
+anchors. Cinder Terraces and Tideglass Lagoon establish the benchmark before
+the remaining four maps. Reuse the battle plates for menu crops. The existing
+walkable scenes remain historical development and regression inputs. The
+[creative catalog](mvp-creative-catalog.md) governs the static lobby, combat,
+art, and media production queue.
 
 Audio foundation: AudioMixer groups for Music, Ambient, SFX, Voice and UI; volume
 settings; battle/boss hooks; environment ambience; tile/attack/impact/shield/

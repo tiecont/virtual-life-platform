@@ -1,0 +1,66 @@
+{
+  "name": "Cinematic · Victory burst",
+  "prompt": "Delivery cue REQ-SFX-CINEMATIC-VICTORY-BURST. Play once on the committed victory burst event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a short celebratory sparkle burst over the victory sting. Transient: 0 ms sparkle. Duration: 500–700 ms. Layers: sparkle burst, soft air, no melody. Decay: smooth 450 ms decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/cinematic/victory-burst\nRequirements: REQ-SFX-CINEMATIC-VICTORY-BURST (Cinematic · Victory burst)\nPurpose: Cinematic · Victory burst — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 500–700 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: victory-burst.wav → assets/creative/sfx/cinematic/victory-burst/image.wav\nPriority: P2",
+  "revision": "1186ec9b-6d79-406b-bfe0-f995de088705",
+  "updatedAt": "2026-12-01T13:26:20.951Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "4cbe94e1-7af7-4786-8200-fc05669e176c",
+      "updatedAt": "2026-12-01T12:30:06.502Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "d2d461b0-a37a-477c-bed9-a64af94597f9",
+      "updatedAt": "2026-12-01T13:15:08.662Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "500–700 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-CINEMATIC-VICTORY-BURST"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "victory-burst.wav",
+    "destination": "assets/creative/sfx/cinematic/victory-burst/image.wav",
+    "reuseJustification": null,
+    "ownerDecision": "Confirm an authorized isolated-audio route.",
+    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+  }
+}

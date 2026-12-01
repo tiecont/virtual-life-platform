@@ -1,0 +1,100 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Pet collection and detail shell",
+  "prompt": "Design one static 1920×1080 Collection shell for Aetheria: Soulbound. Top row: back, Collection title well, search, filter by element and ownership, and sort control with visible focus positions. Left 58%: scrollable four-column roster grid, visible selected and keyboard-focused states, empty and locked placeholders, and enough room for localization. Right 42%: persistent detail pane with empty portrait, name, class and element regions; level and current form; runtime stats; a skill summary, evolution and equipment tabs, and enabled or disabled equip/select action. Show one selected Pet using the detail pane and leave reusable portrait and rarity-frame wells unpainted. The runtime keeps selection and scroll position on return, uses the same grid with a wide detail overlay when space is constrained, and shows a clear empty-filter reset action. Reuse common panels, tabs, buttons, tooltips and existing rarity frames. Deliver only the complete shell and its empty layout wells. Use the Midnight Prism palette with quiet backgrounds, 720p legibility and visible 44 px target areas. No duplicate component kit, Pet art, baked text, prices, number values or watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/collection-and-pet-detail-shell\nRequirements: REQ-UI-COLLECTION (Pet collection and detail)\nPurpose: Pet collection and detail shell — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: collection-and-pet-detail-shell.png → assets/creative/ui/collection-and-pet-detail-shell/image.png\nPriority: P1",
+  "revision": "5d4dabd3-a3d1-4885-955c-83910b53630d",
+  "updatedAt": "2026-12-01T13:41:24.507Z",
+  "revisionHistory": [
+    {
+      "revision": "aae05344-99ad-4512-8ee2-2c09f3c5d976",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "d52672b0-137f-4311-8d47-8e4e8962eac3",
+      "updatedAt": "2026-12-01T12:30:06.455Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "91af5180-43c5-4cf3-ad84-5976cfba7d24",
+      "updatedAt": "2026-12-01T13:15:08.608Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "e0713d4b-e744-48ad-899a-2502a2f2ba2e",
+      "updatedAt": "2026-12-01T13:26:20.921Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f8eab10746e5ac020be03aeaacbc123ad81f842ee54a8dffed779aff461c0912",
+      "catalogPromptSha256": "f8eab10746e5ac020be03aeaacbc123ad81f842ee54a8dffed779aff461c0912",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-COLLECTION"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "collection-and-pet-detail-shell.png",
+    "destination": "assets/creative/ui/collection-and-pet-detail-shell/image.png",
+    "reuseJustification": null
+  }
+}

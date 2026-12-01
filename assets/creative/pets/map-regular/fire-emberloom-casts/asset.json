@@ -1,0 +1,100 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Emberloom base cast clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID fire-emberloom, Form ID base. Catalog rank B, acquisition rarity map-regular, presentation class B. Reproduce exactly the attached approved form master. The attached Emberloom design sheet is the sole reference for this exact individual's face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and heavy planted feet, shoulder-plate lead, visible joint gaps and stone-dust weight shifts. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill fire-emberloom-ember-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then drive one load-bearing plate into the contact line. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature fire-emberloom-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate fire-emberloom-blazing-descent (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Use a 12 fps one-shot per row with frame 4 as contact or release. Runtime applies only the committed target and event. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/fire-emberloom-casts\nRequirements: REQ-PET-fire-emberloom (Emberloom (fire golem))\nPurpose: Emberloom base cast clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/fire-emberloom/image.png (asset pets/map-regular/fire-emberloom) — Emberloom approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/fire-emberloom\nAspect ratio: 2:1 · Resolution/duration: 2304x1152\nTechnical output: Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill fire-emberloom-ember-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then drive one load-bearing plate into the contact line. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature fire-emberloom-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate fire-emberloom-blazing-descent (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-emberloom-casts.png → assets/creative/pets/map-regular/fire-emberloom-casts/image.png\nPriority: P2",
+  "revision": "d3d54f83-f7cc-41d5-a799-ad9860dde81e",
+  "updatedAt": "2026-12-01T13:48:49.216Z",
+  "revisionHistory": [
+    {
+      "revision": "b46e73cb-01e9-4ee7-9a53-a17505dccee7",
+      "updatedAt": "2026-12-01T13:15:08.332Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "30b775d3-15d4-4d48-aaad-43f5cdb52ad4",
+      "updatedAt": "2026-12-01T13:27:24.086Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9cf3da856a8167b482dcc5395981491ae518c0bf00384b458f86b80918fde337",
+      "catalogPromptSha256": "9cf3da856a8167b482dcc5395981491ae518c0bf00384b458f86b80918fde337",
+      "mediaSha256": null
+    },
+    {
+      "revision": "d68205b4-f59f-439b-9949-6b0196811f46",
+      "updatedAt": "2026-12-01T13:41:23.766Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "dfc946bd238c9b1958ccdda39ad0212ddc2c89e98196eea1414b8142b563de78",
+      "catalogPromptSha256": "dfc946bd238c9b1958ccdda39ad0212ddc2c89e98196eea1414b8142b563de78",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "2304x1152",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/fire-emberloom",
+        "path": "assets/creative/pets/map-regular/fire-emberloom/image.png",
+        "label": "Emberloom approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-fire-emberloom"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/map-regular/fire-emberloom"
+    ],
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill fire-emberloom-ember-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then drive one load-bearing plate into the contact line. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature fire-emberloom-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally). Acting: use the established guard, turn the broad protective side forward and widen the support silhouette. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate fire-emberloom-blazing-descent (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "fire-emberloom-casts.png",
+    "destination": "assets/creative/pets/map-regular/fire-emberloom-casts/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

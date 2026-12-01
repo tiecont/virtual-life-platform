@@ -1,0 +1,77 @@
+{
+  "name": "Dawnarchon Phase 2 awakening form",
+  "prompt": "Canonical Boss ID dawn-prism-sanctum-warden. Phase I committed Phase I attack uses its committed target. Phase II committed Phase II attack uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Paint Dawnarchon's Phase 2 Awakened Warden form facing left in a 4:3 studio composition on deep charcoal (#1A1E28), using the approved key art as the exact anatomical base. Preserve the exact silhouette, limb count and crown; show the transformation through the published material change: the broken dawn arch re-aligns and the halo facets open. Keep the glow confined to seams and the core (under 15% of the subject), preserve negative-space gaps, and keep the silhouette crisp at 512 px. Negative constraints: no human face, no held weapon, no environment, no screen-filling storm, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/dawn-prism-sanctum-dawnarchon-phase2\nRequirements: REQ-WARDEN-FORM-dawn-prism-sanctum-warden-2 (Dawnarchon Form 2)\nPurpose: Dawnarchon Phase 2 awakening form — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png (asset bosses/dawn-prism-sanctum-dawnarchon-key-art) — Dawnarchon approved key art: Exact anatomical base; preserve silhouette, limbs and crown\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/dawn-prism-sanctum-dawnarchon-key-art\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, one full-body view facing left, uniform #1A1E28 backdrop.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Compare the silhouette and crown with the key art at 100% and 512 px; confirm the transformation is legible without extra limbs; record the accepted sha256.\nAcceptance criteria:\n  - Same Warden identity, limb count and crown as the approved key art.\n  - The Phase 2 transformation is readable at 512 px through material and crown change, not by a colour wash.\n  - Glow stays subordinate and does not hide the silhouette.\n  - No human face, weapon, environment, text or watermark.\nReject if: A new species or silhouette, extra limbs, a full-screen effect, an environment plate, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: dawn-prism-sanctum-dawnarchon-phase2.png → assets/creative/bosses/dawn-prism-sanctum-dawnarchon-phase2/image.png\nPriority: P3",
+  "revision": "541a3319-3fc9-4674-a6d7-5a551f54f2f5",
+  "updatedAt": "2026-12-01T13:15:08.595Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "e38e252b-03d7-468c-81f9-121731e13f52",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "5082ef06-7bb3-47a2-ba6e-23a2d9da9184",
+      "updatedAt": "2026-12-01T12:30:06.437Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "bosses",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "uniform deep charcoal #1A1E28 studio backdrop",
+    "styleLock": "Luminous Tamer · Warden Phase 2",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#141016",
+      "#F6E7B8",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon approved key art",
+        "role": "Exact anatomical base; preserve silhouette, limbs and crown",
+        "assetId": "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+      }
+    ],
+    "workflowNotes": "Form II identity is presented by this plate plus the combat atlas and telegraph kit.",
+    "checklist": [
+      "Same Warden identity, limb count and crown as the approved key art.",
+      "The Phase 2 transformation is readable at 512 px through material and crown change, not by a colour wash.",
+      "Glow stays subordinate and does not hide the silhouette.",
+      "No human face, weapon, environment, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-FORM-dawn-prism-sanctum-warden-2"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1536x1152 PNG, sRGB 8-bit, one full-body view facing left, uniform #1A1E28 backdrop.",
+    "processing": "Compare the silhouette and crown with the key art at 100% and 512 px; confirm the transformation is legible without extra limbs; record the accepted sha256.",
+    "sourceFile": "dawn-prism-sanctum-dawnarchon-phase2.png",
+    "destination": "assets/creative/bosses/dawn-prism-sanctum-dawnarchon-phase2/image.png",
+    "reuseJustification": null
+  }
+}

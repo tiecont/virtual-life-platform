@@ -1,0 +1,80 @@
+{
+  "name": "Sacred Gold Ultimate beam, impact and motes",
+  "prompt": "Paint a 16:9 standalone Sacred Gold Ultimate VFX sheet containing three separated horizontal assets stacked with clean gaps on a pure pitch-black background (#000000). Top third—Directional Gold Beam: a crisp horizontal beam moving left to right with a narrow brilliant white-gold core (#FFF0BE), warm golden envelope (#FFD25E and #E9C46A), and gentle outer falloff, keeping both ends unobstructed inside margins. Bottom-left—Ultimate Impact Burst: an outward ground-level radial blast with two crisp separated readability layers (sharp inner shock-petals and warm outer gold crescent flare). Bottom-right—Aftermath Particles: a sparse, balanced cluster of softly fading gold diamond sparks and tiny drifting ember motes. Negative constraints: no characters, no weapons, no Boss targets, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/gold-ultimate-beam-and-impact\nRequirements: REQ-VFX-SABER-BENCHMARK (Sacred Gold internal visual benchmark)\nPurpose: Sacred Gold Ultimate beam, impact and motes — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Owner Saber composition: Scale and contrast only\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Owner Saber effect reference: Sacred charge and beam visual language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/saber-ultimate\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.\nBackground / alpha: flat black #000000 for additive extraction\nProcessing after download: Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.\nAcceptance criteria:\n  - The effect matches the approved Saber benchmark silhouette and gold craft.\n  - No character, UI, text or third-party mark is baked into the effect.\n  - The benchmark remains internal and is not bound to a playable roster Skill.\nReject if: A character or UI baked into the effect, third-party marks, or use as a commercial roster asset.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: gold-ultimate-beam-and-impact.png → assets/creative/vfx/gold-ultimate-beam-and-impact/image.png\nPriority: P3",
+  "revision": "72c1a575-32fe-40c1-a6eb-d2f2c5acde41",
+  "updatedAt": "2026-12-01T13:15:08.622Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "88837bdb-accb-4479-9ea3-e8d559486e93",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "b3be3850-9001-41c5-8002-2ad2e6fae862",
+      "updatedAt": "2026-12-01T12:30:06.465Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "flat black #000000 for additive extraction",
+    "styleLock": "Sacred Gold benchmark (internal)",
+    "palette": [
+      "#FFF0BE",
+      "#E9C46A",
+      "#FFD25E",
+      "#000000"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Owner Saber composition",
+        "role": "Scale and contrast only",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "label": "Owner Saber effect reference",
+        "role": "Sacred charge and beam visual language",
+        "assetId": "reference/saber-ultimate"
+      }
+    ],
+    "workflowNotes": "Saber is not a canonical commercial roster Pet. These assets calibrate the game VFX craft and the Ultimate intro language only.",
+    "checklist": [
+      "The effect matches the approved Saber benchmark silhouette and gold craft.",
+      "No character, UI, text or third-party mark is baked into the effect.",
+      "The benchmark remains internal and is not bound to a playable roster Skill."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/saber-ultimate"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.",
+    "processing": "Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.",
+    "sourceFile": "gold-ultimate-beam-and-impact.png",
+    "destination": "assets/creative/vfx/gold-ultimate-beam-and-impact/image.png",
+    "reuseJustification": null
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Summoning chamber theme",
+  "prompt": "Compose an original instrumental cue for Aetheria: Soulbound (Audio · Prismatic Summoning Chamber Theme), targeting 60-90s loop with serene awe and slow-unfolding crystalline anticipation, 76 BPM in Eb Lydian. Build a tranquil slow-breathing bed of shimmering glass harp, celesta prism arpeggios, suspended warm strings, and distant French horn whispering the rising-fourth motif cleanly into an open fifth loop seam. Preserve warm acoustic fidelity, clean stereo depth, uncluttered midrange so UI clicks remain audible above the mix, and a clean start and decay tail for Unity Audio Mixer routing. Negative constraints: strictly NO vocals, NO lyrics, NO speech, NO menu click SFX, NO third-party melodies, and NO abrupt audio cuts.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/summoning-prism-theme\nRequirements: REQ-MUSIC-SUMMONING (Summoning chamber theme)\nPurpose: Summoning chamber theme — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.\nBackground / alpha: not applicable\nProcessing after download: Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.\nAcceptance criteria:\n  - Original instrumental with no vocals, lyrics, chanting or spoken word.\n  - The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.\n  - No third-party melody, no sound effects, no abrupt cutoff.\n  - Meets the stated loudness and format.\nReject if: Vocals, a lifted third-party melody, clipping or a hard cut at the edit boundary.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: summoning-prism-theme.wav → assets/creative/audio/summoning-prism-theme/image.wav\nPriority: P2",
+  "revision": "215c44cb-e60e-4530-a8ed-e1bab3c9aaa7",
+  "updatedAt": "2026-12-01T13:26:20.930Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "067f7113-5b73-4745-84f0-65607d262757",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "f27383e7-2824-403c-b9a2-c45e9ceb65f0",
+      "updatedAt": "2026-12-01T12:30:06.473Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "946b9587-8390-4470-b31f-30d2d68fbf88",
+      "updatedAt": "2026-12-01T13:15:08.631Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "music",
+    "priority": "P2",
+    "provider": "Gemini Music",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
+    "references": [],
+    "workflowNotes": "Shared motif: a rising fourth call answered by a short falling two-step response. Menu and map loops never include Warden phase escalation.",
+    "checklist": [
+      "Original instrumental with no vocals, lyrics, chanting or spoken word.",
+      "The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.",
+      "No third-party melody, no sound effects, no abrupt cutoff.",
+      "Meets the stated loudness and format."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-SUMMONING"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.",
+    "processing": "Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.",
+    "sourceFile": "summoning-prism-theme.wav",
+    "destination": "assets/creative/audio/summoning-prism-theme/image.wav",
+    "reuseJustification": null
+  }
+}

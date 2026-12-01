@@ -45,3 +45,9 @@ apps/unity-client/Assets/InitTestScene*.unity*
 apps/unity-client/Assets/Aetheria/Features/Native/Generated/
 apps/unity-client/Assets/Aetheria/Features/Native/Plugins/
 !assets/manifests/*.json
+
+# Local creative media and owner review state
+/assets/creative/.reuse-review.json
+/assets/creative/**/originals/
+/assets/creative/**/revisions/
+/assets/creative/**/image.*

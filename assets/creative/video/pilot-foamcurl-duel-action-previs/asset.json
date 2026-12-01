@@ -1,0 +1,68 @@
+{
+  "name": "Foamcurl private duel action previs",
+  "prompt": "Using the attached Foamcurl character reference as the exact visual model, generate a 16:9 fixed-camera 2.5D battle action motion previs on a calm matte dark-charcoal studio stage (#1A1E28). Keep Foamcurl facing right at consistent scale with grounded contact shadows throughout: start in a crisp rhythmic breathing standby pose (1.2s), compress into clear anticipation crouch (0.5s), surge forward into a sweeping hydro tail-fin strike peak (0.6s), and smoothly step back into the exact initial standby pose (1.2s). Preserve exact wet-enamel cerulean colors, ear-fin silhouette, and face geometry across all frames with zero design drift. Negative constraints: no opposing Boss, no board UI, no text, no invented weapons, and no camera zooms.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/pilot-foamcurl-duel-action-previs\nRequirements: REQ-PET-water-foamcurl (Foamcurl (water aquatic))\nPurpose: Foamcurl private duel action previs — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/pilot/water-foamcurl.png (asset pets/pilot-rank-b/water-foamcurl) — Foamcurl approved master: Exact identity for every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/water-foamcurl\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 6–8 seconds\nTechnical output: MP4 H.264, 1920x1080, 24 fps, silent previs, no burned-in text or third-party footage.\nBackground / alpha: not applicable\nProcessing after download: Trim to the authored beat, keep the fixed camera, extract three keyframes, and keep the provider master. Previs guides timing and staging; it does not establish a playable animation or a gameplay rule.\nAcceptance criteria:\n  - One continuous fixed-camera shot with the approved composition.\n  - The approved character or benchmark identity is preserved in every frame.\n  - No cuts, UI, text, extra character or third-party footage.\nReject if: Free camera, cuts, identity drift, UI, text, or third-party footage.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: pilot-foamcurl-duel-action-previs.mp4 → assets/creative/video/pilot-foamcurl-duel-action-previs/image.mp4\nPriority: P1",
+  "revision": "3088caa9-5082-4603-90a6-0b422c5df4e6",
+  "updatedAt": "2026-12-01T13:15:08.663Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "666e08ba-8766-4cd6-8592-a45a0c8513c9",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "3aca855f-3898-4d7c-9c42-1c694ef24193",
+      "updatedAt": "2026-12-01T12:30:06.504Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "video",
+    "mediaType": "video",
+    "priority": "P1",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080 24fps",
+    "duration": "6–8 seconds",
+    "styleLock": "Flow · private duel previs",
+    "palette": [],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/pilot/water-foamcurl.png",
+        "label": "Foamcurl approved master",
+        "role": "Exact identity for every frame",
+        "assetId": "pets/pilot-rank-b/water-foamcurl"
+      }
+    ],
+    "workflowNotes": "Previs for the private rank-B pilot; not a playable skeletal clip.",
+    "checklist": [
+      "One continuous fixed-camera shot with the approved composition.",
+      "The approved character or benchmark identity is preserved in every frame.",
+      "No cuts, UI, text, extra character or third-party footage."
+    ],
+    "requirementIds": [
+      "REQ-PET-water-foamcurl"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/pilot-rank-b/water-foamcurl"
+    ],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "MP4 H.264, 1920x1080, 24 fps, silent previs, no burned-in text or third-party footage.",
+    "processing": "Trim to the authored beat, keep the fixed camera, extract three keyframes, and keep the provider master. Previs guides timing and staging; it does not establish a playable animation or a gameplay rule.",
+    "sourceFile": "pilot-foamcurl-duel-action-previs.mp4",
+    "destination": "assets/creative/video/pilot-foamcurl-duel-action-previs/image.mp4",
+    "reuseJustification": null
+  }
+}

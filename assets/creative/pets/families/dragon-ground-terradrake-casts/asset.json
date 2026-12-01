@@ -1,0 +1,87 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Terradrake base cast clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID dragon-ground-terradrake, Form ID base. Catalog rank null, acquisition rarity family-exploration, presentation class S. Reproduce exactly the attached approved form master. Preserve the exact Terradrake face, markings, material placement and quadruped silhouette shown in the image. Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and four grounded paws, shoulder-led lunge, hind-leg drive and tail counterweight. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill dragon-ground-terradrake-stone-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then drive from the hindquarters through the leading shoulder. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature dragon-ground-terradrake-stone-fault-line (debuff on boss: a fractured downward mark on the opponent). Acting: compress rear legs and wind the leading shoulder, then drive from the hindquarters through the leading shoulder. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate dragon-ground-terradrake-stone-continental-slam (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Use a 12 fps one-shot per row with frame 4 as contact or release. Runtime applies only the committed target and event. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/dragon-ground-terradrake-casts\nRequirements: REQ-PET-dragon-ground-terradrake (Terradrake (ground quadruped))\nPurpose: Terradrake base cast clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-ground-terradrake.png (asset pets/families/dragon-ground-terradrake) — Terradrake approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/dragon-ground-terradrake\nAspect ratio: 2:1 · Resolution/duration: 2304x1152\nTechnical output: Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill dragon-ground-terradrake-stone-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then drive from the hindquarters through the leading shoulder. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature dragon-ground-terradrake-stone-fault-line (debuff on boss: a fractured downward mark on the opponent). Acting: compress rear legs and wind the leading shoulder, then drive from the hindquarters through the leading shoulder. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate dragon-ground-terradrake-stone-continental-slam (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: dragon-ground-terradrake-casts.png → assets/creative/pets/families/dragon-ground-terradrake-casts/image.png\nPriority: P2",
+  "revision": "b79b181b-7ff7-47f1-96bd-01284442ae37",
+  "updatedAt": "2026-12-01T13:41:24.288Z",
+  "revisionHistory": [
+    {
+      "revision": "443f749e-da62-4fc3-919d-66928b4addfc",
+      "updatedAt": "2026-12-01T13:15:08.551Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "5bfbfe15-16d6-476b-b413-91b4df98dc98",
+      "updatedAt": "2026-12-01T13:27:24.196Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "59ac439d45fa9f1a44392f3fc9ba10a65a5bcf87a892f983c04e66c4d73c5e17",
+      "catalogPromptSha256": "59ac439d45fa9f1a44392f3fc9ba10a65a5bcf87a892f983c04e66c4d73c5e17",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "2304x1152",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-ground-terradrake.png",
+        "label": "Terradrake approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/dragon-ground-terradrake"
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-dragon-ground-terradrake"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/dragon-ground-terradrake"
+    ],
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill dragon-ground-terradrake-stone-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then drive from the hindquarters through the leading shoulder. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature dragon-ground-terradrake-stone-fault-line (debuff on boss: a fractured downward mark on the opponent). Acting: compress rear legs and wind the leading shoulder, then drive from the hindquarters through the leading shoulder. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate dragon-ground-terradrake-stone-continental-slam (damage on boss: a directed hit with a distinct contact point). Acting: open to maximum silhouette high, then snap downward and settle low. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "dragon-ground-terradrake-casts.png",
+    "destination": "assets/creative/pets/families/dragon-ground-terradrake-casts/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

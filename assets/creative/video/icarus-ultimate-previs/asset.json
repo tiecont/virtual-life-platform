@@ -1,0 +1,112 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Icarus Ultimate previs (Flow)",
+  "prompt": "Create an 8-second 16:9 fixed-camera Ultimate previs for Icarus in Aetheria: Soulbound, using the approved native Icarus master, wing and Phoenix Bow references as exact identity authority. Show one continuous shot: Icarus draws the bow as a white-gold ember halo gathers behind the wings, releases a single phoenix-shaped fire lance across the board safe area, and holds the follow-through. Keep the approved combat composition: no cut, no zoom, no UI, no text, no extra character, and no redesign of Icarus. Negative constraints: no third-party footage, no photoreal face, no costume change, no screen-filling fire that hides the wings, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/icarus-ultimate-previs\nRequirements: REQ-PET-pet-v3-fire-icarus (Icarus (fire humanoid))\nPurpose: Icarus Ultimate previs (Flow) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png (asset pets/limited-s/icarus) — Icarus retained identity card: Identity, face and costume authority\n  [2] artifacts/character-production/icarus/references/owner-review-v3/detail_crops/04_wings_open_folded.png — Native wing reference: Feather count, proportion and hinge placement\n  [3] artifacts/character-production/icarus/references/phoenix-bow-native.png — Native Phoenix Bow reference: Bow silhouette and material placement\n  [4] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat composition: Fixed camera and safe areas\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/limited-s/icarus\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 8 seconds\nTechnical output: MP4 H.264, 1920x1080, 24 fps, 8 seconds, silent previs, no burned-in text.\nBackground / alpha: not applicable\nProcessing after download: Trim to 8 seconds; extract charge, release and impact keyframes; keep the provider master; document that previs does not establish a playable animation.\nAcceptance criteria:\n  - One continuous fixed-camera shot with the approved composition.\n  - The approved Icarus design is preserved in every frame.\n  - The phoenix lance crosses the board safe area without hiding the wings or face.\n  - No text, UI, extra character or third-party footage.\nReject if: Identity drift, camera cuts, extra characters, UI, text, or a redesigned costume.\nProduction disposition: blocked-owner-decision. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Choose the authored sprite or separately qualified pre-rendered 2.5D route. Approve permitted references and previs before any dependent authored Unity intro under H1–H4.\nSource filename → destination: icarus-ultimate-previs.mp4 → assets/creative/video/icarus-ultimate-previs/image.mp4\nPriority: P1",
+  "revision": "081f3857-dcd1-4c2d-8c16-0cb67eadefe7",
+  "updatedAt": "2026-12-01T13:46:21.349Z",
+  "revisionHistory": [
+    {
+      "revision": "ad8c6ce4-d957-4fe5-b070-f453b3202195",
+      "updatedAt": "2026-12-01T12:30:06.439Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "fdc85ced-9819-43fa-b663-7323d28361d9",
+      "updatedAt": "2026-12-01T13:15:08.600Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f903a02605d07632f329f935aa27f8f94fa58c154114a0046cb79cb6f8b048db",
+      "catalogPromptSha256": "f903a02605d07632f329f935aa27f8f94fa58c154114a0046cb79cb6f8b048db",
+      "mediaSha256": null
+    },
+    {
+      "revision": "6e4144f4-cce2-4d44-84cd-d025e44ee51e",
+      "updatedAt": "2026-12-01T13:41:24.474Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f903a02605d07632f329f935aa27f8f94fa58c154114a0046cb79cb6f8b048db",
+      "catalogPromptSha256": "f903a02605d07632f329f935aa27f8f94fa58c154114a0046cb79cb6f8b048db",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "video",
+    "mediaType": "video",
+    "priority": "P1",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080 24fps",
+    "duration": "8 seconds",
+    "styleLock": "Flow · fixed-camera Ultimate previs",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#E9C46A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png",
+        "label": "Icarus retained identity card",
+        "role": "Identity, face and costume authority",
+        "assetId": "pets/limited-s/icarus"
+      },
+      {
+        "path": "artifacts/character-production/icarus/references/owner-review-v3/detail_crops/04_wings_open_folded.png",
+        "label": "Native wing reference",
+        "role": "Feather count, proportion and hinge placement"
+      },
+      {
+        "path": "artifacts/character-production/icarus/references/phoenix-bow-native.png",
+        "label": "Native Phoenix Bow reference",
+        "role": "Bow silhouette and material placement"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat composition",
+        "role": "Fixed camera and safe areas"
+      }
+    ],
+    "workflowNotes": "Timing reference for later authored production. A playable intro requires a qualified 2.5D route, authored pose/FX timing, skip, reduced motion and fallback acceptance. Owner H1–H4 apply.",
+    "checklist": [
+      "One continuous fixed-camera shot with the approved composition.",
+      "The approved Icarus design is preserved in every frame.",
+      "The phoenix lance crosses the board safe area without hiding the wings or face.",
+      "No text, UI, extra character or third-party footage."
+    ],
+    "requirementIds": [
+      "REQ-PET-pet-v3-fire-icarus"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/limited-s/icarus"
+    ],
+    "productionStatus": "blocked-owner-decision",
+    "outputContract": "MP4 H.264, 1920x1080, 24 fps, 8 seconds, silent previs, no burned-in text.",
+    "processing": "Trim to 8 seconds; extract charge, release and impact keyframes; keep the provider master; document that previs does not establish a playable animation.",
+    "sourceFile": "icarus-ultimate-previs.mp4",
+    "destination": "assets/creative/video/icarus-ultimate-previs/image.mp4",
+    "reuseJustification": null,
+    "ownerDecision": "Choose the authored sprite or separately qualified pre-rendered 2.5D route. Approve permitted references and previs before any dependent authored Unity intro under H1–H4.",
+    "presentationRole": "motion-previs-only"
+  }
+}

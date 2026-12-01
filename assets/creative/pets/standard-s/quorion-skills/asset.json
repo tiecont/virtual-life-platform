@@ -1,0 +1,82 @@
+{
+  "name": "Quorion skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID pet-v31-electric-quorion, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard pet-v31-electric-quorion-guard (Electric Quorion Guard) — pet-v31-electric-quorion-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill pet-v31-electric-quorion-volt-lance (Electric Quorion Volt Lance) — pet-v31-electric-quorion-volt-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature pet-v31-electric-quorion-volt-thunder-chain (Electric Quorion Volt Thunder Chain) — pet-v31-electric-quorion-volt-thunder-chain (chain-damage on boss: a segmented arc with sequential contacts on committed targets); bottom-right Ultimate pet-v31-electric-quorion-volt-storm-crown (Electric Quorion Volt Storm Crown) — pet-v31-electric-quorion-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/standard-s/quorion-skills\nRequirements: REQ-SKILL-pet-v31-electric-quorion-guard (Electric Quorion Guard); REQ-SKILL-pet-v31-electric-quorion-volt-lance (Electric Quorion Volt Lance); REQ-SKILL-pet-v31-electric-quorion-volt-thunder-chain (Electric Quorion Volt Thunder Chain); REQ-SKILL-pet-v31-electric-quorion-volt-storm-crown (Electric Quorion Volt Storm Crown)\nPurpose: Quorion skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-quorion.png (asset pets/standard-s/quorion) — Quorion approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/standard-s/quorion\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard pet-v31-electric-quorion-guard; top-right Skill pet-v31-electric-quorion-volt-lance; bottom-left Signature pet-v31-electric-quorion-volt-thunder-chain; bottom-right Ultimate pet-v31-electric-quorion-volt-storm-crown.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Electric palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: quorion-skills.png → assets/creative/pets/standard-s/quorion-skills/image.png\nPriority: P2",
+  "revision": "319a5db5-3264-4277-88f4-a8178afd05ad",
+  "updatedAt": "2026-12-01T13:15:08.310Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "bd946ec3-a01f-4e9a-ac52-b1db0bbf114f",
+      "updatedAt": "2026-12-01T12:30:06.358Z"
+    },
+    {
+      "revision": "0f02c485-0cac-40a7-856b-a847c797b5da",
+      "updatedAt": "2026-12-01T12:30:39.847Z"
+    },
+    {
+      "revision": "4bfe93f8-537d-41c0-b77c-33377fc0583b",
+      "updatedAt": "2026-12-01T12:30:43.699Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
+    "palette": [
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-quorion.png",
+        "label": "Quorion approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/standard-s/quorion"
+      }
+    ],
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
+    "checklist": [
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard pet-v31-electric-quorion-guard; top-right Skill pet-v31-electric-quorion-volt-lance; bottom-left Signature pet-v31-electric-quorion-volt-thunder-chain; bottom-right Ultimate pet-v31-electric-quorion-volt-storm-crown.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Electric palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-pet-v31-electric-quorion-guard",
+      "REQ-SKILL-pet-v31-electric-quorion-volt-lance",
+      "REQ-SKILL-pet-v31-electric-quorion-volt-thunder-chain",
+      "REQ-SKILL-pet-v31-electric-quorion-volt-storm-crown"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/standard-s/quorion"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "quorion-skills.png",
+    "destination": "assets/creative/pets/standard-s/quorion-skills/image.png",
+    "reuseJustification": null
+  }
+}

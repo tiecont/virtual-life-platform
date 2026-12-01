@@ -1,0 +1,74 @@
+{
+  "name": "Rune · Whisperknot",
+  "prompt": "Paint one isolated 1:1 original equipment icon for rune-whisperknot, a canonical rune Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center a sculpted smoked-crystal hexagonal rune charm (#241A3B and #6C4BD6) bound with an elegant figure-eight lavender silk knot (#B9A6F2) and anchored by a crisp seafoam-cyan spirit bead (#7FEBD3) at its center. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: items/rune-whisperknot\nRequirements: REQ-ARTIFACT-rune-whisperknot (Rune · Whisperknot)\nPurpose: Rune · Whisperknot — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/items/artifact_rune.png — Rune · Whisperknot slot reference: Slot silhouette and material family\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.\nBackground / alpha: isolated icon on a clean alpha-friendly field\nProcessing after download: Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.\nAcceptance criteria:\n  - The artifact reads by silhouette at 64 px.\n  - The slot identity (Core, Rune, Aegis) is visually distinct.\n  - No text, numerals, watermark or unrelated icon clutter.\nReject if: Slot ambiguity, text, watermark, or an icon that only reads at large size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: rune-whisperknot.png → assets/creative/items/rune-whisperknot/image.png\nPriority: P2",
+  "revision": "9f463785-ab2b-4a51-a390-d24e08ab9ad7",
+  "updatedAt": "2026-12-01T13:15:08.625Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "86fbb1a4-ee87-4282-ba45-8c94dcccdf7c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "17b9a09d-9983-443f-898a-7d17aa7ceee5",
+      "updatedAt": "2026-12-01T12:30:06.469Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "items",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "isolated icon on a clean alpha-friendly field",
+    "styleLock": "Luminous Tamer · artifact icon",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/artifact_rune.png",
+        "label": "Rune · Whisperknot slot reference",
+        "role": "Slot silhouette and material family"
+      }
+    ],
+    "workflowNotes": "Artifacts are data-driven; no bespoke 3D geometry is required.",
+    "checklist": [
+      "The artifact reads by silhouette at 64 px.",
+      "The slot identity (Core, Rune, Aegis) is visually distinct.",
+      "No text, numerals, watermark or unrelated icon clutter."
+    ],
+    "requirementIds": [
+      "REQ-ARTIFACT-rune-whisperknot"
+    ],
+    "requirement": "REQ-ARTIFACT",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.",
+    "processing": "Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.",
+    "sourceFile": "rune-whisperknot.png",
+    "destination": "assets/creative/items/rune-whisperknot/image.png",
+    "reuseJustification": null
+  }
+}

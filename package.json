@@ -68,6 +68,7 @@
     "test:e2e": "pnpm build && node scripts/run-browser-tests.mjs",
     "build": "pnpm -r build",
     "db:migrate": "node --env-file-if-exists=.env --import tsx apps/platform-api/src/shared/database/migrate.ts",
+    "creative:check": "node scripts/creative-catalog.mjs --check",
     "plan:status": "node scripts/task-plan.mjs",
     "governance:check": "node scripts/verify-governance.mjs",
     "check:core": "pnpm governance:check && pnpm ci:check && pnpm infra:check && pnpm legacy:check && pnpm architecture:check && pnpm playwright:config:check && pnpm lint && pnpm typecheck && pnpm release-policy:check && pnpm dating:check && pnpm assets:check && pnpm test && pnpm build",

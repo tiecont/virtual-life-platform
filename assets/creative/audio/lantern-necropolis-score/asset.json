@@ -1,0 +1,60 @@
+{
+  "name": "Lantern Necropolis exploration and selection loop",
+  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Lantern Necropolis Exploration & Selection Loop), targeting 60-90s loop with wistful moonlit mystery and dignified spectral grace, 104 BPM in G Harmonic Minor. Feature hauntingly warm solo viola, resonant bronze temple bells, soft brushed frame percussion, and delicate celesta echoes answering the rising-fourth motif; expand in Phase 2 with rich dark cello counterpoint and antique brass swells without turning grim or harsh. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/lantern-necropolis-score\nRequirements: REQ-MUSIC-MAP-lantern-necropolis (Lantern Necropolis exploration loop)\nPurpose: Lantern Necropolis exploration and selection loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.\nBackground / alpha: not applicable\nProcessing after download: Trim and verify the loop; ensure no Warden escalation remains; measure loudness; keep the provider master.\nAcceptance criteria:\n  - A calm exploration/selection loop, not a boss or battle cue.\n  - Map identity is clear through instrumentation and material timbre.\n  - Loop returns cleanly and the shared motif is recognisable.\n  - No vocals, effects, third-party melody or abrupt cutoff.\nReject if: A duplicate boss theme, a battle escalation, vocals, effects or an unloopable tail.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: lantern-necropolis-score.wav → assets/creative/audio/lantern-necropolis-score/image.wav\nPriority: P2",
+  "revision": "4f97d911-26e9-4d36-b4d1-46503e5b8786",
+  "updatedAt": "2026-12-01T13:15:08.634Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "fe4450d0-b95d-449d-8519-72eb8f74e72b",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "339955eb-36d3-4a3f-8b77-979507b45bbc",
+      "updatedAt": "2026-12-01T12:30:06.476Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "music",
+    "priority": "P2",
+    "provider": "Gemini Music",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
+    "references": [],
+    "workflowNotes": "Warden fights use the separate Warden themes; this cue must not duplicate them.",
+    "checklist": [
+      "A calm exploration/selection loop, not a boss or battle cue.",
+      "Map identity is clear through instrumentation and material timbre.",
+      "Loop returns cleanly and the shared motif is recognisable.",
+      "No vocals, effects, third-party melody or abrupt cutoff."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-MAP-lantern-necropolis"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.",
+    "processing": "Trim and verify the loop; ensure no Warden escalation remains; measure loudness; keep the provider master.",
+    "sourceFile": "lantern-necropolis-score.wav",
+    "destination": "assets/creative/audio/lantern-necropolis-score/image.wav",
+    "reuseJustification": null
+  }
+}

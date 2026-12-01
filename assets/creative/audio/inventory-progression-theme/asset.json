@@ -1,0 +1,69 @@
+{
+  "name": "Inventory and Artifact workshop theme",
+  "prompt": "Compose an original instrumental cue for Aetheria: Soulbound (Audio · Inventory & Artifact Workshop Theme), targeting 60-90s loop with focused artisan craft and calm tactile rhythm, 88 BPM in D Mixolydian. Combine soft resonant vibraphone and kalimba mallets, light brushed percussion, warm pizzicato strings, and subtle clarinet phrases echoing the rising-fourth motif without distracting from menu browsing. Preserve warm acoustic fidelity, clean stereo depth, uncluttered midrange so UI clicks remain audible above the mix, and a clean start and decay tail for Unity Audio Mixer routing. Negative constraints: strictly NO vocals, NO lyrics, NO speech, NO menu click SFX, NO third-party melodies, and NO abrupt audio cuts.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/inventory-progression-theme\nRequirements: REQ-MUSIC-INVENTORY (Inventory and Artifact workshop theme)\nPurpose: Inventory and Artifact workshop theme — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.\nBackground / alpha: not applicable\nProcessing after download: Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.\nAcceptance criteria:\n  - Original instrumental with no vocals, lyrics, chanting or spoken word.\n  - The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.\n  - No third-party melody, no sound effects, no abrupt cutoff.\n  - Meets the stated loudness and format.\nReject if: Vocals, a lifted third-party melody, clipping or a hard cut at the edit boundary.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: inventory-progression-theme.wav → assets/creative/audio/inventory-progression-theme/image.wav\nPriority: P2",
+  "revision": "0cda83b0-7eb3-47c2-9c34-6acaf5154567",
+  "updatedAt": "2026-12-01T13:26:20.930Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "cc0a7bb6-b1b9-4311-ae95-bf1e632ed523",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "0f61723e-1e6b-4080-8b19-dd7c69281012",
+      "updatedAt": "2026-12-01T12:30:06.472Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "bf20aea3-ddd8-4dd2-962c-659c7ad26402",
+      "updatedAt": "2026-12-01T13:15:08.630Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "music",
+    "priority": "P2",
+    "provider": "Gemini Music",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
+    "references": [],
+    "workflowNotes": "Shared motif: a rising fourth call answered by a short falling two-step response. Menu and map loops never include Warden phase escalation.",
+    "checklist": [
+      "Original instrumental with no vocals, lyrics, chanting or spoken word.",
+      "The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.",
+      "No third-party melody, no sound effects, no abrupt cutoff.",
+      "Meets the stated loudness and format."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-INVENTORY"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.",
+    "processing": "Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.",
+    "sourceFile": "inventory-progression-theme.wav",
+    "destination": "assets/creative/audio/inventory-progression-theme/image.wav",
+    "reuseJustification": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Rune · Temporal Seal",
+  "prompt": "Paint one isolated 1:1 original equipment icon for rune-temporal-seal, a canonical rune Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center an ornate high-tier concentric astrolabe-seal talisman cast in antique bronze and luminous gold (#5A4726 and #E9C46A), holding a miniature suspended hourglass prism of sky-cyan crystal (#6FD3FF) and bright ivory light (#FFF0BE). Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: items/rune-temporal-seal\nRequirements: REQ-ARTIFACT-rune-temporal-seal (Rune · Temporal Seal)\nPurpose: Rune · Temporal Seal — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/items/artifact_rune.png — Rune · Temporal Seal slot reference: Slot silhouette and material family\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.\nBackground / alpha: isolated icon on a clean alpha-friendly field\nProcessing after download: Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.\nAcceptance criteria:\n  - The artifact reads by silhouette at 64 px.\n  - The slot identity (Core, Rune, Aegis) is visually distinct.\n  - No text, numerals, watermark or unrelated icon clutter.\nReject if: Slot ambiguity, text, watermark, or an icon that only reads at large size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: rune-temporal-seal.png → assets/creative/items/rune-temporal-seal/image.png\nPriority: P2",
+  "revision": "722e00ca-35a7-4e2c-ba2b-330fd33f4c9c",
+  "updatedAt": "2026-12-01T13:15:08.626Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "1527900f-e6d0-4fcf-85dc-89012e3536d1",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "5641ce50-9ae1-4668-9cbf-d0b9a3eef80b",
+      "updatedAt": "2026-12-01T12:30:06.469Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "items",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "isolated icon on a clean alpha-friendly field",
+    "styleLock": "Luminous Tamer · artifact icon",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/artifact_rune.png",
+        "label": "Rune · Temporal Seal slot reference",
+        "role": "Slot silhouette and material family"
+      }
+    ],
+    "workflowNotes": "Artifacts are data-driven; no bespoke 3D geometry is required.",
+    "checklist": [
+      "The artifact reads by silhouette at 64 px.",
+      "The slot identity (Core, Rune, Aegis) is visually distinct.",
+      "No text, numerals, watermark or unrelated icon clutter."
+    ],
+    "requirementIds": [
+      "REQ-ARTIFACT-rune-temporal-seal"
+    ],
+    "requirement": "REQ-ARTIFACT",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.",
+    "processing": "Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.",
+    "sourceFile": "rune-temporal-seal.png",
+    "destination": "assets/creative/items/rune-temporal-seal/image.png",
+    "reuseJustification": null
+  }
+}

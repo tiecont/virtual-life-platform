@@ -1,0 +1,87 @@
+{
+  "name": "Dawnarchon Phase 2 awakening previs (Flow)",
+  "prompt": "Using the attached Dawnarchon Master reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening motion previs facing LEFT on a calm matte dark-charcoal studio stage (#1A1E28). Keep the crystalline dawn sovereign Boss with a segmented ivory-cobalt broken dawn arch and dusk-rose glass facets firmly grounded at consistent scale throughout: begin in its poised Phase 1 combat stance (1.0s), then it contracts its articulated limbs and segmented ivory dawn arch smoothly inward (0.8s), then unfolds the broken dawn arch outward into a majestic cobalt-and-rose prism fan gleaming with sky-cyan edge refractions (#6FD3FF) without blowing out into white glare (1.2s), holding the radiant Phase 2 silhouette cleanly (1.5s). Maintain exact anatomy, non-human mask visage, clear negative-space openings inside its framing device, and restrained rim-confined glow with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling particle clutter.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/boss-dawnarchon-phase2-previs\nRequirements: REQ-WARDEN-dawn-prism-sanctum (Dawnarchon Warden combat presentation)\nPurpose: Dawnarchon Phase 2 awakening previs (Flow) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png (asset bosses/dawn-prism-sanctum-dawnarchon-key-art) — Dawnarchon approved key art: Phase I look\n  [2] assets/creative/bosses/dawn-prism-sanctum-dawnarchon-phase2/image.png (asset bosses/dawn-prism-sanctum-dawnarchon-phase2) — Dawnarchon Phase 2 plate: Phase II look\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat composition: Fixed-camera layout and safe areas\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/dawn-prism-sanctum-dawnarchon-phase2\n  - bosses/dawn-prism-sanctum-dawnarchon-key-art\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 6 seconds\nTechnical output: MP4 H.264, 1920x1080, 24 fps, 6 seconds, silent previs, no burned-in text.\nBackground / alpha: not applicable\nProcessing after download: Trim to exactly 6 seconds; extract start, transformation and impact keyframes; keep the untouched provider master; document that this is previs, not a playable clip.\nAcceptance criteria:\n  - Fixed camera matching the approved composition for the whole clip.\n  - One documented transformation and one Phase II attack.\n  - No cut, text, subtitle, third-party footage or added character.\n  - Warden silhouette remains readable at 720p.\nReject if: Camera cuts, free camera, UI, subtitles, a different arena composition, extra characters or watermark.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: boss-dawnarchon-phase2-previs.mp4 → assets/creative/video/boss-dawnarchon-phase2-previs/image.mp4\nPriority: P3",
+  "revision": "c2fd9b00-7da6-4a6f-a259-320f18c4cced",
+  "updatedAt": "2026-12-01T13:15:08.597Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "1ba47c7e-ae51-40fe-97f0-1b03a4b47f37",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "3d77d403-b276-430f-9e80-e790b332717d",
+      "updatedAt": "2026-12-01T12:30:06.438Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "video",
+    "mediaType": "video",
+    "priority": "P3",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080 24fps",
+    "duration": "6 seconds",
+    "styleLock": "Flow · fixed-camera combat previs",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon approved key art",
+        "role": "Phase I look",
+        "assetId": "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+      },
+      {
+        "assetId": "bosses/dawn-prism-sanctum-dawnarchon-phase2",
+        "path": "assets/creative/bosses/dawn-prism-sanctum-dawnarchon-phase2/image.png",
+        "label": "Dawnarchon Phase 2 plate",
+        "role": "Phase II look",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat composition",
+        "role": "Fixed-camera layout and safe areas"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Fixed camera matching the approved composition for the whole clip.",
+      "One documented transformation and one Phase II attack.",
+      "No cut, text, subtitle, third-party footage or added character.",
+      "Warden silhouette remains readable at 720p."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-dawn-prism-sanctum"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/dawn-prism-sanctum-dawnarchon-phase2",
+      "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+    ],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "MP4 H.264, 1920x1080, 24 fps, 6 seconds, silent previs, no burned-in text.",
+    "processing": "Trim to exactly 6 seconds; extract start, transformation and impact keyframes; keep the untouched provider master; document that this is previs, not a playable clip.",
+    "sourceFile": "boss-dawnarchon-phase2-previs.mp4",
+    "destination": "assets/creative/video/boss-dawnarchon-phase2-previs/image.mp4",
+    "reuseJustification": null
+  }
+}

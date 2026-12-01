@@ -1,0 +1,82 @@
+{
+  "name": "Ochre Labyrinth ambient and foreground kit",
+  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Ochre Labyrinth in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge stepped sandstone parapet corner with chalk rune edge, right-edge carved terracotta arch fragment with a narrow emerald jade seam, and six separated ambient sprites across the center: sunlit ochre dust motes, small floating chalk-sand flakes, and tiny jade crystal glints, using the exact Ochre Labyrinth materials and Ground palette (#3E2A18, #C97A3C, #EBC48A, #4FC79A) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: maps/ochre-labyrinth-foreground-and-ambient\nRequirements: REQ-MAP-ochre-labyrinth (Ochre Labyrinth battle environment)\nPurpose: Ochre Labyrinth ambient and foreground kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/ochre-labyrinth.png — Ochre Labyrinth approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/07_MAPS/map-ochre-labyrinth-battle/r01-original.png — Ochre Labyrinth existing generation: Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse.\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.\nBackground / alpha: pure black #000000 for additive/alpha extraction\nProcessing after download: Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.\nAcceptance criteria:\n  - Four separated ambient effects with padding.\n  - Nothing overlaps the board safe area or HUD zones.\n  - Effects are subtle and loopable.\n  - No characters, architecture, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: ochre-labyrinth-foreground-and-ambient.png → assets/creative/maps/ochre-labyrinth-foreground-and-ambient/image.png\nPriority: P2",
+  "revision": "747b0b6a-4e8e-4fe3-9383-08de1012b408",
+  "updatedAt": "2026-12-01T13:15:08.603Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "4003d123-6d64-4dae-a452-6441cfd409ae",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "5e423e7c-ffb6-4b6b-b54c-d5618537d103",
+      "updatedAt": "2026-12-01T12:30:06.446Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "maps",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "pure black #000000 for additive/alpha extraction",
+    "styleLock": "Luminous Tamer · Ochre Labyrinth environment",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/ochre-labyrinth.png",
+        "label": "Ochre Labyrinth approved map overview",
+        "role": "Location identity, material language and palette"
+      },
+      {
+        "path": "artifacts/asset-factory/07_MAPS/map-ochre-labyrinth-battle/r01-original.png",
+        "label": "Ochre Labyrinth existing generation",
+        "role": "Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse."
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
+      }
+    ],
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
+    "checklist": [
+      "Four separated ambient effects with padding.",
+      "Nothing overlaps the board safe area or HUD zones.",
+      "Effects are subtle and loopable.",
+      "No characters, architecture, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-ochre-labyrinth"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.",
+    "processing": "Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.",
+    "sourceFile": "ochre-labyrinth-foreground-and-ambient.png",
+    "destination": "assets/creative/maps/ochre-labyrinth-foreground-and-ambient/image.png",
+    "reuseJustification": null
+  }
+}

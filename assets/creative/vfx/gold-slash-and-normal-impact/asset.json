@@ -1,0 +1,81 @@
+{
+  "name": "Sacred Gold blade glow, trail and impact",
+  "prompt": "Paint an isolated 1:1 standalone Sacred Gold combat VFX sheet arranged as three cleanly separated effects over a flat pure pitch-black background (#000000) for Unity sprite slicing. Top-left: a tapered radiant golden blade glow spine (#FFF0BE core, #FFD25E edge) revealing a clean empty center strip so it overlays any weapon socket cleanly. Top-right: one broad diagonal sword sweep trail moving upper-left to lower-right in two crisp readable anime layers—a razor-sharp champagne-gold leading edge (#FFF0BE) and a warm amber-gold feathered tail (#E9C46A). Bottom center: a short sunburst normal-attack contact flash with crisp diamond spark needles, an uncluttered bright center, and compact radial falloff. Maintain wide black padding around every element. Negative constraints: no physical sword hilt or blade metal, no characters, no board tiles, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/gold-slash-and-normal-impact\nRequirements: REQ-VFX-SABER-BENCHMARK (Sacred Gold internal visual benchmark)\nPurpose: Sacred Gold blade glow, trail and impact — Review existing candidate artifacts/asset-factory/09_VFX/vfx-sword-glow/r01-original.png first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Owner Saber composition: Scale and contrast only\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Owner Saber effect reference: Sacred charge and beam visual language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/saber-ultimate\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.\nBackground / alpha: flat black #000000 for additive extraction\nProcessing after download: Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.\nAcceptance criteria:\n  - The effect matches the approved Saber benchmark silhouette and gold craft.\n  - No character, UI, text or third-party mark is baked into the effect.\n  - The benchmark remains internal and is not bound to a playable roster Skill.\nReject if: A character or UI baked into the effect, third-party marks, or use as a commercial roster asset.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/09_VFX/vfx-sword-glow/r01-original.png first. Generate only if it cannot meet this contract.\nSource filename → destination: gold-slash-and-normal-impact.png → assets/creative/vfx/gold-slash-and-normal-impact/image.png\nPriority: P3",
+  "revision": "7fe9155d-5c1c-4560-bd8e-036020a07d9d",
+  "updatedAt": "2026-12-01T13:15:08.620Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "64a8d26a-37bc-4fc0-93ba-537fce623954",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "c7720e96-a2fd-4ed0-8f07-f5208f524506",
+      "updatedAt": "2026-12-01T12:30:06.464Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "flat black #000000 for additive extraction",
+    "styleLock": "Sacred Gold benchmark (internal)",
+    "palette": [
+      "#FFF0BE",
+      "#E9C46A",
+      "#FFD25E",
+      "#000000"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Owner Saber composition",
+        "role": "Scale and contrast only",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "label": "Owner Saber effect reference",
+        "role": "Sacred charge and beam visual language",
+        "assetId": "reference/saber-ultimate"
+      }
+    ],
+    "workflowNotes": "Saber is not a canonical commercial roster Pet. These assets calibrate the game VFX craft and the Ultimate intro language only.",
+    "checklist": [
+      "The effect matches the approved Saber benchmark silhouette and gold craft.",
+      "No character, UI, text or third-party mark is baked into the effect.",
+      "The benchmark remains internal and is not bound to a playable roster Skill."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/saber-ultimate"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.",
+    "processing": "Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.",
+    "sourceFile": "gold-slash-and-normal-impact.png",
+    "destination": "assets/creative/vfx/gold-slash-and-normal-impact/image.png",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/09_VFX/vfx-sword-glow/r01-original.png first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/vfx/gold-slash-and-normal-impact"
+  }
+}

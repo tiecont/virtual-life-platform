@@ -1,0 +1,75 @@
+{
+  "name": "Lanternwake telegraph and Phase 2 signature VFX",
+  "prompt": "Canonical Boss ID lantern-necropolis-warden. Phase I lantern-strike uses its committed target. Phase II vulnerability-strike uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Paint an isolated 2-by-2 Boss telegraph and signature VFX sheet for Lanternwake (Ghost Warden) on a flat pure black background (#000000) for additive Unity compositing, with wide padding and no divider lines. Cells read left-to-right, top-to-bottom: (1) Phase I ground warning — a lantern-ring warning with pale wisp ticks; (2) Phase II ground warning — a broken-ring warning with rising soul flame; (3) Phase II signature impact — a bell-shaped soul-flame impact with drifting paper charms; (4) transformation burst — the bell crown splits open and the lanterns invert to cold flame. Use an airy perimeter at each committed target for warnings. Hold as long as the telegraph is active. At contact, play a 120 ms target accent then a 240 ms fade. Anchor transformation on the Boss at the committed phase event, 150 ms gather and 300 ms ring decay. Use additive black textures with no camera flash. Reduced motion uses a static outlined marker and a short opacity fade. Keep all HUD and board values readable. Crisp hand-painted anime-fantasy shapes, Ghost palette with the rare Warden accent. Negative constraints: no Warden body, no characters, no UI text, no exclamation marks, no board jewels, no divider lines, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/lantern-necropolis-lanternwake-telegraph-vfx\nRequirements: REQ-WARDEN-lantern-necropolis (Lanternwake Warden combat presentation)\nPurpose: Lanternwake telegraph and Phase 2 signature VFX — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lanternwake.png (asset bosses/lantern-necropolis-lanternwake-key-art) — Lanternwake approved key art: Material and palette authority for the effects\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/lantern-necropolis-lanternwake-key-art\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px effects on black, additive blend, no alpha channel required.\nBackground / alpha: pure black #000000 for additive blending, no alpha required\nProcessing after download: Slice four cells; verify black levels at 0; set additive/screen blend; expose duration, origin and target anchors; confirm reduced-motion substitution with a static warning icon.\nAcceptance criteria:\n  - Four independent effects in the documented order.\n  - Phase I and Phase II warnings are distinguishable by shape, not only colour.\n  - Warning effects leave the 8x8 board cells and HP bars legible.\n  - No Warden body, text, board jewels or divider lines.\nReject if: Baked Warden body, a single generic warning, a colour-only phase distinction, text, UI marks, divider lines or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: lantern-necropolis-lanternwake-telegraph-vfx.png → assets/creative/bosses/lantern-necropolis-lanternwake-telegraph-vfx/image.png\nPriority: P3",
+  "revision": "260fb86b-c05d-43ed-abc7-93f554748818",
+  "updatedAt": "2026-12-01T13:15:08.592Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "09f430cf-f351-4a29-a793-ddd414c1abe8",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "f5744eab-7ec7-493c-b7d4-c210300e459a",
+      "updatedAt": "2026-12-01T12:30:06.436Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "bosses",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "pure black #000000 for additive blending, no alpha required",
+    "styleLock": "Luminous Tamer · Warden telegraph VFX",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#F6E7B8"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lanternwake.png",
+        "label": "Lanternwake approved key art",
+        "role": "Material and palette authority for the effects",
+        "assetId": "bosses/lantern-necropolis-lanternwake-key-art"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Four independent effects in the documented order.",
+      "Phase I and Phase II warnings are distinguishable by shape, not only colour.",
+      "Warning effects leave the 8x8 board cells and HP bars legible.",
+      "No Warden body, text, board jewels or divider lines."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-lantern-necropolis"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/lantern-necropolis-lanternwake-key-art"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px effects on black, additive blend, no alpha channel required.",
+    "processing": "Slice four cells; verify black levels at 0; set additive/screen blend; expose duration, origin and target anchors; confirm reduced-motion substitution with a static warning icon.",
+    "sourceFile": "lantern-necropolis-lanternwake-telegraph-vfx.png",
+    "destination": "assets/creative/bosses/lantern-necropolis-lanternwake-telegraph-vfx/image.png",
+    "reuseJustification": null
+  }
+}

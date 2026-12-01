@@ -1,0 +1,88 @@
+{
+  "name": "Combat reward tray and number typography",
+  "prompt": "Create a 16:9 two-part combat UI and typography reference sheet on a uniform deep midnight-slate background (#131822). In the upper half, render an isolated horizontal battle reward tray in beveled midnight-blue armor (#1F2735) with warm gold corners (#ECC987), containing four cleanly separated empty square loot slot frames with subtle cyan inner rims (#38BDF8) and a slim summary shelf below. In the lower half, present four isolated combat floating-number glyph treatments aligned in a neat horizontal row on pure #131822 for font-styling reference only: (1) '128' in crisp pale-ivory sans-serif with a tight dark slate outline for normal damage; (2) '450' in bold angled warm-gold to vermilion gradient (#FFF0BE to #FF7A3D) with a subtle spark bevel for critical hits; (3) '+85' in clean soft mint-jade (#4FC79A) with gentle outer edge crispness for healing; (4) 'x4' in bright electric cyan (#38BDF8) with crisp geometric slant for board combo multipliers. Negative constraints: no items inside the upper slots, no extra words like 'CRIT' or 'HEAL', no characters, no End Turn buttons, and no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-reward-and-typography\nRequirements: REQ-UI-TYPOGRAPHY (Reward tray and number typography)\nPurpose: Combat reward tray and number typography — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: combat-reward-and-typography.png → assets/creative/ui/combat-reward-and-typography/image.png\nPriority: P1",
+  "revision": "8151459e-1d8e-4285-af98-e4f58f3ef0a5",
+  "updatedAt": "2026-12-01T13:26:20.923Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "6dedaad2-412c-4cf3-bcfb-1f85bb311d1f",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "27a25b12-2360-4275-ab4a-974f9224bcc3",
+      "updatedAt": "2026-12-01T12:30:06.458Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "37cf2bfc-8cd4-40f6-a2d5-38c629233d45",
+      "updatedAt": "2026-12-01T13:15:08.612Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-TYPOGRAPHY"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "combat-reward-and-typography.png",
+    "destination": "assets/creative/ui/combat-reward-and-typography/image.png",
+    "reuseJustification": null
+  }
+}

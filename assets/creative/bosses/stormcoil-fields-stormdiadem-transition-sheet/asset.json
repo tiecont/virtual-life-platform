@@ -1,0 +1,72 @@
+{
+  "name": "Stormdiadem transformation and defeat clips",
+  "prompt": "Canonical Boss ID stormcoil-fields-warden. Phase I committed Phase I attack uses its committed target. Phase II committed Phase II attack uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Draw the exact approved Warden forms, three-quarter front facing left. Fixed scale, feet or hover pivot (50%, 92%), 8% bottom and 6% side clearance. Render character only with no sparks, projectiles, telegraphs or scenery. Exact 6×2 grid, 3072×1024 source PNG, twelve 512×512 cells. Read each row independently, left to right. Transformation: Form I brace, Form I compressed silhouette, Form I peak, Form II reveal, Form II settle, Form II hold. Defeat: Form II final recoil, falter, collapse, settle, still hold, still hold. Keep the original limbs, crown, face and materials in every frame. No motion blur, grid lines, mixed backgrounds, frame numbers or watermark. Use the first attack pose as a standby hold for its matching phase.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/stormcoil-fields-stormdiadem-transition-sheet\nRequirements: REQ-WARDEN-FORM-stormcoil-fields-warden-2 (Stormdiadem Form 2); REQ-WARDEN-stormcoil-fields (Stormdiadem Warden combat presentation)\nPurpose: Stormdiadem transformation and defeat clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-stormdiadem.png (asset bosses/stormcoil-fields-stormdiadem-key-art) — Stormdiadem approved key art: Phase I identity and materials\n  [2] assets/creative/bosses/stormcoil-fields-stormdiadem-phase2/image.png (asset bosses/stormcoil-fields-stormdiadem-phase2) — Stormdiadem approved Phase II plate: Phase II identity and transformation\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Combat composition: Boss size and fixed camera only\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/stormcoil-fields-stormdiadem-key-art\n  - bosses/stormcoil-fields-stormdiadem-phase2\nAspect ratio: 3:1 · Resolution/duration: 3072x1024\nTechnical output: Exact 6×2 grid, 3072×1024 source PNG, twelve 512×512 cells. Read each row independently, left to right. Transformation: Form I brace, Form I compressed silhouette, Form I peak, Form II reveal, Form II settle, Form II hold. Defeat: Form II final recoil, falter, collapse, settle, still hold, still hold. Use straight alpha after keying. Use 10 fps one-shots, hold the last transformation or defeat pose, and preserve the two phase standby poses.\nBackground / alpha: straight alpha preferred or a single key color absent from both approved forms\nProcessing after download: Retain the provider file. Slice evenly, preserve the pivot and export 384 px runtime cells. Preview each row at 720p. Reduced motion selects standby, contact, reveal or defeat hold with timing driven by the committed event.\nAcceptance criteria:\n  - Exact phase identities and row order.\n  - Distinct contacts, stable pivot and readable final holds.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: stormcoil-fields-stormdiadem-transition-sheet.png → assets/creative/bosses/stormcoil-fields-stormdiadem-transition-sheet/image.png\nPriority: P3",
+  "revision": "56c4b2de-6067-48a8-9f06-cfec49e902ec",
+  "updatedAt": "2026-12-01T13:15:08.575Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "bosses",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:1",
+    "resolution": "3072x1024",
+    "background": "straight alpha preferred or a single key color absent from both approved forms",
+    "styleLock": null,
+    "palette": [
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-stormdiadem.png",
+        "label": "Stormdiadem approved key art",
+        "role": "Phase I identity and materials",
+        "assetId": "bosses/stormcoil-fields-stormdiadem-key-art"
+      },
+      {
+        "assetId": "bosses/stormcoil-fields-stormdiadem-phase2",
+        "path": "assets/creative/bosses/stormcoil-fields-stormdiadem-phase2/image.png",
+        "label": "Stormdiadem approved Phase II plate",
+        "role": "Phase II identity and transformation",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Combat composition",
+        "role": "Boss size and fixed camera only"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Exact phase identities and row order.",
+      "Distinct contacts, stable pivot and readable final holds."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-FORM-stormcoil-fields-warden-2",
+      "REQ-WARDEN-stormcoil-fields"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/stormcoil-fields-stormdiadem-key-art",
+      "bosses/stormcoil-fields-stormdiadem-phase2"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Exact 6×2 grid, 3072×1024 source PNG, twelve 512×512 cells. Read each row independently, left to right. Transformation: Form I brace, Form I compressed silhouette, Form I peak, Form II reveal, Form II settle, Form II hold. Defeat: Form II final recoil, falter, collapse, settle, still hold, still hold. Use straight alpha after keying. Use 10 fps one-shots, hold the last transformation or defeat pose, and preserve the two phase standby poses.",
+    "processing": "Retain the provider file. Slice evenly, preserve the pivot and export 384 px runtime cells. Preview each row at 720p. Reduced motion selects standby, contact, reveal or defeat hold with timing driven by the committed event.",
+    "sourceFile": "stormcoil-fields-stormdiadem-transition-sheet.png",
+    "destination": "assets/creative/bosses/stormcoil-fields-stormdiadem-transition-sheet/image.png",
+    "reuseJustification": null
+  }
+}

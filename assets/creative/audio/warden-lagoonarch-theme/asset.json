@@ -1,0 +1,59 @@
+{
+  "name": "Lagoonarch Warden boss theme",
+  "prompt": "Compose an original instrumental Warden Boss theme for Aetheria: Soulbound (Audio · Warden Lagoonarch Boss Theme), targeting a 60 to 90 second loopable arrangement at 118 BPM in E Dorian (6/8 compound swell). Open with deep oceanic contrabass swells, glass marimba droplets, and an echoing solo alto flute stating Aetheria's rising-fourth motif over dark water currents, then surge into an expansive second-phase sovereign cadence with sweeping cello arpeggios, shimmering harp glissandos, and resonant French horn fanfares. Keep crisp separation across orchestral voices, clean acoustic headroom without harsh distortion or heavy brickwall compression, and a well-defined opening bar and clean sustained tail for looping in Unity. Negative constraints: strictly NO vocals, NO choral words or chanting, NO spoken narration, NO sound effects, NO recognizable third-party melodies, and NO abrupt cut-offs.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/warden-lagoonarch-theme\nRequirements: REQ-MUSIC-WARDEN-tideglass-lagoon (Lagoonarch Warden theme)\nPurpose: Lagoonarch Warden boss theme — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.\nBackground / alpha: not applicable\nProcessing after download: Verify the loop point and the Phase 2 intensity lift; measure loudness; keep the provider master.\nAcceptance criteria:\n  - Distinct from the map exploration loop.\n  - One clear Phase 2 intensity lift without a hard edit.\n  - No vocals, effects, third-party melody or abrupt cutoff.\nReject if: A duplicate map loop, a hard phase edit, vocals, effects or clipping.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: warden-lagoonarch-theme.wav → assets/creative/audio/warden-lagoonarch-theme/image.wav\nPriority: P1",
+  "revision": "d2318d33-2658-43bb-bba0-1416c439ba02",
+  "updatedAt": "2026-12-01T13:15:08.633Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "83716876-d901-42cc-a62b-351558afc6de",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "3abadd3f-42b1-40e8-8ead-1f9ab6ada508",
+      "updatedAt": "2026-12-01T12:30:06.475Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "music",
+    "priority": "P1",
+    "provider": "Gemini Music",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
+    "references": [],
+    "workflowNotes": "Boss encounters only. The Phase 2 lift follows the committed transformation, not a client timer.",
+    "checklist": [
+      "Distinct from the map exploration loop.",
+      "One clear Phase 2 intensity lift without a hard edit.",
+      "No vocals, effects, third-party melody or abrupt cutoff."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-WARDEN-tideglass-lagoon"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP.",
+    "processing": "Verify the loop point and the Phase 2 intensity lift; measure loudness; keep the provider master.",
+    "sourceFile": "warden-lagoonarch-theme.wav",
+    "destination": "assets/creative/audio/warden-lagoonarch-theme/image.wav",
+    "reuseJustification": null
+  }
+}
