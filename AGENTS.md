@@ -22,17 +22,8 @@ Agent owns integration and is the only writer of the canonical backlog.
 Workers return `summary`, `revision`, `files`, actual `checks` and
 `limitations` through the existing handoff contract.
 
-Only GPT-6 Luna and GPT-6.1 Terra may run execution-only assignments. This
-covers tests, builds, lint and experiments with supplied inputs and cases when
-the deliverable is the resulting output. Choose reasoning effort for the case.
-Apply this rule to the lead and every worker. If neither model is available,
-queue the run. Assign diagnosis or implementation separately when a result
-requires engineering judgment. Sol and Astra may take those engineering tasks.
-
-For delegated work, use Fast (2× speed) when the interface supports it.
-Choose reasoning effort independently for each assignment according to its
-complexity. If speed selection is unavailable, keep the task-appropriate
-reasoning effort and report the actual settings when asked.
+Use the model and permissions selected through the application or user settings.
+Select isolation explicitly for specialist work when the assignment needs it.
 
 Run relevant local checks, seek independent review when available, integrate
 accepted changes and update the backlog with exact-source evidence. Record all

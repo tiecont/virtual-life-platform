@@ -282,8 +282,10 @@ or when reviewing an exact range.
   workspace baseline allows some reads outside the checkout. Linux recursive
   deny globs match existing files at sandbox startup within the configured scan
   depth. Keep secrets out of working trees and shared temporary directories.
-- Codex prompts the user for escalation. The project disables app and plugin
-  tools and the six inherited MCP registrations audited on the target machine.
+- Codex prompts the user for escalation. The project disables app tools and
+  retains the existing disabled MCP registrations for other integrations.
+  Official Chrome and Browser Use plugins and their Node REPL may be inherited
+  for owner-authorized Asset Factory operations.
   Check `codex mcp list` for additions before sharing a session with untrusted
   inputs. MCP servers may execute outside the shell sandbox, so owner-approved
   integrations need their own restricted identity and tool scope.
