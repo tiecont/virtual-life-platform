@@ -18,13 +18,15 @@ const stateLabels = { synced: 'Đã xác minh trên S3', pending: 'Chờ đồng
 const validRefPath = /^(artifacts|assets)\/[a-zA-Z0-9_./-]+$/;
 const productionLabels = {
   ready: 'Sẵn sàng', 'blocked-dependency': 'Chờ tham chiếu đã duyệt', 'blocked-owner-decision': 'Chờ chủ sở hữu',
+  'blocked-atlas-qualification': 'Chờ kiểm tra atlas thử nghiệm', 'stale-dependency': 'Cần duyệt lại nguồn', retired: 'Đã lưu trữ', 'historical-reference': 'Tham chiếu lịch sử',
   'blocked-provider-capability': 'Công cụ chưa đáp ứng', 'paused-owner-direction': 'Tạm dừng',
   'optional-enhancement': 'Tuỳ chọn', 'reuse-review': 'Duyệt để tái sử dụng', 'awaiting-review': 'Chờ duyệt',
   'revision-requested': 'Cần sửa', approved: 'Đã duyệt', reused: 'Tái sử dụng', missing: 'Thiếu tệp',
 };
 
 function productionState(asset) {
-  if (asset.kind === 'reuse') return !asset.available ? 'missing' :
+  if (asset.status === 'historical-reference') return asset.status;
+  if (asset.kind === 'reuse') return !asset.available ? 'missing' : asset.sourceChanged ? 'stale-dependency' :
     ({ approved: 'reused', rejected: 'revision-requested' }[asset.review?.status] ?? 'reuse-review');
   return asset.productionState ?? (asset.review?.status === 'approved' ? 'approved' : asset.image ? 'awaiting-review' : 'ready');
 }
@@ -184,6 +186,9 @@ function renderMeta(asset) {
   if (Array.isArray(meta.dependsOn) && meta.dependsOn.length) pills.push(makePill('Phụ thuộc: ' + meta.dependsOn.join(', ')));
   pills.push(makePill(productionLabels[productionState(asset)]));
   if (asset.prerequisites?.length) pills.push(makePill('Chờ duyệt: ' + asset.prerequisites.join(', ')));
+  if (asset.missingReferences?.length) pills.push(makePill('Thiếu tham chiếu: ' + asset.missingReferences.join(', ')));
+  if (asset.baselinePrompt && asset.prompt !== asset.baselinePrompt) pills.push(makePill('Prompt chủ sở hữu'));
+  if (asset.staleInputs) pills.push(makePill('Tệp tải lên cần xác minh lại nguồn và prompt'));
   byId('meta-pills').replaceChildren(...pills);
 
   const palette = Array.isArray(meta.palette) ? meta.palette.filter(hex => validHex.test(hex)) : [];
@@ -204,9 +209,10 @@ function renderMeta(asset) {
     : [];
   byId('meta-refs-wrap').hidden = !refs.length;
   byId('meta-refs').replaceChildren(...refs.map(ref => {
-    const reused = ref.alternatePath && library.assets.find(asset => asset.path === ref.assetId)?.productionState === 'reused';
-    const archiveUrl = reused ? endpoint('/api/reference', ref.alternatePath) :
-      ref.path.startsWith('assets/creative/') ? endpoint('/api/image', ref.assetId) : endpoint('/api/reference', ref.path);
+    const input = asset.inputVersions?.references.find(entry => ref.assetId ? entry.assetId === ref.assetId : entry.path === ref.path);
+    const referencePath = input?.path ?? ref.path;
+    let archiveUrl = referencePath.startsWith('assets/creative/') ? endpoint('/api/image', ref.assetId) : endpoint('/api/reference', referencePath);
+    if (input) archiveUrl += '&sha=' + input.sha256;
     const card = document.createElement('div');
     card.className = 'ref-card';
 
@@ -308,9 +314,12 @@ function edit(asset = null) {
   byId('current').hidden = !asset;
   const image = asset?.image;
   const reuse = asset?.kind === 'reuse';
-  byId('creative-edit').hidden = reuse;
-  byId('copy').hidden = reuse;
-  openProvider.hidden = reuse || /^(blocked|paused)-/.test(productionState(asset ?? {}));
+  const reviewOnly = reuse || asset?.kind === 'reuse-task' || asset?.productionState === 'retired';
+  byId('creative-edit').hidden = reviewOnly;
+  byId('baseline-wrap').hidden = !asset?.baselinePrompt || asset.baselinePrompt === asset.prompt;
+  byId('baseline-prompt').value = asset?.baselinePrompt ?? '';
+  byId('copy').hidden = reviewOnly;
+  openProvider.hidden = reviewOnly || /^(blocked|paused)-/.test(productionState(asset ?? {}));
   byId('image-hint').textContent = 'PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB';
   byId('image-path').textContent = asset?.referencePath ?? image?.path ?? asset?.meta?.destination ?? '';
   byId('s3-key').textContent = image ? stateLabels[image.status] + (image.s3Key ? ' · ' + image.s3Key : '') : '';
@@ -336,8 +345,8 @@ function edit(asset = null) {
     preview.src = source;
   }
   byId('retry').hidden = reuse || !image?.sha256;
-  byId('submit').hidden = reuse;
-  byId('review-panel').hidden = !asset || (reuse && !asset.available);
+  byId('submit').hidden = reviewOnly;
+  byId('review-panel').hidden = !asset || asset.kind === 'reuse-task' || (reuse && (!asset.available || asset.status === 'historical-reference'));
   byId('review-status').value = asset?.review?.status ?? 'pending';
   byId('review-note').value = asset?.review?.note ?? '';
   const history = byId('revision-history');
@@ -422,10 +431,18 @@ folderFilter.onchange = renderList;
 statusFilter.onchange = renderList;
 byId('prompt').oninput = updatePromptStats;
 
+const inputKey = asset => 'creative-inputs:' + asset.path;
+
 byId('copy').onclick = async () => {
-  if (!byId('prompt').value) return message('Chưa có prompt để sao chép.');
+  const prompt = byId('prompt').value;
+  if (!prompt) return message('Chưa có prompt để sao chép.');
+  if (selected?.hasInputs && !selected.inputVersions) return message('Chờ tham chiếu đã duyệt trước khi sao chép.', true);
+  if (selected?.inputVersions) {
+    if (prompt !== selected.prompt) return message('Lưu prompt đã sửa trước khi sao chép.', true);
+    localStorage.setItem(inputKey(selected), JSON.stringify(selected.inputVersions));
+  }
   try {
-    await navigator.clipboard.writeText(byId('prompt').value);
+    await navigator.clipboard.writeText(prompt);
     message('Đã sao chép prompt.');
     byId('copy').textContent = 'Đã sao chép ✓';
     clearTimeout(copyTimer);
@@ -460,7 +477,11 @@ async function save(url, body) {
 assetForm.onsubmit = event => {
   event.preventDefault();
   const data = new FormData(assetForm);
-  if (selected) data.set('revision', selected.revision);
+  if (selected) {
+    data.set('revision', selected.revision);
+    const captured = localStorage.getItem(inputKey(selected));
+    if (captured && data.get('image')?.size) data.set('inputVersions', captured);
+  }
   void save(selected ? endpoint('/api/asset', selected.path) : '/api/asset', data);
 };
 byId('retry').onclick = () => void save(endpoint('/api/sync', selected.path), new FormData());

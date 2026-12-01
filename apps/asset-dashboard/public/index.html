@@ -31,6 +31,8 @@
           <option value="reused">Tái sử dụng</option>
           <option value="blocked-dependency">Chờ tham chiếu đã duyệt</option>
           <option value="blocked-owner-decision">Chờ chủ sở hữu</option>
+          <option value="blocked-atlas-qualification">Chờ kiểm tra atlas thử nghiệm</option>
+          <option value="stale-dependency">Cần duyệt lại nguồn</option>
           <option value="blocked-provider-capability">Công cụ chưa đáp ứng</option>
           <option value="paused-owner-direction">Tạm dừng</option>
           <option value="revision-requested">Cần sửa</option>
@@ -81,6 +83,10 @@
         <input id="name" name="name" maxlength="200" required>
         <label for="prompt">Prompt</label>
         <textarea id="prompt" name="prompt" rows="14" maxlength="25000" required placeholder="Nhập prompt của bạn"></textarea>
+        <details id="baseline-wrap" hidden>
+          <summary>Prompt gốc của catalog</summary>
+          <textarea id="baseline-prompt" rows="8" readonly aria-label="Prompt gốc của catalog"></textarea>
+        </details>
         <p id="prompt-stats" class="hint"></p>
         <label for="image" id="image-label">Tệp tải lên (tuỳ chọn)</label>
         <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,audio/ogg,video/mp4,video/webm">

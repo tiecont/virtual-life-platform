@@ -1,18 +1,31 @@
 {
-  "name": "Saber character Ultimate intro (internal timing benchmark)",
-  "prompt": "Create one silent private Aetheria animation timing study using the exact attached Saber benchmark identity. Fixed three-quarter camera. Start from the matching left-ground standby frame. From 0–2 s lift the sword and hold the silhouette. From 2–4 s gather a narrow sacred gold vortex behind the blade with clear face and hands. From 4–5 s release a thin directed beam toward the right contact anchor. At 5 s show one compact impact accent, then settle and return to the initial readable pose by 8 s. Keep the middle board rectangle and HUD zones free of opaque effects. No cuts, captions, damage numbers, baked board, camera shake, extra actors, or commercial use.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/saber-ultimate-intro-previs\nRequirements: REQ-VFX-SABER-BENCHMARK (Sacred Gold internal visual benchmark)\nPurpose: Saber character Ultimate intro (internal timing benchmark) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png (asset reference/saber-master-frame) — Internal Saber identity master: Exact benchmark face, armor, cape and sword\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Internal Ultimate study: Charge and contact silhouettes\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Combat composition: Landing, board and opponent anchors\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/saber-master-frame\n  - reference/saber-ultimate\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 8 seconds\nTechnical output: One 8 s 16:9 silent video. Deliver an unmodified original and a private 1080p H.264 review copy.\nBackground / alpha: not applicable\nProcessing after download: Keep source and extract frames at 0, 2, 4, 5 and 8 seconds. Compare to the reference silhouette and isolate timings from the footage for runtime choreography. Reduced-motion review uses the 2 s pose and a static target ring.\nAcceptance criteria:\n  - Exact internal identity and clear five-beat timing.\n  - Board zone remains legible at 720p and there is no fan-facing inclusion.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: saber-ultimate-intro-previs.mp4 → assets/creative/video/saber-ultimate-intro-previs/image.mp4\nPriority: P3",
-  "revision": "15b63ca0-a23e-418d-b3dd-81db80a24517",
-  "updatedAt": "2026-12-01T13:15:08.662Z",
   "image": null,
   "uploads": [],
   "sync": null,
-  "revisionHistory": [],
   "ownerComments": [],
   "review": {
     "status": "pending",
     "at": null,
     "note": null
   },
+  "name": "Saber character Ultimate intro (internal timing benchmark)",
+  "prompt": "Create one silent private Aetheria animation timing study using the exact attached Saber benchmark identity. Fixed three-quarter camera. Start from the matching left-ground standby frame. From 0–2 s lift the sword and hold the silhouette. From 2–4 s gather a narrow sacred gold vortex behind the blade with clear face and hands. From 4–5 s release a thin directed beam toward the right contact anchor. At 5 s show one compact impact accent, then settle and return to the initial readable pose by 8 s. Keep the middle board rectangle and HUD zones free of opaque effects. No cuts, captions, damage numbers, baked board, camera shake, extra actors, or commercial use.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/saber-ultimate-intro-previs\nRequirements: REQ-VFX-SABER-BENCHMARK (Sacred Gold internal visual benchmark)\nPurpose: Saber character Ultimate intro (internal timing benchmark) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png (asset reference/saber-master-frame) — Internal Saber identity master: Exact benchmark face, armor, cape and sword\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Internal Ultimate study: Charge and contact silhouettes\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Combat composition: Landing, board and opponent anchors\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/saber-master-frame\n  - reference/saber-ultimate\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 8 seconds\nTechnical output: One 8 s 16:9 silent video. Deliver an unmodified original and a private 1080p H.264 review copy.\nBackground / alpha: not applicable\nProcessing after download: Keep source and extract frames at 0, 2, 4, 5 and 8 seconds. Compare to the reference silhouette and isolate timings from the footage for runtime choreography. Reduced-motion review uses the 2 s pose and a static target ring.\nAcceptance criteria:\n  - Exact internal identity and clear five-beat timing.\n  - Board zone remains legible at 720p and there is no fan-facing inclusion.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: saber-ultimate-intro-previs.mp4 → assets/creative/video/saber-ultimate-intro-previs/image.mp4\nPriority: P3",
+  "revision": "62969e0e-4585-4371-b96d-2523d339aa2d",
+  "updatedAt": "2026-12-01T13:41:24.606Z",
+  "revisionHistory": [
+    {
+      "revision": "15b63ca0-a23e-418d-b3dd-81db80a24517",
+      "updatedAt": "2026-12-01T13:15:08.662Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "fde86172a2415cb7b1aaaa6976d5f8a5599ecb142fe31ae857cec9f65e6194a3",
+      "catalogPromptSha256": "fde86172a2415cb7b1aaaa6976d5f8a5599ecb142fe31ae857cec9f65e6194a3",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "video",
     "mediaType": "video",
@@ -62,6 +75,7 @@
     "processing": "Keep source and extract frames at 0, 2, 4, 5 and 8 seconds. Compare to the reference silhouette and isolate timings from the footage for runtime choreography. Reduced-motion review uses the 2 s pose and a static target ring.",
     "sourceFile": "saber-ultimate-intro-previs.mp4",
     "destination": "assets/creative/video/saber-ultimate-intro-previs/image.mp4",
-    "reuseJustification": null
+    "reuseJustification": null,
+    "presentationRole": "internal-motion-previs-only"
   }
 }

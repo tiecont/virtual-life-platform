@@ -13,15 +13,14 @@
  *   node scripts/creative-catalog.mjs --check   # validate without writing
  *   node scripts/creative-catalog.mjs --report  # print counts only
  *
- * The compiler preserves owner edits that are not prompt content
- * (review state, comments, uploaded media, S3 sync) and records every prompt
- * change in revisionHistory.
+ * The compiler updates the baseline and preserves owner overrides, media and reviews.
  */
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { archiveRevision, withAssetWrite, writeAtomic } from '../apps/asset-dashboard/library.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const creativeRoot = path.join(root, 'assets/creative');
@@ -138,8 +137,9 @@ async function loadLegacy(relative) {
 }
 
 function legacyArt(record) {
-  if (!record?.prompt) return null;
-  const art = record.prompt.replace(CONTRACT_MARKER, '').trim();
+  const baseline = record?.baselinePrompt ?? record?.prompt;
+  if (!baseline) return null;
+  const art = baseline.replace(CONTRACT_MARKER, '').trim();
   if (!art || art.length < 120) return null;
   if (/Production-ready, reviewable, and implementation-aligned\./.test(art)) return null;
   return art;
@@ -258,8 +258,31 @@ function bind(requirementId, assetId) {
   if (!requirement.assetIds.includes(assetId)) requirement.assetIds.push(assetId);
 }
 
-function addReuse({ id, path: assetPath, label, requirementIds, provider = 'Existing approved asset', mediaType, sha256, status = 'approved-reuse', notes = '' }) {
-  const binding = { id, assetPath: exactPath(assetPath), label, mediaType, provider, sha256: sha256 ?? null, notes, status };
+const APPROVED_REUSE_HASHES = {
+  "pets/limited-s/icarus": "dbeee9e7f68a63d2180fd1294a058444df18647cb9ffe3df89c02c13c5c6cde4",
+  "jewels/sword": "f1f86e95f667959610aad7ffe0b95aba6a4fdd10d2899af8a7a90e27d73117f1",
+  "jewels/mana": "3eddb9b43fcef17bad0737091042d83cf39bc40f2b4cc43981cee623de75419a",
+  "jewels/rage": "64608d73c9a43e6f45b524e9b3d3e5f5d6f1de9ed43882009daa5f7c431e13c5",
+  "jewels/heart": "2a0b83aaddc2eb1ddbd257e59d38d7e89993d3d3739c82f9eb4b0277c98606e0",
+  "jewels/shield": "78edf6cfca2f0999d503125296de3edd5fa992929abf089af389095e3aaa9c8a",
+  "jewels/special": "4e814668de9ee4af773ad2c07b6d90a925e552048f8ff63c26f33148d5303c81",
+  "jewels/wood_leaf": "cb68ad28552c72900bbb6910e30f291d4e85d826d32c0cc9d9aedd02c70aa126",
+  "jewels/ice_snowflake": "e6e98a48581a7d50bdb1720ec83139a24703e1394a7d97f58b5e517a6fb96d6d",
+  "jewels/light_star": "4ca3a7ae5e963284ec3afa76ad0c42b8d625aab4715b389f7cc6945125bfc5f7",
+  "reference/combat-composition": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b",
+  "reference/combat-top-hud": "4f02e932d04b26c5cb5b727df5ef08f6e241361ed3be126a4e3ec00a560c1659",
+  "reference/combat-multiplayer": "2ae67e7d9858a120a90fda6c7a4d454fc50e97c0c9ba11822ef5481d8a91d7cf",
+  "reference/combat-status-icons": "e6da49a25c549abcb0ba18aea097ef6279e5a5b819b5dd2be8373dda6a3f2de3",
+  "reference/combat-skill-cards": "c994450260ddb8f131369d216091d461787e7a2dbfca2dfa739a71001f23006f",
+  "reference/saber-idle": "30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c",
+  "reference/saber-master-frame": "9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0",
+  "reference/saber-nomal-attack": "0ae7dcdf53cde4eecc5d0e15291f4c113e766f4ebc28b23fdbb4ea74aa09cba3",
+  "reference/saber-skill": "d3eabdbe947985c5aff91cfaf09dde56c6ce6d921b6ff2ee4b9796701bc3609b",
+  "reference/saber-ultimate": "0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5"
+};
+
+function addReuse({ id, path: assetPath, label, requirementIds, provider = 'Existing approved asset', mediaType, sha256, status = 'approved-reuse', notes = '', presentationRole }) {
+  const binding = { id, assetPath: exactPath(assetPath), label, mediaType, provider, sha256: sha256 ?? APPROVED_REUSE_HASHES[id] ?? null, notes, status, presentationRole };
   reuseBindings.push(binding);
   for (const requirementId of requirementIds) bind(requirementId, id);
   return binding;
@@ -299,6 +322,10 @@ function addJob(job) {
     sourceFile: job.sourceFile ?? sourceName(job.id, job.mediaType ?? 'image'),
     destination: job.destination ?? destinationFor(job.id, job.mediaType ?? 'image'),
     notes: job.notes ?? '',
+    cells: job.cells,
+    presentationRole: job.presentationRole,
+    atlasQualification: job.atlasQualification,
+    reuseCandidate: job.reuseCandidate,
   };
   for (const requirementId of record.requirementIds) bind(requirementId, record.id);
   jobs.push(record);
@@ -698,19 +725,57 @@ async function buildPetDependents(pet, identity) {
 }
 
 
+const ATLAS_PILOT = ['pets/pilot-rank-b/water-foamcurl-actions', 'pets/pilot-rank-b/water-foamcurl-casts'];
+const ATLAS_REVIEW = 'Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.';
+const ATLAS_MOTION = {
+  aquatic: ['tuck the leading fin and pitch around the rigid body core', 'sweep the fins and tail for short horizontal contact', 'turn the protected flank forward and fold the fins close', 'tip away and scull back with the trailing fins', 'lose lift and settle low with fins slack'],
+  spectral: ['contract around the original hovering core', 'lead with the core and trail the shroud a beat later', 'fold the original shroud around the core', 'recoil at the core before the shroud catches up', 'sink low and let the trailing folds hang slack'],
+  floating: ['dip the core and allow attachments to lag', 'dart with the core ahead of dangling features', 'pull exposed parts inward around the core', 'bounce once about the fixed hover anchor', 'settle into a low arrested drift'],
+  avian: ['load by lowering the head and folding wings', 'open in a short downstroke with beak or crest leading', 'cover the chest with folded wings', 'rebalance with asymmetric wings after recoil', 'lower onto the original talons with drooping wings'],
+  serpentine: ['tighten lower coils and raise the head', 'extend the head and front of the coil in order', 'wrap torso with the central coil', 'snap the upper coil back, then damp the tail', 'lower the head across relaxed coils'],
+  quadruped: ['compress rear legs and wind the leading shoulder', 'drive from the hindquarters through the leading shoulder', 'brace with planted front paws and lowered chest', 'stagger on the hit side and catch with a planted pair', 'fold supporting legs in sequence and settle'],
+  centaur: ['load the rear hooves and counter-rotate the torso', 'drive the original leading limb through a planted lunge', 'spread the front hooves and close the torso guard', 'recoil through the torso before hooves catch the weight', 'fold the legs with a delayed torso settle'],
+  biped: ['lower the hips and load the rear foot', 'transfer over the lead foot with the existing limb leading', 'plant wide and close the established guard', 'recoil through the torso and recover over the lead foot', 'settle through the knees and hips'],
+  golem: ['drop the heavy torso into its rooted stance', 'drive one load-bearing plate into the contact line', 'close the original plates over the core', 'let the near plate recoil before the remaining mass settles', 'lower the intact mass onto the ground'],
+  amorphous: ['compress the base while the crest lags', 'extend the leading edge in a short elastic snap', 'contract the mass inward around the existing core', 'ripple the silhouette across the body', 'settle into a low intact pool'],
+  plant: ['load through the roots and flex one frond', 'unfurl the original leading leaf or branch from the stationary base', 'fold the fronds inward around the stem', 'bend from the hit side and return through the rooted anchor', 'let original fronds and stem droop'],
+  mechanical: ['latch the original joints against their stops', 'release the leading linkage in one precise acceleration', 'close the existing plates in mechanical order', 'ratchet back across articulated stops', 'lower the supported mass with a hard final stop'],
+  insectoid: ['load the rear struts and dip the front shell', 'surge on the original legs with the shell leading', 'close the shell and tuck the vulnerable limbs', 'stagger through opposite limb groups', 'fold the original limbs under the carapace'],
+  radial: ['compress the silhouette around the core', 'fan only existing parts forward', 'draw all parts inward', 'send a brief ripple around the edge', 'relax the original radial parts around the lowered core'],
+};
+
+function castBlocking(id, body, slot) {
+  const effects = skillEvidence.get(id).map(({ effect }) => effect.kind);
+  const support = effects.every(kind => ['buff', 'shield', 'heal', 'cleanse', 'mana-restore', 'rage-transfer'].includes(kind));
+  if (support) {
+    if (effects.includes('heal') || effects.includes('cleanse')) {
+      return 'open slowly and focus inward, then ease toward the beneficiary with a calm finish';
+    }
+    if (effects.includes('shield') || /bulwark|wall|barrier|aegis|bastion/.test(id)) {
+      return 'use the established guard, turn the broad protective side forward and widen the support silhouette';
+    }
+    return body[2] + ', then ease toward the benefiting actor';
+  }
+  if (/lance|spear|bolt|ray|pierc/.test(id)) return 'compress to a narrow aim pose, then ' + body[1];
+  if (/grasp|snare|bind|shackle|curse/.test(id)) return 'hold a tight aim, then close the gesture deliberately at the named target';
+  if (/current|tide|wave|surge|storm|whirl/.test(id)) return 'load low and uncoil into one wide sweeping release, with the trailing anatomy finishing last';
+  if (/ascendan|descent|fall|crash|slam/.test(id)) return 'open to maximum silhouette high, then snap downward and settle low';
+  return body[0] + ', then ' + body[1] + (slot === 'Ultimate' ? ', with a pronounced recovery hold' : '');
+}
+
 function characterClips({ base, pet, formId, skills, requirementId, identityReference, description, priority, paused }) {
+  const plan = bodyPlanOf(pet);
+  const body = ATLAS_MOTION[plan] ?? ATLAS_MOTION[({ humanoid: 'biped', hexapod: 'insectoid' })[plan] ?? 'biped'];
+  const castRows = [['Skill', skills.skill], ['Signature', skills.signature], ['Ultimate', skills.ultimate]];
   const groups = [
     ['actions', 'physical and reaction clips', [
-      'Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby.',
-      'Guard ' + skillCue(skills.guard) + ': ready, close guard, braced hold, open guard, neutral, empty.',
-      'Hit: neutral, recoil, stagger, recover, neutral, empty.',
-      'Defeat: last stance, lose balance, collapse, settle, hold, hold.'],
+      'Normal Attack frames 1–6: standby; ' + body[0] + '; stronger load; ' + body[1] + '; follow through; recover.',
+      'Guard ' + skillCue(skills.guard) + ', frames 1–6: ready; ' + body[2] + '; closed hold; open gradually; neutral; empty.',
+      'Hit frames 1–6: neutral; contact flinch; ' + body[3] + '; damp rebound; neutral; empty.',
+      'Defeat frames 1–6: last stance; lose support; ' + body[4] + '; settle; hold; repeat the exact hold.'],
     ],
-    ['casts', 'cast clips', [
-      'Skill ' + skillCue(skills.skill) + ': neutral, draw, charge, release, follow-through, recover.',
-      'Signature ' + skillCue(skills.signature) + ': neutral, gather, peak, release, hold, recover.',
-      'Ultimate ' + skillCue(skills.ultimate) + ': neutral, wind-up, peak, release, follow-through, recover.'],
-    ],
+    ['casts', 'cast clips', castRows.map(([slot, id]) => slot + ' ' + skillCue(id) + '. Acting: ' + castBlocking(id, body, slot) +
+      '. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle.')],
   ];
   for (const [suffix, name, phases] of groups) {
     const rows = phases.length;
@@ -719,12 +784,16 @@ function characterClips({ base, pet, formId, skills, requirementId, identityRefe
       : 'Use a 12 fps one-shot per row. Normal attack contacts on frame 4. Guard holds frame 3 and defeat holds frame 6. Skip empty cells. When no dedicated idle exists, hold the first Normal Attack frame and apply a shared restrained breathing or floating loop around the unchanged pivot.';
     const layout = 'Six columns × ' + rows + ' rows in ' + (rows === 4 ? '2304×1536' : '2304×1152') +
       ' pixels. Each cell is 384×384. Read every row left to right as a separate clip. ' + phases.join(' ');
+    const id = base + '-' + suffix;
+    const pilot = ATLAS_PILOT.includes(id);
     addJob({
-      id: base + '-' + suffix,
+      id,
+      atlasQualification: { state: pilot ? 'representative-pilot' : 'awaiting-pilot-validation', pilotAssets: ATLAS_PILOT },
+      workflowNotes: ATLAS_REVIEW,
       name: pet.name + ' ' + formId + ' ' + name,
       category: 'pets',
       priority,
-      status: paused ? 'paused-owner-direction' : 'required-generation',
+      status: paused ? 'paused-owner-direction' : pilot ? 'required-generation' : 'blocked-atlas-qualification',
       requirementIds: [requirementId],
       references: [identityReference],
       aspectRatio: rows === 4 ? '3:2' : '2:1',
@@ -734,7 +803,10 @@ function characterClips({ base, pet, formId, skills, requirementId, identityRefe
       art: [
         'Draw sprite animation frames for Aetheria: Soulbound Pet ID ' + pet.id + ', Form ID ' + formId + '. Catalog rank ' + pet.catalogRank + ', acquisition rarity ' + pet.summonRarity + ', presentation class ' + pet.presentationPowerClass + '. Reproduce exactly the attached approved form master. ' + description,
         'Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and ' + motionOf(pet) + '. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell.',
-        layout, timing,
+        layout, timing, ATLAS_REVIEW,
+        pet.id === 'water-foamcurl' ? 'Keep the shell rigid. On Tide Lance drive nose-first out of a narrow fin tuck. On Foam Salve open both fins with a gentle rise and hold the shell steady. On Deep Current unwind from a low tilt into a broad fin sweep. For evolved skills follow the exact form row and approved anatomy.' :
+          pet.id === 'ghost-bellshade' ? 'Keep mask and crown fixed. Lead Shade Lance with the tilted bell, close the existing folds with Phantom Grasp, and elevate the bell before letting the shroud open downward on Void Walker.' :
+            'Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette.',
         'Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.',
       ].join(' '),
       outputContract: layout + ' Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.',
@@ -1137,11 +1209,12 @@ async function buildIcarus() {
   addReuse({
     id: 'pets/limited-s/icarus-animation',
     path: 'apps/unity-client/Assets/Aetheria/ArtStudies/Icarus/Modular/Icarus.prefab',
-    status: 'reuse-review',
+    status: 'historical-reference',
     label: 'Icarus native animation and presentation set',
     requirementIds: ['REQ-PET-' + icarus.id],
     mediaType: 'animation',
-    notes: 'Existing native Icarus animation stays under the owner H1–H4 gate; this catalog does not regenerate a 3D or VRM asset.',
+    presentationRole: 'historical-native-reference',
+    notes: 'Historical native rig and animation reference only. The native prefab is excluded from 2.5D approval and cannot serve as admitted 2.5D artwork.',
   });
 
   const icarusKit = allKits.get(icarus.id);
@@ -1184,6 +1257,7 @@ async function buildIcarus() {
 
   addJob({
     id: 'pets/limited-s/icarus-signature-card',
+    presentationRole: 'runtime-cut-in-art-candidate',
     name: 'Icarus Signature Ultimate cut-in card',
     category: 'pets',
     priority: 'P1',
@@ -1209,12 +1283,13 @@ async function buildIcarus() {
     styleLock: 'Luminous Tamer · Limited S Signature Ultimate card',
     workflowNotes: 'Requires owner approval under the existing H1–H4 character gates before it is used in the packaged build.',
     ownerDecision: 'Confirm the approved Icarus reference set and the Signature Ultimate card art under H1–H4.',
-    statusNote: 'Icarus is not removed from the Full MVP. This is a new owner-gated job; identity and animation remain approved reuse.',
+    statusNote: 'Icarus stays in the roster. The owner must choose and qualify the 2.5D production route under H1–H4. The native prefab remains a historical reference and provides no art admission.',
   });
 
   const previsArt = 'Create an 8-second 16:9 fixed-camera Ultimate previs for Icarus in Aetheria: Soulbound, using the approved native Icarus master, wing and Phoenix Bow references as exact identity authority. Show one continuous shot: Icarus draws the bow as a white-gold ember halo gathers behind the wings, releases a single phoenix-shaped fire lance across the board safe area, and holds the follow-through. Keep the approved combat composition: no cut, no zoom, no UI, no text, no extra character, and no redesign of Icarus. Negative constraints: no third-party footage, no photoreal face, no costume change, no screen-filling fire that hides the wings, no watermark.';
   addJob({
     id: 'video/icarus-ultimate-previs',
+    presentationRole: 'motion-previs-only',
     name: 'Icarus Ultimate previs (Flow)',
     category: 'video',
     mediaType: 'video',
@@ -1240,8 +1315,8 @@ async function buildIcarus() {
     ],
     rejection: 'Identity drift, camera cuts, extra characters, UI, text, or a redesigned costume.',
     styleLock: 'Flow · fixed-camera Ultimate previs',
-    workflowNotes: 'Owner H1–H4 gates apply before this previs guides authored Unity animation.',
-    ownerDecision: 'Approve the Icarus reference set and the previs before dependent animation work.',
+    workflowNotes: 'Timing reference for later authored production. A playable intro requires a qualified 2.5D route, authored pose/FX timing, skip, reduced motion and fallback acceptance. Owner H1–H4 apply.',
+    ownerDecision: 'Choose the authored sprite or separately qualified pre-rendered 2.5D route. Approve permitted references and previs before any dependent authored Unity intro under H1–H4.',
   });
 }
 
@@ -1418,7 +1493,7 @@ const UI_SCREENS = [
     requirement: 'REQ-UI-COMBAT-HUD',
     priority: 'P1',
     new: true,
-    art: 'Create a production-ready isolated combat top-HUD component kit for Aetheria: Soulbound, derived from the owner-approved top-HUD sheet, on a uniform deep midnight-slate #131822 field with generous separation. Include: (1) a left ally octagonal portrait frame with a small rank socket; (2) three stacked mirrored resource bars — HP green, Mana blue, Rage amber — each with a bright filled segment, a dark empty segment and one numeric value well inside each bar, no resource-name label; (3) a right Boss portrait frame mirrored; (4) a separate one-row element/status strip with six small circular sockets; (5) a small numeric countdown plate with two digit wells. Keep the angled bevel language, cyan edge light #38BDF8 and gold rank sockets #E9C46A. ' + COMPONENT_COMPOSITION + ' Negative constraints: no characters, no text, no resource names, no End Turn, no x1/x2, no watermark.',
+    art: 'Create a production-ready isolated combat top-HUD component kit for Aetheria: Soulbound, derived from the owner-approved top-HUD sheet, on a uniform deep midnight-slate #131822 field with generous separation. Include: (1) a left ally octagonal portrait frame with a small rank socket; (2) three compact mirrored resource rows — HP green, Mana blue, Rage amber — and one runtime numeric value well per bar; (3) a right Boss portrait frame mirrored; (4) a separate one-row element/status strip with six small circular sockets; (5) a small numeric countdown plate with two digit wells. Keep the angled bevel language, cyan edge light #38BDF8 and gold rank sockets #E9C46A. For each of HP, Mana and Rage, deliver four separately extractable components at exactly the same local bounds and anchor: (1) transparent frame overlay, (2) empty track, (3) uninterrupted full-width fill strip, and (4) monochrome alpha clipping mask matching the track opening. Place them in four labeled-by-position columns, with HP, Mana and Rage as rows. Fix bevel end caps and preserve identical openings. Runtime clips the full-width fill to the current fraction and mirrors the reveal direction on the other side. Use the same geometry on both sides, with localized runtime numeric overlays. Include no prefilled or partially filled examples, percentage divisions, values, or baked labels. ' + COMPONENT_COMPOSITION + ' Negative constraints: no characters, no text, no resource names, no End Turn, no x1/x2, no watermark.',
   },
   {
     id: 'ui/combat-multiplayer-kit',
@@ -1426,7 +1501,7 @@ const UI_SCREENS = [
     requirement: 'REQ-UI-MULTIPLAYER-HUD',
     priority: 'P1',
     new: true,
-    art: 'Create a production-ready isolated multiplayer portrait-rail kit for Aetheria: Soulbound on a uniform deep midnight-slate #131822 field. Four vertical participant bays stacked with generous gaps. Each bay contains an empty square portrait well, a thin mini HP bar with a dark empty segment, a tiny status-dot row and a seat-number socket. Show five states as separate clearly spaced components: default, active-turn (cyan rim glow), ready (gold badge), defeated (desaturated grayscale), and empty seat (dashed slate socket with a small plus glyph). Keep the 9-slice frame language consistent with the top HUD. ' + COMPONENT_COMPOSITION + ' Negative constraints: no characters, no text, no names, no numbers, no watermark.',
+    art: 'Create a production-ready isolated multiplayer portrait-rail kit for Aetheria: Soulbound on a uniform deep midnight-slate #131822 field. Four vertical participant bays stacked with generous gaps. Each bay contains an empty square portrait well, a thin mini HP slot, a tiny status-dot row and a seat-number socket. Show five states as separate clearly spaced components: default, active-turn (cyan rim glow), ready (gold badge), defeated (desaturated grayscale), and empty seat (dashed slate socket with a small plus glyph). Keep the 9-slice frame language consistent with the top HUD. Deliver four distinct mini HP components in this order: transparent frame overlay, empty track, continuous full-width fill strip, monochrome alpha clipping mask. Align local bounds, anchors and mask openings across all four. Runtime uses the same mini HP geometry for every seat, clips the fill to the current fraction and overlays the seat state separately. Include no partial fills, percentages or values baked into the strip. ' + COMPONENT_COMPOSITION + ' Negative constraints: no characters, no text, no names, no numbers, no watermark.',
   },
   {
     id: 'ui/combat-status-icons',
@@ -1450,7 +1525,8 @@ const UI_LEGACY_SCREENS = [
   { id: 'ui/main-lobby', name: 'Main Lobby screen', requirement: 'REQ-UI-MAIN-LOBBY', priority: 'P1' },
   { id: 'ui/adventure-world-map', name: 'Adventure world map', requirement: 'REQ-UI-ADVENTURE', priority: 'P1' },
   { id: 'ui/adventure-encounter-and-stage-cards', name: 'Encounter selection and stage cards', requirement: 'REQ-UI-ENCOUNTER', priority: 'P1' },
-  { id: 'ui/collection-and-pet-detail-shell', name: 'Pet collection and detail shell', requirement: 'REQ-UI-COLLECTION', priority: 'P1' },
+  { id: 'ui/collection-and-pet-detail-shell', name: 'Pet collection and detail shell', requirement: 'REQ-UI-COLLECTION', priority: 'P1',
+    rewrite: 'Design one static 1920×1080 Collection shell for Aetheria: Soulbound. Top row: back, Collection title well, search, filter by element and ownership, and sort control with visible focus positions. Left 58%: scrollable four-column roster grid, visible selected and keyboard-focused states, empty and locked placeholders, and enough room for localization. Right 42%: persistent detail pane with empty portrait, name, class and element regions; level and current form; runtime stats; a skill summary, evolution and equipment tabs, and enabled or disabled equip/select action. Show one selected Pet using the detail pane and leave reusable portrait and rarity-frame wells unpainted. The runtime keeps selection and scroll position on return, uses the same grid with a wide detail overlay when space is constrained, and shows a clear empty-filter reset action. Reuse common panels, tabs, buttons, tooltips and existing rarity frames. Deliver only the complete shell and its empty layout wells. Use the Midnight Prism palette with quiet backgrounds, 720p legibility and visible 44 px target areas. No duplicate component kit, Pet art, baked text, prices, number values or watermark.' },
   { id: 'ui/inventory-and-equipment-shell', name: 'Inventory and artifact equipment shell', requirement: 'REQ-UI-INVENTORY', priority: 'P1' },
   { id: 'ui/combat-board-frame', name: '8x8 combat board frame', requirement: 'REQ-UI-BOARD', priority: 'P1' },
   { id: 'ui/hud-profile-and-currency-rails', name: 'Profile and currency rails', requirement: 'REQ-UI-PROFILE', priority: 'P1' },
@@ -1490,10 +1566,14 @@ async function buildUi() {
       background: 'complete UI field as described, alpha-friendly edges',
       palette: [...UI_PALETTE],
       art: art + '\n\nCATALOG DIRECTION. ' + (component ? ' Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.' : ' Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.'),
-      outputContract: '1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.',
+      outputContract: ['REQ-UI-COMBAT-HUD', 'REQ-UI-MULTIPLAYER-HUD'].includes(spec.requirement)
+        ? '1920x1080 PNG, sRGB. Export separate frame, empty track, full-width fill and clipping mask per applicable resource, with matched bounds and no baked partial values.'
+        : '1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.',
       processing: component ? 'Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.' : 'Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.',
       acceptance: [
         'The screen or kit matches the approved fixed composition and the documented zones.',
+        ...(['REQ-UI-COMBAT-HUD', 'REQ-UI-MULTIPLAYER-HUD'].includes(spec.requirement)
+          ? ['At runtime 0%, 50% and 100% preserve fixed frame and track geometry. The correct side reveals each full-width fill inside its own mask.'] : []),
         'Every runtime text, number and icon well is empty and large enough for its runtime content.',
         'No End Turn or x1/x2 control appears in the approved primary visual.',
         'Components read at 720p and slice cleanly.',
@@ -1546,48 +1626,46 @@ async function buildUi() {
 // ---------------------------------------------------------------------------
 
 const ELEMENT_VFX = {
-  fire: 'ember sparks, kiln-ceramic shards, a molten crescent impact and a short heat bloom',
-  water: 'pearl droplets, a clean crescent splash, a foam ring and a translucent tide ribbon',
-  electric: 'a sharp copper-white fork, small coil rings, static motes and a short afterglow',
-  ghost: 'a violet bell-shaped burst, paper-charm wisps, a soft echo ring and cold soul flame',
-  ground: 'ochre stone shards, a stepped dust ring, grit spray and a low settling crack',
-  light: 'a prism star, thin refracted rays, pearl motes and a soft white-gold halo',
+  fire: ['inward ember arcs around the caster', 'a forward molten crescent with a left-hand source and right-pointing tip', 'short kiln-ceramic shards erupting from the target contact point', 'a hollow heat-shimmer loop with a warm inner rim'],
+  water: ['three pearl droplets spiraling inward', 'a narrow tide ribbon with a clear leading edge', 'a compact outward crescent splash', 'a hollow translucent foam ring that closes around the supported actor'],
+  electric: ['a small copper coil drawing static toward its center', 'a horizontal sharp copper-white fork with a directional tip', 'a short radial static fracture at the struck point', 'a rounded continuous coil shell with even glow'],
+  ghost: ['cold soul flames and paper wisps drawn toward a small center', 'a narrow pointed spectral bell-tail moving forward', 'an outward bell-shaped violet contact burst', 'a hollow quiet echo ring closing around the supported actor'],
+  ground: ['grit gathering over a caster-side low stepped ring', 'a low forward-moving shelf of ochre stone', 'a brief compact ochre chip spray expanding from contact', 'an enclosing stepped dust collar with a clear center'],
+  light: ['pearl motes converging into a small prism', 'a thin refracted ray pointing toward the target', 'a sharp compact prism star bursting outward from the target', 'a soft hollow white-gold halo with no contact spikes'],
 };
-
+const ELEMENT_VFX_CELLS = [
+  { cell: 1, position: 'top-left', id: 'caster-charge', label: 'Anticipation / charge at caster', anchor: 'caster', phase: 'gather inward before release' },
+  { cell: 2, position: 'top-right', id: 'directed-release', label: 'Projectile / directed release', anchor: 'caster to committed hostile target', phase: 'travel or direct release after the cast beat' },
+  { cell: 3, position: 'bottom-left', id: 'target-impact', label: 'Target impact', anchor: 'committed hostile target', phase: 'brief contact burst, then decay' },
+  { cell: 4, position: 'bottom-right', id: 'support-aura', label: 'Support aura / shield / recovery', anchor: 'benefiting actor', phase: 'close around the actor, hold briefly, then fade' },
+];
+const ULTIMATE_VFX = 'For a hostile Ultimate, gather at the caster with cell 1, release with cell 2 when the authored skill travels or directs a release, and accent committed contact with cell 3. Scale the charge, discrete particles and phase duration for the Ultimate. For a support Ultimate, optionally gather with cell 1 and place cell 4 only on the benefiting actor. A mixed skill chooses the corresponding texture for each committed effect. Use cell 3 for direct normal contacts and keep persistent status indicators in the HUD.';
 async function buildVfx() {
   for (const map of MAPS) {
     const element = ELEMENT[map.element];
-    const id = 'vfx/' + map.element + '-combat-kit';
-    const record = await loadLegacy(id);
-    const art = legacyArt(record) ?? [
-      'Create a clean 2-by-2 elemental combat VFX kit for ' + element.name + ' in Aetheria: Soulbound on a flat pure black background (#000000) for additive compositing, with four equal padded cells and no divider lines.',
-      'Cells: (1) normal-attack impact, (2) skill burst, (3) guard or shield shell, (4) ultimate release. Each effect is a separate readable silhouette using ' + ELEMENT_VFX[map.element] + '.',
-      'Effects originate at the attacker and travel toward the target; leave the centre of the impact cell clear enough to read against the board. Use the canonical ' + element.name + ' palette (' + element.palette.join(', ') + ') with restrained white highlights.',
-      'Negative constraints: no characters, no UI, no board jewels, no text, no divider lines, no watermark.',
-    ].join(' ');
+    const cells = ELEMENT_VFX_CELLS.map((cell, i) => ({ ...cell, visual: ELEMENT_VFX[map.element][i] }));
+    const layout = cells.map(cell => `Cell ${cell.cell} (${cell.position}) — ${cell.label}: ${cell.visual}. Anchor: ${cell.anchor}. Action: ${cell.phase}.`).join(' ');
     addJob({
-      id,
+      id: 'vfx/' + map.element + '-combat-kit',
       name: element.name + ' combat VFX kit',
       category: 'vfx',
       priority: 'P1',
       requirementIds: ['REQ-VFX-ELEMENT-' + map.element],
-      references: [await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Approved combat master', 'Effect scale, contrast and board visibility')],
+      references: [await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Approved combat master', 'Effect scale, contrast and board visibility', 'reference/combat-composition')],
       aspectRatio: '1:1',
       resolution: '1024x1024',
       background: 'pure black #000000 for additive blending, no alpha required',
       palette: element.palette,
-      art: art + '\n\nCATALOG DIRECTION. Use element-specific decorative textures only. Runtime places cell 1 at the committed normal impact (120 ms hit, 220 ms tail), cell 2 from cast origin along the committed target path (160 ms travel, 100 ms impact, 180 ms decay), cell 3 around each affected actor (180 ms gather and 240 ms fade), cell 4 from Ultimate release to the committed target (160 ms lift, 120 ms contact, 320 ms recovery). Support uses inward or wrapped particles and an icon; no hostile decal on allies. Persistent statuses live in the HUD. Use low-opacity static target marks in reduced motion. Do not obscure the jewels or numbers.',
-      outputContract: '1024x1024 PNG, four 512 px effects on black, additive/screen blend, 0 black level, no characters or UI.',
-      processing: 'Slice into four effects; verify black levels at 0; set additive blend; document duration, origin, target and reduced-motion substitution; export 512 px and 256 px.',
-      acceptance: [
-        'Four effects in the fixed order: normal impact, skill burst, guard/shield, ultimate release.',
-        'Each effect reads at 256 px and never hides the board grid or HP values at full alpha.',
-        'Black background is clean at 0 and the palette matches the element.',
-        'No characters, UI, board jewels, text or watermark.',
-      ],
-      rejection: 'A single merged effect, baked characters or jewels, non-black background, text or watermark.',
+      cells,
+      art: 'Create a 2-by-2 elemental kit with four individually isolated 512 px cells, padding and a pure black #000000 field. Use the ' + element.name +
+        ' palette (' + element.palette.join(', ') + '). ' + layout + ' Treat these as reusable textures for runtime particles and timing. ' + ULTIMATE_VFX +
+        ' Keep the board grid, resource values and faces clear. Keep reduced-motion cues static and low-opacity. No characters, UI, jewels, text, dividers, frames, watermark or full-screen flash.',
+      outputContract: '1024x1024 PNG, four 512 px effects on black in the stated order, for additive/screen blending. Export each named cell independently.',
+      processing: 'Slice by the named cell IDs, verify black level 0, and export 512 px and 256 px. Preview each texture at its stated anchor, then preview the hostile and support sequences with reduced motion.',
+      acceptance: ['Named cell order: caster-charge, directed-release, target-impact, support-aura.', 'Only cell 3 represents hostile contact. Cell 4 encloses the benefiting actor.', 'The board and bars remain readable at 720p.'],
+      rejection: 'A wrong anchor or mixed cell order, merged effects, a hostile impact in the support cell, baked UI, characters, color in the extraction background or watermark.',
       styleLock: 'Luminous Tamer · elemental combat VFX',
-      workflowNotes: 'Origin is the acting Pet anchor; target is the opposing anchor. Reduced motion uses a single static impact frame.',
+      workflowNotes: ULTIMATE_VFX,
     });
   }
 
@@ -2001,18 +2079,82 @@ async function buildAmbience() {
 }
 
 const UNIVERSAL_SFX = [
-  ['attack-normal', 'Normal attack impact', 'a dry sword-to-armor impact with a short elemental color', '0 ms sharp transient, mid-body crunch at 35 ms', '180–260 ms', 'dry impact crack, short tonal ring, soft low thump', 'fast decay to -40 dB by 220 ms', '-6 dBFS peak'],
-  ['attack-critical', 'Critical hit accent', 'a heavier doubled impact with a bright leading snap', '0 ms snap, second impact at 45 ms', '260–360 ms', 'bright snap, doubled body hit, short metallic ring', 'decay to -40 dB by 320 ms', '-5 dBFS peak'],
   ['skill-cast', 'Skill cast release', 'a compact charged release with an airy whoosh and a tonal core', 'soft 20 ms swell then a 60 ms release transient', '500–700 ms', 'rising air whoosh, tonal core, small sparkle tail', 'smooth 400 ms decay', '-8 dBFS peak'],
   ['ultimate-charge', 'Ultimate charge', 'a rising gathering hum with accelerating sparkle', 'slow 40 ms onset, no hard transient', '1200–1600 ms', 'low rising hum, filtered noise riser, sparse high chimes', 'holds then cuts at the release point', '-10 dBFS peak'],
   ['ultimate-impact', 'Ultimate impact', 'a huge resolved detonation with a clean low sub and debris tail', '0 ms sub hit and crack', '900–1300 ms', 'sub drop, wide crack, debris scatter, short air tail', 'decay to -40 dB by 900 ms', '-3 dBFS peak'],
   ['guard', 'Guard brace and block', 'a compact shield brace with cloth and metal texture', '0 ms cloth snap, 40 ms metal ring', '220–320 ms', 'cloth scrape, metal ring, low hum', 'quick 200 ms decay', '-8 dBFS peak'],
   ['shield', 'Shield apply', 'a soft expanding barrier with a warm hum', 'gentle 30 ms swell', '450–650 ms', 'warm hum, glassy shimmer, soft pressure release', 'smooth 350 ms decay', '-10 dBFS peak'],
   ['heal', 'Healing pulse', 'a gentle restorative bloom with soft water and chime layers', 'soft 20 ms onset', '600–900 ms', 'soft water drop, warm chime, breathy pad', 'gentle 500 ms decay', '-12 dBFS peak'],
-  ['hit-light', 'Light hit reaction', 'a short body hit without gore', '0 ms thud', '140–200 ms', 'soft body thud, small cloth rustle', 'fast 120 ms decay', '-9 dBFS peak'],
-  ['hit-heavy', 'Heavy hit reaction', 'a deep body thud with a short crack', '0 ms deep thud and crack', '260–360 ms', 'deep thud, short crack, low tail', 'decay to -40 dB by 300 ms', '-6 dBFS peak'],
   ['defeat', 'Defeat collapse', 'a low descending settle with a soft final thud', 'soft 40 ms onset', '700–1000 ms', 'low descending tone, cloth settle, final soft thud', 'natural 600 ms decay', '-9 dBFS peak'],
 ];
+
+const DUEL_AUDIO = 'apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/';
+const BOARD_AUDIO = [
+  [
+    "selection",
+    "Jewel selection",
+    "select.wav",
+    "Local jewel focus; existing rank-B duel cue.",
+    "3d9e86003f8ebd1a3f6f3d8af65b6b682562a46d532ccd204dcba21305b950ff"
+  ],
+  [
+    "swap",
+    "Jewel swap",
+    "swap.wav",
+    "Accepted swap animation; existing rank-B duel cue.",
+    "57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086"
+  ],
+  [
+    "invalid-swap",
+    "Invalid swap",
+    "defeat.wav",
+    "Board rejection candidate. This existing 104 ms CC0 error_004 clip currently plays as duel defeat; verify the new use at play speed.",
+    "3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984"
+  ],
+  [
+    "match-clear",
+    "Match and clear",
+    "match.wav",
+    "One transient at the first committed match/clear; existing rank-B duel cue.",
+    "bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f"
+  ],
+  [
+    "cascade",
+    "Cascade",
+    "cascade.wav",
+    "One cue per subsequent committed cascade step; existing rank-B duel cue.",
+    "54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7"
+  ]
+];
+
+function buildBoardAudio() {
+  for (const [slug, name, file, note, digest] of BOARD_AUDIO) {
+    const requirement = 'REQ-SFX-BOARD-' + slug.toUpperCase();
+    const source = DUEL_AUDIO + file;
+    const reuseId = 'existing/board/' + slug;
+    addRequirement({ id: requirement, kind: 'sfx', label: name, source, notes: note });
+    addReuse({ id: reuseId, path: source, label: name + ' existing Unity clip', mediaType: 'audio', provider: 'Kenney CC0 1.0',
+      sha256: digest, status: 'reuse-review', requirementIds: [requirement],
+      notes: note + ' Verify the documented cue at game speed before Full MVP approval.' });
+    addJob({
+      id: 'sfx/board/' + slug, name, category: 'sfx', mediaType: 'audio', priority: 'P1', status: 'reuse-only', provider: 'Existing Unity audio',
+      requirementIds: [requirement], reuseCandidate: reuseId, aspectRatio: 'audio', sourceFile: file, destination: source,
+      art: 'Audition the existing CC0 Unity clip at ' + source + '. ' + note +
+        ' Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.',
+      outputContract: 'Keep existing source file at exact SHA-256 ' + digest + '.',
+      processing: 'Audition at play speed with the board and combat channels together. Record approval for this use.',
+      acceptance: ['The cue reads distinctly in context.', 'The credited bytes match the recorded SHA-256.'],
+    });
+  }
+  const requirement = 'REQ-SFX-BOARD-FALL-REFILL';
+  addRequirement({ id: requirement, kind: 'sfx', label: 'Jewel fall and refill',
+    source: 'apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/CoopBoardMotion.cs',
+    notes: 'Distinct authored clip still needed. Play once per committed drop/refill beat.' });
+  addSfx({ id: 'sfx/board/fall-refill', name: 'Board · Jewel fall and refill', requirement, priority: 'P1',
+    brief: 'a soft descending bead movement and quiet seated jewel tick once per committed fall/refill batch',
+    transient: 'soft onset with a restrained landing tick', duration: '120–220 ms', layers: 'short dry motion, muted glass set-down',
+    decay: 'tail below -40 dB by 200 ms', peak: '-12 dBFS peak' });
+}
 
 function sfxArt(brief, transient, duration, layers, decay, peak) {
   return 'Create an original isolated sound effect for Aetheria: Soulbound: ' + brief + '. Transient: ' + transient + '. Duration: ' + duration + '. Layers: ' + layers + '. Decay: ' + decay + '. Peak and dynamic range: ' + peak + ', controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.';
@@ -2067,7 +2209,6 @@ async function buildSfx() {
     'cinder-terraces': [
       ['fire-impact', 'Fire impact', 'a dry explosive ember burst against kiln ceramic', '0 ms sharp crack', '240–340 ms', 'ember crack, ceramic debris, low heat thump', 'fast 220 ms decay', '-6 dBFS peak'],
       ['kiln-guard', 'Kiln guard', 'a ceramic shield brace with a short kiln ring', '0 ms ceramic clack', '220–300 ms', 'ceramic clack, warm hum, ash settle', 'quick 200 ms decay', '-8 dBFS peak'],
-      ['ember-crystal-shatter', 'Ember crystal shatter', 'a brittle crystal break with a soft ember trail', '0 ms brittle crack', '300–420 ms', 'glass shards, ember fizz, short air tail', 'decay to -40 dB by 380 ms', '-7 dBFS peak'],
       ['heat-surge', 'Heat surge', 'a rising hot-air pressure wave', 'soft 30 ms onset', '600–800 ms', 'low pressure swell, airy shimmer, brief crackle', 'smooth 500 ms decay', '-10 dBFS peak'],
     ],
     'tideglass-lagoon': [
@@ -2098,7 +2239,6 @@ async function buildSfx() {
       ['prism-impact', 'Prism impact', 'a bright crystalline hit with a clean refracting ring', '0 ms crystal crack', '260–380 ms', 'crystal crack, bright ring, short shimmer', 'fast 240 ms decay', '-6 dBFS peak'],
       ['light-guard', 'Light guard', 'a warm pearly barrier with a soft bell', 'gentle 20 ms swell', '400–600 ms', 'pearl hum, soft bell, airy release', 'smooth 350 ms decay', '-9 dBFS peak'],
       ['dawn-ray', 'Dawn ray', 'a focused beam release with a warm pressure wave', '0 ms beam onset', '600–800 ms', 'beam tone, warm pressure, sparkle tail', 'smooth 500 ms decay', '-8 dBFS peak'],
-      ['crystal-shatter', 'Crystal shatter', 'a clean prism break with glassy debris', '0 ms brittle crack', '320–450 ms', 'glass shards, prism ring, air tail', 'decay to -40 dB by 400 ms', '-7 dBFS peak'],
     ],
   };
   for (const map of MAPS) {
@@ -2176,6 +2316,7 @@ async function buildVideo() {
   const saberMaster = await archiveRef('01_REFERENCES/owner-saber/saber-master-frame.png', 'Internal Saber identity master', 'Exact benchmark face, armor, cape and sword', 'reference/saber-master-frame');
   addJob({
     id: 'video/saber-ultimate-intro-previs',
+    presentationRole: 'internal-motion-previs-only',
     name: 'Saber character Ultimate intro (internal timing benchmark)',
     category: 'video', mediaType: 'video', priority: 'P3', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
     references: [saberMaster, await archiveRef('01_REFERENCES/owner-saber/saber-ultimate.png', 'Internal Ultimate study', 'Charge and contact silhouettes', 'reference/saber-ultimate'),
@@ -2312,7 +2453,7 @@ function addRuntimeRequirements() {
     ['REQ-BOARD-TILE-STATES', 'Board selection, invalid swap, clear, fall, refill and recovery', 'Use committed board events and the existing R04 sprites. Apply highlight, alpha, transform and reduced-motion transition on each affected cell. Preserve a visible stationary board during notices.', 'Unity board state machine and pooled overlays'],
     ['REQ-UI-SOLO-HUD', 'Solo combat HUD', 'Compose mirrored resource and status strips, board, allied Pet and one opponent plus illustrated cards. Suppress the cooperative seat rail in solo.', 'Unity assembled combat modules'],
     ['REQ-UI-COOP-HUD', 'Four-seat cooperative combat HUD', 'Compose one opposing Boss, one active Pet, four vertical allied portraits with mini HP, and the shared board. Bind active, reconnecting and defeated states to committed seat state.', 'Unity assembled combat modules'],
-    ['REQ-COMBAT-CUT-IN', 'Playable Ultimate and Boss Form Change cut-ins', 'Use approved static character portrait or phase art in the committed-event overlay with reduced motion, retained timing and sigil fallback. Flow media stays a timing reference. A future playback route needs rights, skip, fallback and synchronisation acceptance.', 'Unity CombatCutIn'],
+    ['REQ-COMBAT-CUT-IN', 'Playable Ultimate and Boss Form Change cut-ins', 'Use approved static character portrait or phase art in the committed-event overlay with reduced motion, retained timing and sigil fallback. An authored playable character intro requires approved 2.5D art and synchronized pose, VFX and sound cues, plus skip, reduced motion, fallback and packaged timing review. Flow remains motion previs. Icarus route approval and H1–H4 precede admission.', 'Unity CombatCutIn'],
     ['REQ-BOARD-MULTIPLIER-BADGES', 'Board multiplier badges (x2–x8)', 'A UI badge above each multiplied jewel, rendered from the committed multiplier value. Numerals are runtime text; they never obscure the jewel symbol or eat pointer input.', 'Unity UI badge over the jewel sprite'],
     ['REQ-COMBAT-COMBO-TEXT', 'Combo and cascade popups', 'Floating combo count and cascade text driven by committed combat events, using the approved combat typography.', 'Unity runtime text with the approved number style'],
     ['REQ-UI-COUNTDOWN', 'Turn countdown numeral', 'Numeric countdown from the committed 15-second deadline, displayed without a resource-name label. The authoritative timer remains server-owned.', 'Unity runtime text bound to the committed deadline'],
@@ -2372,7 +2513,7 @@ function composePrompt(job) {
 // Validation and coverage
 // ---------------------------------------------------------------------------
 
-const STATUSES = new Set(['required-generation', 'approved-reuse', 'optional-enhancement', 'blocked-owner-decision', 'blocked-dependency', 'blocked-provider-capability', 'paused-owner-direction', 'out-of-scope']);
+const STATUSES = new Set(['required-generation', 'approved-reuse', 'optional-enhancement', 'blocked-owner-decision', 'blocked-dependency', 'blocked-provider-capability', 'blocked-atlas-qualification', 'reuse-only', 'paused-owner-direction', 'out-of-scope']);
 const CATEGORY_ORDER = ['pets', 'bosses', 'maps', 'ui', 'brand', 'vfx', 'items', 'sfx', 'audio', 'video'];
 
 function validate() {
@@ -2422,10 +2563,14 @@ function validate() {
     }
   }
 
+  const coreCueCount = jobs.filter(job => job.category === 'sfx' &&
+    !job.id.startsWith('sfx/ui/') && !job.id.startsWith('sfx/cinematic/')).length;
+  if (jobs.length !== 404 || coreCueCount !== 35) problems.push('Creative catalog or core combat SFX budget changed');
   if (activePets.length !== 55 || wardens.length !== 6 || MAPS.length !== 6) problems.push('Unexpected active roster or map dimensions');
   if (new Set(reuseBindings.map(reuse => reuse.id)).size !== reuseBindings.length) problems.push('Duplicate reuse ID');
   for (const reuse of reuseBindings) {
     if (jobIds.has(reuse.id)) problems.push('Reuse and generation share asset ID ' + reuse.id);
+    if (reuse.status === 'approved-reuse' && !/^[a-f0-9]{64}$/.test(reuse.sha256 ?? '')) problems.push('Approved reuse lacks a SHA-256 pin: ' + reuse.id);
   }
   if (ARTIFACTS.map(([id]) => id).sort().join(',') !== functional.artifacts.map(artifact => artifact.id).sort().join(',')) {
     problems.push('Artifact job IDs drifted from the canonical bundle');
@@ -2483,7 +2628,7 @@ function buildCoverage() {
   const orderByAsset = new Map(order.map(entry => [entry.assetId, entry]));
   const assets = jobs.map(job => ({
     id: job.id,
-    kind: 'generation',
+    kind: job.status === 'reuse-only' ? 'reuse-task' : 'generation',
     path: 'assets/creative/' + job.id,
     name: job.name,
     category: job.category,
@@ -2492,6 +2637,9 @@ function buildCoverage() {
     priority: job.priority,
     status: job.status,
     ...(job.reuseCandidate ? { reuseCandidate: job.reuseCandidate } : {}),
+    ...(job.cells ? { cells: job.cells } : {}),
+    ...(job.atlasQualification ? { atlasQualification: job.atlasQualification } : {}),
+    ...(job.presentationRole ? { presentationRole: job.presentationRole } : {}),
     requirementIds: job.requirementIds,
     dependsOn: job.dependsOn,
     references: job.references.map(reference => ({ ...reference, assetId: reference.assetId ?? null })),
@@ -2511,6 +2659,7 @@ function buildCoverage() {
     requirementIds: requirements.filter(requirement => requirement.assetIds.includes(binding.id)).map(requirement => requirement.id),
     sha256: binding.sha256,
     notes: binding.notes,
+    ...(binding.presentationRole ? { presentationRole: binding.presentationRole } : {}),
   }));
 
   const byCategory = {};
@@ -2539,10 +2688,14 @@ function buildCoverage() {
     },
     counts: {
       requiredJobs: jobs.filter(job => job.status !== 'optional-enhancement').length,
-      generationJobs: jobs.length,
+      catalogJobs: jobs.length,
+      generationJobs: jobs.filter(job => job.status !== 'reuse-only').length,
+      reuseTasks: jobs.filter(job => job.status === 'reuse-only').length,
+      coreCombatSfxSlots: 35,
       reuseAssets: reuse.length,
       approvedReuseAssets: reuse.filter(asset => asset.status === 'approved-reuse').length,
       reuseReviewAssets: reuse.filter(asset => asset.status === 'reuse-review').length,
+      historicalReferences: reuse.filter(asset => asset.status === 'historical-reference').length,
       requirements: requirements.length,
       unboundRequirements: requirements.filter(requirement => requirement.presentation !== 'runtime' && requirement.assetIds.length === 0).length,
       runtimePresentations: requirements.filter(requirement => requirement.presentation === 'runtime').length,
@@ -2652,6 +2805,9 @@ function jobMeta(job) {
     ...(job.ownerDecision ? { ownerDecision: job.ownerDecision } : {}),
     ...(job.statusNote ? { statusNote: job.statusNote } : {}),
     ...(job.reuseCandidate ? { reuseCandidate: job.reuseCandidate } : {}),
+    ...(job.cells ? { cells: job.cells } : {}),
+    ...(job.atlasQualification ? { atlasQualification: job.atlasQualification } : {}),
+    ...(job.presentationRole ? { presentationRole: job.presentationRole } : {}),
   };
 }
 
@@ -2661,29 +2817,35 @@ async function writeJobs() {
   for (const job of jobs) {
     const directory = path.join(creativeRoot, job.id);
     const file = path.join(directory, 'asset.json');
-    const existing = exists(file) ? JSON.parse(await readFile(file, 'utf8')) : null;
-    const prompt = composePrompt(job);
+    const baseline = composePrompt(job);
     const meta = jobMeta(job);
-    const isChanged = !existing || existing.prompt !== prompt || existing.name !== job.name || JSON.stringify(existing.meta) !== JSON.stringify(meta);
-    const record = {
-      name: job.name,
-      prompt,
-      revision: isChanged ? randomUUID() : existing.revision,
-      updatedAt: isChanged ? new Date().toISOString() : existing.updatedAt,
-      image: existing?.image ?? null,
-      uploads: existing?.uploads ?? [],
-      sync: existing?.sync ?? null,
-      revisionHistory: isChanged && existing
-        ? [...(existing.revisionHistory ?? []), { revision: existing.revision, updatedAt: existing.updatedAt, review: existing.review ?? null }]
-        : existing?.revisionHistory ?? [],
-      ownerComments: existing?.ownerComments ?? [],
-      review: isChanged ? { status: 'pending', at: null, note: null } : existing?.review ?? { status: 'pending', at: null, note: null },
-      meta,
-    };
     await mkdir(directory, { recursive: true });
-    if (isChanged) await writeFile(file, JSON.stringify(record, null, 2) + '\n');
-    if (!existing) created += 1;
-    else if (isChanged) changed += 1;
+    await withAssetWrite(directory, async () => {
+      const existing = exists(file) ? await readJson(file) : null;
+      const oldBaseline = existing?.baselinePrompt ?? existing?.prompt;
+      const override = existing?.baselinePrompt && existing.prompt !== oldBaseline;
+      const isChanged = !existing || oldBaseline !== baseline || existing.name !== job.name || JSON.stringify(existing.meta) !== JSON.stringify(meta);
+      if (!isChanged) return;
+
+      const record = {
+        image: null, uploads: [], sync: null, ownerComments: [], review: { status: 'pending', at: null, note: null },
+        ...existing,
+        name: job.name,
+        prompt: override ? existing.prompt : baseline,
+        ...(existing?.baselinePrompt ? { baselinePrompt: baseline } : {}),
+        revision: randomUUID(),
+        updatedAt: new Date().toISOString(),
+        revisionHistory: existing ? [...(existing.revisionHistory ?? []), {
+          revision: existing.revision, updatedAt: existing.updatedAt, review: existing.review ?? null,
+          promptSha256: sha(existing.prompt), catalogPromptSha256: sha(oldBaseline), mediaSha256: existing.image?.sha256 ?? null,
+        }] : [],
+        meta,
+      };
+      await archiveRevision(directory, existing);
+      await writeAtomic(file, JSON.stringify(record, null, 2) + '\n');
+      if (existing) changed += 1;
+      else created += 1;
+    });
   }
   return { changed, created };
 }
@@ -2699,7 +2861,7 @@ async function pruneObsolete() {
     const file = path.join(creativeRoot, relative, 'asset.json');
     const record = await readJson(file);
     const entries = await readdir(path.dirname(file));
-    if (entries.length !== 1 || record.image || record.ownerComments?.length || record.review?.status === 'approved') continue;
+    if (entries.length !== 1 || record.image || record.baselinePrompt || record.ownerComments?.length || record.review?.status === 'approved') continue;
     await unlink(file);
     removed.push(relative);
   }
@@ -2709,7 +2871,7 @@ async function pruneObsolete() {
 function printReport(coverage) {
   const c = coverage.counts;
   console.log('Aetheria creative catalog');
-  console.log('  generation jobs : ' + c.generationJobs);
+  console.log('  catalog jobs    : ' + c.catalogJobs + ' (' + c.generationJobs + ' generation, ' + c.reuseTasks + ' reuse tasks)');
   console.log('  reuse assets    : ' + c.reuseAssets);
   console.log('  requirements    : ' + c.requirements + ' (' + c.runtimePresentations + ' runtime, ' + c.unboundRequirements + ' unbound)');
   console.log('  blocked/paused  : ' + c.blockedJobs);
@@ -2831,12 +2993,12 @@ async function main() {
   for (const map of MAPS) addRequirement({ id: 'REQ-AMBIENCE-' + map.id, kind: 'ambience', label: map.name + ' ambience', source: map.id });
   for (const [slug, name] of UNIVERSAL_SFX) addRequirement({ id: 'REQ-SFX-UNIVERSAL-' + slug.toUpperCase(), kind: 'sfx', label: 'Universal · ' + name, source: 'specs/pet-arena/mvp-creative-catalog.md' });
   const mapSfxSlugs = {
-    'cinder-terraces': ['FIRE-IMPACT', 'KILN-GUARD', 'EMBER-CRYSTAL-SHATTER', 'HEAT-SURGE'],
+    'cinder-terraces': ['FIRE-IMPACT', 'KILN-GUARD', 'HEAT-SURGE'],
     'tideglass-lagoon': ['WATER-IMPACT', 'PEARL-SHIELD', 'TIDEGLASS-CHIME', 'CURRENT-SURGE'],
     'stormcoil-fields': ['ELECTRIC-IMPACT', 'COPPER-GUARD', 'COIL-DISCHARGE', 'THUNDER-ROLL'],
     'lantern-necropolis': ['GHOST-IMPACT', 'LANTERN-GUARD', 'BELL-TOLL', 'SOUL-FLAME'],
     'ochre-labyrinth': ['STONE-IMPACT', 'TERRACOTTA-GUARD', 'GRIT-BURST', 'FAULT-RUMBLE'],
-    'dawn-prism-sanctum': ['PRISM-IMPACT', 'LIGHT-GUARD', 'DAWN-RAY', 'CRYSTAL-SHATTER'],
+    'dawn-prism-sanctum': ['PRISM-IMPACT', 'LIGHT-GUARD', 'DAWN-RAY'],
   };
   for (const map of MAPS) {
     for (const slug of mapSfxSlugs[map.id]) addRequirement({ id: 'REQ-SFX-MAP-' + map.id + '-' + slug, kind: 'sfx', label: map.name + ' · ' + slug.toLowerCase().replace(/-/g, ' '), source: 'specs/pet-arena/mvp-creative-catalog.md' });
@@ -2867,7 +3029,7 @@ async function main() {
     if (!kit) throw new Error('No Pet binding for ' + skillId);
     bind(requirement.id, 'vfx/' + kit.element + '-combat-kit');
     requirement.notes = 'Unity maps the committed target and typed effect to elemental textures, shared particles and shader state. ' + skillCue(skillId) +
-      '. Damage travels from caster to target and accents contact for 120 ms. Support material stays centered on the affected actor, rises or closes over 180 ms and fades over 240 ms. Persistent effects use status icons. Reduced motion holds a low-opacity static marker with no camera or flash.';
+      '. Use caster-charge at anticipation, directed-release only for authored hostile travel or direction, target-impact on committed hostile contact, and support-aura at the benefiting actor. An Ultimate composes these named cells with runtime particles and authored timings. Persistent effects use status icons. Reduced motion holds a low-opacity static marker.';
   }
   bind('REQ-SKILL-pet-v3-fire-icarus-fire-zone', 'vfx/fire-combat-kit');
   requirementById.get('REQ-SKILL-pet-v3-fire-icarus-fire-zone').notes += ' The Fire Zone board tint is driven by the committed zone state and remaps no jewel.';
@@ -2876,6 +3038,7 @@ async function main() {
   await buildMusic();
   await buildAmbience();
   await buildSfx();
+  buildBoardAudio();
   await buildVideo();
   addReferenceReuse();
   for (const id of ['ui/combat-top-hud', 'ui/combat-status-icons', 'ui/combat-skill-cards', 'ui/combat-board-frame']) {
@@ -2908,7 +3071,7 @@ async function main() {
       const file = path.join(creativeRoot, job.id, 'asset.json');
       if (!exists(file)) { console.error('Missing asset record: ' + job.id); process.exitCode = 1; drift += 1; continue; }
       const record = JSON.parse(await readFile(file, 'utf8'));
-      if (record.prompt !== composePrompt(job) || record.name !== job.name || JSON.stringify(record.meta) !== JSON.stringify(jobMeta(job))) {
+      if ((record.baselinePrompt ?? record.prompt) !== composePrompt(job) || record.name !== job.name || JSON.stringify(record.meta) !== JSON.stringify(jobMeta(job))) {
         console.error('Stale asset record: ' + job.id);
         process.exitCode = 1;
         drift += 1;
@@ -2938,7 +3101,7 @@ async function main() {
         }
       }
     }
-    if (!drift) console.log('Creative catalog is current: ' + jobs.length + ' generation jobs, ' + reuseBindings.length + ' reuse assets, ' + requirements.length + ' requirements.');
+    if (!drift) console.log('Creative catalog is current: ' + jobs.length + ' catalog jobs, ' + reuseBindings.length + ' reuse assets, ' + requirements.length + ' requirements.');
     return;
   }
   const { changed, created } = await writeJobs();

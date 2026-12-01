@@ -12,15 +12,19 @@ set `ASSET_DASHBOARD_PORT`. Set `ASSET_DASHBOARD_UID` and
 
 1. Filter by **Sẵn sàng** to find jobs whose approved dependencies are clear.
    An existing asset in **Duyệt để tái sử dụng** can be reviewed before
-   generating a replacement. Use **Sao chép prompt** and attach the exact
-   listed references in the provider conversation.
+   generating a replacement. Save prompt edits first, then use **Sao chép
+   prompt** in the same browser you use to upload the result. The dashboard
+   records the exact prompt and reference hashes at copy time. Attach the
+   listed versions in the provider conversation.
 2. Add PNG, JPEG, WebP, WAV, MP3, OGG, MP4 or WebM up to 64 MiB. Catalog
    image jobs require PNG to keep dependent references stable. Save locally
    with **Lưu cục bộ**. The dashboard retains original bytes, provider
-   filename, SHA-256, reference paths and the operator's provenance note.
+   filename, SHA-256, pinned input versions and the operator's provenance note.
 3. Review the current version with **Lưu quyết định**. Use owner comments
-   for revision notes. A changed prompt or new upload requires a new
-   review. **Lịch sử phiên bản** shows previous revisions.
+   for revision notes. The dashboard flags stale derivatives when a
+   reviewed reference or their production prompt changes. A previous
+   decision stays in the revision history with its original input hashes.
+   **Lịch sử phiên bản** shows earlier records.
 4. Use **Đồng bộ S3** only for files authorized for the configured private
    bucket. Sync verifies an exact readback and leaves the review decision
    unchanged.
@@ -30,6 +34,8 @@ set `ASSET_DASHBOARD_PORT`. Set `ASSET_DASHBOARD_UID` and
 
 The prior factory stays read-only. Local originals live in each asset's
 `originals/` directory. The `image.<ext>` file is the current upload alias.
-Older local prompt snapshots live in `revisions/`. Provider originals and
+Catalog regeneration refreshes the baseline and keeps the owner prompt.
+To return to the compiler prompt, save the current `baselinePrompt` as the
+effective prompt. Older local snapshots live in `revisions/`. Provider originals and
 owner reviews require their own private backup. Review source Git changes
 before staging `asset.json` files that contain local edits or decisions.

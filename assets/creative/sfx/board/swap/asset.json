@@ -1,0 +1,44 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Jewel swap",
+  "prompt": "Audition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/swap.wav. Accepted swap animation; existing rank-B duel cue. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Existing Unity audio conversation.\nAsset ID: sfx/board/swap\nRequirements: REQ-SFX-BOARD-SWAP (Jewel swap)\nPurpose: Jewel swap — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Existing Unity audio / audio\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo\nTechnical output: Keep existing source file at exact SHA-256 57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086.\nBackground / alpha: not applicable\nProcessing after download: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: reuse-only. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: swap.wav → apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/swap.wav\nPriority: P1",
+  "revision": "763cb0e6-ee17-49aa-9f81-c9c5372cf2ba",
+  "updatedAt": "2026-12-01T13:41:24.595Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Existing Unity audio",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The cue reads distinctly in context.",
+      "The credited bytes match the recorded SHA-256."
+    ],
+    "requirementIds": [
+      "REQ-SFX-BOARD-SWAP"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "reuse-only",
+    "outputContract": "Keep existing source file at exact SHA-256 57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086.",
+    "processing": "Audition at play speed with the board and combat channels together. Record approval for this use.",
+    "sourceFile": "swap.wav",
+    "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/swap.wav",
+    "reuseJustification": null,
+    "reuseCandidate": "existing/board/swap"
+  }
+}

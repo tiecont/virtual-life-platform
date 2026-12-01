@@ -1,11 +1,17 @@
 {
-  "name": "Pet collection and detail shell",
-  "prompt": "Design a clean 16:9 static Pet Collection and Detail interface shell for Aetheria: Soulbound in beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) UI craftsmanship over a deep slate studio backdrop (#131822). Divide the layout clearly: on the left forty-five percent, place an atmospheric dark-indigo Pet showcase stage with a softly lit circular stone-and-prism pedestal at bottom and an open empty header banner above. On the right fifty-five percent, build a structured panel housing a top row of six blank circular element filter sockets, a clean four-slot grid for square skill cards, an empty horizontal XP progression bar rail, and two quiet blank sub-panes below for stats and upgrade action buttons. Maintain crisp bevel edges, balanced negative space, and clean empty control interiors throughout. Negative constraints: no Pets, no element icons inside filter sockets, no skill art, no numbers, no text, and no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/collection-and-pet-detail-shell\nRequirements: REQ-UI-COLLECTION (Pet collection and detail)\nPurpose: Pet collection and detail shell — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: collection-and-pet-detail-shell.png → assets/creative/ui/collection-and-pet-detail-shell/image.png\nPriority: P1",
-  "revision": "e0713d4b-e744-48ad-899a-2502a2f2ba2e",
-  "updatedAt": "2026-12-01T13:26:20.921Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Pet collection and detail shell",
+  "prompt": "Design one static 1920×1080 Collection shell for Aetheria: Soulbound. Top row: back, Collection title well, search, filter by element and ownership, and sort control with visible focus positions. Left 58%: scrollable four-column roster grid, visible selected and keyboard-focused states, empty and locked placeholders, and enough room for localization. Right 42%: persistent detail pane with empty portrait, name, class and element regions; level and current form; runtime stats; a skill summary, evolution and equipment tabs, and enabled or disabled equip/select action. Show one selected Pet using the detail pane and leave reusable portrait and rarity-frame wells unpainted. The runtime keeps selection and scroll position on return, uses the same grid with a wide detail overlay when space is constrained, and shows a clear empty-filter reset action. Reuse common panels, tabs, buttons, tooltips and existing rarity frames. Deliver only the complete shell and its empty layout wells. Use the Midnight Prism palette with quiet backgrounds, 720p legibility and visible 44 px target areas. No duplicate component kit, Pet art, baked text, prices, number values or watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/collection-and-pet-detail-shell\nRequirements: REQ-UI-COLLECTION (Pet collection and detail)\nPurpose: Pet collection and detail shell — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: collection-and-pet-detail-shell.png → assets/creative/ui/collection-and-pet-detail-shell/image.png\nPriority: P1",
+  "revision": "5d4dabd3-a3d1-4885-955c-83910b53630d",
+  "updatedAt": "2026-12-01T13:41:24.507Z",
   "revisionHistory": [
     {
       "revision": "aae05344-99ad-4512-8ee2-2c09f3c5d976",
@@ -28,14 +34,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "e0713d4b-e744-48ad-899a-2502a2f2ba2e",
+      "updatedAt": "2026-12-01T13:26:20.921Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f8eab10746e5ac020be03aeaacbc123ad81f842ee54a8dffed779aff461c0912",
+      "catalogPromptSha256": "f8eab10746e5ac020be03aeaacbc123ad81f842ee54a8dffed779aff461c0912",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "ui",
     "mediaType": "image",

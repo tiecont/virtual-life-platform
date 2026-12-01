@@ -1,11 +1,17 @@
 {
-  "name": "Coalwhisk fire-coalwhisk-form-iii physical and reaction clips",
-  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID fire-coalwhisk, Form ID fire-coalwhisk-form-iii. Catalog rank B, acquisition rarity map-regular, presentation class B. Reproduce exactly the attached approved form master. a full cinder regalia with a three-point obsidian crown, layered ember-silk banners at the hips, three floating cinder halos at shoulder height, and a brighter white-gold furnace core behind the chest Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and four planted lower hooves with a low-massed pre-strike crouch, torso counter-rotation, foreleg brace and tail counterbalance. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard fire-coalwhisk-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Use a 12 fps one-shot per row. Normal attack contacts on frame 4. Guard holds frame 3 and defeat holds frame 6. Skip empty cells. When no dedicated idle exists, hold the first Normal Attack frame and apply a shared restrained breathing or floating loop around the unchanged pivot. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/fire-coalwhisk-form-iii-actions\nRequirements: REQ-FORM-fire-coalwhisk-form-3 (Coalwhisk Form III)\nPurpose: Coalwhisk fire-coalwhisk-form-iii physical and reaction clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/fire-coalwhisk-form-iii/image.png (asset pets/map-regular/fire-coalwhisk-form-iii) — Coalwhisk Form III approved master: Exact identity and regalia for every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/fire-coalwhisk-form-iii\nAspect ratio: 3:2 · Resolution/duration: 2304x1536\nTechnical output: Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard fire-coalwhisk-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-coalwhisk-form-iii-actions.png → assets/creative/pets/map-regular/fire-coalwhisk-form-iii-actions/image.png\nPriority: P1",
-  "revision": "71fdcd9c-2f2f-4dd6-827d-9c3bc00d22d0",
-  "updatedAt": "2026-12-01T13:27:24.083Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Coalwhisk fire-coalwhisk-form-iii physical and reaction clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID fire-coalwhisk, Form ID fire-coalwhisk-form-iii. Catalog rank B, acquisition rarity map-regular, presentation class B. Reproduce exactly the attached approved form master. a full cinder regalia with a three-point obsidian crown, layered ember-silk banners at the hips, three floating cinder halos at shoulder height, and a brighter white-gold furnace core behind the chest Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and four planted lower hooves with a low-massed pre-strike crouch, torso counter-rotation, foreleg brace and tail counterbalance. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; load the rear hooves and counter-rotate the torso; stronger load; drive the original leading limb through a planted lunge; follow through; recover. Guard fire-coalwhisk-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; spread the front hooves and close the torso guard; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; recoil through the torso before hooves catch the weight; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; fold the legs with a delayed torso settle; settle; hold; repeat the exact hold. Use a 12 fps one-shot per row. Normal attack contacts on frame 4. Guard holds frame 3 and defeat holds frame 6. Skip empty cells. When no dedicated idle exists, hold the first Normal Attack frame and apply a shared restrained breathing or floating loop around the unchanged pivot. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/fire-coalwhisk-form-iii-actions\nRequirements: REQ-FORM-fire-coalwhisk-form-3 (Coalwhisk Form III)\nPurpose: Coalwhisk fire-coalwhisk-form-iii physical and reaction clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/fire-coalwhisk-form-iii/image.png (asset pets/map-regular/fire-coalwhisk-form-iii) — Coalwhisk Form III approved master: Exact identity and regalia for every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/fire-coalwhisk-form-iii\nAspect ratio: 3:2 · Resolution/duration: 2304x1536\nTechnical output: Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; load the rear hooves and counter-rotate the torso; stronger load; drive the original leading limb through a planted lunge; follow through; recover. Guard fire-coalwhisk-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; spread the front hooves and close the torso guard; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; recoil through the torso before hooves catch the weight; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; fold the legs with a delayed torso settle; settle; hold; repeat the exact hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-coalwhisk-form-iii-actions.png → assets/creative/pets/map-regular/fire-coalwhisk-form-iii-actions/image.png\nPriority: P1",
+  "revision": "17849ce7-6e91-4450-824e-320c7f5f564f",
+  "updatedAt": "2026-12-01T13:41:23.750Z",
   "revisionHistory": [
     {
       "revision": "3fcf0431-b617-4973-a45a-d991d152c736",
@@ -28,14 +34,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "71fdcd9c-2f2f-4dd6-827d-9c3bc00d22d0",
+      "updatedAt": "2026-12-01T13:27:24.083Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "434c75b7b064c36b64b8e90af6475ca5cddf541c5c50fbdff0a49231384f6080",
+      "catalogPromptSha256": "434c75b7b064c36b64b8e90af6475ca5cddf541c5c50fbdff0a49231384f6080",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "pets",
     "mediaType": "image",
@@ -60,7 +72,7 @@
         "library": true
       }
     ],
-    "workflowNotes": null,
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
     "checklist": [
       "Exact form silhouette, scale and materials in every frame.",
       "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
@@ -72,11 +84,18 @@
     "dependsOn": [
       "pets/map-regular/fire-coalwhisk-form-iii"
     ],
-    "productionStatus": "required-generation",
-    "outputContract": "Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack: neutral standby, anticipation, load, contact, follow-through, recover to standby. Guard fire-coalwhisk-guard (buff on self-actor: a close protective or empowering ring at the affected actor): ready, close guard, braced hold, open guard, neutral, empty. Hit: neutral, recoil, stagger, recover, neutral, empty. Defeat: last stance, lose balance, collapse, settle, hold, hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; load the rear hooves and counter-rotate the torso; stronger load; drive the original leading limb through a planted lunge; follow through; recover. Guard fire-coalwhisk-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; spread the front hooves and close the torso guard; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; recoil through the torso before hooves catch the weight; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; fold the legs with a delayed torso settle; settle; hold; repeat the exact hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
     "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
     "sourceFile": "fire-coalwhisk-form-iii-actions.png",
     "destination": "assets/creative/pets/map-regular/fire-coalwhisk-form-iii-actions/image.png",
-    "reuseJustification": null
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
   }
 }

@@ -1,11 +1,17 @@
 {
-  "name": "Fire combat VFX kit",
-  "prompt": "Paint an isolated 1:1 2-by-2 anime-fantasy Fire combat VFX asset sheet centered over a pure solid pitch-black background (#000000) for clean additive extraction in Unity. Keep four equal unobstructed quadrants with generous black margins and zero grid lines or borders: (Top-left, Anticipation/Charge): converging curled ember petals and glowing kiln-heat sparks spiraling tightly inward toward a crisp apricot point (#FF7A3D and #FFD25E); (Top-right, Fire Lance): one sharp diagonal tapered flame spear moving lower-left to upper-right with a crisp vermilion body (#D8332A), bright core, and two drifting cinder motes; (Bottom-left, Impact Burst): a radial sunburst flash of sculpted flame tongues and dark kiln-red outer smoke licks (#4A1410) with a clean hot center; (Bottom-right, Ember Shield/Aura): a low, translucent curved dome of warm apricot-vermilion heat ripples and rising ember sparks framing an empty actor space. Render crisp painted anime VFX shapes rather than muddy photoreal smoke. Negative constraints: no characters, no weapons, no board jewels, no grid lines, no labels, and no watermark.\n\nCATALOG DIRECTION. Use element-specific decorative textures only. Runtime places cell 1 at the committed normal impact (120 ms hit, 220 ms tail), cell 2 from cast origin along the committed target path (160 ms travel, 100 ms impact, 180 ms decay), cell 3 around each affected actor (180 ms gather and 240 ms fade), cell 4 from Ultimate release to the committed target (160 ms lift, 120 ms contact, 320 ms recovery). Support uses inward or wrapped particles and an icon; no hostile decal on allies. Persistent statuses live in the HUD. Use low-opacity static target marks in reduced motion. Do not obscure the jewels or numbers.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/fire-combat-kit\nRequirements: REQ-VFX-ELEMENT-fire (Fire elemental combat kit)\nPurpose: Fire combat VFX kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Effect scale, contrast and board visibility\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px effects on black, additive/screen blend, 0 black level, no characters or UI.\nBackground / alpha: pure black #000000 for additive blending, no alpha required\nProcessing after download: Slice into four effects; verify black levels at 0; set additive blend; document duration, origin, target and reduced-motion substitution; export 512 px and 256 px.\nAcceptance criteria:\n  - Four effects in the fixed order: normal impact, skill burst, guard/shield, ultimate release.\n  - Each effect reads at 256 px and never hides the board grid or HP values at full alpha.\n  - Black background is clean at 0 and the palette matches the element.\n  - No characters, UI, board jewels, text or watermark.\nReject if: A single merged effect, baked characters or jewels, non-black background, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-combat-kit.png → assets/creative/vfx/fire-combat-kit/image.png\nPriority: P1",
-  "revision": "32a8791b-2b19-40ef-b0a4-f3f0a64c7a71",
-  "updatedAt": "2026-12-01T13:15:08.615Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Fire combat VFX kit",
+  "prompt": "Create a 2-by-2 elemental kit with four individually isolated 512 px cells, padding and a pure black #000000 field. Use the Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E). Cell 1 (top-left) — Anticipation / charge at caster: inward ember arcs around the caster. Anchor: caster. Action: gather inward before release. Cell 2 (top-right) — Projectile / directed release: a forward molten crescent with a left-hand source and right-pointing tip. Anchor: caster to committed hostile target. Action: travel or direct release after the cast beat. Cell 3 (bottom-left) — Target impact: short kiln-ceramic shards erupting from the target contact point. Anchor: committed hostile target. Action: brief contact burst, then decay. Cell 4 (bottom-right) — Support aura / shield / recovery: a hollow heat-shimmer loop with a warm inner rim. Anchor: benefiting actor. Action: close around the actor, hold briefly, then fade. Treat these as reusable textures for runtime particles and timing. For a hostile Ultimate, gather at the caster with cell 1, release with cell 2 when the authored skill travels or directs a release, and accent committed contact with cell 3. Scale the charge, discrete particles and phase duration for the Ultimate. For a support Ultimate, optionally gather with cell 1 and place cell 4 only on the benefiting actor. A mixed skill chooses the corresponding texture for each committed effect. Use cell 3 for direct normal contacts and keep persistent status indicators in the HUD. Keep the board grid, resource values and faces clear. Keep reduced-motion cues static and low-opacity. No characters, UI, jewels, text, dividers, frames, watermark or full-screen flash.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/fire-combat-kit\nRequirements: REQ-VFX-ELEMENT-fire (Fire elemental combat kit)\nPurpose: Fire combat VFX kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Effect scale, contrast and board visibility\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px effects on black in the stated order, for additive/screen blending. Export each named cell independently.\nBackground / alpha: pure black #000000 for additive blending, no alpha required\nProcessing after download: Slice by the named cell IDs, verify black level 0, and export 512 px and 256 px. Preview each texture at its stated anchor, then preview the hostile and support sequences with reduced motion.\nAcceptance criteria:\n  - Named cell order: caster-charge, directed-release, target-impact, support-aura.\n  - Only cell 3 represents hostile contact. Cell 4 encloses the benefiting actor.\n  - The board and bars remain readable at 720p.\nReject if: A wrong anchor or mixed cell order, merged effects, a hostile impact in the support cell, baked UI, characters, color in the extraction background or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-combat-kit.png → assets/creative/vfx/fire-combat-kit/image.png\nPriority: P1",
+  "revision": "eff5d088-2ba0-44de-bd08-bfe85054f505",
+  "updatedAt": "2026-12-01T13:41:24.519Z",
   "revisionHistory": [
     {
       "revision": "ed8bc08d-68e5-4a7b-b605-28bba3c7dc1c",
@@ -19,14 +25,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "32a8791b-2b19-40ef-b0a4-f3f0a64c7a71",
+      "updatedAt": "2026-12-01T13:15:08.615Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5b2a5327245a1cc34081eda6e63555dd31928c2ab106691c268985d7c95d9232",
+      "catalogPromptSha256": "5b2a5327245a1cc34081eda6e63555dd31928c2ab106691c268985d7c95d9232",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "vfx",
     "mediaType": "image",
@@ -46,26 +58,66 @@
       {
         "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
         "label": "Approved combat master",
-        "role": "Effect scale, contrast and board visibility"
+        "role": "Effect scale, contrast and board visibility",
+        "assetId": "reference/combat-composition"
       }
     ],
-    "workflowNotes": "Origin is the acting Pet anchor; target is the opposing anchor. Reduced motion uses a single static impact frame.",
+    "workflowNotes": "For a hostile Ultimate, gather at the caster with cell 1, release with cell 2 when the authored skill travels or directs a release, and accent committed contact with cell 3. Scale the charge, discrete particles and phase duration for the Ultimate. For a support Ultimate, optionally gather with cell 1 and place cell 4 only on the benefiting actor. A mixed skill chooses the corresponding texture for each committed effect. Use cell 3 for direct normal contacts and keep persistent status indicators in the HUD.",
     "checklist": [
-      "Four effects in the fixed order: normal impact, skill burst, guard/shield, ultimate release.",
-      "Each effect reads at 256 px and never hides the board grid or HP values at full alpha.",
-      "Black background is clean at 0 and the palette matches the element.",
-      "No characters, UI, board jewels, text or watermark."
+      "Named cell order: caster-charge, directed-release, target-impact, support-aura.",
+      "Only cell 3 represents hostile contact. Cell 4 encloses the benefiting actor.",
+      "The board and bars remain readable at 720p."
     ],
     "requirementIds": [
       "REQ-VFX-ELEMENT-fire"
     ],
     "requirement": "REQ-VFX",
-    "dependsOn": [],
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
     "productionStatus": "required-generation",
-    "outputContract": "1024x1024 PNG, four 512 px effects on black, additive/screen blend, 0 black level, no characters or UI.",
-    "processing": "Slice into four effects; verify black levels at 0; set additive blend; document duration, origin, target and reduced-motion substitution; export 512 px and 256 px.",
+    "outputContract": "1024x1024 PNG, four 512 px effects on black in the stated order, for additive/screen blending. Export each named cell independently.",
+    "processing": "Slice by the named cell IDs, verify black level 0, and export 512 px and 256 px. Preview each texture at its stated anchor, then preview the hostile and support sequences with reduced motion.",
     "sourceFile": "fire-combat-kit.png",
     "destination": "assets/creative/vfx/fire-combat-kit/image.png",
-    "reuseJustification": null
+    "reuseJustification": null,
+    "cells": [
+      {
+        "cell": 1,
+        "position": "top-left",
+        "id": "caster-charge",
+        "label": "Anticipation / charge at caster",
+        "anchor": "caster",
+        "phase": "gather inward before release",
+        "visual": "inward ember arcs around the caster"
+      },
+      {
+        "cell": 2,
+        "position": "top-right",
+        "id": "directed-release",
+        "label": "Projectile / directed release",
+        "anchor": "caster to committed hostile target",
+        "phase": "travel or direct release after the cast beat",
+        "visual": "a forward molten crescent with a left-hand source and right-pointing tip"
+      },
+      {
+        "cell": 3,
+        "position": "bottom-left",
+        "id": "target-impact",
+        "label": "Target impact",
+        "anchor": "committed hostile target",
+        "phase": "brief contact burst, then decay",
+        "visual": "short kiln-ceramic shards erupting from the target contact point"
+      },
+      {
+        "cell": 4,
+        "position": "bottom-right",
+        "id": "support-aura",
+        "label": "Support aura / shield / recovery",
+        "anchor": "benefiting actor",
+        "phase": "close around the actor, hold briefly, then fade",
+        "visual": "a hollow heat-shimmer loop with a warm inner rim"
+      }
+    ]
   }
 }

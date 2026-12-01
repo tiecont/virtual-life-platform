@@ -95,13 +95,27 @@ defeat, and loading, empty, error and reconnect states. Show the actual earned
 evolution, upgrade and recruitment flows. An unapproved banner, summon rates,
 costs or pity system does not enter the queue.
 
+The compact top HUD and vertical seat rail use separate frame, empty track,
+full-width fill and clipping mask assets. HP, Mana, Rage and mini HP each use
+their own aligned set. Runtime clips each fill to the committed fraction and
+mirrors the bar direction. Review the same geometry at 0%, 50% and 100%.
+The Collection shell gives a scrollable, filterable roster and a persistent
+selected-Pet detail pane. It reuses the existing rarity frames, tabs and controls.
+
 ## Character and effect delivery
 
 Character motion uses separately sliceable clip rows. The physical sheet has
 four rows of six cells for attack, Guard, hit and defeat. The cast sheet has
 three rows of six cells for Skill, Signature and Ultimate. Source cells are
 384 px with stable (50%, 92%) pivots, 8% bottom clearance and at least 6% side
-clearance. Export 256 px runtime cells and check scale at 720p and 1080p.
+clearance. Export 256 px runtime cells and check scale at 720p and 1080p. The Foamcurl
+physical and cast pair is the only atlas pilot for this layout. The retained
+4×4 Foamcurl sheets and 1280×720 private duel capture show readable shell
+and fin silhouettes near a 200 px on-screen width. The old sheets also
+contain baked effects and use a different cell sequence. Bulk generation
+waits for both revised six-column sheets to pass a native play-distance
+review at 720p and 1080p. Check every row with effects off first, then
+compare contact timing and legibility with authored VFX enabled.
 The first physical frame supplies standby. The pilot and upper-class
 characters have separate four-frame idle loops. Other characters can use
 the approved standby pose with a subtle shared movement loop. Evolved forms
@@ -115,19 +129,26 @@ For Wardens with no separate named phase Skill, select the visual from the
 committed phase and target set. Each Boss has phase-specific standby,
 attack contact, recovery, transformation and defeat holds.
 
-Elemental textures, runtime particles and shader states share the same event
-anchors. The matrix records exact Skill effects and their target semantics.
-Keep the characters separate from VFX. Apply the stated origins, targets,
-timing and recovery without obscuring the board. Use outlined or low-opacity
-static cues in reduced-motion mode. The approved Saber reference remains
+Each elemental kit uses caster charge (top-left), directed release
+(top-right), hostile target impact (bottom-left), and support aura or
+recovery (bottom-right). Compose Ultimate beats from those textures and
+runtime particles. A hostile release uses the target impact texture.
+A support effect anchors its aura to the benefiting actor. Apply committed
+target and phase timing, preserve board readability, and use outlined or
+low-opacity static cues in reduced-motion mode. The approved Saber reference remains
 an internal benchmark for sword glow, vortex, sacred charge, beam, impact and
 board craft. Its character Ultimate intro is a private timing study, with no
 commercial roster or gameplay binding.
 
-The playable cinematic route is the existing committed-event Unity cut-in,
-with portrait or sigil fallback and reduced-motion timing. Flow delivers
-review footage. A future playable video change requires explicit rights,
-skip, fallback, packaged playback and event synchronization acceptance.
+The existing committed-event Unity cut-in provides portrait or sigil fallback
+and reduced-motion timing. Flow previs records timing and composition.
+A playable character intro requires approved 2.5D art and authored Unity
+pose, VFX and sound cues synchronized to the committed release. Validate
+skip, reduced motion, fallback and packaged playback. A video route also
+requires rights and presentation admission. Saber stays an internal benchmark.
+Icarus's owner decision is to select authored 2.5D sprite layers or a
+separately qualified pre-rendered 2.5D route, then apply H1–H4 before
+admitting an intro. The retained native prefab is historical reference art.
 
 ## Audio
 
@@ -138,11 +159,16 @@ loop seams by ear. Use distinct map and Warden music roles. Trim victory and
 defeat one-shots to their authored beats. Route lobby music to the static
 Main Lobby.
 
-The SFX queue contains 11 universal and 24 map-specific combat cues, eight
-UI cues, and six signature or cinematic cues. The six map ambiences are
-separate nonmusical loops. Every prompt describes the transient, duration,
-layers, decay and limits. Keep isolated audio jobs visible and blocked until
-a clean authorized output route is qualified. Gemini Music creates music.
+The 35 core slots cover seven universal, 22 map-specific and six board
+cues. The board queue reuses four existing rank-B duel clips for selection,
+swap, match/clear and cascade. A short existing CC0 error cue from the
+duel is a reuse candidate for invalid swap. Audition that use in context
+before approving it. Fall and refill share one new isolated cue on hold.
+The other 29 core slots retain separate elemental, support and action briefs.
+Existing attack and impact clips cover the pilot's redundant hit variants.
+Eight UI cues, six signature or cinematic cues, and six map ambiences have
+their own scope. Isolated audio briefs stay blocked pending a clean authorized
+output route. Gemini Music creates music.
 Flow's video output can contain audio; extraction does not establish an
 isolated one-shot or a seamless ambient loop.
 [Gemini Music help](https://support.google.com/gemini/answer/16901237) · [Flow model and feature guide](https://support.google.com/flow/answer/16352836)
@@ -150,7 +176,7 @@ isolated one-shot or a seamless ambient loop.
 ## Owner review remaining
 
 - Clear each individual identity and reuse candidate before producing its derivatives.
-- Confirm the Icarus art and Ultimate previs/card path under H1–H4 and decide when Pyrecrown production resumes.
+- Choose Icarus's 2.5D route and apply H1–H4. Decide when Pyrecrown production resumes.
 - Qualify an authorized isolated-audio route. Keep blocked jobs out of completed counts.
 - Choose accessible placement for voluntary pass and presentation speed outside the approved primary combat layout.
 - Recover the two private R04 PNG masters at their recorded hashes for future repacking. The retained runtime atlas and sprite IDs remain usable.

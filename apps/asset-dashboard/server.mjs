@@ -1,4 +1,5 @@
 /* global Request */
+import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { readFile, realpath, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -6,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createLibrary, InputError, MAX_MEDIA } from './library.mjs';
 
-import { createCatalog } from './catalog.mjs';
+import { createCatalog, parseInputVersions } from './catalog.mjs';
 
 const publicRoot = fileURLToPath(new URL('./public/', import.meta.url));
 const pages = new Map([['/', 'index.html'], ['/dashboard.js', 'dashboard.js'], ['/dashboard.css', 'dashboard.css']]);
@@ -71,7 +72,7 @@ function sendMedia(request, response, contentType, bytes) {
 
 export function createDashboard({ root, archiveRoot, coveragePath, referenceRoots = {}, origin, env = process.env, transport }) {
   const library = createLibrary({ root, env, transport });
-  const catalog = createCatalog({ root, coveragePath, referenceRoots });
+  const catalog = createCatalog({ root, coveragePath, referenceRoots, readGenerated: relative => library.image(relative) });
   const currentManifest = async () => catalog.list(await library.list());
   const host = new URL(origin).host;
   let writing = false;
@@ -96,11 +97,16 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
         }
         if (url.pathname === '/api/image') {
           const image = await library.image(relative);
+          if (url.searchParams.has('sha') && url.searchParams.get('sha') !== image.sha256) throw new InputError('Phiên bản asset đã thay đổi.', 409);
           return sendMedia(request, response, image.contentType, image.bytes);
         }
         if (url.pathname === '/api/reference') {
           const absolute = await catalog.reference(relative);
-          return sendMedia(request, response, mime[path.extname(absolute)], await readFile(absolute));
+          const bytes = await readFile(absolute);
+          if (url.searchParams.has('sha') && url.searchParams.get('sha') !== createHash('sha256').update(bytes).digest('hex')) {
+            throw new InputError('Phiên bản tham chiếu đã thay đổi.', 409);
+          }
+          return sendMedia(request, response, mime[path.extname(absolute)], bytes);
         }
         if (pages.has(url.pathname)) return await streamFile(response, publicRoot, pages.get(url.pathname));
         if (archiveRoot && url.pathname.startsWith('/archive/')) {
@@ -128,6 +134,10 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
           const details = { revision, comment, status: data.get('status'), note: data.get('note') };
           if (url.pathname === '/api/reuse-review') return json(response, 200, await catalog.reviewReuse(relative, details));
           if (url.pathname === '/api/comment') return json(response, 200, await library.comment(relative, comment, revision));
+          if (details.status === 'approved') {
+            const asset = (await currentManifest()).assets.find(entry => entry.path === relative);
+            details.inputVersions = catalog.approvalInputs(asset);
+          }
           return json(response, 200, await library.review(relative, details));
         }
         if (url.pathname === '/api/asset') {
@@ -137,6 +147,7 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
             name: data.get('name'),
             prompt: data.get('prompt'),
             provenance: data.get('provenance'),
+            inputVersions: parseInputVersions(data.get('inputVersions')),
             file: file?.size === 0 ? null : file,
           };
           if (relative !== null) {

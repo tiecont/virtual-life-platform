@@ -136,6 +136,31 @@ async function inspectMedia(file) {
 }
 
 
+export async function withAssetWrite(directory, action) {
+  const lock = path.join(directory, '.asset-write-lock');
+  try {
+    await mkdir(lock);
+  } catch (error) {
+    if (error.code === 'EEXIST') throw new InputError('Asset đang được cập nhật. Hãy thử lại.', 409);
+    throw error;
+  }
+  try {
+    return await action();
+  } finally {
+    await rm(lock, { recursive: true, force: true });
+  }
+}
+
+export async function archiveRevision(directory, record) {
+  if (!record || typeof record.revision !== 'string' || !/^[a-f0-9-]{36}$/.test(record.revision)) return;
+  const base = path.join(directory, 'revisions');
+  await mkdir(base, { recursive: true });
+  await safeDirectory(directory, ['revisions']);
+  const snapshot = { ...record };
+  delete snapshot.revisionHistory;
+  await writeAtomic(path.join(base, record.revision + '.json'), JSON.stringify(snapshot, null, 2) + '\n');
+}
+
 export function createLibrary({ root, env, transport = sendAssetRequest }) {
   const prefix = 'assets/creative/';
   const saveRecord = (directory, record) => writeAtomic(
@@ -226,16 +251,6 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
     if (revision !== record.revision) throw new InputError('Asset đã được cập nhật. Hãy tải lại danh sách.', 409);
   }
 
-  async function archiveRevision(directory, record) {
-    if (!record || typeof record.revision !== 'string' || !/^[a-f0-9-]{36}$/.test(record.revision)) return;
-    const base = path.join(directory, 'revisions');
-    await mkdir(base, { recursive: true });
-    await safeDirectory(directory, ['revisions']);
-    const snapshot = { ...record };
-    delete snapshot.revisionHistory;
-    await writeAtomic(path.join(base, record.revision + '.json'), JSON.stringify(snapshot, null, 2) + '\n');
-  }
-
   async function locate(relative) {
     const directory = await safeDirectory(root, parts(relative));
     const record = await loadRecord(directory);
@@ -286,12 +301,15 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
     },
 
     async update(relative, { revision, ...details }) {
-      const { directory, record } = await locate(relative);
-      assertRevision(record, revision);
-      return this.save(relative, record, directory, details);
+      const directory = await safeDirectory(root, parts(relative));
+      return withAssetWrite(directory, async () => {
+        const { record } = await locate(relative);
+        assertRevision(record, revision);
+        return this.save(relative, record, directory, details);
+      });
     },
 
-    async save(relative, previous, directory, { name, prompt, file, provenance }) {
+    async save(relative, previous, directory, { name, prompt, file, provenance, inputVersions }) {
       editableText(name, 'Tên asset', 200);
       editableText(prompt, 'Prompt', 25000);
       if (provenance) editableText(provenance, 'Nguồn và mã tác vụ', 2000);
@@ -328,10 +346,14 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
         image = { extension: media.extension, sha256: digest };
         uploads.push({ sha256: digest, file: 'originals/' + original, originalName: path.basename(file.name).slice(0, 255),
           provider: previous?.meta?.provider ?? null, provenance: provenance || null,
-          promptSha256: hash(prompt), references: previous?.meta?.references?.map(ref => ref.path) ?? [],
+          promptSha256: hash(prompt), catalogPromptSha256: previous?.meta?.requirementIds ? hash(previous.baselinePrompt ?? previous.prompt) : null,
+          inputVersions: inputVersions ?? null, references: previous?.meta?.references?.map(ref => ref.path) ?? [],
           at: new Date().toISOString() });
       }
       const changes = { name, prompt, image, uploads };
+      if (previous?.meta?.requirementIds && (previous.baselinePrompt || previous.prompt !== prompt)) {
+        changes.baselinePrompt = previous.baselinePrompt ?? previous.prompt;
+      }
       if (media || previous?.prompt !== prompt) changes.review = { status: 'pending' };
       const record = previous ? nextRevision(previous, changes) :
         { ...changes, revision: randomUUID(), updatedAt: new Date().toISOString(), sync: null, ownerComments: [], revisionHistory: [] };
@@ -340,34 +362,43 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
       return { asset: await describe(directory, relative, record) };
     },
 
-    async review(relative, { status, note, revision }) {
+    async review(relative, { status, note, revision, inputVersions }) {
       if (!['pending', 'approved', 'rejected'].includes(status)) throw new InputError('Trạng thái duyệt không hợp lệ.');
       if (note) editableText(note, 'Ghi chú duyệt', 2000);
-      const { directory, record } = await locate(relative);
-      assertRevision(record, revision);
-      const media = await imageAt(directory, record);
-      if (status === 'approved' && !media) throw new InputError('Tải tệp lên trước khi phê duyệt.');
-      const updated = nextRevision(record, { review: { status, note: note || null, at: new Date().toISOString(), sha256: media?.sha256 ?? null } });
-      await archiveRevision(directory, record);
-      await saveRecord(directory, updated);
-      return { asset: await describe(directory, relative, updated, true) };
+      const directory = await safeDirectory(root, parts(relative));
+      return withAssetWrite(directory, async () => {
+        const { record } = await locate(relative);
+        assertRevision(record, revision);
+        const media = await imageAt(directory, record);
+        if (status === 'approved' && !media) throw new InputError('Tải tệp lên trước khi phê duyệt.');
+        const updated = nextRevision(record, { review: { status, note: note || null, at: new Date().toISOString(),
+          sha256: media?.sha256 ?? null, promptSha256: hash(record.prompt),
+          catalogPromptSha256: record.meta?.requirementIds ? hash(record.baselinePrompt ?? record.prompt) : null,
+          inputVersions: inputVersions ?? null } });
+        await archiveRevision(directory, record);
+        await saveRecord(directory, updated);
+        return { asset: await describe(directory, relative, updated, true) };
+      });
     },
 
     async retry(relative) {
-      const { directory, record } = await locate(relative);
-      return sync(directory, relative, record);
+      const directory = await safeDirectory(root, parts(relative));
+      return withAssetWrite(directory, async () => sync(directory, relative, (await locate(relative)).record));
     },
 
     async comment(relative, text, revision) {
       editableText(text, 'Nhận xét', 2000);
-      const { directory, record } = await locate(relative);
-      assertRevision(record, revision);
-      const updated = nextRevision(record, { ownerComments: [...(record.ownerComments ?? []), {
-        id: randomUUID(), text, at: new Date().toISOString(),
-      }] });
-      await archiveRevision(directory, record);
-      await saveRecord(directory, updated);
-      return { asset: await describe(directory, relative, updated) };
+      const directory = await safeDirectory(root, parts(relative));
+      return withAssetWrite(directory, async () => {
+        const { record } = await locate(relative);
+        assertRevision(record, revision);
+        const updated = nextRevision(record, { ownerComments: [...(record.ownerComments ?? []), {
+          id: randomUUID(), text, at: new Date().toISOString(),
+        }] });
+        await archiveRevision(directory, record);
+        await saveRecord(directory, updated);
+        return { asset: await describe(directory, relative, updated) };
+      });
     },
 
     async revision(relative, revision) {

@@ -1,11 +1,17 @@
 {
-  "name": "Icarus Signature Ultimate cut-in card",
-  "prompt": "Canonical Pet ID pet-v3-fire-icarus, Base form, Ultimate pet-v3-fire-icarus-ember-phoenix-ascendant (damage on boss: a directed hit with a distinct contact point). Illustrate a single 16:9 Signature Ultimate cut-in card for Icarus, the Limited S Fire flagship of Aetheria: Soulbound, using the approved native Icarus character, wing and Phoenix Bow references as the exact identity authority. Identity lock — preserve the approved face, costume layers, wing proportion, feather materials and Phoenix Bow design exactly. Do not redesign, slim, reshape or restyle any part of the character. Composition: Icarus seen from a low three-quarter hero angle, wings opened behind the shoulders, Phoenix Bow drawn or raised, a controlled white-gold and ember fire halo behind the silhouette. Keep the left third and the lower band quiet for the localised ability title, Pet name and rank badge. Three-value anime-fantasy key art with the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E) plus restrained S-class #E9C46A gold. The cut-in is an illustrated card, not a full cinematic and not a 3D render. Negative constraints: no character redesign, no new outfit, no extra limbs, no Western realistic face, no text or logo in the art, no UI frame, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/limited-s/icarus-signature-card\nRequirements: REQ-PET-pet-v3-fire-icarus (Icarus (fire humanoid))\nPurpose: Icarus Signature Ultimate cut-in card — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png (asset pets/limited-s/icarus) — Icarus retained identity card: Identity, face and costume authority\n  [2] artifacts/character-production/icarus/references/owner-review-v3/detail_crops/04_wings_open_folded.png — Native wing reference: Feather count, proportion and hinge placement\n  [3] artifacts/character-production/icarus/references/phoenix-bow-native.png — Native Phoenix Bow reference: Bow silhouette and material placement\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/limited-s/icarus\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, card-safe left third and lower band, no baked text or UI frame.\nBackground / alpha: transparent-cut-in-safe dark ember field behind the character\nProcessing after download: Overlay the runtime CombatCutIn frame and localised title at 720p and 1080p; confirm the face and bow are unobstructed; record the accepted sha256.\nAcceptance criteria:\n  - The approved Icarus identity is preserved exactly, including wings, costume and Phoenix Bow.\n  - The left third and lower band stay clear for the localised title, name and rank badge.\n  - The card reads as one illustrated moment, not a collage or 3D screenshot.\n  - No text, UI frame, logo or watermark.\nReject if: A redesigned Icarus, changed anatomy or costume, extra limbs, baked text or frame, a generic fire mage, or watermark.\nProduction disposition: blocked-owner-decision. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm the approved Icarus reference set and the Signature Ultimate card art under H1–H4.\nSource filename → destination: icarus-signature-card.png → assets/creative/pets/limited-s/icarus-signature-card/image.png\nPriority: P1",
-  "revision": "bcc0e87c-3cbb-4c04-8382-8f37b2226f39",
-  "updatedAt": "2026-12-01T13:15:08.599Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Icarus Signature Ultimate cut-in card",
+  "prompt": "Canonical Pet ID pet-v3-fire-icarus, Base form, Ultimate pet-v3-fire-icarus-ember-phoenix-ascendant (damage on boss: a directed hit with a distinct contact point). Illustrate a single 16:9 Signature Ultimate cut-in card for Icarus, the Limited S Fire flagship of Aetheria: Soulbound, using the approved native Icarus character, wing and Phoenix Bow references as the exact identity authority. Identity lock — preserve the approved face, costume layers, wing proportion, feather materials and Phoenix Bow design exactly. Do not redesign, slim, reshape or restyle any part of the character. Composition: Icarus seen from a low three-quarter hero angle, wings opened behind the shoulders, Phoenix Bow drawn or raised, a controlled white-gold and ember fire halo behind the silhouette. Keep the left third and the lower band quiet for the localised ability title, Pet name and rank badge. Three-value anime-fantasy key art with the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E) plus restrained S-class #E9C46A gold. The cut-in is an illustrated card, not a full cinematic and not a 3D render. Negative constraints: no character redesign, no new outfit, no extra limbs, no Western realistic face, no text or logo in the art, no UI frame, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/limited-s/icarus-signature-card\nRequirements: REQ-PET-pet-v3-fire-icarus (Icarus (fire humanoid))\nPurpose: Icarus Signature Ultimate cut-in card — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png (asset pets/limited-s/icarus) — Icarus retained identity card: Identity, face and costume authority\n  [2] artifacts/character-production/icarus/references/owner-review-v3/detail_crops/04_wings_open_folded.png — Native wing reference: Feather count, proportion and hinge placement\n  [3] artifacts/character-production/icarus/references/phoenix-bow-native.png — Native Phoenix Bow reference: Bow silhouette and material placement\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/limited-s/icarus\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, card-safe left third and lower band, no baked text or UI frame.\nBackground / alpha: transparent-cut-in-safe dark ember field behind the character\nProcessing after download: Overlay the runtime CombatCutIn frame and localised title at 720p and 1080p; confirm the face and bow are unobstructed; record the accepted sha256.\nAcceptance criteria:\n  - The approved Icarus identity is preserved exactly, including wings, costume and Phoenix Bow.\n  - The left third and lower band stay clear for the localised title, name and rank badge.\n  - The card reads as one illustrated moment, not a collage or 3D screenshot.\n  - No text, UI frame, logo or watermark.\nReject if: A redesigned Icarus, changed anatomy or costume, extra limbs, baked text or frame, a generic fire mage, or watermark.\nProduction disposition: blocked-owner-decision. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm the approved Icarus reference set and the Signature Ultimate card art under H1–H4.\nSource filename → destination: icarus-signature-card.png → assets/creative/pets/limited-s/icarus-signature-card/image.png\nPriority: P1",
+  "revision": "936edb96-c136-4162-9556-7529b7ada7a6",
+  "updatedAt": "2026-12-01T13:41:24.469Z",
   "revisionHistory": [
     {
       "revision": "121a79b1-bcec-48c1-9fff-ffa61f0fb8e0",
@@ -15,14 +21,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "bcc0e87c-3cbb-4c04-8382-8f37b2226f39",
+      "updatedAt": "2026-12-01T13:15:08.599Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "4fa140f6100d364ac1a4c68953d81d7f38ba6829373ecd06700ceb7cc6923f89",
+      "catalogPromptSha256": "4fa140f6100d364ac1a4c68953d81d7f38ba6829373ecd06700ceb7cc6923f89",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "pets",
     "mediaType": "image",
@@ -78,6 +90,7 @@
     "destination": "assets/creative/pets/limited-s/icarus-signature-card/image.png",
     "reuseJustification": null,
     "ownerDecision": "Confirm the approved Icarus reference set and the Signature Ultimate card art under H1–H4.",
-    "statusNote": "Icarus is not removed from the Full MVP. This is a new owner-gated job; identity and animation remain approved reuse."
+    "statusNote": "Icarus stays in the roster. The owner must choose and qualify the 2.5D production route under H1–H4. The native prefab remains a historical reference and provides no art admission.",
+    "presentationRole": "runtime-cut-in-art-candidate"
   }
 }

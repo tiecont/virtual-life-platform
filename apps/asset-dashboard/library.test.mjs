@@ -1,11 +1,13 @@
 /* global File, FormData, Request */
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { createLibrary } from './library.mjs';
 import { createDashboard } from './server.mjs';
 
@@ -20,7 +22,7 @@ const slug = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 test('library.list discovers seeded nested creative assets and preserves meta', async () => {
   const library = createLibrary({ root: creativeRoot, env: {} });
   const result = await library.list();
-  assert.equal(result.assets.length, coverage.counts.generationJobs);
+  assert.equal(result.assets.length, coverage.counts.catalogJobs);
   assert.ok(result.folders.includes('pets/pilot-rank-b'));
   assert.ok(result.folders.includes('pets/map-regular'));
   assert.ok(result.assets.every(asset => !asset.path.startsWith('pets/race-bases/')));
@@ -84,6 +86,47 @@ test('library.update preserves meta and rejects stale revisions with 409', async
   }
 });
 
+test('compiler refreshes the baseline while keeping owner overrides, uploads and decisions', async () => {
+  const sandbox = await mkdtemp(path.join(tmpdir(), 'aetheria-catalog-owner-'));
+  const relative = 'vfx/water-combat-kit';
+  const file = 'assets/creative/' + relative + '/asset.json';
+  const exec = promisify(execFile);
+  try {
+    for (const source of ['assets/creative', 'specs/pet-arena', 'config/gameplay', 'config/mvp-asset-coverage.json',
+      'scripts/creative-catalog.mjs', 'scripts/media/assets-s3.mjs', 'apps/asset-dashboard/library.mjs']) {
+      await mkdir(path.dirname(path.join(sandbox, source)), { recursive: true });
+      await cp(path.join(repoRoot, source), path.join(sandbox, source), { recursive: true });
+    }
+    const local = createLibrary({ root: path.join(sandbox, 'assets/creative'), env: {} });
+    const recordFile = path.join(sandbox, file);
+    const baseline = JSON.parse(await readFile(recordFile, 'utf8'));
+    const fixture = await readFile(path.join(repoRoot, 'apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/WaveD4/Icons/gem_mana.png'));
+    const prompt = 'Owner revised prompt for Water.';
+    const { asset } = await local.update(relative, { name: baseline.name, prompt, revision: baseline.revision, file: new File([fixture], 'candidate.png') });
+    await local.review(relative, { status: 'approved', revision: asset.revision, note: 'Preserve this decision' });
+    const approved = JSON.parse(await readFile(recordFile, 'utf8'));
+    await exec(process.execPath, [path.join(sandbox, 'scripts/creative-catalog.mjs'), '--check']);
+
+    // Simulate an incoming catalog change, independent of the owner override.
+    const compilerPath = path.join(sandbox, 'scripts/creative-catalog.mjs');
+    const compiler = await readFile(compilerPath, 'utf8');
+    await writeFile(compilerPath, compiler.replace('three pearl droplets spiraling inward', 'four pearl droplets spiraling inward'));
+    await exec(process.execPath, [compilerPath]);
+    await exec(process.execPath, [compilerPath, '--check']);
+    const updated = JSON.parse(await readFile(recordFile, 'utf8'));
+    assert.equal(updated.prompt, prompt);
+    assert.match(updated.baselinePrompt, /four pearl droplets/);
+    assert.deepEqual(updated.uploads, approved.uploads);
+    assert.deepEqual(updated.review, approved.review);
+    assert.equal(updated.revisionHistory.at(-1).revision, approved.revision);
+    const snapshot = JSON.parse(await local.revision(relative, approved.revision));
+    assert.equal(snapshot.baselinePrompt, baseline.prompt);
+    assert.equal(snapshot.prompt, prompt);
+  } finally {
+    await rm(sandbox, { recursive: true, force: true });
+  }
+});
+
 function getWithHost(port, pathname, host) {
   return new Promise((resolve, reject) => {
     const req = http.request({ host: '127.0.0.1', port, path: pathname, method: 'GET', headers: { Host: host } }, res => {
@@ -117,7 +160,7 @@ test('createDashboard enforces 127.0.0.1 Host header and serves /health and /api
 
     const libRes = await getWithHost(port, '/api/library', '127.0.0.1:8769');
     assert.equal(libRes.status, 200);
-    assert.equal(libRes.body.assets.length, coverage.counts.generationJobs);
+    assert.equal(libRes.body.assets.length, coverage.counts.catalogJobs);
     assert.equal(libRes.body.reuse.length, coverage.counts.reuseAssets);
     assert.ok(libRes.body.assets[0].meta);
     const exported = await getWithHost(port, '/api/export', '127.0.0.1:8769');
@@ -165,14 +208,20 @@ test('local media round trips, preserves originals and resets prior approval on 
   }
 });
 
-test('reuse approval unlocks dependent prompts and reference playback supports ranges', async () => {
+test('approved dependency hashes bind derivatives and same-size replacement makes approval stale', async () => {
   const sandbox = await mkdtemp(path.join(tmpdir(), 'aetheria-dashboard-queue-'));
-  const mediaRoot = path.join(repoRoot, 'apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio');
+  const mediaRoot = path.join(sandbox, 'references');
+  await mkdir(mediaRoot);
   const input = 'artifacts/test/attack.ogg';
+  const inputPath = path.join(mediaRoot, 'attack.ogg');
+  const fixture = await readFile(path.join(repoRoot, 'apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/attack.ogg'));
+  const stamp = new Date('2026-01-01T00:00:00Z');
+  await writeFile(inputPath, fixture);
+  await utimes(inputPath, stamp, stamp);
   const manifestPath = path.join(sandbox, 'coverage.json');
   await writeFile(manifestPath, JSON.stringify({
     reuse: [{ id: 'reference/master', path: input, name: 'Master', status: 'reuse-review', kind: 'reuse' }],
-    assets: [{ id: 'dependent', references: [{ path: input }], order: 1, dependsOn: ['reference/master'], status: 'required-generation', kind: 'generation' }],
+    assets: [{ id: 'dependent', references: [{ path: input, assetId: 'reference/master' }], order: 1, dependsOn: ['reference/master'], status: 'required-generation', kind: 'generation' }],
   }));
   const local = createLibrary({ root: sandbox, env: {} });
   await local.create({ folder: '', id: 'dependent', name: 'Dependent', prompt: 'Attached exact master' });
@@ -194,21 +243,56 @@ test('reuse approval unlocks dependent prompts and reference playback supports r
     });
     let listed = await getWithHost(port, '/api/library', '127.0.0.1:8769');
     assert.equal(listed.body.assets[0].productionState, 'blocked-dependency');
-    const form = new FormData();
-    form.set('revision', '');
-    form.set('status', 'approved');
-    const encoded = new Request(origin, { method: 'POST', body: form });
-    const result = await request('/api/reuse-review?path=reference/master', {
-      method: 'POST', headers: { Origin: origin, 'Content-Type': encoded.headers.get('Content-Type') }, body: Buffer.from(await encoded.arrayBuffer()),
-    });
+    const post = async (route, fields) => {
+      const form = new FormData();
+      for (const [key, value] of Object.entries(fields)) form.set(key, value);
+      const encoded = new Request(origin, { method: 'POST', body: form });
+      return request(route, {
+        method: 'POST', headers: { Origin: origin, 'Content-Type': encoded.headers.get('Content-Type') },
+        body: Buffer.from(await encoded.arrayBuffer()),
+      });
+    };
+    const result = await post('/api/reuse-review?path=reference/master', { revision: '', status: 'approved' });
     assert.equal(result.status, 200);
-    assert.match(JSON.parse(result.body).asset.review.sha256, /^[0-9a-f]{64}$/);
+    const master = JSON.parse(result.body).asset;
+    assert.match(master.review.sha256, /^[0-9a-f]{64}$/);
     listed = await getWithHost(port, '/api/library', '127.0.0.1:8769');
-    assert.equal(listed.body.assets[0].productionState, 'ready');
+    const derivative = listed.body.assets[0];
+    assert.equal(derivative.productionState, 'ready');
+    assert.equal(derivative.inputVersions.references[0].sha256, master.review.sha256);
+    const upload = await post('/api/asset?path=dependent', { revision: derivative.revision, name: derivative.name,
+      prompt: derivative.prompt, inputVersions: JSON.stringify(derivative.inputVersions), image: new File([fixture], 'clip.ogg') });
+    assert.equal(upload.status, 200);
+    const submitted = JSON.parse(upload.body).asset;
+    const reviewed = await post('/api/review?path=dependent', { revision: submitted.revision, status: 'approved' });
+    assert.equal(reviewed.status, 200);
+    const exactApproval = JSON.parse(reviewed.body).asset;
+    assert.deepEqual(exactApproval.review.inputVersions, derivative.inputVersions);
+    listed = await getWithHost(port, '/api/library', '127.0.0.1:8769');
+    assert.equal(listed.body.assets[0].productionState, 'approved');
     const range = await request('/api/reference?path=' + encodeURIComponent(input), { headers: { Range: 'bytes=0-3' } });
     assert.equal(range.status, 206);
     assert.equal(range.body.toString(), 'OggS');
     assert.equal((await request('/api/reference?path=artifacts/test/impact.ogg')).status, 404);
+
+    const changed = Buffer.from(fixture);
+    changed[changed.length - 1] ^= 1;
+    await writeFile(inputPath, changed);
+    await utimes(inputPath, stamp, stamp);
+    listed = await getWithHost(port, '/api/library', '127.0.0.1:8769');
+    assert.equal(listed.body.reuse[0].sourceChanged, true);
+    assert.equal(listed.body.reuse[0].review.status, 'pending');
+    assert.equal(listed.body.assets[0].productionState, 'stale-dependency');
+    assert.deepEqual(listed.body.assets[0].review, exactApproval.review);
+    assert.equal((await request('/api/reference?path=' + encodeURIComponent(input) + '&sha=' + master.review.sha256)).status, 409);
+
+    const approveNew = await post('/api/reuse-review?path=reference/master', { revision: master.revision, status: 'approved' });
+    assert.equal(approveNew.status, 200);
+    listed = await getWithHost(port, '/api/library', '127.0.0.1:8769');
+    assert.notEqual(listed.body.assets[0].inputVersions.references[0].sha256, master.review.sha256);
+    assert.equal(listed.body.assets[0].productionState, 'stale-dependency');
+    assert.equal((await post('/api/review?path=dependent', { revision: exactApproval.revision, status: 'approved' })).status, 409);
+
   } finally {
     await new Promise(resolve => server.close(resolve));
     await rm(sandbox, { recursive: true, force: true });

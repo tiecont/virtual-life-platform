@@ -11,7 +11,7 @@
     "independentReviewRequired": false,
     "verification": "Exact committed source, actual checks, self-audit honestly labeled, actual CI before merge",
     "qualification": "Hardware, content rights, signing and deployment requirements apply to their own acceptance or release; do not gate unrelated implementation",
-    "combatPresentation": "Fixed-camera 2.5D combat follows the private Pokiwar reference timings. Keep world and Plaza in 3D. Evaluate runtime candidates at play distance and preserve the original Icarus masters and H1–H4 gates.",
+    "combatPresentation": "The Full MVP uses a static Main Lobby, menu-driven navigation and fixed-camera 2.5D combat with the private Pokiwar timing reference. Evaluate candidates at play distance. Preserve the historical 3D source, the original Icarus masters and the H1–H4 gates.",
     "priority": "Prioritize the Foamcurl and Bellshade combat benchmark and the playable Guest-to-next-map journey. Advance independent menu, progression, campaign, cooperative and content preparation in parallel. Pause Icarus, Limited cinematics and complex hero rig production. Preserve their masters, task history and approval gates.",
     "release": "OFFLINE_ONLY / NO_GO_PUBLIC; source or CI acceptance never authorizes PUBLISHED content, public registration, purchases, signing or deployment"
   },
