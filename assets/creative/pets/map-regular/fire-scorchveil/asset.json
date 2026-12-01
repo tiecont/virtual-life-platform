@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet A · Scorchveil (Fire)",
+  "prompt": "Using the attached Living Artifact Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Scorchveil, a Rank A Fire Pet from Cinder Terraces in Aetheria: Soulbound. Design a legless levitating antique ceramic censer-banner spirit shaped like a sleek tapered lantern prism draped in folded singed-crimson silk ribbons and an expressive slotted visor face. Pose Scorchveil in a clear three-quarter front-facing calm balanced hover above a soft ground shadow with absolutely no legs and silk ribbons swept cleanly clear of the lantern core centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Strictly legless hover—do NOT add legs. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E). Keep materials elevated for Rank A craftsmanship without royal S-class gold crown trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "9f20f7e3-c0da-4405-b85e-ab96cd4e504c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · A-Class Fire (cinder-terraces)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-floating.png",
+        "label": "Living Artifact Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Scorchveil"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ cinder-terraces (bậc A). Đính kèm base-floating.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (floating living artifact) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Fire, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

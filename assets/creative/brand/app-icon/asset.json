@@ -1,0 +1,37 @@
+{
+  "name": "Brand · Launcher App Icon (48px Legible)",
+  "prompt": "Create a single square 1:1 application launcher icon for Aetheria: Soulbound. Center an iconic paired-prism Soulbound emblem over a rich deep midnight-indigo radial backdrop (#131822 with subtle dark sapphire depth at center). The emblem consists of two bold interlocking crystalline diamonds angled slightly together: a larger faceted cyan water-prism (#1B72C9 body, #40C9E8 bright surface) paired with a crisp warm-gold dawn facet (#E9C46A with #FFF0BE specular edge), encircled by one clean minimal gold arc ring. Keep at least fifteen percent clean margin from all four edges so rounded-square mobile and desktop masks never clip the tips. Render with bold simplified anime-fantasy bevels, high three-value contrast, and razor-sharp geometric edges engineered to remain immediately recognizable at 48 by 48 pixels. Negative constraints: no letters, no words, no numbers, no tiny filigree, no faces, no characters, and no watermark.",
+  "revision": "6b9ab0da-a3d4-4308-b1c2-cc3f332bc554",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "brand",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền indigo #131822 vuông bo an toàn",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#131822",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#1B72C9"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Thu nhỏ thử xuống 48×48 px sau khi tải về: biểu tượng lăng kính đôi phải nhận ra ngay lập tức mà không bị dính bệt.",
+    "checklist": [
+      "Hình khối lăng kính đôi lớn, rành mạch, đọc rõ ở kích thước 48 px.",
+      "Biên ngoài chừa khoảng thở ~15% để hệ điều hành bo góc icon không cắt mất đỉnh.",
+      "Tuyệt đối không có chữ, số hay ký tự trang trí thừa."
+    ]
+  }
+}

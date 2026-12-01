@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Board Row/Column Highlight & Holy Glint",
+  "prompt": "Paint an isolated 16:9 standalone Sacred Gold Match-3 board VFX sheet over a flat pure pitch-black background (#000000) for clean additive extraction in Unity. Arrange three completely separated elements with generous black padding: (1) Upper section: one straight horizontal thin golden light strip (#FFF0BE bright spine with #E9C46A warm bevel) designed to sweep across a board row; (2) Left-lower section: one straight vertical thin golden light strip matching the exact thickness and luminous warmth for a board column; (3) Right-lower section: one compact Holy Gem transition glint—an ornamental four-point champagne-gold star flare (#FFF0BE) with outward sparkling motes (#FFD25E) framing an empty square jewel space. Do not draw any board grid or jewel icons inside the effects. Negative constraints: no Match-3 jewels, no grid lines, no characters, no text, and no watermark.",
+  "revision": "ffb236fc-31f1-4794-a9c9-065e4e02972c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Nền đen thuần #000000 (Standalone Sacred Gold VFX)",
+    "styleLock": "Luminous Tamer · Standalone Sacred Gold VFX",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9C46A",
+      "#FFD25E",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Bộ VFX vàng thánh tách lập hoàn toàn khỏi nhân vật/vũ khí (dùng chung cho hiệu ứng skill/ultimate). Đảm bảo khoảng trống ở tâm các vòng/hào quang.",
+    "checklist": [
+      "Các hiệu ứng tách nhau rõ ràng trên nền đen #000000.",
+      "Không vẽ kiếm, nhân vật, bàn cờ hay chữ.",
+      "Vùng tâm hào quang/vòng tròn thoáng để ghép quanh nhân vật hoặc ô ngọc."
+    ]
+  }
+}

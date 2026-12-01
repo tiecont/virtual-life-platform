@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Dawnarchon (Dawn Prism Sanctum Warden) Key Art",
+  "prompt": "Paint a hero-grade 4:3 full-body side-on action-ready Boss key art plate of Dawnarchon, the Dawn Prism Sanctum Warden, facing left on a uniform deep charcoal studio backdrop (#1A1E28) with a crisp grounded contact shadow. Following the attached Dawnarchon reference, depict an imposing crystalline sovereign with a grounded heavy lower carapace, poised articulated support limbs, and an iconic segmented broken dawn arch framing its shoulders with two distinct negative-space openings. Build its materials from opaque warm-ivory ceramic and champagne pearl (#E9CFA0 and #FFF0BE) grounded by antique-bronze shadows (#5A4726), rich cobalt-sapphire structural inlay (#2B5BB5), dusk-rose glass facets (#C97A8E), and a single sky-cyan prism chest core (#6FD3FF). Keep its silhouette sculptural and three-valued rather than an overexposed white glow. Negative constraints: no human face, no angel wings, no held staff or sword, no white washout, no background temple, no text, and no watermark.",
+  "revision": "22d12949-edef-4baa-b8ba-54a4ffcfb712",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#C97A8E",
+      "#2B5BB5",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon Master Concept",
+        "role": "Giữ đúng vòm bình minh phân mảnh & thân côn trùng/thánh tượng vững chãi"
+      }
+    ],
+    "workflowNotes": "Đính kèm concept gốc của Dawnarchon (Dawn Prism Sanctum Warden). Đảm bảo Boss quay mặt sang trái (hướng về đội hình người chơi), đứng vững trên mặt đất và giữ hào quang ≤ 15% diện tích.",
+    "checklist": [
+      "Quay mặt sang trái, tỷ lệ đồ sộ (1.8–2.4× Pet thường), phần đế nặng vững.",
+      "Giữ nguyên khung vòm đặc trưng và 2 khoảng trống âm (negative space).",
+      "Không có mặt người, không cầm vũ khí, không có chữ hay hiệu ứng che lấp lõi ngực."
+    ]
+  }
+}

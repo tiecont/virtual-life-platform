@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet B · Gleamlet 4x4 Battle Sprite Sheet",
+  "prompt": "Create a clean 1:1 4-by-4 anchored battle sprite sheet of Gleamlet (B-class Light Pet) facing right over a uniform matte charcoal studio backdrop (#1A1E28) with zero grid lines or borders, matching the rig proportions of the attached Soft Amorphous Race Base and featuring Gleamlet's three-facet prism crown and pearl droplet body. Keep identical character scale and palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) anchored consistently at the bottom-center of all sixteen evenly spaced cells. Keep feet/hooves firmly grounded on the shared bottom-center pivot during stance frames. Row 1 (Standby): buoyant pearl bounce-breathing with bright crown sparkle; Row 2 (Attack): squashed elastic charge and brisk forward prism-crown leap; Row 3 (Guard & Hit): tucked pearl dome brace and springy squash-back recoil; Row 4 (Victory & Reset): happy twirling prism hop and calm grounded settle. Keep every limb and trailing ribbon strictly inside its own cell with crisp three-value anime silhouettes readable at 128 pixels. Negative constraints: no grid borders, no frame numbers, no human face, no held weapons, no S-class gold trim, no text, and no watermark.",
+  "revision": "b9683a72-8652-47e6-be0a-9390e268c053",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, lưới 4x4 không viền kẻ",
+    "styleLock": "Luminous Tamer · 4x4 Battle Sheet (Gleamlet)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-soft.png",
+        "label": "Soft Amorphous Race Base",
+        "role": "Tham chiếu tỷ lệ khớp rig (nên đính kèm ảnh Master của Pet nếu đã tạo)"
+      }
+    ],
+    "workflowNotes": "Sheet 4×4 (16 frame) quay mặt sang phải cho Gleamlet. Đảm bảo 16 ô dùng cùng tỷ lệ cơ thể và tâm đáy chính giữa mỗi ô.",
+    "checklist": [
+      "Đủ 4 hàng: Standby (4), Attack (4), Guard/Hit (4), Victory/Reset (4).",
+      "Không vẽ đường kẻ ô, không đánh số thứ tự frame.",
+      "Cử động đúng đặc trưng loài, không chồng lấn sang ô bên cạnh."
+    ]
+  }
+}

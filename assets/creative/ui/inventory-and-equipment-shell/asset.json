@@ -1,0 +1,37 @@
+{
+  "name": "UI · Inventory Grid & Core/Rune/Aegis Sockets",
+  "prompt": "Design a clean 16:9 static Inventory and Artifact Equipment UI layout on a flat deep slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) UI language. On the left half, construct an inventory window featuring four blank top category tab headers and a neat four-by-four grid of empty square item frames with clean beveled borders. On the right half, render an upper Equipment Triad showing three interconnected blank Artifact sockets with distinct outer silhouettes—a circular Core socket at top, a diamond Rune socket at bottom-left, and a shield-shaped Aegis socket at bottom-right—linked by thin glowing cyan trace lines. Below the triad, place a clean two-column comparison and upgrade panel shell with two empty stat wells, a central gold upgrade arrow emblem, and one blank bottom action button plate. Negative constraints: no items inside slots, no text, no stat numbers, no currency digits, and no watermark.",
+  "revision": "631d401c-d61b-4c94-915e-7bf500c38297",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Giao diện tách nền #131822",
+    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#ECC987",
+      "#38BDF8",
+      "#94A3B8"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Bao gồm lưới túi đồ bên trái, cụm 3 ổ trang bị Core / Rune / Aegis ở giữa-trên và bảng so sánh/nâng cấp ở bên phải.",
+    "checklist": [
+      "3 ổ Core (tròn), Rune (thoi), Aegis (khiên) có hình dáng phân biệt rõ.",
+      "Ô lưới túi đồ đều đặn, sạch sẽ, không vẽ sẵn icon vật phẩm.",
+      "Không có chỉ số +HP/+ATK hay chữ mẫu."
+    ]
+  }
+}

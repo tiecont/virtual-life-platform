@@ -1,0 +1,37 @@
+{
+  "name": "Map Pet A · Tideweft 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Tideweft (Water) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Tideweft's braided wet-enamel silk wave folds subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): layered folded wet-silk wave plates forming a low compact protective hood; (Top-right — Tide Lance): a swift tapered tide-enamel spear streaking diagonally upward-right; (Bottom-left — Woven Current (Party Heal)): three braided aquamarine silk-water currents linking three gentle mint healing droplets in an unbroken arc; (Bottom-right — Tide Deep Current (Ultimate)): a sweeping abyssal tidal spiral plunging downward with bright seafoam rim highlights. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "c41507d7-a7d5-463b-a1e9-6c51c69e75f8",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Water)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-soft.png",
+        "label": "Soft Amorphous Race Base",
+        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Tideweft: Guard / Tide Lance / Woven Current (Hồi máu toàn đội) / Tide Deep Current.",
+    "checklist": [
+      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
+      "Phản ánh đúng motif của Tideweft (braided wet-enamel silk wave folds) và phân biệt rõ bằng hình khối ở 32 px.",
+      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
+    ]
+  }
+}

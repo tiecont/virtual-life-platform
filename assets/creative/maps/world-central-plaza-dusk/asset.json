@@ -1,0 +1,38 @@
+{
+  "name": "World · Central Plaza Social Hub (Lantern Dusk)",
+  "prompt": "Paint an atmospheric 16:9 twilight evening variation of Central Plaza's 3D social hub for Aetheria: Soulbound in gentle luminous anime-fantasy style. Keep the identical wide carved limestone courtyard, central circular prism fountain, and radial archway layout seen from a clear third-person navigation overlook, now bathed in tranquil indigo-violet dusk (#131822 and #241A3B). Illuminate the walkways with spaced warm amber-gold stone lanterns (#ECC987 and subtle #FF7A3D inner glow) casting gentle warm pools across the paving while twilight sky and soft cyan basin reflections (#40C9E8) keep all 3D steps, benches, and regional arches clearly legible. Balance cool lavender twilight rim light (#B9A6F2) on the upper roofs against warm grounded lantern light below. Negative constraints: no avatars, no Pets, no harsh neon glare, no UI bars, no text, and no watermark.",
+  "revision": "5a14e8b7-78d6-401f-a781-b8e4bd39e32d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 cảnh quan quảng trường lúc chạng vạng",
+    "styleLock": "Luminous Tamer · 3D Social Hub Dusk Mood",
+    "palette": [
+      "#131822",
+      "#241A3B",
+      "#ECC987",
+      "#FF7A3D",
+      "#40C9E8",
+      "#B9A6F2"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/lantern-necropolis.png",
+        "label": "Lantern Dusk Reference",
+        "role": "Tham chiếu ánh sáng đèn lồng & nền trời hoàng hôn"
+      }
+    ],
+    "workflowNotes": "Biến thể hoàng hôn/tối cho Central Plaza social hub: giữ nguyên kiến trúc ban ngày, chuyển ánh sáng sang đèn lồng vàng ấm và phản chiếu mặt nước sâu.",
+    "checklist": [
+      "Giữ kiến trúc quảng trường thoáng rộng, dễ nhìn lối đi dù ở tông tối.",
+      "Đèn lồng vàng ấm (#ECC987) và phản chiếu xanh ngọc (#40C9E8) hài hoà.",
+      "Không có nhân vật, giao diện hay chữ viết."
+    ]
+  }
+}

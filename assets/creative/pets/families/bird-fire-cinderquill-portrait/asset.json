@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Cinderquill Card Portrait (Fire)",
+  "prompt": "Using the attached Cinderquill concept as the exact visual model, paint a hero-grade 3:4 vertical upper-body card portrait of Cinderquill, a A-class Fire species in Aetheria: Soulbound. Frame its head, neck, shoulders, and upper wing/fin construction clearly: sleek agile fire-hawk head with a sharp vermilion crest, keen apricot raptor eyes, layered lacquered feather-blade shoulder plates, and split ember-ribbon collar trim. Pose in a dynamic three-quarter turn with upper-left key lighting, crisp painted anime-fantasy silhouettes, three strong value tiers, and the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E). No human face; keep head strictly draconic/avian. Keep A-class craftsmanship without royal S-class gold crown trim. Set over a clean deep charcoal studio backdrop (#1A1E28) with subtle elemental rim light and generous headroom/bottom margin for a card bezel. Negative constraints: no human face, no default feathered bird wings unless specified, no held weapons, no card border, no text, and no watermark.",
+  "revision": "ecd9002d-9728-4c3d-bfaa-16ff4d4361e2",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · Bird A Portrait (Fire)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-fire-cinderquill.png",
+        "label": "Cinderquill (Bird A) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "Đính kèm bird-fire-cinderquill.png. Giữ nguyên đầu rồng/chim (tuyệt đối không biến thành mặt người) và cơ chế cánh đặc trưng.",
+    "checklist": [
+      "Đúng cấu trúc đầu & cánh đặc trưng của Cinderquill (lacquered feather-blade plates and split ember-ribbon tail).",
+      "Không có mặt người, không có vũ khí cầm tay.",
+      "Chừa khoảng trống thoáng trên-dưới để ghép khung thẻ bài 3:4."
+    ]
+  }
+}

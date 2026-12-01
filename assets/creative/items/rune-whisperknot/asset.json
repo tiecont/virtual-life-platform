@@ -1,0 +1,42 @@
+{
+  "name": "Artifact · Whisperknot Rune",
+  "prompt": "Paint one isolated 1:1 original equipment icon for rune-whisperknot, a canonical rune Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center a sculpted smoked-crystal hexagonal rune charm (#241A3B and #6C4BD6) bound with an elegant figure-eight lavender silk knot (#B9A6F2) and anchored by a crisp seafoam-cyan spirit bead (#7FEBD3) at its center. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.",
+  "revision": "86fbb1a4-ee87-4282-ba45-8c94dcccdf7c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 đồng nhất, chừa lề ~15%",
+    "styleLock": "Luminous Tamer · 32px Readable Artifact Icon",
+    "palette": [
+      "#1A1E28",
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/items/artifact_rune.png",
+        "label": "Generic Rune Icon",
+        "role": "Tham chiếu bố cục thẻ/bia Rune 1:1"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Icon cho trang bị RUNE (rune-whisperknot). Sau khi tạo hãy thu nhỏ xem thử ở 32×32 px để chắc chắn hình khối trung tâm vẫn sắc nét.",
+    "checklist": [
+      "Vật phẩm nằm chính giữa, chừa biên ~15% để cắt khung vuông sạch.",
+      "Hình khối phân biệt rõ với các món cùng khe, đọc nét ở 32 px.",
+      "Không có khung viền, số lượng, chữ hay bóng đổ cắt mép."
+    ]
+  }
+}

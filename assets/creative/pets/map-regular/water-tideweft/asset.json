@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet A · Tideweft (Water)",
+  "prompt": "Using the attached Soft Amorphous Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Tideweft, a Rank A Water Pet from Tideglass Lagoon in Aetheria: Soulbound. Design a graceful billowing sea-silk amorphous spirit formed from layered wet-enamel wave folds, translucent mint fin-ears, and serene luminous eyes centered in a sculpted pearl brow plate. Pose Tideweft in a clear three-quarter front-facing poised three-quarter stance with soft mantle arms separated from its torso and flowing ribbon hem clear of the ground plane centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE). Keep materials elevated for Rank A craftsmanship without royal S-class gold crown trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "a0e4e34b-d1c6-4f38-9d17-837b327e50a3",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · A-Class Water (tideglass-lagoon)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-soft.png",
+        "label": "Soft Amorphous Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Tideweft"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ tideglass-lagoon (bậc A). Đính kèm base-soft.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (soft amorphous) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Water, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

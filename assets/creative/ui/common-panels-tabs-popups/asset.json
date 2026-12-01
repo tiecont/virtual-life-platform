@@ -1,0 +1,38 @@
+{
+  "name": "UI · Common Windows, Tabs, Popups & Controls",
+  "prompt": "Create a clean 16:9 modular UI toolkit sheet on a flat dark slate background (#131822) in Aetheria: Soulbound's beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) interface language. Arrange separated 9-slice-ready components with generous gaps: Top left: one clean rectangular modal dialog shell with chamfered gold-trimmed corners and an ornamental horizontal header divider. Top right: three horizontal tab headers stacked clearly to compare Active (gold/cyan lit), Normal (slate), and Disabled (muted #94A3B8) states, plus a compact dark tooltip card below. Bottom left: three action button plates—Primary Gold (#ECC987), Secondary Cyan-Slate (#1F2735 with #38BDF8 rim), and Destructive Ember-Red (#D8332A)—plus a square close 'X' icon button. Bottom right: one horizontal audio slider track with glowing cyan fill and diamond thumb, and one toggle switch shown in Off and On states. Negative constraints: no text, no placeholder words, no numbers, no overlapping elements, and no watermark.",
+  "revision": "b38b3fcc-4d30-4ecb-9c51-dbb383eed89d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "ui",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Bảng thành phần tách rời trên nền #131822",
+    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#ECC987",
+      "#38BDF8",
+      "#94A3B8",
+      "#D8332A"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Dùng làm kit 9-slice trong Unity: khung cửa sổ, thanh chia, tab thường/chọn/khoá, nút xác nhận/huỷ, tooltip, thanh trượt và công tắc.",
+    "checklist": [
+      "Các thành phần bố trí gọn, tách rời để cắt 9-slice dễ dàng.",
+      "Thấy rõ 3 trạng thái tab và nút: bình thường, đang chọn, vô hiệu.",
+      "Không có chữ mẫu, tiêu đề hay giá trị số trên thanh trượt."
+    ]
+  }
+}

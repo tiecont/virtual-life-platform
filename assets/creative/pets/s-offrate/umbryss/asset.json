@@ -1,0 +1,39 @@
+{
+  "name": "Candidate S · Umbryss (Ghost)",
+  "prompt": "Using the attached Umbryss candidate concept as the exact visual model, paint a 4:3 full-body studio hero plate of Umbryss, a canonical Ghost S off-rate Pet candidate in Aetheria: Soulbound, centered over a deep neutral charcoal studio backdrop (#1A1E28) with a soft contact shadow. Depict a small, cute high-aura spectral kitten hovering lightly with dramatic translucent silk aura, distinguished by its bespoke non-repeating regalia: sculpted porcelain bell-cowl collar and seafoam wisp ear-ribbons. Pose in an expressive three-quarter stance with crisp limb separation, expressive oversized anime creature eyes, upper-left key lighting, and strong three-value contrast readable at 128 pixels. Render using the canonical Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) elevated with subtle S-class warm gold and pearl accents (#E9C46A) without generic shared floating rings. Negative constraints: no human face, no held weapons, no generic circular back halos copied from other species, no scenery, no text, and no watermark.",
+  "revision": "a33159cf-ee69-4183-8065-b7e5a22836da",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · S Off-Rate Unique Regalia (Ghost)",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v4/s-offrate-ghost-umbryss.png",
+        "label": "Umbryss S Off-rate Candidate",
+        "role": "Giữ nguyên dáng vóc & vương miện riêng biệt từng loài"
+      }
+    ],
+    "statusNote": "Ứng viên S off-rate (CANDIDATE) — cần owner duyệt phạm vi trước khi đưa vào game.",
+    "workflowNotes": "Mỗi S off-rate phải có ngôn ngữ vương miện/regalia độc bản (không dùng chung vòng tròn trôi nổi giống nhau).",
+    "checklist": [
+      "Giữ đúng tỷ lệ lớn uy nghiêm (Vulcaryn/Fulgarys/Jaderyx) hoặc nhỏ dễ thương + aura nổi bật (Nerivelle/Umbryss/Solenne).",
+      "Vương miện/regalia riêng biệt hoàn toàn, không lặp motif vòng tròn.",
+      "Nền xám than #1A1E28 sạch, không mặt người, không vũ khí."
+    ]
+  }
+}

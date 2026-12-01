@@ -1,0 +1,31 @@
+{
+  "name": "Flow · Standalone Sacred Gold Beam Release Previs",
+  "prompt": "Create a 16:9 standalone VFX-only motion timing previs over a pure flat pitch-black stage (#000000) with a locked stationary camera. Choreograph one complete horizontal Sacred Gold beam release sequence from left to right: begin with a sharp pinpoint gold condensation spark on the left third (0.6s), erupt cleanly into a narrow brilliant white-gold beam (#FFF0BE core, #FFD25E warm falloff) spanning horizontally to a sunburst impact flare on the right third (1.0s), then cleanly decay the beam core and let remaining diamond sparks drift away (1.5s). Keep both ends inside frame with clear readable silhouette layers. Negative constraints: no character, no sword, no Boss target, no UI bars, no text, and no watermark.",
+  "revision": "8119e7df-c205-48fb-a49e-d28c2f48c2ee",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P2",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs tham chiếu chuyển động (không dùng trực tiếp thay animation skeletal nếu chưa qualify)",
+    "styleLock": "Luminous Tamer · Fixed-Camera Flow Previs",
+    "palette": [
+      "#1A1E28",
+      "#E9C46A",
+      "#40C9E8",
+      "#7FEBD3",
+      "#000000"
+    ],
+    "references": [],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video tạo ra làm bản tham chiếu timing/camera/VFX trước khi diễn hoạt xương chính thức trong Blender/Unity.",
+    "checklist": [
+      "Góc máy cố định rõ ràng, nhân vật không bị méo tay/đầu khi chuyển động.",
+      "Đủ 3 nhịp chuyển động: Chuẩn bị (Anticipation) → Đỉnh điểm (Impact) → Hồi về (Recovery).",
+      "Không phát sinh chữ, UI hay nhân vật lạ."
+    ]
+  }
+}

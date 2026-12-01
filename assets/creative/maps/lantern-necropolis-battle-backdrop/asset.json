@@ -1,0 +1,41 @@
+{
+  "name": "Map · Lantern Necropolis Battle Backdrop (Ghost)",
+  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Lantern Necropolis in gentle luminous anime-fantasy style. At lower left, build a carved pale-stone plinth terrace with a quiet shroud rail for allied Pets. At lower right, stage a solemn lantern-arch procession dais beneath soaring bone-ivory bell colonnades, suspended bronze-and-crystal lanterns, and draped funerary silk banners (#6C4BD6 and #B9A6F2). Keep the central two-fifths an open, misty twilight courtyard (#241A3B deep indigo-violet) with calm stone flagstones and soft fog so the Match-3 board and translucent Ghost Pets stay crisp and readable. Add delicate seafoam-cyan lantern wisp glints (#7FEBD3) strictly around the upper right bell arches and colonnade rims, lit by cool moonlit upper-left key light with strong opaque stone value breaks. Negative constraints: no characters, no Ghosts, no Boss, no Match-3 board, no horror gore, no text, and no watermark.",
+  "revision": "2e62bee4-44e3-4809-a2ee-fc7daf964bb7",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 nền chiến trường 2.5D góc máy cố định",
+    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Composition",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/lantern-necropolis.png",
+        "label": "Lantern Necropolis Current",
+        "role": "Bản đồ hiện tại trong Unity"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Contrast Guide",
+        "role": "Kiểm tra vùng trung tâm giữ tương phản thấp cho bàn cờ"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh map hiện tại của Lantern Necropolis để giữ đúng DNA cảnh quan. Vùng 40% giữa màn hình phải êm và tối/dịu để bàn cờ Match-3 nổi bật.",
+    "checklist": [
+      "Hai bệ đứng trái (Pet ta) và phải (Boss) rõ ràng, vững chãi.",
+      "Khoảng 40% chính giữa đủ dịu, ít chi tiết gắt để không chọi viên ngọc bàn cờ.",
+      "Không vẽ bàn cờ Match-3, nhân vật, Boss hay HUD vào tranh."
+    ]
+  }
+}

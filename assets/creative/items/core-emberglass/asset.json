@@ -1,0 +1,42 @@
+{
+  "name": "Artifact · Emberglass Core",
+  "prompt": "Paint one isolated 1:1 original equipment icon for core-emberglass, a canonical core Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center a faceted spherical heart-core of translucent vermilion kiln-glass (#D8332A to #FF7A3D) cradling a bright apricot ember droplet (#FFD25E) suspended inside, embraced by four minimalist dark-obsidian ceramic claw prongs (#4A1410) with crisp warm-gold edge bevels. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.",
+  "revision": "54057950-ee23-4755-91a1-c8e804340130",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 đồng nhất, chừa lề ~15%",
+    "styleLock": "Luminous Tamer · 32px Readable Artifact Icon",
+    "palette": [
+      "#1A1E28",
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/items/artifact_core.png",
+        "label": "Generic Core Icon",
+        "role": "Tham chiếu kích thước cầu lõi & khoảng thở 32px"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Icon cho trang bị CORE (core-emberglass). Sau khi tạo hãy thu nhỏ xem thử ở 32×32 px để chắc chắn hình khối trung tâm vẫn sắc nét.",
+    "checklist": [
+      "Vật phẩm nằm chính giữa, chừa biên ~15% để cắt khung vuông sạch.",
+      "Hình khối phân biệt rõ với các món cùng khe, đọc nét ở 32 px.",
+      "Không có khung viền, số lượng, chữ hay bóng đổ cắt mép."
+    ]
+  }
+}

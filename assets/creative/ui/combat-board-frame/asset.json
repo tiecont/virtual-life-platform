@@ -1,0 +1,37 @@
+{
+  "name": "UI · Match-3 Combat Board Frame (8x8)",
+  "prompt": "Using the attached top HUD sheet as the material and trim reference, paint one isolated front-on centered square Match-3 board frame for Aetheria: Soulbound. Build a thin, evenly weighted beveled border in midnight-blue slate armor (#131822 to #1F2735) featuring restrained cyan inner edge lighting (#38BDF8), two subtle angled corner caps in warm matte gold (#E6C381 and #ECC987), and crisp bevel depth. Leave the entire square interior completely empty and unobstructed with strictly horizontal and vertical inner edges to frame an 8-by-8 runtime jewel grid. Center the square frame on a uniform pure dark slate backdrop (#131822) with generous empty margins outside all four edges for clean alpha extraction. The silhouette and cyan highlight must read crisply even at 400 pixels wide. Negative constraints: no jewels, no grid lines, no characters, no health bars, no numbers, no letters, no extra side panels, and no watermark.",
+  "revision": "8d1a56e5-18aa-4bbc-922d-1cf64ef1c46e",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "ui",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền tối phẳng / tách alpha trong & ngoài khung",
+    "styleLock": "Luminous Tamer · Midnight Blue & Cyan Armor Trim",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E6C381",
+      "#ECC987"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Đính kèm combat_top_hud.png để Gemini bám đúng ngôn ngữ viền xanh đêm + tia sáng cyan + góc vàng mảnh. Lòng khung phải là hình vuông chuẩn cho bàn cờ 8×8.",
+    "checklist": [
+      "Lòng khung hoàn toàn vuông, 4 cạnh thẳng đứng/nằm ngang chuẩn xác.",
+      "Độ dày viền đều, mảnh, không che lấn diện tích bên trong.",
+      "Đọc rõ cạnh sáng cyan khi thu nhỏ về 400 px; không có ô cờ, chữ hay icon thừa."
+    ]
+  }
+}

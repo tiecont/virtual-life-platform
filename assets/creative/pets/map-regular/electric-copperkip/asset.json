@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet B · Copperkip (Electric)",
+  "prompt": "Using the attached Soft Amorphous Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Copperkip, a Rank B Electric Pet from Stormcoil Fields in Aetheria: Soulbound. Design a bouncy compact capacitor-jelly creature with a lacquered copper dome cap, twin tiny ceramic insulator nubs, soft amber-gold body folds, and bright curious eyes. Pose Copperkip in a clear three-quarter front-facing playful A-pose with stubby arms held clear of its rounded sides and subtle static sparks confined near its cap rim centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF). Keep materials grounded in Rank B craftsmanship without ornamental S-class gold trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "93a2681d-2ce9-4a55-a484-b2990b6cee25",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · B-Class Electric (stormcoil-fields)",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-soft.png",
+        "label": "Soft Amorphous Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Copperkip"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ stormcoil-fields (bậc B). Đính kèm base-soft.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (soft amorphous) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Electric, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

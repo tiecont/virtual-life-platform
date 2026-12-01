@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Lanternwake (Lantern Necropolis Warden) Phase 2 Awakening",
+  "prompt": "Using the attached Lanternwake reference as the exact anatomical and vestment model, paint Lanternwake's Phase 2 Awakened Boss form facing left in a 4:3 studio plate on deep charcoal (#1A1E28). Preserve the wide grounded silk base, carved ivory mask, and broken antique-brass bell arch (#9C7A3C), elevating the fractured arch halves slightly so luminous seafoam wisp threads (#7FEBD3) bridge the open gaps without obscuring the silhouette. Deepen the smoked-crystal sheen (#241A3B to #6C4BD6) across the layered ash-rose (#D99AA5) and lavender (#B9A6F2) funerary ribbons, keeping the chest lantern core crisp and subordinate glow under 15% of total area. Maintain strong opaque value separation so the boss reads cleanly on dark Ghost arenas. Negative constraints: no human face, no weapons, no spooky mist burying the lower body, no environment, no text, and no watermark.",
+  "revision": "0868c304-0aba-4aab-9f85-d2d2793c7c04",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#9C7A3C",
+      "#D99AA5",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-lanternwake.png",
+        "label": "Lanternwake Master Concept",
+        "role": "Giữ đúng vòm chuông vỡ & lớp vải tang lễ"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh Key Art vừa tạo (hoặc concept gốc) của Lanternwake (Lantern Necropolis Warden) để giữ nguyên hình dáng cơ sở, chỉ mở rộng hào quang/vòm ở Phase 2.",
+    "checklist": [
+      "Giữ nguyên hình thể và bộ phận gốc của Key Art, không biến dạng thành loài khác.",
+      "Thể hiện rõ cơ chế mở/kích hoạt Phase 2 và màu hiếm đặc trưng của Boss.",
+      "Hào quang vẫn gọn trong biên (≤ 15%), silhouette vẫn đọc nét ở 512 px."
+    ]
+  }
+}

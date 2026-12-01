@@ -1,0 +1,38 @@
+{
+  "name": "Flow · Boss Faultwarden Phase 2 Awakening Previs",
+  "prompt": "Using the attached Faultwarden Master reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening motion previs facing LEFT on a calm matte dark-charcoal studio stage (#1A1E28). Keep the colossal tectonic Boss with stepped ochre slab shoulders, ivory chalk runes, and a shield-chest monolith firmly grounded at consistent scale throughout: begin in its poised Phase 1 combat stance (1.0s), then it plants both feet heavier and compresses its massive stepped sandstone shoulders downward (0.8s), then separates the tectonic shoulder slabs slightly along clean joints to ignite bright emerald-jade crystal fissures (#4FC79A) and illuminated chalk runes (#F4EDE0) (1.2s), holding the grounded Phase 2 stance cleanly (1.5s). Maintain exact anatomy, non-human mask visage, clear negative-space openings inside its framing device, and restrained rim-confined glow with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling particle clutter.",
+  "revision": "c92a8c41-3d9c-4bd8-9de4-dfdc7aaf8cf8",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P2",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs chuyển pha Boss góc máy cố định",
+    "styleLock": "Luminous Tamer · Boss Phase 2 Flow Previs",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A",
+      "#F4EDE0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-faultwarden.png",
+        "label": "Faultwarden Master",
+        "role": "Bắt buộc đính kèm để Flow giữ đúng hình dáng Boss"
+      }
+    ],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video làm chuẩn timing/camera/VFX để diễn hoạt xương trong Blender/Unity.",
+    "checklist": [
+      "Boss quay mặt sang trái, chân/đế giữ vững trên mặt sàn suốt clip.",
+      "Hào quang Phase 2 bám rìa, không che mất mặt nạ hay lõi ngực.",
+      "Không rung lắc camera, không phát sinh chữ hay UI."
+    ]
+  }
+}

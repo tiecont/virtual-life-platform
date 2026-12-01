@@ -1,0 +1,37 @@
+{
+  "name": "Map · Dawn Prism Sanctum Foreground & Ambient Sprites",
+  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Dawn Prism Sanctum in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge sculpted ivory mullion baluster with brass trim, right-edge faceted prism-glass finial shard catching sky-cyan light, and six separated ambient sprites across the center: champagne-gold prism sun-motes, four-point pearl glints, and cool sky-cyan refraction diamonds, using the exact Dawn Prism Sanctum materials and Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.",
+  "revision": "7c285549-aafb-4392-af3f-f04287d2fd83",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Các lớp tiền cảnh & 6 hạt môi trường tách trên nền #000000",
+    "styleLock": "Luminous Tamer · 2.5D Parallax Props (Dawn Prism Sanctum)",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/dawn-prism-sanctum.png",
+        "label": "Dawn Prism Sanctum Current",
+        "role": "Đồng bộ chất liệu kiến trúc với nền map"
+      }
+    ],
+    "workflowNotes": "Lớp tiền cảnh (góc trái/phải) và 6 hạt môi trường (chính giữa) nằm tách biệt trên nền đen #000000 để cắt vào layer Parallax trước bàn cờ mà không che nhân vật hay ô ngọc.",
+    "checklist": [
+      "Tiền cảnh trái/phải nằm gọn ở hai rìa, không lấn vào vùng 40% trung tâm.",
+      "6 hạt môi trường tách nhau rõ ràng trên nền #000000.",
+      "Không có nhân vật, thú cưng, chữ hay đường lưới chia ô."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Map Pet A · Veilrelic 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Veilrelic (Ghost) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Veilrelic's ivory serpent mask and undulating lavender silk fins subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): layered lavender funerary silk folds tucked cleanly over a steady spirit lantern; (Top-right — Shade Lance): a sharp diagonal spirit bolt tipped in bright seafoam cyan; (Bottom-left — Shade Phantom Grasp (Party Shield)): a broad enveloping canopy of woven lavender-violet silk veils sheltering three quiet spirit motes beneath; (Bottom-right — Shade Void Walker (Ultimate)): a sweeping downward crescent spectral wave with three crisp concentric seafoam chime rings. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "fb5ae72e-6925-4bfb-8e74-6c897e91aaf5",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Ghost)",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-serpentine.png",
+        "label": "Serpentine Race Base",
+        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Veilrelic: Guard / Shade Lance / Shade Phantom Grasp (Khiên đội) / Shade Void Walker.",
+    "checklist": [
+      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
+      "Phản ánh đúng motif của Veilrelic (ivory serpent mask and undulating lavender silk fins) và phân biệt rõ bằng hình khối ở 32 px.",
+      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
+    ]
+  }
+}

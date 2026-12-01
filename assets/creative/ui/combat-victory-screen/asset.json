@@ -1,0 +1,37 @@
+{
+  "name": "UI · Combat Victory Backdrop & Banner Frame",
+  "prompt": "Paint a 16:9 static Victory celebration screen composition for Aetheria: Soulbound in luminous anime-fantasy style. Frame an open skyward vista of warm dawn sunlight breaking behind subtle translucent golden prism rays (#E9C46A and #FFF0BE) and ascending cyan-gold light motes (#40C9E8), transitioning down into a calm, grounded midnight-blue atmospheric lower half (#131822 to #1F2735). Near the upper quarter, leave an airy, lightly framed golden-rimmed arch crest space reserved for a separate runtime Victory banner. Across the center-lower third, keep a broad dark slate-glass tray zone with subtle cyan side bevels completely empty and quiet so runtime loot icons, EXP bars, and action buttons read clearly. Maintain strong value hierarchy and restrained luminous glow around the edges only. Negative constraints: no words, no 'VICTORY' text, no numbers, no reward items, no Pets, no characters, and no watermark.",
+  "revision": "9d4535d7-f7d9-40ed-8b4f-543323532a82",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "ui",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 màn hình tổng kết thắng",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#131822",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#1F2735"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Vùng trên giữa để Unity gắn chữ VICTORY; vùng giữa-dưới tối dịu để đặt khay phần thưởng và nút Continue.",
+    "checklist": [
+      "Ánh sáng bình minh vàng ấm nâng cảm xúc chiến thắng nhưng không chói loá.",
+      "Khoảng trống rõ ràng ở trên cho tiêu đề và ở giữa cho khay vật phẩm.",
+      "Không có chữ 'VICTORY', không có item hay Pet vẽ sẵn."
+    ]
+  }
+}

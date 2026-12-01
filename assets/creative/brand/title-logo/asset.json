@@ -1,0 +1,37 @@
+{
+  "name": "Brand · Title Wordmark & Prism Crest",
+  "prompt": "Design the official title logo for Aetheria: Soulbound, a luminous anime-fantasy monster-tamer RPG. Deliver a centered 16:9 horizontal composition on a flat, uniform deep midnight-slate background (#131822) with generous empty margins around the entire mark for clean alpha extraction. Render the exact two-line English wordmark reading 'AETHERIA' in sculpted fantasy serif capitals with crisp beveled warm-gold faces (#E9C46A) and pale ivory highlights (#FFF0BE), and 'SOULBOUND' directly beneath it in smaller, widely tracked clean capitals with subtle cyan rim bevels (#40C9E8). Above or cradling the center of the wordmark, place a compact original paired-prism Soulbound emblem: two interlocking faceted crystals—one warm gold (#E9C46A) and one deep ocean cyan (#1B72C9 to #40C9E8)—linked by a fine luminous thread. Keep lighting crisp from the upper left with clean hand-painted edges, subtle specular edge glints, and three clear value steps so the silhouette remains razor-sharp even when scaled down to 240 pixels wide. Negative constraints: no misspelling, no extra subtitles, no characters, no scenery behind the logo, no heavy glow haze, no watermarks, and no third-party franchise emblems.",
+  "revision": "ee0b601d-23f2-4737-be70-7eb978cbfc13",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "brand",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Nền tối #131822 đồng nhất (dễ tách alpha)",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#131822",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#1B72C9"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Yêu cầu Gemini xuất đúng chính tả 'AETHERIA: SOULBOUND'. Kiểm tra kỹ từng chữ cái trước khi lưu; nếu sai chính tả, bấm Regenerate ngay.",
+    "checklist": [
+      "Đúng chính tả 100%: AETHERIA: SOULBOUND (không thiếu/thừa ký tự).",
+      "Biểu tượng paired-prism gốc đối xứng sạch, không đè chữ.",
+      "Nền #131822 phẳng, sạch, không loang gradient để tách nền PNG dễ dàng."
+    ]
+  }
+}

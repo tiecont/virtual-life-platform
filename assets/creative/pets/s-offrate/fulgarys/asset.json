@@ -1,0 +1,39 @@
+{
+  "name": "Candidate S · Fulgarys (Electric)",
+  "prompt": "Using the attached Fulgarys candidate concept as the exact visual model, paint a 4:3 full-body studio hero plate of Fulgarys, a canonical Electric S off-rate Pet candidate in Aetheria: Soulbound, centered over a deep neutral charcoal studio backdrop (#1A1E28) with a soft contact shadow. Depict a large imposing armored stag-beetle sentinel with sturdy articulated legs, distinguished by its bespoke non-repeating regalia: twin sweeping copper-and-violet antenna prongs framing its porcelain carapace. Pose in an expressive three-quarter stance with crisp limb separation, expressive oversized anime creature eyes, upper-left key lighting, and strong three-value contrast readable at 128 pixels. Render using the canonical Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF) elevated with subtle S-class warm gold and pearl accents (#E9C46A) without generic shared floating rings. Negative constraints: no human face, no held weapons, no generic circular back halos copied from other species, no scenery, no text, and no watermark.",
+  "revision": "8eca8750-b821-459a-9dfd-809c553c861d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · S Off-Rate Unique Regalia (Electric)",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v4/s-offrate-electric-fulgarys.png",
+        "label": "Fulgarys S Off-rate Candidate",
+        "role": "Giữ nguyên dáng vóc & vương miện riêng biệt từng loài"
+      }
+    ],
+    "statusNote": "Ứng viên S off-rate (CANDIDATE) — cần owner duyệt phạm vi trước khi đưa vào game.",
+    "workflowNotes": "Mỗi S off-rate phải có ngôn ngữ vương miện/regalia độc bản (không dùng chung vòng tròn trôi nổi giống nhau).",
+    "checklist": [
+      "Giữ đúng tỷ lệ lớn uy nghiêm (Vulcaryn/Fulgarys/Jaderyx) hoặc nhỏ dễ thương + aura nổi bật (Nerivelle/Umbryss/Solenne).",
+      "Vương miện/regalia riêng biệt hoàn toàn, không lặp motif vòng tròn.",
+      "Nền xám than #1A1E28 sạch, không mặt người, không vũ khí."
+    ]
+  }
+}

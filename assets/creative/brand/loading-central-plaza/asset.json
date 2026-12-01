@@ -1,0 +1,32 @@
+{
+  "name": "Brand · Loading Backdrop (Central Plaza Dawn)",
+  "prompt": "Paint a calm 16:9 landscape loading screen illustration set in Central Plaza at first light for Aetheria: Soulbound, in gentle anime-fantasy style. Compose a low-angle eye-level vista along a warm carved limestone walkway (#EBC48A) flanked by simple carved stone balustrades, leading toward an open arched gate in the mid-distance. A single tiny luminous ember petal (#FF7A3D) drifts gently through the morning air near the left foreground toward the gate, while through the open arch a calm narrow channel reflects Tideglass Lagoon in wet blue enamel (#40C9E8) and pale mint caustic rings (#A8F2DE). Morning sunlight enters from the upper left (#FFF0BE), sculpting crisp painted silhouettes, soft gradients, and three large readable value masses with one clear focal point at the sunlit gate. Deliberately darken and quiet the bottom twenty percent of the frame into cool deep slate shadow (#131822) with smooth unornamented stone paving so runtime loading bars and tip text remain completely legible. Negative constraints: no characters, no Pets, no combat, no text, no loading bar drawn into the art, no logos, and no watermark.",
+  "revision": "12b6ac52-fdbd-4c59-810c-fb20fbe6a2db",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "brand",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9, 20% dưới cùng tối êm",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#131822",
+      "#EBC48A",
+      "#FF7A3D",
+      "#40C9E8",
+      "#A8F2DE",
+      "#FFF0BE"
+    ],
+    "references": [],
+    "workflowNotes": "Dựa theo brief mở đầu Central Plaza (opening-v1.txt). Phần đáy 20% ảnh phải tối và tĩnh để thanh tiến trình và mẹo tải game hiển thị sắc nét.",
+    "checklist": [
+      "Lối đi đá vôi ấm dẫn mắt qua cổng vòm sang kênh nước xanh ngọc.",
+      "Một cánh hoa lửa nhỏ bay nhẹ làm điểm nhấn sống động nhưng tiết chế.",
+      "Khoảng 1/5 dưới cùng tối dịu, không chi tiết rối mắt che thanh loading."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Dustrunner 4x4 Battle Sprite Sheet",
+  "prompt": "Using the attached Dustrunner concept as the exact anatomical and wing-mechanism model, paint a clean 1:1 4-by-4 anchored battle sprite sheet of Dustrunner (Bird A, Ground) facing right over a uniform matte charcoal studio backdrop (#1A1E28) with zero grid lines. Maintain identical proportions, stone-plate scale fans and chalk desert markings, and canonical palette (#3E2A18, #C97A3C, #EBC48A, #4FC79A) centered over a consistent bottom-center pivot across all sixteen cells. Keep feet/limbs grounded cleanly at the bottom-center pivot during stance frames. Row 1 (Standby): alert grounded roadrunner idle with crisp crest and tail-fan tilt; Row 2 (Attack): low horizontal sprint wind-up and rapid kicking dash & stone-fan strike; Row 3 (Guard & Hit): tucked stone-plate fan guard and nimble two-step sprint recoil; Row 4 (Victory & Reset): proud high-crest desert strut with fanned stone wings and clean reset. Keep every wing tip and tail clear inside its own cell with crisp three-value silhouettes readable at 128 pixels. Negative constraints: no human face, no unrequested feathered wings, no held weapons, no grid lines, no frame numbers, no text, and no watermark.",
+  "revision": "adc960b6-c24f-4f38-9ca5-8a7b7bc7dc87",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, lưới 4x4 không viền kẻ",
+    "styleLock": "Luminous Tamer · 4x4 Battle Sheet (Dustrunner)",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-ground-dustrunner.png",
+        "label": "Dustrunner (Bird A) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "Sheet 4×4 (16 frame) quay mặt sang phải cho Dustrunner. Đảm bảo loại cánh/vây giữ nguyên suốt 16 ô.",
+    "checklist": [
+      "Đủ 4 hàng: Standby (4), Attack (4), Guard/Hit (4), Victory/Reset (4).",
+      "Giữ đúng cơ chế cánh/vây đặc trưng của loài trong mọi frame.",
+      "Không đường kẻ ô, không đánh số frame, không chữ."
+    ]
+  }
+}

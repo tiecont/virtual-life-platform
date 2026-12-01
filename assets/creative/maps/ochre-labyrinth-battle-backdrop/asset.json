@@ -1,0 +1,41 @@
+{
+  "name": "Map · Ochre Labyrinth Battle Backdrop (Ground)",
+  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Ochre Labyrinth in gentle luminous anime-fantasy style. On the lower left, place a stepped sandstone parapet terrace with subtle chalk-lined geometric inlays for allied Pets. On the lower right, raise a monumental faultline slab court framed by low dusty sedimentary arches, carved terrace stairs, and quiet burrow openings beneath overhanging canyon walls. Span the central two-fifths with a smooth, sun-muted warm ochre floor and distant shadowed canyon passage (#3E2A18 and muted #C97A3C) kept deliberately quiet and low-contrast so the Match-3 board reads crisply without busy rock cracks. Catch upper-left warm sunlight across chalk-cream stone edges (#EBC48A) and nestle a few narrow jade mineral seams (#4FC79A) along the lower stone joints only. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no floating UI, no text, and no watermark.",
+  "revision": "e68aa8ba-008a-4a61-8134-25bf1ad6ffb4",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 nền chiến trường 2.5D góc máy cố định",
+    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Composition",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/ochre-labyrinth.png",
+        "label": "Ochre Labyrinth Current",
+        "role": "Bản đồ hiện tại trong Unity"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Contrast Guide",
+        "role": "Kiểm tra vùng trung tâm giữ tương phản thấp cho bàn cờ"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh map hiện tại của Ochre Labyrinth để giữ đúng DNA cảnh quan. Vùng 40% giữa màn hình phải êm và tối/dịu để bàn cờ Match-3 nổi bật.",
+    "checklist": [
+      "Hai bệ đứng trái (Pet ta) và phải (Boss) rõ ràng, vững chãi.",
+      "Khoảng 40% chính giữa đủ dịu, ít chi tiết gắt để không chọi viên ngọc bàn cờ.",
+      "Không vẽ bàn cờ Match-3, nhân vật, Boss hay HUD vào tranh."
+    ]
+  }
+}

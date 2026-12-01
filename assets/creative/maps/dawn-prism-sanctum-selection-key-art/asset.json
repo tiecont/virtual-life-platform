@@ -1,0 +1,36 @@
+{
+  "name": "Map · Dawn Prism Sanctum Selection Key Art",
+  "prompt": "Paint a 16:9 map-selection key art vista of Dawn Prism Sanctum for Aetheria: Soulbound in gentle luminous anime-fantasy style. Showcase a sky-high ceremonial citadel of carved warm-ivory mullions (#E9CFA0), opal floor panels, and a towering broken dawn arch suspended around a crystalline prism spire catching first light (#FFF0BE). Ground the architecture with rich antique-bronze shadows (#5A4726) so the pale stone silhouettes never wash out into blank white, and thread crisp cool sky-blue refractions (#6FD3FF) along the glass prism edges. Keep three strong value planes readable at thumbnail size and shade the lower quarter into calm dark-bronze marble for runtime UI overlay. Negative constraints: no characters, no creatures, no UI controls, no text, and no watermark.",
+  "revision": "45e8d228-9aaa-4b71-b501-1e6747e0abb2",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9, 25% dưới cùng tối dịu cho UI",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/dawn-prism-sanctum.png",
+        "label": "Dawn Prism Sanctum Current",
+        "role": "Bản đồ hiện tại trong Unity"
+      }
+    ],
+    "workflowNotes": "Dùng làm ảnh nền toàn màn hình khi người chơi chọn bản đồ Dawn Prism Sanctum. Công trình biểu tượng phải nhận ra rõ ngay khi thu nhỏ.",
+    "checklist": [
+      "Công trình biểu tượng (landmark) nổi bật, bố cục 3 lớp sáng-trung-tối rõ.",
+      "Phần đáy 25% tối và tĩnh để hiển thị tên map và nút chọn ải.",
+      "Không có nhân vật, quái vật, chữ hay khung UI."
+    ]
+  }
+}

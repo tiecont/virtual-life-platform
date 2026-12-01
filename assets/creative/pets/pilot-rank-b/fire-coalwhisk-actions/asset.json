@@ -1,0 +1,37 @@
+{
+  "name": "Pilot B · Coalwhisk 2x2 Action Icons (Canonical)",
+  "prompt": "Create a single 1:1 2-by-2 icon sheet for Fire Coalwhisk's four battle actions in Aetheria: Soulbound, designed to distinguish clearly at 32 pixels by silhouette alone. Top-left—Guard: a curled ember petal shelters one small kiln-ceramic coal in a low, compact silhouette conveying a personal defensive stance. Top-right—Ember Lance: a narrow tapered flame shoots diagonally upward-right with one sharp leading point and a single trailing cinder streak. Bottom-left—Ember Solar Flare (Party Shield): a wide sheltering arc of glowing ceramic spans a cluster of three small coals to communicate a shield for the whole party. Bottom-right—Blazing Descent (Ultimate): a heavy teardrop of molten ceramic falls vertically with two short upward trails and a small impact crescent below. Use Aetheria's gentle anime-fantasy rendering: deep kiln-red shadow (#4A1410), vermilion midtone (#D8332A), ember surface (#FF7A3D), and small apricot highlight (#FFD25E) with consistent upper-left lighting, centered in four equally sized quadrants on a uniform matte charcoal field (#1A1E28). Negative constraints: no text, no slot frames, no grid separators, no unrelated board jewels, and no watermark.",
+  "revision": "157d4fcb-9059-4e13-a9f5-fa48d5a11605",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2",
+    "styleLock": "Luminous Tamer · Canonical Action Icon Standard",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-centaur.png",
+        "label": "Centaur Race Base",
+        "role": "Tham chiếu phom thân Coalwhisk"
+      }
+    ],
+    "workflowNotes": "Chuẩn mực từ specs/media/gemini-briefs/coalwhisk-actions.txt: 4 kỹ năng Guard, Ember Lance, Ember Solar Flare, Blazing Descent.",
+    "checklist": [
+      "Top-left: cánh hoa lửa khum che viên than; Top-right: ngọn giáo lửa chéo; Bottom-left: vòm khiên rộng che cụm than; Bottom-right: giọt gốm nóng rơi thẳng đứng.",
+      "Mỗi ô đọc rõ hình dạng ở kích thước 32 px.",
+      "Không có khung ô, đường kẻ chia hay viên ngọc bàn cờ."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Prismkite 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Prismkite (Bird A, Light) in Aetheria: Soulbound, centered inside four equal well-padded quadrants on a uniform matte charcoal background (#1A1E28) with zero grid lines. Design four distinct 32-pixel-legible glyphs echoing Prismkite's faceted glass wing panels on gold ribs and forked kite tail: (Top-left — Guard): angled faceted prism-glass wing panels closing smoothly into a crisp diamond shield; (Top-right — Ray Lance): slender crystal-prism swallow dart piercing diagonally upward-right; (Bottom-left — Ray Prism Burst (Party Shield)): twin spread prism-glass kite wings arching gracefully over three bright champagne motes; (Bottom-right — Ray Dawn Prism (Ultimate)): diving swallow prism-wing star burst splitting into a three-ray sky-cyan flare. Render with crisp three-value anime-fantasy bevels using the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) and consistent upper-left lighting. Negative constraints: no grid lines, no slot boxes, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "ea32659f-84ff-4ec8-b537-699993304cbd",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Icons (Prismkite)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-light-prismkite.png",
+        "label": "Prismkite (Bird A) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Prismkite: Guard / Ray Lance / Ray Prism Burst (Party Shield) / Ray Dawn Prism (Ultimate).",
+    "checklist": [
+      "4 icon tách bạch trong 4 góc phần tư, không có đường kẻ chia ô.",
+      "Mang dấu ấn hình khối của Prismkite (faceted glass wing panels on gold ribs and forked kite tail) và đọc rõ ở 32 px.",
+      "Không có chữ viết, số hay viên ngọc bàn cờ."
+    ]
+  }
+}

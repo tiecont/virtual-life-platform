@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Sacred Gold Ultimate Beam, Impact & Motes",
+  "prompt": "Paint a 16:9 standalone Sacred Gold Ultimate VFX sheet containing three separated horizontal assets stacked with clean gaps on a pure pitch-black background (#000000). Top third—Directional Gold Beam: a crisp horizontal beam moving left to right with a narrow brilliant white-gold core (#FFF0BE), warm golden envelope (#FFD25E and #E9C46A), and gentle outer falloff, keeping both ends unobstructed inside margins. Bottom-left—Ultimate Impact Burst: an outward ground-level radial blast with two crisp separated readability layers (sharp inner shock-petals and warm outer gold crescent flare). Bottom-right—Aftermath Particles: a sparse, balanced cluster of softly fading gold diamond sparks and tiny drifting ember motes. Negative constraints: no characters, no weapons, no Boss targets, no text, and no watermark.",
+  "revision": "88837bdb-accb-4479-9ea3-e8d559486e93",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Nền đen thuần #000000 (Standalone Sacred Gold VFX)",
+    "styleLock": "Luminous Tamer · Standalone Sacred Gold VFX",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9C46A",
+      "#FFD25E",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Bộ VFX vàng thánh tách lập hoàn toàn khỏi nhân vật/vũ khí (dùng chung cho hiệu ứng skill/ultimate). Đảm bảo khoảng trống ở tâm các vòng/hào quang.",
+    "checklist": [
+      "Các hiệu ứng tách nhau rõ ràng trên nền đen #000000.",
+      "Không vẽ kiếm, nhân vật, bàn cờ hay chữ.",
+      "Vùng tâm hào quang/vòng tròn thoáng để ghép quanh nhân vật hoặc ô ngọc."
+    ]
+  }
+}

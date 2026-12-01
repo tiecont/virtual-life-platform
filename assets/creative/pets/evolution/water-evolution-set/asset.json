@@ -1,0 +1,40 @@
+{
+  "name": "Evolution · Water Modular Sets (Lv 20 / 40 / 60)",
+  "prompt": "Create a clean 16:9 three-stage modular evolution accessory comparison plate for the Water element in Aetheria: Soulbound, arranged left to right on a deep neutral charcoal studio backdrop (#1A1E28). Use the same simple neutral warm-ivory modular mannequin (#EDE3D2 with subtle pearl socket rings #F7F1E4 at crown, nape, shoulders, back-center, waist, and forelimb cuffs) across all three columns so the accessory progression reads unambiguously: (Left — Lv 20 Awakened): 'Tideglass Mantlelet' crafted from pearl enamel and cyan glass, adding a compact crown/nape collar and waist charm (+5% silhouette lift); (Center — Lv 40 Ascendant): 'Lagoon Fan Mantle' crafted from wet fan membrane and coral ribs, retaining the Lv 20 pieces while expanding into sculpted shoulder/back fan panels and forelimb cuffs with warm gold trim transitions (#E9C46A); (Right — Lv 60 Mythic): 'Abyssal Crown Tails' crafted from deep-blue lacquer and opal, uniting prior pieces with an elevated back halo-arch and three compact floating satellites while keeping the face and torso completely unobstructed. Render in crisp anime key-art lighting using the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE). Negative constraints: no text labels, no 'Lv20/40/60' numbers, no full character redesigns, no held weapons, and no watermark.",
+  "revision": "53804a3e-6ceb-4ea6-b4b0-5ad174244455",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "3 cột đối chiếu trên nền studio #1A1E28",
+    "styleLock": "Luminous Tamer · Modular Evolution (Water)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#EDE3D2",
+      "#F7F1E4",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-humanoid.png",
+        "label": "Humanoid Modular Base",
+        "role": "Tham chiếu các khớp gắn phụ kiện (crown, shoulders, waist, cuffs)"
+      }
+    ],
+    "workflowNotes": "Thiết kế bộ phụ kiện tiến hoá lắp lên khớp chuẩn (crown, nape, shoulders, back-center, waist, cuffs) cho hệ Water mà KHÔNG thay đổi thân gốc.",
+    "checklist": [
+      "Hiển thị 3 mức Lv 20 → Lv 40 → Lv 60 rõ ràng trên cùng một phom mannequin ngà #EDE3D2.",
+      "Thấy rõ vòng khớp ngọc trai #F7F1E4 tại vị trí lắp phụ kiện.",
+      "Lv 60 không che khuôn mặt và giữ được silhouette đọc nét ở 128 px."
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Artifact · Amberlattice Core",
+  "prompt": "Paint one isolated 1:1 original equipment icon for core-amberlattice, a canonical core Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center an octagonal honey-amber prism core (#F2A93B and #FFE066) bound tightly inside an interlocking lacquered-copper geometric lattice cage (#2B1B33 shadow trim) with one tiny violet-sapphire refraction facet (#7A5CFF) at its heart. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.",
+  "revision": "e89e4bd6-c906-41c0-8022-9cd4ed660ed5",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 đồng nhất, chừa lề ~15%",
+    "styleLock": "Luminous Tamer · 32px Readable Artifact Icon",
+    "palette": [
+      "#1A1E28",
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/items/artifact_core.png",
+        "label": "Generic Core Icon",
+        "role": "Tham chiếu kích thước cầu lõi & khoảng thở 32px"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Icon cho trang bị CORE (core-amberlattice). Sau khi tạo hãy thu nhỏ xem thử ở 32×32 px để chắc chắn hình khối trung tâm vẫn sắc nét.",
+    "checklist": [
+      "Vật phẩm nằm chính giữa, chừa biên ~15% để cắt khung vuông sạch.",
+      "Hình khối phân biệt rõ với các món cùng khe, đọc nét ở 32 px.",
+      "Không có khung viền, số lượng, chữ hay bóng đổ cắt mép."
+    ]
+  }
+}

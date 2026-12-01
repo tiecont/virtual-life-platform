@@ -1,0 +1,37 @@
+{
+  "name": "Standard S · Marivell 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Marivell (Water) in Aetheria: Soulbound, centered inside four equal quadrants with generous padding on a uniform matte charcoal background (#1A1E28). Design four unmistakable 32-pixel-legible glyphs echoing Marivell's signature materials: (Top-left — Guard): domed tideglass bell shell tucked neatly over a calm pearl core. (Top-right — Tide Lance): sleek hydro-spiral spear darting diagonally upward with a sharp cyan point. (Bottom-left — Tidal Mending (Party Heal)): open scalloped sea-bell releasing three gentle rising mint water pearls. (Bottom-right — Tide Deep Current (Ultimate)): swirling abyssal tidal vortex crest crashing diagonally downward. Render in Aetheria's crisp three-value anime-fantasy icon style using the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) with consistent upper-left lighting and zero muddy gradients. Negative constraints: no divider lines, no slot borders, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "d1fe9b68-2867-4236-8619-54a907db7ac4",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2",
+    "styleLock": "Luminous Tamer · 32px Skill Icons (Water)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/standard-marivell.png",
+        "label": "Marivell Standard S Master",
+        "role": "Bắt buộc đính kèm để giữ 100% thiết kế chuẩn"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Marivell. Đính kèm concept gốc để đồng bộ motif vật liệu.",
+    "checklist": [
+      "4 icon nằm gọn trong 4 góc phần tư bằng nhau, không có lưới kẻ.",
+      "Hình khối tách biệt rõ rệt khi thu nhỏ về 32 px.",
+      "Đúng bảng màu Water và chất liệu đặc trưng của Marivell."
+    ]
+  }
+}

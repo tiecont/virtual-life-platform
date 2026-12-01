@@ -1,0 +1,31 @@
+{
+  "name": "Flow · Standalone Sacred Gold Vortex & Charge Previs",
+  "prompt": "Create a 16:9 standalone VFX-only motion timing previs over a pure flat pitch-black stage (#000000) with a locked stationary camera and fixed framing scale. Show a clean two-beat timing sequence with zero actors: first, a low clockwise golden ground ring lifts smoothly into a spiraling three-layer Sacred Gold wind vortex (#FFF0BE inner edge, #E9C46A outer ribbon) leaving an uncluttered dark vertical center channel; next, the vortex strands tighten rapidly inward into a crisp glowing focal pearl charge point, hold briefly at peak tension (0.4s), and dissolve cleanly into sparse fading gold motes. Negative constraints: strictly NO character, NO sword or weapon, NO game HUD, NO text, and NO audio/music.",
+  "revision": "2d6cae32-ef21-4944-b559-98e4cb2fb4b1",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P1",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs tham chiếu chuyển động (không dùng trực tiếp thay animation skeletal nếu chưa qualify)",
+    "styleLock": "Luminous Tamer · Fixed-Camera Flow Previs",
+    "palette": [
+      "#1A1E28",
+      "#E9C46A",
+      "#40C9E8",
+      "#7FEBD3",
+      "#000000"
+    ],
+    "references": [],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video tạo ra làm bản tham chiếu timing/camera/VFX trước khi diễn hoạt xương chính thức trong Blender/Unity.",
+    "checklist": [
+      "Góc máy cố định rõ ràng, nhân vật không bị méo tay/đầu khi chuyển động.",
+      "Đủ 3 nhịp chuyển động: Chuẩn bị (Anticipation) → Đỉnh điểm (Impact) → Hồi về (Recovery).",
+      "Không phát sinh chữ, UI hay nhân vật lạ."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Electric Combat 2x2 Effect Kit",
+  "prompt": "Paint an isolated 1:1 2-by-2 anime-fantasy Electric combat VFX asset sheet centered over a pure solid pitch-black background (#000000) for clean additive extraction in Unity. Place four separated effects cleanly inside equal quadrants with generous empty margins: (Top-left, Coil Charge): crisp branching amber-gold filaments (#F2A93B and #FFE066) and tiny violet static sparks (#7A5CFF) snapping inward toward a tight glowing node; (Top-right, Volt Lance): a razor-sharp zigzagging lightning spear streaking left to right with a bright cream-gold core and thin deep-violet outer edge (#2B1B33 and #7A5CFF); (Bottom-left, Arc Burst): a staccato radial burst of angular lightning forks and crisp diamond shock-sparks leaving a clean center; (Bottom-right, Relay Aura): two tilted orbiting rings of copper-gold static ticks and violet micro-arcs circling an empty actor core. Use clean angular anime impact geometry—never blurry neon scribbles. Negative constraints: no characters, no rods or weapons, no grid lines, no text, no UI frames, and no watermark.",
+  "revision": "b6ce2310-3535-4971-beee-84fd0d551ddc",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền đen thuần #000000 (Additive / Screen blend)",
+    "styleLock": "Luminous Tamer · Electric VFX 2x2 Sheet",
+    "palette": [
+      "#000000",
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Lưới 2×2 sạch trên nền #000000 để cắt thành 4 sprite VFX riêng (Charge, Lance, Burst, Aura) trong Unity. Không để các góc chạm mép.",
+    "checklist": [
+      "Nền đen phẳng đồng nhất, không có đường kẻ chia 4 ô.",
+      "Mỗi ô nằm gọn trong góc phần tư của mình với khoảng đệm xung quanh.",
+      "Không vẽ kèm nhân vật, vũ khí hay chữ."
+    ]
+  }
+}

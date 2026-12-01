@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Lanternwake (Lantern Necropolis Warden) Key Art",
+  "prompt": "Paint a hero-grade 4:3 full-body side-on action-ready Boss key art plate of Lanternwake, the Lantern Necropolis Warden, facing left on a uniform deep charcoal studio backdrop (#1A1E28) with a soft grounded pool of shadow beneath its weighted hem. Following the attached Lanternwake reference, depict a towering solemn spectral sovereign anchored by wide pleated funerary vestments (#241A3B and #6C4BD6) and framed overhead by a split broken-bell arch cast in antique brass (#9C7A3C) with two distinct negative-space openings. Layer folded lavender-violet silk (#B9A6F2) with delicate ash-rose lining accents (#D99AA5), hanging smoked-crystal censer talismans, and a single luminous seafoam-cyan lantern core (#7FEBD3) glowing cleanly inside its chest sanctuary beneath an expressive carved ivory mask. Negative constraints: no human face, no skulls or gore, no scythes or held weapons, no background graveyard, no text, and no watermark.",
+  "revision": "42c7bfa8-7ef5-4044-af20-c3eae3d9e5c6",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#9C7A3C",
+      "#D99AA5",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-lanternwake.png",
+        "label": "Lanternwake Master Concept",
+        "role": "Giữ đúng vòm chuông vỡ & lớp vải tang lễ"
+      }
+    ],
+    "workflowNotes": "Đính kèm concept gốc của Lanternwake (Lantern Necropolis Warden). Đảm bảo Boss quay mặt sang trái (hướng về đội hình người chơi), đứng vững trên mặt đất và giữ hào quang ≤ 15% diện tích.",
+    "checklist": [
+      "Quay mặt sang trái, tỷ lệ đồ sộ (1.8–2.4× Pet thường), phần đế nặng vững.",
+      "Giữ nguyên khung vòm đặc trưng và 2 khoảng trống âm (negative space).",
+      "Không có mặt người, không cầm vũ khí, không có chữ hay hiệu ứng che lấp lõi ngực."
+    ]
+  }
+}

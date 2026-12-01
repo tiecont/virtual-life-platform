@@ -1,0 +1,38 @@
+{
+  "name": "Pilot B · Bellshade 4x4 Battle Sprite Sheet",
+  "prompt": "Using the attached Bellshade master concept as the exact visual model, create a clean 1:1 4-by-4 anchored battle sprite sheet of Bellshade hovering in a consistent three-quarter battle stance over a uniform matte charcoal studio backdrop (#1A1E28) with zero grid lines. Preserve its legless spectral bell-shroud anatomy, folded violet silk layers (#6C4BD6 and #B9A6F2), deep smoked-plum shadows (#241A3B), seafoam-cyan lantern eyes (#7FEBD3), and identical character scale centered inside each of the sixteen cells: Row 1 (Standby): rhythmic bell hover with subtle silk hem drift; Row 2 (Attack / Curse): backward tilt wind-up, forward chime thrust, trailing shroud arc at peak strike, and crisp settle; Row 3 (Guard & Hit): folded veil shield tuck, brief impact knockback tilt, stabilizing sway, and poise recovery; Row 4 (Victory & Reset): joyful bell lift chime, confident bow hold, and smooth return to neutral hover. Keep every frame crisp and completely contained within its cell. Negative constraints: no invented legs, no grid dividers, no frame numbers, no text, no weapons, and no watermark.",
+  "revision": "281f5823-64e4-447c-8237-f1b542bc8b68",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, lưới 4x4 không viền kẻ",
+    "styleLock": "Luminous Tamer · Rank B Pilot Anchored 4x4 Sheet",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/pilot/ghost-bellshade.png",
+        "label": "Bellshade Master Concept",
+        "role": "Bắt buộc đính kèm để giữ chuẩn chuông-vải qua 16 frame"
+      }
+    ],
+    "workflowNotes": "Ưu tiên cho Pilot Solo Duel Rank B. Kiểm tra kỹ Bellshade luôn lơ lửng không mọc chân trong mọi frame và các nếp vải giữ độ tương phản rõ.",
+    "checklist": [
+      "Không mọc chân ở bất kỳ ô nào; duy trì cao độ lơ lửng ổn định.",
+      "4 hàng rõ nhịp: Lơ lửng, Tung đòn/Nguyền, Đỡ/Giật lùi, Thắng/Hồi về.",
+      "Không có đường kẻ ô, không chữ số hay sương mù loang sang ô bên cạnh."
+    ]
+  }
+}

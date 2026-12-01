@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Sacred Gold Standby Aura & Ground Ring",
+  "prompt": "Paint an isolated 1:1 standalone Sacred Gold VFX sheet with two separated elements stacked cleanly (top and bottom) over a flat pure pitch-black background (#000000) for Unity additive blending. Top half: a low, soft vertical golden standby aura rendered in three subtle ascending falloff layers (#FFD25E bright inner rim fading through #E9C46A to warm #5A4726 outer haze), framing a wide empty vertical actor silhouette space with zero glow clutter at center. Bottom half: an isolated perspective-tilted elliptical golden ground magic circle featuring crisp original geometric ticks, two fine concentric rings, and delicate corner prism notches—no occult runes or letters. Keep generous empty black margins around both assets so each slices cleanly. Negative constraints: no characters, no swords, no text, no letters, no third-party symbols, and no watermark.",
+  "revision": "169b78c2-1345-4fda-96ca-97d42e335a41",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền đen thuần #000000 (Standalone Sacred Gold VFX)",
+    "styleLock": "Luminous Tamer · Standalone Sacred Gold VFX",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9C46A",
+      "#FFD25E",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Bộ VFX vàng thánh tách lập hoàn toàn khỏi nhân vật/vũ khí (dùng chung cho hiệu ứng skill/ultimate). Đảm bảo khoảng trống ở tâm các vòng/hào quang.",
+    "checklist": [
+      "Các hiệu ứng tách nhau rõ ràng trên nền đen #000000.",
+      "Không vẽ kiếm, nhân vật, bàn cờ hay chữ.",
+      "Vùng tâm hào quang/vòng tròn thoáng để ghép quanh nhân vật hoặc ô ngọc."
+    ]
+  }
+}

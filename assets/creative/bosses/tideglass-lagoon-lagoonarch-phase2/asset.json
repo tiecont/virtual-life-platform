@@ -1,0 +1,44 @@
+{
+  "name": "Boss · Lagoonarch (Tideglass Lagoon Warden) Phase 2 Awakening",
+  "prompt": "Using the attached Lagoonarch master as the exact anatomical base, paint Lagoonarch's Phase 2 Awakened Boss form facing left in a 4:3 studio plate on deep charcoal (#1A1E28). Retain the identical grounded tide-skirt silhouette, coral-antler arch, and non-human masked visage while unfurling the layered abyssal navy (#09192F) and pearl-trimmed (#F5EFE6) mantle fins into a proud sovereign stance. Illuminate fine pale-mint caustic veins (#A8F2DE) along the translucent cyan glass ribs (#40C9E8) and brighten the central pearl chest core without flooding the body with opaque water splashes. Preserve both negative-space openings beneath the coral arch, crisp upper-left rim light, and grounded contact shadow. Negative constraints: no human face, no weapon, no background ocean, no obscuring water tornadoes, no text, and no watermark.",
+  "revision": "1ce1aada-2389-4e77-a45f-71fc8f66f5e4",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#09192F",
+      "#F5EFE6",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-lagoonarch.png",
+        "label": "Lagoonarch Master Concept",
+        "role": "Giữ đúng vòm san hô & vạt sóng nặng đáy"
+      },
+      {
+        "path": "01_REFERENCES/current-portraits/tideglass-lagoon-warden.png",
+        "label": "Warden Portrait Hiện Tại",
+        "role": "Tham chiếu nhận diện trong game"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh Key Art vừa tạo (hoặc concept gốc) của Lagoonarch (Tideglass Lagoon Warden) để giữ nguyên hình dáng cơ sở, chỉ mở rộng hào quang/vòm ở Phase 2.",
+    "checklist": [
+      "Giữ nguyên hình thể và bộ phận gốc của Key Art, không biến dạng thành loài khác.",
+      "Thể hiện rõ cơ chế mở/kích hoạt Phase 2 và màu hiếm đặc trưng của Boss.",
+      "Hào quang vẫn gọn trong biên (≤ 15%), silhouette vẫn đọc nét ở 512 px."
+    ]
+  }
+}

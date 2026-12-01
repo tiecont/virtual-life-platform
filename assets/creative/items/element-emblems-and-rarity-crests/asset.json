@@ -1,0 +1,57 @@
+{
+  "name": "Items · Six Element Seals & B/A/S/Limited-S Badges",
+  "prompt": "Create a crisp 16:9 isolated emblem sheet on a flat deep charcoal background (#1A1E28) for Aetheria: Soulbound, arranged in two clean horizontal rows with generous padding. Top row—six original circular/faceted Element Seals readable by shape alone at 24 pixels: (1) Fire (#D8332A kiln flame petal); (2) Water (#40C9E8 curling tide drop); (3) Electric (#F2A93B sharp twin-bolt coil); (4) Ghost (#6C4BD6 bell-wisp crescent); (5) Ground (#C97A3C stepped terrace diamond); (6) Light (#FFF0BE four-point prism star). Bottom row—four escalating Power-Class Crests without text: (1) Rank B—clean chamfered teal hex shield (#7FE0D0); (2) Rank A—winged violet amethyst diamond crest (#B9A6F2); (3) Standard S—faceted warm-gold crown crest (#E9C46A); (4) Limited S—ornate pearl-ivory and white-gold double-winged prism diadem (#FFF0BE and #E9C46A). Negative constraints: no text letters, no numbers, no grid lines, no characters, and no watermark.",
+  "revision": "5373511e-3cb9-4803-a6d6-4504486c8c6e",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Lưới 2 hàng sạch trên nền #1A1E28",
+    "styleLock": "Luminous Tamer · Canonical Element & Power Class Seals",
+    "palette": [
+      "#1A1E28",
+      "#D8332A",
+      "#40C9E8",
+      "#F2A93B",
+      "#6C4BD6",
+      "#C97A3C",
+      "#FFF0BE",
+      "#7FE0D0",
+      "#B9A6F2",
+      "#E9C46A"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/items/rarity_b.png",
+        "label": "Rarity B",
+        "role": "Tham chiếu badge B"
+      },
+      {
+        "path": "01_REFERENCES/items/rarity_a.png",
+        "label": "Rarity A",
+        "role": "Tham chiếu badge A"
+      },
+      {
+        "path": "01_REFERENCES/items/rarity_s.png",
+        "label": "Rarity S",
+        "role": "Tham chiếu badge S"
+      },
+      {
+        "path": "01_REFERENCES/items/rarity_limited.png",
+        "label": "Rarity Limited S",
+        "role": "Tham chiếu badge Limited S"
+      }
+    ],
+    "workflowNotes": "Hàng trên: 6 ấn nguyên tố (Fire, Water, Electric, Ghost, Ground, Light). Hàng dưới: 4 huy hiệu bậc B (#7FE0D0), A (#B9A6F2), S (#E9C46A), Limited S (vàng-ngọc).",
+    "checklist": [
+      "6 ấn nguyên tố phân biệt bằng hình dạng rõ ràng (kể cả khi mất màu vẫn nhận ra).",
+      "4 huy hiệu bậc B/A/S/Limited-S đúng bảng màu và độ tinh xảo tăng dần.",
+      "Không có chữ cái B/A/S viết tay cẩu thả, tốt nhất là huy hiệu hình học sạch hoặc chữ khắc sắc nét."
+    ]
+  }
+}

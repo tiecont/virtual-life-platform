@@ -1,0 +1,38 @@
+{
+  "name": "Boss · Faultwarden (Ochre Labyrinth Warden) Phase 2 Awakening",
+  "prompt": "Using the attached Faultwarden reference as the exact heavy silhouette and shoulder-slab structure, paint Faultwarden's Phase 2 Awakened Boss form facing left in a 4:3 studio plate on deep charcoal (#1A1E28). Keep both feet firmly planted in the heavy wide stance while slightly separating the stepped ochre shoulder monoliths (#C97A3C and #EBC48A) along clean tectonic joints to reveal inner bright jade crystal veins (#4FC79A) and illuminated ivory chalk inlays (#F4EDE0). Preserve the clear negative-space collar breaks around the carved visor head and keep the chest shield's emerald faultline core as the sole dominant glow, framed by a subtle dusty rim light from the upper left. Negative constraints: no human face, no weapons, no crumbling mess destroying the silhouette, no environment, no text, and no watermark.",
+  "revision": "b0e23c25-d288-4a51-af08-9990626e9e57",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A",
+      "#F4EDE0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-faultwarden.png",
+        "label": "Faultwarden Master Concept",
+        "role": "Giữ đúng vai đá tảng & khiên ngực chạm phấn"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh Key Art vừa tạo (hoặc concept gốc) của Faultwarden (Ochre Labyrinth Warden) để giữ nguyên hình dáng cơ sở, chỉ mở rộng hào quang/vòm ở Phase 2.",
+    "checklist": [
+      "Giữ nguyên hình thể và bộ phận gốc của Key Art, không biến dạng thành loài khác.",
+      "Thể hiện rõ cơ chế mở/kích hoạt Phase 2 và màu hiếm đặc trưng của Boss.",
+      "Hào quang vẫn gọn trong biên (≤ 15%), silhouette vẫn đọc nét ở 512 px."
+    ]
+  }
+}

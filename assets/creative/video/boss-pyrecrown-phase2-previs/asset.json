@@ -1,0 +1,39 @@
+{
+  "name": "Flow · Boss Pyrecrown Phase 2 Awakening Previs",
+  "prompt": "Using the attached Pyrecrown Master reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening motion previs facing LEFT on a calm matte dark-charcoal studio stage (#1A1E28). Keep the heavy low-caldera quadruped Boss with six curved chimney horns and obsidian armor firmly grounded at consistent scale throughout: begin in its poised Phase 1 combat stance (1.0s), then it hunkers its broad obsidian shoulders downward in deep furnace tension (0.8s), then lifts its head and erupts crisp white-gold (#F6E7B8) and apricot (#FFD25E) heat plumes neatly from all six chimney-horn tips and chest core without covering its face or silhouette (1.2s), holding the awakened Phase 2 stance cleanly (1.5s). Maintain exact anatomy, non-human mask visage, clear negative-space openings inside its framing device, and restrained rim-confined glow with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling particle clutter.",
+  "revision": "360ae8f3-3223-43f2-912a-da4dc5b56b83",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P2",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs chuyển pha Boss góc máy cố định",
+    "styleLock": "Luminous Tamer · Boss Phase 2 Flow Previs",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FFD25E",
+      "#141016",
+      "#F6E7B8",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown Master",
+        "role": "Bắt buộc đính kèm để Flow giữ đúng hình dáng Boss"
+      }
+    ],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video làm chuẩn timing/camera/VFX để diễn hoạt xương trong Blender/Unity.",
+    "checklist": [
+      "Boss quay mặt sang trái, chân/đế giữ vững trên mặt sàn suốt clip.",
+      "Hào quang Phase 2 bám rìa, không che mất mặt nạ hay lõi ngực.",
+      "Không rung lắc camera, không phát sinh chữ hay UI."
+    ],
+    "statusNote": "Pyrecrown đang tạm dừng sản xuất theo quyết định owner (ưu tiên Private Rank B pilot). Giữ prompt để tham khảo/chuẩn bị."
+  }
+}

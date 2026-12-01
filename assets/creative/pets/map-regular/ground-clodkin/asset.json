@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet B · Clodkin (Ground)",
+  "prompt": "Using the attached Golem Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Clodkin, a Rank B Ground Pet from Ochre Labyrinth in Aetheria: Soulbound. Design a compact friendly sandstone boulder-golem familiar with chalk-lined joint grooves, chunky stepped terracotta hands, mossy jade forehead pebbles, and expressive warm amber eyes set in a carved stone visor. Pose Clodkin in a clear three-quarter front-facing sturdy A-pose with thick arms angled outward leaving clear armpit gaps and stout feet planted firmly at shoulder width centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Ground palette (#3E2A18, #C97A3C, #EBC48A, #4FC79A). Keep materials grounded in Rank B craftsmanship without ornamental S-class gold trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "39e74ffa-974b-42bb-a7f9-972503a82d37",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · B-Class Ground (ochre-labyrinth)",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-golem.png",
+        "label": "Golem Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Clodkin"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ ochre-labyrinth (bậc B). Đính kèm base-golem.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (golem) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Ground, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

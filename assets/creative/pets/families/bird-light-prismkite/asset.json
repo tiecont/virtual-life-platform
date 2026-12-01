@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Prismkite (Light)",
+  "prompt": "Using the attached Prismkite bird reference as the exact visual model, paint a 4:3 full-body studio master concept of Prismkite, an A-class Light Bird Pet in Aetheria: Soulbound, centered on a deep neutral charcoal studio backdrop (#1A1E28) with a soft contact shadow. Depict a slender aristocratic swallow in clean hover, built with faceted transparent prism-glass panels framed on gold ribs, and distinguished by delicate dawn halo crest and long forked kite-ribbon tail. Stage a crisp three-quarter grounded or poised hover stance with wing roots, beak, legs, and tail cleanly separated so every anatomical plane reads clearly for 3D rigging and at 128-pixel thumbnail scale. Render in bright anime-fantasy key-art craftsmanship with upper-left key lighting, expressive avian eyes, and the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) without S-class royal gold over-ornament. Negative constraints: no human face, no held weapons or props, no scenery, no text, and no watermark.",
+  "revision": "6e2e4475-dd6c-4595-bd09-c28649ee1137",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than #1A1E28 sạch để đưa vào 3D",
+    "styleLock": "Luminous Tamer · A-Class Bird Family (Light)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-light-prismkite.png",
+        "label": "Prismkite Bird Reference",
+        "role": "Giữ nguyên cơ chế cánh chim gốc"
+      }
+    ],
+    "workflowNotes": "Tuân thủ art-bible-families-dragon-bird.md: mỗi loài chim có cấu trúc cánh riêng biệt rõ ràng, chân và gốc cánh tách sạch cho rig.",
+    "checklist": [
+      "Cấu trúc cánh đúng theo thiết kế đặc trưng (tấm giáp/vây/lưỡi sét/vải/đá/kính).",
+      "Gốc cánh và chân tách khỏi thân rõ ràng, dễ rig.",
+      "Không có mặt người, không cầm vũ khí, không nền cảnh."
+    ]
+  }
+}

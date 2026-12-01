@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Ground Combat 2x2 Effect Kit",
+  "prompt": "Paint an isolated 1:1 2-by-2 anime-fantasy Ground combat VFX asset sheet centered over a pure solid pitch-black background (#000000) for clean sprite extraction in Unity. Place four distinct effects inside equal unobstructed quadrants: (Top-left, Tectonic Gather): low swirling dust ribbons in warm ochre (#C97A3C and #EBC48A) pulling small glowing jade mineral motes (#4FC79A) into a ground point; (Top-right, Stone Lance): a fast horizontal wedge of sculpted sandstone shards and crisp chalk-cream wind streaks (#EBC48A) backed by dark umber shadow (#3E2A18); (Bottom-left, Faultline Impact): an upward-fanning ground shockwave of angular amber dust plumes, flying chalk chips, and twin emerald-jade seam flashes (#4FC79A); (Bottom-right, Bastion Aura): a stepped hexagonal ground ring of chalk-lined stone runes and rising jade dust motes enclosing an empty center. Keep silhouettes chiseled, clean, and readable at small battle scales. Negative constraints: no characters, no weapons, no landscape horizon, no grid lines, no text, and no watermark.",
+  "revision": "1d8fa57f-058e-43b5-b0ee-648b9c082f57",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền đen thuần #000000 (Additive / Screen blend)",
+    "styleLock": "Luminous Tamer · Ground VFX 2x2 Sheet",
+    "palette": [
+      "#000000",
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Lưới 2×2 sạch trên nền #000000 để cắt thành 4 sprite VFX riêng (Charge, Lance, Burst, Aura) trong Unity. Không để các góc chạm mép.",
+    "checklist": [
+      "Nền đen phẳng đồng nhất, không có đường kẻ chia 4 ô.",
+      "Mỗi ô nằm gọn trong góc phần tư của mình với khoảng đệm xung quanh.",
+      "Không vẽ kèm nhân vật, vũ khí hay chữ."
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Items · Currencies, Scrolls & Upgrade Materials",
+  "prompt": "Create a cohesive 16:9 isolated RPG icon sheet containing seven cleanly spaced economy and progression items arranged in two tidy rows over a flat deep charcoal background (#1A1E28) for Aetheria: Soulbound. Top row (four currencies): (1) Gold Coin—stamped warm-gold medallion (#E9C46A) with a crisp diamond center notch; (2) Energy Bolt Orb—translucent cyan-gold lightning crystal (#40C9E8 and #E9C46A); (3) Luminous Stone—faceted ivory-cyan prism stone (#6FD3FF); (4) Premium Diamond—brilliant sky-blue and pearl star-cut gem. Bottom row (three upgrade materials): (5) Material Essence—sealed glass ampoule swirling with soft lavender-cyan essence (#B9A6F2 and #40C9E8); (6) Skill Tome—ornate midnight-and-vermilion leather grimoire (#D8332A clasp); (7) EXP Scroll—rolled cream parchment tied with a warm gold seal ribbon (#EBC48A). Render every icon with identical upper-left lighting, thick crisp anime-fantasy silhouettes, and generous black-charcoal padding so each remains unmistakable at 32 pixels. Negative constraints: no slot boxes, no grid lines, no text, no numbers, and no watermark.",
+  "revision": "32222d4d-2b44-4f22-b6f0-28b4b6fcb60c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "7 icon tách rời trên nền #1A1E28",
+    "styleLock": "Luminous Tamer · 32px Readable Economy Icons",
+    "palette": [
+      "#1A1E28",
+      "#E9C46A",
+      "#40C9E8",
+      "#6FD3FF",
+      "#D8332A",
+      "#EBC48A",
+      "#B9A6F2"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/items/currency_coin.png",
+        "label": "Coin",
+        "role": "Tham chiếu nhận diện cũ"
+      },
+      {
+        "path": "01_REFERENCES/items/currency_energy.png",
+        "label": "Energy",
+        "role": "Tham chiếu nhận diện cũ"
+      },
+      {
+        "path": "01_REFERENCES/items/currency_luminous_stone.png",
+        "label": "Luminous Stone",
+        "role": "Tham chiếu nhận diện cũ"
+      },
+      {
+        "path": "01_REFERENCES/items/currency_premium_diamond.png",
+        "label": "Premium Diamond",
+        "role": "Tham chiếu nhận diện cũ"
+      },
+      {
+        "path": "01_REFERENCES/items/material_essence.png",
+        "label": "Material Essence",
+        "role": "Tham chiếu nhận diện cũ"
+      },
+      {
+        "path": "01_REFERENCES/items/skill_tome.png",
+        "label": "Skill Tome",
+        "role": "Tham chiếu nhận diện cũ"
+      },
+      {
+        "path": "01_REFERENCES/items/exp_scroll.png",
+        "label": "EXP Scroll",
+        "role": "Tham chiếu nhận diện cũ"
+      }
+    ],
+    "workflowNotes": "Đính kèm tối đa vài ảnh cũ làm tham chiếu tỉ lệ. Đảm bảo cả 7 biểu tượng (Coin, Energy, Luminous Stone, Diamond, Essence, Skill Tome, EXP Scroll) đồng bộ 1 phong cách vẽ tay sắc nét.",
+    "checklist": [
+      "Đủ 7 biểu tượng tách rời đều nhau, không dính mép nhau.",
+      "Mỗi icon đọc rõ ở kích thước thanh tiền tệ 24–32 px.",
+      "Không có chữ, số giá trị hay khung ô lưới."
+    ]
+  }
+}

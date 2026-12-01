@@ -1,0 +1,37 @@
+{
+  "name": "Flow · Pilot B Foamcurl Attack & Recovery Previs",
+  "prompt": "Using the attached Foamcurl character reference as the exact visual model, generate a 16:9 fixed-camera 2.5D battle action motion previs on a calm matte dark-charcoal studio stage (#1A1E28). Keep Foamcurl facing right at consistent scale with grounded contact shadows throughout: start in a crisp rhythmic breathing standby pose (1.2s), compress into clear anticipation crouch (0.5s), surge forward into a sweeping hydro tail-fin strike peak (0.6s), and smoothly step back into the exact initial standby pose (1.2s). Preserve exact wet-enamel cerulean colors, ear-fin silhouette, and face geometry across all frames with zero design drift. Negative constraints: no opposing Boss, no board UI, no text, no invented weapons, and no camera zooms.",
+  "revision": "666e08ba-8766-4cd6-8592-a45a0c8513c9",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P1",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs tham chiếu chuyển động (không dùng trực tiếp thay animation skeletal nếu chưa qualify)",
+    "styleLock": "Luminous Tamer · Fixed-Camera Flow Previs",
+    "palette": [
+      "#1A1E28",
+      "#E9C46A",
+      "#40C9E8",
+      "#7FEBD3",
+      "#000000"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/pilot/water-foamcurl.png",
+        "label": "Foamcurl Master",
+        "role": "Bắt buộc đính kèm để Flow giữ đúng nhân vật"
+      }
+    ],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video tạo ra làm bản tham chiếu timing/camera/VFX trước khi diễn hoạt xương chính thức trong Blender/Unity.",
+    "checklist": [
+      "Góc máy cố định rõ ràng, nhân vật không bị méo tay/đầu khi chuyển động.",
+      "Đủ 3 nhịp chuyển động: Chuẩn bị (Anticipation) → Đỉnh điểm (Impact) → Hồi về (Recovery).",
+      "Không phát sinh chữ, UI hay nhân vật lạ."
+    ]
+  }
+}

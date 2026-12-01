@@ -1,0 +1,37 @@
+{
+  "name": "UI · Player Profile Frame & Currency Rails",
+  "prompt": "Using the attached top HUD reference for beveled midnight-blue armor (#1F2735), crisp cyan edge accents (#38BDF8), and subtle warm gold corner trim (#ECC987), paint an isolated 16:9 UI kit sheet on a flat dark slate background (#131822). On the upper left, draw one octagonal player portrait frame with an empty interior, an attached compact circular level badge pip, and a clean horizontal name plate extending right with an empty dark interior. On the upper right, draw a larger standalone player profile card shell with crisp header divider and clean empty content wells. Across the lower half, render three separated horizontal currency display rails in compact, medium, and wide proportions; each rail has a circular or diamond left icon socket and an elongated dark value pill with a tiny right '+' socket bezel. Keep every element cleanly separated by wide flat #131822 space for individual sprite slicing. Negative constraints: no portrait face inside the frame, no numbers, no currency icons inside sockets, no text, no '+' letters if messy, and no watermark.",
+  "revision": "f32d2bc7-0de6-47a7-bbfd-323192d06a5c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "ui",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Lưới tách biệt trên nền #131822",
+    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#ECC987",
+      "#38BDF8",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Đính kèm combat_top_hud.png. Kiểm tra kỹ các ô số và tên đều trống hoàn toàn để Unity điền runtime text.",
+    "checklist": [
+      "Khung avatar, thanh tên, huy hiệu cấp độ và 3 thanh tiền tệ tách rời nhau hoàn toàn.",
+      "Vùng chứa số và tên tối sạch, không có chữ số giả.",
+      "Chất liệu đồng bộ 100% với combat_top_hud.png."
+    ]
+  }
+}

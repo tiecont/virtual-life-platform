@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Dawnarchon (Dawn Prism Sanctum Warden) Phase 2 Awakening",
+  "prompt": "Using the attached Dawnarchon reference as the exact anatomical and architectural base, paint Dawnarchon's Phase 2 Awakened Boss form facing left in a 4:3 studio plate on deep charcoal (#1A1E28). Preserve the grounded heavy lower carapace, articulated limbs, and non-human faceted visor head while rotating the segmented broken dawn arch open into a full ceremonial halo fan around its upper torso. Ignite restrained prismatic refraction threads of cobalt (#2B5BB5), dusk rose (#C97A8E), and bright sky cyan (#6FD3FF) cleanly along the inner faceted glass edges while keeping the opaque ivory-bronze body forms (#E9CFA0 and #5A4726) crisp, solid, and readable at 512 px. Negative constraints: no human face, no weapon, no blinding lens flare obscuring the torso, no background scenery, no text, and no watermark.",
+  "revision": "e38e252b-03d7-468c-81f9-121731e13f52",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#C97A8E",
+      "#2B5BB5",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon Master Concept",
+        "role": "Giữ đúng vòm bình minh phân mảnh & thân côn trùng/thánh tượng vững chãi"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh Key Art vừa tạo (hoặc concept gốc) của Dawnarchon (Dawn Prism Sanctum Warden) để giữ nguyên hình dáng cơ sở, chỉ mở rộng hào quang/vòm ở Phase 2.",
+    "checklist": [
+      "Giữ nguyên hình thể và bộ phận gốc của Key Art, không biến dạng thành loài khác.",
+      "Thể hiện rõ cơ chế mở/kích hoạt Phase 2 và màu hiếm đặc trưng của Boss.",
+      "Hào quang vẫn gọn trong biên (≤ 15%), silhouette vẫn đọc nét ở 512 px."
+    ]
+  }
+}

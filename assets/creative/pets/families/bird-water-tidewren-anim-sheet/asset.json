@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Tidewren 4x4 Battle Sprite Sheet",
+  "prompt": "Using the attached Tidewren concept as the exact anatomical and wing-mechanism model, paint a clean 1:1 4-by-4 anchored battle sprite sheet of Tidewren (Bird A, Water) facing right over a uniform matte charcoal studio backdrop (#1A1E28) with zero grid lines. Maintain identical proportions, cyan-glass heron beak and non-feathered fan-membrane wings, and canonical palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) centered over a consistent bottom-center pivot across all sixteen cells. Keep feet/limbs grounded cleanly at the bottom-center pivot during stance frames. Row 1 (Standby): poised one-or-two-leg heron wading idle with gentle trailing water-ribbon sway; Row 2 (Attack): drawn long neck wind-up and snapping cyan-glass beak & fan-wing thrust; Row 3 (Guard & Hit): swept forward fan-membrane umbrella shield and graceful step recoil; Row 4 (Victory & Reset): tall serene heron crest lift with spread fan membranes and poised reset. Keep every wing tip and tail clear inside its own cell with crisp three-value silhouettes readable at 128 pixels. Negative constraints: no human face, no unrequested feathered wings, no held weapons, no grid lines, no frame numbers, no text, and no watermark.",
+  "revision": "18465784-75a2-48a6-a8c8-24f5e96e8511",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, lưới 4x4 không viền kẻ",
+    "styleLock": "Luminous Tamer · 4x4 Battle Sheet (Tidewren)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-water-tidewren.png",
+        "label": "Tidewren (Bird A) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "Sheet 4×4 (16 frame) quay mặt sang phải cho Tidewren. Đảm bảo loại cánh/vây giữ nguyên suốt 16 ô.",
+    "checklist": [
+      "Đủ 4 hàng: Standby (4), Attack (4), Guard/Hit (4), Victory/Reset (4).",
+      "Giữ đúng cơ chế cánh/vây đặc trưng của loài trong mọi frame.",
+      "Không đường kẻ ô, không đánh số frame, không chữ."
+    ]
+  }
+}

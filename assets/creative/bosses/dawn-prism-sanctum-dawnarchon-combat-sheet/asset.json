@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Dawnarchon 4x2 Combat Action Sheet",
+  "prompt": "Using the attached Dawnarchon master concept as the exact anatomical model, create a clean 16:9 4-by-2 (eight-frame) anchored Boss combat action sheet facing LEFT toward allied Pets over a uniform deep charcoal studio backdrop (#1A1E28) with zero grid lines or borders. Maintain identical heavy-bottomed Boss scale, crystalline dawn sovereign framed by a segmented ivory-cobalt broken dawn arch and dusk-rose glass facets, and exact palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF, #C97A8E, #2B5BB5) across all eight well-padded cells: Top row (Left to Right): (1) poised crystalline breath & arch shimmer; (2) segmented dawn arch contracting into focal alignment; (3) sweeping faceted prism-fan ray discharge left; (4) phase-2 full opened dawn-arch cobalt-rose fan. Bottom row (Left to Right): (5) interlocked ivory-arm guard recoil; (6) crystalline chime knockback; (7) dimmed lowered arch kneel; (8) calm grounded ivory-prism defeat rest. Keep every pose completely inside its cell over a consistent bottom-center ground anchor and keep rim-light aura subordinate so silhouettes read crisply at 512 pixels. Negative constraints: no human face, no held weapons, no grid divider lines, no frame numbers, no text, and no watermark.",
+  "revision": "80e21442-7b45-4912-9cb3-f0bba25069de",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Lưới 4x2 (8 frame) quay mặt sang trái trên nền #1A1E28",
+    "styleLock": "Luminous Tamer · Boss 4x2 Combat Action Sheet (Dawnarchon)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#C97A8E",
+      "#2B5BB5",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon Master Concept",
+        "role": "Giữ đồng nhất 100% giải phẫu Boss qua cả 8 ô"
+      }
+    ],
+    "workflowNotes": "Sheet hành động 4×2 quay sang trái (hướng về đội hình người chơi). Đảm bảo tâm đáy giữ nguyên qua cả 8 ô để ghép animation Boss trong Unity.",
+    "checklist": [
+      "Đủ 8 ô (2 hàng × 4 cột): Idle (2), Telegraph/Strike (2), Hit/Stagger (2), Defeat (2).",
+      "Cả 8 ô quay mặt sang trái, tỷ lệ đồ sộ nhất quán, không có đường kẻ lưới.",
+      "Không vẽ mặt người, vũ khí cầm tay hay chữ đánh số ô."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "UI · Main Lobby Screen Vista",
+  "prompt": "Paint a 16:9 static Main Lobby backdrop and subtle layout architecture for Aetheria: Soulbound in luminous anime-fantasy style. On the left-center third, place a sunlit carved limestone sanctuary terrace (#EBC48A) with a broad flat circular pedestal overlooking a tranquil distant vista of sparkling aquamarine channels (#40C9E8) and distant dawn cliffs—leaving generous uncluttered sky and terrace space above the pedestal where a runtime Pet character stands. Across the top edge, integrate subtle translucent midnight-slate header trim (#131822 and #1F2735) with restrained cyan edge seams (#38BDF8) leaving empty left portrait and right currency dock zones. Along the right third, frame the vista with quiet shaded architectural stone and a calm dark-indigo atmospheric zone (#131822) designed to host vertical menu buttons cleanly. Keep upper-left warm sunlight, strong value hierarchy, and clean empty control interiors without baked labels. Negative constraints: no characters, no Pets, no text, no numbers, no baked menu labels, no icons inside empty slots, and no watermark.",
+  "revision": "86776ee3-4cd2-461b-9e43-9d1b72ce140b",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "ui",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 bố cục sảnh chính tĩnh",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#ECC987",
+      "#38BDF8",
+      "#EBC48A",
+      "#40C9E8"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Khu vực bên trái là bệ đứng cho Pet đang chọn; dải trên cùng chứa ô hồ sơ/tiền tệ; cột bên phải là vùng tối tĩnh để ghép các nút điều hướng.",
+    "checklist": [
+      "Bệ đá sáng tự nhiên ở bên trái có không gian thoáng phía trên cho Pet.",
+      "Cột phải đủ tối và tĩnh để đặt menu điều hướng mà không rối chữ.",
+      "Không vẽ sẵn nhân vật, Pet, chữ cái hay con số tài nguyên."
+    ]
+  }
+}

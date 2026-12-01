@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Sacred Gold Radiant Vortex & Tornado",
+  "prompt": "Paint an isolated 1:1 standalone Sacred Gold VFX pair side-by-side over a flat pure pitch-black background (#000000) for clean additive extraction in Unity. Left half—Radiant Vortex: an upward-spiraling two-band golden wind vortex (#FFF0BE inner ribbon and #E9C46A outer ribbon) rising from a tidy ground ring and leaving an uncluttered dark vertical center channel so a character remains clearly visible inside it. Right half—Magical Tornado: a taller, faceted golden ribbon funnel with crisp dark negative-space gaps between spiraling bands and subtle trailing sparks (#FFD25E) along the outer rim. Render in clean hand-painted anime-fantasy style with sharp ribbon edges and zero muddy white washout. Negative constraints: no characters, no weapons, no background ground plane, no grid lines, no text, and no watermark.",
+  "revision": "4b308264-fd2a-4ab8-9b81-8788fb5387b5",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền đen thuần #000000 (Standalone Sacred Gold VFX)",
+    "styleLock": "Luminous Tamer · Standalone Sacred Gold VFX",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9C46A",
+      "#FFD25E",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Bộ VFX vàng thánh tách lập hoàn toàn khỏi nhân vật/vũ khí (dùng chung cho hiệu ứng skill/ultimate). Đảm bảo khoảng trống ở tâm các vòng/hào quang.",
+    "checklist": [
+      "Các hiệu ứng tách nhau rõ ràng trên nền đen #000000.",
+      "Không vẽ kiếm, nhân vật, bàn cờ hay chữ.",
+      "Vùng tâm hào quang/vòng tròn thoáng để ghép quanh nhân vật hoặc ô ngọc."
+    ]
+  }
+}

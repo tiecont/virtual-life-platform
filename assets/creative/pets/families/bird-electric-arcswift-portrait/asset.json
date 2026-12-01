@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Arcswift Card Portrait (Electric)",
+  "prompt": "Using the attached Arcswift concept as the exact visual model, paint a hero-grade 3:4 vertical upper-body card portrait of Arcswift, a A-class Electric species in Aetheria: Soulbound. Frame its head, neck, shoulders, and upper wing/fin construction clearly: streamlined high-speed swift head with sharp copper-plum aerodynamics, bright cyan focal eyes, and twin pairs of narrow chrome-violet conductive blade wings (four crisp non-feathered wings). Pose in a dynamic three-quarter turn with upper-left key lighting, crisp painted anime-fantasy silhouettes, three strong value tiers, and the canonical Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF). No human face; keep head strictly draconic/avian. Keep A-class craftsmanship without royal S-class gold crown trim. Set over a clean deep charcoal studio backdrop (#1A1E28) with subtle elemental rim light and generous headroom/bottom margin for a card bezel. Negative constraints: no human face, no default feathered bird wings unless specified, no held weapons, no card border, no text, and no watermark.",
+  "revision": "9e2429e6-6898-45d9-b592-5c4d93589049",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · Bird A Portrait (Electric)",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-electric-arcswift.png",
+        "label": "Arcswift (Bird A) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "Đính kèm bird-electric-arcswift.png. Giữ nguyên đầu rồng/chim (tuyệt đối không biến thành mặt người) và cơ chế cánh đặc trưng.",
+    "checklist": [
+      "Đúng cấu trúc đầu & cánh đặc trưng của Arcswift (four narrow chrome-violet blade wings and forked coil tail).",
+      "Không có mặt người, không có vũ khí cầm tay.",
+      "Chừa khoảng trống thoáng trên-dưới để ghép khung thẻ bài 3:4."
+    ]
+  }
+}

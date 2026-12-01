@@ -1,0 +1,36 @@
+{
+  "name": "Map · Ochre Labyrinth Selection Key Art",
+  "prompt": "Paint a 16:9 map-selection key art panorama of Ochre Labyrinth for Aetheria: Soulbound in luminous anime-fantasy style. Frame a breathtaking ancient canyon maze carved from stepped golden-ochre limestone (#C97A3C and #EBC48A), featuring interlocking chalk-inlaid terrace walls, low stone arches, and a central faultline slab court split by glowing matte jade crystal seams (#4FC79A). Anchor deep umber shadows (#3E2A18) beneath the canyon overhangs with crisp upper-left desert morning light defining every architectural step so the labyrinth silhouette reads immediately at thumbnail scale. Quiet and darken the lower quarter into smooth shadowed sandstone for clean UI title overlay. Negative constraints: no characters, no creatures, no UI, no text, and no watermark.",
+  "revision": "9c1babfb-29d8-4976-9f55-a842ca813848",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9, 25% dưới cùng tối dịu cho UI",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/ochre-labyrinth.png",
+        "label": "Ochre Labyrinth Current",
+        "role": "Bản đồ hiện tại trong Unity"
+      }
+    ],
+    "workflowNotes": "Dùng làm ảnh nền toàn màn hình khi người chơi chọn bản đồ Ochre Labyrinth. Công trình biểu tượng phải nhận ra rõ ngay khi thu nhỏ.",
+    "checklist": [
+      "Công trình biểu tượng (landmark) nổi bật, bố cục 3 lớp sáng-trung-tối rõ.",
+      "Phần đáy 25% tối và tĩnh để hiển thị tên map và nút chọn ải.",
+      "Không có nhân vật, quái vật, chữ hay khung UI."
+    ]
+  }
+}

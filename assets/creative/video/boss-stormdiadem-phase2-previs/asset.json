@@ -1,0 +1,38 @@
+{
+  "name": "Flow · Boss Stormdiadem Phase 2 Awakening Previs",
+  "prompt": "Using the attached Stormdiadem Master reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening motion previs facing LEFT on a calm matte dark-charcoal studio stage (#1A1E28). Keep the imposing radial storm-construct Boss with coiled copper arms and a brushed chrome insulator diadem firmly grounded at consistent scale throughout: begin in its poised Phase 1 combat stance (1.0s), then it draws both coiled copper arms inward toward its chest coil core (0.8s), then flares the radial brushed-chrome diadem segments outward while crisp violet (#7A5CFF) and amber (#FFE066) static arcs bridge neatly between insulator tips (1.2s), holding the energized Phase 2 silhouette steadily (1.5s). Maintain exact anatomy, non-human mask visage, clear negative-space openings inside its framing device, and restrained rim-confined glow with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling particle clutter.",
+  "revision": "c9f19ba5-4b16-48ec-a8cb-d10fa716a74d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P2",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs chuyển pha Boss góc máy cố định",
+    "styleLock": "Luminous Tamer · Boss Phase 2 Flow Previs",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF",
+      "#CBD5E1",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-stormdiadem.png",
+        "label": "Stormdiadem Master",
+        "role": "Bắt buộc đính kèm để Flow giữ đúng hình dáng Boss"
+      }
+    ],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video làm chuẩn timing/camera/VFX để diễn hoạt xương trong Blender/Unity.",
+    "checklist": [
+      "Boss quay mặt sang trái, chân/đế giữ vững trên mặt sàn suốt clip.",
+      "Hào quang Phase 2 bám rìa, không che mất mặt nạ hay lõi ngực.",
+      "Không rung lắc camera, không phát sinh chữ hay UI."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Dragon S · Auroryx 4x4 Battle Sprite Sheet",
+  "prompt": "Using the attached Auroryx concept as the exact anatomical and wing-mechanism model, paint a clean 1:1 4-by-4 anchored battle sprite sheet of Auroryx (Dragon S, Light) facing right over a uniform matte charcoal studio backdrop (#1A1E28) with zero grid lines. Maintain identical proportions, branching antler halo and brass-ribbed prism-glass wing panels, and canonical palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) centered over a consistent bottom-center pivot across all sixteen cells. Keep feet/limbs grounded cleanly at the bottom-center pivot during stance frames. Row 1 (Standby): regal long-necked quadruped idle poise with gentle prism-wing shimmer; Row 2 (Attack): sweeping neck draw-back and majestic forward antler-and-prism-wing surge; Row 3 (Guard & Hit): angled brass-ribbed crystal wing barrier and poised step-back recoil; Row 4 (Victory & Reset): noble reared foreleg salute with fully spread dawn prism wings and calm reset. Keep every wing tip and tail clear inside its own cell with crisp three-value silhouettes readable at 128 pixels. Negative constraints: no human face, no unrequested feathered wings, no held weapons, no grid lines, no frame numbers, no text, and no watermark.",
+  "revision": "dd7e31ca-22cc-42a7-928a-e3405a4d511b",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, lưới 4x4 không viền kẻ",
+    "styleLock": "Luminous Tamer · 4x4 Battle Sheet (Auroryx)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/dragon-light-auroryx.png",
+        "label": "Auroryx (Dragon S) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "Sheet 4×4 (16 frame) quay mặt sang phải cho Auroryx. Đảm bảo loại cánh/vây giữ nguyên suốt 16 ô.",
+    "checklist": [
+      "Đủ 4 hàng: Standby (4), Attack (4), Guard/Hit (4), Victory/Reset (4).",
+      "Giữ đúng cơ chế cánh/vây đặc trưng của loài trong mọi frame.",
+      "Không đường kẻ ô, không đánh số frame, không chữ."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Pilot B · Bellshade Battle Standby Plate",
+  "prompt": "Using the attached Bellshade master concept as the exact anatomical and material model, paint a 4:3 full-body fixed-camera combat standby plate of Bellshade hovering cleanly above a soft ground shadow on a uniform deep charcoal studio backdrop (#1A1E28). Keep its exact legless spectral bell-shell body, folded violet silk shroud (#6C4BD6 and #B9A6F2), deep plum inner recesses (#241A3B), and restrained seafoam-cyan lantern gleam (#7FEBD3). Stage a calm, alert combat hover in a readable three-quarter profile with trailing cloth ribbons separated cleanly from the bell core and clear upper-left rim light separating every fold. Ensure the silhouette reads unmistakably at 128 pixels. Negative constraints: no arena scenery, no invented legs, no heavy fog covering the body, no weapons, no UI, no text, and no watermark.",
+  "revision": "8b1405d4-d325-49aa-ab22-5d2c74ec8086",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than #1A1E28 + bóng lơ lửng rõ",
+    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Pose",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/pilot/ghost-bellshade.png",
+        "label": "Bellshade Master Concept",
+        "role": "Bắt buộc đính kèm để giữ đúng thiết kế pilot Rank B"
+      }
+    ],
+    "workflowNotes": "Tư thế chiến đấu chuẩn cho Bellshade trong trận đấu tay đôi Rank B (quay sang trái hoặc phải tuỳ slot, ưu tiên giữ rõ vạt vải lơ lửng).",
+    "checklist": [
+      "Giữ đúng dáng bay lơ lửng không chân (spectral rig) của bản gốc.",
+      "Vạt khăn và chuông có độ tách lớp rõ, không dính bệt một khối đen.",
+      "Có bóng tiếp đất mờ bên dưới để định vị cao độ trên sàn đấu."
+    ]
+  }
+}

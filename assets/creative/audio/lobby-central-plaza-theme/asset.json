@@ -1,0 +1,29 @@
+{
+  "name": "Audio · Central Plaza & Main Lobby Theme",
+  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Central Plaza & Main Lobby Theme), targeting 60-90s loop with serene sunlit morning comfort and unhurried camaraderie, 86 BPM in F Major. Lead with an expressive concert flute singing the rising-fourth and two-step descending motif over soft plucked acoustic harp, warm pizzicato strings keeping an unhurried walking pulse, gentle marimba accents, and a sustained open fifth resolution that loops seamlessly back to bar one. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.",
+  "revision": "a2efe575-7c94-491a-9ab4-22afe0623223",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "music",
+    "priority": "P1",
+    "provider": "Gemini Music",
+    "aspectRatio": "60-90s loop",
+    "resolution": "48 kHz WAV / MP3",
+    "background": "Instrumental thuần túy (không lời/giọng hát)",
+    "styleLock": "Aetheria Musical Identity · Rising-Fourth Motif",
+    "palette": [
+      "#131822",
+      "#E9C46A",
+      "#40C9E8"
+    ],
+    "references": [],
+    "workflowNotes": "Nhạc nền gốc dùng motif đặc trưng: quãng 4 tăng (rising fourth) + 2 nốt đi xuống nhẹ. Luôn nghe thử điểm nối đầu-cuối (loop seam) 2 lần trước khi chốt.",
+    "checklist": [
+      "Hoàn toàn là nhạc cụ (không có giọng hát, hợp xướng có lời hay tiếng nói).",
+      "Nghe rõ nét nhạc cụ đặc trưng của từng vùng đất/bối cảnh.",
+      "Đoạn đầu và đoạn kết gọn gàng, không bị cắt cụt âm thanh đột ngột."
+    ]
+  }
+}

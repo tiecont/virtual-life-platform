@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet A · Echowisp (Ghost)",
+  "prompt": "Using the attached Flora/Fungal Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Echowisp, a Rank A Ghost Pet from Lantern Necropolis in Aetheria: Soulbound. Design a elegant twilight mushroom-bell flora spirit with a translucent smoked-violet cap veined in pale lavender, delicate folded gill-skirts, and glowing seafoam eyes peeking beneath the cap. Pose Echowisp in a clear three-quarter front-facing poised grounded stance with slender arms clear of its bell-skirt and clean separation between cap rim and torso centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3). Keep materials elevated for Rank A craftsmanship without royal S-class gold crown trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "9f0f4500-390c-4f77-916a-890731762cdc",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · A-Class Ghost (lantern-necropolis)",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-flora.png",
+        "label": "Flora/Fungal Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Echowisp"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ lantern-necropolis (bậc A). Đính kèm base-flora.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (flora/fungal) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Ghost, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Boss · Pyrecrown 4x2 Combat Action Sheet",
+  "prompt": "Using the attached Pyrecrown master concept as the exact anatomical model, create a clean 16:9 4-by-2 (eight-frame) anchored Boss combat action sheet facing LEFT toward allied Pets over a uniform deep charcoal studio backdrop (#1A1E28) with zero grid lines or borders. Maintain identical heavy-bottomed Boss scale, low caldera quadruped beast crowned with six obsidian chimney horns and white-gold furnace chest inlay, and exact palette (#4A1410, #D8332A, #FF7A3D, #FFD25E, #141016, #F6E7B8) across all eight well-padded cells: Top row (Left to Right): (1) heavy breath & furnace ember shimmer; (2) hunkered caldera wind-up with flaring chimney vents; (3) crushing twin forepaw basalt slam forward; (4) phase-2 white-gold horn eruption stance. Bottom row (Left to Right): (5) obsidian shoulder brace recoil; (6) heavy stagger backward; (7) tilted caldera collapse; (8) grounded cooled-stone defeat rest. Keep every pose completely inside its cell over a consistent bottom-center ground anchor and keep rim-light aura subordinate so silhouettes read crisply at 512 pixels. Negative constraints: no human face, no held weapons, no grid divider lines, no frame numbers, no text, and no watermark.",
+  "revision": "f34e2277-0935-471e-ba37-67fa86ab5c3e",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Lưới 4x2 (8 frame) quay mặt sang trái trên nền #1A1E28",
+    "styleLock": "Luminous Tamer · Boss 4x2 Combat Action Sheet (Pyrecrown)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#141016",
+      "#F6E7B8",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown Master Concept",
+        "role": "Giữ đồng nhất 100% giải phẫu Boss qua cả 8 ô"
+      }
+    ],
+    "workflowNotes": "Sheet hành động 4×2 quay sang trái (hướng về đội hình người chơi). Đảm bảo tâm đáy giữ nguyên qua cả 8 ô để ghép animation Boss trong Unity.",
+    "checklist": [
+      "Đủ 8 ô (2 hàng × 4 cột): Idle (2), Telegraph/Strike (2), Hit/Stagger (2), Defeat (2).",
+      "Cả 8 ô quay mặt sang trái, tỷ lệ đồ sộ nhất quán, không có đường kẻ lưới.",
+      "Không vẽ mặt người, vũ khí cầm tay hay chữ đánh số ô."
+    ],
+    "statusNote": "Pyrecrown đang tạm dừng sản xuất theo quyết định owner (ưu tiên Private Rank B pilot). Giữ prompt để tham khảo/chuẩn bị."
+  }
+}

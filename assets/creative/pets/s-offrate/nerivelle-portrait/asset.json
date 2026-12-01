@@ -1,0 +1,39 @@
+{
+  "name": "Candidate S · Nerivelle Card Portrait (Water)",
+  "prompt": "Using the attached Nerivelle candidate concept as the exact visual model, paint a hero-grade 3:4 vertical upper-body card portrait of Nerivelle, an S off-rate Water Pet candidate in Aetheria: Soulbound. Focus clearly on its small cute high-aura sea-otter companion head and upper torso crowned with a delicate pearl-and-coral tiara crest, bright expressive eyes, and dramatic swirling tideglass aura ribbons. Pose in an expressive three-quarter turn with upper-left key lighting, crisp anime key-art silhouettes, three clear value steps, and the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) elevated with subtle bespoke S-class gold/pearl accents (#E9C46A). Set against a quiet deep charcoal studio backdrop (#1A1E28) with unobstructed headroom and bottom space for a card frame. Negative constraints: no human face, no generic shared back halo rings, no held weapons, no card border, no text, and no watermark.",
+  "revision": "5f1b7673-cb1f-40e6-8312-d60509098c21",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · S Off-Rate Candidate (Water)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v4/s-offrate-water-nerivelle.png",
+        "label": "Nerivelle S Off-rate Reference",
+        "role": "Bắt buộc đính kèm để giữ đúng dáng và vương miện riêng"
+      }
+    ],
+    "statusNote": "Ứng viên S off-rate (CANDIDATE) — cần owner duyệt phạm vi trước khi đưa vào game.",
+    "workflowNotes": "Đính kèm s-offrate-water-nerivelle.png. Giữ nguyên regalia riêng biệt của Nerivelle (không thay bằng vòng tròn lơ lửng chung chung).",
+    "checklist": [
+      "Đúng tỷ lệ & phong thái của Nerivelle (pearl-and-coral tiara and oversized swirling tideglass ribbon aura).",
+      "Thấy rõ regalia độc bản, không có mặt người hay vũ khí cầm tay.",
+      "Chừa khoảng trống thoáng trên-dưới để lồng khung thẻ S-class."
+    ]
+  }
+}

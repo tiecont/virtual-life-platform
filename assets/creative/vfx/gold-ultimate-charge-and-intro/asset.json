@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Sacred Gold Ultimate Intro & Charge",
+  "prompt": "Paint a 16:9 standalone Sacred Gold VFX sheet divided cleanly into left and right isolated studies over a pure pitch-black background (#000000) for Unity additive compositing. Left half—Cinematic Intro Bloom: an off-center sunrise prism bloom (#FFF0BE core with #E9C46A warm halo) and one crisp expanding golden ring radiating cleanly from a single focal point with generous margin from the frame edges. Right half—Sacred Charge: converging delicate gold sparks (#FFD25E) and short curved luminous strands streaming cleanly inward toward a small brilliant white-gold condensation pearl at center. Preserve crisp anime-fantasy line and shape quality without overexposing into a blurry white square. Negative constraints: no characters, no swords, no text, no UI bars, and no watermark.",
+  "revision": "9dfd1d41-88d0-4ad5-9695-d72cbf773f3d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Nền đen thuần #000000 (Standalone Sacred Gold VFX)",
+    "styleLock": "Luminous Tamer · Standalone Sacred Gold VFX",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9C46A",
+      "#FFD25E",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Bộ VFX vàng thánh tách lập hoàn toàn khỏi nhân vật/vũ khí (dùng chung cho hiệu ứng skill/ultimate). Đảm bảo khoảng trống ở tâm các vòng/hào quang.",
+    "checklist": [
+      "Các hiệu ứng tách nhau rõ ràng trên nền đen #000000.",
+      "Không vẽ kiếm, nhân vật, bàn cờ hay chữ.",
+      "Vùng tâm hào quang/vòng tròn thoáng để ghép quanh nhân vật hoặc ô ngọc."
+    ]
+  }
+}

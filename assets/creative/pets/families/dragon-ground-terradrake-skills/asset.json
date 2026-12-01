@@ -1,0 +1,38 @@
+{
+  "name": "Dragon S · Terradrake 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Terradrake (Dragon S, Ground) in Aetheria: Soulbound, centered inside four equal well-padded quadrants on a uniform matte charcoal background (#1A1E28) with zero grid lines. Design four distinct 32-pixel-legible glyphs echoing Terradrake's plow-like horns and terraced mountain-ridge back plates: (Top-left — Guard): stepped canyon mountain-ridge plates locking together into an impenetrable stone dome; (Top-right — Stone Lance): sharp angular chalk-rimmed ochre horn-wedge launching diagonally upward-right; (Bottom-left — Stone Fault Line (Enemy Debuff)): heavy ochre terrace slab cracked cleanly down the center by a bright jade faultline; (Bottom-right — Stone Continental Slam (Ultimate)): massive terraced drake stone-club slam crashing straight down with twin dust crescents. Render with crisp three-value anime-fantasy bevels using the canonical Ground palette (#3E2A18, #C97A3C, #EBC48A, #4FC79A) and consistent upper-left lighting. Negative constraints: no grid lines, no slot boxes, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "d24455ef-c7f2-4d5d-ac8a-8b89eec39349",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Icons (Terradrake)",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/dragon-ground-terradrake.png",
+        "label": "Terradrake (Dragon S) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Terradrake: Guard / Stone Lance / Stone Fault Line (Enemy Debuff) / Stone Continental Slam (Ultimate).",
+    "checklist": [
+      "4 icon tách bạch trong 4 góc phần tư, không có đường kẻ chia ô.",
+      "Mang dấu ấn hình khối của Terradrake (plow-like horns and terraced mountain-ridge back plates) và đọc rõ ở 32 px.",
+      "Không có chữ viết, số hay viên ngọc bàn cờ."
+    ]
+  }
+}

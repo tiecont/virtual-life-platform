@@ -1,0 +1,37 @@
+{
+  "name": "Map Pet B · Wickrift 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Wickrift (Ghost) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Wickrift's shrine bell-roof lantern and floating scroll-tabs subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): a folded smoked-violet silk shroud hood sheltering a tiny glowing seafoam bell core; (Top-right — Shade Lance): a tapered lavender-cyan spirit needle piercing diagonally upward-right; (Bottom-left — Shade Phantom Grasp (Enemy Curse)): two curved smoked-crystal shroud ribbons curling tightly inward around a pulsing seafoam hex spark; (Bottom-right — Shade Void Walker (Ultimate)): a descending crescent spectral bell-blade trailing three concentric seafoam echo ripples. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "220470a8-6d32-4160-baaa-00dc80e2379a",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Ghost)",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-floating.png",
+        "label": "Living Artifact Race Base",
+        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Wickrift: Guard / Shade Lance / Shade Phantom Grasp (Nguyền Boss) / Shade Void Walker.",
+    "checklist": [
+      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
+      "Phản ánh đúng motif của Wickrift (shrine bell-roof lantern and floating scroll-tabs) và phân biệt rõ bằng hình khối ở 32 px.",
+      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
+    ]
+  }
+}

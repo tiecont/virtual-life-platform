@@ -1,0 +1,42 @@
+{
+  "name": "Artifact · Bastionplate Aegis",
+  "prompt": "Paint one isolated 1:1 original equipment icon for aegis-bastionplate, a canonical aegis Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center a stout heraldic shield-plate artifact forged from stepped ochre-terracotta stone (#3E2A18 and #C97A3C) with thick chalk-ivory chamfered rims (#EBC48A) and one crisp emerald-jade bastion diamond (#4FC79A) locked cleanly at the center boss. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.",
+  "revision": "402f4c0b-fd19-4f2f-b7c4-c26643b14d58",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 đồng nhất, chừa lề ~15%",
+    "styleLock": "Luminous Tamer · 32px Readable Artifact Icon",
+    "palette": [
+      "#1A1E28",
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/items/artifact_aegis.png",
+        "label": "Generic Aegis Icon",
+        "role": "Tham chiếu dáng khiên Aegis 1:1"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Icon cho trang bị AEGIS (aegis-bastionplate). Sau khi tạo hãy thu nhỏ xem thử ở 32×32 px để chắc chắn hình khối trung tâm vẫn sắc nét.",
+    "checklist": [
+      "Vật phẩm nằm chính giữa, chừa biên ~15% để cắt khung vuông sạch.",
+      "Hình khối phân biệt rõ với các món cùng khe, đọc nét ở 32 px.",
+      "Không có khung viền, số lượng, chữ hay bóng đổ cắt mép."
+    ]
+  }
+}

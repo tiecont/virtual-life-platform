@@ -1,0 +1,40 @@
+{
+  "name": "Boss · Pyrecrown Telegraph & Signature VFX",
+  "prompt": "Paint an isolated 16:9 standalone Boss signature VFX sheet for Pyrecrown (Fire Warden) over a pure flat pitch-black background (#000000) for clean Unity additive compositing, containing three clearly separated effects with wide padding: (Left — Telegraph Warning Ring): a hexagonal cracked obsidian ground warning ring pulsing with molten apricot seams (#FFD25E) and six outward vent markers. (Top-right — Signature Attack Wave): a sweeping molten magma-crest shockwave arc moving right-to-left with obsidian ash shards (#141016) and white-gold trailing sparks (#F6E7B8). (Bottom-right — Phase 2 Awakening Flare): an upward caldera six-vent crown flare bursting in white-gold and vermilion (#D8332A) around an empty central Boss silhouette. Render with crisp hand-painted anime-fantasy shapes and exact Warden rare-accent contrast so warning telegraphs never obscure Match-3 board tiles or HP bars. Negative constraints: no Boss body or creature, no UI warning text, no exclamation marks, no divider lines, and no watermark.",
+  "revision": "6b0b6cd7-54c9-4ce4-8bf4-58c08750e09c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "3 hiệu ứng tách lập trên nền #000000 (Additive)",
+    "styleLock": "Luminous Tamer · Boss Signature VFX (Pyrecrown)",
+    "palette": [
+      "#000000",
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#141016",
+      "#F6E7B8"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown Master Concept",
+        "role": "Lấy đúng bảng màu hiếm và motif của Boss"
+      }
+    ],
+    "workflowNotes": "Gồm 3 hiệu ứng đặc trưng của Pyrecrown: (1) Vòng cảnh báo dưới sàn trước đòn đánh, (2) Luồng đòn đánh từ phải qua trái, (3) Hào quang thức tỉnh Phase 2.",
+    "checklist": [
+      "Cả 3 hiệu ứng tách nhau rõ trên nền đen #000000, không chạm mép.",
+      "Luồng đòn đánh hướng từ phải sang trái (từ Boss sang đội hình ta).",
+      "Không vẽ kèm thân Boss hay chữ cảnh báo."
+    ],
+    "statusNote": "Pyrecrown đang tạm dừng sản xuất theo quyết định owner (ưu tiên Private Rank B pilot). Giữ prompt để tham khảo/chuẩn bị."
+  }
+}

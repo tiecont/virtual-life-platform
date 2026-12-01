@@ -1,0 +1,38 @@
+{
+  "name": "Pilot B · Foamcurl Card Portrait",
+  "prompt": "Using the attached owner-approved Foamcurl concept as the exact character model, paint a crisp 1:1 upper-body card portrait of Foamcurl, a Rank B Water aquatic Pet in Aetheria: Soulbound. Preserve every anatomical landmark, ear-fin shape, crest curl, and facial marking exactly—translating its wet-enamel cerulean body (#1B72C9), deep oceanic ink shadows (#0C2C4A), translucent cyan fin membranes (#40C9E8), and pale mint seafoam accents (#A8F2DE) into luminous anime key-art rendering. Frame the head and shoulders in an engaging three-quarter turn facing right, lit by gentle morning sunlight from the upper left with expressive oversized anime creature eyes as the single clear focal point. Set against a quiet deep charcoal-slate studio backdrop (#1A1E28) with subtle cool water-ripple atmosphere and clean headroom for a runtime card frame. Negative constraints: no human face, no ornate S-class gold trim, no held props, no card border, no text, and no watermark.",
+  "revision": "dc853e15-9da2-4e85-86b2-11094854f146",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền studio xanh-than dịu #1A1E28",
+    "styleLock": "Luminous Tamer · Rank B Aquatic Pilot",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/pilot/water-foamcurl.png",
+        "label": "Foamcurl Master Concept",
+        "role": "Bắt buộc đính kèm để giữ đúng thiết kế pilot Rank B"
+      }
+    ],
+    "workflowNotes": "Ưu tiên số 1 cho Pilot Solo Duel Rank B. Đính kèm water-foamcurl.png để giữ 100% đường nét đầu, vây tai và chất liệu men ướt.",
+    "checklist": [
+      "Giữ đúng khuôn mặt sinh vật, đôi mắt sáng biểu cảm và vây bọt của bản gốc.",
+      "Bố cục bán thân trên thoáng trên-dưới để lồng khung thẻ bài.",
+      "Không vẽ thêm vũ khí, giáp vàng hạng S hay chữ viết."
+    ]
+  }
+}

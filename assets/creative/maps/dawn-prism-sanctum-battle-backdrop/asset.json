@@ -1,0 +1,41 @@
+{
+  "name": "Map · Dawn Prism Sanctum Battle Backdrop (Light)",
+  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Dawn Prism Sanctum in gentle luminous anime-fantasy style. At lower left, build an elevated ivory-and-pearl ceremonial landing with a sculpted rail and opal floor tiles (#E9CFA0). At lower right, stage the grand broken dawn arch apse framed by soaring ivory mullions, faceted prism finials, and a quiet recessed lightwell for the opposing Boss. Keep the central two-fifths a calm shaded pearl-bronze court (#5A4726 toned shadows with soft matte stone) rather than an overexposed white glow so both the Match-3 jewel board and bright Light Pets retain crisp silhouette contrast. Accent the upper prism facets with restrained sky-cyan refraction (#6FD3FF) and warm champagne morning light (#FFF0BE) from the upper left. Negative constraints: no blinding white washout, no characters, no Pets, no Boss, no Match-3 board, no UI, no text, and no watermark.",
+  "revision": "e0708271-1bcf-4099-b9c9-be834f665189",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 nền chiến trường 2.5D góc máy cố định",
+    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Composition",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/dawn-prism-sanctum.png",
+        "label": "Dawn Prism Sanctum Current",
+        "role": "Bản đồ hiện tại trong Unity"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Contrast Guide",
+        "role": "Kiểm tra vùng trung tâm giữ tương phản thấp cho bàn cờ"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh map hiện tại của Dawn Prism Sanctum để giữ đúng DNA cảnh quan. Vùng 40% giữa màn hình phải êm và tối/dịu để bàn cờ Match-3 nổi bật.",
+    "checklist": [
+      "Hai bệ đứng trái (Pet ta) và phải (Boss) rõ ràng, vững chãi.",
+      "Khoảng 40% chính giữa đủ dịu, ít chi tiết gắt để không chọi viên ngọc bàn cờ.",
+      "Không vẽ bàn cờ Match-3, nhân vật, Boss hay HUD vào tranh."
+    ]
+  }
+}

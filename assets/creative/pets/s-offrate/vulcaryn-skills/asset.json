@@ -1,0 +1,39 @@
+{
+  "name": "Candidate S · Vulcaryn 2x2 Action Icons (Concept)",
+  "prompt": "Create a single 1:1 2-by-2 presentation-only battle action icon sheet for the candidate Pet Vulcaryn (Fire) in Aetheria: Soulbound, centered inside four equal quadrants with generous padding on a uniform matte charcoal field (#1A1E28) with zero grid lines. Craft four unmistakable 32-pixel-legible glyphs tailored specifically to Vulcaryn's stepped kiln-ceramic crown crest and volcanic lion mane: (Top-left — Guard): wide kiln-ceramic mane-plates curving forward into an imposing lion shield; (Top-right — Primary Strike): tapered molten forge-lance darting diagonally upward-right from a roaring crest spark; (Bottom-left — Signature Regalia Technique): sweeping volcanic mane-flare ring bursting outward in warm gold and vermilion; (Bottom-right — Ultimate Finisher): heavy plunging forge-lion paw slam unleashing a radial kiln-heat crescent. Render in crisp three-value anime-fantasy style using the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E) with subtle warm-gold S-tier highlights (#E9C46A). Negative constraints: no divider lines, no slot boxes, no invented stat badges, no text, no board jewels, and no watermark.",
+  "revision": "05be2364-2105-40b4-9046-c5d1f1563c7a",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · Candidate Action Icons (Vulcaryn)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v4/s-offrate-fire-vulcaryn.png",
+        "label": "Vulcaryn S Off-rate Reference",
+        "role": "Bắt buộc đính kèm để giữ đúng dáng và vương miện riêng"
+      }
+    ],
+    "statusNote": "Ứng viên S off-rate (CANDIDATE) — cần owner duyệt phạm vi trước khi đưa vào game.",
+    "workflowNotes": "Bộ icon minh hoạ 4 kỹ năng dự kiến (presentation-only) dựa trên stepped kiln-ceramic crown crest and volcanic lion mane của Vulcaryn.",
+    "checklist": [
+      "4 icon trong 4 góc phần tư tách biệt, không có đường kẻ ô.",
+      "Đọc rõ hình khối ở kích thước 32 px và mang dấu ấn riêng của regalia.",
+      "Không vẽ chỉ số, chữ viết hay viên ngọc bàn cờ."
+    ]
+  }
+}

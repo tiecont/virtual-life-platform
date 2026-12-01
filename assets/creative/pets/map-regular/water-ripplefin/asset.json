@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet B · Ripplefin (Water)",
+  "prompt": "Using the attached Flora/Fungal Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Ripplefin, a Rank B Water Pet from Tideglass Lagoon in Aetheria: Soulbound. Design a compact amphibious tide-flora swimmer built with a lustrous opaque pearl core wrapped in a broad translucent fan tail and flexible side reef-fins showing subtle internal rib silhouettes. Pose Ripplefin in a clear three-quarter front-facing balanced grounded-or-skimming A-stance with side fins angled outward and broad fan tail flared cleanly behind without overlapping the limbs centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE). Keep materials grounded in Rank B craftsmanship without ornamental S-class gold trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "68bc395b-0a9b-4a61-a93a-728dbbf835c3",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · B-Class Water (tideglass-lagoon)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-flora.png",
+        "label": "Flora/Fungal Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Ripplefin"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ tideglass-lagoon (bậc B). Đính kèm base-flora.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (flora/aquatic swimmer) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Water, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

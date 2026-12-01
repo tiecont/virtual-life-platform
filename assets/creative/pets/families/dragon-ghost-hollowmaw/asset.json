@@ -1,0 +1,38 @@
+{
+  "name": "Dragon S · Hollowmaw (Ghost)",
+  "prompt": "Using the attached Hollowmaw dragon reference as the exact anatomical model, paint a 4:3 full-body studio master concept of Hollowmaw, an S-class Ghost Dragon in Aetheria: Soulbound, centered on a deep neutral charcoal studio backdrop (#1A1E28) with a soft contact shadow. Depict a floating legless void wyrm hovering cleanly above its ground shadow, equipped with no wings—a broken halo of floating obsidian shards paired with translucent silk veil membranes, and featuring its unmistakable signature traits: cracked porcelain dragon-mask face and hollow seafoam-lit chest core. Pose in a clean, readable three-quarter neutral A-pose (or balanced hover where legless) with every limb, wing root, and tail cleanly separated from the torso—zero overlapping limbs and zero held props—ready for 3D rigging intake. Use crisp anime key-art rendering, three strong values at 128 pixels, a purely draconic head (never human), and the canonical Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) with restrained S-class gold trim (#E9C46A). Negative constraints: no default feathered bird wings, no human face, no held weapons, no environment scenery, no text, and no watermark.",
+  "revision": "92ad546f-c6f2-4bfa-a473-12c56a7c9902",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than #1A1E28 sạch để đưa vào 3D/VRM",
+    "styleLock": "Luminous Tamer · S-Class Dragon Family (Ghost)",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/dragon-ghost-hollowmaw.png",
+        "label": "Hollowmaw Dragon Reference",
+        "role": "Giữ nguyên cấu trúc giải phẫu rồng gốc"
+      }
+    ],
+    "workflowNotes": "Tuân thủ art-bible-families-dragon-bird.md: đầu rồng tuyệt đối không giống mặt người; không vẽ cánh lông vũ mặc định; giữ khoảng hở rõ ở nách/chân/đuôi cho rig 3D.",
+    "checklist": [
+      "Đúng loại cánh/vây quy định (không biến thành cánh lông vũ).",
+      "Tư thế A-pose hoặc bay trung tính rõ từng chi, đuôi tách rời chân.",
+      "Nền xám than #1A1E28 sạch, không đạo cụ cầm tay, không chữ."
+    ]
+  }
+}

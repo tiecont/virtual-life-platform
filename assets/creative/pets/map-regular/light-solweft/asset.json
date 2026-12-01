@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet A · Solweft (Light)",
+  "prompt": "Using the attached Living Artifact Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Solweft, a Rank A Light Pet from Dawn Prism Sanctum in Aetheria: Soulbound. Design a serene legless levitating prism-loom artifact woven from luminous champagne silk ribbons stretched across ivory mullions and an expressive faceted pearl centerpiece eye-mask. Pose Solweft in a clear three-quarter front-facing poised hover above a crisp soft ground shadow with zero legs and symmetrical ribbon arms angled clear of the central loom centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Strictly legless hover—do NOT add legs. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF). Keep materials elevated for Rank A craftsmanship without royal S-class gold crown trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "bbb6da9f-e7e2-4663-9ab2-c318ff05ef45",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · A-Class Light (dawn-prism-sanctum)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-floating.png",
+        "label": "Living Artifact Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Solweft"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ dawn-prism-sanctum (bậc A). Đính kèm base-floating.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (floating living artifact) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Light, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

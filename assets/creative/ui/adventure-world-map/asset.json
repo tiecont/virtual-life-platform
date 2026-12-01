@@ -1,0 +1,39 @@
+{
+  "name": "UI · Adventure Six-Region World Map",
+  "prompt": "Paint an illustrated 16:9 static Adventure World Map for Aetheria: Soulbound in warm luminous anime-fantasy cartography style, viewed from a gentle high isometric angle. Connect six visually unmistakable regions across a lush archipelago and highland continent linked by a subtle glowing stone-and-prism route: (1) Lower-left Cinder Terraces: terraced basalt kilns, glowing ember vents, and charred arches (#D8332A); (2) Mid-left Tideglass Lagoon: turquoise reef shallows, pearl pylons, and curved sandbars (#40C9E8 over #0C2C4A sea); (3) Upper-left Stormcoil Fields: golden wind-swept reed hills dotted with copper coil towers and tiny violet sparks (#F2A93B); (4) Upper-center Lantern Necropolis: misty twilight ridge with ivory bell colonnades and warm floating lanterns (#6C4BD6); (5) Lower-right Ochre Labyrinth: stepped sandstone canyons, chalk-inlaid maze walls, and jade fault fissures (#C97A3C); (6) Upper-right Dawn Prism Sanctum: elevated ivory cliff citadel crowned with refracting prism arches (#FFF0BE). Leave clean open visual node platforms at each region for runtime pins and keep outer borders calm for UI framing. Negative constraints: no text, no region names, no numbers, no UI pins or locks baked in, no characters, and no watermark.",
+  "revision": "d3d56f50-8c08-44b9-b9b7-4e68ce4cbe41",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "adventure",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 bản đồ thế giới minh hoạ",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy Cartography",
+    "palette": [
+      "#0C2C4A",
+      "#D8332A",
+      "#40C9E8",
+      "#F2A93B",
+      "#6C4BD6",
+      "#C97A3C",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "6 vùng đất phải phân biệt rõ bằng địa hình và công trình đặc trưng theo đúng 6 map Wave 1, nối với nhau bằng tuyến đường đá sáng. Tuyệt đối không có chữ trên bản đồ.",
+    "checklist": [
+      "Nhận ra đủ 6 vùng đất riêng biệt: Lò gốm lửa, Vịnh san hô, Đồng sậy sét, Nghĩa trang đèn lồng, Mê cung đất phấn, Thánh điện lăng kính.",
+      "Có đường nối rõ giữa 6 điểm để đặt node chọn map trong Unity.",
+      "Tuyệt đối không có tên vùng, chữ số hay la bàn ghi chữ."
+    ]
+  }
+}

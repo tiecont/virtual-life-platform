@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet B · Ripplefin Card Portrait (Water)",
+  "prompt": "Paint a hero-grade 3:4 vertical upper-body card portrait of Ripplefin, a Rank B Water Pet from Tideglass Lagoon in Aetheria: Soulbound, preserving the exact non-human creature anatomy of the attached Flora/Fungal Race Base reference. Focus closely on Ripplefin's head, shoulders, and unmistakable signature silhouette: sleek aquatic swimmer head with luminous pearl brow cheeks, side reef-fins framing expressive eyes, and translucent cyan membrane ribs. Pose in an expressive lively three-quarter turn with upper-left key lighting, crisp painted anime-fantasy edges, three strong value steps, and the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE). Keep materials grounded in Rank B craftsmanship without ornamental S-class gold trim. Set against a quiet deep charcoal studio backdrop (#1A1E28) with subtle elemental rim light and generous clean headroom and bottom space for a runtime 3:4 card frame. Negative constraints: no human face, no feathered wings, no held weapons, no S-class gold crown, no card border, no text, and no watermark.",
+  "revision": "0491a941-b7a0-449d-9f16-75d4ed09b1e9",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · Rank B Water Portrait",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-flora.png",
+        "label": "Flora/Fungal Race Base",
+        "role": "Tham chiếu phom dáng gốc (nên đính kèm thêm ảnh Master vừa tạo của Pet này nếu đã có)"
+      }
+    ],
+    "workflowNotes": "Chân dung thẻ 3:4 cho Ripplefin (tideglass-lagoon). Mẹo: nếu bạn đã tạo xong ảnh toàn thân ở mục `pets/map-regular/water-ripplefin`, hãy đính kèm ảnh đó cùng prompt này để giữ 100% đồng nhất khuôn mặt.",
+    "checklist": [
+      "Giữ đúng đặc điểm nhận diện của Ripplefin (translucent fan-tail membranes and side reef-fins) và đôi mắt biểu cảm.",
+      "Chừa khoảng trống thoáng trên đỉnh đầu và dưới ngực để lồng khung Rank B/A.",
+      "Không có mặt người, không có vàng trang trí hạng S và không có khung viền thẻ."
+    ]
+  }
+}

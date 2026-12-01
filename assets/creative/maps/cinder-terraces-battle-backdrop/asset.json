@@ -1,0 +1,46 @@
+{
+  "name": "Map · Cinder Terraces Battle Backdrop (Fire)",
+  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Cinder Terraces in gentle luminous anime-fantasy style. On the lower left, craft a broad heat-scarred basalt terrace landing with charred steps where allied Pets stand clearly grounded. Across the middle two-fifths of the canvas, open a calm, cool-shadowed ash-stone plaza and distant smoky valley kept deliberately low in contrast and matte dark burgundy-charcoal (#4A1410 toned cool) so an 8-by-8 Match-3 jewel board sits over it with effortless legibility. On the lower right, build an elevated six-horn caldera dais flanked by a carved kiln arch, a glowing ceramic banner, and two restrained ember braziers (#D8332A and #FF7A3D) framing space for the opposing Boss. Use upper-left key lighting, crisp painted edges between kiln ceramic, dark volcanic stone, and sparse apricot rim highlights (#FFD25E), keeping orange bloom strictly subordinate to the silhouettes. At thumbnail size both landings and the kiln arch must read immediately. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no UI bars, no text, and no watermark.",
+  "revision": "d0c276cf-302f-4a8d-9423-4caf23cf58fb",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 nền chiến trường 2.5D góc máy cố định",
+    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Composition",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/cinder-terraces.png",
+        "label": "Cinder Terraces Current",
+        "role": "Bản đồ hiện tại trong Unity để giữ đúng nhận diện địa hình"
+      },
+      {
+        "path": "01_REFERENCES/map-concepts/cinder-terraces-battle-concept.webp",
+        "label": "Cinder Terraces Battle Concept",
+        "role": "Bố cục góc nhìn cố định chuẩn"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Contrast Guide",
+        "role": "Kiểm tra vùng trung tâm giữ tương phản thấp cho bàn cờ"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh map hiện tại của Cinder Terraces để giữ đúng DNA cảnh quan. Vùng 40% giữa màn hình phải êm và tối/dịu để bàn cờ Match-3 nổi bật.",
+    "checklist": [
+      "Hai bệ đứng trái (Pet ta) và phải (Boss) rõ ràng, vững chãi.",
+      "Khoảng 40% chính giữa đủ dịu, ít chi tiết gắt để không chọi viên ngọc bàn cờ.",
+      "Không vẽ bàn cờ Match-3, nhân vật, Boss hay HUD vào tranh."
+    ]
+  }
+}

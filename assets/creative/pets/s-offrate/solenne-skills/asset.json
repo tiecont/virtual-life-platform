@@ -1,0 +1,39 @@
+{
+  "name": "Candidate S · Solenne 2x2 Action Icons (Concept)",
+  "prompt": "Create a single 1:1 2-by-2 presentation-only battle action icon sheet for the candidate Pet Solenne (Light) in Aetheria: Soulbound, centered inside four equal quadrants with generous padding on a uniform matte charcoal field (#1A1E28) with zero grid lines. Craft four unmistakable 32-pixel-legible glyphs tailored specifically to Solenne's faceted champagne-pearl diadem arch and radiant fox-tail prism trails: (Top-left — Guard): twin luminous pearl fox-tail prism fans crossing cleanly in front of a calm crystal core; (Top-right — Primary Strike): slender faceted champagne-gold light-arrow piercing diagonally upward-right; (Bottom-left — Signature Regalia Technique): graceful floating pearl diadem arch shedding bounded sky-cyan prism rays outward; (Bottom-right — Ultimate Finisher): brilliant multi-tail dawn prism star-cascade converging downward into a clean crystal flare. Render in crisp three-value anime-fantasy style using the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) with subtle warm-gold S-tier highlights (#E9C46A). Negative constraints: no divider lines, no slot boxes, no invented stat badges, no text, no board jewels, and no watermark.",
+  "revision": "7620e677-1eb1-4fc4-9b69-29583fae3e0c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · Candidate Action Icons (Solenne)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v4/s-offrate-light-solenne.png",
+        "label": "Solenne S Off-rate Reference",
+        "role": "Bắt buộc đính kèm để giữ đúng dáng và vương miện riêng"
+      }
+    ],
+    "statusNote": "Ứng viên S off-rate (CANDIDATE) — cần owner duyệt phạm vi trước khi đưa vào game.",
+    "workflowNotes": "Bộ icon minh hoạ 4 kỹ năng dự kiến (presentation-only) dựa trên faceted champagne-pearl diadem arch and radiant fox-tail prism trails của Solenne.",
+    "checklist": [
+      "4 icon trong 4 góc phần tư tách biệt, không có đường kẻ ô.",
+      "Đọc rõ hình khối ở kích thước 32 px và mang dấu ấn riêng của regalia.",
+      "Không vẽ chỉ số, chữ viết hay viên ngọc bàn cờ."
+    ]
+  }
+}

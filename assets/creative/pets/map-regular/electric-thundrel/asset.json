@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet A · Thundrel (Electric)",
+  "prompt": "Using the attached Centaur Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Thundrel, a Rank A Electric Pet from Stormcoil Fields in Aetheria: Soulbound. Design a fleet-footed storm-stag centaur guardian clad in matte copper chest plates, white ceramic shoulder insulators, swift plum-dark hooves, and a forked lightning-ribbon tail. Pose Thundrel in a clear three-quarter front-facing poised four-legged A-stance with arms 40 degrees clear of the body, level horned head, and tail lifted clear of the hind legs centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF). Keep materials elevated for Rank A craftsmanship without royal S-class gold crown trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "24abf035-d8ec-4db7-9743-eecdaa8ab6aa",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · A-Class Electric (stormcoil-fields)",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-centaur.png",
+        "label": "Centaur Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Thundrel"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ stormcoil-fields (bậc A). Đính kèm base-centaur.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (centaur) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Electric, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

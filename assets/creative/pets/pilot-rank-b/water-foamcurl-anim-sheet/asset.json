@@ -1,0 +1,38 @@
+{
+  "name": "Pilot B · Foamcurl 4x4 Battle Sprite Sheet",
+  "prompt": "Using the attached Foamcurl master concept as the exact character model, create a clean 1:1 4-by-4 anchored battle sprite sheet of Foamcurl facing right over a uniform matte charcoal studio backdrop (#1A1E28) with zero grid lines or borders. Maintain identical body proportions, wet-enamel cerulean (#1B72C9) and cyan (#40C9E8) shading, deep ink contours (#0C2C4A), pale mint highlights (#A8F2DE), and a shared bottom-center ground pivot across all sixteen evenly spaced cells: Row 1 (Standby): calm breathing idle cycle with gentle fin sway and steady contact footing; Row 2 (Attack): crouch anticipation, forward surge, whipping tail-fin strike peak, and clean follow-through; Row 3 (Hit & Guard): tucked fin guard stance, impact recoil, braced stumble, and quick recovery; Row 4 (Victory & Reset): joyful upright seafoam hop, proud pose hold, and smooth return to neutral standby. Keep every frame completely inside its own cell with zero overlapping limbs across cell boundaries. Negative constraints: no grid borders, no frame numbers, no text, no water splash clutter, no weapons, and no watermark.",
+  "revision": "92893389-13a6-40cb-8fed-3d54c56819af",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, lưới 4x4 không viền kẻ",
+    "styleLock": "Luminous Tamer · Rank B Pilot Anchored 4x4 Sheet",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/pilot/water-foamcurl.png",
+        "label": "Foamcurl Master Concept",
+        "role": "Bắt buộc đính kèm để giữ đồng bộ hình dáng qua cả 16 frame"
+      }
+    ],
+    "workflowNotes": "Ưu tiên cho Pilot Solo Duel Rank B. Đảm bảo cả 16 ô dùng cùng một tỷ lệ cơ thể và tâm chân đặt tại chính giữa đáy mỗi ô để cắt frame không bị giật.",
+    "checklist": [
+      "Đủ 4 hàng: Standby thở (4), Tấn công (4), Bị đánh/Đỡ (4), Thắng/Hồi tư thế (4).",
+      "Không có đường kẻ ô, không nhảy tỷ lệ đầu-thân giữa các frame.",
+      "Quay mặt sang phải nhất quán và giữ nguyên màu men ướt xanh biển."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Stormdiadem (Stormcoil Fields Warden) Key Art",
+  "prompt": "Paint a hero-grade 4:3 full-body side-on action-ready Boss key art plate of Stormdiadem, the Stormcoil Fields Warden, facing left on a uniform deep charcoal studio backdrop (#1A1E28) with a crisp contact shadow beneath its wide base. Following the attached Stormdiadem reference, depict an imposing storm-construct guardian built on heavy grounded lower tendrils and flanked by coiled copper-and-ceramic limbs, framed behind its shoulders by a bold radial diadem ring of stacked ceramic insulators and brushed chrome fins (#CBD5E1) with two clean negative-space gaps. Combine deep plum-slate core mass (#2B1B33), warm lacquered copper armor (#F2A93B), pale gold trim (#FFE066), and a single deep violet chest-coil core (#4C2A85 and #7A5CFF). Keep branching static sparks restrained to the outer rim (under 15% area) so the sculpted non-human mask eyes and silhouette remain razor-sharp. Negative constraints: no human face, no sci-fi guns or swords, no mech cockpit, no background scenery, no text, and no watermark.",
+  "revision": "231c9219-4e1d-47a0-9713-c3e7684536a6",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF",
+      "#CBD5E1",
+      "#4C2A85",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-stormdiadem.png",
+        "label": "Stormdiadem Master Concept",
+        "role": "Giữ đúng vòng hào quang hướng tâm & tay cuộn đồng"
+      }
+    ],
+    "workflowNotes": "Đính kèm concept gốc của Stormdiadem (Stormcoil Fields Warden). Đảm bảo Boss quay mặt sang trái (hướng về đội hình người chơi), đứng vững trên mặt đất và giữ hào quang ≤ 15% diện tích.",
+    "checklist": [
+      "Quay mặt sang trái, tỷ lệ đồ sộ (1.8–2.4× Pet thường), phần đế nặng vững.",
+      "Giữ nguyên khung vòm đặc trưng và 2 khoảng trống âm (negative space).",
+      "Không có mặt người, không cầm vũ khí, không có chữ hay hiệu ứng che lấp lõi ngực."
+    ]
+  }
+}

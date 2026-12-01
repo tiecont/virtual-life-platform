@@ -1,0 +1,38 @@
+{
+  "name": "UI · Rarity Card Frames (B / A / S / Limited S)",
+  "prompt": "Create four isolated vertical 3:4 Pet rarity card frames lined up side by side with generous spacing on a flat deep midnight-slate background (#131822) for Aetheria: Soulbound. Differentiate all four tiers through both silhouette craftsmanship and exact canonical trim palette, keeping each center portrait well and bottom name strip completely dark and empty: (1) Rank B (far left): clean chamfered dark-slate bezel with simple matte teal corner ticks (#7FE0D0) and understated single rim; (2) Rank A (second): sculpted beveled frame with angled violet-amethyst side wings (#B9A6F2) and a crisp small top diamond notch; (3) Standard S (third): double-stepped luxury bezel with warm luminous gold corner prisms (#E9C46A) and fine cyan inner hairline (#38BDF8); (4) Limited S (far right): ornate white-gold and pearl-ivory crest (#FFF0BE and #E9C46A) crowning the top edge with twin floating side prism fins and subtle inner light refraction. Negative constraints: no Pet portraits, no rank letters 'B/A/S' drawn on the cards, no text, no stars, and no watermark.",
+  "revision": "57fcf949-2457-43f4-886a-94a3fcc8597d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "collection",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "4 khung dọc tách biệt trên nền #131822",
+    "styleLock": "Luminous Tamer · Power Class Trim Hierarchy",
+    "palette": [
+      "#131822",
+      "#7FE0D0",
+      "#B9A6F2",
+      "#E9C46A",
+      "#FFF0BE",
+      "#38BDF8"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Đúng chuẩn Power Class trong art-bible-mvp-wave1.md: B dùng teal #7FE0D0, A dùng violet #B9A6F2, Standard S dùng vàng #E9C46A, Limited S dùng vương miện ngọc-vàng trắng.",
+    "checklist": [
+      "Cả 4 khung phân biệt rõ bằng cấu trúc viền (silhouette-based trim), không chỉ đổi màu.",
+      "Phần giữa để trống hoàn toàn cho ảnh portrait Pet và thanh tên dưới đáy.",
+      "Đúng tông màu chuẩn: B (#7FE0D0), A (#B9A6F2), S (#E9C46A), Limited S (ngọc-vàng trắng)."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet B · Kilnback (Fire)",
+  "prompt": "Using the attached Humanoid Race Base strictly for rig proportions and limb joint spacing, paint an original 4:3 full-body studio concept plate of Kilnback, a Rank B Fire Pet from Cinder Terraces in Aetheria: Soulbound. Design a stocky humanoid kiln-imp familiar with matte terracotta hide, curved charcoal ceramic shoulder plates, small ridged kiln-horn brows, and an expressive non-human carved mask visage. Pose Kilnback in a clear three-quarter front-facing neutral A-pose with arms held 40 degrees clear of the ribs, sturdy feet at shoulder width, and a short notched ceramic tail clear of the legs centered on a uniform deep neutral charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Apply bright gentle anime-fantasy rendering with upper-left key light, three strong readable values at 128 pixels, expressive oversized non-human creature eyes as the single focal point, and the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E). Keep materials grounded in Rank B craftsmanship without ornamental S-class gold trim. Negative constraints: no human face or bare human skin, no feathered wings, no held weapons, no S-class gold regalia, no environment scenery, no text, and no watermark.",
+  "revision": "b205168f-2485-4391-9dc8-9c726c229446",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than studio #1A1E28 sạch",
+    "styleLock": "Luminous Tamer · B-Class Fire (cinder-terraces)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#7FE0D0",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-humanoid.png",
+        "label": "Humanoid Race Base",
+        "role": "Tham chiếu khung xương & tỷ lệ khớp rig gốc của Kilnback"
+      }
+    ],
+    "workflowNotes": "Thuộc bản đồ cinder-terraces (bậc B). Đính kèm base-humanoid.png để giữ đúng tỷ lệ khớp chuẩn 3D/VRM. Tuyệt đối không vẽ mặt người hay vàng hoàng gia bậc S.",
+    "checklist": [
+      "Đúng cấu trúc cơ thể (humanoid demon) và tư thế A-pose/hover rõ chi để đưa vào rig.",
+      "Đúng bảng màu Fire, không dùng vàng trang trí bậc S.",
+      "Nền xám than #1A1E28 sạch, bóng tiếp đất gọn, đọc rõ silhouette ở 128 px."
+    ]
+  }
+}

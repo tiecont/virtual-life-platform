@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Cinderquill 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Cinderquill (Bird A, Fire) in Aetheria: Soulbound, centered inside four equal well-padded quadrants on a uniform matte charcoal background (#1A1E28) with zero grid lines. Design four distinct 32-pixel-legible glyphs echoing Cinderquill's lacquered feather-blade plates and split ember-ribbon tail: (Top-left — Guard): layered lacquered crimson feather-blades fanning forward in a tight shield; (Top-right — Ember Lance): sharp lacquered crimson feather-blade dart streaking diagonally upward-right; (Bottom-left — Ember Solar Flare (Party Shield)): wide curved fan of glowing lacquered feather-blades sheltering three small embers; (Bottom-right — Blazing Descent (Ultimate)): plunging dive-bomb falcon silhouette of molten crimson blades trailing twin fire ribbons. Render with crisp three-value anime-fantasy bevels using the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E) and consistent upper-left lighting. Negative constraints: no grid lines, no slot boxes, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "0a4d7681-15b4-470b-8a98-7b33028d5ba9",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Icons (Cinderquill)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-fire-cinderquill.png",
+        "label": "Cinderquill (Bird A) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Cinderquill: Guard / Ember Lance / Ember Solar Flare (Party Shield) / Blazing Descent (Ultimate).",
+    "checklist": [
+      "4 icon tách bạch trong 4 góc phần tư, không có đường kẻ chia ô.",
+      "Mang dấu ấn hình khối của Cinderquill (lacquered feather-blade plates and split ember-ribbon tail) và đọc rõ ở 32 px.",
+      "Không có chữ viết, số hay viên ngọc bàn cờ."
+    ]
+  }
+}

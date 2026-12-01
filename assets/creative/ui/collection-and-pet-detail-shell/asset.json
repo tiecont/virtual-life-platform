@@ -1,0 +1,37 @@
+{
+  "name": "UI · Pet Collection & Detail Workspace Shell",
+  "prompt": "Design a clean 16:9 static Pet Collection and Detail interface shell for Aetheria: Soulbound in beveled midnight-blue (#1F2735), cyan (#38BDF8), and warm-gold (#ECC987) UI craftsmanship over a deep slate studio backdrop (#131822). Divide the layout clearly: on the left forty-five percent, place an atmospheric dark-indigo Pet showcase stage with a softly lit circular stone-and-prism pedestal at bottom and an open empty header banner above. On the right fifty-five percent, build a structured panel housing a top row of six blank circular element filter sockets, a clean four-slot grid for square skill cards, an empty horizontal XP progression bar rail, and two quiet blank sub-panes below for stats and upgrade action buttons. Maintain crisp bevel edges, balanced negative space, and clean empty control interiors throughout. Negative constraints: no Pets, no element icons inside filter sockets, no skill art, no numbers, no text, and no watermark.",
+  "revision": "aae05344-99ad-4512-8ee2-2c09f3c5d976",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "collection",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Khung giao diện 16:9 tách nền sạch",
+    "styleLock": "Luminous Tamer · Midnight Blue & Gold/Cyan UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#ECC987",
+      "#38BDF8",
+      "#94A3B8"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Khung màn hình Bộ sưu tập & Chi tiết Pet: cột trái rộng hiển thị Pet trên bệ đứng, bên phải chia 6 ô lọc hệ, 4 ô kỹ năng và bảng chỉ số trống.",
+    "checklist": [
+      "Không gian trưng bày Pet bên trái rộng thoáng, có ánh sáng nền dịu.",
+      "6 ô lọc nguyên tố và 4 ô kỹ năng đều để trống cho icon runtime.",
+      "Không có tên Pet, chỉ số HP/ATK hay chữ mẫu."
+    ]
+  }
+}

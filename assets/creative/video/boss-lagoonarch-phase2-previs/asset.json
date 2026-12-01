@@ -1,0 +1,37 @@
+{
+  "name": "Flow · Boss Lagoonarch Phase 2 Awakening Previs",
+  "prompt": "Using the attached Lagoonarch Boss reference as the exact visual model, generate a 16:9 fixed-camera 2.5D Phase 2 awakening previs facing left on a calm dark charcoal studio stage (#1A1E28). Keep Lagoonarch's heavy-bottomed abyssal-navy tide skirt firmly grounded throughout: begin in its poised Phase 1 stance (1.0s), draw its coral-antler arch inward in heavy anticipation (0.8s), unfurl its pearl-trimmed mantle fins outward with a restrained mint caustic rim flare along the coral arch and chest pearl core (1.2s), then hold the awakened Phase 2 silhouette cleanly (1.5s). Preserve exact anatomy, negative-space arch gaps, and non-human masked visage with zero camera shake. Negative constraints: no player Pets, no Match-3 board, no UI banners, no text, and no screen-filling water blur.",
+  "revision": "3ea1ee6e-6bfd-49bf-b1e0-1c750052e2a6",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P2",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs tham chiếu chuyển động (không dùng trực tiếp thay animation skeletal nếu chưa qualify)",
+    "styleLock": "Luminous Tamer · Fixed-Camera Flow Previs",
+    "palette": [
+      "#1A1E28",
+      "#E9C46A",
+      "#40C9E8",
+      "#7FEBD3",
+      "#000000"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-lagoonarch.png",
+        "label": "Lagoonarch Master",
+        "role": "Bắt buộc đính kèm để Flow giữ đúng hình dáng Boss"
+      }
+    ],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video tạo ra làm bản tham chiếu timing/camera/VFX trước khi diễn hoạt xương chính thức trong Blender/Unity.",
+    "checklist": [
+      "Góc máy cố định rõ ràng, nhân vật không bị méo tay/đầu khi chuyển động.",
+      "Đủ 3 nhịp chuyển động: Chuẩn bị (Anticipation) → Đỉnh điểm (Impact) → Hồi về (Recovery).",
+      "Không phát sinh chữ, UI hay nhân vật lạ."
+    ]
+  }
+}

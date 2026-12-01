@@ -1,0 +1,36 @@
+{
+  "name": "Map · Lantern Necropolis Selection Key Art",
+  "prompt": "Paint a 16:9 map-selection key art illustration for Lantern Necropolis in Aetheria: Soulbound's gentle luminous anime-fantasy style. Compose a serene moonlit sanctuary of tall bone-ivory bell colonnades curving up toward a grand suspended lantern arch floating above still mist-veiled stone terraces. Contrast deep smoked-violet shadows (#241A3B) with folded twilight silk banners (#6C4BD6), pale lavender stonework (#B9A6F2), and tiny jewel-like cyan-mint lantern cores (#7FEBD3) casting soft rim light along the bell arches. Keep the mood wistful, sacred, and painterly rather than grim, with three crisp value masses readable at thumbnail scale and a calm darkened lower quarter for UI titles. Negative constraints: no characters, no monsters, no UI controls, no text, and no watermark.",
+  "revision": "bb0fa7e3-be9a-4073-87ee-1ca7baedbcc0",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9, 25% dưới cùng tối dịu cho UI",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/lantern-necropolis.png",
+        "label": "Lantern Necropolis Current",
+        "role": "Bản đồ hiện tại trong Unity"
+      }
+    ],
+    "workflowNotes": "Dùng làm ảnh nền toàn màn hình khi người chơi chọn bản đồ Lantern Necropolis. Công trình biểu tượng phải nhận ra rõ ngay khi thu nhỏ.",
+    "checklist": [
+      "Công trình biểu tượng (landmark) nổi bật, bố cục 3 lớp sáng-trung-tối rõ.",
+      "Phần đáy 25% tối và tĩnh để hiển thị tên map và nút chọn ải.",
+      "Không có nhân vật, quái vật, chữ hay khung UI."
+    ]
+  }
+}

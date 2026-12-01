@@ -1,0 +1,42 @@
+{
+  "name": "Artifact · Mistquill Rune",
+  "prompt": "Paint one isolated 1:1 original equipment icon for rune-mistquill, a canonical rune Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center an upright sleek sea-glass diamond talisman (#0C2C4A and #1B72C9) carved with a single flowing feather-wave crest in bright cyan enamel (#40C9E8) and pale mint pearl inlay (#A8F2DE), tipped with a tiny silver-cyan quill finial. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.",
+  "revision": "25c9f505-89c3-41b4-adf9-569baa691311",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "items",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 đồng nhất, chừa lề ~15%",
+    "styleLock": "Luminous Tamer · 32px Readable Artifact Icon",
+    "palette": [
+      "#1A1E28",
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/items/artifact_rune.png",
+        "label": "Generic Rune Icon",
+        "role": "Tham chiếu bố cục thẻ/bia Rune 1:1"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Icon cho trang bị RUNE (rune-mistquill). Sau khi tạo hãy thu nhỏ xem thử ở 32×32 px để chắc chắn hình khối trung tâm vẫn sắc nét.",
+    "checklist": [
+      "Vật phẩm nằm chính giữa, chừa biên ~15% để cắt khung vuông sạch.",
+      "Hình khối phân biệt rõ với các món cùng khe, đọc nét ở 32 px.",
+      "Không có khung viền, số lượng, chữ hay bóng đổ cắt mép."
+    ]
+  }
+}

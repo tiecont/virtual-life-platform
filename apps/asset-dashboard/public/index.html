@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aetheria · Asset Dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><p class="brand">AETHERIA · SOULBOUND</p><h1>Asset Dashboard</h1></div>
+    <a href="/archive/14_REVIEW/production.html">Thư viện sản xuất cũ ↗</a>
+  </header>
+  <main>
+    <aside>
+      <div class="section-title"><h2>Thư viện</h2><button type="button" id="create">Tạo prompt asset</button></div>
+      <label for="search">Tìm asset</label>
+      <input id="search" type="search" placeholder="Tên, đường dẫn hoặc từ khoá prompt">
+      <div class="filter-bar">
+        <select id="folder-filter" aria-label="Lọc theo thư mục">
+          <option value="">Tất cả thư mục</option>
+        </select>
+        <select id="status-filter" aria-label="Lọc theo trạng thái ảnh">
+          <option value="all">Mọi trạng thái</option>
+          <option value="no-image">Chưa có ảnh</option>
+          <option value="pending">Chờ đồng bộ S3</option>
+          <option value="synced">Đã xác minh trên S3</option>
+        </select>
+      </div>
+      <p id="list-count" class="hint"></p>
+      <ul id="asset-list"></ul>
+    </aside>
+    <section class="editor">
+      <div class="section-title">
+        <h2 id="editor-title">Tạo prompt asset</h2>
+        <div class="title-actions">
+          <a id="open-provider" class="btn-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Mở Gemini ↗</a>
+          <button type="button" id="copy">Sao chép prompt</button>
+        </div>
+      </div>
+      <div id="meta-panel" class="meta-panel" hidden>
+        <p id="meta-status-note" class="status-note" hidden></p>
+        <div id="meta-pills" class="meta-pills"></div>
+        <div id="meta-palette-wrap" class="meta-block" hidden>
+          <span class="meta-label">Bảng màu chuẩn</span>
+          <div id="meta-palette" class="swatch-row"></div>
+        </div>
+        <div id="meta-refs-wrap" class="meta-block" hidden>
+          <span class="meta-label">Ảnh tham chiếu cần đính kèm vào Gemini</span>
+          <div id="meta-refs" class="ref-grid"></div>
+        </div>
+        <div id="meta-workflow-wrap" class="meta-block" hidden>
+          <span class="meta-label">Hướng dẫn tạo trên Gemini</span>
+          <p id="meta-workflow" class="hint"></p>
+        </div>
+        <div id="meta-checklist-wrap" class="meta-block" hidden>
+          <span class="meta-label">Checklist duyệt ảnh trước khi lưu</span>
+          <ul id="meta-checklist" class="checklist"></ul>
+        </div>
+      </div>
+      <form id="asset-form">
+        <div id="destination">
+          <label for="folder">Thư mục lưu</label>
+          <div class="row"><select id="folder" name="folder"></select><button type="button" id="add-folder">Tạo thư mục con</button></div>
+          <label for="asset-id">ID asset</label>
+          <input id="asset-id" name="id" maxlength="64" pattern="[a-z0-9][a-z0-9_\-]{0,63}" required placeholder="Ví dụ: fire-boss-portrait">
+        </div>
+        <label for="name">Tên asset</label>
+        <input id="name" name="name" maxlength="200" required>
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" name="prompt" rows="14" maxlength="25000" required placeholder="Nhập prompt của bạn"></textarea>
+        <p id="prompt-stats" class="hint"></p>
+        <label for="image" id="image-label">Ảnh tải lên (tuỳ chọn)</label>
+        <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp">
+        <p class="hint" id="image-hint">PNG, JPEG hoặc WebP · tối đa 20 MiB</p>
+        <div id="current" hidden>
+          <img id="preview" alt="Ảnh hiện tại" hidden>
+          <p id="image-path" class="path"></p>
+          <p id="s3-key" class="path"></p>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary" id="submit">Lưu và đồng bộ S3</button>
+          <button type="button" id="retry" hidden>Đồng bộ lại S3</button>
+        </div>
+      </form>
+      <p role="status" id="message"></p>
+    </section>
+  </main>
+  <dialog id="folder-dialog">
+    <form id="folder-form">
+      <h2>Tạo thư mục con</h2>
+      <p id="folder-parent" class="path"></p>
+      <label for="folder-name">Tên thư mục</label>
+      <input id="folder-name" name="name" maxlength="64" pattern="[a-z0-9][a-z0-9_\-]{0,63}" required>
+      <div class="actions"><button type="submit" class="primary">Tạo thư mục</button><button type="button" id="cancel-folder">Đóng</button></div>
+      <p role="status" id="folder-message"></p>
+    </form>
+  </dialog>
+</body>
+</html>

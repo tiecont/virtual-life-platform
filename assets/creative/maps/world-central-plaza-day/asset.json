@@ -1,0 +1,38 @@
+{
+  "name": "World · Central Plaza Social Hub (Daylight)",
+  "prompt": "Paint an expansive 16:9 daylight 3D social-hub concept vista of Central Plaza for Aetheria: Soulbound in gentle luminous anime-fantasy style. View from an elevated third-person promenade overlooking a sunlit warm carved limestone plaza (#EBC48A) anchored by a circular paired-prism fountain basin shimmering with wet cyan enamel water (#40C9E8) and pale mint caustic rings (#A8F2DE). Clearly delineate walkable stone paths and low planter terraces radiating toward distinct regional travel gates—a warm kiln-ceramic terrace arch (#D8332A) on the left ridge and an ivory-prism lookout colonnade (#FFF0BE) ahead—giving 3D environment artists crisp modular landmarks and navigation readability. Light firmly with clear morning sun from the upper left, crisp shadow grounding (#131822 cool slate accents), and warm airy atmosphere. Negative constraints: no player avatars, no Pets, no UI overlays, no floating sign text, no combat elements, and no watermark.",
+  "revision": "60d69301-a7b5-47df-835d-042964b94215",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 cảnh quan quảng trường trung tâm ban ngày",
+    "styleLock": "Luminous Tamer · 3D Social Hub Concept",
+    "palette": [
+      "#EBC48A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#A8F2DE",
+      "#D8332A",
+      "#131822"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/tideglass-lagoon.png",
+        "label": "Tideglass Material Reference",
+        "role": "Tham chiếu chất liệu đá vôi sáng & nước men ngọc"
+      }
+    ],
+    "workflowNotes": "Central Plaza dùng góc nhìn 3D (world exploration & social scene). Phải thấy rõ trục đi lại, đài phun nước/kênh trung tâm và các cổng vùng đất để làm landmark định hướng.",
+    "checklist": [
+      "Trục đường đá vôi và lối đi 3D thông thoáng, dễ hình dung luồng di chuyển.",
+      "Có cổng dẫn sang Cinder Terraces (gạch nung) và kênh nước Tideglass Lagoon.",
+      "Không có nhân vật, bong bóng chat, UI hay chữ viết."
+    ]
+  }
+}

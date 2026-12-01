@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Light Combat 2x2 Effect Kit",
+  "prompt": "Paint an isolated 1:1 2-by-2 anime-fantasy Light combat VFX asset sheet centered over a pure solid pitch-black background (#000000) for clean additive extraction in Unity. Separate four crystalline effects cleanly across equal quadrants with generous dark padding: (Top-left, Prism Gather): bounded rays of warm champagne-ivory (#FFF0BE and #E9CFA0) and cool sky-cyan (#6FD3FF) converging into a crisp four-point star focal; (Top-right, Ray Lance): a slender razor-clean prism spear of pearl-gold light framed by crisp triangular crystal facets moving horizontally right; (Bottom-left, Dawn Cleanse Burst): a symmetrical geometric burst of faceted diamond shards, soft antique-gold bloom (#5A4726 edge falloff), and crisp cyan refraction lines; (Bottom-right, Halo Aura): an upright elliptical dawn-prism halo ring with floating triangular pearl facets around a completely empty interior. Keep shapes sharp and faceted so they never blow out into flat white blobs. Negative constraints: no angels, no characters, no crosses or religious symbols, no grid lines, no text, and no watermark.",
+  "revision": "77714ebd-46ed-451e-8bed-0ee93879720c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền đen thuần #000000 (Additive / Screen blend)",
+    "styleLock": "Luminous Tamer · Light VFX 2x2 Sheet",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Lưới 2×2 sạch trên nền #000000 để cắt thành 4 sprite VFX riêng (Charge, Lance, Burst, Aura) trong Unity. Không để các góc chạm mép.",
+    "checklist": [
+      "Nền đen phẳng đồng nhất, không có đường kẻ chia 4 ô.",
+      "Mỗi ô nằm gọn trong góc phần tư của mình với khoảng đệm xung quanh.",
+      "Không vẽ kèm nhân vật, vũ khí hay chữ."
+    ]
+  }
+}

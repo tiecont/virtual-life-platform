@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Lagoonarch Telegraph & Signature VFX",
+  "prompt": "Paint an isolated 16:9 standalone Boss signature VFX sheet for Lagoonarch (Water Warden) over a pure flat pitch-black background (#000000) for clean Unity additive compositing, containing three clearly separated effects with wide padding: (Left — Telegraph Warning Ring): an elliptical abyssal-navy (#09192F) and lustrous pearl (#F5EFE6) tideglass warning ring etched with crisp mint caustic arcs (#A8F2DE). (Top-right — Signature Attack Wave): a towering horizontal breaking crescent wave crest of glassy cyan enamel (#40C9E8) and foaming mint teeth sweeping right-to-left. (Bottom-right — Phase 2 Awakening Flare): an ascending spiral crown of sea-pearl droplets (#F5EFE6) and cerulean tidal ribbons (#1B72C9) framing an empty central Boss space. Render with crisp hand-painted anime-fantasy shapes and exact Warden rare-accent contrast so warning telegraphs never obscure Match-3 board tiles or HP bars. Negative constraints: no Boss body or creature, no UI warning text, no exclamation marks, no divider lines, and no watermark.",
+  "revision": "28072499-0320-47c1-9e92-c66cb1fc5d15",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "3 hiệu ứng tách lập trên nền #000000 (Additive)",
+    "styleLock": "Luminous Tamer · Boss Signature VFX (Lagoonarch)",
+    "palette": [
+      "#000000",
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#09192F",
+      "#F5EFE6"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-lagoonarch.png",
+        "label": "Lagoonarch Master Concept",
+        "role": "Lấy đúng bảng màu hiếm và motif của Boss"
+      }
+    ],
+    "workflowNotes": "Gồm 3 hiệu ứng đặc trưng của Lagoonarch: (1) Vòng cảnh báo dưới sàn trước đòn đánh, (2) Luồng đòn đánh từ phải qua trái, (3) Hào quang thức tỉnh Phase 2.",
+    "checklist": [
+      "Cả 3 hiệu ứng tách nhau rõ trên nền đen #000000, không chạm mép.",
+      "Luồng đòn đánh hướng từ phải sang trái (từ Boss sang đội hình ta).",
+      "Không vẽ kèm thân Boss hay chữ cảnh báo."
+    ]
+  }
+}

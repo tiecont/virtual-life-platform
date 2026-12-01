@@ -1,0 +1,41 @@
+{
+  "name": "Map · Stormcoil Fields Battle Backdrop (Electric)",
+  "prompt": "Paint an original 16:9 fixed side-on 2.5D Pet Arena battle background for Stormcoil Fields in gentle luminous anime-fantasy style. At lower left, place a firm wind-swept reed platform with stone-anchored timber planks facing a wider dry landing at lower right, giving each side clear actor footing and an uncluttered silhouette zone behind its combatant. Beyond the right landing rises the radial storm-crown mast with stacked ceramic insulators, crow-step pylons, and a small wind vane, while a low lacquered copper coil fence (#F2A93B) sweeps across the distant golden reed hills. Use soft late-afternoon mist and gently bent amber grass (#FFE066 highlights against deep plum-slate #2B1B33 shadows) to keep the central two-fifths low in contrast for the Match-3 board. Place a single restrained fork of violet static (#7A5CFF) high near the right mast only—never across the center sky. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no UI, no text, and no watermark.",
+  "revision": "5887af79-593d-48af-9f51-e34a9723cf9c",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 nền chiến trường 2.5D góc máy cố định",
+    "styleLock": "Luminous Tamer · Fixed 2.5D Battle Composition",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/stormcoil-fields.png",
+        "label": "Stormcoil Fields Current",
+        "role": "Bản đồ hiện tại trong Unity"
+      },
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Contrast Guide",
+        "role": "Kiểm tra vùng trung tâm giữ tương phản thấp cho bàn cờ"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh map hiện tại của Stormcoil Fields để giữ đúng DNA cảnh quan. Vùng 40% giữa màn hình phải êm và tối/dịu để bàn cờ Match-3 nổi bật.",
+    "checklist": [
+      "Hai bệ đứng trái (Pet ta) và phải (Boss) rõ ràng, vững chãi.",
+      "Khoảng 40% chính giữa đủ dịu, ít chi tiết gắt để không chọi viên ngọc bàn cờ.",
+      "Không vẽ bàn cờ Match-3, nhân vật, Boss hay HUD vào tranh."
+    ]
+  }
+}

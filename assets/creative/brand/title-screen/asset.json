@@ -1,0 +1,39 @@
+{
+  "name": "Brand · Six-Element Horizon Title Screen",
+  "prompt": "Paint a breathtaking 16:9 wide establishing panorama for the title screen of Aetheria: Soulbound in gentle luminous anime-fantasy style. Frame a sweeping elevated vista at dawn looking across a serene central basin where all six elemental realms meet along the distant horizon: warm kiln-stone terraces with faint ember glow (#D8332A) on the far left ridge, a calm aquamarine tidal lagoon (#40C9E8) curving across the foreground-left shore, amber reed hills with tiny copper storm-vanes (#F2A93B) beyond, misty lavender lantern colonnades (#B9A6F2) nestled in a twilight valley, stepped ochre chalk cliffs (#EBC48A) grounding the right flank, and an ivory-pearl dawn prism sanctuary (#FFF0BE) catching the rising sun on the central-right crest. Keep the upper-center forty-five percent of the sky an open, tranquil twilight-indigo expanse (#131822 fading into soft morning gold) with gentle drifting clouds so a separate title wordmark and Start button read effortlessly over it. Paint with crisp anime key-art silhouettes, soft painterly gradients, upper-left morning rim light, and three clear atmospheric depth planes readable even at thumbnail size. Negative constraints: no text, no logo, no UI buttons, no characters, no monsters, no watermark, and no photorealistic noise.",
+  "revision": "cd2216f1-8d1b-4a37-9308-bd4ff363a2d2",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "brand",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 cảnh quan toàn màn hình",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#131822",
+      "#D8332A",
+      "#40C9E8",
+      "#F2A93B",
+      "#B9A6F2",
+      "#EBC48A",
+      "#FFF0BE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Màn hình tiêu đề sẽ đặt logo và nút Start vào khoảng trời xanh tối ở 45% phía trên giữa—hãy đảm bảo vùng này thật thoáng và ít chi tiết.",
+    "checklist": [
+      "Vùng trời trung tâm phía trên thoáng, tương phản thấp để đặt logo rõ ràng.",
+      "Đủ 6 dấu ấn vùng đất (Lửa, Nước, Sét, Hồn, Đất, Ánh Sáng) hoà quyện tự nhiên.",
+      "Không có nhân vật, thú cưng, chữ viết hay nút bấm vẽ sẵn trên ảnh."
+    ]
+  }
+}

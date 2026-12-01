@@ -1,0 +1,38 @@
+{
+  "name": "Bird A · Tidewren (Water)",
+  "prompt": "Using the attached Tidewren bird reference as the exact visual model, paint a 4:3 full-body studio master concept of Tidewren, an A-class Water Bird Pet in Aetheria: Soulbound, centered on a deep neutral charcoal studio backdrop (#1A1E28) with a soft contact shadow. Depict a tall graceful coastal heron with clean leg separation, built with broad translucent fan membranes stretched over slender ivory-coral ribs (non-feathered), and distinguished by sculpted pearl head crest, cyan-glass beak, and trailing water ribbons. Stage a crisp three-quarter grounded or poised hover stance with wing roots, beak, legs, and tail cleanly separated so every anatomical plane reads clearly for 3D rigging and at 128-pixel thumbnail scale. Render in bright anime-fantasy key-art craftsmanship with upper-left key lighting, expressive avian eyes, and the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) without S-class royal gold over-ornament. Negative constraints: no human face, no held weapons or props, no scenery, no text, and no watermark.",
+  "revision": "bc1577d8-01cc-43c8-a6ce-3b00aacc7de6",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than #1A1E28 sạch để đưa vào 3D",
+    "styleLock": "Luminous Tamer · A-Class Bird Family (Water)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/bird-water-tidewren.png",
+        "label": "Tidewren Bird Reference",
+        "role": "Giữ nguyên cơ chế cánh chim gốc"
+      }
+    ],
+    "workflowNotes": "Tuân thủ art-bible-families-dragon-bird.md: mỗi loài chim có cấu trúc cánh riêng biệt rõ ràng, chân và gốc cánh tách sạch cho rig.",
+    "checklist": [
+      "Cấu trúc cánh đúng theo thiết kế đặc trưng (tấm giáp/vây/lưỡi sét/vải/đá/kính).",
+      "Gốc cánh và chân tách khỏi thân rõ ràng, dễ rig.",
+      "Không có mặt người, không cầm vũ khí, không nền cảnh."
+    ]
+  }
+}

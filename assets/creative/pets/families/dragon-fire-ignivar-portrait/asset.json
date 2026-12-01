@@ -1,0 +1,38 @@
+{
+  "name": "Dragon S · Ignivar Card Portrait (Fire)",
+  "prompt": "Using the attached Ignivar concept as the exact visual model, paint a hero-grade 3:4 vertical upper-body card portrait of Ignivar, a S-class Fire species in Aetheria: Soulbound. Frame its head, neck, shoulders, and upper wing/fin construction clearly: draconic forge-drake head with chimney-horn crown, glowing lava-glass brow ridge, heavy obsidian kiln-plate shoulder fans (non-feathered), and fierce amber dragon eyes. Pose in a dynamic three-quarter turn with upper-left key lighting, crisp painted anime-fantasy silhouettes, three strong value tiers, and the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E). No human face; keep head strictly draconic/avian. Include restrained S-class gold trim (#E9C46A). Set over a clean deep charcoal studio backdrop (#1A1E28) with subtle elemental rim light and generous headroom/bottom margin for a card bezel. Negative constraints: no human face, no default feathered bird wings unless specified, no held weapons, no card border, no text, and no watermark.",
+  "revision": "1fc5e954-41a5-4d7e-8f3e-b5b907a10b5d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · Dragon S Portrait (Fire)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/dragon-fire-ignivar.png",
+        "label": "Ignivar (Dragon S) Reference",
+        "role": "Bắt buộc đính kèm để giữ chuẩn thiết kế loài gốc"
+      }
+    ],
+    "workflowNotes": "Đính kèm dragon-fire-ignivar.png. Giữ nguyên đầu rồng/chim (tuyệt đối không biến thành mặt người) và cơ chế cánh đặc trưng.",
+    "checklist": [
+      "Đúng cấu trúc đầu & cánh đặc trưng của Ignivar (obsidian kiln-plate wing fans and chimney-horn crown).",
+      "Không có mặt người, không có vũ khí cầm tay.",
+      "Chừa khoảng trống thoáng trên-dưới để ghép khung thẻ bài 3:4."
+    ]
+  }
+}

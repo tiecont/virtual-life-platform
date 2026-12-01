@@ -1,0 +1,37 @@
+{
+  "name": "UI · Combat Defeat Dusk Backdrop",
+  "prompt": "Paint a quiet, dignified 16:9 static Defeat screen backdrop for Aetheria: Soulbound in gentle anime-fantasy style. Compose a tranquil twilight horizon under deep indigo and muted plum clouds (#131822 and #241A3B), with soft silver-lavender mist (#B9A6F2 and #94A3B8) drifting gently over calm distant water and quiet stone silhouettes. Reserve a broad, serene, low-contrast midnight-slate center zone (#1F2735 atmosphere) with restrained silver-slate corner framing for runtime Retry and Return buttons. Include a few sparse, slowly fading pale-gold and lavender embers drifting downward without harsh contrast or visual clutter. Keep the lighting cool and restorative rather than grim. Negative constraints: no text, no 'DEFEAT' lettering, no numbers, no characters, no defeated creatures, no gore, no cracked glass over the center, and no watermark.",
+  "revision": "923b732b-ef5a-483e-9b7a-6843453e6442",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "ui",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080+",
+    "background": "Full-bleed 16:9 màn hình thất bại êm dịu",
+    "styleLock": "Luminous Tamer · Gentle Anime Fantasy",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#241A3B",
+      "#B9A6F2",
+      "#94A3B8"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Tông hoàng hôn trầm lắng, không u ám hay bạo lực; chừa khoảng giữa thoáng cho nút Thử lại và Rút lui.",
+    "checklist": [
+      "Không khí hoàng hôn dịu nhẹ, sang trọng, đúng chất anime fantasy.",
+      "Vùng trung tâm sạch sẽ để hiển thị bảng tóm tắt và 2 nút điều hướng.",
+      "Không có chữ 'DEFEAT', không có máu me hay nhân vật gục ngã."
+    ]
+  }
+}

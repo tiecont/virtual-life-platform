@@ -1,0 +1,39 @@
+{
+  "name": "UI · Battle Loot Shelf & Combat Number Style",
+  "prompt": "Create a 16:9 two-part combat UI and typography reference sheet on a uniform deep midnight-slate background (#131822). In the upper half, render an isolated horizontal battle reward tray in beveled midnight-blue armor (#1F2735) with warm gold corners (#ECC987), containing four cleanly separated empty square loot slot frames with subtle cyan inner rims (#38BDF8) and a slim summary shelf below. In the lower half, present four isolated combat floating-number glyph treatments aligned in a neat horizontal row on pure #131822 for font-styling reference only: (1) '128' in crisp pale-ivory sans-serif with a tight dark slate outline for normal damage; (2) '450' in bold angled warm-gold to vermilion gradient (#FFF0BE to #FF7A3D) with a subtle spark bevel for critical hits; (3) '+85' in clean soft mint-jade (#4FC79A) with gentle outer edge crispness for healing; (4) 'x4' in bright electric cyan (#38BDF8) with crisp geometric slant for board combo multipliers. Negative constraints: no items inside the upper slots, no extra words like 'CRIT' or 'HEAL', no characters, no End Turn buttons, and no watermark.",
+  "revision": "6dedaad2-412c-4cf3-bcfb-1f85bb311d1f",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "combat",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Nền tối phẳng #131822 tách thành 2 khu rõ ràng",
+    "styleLock": "Luminous Tamer · Clean UI & Combat Readability",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#FFF0BE",
+      "#FF7A3D",
+      "#4FC79A",
+      "#38BDF8",
+      "#ECC987"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat Top HUD",
+        "role": "Tham chiếu chất liệu xanh đêm, viền cyan và góc vàng nhẹ"
+      }
+    ],
+    "workflowNotes": "Mục này gồm khay phần thưởng trống (trên) và 4 mẫu chữ số sát thương/chữa trị/combo mẫu ở dưới để artist/UI làm font shader trong Unity.",
+    "checklist": [
+      "Khay loot và 4 ô vật phẩm ở nửa trên hoàn toàn trống rỗng.",
+      "Nửa dưới chỉ hiển thị đúng 4 cụm số mẫu: 128, 450, +85, x4.",
+      "Độ tương phản từng kiểu số khác biệt rõ: thường, chí mạng, hồi máu, combo."
+    ]
+  }
+}

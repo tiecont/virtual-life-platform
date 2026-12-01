@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Stormdiadem (Stormcoil Fields Warden) Phase 2 Awakening",
+  "prompt": "Using the attached Stormdiadem reference as the exact body and silhouette base, paint Stormdiadem's Phase 2 Awakened Boss form facing left in a 4:3 studio plate on deep charcoal (#1A1E28). Keep the exact grounded lower coil mass, flanking copper-coil arms, and non-human porcelain-plum head plate, while flaring the radial chrome diadem segments (#CBD5E1) outward slightly along clear radial axes. Channel crisp high-contrast arcs of deep storm-violet (#4C2A85 and #7A5CFF) and bright amber filament light (#FFE066) cleanly between the insulator tips and chest core, leaving the negative-space gaps inside the diadem open and unmistakable. Use upper-left key lighting and three strong value tiers readable at 512 px. Negative constraints: no human face, no held weapon, no blinding screen lightning, no background landscape, no text, and no watermark.",
+  "revision": "d6f6dc59-b0a3-40ef-a941-50e1c2984e10",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#2B1B33",
+      "#F2A93B",
+      "#FFE066",
+      "#7A5CFF",
+      "#CBD5E1",
+      "#4C2A85",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-stormdiadem.png",
+        "label": "Stormdiadem Master Concept",
+        "role": "Giữ đúng vòng hào quang hướng tâm & tay cuộn đồng"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh Key Art vừa tạo (hoặc concept gốc) của Stormdiadem (Stormcoil Fields Warden) để giữ nguyên hình dáng cơ sở, chỉ mở rộng hào quang/vòm ở Phase 2.",
+    "checklist": [
+      "Giữ nguyên hình thể và bộ phận gốc của Key Art, không biến dạng thành loài khác.",
+      "Thể hiện rõ cơ chế mở/kích hoạt Phase 2 và màu hiếm đặc trưng của Boss.",
+      "Hào quang vẫn gọn trong biên (≤ 15%), silhouette vẫn đọc nét ở 512 px."
+    ]
+  }
+}

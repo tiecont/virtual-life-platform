@@ -1,0 +1,45 @@
+{
+  "name": "Boss · Pyrecrown (Cinder Terraces Warden) Key Art",
+  "prompt": "Paint a hero-grade 4:3 full-body side-on action-ready Boss key art plate of Pyrecrown, the Cinder Terraces Warden, facing left on a uniform deep charcoal studio backdrop (#1A1E28) with a soft grounded contact shadow. Using the attached Pyrecrown reference as the exact anatomical model, depict a massive, wide-stanced low caldera quadruped beast (1.8x to 2.4x Pet scale, heavy grounded mass) crowned with an unmistakable ring of six curved chimney-horn vents framing its upper back and head with two clear negative-space breaks. Render its sculpted armor plates in matte volcanic obsidian (#141016) and deep kiln ceramic (#4A1410 and #D8332A), joined by glowing heat seams (#FF7A3D) and restrained white-gold ceremonial inlay (#F6E7B8) around its central furnace chest core—its single bright focal light. Keep elemental ember plumes rim-confined (under 15% area) and never obscure its expressive non-human beast eyes or chest core. Negative constraints: no human face, no mechanical pistons, no held weapons, no environment scenery, no UI, no text, and no watermark.",
+  "revision": "82127599-742a-4586-9683-a0cd9be63f98",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#141016",
+      "#F6E7B8",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown Master Concept",
+        "role": "Giữ nguyên hình dáng low caldera beast & 6 sừng ống khói"
+      },
+      {
+        "path": "01_REFERENCES/current-portraits/cinder-terraces-warden.png",
+        "label": "Warden Portrait Hiện Tại",
+        "role": "Tham chiếu nhận diện trong game"
+      }
+    ],
+    "workflowNotes": "Đính kèm concept gốc của Pyrecrown (Cinder Terraces Warden). Đảm bảo Boss quay mặt sang trái (hướng về đội hình người chơi), đứng vững trên mặt đất và giữ hào quang ≤ 15% diện tích.",
+    "checklist": [
+      "Quay mặt sang trái, tỷ lệ đồ sộ (1.8–2.4× Pet thường), phần đế nặng vững.",
+      "Giữ nguyên khung vòm đặc trưng và 2 khoảng trống âm (negative space).",
+      "Không có mặt người, không cầm vũ khí, không có chữ hay hiệu ứng che lấp lõi ngực."
+    ],
+    "statusNote": "Pyrecrown đang tạm dừng sản xuất theo quyết định owner (ưu tiên Private Rank B pilot). Giữ prompt để tham khảo/chuẩn bị."
+  }
+}

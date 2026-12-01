@@ -1,0 +1,44 @@
+{
+  "name": "Boss · Lagoonarch (Tideglass Lagoon Warden) Key Art",
+  "prompt": "Paint a hero-grade 4:3 full-body side-on action-ready Boss key art plate of Lagoonarch, the Tideglass Lagoon Warden, facing left on a uniform deep charcoal studio backdrop (#1A1E28) with a soft wet ground reflection shadow. Following the attached Lagoonarch reference, depict a sovereign heavy-bottomed oceanic guardian anchored by a broad pleated tide-skirt base and crowned by an overarching branching coral-antler arch with two deliberate negative-space windows framing its upper silhouette. Craft its outer shell in abyssal navy wet enamel (#09192F and #0C2C4A), layered cerulean reef plates (#1B72C9), translucent cyan sea-glass fins (#40C9E8), and lustrous sea-pearl crest inlay (#F5EFE6) around its single glowing aquamarine chest-pearl core (#A8F2DE). Keep its non-human masked face serene and expressive, lit from the upper left so every sculpted pleat reads cleanly at 512 px. Negative constraints: no human face, no trident or held weapon, no merfolk tail clichés, no background scenery, no text, and no watermark.",
+  "revision": "2d94ddf2-7cf7-40dd-aea4-f2caa47cb2b6",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#09192F",
+      "#F5EFE6",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-lagoonarch.png",
+        "label": "Lagoonarch Master Concept",
+        "role": "Giữ đúng vòm san hô & vạt sóng nặng đáy"
+      },
+      {
+        "path": "01_REFERENCES/current-portraits/tideglass-lagoon-warden.png",
+        "label": "Warden Portrait Hiện Tại",
+        "role": "Tham chiếu nhận diện trong game"
+      }
+    ],
+    "workflowNotes": "Đính kèm concept gốc của Lagoonarch (Tideglass Lagoon Warden). Đảm bảo Boss quay mặt sang trái (hướng về đội hình người chơi), đứng vững trên mặt đất và giữ hào quang ≤ 15% diện tích.",
+    "checklist": [
+      "Quay mặt sang trái, tỷ lệ đồ sộ (1.8–2.4× Pet thường), phần đế nặng vững.",
+      "Giữ nguyên khung vòm đặc trưng và 2 khoảng trống âm (negative space).",
+      "Không có mặt người, không cầm vũ khí, không có chữ hay hiệu ứng che lấp lõi ngực."
+    ]
+  }
+}

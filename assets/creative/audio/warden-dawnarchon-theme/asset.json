@@ -1,0 +1,29 @@
+{
+  "name": "Audio · Warden Dawnarchon Boss Theme",
+  "prompt": "Compose an original instrumental Warden Boss theme for Aetheria: Soulbound (Audio · Warden Dawnarchon Boss Theme), targeting a 60 to 90 second loopable arrangement at 126 BPM in Bb Lydian. Open with luminous glockenspiel and harp prism chimes introducing Aetheria's rising-fourth call in radiant clarity, then ascend into an awe-inspiring second-phase celestial climax uniting soaring trumpet fanfares, sweeping full string runs, and crisp orchestral timpani with a clean loop-ready tail. Keep crisp separation across orchestral voices, clean acoustic headroom without harsh distortion or heavy brickwall compression, and a well-defined opening bar and clean sustained tail for looping in Unity. Negative constraints: strictly NO vocals, NO choral words or chanting, NO spoken narration, NO sound effects, NO recognizable third-party melodies, and NO abrupt cut-offs.",
+  "revision": "df23beaf-61c7-4e6b-8626-1bc05ddf9233",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "music",
+    "priority": "P2",
+    "provider": "Gemini Music",
+    "aspectRatio": "60-90s loop",
+    "resolution": "48 kHz WAV / MP3",
+    "background": "Instrumental Boss Theme · không lời/giọng hát",
+    "styleLock": "Aetheria Warden Theme · Phase 1 → Phase 2 Escalation",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#6FD3FF"
+    ],
+    "references": [],
+    "workflowNotes": "Nhạc riêng cho trận đấu Boss Warden: mở đầu tinh gọn ở Phase 1 và tăng tốc dồn dập ở Phase 2, giữ motif quãng 4 tăng của Aetheria.",
+    "checklist": [
+      "Thuần nhạc cụ 100% (không giọng hát, hợp xướng có lời hay tiếng hiệu ứng).",
+      "Nghe rõ sự chuyển nhịp từ Phase 1 sang Phase 2 kịch tính hơn.",
+      "Điểm đầu và điểm kết gọn gàng, lặp lại tự nhiên không bị ngắt cụt."
+    ]
+  }
+}

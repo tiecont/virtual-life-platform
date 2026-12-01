@@ -1,0 +1,37 @@
+{
+  "name": "Flow · Pilot B Bellshade Curse & Recovery Previs",
+  "prompt": "Using the attached Bellshade character reference as the exact visual model, generate a 16:9 fixed-camera 2.5D battle action motion previs on a matte dark-charcoal studio stage (#1A1E28). Keep Bellshade strictly legless and hovering cleanly above a soft ground shadow at fixed scale: begin in a calm hovering idle chime (1.2s), tilt back into an expressive shroud wind-up (0.5s), glide forward releasing a brief seafoam lantern pulse along its veil edge (0.7s), and settle smoothly back into the exact initial hover stance (1.2s). Preserve folded violet silk folds, porcelain mask eyes, and opaque value breaks across every frame. Negative constraints: no invented legs, no attacker/Boss, no UI bars, no text, and no camera rotation.",
+  "revision": "a08a1293-ba87-4593-a15c-8cfc452b1cad",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "video",
+    "priority": "P1",
+    "provider": "Google Flow",
+    "aspectRatio": "16:9",
+    "resolution": "5-8s · 24fps previs",
+    "background": "Previs tham chiếu chuyển động (không dùng trực tiếp thay animation skeletal nếu chưa qualify)",
+    "styleLock": "Luminous Tamer · Fixed-Camera Flow Previs",
+    "palette": [
+      "#1A1E28",
+      "#E9C46A",
+      "#40C9E8",
+      "#7FEBD3",
+      "#000000"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/pilot/ghost-bellshade.png",
+        "label": "Bellshade Master",
+        "role": "Bắt buộc đính kèm để Flow giữ đúng nhân vật"
+      }
+    ],
+    "workflowNotes": "Bấm 'Mở Google Flow ↗' ở góc trên phải. Dùng video tạo ra làm bản tham chiếu timing/camera/VFX trước khi diễn hoạt xương chính thức trong Blender/Unity.",
+    "checklist": [
+      "Góc máy cố định rõ ràng, nhân vật không bị méo tay/đầu khi chuyển động.",
+      "Đủ 3 nhịp chuyển động: Chuẩn bị (Anticipation) → Đỉnh điểm (Impact) → Hồi về (Recovery).",
+      "Không phát sinh chữ, UI hay nhân vật lạ."
+    ]
+  }
+}

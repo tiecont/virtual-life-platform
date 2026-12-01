@@ -1,0 +1,29 @@
+{
+  "name": "Audio · Pet Collection & Field Guide Theme",
+  "prompt": "Compose an original instrumental cue for Aetheria: Soulbound (Audio · Pet Collection & Field Guide Theme), targeting 60-90s loop with intimate storybook warmth and fond companionship, 82 BPM in C Major. Lead with delicate close-miked celesta, warm singing alto flute, gentle plucked harp harmonics, and soft legato solo cello quoting Aetheria's rising-fourth and two-step descending answer motif over an unhurried restful pulse, resolving into a clean open fifth loop seam. Preserve warm acoustic fidelity, clean stereo depth, uncluttered midrange so UI clicks remain audible above the mix, and a clean start and decay tail for Unity Audio Mixer routing. Negative constraints: strictly NO vocals, NO lyrics, NO speech, NO menu click SFX, NO third-party melodies, and NO abrupt audio cuts.",
+  "revision": "422c4c1e-c6a3-4e4f-a90d-004ff00ea289",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "music",
+    "priority": "P2",
+    "provider": "Gemini Music",
+    "aspectRatio": "60-90s loop",
+    "resolution": "48 kHz WAV / MP3",
+    "background": "Instrumental thuần túy · không lời/giọng hát",
+    "styleLock": "Aetheria UI & Event Musical Identity",
+    "palette": [
+      "#131822",
+      "#E9C46A",
+      "#40C9E8"
+    ],
+    "references": [],
+    "workflowNotes": "Nhạc nền riêng cho màn hình/sự kiện (60-90s loop). So sánh âm lượng thực tế để không lấn tiếng SFX bấm nút UI.",
+    "checklist": [
+      "Thuần nhạc cụ 100%, không có giọng hát hay SFX giao diện trộn sẵn.",
+      "Âm sắc dịu, dễ chịu khi lặp lại lâu ở màn hình menu.",
+      "Đoạn mở đầu và đuôi sạch, không rè/clipping."
+    ]
+  }
+}

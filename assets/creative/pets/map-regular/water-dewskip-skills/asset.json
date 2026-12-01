@@ -1,0 +1,37 @@
+{
+  "name": "Map Pet B · Dewskip 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Dewskip (Water) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Dewskip's translucent mint droplet crest and pearl core subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): a rounded wet-enamel water shell dome sheltering a calm pearl droplet core; (Top-right — Tide Lance): a sleek turquoise-cyan hydro spear piercing diagonally upward-right with one crisp foam edge; (Bottom-left — Springwell (Single-Ally Heal)): a quiet cupped tidal basin lifting a single radiant pale-mint healing pearl droplet upward; (Bottom-right — Tide Deep Current (Ultimate)): a surging deep-cerulean tidal wave crest spiraling diagonally down with crisp mint seafoam teeth. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "12c32191-1147-4181-bf96-cf9c07e730ac",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Water)",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-soft.png",
+        "label": "Soft Amorphous Race Base",
+        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Dewskip: Guard / Tide Lance / Springwell (Hồi máu đồng đội thấp nhất) / Tide Deep Current.",
+    "checklist": [
+      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
+      "Phản ánh đúng motif của Dewskip (translucent mint droplet crest and pearl core) và phân biệt rõ bằng hình khối ở 32 px.",
+      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
+    ]
+  }
+}

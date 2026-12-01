@@ -1,0 +1,38 @@
+{
+  "name": "Map Pet A · Echowisp Card Portrait (Ghost)",
+  "prompt": "Paint a hero-grade 3:4 vertical upper-body card portrait of Echowisp, a Rank A Ghost Pet from Lantern Necropolis in Aetheria: Soulbound, preserving the exact non-human creature anatomy of the attached Flora/Fungal Race Base reference. Focus closely on Echowisp's head, shoulders, and unmistakable signature silhouette: graceful translucent smoked-violet mushroom-bell cap veined in pale lavender shading luminous seafoam eyes above delicate folded gill-collars. Pose in an expressive lively three-quarter turn with upper-left key lighting, crisp painted anime-fantasy edges, three strong value steps, and the canonical Ghost palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3). Keep materials elevated for Rank A craftsmanship without royal S-class gold crown trim. Set against a quiet deep charcoal studio backdrop (#1A1E28) with subtle elemental rim light and generous clean headroom and bottom space for a runtime 3:4 card frame. Negative constraints: no human face, no feathered wings, no held weapons, no S-class gold crown, no card border, no text, and no watermark.",
+  "revision": "5a77f7aa-8834-4f9d-b1e7-4d9ac3d5f4db",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · Rank A Ghost Portrait",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#B9A6F2",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-flora.png",
+        "label": "Flora/Fungal Race Base",
+        "role": "Tham chiếu phom dáng gốc (nên đính kèm thêm ảnh Master vừa tạo của Pet này nếu đã có)"
+      }
+    ],
+    "workflowNotes": "Chân dung thẻ 3:4 cho Echowisp (lantern-necropolis). Mẹo: nếu bạn đã tạo xong ảnh toàn thân ở mục `pets/map-regular/ghost-echowisp`, hãy đính kèm ảnh đó cùng prompt này để giữ 100% đồng nhất khuôn mặt.",
+    "checklist": [
+      "Giữ đúng đặc điểm nhận diện của Echowisp (veined violet mushroom-bell cap and gill-collars) và đôi mắt biểu cảm.",
+      "Chừa khoảng trống thoáng trên đỉnh đầu và dưới ngực để lồng khung Rank B/A.",
+      "Không có mặt người, không có vàng trang trí hạng S và không có khung viền thẻ."
+    ]
+  }
+}

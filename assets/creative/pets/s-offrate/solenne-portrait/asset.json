@@ -1,0 +1,39 @@
+{
+  "name": "Candidate S · Solenne Card Portrait (Light)",
+  "prompt": "Using the attached Solenne candidate concept as the exact visual model, paint a hero-grade 3:4 vertical upper-body card portrait of Solenne, an S off-rate Light Pet candidate in Aetheria: Soulbound. Focus clearly on its small cute high-aura celestial fox head and collar framed by a faceted champagne-pearl diadem arch floating cleanly above its brow, bright sky-cyan eyes, and lush radiant fox-tail prism trails. Pose in an expressive three-quarter turn with upper-left key lighting, crisp anime key-art silhouettes, three clear value steps, and the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) elevated with subtle bespoke S-class gold/pearl accents (#E9C46A). Set against a quiet deep charcoal studio backdrop (#1A1E28) with unobstructed headroom and bottom space for a card frame. Negative constraints: no human face, no generic shared back halo rings, no held weapons, no card border, no text, and no watermark.",
+  "revision": "29352449-d68c-4593-bd07-f35d48df44da",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · S Off-Rate Candidate (Light)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v4/s-offrate-light-solenne.png",
+        "label": "Solenne S Off-rate Reference",
+        "role": "Bắt buộc đính kèm để giữ đúng dáng và vương miện riêng"
+      }
+    ],
+    "statusNote": "Ứng viên S off-rate (CANDIDATE) — cần owner duyệt phạm vi trước khi đưa vào game.",
+    "workflowNotes": "Đính kèm s-offrate-light-solenne.png. Giữ nguyên regalia riêng biệt của Solenne (không thay bằng vòng tròn lơ lửng chung chung).",
+    "checklist": [
+      "Đúng tỷ lệ & phong thái của Solenne (faceted champagne-pearl diadem arch and radiant fox-tail prism trails).",
+      "Thấy rõ regalia độc bản, không có mặt người hay vũ khí cầm tay.",
+      "Chừa khoảng trống thoáng trên-dưới để lồng khung thẻ S-class."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Map Pet A · Flarequill 2x2 Skill Icons",
+  "prompt": "Create a single 1:1 2-by-2 battle skill icon sheet for Flarequill (Fire) in Aetheria: Soulbound, centered cleanly in four equal well-padded quadrants over a uniform matte charcoal field (#1A1E28) with zero grid lines. Echo Flarequill's overlapping lacquered flame-quill crest scales subtly inside four bold 32-pixel-legible glyphs matching its exact combat actions: (Top-left — Guard): a curled ember ceramic petal shielding one glowing coal core in a compact defensive stance; (Top-right — Ember Lance): a narrow tapered vermilion flame spear shooting diagonally upward-right with one crisp cinder trail; (Bottom-left — Ember Solar Flare (Party Shield)): a wide sheltering arc of glowing kiln ceramic spanning three small coals to convey a party-wide barrier; (Bottom-right — Blazing Descent (Ultimate)): a heavy molten ceramic teardrop plunging vertically with two short upward trails and a crisp impact crescent below. Render in Aetheria's crisp three-value anime-fantasy icon craft using the canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E) with consistent upper-left lighting and ample margin around every glyph. Negative constraints: no divider lines, no slot frames, no text, no numbers, no board jewels, and no watermark.",
+  "revision": "9d655355-bae8-4eaf-8d51-e3ca07a1a5bd",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền xám than #1A1E28 phẳng, 4 ô 2x2 không đường kẻ",
+    "styleLock": "Luminous Tamer · 32px Skill Glyphs (Fire)",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/base-soft.png",
+        "label": "Soft Amorphous Race Base",
+        "role": "Tham chiếu motif sinh vật để lồng vào hình khối icon"
+      }
+    ],
+    "workflowNotes": "4 kỹ năng khớp chính xác với config engine của Flarequill: Guard / Ember Lance / Ember Solar Flare (Khiên đội) / Blazing Descent.",
+    "checklist": [
+      "4 biểu tượng nằm gọn trong 4 góc phần tư bằng nhau, không vẽ đường kẻ chia.",
+      "Phản ánh đúng motif của Flarequill (overlapping lacquered flame-quill crest scales) và phân biệt rõ bằng hình khối ở 32 px.",
+      "Không có chữ viết, số lượt hồi chiêu hay viên ngọc bàn cờ."
+    ]
+  }
+}

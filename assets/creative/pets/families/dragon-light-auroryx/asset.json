@@ -1,0 +1,38 @@
+{
+  "name": "Dragon S · Auroryx (Light)",
+  "prompt": "Using the attached Auroryx dragon reference as the exact anatomical model, paint a 4:3 full-body studio master concept of Auroryx, an S-class Light Dragon in Aetheria: Soulbound, centered on a deep neutral charcoal studio backdrop (#1A1E28) with a soft contact shadow. Depict a noble long-necked quadruped celestial sovereign, equipped with segmented prism-glass wing panels mounted cleanly on brushed brass ribs (non-feathered), and featuring its unmistakable signature traits: branching antler halo and gleaming pearl-gold scale plates. Pose in a clean, readable three-quarter neutral A-pose (or balanced hover where legless) with every limb, wing root, and tail cleanly separated from the torso—zero overlapping limbs and zero held props—ready for 3D rigging intake. Use crisp anime key-art rendering, three strong values at 128 pixels, a purely draconic head (never human), and the canonical Light palette (#5A4726, #E9CFA0, #FFF0BE, #6FD3FF) with restrained S-class gold trim (#E9C46A). Negative constraints: no default feathered bird wings, no human face, no held weapons, no environment scenery, no text, and no watermark.",
+  "revision": "be38b6e1-ad3a-4c13-a529-744352fc0789",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "Nền xám than #1A1E28 sạch để đưa vào 3D/VRM",
+    "styleLock": "Luminous Tamer · S-Class Dragon Family (Light)",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v3/dragon-light-auroryx.png",
+        "label": "Auroryx Dragon Reference",
+        "role": "Giữ nguyên cấu trúc giải phẫu rồng gốc"
+      }
+    ],
+    "workflowNotes": "Tuân thủ art-bible-families-dragon-bird.md: đầu rồng tuyệt đối không giống mặt người; không vẽ cánh lông vũ mặc định; giữ khoảng hở rõ ở nách/chân/đuôi cho rig 3D.",
+    "checklist": [
+      "Đúng loại cánh/vây quy định (không biến thành cánh lông vũ).",
+      "Tư thế A-pose hoặc bay trung tính rõ từng chi, đuôi tách rời chân.",
+      "Nền xám than #1A1E28 sạch, không đạo cụ cầm tay, không chữ."
+    ]
+  }
+}

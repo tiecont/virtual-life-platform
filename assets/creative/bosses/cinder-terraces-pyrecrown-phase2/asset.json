@@ -1,0 +1,45 @@
+{
+  "name": "Boss · Pyrecrown (Cinder Terraces Warden) Phase 2 Awakening",
+  "prompt": "Using the attached Pyrecrown key art as the exact anatomical base, paint Pyrecrown's Phase 2 Awakened Boss form facing left in a 4:3 studio composition on deep charcoal (#1A1E28). Preserve the exact low caldera quadruped silhouette, limb count, and six chimney-horn crown—do not mutate it into a bipedal or winged form. Show the six chimney horns widening slightly as molten white-gold fissures (#F6E7B8) and concentrated apricot-amber heat ribbons (#FFD25E and #FF7A3D) ignite along the obsidian plate edges (#141016) and central chest furnace core. Maintain crisp upper-left key lighting, heavy grounded contact shadow, clear negative-space gaps between the horns, and strict aura discipline (under 15% of subject area) so the silhouette remains crystal clear at 512 pixels on the battle board. Negative constraints: no human face, no weapons, no screen-filling fire storm covering the body, no environment, no text, and no watermark.",
+  "revision": "809a0d2c-f84a-4d2b-a831-a2c2eaf790ed",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152+",
+    "background": "Nền xám than studio #1A1E28 phẳng sạch",
+    "styleLock": "Luminous Tamer · Map Legendary Warden",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#141016",
+      "#F6E7B8",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown Master Concept",
+        "role": "Giữ nguyên hình dáng low caldera beast & 6 sừng ống khói"
+      },
+      {
+        "path": "01_REFERENCES/current-portraits/cinder-terraces-warden.png",
+        "label": "Warden Portrait Hiện Tại",
+        "role": "Tham chiếu nhận diện trong game"
+      }
+    ],
+    "workflowNotes": "Đính kèm ảnh Key Art vừa tạo (hoặc concept gốc) của Pyrecrown (Cinder Terraces Warden) để giữ nguyên hình dáng cơ sở, chỉ mở rộng hào quang/vòm ở Phase 2.",
+    "checklist": [
+      "Giữ nguyên hình thể và bộ phận gốc của Key Art, không biến dạng thành loài khác.",
+      "Thể hiện rõ cơ chế mở/kích hoạt Phase 2 và màu hiếm đặc trưng của Boss.",
+      "Hào quang vẫn gọn trong biên (≤ 15%), silhouette vẫn đọc nét ở 512 px."
+    ],
+    "statusNote": "Pyrecrown đang tạm dừng sản xuất theo quyết định owner (ưu tiên Private Rank B pilot). Giữ prompt để tham khảo/chuẩn bị."
+  }
+}

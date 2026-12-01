@@ -1,0 +1,37 @@
+{
+  "name": "Standard S · Vesperyn Card Portrait (Ghost)",
+  "prompt": "Using the attached Vesperyn master concept as the exact character model, paint a hero-grade 3:4 vertical card portrait of Vesperyn, a canonical Ghost Standard S Pet in Aetheria: Soulbound. Depict its upper body and signature silhouette clearly: a wingless, weaponless poised spectral spirit defined by its sculpted porcelain-lavender mask (#B9A6F2), sweeping asymmetric veil-wedge cloak (#241A3B and #6C4BD6), and serene luminous seafoam eyes (#7FEBD3). Pose in an expressive confident three-quarter turn with upper-left key lighting, crisp painted edges, and strong three-value separation so the silhouette reads cleanly even in a small collection thumbnail. Set against a calm deep charcoal studio backdrop (#1A1E28) with subtle elemental rim light and generous headroom/bottom space for a runtime card bezel. Negative constraints: no added wings, no held weapons, no human face, no card border, no text, and no watermark.",
+  "revision": "b083f30c-22b5-4586-92dc-d554c8f6d6ab",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "pets",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:4",
+    "resolution": "1152x1536",
+    "background": "Nền xám than #1A1E28 sạch cho khung thẻ 3:4",
+    "styleLock": "Luminous Tamer · Standard S (Ghost)",
+    "palette": [
+      "#241A3B",
+      "#6C4BD6",
+      "#B9A6F2",
+      "#7FEBD3",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/standard-vesperyn.png",
+        "label": "Vesperyn Standard S Master",
+        "role": "Bắt buộc đính kèm để giữ 100% thiết kế chuẩn"
+      }
+    ],
+    "workflowNotes": "Đính kèm standard-vesperyn.png. Không thêm cánh hay vũ khí vì Standard S chuẩn phải giữ dáng không cánh, không vũ khí.",
+    "checklist": [
+      "Giữ đúng đặc điểm nhận diện gốc và đôi mắt biểu cảm nổi bật.",
+      "Không có cánh hay vũ khí phát sinh.",
+      "Khoảng trống phía trên và đáy thẻ thoáng để ghép vào khung Rank A/S."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Boss · Dawnarchon Telegraph & Signature VFX",
+  "prompt": "Paint an isolated 16:9 standalone Boss signature VFX sheet for Dawnarchon (Light Warden) over a pure flat pitch-black background (#000000) for clean Unity additive compositing, containing three clearly separated effects with wide padding: (Left — Telegraph Warning Ring): a symmetrical cobalt-and-ivory (#2B5BB5 and #E9CFA0) astrolabe ground telegraph ring gleaming with crisp sky-cyan refraction lines (#6FD3FF). (Top-right — Signature Attack Wave): a concentrated faceted prism-beam barrage streaked with dusk-rose (#C97A8E) and warm champagne gold (#FFF0BE) shooting right-to-left. (Bottom-right — Phase 2 Awakening Flare): a regal multi-branch dawn prism burst of cobalt (#2B5BB5), dusk rose (#C97A8E), and sky cyan (#6FD3FF) framing an empty Boss center. Render with crisp hand-painted anime-fantasy shapes and exact Warden rare-accent contrast so warning telegraphs never obscure Match-3 board tiles or HP bars. Negative constraints: no Boss body or creature, no UI warning text, no exclamation marks, no divider lines, and no watermark.",
+  "revision": "c0ab0745-2a8e-4217-9879-d9d3a6f26f9d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "bosses",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "3 hiệu ứng tách lập trên nền #000000 (Additive)",
+    "styleLock": "Luminous Tamer · Boss Signature VFX (Dawnarchon)",
+    "palette": [
+      "#000000",
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#C97A8E",
+      "#2B5BB5"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon Master Concept",
+        "role": "Lấy đúng bảng màu hiếm và motif của Boss"
+      }
+    ],
+    "workflowNotes": "Gồm 3 hiệu ứng đặc trưng của Dawnarchon: (1) Vòng cảnh báo dưới sàn trước đòn đánh, (2) Luồng đòn đánh từ phải qua trái, (3) Hào quang thức tỉnh Phase 2.",
+    "checklist": [
+      "Cả 3 hiệu ứng tách nhau rõ trên nền đen #000000, không chạm mép.",
+      "Luồng đòn đánh hướng từ phải sang trái (từ Boss sang đội hình ta).",
+      "Không vẽ kèm thân Boss hay chữ cảnh báo."
+    ]
+  }
+}

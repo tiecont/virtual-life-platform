@@ -1,0 +1,37 @@
+{
+  "name": "VFX · Water Combat 2x2 Effect Kit",
+  "prompt": "Paint an isolated 1:1 2-by-2 anime-fantasy Water combat VFX asset sheet centered over a pure solid pitch-black background (#000000) for clean additive and alpha extraction in Unity. Divide cleanly into four equal well-padded quadrants without borders or lines: (Top-left, Tide Charge): swirling wet-enamel water ribbons (#1B72C9 and #40C9E8) and pale mint pearl droplets (#A8F2DE) spiraling into a calm droplet core; (Top-right, Tide Lance): a sleek hydro-jet crescent spear sweeping diagonally upward with sharp sculpted foam edges and crisp dark oceanic depth (#0C2C4A); (Bottom-left, Wave Impact): an outward elliptical splash crown of glassy cyan ribbons and refracted mint caustic droplets with an uncluttered center; (Bottom-right, Healing/Mending Aura): concentric translucent turquoise water rings rising gently like calm fountain ripples around an empty center. Keep every stroke crisp like hand-painted anime liquid enamel with clean dark-to-bright separation. Negative constraints: no characters, no fish, no board tiles, no divider lines, no text, and no watermark.",
+  "revision": "79d3d213-b298-4972-906e-85464593957d",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "vfx",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "Nền đen thuần #000000 (Additive / Screen blend)",
+    "styleLock": "Luminous Tamer · Water VFX 2x2 Sheet",
+    "palette": [
+      "#000000",
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/owner-saber/combat_top_hud.png",
+        "label": "Combat HUD Style",
+        "role": "Tham chiếu độ sáng tiết chế và chất liệu anime fantasy"
+      }
+    ],
+    "workflowNotes": "Lưới 2×2 sạch trên nền #000000 để cắt thành 4 sprite VFX riêng (Charge, Lance, Burst, Aura) trong Unity. Không để các góc chạm mép.",
+    "checklist": [
+      "Nền đen phẳng đồng nhất, không có đường kẻ chia 4 ô.",
+      "Mỗi ô nằm gọn trong góc phần tư của mình với khoảng đệm xung quanh.",
+      "Không vẽ kèm nhân vật, vũ khí hay chữ."
+    ]
+  }
+}

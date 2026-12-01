@@ -1,0 +1,37 @@
+{
+  "name": "Map · Ochre Labyrinth Foreground & Ambient Sprites",
+  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Ochre Labyrinth in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge stepped sandstone parapet corner with chalk rune edge, right-edge carved terracotta arch fragment with a narrow emerald jade seam, and six separated ambient sprites across the center: sunlit ochre dust motes, small floating chalk-sand flakes, and tiny jade crystal glints, using the exact Ochre Labyrinth materials and Ground palette (#3E2A18, #C97A3C, #EBC48A, #4FC79A) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.",
+  "revision": "4003d123-6d64-4dae-a452-6441cfd409ae",
+  "updatedAt": "2026-12-01T11:02:52.980511Z",
+  "image": null,
+  "sync": null,
+  "meta": {
+    "category": "maps",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "Các lớp tiền cảnh & 6 hạt môi trường tách trên nền #000000",
+    "styleLock": "Luminous Tamer · 2.5D Parallax Props (Ochre Labyrinth)",
+    "palette": [
+      "#000000",
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "01_REFERENCES/map-current/ochre-labyrinth.png",
+        "label": "Ochre Labyrinth Current",
+        "role": "Đồng bộ chất liệu kiến trúc với nền map"
+      }
+    ],
+    "workflowNotes": "Lớp tiền cảnh (góc trái/phải) và 6 hạt môi trường (chính giữa) nằm tách biệt trên nền đen #000000 để cắt vào layer Parallax trước bàn cờ mà không che nhân vật hay ô ngọc.",
+    "checklist": [
+      "Tiền cảnh trái/phải nằm gọn ở hai rìa, không lấn vào vùng 40% trung tâm.",
+      "6 hạt môi trường tách nhau rõ ràng trên nền #000000.",
+      "Không có nhân vật, thú cưng, chữ hay đường lưới chia ô."
+    ]
+  }
+}
