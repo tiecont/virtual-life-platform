@@ -9,10 +9,23 @@
     "note": null
   },
   "name": "Match and clear",
-  "prompt": "Audition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav. One transient at the first committed match/clear; existing rank-B duel cue. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Existing Unity audio conversation.\nAsset ID: sfx/board/match-clear\nRequirements: REQ-SFX-BOARD-MATCH-CLEAR (Match and clear)\nPurpose: Match and clear — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Existing Unity audio / audio\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo\nTechnical output: Keep existing source file at exact SHA-256 bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f.\nBackground / alpha: not applicable\nProcessing after download: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: reuse-only. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: match.wav → apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav\nPriority: P1",
-  "revision": "06e78370-89e4-445d-8fba-76f02d125035",
-  "updatedAt": "2026-12-01T13:41:24.599Z",
-  "revisionHistory": [],
+  "prompt": "REUSE CONTRACT\nAsset ID: sfx/board/match-clear\nAudition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav. One transient at the first committed match/clear; existing rank-B duel cue. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\nKeep existing source file at exact SHA-256 bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f.\nRequirements: REQ-SFX-BOARD-MATCH-CLEAR\nSource: apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav\nAudition: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: The source digest differs, the cue masks another event, or its timing is unclear.\nPriority: P1",
+  "revision": "4dbf0950-64e0-47fd-baa1-9d0e7bf61bb6",
+  "updatedAt": "2026-12-01T15:13:59.337Z",
+  "revisionHistory": [
+    {
+      "revision": "06e78370-89e4-445d-8fba-76f02d125035",
+      "updatedAt": "2026-12-01T13:41:24.599Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ced4e53f91a2761daaefa6b57e222730cf4ed11189a61d4b65df7cdac41ae9e7",
+      "catalogPromptSha256": "ced4e53f91a2761daaefa6b57e222730cf4ed11189a61d4b65df7cdac41ae9e7",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",

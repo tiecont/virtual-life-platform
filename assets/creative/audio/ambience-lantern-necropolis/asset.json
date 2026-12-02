@@ -1,11 +1,17 @@
 {
-  "name": "Lantern Necropolis ambience loop",
-  "prompt": "Create an original 60-second seamless ambient soundscape for Lantern Necropolis in Aetheria: Soulbound: slow lantern wisps, drifting paper charms, a faint soul-flame band and two distant bell echoes, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: audio/ambience-lantern-necropolis\nRequirements: REQ-AMBIENCE-lantern-necropolis (Lantern Necropolis ambience)\nPurpose: Lantern Necropolis ambience loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nBackground / alpha: not applicable\nProcessing after download: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized nonmusical loop route.\nSource filename → destination: ambience-lantern-necropolis.wav → assets/creative/audio/ambience-lantern-necropolis/image.wav\nPriority: P2",
-  "revision": "16242d98-bba5-4650-9274-1b021e43a377",
-  "updatedAt": "2026-12-01T13:15:08.641Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Lantern Necropolis ambience loop",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Lantern Necropolis in Aetheria: Soulbound: slow lantern wisps, drifting paper charms, a faint soul-flame band and two distant bell echoes, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-lantern-necropolis\nRequirements: REQ-AMBIENCE-lantern-necropolis\nProduction route: Local sound design\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-lantern-necropolis/image.wav\nPriority: P2",
+  "revision": "c4f1e691-f7e1-4d4a-94f8-f889cb8ed13d",
+  "updatedAt": "2026-12-01T15:13:59.081Z",
   "revisionHistory": [
     {
       "revision": "f18d17b2-f498-4009-afff-558ab6b585bc",
@@ -15,19 +21,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "16242d98-bba5-4650-9274-1b021e43a377",
+      "updatedAt": "2026-12-01T13:15:08.641Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9692d743e0493795d158009a3f14f2aa2f0bb0c6a40daafd13c806891c9b9466",
+      "catalogPromptSha256": "9692d743e0493795d158009a3f14f2aa2f0bb0c6a40daafd13c806891c9b9466",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "audio",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit stereo",
     "duration": "60 second seamless loop",
@@ -45,13 +57,11 @@
     ],
     "requirement": "REQ-AMBIENCE",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.",
     "processing": "Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.",
     "sourceFile": "ambience-lantern-necropolis.wav",
     "destination": "assets/creative/audio/ambience-lantern-necropolis/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized nonmusical loop route.",
-    "statusNote": "Gemini music output and Flow shot audio do not establish a clean 60-second ambience loop."
+    "reuseJustification": null
   }
 }

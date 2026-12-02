@@ -11774,6 +11774,14 @@
           "evidence": "artifacts/integrated-d3/packaged2.log, collection.png, portal.png, round.png, rewarded.png, water-room.png",
           "observed": "One packaged guest and three authenticated integration clients shared the Fire room. Controlled Fire victory paid 250 Achievement Points, 90 Pet EXP and 120 coins per seat. Guest returned to Central Plaza at 8120 coins, saw Coalwhisk Lv3, walked to Tideglass and created a Water room."
         },
+        "latestPackagedAcceptance": {
+          "sourceRevision": "e4dfbe994b9f82ab6e56d15b325b3421140432aa",
+          "buildEvidence": "artifacts/unity/2026-12-01T17-18-45-409Z-32c388a2/result.json",
+          "acceptanceEvidence": "artifacts/packaged-coop-runs/run-7br6LE9H/acceptance.json",
+          "acceptanceSha256": "af363bc81c28ea7cdcd3617b2375ffe027a9931f55a932dae83ff28552ff0793",
+          "result": "PASS at 1280x720. One packaged guest and three authenticated integration peers shared Fire. The 64-cell board survived reconnect, swap, skill, signature, ultimate, guard and Boss transformation. Victory settled four reward rows, returned to Plaza, upgraded Emberglass and started Water with a committed host swap.",
+          "limitations": "Four independent packaged windows, natural 5000 AP Water progression and human playtesting remain separate acceptance gates."
+        },
         "sourceRevision": "098379930a7d4bc3945f71fe6021632c8713a4ae",
         "pullRequest": 86,
         "reviewMode": "SINGLE_AGENT_AUDIT",

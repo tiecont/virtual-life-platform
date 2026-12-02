@@ -1,11 +1,17 @@
 {
-  "name": "UI · Confirm",
-  "prompt": "Delivery cue REQ-SFX-UI-CONFIRM. Play once on the committed confirm event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a soft pearl click with a tiny rising chime. Transient: 0 ms click. Duration: 90–140 ms. Layers: pearl click, small chime. Decay: quick 80 ms decay. Peak and dynamic range: -12 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/ui/confirm\nRequirements: REQ-SFX-UI-CONFIRM (UI · Confirm)\nPurpose: UI · Confirm — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 90–140 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: confirm.wav → assets/creative/sfx/ui/confirm/image.wav\nPriority: P2",
-  "revision": "f0f15435-f77c-4787-bfed-81a12d2950fd",
-  "updatedAt": "2026-12-01T13:26:20.947Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "UI · Confirm",
+  "prompt": "Delivery cue REQ-SFX-UI-CONFIRM. Play once on the committed confirm event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a soft pearl click with a tiny rising chime. Transient: 0 ms click. Duration: 90–140 ms. Layers: pearl click, small chime. Decay: quick 80 ms decay. Peak and dynamic range: -12 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ui/confirm\nRequirements: REQ-SFX-UI-CONFIRM\nProduction route: Local sound design\nDuration: 90–140 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ui/confirm/image.wav\nPriority: P2",
+  "revision": "d7e0ad4b-b28e-4ef6-8ef4-0d7c35fde733",
+  "updatedAt": "2026-12-01T15:13:59.255Z",
   "revisionHistory": [
     {
       "revision": "1228592c-58ee-4e93-8018-a5a752387a04",
@@ -24,19 +30,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "f0f15435-f77c-4787-bfed-81a12d2950fd",
+      "updatedAt": "2026-12-01T13:26:20.947Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "46415d15fe5de1b23b2abba7a34d423e2309246caae3ce19c2b53df1dc16f21c",
+      "catalogPromptSha256": "46415d15fe5de1b23b2abba7a34d423e2309246caae3ce19c2b53df1dc16f21c",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "90–140 ms",
@@ -54,13 +66,11 @@
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
     "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
     "sourceFile": "confirm.wav",
     "destination": "assets/creative/sfx/ui/confirm/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized isolated-audio route.",
-    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+    "reuseJustification": null
   }
 }

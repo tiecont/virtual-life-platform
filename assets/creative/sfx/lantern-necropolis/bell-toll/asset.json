@@ -1,11 +1,17 @@
 {
-  "name": "Lantern Necropolis · Bell toll",
-  "prompt": "Delivery cue REQ-SFX-MAP-lantern-necropolis-BELL-TOLL. Play once on the committed bell toll event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a single distant temple bell with a long decay. Transient: 0 ms bell strike. Duration: 1800–2400 ms. Layers: bell fundamental, two overtones, air tail. Decay: long natural decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/lantern-necropolis/bell-toll\nRequirements: REQ-SFX-MAP-lantern-necropolis-BELL-TOLL (Lantern Necropolis · bell toll)\nPurpose: Lantern Necropolis · Bell toll — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 1800–2400 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: bell-toll.wav → assets/creative/sfx/lantern-necropolis/bell-toll/image.wav\nPriority: P2",
-  "revision": "c061ed78-a5a0-4792-b452-517b7f9e51f1",
-  "updatedAt": "2026-12-01T13:26:20.943Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Lantern Necropolis · Bell toll",
+  "prompt": "Delivery cue REQ-SFX-MAP-lantern-necropolis-BELL-TOLL. Play once on the committed bell toll event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a single distant temple bell with a long decay. Transient: 0 ms bell strike. Duration: 1800–2400 ms. Layers: bell fundamental, two overtones, air tail. Decay: long natural decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/lantern-necropolis/bell-toll\nRequirements: REQ-SFX-MAP-lantern-necropolis-BELL-TOLL\nProduction route: Local sound design\nDuration: 1800–2400 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/lantern-necropolis/bell-toll/image.wav\nPriority: P2",
+  "revision": "1bc4dd99-07ed-4381-8f60-fa8d24096d3d",
+  "updatedAt": "2026-12-01T15:13:59.201Z",
   "revisionHistory": [
     {
       "revision": "84904d78-cefc-4d05-8a97-5589c304e3d5",
@@ -24,19 +30,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "c061ed78-a5a0-4792-b452-517b7f9e51f1",
+      "updatedAt": "2026-12-01T13:26:20.943Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "1e4e54c42650f84798951b2f53bcb6360d8245d866743550fdfd1cc601c36b19",
+      "catalogPromptSha256": "1e4e54c42650f84798951b2f53bcb6360d8245d866743550fdfd1cc601c36b19",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "1800–2400 ms",
@@ -54,13 +66,11 @@
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
     "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
     "sourceFile": "bell-toll.wav",
     "destination": "assets/creative/sfx/lantern-necropolis/bell-toll/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized isolated-audio route.",
-    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+    "reuseJustification": null
   }
 }

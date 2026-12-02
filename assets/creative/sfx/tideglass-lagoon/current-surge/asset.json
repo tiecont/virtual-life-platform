@@ -1,11 +1,17 @@
 {
-  "name": "Tideglass Lagoon · Current surge",
-  "prompt": "Delivery cue REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE. Play once on the committed current surge event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a sweeping directional water rush. Transient: soft 40 ms onset. Duration: 700–900 ms. Layers: water rush, low pressure, foam edge. Decay: smooth 600 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/tideglass-lagoon/current-surge\nRequirements: REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE (Tideglass Lagoon · current surge)\nPurpose: Tideglass Lagoon · Current surge — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 700–900 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: current-surge.wav → assets/creative/sfx/tideglass-lagoon/current-surge/image.wav\nPriority: P1",
-  "revision": "ab64a235-884e-4449-8f79-50a713a2d3db",
-  "updatedAt": "2026-12-01T13:26:20.940Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tideglass Lagoon · Current surge",
+  "prompt": "Delivery cue REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE. Play once on the committed current surge event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a sweeping directional water rush. Transient: soft 40 ms onset. Duration: 700–900 ms. Layers: water rush, low pressure, foam edge. Decay: smooth 600 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/tideglass-lagoon/current-surge\nRequirements: REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE\nProduction route: Local sound design\nDuration: 700–900 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/tideglass-lagoon/current-surge/image.wav\nPriority: P1",
+  "revision": "be238498-a682-4ec8-8a8e-ddd06c356690",
+  "updatedAt": "2026-12-01T15:13:59.165Z",
   "revisionHistory": [
     {
       "revision": "375db351-7e98-4b12-8d1e-e7e8337676bc",
@@ -24,19 +30,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "ab64a235-884e-4449-8f79-50a713a2d3db",
+      "updatedAt": "2026-12-01T13:26:20.940Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3b15fea1efa602d7098cb7cdecb9a503bb9c37b5688076e9f2ff88379cadc313",
+      "catalogPromptSha256": "3b15fea1efa602d7098cb7cdecb9a503bb9c37b5688076e9f2ff88379cadc313",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "700–900 ms",
@@ -54,13 +66,11 @@
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
     "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
     "sourceFile": "current-surge.wav",
     "destination": "assets/creative/sfx/tideglass-lagoon/current-surge/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized isolated-audio route.",
-    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+    "reuseJustification": null
   }
 }

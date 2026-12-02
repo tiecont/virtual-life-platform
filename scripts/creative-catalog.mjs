@@ -334,7 +334,7 @@ function addJob(job) {
 
 function providerFor(mediaType) {
   if (mediaType === 'music') return 'Gemini Music';
-  if (mediaType === 'audio') return 'Gemini / Google Flow (isolated audio capability unverified)';
+  if (mediaType === 'audio') return 'Local sound design';
   if (mediaType === 'video') return 'Google Flow';
   return 'Gemini Image';
 }
@@ -2056,7 +2056,7 @@ async function buildAmbience() {
       category: 'audio',
       mediaType: 'audio',
       priority: map.id === 'cinder-terraces' || map.id === 'tideglass-lagoon' ? 'P1' : 'P2',
-      status: 'blocked-provider-capability',
+      status: 'required-generation',
       requirementIds: ['REQ-AMBIENCE-' + map.id],
       references: [],
       aspectRatio: 'audio',
@@ -2072,8 +2072,6 @@ async function buildAmbience() {
       ],
       rejection: 'Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.',
       styleLock: 'Aetheria ambience',
-      statusNote: 'Gemini music output and Flow shot audio do not establish a clean 60-second ambience loop.',
-      ownerDecision: 'Confirm an authorized nonmusical loop route.',
     });
   }
 }
@@ -2167,7 +2165,7 @@ function addSfx({ id, name, requirement, brief, transient, duration, layers, dec
     category: 'sfx',
     mediaType: 'audio',
     priority,
-    status: 'blocked-provider-capability',
+    status: 'required-generation',
     requirementIds: [requirement],
     references: [],
     aspectRatio: 'audio',
@@ -2184,8 +2182,6 @@ function addSfx({ id, name, requirement, brief, transient, duration, layers, dec
     ],
     rejection: 'A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.',
     styleLock: 'Aetheria combat SFX',
-    statusNote: 'Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video.',
-    ownerDecision: 'Confirm an authorized isolated-audio route.',
   });
 }
 
@@ -2471,6 +2467,26 @@ function addRuntimeRequirements() {
 // ---------------------------------------------------------------------------
 
 function composePrompt(job) {
+  if (job.status === 'reuse-only') {
+    return [
+      'REUSE CONTRACT', 'Asset ID: ' + job.id, job.art, job.outputContract,
+      'Requirements: ' + job.requirementIds.join(', '),
+      'Source: ' + job.destination, 'Audition: ' + job.processing,
+      'Acceptance criteria:', ...job.acceptance.map(item => '  - ' + item),
+      'Reject if: The source digest differs, the cue masks another event, or its timing is unclear.',
+      'Priority: ' + job.priority,
+    ].join('\n');
+  }
+  if (job.mediaType === 'audio') {
+    return [
+      job.art, '', 'PRODUCTION CONTRACT', 'Asset ID: ' + job.id,
+      'Requirements: ' + job.requirementIds.join(', '),
+      'Production route: ' + job.provider, 'Duration: ' + job.duration,
+      'Technical output: ' + job.outputContract, 'Processing: ' + job.processing,
+      'Acceptance criteria:', ...job.acceptance.map(item => '  - ' + item),
+      'Reject if: ' + job.rejection, 'Delivery: ' + job.destination, 'Priority: ' + job.priority,
+    ].join('\n');
+  }
   const refs = job.references.length
     ? job.references.map(referenceLine).join('\n')
     : '  none — this job must be generated from the prompt alone.';
@@ -2531,9 +2547,12 @@ function validate() {
   for (const job of jobs) {
     if (!job.art || job.art.length < 120) problems.push('Missing art: ' + job.id);
     const prompt = composePrompt(job);
-    if (prompt.length < 700) problems.push('Prompt too short (' + prompt.length + '): ' + job.id);
+    if (job.status !== 'reuse-only' && prompt.length < 700) problems.push('Prompt too short (' + prompt.length + '): ' + job.id);
     if (prompt.length > 25000) problems.push('Prompt too long (' + prompt.length + '): ' + job.id);
-    for (const marker of ['PRODUCTION CONTRACT', 'Asset ID:', 'References (attach exactly these', 'Acceptance criteria:', 'Reject if:', 'Priority:']) {
+    const routeMarkers = job.status === 'reuse-only' ? ['REUSE CONTRACT', 'Source:', 'Audition:']
+      : job.mediaType === 'audio' ? ['PRODUCTION CONTRACT', 'Technical output:', 'Duration:']
+      : ['PRODUCTION CONTRACT', 'References (attach exactly these'];
+    for (const marker of [...routeMarkers, 'Asset ID:', 'Acceptance criteria:', 'Reject if:', 'Priority:']) {
       if (!prompt.includes(marker)) problems.push('Prompt missing "' + marker + '": ' + job.id);
     }
     if (!STATUSES.has(job.status)) problems.push('Unknown status ' + job.status + ': ' + job.id);

@@ -1,11 +1,17 @@
 {
-  "name": "Cinder Terraces ambience loop",
-  "prompt": "Create an original 60-second seamless ambient soundscape for Cinder Terraces in Aetheria: Soulbound: rising ember motes, thin heat shimmer ribbons, two slow ember sparks and a faint kiln ash drift, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: audio/ambience-cinder-terraces\nRequirements: REQ-AMBIENCE-cinder-terraces (Cinder Terraces ambience)\nPurpose: Cinder Terraces ambience loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nBackground / alpha: not applicable\nProcessing after download: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized nonmusical loop route.\nSource filename → destination: ambience-cinder-terraces.wav → assets/creative/audio/ambience-cinder-terraces/image.wav\nPriority: P1",
-  "revision": "fc01cfdb-278e-4742-ad88-42afffc5143b",
-  "updatedAt": "2026-12-01T13:15:08.639Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Cinder Terraces ambience loop",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Cinder Terraces in Aetheria: Soulbound: rising ember motes, thin heat shimmer ribbons, two slow ember sparks and a faint kiln ash drift, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-cinder-terraces\nRequirements: REQ-AMBIENCE-cinder-terraces\nProduction route: Local sound design\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-cinder-terraces/image.wav\nPriority: P1",
+  "revision": "1b5f2631-c1b7-4f58-8e15-a02981c2a81f",
+  "updatedAt": "2026-12-01T15:13:59.063Z",
   "revisionHistory": [
     {
       "revision": "85caf39a-2c77-4e9b-805a-d3cb1ada3462",
@@ -15,19 +21,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "fc01cfdb-278e-4742-ad88-42afffc5143b",
+      "updatedAt": "2026-12-01T13:15:08.639Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "fe29727f5dfd0d7dd79e3c751871dc90085ce44855c4a16ec123112e80a9605d",
+      "catalogPromptSha256": "fe29727f5dfd0d7dd79e3c751871dc90085ce44855c4a16ec123112e80a9605d",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "audio",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit stereo",
     "duration": "60 second seamless loop",
@@ -45,13 +57,11 @@
     ],
     "requirement": "REQ-AMBIENCE",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.",
     "processing": "Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.",
     "sourceFile": "ambience-cinder-terraces.wav",
     "destination": "assets/creative/audio/ambience-cinder-terraces/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized nonmusical loop route.",
-    "statusNote": "Gemini music output and Flow shot audio do not establish a clean 60-second ambience loop."
+    "reuseJustification": null
   }
 }

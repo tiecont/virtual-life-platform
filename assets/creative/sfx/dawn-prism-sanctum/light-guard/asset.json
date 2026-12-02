@@ -1,11 +1,17 @@
 {
-  "name": "Dawn Prism Sanctum · Light guard",
-  "prompt": "Delivery cue REQ-SFX-MAP-dawn-prism-sanctum-LIGHT-GUARD. Play once on the committed light guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a warm pearly barrier with a soft bell. Transient: gentle 20 ms swell. Duration: 400–600 ms. Layers: pearl hum, soft bell, airy release. Decay: smooth 350 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/dawn-prism-sanctum/light-guard\nRequirements: REQ-SFX-MAP-dawn-prism-sanctum-LIGHT-GUARD (Dawn Prism Sanctum · light guard)\nPurpose: Dawn Prism Sanctum · Light guard — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 400–600 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: light-guard.wav → assets/creative/sfx/dawn-prism-sanctum/light-guard/image.wav\nPriority: P2",
-  "revision": "89012f18-cc52-4c7e-ab32-8ef2b8021903",
-  "updatedAt": "2026-12-01T13:26:20.946Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Dawn Prism Sanctum · Light guard",
+  "prompt": "Delivery cue REQ-SFX-MAP-dawn-prism-sanctum-LIGHT-GUARD. Play once on the committed light guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a warm pearly barrier with a soft bell. Transient: gentle 20 ms swell. Duration: 400–600 ms. Layers: pearl hum, soft bell, airy release. Decay: smooth 350 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/dawn-prism-sanctum/light-guard\nRequirements: REQ-SFX-MAP-dawn-prism-sanctum-LIGHT-GUARD\nProduction route: Local sound design\nDuration: 400–600 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/dawn-prism-sanctum/light-guard/image.wav\nPriority: P2",
+  "revision": "2aced08f-6e01-467c-8ec3-a6ff32c35a59",
+  "updatedAt": "2026-12-01T15:13:59.243Z",
   "revisionHistory": [
     {
       "revision": "a2d0f89c-9905-4f8d-a483-04afb5f8345e",
@@ -24,19 +30,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "89012f18-cc52-4c7e-ab32-8ef2b8021903",
+      "updatedAt": "2026-12-01T13:26:20.946Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "4b0ce25b44234caa777b0f020cd08ab836c954fde0a4ee7b0643dc3d0ec3c2c5",
+      "catalogPromptSha256": "4b0ce25b44234caa777b0f020cd08ab836c954fde0a4ee7b0643dc3d0ec3c2c5",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "400–600 ms",
@@ -54,13 +66,11 @@
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
     "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
     "sourceFile": "light-guard.wav",
     "destination": "assets/creative/sfx/dawn-prism-sanctum/light-guard/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized isolated-audio route.",
-    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+    "reuseJustification": null
   }
 }

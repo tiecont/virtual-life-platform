@@ -1,11 +1,17 @@
 {
-  "name": "Lantern Necropolis · Lantern guard",
-  "prompt": "Delivery cue REQ-SFX-MAP-lantern-necropolis-LANTERN-GUARD. Play once on the committed lantern guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a paper-and-bell defensive chime. Transient: 0 ms paper snap. Duration: 260–380 ms. Layers: paper rustle, small bell, low hum. Decay: quick 240 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/lantern-necropolis/lantern-guard\nRequirements: REQ-SFX-MAP-lantern-necropolis-LANTERN-GUARD (Lantern Necropolis · lantern guard)\nPurpose: Lantern Necropolis · Lantern guard — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 260–380 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: lantern-guard.wav → assets/creative/sfx/lantern-necropolis/lantern-guard/image.wav\nPriority: P2",
-  "revision": "498c5fcf-7dfb-4ce2-a19e-fc739455f7d5",
-  "updatedAt": "2026-12-01T13:26:20.943Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Lantern Necropolis · Lantern guard",
+  "prompt": "Delivery cue REQ-SFX-MAP-lantern-necropolis-LANTERN-GUARD. Play once on the committed lantern guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a paper-and-bell defensive chime. Transient: 0 ms paper snap. Duration: 260–380 ms. Layers: paper rustle, small bell, low hum. Decay: quick 240 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/lantern-necropolis/lantern-guard\nRequirements: REQ-SFX-MAP-lantern-necropolis-LANTERN-GUARD\nProduction route: Local sound design\nDuration: 260–380 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/lantern-necropolis/lantern-guard/image.wav\nPriority: P2",
+  "revision": "c14f3eb3-2867-498a-962b-3ab0635007b6",
+  "updatedAt": "2026-12-01T15:13:59.197Z",
   "revisionHistory": [
     {
       "revision": "2c4cec95-e13e-4d9b-8ab2-85e5b9810f83",
@@ -24,19 +30,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "498c5fcf-7dfb-4ce2-a19e-fc739455f7d5",
+      "updatedAt": "2026-12-01T13:26:20.943Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "cfc359a16d5df946a19f9e868ff28a1ff2338f4ff4f41c7da958916864e0e74b",
+      "catalogPromptSha256": "cfc359a16d5df946a19f9e868ff28a1ff2338f4ff4f41c7da958916864e0e74b",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "260–380 ms",
@@ -54,13 +66,11 @@
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
     "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
     "sourceFile": "lantern-guard.wav",
     "destination": "assets/creative/sfx/lantern-necropolis/lantern-guard/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized isolated-audio route.",
-    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+    "reuseJustification": null
   }
 }

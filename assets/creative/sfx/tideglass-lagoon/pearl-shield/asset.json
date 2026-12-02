@@ -1,11 +1,17 @@
 {
-  "name": "Tideglass Lagoon · Pearl shield",
-  "prompt": "Delivery cue REQ-SFX-MAP-tideglass-lagoon-PEARL-SHIELD. Play once on the committed pearl shield event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a round glassy barrier tone with soft pressure. Transient: gentle 25 ms swell. Duration: 400–600 ms. Layers: glassy chime, rounded hum, soft release. Decay: smooth 350 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/tideglass-lagoon/pearl-shield\nRequirements: REQ-SFX-MAP-tideglass-lagoon-PEARL-SHIELD (Tideglass Lagoon · pearl shield)\nPurpose: Tideglass Lagoon · Pearl shield — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 400–600 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: pearl-shield.wav → assets/creative/sfx/tideglass-lagoon/pearl-shield/image.wav\nPriority: P1",
-  "revision": "96d8fee9-f894-4e8e-bda5-01f414b02b26",
-  "updatedAt": "2026-12-01T13:26:20.940Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tideglass Lagoon · Pearl shield",
+  "prompt": "Delivery cue REQ-SFX-MAP-tideglass-lagoon-PEARL-SHIELD. Play once on the committed pearl shield event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a round glassy barrier tone with soft pressure. Transient: gentle 25 ms swell. Duration: 400–600 ms. Layers: glassy chime, rounded hum, soft release. Decay: smooth 350 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/tideglass-lagoon/pearl-shield\nRequirements: REQ-SFX-MAP-tideglass-lagoon-PEARL-SHIELD\nProduction route: Local sound design\nDuration: 400–600 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/tideglass-lagoon/pearl-shield/image.wav\nPriority: P1",
+  "revision": "a33ed65d-efdf-4c36-9154-597e07ec42b8",
+  "updatedAt": "2026-12-01T15:13:59.156Z",
   "revisionHistory": [
     {
       "revision": "2239608c-99a7-4a1b-b61b-5308f98675dd",
@@ -24,19 +30,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "96d8fee9-f894-4e8e-bda5-01f414b02b26",
+      "updatedAt": "2026-12-01T13:26:20.940Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f3a006aa2fc140bf34fd24914e0060c82c5de38d149862940b1051147d58c5a2",
+      "catalogPromptSha256": "f3a006aa2fc140bf34fd24914e0060c82c5de38d149862940b1051147d58c5a2",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "400–600 ms",
@@ -54,13 +66,11 @@
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
     "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
     "sourceFile": "pearl-shield.wav",
     "destination": "assets/creative/sfx/tideglass-lagoon/pearl-shield/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized isolated-audio route.",
-    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+    "reuseJustification": null
   }
 }

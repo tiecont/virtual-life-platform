@@ -9,10 +9,23 @@
     "note": null
   },
   "name": "Invalid swap",
-  "prompt": "Audition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav. Board rejection candidate. This existing 104 ms CC0 error_004 clip currently plays as duel defeat; verify the new use at play speed. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Existing Unity audio conversation.\nAsset ID: sfx/board/invalid-swap\nRequirements: REQ-SFX-BOARD-INVALID-SWAP (Invalid swap)\nPurpose: Invalid swap — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Existing Unity audio / audio\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo\nTechnical output: Keep existing source file at exact SHA-256 3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984.\nBackground / alpha: not applicable\nProcessing after download: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: reuse-only. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: defeat.wav → apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav\nPriority: P1",
-  "revision": "d382391a-fba8-40aa-a340-727f0c768127",
-  "updatedAt": "2026-12-01T13:41:24.597Z",
-  "revisionHistory": [],
+  "prompt": "REUSE CONTRACT\nAsset ID: sfx/board/invalid-swap\nAudition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav. Board rejection candidate. This existing 104 ms CC0 error_004 clip currently plays as duel defeat; verify the new use at play speed. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\nKeep existing source file at exact SHA-256 3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984.\nRequirements: REQ-SFX-BOARD-INVALID-SWAP\nSource: apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav\nAudition: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: The source digest differs, the cue masks another event, or its timing is unclear.\nPriority: P1",
+  "revision": "1e5e28bf-e408-4f04-805e-239ccbc2560c",
+  "updatedAt": "2026-12-01T15:13:59.334Z",
+  "revisionHistory": [
+    {
+      "revision": "d382391a-fba8-40aa-a340-727f0c768127",
+      "updatedAt": "2026-12-01T13:41:24.597Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "c3eea60dc4df6d2d00f970851e6e8cc0bb7fd3a83c53fc810bab4f48c5b0ffcd",
+      "catalogPromptSha256": "c3eea60dc4df6d2d00f970851e6e8cc0bb7fd3a83c53fc810bab4f48c5b0ffcd",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",

@@ -1,11 +1,17 @@
 {
-  "name": "Stormcoil Fields ambience loop",
-  "prompt": "Create an original 60-second seamless ambient soundscape for Stormcoil Fields in Aetheria: Soulbound: distant sheet-lightning flicker, drifting static motes, bent grass gusts and two slow spark arcs, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: audio/ambience-stormcoil-fields\nRequirements: REQ-AMBIENCE-stormcoil-fields (Stormcoil Fields ambience)\nPurpose: Stormcoil Fields ambience loop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nBackground / alpha: not applicable\nProcessing after download: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized nonmusical loop route.\nSource filename → destination: ambience-stormcoil-fields.wav → assets/creative/audio/ambience-stormcoil-fields/image.wav\nPriority: P2",
-  "revision": "8dc56ed0-cd0e-4f60-81f3-db4d62e80bc6",
-  "updatedAt": "2026-12-01T13:15:08.640Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Stormcoil Fields ambience loop",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Stormcoil Fields in Aetheria: Soulbound: distant sheet-lightning flicker, drifting static motes, bent grass gusts and two slow spark arcs, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-stormcoil-fields\nRequirements: REQ-AMBIENCE-stormcoil-fields\nProduction route: Local sound design\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-stormcoil-fields/image.wav\nPriority: P2",
+  "revision": "51c16d0b-13fc-486e-aec2-84d2c00f6281",
+  "updatedAt": "2026-12-01T15:13:59.074Z",
   "revisionHistory": [
     {
       "revision": "892fd268-c781-4ac0-8a5f-8523df9c69d1",
@@ -15,19 +21,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "8dc56ed0-cd0e-4f60-81f3-db4d62e80bc6",
+      "updatedAt": "2026-12-01T13:15:08.640Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "829335bcdc5bc8567173fe951b377933c4fb9b96a3949870fb6f6d602bccf92d",
+      "catalogPromptSha256": "829335bcdc5bc8567173fe951b377933c4fb9b96a3949870fb6f6d602bccf92d",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "audio",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit stereo",
     "duration": "60 second seamless loop",
@@ -45,13 +57,11 @@
     ],
     "requirement": "REQ-AMBIENCE",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.",
     "processing": "Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.",
     "sourceFile": "ambience-stormcoil-fields.wav",
     "destination": "assets/creative/audio/ambience-stormcoil-fields/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized nonmusical loop route.",
-    "statusNote": "Gemini music output and Flow shot audio do not establish a clean 60-second ambience loop."
+    "reuseJustification": null
   }
 }

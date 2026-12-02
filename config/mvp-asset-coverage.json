@@ -24,7 +24,7 @@
     "requirements": 474,
     "unboundRequirements": 0,
     "runtimePresentations": 10,
-    "blockedJobs": 179,
+    "blockedJobs": 129,
     "byCategory": {
       "pets": 228,
       "bosses": 24,
@@ -78,11 +78,10 @@
     },
     "byStatus": {
       "blocked-atlas-qualification": 116,
-      "required-generation": 204,
+      "required-generation": 254,
       "paused-owner-direction": 10,
       "optional-enhancement": 16,
       "blocked-owner-decision": 3,
-      "blocked-provider-capability": 50,
       "reuse-only": 5
     },
     "byPriority": {
@@ -24075,9 +24074,9 @@
       "name": "Cinder Terraces ambience loop",
       "category": "audio",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-AMBIENCE-cinder-terraces"
       ],
@@ -24095,9 +24094,9 @@
       "name": "Tideglass Lagoon ambience loop",
       "category": "audio",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-AMBIENCE-tideglass-lagoon"
       ],
@@ -24115,9 +24114,9 @@
       "name": "Stormcoil Fields ambience loop",
       "category": "audio",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-AMBIENCE-stormcoil-fields"
       ],
@@ -24135,9 +24134,9 @@
       "name": "Lantern Necropolis ambience loop",
       "category": "audio",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-AMBIENCE-lantern-necropolis"
       ],
@@ -24155,9 +24154,9 @@
       "name": "Ochre Labyrinth ambience loop",
       "category": "audio",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-AMBIENCE-ochre-labyrinth"
       ],
@@ -24175,9 +24174,9 @@
       "name": "Dawn Prism Sanctum ambience loop",
       "category": "audio",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-AMBIENCE-dawn-prism-sanctum"
       ],
@@ -24195,9 +24194,9 @@
       "name": "Universal · Skill cast release",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UNIVERSAL-SKILL-CAST"
       ],
@@ -24215,9 +24214,9 @@
       "name": "Universal · Ultimate charge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UNIVERSAL-ULTIMATE-CHARGE"
       ],
@@ -24235,9 +24234,9 @@
       "name": "Universal · Ultimate impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UNIVERSAL-ULTIMATE-IMPACT"
       ],
@@ -24255,9 +24254,9 @@
       "name": "Universal · Guard brace and block",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UNIVERSAL-GUARD"
       ],
@@ -24275,9 +24274,9 @@
       "name": "Universal · Shield apply",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UNIVERSAL-SHIELD"
       ],
@@ -24295,9 +24294,9 @@
       "name": "Universal · Healing pulse",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UNIVERSAL-HEAL"
       ],
@@ -24315,9 +24314,9 @@
       "name": "Universal · Defeat collapse",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UNIVERSAL-DEFEAT"
       ],
@@ -24335,9 +24334,9 @@
       "name": "Cinder Terraces · Fire impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-cinder-terraces-FIRE-IMPACT"
       ],
@@ -24355,9 +24354,9 @@
       "name": "Cinder Terraces · Kiln guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-cinder-terraces-KILN-GUARD"
       ],
@@ -24375,9 +24374,9 @@
       "name": "Cinder Terraces · Heat surge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-cinder-terraces-HEAT-SURGE"
       ],
@@ -24395,9 +24394,9 @@
       "name": "Tideglass Lagoon · Water impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-tideglass-lagoon-WATER-IMPACT"
       ],
@@ -24415,9 +24414,9 @@
       "name": "Tideglass Lagoon · Pearl shield",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-tideglass-lagoon-PEARL-SHIELD"
       ],
@@ -24435,9 +24434,9 @@
       "name": "Tideglass Lagoon · Tideglass chime",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-tideglass-lagoon-TIDEGLASS-CHIME"
       ],
@@ -24455,9 +24454,9 @@
       "name": "Tideglass Lagoon · Current surge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE"
       ],
@@ -24475,9 +24474,9 @@
       "name": "Stormcoil Fields · Electric impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-stormcoil-fields-ELECTRIC-IMPACT"
       ],
@@ -24495,9 +24494,9 @@
       "name": "Stormcoil Fields · Copper guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-stormcoil-fields-COPPER-GUARD"
       ],
@@ -24515,9 +24514,9 @@
       "name": "Stormcoil Fields · Coil discharge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-stormcoil-fields-COIL-DISCHARGE"
       ],
@@ -24535,9 +24534,9 @@
       "name": "Stormcoil Fields · Thunder roll",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-stormcoil-fields-THUNDER-ROLL"
       ],
@@ -24555,9 +24554,9 @@
       "name": "Lantern Necropolis · Ghost impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-lantern-necropolis-GHOST-IMPACT"
       ],
@@ -24575,9 +24574,9 @@
       "name": "Lantern Necropolis · Lantern guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-lantern-necropolis-LANTERN-GUARD"
       ],
@@ -24595,9 +24594,9 @@
       "name": "Lantern Necropolis · Bell toll",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-lantern-necropolis-BELL-TOLL"
       ],
@@ -24615,9 +24614,9 @@
       "name": "Lantern Necropolis · Soul flame",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-lantern-necropolis-SOUL-FLAME"
       ],
@@ -24635,9 +24634,9 @@
       "name": "Ochre Labyrinth · Stone impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-ochre-labyrinth-STONE-IMPACT"
       ],
@@ -24655,9 +24654,9 @@
       "name": "Ochre Labyrinth · Terracotta guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-ochre-labyrinth-TERRACOTTA-GUARD"
       ],
@@ -24675,9 +24674,9 @@
       "name": "Ochre Labyrinth · Grit burst",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-ochre-labyrinth-GRIT-BURST"
       ],
@@ -24695,9 +24694,9 @@
       "name": "Ochre Labyrinth · Fault rumble",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE"
       ],
@@ -24715,9 +24714,9 @@
       "name": "Dawn Prism Sanctum · Prism impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-dawn-prism-sanctum-PRISM-IMPACT"
       ],
@@ -24735,9 +24734,9 @@
       "name": "Dawn Prism Sanctum · Light guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-dawn-prism-sanctum-LIGHT-GUARD"
       ],
@@ -24755,9 +24754,9 @@
       "name": "Dawn Prism Sanctum · Dawn ray",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-MAP-dawn-prism-sanctum-DAWN-RAY"
       ],
@@ -24775,9 +24774,9 @@
       "name": "UI · Confirm",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-CONFIRM"
       ],
@@ -24795,9 +24794,9 @@
       "name": "UI · Back",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-BACK"
       ],
@@ -24815,9 +24814,9 @@
       "name": "UI · Error",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-ERROR"
       ],
@@ -24835,9 +24834,9 @@
       "name": "UI · Reward reveal",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-REWARD-REVEAL"
       ],
@@ -24855,9 +24854,9 @@
       "name": "UI · Level up",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-LEVEL-UP"
       ],
@@ -24875,9 +24874,9 @@
       "name": "UI · Equip artifact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-EQUIP"
       ],
@@ -24895,9 +24894,9 @@
       "name": "UI · Tab switch",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-TAB"
       ],
@@ -24915,9 +24914,9 @@
       "name": "UI · Notification",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-UI-NOTIFICATION"
       ],
@@ -24935,9 +24934,9 @@
       "name": "Cinematic · Signature cut-in",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-CINEMATIC-SIGNATURE-CUT-IN"
       ],
@@ -24955,9 +24954,9 @@
       "name": "Cinematic · Form change",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-CINEMATIC-FORM-CHANGE"
       ],
@@ -24975,9 +24974,9 @@
       "name": "Cinematic · Warden transformation",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-CINEMATIC-WARDEN-TRANSFORMATION"
       ],
@@ -24995,9 +24994,9 @@
       "name": "Cinematic · Evolution ascension",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-CINEMATIC-EVOLUTION-ASCENSION"
       ],
@@ -25015,9 +25014,9 @@
       "name": "Cinematic · Victory burst",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-CINEMATIC-VICTORY-BURST"
       ],
@@ -25035,9 +25034,9 @@
       "name": "Cinematic · Defeat hold",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P2",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-CINEMATIC-DEFEAT-HOLD"
       ],
@@ -25160,9 +25159,9 @@
       "name": "Board · Jewel fall and refill",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+      "provider": "Local sound design",
       "priority": "P1",
-      "status": "blocked-provider-capability",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-BOARD-FALL-REFILL"
       ],
@@ -26390,7 +26389,7 @@
       "order": 13,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/board/invalid-swap",
@@ -26425,98 +26424,98 @@
       "order": 18,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinder-terraces/heat-surge",
       "order": 19,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinder-terraces/kiln-guard",
       "order": 20,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/tideglass-lagoon/current-surge",
       "order": 21,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/tideglass-lagoon/pearl-shield",
       "order": 22,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/tideglass-lagoon/tideglass-chime",
       "order": 23,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/tideglass-lagoon/water-impact",
       "order": 24,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/universal/defeat",
       "order": 25,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/universal/guard",
       "order": 26,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/universal/heal",
       "order": 27,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/universal/shield",
       "order": 28,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/universal/skill-cast",
       "order": 29,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/universal/ultimate-charge",
       "order": 30,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/universal/ultimate-impact",
       "order": 31,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/adventure-world-map-theme",
@@ -26530,14 +26529,14 @@
       "order": 33,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/ambience-tideglass-lagoon",
       "order": 34,
       "depth": 0,
       "priority": "P1",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/cinder-terraces-score",
@@ -26894,231 +26893,231 @@
       "order": 85,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinematic/evolution-ascension",
       "order": 86,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinematic/form-change",
       "order": 87,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinematic/signature-cut-in",
       "order": 88,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinematic/victory-burst",
       "order": 89,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinematic/warden-transformation",
       "order": 90,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/dawn-prism-sanctum/dawn-ray",
       "order": 91,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/dawn-prism-sanctum/light-guard",
       "order": 92,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/dawn-prism-sanctum/prism-impact",
       "order": 93,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/lantern-necropolis/bell-toll",
       "order": 94,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/lantern-necropolis/ghost-impact",
       "order": 95,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/lantern-necropolis/lantern-guard",
       "order": 96,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/lantern-necropolis/soul-flame",
       "order": 97,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ochre-labyrinth/fault-rumble",
       "order": 98,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ochre-labyrinth/grit-burst",
       "order": 99,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ochre-labyrinth/stone-impact",
       "order": 100,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ochre-labyrinth/terracotta-guard",
       "order": 101,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/stormcoil-fields/coil-discharge",
       "order": 102,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/stormcoil-fields/copper-guard",
       "order": 103,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/stormcoil-fields/electric-impact",
       "order": 104,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/stormcoil-fields/thunder-roll",
       "order": 105,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/back",
       "order": 106,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/confirm",
       "order": 107,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/equip",
       "order": 108,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/error",
       "order": 109,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/level-up",
       "order": 110,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/notification",
       "order": 111,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/reward-reveal",
       "order": 112,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/ui/tab",
       "order": 113,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/ambience-dawn-prism-sanctum",
       "order": 114,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/ambience-lantern-necropolis",
       "order": 115,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/ambience-ochre-labyrinth",
       "order": 116,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/ambience-stormcoil-fields",
       "order": 117,
       "depth": 0,
       "priority": "P2",
-      "status": "blocked-provider-capability"
+      "status": "required-generation"
     },
     {
       "assetId": "audio/collection-gallery-theme",

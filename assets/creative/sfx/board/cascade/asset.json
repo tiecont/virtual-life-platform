@@ -9,10 +9,23 @@
     "note": null
   },
   "name": "Cascade",
-  "prompt": "Audition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav. One cue per subsequent committed cascade step; existing rank-B duel cue. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Existing Unity audio conversation.\nAsset ID: sfx/board/cascade\nRequirements: REQ-SFX-BOARD-CASCADE (Cascade)\nPurpose: Cascade — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Existing Unity audio / audio\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo\nTechnical output: Keep existing source file at exact SHA-256 54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7.\nBackground / alpha: not applicable\nProcessing after download: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: reuse-only. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: cascade.wav → apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav\nPriority: P1",
-  "revision": "f893e702-60a2-421e-afec-d2503a62689a",
-  "updatedAt": "2026-12-01T13:41:24.601Z",
-  "revisionHistory": [],
+  "prompt": "REUSE CONTRACT\nAsset ID: sfx/board/cascade\nAudition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav. One cue per subsequent committed cascade step; existing rank-B duel cue. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\nKeep existing source file at exact SHA-256 54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7.\nRequirements: REQ-SFX-BOARD-CASCADE\nSource: apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav\nAudition: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: The source digest differs, the cue masks another event, or its timing is unclear.\nPriority: P1",
+  "revision": "cb5f887e-e77b-4864-8a38-6029c527e465",
+  "updatedAt": "2026-12-01T15:13:59.341Z",
+  "revisionHistory": [
+    {
+      "revision": "f893e702-60a2-421e-afec-d2503a62689a",
+      "updatedAt": "2026-12-01T13:41:24.601Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ca2990a10a063bb0b4659527f9998801bc72db2fe6c5c474a6eb313efd76f159",
+      "catalogPromptSha256": "ca2990a10a063bb0b4659527f9998801bc72db2fe6c5c474a6eb313efd76f159",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",

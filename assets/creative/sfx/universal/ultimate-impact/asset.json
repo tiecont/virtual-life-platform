@@ -1,11 +1,17 @@
 {
-  "name": "Universal · Ultimate impact",
-  "prompt": "Delivery cue REQ-SFX-UNIVERSAL-ULTIMATE-IMPACT. Play once on the committed ultimate impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a huge resolved detonation with a clean low sub and debris tail. Transient: 0 ms sub hit and crack. Duration: 900–1300 ms. Layers: sub drop, wide crack, debris scatter, short air tail. Decay: decay to -40 dB by 900 ms. Peak and dynamic range: -3 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini / Google Flow (isolated audio capability unverified) conversation.\nAsset ID: sfx/universal/ultimate-impact\nRequirements: REQ-SFX-UNIVERSAL-ULTIMATE-IMPACT (Universal · Ultimate impact)\nPurpose: Universal · Ultimate impact — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini / Google Flow (isolated audio capability unverified) / audio\nProduction hold: an authorized route for isolated, clean audio is still unqualified. Do not submit this as a music prompt or use video ambience containing music or voice.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit mono · 900–1300 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nBackground / alpha: not applicable\nProcessing after download: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nProduction disposition: blocked-provider-capability. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner decision required: Confirm an authorized isolated-audio route.\nSource filename → destination: ultimate-impact.wav → assets/creative/sfx/universal/ultimate-impact/image.wav\nPriority: P1",
-  "revision": "2e21067e-61e3-43ea-bdc4-e3723392908f",
-  "updatedAt": "2026-12-01T13:26:20.936Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Universal · Ultimate impact",
+  "prompt": "Delivery cue REQ-SFX-UNIVERSAL-ULTIMATE-IMPACT. Play once on the committed ultimate impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a huge resolved detonation with a clean low sub and debris tail. Transient: 0 ms sub hit and crack. Duration: 900–1300 ms. Layers: sub drop, wide crack, debris scatter, short air tail. Decay: decay to -40 dB by 900 ms. Peak and dynamic range: -3 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/universal/ultimate-impact\nRequirements: REQ-SFX-UNIVERSAL-ULTIMATE-IMPACT\nProduction route: Local sound design\nDuration: 900–1300 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/universal/ultimate-impact/image.wav\nPriority: P1",
+  "revision": "3f5236f0-3115-4d34-a455-38c4fad2b798",
+  "updatedAt": "2026-12-01T15:13:59.111Z",
   "revisionHistory": [
     {
       "revision": "generated",
@@ -28,19 +34,25 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "2e21067e-61e3-43ea-bdc4-e3723392908f",
+      "updatedAt": "2026-12-01T13:26:20.936Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0ce573ffd5257202e32b37bc5eb33b883bcc50cd6d40e246520468b3fef43414",
+      "catalogPromptSha256": "0ce573ffd5257202e32b37bc5eb33b883bcc50cd6d40e246520468b3fef43414",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Gemini / Google Flow (isolated audio capability unverified)",
+    "provider": "Local sound design",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "900–1300 ms",
@@ -58,13 +70,11 @@
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "blocked-provider-capability",
+    "productionStatus": "required-generation",
     "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
     "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
     "sourceFile": "ultimate-impact.wav",
     "destination": "assets/creative/sfx/universal/ultimate-impact/image.wav",
-    "reuseJustification": null,
-    "ownerDecision": "Confirm an authorized isolated-audio route.",
-    "statusNote": "Keep blocked until isolated, clean mono delivery is qualified within Gemini or Flow. Lyria produces music and Flow audio is attached to video."
+    "reuseJustification": null
   }
 }
