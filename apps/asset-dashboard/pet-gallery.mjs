@@ -24,6 +24,9 @@ li { padding: .65rem; background: #222e3b; border-radius: .5rem; overflow-wrap: 
 img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #151b23 }
 .featured { display: flex; align-items: center; gap: 1rem; width: fit-content; background: #222e3b; border-radius: .5rem; padding: .65rem }
 .featured img { width: 8rem }
+#combat-actions { overflow-x: auto } #combat-actions table { border-collapse: collapse; width: 100% }
+#combat-actions th, #combat-actions td { border-bottom: 1px solid #455462; text-align: left; padding: .45rem; vertical-align: top }
+#combat-actions summary { cursor: pointer } main > section { margin-block: 1rem 1.5rem }
 li figure { margin: .5rem 0 } audio { max-width: 100% }
 canvas { display: block; width: min(100%, 28rem); height: auto; background: #151b23; margin: 1rem 0 }
 .study-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start }
@@ -92,6 +95,8 @@ async function combatPlan() {
   const steps = plan.workOrder.map(({ title, deliver, evidence }) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(deliver)}</p><p>${escapeHtml(evidence)}</p></section>`).join('');
   return galleryPage('Kế hoạch VFX và âm chiến đấu', `<a href="/">← Asset Dashboard</a><main><h1>Kế hoạch VFX và âm chiến đấu</h1>
 <p>${escapeHtml(plan.objective)}</p><p><a href="${saberPath}/ultimate#t=5.44">Xem lớp va chạm của Saber</a> · <a href="${galleryPath}#tidewren-tide-lance">Nghe Tide Lance của Tidewren</a></p>
+<section aria-labelledby="production-heading"><h2 id="production-heading">Sản xuất theo đòn</h2><label for="combat-subject">Pet, Boss hoặc bàn cờ</label> <select id="combat-subject" disabled></select><p id="combat-status" role="status">Đang tải danh mục…</p><div id="combat-actions"></div></section>
+<script type="module" src="${galleryPath}/combat.js"></script>
 ${steps}<p><a href="/?asset=vfx/pets/saber">Prompt VFX Saber</a> · <a href="/?asset=sfx/pets/saber">Prompt âm chiêu Saber</a></p>
 <h2>Bàn giao cho game</h2>${list(plan.delivery)}<h2>Kiểm trong trận</h2>${list(plan.acceptance)}
 <p><a href="/docs/development-plan">Kế hoạch MVP đầy đủ</a> · <a href="/docs/creative-catalog">Quy trình sản xuất</a></p></main>`);
@@ -176,6 +181,7 @@ export async function servePetGallery(request, response, url, galleryRoot, cover
     return send(405, 'text/plain; charset=utf-8', 'Thư viện chỉ có thể đọc.');
   }
   if (route === galleryPath + '/style.css') return send(200, 'text/css; charset=utf-8', styles);
+  if (route === galleryPath + '/combat.js') return send(200, 'text/javascript; charset=utf-8', await readFile(new URL('./public/combat-plan.js', import.meta.url)));
   if (route === galleryPath + '/combat') return send(200, 'text/html; charset=utf-8', await combatPlan());
   if (route === saberPath) return send(200, 'text/html; charset=utf-8', saberPreview());
   if (route === saberPath + '/ultimate') return send(200, 'text/html; charset=utf-8', saberUltimateStudy(url.searchParams.get('beam') === 'r01'));
