@@ -10525,6 +10525,15 @@
     },
     {
       "id": "VL-175",
+      "publishedBrowserRecruitment": {
+        "sourceRevision": "7ea2bdbb80e2590bfd64b78691281721d8da6e00",
+        "digest": "7db1bdd5e706e092e82f0e7d53ed0786f44e8fd22e1693ad474f4e87c23ee728",
+        "entry": "pnpm play:browser:private-campaign <separate-profile> --recruitment",
+        "check": "48 authenticated route choices across six map groups in the private reviewed schema7 bundle; two Cinder routes cleared through three browser matches, Emberloom recruited once, Kilnback unlocked, no repeat first-clear grant. Full restart restored the guest, owned Pet, wallet and clears.",
+        "firstPlayEvidenceSha256": "190968019233fbbfe42befe533126fa3fe698e678c76bb0463cdf22fd6db0d95",
+        "restartEvidenceSha256": "7816e55a60029c59245a659eec6decc9da2b788ecf937b5aaaf4680eea397bf6",
+        "remaining": "Qualify remaining routes and the separate schema6 Warden ladder. Four distinct attempts on the earned level-60 account, including a legal level-3 Artifact, ended in phase-one losses."
+      },
       "privateBrowserEvolution": {
         "sourceRevision": "3ec38ad60efa67f60ccc89b858c18ebd27823ae5",
         "check": "Browser campaign and persistent account. Scout victories unlocked forms I, II and III at levels 20, 40 and 60. The subsequent battle showed each committed form. After service restart, level 60, the level-2 equipped Core and the four published training abilities matched. Solo Warden loss settled and co-op eligibility remained 0/5000.",
@@ -11473,6 +11482,17 @@
     },
     {
       "id": "VL-198",
+      "privateSaberSourceDelivery": {
+        "sourceRevision": "c5b2a2f92a14e86925c5fa586738166bf56c3ef8",
+        "url": "http://127.0.0.1:8769/gallery/mvp-pets/saber/ultimate",
+        "actual": "Eight-second private motion study. Original Meshy beam, impact and motes data applied at release. Live Chromium verified twelve times and both editable source downloads. Krita 6.0.5 reopened four paint layers. Blender 5.3 reopened a packed project and rendered 36 RGBA frames.",
+        "meshTaskId": "01a23c48-86fd-758b-bc2f-b6a08962d238",
+        "generalCreditsCharged": 9,
+        "beamSourceSha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
+        "deliveryState": "Private study. Beam tail touches source boundary; 1376x768 is below final delivery target. The original is revision-requested; the separate vortex film develops a dense core.",
+        "evidence": "artifacts/rank-b-bellshade-20261203/saber-ultimate-batch/tools-and-playable.json",
+        "evidenceSha256": "518bf11f30b09ec92308de7bd0f5b6655c0e164489045695e89053044a40b7bd"
+      },
       "mvpPetGalleryAndSaber": {
         "sourceRevision": "8f74fbd2fda1d67b41c9d99bb8b2ea53d00362ee",
         "gallery": "http://127.0.0.1:8769/gallery/mvp-pets",
