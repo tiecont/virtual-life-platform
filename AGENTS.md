@@ -120,7 +120,10 @@ platform for the MVP. Record the actual provider output, job or conversation
 identifier and file hash. Use local tools for extraction, editing, encoding,
 packing, binding and verification. Keep stock library clips and locally
 synthesized sound effects in historical evidence. Only bind qualified provider
-audio to a named battle or interface event.
+audio to a named battle or interface event. Prioritize per-Pet normal attacks,
+skills and Ultimates, with separate caster, target, Boss and board VFX/SFX.
+Use Flow for timing studies. Author playable layers at runtime from the
+provider artwork and original isolated audio specified in the creative catalog.
 
 ## Private rank B pilot
 

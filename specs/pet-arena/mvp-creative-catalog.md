@@ -85,23 +85,30 @@ The historical `batch-v1` design sheets are outside the Pet image list.
 
 ## Production order
 
-1. Prioritize the private Rank S Saber motion and Sacred Gold effect studies. Review the existing master, idle, normal attack, skill and Ultimate sheets from the owner’s Saber collection before requesting new work. Open the existing approved inputs and candidates. Review the static lobby,
-   brand, board, map, and audio candidates before spending on replacements.
-   Choose a named Pet with a matching gallery image for individual art review.
-2. Complete the static UI screens. Use their layout and the approved
-   `master-combat.png` composition before extracting reusable modules.
-   Verify the pilot HUD and Fire/Water backgrounds at 720p and 1080p.
-3. For each cleared master, produce the physical and cast sheets and the
-   skill art. Produce forms in order after their individual master clears review. Reuse the
-   unmodified prior form skill icon when its Skill ID is unchanged.
-4. Complete the other maps, collectible Warden kits and both Boss phases.
-   Cover phase attacks, transformation and defeat on separate logical clips.
-   Bind audio and effects to the committed events.
-5. Qualify audio routes and the remaining cinematic cues.
-   Run optional motion studies only when they improve an unresolved review.
-   Keep the Icarus and Pyrecrown gates visible throughout.
+1. Build the private Rank S Saber **normal attack, skill and Ultimate** at the fixed gameplay camera. Use the owner's three action sheets and Sacred Gold layers. Establish a distinct silhouette, contact and sound for each. Keep her private benchmark separate from collectible Pet IDs.
+2. Put one roster Pet through the same pipeline in a server-authoritative browser battle. Start with Tidewren, whose named master and Tide Lance sound candidate already exist. Verify its normal attack, published kit and receiver reactions with the board and HUD visible. Use the earned solo route, then check shared-board targeting in four-seat PvE.
+3. Expand those playable effects to the named active roster, both forms as specified by the published kit, the six Wardens and both Boss phases. Run the jobs that have their required references. Keep unresolved named identities visible in the queue. For support, board actions and Boss attacks, use the actual beneficiaries, cells and phase in the confirmed result.
+4. Continue static menus, HUD, maps, music and progression in their existing workstreams. Keep the Icarus and Pyrecrown review gates. Revisit previs when a specific motion or camera decision needs it.
 
-The dashboard shows an approvable reuse asset first and marks its dependent
+## Kế hoạch hình và âm cho từng đòn
+
+Người chơi phải nhận ra **ai ra đòn, đòn thuộc cấp nào, trúng đâu và kết quả gì** ngay ở góc máy chơi. Trong MVP, sức mạnh chiến đấu do cấu hình của trận quyết định. Đội hình ảnh và âm thanh thể hiện kết quả đó bằng động tác, nhịp, vị trí và chất âm. Chỉ báo trúng, vỡ khiên, đổi pha hay biến đổi ô khi kết quả máy chủ xác nhận.
+
+| Đòn hoặc đối tượng | Hình ảnh trong trận | Bộ âm cần sản xuất |
+| --- | --- | --- |
+| Đánh thường của từng Pet | Lấy đà ngắn, đọc được bộ phận ra đòn, chạm đúng mục tiêu, thu thế nhanh. | Âm chuyển động đặc trưng cho Pet, âm tiếp xúc ngắn và phản hồi riêng của bên nhận. |
+| Skill và Signature | Dấu hiệu riêng từ người dùng chiêu, hướng phóng hoặc lan truyền, điểm chạm, dư ảnh. Chiêu bảo hộ hoặc hồi phục bám đúng đồng minh. | Tách âm báo hiệu, phóng, trúng hoặc được hưởng hiệu ứng và âm tan. Nhận ra hai chiêu cùng hệ khi nghe trong trận. |
+| Ultimate | Tạo khoảng chờ có chủ đích, giữ tư thế đỉnh, phóng và cho thấy điểm trúng trước khi trả quyền nhìn bàn cờ. | Có âm tụ lực, âm phóng mang dấu ấn riêng, điểm nhấn khi chạm và đuôi âm đủ ngắn để nghe lượt kế. Sức nặng đến từ tương phản và nhịp. |
+| Pet hoặc Boss nhận hiệu ứng | Đặt phản ứng ở đúng vị trí nhận. Thể hiện riêng trúng, đỡ, hồi phục, phá khiên, đổi pha hoặc bị hạ theo cơ chế hiện có. | Phối âm va chạm của đòn với tiếng phản ứng của đúng đối tượng. Boss có bộ riêng cho đòn thường, đòn theo pha, chuyển pha và bị hạ. |
+| Bàn cờ | Chỉ rõ ô chịu tác động, trình tự đổi, vỡ, rơi, lấp ô và các đợt liên hoàn theo dữ liệu trận. | Tách âm đổi ô, thao tác lỗi, khớp/vỡ, rơi/lấp, liên hoàn và hiệu ứng chiêu tác động lên ô. Ưu tiên tiếng chạm chính khi nhiều ô giải quyết cùng lúc. |
+
+**Giao cho runtime.** Mỗi đòn dùng ID Pet, dạng và ID hành động hiện có. Đòn đánh từ ô kiếm dùng sự kiện đánh thường đã xác nhận. Ghi mốc lấy đà, phóng, chạm, tan và trở lại lượt theo từng đòn. Bàn giao lớp nhân vật, dải vung hoặc đường đạn, lớp va chạm và tàn dư bằng sprite/flipbook nền trong hoặc texture để trình duyệt và Unity đặt vào đúng tọa độ. Mỗi âm là một tệp có vai trò và mốc phát riêng. Giai đoạn không có trong đòn được ghi rõ trong brief. Có thể dùng lại cùng nguồn cho cùng hành động và cùng hiệu ứng giữa hai dạng khi đã kiểm tra ở tỷ lệ chơi.
+
+**Vai trò của Flow.** Dùng Flow để thử nhịp giữa các khung, hướng phóng, điểm chạm hoặc để nghe thử âm gốc đi kèm một bản xuất đã có. Dùng nền tảng có khả năng xuất âm riêng cho lô SFX mới. Nhạc chủ đề và nhạc sảnh đã có bản gốc từ Gemini Music. Nghệ sĩ tách lớp nguồn đã duyệt trong Krita, dựng chuyển động hoặc render khi cần trong Blender. Client phát các lớp VFX và các tệp âm theo sự kiện. Video tham khảo nằm ở khu vực xem tư liệu của dashboard.
+
+**Nghiệm thu.** Lưu nguồn, phiên bản và hash riêng cho VFX và từng âm. 8769 cho biết từng bước từ brief, có tệp để duyệt, đã gắn sự kiện đến đã kiểm trong trận. Khi duyệt một đòn, chơi thật ở 720p và 1080p, quan sát lần lượt với tiếng tắt và bật, so mốc trúng với biến động HP, trạng thái hoặc ô. Thử trên mục tiêu khác, âm nhạc cùng phát, lượt co-op nhiều hiệu ứng, giảm chuyển động và kết nối lại. Một hành động bị từ chối hoặc phát lại sau reconnect phải giữ đúng trạng thái và không lặp tiếng trúng. Lưu đoạn chơi có âm, mã hành động và phiên bản build để chủ dự án duyệt độ nặng và chất âm.
+
+The dashboard offers an existing reusable asset for review first and marks its dependent
 jobs ready once their prerequisites clear. The machine-readable
 `productionOrder` gives a deterministic sequence across equal-priority jobs.
 

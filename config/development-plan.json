@@ -40,6 +40,37 @@
     "presentation": {
       "ownerDecision": "2026-12-01",
       "delivery": "Complete browser MVP across G1–G8, including solo progression, four-seat PvE, 55 active Pet identities, six maps, six Wardens, seven Artifacts and the authored presentation. The private two-Pet duel is the first playable milestone.",
+      "combatAudiovisual": {
+        "authority": "http://127.0.0.1:8769/gallery/mvp-pets/combat",
+        "objective": "Người chơi nhận ra Pet ra đòn, cấp độ của đòn, mục tiêu và kết quả qua cả hình lẫn tiếng ở góc máy chiến đấu.",
+        "workOrder": [
+          {
+            "title": "1. Saber hạng S · mẫu chuẩn riêng tư",
+            "deliver": "Dựng đánh thường, kỹ năng và tuyệt kỹ từ bộ hình chủ dự án đã gửi. Duyệt đường kiếm, lực chạm, lớp phản ứng mục tiêu và bộ âm riêng của từng đòn ở kích thước chơi.",
+            "evidence": "Đã có sheet động tác và lớp tia, va chạm, hạt tàn để xem thử trên 8769. Ba bộ âm Saber và trận đấu sử dụng chúng còn chờ sản xuất, tích hợp và duyệt."
+          },
+          {
+            "title": "2. Tidewren · kiểm chứng trong trận solo",
+            "deliver": "Đánh thường thể hiện nhịp vỗ cánh và điểm tiếp xúc. Tide Lance phóng vào địch. Rain Song hồi phục đồng minh. Ultimate Tide Deep Current có nhịp tụ lực và tác động lên địch. Dùng đúng dạng và hành động do trận cấp.",
+            "evidence": "Trong trận solo riêng tư, Tidewren phát đúng âm Tide Lance dài 2,30 giây khi máy chủ xác nhận chiêu. Ở lượt kiểm tra, HP đối thủ giảm từ 735 xuống 555. Các lớp âm theo pha, toàn bộ VFX của bộ chiêu và bản phối cuối còn mở."
+          },
+          {
+            "title": "3. Các Pet MVP, sáu Boss và bàn cờ",
+            "deliver": "Mở rộng từ Pet có mẫu nhận diện trong danh sách đã chọn. Dùng bộ riêng cho đòn thường, từng skill và Ultimate từng Pet. Làm phản hồi nhận đòn, đỡ, hồi phục, đổi pha hoặc bị hạ theo cơ chế từng Boss. Gắn hiệu ứng ô và âm theo từng nhịp đổi, vỡ, rơi, lấp, liên hoàn trên bàn.",
+            "evidence": "25 Pet có ảnh nhận diện riêng trên 8769. 30 Pet bản đồ có ID gameplay và đang chờ nguồn hình riêng. Kiểm tra lại từng bộ ở solo và trận co-op bốn người."
+          }
+        ],
+        "delivery": [
+          "Mỗi sự kiện có Pet, dạng, hành động, mục tiêu hoặc ô, loại kết quả và mốc lấy đà, phóng, chạm, tan. Chỉ sản xuất các pha thực sự xảy ra.",
+          "Giao sprite hoặc flipbook nền trong và các lớp cho trình duyệt hoặc Unity dựng ở đúng vị trí. Giao tệp âm riêng cho từng vai trò, giữ nguồn provider, hash, điểm vào và mức phát.",
+          "Dùng Flow để thử chuyển động, so khung đầu/cuối và đối chiếu thời điểm chạm. Có thể trích âm gốc phù hợp từ kết quả đã có. Ưu tiên nền tảng xuất âm riêng cho các lô SFX mới."
+        ],
+        "acceptance": [
+          "Theo dõi riêng đề bài, tệp nguồn, VFX dựng được, âm nghe thử, gắn đúng sự kiện, kiểm trong trận và duyệt của chủ dự án.",
+          "Chơi tại 720p và 1080p. So mốc hình và âm với kết quả HP, trạng thái hoặc ô từ máy chủ. Thử đòn bị từ chối, phát lại sau reconnect, tắt tiếng và giảm chuyển động.",
+          "Lưu đoạn trận solo và co-op có âm, mã phiên bản, ID đòn và mục tiêu. Duyệt cùng nhạc nền để nhận ra đánh thường, skill, Ultimate và vẫn nghe được lượt kế tiếp."
+        ]
+      },
       "ownerRequirements": {
         "source": "artifacts/private-workspace/Aetheria_MVP_Prompt_Pack_2026-12-02/source/ORIGINAL_REQUEST.txt",
         "sha256": "e43be8fc175a49d21a93fb11be2a7adff6782fbb7559b37c6fc1fb548b25ac4d"
@@ -10559,6 +10590,14 @@
         },
         "remaining": "Qualify remaining solo recruitment and Warden routes and independent simultaneous solo matches in the private launcher."
       },
+      "independentBrowserSoloResume": {
+        "sourceRevision": "4a531f3db6e1ebbe98a82fa1607ff093498659e6",
+        "actual": "Two normal authenticated guests ran independent solo battles, resumed and retained their individual grants.",
+        "evidence": {
+          "path": "artifacts/rank-b-bellshade-20261203/identity-combat-batch/combined-solo.json",
+          "sha256": "17431cca5bc2e83940108baac9414b163918a17de793ae97d208eed357ed8cb4"
+        }
+      },
       "publishedBrowserRecruitment": {
         "sourceRevision": "541673714231929e20a7c6c6265f670cb4183b55",
         "digest": "7db1bdd5e706e092e82f0e7d53ed0786f44e8fd22e1693ad474f4e87c23ee728",
@@ -11548,6 +11587,36 @@
     },
     {
       "id": "VL-198",
+      "combatAudiovisualProduction": {
+        "plan": "http://127.0.0.1:8769/gallery/mvp-pets/combat",
+        "ownerDecision": "2026-12-03",
+        "order": [
+          "Private Rank S Saber benchmark",
+          "Named Tidewren solo kit",
+          "Owner-listed Pet kits, six Wardens and board reactions in solo/co-op"
+        ],
+        "sourceEvidence": {
+          "gallery": {
+            "path": "artifacts/rank-b-bellshade-20261203/identity-combat-batch/portrait-intake-final.json",
+            "sha256": "4e9e2044a6e658257e82eb9d3f0e809733c88212d0abe937c93b359ba216eabc"
+          },
+          "standbyAndOwnership": {
+            "path": "artifacts/rank-b-bellshade-20261203/identity-combat-batch/portrait-water-rescue.json",
+            "sha256": "7d6eb6bf4e38dd6576b6b73dc929aa0190ab7635f5dc431ca271160242a54fc3"
+          },
+          "supersededAudio": {
+            "path": "artifacts/rank-b-bellshade-20261203/identity-combat-batch/owner-audio-correction.json",
+            "sha256": "cac3ec000a1ce68737ab430afaf40da8866ba39e06d39176eca313ee6421eee7"
+          },
+          "saberVortexSourceOnly": {
+            "path": "artifacts/rank-b-bellshade-20261203/identity-combat-batch/flow-audio-origin.json",
+            "sha256": "6246bfb6f7b07572bfce1c9b276837703207daa50b6c5cd1af4baf46a38e3115"
+          }
+        },
+        "namedCastEvidence": {"path": "artifacts/rank-b-bellshade-20261203/identity-combat-batch/provider-named-cast.json", "sha256": "3ef25aeee6067dfcfc4567d8eea30f6654128cea87777d581ec8f4f6eef84f71", "acceptedVersion": 4, "playbackStarts": 1},
+        "runtimeAudioManifestRevision": "44bf06bc249133c47f0a9e790c8c6c08021031fc",
+        "open": "Per-action multi-phase VFX and isolated sound layers, target-specific impact mixing and owner review of real solo/co-op presentation."
+      },
       "mvpPetGalleryDelivery": {
         "sourceRevision": "39f27c359f38fe20b77bd75491f804868570452e",
         "entry": "http://127.0.0.1:8769/gallery/mvp-pets",
@@ -11884,6 +11953,14 @@
     },
     {
       "id": "VL-199",
+      "privatePulsecrestRecovery": {
+        "sourceRevision": "b13c78eddd6c9aed77167f8645f8462f43992c01",
+        "actual": "Same active room recovered from version 2 to 3 in 937 ms. All four accounts settled a Pulsecrest victory and each received 60 coins and 180 EXP. Audio qualification is a separate pending acceptance.",
+        "evidence": {
+          "path": "artifacts/rank-b-bellshade-20261203/identity-combat-batch/combined-coop.json",
+          "sha256": "47e72f96037601180d6e7cce558c82befe225bf7cd2f233d4fd7b01a41ae9e46"
+        }
+      },
       "naturalBrowserCoop": {
         "coopRevision": "c1c8442b4b2d9a6b81b1e8f09fb001010228bf33",
         "integratedBrowserRevision": "f31eaa6b5fdfaf058b9dcca4b231319d817107b3",

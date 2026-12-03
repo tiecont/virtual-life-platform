@@ -55,6 +55,8 @@ packing, binding and verification. Keep stock library clips and locally
 synthesized sound effects in historical evidence. Only bind qualified provider
 audio to a named battle or interface event.
 
+For the Full MVP combat queue, request clean one-shot SFX for each action phase and receiver on a platform that can deliver isolated audio. Review a retained Flow soundtrack only for its exact named cue. Use Flow frames as timing guides. Deliver transparent VFX layers and play them against the committed actor, target or board cells. The [combat production plan](../pet-arena/mvp-creative-catalog.md#kế-hoạch-hình-và-âm-cho-từng-đòn) describes the Saber benchmark, first playable Pet and in-match acceptance.
+
 ## From a submission to a candidate
 
 1. Record the brief revision, canonical input IDs, permitted reference hashes, selected tool, displayed model, available quota and authorized cost. Keep private account information out of the record.

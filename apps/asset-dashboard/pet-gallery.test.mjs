@@ -152,3 +152,13 @@ test('R02 is the default release and links its separately pinned originals and R
   assert.match(active, /r02\/provider-original\.png&amp;sha=687b203640ad36f3cdfc6fac08f21b42ad5a344176b410de0616e468b8517ec4/);
   assert.match(active, /r02\/delivery-1920x1080\.png&amp;sha=271c023a2d995a5744cd63ebbb703be73040f2c6e1808ede00324dc85639c6ab/);
 });
+
+test('opens the current combat production plan with the first review sources', async t => {
+  const { request } = await fixture(t);
+  const result = await request(page + '/combat');
+  assert.equal(result.status, 200);
+  assert.match(result.data, /Saber hạng S/);
+  assert.match(result.data, /Rain Song/);
+  assert.match(result.data, /\/saber\/ultimate#t=5\.44/);
+  assert.match(result.data, /#tidewren-tide-lance/);
+});

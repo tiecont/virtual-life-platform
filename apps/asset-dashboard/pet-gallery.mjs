@@ -24,6 +24,7 @@ li { padding: .65rem; background: #222e3b; border-radius: .5rem; overflow-wrap: 
 img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #151b23 }
 .featured { display: flex; align-items: center; gap: 1rem; width: fit-content; background: #222e3b; border-radius: .5rem; padding: .65rem }
 .featured img { width: 8rem }
+li figure { margin: .5rem 0 } audio { max-width: 100% }
 canvas { display: block; width: min(100%, 28rem); height: auto; background: #151b23; margin: 1rem 0 }
 .study-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start }
 .study-grid figure { margin: 0; min-width: 0 }
@@ -71,15 +72,29 @@ async function readRegular(root, relative) {
 const archivePath = galleryPath + '/references';
 const namedSections = new Set(['dragon_family', 'bird_family', 'standard_gacha', 'map_legendary', 'limited_event_gacha']);
 
-function cardSection(title, items) {
+function cardSection(title, items, auditions = new Map()) {
   return `<section><h2>${title} (${items.length})</h2><ul>${items.map(card => {
     const src = galleryPath + '/image/' + card.id;
-    return `<li><a href="${src}"><img loading="lazy" src="${src}" alt="${escapeHtml(card.name)}"></a><strong>${escapeHtml(card.name)}</strong><small>${escapeHtml(card.id)}</small></li>`;
+    const cue = auditions.get(card.id);
+    const audio = cue ? `<figure id="tidewren-tide-lance"><figcaption>Tide Lance · nghe thử âm chiêu, 2,30 giây</figcaption><audio controls preload="none" aria-label="Nghe Tide Lance của Tidewren" src="/api/reference?path=${escapeHtml(cue.path)}&amp;sha=${cue.sha256}"></audio></figure>` : '';
+    return `<li><a href="${src}"><img loading="lazy" src="${src}" alt="${escapeHtml(card.name)}"></a><strong>${escapeHtml(card.name)}</strong><small>${escapeHtml(card.id)}</small>${audio}</li>`;
   }).join('')}</ul></section>`;
 }
 
 function galleryPage(title, body) {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="stylesheet" href="${galleryPath}/style.css"></head><body>${body}</body></html>`;
+}
+
+async function combatPlan() {
+  const source = JSON.parse(await readFile(new URL('../../config/development-plan.json', import.meta.url), 'utf8'));
+  const plan = source.mvpProgram.presentation.combatAudiovisual;
+  const list = items => '<ol>' + items.map(text => '<li>' + escapeHtml(text) + '</li>').join('') + '</ol>';
+  const steps = plan.workOrder.map(({ title, deliver, evidence }) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(deliver)}</p><p>${escapeHtml(evidence)}</p></section>`).join('');
+  return galleryPage('Kế hoạch VFX và âm chiến đấu', `<a href="/">← Asset Dashboard</a><main><h1>Kế hoạch VFX và âm chiến đấu</h1>
+<p>${escapeHtml(plan.objective)}</p><p><a href="${saberPath}/ultimate#t=5.44">Xem lớp va chạm của Saber</a> · <a href="${galleryPath}#tidewren-tide-lance">Nghe Tide Lance của Tidewren</a></p>
+${steps}<p><a href="/?asset=vfx/pets/saber">Prompt VFX Saber</a> · <a href="/?asset=sfx/pets/saber">Prompt âm chiêu Saber</a></p>
+<h2>Bàn giao cho game</h2>${list(plan.delivery)}<h2>Kiểm trong trận</h2>${list(plan.acceptance)}
+<p><a href="/docs/development-plan">Kế hoạch MVP đầy đủ</a> · <a href="/docs/creative-catalog">Quy trình sản xuất</a></p></main>`);
 }
 
 function referenceGallery(cards) {
@@ -98,11 +113,14 @@ function renderGallery(cards, coverage) {
     }
   }
   const named = cards.filter(card => namedSections.has(card.section) && namedPins.get(card.id) === card.sha);
+  const auditions = new Map();
+  const tideLance = coverage.reuse.find(asset => asset.id === 'existing/sfx/bird-water-tidewren-tide-lance' && asset.mediaType === 'audio');
+  if (tideLance) auditions.set('bird-water-tidewren', tideLance);
   const holds = coverage.assets.filter(asset => asset.kind === 'identity-hold' && asset.status === 'blocked-missing-gallery-identity').length;
-  return galleryPage('Thư viện Pet MVP', `<a href="/">← Asset Dashboard</a><h1>Thư viện Pet MVP</h1>
-<a class="featured" href="${saberPath}"><img src="${saberImage('master-frame')}" alt=""><span><strong>Saber · Hạng S</strong>Xem hoạt ảnh mẫu</span></a>
+  return galleryPage('Thư viện Pet MVP', `<a href="/">← Asset Dashboard</a><h1>Thư viện Pet MVP</h1><p><a href="${galleryPath}/combat">Kế hoạch VFX và âm chiến đấu</a></p>
+<a class="featured" href="${saberPath}"><img src="${saberImage('master-frame')}" alt=""><span><strong>Saber · Hạng S</strong>Xem đánh thường, kỹ năng và tuyệt kỹ</span></a>
 <p>${holds} Pet bản đồ thường đang chờ gắn mẫu nhận diện riêng.</p>
-${cardSection('Mẫu nguồn của Pet MVP', named)}<a href="${archivePath}">Kho tham khảo · mẫu hình thể và Off-rate S</a>`);
+${cardSection('Mẫu nguồn của Pet MVP', named, auditions)}<a href="${archivePath}">Kho tham khảo · mẫu hình thể và Off-rate S</a>`);
 }
 
 function saberPreview() {
@@ -133,10 +151,10 @@ function saberUltimateStudy(legacy) {
   const combat = studySource('01_REFERENCES/owner-saber/master-combat.png', '6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b');
   const vortex = studySource('10_VIDEOS/video-gold-vortex/r01-original.mp4', 'f95d3f3cc7a113e15cabdea4615a2e97fd452cb1fc2b5beb7a6a9721d0c37b78');
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Nhịp Tuyệt kỹ</title><link rel="stylesheet" href="${galleryPath}/style.css"><script type="module" src="${saberPath}/ultimate.js"></script></head>
-<body><a href="${saberPath}">← Saber · Hạng S</a><h1>Saber · Nhịp Tuyệt kỹ</h1><p>Bản dựng riêng tư để duyệt nhịp động tác và hiệu ứng. Tua để so tư thế với xoáy sáng tại cùng thời điểm.</p>
+<body><a href="${saberPath}">← Saber · Hạng S</a><h1>Saber · Nhịp Tuyệt kỹ</h1><p>Bản dựng riêng tư từ các lớp ảnh. Tua đến 5,22 giây để xem tia rời mũi kiếm, rồi đến 5,44 giây để xem lớp va chạm xuất hiện ở mục tiêu.</p>
 <p>Hiệu ứng phóng · <strong class="revision">${legacy ? 'R01 · Meshy' : 'R02 · Gemini'}</strong> · <a id="compare" href="${saberPath}/ultimate?beam=${legacy ? 'r02' : 'r01'}">So sánh ${legacy ? 'R02' : 'R01'} tại cùng thời điểm</a></p>
 <div class="study-grid"><figure><canvas width="960" height="560" data-sheet="${saberImage('ultimate')}" data-aura="${aura}" data-glow="${glow}" ${release} aria-label="Saber thi triển Tuyệt kỹ"></canvas><figcaption id="pose">Đang tải tư thế…</figcaption></figure>
-<figure><video width="1280" height="720" muted playsinline preload="auto" src="${vortex}" aria-label="Phim tham khảo xoáy sáng"></video><figcaption>Phim tham khảo xoáy sáng · toàn khung gốc, 24 hình/giây. Lõi xoáy đặc dần ở đoạn giữa.</figcaption></figure></div>
+<details id="flow-reference"><summary>Đối chiếu phim tham khảo của Flow</summary><figure><video width="1280" height="720" muted playsinline preload="none" data-src="${vortex}" aria-label="Phim tham khảo xoáy sáng"></video><figcaption>Phim gốc dùng đối chiếu chuyển động xoáy ở cùng mốc thời gian.</figcaption></figure></details></div>
 <div class="transport"><button id="play" disabled>Phát</button><button id="replay" disabled>Phát lại</button><label>Thời gian <input id="time" type="range" min="0" max="8" step="0.01" value="0" disabled></label><output id="clock" for="time">0.00 / 8.00 s</output></div>
 <p><a href="/?asset=reference/saber-beam-layers">Dự án Krita R01</a> · <a href="/?asset=reference/saber-beam-template">Template Blender R01</a></p>
 <p id="status" role="status">Đang tải nguồn…</p><p>Hai dải sáng từ mẫu R02 xoay và dâng quanh Saber khi tụ lực, rồi tan khi phóng. Viền kiếm dùng bản R02. ${legacy ? 'R01 dùng tấm Meshy; đuôi tia chạm mép trái.' : 'R02 dùng ba lớp RGBA riêng cho tia, va chạm và hạt tàn. Dấu của nhà cung cấp được giữ trên lớp hạt.'}</p><p>Nguồn R02 · <a href="${releaseR02['provider-original']}">Bản gốc 2752×1536</a> · <a href="${releaseR02['delivery-1920x1080']}">Bản 1920×1080</a></p>
@@ -158,6 +176,7 @@ export async function servePetGallery(request, response, url, galleryRoot, cover
     return send(405, 'text/plain; charset=utf-8', 'Thư viện chỉ có thể đọc.');
   }
   if (route === galleryPath + '/style.css') return send(200, 'text/css; charset=utf-8', styles);
+  if (route === galleryPath + '/combat') return send(200, 'text/html; charset=utf-8', await combatPlan());
   if (route === saberPath) return send(200, 'text/html; charset=utf-8', saberPreview());
   if (route === saberPath + '/ultimate') return send(200, 'text/html; charset=utf-8', saberUltimateStudy(url.searchParams.get('beam') === 'r01'));
   if (route === saberPath + '/ultimate.js') return send(200, 'text/javascript; charset=utf-8',

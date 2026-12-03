@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "cues": [],
+  "petCasts": [
+    {
+      "petId": "bird-water-tidewren",
+      "skillId": "bird-water-tidewren-tide-lance",
+      "file": "12_SFX/bird-water-tidewren-tide-lance/r01/tidewren-tide-lance.wav",
+      "sha256": "c856781ffebdab406e9fe685071a92e0d03d4748bd3fd848cb5c8659c7d8f4c0",
+      "source": "platform-generated",
+      "provider": "Google Flow · Omni 1.2 Flash",
+      "sourceFile": "12_SFX/bird-water-tidewren-tide-lance/r01/provider-original.mp4",
+      "sourceSha256": "37199ec24c0de21af3e3160ac5b489bf0fdf9f6a67f11ba4ded5c94572a9b0a7",
+      "providerAssetId": "f2758f76-8eea-45a3-bd1c-cb59bfc4c774"
+    }
+  ]
+}

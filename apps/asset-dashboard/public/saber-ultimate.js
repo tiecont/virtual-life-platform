@@ -17,6 +17,7 @@ const blade = {
 const canvas = document.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const video = document.querySelector('video');
+const reference = document.querySelector('#flow-reference');
 const time = document.querySelector('#time');
 const play = document.querySelector('#play');
 const replay = document.querySelector('#replay');
@@ -157,41 +158,58 @@ function draw(seconds) {
   document.querySelector('#compare').hash = 't=' + seconds.toFixed(3);
 }
 
+let playing = false;
+let startedAt = 0;
+let position = 0;
+
+function syncReference() {
+  if (!reference.open) return;
+  if (!video.hasAttribute('src')) video.src = video.dataset.src;
+  if (video.readyState < 1) return;
+  video.currentTime = position;
+  if (playing) video.play().catch(() => {});
+  else video.pause();
+}
+
 function pause() {
+  playing = false;
   video.pause();
   window.cancelAnimationFrame(animation);
   play.textContent = 'Phát';
 }
 
-function tick() {
-  const seconds = Math.min(8, video.currentTime);
-  draw(seconds);
-  if (seconds >= 8 || video.ended) { pause(); return; }
-  if (!video.paused) animation = window.requestAnimationFrame(tick);
+function tick(now) {
+  if (!playing) return;
+  position = Math.min(8, (now - startedAt) / 1000);
+  draw(position);
+  if (position >= 8) pause();
+  else animation = window.requestAnimationFrame(tick);
 }
 
-async function start() {
-  if (video.currentTime >= 7.99) video.currentTime = 0;
-  try {
-    await video.play();
-    if (video.paused) return;
-    play.textContent = 'Tạm dừng';
-    window.cancelAnimationFrame(animation);
-    tick();
-  } catch {
-    status.textContent = 'Nhấn Phát để xem bản dựng.';
-  }
+function start() {
+  if (position >= 8) position = 0;
+  window.cancelAnimationFrame(animation);
+  startedAt = window.performance.now() - position * 1000;
+  playing = true;
+  play.textContent = 'Tạm dừng';
+  syncReference();
+  tick(window.performance.now());
 }
 
-play.addEventListener('click', () => video.paused ? start() : pause());
-replay.addEventListener('click', () => { video.currentTime = 0; start(); });
+play.addEventListener('click', () => playing ? pause() : start());
+replay.addEventListener('click', () => { position = 0; start(); });
 time.addEventListener('input', () => {
   pause();
-  video.currentTime = Number(time.value);
-  draw(Number(time.value));
+  position = Number(time.value);
+  draw(position);
+  syncReference();
 });
 reduced.addEventListener('change', () => { if (reduced.matches) pause(); });
-video.addEventListener('error', () => { pause(); status.textContent = 'Không tải được phim xoáy sáng.'; });
+reference.addEventListener('toggle', () => {
+  if (reference.open) syncReference();
+  else video.pause();
+});
+video.addEventListener('loadedmetadata', syncReference);
 
 async function loadStudy() {
   const hasExtracts = Boolean(canvas.dataset.impact);
@@ -212,18 +230,12 @@ async function loadStudy() {
   impact = impactImage;
   motes = motesImage;
   draw(0);
-  if (video.readyState < 2) await new Promise((resolve, reject) => {
-    if (video.error) return reject(video.error);
-    video.addEventListener('loadeddata', resolve, { once: true });
-    video.addEventListener('error', reject, { once: true });
-  });
   play.disabled = replay.disabled = time.disabled = false;
   status.textContent = '';
   const at = new window.URLSearchParams(window.location.hash.slice(1)).get('t');
   if (at !== null && Number.isFinite(Number(at))) {
-    const seconds = Math.max(0, Math.min(8, Number(at)));
-    video.currentTime = seconds;
-    draw(seconds);
-  } else if (!reduced.matches) await start();
+    position = Math.max(0, Math.min(8, Number(at)));
+    draw(position);
+  } else if (!reduced.matches) start();
 }
 loadStudy().catch(() => { status.textContent = 'Không đọc được nguồn đã ghim. Vui lòng kiểm tra bản gốc.'; });
