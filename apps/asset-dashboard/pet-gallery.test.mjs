@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, rm, symlink, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -81,4 +81,24 @@ test('refuses escaping paths, symlinks and invalid image pins', async t => {
   assert.equal((await request(image)).status, 500);
   await writeCards([{ ...card, sha: 'invalid' }]);
   assert.equal((await request(image)).status, 500);
+});
+
+test('pins the separate Saber rank S preview ahead of historical cards and uses the retained references', async t => {
+  const { request } = await fixture(t);
+  const list = (await request(page)).data;
+  assert.match(list, /1 mẫu ưu tiên bổ sung · 1 mẫu từ review-all.html/);
+  assert.ok(list.indexOf('Saber · Hạng S') < list.indexOf('Aquatic Race Base'));
+  assert.ok(list.includes('href="' + page + '/saber"'));
+  const preview = await request(page + '/saber');
+  assert.equal(preview.status, 200);
+  assert.match(preview.data, /Saber · Hạng S/);
+  assert.match(preview.data, /Hoạt ảnh mẫu riêng tư/);
+  const coverage = JSON.parse(await readFile(new URL('../../config/mvp-asset-coverage.json', import.meta.url)));
+  const saberSources = coverage.reuse.filter(source => source.id.startsWith('reference/saber-'));
+  assert.equal(saberSources.length, 5);
+  for (const source of saberSources) {
+    const target = source.id.endsWith('master-frame') ? list : preview.data;
+    assert.ok(target.includes('/api/reference?path=' + source.path + '&amp;sha=' + source.sha256));
+  }
+  assert.equal((await request(page + '/saber.js')).status, 200);
 });

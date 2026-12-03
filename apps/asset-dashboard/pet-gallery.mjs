@@ -1,15 +1,30 @@
 import { createHash } from 'node:crypto';
 import { constants } from 'node:fs';
-import { open, realpath } from 'node:fs/promises';
+import { open, readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 
 const galleryPath = '/gallery/mvp-pets';
+const saberPath = galleryPath + '/saber';
+const saberPins = {
+  'idle': '30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c',
+  'master-frame': '9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0',
+  'nomal-attack': '0ae7dcdf53cde4eecc5d0e15291f4c113e766f4ebc28b23fdbb4ea74aa09cba3',
+  'skill': 'd3eabdbe947985c5aff91cfaf09dde56c6ce6d921b6ff2ee4b9796701bc3609b',
+  'ultimate': '0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5',
+};
+function saberImage(action) {
+  return '/api/reference?path=artifacts/asset-factory/01_REFERENCES/owner-saber/saber-' + action + '.png&amp;sha=' + saberPins[action];
+}
 const styles = `
 :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #18212b; color: #ecedf0 }
 body { max-width: 90rem; margin: auto; padding: 1.5rem } a { color: #a8d9ff }
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1rem; list-style: none; padding: 0 }
 li { padding: .65rem; background: #222e3b; border-radius: .5rem; overflow-wrap: anywhere }
 img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #151b23 }
+.featured { display: flex; align-items: center; gap: 1rem; width: fit-content; background: #222e3b; border-radius: .5rem; padding: .65rem }
+.featured img { width: 8rem }
+canvas { display: block; width: min(100%, 28rem); height: auto; background: #151b23; margin: 1rem 0 }
+button, select { font: inherit; padding: .35rem .65rem }
 strong, small { display: block; margin-top: .4rem } h2 { margin-top: 2rem }
 `;
 const escapeHtml = value => value.replace(/[&<>"']/g, char =>
@@ -54,7 +69,13 @@ function renderGallery(cards) {
     const src = galleryPath + '/image/' + card.id;
     return `<li><a href="${src}"><img loading="lazy" src="${src}" alt="${escapeHtml(card.name)}"></a><strong>${escapeHtml(card.name)}</strong><small>${escapeHtml(card.id)}</small></li>`;
   }).join('')}</ul></section>`).join('');
-  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thư viện Pet MVP</title><link rel="stylesheet" href="${galleryPath}/style.css"></head><body><a href="/">← Asset Dashboard</a><h1>Thư viện Pet MVP</h1><p>${cards.length} mẫu từ review-all.html</p>${sections}</body></html>`;
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thư viện Pet MVP</title><link rel="stylesheet" href="${galleryPath}/style.css"></head><body><a href="/">← Asset Dashboard</a><h1>Thư viện Pet MVP</h1><p>1 mẫu ưu tiên bổ sung · ${cards.length} mẫu từ review-all.html</p><a class="featured" href="${saberPath}"><img src="${saberImage('master-frame')}" alt=""><span><strong>Saber · Hạng S</strong>Xem hoạt ảnh mẫu</span></a>${sections}</body></html>`;
+}
+
+function saberPreview() {
+  const actions = [['idle', 'Chờ'], ['nomal-attack', 'Đánh thường'], ['skill', 'Kỹ năng'], ['ultimate', 'Tuyệt kỹ']];
+  const options = actions.map(([key, label]) => `<option value="${key}" data-image="${saberImage(key)}">${label}</option>`).join('');
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Hạng S</title><link rel="stylesheet" href="${galleryPath}/style.css"><script defer src="${saberPath}.js"></script></head><body><a href="${galleryPath}">← Thư viện Pet MVP</a><h1>Saber · Hạng S</h1><p>Hoạt ảnh mẫu riêng tư để tham khảo chuyển động cho PvE.</p><label>Động tác <select id="action">${options}</select></label><canvas width="512" height="512" aria-label="Hoạt ảnh Saber"></canvas><button id="play" type="button" disabled>Phát</button> <button id="replay" type="button" disabled>Phát lại</button><p id="status" role="status">Đang tải…</p></body></html>`;
 }
 
 export async function servePetGallery(request, response, url, galleryRoot) {
@@ -71,6 +92,11 @@ export async function servePetGallery(request, response, url, galleryRoot) {
     return send(405, 'text/plain; charset=utf-8', 'Thư viện chỉ có thể đọc.');
   }
   if (route === galleryPath + '/style.css') return send(200, 'text/css; charset=utf-8', styles);
+  if (route === saberPath) return send(200, 'text/html; charset=utf-8', saberPreview());
+  if (route === saberPath + '.js') {
+    const script = await readFile(new URL('./public/saber-preview.js', import.meta.url));
+    return send(200, 'text/javascript; charset=utf-8', script);
+  }
   const imageId = route.match(/^\/gallery\/mvp-pets\/image\/([a-z0-9][a-z0-9-]*)$/)?.[1];
   if (!galleryRoot || (!imageId && route !== galleryPath)) return unavailable();
   try {
