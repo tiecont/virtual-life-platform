@@ -1,8 +1,9 @@
 # Aetheria: SoulBound
 
-Shared identity, social safety and activities across virtual worlds. The primary
-client direction is Windows Unity/URP, with Rust for new gameplay and NestJS for
-the control plane and existing room authority. New native routes are default-off.
+Shared identity, social safety and activities across virtual worlds. The Full
+MVP targets desktop browsers. The existing Unity/URP client remains available
+for native qualification. Rust owns new gameplay. NestJS owns the control plane
+and existing room authority. New gameplay routes are default-off.
 
 [Production roadmap and complete campaign scope](specs/acceptance/production-roadmap.md)
 

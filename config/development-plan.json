@@ -3,7 +3,7 @@
   "product": "Aetheria: SoulBound",
   "legacyPlatform": "VirtualLife",
   "execution": "opt-in-multi-agent",
-  "primaryClient": "Windows Unity URP",
+  "primaryClient": "Desktop browser (existing Next.js portal)",
   "authority": "Rust new gameplay; Nest legacy rooms and control plane",
   "archive": "archive/pre-cleanup-2026-11-10",
   "policy": {
@@ -39,6 +39,11 @@
   "mvpProgram": {
     "presentation": {
       "ownerDecision": "2026-12-01",
+      "delivery": "Complete browser MVP across G1–G8, including solo progression, four-seat PvE, 55 active Pet identities, six maps, six Wardens, seven Artifacts and the authored presentation. The private two-Pet duel is the first playable milestone.",
+      "ownerRequirements": {
+        "source": "artifacts/private-workspace/Aetheria_MVP_Prompt_Pack_2026-12-02/source/ORIGINAL_REQUEST.txt",
+        "sha256": "e43be8fc175a49d21a93fb11be2a7adff6782fbb7559b37c6fc1fb548b25ac4d"
+      },
       "navigation": "Static Main Lobby and menu-driven Adventure, encounters, collection, progression and cooperative rooms",
       "combat": "Fixed-camera 2.5D solo and four-seat PvE",
       "authority": "specs/pet-arena/mvp-creative-catalog.md",

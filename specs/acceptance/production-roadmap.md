@@ -4,7 +4,7 @@ The canonical backlog owns current product milestones, priorities, task dependen
 
 ## Product milestones and release forecast
 
-Foamcurl and Bellshade are the combat benchmark. The world, campaign, cooperative runtime and content preparation advance alongside it wherever their technical dependencies permit. The integrated Alpha is the Linux journey from a new guest in the 3D Plaza through Fire and Water, settlement, upgrade and replay. A human playtest and owner review are open. Full MVP retains 55 active Pets, six maps and four-person cooperative PvE. The six Off-rate candidates stay gated.
+Foamcurl and Bellshade are the combat benchmark. The world, campaign, cooperative runtime and content preparation advance alongside it wherever their technical dependencies permit. Full MVP integration targets the desktop browser with a static Main Lobby. The earlier Linux Alpha records guest entry through the historical 3D Plaza, Fire and Water, settlement, upgrade and replay. A human playtest and owner review are open. Full MVP retains 55 active Pets, six maps and four-person cooperative PvE. The six Off-rate candidates stay gated.
 
 Icarus, Limited cinematics and complex hero rigs are paused. Their sources, earlier footage, native geometry requirements and H1–H4 decisions remain available when the owner resumes that work. [Character acceptance](character-visual-fidelity.md)
 
