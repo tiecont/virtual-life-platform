@@ -19,10 +19,10 @@
     "identityHolds": 30,
     "reuseTasks": 5,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 73,
+    "reuseAssets": 78,
     "approvedReuseAssets": 23,
     "reuseReviewAssets": 42,
-    "historicalReferences": 8,
+    "historicalReferences": 13,
     "requirements": 474,
     "unboundRequirements": 0,
     "runtimePresentations": 10,
@@ -11265,6 +11265,11 @@
         "reference/saber-golden-aura-r02",
         "reference/saber-sword-glow-r02",
         "reference/saber-beam-r01",
+        "reference/saber-release-r02-source",
+        "reference/saber-release-r02-sheet",
+        "reference/saber-release-r02-beam",
+        "reference/saber-release-r02-impact",
+        "reference/saber-release-r02-motes",
         "reference/saber-beam-layers",
         "reference/saber-beam-template",
         "existing/vfx/gold-standby-aura-and-ground-circle",
@@ -26011,6 +26016,76 @@
       "notes": "Task 01a23c48-86fd-758b-bc2f-b6a08962d238. Retained private timing study; final margins and resolution require revision."
     },
     {
+      "id": "reference/saber-release-r02-source",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/provider-original.png",
+      "name": "Rank S Saber · R02 · provider master",
+      "mediaType": "image",
+      "provider": "Gemini Images / Hydrogen High",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "687b203640ad36f3cdfc6fac08f21b42ad5a344176b410de0616e468b8517ec4",
+      "notes": "Private release timing study. The native sheet and mote region retain the visible provider mark."
+    },
+    {
+      "id": "reference/saber-release-r02-sheet",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/delivery-1920x1080.png",
+      "name": "Rank S Saber · R02 · 1920×1080 review sheet",
+      "mediaType": "image",
+      "provider": "Gemini Images / Hydrogen High",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "271c023a2d995a5744cd63ebbb703be73040f2c6e1808ede00324dc85639c6ab",
+      "notes": "Private release timing study. The native sheet and mote region retain the visible provider mark."
+    },
+    {
+      "id": "reference/saber-release-r02-beam",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/beam.png",
+      "name": "Rank S Saber · R02 · beam layer",
+      "mediaType": "image",
+      "provider": "Gemini Images / Hydrogen High",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "5a76dc78466dfd15965df0823edc1d181a79c0749a4a3cb0e8e093b44f3fb25a",
+      "notes": "Private release timing study. The native sheet and mote region retain the visible provider mark."
+    },
+    {
+      "id": "reference/saber-release-r02-impact",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/impact.png",
+      "name": "Rank S Saber · R02 · impact layer",
+      "mediaType": "image",
+      "provider": "Gemini Images / Hydrogen High",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "c426e23cfe1e246e101c1923f5786f7864051de416189f1d949552af46a7ca02",
+      "notes": "Private release timing study. The native sheet and mote region retain the visible provider mark."
+    },
+    {
+      "id": "reference/saber-release-r02-motes",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/motes.png",
+      "name": "Rank S Saber · R02 · mote layer",
+      "mediaType": "image",
+      "provider": "Gemini Images / Hydrogen High",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "ffd649dcbda048983e36a5fa45af687617a9cb301e73cae1f3086fe99b93f091",
+      "notes": "Private release timing study. The native sheet and mote region retain the visible provider mark."
+    },
+    {
       "id": "reference/saber-beam-layers",
       "kind": "reuse",
       "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/gold-beam-layers-r01.kra",
@@ -26170,14 +26245,14 @@
       "path": "artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png",
       "name": "Stormcoil Fields battle backdrop existing candidate",
       "mediaType": "image",
-      "provider": "Existing approved asset",
+      "provider": "Retained private factory output",
       "status": "reuse-review",
       "requirementIds": [
         "REQ-MAP-stormcoil-fields",
         "REQ-MAP-SELECTION-stormcoil-fields"
       ],
-      "sha256": null,
-      "notes": "Private factory generation awaits owner review. Review against the job contract before spending on a replacement."
+      "sha256": "c852e6ef5f74b3c029419f2c58f552a258fed279fba9d68a49cd0246c03bc7fd",
+      "notes": "Full original pinned for the private browser combat background. Source marks and owner review status are retained."
     },
     {
       "id": "existing/maps/lantern-necropolis-battle-backdrop",
@@ -26185,14 +26260,14 @@
       "path": "artifacts/asset-factory/07_MAPS/map-lantern-necropolis-battle/r01-original.png",
       "name": "Lantern Necropolis battle backdrop existing candidate",
       "mediaType": "image",
-      "provider": "Existing approved asset",
+      "provider": "Retained private factory output",
       "status": "reuse-review",
       "requirementIds": [
         "REQ-MAP-lantern-necropolis",
         "REQ-MAP-SELECTION-lantern-necropolis"
       ],
-      "sha256": null,
-      "notes": "Private factory generation awaits owner review. Review against the job contract before spending on a replacement."
+      "sha256": "ddb86f6e0d60ff86df8a6672ca029b32511b49535b986799490bc96b8a24ac0c",
+      "notes": "Full original pinned for the private browser combat background. Source marks and owner review status are retained."
     },
     {
       "id": "existing/maps/ochre-labyrinth-battle-backdrop",
@@ -26200,14 +26275,14 @@
       "path": "artifacts/asset-factory/07_MAPS/map-ochre-labyrinth-battle/r01-original.png",
       "name": "Ochre Labyrinth battle backdrop existing candidate",
       "mediaType": "image",
-      "provider": "Existing approved asset",
+      "provider": "Retained private factory output",
       "status": "reuse-review",
       "requirementIds": [
         "REQ-MAP-ochre-labyrinth",
         "REQ-MAP-SELECTION-ochre-labyrinth"
       ],
-      "sha256": null,
-      "notes": "Private factory generation awaits owner review. Review against the job contract before spending on a replacement."
+      "sha256": "53eada53fa91368301aa609e4a23dd31ad3846468758ea0cba63aec606fb924b",
+      "notes": "Full original pinned for the private browser combat background. Source marks and owner review status are retained."
     },
     {
       "id": "existing/maps/dawn-prism-sanctum-battle-backdrop",
@@ -26215,14 +26290,14 @@
       "path": "artifacts/asset-factory/07_MAPS/map-dawn-prism-sanctum-battle/r01-original.png",
       "name": "Dawn Prism Sanctum battle backdrop existing candidate",
       "mediaType": "image",
-      "provider": "Existing approved asset",
+      "provider": "Retained private factory output",
       "status": "reuse-review",
       "requirementIds": [
         "REQ-MAP-dawn-prism-sanctum",
         "REQ-MAP-SELECTION-dawn-prism-sanctum"
       ],
-      "sha256": null,
-      "notes": "Private factory generation awaits owner review. Review against the job contract before spending on a replacement."
+      "sha256": "6b348b69c5377ec1b0c1f8b0cd7733549c953a460e026532153b122e7eb55a02",
+      "notes": "Full original pinned for the private browser combat background. Source marks and owner review status are retained."
     }
   ],
   "productionOrder": [

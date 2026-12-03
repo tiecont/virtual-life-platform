@@ -90,10 +90,14 @@ const ELEMENT = {
 const MAPS = [
   { id: 'cinder-terraces', name: 'Cinder Terraces', element: 'fire', warden: 'Pyrecrown', wardenId: 'fire-pyrecrown' },
   { id: 'tideglass-lagoon', name: 'Tideglass Lagoon', element: 'water', warden: 'Lagoonarch', wardenId: 'water-lagoonarch' },
-  { id: 'stormcoil-fields', name: 'Stormcoil Fields', element: 'electric', warden: 'Stormdiadem', wardenId: 'electric-stormdiadem' },
-  { id: 'lantern-necropolis', name: 'Lantern Necropolis', element: 'ghost', warden: 'Lanternwake', wardenId: 'ghost-lanternwake' },
-  { id: 'ochre-labyrinth', name: 'Ochre Labyrinth', element: 'ground', warden: 'Faultwarden', wardenId: 'ground-faultwarden' },
-  { id: 'dawn-prism-sanctum', name: 'Dawn Prism Sanctum', element: 'light', warden: 'Dawnarchon', wardenId: 'light-dawnarchon' },
+  { id: 'stormcoil-fields', name: 'Stormcoil Fields', element: 'electric', warden: 'Stormdiadem', wardenId: 'electric-stormdiadem',
+    battleSourceSha256: 'c852e6ef5f74b3c029419f2c58f552a258fed279fba9d68a49cd0246c03bc7fd' },
+  { id: 'lantern-necropolis', name: 'Lantern Necropolis', element: 'ghost', warden: 'Lanternwake', wardenId: 'ghost-lanternwake',
+    battleSourceSha256: 'ddb86f6e0d60ff86df8a6672ca029b32511b49535b986799490bc96b8a24ac0c' },
+  { id: 'ochre-labyrinth', name: 'Ochre Labyrinth', element: 'ground', warden: 'Faultwarden', wardenId: 'ground-faultwarden',
+    battleSourceSha256: '53eada53fa91368301aa609e4a23dd31ad3846468758ea0cba63aec606fb924b' },
+  { id: 'dawn-prism-sanctum', name: 'Dawn Prism Sanctum', element: 'light', warden: 'Dawnarchon', wardenId: 'light-dawnarchon',
+    battleSourceSha256: '6b348b69c5377ec1b0c1f8b0cd7733549c953a460e026532153b122e7eb55a02' },
 ];
 
 const BODY_MOTION = {
@@ -2265,6 +2269,22 @@ function addReferenceReuse() {
     sha256: '23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050',
     status: 'historical-reference', notes: 'Task 01a23c48-86fd-758b-bc2f-b6a08962d238. Retained private timing study; final margins and resolution require revision.',
   });
+  for (const [version, file, label, sha256] of [
+    ['source', 'provider-original.png', 'provider master', '687b203640ad36f3cdfc6fac08f21b42ad5a344176b410de0616e468b8517ec4'],
+    ['sheet', 'delivery-1920x1080.png', '1920×1080 review sheet', '271c023a2d995a5744cd63ebbb703be73040f2c6e1808ede00324dc85639c6ab'],
+    ['beam', 'beam.png', 'beam layer', '5a76dc78466dfd15965df0823edc1d181a79c0749a4a3cb0e8e093b44f3fb25a'],
+    ['impact', 'impact.png', 'impact layer', 'c426e23cfe1e246e101c1923f5786f7864051de416189f1d949552af46a7ca02'],
+    ['motes', 'motes.png', 'mote layer', 'ffd649dcbda048983e36a5fa45af687617a9cb301e73cae1f3086fe99b93f091'],
+  ]) {
+    addReuse({
+      id: 'reference/saber-release-r02-' + version,
+      path: '09_VFX/vfx-ultimate-beam-and-impact/r02/' + file,
+      label: 'Rank S Saber · R02 · ' + label, requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
+      provider: 'Gemini Images / Hydrogen High', mediaType: 'image', sha256,
+      status: 'historical-reference',
+      notes: 'Private release timing study. The native sheet and mote region retain the visible provider mark.',
+    });
+  }
   for (const [id, filename, editor, sha256] of [
     ['saber-beam-layers', 'gold-beam-layers-r01.kra', 'Krita', '2741e4d01fe40fac2fe5ef4605075678baa73477336924ca4842527b77894bef'],
     ['saber-beam-template', 'gold-beam-template-r01.blend', 'Blender', '7fa8e64c66682f60945d6d228e9082d57cddaa8e7ef3b6dd79c14f500a34c005'],
@@ -2286,14 +2306,18 @@ function addReferenceReuse() {
     ['vfx/gold-standby-aura-and-ground-circle', '09_VFX/vfx-golden-aura/r01-original.png'],
     ['vfx/gold-slash-and-normal-impact', '09_VFX/vfx-sword-glow/r01-original.png'],
     ['video/gold-vortex-and-charge-previs', '10_VIDEOS/video-gold-vortex/r01-original.mp4'],
-    ...MAPS.slice(2).map(map => ['maps/' + map.id + '-battle-backdrop', '07_MAPS/map-' + map.id + '-battle/r01-original.png']),
+    ...MAPS.slice(2).map(map => ['maps/' + map.id + '-battle-backdrop', '07_MAPS/map-' + map.id + '-battle/r01-original.png', map.battleSourceSha256]),
   ];
-  for (const [id, file] of candidates) {
+  for (const [id, file, sha256] of candidates) {
     const job = jobs.find(entry => entry.id === id);
     if (!job) throw new Error('Missing fallback job ' + id);
     const candidateId = 'existing/' + id;
     addReuse({ id: candidateId, path: file, label: job.name + ' existing candidate', requirementIds: job.requirementIds,
-      mediaType: job.mediaType, status: 'reuse-review', notes: 'Private factory generation awaits owner review. Review against the job contract before spending on a replacement.' });
+      mediaType: job.mediaType, status: 'reuse-review', sha256,
+      ...(sha256 ? {provider: 'Retained private factory output'} : {}),
+      notes: sha256
+        ? 'Full original pinned for the private browser combat background. Source marks and owner review status are retained.'
+        : 'Private factory generation awaits owner review. Review against the job contract before spending on a replacement.' });
     job.reuseCandidate = candidateId;
     job.reuseJustification = 'Review existing candidate ' + exactPath(file) + ' first. Generate only if it cannot meet this contract.';
   }
