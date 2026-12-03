@@ -1,0 +1,16 @@
+[
+  {
+    "petId": "pet-v31-fire-cindrelis",
+    "sourceSha256": "83bae8a6d46367cb61e728dcb8beb300b868b179b8dda773395a1606a7eef564",
+    "file": "13_PROCESSED/pet-v31-fire-cindrelis-standby/r01/cindrelis-standby-384.png",
+    "sha256": "3f3e546ce7fe4a4e7ed4cfc11855142fa18f97f5ebf1d5d503e1c27fd90e2d79",
+    "facing": "front"
+  },
+  {
+    "petId": "bird-fire-cinderquill",
+    "sourceSha256": "b2f4fd8489d0a520ee2d6d09543246cccfd6183ed7d9653ed24c4ca32a8af674",
+    "file": "13_PROCESSED/bird-fire-cinderquill-standby/r01/cinderquill-standby-384.png",
+    "sha256": "050735747adfab13f5219f2c3bf327f7abdf0c0aaedd3f56699fec02ea83cf25",
+    "facing": "left"
+  }
+]
