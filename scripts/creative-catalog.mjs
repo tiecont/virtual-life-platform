@@ -2419,6 +2419,13 @@ function buildCombatPresentation() {
 }
 
 function addReferenceReuse() {
+  addReuse({
+    id: 'reference/duel-board-contact-review', label: 'Foamcurl and Bellshade · board at contact and recovery',
+    path: '13_PROCESSED/duel-board-yield/r01/fully-clear-before-after.jpg',
+    sha256: '1e49cbab01d6b42c195d436f2d82497aa2ce1e8d4d4e65cf618bfc6028330dbb',
+    mediaType: 'image', provider: 'Private Aetheria browser capture', status: 'historical-reference',
+    requirementIds: ['REQ-SKILL-water-foamcurl-tide-lance'], notes: 'Matched 720p Aetheria play captures. Timing review only.',
+  });
   addReuse({id: tideLanceAudition, label: 'Tidewren · Tide Lance · original Flow SFX audition', mediaType: 'audio',
     path: '12_SFX/' + tideLance + '/r01/tidewren-tide-lance.wav', sha256: 'c856781ffebdab406e9fe685071a92e0d03d4748bd3fd848cb5c8659c7d8f4c0',
     requirementIds: ['REQ-PET-bird-water-tidewren', 'REQ-SKILL-' + tideLance], status: 'reuse-review', provider: 'Google Flow · Omni 1.2 Flash',

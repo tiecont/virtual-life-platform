@@ -19,10 +19,10 @@
     "identityHolds": 30,
     "reuseTasks": 0,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 87,
+    "reuseAssets": 88,
     "approvedReuseAssets": 23,
     "reuseReviewAssets": 42,
-    "historicalReferences": 22,
+    "historicalReferences": 23,
     "requirements": 474,
     "unboundRequirements": 0,
     "runtimePresentations": 10,
@@ -15323,7 +15323,8 @@
       "presentation": "asset",
       "assetIds": [
         "pets/pilot-rank-b/water-foamcurl-skills",
-        "vfx/water-combat-kit"
+        "vfx/water-combat-kit",
+        "reference/duel-board-contact-review"
       ],
       "notes": "Unity maps the committed target and typed effect to elemental textures, shared particles and shader state. water-foamcurl-tide-lance (damage on boss: a directed hit with a distinct contact point). Use caster-charge at anticipation, directed-release only for authored hostile travel or direction, target-impact on committed hostile contact, and support-aura at the benefiting actor. An Ultimate composes these named cells with runtime particles and authored timings. Persistent effects use status icons. Reduced motion holds a low-opacity static marker."
     },
@@ -34355,6 +34356,20 @@
       ],
       "sha256": "54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7",
       "notes": "Archived pilot cue. The MVP requires a generated original."
+    },
+    {
+      "id": "reference/duel-board-contact-review",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/13_PROCESSED/duel-board-yield/r01/fully-clear-before-after.jpg",
+      "name": "Foamcurl and Bellshade · board at contact and recovery",
+      "mediaType": "image",
+      "provider": "Private Aetheria browser capture",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-SKILL-water-foamcurl-tide-lance"
+      ],
+      "sha256": "1e49cbab01d6b42c195d436f2d82497aa2ce1e8d4d4e65cf618bfc6028330dbb",
+      "notes": "Matched 720p Aetheria play captures. Timing review only."
     },
     {
       "id": "existing/sfx/bird-water-tidewren-tide-lance",

@@ -48,6 +48,11 @@
           "index": "Pokiwar_Combat_Reference_Pack/index.html",
           "manifestSha256": "a91d7d03422e1e3f259ae8404a2124252003a1f8378267c3bd847d327d9fada6",
           "sourceSha256": "923da88f240d6e50cf238258ff261e05a6b5389d411cbb0578931a36a50222d1",
+          "reviewFrame": {
+            "path": "13_PROCESSED/duel-board-yield/r01/fully-clear-before-after.jpg",
+            "sha256": "1e49cbab01d6b42c195d436f2d82497aa2ce1e8d4d4e65cf618bfc6028330dbb",
+            "note": "Trận Foamcurl–Bellshade, khung hình từ hai lần chơi ở 720p. Hàng trên là trước khi sửa. Hàng dưới là bản mới với bàn cờ ẩn khi đòn trúng và hiện lại khi hồi thế. Chế độ giảm chuyển động giữ bàn ổn định. Nhịp phản công, chuyển động của các Pet khác và co-op còn chờ đối chiếu."
+          },
           "basis": "Mốc gốc là video 1280×720, 30 hình/giây, dài 23 phút 26 giây và 20 trích đoạn có timestamp. Video nguồn không có track âm thanh. Đối chiếu hình và nhịp bằng bộ này, duyệt tiếng bằng bản phối Aetheria trong trận.",
           "checks": [
             "Mỗi đòn và mỗi biến thể Boss hoặc bàn cờ chọn clip tương ứng. Ghi ID, timestamp và điều nhìn thấy. Đối chiếu bố cục, tỷ lệ và hướng hai phe, tư thế, điểm đặt chân/kiếm, hướng và lớp VFX, thời điểm chạm, phản ứng và số sát thương.",

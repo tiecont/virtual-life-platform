@@ -23,7 +23,7 @@ ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13
 li { padding: .65rem; background: #222e3b; border-radius: .5rem; overflow-wrap: anywhere }
 img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #151b23 }
 .featured { display: flex; align-items: center; gap: 1rem; width: fit-content; background: #222e3b; border-radius: .5rem; padding: .65rem }
-.featured img { width: 8rem }
+.featured img { width: 8rem } .comparison { margin: 1rem 0 } .comparison img { aspect-ratio: auto; height: auto }
 #combat-actions { overflow-x: auto } #combat-actions table { border-collapse: collapse; width: 100% }
 #combat-actions th, #combat-actions td { border-bottom: 1px solid #455462; text-align: left; padding: .45rem; vertical-align: top }
 #combat-actions summary { cursor: pointer } main > section { margin-block: 1rem 1.5rem }
@@ -92,13 +92,15 @@ async function combatPlan() {
   const source = JSON.parse(await readFile(new URL('../../config/development-plan.json', import.meta.url), 'utf8'));
   const plan = source.mvpProgram.presentation.combatAudiovisual;
   const list = items => '<ol>' + items.map(text => '<li>' + escapeHtml(text) + '</li>').join('') + '</ol>';
+  const frame = plan.referenceReview.reviewFrame;
+  const comparison = studySource(frame.path, frame.sha256);
   const steps = plan.workOrder.map(({ title, deliver, evidence }) => `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(deliver)}</p><p>${escapeHtml(evidence)}</p></section>`).join('');
   return galleryPage('Kế hoạch VFX và âm chiến đấu', `<a href="/">← Asset Dashboard</a><main><h1>Kế hoạch VFX và âm chiến đấu</h1>
 <p>${escapeHtml(plan.objective)}</p><p><a href="${saberPath}/ultimate#t=5.44">Xem lớp va chạm của Saber</a> · <a href="${galleryPath}#tidewren-tide-lance">Nghe Tide Lance của Tidewren</a></p>
 <section aria-labelledby="production-heading"><h2 id="production-heading">Sản xuất theo đòn</h2><label for="combat-subject">Pet, Boss hoặc bàn cờ</label> <select id="combat-subject" disabled></select><p id="combat-status" role="status">Đang tải danh mục…</p><div id="combat-actions"></div></section>
 <script type="module" src="${galleryPath}/combat.js"></script>
 ${steps}<p><a href="/?asset=vfx/pets/saber">Prompt VFX Saber</a> · <a href="/?asset=sfx/pets/saber">Prompt âm chiêu Saber</a></p>
-<section id="pokiwar"><h2>Đối chiếu Pokiwar và làm lại</h2><p><code>${escapeHtml(plan.referenceReview.root)}</code></p><p>${escapeHtml(plan.referenceReview.basis)}</p>${list(plan.referenceReview.checks)}</section>
+<section id="pokiwar"><h2>Đối chiếu Pokiwar và làm lại</h2><p><code>${escapeHtml(plan.referenceReview.root)}</code></p><p>${escapeHtml(plan.referenceReview.basis)}</p>${list(plan.referenceReview.checks)}<figure class="comparison"><a href="${comparison}"><img loading="lazy" src="${comparison}" alt="Foamcurl đánh Bellshade ở ba mốc phóng chiêu, trúng đòn và hồi thế"></a><figcaption>${escapeHtml(frame.note)}</figcaption></figure></section>
 <section id="dung-luong"><h2>Dọn dung lượng /home</h2><p>${escapeHtml(plan.workspaceHygiene.cadence)}</p>${list(plan.workspaceHygiene.procedure)}</section>
 <h2>Bàn giao cho game</h2>${list(plan.delivery)}<h2>Kiểm trong trận</h2>${list(plan.acceptance)}
 <p><a href="/docs/development-plan">Kế hoạch MVP đầy đủ</a> · <a href="/docs/creative-catalog">Quy trình sản xuất</a></p></main>`);
