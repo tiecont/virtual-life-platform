@@ -10525,6 +10525,13 @@
     },
     {
       "id": "VL-175",
+      "privateBrowserEvolution": {
+        "sourceRevision": "3ec38ad60efa67f60ccc89b858c18ebd27823ae5",
+        "check": "Browser campaign and persistent account. Scout victories unlocked forms I, II and III at levels 20, 40 and 60. The subsequent battle showed each committed form. After service restart, level 60, the level-2 equipped Core and the four published training abilities matched. Solo Warden loss settled and co-op eligibility remained 0/5000.",
+        "restartReceipt": "artifacts/browser-restart-proof/farm-restore-result.json",
+        "restartReceiptSha256": "ce4514a73418c5f3bce79b20d511b6e652648e97974b5f8ce3869f5e8472e89d",
+        "stateSha256": "83cdf6cb62d4174768aa779bc7c025b40b0ba7345b5997bbec1e31a43d75b7a0"
+      },
       "mvpMilestone": "M1",
       "mvpCriticalPath": true,
       "mvpScope": "MVP",
@@ -11380,6 +11387,12 @@
     },
     {
       "id": "VL-196",
+      "privateBrowserTelegraph": {
+        "sourceRevision": "f9db52864cec19a13686dac916b1e4391bacb663",
+        "check": "pnpm check:browser:coop plus 22 focused portal regressions. Four real browser clients compared 12 warnings with the authoritative target count, across EN/VI; all four recovered after the server restart and settled a defeat. The host fixture supplied 5000 points.",
+        "receipt": "artifacts/functional-linux-play/run-R3fExQ/browser-coop-acceptance.json",
+        "receiptSha256": "57c82f49a06d3ab62c0266b438670ee548d2d6e01220a925c6e771c818e86e4a"
+      },
       "mvpMilestone": "M3",
       "mvpCriticalPath": true,
       "mvpScope": "MVP",
@@ -11460,6 +11473,20 @@
     },
     {
       "id": "VL-198",
+      "mvpPetGalleryAndSaber": {
+        "sourceRevision": "8f74fbd2fda1d67b41c9d99bb8b2ea53d00362ee",
+        "gallery": "http://127.0.0.1:8769/gallery/mvp-pets",
+        "galleryFile": "artifacts/private-workspace/mvp-wave1/review-all.html",
+        "gallerySha256": "546dc363289537b3f2ad988938f6f5bc5032e159df9742ebcb9f685fb50a44d5",
+        "artScope": "41 gallery entries. The 25 named active sources match the exact gallery bytes. Ten shared race bases and six gated Off-rate S entries retain their distinct scope. All 30 map-regular named identity jobs await their own gallery source. The 28 historical batch-v1 inputs are disabled on 8769.",
+        "firstPriority": "Rank S Saber, additional owner-supplied private MVP character motion reference. Open the pinned Saber gallery entry. Review the four existing motion sheets and the six P0 Sacred Gold effects plus the P0 Ultimate intro. Preserve the 55-Pet gameplay roster and separate release qualification.",
+        "preview": "http://127.0.0.1:8769/gallery/mvp-pets/saber",
+        "sourceFolder": "artifacts/asset-factory/01_REFERENCES/owner-saber",
+        "check": "Live Chromium exercised all four 16-cell animations, pause/replay and a 360px viewport. The seven Saber studies lead the production queue. Physical SHA-256 matched the ten owner inputs; all 28 withdrawn Pet reference URLs returned 404.",
+        "evidence": "artifacts/rank-b-bellshade-20261203/full-mvp-continuation/saber-live.json",
+        "previewReceiptSha256": "3378d8a79a632af31af64557a55112030694b1befdafd4bc3074b7308f4113fa",
+        "galleryAuditSha256": "163d7874700bca2927b486216ef1a7fc812c8dc0951bd41c74ada0046870dd15"
+      },
       "creativeCatalog": {
         "dashboard": {
           "url": "http://127.0.0.1:8769/",
