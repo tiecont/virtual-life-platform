@@ -2258,6 +2258,13 @@ function addReferenceReuse() {
       status: 'historical-reference', notes: 'Local playback study. Preserve the original and its visible source mark.',
     });
   }
+  addReuse({
+    id: 'reference/saber-beam-r01', path: '09_VFX/vfx-ultimate-beam-and-impact/r01-original.png',
+    label: 'Rank S Saber · Meshy beam and impact · R01', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
+    provider: 'Meshy nano-banana-pro', mediaType: 'image',
+    sha256: '23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050',
+    status: 'historical-reference', notes: 'Task 01a23c48-86fd-758b-bc2f-b6a08962d238. Retained private timing study; final margins and resolution require revision.',
+  });
   const candidates = [
     ['brand/title-logo', '04_UI/brand-logo/r01-original.png'],
     ['ui/main-lobby', '04_UI/ui-lobby/r01-original.png'],

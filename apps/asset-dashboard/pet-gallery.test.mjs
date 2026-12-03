@@ -94,7 +94,7 @@ test('pins the separate Saber rank S preview ahead of historical cards and uses 
   assert.match(preview.data, /Saber · Hạng S/);
   assert.match(preview.data, /Hoạt ảnh mẫu riêng tư/);
   const coverage = JSON.parse(await readFile(new URL('../../config/mvp-asset-coverage.json', import.meta.url)));
-  const saberSources = coverage.reuse.filter(source => source.id.startsWith('reference/saber-'));
+  const saberSources = coverage.reuse.filter(source => source.path.includes('/01_REFERENCES/owner-saber/saber-'));
   assert.equal(saberSources.length, 5);
   for (const source of saberSources) {
     const target = source.id.endsWith('master-frame') ? list : preview.data;
@@ -107,14 +107,14 @@ test('timed Ultimate review links its source poses, full vortex film and both re
   const { request } = await fixture(t);
   assert.ok((await request(page + '/saber')).data.includes(page + '/saber/ultimate'));
   const html = (await request(page + '/saber/ultimate')).data;
-  const sources = [...html.matchAll(/(?:data-sheet|data-aura|data-glow|src)="(\/api\/reference[^"]+)"/g)].map(match => match[1]);
-  assert.equal(sources.length, 4);
+  const sources = [...html.matchAll(/(?:data-sheet|data-aura|data-glow|data-beam|src)="(\/api\/reference[^"]+)"/g)].map(match => match[1]);
+  assert.equal(sources.length, 5);
   assert.ok(sources.every(source => /&amp;sha=[a-f0-9]{64}$/.test(source)));
   assert.match(html, /saber-ultimate\.png/);
   assert.match(html, /vfx-golden-aura\/r02-original\.png/);
   assert.match(html, /vfx-sword-glow\/r02-original\.png/);
   assert.match(html, /video-gold-vortex\/r01-original\.mp4/);
-  assert.match(html, /data-beam="\/api\/image\?path=vfx%2Fgold-ultimate-beam-and-impact&amp;sha=23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050"/);
+  assert.match(html, /data-beam="\/api\/reference\?path=artifacts\/asset-factory\/09_VFX\/vfx-ultimate-beam-and-impact\/r01-original\.png&amp;sha=23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050"/);
   assert.match(html, /owner-saber\/master-combat\.png&amp;sha=6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b/);
   assert.match(html, /<video[^>]+muted playsinline/);
   assert.match(html, /type="range" min="0" max="8"/);

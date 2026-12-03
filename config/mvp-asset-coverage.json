@@ -19,10 +19,10 @@
     "identityHolds": 30,
     "reuseTasks": 5,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 70,
+    "reuseAssets": 71,
     "approvedReuseAssets": 23,
     "reuseReviewAssets": 42,
-    "historicalReferences": 5,
+    "historicalReferences": 6,
     "requirements": 474,
     "unboundRequirements": 0,
     "runtimePresentations": 10,
@@ -11264,6 +11264,7 @@
         "reference/saber-ultimate",
         "reference/saber-golden-aura-r02",
         "reference/saber-sword-glow-r02",
+        "reference/saber-beam-r01",
         "existing/vfx/gold-standby-aura-and-ground-circle",
         "existing/vfx/gold-slash-and-normal-impact",
         "existing/video/gold-vortex-and-charge-previs"
@@ -25992,6 +25993,20 @@
       ],
       "sha256": "289683491a7f469be788d47c76254650f2335958f3fba261e37dd5821071307c",
       "notes": "Local playback study. Preserve the original and its visible source mark."
+    },
+    {
+      "id": "reference/saber-beam-r01",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r01-original.png",
+      "name": "Rank S Saber · Meshy beam and impact · R01",
+      "mediaType": "image",
+      "provider": "Meshy nano-banana-pro",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
+      "notes": "Task 01a23c48-86fd-758b-bc2f-b6a08962d238. Retained private timing study; final margins and resolution require revision."
     },
     {
       "id": "existing/brand/title-logo",

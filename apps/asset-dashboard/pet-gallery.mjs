@@ -89,7 +89,7 @@ function saberPreview() {
 function saberUltimateStudy() {
   const aura = studySource('16_REVISIONS/vfx-golden-aura/r02-original.png', 'fbca36b8dc46e6f116307f1bdc1c4c564fca25e558bc726b09e17a87e16a0042');
   const glow = studySource('16_REVISIONS/vfx-sword-glow/r02-original.png', '289683491a7f469be788d47c76254650f2335958f3fba261e37dd5821071307c');
-  const beam = '/api/image?path=vfx%2Fgold-ultimate-beam-and-impact&amp;sha=23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050';
+  const beam = studySource('09_VFX/vfx-ultimate-beam-and-impact/r01-original.png', '23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050');
   const combat = studySource('01_REFERENCES/owner-saber/master-combat.png', '6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b');
   const vortex = studySource('10_VIDEOS/video-gold-vortex/r01-original.mp4', 'f95d3f3cc7a113e15cabdea4615a2e97fd452cb1fc2b5beb7a6a9721d0c37b78');
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Nhịp Tuyệt kỹ</title><link rel="stylesheet" href="${galleryPath}/style.css"><script type="module" src="${saberPath}/ultimate.js"></script></head>
