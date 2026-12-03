@@ -10,7 +10,14 @@ import { createLibrary, InputError, MAX_MEDIA } from './library.mjs';
 import { createCatalog, parseInputVersions } from './catalog.mjs';
 
 const publicRoot = fileURLToPath(new URL('./public/', import.meta.url));
+const sourceRoot = fileURLToPath(new URL('../../', import.meta.url));
 const pages = new Map([['/', 'index.html'], ['/dashboard.js', 'dashboard.js'], ['/dashboard.css', 'dashboard.css']]);
+const documents = new Map([
+  ['/docs/creative-catalog', { file: 'specs/pet-arena/mvp-creative-catalog.md' }],
+  ['/docs/development-plan', { file: 'config/development-plan.json' }],
+  ['/docs/execution', { file: 'specs/engineering/execution.md' }],
+  ['/docs/art-bible', { file: '00_ART_BIBLE/art-bible.md', archived: true }],
+]);
 const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.md': 'text/plain; charset=utf-8',
@@ -43,14 +50,18 @@ async function form(request, url, limit) {
   }
 }
 
-async function streamFile(response, root, relative) {
+async function streamFile(response, root, relative, { head = false, exact = false } = {}) {
   const directory = await realpath(root);
-  const resolved = await realpath(path.join(directory, relative));
+  const requested = path.join(directory, relative);
+  const resolved = await realpath(requested);
   const type = mime[path.extname(relative)];
-  if (!type || !resolved.startsWith(directory + path.sep)) throw new InputError('Không tìm thấy tệp.', 404);
+  if (!type || !resolved.startsWith(directory + path.sep) || (exact && resolved !== requested)) {
+    throw new InputError('Không tìm thấy tệp.', 404);
+  }
   const info = await stat(resolved);
   if (!info.isFile()) throw new InputError('Không tìm thấy tệp.', 404);
   response.writeHead(200, { 'Content-Type': type, 'Content-Length': info.size });
+  if (head) return response.end();
   const stream = createReadStream(resolved);
   stream.on('error', () => response.destroy());
   response.on('close', () => stream.destroy());
@@ -84,6 +95,16 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
     try {
       const url = new URL(request.url, origin);
       const relative = url.searchParams.get('path');
+      const document = documents.get(url.pathname);
+      if (document) {
+        if (request.method !== 'GET' && request.method !== 'HEAD') {
+          response.setHeader('Allow', 'GET, HEAD');
+          return json(response, 405, { error: 'Tài liệu chỉ có thể đọc.' });
+        }
+        const directory = document.archived ? archiveRoot : sourceRoot;
+        if (!directory) return json(response, 404, { error: 'Không tìm thấy tài liệu.' });
+        return await streamFile(response, directory, document.file, { head: request.method === 'HEAD', exact: true });
+      }
       if (request.method === 'GET') {
         if (url.pathname === '/health') return json(response, 200, { ok: true });
         if (url.pathname === '/api/library') return json(response, 200, await currentManifest());

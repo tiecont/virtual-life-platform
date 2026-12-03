@@ -34,6 +34,15 @@ function productionState(asset) {
 function assetEntries() {
   return [...library.assets, ...(library.reuse ?? [])];
 }
+
+function setAssetBookmark(path = null) {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('asset') === path) return;
+  if (path === null) url.searchParams.delete('asset');
+  else url.searchParams.set('asset', path);
+  window.history.replaceState(window.history.state, '', url);
+}
+
 const validHex = /^#[0-9a-fA-F]{6}$/;
 
 function loadChecklistState() {
@@ -285,14 +294,19 @@ async function refresh(folder = folderPicker.value) {
   folderPicker.value = library.folders.includes(folder) ? folder : '';
   populateFolderFilter();
   renderList();
-  if (!initialized && !selected && assetEntries().length > 0) {
+  if (!initialized && !selected) {
     initialized = true;
-    edit(library.assets[0]);
+    const assets = assetEntries();
+    const requested = new URL(window.location.href).searchParams.get('asset');
+    const asset = assets.find(entry => entry.path === requested);
+    if (!asset) setAssetBookmark();
+    edit(asset ?? library.assets[0] ?? assets[0], false);
   }
 }
 
-function edit(asset = null) {
+function edit(asset = null, updateBookmark = true) {
   selected = asset;
+  if (updateBookmark) setAssetBookmark(asset?.path);
   const folder = folderPicker.value;
   assetForm.reset();
   folderPicker.value = folder;

@@ -24,6 +24,9 @@ services:
     volumes:
       - ../../assets/creative:/creative
       - ../../artifacts/asset-factory:/archive:ro
+      - ../../specs/pet-arena:/app/specs/pet-arena:ro
+      - ../../specs/engineering:/app/specs/engineering:ro
+      - ../../config:/app/config:ro
       - ../../config/mvp-asset-coverage.json:/catalog/coverage.json:ro
       - ../../artifacts/pet-design-images/batch-v1/images:/references/pet-designs:ro
       - ../../artifacts/character-production/icarus/references:/references/icarus:ro

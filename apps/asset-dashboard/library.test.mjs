@@ -1,7 +1,7 @@
 /* global File, FormData, Request */
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
-import { cp, mkdir, mkdtemp, readFile, rm, utimes, writeFile } from 'node:fs/promises';
+import { cp, mkdir, mkdtemp, readFile, rm, symlink, utimes, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -127,16 +127,21 @@ test('compiler refreshes the baseline while keeping owner overrides, uploads and
   }
 });
 
-function getWithHost(port, pathname, host) {
+function requestWithHost(port, pathname, host, method = 'GET') {
   return new Promise((resolve, reject) => {
-    const req = http.request({ host: '127.0.0.1', port, path: pathname, method: 'GET', headers: { Host: host } }, res => {
+    const req = http.request({ host: '127.0.0.1', port, path: pathname, method, headers: { Host: host } }, res => {
       const chunks = [];
       res.on('data', chunk => chunks.push(chunk));
-      res.on('end', () => resolve({ status: res.statusCode, body: JSON.parse(Buffer.concat(chunks).toString('utf8')) }));
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
     });
     req.on('error', reject);
     req.end();
   });
+}
+
+async function getWithHost(port, pathname, host) {
+  const result = await requestWithHost(port, pathname, host);
+  return { status: result.status, body: JSON.parse(result.body.toString('utf8')) };
 }
 
 test('createDashboard enforces 127.0.0.1 Host header and serves /health and /api/library', async () => {
@@ -168,6 +173,57 @@ test('createDashboard enforces 127.0.0.1 Host header and serves /health and /api
     assert.equal(exported.body.counts.unboundRequirements, 0);
   } finally {
     await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('dashboard serves only the four allowlisted read-only documents at their canonical bytes', async () => {
+  const archiveRoot = await mkdtemp(path.join(tmpdir(), 'aetheria-dashboard-docs-'));
+  const archiveDir = path.join(archiveRoot, '00_ART_BIBLE');
+  const bible = path.join(archiveDir, 'art-bible.md');
+  const host = '127.0.0.1:8769';
+  const server = createDashboard({ root: creativeRoot, archiveRoot, coveragePath, origin: 'http://' + host, env: {} });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const { port } = server.address();
+    const request = (url, method) => requestWithHost(port, url, host, method);
+    await mkdir(archiveDir);
+    await writeFile(bible, '# Hướng dẫn mỹ thuật\n<script>document.body.textContent = "unsafe";</script>\n');
+    const routes = [
+      ['/docs/creative-catalog', path.join(repoRoot, 'specs/pet-arena/mvp-creative-catalog.md'), 'text/plain; charset=utf-8'],
+      ['/docs/development-plan', path.join(repoRoot, 'config/development-plan.json'), 'application/json; charset=utf-8'],
+      ['/docs/execution', path.join(repoRoot, 'specs/engineering/execution.md'), 'text/plain; charset=utf-8'],
+      ['/docs/art-bible', bible, 'text/plain; charset=utf-8'],
+    ];
+    for (const [url, file, contentType] of routes) {
+      const result = await request(url + '?path=ignored');
+      const bytes = await readFile(file);
+      assert.equal(result.status, 200);
+      assert.equal(result.headers['content-type'], contentType);
+      assert.equal(result.headers['x-content-type-options'], 'nosniff');
+      assert.equal(result.headers['cache-control'], 'no-store');
+      assert.deepEqual(result.body, bytes);
+      const head = await request(url, 'HEAD');
+      assert.equal(head.status, 200);
+      assert.equal(Number(head.headers['content-length']), bytes.length);
+      assert.equal(head.body.length, 0);
+    }
+
+    const root = await request('/?asset=ui%2Fcombat-skill-cards');
+    assert.equal(root.status, 200);
+    for (const [url] of routes) assert.ok(root.body.toString('utf8').includes('href="' + url + '"'));
+    assert.equal((await request('/docs/art-bible', 'POST')).status, 405);
+    assert.equal((await request('/docs/00_ART_BIBLE/art-bible.md')).status, 404);
+    assert.equal((await request('/archive/00_ART_BIBLE/art-bible.md')).status, 404);
+    assert.equal((await requestWithHost(port, '/docs/art-bible', 'localhost:8769')).status, 403);
+    await rm(bible);
+    assert.equal((await request('/docs/art-bible')).status, 404);
+    const other = path.join(archiveDir, 'other.md');
+    await writeFile(other, 'Unlisted material');
+    await symlink(other, bible);
+    assert.equal((await request('/docs/art-bible')).status, 404);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    await rm(archiveRoot, { recursive: true, force: true });
   }
 });
 

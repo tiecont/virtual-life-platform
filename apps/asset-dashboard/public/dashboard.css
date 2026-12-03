@@ -8,6 +8,7 @@
 body { margin: 0; }
 .top, main { max-width: 1380px; margin-inline: auto; padding: 24px clamp(16px, 3vw, 44px); }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.document-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 16px; }
 .brand { margin: 0 0 4px; color: #e6c381; font-size: .78rem; letter-spacing: .17em; font-weight: 800; }
 h1, h2 { margin: 0; line-height: 1.25; }
 h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
@@ -136,5 +137,6 @@ dialog::backdrop { background: #080b12c0; }
 @media (max-width: 860px) {
   main { grid-template-columns: 1fr; }
   .top { align-items: flex-start; flex-direction: column; }
+  .document-links { justify-content: flex-start; }
   #asset-list { max-height: 40vh; }
 }
