@@ -41,7 +41,7 @@ const slotLabels = {
 
 const asList = value => Array.isArray(value) ? value : [];
 const phaseName = phase => phaseLabels[phase] ?? phase;
-const assetHref = id => '/?' + new URLSearchParams({asset: id});
+const assetHref = id => '/?' + new window.URLSearchParams({asset: id});
 
 function node(tag, text) {
   const element = document.createElement(tag);
@@ -206,7 +206,7 @@ async function load() {
   actions.setAttribute('aria-busy', 'true');
   status.textContent = 'Đang tải danh mục sản xuất…';
   try {
-    const response = await fetch('/api/library', {signal: AbortSignal.timeout(30_000)});
+    const response = await fetch('/api/library', {signal: window.AbortSignal.timeout(30_000)});
     if (!response.ok) throw new Error('Catalog unavailable');
     const library = await response.json();
     const catalog = library.combatPresentation;
