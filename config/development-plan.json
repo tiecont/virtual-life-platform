@@ -11468,6 +11468,12 @@
             ]
           },
           "productionPrompt": "effective prompt in assets/creative/<asset-path>/asset.json",
+          "imageProviderRouting": "The dashboard shows Meshy first, Tripo Studio next where capable, then Gemini Pro for images. Save the actual provider and task ID with the output. Retained briefs may still name the catalog provider.",
+          "imageProviderRoutingEvidence": {
+            "sourceRevision": "6c7bea5ce00bd8472ade3a079c4d0a71f7fdff99",
+            "check": "Live Chromium verified the three ordered workspace links and a byte-exact prompt copy after opening the bookmarked skill-card entry.",
+            "evidence": "artifacts/rank-b-bellshade-20261203/cards-delivery/dashboard-live.json"
+          },
           "documents": {
             "developmentPlan": "/docs/development-plan",
             "executionContract": "/docs/execution",
@@ -11506,6 +11512,20 @@
         "remaining": "Owner approval of masters and reuse candidates, isolated audio capability, Icarus/Pyrecrown holds, R04 private master access, artistic review, rights and packaged acceptance remain separate."
       },
       "privateRankBDuel": {
+        "browserSkillCards": {
+          "sourceRevision": "9fdd7836dfd424ae6a56ca39a3ded530fd9ff9d6",
+          "promptEntry": "http://127.0.0.1:8769/?asset=ui%2Fcombat-skill-cards",
+          "scope": "Private browser duel between Foamcurl and Bellshade. Four cards per Pet show the published cost, readiness and remaining cooldown. Each card has a separate keyboard-accessible details button.",
+          "implementationEvidence": "artifacts/rank-b-bellshade-20261203/cards-delivery/two-pet-qa.json",
+          "playableEvidence": "artifacts/rank-b-bellshade-20261203/cards-delivery/owner-play.json",
+          "checks": [
+            "Both four-card hands fit at 1280×720. At 320 px width, both sets of details were reachable by scrolling with keyboard focus restored.",
+            "In separate fresh matches, each Signature cost 40 Rage and changed the committed balance from 40 to 0. Both settlements returned HTTP 200.",
+            "The owner launcher completed a separate full game with an idempotent settlement on the pinned runtime and private image archive."
+          ],
+          "art": "The private client uses the eight retained Pet illustrations. The dashboard records frame candidates and visual review separately.",
+          "remaining": "Qualify the modular production frames and their states at gameplay size. Final visual review, production rights, native-client qualification and release remain open."
+        },
         "combatPresentation": {
           "sourceRevision": "6b7c0b7a51ea42d1c48e6d8982cfea649b40de53",
           "scope": "Committed Ultimate and Boss Form Change cut-in shared by the Alpha campaign HUD and the private two-Pet duel",

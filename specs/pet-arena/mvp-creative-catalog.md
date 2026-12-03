@@ -12,6 +12,10 @@ four card frames. The two `pets/pilot-rank-b/*-skills` entries define the
 illustrations for the individual Pets. Use **Sao chép prompt** when preparing
 a provider request to capture the effective prompt and reference versions.
 Record the asset path and those hashes with the output and provider task ID.
+Some retained image briefs name Gemini as their catalog provider. The dashboard
+shows the current image production order alongside those briefs. Choose the
+first capable provider in that order and enter its name and task ID when
+uploading the original.
 The local source for the effective prompt is `assets/creative/<asset-path>/asset.json`.
 [Production queue](../../config/mvp-asset-coverage.json) · [Local dashboard setup](../../apps/asset-dashboard/README.md)
 
