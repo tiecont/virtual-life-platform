@@ -188,9 +188,9 @@ function renderMeta(asset) {
   panel.hidden = false;
 
   const statusNote = byId('meta-status-note');
-  if (meta.statusNote) {
-    statusNote.textContent = meta.statusNote;
-    if (meta.productionStatus === 'blocked-missing-gallery-identity') {
+  if (meta.statusNote || asset.missingGalleryIdentity) {
+    statusNote.textContent = meta.statusNote || 'Chờ ảnh định danh của Pet.';
+    if (asset.missingGalleryIdentity) {
       const link = document.createElement('a');
       link.href = '/gallery/mvp-pets';
       link.textContent = 'Xem danh sách hình Pet MVP';
@@ -362,7 +362,7 @@ function edit(asset = null, updateBookmark = true) {
   byId('current').hidden = !asset;
   const image = asset?.image;
   const reuse = asset?.kind === 'reuse';
-  const missingIdentity = asset?.productionState === 'blocked-missing-gallery-identity';
+  const missingIdentity = asset?.missingGalleryIdentity;
   const reviewOnly = reuse || asset?.kind === 'reuse-task' || asset?.productionState === 'retired' || missingIdentity;
   byId('creative-edit').hidden = reviewOnly;
   renderProviderRouting(asset, reviewOnly);

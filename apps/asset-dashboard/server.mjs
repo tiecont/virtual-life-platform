@@ -140,7 +140,7 @@ export function createDashboard({ root, archiveRoot, galleryRoot, coveragePath, 
         if (archiveRoot && url.pathname.startsWith('/archive/')) {
           const reference = 'artifacts/asset-factory/' + decodeURIComponent(url.pathname.slice('/archive/'.length));
           await catalog.reference(reference);
-          return response.writeHead(302, { Location: '/api/reference?' + new URLSearchParams({ path: reference }) }).end();
+          return response.writeHead(302, { Location: '/api/reference?path=' + encodeURIComponent(reference) }).end();
         }
         return json(response, 404, { error: 'Không tìm thấy tệp hoặc thư viện cũ.' });
       }

@@ -456,6 +456,15 @@ test('approved dependency hashes bind derivatives and same-size replacement make
     assert.equal(listed.body.assets[0].revision, exactApproval.revision);
     assert.equal(listed.body.assets[0].productionState, 'blocked-missing-gallery-identity');
 
+    coverage.assets.unshift({ id: 'held-master', order: 0, status: 'blocked-missing-gallery-identity', references: [], dependsOn: [] });
+    Object.assign(coverage.assets[1], { status: 'required-generation', dependsOn: ['held-master'] });
+    await writeFile(manifestPath, JSON.stringify(coverage));
+    const dependent = (await getWithHost(port, '/api/library', '127.0.0.1:8769')).body.assets[0];
+    assert.equal(dependent.missingGalleryIdentity, true);
+    assert.equal((await post('/api/asset?path=dependent', {
+      revision: dependent.revision, name: dependent.name, prompt: dependent.prompt, image: new File([fixture], 'clip.ogg'),
+    })).status, 409);
+
   } finally {
     await new Promise(resolve => server.close(resolve));
     await rm(sandbox, { recursive: true, force: true });

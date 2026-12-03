@@ -45,3 +45,17 @@ test('shared pilot morphology is retained separately from all named production d
     }
   }
 });
+
+test('private rank S Saber visual studies lead the queue with their retained references', () => {
+  const studies = catalog.assets.filter(job => job.priority === 'P0');
+  assert.equal(studies.length, 7);
+  assert.ok(studies.every(job => job.requirementIds.includes('REQ-VFX-SABER-BENCHMARK')));
+  assert.ok(studies.some(job => job.id === 'video/saber-ultimate-intro-previs'));
+  assert.deepEqual(catalog.productionOrder.slice(0, studies.length).map(job => job.assetId).sort(), studies.map(job => job.id).sort());
+  const order = new Map(catalog.productionOrder.map(job => [job.assetId, job.order]));
+  for (const job of catalog.assets) {
+    for (const id of job.dependsOn) {
+      if (order.has(id)) assert.ok(order.get(id) < job.order, job.id);
+    }
+  }
+});

@@ -36,6 +36,14 @@ function sameInputs(expected, received) {
     }));
 }
 
+function galleryHolds(orderedJobs) {
+  const held = new Set();
+  for (const job of orderedJobs) {
+    if (job.status === 'blocked-missing-gallery-identity' || job.dependsOn.some(id => held.has(id))) held.add(job.id);
+  }
+  return held;
+}
+
 export function createCatalog({ root, coveragePath, referenceRoots, readGenerated }) {
   const statePath = path.join(root, '.reuse-review.json');
   const decisions = async () => readJson(statePath).catch(error => {
@@ -100,7 +108,9 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
       const queue = new Map();
       const approvedSources = new Map(reuse.filter(asset => asset.status !== 'historical-reference' && asset.available && asset.review.status === 'approved')
         .map(asset => [asset.id, { path: asset.referencePath, sha256: asset.review.sha256 }]));
-      for (const job of [...catalog.assets].sort((a, b) => a.order - b.order)) {
+      const orderedJobs = [...catalog.assets].sort((a, b) => a.order - b.order);
+      const missingIdentities = galleryHolds(orderedJobs);
+      for (const job of orderedJobs) {
         const asset = entries.get(job.id);
         if (!asset) continue;
         const candidate = reuseById.get(job.reuseCandidate);
@@ -156,6 +166,7 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
         else if (candidate?.available && candidate.review.status === 'pending') productionState = 'reuse-review';
         else if (job.status === 'optional-enhancement') productionState = job.status;
         queue.set(job.id, { ...asset, kind: job.kind, order: job.order, prerequisites, missingReferences, productionState,
+          missingGalleryIdentity: missingIdentities.has(job.id),
           inputVersions, hasInputs, staleInputs: Boolean(outdated), reuseCandidate: job.reuseCandidate ?? null });
         entries.delete(job.id);
       }
@@ -179,19 +190,7 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
 
     async identityOnHold(id) {
       const catalog = await coverage();
-      if (!catalog) return false;
-      const jobs = new Map(catalog.assets.map(asset => [asset.id, asset]));
-      const pending = [id];
-      const visited = new Set();
-      while (pending.length) {
-        const current = pending.pop();
-        if (visited.has(current)) continue;
-        visited.add(current);
-        const job = jobs.get(current);
-        if (job?.status === 'blocked-missing-gallery-identity') return true;
-        if (job) pending.push(...job.dependsOn);
-      }
-      return false;
+      return Boolean(catalog && galleryHolds([...catalog.assets].sort((a, b) => a.order - b.order)).has(id));
     },
 
     async reference(reference) {
