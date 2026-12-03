@@ -19,9 +19,9 @@
     "identityHolds": 30,
     "reuseTasks": 5,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 81,
+    "reuseAssets": 83,
     "approvedReuseAssets": 23,
-    "reuseReviewAssets": 42,
+    "reuseReviewAssets": 44,
     "historicalReferences": 16,
     "requirements": 474,
     "unboundRequirements": 0,
@@ -1398,7 +1398,8 @@
       "assetIds": [
         "pets/standard-s/cindrelis",
         "pets/standard-s/cindrelis-actions",
-        "pets/standard-s/cindrelis-casts"
+        "pets/standard-s/cindrelis-casts",
+        "existing/standby/pet-v31-fire-cindrelis"
       ],
       "notes": "Collection, party portrait and generic Ultimate cut-in use a crop of the approved identity master. Keep its full-body original."
     },
@@ -2040,7 +2041,8 @@
       "assetIds": [
         "pets/families/bird-fire-cinderquill",
         "pets/families/bird-fire-cinderquill-actions",
-        "pets/families/bird-fire-cinderquill-casts"
+        "pets/families/bird-fire-cinderquill-casts",
+        "existing/standby/bird-fire-cinderquill"
       ],
       "notes": "Collection, party portrait and generic Ultimate cut-in use a crop of the approved identity master. Keep its full-body original."
     },
@@ -25835,6 +25837,36 @@
       ],
       "sha256": "54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7",
       "notes": "One cue per subsequent committed cascade step; existing rank-B duel cue. Verify the documented cue at game speed before Full MVP approval."
+    },
+    {
+      "id": "existing/standby/pet-v31-fire-cindrelis",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/13_PROCESSED/pet-v31-fire-cindrelis-standby/r01/cindrelis-standby-384.png",
+      "name": "Cindrelis private standby pose",
+      "mediaType": "image",
+      "provider": "Extracted from the named gallery original",
+      "status": "reuse-review",
+      "requirementIds": [
+        "REQ-PET-pet-v31-fire-cindrelis"
+      ],
+      "sha256": "3f3e546ce7fe4a4e7ed4cfc11855142fa18f97f5ebf1d5d503e1c27fd90e2d79",
+      "notes": "Single transparent 384px pose for private battle review. Action and release acceptance remain open.",
+      "presentationRole": "private-standby"
+    },
+    {
+      "id": "existing/standby/bird-fire-cinderquill",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/13_PROCESSED/bird-fire-cinderquill-standby/r01/cinderquill-standby-384.png",
+      "name": "Cinderquill private standby pose",
+      "mediaType": "image",
+      "provider": "Extracted from the named gallery original",
+      "status": "reuse-review",
+      "requirementIds": [
+        "REQ-PET-bird-fire-cinderquill"
+      ],
+      "sha256": "050735747adfab13f5219f2c3bf327f7abdf0c0aaedd3f56699fec02ea83cf25",
+      "notes": "Single transparent 384px pose for private battle review. Action and release acceptance remain open.",
+      "presentationRole": "private-standby"
     },
     {
       "id": "reference/combat-composition",

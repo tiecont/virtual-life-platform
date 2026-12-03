@@ -34,6 +34,7 @@ const exists = file => existsSync(file);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 const roster = await readJson(path.join(root, 'specs/pet-arena/wave-a-canonical-roster-v1.json'));
+const privateStandbys = await readJson(path.join(root, 'specs/pet-arena/private-standby-sources.json'));
 const functional = await readJson(path.join(root, 'config/gameplay/arena8-coop-functional-v2.candidate.json'));
 const sharedRng = await readJson(path.join(root, 'config/gameplay/arena8-coop-shared-rng-v1.candidate.json'));
 const privateDuel = await readJson(path.join(root, 'config/gameplay/private/pet-b-duel.candidate.json'));
@@ -2239,6 +2240,18 @@ async function buildVideo() {
 }
 
 function addReferenceReuse() {
+  for (const pose of privateStandbys) {
+    const pet = activePets.find(candidate => candidate.id === pose.petId);
+    if (!pet?.concept || pet.concept.sha256 !== pose.sourceSha256) {
+      throw Error('Private standby does not match its named identity: ' + pose.petId);
+    }
+    addReuse({
+      id: 'existing/standby/' + pet.id, path: pose.file, sha256: pose.sha256,
+      label: pet.name + ' private standby pose', requirementIds: ['REQ-PET-' + pet.id],
+      provider: 'Extracted from the named gallery original', mediaType: 'image', status: 'reuse-review',
+      presentationRole: 'private-standby', notes: 'Single transparent 384px pose for private battle review. Action and release acceptance remain open.',
+    });
+  }
   const references = [
     ['combat-composition', 'master-combat.png', 'REQ-UI-ARENA'],
     ['combat-top-hud', 'combat_top_hud.png', 'REQ-UI-COMBAT-HUD'],
