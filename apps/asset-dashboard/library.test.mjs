@@ -302,8 +302,9 @@ test('upload provider describes the actual file and leaves catalog metadata and 
       actualProvider: '  Meshy  ', provenance: 'Meshy task receipt' });
     assert.equal(uploaded.status, 200);
     const first = JSON.parse(uploaded.body).asset;
-    assert.equal(first.uploads[0].provider, 'Meshy');
-    assert.equal(first.uploads[0].provenance, 'Meshy task receipt');
+    assert.deepEqual(first.uploads.slice(0, -1), seed.uploads ?? []);
+    assert.equal(first.uploads.at(-1).provider, 'Meshy');
+    assert.equal(first.uploads.at(-1).provenance, 'Meshy task receipt');
     assert.deepEqual(first.meta, seed.meta);
     assert.equal(first.prompt, seed.prompt);
 
@@ -323,11 +324,11 @@ test('upload provider describes the actual file and leaves catalog metadata and 
       image: file(), inputVersions: JSON.stringify(inputVersions) });
     assert.equal(fallback.status, 200);
     const second = JSON.parse(fallback.body).asset;
-    assert.deepEqual(second.uploads.slice(0, 1), first.uploads);
-    assert.equal(second.uploads[1].provider, 'Gemini Image');
+    assert.deepEqual(second.uploads.slice(0, -1), first.uploads);
+    assert.equal(second.uploads.at(-1).provider, 'Gemini Image');
     assert.equal(second.prompt, draft.prompt);
-    assert.equal(second.uploads[1].promptSha256, inputVersions.promptSha256);
-    assert.deepEqual(second.uploads[1].inputVersions, inputVersions);
+    assert.equal(second.uploads.at(-1).promptSha256, inputVersions.promptSha256);
+    assert.deepEqual(second.uploads.at(-1).inputVersions, inputVersions);
   } finally {
     await new Promise(resolve => server.close(resolve));
     await rm(root, { recursive: true, force: true });
