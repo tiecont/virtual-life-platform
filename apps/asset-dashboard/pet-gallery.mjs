@@ -15,6 +15,7 @@ const saberPins = {
 function saberImage(action) {
   return '/api/reference?path=artifacts/asset-factory/01_REFERENCES/owner-saber/saber-' + action + '.png&amp;sha=' + saberPins[action];
 }
+const studySource = (relative, sha) => '/api/reference?path=artifacts/asset-factory/' + relative + '&amp;sha=' + sha;
 const styles = `
 :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #18212b; color: #ecedf0 }
 body { max-width: 90rem; margin: auto; padding: 1.5rem } a { color: #a8d9ff }
@@ -24,6 +25,13 @@ img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; backgro
 .featured { display: flex; align-items: center; gap: 1rem; width: fit-content; background: #222e3b; border-radius: .5rem; padding: .65rem }
 .featured img { width: 8rem }
 canvas { display: block; width: min(100%, 28rem); height: auto; background: #151b23; margin: 1rem 0 }
+.study-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start }
+.study-grid figure { margin: 0; min-width: 0 }
+.study-grid canvas, .study-grid video { width: 100%; height: auto; display: block; margin: 0; background: #151b23 }
+.study-grid figcaption { padding: .5rem 0; color: #c0c8d2 }
+.transport { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem }
+.transport input { width: min(20rem, 75vw) }
+@media (max-width: 48rem) { .study-grid { grid-template-columns: 1fr } }
 button, select { font: inherit; padding: .35rem .65rem }
 strong, small { display: block; margin-top: .4rem } h2 { margin-top: 2rem }
 `;
@@ -75,7 +83,19 @@ function renderGallery(cards) {
 function saberPreview() {
   const actions = [['idle', 'Chờ'], ['nomal-attack', 'Đánh thường'], ['skill', 'Kỹ năng'], ['ultimate', 'Tuyệt kỹ']];
   const options = actions.map(([key, label]) => `<option value="${key}" data-image="${saberImage(key)}">${label}</option>`).join('');
-  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Hạng S</title><link rel="stylesheet" href="${galleryPath}/style.css"><script defer src="${saberPath}.js"></script></head><body><a href="${galleryPath}">← Thư viện Pet MVP</a><h1>Saber · Hạng S</h1><p>Hoạt ảnh mẫu riêng tư để tham khảo chuyển động cho PvE.</p><label>Động tác <select id="action">${options}</select></label><canvas width="512" height="512" aria-label="Hoạt ảnh Saber"></canvas><button id="play" type="button" disabled>Phát</button> <button id="replay" type="button" disabled>Phát lại</button><p id="status" role="status">Đang tải…</p></body></html>`;
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Hạng S</title><link rel="stylesheet" href="${galleryPath}/style.css"><script defer src="${saberPath}.js"></script></head><body><a href="${galleryPath}">← Thư viện Pet MVP</a><h1>Saber · Hạng S</h1><p>Hoạt ảnh mẫu riêng tư để tham khảo chuyển động cho PvE.</p><p><a href="${saberPath}/ultimate">Xem nhịp Tuyệt kỹ · 8 giây</a></p><label>Động tác <select id="action">${options}</select></label><canvas width="512" height="512" aria-label="Hoạt ảnh Saber"></canvas><button id="play" type="button" disabled>Phát</button> <button id="replay" type="button" disabled>Phát lại</button><p id="status" role="status">Đang tải…</p></body></html>`;
+}
+
+function saberUltimateStudy() {
+  const aura = studySource('16_REVISIONS/vfx-golden-aura/r02-original.png', 'fbca36b8dc46e6f116307f1bdc1c4c564fca25e558bc726b09e17a87e16a0042');
+  const glow = studySource('16_REVISIONS/vfx-sword-glow/r02-original.png', '289683491a7f469be788d47c76254650f2335958f3fba261e37dd5821071307c');
+  const vortex = studySource('10_VIDEOS/video-gold-vortex/r01-original.mp4', 'f95d3f3cc7a113e15cabdea4615a2e97fd452cb1fc2b5beb7a6a9721d0c37b78');
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Nhịp Tuyệt kỹ</title><link rel="stylesheet" href="${galleryPath}/style.css"><script type="module" src="${saberPath}/ultimate.js"></script></head>
+<body><a href="${saberPath}">← Saber · Hạng S</a><h1>Saber · Nhịp Tuyệt kỹ</h1><p>Bản dựng riêng tư để duyệt nhịp động tác và hiệu ứng. Tua để so tư thế với xoáy sáng tại cùng thời điểm.</p>
+<div class="study-grid"><figure><canvas width="960" height="560" data-sheet="${saberImage('ultimate')}" data-aura="${aura}" data-glow="${glow}" aria-label="Saber thi triển Tuyệt kỹ"></canvas><figcaption id="pose">Đang tải tư thế…</figcaption></figure>
+<figure><video width="1280" height="720" muted playsinline preload="auto" src="${vortex}" aria-label="Phim tham khảo xoáy sáng"></video><figcaption>Phim tham khảo xoáy sáng · toàn khung gốc, 24 hình/giây. Lõi xoáy đặc dần ở đoạn giữa.</figcaption></figure></div>
+<div class="transport"><button id="play" disabled>Phát</button><button id="replay" disabled>Phát lại</button><label>Thời gian <input id="time" type="range" min="0" max="8" step="0.01" value="0" disabled></label><output id="clock" for="time">0.00 / 8.00 s</output></div>
+<p id="status" role="status">Đang tải nguồn…</p><p>Hào quang và viền kiếm dùng bản R02 để duyệt. Pha phóng hiện chỉ có tư thế nguồn; tia và va chạm đang chờ mẫu.</p></body></html>`;
 }
 
 export async function servePetGallery(request, response, url, galleryRoot) {
@@ -93,6 +113,9 @@ export async function servePetGallery(request, response, url, galleryRoot) {
   }
   if (route === galleryPath + '/style.css') return send(200, 'text/css; charset=utf-8', styles);
   if (route === saberPath) return send(200, 'text/html; charset=utf-8', saberPreview());
+  if (route === saberPath + '/ultimate') return send(200, 'text/html; charset=utf-8', saberUltimateStudy());
+  if (route === saberPath + '/ultimate.js') return send(200, 'text/javascript; charset=utf-8',
+    await readFile(new URL('./public/saber-ultimate.js', import.meta.url)));
   if (route === saberPath + '.js') {
     const script = await readFile(new URL('./public/saber-preview.js', import.meta.url));
     return send(200, 'text/javascript; charset=utf-8', script);

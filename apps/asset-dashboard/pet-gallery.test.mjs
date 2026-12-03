@@ -102,3 +102,19 @@ test('pins the separate Saber rank S preview ahead of historical cards and uses 
   }
   assert.equal((await request(page + '/saber.js')).status, 200);
 });
+
+test('timed Ultimate review links its source poses, full vortex film and both retained R02 plates', async t => {
+  const { request } = await fixture(t);
+  assert.ok((await request(page + '/saber')).data.includes(page + '/saber/ultimate'));
+  const html = (await request(page + '/saber/ultimate')).data;
+  const sources = [...html.matchAll(/(?:data-sheet|data-aura|data-glow|src)="(\/api\/reference[^"]+)"/g)].map(match => match[1]);
+  assert.equal(sources.length, 4);
+  assert.ok(sources.every(source => /&amp;sha=[a-f0-9]{64}$/.test(source)));
+  assert.match(html, /saber-ultimate\.png/);
+  assert.match(html, /vfx-golden-aura\/r02-original\.png/);
+  assert.match(html, /vfx-sword-glow\/r02-original\.png/);
+  assert.match(html, /video-gold-vortex\/r01-original\.mp4/);
+  assert.match(html, /<video[^>]+muted playsinline/);
+  assert.match(html, /type="range" min="0" max="8"/);
+  assert.equal((await request(page + '/saber/ultimate.js')).status, 200);
+});
