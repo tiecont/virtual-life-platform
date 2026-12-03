@@ -309,10 +309,17 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
       });
     },
 
-    async save(relative, previous, directory, { name, prompt, file, provenance, inputVersions }) {
+    async save(relative, previous, directory, { name, prompt: submittedPrompt, file, actualProvider, provenance, inputVersions }) {
       editableText(name, 'Tên asset', 200);
+      // Multipart forms use CRLF while textarea values use LF. Keep the saved
+      // bytes for an unchanged prompt so an upload keeps its copied input hash.
+      const normalizedPrompt = typeof submittedPrompt === 'string' ? submittedPrompt.replace(/\r\n?/g, '\n') : submittedPrompt;
+      const prompt = typeof previous?.prompt === 'string' && previous.prompt.replace(/\r\n?/g, '\n') === normalizedPrompt
+        ? previous.prompt : normalizedPrompt;
       editableText(prompt, 'Prompt', 25000);
       if (provenance) editableText(provenance, 'Nguồn và mã tác vụ', 2000);
+      const provider = actualProvider == null || actualProvider === '' ? null :
+        editableText(actualProvider, 'Nhà cung cấp thực tế', 120).trim();
       const media = file ? await inspectMedia(file) : null;
       if (media && previous?.meta?.mediaType === 'image' && media.contentType !== 'image/png') {
         throw new InputError('Dùng PNG cho asset hình ảnh trong catalog.');
@@ -345,7 +352,7 @@ export function createLibrary({ root, env, transport = sendAssetRequest }) {
         await writeAtomic(path.join(directory, 'image.' + media.extension), media.bytes);
         image = { extension: media.extension, sha256: digest };
         uploads.push({ sha256: digest, file: 'originals/' + original, originalName: path.basename(file.name).slice(0, 255),
-          provider: previous?.meta?.provider ?? null, provenance: provenance || null,
+          provider: provider ?? previous?.meta?.provider ?? null, provenance: provenance || null,
           promptSha256: hash(prompt), catalogPromptSha256: previous?.meta?.requirementIds ? hash(previous.baselinePrompt ?? previous.prompt) : null,
           inputVersions: inputVersions ?? null, references: previous?.meta?.references?.map(ref => ref.path) ?? [],
           at: new Date().toISOString() });

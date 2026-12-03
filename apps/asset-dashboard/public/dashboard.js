@@ -448,11 +448,12 @@ byId('prompt').oninput = updatePromptStats;
 const inputKey = asset => 'creative-inputs:' + asset.path;
 
 byId('copy').onclick = async () => {
-  const prompt = byId('prompt').value;
+  let prompt = byId('prompt').value;
   if (!prompt) return message('Chưa có prompt để sao chép.');
   if (selected?.hasInputs && !selected.inputVersions) return message('Chờ tham chiếu đã duyệt trước khi sao chép.', true);
   if (selected?.inputVersions) {
-    if (prompt !== selected.prompt) return message('Lưu prompt đã sửa trước khi sao chép.', true);
+    if (prompt !== selected.prompt.replace(/\r\n?/g, '\n')) return message('Lưu prompt đã sửa trước khi sao chép.', true);
+    prompt = selected.prompt;
     localStorage.setItem(inputKey(selected), JSON.stringify(selected.inputVersions));
   }
   try {

@@ -167,6 +167,7 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
           const details = {
             name: data.get('name'),
             prompt: data.get('prompt'),
+            actualProvider: data.get('actualProvider'),
             provenance: data.get('provenance'),
             inputVersions: parseInputVersions(data.get('inputVersions')),
             file: file?.size === 0 ? null : file,

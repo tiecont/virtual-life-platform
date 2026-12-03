@@ -97,6 +97,9 @@
         <label for="image" id="image-label">Tệp tải lên (tuỳ chọn)</label>
         <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,audio/ogg,video/mp4,video/webm">
         <p class="hint" id="image-hint">PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB</p>
+        <label for="actual-provider">Nhà cung cấp thực tế (tuỳ chọn)</label>
+        <input id="actual-provider" name="actualProvider" maxlength="120" aria-describedby="actual-provider-hint">
+        <p class="hint" id="actual-provider-hint">Áp dụng cho tệp mới. Nếu để trống, dashboard dùng nhà cung cấp được đề xuất trong catalog, nếu có.</p>
         <label for="provenance">Nguồn và mã tác vụ (tuỳ chọn)</label>
         <input id="provenance" name="provenance" maxlength="2000">
         </div>

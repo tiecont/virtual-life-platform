@@ -1,6 +1,7 @@
 /* global File, FormData, Request */
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, rm, symlink, utimes, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
@@ -127,15 +128,15 @@ test('compiler refreshes the baseline while keeping owner overrides, uploads and
   }
 });
 
-function requestWithHost(port, pathname, host, method = 'GET') {
+function requestWithHost(port, pathname, host, { method = 'GET', headers = {}, body } = {}) {
   return new Promise((resolve, reject) => {
-    const req = http.request({ host: '127.0.0.1', port, path: pathname, method, headers: { Host: host } }, res => {
+    const req = http.request({ host: '127.0.0.1', port, path: pathname, method, headers: { ...headers, Host: host } }, res => {
       const chunks = [];
       res.on('data', chunk => chunks.push(chunk));
       res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
     });
     req.on('error', reject);
-    req.end();
+    req.end(body);
   });
 }
 
@@ -185,7 +186,7 @@ test('dashboard serves only the four allowlisted read-only documents at their ca
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   try {
     const { port } = server.address();
-    const request = (url, method) => requestWithHost(port, url, host, method);
+    const request = (url, method) => requestWithHost(port, url, host, { method });
     await mkdir(archiveDir);
     await writeFile(bible, '# Hướng dẫn mỹ thuật\n<script>document.body.textContent = "unsafe";</script>\n');
     const routes = [
@@ -243,6 +244,7 @@ test('local media round trips, preserves originals and resets prior approval on 
     for (const [id, file, contentType] of files) {
       const { asset } = await library.create({ folder: '', id, name: id, prompt: 'fixture', file: await clip(file), provenance: 'fixture source' });
       assert.equal(asset.uploads[0].provenance, 'fixture source');
+      assert.equal(asset.uploads[0].provider, null);
       assert.equal((await library.image(id)).contentType, contentType);
       const { asset: reviewed } = await library.review(id, { status: 'approved', note: 'checked', revision: asset.revision });
       assert.equal(reviewed.review.sha256, reviewed.image.sha256);
@@ -261,6 +263,74 @@ test('local media round trips, preserves originals and resets prior approval on 
     await assert.rejects(library.create({ folder: '', id: 'wrong', name: 'wrong', prompt: 'fixture', file: mislabeled }), /khớp định dạng/);
   } finally {
     await rm(sandbox, { recursive: true, force: true });
+  }
+});
+
+test('upload provider describes the actual file and leaves catalog metadata and prior uploads intact', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'aetheria-dashboard-upload-provider-'));
+  const assetPath = 'ui/combat-skill-cards';
+  const recordPath = path.join(root, assetPath, 'asset.json');
+  const host = '127.0.0.1:8769';
+  const origin = 'http://' + host;
+  const server = createDashboard({ root, origin, env: {} });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    await mkdir(path.dirname(recordPath), { recursive: true });
+    await cp(path.join(creativeRoot, assetPath, 'asset.json'), recordPath);
+    const seed = JSON.parse(await readFile(recordPath, 'utf8'));
+    assert.equal(seed.meta.provider, 'Gemini Image');
+    const png = await readFile(path.join(repoRoot,
+      'apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/WaveD4/Icons/gem_mana.png'));
+    const file = () => new File([png], 'master.png', { type: 'image/png' });
+    const route = '/api/asset?path=' + encodeURIComponent(assetPath);
+    const post = async fields => {
+      const form = new FormData();
+      for (const [key, value] of Object.entries(fields)) form.set(key, value);
+      const encoded = new Request(origin, { method: 'POST', body: form });
+      return requestWithHost(server.address().port, route, host, {
+        method: 'POST', headers: { Origin: origin, 'Content-Type': encoded.headers.get('Content-Type') },
+        body: Buffer.from(await encoded.arrayBuffer()),
+      });
+    };
+    const common = { name: seed.name, prompt: seed.prompt };
+    for (const actualProvider of ['x'.repeat(121), file()]) {
+      const invalid = await post({ ...common, revision: seed.revision, image: file(), actualProvider });
+      assert.equal(invalid.status, 400);
+      assert.match(JSON.parse(invalid.body).error, /Nhà cung cấp thực tế/);
+    }
+    const uploaded = await post({ ...common, revision: seed.revision, image: file(),
+      actualProvider: '  Meshy  ', provenance: 'Meshy task receipt' });
+    assert.equal(uploaded.status, 200);
+    const first = JSON.parse(uploaded.body).asset;
+    assert.equal(first.uploads[0].provider, 'Meshy');
+    assert.equal(first.uploads[0].provenance, 'Meshy task receipt');
+    assert.deepEqual(first.meta, seed.meta);
+    assert.equal(first.prompt, seed.prompt);
+
+    const revisedPrompt = seed.prompt + '\n\nRevised draft.\nKeep this line too.';
+    const edited = await post({ ...common, revision: first.revision, prompt: revisedPrompt,
+      actualProvider: 'Unused provider', provenance: 'Unused receipt' });
+    assert.equal(edited.status, 200);
+    const draft = JSON.parse(edited.body).asset;
+    assert.deepEqual(draft.uploads, first.uploads);
+    assert.deepEqual(draft.meta, seed.meta);
+    assert.equal(draft.prompt, revisedPrompt);
+    assert.equal(draft.baselinePrompt, seed.baselinePrompt ?? seed.prompt);
+
+    const digest = value => createHash('sha256').update(value).digest('hex');
+    const inputVersions = { promptSha256: digest(draft.prompt), catalogPromptSha256: digest(draft.baselinePrompt), references: [] };
+    const fallback = await post({ name: draft.name, prompt: draft.prompt, revision: draft.revision,
+      image: file(), inputVersions: JSON.stringify(inputVersions) });
+    assert.equal(fallback.status, 200);
+    const second = JSON.parse(fallback.body).asset;
+    assert.deepEqual(second.uploads.slice(0, 1), first.uploads);
+    assert.equal(second.uploads[1].provider, 'Gemini Image');
+    assert.equal(second.prompt, draft.prompt);
+    assert.equal(second.uploads[1].promptSha256, inputVersions.promptSha256);
+    assert.deepEqual(second.uploads[1].inputVersions, inputVersions);
+  } finally {
+    await new Promise(resolve => server.close(resolve));
+    await rm(root, { recursive: true, force: true });
   }
 });
 
