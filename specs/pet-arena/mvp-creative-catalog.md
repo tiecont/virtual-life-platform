@@ -17,8 +17,9 @@ when the preferred tools cannot deliver the required medium or quality.
 The lead may choose the model, submit jobs and revise assets using existing
 account credits without asking for per-job cost approval. Spend where a job
 fills a gap, shortens production or measurably improves the playable result.
-If Meshy MCP credits run out, open the authenticated Meshy Assets or Agent
-workspace in Chrome and use its available credits when the task qualifies.
+Use the authenticated Meshy Assets or Agent workspace in Chrome whenever
+its credits can speed up a job or improve its result. If the MCP balance runs
+out, check the Chrome Agent balance and continue eligible work there.
 Chrome showed 777 Agent credits on 2026-12-03 alongside 1,369 General
 credits, matching the MCP balance. Recheck which pool the action uses and
 record it separately. Count the General balance once across both interfaces.
