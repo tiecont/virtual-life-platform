@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "UI · Equip artifact",
-  "prompt": "Delivery cue REQ-SFX-UI-EQUIP. Play once on the committed equip artifact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a metal-and-cloth equip click. Transient: 0 ms metal click. Duration: 160–220 ms. Layers: metal click, cloth settle, small ring. Decay: quick 140 ms decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ui/equip\nRequirements: REQ-SFX-UI-EQUIP\nProduction route: Local sound design\nDuration: 160–220 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ui/equip/image.wav\nPriority: P2",
-  "revision": "7c778ae2-937a-4e61-a6fc-4d1f254869d5",
-  "updatedAt": "2026-12-01T15:13:59.283Z",
+  "prompt": "Delivery cue REQ-SFX-UI-EQUIP. Play once on the committed equip artifact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a metal-and-cloth equip click. Transient: 0 ms metal click. Duration: 160–220 ms. Layers: metal click, cloth settle, small ring. Decay: quick 140 ms decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ui/equip\nRequirements: REQ-SFX-UI-EQUIP\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 160–220 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ui/equip/image.wav\nPriority: P2",
+  "revision": "e9c6884b-f3ba-4d22-a67f-8001b907b9b4",
+  "updatedAt": "2026-12-03T15:34:48.374Z",
   "revisionHistory": [
     {
       "revision": "19ecadd7-4b23-4a3f-b3b5-3d41eb8faa35",
@@ -42,13 +42,25 @@
       "promptSha256": "955d67bd2dab275a3fe8798576b484a63afdf8797cb0d8538c4517af1255c3b3",
       "catalogPromptSha256": "955d67bd2dab275a3fe8798576b484a63afdf8797cb0d8538c4517af1255c3b3",
       "mediaSha256": null
+    },
+    {
+      "revision": "7c778ae2-937a-4e61-a6fc-4d1f254869d5",
+      "updatedAt": "2026-12-01T15:13:59.283Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "140f70a05d24aa74c14583bd70f4f7c7534af8b8c8e13eb08fd7b60d6033c051",
+      "catalogPromptSha256": "140f70a05d24aa74c14583bd70f4f7c7534af8b8c8e13eb08fd7b60d6033c051",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "160–220 ms",

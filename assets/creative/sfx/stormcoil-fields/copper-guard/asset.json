@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Stormcoil Fields · Copper guard",
-  "prompt": "Delivery cue REQ-SFX-MAP-stormcoil-fields-COPPER-GUARD. Play once on the committed copper guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a metallic brace with a resonant coil ring. Transient: 0 ms metal clack. Duration: 220–320 ms. Layers: metal clack, coil ring, low hum. Decay: quick 200 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/stormcoil-fields/copper-guard\nRequirements: REQ-SFX-MAP-stormcoil-fields-COPPER-GUARD\nProduction route: Local sound design\nDuration: 220–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/stormcoil-fields/copper-guard/image.wav\nPriority: P2",
-  "revision": "6a5bfb1e-6100-4786-b5ca-070956d57935",
-  "updatedAt": "2026-12-01T15:13:59.175Z",
+  "prompt": "Delivery cue REQ-SFX-MAP-stormcoil-fields-COPPER-GUARD. Play once on the committed copper guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a metallic brace with a resonant coil ring. Transient: 0 ms metal clack. Duration: 220–320 ms. Layers: metal clack, coil ring, low hum. Decay: quick 200 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/stormcoil-fields/copper-guard\nRequirements: REQ-SFX-MAP-stormcoil-fields-COPPER-GUARD\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 220–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/stormcoil-fields/copper-guard/image.wav\nPriority: P2",
+  "revision": "1722083e-f69a-4938-8287-0c66fd3bec1f",
+  "updatedAt": "2026-12-03T15:34:48.269Z",
   "revisionHistory": [
     {
       "revision": "15ce5149-ede5-46e9-a56e-2f0f7f754c7b",
@@ -42,13 +42,25 @@
       "promptSha256": "a47885b92748deecb33a8e637eb575fd663e925b88d6859659a52e36e66ba055",
       "catalogPromptSha256": "a47885b92748deecb33a8e637eb575fd663e925b88d6859659a52e36e66ba055",
       "mediaSha256": null
+    },
+    {
+      "revision": "6a5bfb1e-6100-4786-b5ca-070956d57935",
+      "updatedAt": "2026-12-01T15:13:59.175Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "d4c6e6a9f6a761aaa3f534b67fcb000591d52db10310fca3e3bd2fdf2bc9f581",
+      "catalogPromptSha256": "d4c6e6a9f6a761aaa3f534b67fcb000591d52db10310fca3e3bd2fdf2bc9f581",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "220–320 ms",

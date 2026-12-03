@@ -207,19 +207,14 @@ loop seams by ear. Use distinct map and Warden music roles. Trim victory and
 defeat one-shots to their authored beats. Route lobby music to the static
 Main Lobby.
 
-The 35 core slots cover seven universal, 22 map-specific and six board
-cues. The board queue reuses four existing rank-B duel clips for selection,
-swap, match/clear and cascade. A short existing CC0 error cue from the
-duel is a reuse candidate for invalid swap. Audition that use in context
-before approving it. Fall and refill share one new isolated cue on hold.
-The other 29 core slots retain separate elemental, support and action briefs.
-Existing attack and impact clips cover the pilot's redundant hit variants.
-Eight UI cues, six signature or cinematic cues, and six map ambiences have
-their own scope. Isolated audio briefs stay blocked pending a clean authorized
-output route. Gemini Music creates music.
-Flow's video output can contain audio; extraction does not establish an
-isolated one-shot or a seamless ambient loop.
-[Gemini Music help](https://support.google.com/gemini/answer/16901237) · [Flow model and feature guide](https://support.google.com/flow/answer/16352836)
+The 35 core slots cover seven universal, 22 map-specific and six board cues.
+Generate original audio through Gemini or another owner-authorized platform.
+Preserve the provider output and job identity for each accepted cue. A Flow
+clip with native audio can supply a cue after extraction and listening review
+against its named action. Verify the original and delivered file hashes before
+binding a cue to gameplay. Eight UI cues, six signature or cinematic cues and
+six map ambiences have separate roles. Keep the old Kenney clips and local
+procedural renders in the historical pilot records.
 
 ## Owner review remaining
 

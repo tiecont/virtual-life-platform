@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Ochre Labyrinth · Fault rumble",
-  "prompt": "Delivery cue REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE. Play once on the committed fault rumble event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a low tectonic rumble without a quake. Transient: soft 50 ms onset. Duration: 1000–1500 ms. Layers: low rumble, stone creak, dust tail. Decay: long natural decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ochre-labyrinth/fault-rumble\nRequirements: REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE\nProduction route: Local sound design\nDuration: 1000–1500 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ochre-labyrinth/fault-rumble/image.wav\nPriority: P2",
-  "revision": "d7cfed73-aba7-4ccb-ab88-e280f0e47dd2",
-  "updatedAt": "2026-12-01T15:13:59.231Z",
+  "prompt": "Delivery cue REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE. Play once on the committed fault rumble event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a low tectonic rumble without a quake. Transient: soft 50 ms onset. Duration: 1000–1500 ms. Layers: low rumble, stone creak, dust tail. Decay: long natural decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ochre-labyrinth/fault-rumble\nRequirements: REQ-SFX-MAP-ochre-labyrinth-FAULT-RUMBLE\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 1000–1500 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ochre-labyrinth/fault-rumble/image.wav\nPriority: P2",
+  "revision": "08ac28db-3b51-40bd-89e4-bba8bda2a63f",
+  "updatedAt": "2026-12-03T15:34:48.331Z",
   "revisionHistory": [
     {
       "revision": "4c7c2e28-d0c0-4324-a8e9-53b27e77adce",
@@ -42,13 +42,25 @@
       "promptSha256": "bbf51e25fb26de7b8dfa0f26538fe10ce47db15c2470a2c95ad01ae7f5d3ec00",
       "catalogPromptSha256": "bbf51e25fb26de7b8dfa0f26538fe10ce47db15c2470a2c95ad01ae7f5d3ec00",
       "mediaSha256": null
+    },
+    {
+      "revision": "d7cfed73-aba7-4ccb-ab88-e280f0e47dd2",
+      "updatedAt": "2026-12-01T15:13:59.231Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ad3e617c00786779cbbc527f2113cf2284e0718b67fa008bc1c07b4d24246af9",
+      "catalogPromptSha256": "ad3e617c00786779cbbc527f2113cf2284e0718b67fa008bc1c07b4d24246af9",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "1000–1500 ms",

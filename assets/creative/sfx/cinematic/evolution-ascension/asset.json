@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Cinematic · Evolution ascension",
-  "prompt": "Delivery cue REQ-SFX-CINEMATIC-EVOLUTION-ASCENSION. Play once on the committed evolution ascension event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a bright ascending ascension flourish with a settled final chime. Transient: soft 20 ms onset. Duration: 1200–1600 ms. Layers: rising chimes, warm pad swell, final bell. Decay: natural 700 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/evolution-ascension\nRequirements: REQ-SFX-CINEMATIC-EVOLUTION-ASCENSION\nProduction route: Local sound design\nDuration: 1200–1600 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/evolution-ascension/image.wav\nPriority: P2",
-  "revision": "85a5f27b-a1ac-4223-ae90-805ddc2601cb",
-  "updatedAt": "2026-12-01T15:13:59.310Z",
+  "prompt": "Delivery cue REQ-SFX-CINEMATIC-EVOLUTION-ASCENSION. Play once on the committed evolution ascension event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a bright ascending ascension flourish with a settled final chime. Transient: soft 20 ms onset. Duration: 1200–1600 ms. Layers: rising chimes, warm pad swell, final bell. Decay: natural 700 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/evolution-ascension\nRequirements: REQ-SFX-CINEMATIC-EVOLUTION-ASCENSION\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 1200–1600 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/evolution-ascension/image.wav\nPriority: P2",
+  "revision": "f89d8ae5-34f2-4e47-a5c2-6d261ef329b0",
+  "updatedAt": "2026-12-03T15:34:48.428Z",
   "revisionHistory": [
     {
       "revision": "0d2b3792-266a-40d4-b6b4-e8647a2ce493",
@@ -42,13 +42,25 @@
       "promptSha256": "93f5fdc09f78cfdc60ab00a04faf41e82dfaa2bca71a26e99db04822013c2648",
       "catalogPromptSha256": "93f5fdc09f78cfdc60ab00a04faf41e82dfaa2bca71a26e99db04822013c2648",
       "mediaSha256": null
+    },
+    {
+      "revision": "85a5f27b-a1ac-4223-ae90-805ddc2601cb",
+      "updatedAt": "2026-12-01T15:13:59.310Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "7427bc93b8c81892a3585a48f6ab63b5c8f9783dcd235713ad092e656b9f137f",
+      "catalogPromptSha256": "7427bc93b8c81892a3585a48f6ab63b5c8f9783dcd235713ad092e656b9f137f",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "1200–1600 ms",

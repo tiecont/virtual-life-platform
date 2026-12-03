@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Stormcoil Fields · Electric impact",
-  "prompt": "Delivery cue REQ-SFX-MAP-stormcoil-fields-ELECTRIC-IMPACT. Play once on the committed electric impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a sharp crackling discharge with a short sub hit. Transient: 0 ms crack. Duration: 200–300 ms. Layers: electric crack, copper ring, short sub. Decay: fast 180 ms decay. Peak and dynamic range: -5 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/stormcoil-fields/electric-impact\nRequirements: REQ-SFX-MAP-stormcoil-fields-ELECTRIC-IMPACT\nProduction route: Local sound design\nDuration: 200–300 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/stormcoil-fields/electric-impact/image.wav\nPriority: P2",
-  "revision": "3f3d8fbe-f68b-4e6f-9399-09f72080ce81",
-  "updatedAt": "2026-12-01T15:13:59.171Z",
+  "prompt": "Delivery cue REQ-SFX-MAP-stormcoil-fields-ELECTRIC-IMPACT. Play once on the committed electric impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a sharp crackling discharge with a short sub hit. Transient: 0 ms crack. Duration: 200–300 ms. Layers: electric crack, copper ring, short sub. Decay: fast 180 ms decay. Peak and dynamic range: -5 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/stormcoil-fields/electric-impact\nRequirements: REQ-SFX-MAP-stormcoil-fields-ELECTRIC-IMPACT\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 200–300 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/stormcoil-fields/electric-impact/image.wav\nPriority: P2",
+  "revision": "779bd72a-fc6c-44b7-b1fb-441a5e01af58",
+  "updatedAt": "2026-12-03T15:34:48.264Z",
   "revisionHistory": [
     {
       "revision": "16e2abd6-0a05-463c-935a-7634134d62aa",
@@ -42,13 +42,25 @@
       "promptSha256": "16a4a91b2f45a81c6dcf22a45cba88c98184a82efe50ce8b3025273ebd67645d",
       "catalogPromptSha256": "16a4a91b2f45a81c6dcf22a45cba88c98184a82efe50ce8b3025273ebd67645d",
       "mediaSha256": null
+    },
+    {
+      "revision": "3f3d8fbe-f68b-4e6f-9399-09f72080ce81",
+      "updatedAt": "2026-12-01T15:13:59.171Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5ca443d5ea29e7156292c11224e403443d484eaeb6da9e26d242a65eb5ef0e05",
+      "catalogPromptSha256": "5ca443d5ea29e7156292c11224e403443d484eaeb6da9e26d242a65eb5ef0e05",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "200–300 ms",

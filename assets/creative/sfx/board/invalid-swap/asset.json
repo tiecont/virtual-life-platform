@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Invalid swap",
-  "prompt": "REUSE CONTRACT\nAsset ID: sfx/board/invalid-swap\nAudition the existing CC0 Unity clip at apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav. Board rejection candidate. This existing 104 ms CC0 error_004 clip currently plays as duel defeat; verify the new use at play speed. Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.\nKeep existing source file at exact SHA-256 3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984.\nRequirements: REQ-SFX-BOARD-INVALID-SWAP\nSource: apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav\nAudition: Audition at play speed with the board and combat channels together. Record approval for this use.\nAcceptance criteria:\n  - The cue reads distinctly in context.\n  - The credited bytes match the recorded SHA-256.\nReject if: The source digest differs, the cue masks another event, or its timing is unclear.\nPriority: P1",
-  "revision": "1e5e28bf-e408-4f04-805e-239ccbc2560c",
-  "updatedAt": "2026-12-01T15:13:59.334Z",
+  "prompt": "Delivery cue REQ-SFX-BOARD-INVALID-SWAP. Play once on the committed invalid swap event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a short muted tap as a rejected jewel returns. Transient: clean immediate onset. Duration: 80–320 ms. Layers: a short muted tap as a rejected jewel returns. Decay: short dry tail. Peak and dynamic range: -12 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board/invalid-swap\nRequirements: REQ-SFX-BOARD-INVALID-SWAP\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 80–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/board/invalid-swap/image.wav\nPriority: P1",
+  "revision": "76a28853-56ec-4360-ab8d-3ba47e08843e",
+  "updatedAt": "2026-12-03T15:34:48.454Z",
   "revisionHistory": [
     {
       "revision": "d382391a-fba8-40aa-a340-727f0c768127",
@@ -24,34 +24,47 @@
       "promptSha256": "c3eea60dc4df6d2d00f970851e6e8cc0bb7fd3a83c53fc810bab4f48c5b0ffcd",
       "catalogPromptSha256": "c3eea60dc4df6d2d00f970851e6e8cc0bb7fd3a83c53fc810bab4f48c5b0ffcd",
       "mediaSha256": null
+    },
+    {
+      "revision": "1e5e28bf-e408-4f04-805e-239ccbc2560c",
+      "updatedAt": "2026-12-01T15:13:59.334Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "2835667ce0b269d9adc0af80dff37d0274c6916b3e30d1929bda6f9e44093631",
+      "catalogPromptSha256": "2835667ce0b269d9adc0af80dff37d0274c6916b3e30d1929bda6f9e44093631",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Existing Unity audio",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
-    "resolution": "48 kHz 24-bit stereo",
-    "styleLock": null,
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "80–320 ms",
+    "styleLock": "Aetheria combat SFX",
     "palette": [],
     "references": [],
     "workflowNotes": null,
     "checklist": [
-      "The cue reads distinctly in context.",
-      "The credited bytes match the recorded SHA-256."
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
     ],
     "requirementIds": [
       "REQ-SFX-BOARD-INVALID-SWAP"
     ],
     "requirement": "REQ-SFX",
     "dependsOn": [],
-    "productionStatus": "reuse-only",
-    "outputContract": "Keep existing source file at exact SHA-256 3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984.",
-    "processing": "Audition at play speed with the board and combat channels together. Record approval for this use.",
-    "sourceFile": "defeat.wav",
-    "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav",
-    "reuseJustification": null,
-    "reuseCandidate": "existing/board/invalid-swap"
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "invalid-swap.wav",
+    "destination": "assets/creative/sfx/board/invalid-swap/image.wav",
+    "reuseJustification": null
   }
 }

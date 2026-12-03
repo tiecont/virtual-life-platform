@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Cinematic · Form change",
-  "prompt": "Delivery cue REQ-SFX-CINEMATIC-FORM-CHANGE. Play once on the committed form change event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a layered transformation surge with a bell and a soft release. Transient: soft 30 ms onset. Duration: 900–1200 ms. Layers: rising air, bell, warm pressure release. Decay: smooth 600 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/form-change\nRequirements: REQ-SFX-CINEMATIC-FORM-CHANGE\nProduction route: Local sound design\nDuration: 900–1200 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/form-change/image.wav\nPriority: P2",
-  "revision": "5b8ff041-5dbc-4c15-acad-66afdf320b91",
-  "updatedAt": "2026-12-01T15:13:59.302Z",
+  "prompt": "Delivery cue REQ-SFX-CINEMATIC-FORM-CHANGE. Play once on the committed form change event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a layered transformation surge with a bell and a soft release. Transient: soft 30 ms onset. Duration: 900–1200 ms. Layers: rising air, bell, warm pressure release. Decay: smooth 600 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/form-change\nRequirements: REQ-SFX-CINEMATIC-FORM-CHANGE\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 900–1200 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/form-change/image.wav\nPriority: P2",
+  "revision": "70c210ef-78b3-4745-809d-4fd1d2e888aa",
+  "updatedAt": "2026-12-03T15:34:48.404Z",
   "revisionHistory": [
     {
       "revision": "6aacbc8f-0fc4-49c5-a201-f271d90d5887",
@@ -42,13 +42,25 @@
       "promptSha256": "38a3d5316d31c79615e0b8c266f55e739d77efea67267934d1ab3c21c9b38728",
       "catalogPromptSha256": "38a3d5316d31c79615e0b8c266f55e739d77efea67267934d1ab3c21c9b38728",
       "mediaSha256": null
+    },
+    {
+      "revision": "5b8ff041-5dbc-4c15-acad-66afdf320b91",
+      "updatedAt": "2026-12-01T15:13:59.302Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0131248ced79d8b047dc692c40d9e808a91196f385103ea7aa171afb8c699849",
+      "catalogPromptSha256": "0131248ced79d8b047dc692c40d9e808a91196f385103ea7aa171afb8c699849",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "900–1200 ms",

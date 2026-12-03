@@ -121,7 +121,8 @@ test('timed Ultimate review links its source poses, full vortex film and both re
   assert.ok((await request(page + '/saber')).data.includes(page + '/saber/ultimate'));
   const html = (await request(page + '/saber/ultimate?beam=r01')).data;
   const sources = [...html.matchAll(/(?:data-sheet|data-aura|data-glow|data-beam|src)="(\/api\/reference[^"]+)"/g)].map(match => match[1]);
-  assert.equal(sources.length, 5);
+  assert.equal(sources.length, 6);
+  assert.ok(sources.some(source => source.endsWith('video-gold-vortex/r01/provider-audio.wav&amp;sha=bdd173063ebd082e1adfb439434cba8d0cc590dec69cf236364ed60f402eca47')));
   assert.ok(sources.every(source => /&amp;sha=[a-f0-9]{64}$/.test(source)));
   assert.match(html, /saber-ultimate\.png/);
   assert.match(html, /vfx-golden-aura\/r02-original\.png/);

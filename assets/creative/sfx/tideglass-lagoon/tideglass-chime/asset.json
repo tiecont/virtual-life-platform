@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Tideglass Lagoon · Tideglass chime",
-  "prompt": "Delivery cue REQ-SFX-MAP-tideglass-lagoon-TIDEGLASS-CHIME. Play once on the committed tideglass chime event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a thin glass tide-bell with a watery tail. Transient: 0 ms glass ping. Duration: 500–700 ms. Layers: glass bell, water shimmer, airy tail. Decay: natural 450 ms decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/tideglass-lagoon/tideglass-chime\nRequirements: REQ-SFX-MAP-tideglass-lagoon-TIDEGLASS-CHIME\nProduction route: Local sound design\nDuration: 500–700 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/tideglass-lagoon/tideglass-chime/image.wav\nPriority: P1",
-  "revision": "0151d05c-2541-4fa0-b803-67b7388731bf",
-  "updatedAt": "2026-12-01T15:13:59.161Z",
+  "prompt": "Delivery cue REQ-SFX-MAP-tideglass-lagoon-TIDEGLASS-CHIME. Play once on the committed tideglass chime event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a thin glass tide-bell with a watery tail. Transient: 0 ms glass ping. Duration: 500–700 ms. Layers: glass bell, water shimmer, airy tail. Decay: natural 450 ms decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/tideglass-lagoon/tideglass-chime\nRequirements: REQ-SFX-MAP-tideglass-lagoon-TIDEGLASS-CHIME\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 500–700 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/tideglass-lagoon/tideglass-chime/image.wav\nPriority: P1",
+  "revision": "044fd3ae-e18c-43f9-98f7-c23b9bd3f292",
+  "updatedAt": "2026-12-03T15:34:48.252Z",
   "revisionHistory": [
     {
       "revision": "8277c431-4ccc-4ff2-af3b-0f8aaf554391",
@@ -42,13 +42,25 @@
       "promptSha256": "fda040b3a1cd8c11699e3cc08d510b87166d57bb16d36fd378a0ce3aac8bcce8",
       "catalogPromptSha256": "fda040b3a1cd8c11699e3cc08d510b87166d57bb16d36fd378a0ce3aac8bcce8",
       "mediaSha256": null
+    },
+    {
+      "revision": "0151d05c-2541-4fa0-b803-67b7388731bf",
+      "updatedAt": "2026-12-01T15:13:59.161Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0d8233d46566208b95d08930286a0340f158eca51813805951a8e44c2728690b",
+      "catalogPromptSha256": "0d8233d46566208b95d08930286a0340f158eca51813805951a8e44c2728690b",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "500–700 ms",

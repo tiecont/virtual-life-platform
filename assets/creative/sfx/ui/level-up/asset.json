@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "UI · Level up",
-  "prompt": "Delivery cue REQ-SFX-UI-LEVEL-UP. Play once on the committed level up event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a warm rising three-note flourish. Transient: 0 ms first note. Duration: 700–900 ms. Layers: three warm chimes, soft pad. Decay: natural 600 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ui/level-up\nRequirements: REQ-SFX-UI-LEVEL-UP\nProduction route: Local sound design\nDuration: 700–900 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ui/level-up/image.wav\nPriority: P2",
-  "revision": "72f80420-b5f4-40b8-8dd9-43dd1a4cc3e9",
-  "updatedAt": "2026-12-01T15:13:59.277Z",
+  "prompt": "Delivery cue REQ-SFX-UI-LEVEL-UP. Play once on the committed level up event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a warm rising three-note flourish. Transient: 0 ms first note. Duration: 700–900 ms. Layers: three warm chimes, soft pad. Decay: natural 600 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ui/level-up\nRequirements: REQ-SFX-UI-LEVEL-UP\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 700–900 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ui/level-up/image.wav\nPriority: P2",
+  "revision": "122cf291-e043-40ba-8bbd-1de525b49387",
+  "updatedAt": "2026-12-03T15:34:48.371Z",
   "revisionHistory": [
     {
       "revision": "80be82cd-7f54-4fbd-8126-d2d8f055ed27",
@@ -42,13 +42,25 @@
       "promptSha256": "81ec962b2574d7b1d6d052891637dff579bb76f1998d388c9e9bacfbfe35c2f4",
       "catalogPromptSha256": "81ec962b2574d7b1d6d052891637dff579bb76f1998d388c9e9bacfbfe35c2f4",
       "mediaSha256": null
+    },
+    {
+      "revision": "72f80420-b5f4-40b8-8dd9-43dd1a4cc3e9",
+      "updatedAt": "2026-12-01T15:13:59.277Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "98a469504dfdc119c3367d4635c633e196a8c449285967ef517d14cfb6fc30cf",
+      "catalogPromptSha256": "98a469504dfdc119c3367d4635c633e196a8c449285967ef517d14cfb6fc30cf",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "700–900 ms",

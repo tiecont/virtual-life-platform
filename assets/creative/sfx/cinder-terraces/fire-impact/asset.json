@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Cinder Terraces · Fire impact",
-  "prompt": "Delivery cue REQ-SFX-MAP-cinder-terraces-FIRE-IMPACT. Play once on the committed fire impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a dry explosive ember burst against kiln ceramic. Transient: 0 ms sharp crack. Duration: 240–340 ms. Layers: ember crack, ceramic debris, low heat thump. Decay: fast 220 ms decay. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinder-terraces/fire-impact\nRequirements: REQ-SFX-MAP-cinder-terraces-FIRE-IMPACT\nProduction route: Local sound design\nDuration: 240–340 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinder-terraces/fire-impact/image.wav\nPriority: P1",
-  "revision": "2dba5431-40bc-4d5d-bd42-3dd795ada092",
-  "updatedAt": "2026-12-01T15:13:59.136Z",
+  "prompt": "Delivery cue REQ-SFX-MAP-cinder-terraces-FIRE-IMPACT. Play once on the committed fire impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a dry explosive ember burst against kiln ceramic. Transient: 0 ms sharp crack. Duration: 240–340 ms. Layers: ember crack, ceramic debris, low heat thump. Decay: fast 220 ms decay. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinder-terraces/fire-impact\nRequirements: REQ-SFX-MAP-cinder-terraces-FIRE-IMPACT\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 240–340 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinder-terraces/fire-impact/image.wav\nPriority: P1",
+  "revision": "2d7edbb4-17bf-4c35-8679-541948e6604c",
+  "updatedAt": "2026-12-03T15:34:48.223Z",
   "revisionHistory": [
     {
       "revision": "d022e0bf-587d-4f11-a78c-8c004a9cd0ea",
@@ -42,13 +42,25 @@
       "promptSha256": "eb306c955310a95eb868a421dff379651dc5cc8dafc44e74ced8424015f46c48",
       "catalogPromptSha256": "eb306c955310a95eb868a421dff379651dc5cc8dafc44e74ced8424015f46c48",
       "mediaSha256": null
+    },
+    {
+      "revision": "2dba5431-40bc-4d5d-bd42-3dd795ada092",
+      "updatedAt": "2026-12-01T15:13:59.136Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "51e15400879a85abdfa37f5b26fc0a0ecd0a46ce5768b18b7e02c09c430a71de",
+      "catalogPromptSha256": "51e15400879a85abdfa37f5b26fc0a0ecd0a46ce5768b18b7e02c09c430a71de",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "240–340 ms",

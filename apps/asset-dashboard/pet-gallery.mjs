@@ -140,6 +140,7 @@ function saberUltimateStudy(legacy) {
 <div class="transport"><button id="play" disabled>Phát</button><button id="replay" disabled>Phát lại</button><label>Thời gian <input id="time" type="range" min="0" max="8" step="0.01" value="0" disabled></label><output id="clock" for="time">0.00 / 8.00 s</output></div>
 <p><a href="/?asset=reference/saber-beam-layers">Dự án Krita R01</a> · <a href="/?asset=reference/saber-beam-template">Template Blender R01</a></p>
 <p id="status" role="status">Đang tải nguồn…</p><p>Hai dải sáng từ mẫu R02 xoay và dâng quanh Saber khi tụ lực, rồi tan khi phóng. Viền kiếm dùng bản R02. ${legacy ? 'R01 dùng tấm Meshy; đuôi tia chạm mép trái.' : 'R02 dùng ba lớp RGBA riêng cho tia, va chạm và hạt tàn. Dấu của nhà cung cấp được giữ trên lớp hạt.'}</p><p>Nguồn R02 · <a href="${releaseR02['provider-original']}">Bản gốc 2752×1536</a> · <a href="${releaseR02['delivery-1920x1080']}">Bản 1920×1080</a></p>
+<figure id="am-goc-flow"><figcaption>Âm gốc của cảnh xoáy vàng · Google Flow, 8 giây</figcaption><audio controls preload="none" aria-label="Nghe âm gốc cảnh xoáy vàng" src="${studySource('13_PROCESSED/video-gold-vortex/r01/provider-audio.wav', 'bdd173063ebd082e1adfb439434cba8d0cc590dec69cf236364ed60f402eca47')}"></audio></figure>
 <p>Nguồn dựng R02 · ${r02Downloads}</p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
 }
 

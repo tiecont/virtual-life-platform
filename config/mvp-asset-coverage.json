@@ -15,14 +15,14 @@
   "counts": {
     "requiredJobs": 390,
     "catalogJobs": 406,
-    "generationJobs": 371,
+    "generationJobs": 376,
     "identityHolds": 30,
-    "reuseTasks": 5,
+    "reuseTasks": 0,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 84,
+    "reuseAssets": 85,
     "approvedReuseAssets": 23,
-    "reuseReviewAssets": 45,
-    "historicalReferences": 16,
+    "reuseReviewAssets": 41,
+    "historicalReferences": 21,
     "requirements": 474,
     "unboundRequirements": 0,
     "runtimePresentations": 10,
@@ -80,12 +80,11 @@
     },
     "byStatus": {
       "blocked-atlas-qualification": 116,
-      "required-generation": 226,
+      "required-generation": 231,
       "blocked-missing-gallery-identity": 30,
       "paused-owner-direction": 10,
       "optional-enhancement": 16,
-      "blocked-owner-decision": 3,
-      "reuse-only": 5
+      "blocked-owner-decision": 3
     },
     "byPriority": {
       "P2": 265,
@@ -11260,6 +11259,7 @@
         "video/saber-ultimate-intro-previs",
         "video/gold-ultimate-beam-previs",
         "video/gold-vortex-and-charge-previs",
+        "reference/saber-vortex-provider-audio",
         "reference/saber-idle",
         "reference/saber-master-frame",
         "reference/saber-nomal-attack",
@@ -12389,61 +12389,61 @@
       "id": "REQ-SFX-BOARD-SELECTION",
       "kind": "sfx",
       "label": "Jewel selection",
-      "source": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/select.wav",
+      "source": "specs/pet-arena/mvp-creative-catalog.md",
       "presentation": "asset",
       "assetIds": [
         "existing/board/selection",
         "sfx/board/selection"
       ],
-      "notes": "Local jewel focus; existing rank-B duel cue."
+      "notes": "Create and audition a platform-generated original for this interaction."
     },
     {
       "id": "REQ-SFX-BOARD-SWAP",
       "kind": "sfx",
       "label": "Jewel swap",
-      "source": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/swap.wav",
+      "source": "specs/pet-arena/mvp-creative-catalog.md",
       "presentation": "asset",
       "assetIds": [
         "existing/board/swap",
         "sfx/board/swap"
       ],
-      "notes": "Accepted swap animation; existing rank-B duel cue."
+      "notes": "Create and audition a platform-generated original for this interaction."
     },
     {
       "id": "REQ-SFX-BOARD-INVALID-SWAP",
       "kind": "sfx",
       "label": "Invalid swap",
-      "source": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav",
+      "source": "specs/pet-arena/mvp-creative-catalog.md",
       "presentation": "asset",
       "assetIds": [
         "existing/board/invalid-swap",
         "sfx/board/invalid-swap"
       ],
-      "notes": "Board rejection candidate. This existing 104 ms CC0 error_004 clip currently plays as duel defeat; verify the new use at play speed."
+      "notes": "Create and audition a platform-generated original for this interaction."
     },
     {
       "id": "REQ-SFX-BOARD-MATCH-CLEAR",
       "kind": "sfx",
       "label": "Match and clear",
-      "source": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav",
+      "source": "specs/pet-arena/mvp-creative-catalog.md",
       "presentation": "asset",
       "assetIds": [
         "existing/board/match-clear",
         "sfx/board/match-clear"
       ],
-      "notes": "One transient at the first committed match/clear; existing rank-B duel cue."
+      "notes": "Create and audition a platform-generated original for this interaction."
     },
     {
       "id": "REQ-SFX-BOARD-CASCADE",
       "kind": "sfx",
       "label": "Cascade",
-      "source": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav",
+      "source": "specs/pet-arena/mvp-creative-catalog.md",
       "presentation": "asset",
       "assetIds": [
         "existing/board/cascade",
         "sfx/board/cascade"
       ],
-      "notes": "One cue per subsequent committed cascade step; existing rank-B duel cue."
+      "notes": "Create and audition a platform-generated original for this interaction."
     },
     {
       "id": "REQ-SFX-BOARD-FALL-REFILL",
@@ -24057,7 +24057,7 @@
       "name": "Universal · Skill cast release",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24077,7 +24077,7 @@
       "name": "Universal · Ultimate charge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24097,7 +24097,7 @@
       "name": "Universal · Ultimate impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24117,7 +24117,7 @@
       "name": "Universal · Guard brace and block",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24137,7 +24137,7 @@
       "name": "Universal · Shield apply",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24157,7 +24157,7 @@
       "name": "Universal · Healing pulse",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24177,7 +24177,7 @@
       "name": "Universal · Defeat collapse",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24197,7 +24197,7 @@
       "name": "Cinder Terraces · Fire impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24217,7 +24217,7 @@
       "name": "Cinder Terraces · Kiln guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24237,7 +24237,7 @@
       "name": "Cinder Terraces · Heat surge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24257,7 +24257,7 @@
       "name": "Tideglass Lagoon · Water impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24277,7 +24277,7 @@
       "name": "Tideglass Lagoon · Pearl shield",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24297,7 +24297,7 @@
       "name": "Tideglass Lagoon · Tideglass chime",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24317,7 +24317,7 @@
       "name": "Tideglass Lagoon · Current surge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -24337,7 +24337,7 @@
       "name": "Stormcoil Fields · Electric impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24357,7 +24357,7 @@
       "name": "Stormcoil Fields · Copper guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24377,7 +24377,7 @@
       "name": "Stormcoil Fields · Coil discharge",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24397,7 +24397,7 @@
       "name": "Stormcoil Fields · Thunder roll",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24417,7 +24417,7 @@
       "name": "Lantern Necropolis · Ghost impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24437,7 +24437,7 @@
       "name": "Lantern Necropolis · Lantern guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24457,7 +24457,7 @@
       "name": "Lantern Necropolis · Bell toll",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24477,7 +24477,7 @@
       "name": "Lantern Necropolis · Soul flame",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24497,7 +24497,7 @@
       "name": "Ochre Labyrinth · Stone impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24517,7 +24517,7 @@
       "name": "Ochre Labyrinth · Terracotta guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24537,7 +24537,7 @@
       "name": "Ochre Labyrinth · Grit burst",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24557,7 +24557,7 @@
       "name": "Ochre Labyrinth · Fault rumble",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24577,7 +24577,7 @@
       "name": "Dawn Prism Sanctum · Prism impact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24597,7 +24597,7 @@
       "name": "Dawn Prism Sanctum · Light guard",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24617,7 +24617,7 @@
       "name": "Dawn Prism Sanctum · Dawn ray",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24637,7 +24637,7 @@
       "name": "UI · Confirm",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24657,7 +24657,7 @@
       "name": "UI · Back",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24677,7 +24677,7 @@
       "name": "UI · Error",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24697,7 +24697,7 @@
       "name": "UI · Reward reveal",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24717,7 +24717,7 @@
       "name": "UI · Level up",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24737,7 +24737,7 @@
       "name": "UI · Equip artifact",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24757,7 +24757,7 @@
       "name": "UI · Tab switch",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24777,7 +24777,7 @@
       "name": "UI · Notification",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24797,7 +24797,7 @@
       "name": "Cinematic · Signature cut-in",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24817,7 +24817,7 @@
       "name": "Cinematic · Form change",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24837,7 +24837,7 @@
       "name": "Cinematic · Warden transformation",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24857,7 +24857,7 @@
       "name": "Cinematic · Evolution ascension",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24877,7 +24877,7 @@
       "name": "Cinematic · Victory burst",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24897,7 +24897,7 @@
       "name": "Cinematic · Defeat hold",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P2",
       "status": "required-generation",
       "requirementIds": [
@@ -24912,106 +24912,101 @@
     },
     {
       "id": "sfx/board/selection",
-      "kind": "reuse-task",
+      "kind": "generation",
       "path": "assets/creative/sfx/board/selection",
       "name": "Jewel selection",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Existing Unity audio",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
-      "status": "reuse-only",
-      "reuseCandidate": "existing/board/selection",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-BOARD-SELECTION"
       ],
       "dependsOn": [],
       "references": [],
-      "sourceFile": "select.wav",
-      "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/select.wav",
+      "sourceFile": "selection.wav",
+      "destination": "assets/creative/sfx/board/selection/image.wav",
       "order": 25,
       "depth": 0
     },
     {
       "id": "sfx/board/swap",
-      "kind": "reuse-task",
+      "kind": "generation",
       "path": "assets/creative/sfx/board/swap",
       "name": "Jewel swap",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Existing Unity audio",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
-      "status": "reuse-only",
-      "reuseCandidate": "existing/board/swap",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-BOARD-SWAP"
       ],
       "dependsOn": [],
       "references": [],
       "sourceFile": "swap.wav",
-      "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/swap.wav",
+      "destination": "assets/creative/sfx/board/swap/image.wav",
       "order": 26,
       "depth": 0
     },
     {
       "id": "sfx/board/invalid-swap",
-      "kind": "reuse-task",
+      "kind": "generation",
       "path": "assets/creative/sfx/board/invalid-swap",
       "name": "Invalid swap",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Existing Unity audio",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
-      "status": "reuse-only",
-      "reuseCandidate": "existing/board/invalid-swap",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-BOARD-INVALID-SWAP"
       ],
       "dependsOn": [],
       "references": [],
-      "sourceFile": "defeat.wav",
-      "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav",
+      "sourceFile": "invalid-swap.wav",
+      "destination": "assets/creative/sfx/board/invalid-swap/image.wav",
       "order": 23,
       "depth": 0
     },
     {
       "id": "sfx/board/match-clear",
-      "kind": "reuse-task",
+      "kind": "generation",
       "path": "assets/creative/sfx/board/match-clear",
       "name": "Match and clear",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Existing Unity audio",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
-      "status": "reuse-only",
-      "reuseCandidate": "existing/board/match-clear",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-BOARD-MATCH-CLEAR"
       ],
       "dependsOn": [],
       "references": [],
-      "sourceFile": "match.wav",
-      "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav",
+      "sourceFile": "match-clear.wav",
+      "destination": "assets/creative/sfx/board/match-clear/image.wav",
       "order": 24,
       "depth": 0
     },
     {
       "id": "sfx/board/cascade",
-      "kind": "reuse-task",
+      "kind": "generation",
       "path": "assets/creative/sfx/board/cascade",
       "name": "Cascade",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Existing Unity audio",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
-      "status": "reuse-only",
-      "reuseCandidate": "existing/board/cascade",
+      "status": "required-generation",
       "requirementIds": [
         "REQ-SFX-BOARD-CASCADE"
       ],
       "dependsOn": [],
       "references": [],
       "sourceFile": "cascade.wav",
-      "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav",
+      "destination": "assets/creative/sfx/board/cascade/image.wav",
       "order": 21,
       "depth": 0
     },
@@ -25022,7 +25017,7 @@
       "name": "Board · Jewel fall and refill",
       "category": "sfx",
       "mediaType": "audio",
-      "provider": "Local sound design",
+      "provider": "Gemini or an authorized platform with original audio output",
       "priority": "P1",
       "status": "required-generation",
       "requirementIds": [
@@ -25773,71 +25768,85 @@
       "id": "existing/board/selection",
       "kind": "reuse",
       "path": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/select.wav",
-      "name": "Jewel selection existing Unity clip",
+      "name": "Jewel selection historical Unity clip",
       "mediaType": "audio",
       "provider": "Kenney CC0 1.0",
-      "status": "reuse-review",
+      "status": "historical-reference",
       "requirementIds": [
         "REQ-SFX-BOARD-SELECTION"
       ],
       "sha256": "3d9e86003f8ebd1a3f6f3d8af65b6b682562a46d532ccd204dcba21305b950ff",
-      "notes": "Local jewel focus; existing rank-B duel cue. Verify the documented cue at game speed before Full MVP approval."
+      "notes": "Archived pilot cue. The MVP requires a generated original."
     },
     {
       "id": "existing/board/swap",
       "kind": "reuse",
       "path": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/swap.wav",
-      "name": "Jewel swap existing Unity clip",
+      "name": "Jewel swap historical Unity clip",
       "mediaType": "audio",
       "provider": "Kenney CC0 1.0",
-      "status": "reuse-review",
+      "status": "historical-reference",
       "requirementIds": [
         "REQ-SFX-BOARD-SWAP"
       ],
       "sha256": "57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086",
-      "notes": "Accepted swap animation; existing rank-B duel cue. Verify the documented cue at game speed before Full MVP approval."
+      "notes": "Archived pilot cue. The MVP requires a generated original."
     },
     {
       "id": "existing/board/invalid-swap",
       "kind": "reuse",
       "path": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav",
-      "name": "Invalid swap existing Unity clip",
+      "name": "Invalid swap historical Unity clip",
       "mediaType": "audio",
       "provider": "Kenney CC0 1.0",
-      "status": "reuse-review",
+      "status": "historical-reference",
       "requirementIds": [
         "REQ-SFX-BOARD-INVALID-SWAP"
       ],
       "sha256": "3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984",
-      "notes": "Board rejection candidate. This existing 104 ms CC0 error_004 clip currently plays as duel defeat; verify the new use at play speed. Verify the documented cue at game speed before Full MVP approval."
+      "notes": "Archived pilot cue. The MVP requires a generated original."
     },
     {
       "id": "existing/board/match-clear",
       "kind": "reuse",
       "path": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav",
-      "name": "Match and clear existing Unity clip",
+      "name": "Match and clear historical Unity clip",
       "mediaType": "audio",
       "provider": "Kenney CC0 1.0",
-      "status": "reuse-review",
+      "status": "historical-reference",
       "requirementIds": [
         "REQ-SFX-BOARD-MATCH-CLEAR"
       ],
       "sha256": "bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f",
-      "notes": "One transient at the first committed match/clear; existing rank-B duel cue. Verify the documented cue at game speed before Full MVP approval."
+      "notes": "Archived pilot cue. The MVP requires a generated original."
     },
     {
       "id": "existing/board/cascade",
       "kind": "reuse",
       "path": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav",
-      "name": "Cascade existing Unity clip",
+      "name": "Cascade historical Unity clip",
       "mediaType": "audio",
       "provider": "Kenney CC0 1.0",
-      "status": "reuse-review",
+      "status": "historical-reference",
       "requirementIds": [
         "REQ-SFX-BOARD-CASCADE"
       ],
       "sha256": "54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7",
-      "notes": "One cue per subsequent committed cascade step; existing rank-B duel cue. Verify the documented cue at game speed before Full MVP approval."
+      "notes": "Archived pilot cue. The MVP requires a generated original."
+    },
+    {
+      "id": "reference/saber-vortex-provider-audio",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/13_PROCESSED/video-gold-vortex/r01/provider-audio.wav",
+      "name": "Saber vortex study · original Flow audio",
+      "mediaType": "audio",
+      "provider": "Google Flow · Golden wind vortex VFX clip",
+      "status": "reuse-review",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "bdd173063ebd082e1adfb439434cba8d0cc590dec69cf236364ed60f402eca47",
+      "notes": "Full stereo PCM extraction from the retained provider video for the private Saber motion reference."
     },
     {
       "id": "existing/standby/pet-v31-fire-cindrelis",
@@ -26539,7 +26548,7 @@
       "order": 21,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/board/fall-refill",
@@ -26553,28 +26562,28 @@
       "order": 23,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/board/match-clear",
       "order": 24,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/board/selection",
       "order": 25,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/board/swap",
       "order": 26,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
       "assetId": "sfx/cinder-terraces/fire-impact",

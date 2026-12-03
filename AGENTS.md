@@ -115,6 +115,13 @@ Limit local sprite processing to extraction, resizing and packing. Produce
 new artwork from approved references. Hand-drawn or procedural redraws and
 synthetic placeholder music do not qualify as production assets.
 
+The owner requires original assets from Gemini or another authorized generation
+platform for the MVP. Record the actual provider output, job or conversation
+identifier and file hash. Use local tools for extraction, editing, encoding,
+packing, binding and verification. Keep stock library clips and locally
+synthesized sound effects in historical evidence. Only bind qualified provider
+audio to a named battle or interface event.
+
 ## Private rank B pilot
 
 Prioritize one reversible solo duel between two source-traced rank B Pets. Pause Icarus, its accessories and Pyrecrown production while retaining their source, history and review status. The pilot proceeds independently of Icarus review. The lead reviews intermediate designs against the original references and the owner reviews the final product. Existing account credits are authorized within account limits. Record actual jobs, assets and credits. Purchases, subscription changes, rights clearance and production release retain their own gates.

@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Cinematic · Defeat hold",
-  "prompt": "Delivery cue REQ-SFX-CINEMATIC-DEFEAT-HOLD. Play once on the committed defeat hold event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a quiet low settle tone under the defeat screen. Transient: soft 40 ms onset. Duration: 1000–1400 ms. Layers: low tone, airy pad, no melody. Decay: long natural decay. Peak and dynamic range: -14 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/defeat-hold\nRequirements: REQ-SFX-CINEMATIC-DEFEAT-HOLD\nProduction route: Local sound design\nDuration: 1000–1400 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/defeat-hold/image.wav\nPriority: P2",
-  "revision": "6d03c602-1eae-46fe-b157-2106f079fdc4",
-  "updatedAt": "2026-12-01T15:13:59.322Z",
+  "prompt": "Delivery cue REQ-SFX-CINEMATIC-DEFEAT-HOLD. Play once on the committed defeat hold event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a quiet low settle tone under the defeat screen. Transient: soft 40 ms onset. Duration: 1000–1400 ms. Layers: low tone, airy pad, no melody. Decay: long natural decay. Peak and dynamic range: -14 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/defeat-hold\nRequirements: REQ-SFX-CINEMATIC-DEFEAT-HOLD\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 1000–1400 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/defeat-hold/image.wav\nPriority: P2",
+  "revision": "31c9eb61-933f-496d-8cf8-41d2ae00ebdf",
+  "updatedAt": "2026-12-03T15:34:48.438Z",
   "revisionHistory": [
     {
       "revision": "9dd33829-a05f-456a-9b02-37903540ed61",
@@ -42,13 +42,25 @@
       "promptSha256": "5fc41198f7eaea509d64ecd8a7d0c39336cd6855ae077e624af0b0628157132d",
       "catalogPromptSha256": "5fc41198f7eaea509d64ecd8a7d0c39336cd6855ae077e624af0b0628157132d",
       "mediaSha256": null
+    },
+    {
+      "revision": "6d03c602-1eae-46fe-b157-2106f079fdc4",
+      "updatedAt": "2026-12-01T15:13:59.322Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0d9d819a18d79be233046ff93db3505b51f0b51db3a4f1d786ff7caecb8bb9d5",
+      "catalogPromptSha256": "0d9d819a18d79be233046ff93db3505b51f0b51db3a4f1d786ff7caecb8bb9d5",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "1000–1400 ms",

@@ -48,6 +48,13 @@ unavailable brief pending and continue independently. Production media
 requires reference-based output that passes actual visual or listening
 review. Procedural redraws and synthetic placeholder music do not qualify.
 
+The owner requires original assets from Gemini or another authorized generation
+platform for the MVP. Record the actual provider output, job or conversation
+identifier and file hash. Use local tools for extraction, editing, encoding,
+packing, binding and verification. Keep stock library clips and locally
+synthesized sound effects in historical evidence. Only bind qualified provider
+audio to a named battle or interface event.
+
 ## From a submission to a candidate
 
 1. Record the brief revision, canonical input IDs, permitted reference hashes, selected tool, displayed model, available quota and authorized cost. Keep private account information out of the record.

@@ -1962,61 +1962,29 @@ const UNIVERSAL_SFX = [
 
 const DUEL_AUDIO = 'apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/';
 const BOARD_AUDIO = [
-  [
-    "selection",
-    "Jewel selection",
-    "select.wav",
-    "Local jewel focus; existing rank-B duel cue.",
-    "3d9e86003f8ebd1a3f6f3d8af65b6b682562a46d532ccd204dcba21305b950ff"
-  ],
-  [
-    "swap",
-    "Jewel swap",
-    "swap.wav",
-    "Accepted swap animation; existing rank-B duel cue.",
-    "57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086"
-  ],
-  [
-    "invalid-swap",
-    "Invalid swap",
-    "defeat.wav",
-    "Board rejection candidate. This existing 104 ms CC0 error_004 clip currently plays as duel defeat; verify the new use at play speed.",
-    "3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984"
-  ],
-  [
-    "match-clear",
-    "Match and clear",
-    "match.wav",
-    "One transient at the first committed match/clear; existing rank-B duel cue.",
-    "bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f"
-  ],
-  [
-    "cascade",
-    "Cascade",
-    "cascade.wav",
-    "One cue per subsequent committed cascade step; existing rank-B duel cue.",
-    "54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7"
-  ]
+  ['selection', 'Jewel selection', 'select.wav', 'a single soft glass jewel focus tick',
+    '3d9e86003f8ebd1a3f6f3d8af65b6b682562a46d532ccd204dcba21305b950ff'],
+  ['swap', 'Jewel swap', 'swap.wav', 'two neighbouring jewels sliding into place',
+    '57dce5532c75a3aff1e742c59b3b5b1acb83f700d1b9683643201f2aa420a086'],
+  ['invalid-swap', 'Invalid swap', 'defeat.wav', 'a short muted tap as a rejected jewel returns',
+    '3ac988f34d53623343c77060c950ee5671684eacd9bb382a32d145e011c44984'],
+  ['match-clear', 'Match and clear', 'match.wav', 'a brief bright glass release for a committed jewel clear',
+    'bb9f5cc2ac93cd6f810d7642ddb2b825b9b067ffdaedd6197c68135850e9cb5f'],
+  ['cascade', 'Cascade', 'cascade.wav', 'a cluster of light crystal taps for a subsequent cascade step',
+    '54dd436b826bed6360cc32c059776dc98942bb5abd35b036c8fda075482adef7'],
 ];
 
 function buildBoardAudio() {
-  for (const [slug, name, file, note, digest] of BOARD_AUDIO) {
+  for (const [slug, name, file, brief, digest] of BOARD_AUDIO) {
     const requirement = 'REQ-SFX-BOARD-' + slug.toUpperCase();
-    const source = DUEL_AUDIO + file;
-    const reuseId = 'existing/board/' + slug;
-    addRequirement({ id: requirement, kind: 'sfx', label: name, source, notes: note });
-    addReuse({ id: reuseId, path: source, label: name + ' existing Unity clip', mediaType: 'audio', provider: 'Kenney CC0 1.0',
-      sha256: digest, status: 'reuse-review', requirementIds: [requirement],
-      notes: note + ' Verify the documented cue at game speed before Full MVP approval.' });
-    addJob({
-      id: 'sfx/board/' + slug, name, category: 'sfx', mediaType: 'audio', priority: 'P1', status: 'reuse-only', provider: 'Existing Unity audio',
-      requirementIds: [requirement], reuseCandidate: reuseId, aspectRatio: 'audio', sourceFile: file, destination: source,
-      art: 'Audition the existing CC0 Unity clip at ' + source + '. ' + note +
-        ' Check that it is distinct from the other board cues in the current mix. Reuse its exact bytes and hash. This task requires no provider submission.',
-      outputContract: 'Keep existing source file at exact SHA-256 ' + digest + '.',
-      processing: 'Audition at play speed with the board and combat channels together. Record approval for this use.',
-      acceptance: ['The cue reads distinctly in context.', 'The credited bytes match the recorded SHA-256.'],
-    });
+    addRequirement({ id: requirement, kind: 'sfx', label: name, source: 'specs/pet-arena/mvp-creative-catalog.md',
+      notes: 'Create and audition a platform-generated original for this interaction.' });
+    addReuse({ id: 'existing/board/' + slug, path: DUEL_AUDIO + file, label: name + ' historical Unity clip',
+      mediaType: 'audio', provider: 'Kenney CC0 1.0', sha256: digest, status: 'historical-reference',
+      requirementIds: [requirement], notes: 'Archived pilot cue. The MVP requires a generated original.' });
+    addSfx({ id: 'sfx/board/' + slug, name, requirement, priority: 'P1', brief,
+      transient: 'clean immediate onset', duration: '80–320 ms', layers: brief,
+      decay: 'short dry tail', peak: '-12 dBFS peak' });
   }
   const requirement = 'REQ-SFX-BOARD-FALL-REFILL';
   addRequirement({ id: requirement, kind: 'sfx', label: 'Jewel fall and refill',
@@ -2038,6 +2006,7 @@ function addSfx({ id, name, requirement, brief, transient, duration, layers, dec
     name,
     category: 'sfx',
     mediaType: 'audio',
+    provider: 'Gemini or an authorized platform with original audio output',
     priority,
     status: 'required-generation',
     requirementIds: [requirement],
@@ -2240,6 +2209,13 @@ async function buildVideo() {
 }
 
 function addReferenceReuse() {
+  addReuse({
+    id: 'reference/saber-vortex-provider-audio', path: '13_PROCESSED/video-gold-vortex/r01/provider-audio.wav',
+    label: 'Saber vortex study · original Flow audio', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
+    provider: 'Google Flow · Golden wind vortex VFX clip', mediaType: 'audio', status: 'reuse-review',
+    sha256: 'bdd173063ebd082e1adfb439434cba8d0cc590dec69cf236364ed60f402eca47',
+    notes: 'Full stereo PCM extraction from the retained provider video for the private Saber motion reference.',
+  });
   for (const pose of privateStandbys) {
     const pet = activePets.find(candidate => candidate.id === pose.petId);
     if (!pet?.concept || pet.concept.sha256 !== pose.sourceSha256) {

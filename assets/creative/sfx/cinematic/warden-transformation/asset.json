@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Cinematic · Warden transformation",
-  "prompt": "Delivery cue REQ-SFX-CINEMATIC-WARDEN-TRANSFORMATION. Play once on the committed warden transformation event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a heavy boss transformation with a low groan and a rising chorus-free swell. Transient: slow 60 ms onset. Duration: 1500–2000 ms. Layers: low stone groan, rising air, single deep bell. Decay: long natural decay. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/warden-transformation\nRequirements: REQ-SFX-CINEMATIC-WARDEN-TRANSFORMATION\nProduction route: Local sound design\nDuration: 1500–2000 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/warden-transformation/image.wav\nPriority: P2",
-  "revision": "9d22ab78-df46-4612-8209-203d0a758413",
-  "updatedAt": "2026-12-01T15:13:59.306Z",
+  "prompt": "Delivery cue REQ-SFX-CINEMATIC-WARDEN-TRANSFORMATION. Play once on the committed warden transformation event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a heavy boss transformation with a low groan and a rising chorus-free swell. Transient: slow 60 ms onset. Duration: 1500–2000 ms. Layers: low stone groan, rising air, single deep bell. Decay: long natural decay. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/warden-transformation\nRequirements: REQ-SFX-CINEMATIC-WARDEN-TRANSFORMATION\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 1500–2000 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/warden-transformation/image.wav\nPriority: P2",
+  "revision": "f34819c9-74ea-4ad9-97b5-2ffee1b98f59",
+  "updatedAt": "2026-12-03T15:34:48.417Z",
   "revisionHistory": [
     {
       "revision": "3868aac2-06bf-4a84-8a7a-cd2b32b82a29",
@@ -42,13 +42,25 @@
       "promptSha256": "c231f8f3cf778b4fb541d0e30a7497d8a10448e594a8f3cf98e209e367af7aa7",
       "catalogPromptSha256": "c231f8f3cf778b4fb541d0e30a7497d8a10448e594a8f3cf98e209e367af7aa7",
       "mediaSha256": null
+    },
+    {
+      "revision": "9d22ab78-df46-4612-8209-203d0a758413",
+      "updatedAt": "2026-12-01T15:13:59.306Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e5abb652ab0b812cd9b597a3f99fd9253810cf149d126806c7a79abd320c78f5",
+      "catalogPromptSha256": "e5abb652ab0b812cd9b597a3f99fd9253810cf149d126806c7a79abd320c78f5",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "1500–2000 ms",

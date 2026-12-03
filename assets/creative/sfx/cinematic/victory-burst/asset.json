@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Cinematic · Victory burst",
-  "prompt": "Delivery cue REQ-SFX-CINEMATIC-VICTORY-BURST. Play once on the committed victory burst event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a short celebratory sparkle burst over the victory sting. Transient: 0 ms sparkle. Duration: 500–700 ms. Layers: sparkle burst, soft air, no melody. Decay: smooth 450 ms decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/victory-burst\nRequirements: REQ-SFX-CINEMATIC-VICTORY-BURST\nProduction route: Local sound design\nDuration: 500–700 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/victory-burst/image.wav\nPriority: P2",
-  "revision": "316f5716-dbc9-423e-8a03-65977ba3cdbb",
-  "updatedAt": "2026-12-01T15:13:59.318Z",
+  "prompt": "Delivery cue REQ-SFX-CINEMATIC-VICTORY-BURST. Play once on the committed victory burst event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a short celebratory sparkle burst over the victory sting. Transient: 0 ms sparkle. Duration: 500–700 ms. Layers: sparkle burst, soft air, no melody. Decay: smooth 450 ms decay. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinematic/victory-burst\nRequirements: REQ-SFX-CINEMATIC-VICTORY-BURST\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 500–700 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinematic/victory-burst/image.wav\nPriority: P2",
+  "revision": "9a20f674-28a0-4ba6-acef-a41e4c7f444b",
+  "updatedAt": "2026-12-03T15:34:48.433Z",
   "revisionHistory": [
     {
       "revision": "4cbe94e1-7af7-4786-8200-fc05669e176c",
@@ -42,13 +42,25 @@
       "promptSha256": "d2250e8efbd801d14f727caaf5c63042d256959d515f5aa8ab8e421ced1484cc",
       "catalogPromptSha256": "d2250e8efbd801d14f727caaf5c63042d256959d515f5aa8ab8e421ced1484cc",
       "mediaSha256": null
+    },
+    {
+      "revision": "316f5716-dbc9-423e-8a03-65977ba3cdbb",
+      "updatedAt": "2026-12-01T15:13:59.318Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "97e16b65288fea57a9a3e1b62a3411276ff7711c159b1629055f52ed7a1b01c9",
+      "catalogPromptSha256": "97e16b65288fea57a9a3e1b62a3411276ff7711c159b1629055f52ed7a1b01c9",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini or an authorized platform with original audio output",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit mono",
     "duration": "500–700 ms",
