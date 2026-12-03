@@ -67,17 +67,41 @@ async function readRegular(root, relative) {
   }
 }
 
-function renderGallery(cards) {
-  const groups = [
-    ['Pet có mẫu riêng', cards.filter(c => !['s_offrate', 'shared_race_base'].includes(c.section))],
-    ['Mẫu hình thể dùng chung', cards.filter(c => c.section === 'shared_race_base')],
-    ['Off-rate S · ngoài phạm vi Full MVP', cards.filter(c => c.section === 's_offrate')],
-  ];
-  const sections = groups.map(([title, items]) => `<section><h2>${title} (${items.length})</h2><ul>${items.map(card => {
+const archivePath = galleryPath + '/references';
+const namedSections = new Set(['dragon_family', 'bird_family', 'standard_gacha', 'map_legendary', 'limited_event_gacha']);
+
+function cardSection(title, items) {
+  return `<section><h2>${title} (${items.length})</h2><ul>${items.map(card => {
     const src = galleryPath + '/image/' + card.id;
     return `<li><a href="${src}"><img loading="lazy" src="${src}" alt="${escapeHtml(card.name)}"></a><strong>${escapeHtml(card.name)}</strong><small>${escapeHtml(card.id)}</small></li>`;
-  }).join('')}</ul></section>`).join('');
-  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thư viện Pet MVP</title><link rel="stylesheet" href="${galleryPath}/style.css"></head><body><a href="/">← Asset Dashboard</a><h1>Thư viện Pet MVP</h1><p>1 mẫu ưu tiên bổ sung · ${cards.length} mẫu từ review-all.html</p><a class="featured" href="${saberPath}"><img src="${saberImage('master-frame')}" alt=""><span><strong>Saber · Hạng S</strong>Xem hoạt ảnh mẫu</span></a>${sections}</body></html>`;
+  }).join('')}</ul></section>`;
+}
+
+function galleryPage(title, body) {
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><link rel="stylesheet" href="${galleryPath}/style.css"></head><body>${body}</body></html>`;
+}
+
+function referenceGallery(cards) {
+  const bases = cards.filter(card => card.section === 'shared_race_base');
+  const offRate = cards.filter(card => card.section === 's_offrate');
+  return galleryPage('Kho tham khảo Pet', `<a href="${galleryPath}">← Thư viện Pet MVP</a><h1>Kho tham khảo Pet</h1>
+${cardSection('Mẫu hình thể dùng chung', bases)}${cardSection('Off-rate S · ngoài phạm vi Full MVP', offRate)}`);
+}
+
+function renderGallery(cards, coverage) {
+  const namedPins = new Map();
+  for (const asset of coverage.reuse) {
+    if (asset.mediaType !== 'image' || !/^(pets|bosses)\//.test(asset.id)) continue;
+    for (const requirement of asset.requirementIds) {
+      if (requirement.startsWith('REQ-PET-')) namedPins.set(requirement.slice('REQ-PET-'.length), asset.sha256);
+    }
+  }
+  const named = cards.filter(card => namedSections.has(card.section) && namedPins.get(card.id) === card.sha);
+  const holds = coverage.assets.filter(asset => asset.kind === 'identity-hold' && asset.status === 'blocked-missing-gallery-identity').length;
+  return galleryPage('Thư viện Pet MVP', `<a href="/">← Asset Dashboard</a><h1>Thư viện Pet MVP</h1>
+<a class="featured" href="${saberPath}"><img src="${saberImage('master-frame')}" alt=""><span><strong>Saber · Hạng S</strong>Xem hoạt ảnh mẫu</span></a>
+<p>${holds} Pet bản đồ thường đang chờ gắn mẫu nhận diện riêng.</p>
+${cardSection('Mẫu nguồn của Pet MVP', named)}<a href="${archivePath}">Kho tham khảo · mẫu hình thể và Off-rate S</a>`);
 }
 
 function saberPreview() {
@@ -101,7 +125,7 @@ function saberUltimateStudy() {
 <p id="status" role="status">Đang tải nguồn…</p><p>Hai dải sáng từ mẫu R02 xoay và dâng quanh Saber khi tụ lực, rồi tan khi phóng. Viền kiếm dùng bản R02. Tia sáng, va chạm và hạt tàn dùng mẫu Meshy riêng tư. Đầu phát sáng sát mép tấm nguồn; bản giao game còn cần lề và kích thước phù hợp.</p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
 }
 
-export async function servePetGallery(request, response, url, galleryRoot) {
+export async function servePetGallery(request, response, url, galleryRoot, coveragePath = process.env.COVERAGE_PATH ?? new URL('../../config/mvp-asset-coverage.json', import.meta.url)) {
   const route = url.pathname;
   if (route !== galleryPath && !route.startsWith(galleryPath + '/')) return false;
   function send(status, type, data) {
@@ -124,13 +148,17 @@ export async function servePetGallery(request, response, url, galleryRoot) {
     return send(200, 'text/javascript; charset=utf-8', script);
   }
   const imageId = route.match(/^\/gallery\/mvp-pets\/image\/([a-z0-9][a-z0-9-]*)$/)?.[1];
-  if (!galleryRoot || (!imageId && route !== galleryPath)) return unavailable();
+  if (!galleryRoot || (!imageId && route !== galleryPath && route !== archivePath)) return unavailable();
   try {
     const root = await realpath(galleryRoot);
     const manifest = await readRegular(root, 'review-all.html');
     if (!manifest) return unavailable();
     const cards = parseCards(manifest.toString('utf8'));
-    if (!imageId) return send(200, 'text/html; charset=utf-8', renderGallery(cards));
+    if (route === archivePath) return send(200, 'text/html; charset=utf-8', referenceGallery(cards));
+    if (route === galleryPath) {
+      const coverage = JSON.parse(await readFile(coveragePath, 'utf8'));
+      return send(200, 'text/html; charset=utf-8', renderGallery(cards, coverage));
+    }
     const card = cards.find(entry => entry.id === imageId);
     if (!card) return unavailable();
     const bytes = await readRegular(root, card.src);

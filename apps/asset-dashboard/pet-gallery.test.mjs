@@ -36,8 +36,13 @@ test('renders the current list, safely labels private sources and supports read-
   const { writeCards, request } = await fixture(t);
   const image = page + '/image/' + card.id;
   await writeCards([card, { ...card, id: 'gated', name: '<svg onload="oops">', section: 's_offrate' }]);
-  const result = await request(page);
+  const active = await request(page);
+  assert.equal(active.status, 200);
+  assert.ok(!active.data.includes(image) && !active.data.includes('/image/gated'));
+  assert.ok(active.data.includes('href="' + page + '/references"'));
+  const result = await request(page + '/references');
   assert.equal(result.status, 200);
+  assert.ok(!result.data.includes('Saber · Hạng S'));
   assert.match(result.data, /Mẫu hình thể dùng chung \(1\)/);
   assert.match(result.data, /Off-rate S · ngoài phạm vi Full MVP \(1\)/);
   assert.ok(result.data.includes('&lt;svg onload=&quot;oops&quot;&gt;'));
@@ -84,16 +89,24 @@ test('refuses escaping paths, symlinks and invalid image pins', async t => {
 });
 
 test('pins the separate Saber rank S preview ahead of historical cards and uses the retained references', async t => {
-  const { request } = await fixture(t);
+  const { request, writeCards } = await fixture(t);
+  const coverage = JSON.parse(await readFile(new URL('../../config/mvp-asset-coverage.json', import.meta.url)));
+  const named = coverage.reuse.find(asset => asset.id === 'pets/standard-s/cindrelis');
+  const subject = { ...card, section: 'standard_gacha', name: 'Cindrelis', id: 'pet-v31-fire-cindrelis', sha: named.sha256 };
+  await writeCards([card, subject, { ...subject, id: 'unbound-candidate', name: 'Unbound' }]);
   const list = (await request(page)).data;
-  assert.match(list, /1 mẫu ưu tiên bổ sung · 1 mẫu từ review-all.html/);
-  assert.ok(list.indexOf('Saber · Hạng S') < list.indexOf('Aquatic Race Base'));
+  assert.match(list, /Mẫu nguồn của Pet MVP \(1\)/);
+  assert.match(list, /30 Pet bản đồ thường/);
+  assert.ok(list.includes(subject.name) && list.indexOf('Saber · Hạng S') < list.indexOf(subject.name));
+  assert.ok(!list.includes('Unbound') && !list.includes(card.name));
+  assert.ok(!(await request(page + '/references')).data.includes(subject.name));
+  await writeCards([{ ...subject, sha: digest }]);
+  assert.ok(!(await request(page)).data.includes(subject.name));
   assert.ok(list.includes('href="' + page + '/saber"'));
   const preview = await request(page + '/saber');
   assert.equal(preview.status, 200);
   assert.match(preview.data, /Saber · Hạng S/);
   assert.match(preview.data, /Hoạt ảnh mẫu riêng tư/);
-  const coverage = JSON.parse(await readFile(new URL('../../config/mvp-asset-coverage.json', import.meta.url)));
   const saberSources = coverage.reuse.filter(source => source.path.includes('/01_REFERENCES/owner-saber/saber-'));
   assert.equal(saberSources.length, 5);
   for (const source of saberSources) {
