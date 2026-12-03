@@ -1076,6 +1076,7 @@ async function buildIcarus() {
   addReuse({
     id: 'pets/limited-s/icarus-animation',
     path: 'apps/unity-client/Assets/Aetheria/ArtStudies/Icarus/Modular/Icarus.prefab',
+    sha256: 'c071508494d6f4b2bbc1da374d43bd3aa78d79aa50624dbed3094257a53a338c',
     status: 'historical-reference',
     label: 'Icarus native animation and presentation set',
     requirementIds: ['REQ-PET-' + icarus.id],
@@ -2310,15 +2311,15 @@ function addReferenceReuse() {
     });
   }
   const candidates = [
-    ['brand/title-logo', '04_UI/brand-logo/r01-original.png'],
-    ['ui/main-lobby', '04_UI/ui-lobby/r01-original.png'],
-    ['ui/adventure-world-map', '04_UI/adventure-world-map/r01-original.png'],
-    ['ui/combat-board-frame', '13_PROCESSED/ui-combat-board-frame/r02/preview.png'],
-    ['audio/title-theme', '11_MUSIC/music-title/r01-original.mp3'],
-    ['audio/main-lobby-theme', '11_MUSIC/music-lobby/r01-original.mp3'],
-    ['vfx/gold-standby-aura-and-ground-circle', '09_VFX/vfx-golden-aura/r01-original.png'],
-    ['vfx/gold-slash-and-normal-impact', '09_VFX/vfx-sword-glow/r01-original.png'],
-    ['video/gold-vortex-and-charge-previs', '10_VIDEOS/video-gold-vortex/r01-original.mp4'],
+    ['brand/title-logo', '04_UI/brand-logo/r01-original.png', '5f7353d757a9f2b4941e8d38cf3ee36ed653f94a322da72900036ef48458a16a'],
+    ['ui/main-lobby', '04_UI/ui-lobby/r01-original.png', '764754605cb2b8b901084c5ce80d56bad4c293e9430f46618f118608e78d789f'],
+    ['ui/adventure-world-map', '04_UI/adventure-world-map/r01-original.png', '69f630db78c03b1469646898524f5bfc9439519a2953388949d334b3fbb5f0b4'],
+    ['ui/combat-board-frame', '13_PROCESSED/ui-combat-board-frame/r02/preview.png', 'c5103efaa22a83885822232860b2973531c59491d3794c8f0182f58ac39e922d'],
+    ['audio/title-theme', '11_MUSIC/music-title/r01-original.mp3', '7d82e7d182b65dcac73b28d2c078053c86f75601fbe76997d6906d8a1868bd2e'],
+    ['audio/main-lobby-theme', '11_MUSIC/music-lobby/r01-original.mp3', '95f25b16c4d42cde48800707fae7ef9717ecbe88a0d23c2d3bce187a57094ba0'],
+    ['vfx/gold-standby-aura-and-ground-circle', '09_VFX/vfx-golden-aura/r01-original.png', '91b373470d28ce3efe5714e764e14fdae9a87d474d10c1eb3b5bd2424fb35fee'],
+    ['vfx/gold-slash-and-normal-impact', '09_VFX/vfx-sword-glow/r01-original.png', '7b516cca299ec8f74d2013d03bbdcbafed79cb2d34839c0c2c428a1266867f5b'],
+    ['video/gold-vortex-and-charge-previs', '10_VIDEOS/video-gold-vortex/r01-original.mp4', 'f95d3f3cc7a113e15cabdea4615a2e97fd452cb1fc2b5beb7a6a9721d0c37b78'],
     ...MAPS.slice(2).map(map => ['maps/' + map.id + '-battle-backdrop', '07_MAPS/map-' + map.id + '-battle/r01-original.png', map.battleSourceSha256]),
   ];
   for (const [id, file, sha256] of candidates) {
@@ -2327,8 +2328,8 @@ function addReferenceReuse() {
     const candidateId = 'existing/' + id;
     addReuse({ id: candidateId, path: file, label: job.name + ' existing candidate', requirementIds: job.requirementIds,
       mediaType: job.mediaType, status: 'reuse-review', sha256,
-      ...(sha256 ? {provider: 'Retained private factory output'} : {}),
-      notes: sha256
+      provider: 'Retained private factory output',
+      notes: id.startsWith('maps/')
         ? 'Full original pinned for the private browser combat background. Source marks and owner review status are retained.'
         : 'Private factory generation awaits owner review. Review against the job contract before spending on a replacement.' });
     job.reuseCandidate = candidateId;
