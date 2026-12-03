@@ -118,7 +118,7 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
             const approved = approvedSources.get(ref.assetId);
             const referencePath = approved?.path ?? ref.path;
             const sha256 = approved?.sha256 ?? await readHash(referencePath);
-            if (sha256) inputs.push({ assetId: ref.assetId ?? null, path: referencePath, sha256 });
+            if (sha256 && (!ref.sha256 || ref.sha256 === sha256)) inputs.push({ assetId: ref.assetId ?? null, path: referencePath, sha256 });
             else missingReferences.push(referencePath);
           }
           for (const id of job.dependsOn) {
@@ -177,13 +177,22 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
       return current ?? null;
     },
 
+    async identityOnHold(id) {
+      const catalog = await coverage();
+      return catalog?.assets.some(asset => asset.id === id && asset.status === 'blocked-missing-gallery-identity') ?? false;
+    },
+
     async reference(reference) {
       const catalog = await coverage();
-      if (!catalog || !(catalog.reuse.some(asset => asset.path === reference) ||
-        catalog.assets.some(asset => asset.references.some(input => input.path === reference && !input.path.startsWith('assets/creative/'))))) {
+      const entries = catalog && [
+        ...catalog.reuse.filter(asset => asset.path === reference),
+        ...catalog.assets.flatMap(asset => asset.references.filter(input => input.path === reference && !input.path.startsWith('assets/creative/'))),
+      ];
+      if (!entries?.length) {
         throw new InputError('Tệp tham chiếu không có trong catalog.', 404);
       }
-      return (await resolve(reference)).absolute;
+      const { absolute } = await resolve(reference);
+      return { absolute, expectedHashes: entries.map(entry => entry.sha256).filter(Boolean) };
     },
 
     async reviewReuse(id, { revision, status, note, comment }) {

@@ -122,9 +122,12 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
           return sendMedia(request, response, image.contentType, image.bytes);
         }
         if (url.pathname === '/api/reference') {
-          const absolute = await catalog.reference(relative);
+          const { absolute, expectedHashes } = await catalog.reference(relative);
           const bytes = await readFile(absolute);
-          if (url.searchParams.has('sha') && url.searchParams.get('sha') !== createHash('sha256').update(bytes).digest('hex')) {
+          const requestedHash = url.searchParams.get('sha');
+          if (requestedHash !== null) expectedHashes.push(requestedHash);
+          const actualHash = expectedHashes.length ? createHash('sha256').update(bytes).digest('hex') : null;
+          if (expectedHashes.some(hash => hash !== actualHash)) {
             throw new InputError('Phiên bản tham chiếu đã thay đổi.', 409);
           }
           return sendMedia(request, response, mime[path.extname(absolute)], bytes);
@@ -173,6 +176,9 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
             file: file?.size === 0 ? null : file,
           };
           if (relative !== null) {
+            if (file?.size && await catalog.identityOnHold(relative)) {
+              throw new InputError('Chưa có ảnh định danh của Pet trong gallery MVP.', 409);
+            }
             return json(response, 200, await library.update(relative, { ...details, revision: data.get('revision') }));
           }
           return json(response, 201, await library.create({ ...details, folder: data.get('folder'), id: data.get('id') }));
@@ -199,8 +205,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     coveragePath: process.env.COVERAGE_PATH ?? path.resolve('config/mvp-asset-coverage.json'),
     referenceRoots: {
       'artifacts/asset-factory/': archiveRoot,
-      'artifacts/pet-design-images/batch-v1/images/': process.env.PET_DESIGN_ROOT ?? path.resolve('artifacts/pet-design-images/batch-v1/images'),
       'artifacts/character-production/icarus/references/': process.env.ICARUS_REFERENCE_ROOT ?? path.resolve('artifacts/character-production/icarus/references'),
+      'artifacts/private-workspace/mvp-wave1/concepts-v2/': process.env.WAVE1_CONCEPTS_V2_ROOT ?? path.resolve('artifacts/private-workspace/mvp-wave1/concepts-v2'),
       'artifacts/private-workspace/r04-jewels/': process.env.R04_REFERENCE_ROOT ?? path.resolve('artifacts/private-workspace/r04-jewels'),
       'apps/unity-client/Assets/Aetheria/': process.env.UNITY_ASSET_ROOT ?? path.resolve('apps/unity-client/Assets/Aetheria'),
     },

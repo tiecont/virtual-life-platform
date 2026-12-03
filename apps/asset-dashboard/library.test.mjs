@@ -36,14 +36,21 @@ test('library.list discovers seeded nested creative assets and preserves meta', 
     assert.ok(segments.length >= 2 && segments.length <= 8, `Invalid path depth: ${asset.path}`);
     assert.ok(segments.every(segment => slug.test(segment)), `Invalid slug in path: ${asset.path}`);
     assert.ok(asset.name.length >= 1 && asset.name.length <= 200, `Invalid name length: ${asset.path}`);
-    assert.ok(asset.prompt.length >= 700 && asset.prompt.length <= 25000, `Prompt too short/long: ${asset.path} (${asset.prompt.length})`);
+    const brief = asset.baselinePrompt ?? asset.prompt;
+    if (asset.meta?.productionStatus === 'blocked-missing-gallery-identity') {
+      assert.ok(brief.includes('review-all.html'));
+      assert.equal(asset.meta.provider, null);
+      assert.deepEqual(asset.meta.references, []);
+    } else {
+      assert.ok(brief.length >= 700 && brief.length <= 25000, `Invalid catalog prompt length: ${asset.path} (${brief.length})`);
+    }
     assert.ok(!asset.prompt.includes('AETHERIA ASSET ID'), `Forbidden ID prefix in ${asset.path}`);
     assert.ok(asset.meta && typeof asset.meta === 'object', `Missing meta in ${asset.path}`);
 
     for (const ref of asset.meta.references ?? []) {
       assert.match(ref.path, /^(artifacts|assets)\/[a-zA-Z0-9_./-]+$/);
       assert.ok(!ref.path.includes('..'));
-      assert.ok(asset.prompt.includes(ref.path));
+      assert.ok(brief.includes(ref.path), asset.path);
     }
 
     for (const hex of asset.meta.palette ?? []) {
@@ -419,6 +426,30 @@ test('approved dependency hashes bind derivatives and same-size replacement make
     assert.notEqual(listed.body.assets[0].inputVersions.references[0].sha256, master.review.sha256);
     assert.equal(listed.body.assets[0].productionState, 'stale-dependency');
     assert.equal((await post('/api/review?path=dependent', { revision: exactApproval.revision, status: 'approved' })).status, 409);
+
+    // A gallery pin applies even when an old thumbnail URL has no hash query.
+    const coverage = JSON.parse(await readFile(manifestPath, 'utf8'));
+    coverage.assets[0].references = [{ path: input, sha256: master.review.sha256 }];
+    coverage.assets[0].dependsOn = [];
+    await writeFile(manifestPath, JSON.stringify(coverage));
+    assert.equal((await request('/api/reference?path=' + encodeURIComponent(input))).status, 409);
+    listed = await getWithHost(port, '/api/library', '127.0.0.1:8769');
+    assert.deepEqual(listed.body.assets[0].missingReferences, [input]);
+    assert.equal(listed.body.assets[0].inputVersions, null);
+    await writeFile(inputPath, fixture);
+    assert.equal((await request('/api/reference?path=' + encodeURIComponent(input))).status, 200);
+
+    coverage.assets[0].status = 'blocked-missing-gallery-identity';
+    coverage.assets[0].references = [];
+    await writeFile(manifestPath, JSON.stringify(coverage));
+    const attemptedUpload = await post('/api/asset?path=dependent', {
+      revision: exactApproval.revision, name: derivative.name, prompt: derivative.prompt, image: new File([fixture], 'clip.ogg'),
+    });
+    assert.equal(attemptedUpload.status, 409);
+    assert.equal((await post('/api/review?path=dependent', { revision: exactApproval.revision, status: 'approved' })).status, 409);
+    listed = await getWithHost(port, '/api/library', '127.0.0.1:8769');
+    assert.equal(listed.body.assets[0].revision, exactApproval.revision);
+    assert.equal(listed.body.assets[0].productionState, 'blocked-missing-gallery-identity');
 
   } finally {
     await new Promise(resolve => server.close(resolve));

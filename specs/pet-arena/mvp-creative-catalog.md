@@ -60,7 +60,7 @@ candidates stay gated. Icarus and Pyrecrown remain in the 55-Pet roster.
 | Source | Presentation binding |
 | --- | --- |
 | [MVP contract](mvp-wave-a.md) and [development plan](../../config/development-plan.json) | Product scope, four currencies, authoritative actions and release boundaries |
-| [Canonical roster](wave-a-canonical-roster-v1.json) and [art source manifest](mvp-wave1-cdn-assets.json) | Active IDs, individual references, acquisition, ranks and provenance |
+| [Canonical roster](wave-a-canonical-roster-v1.json) and [art source manifest](mvp-wave1-cdn-assets.json) | Gameplay IDs, acquisition, ranks and recorded provenance |
 | [Functional candidate](../../config/gameplay/arena8-coop-functional-v2.candidate.json), [shared candidate](../../config/gameplay/arena8-coop-shared-rng-v1.candidate.json), [private duel candidate](../../config/gameplay/private/pet-b-duel.candidate.json) | Base and evolved kits, Skill IDs, typed effects, Wardens and committed target shapes. Candidate files are traceable source inputs. Live match balance and behavior come from the immutable bundle it was allocated with. |
 | [R04 provenance](../media/hydrogen-production.md#r04-functional-jewels) and [combat inputs](../../config/mvp-asset-coverage.json) | Two exact jewel master hashes, nine stable sprite names, retained atlas and Saber composition references |
 | [Creative coverage matrix](../../config/mvp-asset-coverage.json) | Requirement-to-asset bindings, effects, kit slots, generation jobs, reuse ledger and ordering |
@@ -70,24 +70,29 @@ candidate awaiting review, optional enhancements and exclusions. The owner
 approves the exact file and hash. Commercial rights, packaged runtime admission
 and release remain separate. S3 verifies copied bytes.
 
-Existing individual designs remain available for review. Use the approved
-master as the dependency for every portrait crop, combat atlas, skill image
-and character-specific previs. For a new master, use the exact individual
-design sheet and approve it before producing derivatives. Reject anatomy,
-marking, appendage or costume drift. An archive concept with a pending review
-status requires acceptance once before derivatives. A generic race base
-cannot fill the identity reference.
+The owner’s Pet image list is `artifacts/private-workspace/mvp-wave1/review-all.html`.
+Its 41 entries cover 25 named active Pets, six gated Off-rate candidates and ten
+shared race bases. Match a named Pet ID to its gallery entry and verify the image
+SHA-256 before using the file or an archive copy. Use the reviewed individual
+master for its portrait, combat atlas, skill image and character-specific previs.
+
+All 30 map-regular Pets have a gameplay ID and share a race base in this gallery.
+For example, Coalwhisk and Thundrel share `base-rig-centaur`. Keep individual
+production and its derivatives on hold until the owner supplies or designates
+a named visual. The private Foamcurl–Bellshade pilot retains its source-traced
+Aquatic and Spectral studies. Review those studies as shared morphology.
+The historical `batch-v1` design sheets are outside the Pet image list.
 
 ## Production order
 
 1. Open the existing approved inputs and candidates. Review the static lobby,
    brand, board, map, and audio candidates before spending on replacements.
-   Start the remaining identity masters with Coalwhisk and the rank-B pilot.
+   Choose a named Pet with a matching gallery image for individual art review.
 2. Complete the static UI screens. Use their layout and the approved
    `master-combat.png` composition before extracting reusable modules.
    Verify the pilot HUD and Fire/Water backgrounds at 720p and 1080p.
 3. For each cleared master, produce the physical and cast sheets and the
-   skill art. Finish Coalwhisk and Foamcurl forms in order. Reuse the
+   skill art. Produce forms in order after their individual master clears review. Reuse the
    unmodified prior form skill icon when its Skill ID is unchanged.
 4. Complete the other maps, collectible Warden kits and both Boss phases.
    Cover phase attacks, transformation and defeat on separate logical clips.

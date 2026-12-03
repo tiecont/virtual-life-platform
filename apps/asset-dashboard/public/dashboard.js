@@ -27,6 +27,7 @@ const providerRoutes = new Map([
 ]);
 const productionLabels = {
   ready: 'Sẵn sàng', 'blocked-dependency': 'Chờ tham chiếu đã duyệt', 'blocked-owner-decision': 'Chờ chủ sở hữu',
+  'blocked-missing-gallery-identity': 'Chưa có ảnh định danh trong gallery MVP',
   'blocked-atlas-qualification': 'Chờ kiểm tra atlas thử nghiệm', 'stale-dependency': 'Cần duyệt lại nguồn', retired: 'Đã lưu trữ', 'historical-reference': 'Tham chiếu lịch sử',
   'blocked-provider-capability': 'Công cụ chưa đáp ứng', 'paused-owner-direction': 'Tạm dừng',
   'optional-enhancement': 'Tuỳ chọn', 'reuse-review': 'Duyệt để tái sử dụng', 'awaiting-review': 'Chờ duyệt',
@@ -355,12 +356,13 @@ function edit(asset = null, updateBookmark = true) {
   byId('current').hidden = !asset;
   const image = asset?.image;
   const reuse = asset?.kind === 'reuse';
-  const reviewOnly = reuse || asset?.kind === 'reuse-task' || asset?.productionState === 'retired';
+  const missingIdentity = asset?.productionState === 'blocked-missing-gallery-identity';
+  const reviewOnly = reuse || asset?.kind === 'reuse-task' || asset?.productionState === 'retired' || missingIdentity;
   byId('creative-edit').hidden = reviewOnly;
   renderProviderRouting(asset, reviewOnly);
   byId('baseline-wrap').hidden = !asset?.baselinePrompt || asset.baselinePrompt === asset.prompt;
   byId('baseline-prompt').value = asset?.baselinePrompt ?? '';
-  byId('copy').hidden = reviewOnly;
+  byId('copy').hidden = reviewOnly || Boolean(asset?.hasInputs && !asset.inputVersions);
   byId('image-hint').textContent = 'PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB';
   byId('image-path').textContent = asset?.referencePath ?? image?.path ?? asset?.meta?.destination ?? '';
   byId('s3-key').textContent = image ? stateLabels[image.status] + (image.s3Key ? ' · ' + image.s3Key : '') : '';
@@ -387,7 +389,7 @@ function edit(asset = null, updateBookmark = true) {
   }
   byId('retry').hidden = reuse || !image?.sha256;
   byId('submit').hidden = reviewOnly;
-  byId('review-panel').hidden = !asset || asset.kind === 'reuse-task' || (reuse && (!asset.available || asset.status === 'historical-reference'));
+  byId('review-panel').hidden = !asset || missingIdentity || asset.kind === 'reuse-task' || (reuse && (!asset.available || asset.status === 'historical-reference'));
   byId('review-status').value = asset?.review?.status ?? 'pending';
   byId('review-note').value = asset?.review?.note ?? '';
   const history = byId('revision-history');
