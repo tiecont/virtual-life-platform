@@ -10525,6 +10525,26 @@
     },
     {
       "id": "VL-175",
+      "naturalBrowserCoop": {
+        "coopRevision": "c1c8442b4b2d9a6b81b1e8f09fb001010228bf33",
+        "integratedBrowserRevision": "f31eaa6b5fdfaf058b9dcca4b231319d817107b3",
+        "digest": "7db1bdd5e706e092e82f0e7d53ed0786f44e8fd22e1693ad474f4e87c23ee728",
+        "verification": "Four authenticated browser guests earned the three Cinder prerequisites through normal battles. At 0 AP the group won Flarequill, Scorchveil and Cinderquill. One active seat reconnected and recovered. Pyrecrown defeated the group and awarded 25 AP to each guest. The host had 26 solo first clears across six maps before co-op.",
+        "coopEvidence": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/four-browser-recruitment.json",
+          "sha256": "c478cd08c48af183d216a51e5e441cde5b187a74460e6e20341682cf0af81e38"
+        },
+        "eligibility": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/earned-rosters.json",
+          "sha256": "cfe0a3d1f0ecebf16fe45bb26e2bd0392a44b95503aa958238c6939fdeef4bc0"
+        },
+        "soloGuide": "Published solo ability costs, targets, cooldowns and cast status are inspectable without consuming a turn. The integrated browser passed Scout settlement, English and Vietnamese inspection, and 320px controls. Fresh Scout winner lost the legacy Warden at 10608/12000 HP.",
+        "campaignEvidence": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/campaign-exact.json",
+          "sha256": "c3a48c5b6b084ada2d253dd5f4b18aa89425718974df661de34f291ced5bdfe6"
+        },
+        "remaining": "Qualify the legacy 5000 AP Warden, remaining published recruitment routes and independent concurrent solo matches in the private launcher."
+      },
       "publishedBrowserRecruitment": {
         "sourceRevision": "541673714231929e20a7c6c6265f670cb4183b55",
         "digest": "7db1bdd5e706e092e82f0e7d53ed0786f44e8fd22e1693ad474f4e87c23ee728",
@@ -11482,6 +11502,28 @@
     },
     {
       "id": "VL-198",
+      "mvpPetGalleryDelivery": {
+        "sourceRevision": "39f27c359f38fe20b77bd75491f804868570452e",
+        "entry": "http://127.0.0.1:8769/gallery/mvp-pets",
+        "inventory": "S Saber is the featured private benchmark. The primary view serves 25 individually sourced active identities. The reference page serves the ten shared bases and six off-rate sources. Thirty active identities still need a named gallery source.",
+        "verification": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/gallery-live.json",
+          "sha256": "ec92eb34801f2e53e52fc48041ea39db3f123389c74b2882ea6782062f913b3e"
+        },
+        "motion": "R02 ribbons rise and rotate around the held pose and fade on release. Private benchmark timing, replay, reduced motion, impact and return verified in Chromium. The full original plates remain retained.",
+        "motionEvidence": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/live-8769/playback.json",
+          "sha256": "35a1df341d0128d4c77ef1081d13916cdbcac918fa3f50c7faf36efe0a261488"
+        },
+        "sourceAudit": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/production-files-rechecked.json",
+          "sha256": "3c3b490fffe988cfce0a2da5d84a84e8fef1ecf8317fe0da13084ad403035076"
+        },
+        "priorCoalwhiskSheet": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/owner-coalwhisk-reference.json",
+          "sha256": "25029a759aa417451e77ce7f8b8cc2a77edc7805819d73a381b61a6e4755c862"
+        }
+      },
       "privateSaberSourceDelivery": {
         "sourceRevision": "c5b2a2f92a14e86925c5fa586738166bf56c3ef8",
         "url": "http://127.0.0.1:8769/gallery/mvp-pets/saber/ultimate",
