@@ -10537,7 +10537,18 @@
           "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/boss-earned-loadout.json",
           "sha256": "0db30645945a2ab3051d1a28f99f6d27d439a1e077edd19c7e16ea07afc7be63"
         },
-        "next": "Qualify the owned elemental counter with normal experience and equipment. Keep the supported bundle fixed while measuring the solo balance gap."
+        "next": "Qualify a full solo S-tier victory with an earned party member. Compare the four-seat Boss separately under VL-199.",
+        "earnedWaterCounters": {
+          "progress": "Level 60 Foamcurl and Abyssail earned through ordinary play. After restart the guest had 35 owned Pets, 35 first clears, 24430 coins and 250 AP. Foamcurl defeated Terracrest. Best solo Pyrecrown result was phase one, 4870 of 7200 HP remaining with Abyssail.",
+          "battle": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/water-counter-summary.json",
+            "sha256": "52d0d23e1975fd56ebb70379a618d340a8678b1180e18427512d4627a012f41b"
+          },
+          "restart": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/restart-verified.json",
+            "sha256": "9b910a56f3544460de675dcf967bd081bdd8186db79983e0405d3695a324b10f"
+          }
+        }
       },
       "browserAbilityGuide": {
         "sourceRevision": "f31eaa6b5fdfaf058b9dcca4b231319d817107b3",
@@ -10555,7 +10566,39 @@
         "check": "48 authenticated route choices across six map groups in the private reviewed schema7 bundle; two Cinder routes cleared through three browser matches, Emberloom recruited once, Kilnback unlocked, no repeat first-clear grant. Injected read failures after settlement were recovered without repeating allocation or settlement. Full restart restored the guest, owned Pet, wallet and clears.",
         "firstPlayEvidenceSha256": "ed8a29f14b0f36d726c717d7ed8fea198e9548b28dacedda6c9618040ca09f96",
         "restartEvidenceSha256": "698c403beb6ac2c608dda30b70a8b0be2bd0d6a1c30a4389aa8397f48e708a6e",
-        "remaining": "Qualify remaining routes and the separate schema6 Warden ladder. Four distinct attempts on the earned level-60 account, including a legal level-3 Artifact, ended in phase-one losses."
+        "remaining": "Qualify remaining named encounters and the Warden and equipment path with the published rules.",
+        "concurrentCampaignPaths": {
+          "sourceRevision": "2602ca03e5aab305aeb0fe95ca54434cc76ac7b3",
+          "entry": "The reviewed schema7 profile now offers named Pet recruitment and the Scout/Warden campaign with independent selection and progression.",
+          "actual": "The same Scout game resumed after reload and settled for 200 coins and 500 EXP. The named guest separately earned Emberloom. A failed catalog read left Scout/Warden usable and retry allocated and settled zero extra games. Independent guest progress survived a full stack restart.",
+          "scout": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/map-path-play.json",
+            "sha256": "29cde6aa372069e98c4eafa2705d92821637b9e50dd0ce05f8b511fb4eac42bc"
+          },
+          "restart": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/map-path-restart.json",
+            "sha256": "ea164ed36d26cac60ef34eb2c0e25d3f7cdaa5279fa44ac4d3c0cb9d9cef3fa9"
+          },
+          "recruitment": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/browser-recruitment-play.json",
+            "sha256": "94df656d83301e31a68f1afc945ad3002e32c7fbb09580b8bb4150f7f5918857"
+          },
+          "recruitmentRestart": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/browser-recruitment-restart.json",
+            "sha256": "052b42ef73574d613b11cd1e479c77be05347e673e4182f2d1cde370a7201025"
+          },
+          "warden": {
+            "verified": "The retained Scout guest lost Cinder Warden at levels 10, 29 and 60. The equipped level-60 Emberglass starter and 320 shield were observed. After a full stack restart the guest retained level 60, 10300 coins, 5 named clears, 0 classic map clears and 0 AP. Tideglass remained locked and the Cinder Artifact claim was unavailable.",
+            "play": {
+              "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/cinder-warden.json",
+              "sha256": "a6b99fafae4a5c2db69e2a3f51a41fe0295bb8121e4560bc26ceca439ce9bf01"
+            },
+            "restart": {
+              "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/cinder-warden-restart.json",
+              "sha256": "7bd9e64eea4935ffac77c79eb8901050dff487923ea526d59862cddb03f4cd77"
+            }
+          }
+        }
       },
       "privateBrowserEvolution": {
         "sourceRevision": "3ec38ad60efa67f60ccc89b858c18ebd27823ae5",
@@ -11525,6 +11568,30 @@
         "priorCoalwhiskSheet": {
           "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/owner-coalwhisk-reference.json",
           "sha256": "25029a759aa417451e77ce7f8b8cc2a77edc7805819d73a381b61a6e4755c862"
+        },
+        "secondaryCombatMaps": {
+          "sourceRevision": "2602ca03e5aab305aeb0fe95ca54434cc76ac7b3",
+          "scope": "Six exact map overviews and six battle backgrounds are selected by map ID in the private browser build. Four newly bound 1920x1080 private background images come from the retained Gemini originals. Actor artwork is qualified separately.",
+          "masters": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/map-source-check.json",
+            "sha256": "25b6e3a4a10de2277707b3d5d1c1d1932df92ea29b76e1bb2f6f24449f6de1a1"
+          },
+          "play": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/integrated/six-map-play.json",
+            "sha256": "ae063b48543943086bd8e77537a85476542a521acf2f47eac2340fa568f46045"
+          }
+        },
+        "allReuseSources": {
+          "sourceRevision": "6647ea55c59485d6f660a684f7a159cd79b5de94",
+          "verified": "Read all 81 reusable files and matched their SHA-256 digests against the live 8769 API. It lists 23 approved for reuse, 42 awaiting review and 16 historical references. Both current direct job images also matched their published digests.",
+          "evidence": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/catalog-live.json",
+            "sha256": "f48c46fcd0c20d85e9c1f7c051166a275cab56d7337548505274d23aa5496fcd"
+          },
+          "nativeInspection": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/native-evidence.json",
+            "sha256": "a9ca3ae85b910a4e911688e55080ffac1905e8effaf355548259579552a7dbd0"
+          }
         }
       },
       "privateSaberSourceDelivery": {
@@ -11536,7 +11603,35 @@
         "beamSourceSha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
         "deliveryState": "Private study. Beam tail touches source boundary; 1376x768 is below final delivery target. The original is revision-requested; the separate vortex film develops a dense core.",
         "evidence": "artifacts/rank-b-bellshade-20261203/saber-ultimate-batch/tools-and-playable.json",
-        "evidenceSha256": "409b8041905ea8e93946b70a4c24e4fbe0ea3f371374231a37b0e5da7b19ee6b"
+        "evidenceSha256": "409b8041905ea8e93946b70a4c24e4fbe0ea3f371374231a37b0e5da7b19ee6b",
+        "releaseR02": {
+          "sourceRevision": "25aa89fc7234e77e683df2fec432dccca410ab63",
+          "scope": "Private Saber release VFX and timing study. Gemini original at 2752x1536; 1920x1080 delivery with 109 and 113 px horizontal padding. Provider mark retained; final rights and release pending.",
+          "geminiChatId": "74d1e5767858ca63",
+          "credits": "The interface displayed no debit or balance.",
+          "source": {
+            "path": "artifacts/rank-b-bellshade-20261203/saber-release-r02/provider-original.png",
+            "sha256": "687b203640ad36f3cdfc6fac08f21b42ad5a344176b410de0616e468b8517ec4"
+          },
+          "delivery": {
+            "path": "artifacts/rank-b-bellshade-20261203/saber-release-r02/delivery-1920x1080.png",
+            "sha256": "271c023a2d995a5744cd63ebbb703be73040f2c6e1808ede00324dc85639c6ab"
+          },
+          "native": "Krita reopened three visible effect layers and the pixel-exact hidden original. Blender reopened three animated planes and four packed sources. The render contains 36 frames at 24 fps.",
+          "nativeEvidence": {
+            "path": "artifacts/rank-b-bellshade-20261203/saber-release-r02/editable/verification.json",
+            "sha256": "7da2288775b85629582fcb3cb8373ab12f78c7f8fa66f658a6741f0ef164ed73"
+          },
+          "gallery": "The default R02 release and retained R01 can be compared on the same eight-second timeline. Native project files and the short render are downloadable.",
+          "playback": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/live-saber/receipt.json",
+            "sha256": "198bc9cb9b1a030e9f91bc02629788b5e7991d982f33cc7394759a8cad8e1483"
+          },
+          "downloads": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/r02-downloads.json",
+            "sha256": "9bf3859e3db241c030213391a6640c7b42580603aac7112eb20576c2cafe845a"
+          }
+        }
       },
       "mvpPetGalleryAndSaber": {
         "sourceRevision": "8f74fbd2fda1d67b41c9d99bb8b2ea53d00362ee",
@@ -11802,7 +11897,23 @@
           "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/earned-rosters.json",
           "sha256": "cfe0a3d1f0ecebf16fe45bb26e2bd0392a44b95503aa958238c6939fdeef4bc0"
         },
-        "remaining": "Earn the legacy host threshold from ordinary play and qualify its Warden, human acceptance and release separately."
+        "remaining": "Earn the legacy host threshold from ordinary play and qualify its Warden, human acceptance and release separately.",
+        "stormcoilQualification": {
+          "sourceRevision": "dee1c2e5660ad41295e8f891edd32732051c1be9",
+          "result": "Four distinct authenticated guests defeated Pulsecrest twice in Stormcoil Fields. All clients decoded the same secondary battle painting and displayed 64 jewels and the four party seats. Re-entry and rewards were observed on both matches.",
+          "proof": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/stormcoil-coop-receipt.json",
+            "sha256": "84525df89e8f2195825a0d002c527656abf720a007c95e222b0b0d3b1b313d4f"
+          }
+        },
+        "earnedPyrecrownCoop": {
+          "sourceRevision": "dee1c2e5660ad41295e8f891edd32732051c1be9",
+          "verified": "Four legitimately level-60 Water Pets reached phase two and lost at 9548/12600 HP. Two Stone Fault Line casts and a Cinder Aegis shield in the second team improved the result to 8306/12600 HP. The same four independent sessions read back 25 AP per loss after a full restart. A stale active seat rejoined through its normal room membership.",
+          "settlements": {
+            "path": "artifacts/rank-b-bellshade-20261203/campaign-content-batch/pyrecrown-coop.json",
+            "sha256": "2438909a880caba869caf2c3132b3ddf7a2bbac14388e874e1c60aeb3459558c"
+          }
+        }
       },
       "alphaLocalCoopEvidence": {
         "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
