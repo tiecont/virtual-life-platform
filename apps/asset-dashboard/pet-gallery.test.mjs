@@ -114,6 +114,8 @@ test('timed Ultimate review links its source poses, full vortex film and both re
   assert.match(html, /vfx-golden-aura\/r02-original\.png/);
   assert.match(html, /vfx-sword-glow\/r02-original\.png/);
   assert.match(html, /video-gold-vortex\/r01-original\.mp4/);
+  assert.match(html, /data-beam="\/api\/image\?path=vfx%2Fgold-ultimate-beam-and-impact&amp;sha=23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050"/);
+  assert.match(html, /owner-saber\/master-combat\.png&amp;sha=6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b/);
   assert.match(html, /<video[^>]+muted playsinline/);
   assert.match(html, /type="range" min="0" max="8"/);
   assert.equal((await request(page + '/saber/ultimate.js')).status, 200);

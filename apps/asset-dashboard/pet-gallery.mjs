@@ -89,13 +89,15 @@ function saberPreview() {
 function saberUltimateStudy() {
   const aura = studySource('16_REVISIONS/vfx-golden-aura/r02-original.png', 'fbca36b8dc46e6f116307f1bdc1c4c564fca25e558bc726b09e17a87e16a0042');
   const glow = studySource('16_REVISIONS/vfx-sword-glow/r02-original.png', '289683491a7f469be788d47c76254650f2335958f3fba261e37dd5821071307c');
+  const beam = '/api/image?path=vfx%2Fgold-ultimate-beam-and-impact&amp;sha=23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050';
+  const combat = studySource('01_REFERENCES/owner-saber/master-combat.png', '6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b');
   const vortex = studySource('10_VIDEOS/video-gold-vortex/r01-original.mp4', 'f95d3f3cc7a113e15cabdea4615a2e97fd452cb1fc2b5beb7a6a9721d0c37b78');
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Nhịp Tuyệt kỹ</title><link rel="stylesheet" href="${galleryPath}/style.css"><script type="module" src="${saberPath}/ultimate.js"></script></head>
 <body><a href="${saberPath}">← Saber · Hạng S</a><h1>Saber · Nhịp Tuyệt kỹ</h1><p>Bản dựng riêng tư để duyệt nhịp động tác và hiệu ứng. Tua để so tư thế với xoáy sáng tại cùng thời điểm.</p>
-<div class="study-grid"><figure><canvas width="960" height="560" data-sheet="${saberImage('ultimate')}" data-aura="${aura}" data-glow="${glow}" aria-label="Saber thi triển Tuyệt kỹ"></canvas><figcaption id="pose">Đang tải tư thế…</figcaption></figure>
+<div class="study-grid"><figure><canvas width="960" height="560" data-sheet="${saberImage('ultimate')}" data-aura="${aura}" data-glow="${glow}" data-beam="${beam}" aria-label="Saber thi triển Tuyệt kỹ"></canvas><figcaption id="pose">Đang tải tư thế…</figcaption></figure>
 <figure><video width="1280" height="720" muted playsinline preload="auto" src="${vortex}" aria-label="Phim tham khảo xoáy sáng"></video><figcaption>Phim tham khảo xoáy sáng · toàn khung gốc, 24 hình/giây. Lõi xoáy đặc dần ở đoạn giữa.</figcaption></figure></div>
 <div class="transport"><button id="play" disabled>Phát</button><button id="replay" disabled>Phát lại</button><label>Thời gian <input id="time" type="range" min="0" max="8" step="0.01" value="0" disabled></label><output id="clock" for="time">0.00 / 8.00 s</output></div>
-<p id="status" role="status">Đang tải nguồn…</p><p>Hào quang và viền kiếm dùng bản R02 để duyệt. Pha phóng hiện chỉ có tư thế nguồn; tia và va chạm đang chờ mẫu.</p></body></html>`;
+<p id="status" role="status">Đang tải nguồn…</p><p>Hào quang và viền kiếm dùng bản R02. Tia sáng, va chạm và hạt tàn dùng mẫu Meshy riêng tư. Đầu phát sáng sát mép tấm nguồn; bản giao game còn cần lề và kích thước phù hợp.</p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
 }
 
 export async function servePetGallery(request, response, url, galleryRoot) {

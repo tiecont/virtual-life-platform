@@ -22,7 +22,7 @@ const play = document.querySelector('#play');
 const replay = document.querySelector('#replay');
 const status = document.querySelector('#status');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-let sheet, aura, glow, animation;
+let sheet, aura, glow, beam, animation;
 const left = 54, top = 22;
 
 async function loadImage(src) {
@@ -47,9 +47,56 @@ function keySheet(image) {
   return source;
 }
 
+// The near-side foreclaw at (1470, 824) on the 1672 × 941 combat plate sets the study contact.
+const target = { x: 1470 / 1672 * 960, y: 824 / 941 * 560 };
+const actorScale = 0.80;
+const actorOrigin = { x: 26, y: 10 };
+
+function drawRelease(seconds, cell) {
+  if (seconds <= 5.22 || seconds >= 6.62) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  if (seconds < 6.28) {
+    const [, , tipX, tipY] = blade[cell];
+    const x = actorOrigin.x + (left + tipX) * actorScale;
+    const y = actorOrigin.y + (top + tipY) * actorScale;
+    const length = Math.hypot(target.x - x, target.y - y);
+    // The art enters at x=0, tapers to a point at x=1254, and is centered on row 191.
+    const scale = length / 1254;
+    const travel = Math.min(1, Math.max(0, (seconds - 5.22) / 0.22));
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.atan2(target.y - y, target.x - x));
+    ctx.beginPath();
+    ctx.rect(0, -190 * scale, 1376 * scale, 380 * scale);
+    ctx.clip();
+    ctx.globalAlpha = Math.min(1, (6.28 - seconds) / 0.34);
+    ctx.drawImage(beam, 0, 4, 1376, 374, -length * (1 - travel), -187 * scale, 1376 * scale, 374 * scale);
+    ctx.restore();
+  }
+  if (seconds >= 5.44 && seconds < 6.25) {
+    // Contact center at source (343, 630). The burst and ground ring share this registration.
+    const age = seconds - 5.44;
+    const scale = 0.22 + 0.10 * Math.min(1, age / 0.16);
+    ctx.globalAlpha = Math.min(1, age / 0.05, (6.25 - seconds) / 0.40);
+    ctx.drawImage(beam, 2, 392, 678, 372, target.x - 341 * scale, target.y - 238 * scale, 678 * scale, 372 * scale);
+  }
+  if (seconds >= 5.62) {
+    const age = seconds - 5.62;
+    const scale = 0.28 + age * 0.05;
+    ctx.globalAlpha = Math.min(1, age / 0.16, (6.62 - seconds) / 0.55);
+    ctx.drawImage(beam, 696, 392, 676, 372, target.x - 338 * scale, target.y - 256 * scale - 18 * age, 676 * scale, 372 * scale);
+  }
+  ctx.restore();
+}
+
 function draw(seconds) {
   const [, cell, name] = poses.findLast(([start]) => seconds >= start);
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#151b23';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  ctx.translate(actorOrigin.x, actorOrigin.y);
+  ctx.scale(actorScale, actorScale);
   if (seconds >= 0.8 && seconds < 6.9) {
     ctx.save();
     ctx.globalAlpha = Math.max(0, Math.min(1, (seconds - 0.8) / 2.3, (6.9 - seconds) / 1.6));
@@ -70,6 +117,8 @@ function draw(seconds) {
     ctx.drawImage(glow, -864, -2090);
     ctx.restore();
   }
+  ctx.restore();
+  drawRelease(seconds, cell);
   document.querySelector('#pose').textContent = name + ' · Ô nguồn ' + cell + '/16';
   document.querySelector('#clock').value = seconds.toFixed(2) + ' / 8.00 s';
   time.value = String(seconds);
@@ -112,15 +161,17 @@ reduced.addEventListener('change', () => { if (reduced.matches) pause(); });
 video.addEventListener('error', () => { pause(); status.textContent = 'Không tải được phim xoáy sáng.'; });
 
 async function loadStudy() {
-  const [raw, auraImage, glowImage] = await Promise.all([
-    loadImage(canvas.dataset.sheet), loadImage(canvas.dataset.aura), loadImage(canvas.dataset.glow),
+  const [raw, auraImage, glowImage, beamImage] = await Promise.all([
+    loadImage(canvas.dataset.sheet), loadImage(canvas.dataset.aura), loadImage(canvas.dataset.glow), loadImage(canvas.dataset.beam),
   ]);
-  if (raw.width !== 2048 || raw.height !== 2048 || [auraImage, glowImage].some(img => img.width !== 1728 || img.height !== 2304)) {
+  if (raw.width !== 2048 || raw.height !== 2048 || beamImage.width !== 1376 || beamImage.height !== 768 ||
+    [auraImage, glowImage].some(img => img.width !== 1728 || img.height !== 2304)) {
     throw new Error('Unexpected source dimensions');
   }
   sheet = keySheet(raw);
   aura = auraImage;
   glow = glowImage;
+  beam = beamImage;
   draw(0);
   if (video.readyState < 2) await new Promise((resolve, reject) => {
     if (video.error) return reject(video.error);
