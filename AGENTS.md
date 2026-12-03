@@ -86,11 +86,13 @@ independent production work. Reconcile the existing chat before resubmitting.
 
 ## Visual and audiovisual production
 
-Use the owner-authorized **Gemini** tab as the preferred route for
-reference-based concept art, expressions and turnarounds, weapons, Bosses,
-environments, UI, textures, VFX art, storyboards, keyframes and supported
-music or audio candidates. Use **Google Flow** for motion studies and
-cinematic previsualization. Build a complete Icarus Ultimate previs from
+For Full MVP assets, apply the owner's standing Meshy-first, Tripo-second
+order and credit authorization on every implementation resume. The lead chooses
+models and uses existing credits without per-job cost approval. When Meshy MCP
+credits run out, check the authenticated Meshy Assets workspace in Chrome.
+Follow [asset provider priority and credits](specs/pet-arena/mvp-creative-catalog.md#asset-provider-priority-and-credits).
+Use Gemini and Google Flow as fallbacks for media that need their capabilities.
+Build a complete Icarus Ultimate previs from
 permitted references before finalizing its authored Unity animation. Use
 Hydrogen as an authorized supplement when its verified capability fits.
 Follow [the media production workflow](specs/media/hydrogen-production.md).
@@ -107,9 +109,8 @@ Provider footage does not establish a playable skeletal animation.
 
 Keep the exact two approved R04 jewel masters and their sprite identifiers.
 Use the owner’s R04 battle image as input for any new jewel design and record
-its hash with the actual provider master and atlas mapping. Use the authorized
-Gemini tab and eligible repository-listed image tools, including supplemental
-Hydrogen. Use Meshy for this workflow only when it needs a 3D deliverable.
+its hash with the actual provider master and atlas mapping. Apply the Full MVP provider order to new artwork when that provider is
+permitted to process the battle reference. Keep its actual attribution.
 Limit local sprite processing to extraction, resizing and packing. Produce
 new artwork from approved references. Hand-drawn or procedural redraws and
 synthetic placeholder music do not qualify as production assets.
@@ -126,7 +127,7 @@ composition. Walkable Central Plaza, 3D world exploration, Plaza footage,
 and mandatory 3D turnarounds, meshes or rigs are outside the Full MVP
 production queue. Preserve historical scenes, captures and source.
 Use the [creative catalog](specs/pet-arena/mvp-creative-catalog.md) and its
-coverage matrix for manual Gemini Pro and Google Flow production. Icarus,
+coverage matrix under the asset provider priority above. Icarus,
 Pyrecrown and their owner gates remain in the Full MVP.
 
 ## Owner decision: Icarus first playable (2026-11-29)

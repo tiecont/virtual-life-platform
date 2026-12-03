@@ -4,7 +4,29 @@ Use the [Asset Dashboard](../../apps/asset-dashboard/README.md) to work through
 the [production queue](../../config/mvp-asset-coverage.json). Each entry links
 its canonical requirements, dependencies and exact inputs. Its
 `assets/creative/<asset-id>/asset.json` contains the complete copy-ready
-prompt. Produce assets manually in Gemini Pro and Google Flow.
+prompt.
+
+## Asset provider priority and credits
+
+The owner's 2026-12-03 decision applies to Full MVP asset work, including resumed
+sessions, until the owner changes it. Reconcile the asset ledger, existing
+provider jobs and downloaded outputs for the named gap. Use Meshy first and
+Tripo next where their tools fit the asset. Use Gemini Pro or Google Flow
+when the preferred tools cannot deliver the required medium or quality.
+
+The lead may choose the model, submit jobs and revise assets using existing
+account credits without asking for per-job cost approval. Spend where a job
+fills a gap, shortens production or measurably improves the playable result.
+If Meshy MCP credits run out, open the authenticated Meshy Assets or Agent
+workspace in Chrome and use its available credits when the task qualifies.
+Chrome showed 777 Agent credits on 2026-12-03 alongside 1,369 General
+credits, matching the MCP balance. Recheck which pool the action uses and
+record it separately. Count the General balance once across both interfaces.
+
+Record the provider, task ID, source and output hashes, credits charged and
+remaining balance when available. Purchases, overages and billing changes
+require separate authorization. Follow reference permissions, art review and
+release gates for the asset concerned.
 
 The Full MVP uses a static Main Lobby, menu navigation and fixed-camera 2.5D
 combat. Preserve the private 3D Icarus baseline and historical Plaza, maps and

@@ -1,9 +1,10 @@
 # Visual and audiovisual production
 
-Use the owner-authorized Gemini workstation tab for reference-based visual
-production, storyboards, keyframes and supported audio. Use Google Flow for
-motion studies and cinematic previsualization. Use Hydrogen to supplement a
-task when its verified capabilities fit. Start from a specific gap in a named
+For Full MVP production and resumes, follow the owner's
+[asset provider priority and credit authorization](../pet-arena/mvp-creative-catalog.md#asset-provider-priority-and-credits).
+Use Gemini for supported images or audio and Google Flow for cinematic
+previsualization when the preferred tools do not fit. Hydrogen can supplement
+a task within its authorized capabilities. Start from a specific gap in a named
 asset or playable scene. Check each provider's live model, capabilities,
 quota, reference-processing rights and permitted cost before submitting.
 Reconcile existing jobs, keep unavailable briefs intact and pursue
