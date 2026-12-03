@@ -19,10 +19,10 @@
     "identityHolds": 30,
     "reuseTasks": 5,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 78,
+    "reuseAssets": 81,
     "approvedReuseAssets": 23,
     "reuseReviewAssets": 42,
-    "historicalReferences": 13,
+    "historicalReferences": 16,
     "requirements": 474,
     "unboundRequirements": 0,
     "runtimePresentations": 10,
@@ -11270,6 +11270,9 @@
         "reference/saber-release-r02-beam",
         "reference/saber-release-r02-impact",
         "reference/saber-release-r02-motes",
+        "reference/saber-release-r02-kra",
+        "reference/saber-release-r02-blend",
+        "reference/saber-release-r02-mp4",
         "reference/saber-beam-layers",
         "reference/saber-beam-template",
         "existing/vfx/gold-standby-aura-and-ground-circle",
@@ -26084,6 +26087,48 @@
       ],
       "sha256": "ffd649dcbda048983e36a5fa45af687617a9cb301e73cae1f3086fe99b93f091",
       "notes": "Private release timing study. The native sheet and mote region retain the visible provider mark."
+    },
+    {
+      "id": "reference/saber-release-r02-kra",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/saber-effects-r02.kra",
+      "name": "Rank S Saber · saber-effects-r02.kra",
+      "mediaType": "source-project",
+      "provider": "Krita",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "516b2e049af6bcaa4497b33b26a7486ea14084b326ed8a987001ba0faba65fa0",
+      "notes": "Private R02 effects study with retained provider marks. The native editor sources and render were reopened and verified."
+    },
+    {
+      "id": "reference/saber-release-r02-blend",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/saber-effects-r02.blend",
+      "name": "Rank S Saber · saber-effects-r02.blend",
+      "mediaType": "source-project",
+      "provider": "Blender",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "73535edac6a8187f54c5b99be2d38041b9735127abdfd22e330d875f5a5841ca",
+      "notes": "Private R02 effects study with retained provider marks. The native editor sources and render were reopened and verified."
+    },
+    {
+      "id": "reference/saber-release-r02-mp4",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/r02/saber-effects-r02.mp4",
+      "name": "Rank S Saber · saber-effects-r02.mp4",
+      "mediaType": "video",
+      "provider": "Blender",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "a70d41e28be724d17712f324a3b69af8753b9d53c38d780668b228e804e6f70d",
+      "notes": "Private R02 effects study with retained provider marks. The native editor sources and render were reopened and verified."
     },
     {
       "id": "reference/saber-beam-layers",

@@ -2285,6 +2285,19 @@ function addReferenceReuse() {
       notes: 'Private release timing study. The native sheet and mote region retain the visible provider mark.',
     });
   }
+  for (const [extension, provider, mediaType, sha256] of [
+    ['kra', 'Krita', 'source-project', '516b2e049af6bcaa4497b33b26a7486ea14084b326ed8a987001ba0faba65fa0'],
+    ['blend', 'Blender', 'source-project', '73535edac6a8187f54c5b99be2d38041b9735127abdfd22e330d875f5a5841ca'],
+    ['mp4', 'Blender', 'video', 'a70d41e28be724d17712f324a3b69af8753b9d53c38d780668b228e804e6f70d'],
+  ]) {
+    const filename = 'saber-effects-r02.' + extension;
+    addReuse({
+      id: 'reference/saber-release-r02-' + extension, path: '09_VFX/vfx-ultimate-beam-and-impact/r02/' + filename,
+      label: 'Rank S Saber · ' + filename, requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
+      provider, mediaType, sha256, status: 'historical-reference',
+      notes: 'Private R02 effects study with retained provider marks. The native editor sources and render were reopened and verified.',
+    });
+  }
   for (const [id, filename, editor, sha256] of [
     ['saber-beam-layers', 'gold-beam-layers-r01.kra', 'Krita', '2741e4d01fe40fac2fe5ef4605075678baa73477336924ca4842527b77894bef'],
     ['saber-beam-template', 'gold-beam-template-r01.blend', 'Blender', '7fa8e64c66682f60945d6d228e9082d57cddaa8e7ef3b6dd79c14f500a34c005'],

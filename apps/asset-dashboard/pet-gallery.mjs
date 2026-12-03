@@ -120,6 +120,11 @@ const releaseR02 = Object.fromEntries(Object.entries({
 }).map(([file, sha]) => [file, studySource('09_VFX/vfx-ultimate-beam-and-impact/r02/' + file + '.png', sha)]));
 
 function saberUltimateStudy(legacy) {
+  const r02Downloads = [
+    ['Krita R02', studySource('09_VFX/vfx-ultimate-beam-and-impact/r02/saber-effects-r02.kra', '516b2e049af6bcaa4497b33b26a7486ea14084b326ed8a987001ba0faba65fa0')],
+    ['Blender R02', studySource('09_VFX/vfx-ultimate-beam-and-impact/r02/saber-effects-r02.blend', '73535edac6a8187f54c5b99be2d38041b9735127abdfd22e330d875f5a5841ca')],
+    ['Xem bản render 1,5 giây', studySource('09_VFX/vfx-ultimate-beam-and-impact/r02/saber-effects-r02.mp4', 'a70d41e28be724d17712f324a3b69af8753b9d53c38d780668b228e804e6f70d')],
+  ].map(([label, href]) => `<a href="${href}">${label}</a>`).join(' · ');
   const aura = studySource('16_REVISIONS/vfx-golden-aura/r02-original.png', 'fbca36b8dc46e6f116307f1bdc1c4c564fca25e558bc726b09e17a87e16a0042');
   const glow = studySource('16_REVISIONS/vfx-sword-glow/r02-original.png', '289683491a7f469be788d47c76254650f2335958f3fba261e37dd5821071307c');
   const beam = studySource('09_VFX/vfx-ultimate-beam-and-impact/r01-original.png', '23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050');
@@ -134,7 +139,8 @@ function saberUltimateStudy(legacy) {
 <figure><video width="1280" height="720" muted playsinline preload="auto" src="${vortex}" aria-label="Phim tham khảo xoáy sáng"></video><figcaption>Phim tham khảo xoáy sáng · toàn khung gốc, 24 hình/giây. Lõi xoáy đặc dần ở đoạn giữa.</figcaption></figure></div>
 <div class="transport"><button id="play" disabled>Phát</button><button id="replay" disabled>Phát lại</button><label>Thời gian <input id="time" type="range" min="0" max="8" step="0.01" value="0" disabled></label><output id="clock" for="time">0.00 / 8.00 s</output></div>
 <p><a href="/?asset=reference/saber-beam-layers">Dự án Krita R01</a> · <a href="/?asset=reference/saber-beam-template">Template Blender R01</a></p>
-<p id="status" role="status">Đang tải nguồn…</p><p>Hai dải sáng từ mẫu R02 xoay và dâng quanh Saber khi tụ lực, rồi tan khi phóng. Viền kiếm dùng bản R02. ${legacy ? 'R01 dùng tấm Meshy; đuôi tia chạm mép trái.' : 'R02 dùng ba lớp RGBA riêng cho tia, va chạm và hạt tàn. Dấu của nhà cung cấp được giữ trên lớp hạt.'}</p><p>Nguồn R02 · <a href="${releaseR02['provider-original']}">Bản gốc 2752×1536</a> · <a href="${releaseR02['delivery-1920x1080']}">Bản 1920×1080</a></p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
+<p id="status" role="status">Đang tải nguồn…</p><p>Hai dải sáng từ mẫu R02 xoay và dâng quanh Saber khi tụ lực, rồi tan khi phóng. Viền kiếm dùng bản R02. ${legacy ? 'R01 dùng tấm Meshy; đuôi tia chạm mép trái.' : 'R02 dùng ba lớp RGBA riêng cho tia, va chạm và hạt tàn. Dấu của nhà cung cấp được giữ trên lớp hạt.'}</p><p>Nguồn R02 · <a href="${releaseR02['provider-original']}">Bản gốc 2752×1536</a> · <a href="${releaseR02['delivery-1920x1080']}">Bản 1920×1080</a></p>
+<p>Nguồn dựng R02 · ${r02Downloads}</p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
 }
 
 export async function servePetGallery(request, response, url, galleryRoot, coveragePath = process.env.COVERAGE_PATH ?? new URL('../../config/mvp-asset-coverage.json', import.meta.url)) {
