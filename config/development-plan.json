@@ -10526,12 +10526,12 @@
     {
       "id": "VL-175",
       "publishedBrowserRecruitment": {
-        "sourceRevision": "7ea2bdbb80e2590bfd64b78691281721d8da6e00",
+        "sourceRevision": "541673714231929e20a7c6c6265f670cb4183b55",
         "digest": "7db1bdd5e706e092e82f0e7d53ed0786f44e8fd22e1693ad474f4e87c23ee728",
         "entry": "pnpm play:browser:private-campaign <separate-profile> --recruitment",
-        "check": "48 authenticated route choices across six map groups in the private reviewed schema7 bundle; two Cinder routes cleared through three browser matches, Emberloom recruited once, Kilnback unlocked, no repeat first-clear grant. Full restart restored the guest, owned Pet, wallet and clears.",
-        "firstPlayEvidenceSha256": "190968019233fbbfe42befe533126fa3fe698e678c76bb0463cdf22fd6db0d95",
-        "restartEvidenceSha256": "7816e55a60029c59245a659eec6decc9da2b788ecf937b5aaaf4680eea397bf6",
+        "check": "48 authenticated route choices across six map groups in the private reviewed schema7 bundle; two Cinder routes cleared through three browser matches, Emberloom recruited once, Kilnback unlocked, no repeat first-clear grant. Injected read failures after settlement were recovered without repeating allocation or settlement. Full restart restored the guest, owned Pet, wallet and clears.",
+        "firstPlayEvidenceSha256": "ed8a29f14b0f36d726c717d7ed8fea198e9548b28dacedda6c9618040ca09f96",
+        "restartEvidenceSha256": "698c403beb6ac2c608dda30b70a8b0be2bd0d6a1c30a4389aa8397f48e708a6e",
         "remaining": "Qualify remaining routes and the separate schema6 Warden ladder. Four distinct attempts on the earned level-60 account, including a legal level-3 Artifact, ended in phase-one losses."
       },
       "privateBrowserEvolution": {
@@ -11491,7 +11491,7 @@
         "beamSourceSha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
         "deliveryState": "Private study. Beam tail touches source boundary; 1376x768 is below final delivery target. The original is revision-requested; the separate vortex film develops a dense core.",
         "evidence": "artifacts/rank-b-bellshade-20261203/saber-ultimate-batch/tools-and-playable.json",
-        "evidenceSha256": "518bf11f30b09ec92308de7bd0f5b6655c0e164489045695e89053044a40b7bd"
+        "evidenceSha256": "409b8041905ea8e93946b70a4c24e4fbe0ea3f371374231a37b0e5da7b19ee6b"
       },
       "mvpPetGalleryAndSaber": {
         "sourceRevision": "8f74fbd2fda1d67b41c9d99bb8b2ea53d00362ee",
