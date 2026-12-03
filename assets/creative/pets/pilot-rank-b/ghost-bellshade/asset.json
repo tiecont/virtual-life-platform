@@ -1,0 +1,30 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Bellshade · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Bellshade.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "0e3b25f9-2f0c-4b69-9165-e0628eb3622e",
+  "updatedAt": "2026-12-03T14:10:47.158Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ghost-bellshade"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Bellshade.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

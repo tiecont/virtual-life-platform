@@ -1,11 +1,17 @@
 {
-  "name": "Foamcurl Form I master (Awakened)",
-  "prompt": "Paint a clean 4:3 full-body studio master of Foamcurl Form I (Awakened, Lv 20), the published evolution of the same Water aquatic Pet from Tideglass Lagoon in Aetheria: Soulbound. Canonical Pet ID water-foamcurl, Form ID water-foamcurl-form-i. Identity lock — attach the approved base master and preserve this exact individual: Preserve the exact Foamcurl face, markings, material placement and aquatic silhouette shown in the image.. The face, anatomy, appendage count, body plan and colour anchors never change; only the published evolution layers grow. Published growth for this form: the pearl shell ridges thicken into a second layer, the side fin fan gains a second inner membrane in #A8F2DE, and the white collar ring widens slightly. Show one full-body three-quarter front view in a stable neutral hover with fins fanned clear of the torso on a uniform deep charcoal backdrop (#1A1E28) with one soft grounded contact shadow and generous margin. Three-value anime-fantasy rendering, upper-left key light, canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE), restrained warm neutral trim, silhouette readable at 128 px. Negative constraints: no redesign or new body plan, no extra limbs, no human face, no held weapon, no scenery, no second view, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/water-foamcurl-form-i\nRequirements: REQ-FORM-water-foamcurl-form-1 (Foamcurl Form I)\nPurpose: Foamcurl Form I master (Awakened) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/pilot/water-foamcurl.png (asset pets/pilot-rank-b/water-foamcurl) — Foamcurl approved base master: Exact base identity; preserve face, anatomy and materials\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/water-foamcurl\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, one full-body view, uniform #1A1E28 backdrop, no text.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Compare side by side with the previous form master at 100% and 128 px; confirm identity continuity and only the published growth layers; record the accepted sha256.\nAcceptance criteria:\n  - The same individual as the approved base master, with the published form growth and nothing else redesigned.\n  - Form I is distinguishable from the previous form at 128 px by silhouette or material, not only by colour.\n  - Face, appendage count, body plan and canonical palette remain unchanged.\n  - No extra limbs, human face, held weapon, scenery, text or watermark.\nReject if: A generic accessory mannequin, a redesigned body, an unreferenced new costume, identity drift from the base master, or missing published growth layers.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-foamcurl-form-i.png → assets/creative/pets/pilot-rank-b/water-foamcurl-form-i/image.png\nPriority: P1",
-  "revision": "97336aa5-8e9b-4806-80f1-e57695f146d1",
-  "updatedAt": "2026-12-01T13:15:08.367Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Foamcurl Form I master (Awakened)",
+  "prompt": "Paint a clean 4:3 full-body studio master of Foamcurl Form I (Awakened, Lv 20), the published evolution of the same Water aquatic Pet from Tideglass Lagoon in Aetheria: Soulbound. Canonical Pet ID water-foamcurl, Form ID water-foamcurl-form-i. Identity lock — attach the approved base master and preserve this exact individual: Follow the named gallery master after owner binding. The face, anatomy, appendage count, body plan and colour anchors never change; only the published evolution layers grow. Use the form design after the owner binds and approves its visual direction. Show one full-body three-quarter front view in a stable neutral hover with fins fanned clear of the torso on a uniform deep charcoal backdrop (#1A1E28) with one soft grounded contact shadow and generous margin. Three-value anime-fantasy rendering, upper-left key light, canonical Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE), restrained warm neutral trim, silhouette readable at 128 px. Negative constraints: no redesign or new body plan, no extra limbs, no human face, no held weapon, no scenery, no second view, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/water-foamcurl-form-i\nRequirements: REQ-FORM-water-foamcurl-form-1 (Foamcurl Form I)\nPurpose: Foamcurl Form I master (Awakened) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/pilot-rank-b/water-foamcurl/image.png (asset pets/pilot-rank-b/water-foamcurl) — Foamcurl approved base master: Exact base identity; preserve face, anatomy and materials\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/water-foamcurl\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, one full-body view, uniform #1A1E28 backdrop, no text.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Compare side by side with the previous form master at 100% and 128 px; confirm identity continuity and only the published growth layers; record the accepted sha256.\nAcceptance criteria:\n  - The same individual as the approved base master, with the published form growth and nothing else redesigned.\n  - Form I is distinguishable from the previous form at 128 px by silhouette or material, not only by colour.\n  - Face, appendage count, body plan and canonical palette remain unchanged.\n  - No extra limbs, human face, held weapon, scenery, text or watermark.\nReject if: A generic accessory mannequin, a redesigned body, an unreferenced new costume, identity drift from the base master, or missing published growth layers.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-foamcurl-form-i.png → assets/creative/pets/pilot-rank-b/water-foamcurl-form-i/image.png\nPriority: P1",
+  "revision": "c9d73201-46c4-4eb0-8c3a-ae40f9836ec2",
+  "updatedAt": "2026-12-03T14:10:46.924Z",
   "revisionHistory": [
     {
       "revision": "75f72e3f-b439-4e36-8a23-87061ee9eb15",
@@ -15,14 +21,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "97336aa5-8e9b-4806-80f1-e57695f146d1",
+      "updatedAt": "2026-12-01T13:15:08.367Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "96c9d5a1d6d8b7723850fee7d31433a5ba04f5c7ab119b04ba83d66db9d394c5",
+      "catalogPromptSha256": "96c9d5a1d6d8b7723850fee7d31433a5ba04f5c7ab119b04ba83d66db9d394c5",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "pets",
     "mediaType": "image",
@@ -41,10 +53,11 @@
     ],
     "references": [
       {
-        "path": "artifacts/asset-factory/01_REFERENCES/pilot/water-foamcurl.png",
+        "assetId": "pets/pilot-rank-b/water-foamcurl",
+        "path": "assets/creative/pets/pilot-rank-b/water-foamcurl/image.png",
         "label": "Foamcurl approved base master",
         "role": "Exact base identity; preserve face, anatomy and materials",
-        "assetId": "pets/pilot-rank-b/water-foamcurl"
+        "library": true
       }
     ],
     "workflowNotes": "Candidate kit: water-foamcurl-guard, water-foamcurl-tide-lance, water-foamcurl-foam-salve, water-foamcurl-tide-deep-current.",

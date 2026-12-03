@@ -1,11 +1,17 @@
 {
-  "name": "Foamcurl skill icon sheet (4 canonical Skills)",
-  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID water-foamcurl, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard water-foamcurl-guard (Guard) — water-foamcurl-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill water-foamcurl-tide-lance (Tide Lance) — water-foamcurl-tide-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature water-foamcurl-foam-salve (Foam Salve) — water-foamcurl-foam-salve (heal on lowest-ally: an inward restorative bloom at the affected ally); bottom-right Ultimate water-foamcurl-tide-deep-current (Tide Deep Current) — water-foamcurl-tide-deep-current (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/water-foamcurl-skills\nRequirements: REQ-SKILL-water-foamcurl-guard (Guard); REQ-SKILL-water-foamcurl-tide-lance (Tide Lance); REQ-SKILL-water-foamcurl-foam-salve (Foam Salve); REQ-SKILL-water-foamcurl-tide-deep-current (Tide Deep Current)\nPurpose: Foamcurl skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/pilot/water-foamcurl.png (asset pets/pilot-rank-b/water-foamcurl) — Foamcurl approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/water-foamcurl\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard water-foamcurl-guard; top-right Skill water-foamcurl-tide-lance; bottom-left Signature water-foamcurl-foam-salve; bottom-right Ultimate water-foamcurl-tide-deep-current.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Water palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-foamcurl-skills.png → assets/creative/pets/pilot-rank-b/water-foamcurl-skills/image.png\nPriority: P1",
-  "revision": "e2c09b29-4e2e-4151-8e64-ad1bfa73eca8",
-  "updatedAt": "2026-12-01T13:15:08.363Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Foamcurl skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID water-foamcurl, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard water-foamcurl-guard (Guard) — water-foamcurl-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill water-foamcurl-tide-lance (Tide Lance) — water-foamcurl-tide-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature water-foamcurl-foam-salve (Foam Salve) — water-foamcurl-foam-salve (heal on lowest-ally: an inward restorative bloom at the affected ally); bottom-right Ultimate water-foamcurl-tide-deep-current (Tide Deep Current) — water-foamcurl-tide-deep-current (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/water-foamcurl-skills\nRequirements: REQ-SKILL-water-foamcurl-guard (Guard); REQ-SKILL-water-foamcurl-tide-lance (Tide Lance); REQ-SKILL-water-foamcurl-foam-salve (Foam Salve); REQ-SKILL-water-foamcurl-tide-deep-current (Tide Deep Current)\nPurpose: Foamcurl skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/pilot-rank-b/water-foamcurl/image.png (asset pets/pilot-rank-b/water-foamcurl) — Foamcurl approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/water-foamcurl\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard water-foamcurl-guard; top-right Skill water-foamcurl-tide-lance; bottom-left Signature water-foamcurl-foam-salve; bottom-right Ultimate water-foamcurl-tide-deep-current.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Water palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-foamcurl-skills.png → assets/creative/pets/pilot-rank-b/water-foamcurl-skills/image.png\nPriority: P1",
+  "revision": "6a0c56be-9e67-4c17-95f2-4f6b7e0ae3a2",
+  "updatedAt": "2026-12-03T14:10:46.920Z",
   "revisionHistory": [
     {
       "revision": "e85cc8c5-d41f-4d5f-942f-1fd0605a0f6d",
@@ -19,14 +25,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "e2c09b29-4e2e-4151-8e64-ad1bfa73eca8",
+      "updatedAt": "2026-12-01T13:15:08.363Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "2baf36ccd65165bcbdd97ef0ff3cf8bffca8d48ce67180882be412c08be74962",
+      "catalogPromptSha256": "2baf36ccd65165bcbdd97ef0ff3cf8bffca8d48ce67180882be412c08be74962",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "pets",
     "mediaType": "image",
@@ -45,10 +57,11 @@
     ],
     "references": [
       {
-        "path": "artifacts/asset-factory/01_REFERENCES/pilot/water-foamcurl.png",
+        "assetId": "pets/pilot-rank-b/water-foamcurl",
+        "path": "assets/creative/pets/pilot-rank-b/water-foamcurl/image.png",
         "label": "Foamcurl approved identity master",
-        "role": "Exact identity authority; reproduce this individual in every frame",
-        "assetId": "pets/pilot-rank-b/water-foamcurl"
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
     "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",

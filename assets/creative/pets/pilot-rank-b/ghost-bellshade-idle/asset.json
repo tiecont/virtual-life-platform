@@ -1,11 +1,17 @@
 {
-  "name": "Bellshade battle idle loop (4 frames)",
-  "prompt": "Canonical Pet ID ghost-bellshade, Form ID base. Create a clean 2-by-2 four-frame seamless battle idle loop for Bellshade, Rank B map Pet, presentation Power Class B Ghost Pet from Lantern Necropolis in Aetheria: Soulbound. Identity lock — attach the approved identity master and reproduce that exact individual in every cell: Preserve the exact Bellshade face, markings, material placement and spectral silhouette shown in the image.. This is an animation of the approved master, not a new design or a generic body. Facing screen-right in three-quarter front view at a fixed battle scale. Frames read left-to-right, top-to-bottom: (1) neutral rest; (2) inhale or lift with the core rising about 2%; (3) peak breath with the crest or tail at its widest; (4) exhale returning to frame 1. Use weightless drift, trailing shroud, a fading lower body with no feet and quiet echo rings. Each of the four 512 px cells uses the same body scale, same palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) and the same bottom-centre ground anchor with 8% bottom padding and 6% side padding; no limb, wing, cloth or tail may cross a cell boundary. Use a uniform chroma-key magenta background (#FF00FF) with no shadows cast onto it, no grid lines, no dividers and no frame numbers. Three-value anime-fantasy rendering, upper-left key light, silhouette readable at 128 px. Negative constraints: no attack, guard, hit or defeat pose, no new costume, no human face, no held weapon, no scenery, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/ghost-bellshade-idle\nRequirements: REQ-PET-ghost-bellshade (Bellshade (ghost spectral))\nPurpose: Bellshade battle idle loop (4 frames) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/pilot/ghost-bellshade.png (asset pets/pilot-rank-b/ghost-bellshade) — Bellshade approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/ghost-bellshade\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px cells, chroma #FF00FF background, straight alpha after extraction, 6 fps seamless loop.\nBackground / alpha: uniform chroma-key magenta #FF00FF for alpha extraction\nProcessing after download: Slice into four 512 px cells; key #FF00FF at 6–12% tolerance; trim transparent padding uniformly; set pivot 50% width and 92% height; export 512 px source cells and 256 px runtime cells; verify frame 4 to frame 1 continuity.\nAcceptance criteria:\n  - Exactly four equal cells in a 2x2 grid, read left-to-right then top-to-bottom.\n  - All four frames show the same character at the same scale and palette as the approved master.\n  - Frame 4 returns cleanly to frame 1 with no pop in the crest, cloth or tail.\n  - No cell boundary contact, no grid, no cast shadow on the chroma field, no text.\nReject if: A new design or scale drift, a mixed-action sheet, non-looping frames, chroma spill inside the silhouette, grid lines, cropped limbs, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ghost-bellshade-idle.png → assets/creative/pets/pilot-rank-b/ghost-bellshade-idle/image.png\nPriority: P1",
-  "revision": "0477eb6a-e5d6-4b93-a8f7-389a47038166",
-  "updatedAt": "2026-12-01T13:20:42.430Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Bellshade battle idle loop (4 frames)",
+  "prompt": "Canonical Pet ID ghost-bellshade, Form ID base. Create a clean 2-by-2 four-frame seamless battle idle loop for Bellshade, Rank B map Pet, presentation Power Class B Ghost Pet from Lantern Necropolis in Aetheria: Soulbound. Identity lock — attach the approved identity master and reproduce that exact individual in every cell: Follow the named gallery master after owner binding. This is an animation of the approved master, not a new design or a generic body. Facing screen-right in three-quarter front view at a fixed battle scale. Frames read left-to-right, top-to-bottom: (1) neutral rest; (2) inhale or lift with the core rising about 2%; (3) peak breath with the crest or tail at its widest; (4) exhale returning to frame 1. Use weightless drift, trailing shroud, a fading lower body with no feet and quiet echo rings. Each of the four 512 px cells uses the same body scale, same palette (#241A3B, #6C4BD6, #B9A6F2, #7FEBD3) and the same bottom-centre ground anchor with 8% bottom padding and 6% side padding; no limb, wing, cloth or tail may cross a cell boundary. Use a uniform chroma-key magenta background (#FF00FF) with no shadows cast onto it, no grid lines, no dividers and no frame numbers. Three-value anime-fantasy rendering, upper-left key light, silhouette readable at 128 px. Negative constraints: no attack, guard, hit or defeat pose, no new costume, no human face, no held weapon, no scenery, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/ghost-bellshade-idle\nRequirements: REQ-PET-ghost-bellshade (Bellshade (ghost spectral))\nPurpose: Bellshade battle idle loop (4 frames) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/pilot-rank-b/ghost-bellshade/image.png (asset pets/pilot-rank-b/ghost-bellshade) — Bellshade approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/ghost-bellshade\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px cells, chroma #FF00FF background, straight alpha after extraction, 6 fps seamless loop.\nBackground / alpha: uniform chroma-key magenta #FF00FF for alpha extraction\nProcessing after download: Slice into four 512 px cells; key #FF00FF at 6–12% tolerance; trim transparent padding uniformly; set pivot 50% width and 92% height; export 512 px source cells and 256 px runtime cells; verify frame 4 to frame 1 continuity.\nAcceptance criteria:\n  - Exactly four equal cells in a 2x2 grid, read left-to-right then top-to-bottom.\n  - All four frames show the same character at the same scale and palette as the approved master.\n  - Frame 4 returns cleanly to frame 1 with no pop in the crest, cloth or tail.\n  - No cell boundary contact, no grid, no cast shadow on the chroma field, no text.\nReject if: A new design or scale drift, a mixed-action sheet, non-looping frames, chroma spill inside the silhouette, grid lines, cropped limbs, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ghost-bellshade-idle.png → assets/creative/pets/pilot-rank-b/ghost-bellshade-idle/image.png\nPriority: P1",
+  "revision": "ec94b65a-4a62-4a30-999e-88d982d94e9a",
+  "updatedAt": "2026-12-03T14:10:47.160Z",
   "revisionHistory": [
     {
       "revision": "0c927b05-3667-4649-b1b4-d30ffa6027ce",
@@ -24,14 +30,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "0477eb6a-e5d6-4b93-a8f7-389a47038166",
+      "updatedAt": "2026-12-01T13:20:42.430Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "1eb4da94f3becca4afcc57e1904410baab06dc5acd6d27819dab36f8eedd7501",
+      "catalogPromptSha256": "1eb4da94f3becca4afcc57e1904410baab06dc5acd6d27819dab36f8eedd7501",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "pets",
     "mediaType": "image",
@@ -50,10 +62,11 @@
     ],
     "references": [
       {
-        "path": "artifacts/asset-factory/01_REFERENCES/pilot/ghost-bellshade.png",
+        "assetId": "pets/pilot-rank-b/ghost-bellshade",
+        "path": "assets/creative/pets/pilot-rank-b/ghost-bellshade/image.png",
         "label": "Bellshade approved identity master",
-        "role": "Exact identity authority; reproduce this individual in every frame",
-        "assetId": "pets/pilot-rank-b/ghost-bellshade"
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
     "workflowNotes": "Only the idle loop lives here. Attacks, guard, skill, signature, ultimate and reactions live in the action atlas.",

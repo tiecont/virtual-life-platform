@@ -1,11 +1,17 @@
 {
-  "name": "Bellshade skill icon sheet (4 canonical Skills)",
-  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID ghost-bellshade, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard ghost-bellshade-guard (Guard) — ghost-bellshade-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill ghost-bellshade-shade-lance (Shade Lance) — ghost-bellshade-shade-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature ghost-bellshade-shade-phantom-grasp (Shade Phantom Grasp) — ghost-bellshade-shade-phantom-grasp (curse on boss: a persistent broken-seal mark on the opponent); bottom-right Ultimate ghost-bellshade-shade-void-walker (Shade Void Walker) — ghost-bellshade-shade-void-walker (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/ghost-bellshade-skills\nRequirements: REQ-SKILL-ghost-bellshade-guard (Guard); REQ-SKILL-ghost-bellshade-shade-lance (Shade Lance); REQ-SKILL-ghost-bellshade-shade-phantom-grasp (Shade Phantom Grasp); REQ-SKILL-ghost-bellshade-shade-void-walker (Shade Void Walker)\nPurpose: Bellshade skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/pilot/ghost-bellshade.png (asset pets/pilot-rank-b/ghost-bellshade) — Bellshade approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/ghost-bellshade\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard ghost-bellshade-guard; top-right Skill ghost-bellshade-shade-lance; bottom-left Signature ghost-bellshade-shade-phantom-grasp; bottom-right Ultimate ghost-bellshade-shade-void-walker.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Ghost palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ghost-bellshade-skills.png → assets/creative/pets/pilot-rank-b/ghost-bellshade-skills/image.png\nPriority: P1",
-  "revision": "d80e5c26-382a-4736-a34f-fa5c6a74eeb7",
-  "updatedAt": "2026-12-01T13:15:08.477Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Bellshade skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID ghost-bellshade, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard ghost-bellshade-guard (Guard) — ghost-bellshade-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill ghost-bellshade-shade-lance (Shade Lance) — ghost-bellshade-shade-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature ghost-bellshade-shade-phantom-grasp (Shade Phantom Grasp) — ghost-bellshade-shade-phantom-grasp (curse on boss: a persistent broken-seal mark on the opponent); bottom-right Ultimate ghost-bellshade-shade-void-walker (Shade Void Walker) — ghost-bellshade-shade-void-walker (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/pilot-rank-b/ghost-bellshade-skills\nRequirements: REQ-SKILL-ghost-bellshade-guard (Guard); REQ-SKILL-ghost-bellshade-shade-lance (Shade Lance); REQ-SKILL-ghost-bellshade-shade-phantom-grasp (Shade Phantom Grasp); REQ-SKILL-ghost-bellshade-shade-void-walker (Shade Void Walker)\nPurpose: Bellshade skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/pilot-rank-b/ghost-bellshade/image.png (asset pets/pilot-rank-b/ghost-bellshade) — Bellshade approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/pilot-rank-b/ghost-bellshade\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard ghost-bellshade-guard; top-right Skill ghost-bellshade-shade-lance; bottom-left Signature ghost-bellshade-shade-phantom-grasp; bottom-right Ultimate ghost-bellshade-shade-void-walker.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Ghost palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: ghost-bellshade-skills.png → assets/creative/pets/pilot-rank-b/ghost-bellshade-skills/image.png\nPriority: P1",
+  "revision": "4400ddf8-309b-463b-9441-7e3655051d7b",
+  "updatedAt": "2026-12-03T14:10:47.176Z",
   "revisionHistory": [
     {
       "revision": "3cf4efcd-7028-426b-9d8a-519e20403401",
@@ -19,14 +25,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "d80e5c26-382a-4736-a34f-fa5c6a74eeb7",
+      "updatedAt": "2026-12-01T13:15:08.477Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "bd760aaa4b9a8dd3883e2873137689bf5a4f7ad5433369f34576046d4549c673",
+      "catalogPromptSha256": "bd760aaa4b9a8dd3883e2873137689bf5a4f7ad5433369f34576046d4549c673",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "pets",
     "mediaType": "image",
@@ -45,10 +57,11 @@
     ],
     "references": [
       {
-        "path": "artifacts/asset-factory/01_REFERENCES/pilot/ghost-bellshade.png",
+        "assetId": "pets/pilot-rank-b/ghost-bellshade",
+        "path": "assets/creative/pets/pilot-rank-b/ghost-bellshade/image.png",
         "label": "Bellshade approved identity master",
-        "role": "Exact identity authority; reproduce this individual in every frame",
-        "assetId": "pets/pilot-rank-b/ghost-bellshade"
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
       }
     ],
     "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",

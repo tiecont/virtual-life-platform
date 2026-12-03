@@ -1,11 +1,17 @@
 {
-  "name": "Coalwhisk Form I master (Awakened)",
-  "prompt": "Paint a clean 4:3 full-body studio master of Coalwhisk Form I (Awakened, Lv 20), the published evolution of the same Fire centaur Pet from Cinder Terraces in Aetheria: Soulbound. Canonical Pet ID fire-coalwhisk, Form ID fire-coalwhisk-form-i. Identity lock — attach the approved base master and preserve this exact individual: The attached Coalwhisk design sheet is the sole reference for this exact individual's face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template. The face, anatomy, appendage count, body plan and colour anchors never change; only the published evolution layers grow. Published growth for this form: the kiln-ceramic body plates thicken by one layer, the coal-carrier harness gains a second ember-seal band, the furnace chest seam brightens to #FFD25E, and the whisker embers lengthen slightly. Show one full-body three-quarter front view in a neutral A-pose with feet at shoulder width, upper limbs 40 degrees clear of the ribs and the tail clear of the legs on a uniform deep charcoal backdrop (#1A1E28) with one soft grounded contact shadow and generous margin. Three-value anime-fantasy rendering, upper-left key light, canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E), restrained warm neutral trim, silhouette readable at 128 px. Negative constraints: no redesign or new body plan, no extra limbs, no human face, no held weapon, no scenery, no second view, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/fire-coalwhisk-form-i\nRequirements: REQ-FORM-fire-coalwhisk-form-1 (Coalwhisk Form I)\nPurpose: Coalwhisk Form I master (Awakened) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/fire-coalwhisk/image.png (asset pets/map-regular/fire-coalwhisk) — Coalwhisk approved base master: Exact base identity; preserve face, anatomy and materials\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/fire-coalwhisk\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, one full-body view, uniform #1A1E28 backdrop, no text.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Compare side by side with the previous form master at 100% and 128 px; confirm identity continuity and only the published growth layers; record the accepted sha256.\nAcceptance criteria:\n  - The same individual as the approved base master, with the published form growth and nothing else redesigned.\n  - Form I is distinguishable from the previous form at 128 px by silhouette or material, not only by colour.\n  - Face, appendage count, body plan and canonical palette remain unchanged.\n  - No extra limbs, human face, held weapon, scenery, text or watermark.\nReject if: A generic accessory mannequin, a redesigned body, an unreferenced new costume, identity drift from the base master, or missing published growth layers.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-coalwhisk-form-i.png → assets/creative/pets/map-regular/fire-coalwhisk-form-i/image.png\nPriority: P1",
-  "revision": "e38fb103-df8e-431e-ac81-7c97e072d535",
-  "updatedAt": "2026-12-01T13:15:08.321Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Coalwhisk Form I master (Awakened)",
+  "prompt": "Paint a clean 4:3 full-body studio master of Coalwhisk Form I (Awakened, Lv 20), the published evolution of the same Fire centaur Pet from Cinder Terraces in Aetheria: Soulbound. Canonical Pet ID fire-coalwhisk, Form ID fire-coalwhisk-form-i. Identity lock — attach the approved base master and preserve this exact individual: Follow the named gallery master after owner binding. The face, anatomy, appendage count, body plan and colour anchors never change; only the published evolution layers grow. Use the form design after the owner binds and approves its visual direction. Show one full-body three-quarter front view in a neutral A-pose with feet at shoulder width, upper limbs 40 degrees clear of the ribs and the tail clear of the legs on a uniform deep charcoal backdrop (#1A1E28) with one soft grounded contact shadow and generous margin. Three-value anime-fantasy rendering, upper-left key light, canonical Fire palette (#4A1410, #D8332A, #FF7A3D, #FFD25E), restrained warm neutral trim, silhouette readable at 128 px. Negative constraints: no redesign or new body plan, no extra limbs, no human face, no held weapon, no scenery, no second view, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/fire-coalwhisk-form-i\nRequirements: REQ-FORM-fire-coalwhisk-form-1 (Coalwhisk Form I)\nPurpose: Coalwhisk Form I master (Awakened) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/fire-coalwhisk/image.png (asset pets/map-regular/fire-coalwhisk) — Coalwhisk approved base master: Exact base identity; preserve face, anatomy and materials\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/fire-coalwhisk\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, one full-body view, uniform #1A1E28 backdrop, no text.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Compare side by side with the previous form master at 100% and 128 px; confirm identity continuity and only the published growth layers; record the accepted sha256.\nAcceptance criteria:\n  - The same individual as the approved base master, with the published form growth and nothing else redesigned.\n  - Form I is distinguishable from the previous form at 128 px by silhouette or material, not only by colour.\n  - Face, appendage count, body plan and canonical palette remain unchanged.\n  - No extra limbs, human face, held weapon, scenery, text or watermark.\nReject if: A generic accessory mannequin, a redesigned body, an unreferenced new costume, identity drift from the base master, or missing published growth layers.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-coalwhisk-form-i.png → assets/creative/pets/map-regular/fire-coalwhisk-form-i/image.png\nPriority: P1",
+  "revision": "83c05d65-44e3-41fe-b937-756234007d78",
+  "updatedAt": "2026-12-03T14:10:46.786Z",
   "revisionHistory": [
     {
       "revision": "2de8bfe7-662d-4be1-b75f-05c8142356ae",
@@ -19,14 +25,20 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "e38fb103-df8e-431e-ac81-7c97e072d535",
+      "updatedAt": "2026-12-01T13:15:08.321Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5767692ec94ee7dfcfff6ae5bbcf224c5b60a17421fd57973ab083200f625611",
+      "catalogPromptSha256": "5767692ec94ee7dfcfff6ae5bbcf224c5b60a17421fd57973ab083200f625611",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "pets",
     "mediaType": "image",

@@ -32,7 +32,6 @@ const reportOnly = process.argv.includes('--report');
 const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
 const exists = file => existsSync(file);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const clean = value => value.replace(/ +/g, ' ').replace(/ ?\n ?/g, '\n').trim();
 
 const roster = await readJson(path.join(root, 'specs/pet-arena/wave-a-canonical-roster-v1.json'));
 const functional = await readJson(path.join(root, 'config/gameplay/arena8-coop-functional-v2.candidate.json'));
@@ -145,37 +144,16 @@ function legacyArt(record) {
   return art;
 }
 
-function firstSentenceAfter(text, marker) {
-  const index = text.indexOf(marker);
-  if (index < 0) return null;
-  const rest = text.slice(index + marker.length);
-  const match = rest.match(/^([\s\S]+?)\.\s+(?:Pose|Stage|Present|Compose|Set|Keep|Frame|Render|Use|Paint|Make|Show|Depict|Arrange|Present)/);
-  if (match) return clean(match[1]);
-  return clean(rest.split(/\.\s/)[0]);
-}
-
-/** Individual design authority sentence for a Pet, with no race-base language. */
-function identityDescriptor(pet, record) {
-  const art = legacyArt(record) ?? '';
-  const design = firstSentenceAfter(art, 'Design ');
-  if (design) return design.replace(/\bUsing the attached [^.]+?\.\s*/i, '').replace(/^an? /i, m => m);
-  const depict = firstSentenceAfter(art, 'Depict ');
-  if (depict) return depict;
-  const signature = firstSentenceAfter(art, 'Depict its upper body and signature silhouette clearly: ');
-  if (signature) return signature;
-  const afterLocation = art.split(/Aetheria: Soulbound\.\s+/)[1];
-  if (afterLocation) {
-    const sentence = clean(afterLocation.split(/\.\s/)[0]);
-    if (sentence.length > 20) return sentence.replace(/^Preserve (its )?(exact )?/i, '');
-  }
-  return null;
-}
-
-const PILOT_IDS = new Set(['water-foamcurl', 'ghost-bellshade']);
+const GALLERY = 'artifacts/private-workspace/mvp-wave1/review-all.html';
+const MISSING_IDENTITY = 'blocked-missing-gallery-identity';
+const PILOT_BASES = new Map([
+  ['water-foamcurl', { plan: 'aquatic', sha256: '73d9663e90c7dd71e3e09180b46776b637c5a10fa11eff76707d2aa626cd00b5' }],
+  ['ghost-bellshade', { plan: 'spectral', sha256: 'b34701fac3c6bb8c6623a76c4571160eddc2a32d1b2652854b0c22a87dc4390f' }],
+]);
 
 function petGroup(pet) {
   if (pet.sourceCategory === 'dragon_family' || pet.sourceCategory === 'bird_family') return 'families';
-  if (PILOT_IDS.has(pet.id)) return 'pilot-rank-b';
+  if (PILOT_BASES.has(pet.id)) return 'pilot-rank-b';
   if (pet.sourceCategory === 'standard_gacha') return 'standard-s';
   return 'map-regular';
 }
@@ -185,7 +163,6 @@ function petFolder(pet) {
   return pet.id;
 }
 
-const lore = new Map((await readJson(path.join(root, 'specs/pet-arena/design/pet-lore-design-240.json'))).pets.map(pet => [pet.id, pet]));
 const activePets = roster.pets.filter(pet => pet.rosterState === 'ACTIVE');
 const petByCreativeId = new Map(activePets.map(pet => [pet.id, pet]));
 const wardens = activePets.filter(p => p.sourceCategory === 'map_legendary');
@@ -298,7 +275,7 @@ function addJob(job) {
     name: job.name,
     category: job.category,
     mediaType: job.mediaType ?? 'image',
-    provider: job.provider ?? providerFor(job.mediaType ?? 'image'),
+    provider: job.status === MISSING_IDENTITY ? null : job.provider ?? providerFor(job.mediaType ?? 'image'),
     priority: job.priority ?? 'P2',
     status: job.status ?? 'required-generation',
     requirementIds: job.requirementIds,
@@ -401,9 +378,6 @@ function exactPath(referencePath) {
   if (referencePath.startsWith('01_REFERENCES/') || /^(0[4-9]|1[0-6])_/.test(referencePath)) {
     return 'artifacts/asset-factory/' + referencePath;
   }
-  if (referencePath.startsWith('02_PET_DESIGN/')) {
-    return 'artifacts/pet-design-images/batch-v1/images/' + referencePath.slice('02_PET_DESIGN/'.length);
-  }
   return referencePath;
 }
 
@@ -477,126 +451,48 @@ function poseOf(pet) {
 // Pet production jobs
 // ---------------------------------------------------------------------------
 
-const identityByPet = new Map();
 
 function identityId(pet) {
   return 'pets/' + petGroup(pet) + '/' + petFolder(pet);
 }
 
-async function buildIdentity(pet) {
+function buildIdentity(pet) {
   const id = identityId(pet);
-  const reusable = pet.sourceCategory !== 'map_regular' || PILOT_IDS.has(pet.id);
-  const candidates = reusable
-    ? [id + '-portrait', id + '-card-portrait', id + '-skills', id, id + '-anim-sheet']
-    : [id, id + '-portrait', id + '-anim-sheet', id + '-skills'];
-  let record = null;
-  let descriptor = null;
-  for (const candidate of candidates) {
-    record = await loadLegacy(candidate);
-    descriptor = identityDescriptor(pet, record);
-    if (descriptor) break;
-  }
-  if (reusable) descriptor = 'Preserve the exact ' + pet.name + ' face, markings, material placement and ' + bodyPlanOf(pet) + ' silhouette shown in the image.';
-  if (!descriptor) descriptor = lore.get(pet.id)?.visualConstraints.canonical.silhouette;
-  if (!descriptor) throw new Error('No identity descriptor for ' + pet.id + ' at ' + id);
-  const map = mapOf(pet);
-  const element = elementOf(pet);
-  const designSheet = pet.sourceCategory === 'map_regular' && !PILOT_IDS.has(pet.id)
-    ? '02_PET_DESIGN/' + pet.element + '-' + pet.name.toLowerCase() + '.png'
-    : null;
-
-  let status = 'required-generation';
-  let references = [];
-  let dependsOn = [];
-  let identityRef = null;
-
-  if (pet.sourceCategory === 'dragon_family') {
-    status = 'approved-reuse';
-    identityRef = '01_REFERENCES/wave1-v3/' + pet.id + '.png';
-  } else if (pet.sourceCategory === 'bird_family') {
-    status = 'approved-reuse';
-    identityRef = '01_REFERENCES/wave1-v3/' + pet.id + '.png';
-  } else if (pet.sourceCategory === 'standard_gacha') {
-    status = 'approved-reuse';
-    identityRef = '01_REFERENCES/wave1-v2/standard-' + pet.name.toLowerCase() + '.png';
-  } else if (PILOT_IDS.has(pet.id)) {
-    status = 'approved-reuse';
-    identityRef = '01_REFERENCES/pilot/' + pet.id + '.png';
-  } else {
-    references = [await archiveRef(designSheet, pet.name + ' design sheet', 'Sole identity reference for this exact individual; not a layout template')];
-  }
-
-  const identity = {
-    id,
-    petId: pet.id,
-    pet,
-    status,
-    identityRef,
-    descriptor,
-    references,
-    dependsOn,
-  };
-  identityByPet.set(pet.id, identity);
-
-  if (status === 'approved-reuse') {
-    const binding = addReuse({
-      id,
-      path: identityRef,
-      label: pet.name + ' approved identity master',
-      requirementIds: ['REQ-PET-' + pet.id],
-      mediaType: 'image',
-      sha256: pet.concept?.sha256,
-      status: pet.concept?.ownerDecision === 'APPROVED' ? 'approved-reuse' : 'reuse-review',
-      notes: 'Existing source-traced individual concept. Confirm identity acceptance once before derivatives. Rights remain a separate gate.',
+  const requirementIds = ['REQ-PET-' + pet.id];
+  if (pet.sourceCategory === 'map_regular') {
+    const pilot = PILOT_BASES.get(pet.id);
+    if (pilot) {
+      addReuse({
+        id: 'reference/base-rig-' + pilot.plan,
+        path: 'artifacts/private-workspace/mvp-wave1/concepts-v2/base-' + pilot.plan + '.png',
+        label: pet.name + ' private pilot · shared ' + pilot.plan + ' morphology',
+        requirementIds, mediaType: 'image', sha256: pilot.sha256,
+        status: 'historical-reference', presentationRole: 'shared-morphology',
+        provider: 'Wave 1 review gallery',
+        notes: 'Shared race base retained for the private pilot. Named identity requires a separate owner binding.',
+      });
+    }
+    addJob({
+      id, name: pet.name + ' · gallery identity required', category: 'pets', requirementIds,
+      priority: pilot || pet.id === 'fire-coalwhisk' ? 'P1' : 'P2',
+      status: MISSING_IDENTITY, provider: null,
+      statusNote: 'The review gallery has no individual identity entry for ' + pet.name + '.',
+      ownerDecision: 'Bind this named Pet to an individual gallery entry before producing its artwork.',
     });
-    identity.binding = binding;
-    return identity;
+    return { id, descriptor: 'Follow the named gallery master after owner binding' };
   }
 
-  const art = [
-    'Canonical Pet ID ' + pet.id + ', Form ID base. Paint a clean 4:3 single-view studio identity master for ' + pet.name + ', ' + rankLabel(pet) + ' ' + element.name + ' ' + bodyPlanOf(pet) + ' Pet native to ' + map.name + ' in Aetheria: Soulbound.',
-    'The attached ' + pet.name + ' design sheet is the sole reference for this exact individual\'s face, markings, anatomy, appendage count, costume layers, materials and colour placement; it is a reference sheet, not a layout, pose or composition template.',
-    descriptor + '.',
-    'Show one full-body three-quarter front view in ' + poseOf(pet) + ', on a uniform deep charcoal backdrop (#1A1E28) with one soft grounded contact shadow and generous empty margin on all four sides.',
-    'Use three-value anime-fantasy rendering with an upper-left key light, crisp painted edges and a silhouette readable at 128 px, using the canonical ' + element.name + ' palette (' + element.palette.join(', ') + ').',
-    pet.presentationPowerClass === 'S'
-      ? 'Allow restrained S-class craftsmanship and small #E9C46A gold accents, but keep them subordinate to the face and elemental silhouette.'
-      : 'Keep craftsmanship at ' + (pet.presentationPowerClass === 'A' ? 'A-class' : 'B-class') + ' level with no royal S-class gold crown trim.',
-    'No second view, no callout circles, no annotation arrows, no habitat vignette, no text. Negative constraints: no generic race-base body, no redesign or recolour, no human face or bare human skin, no held weapon, no environment scenery, no watermark.',
-  ].join(' ');
-
-  addJob({
-    id,
-    name: pet.name + ' identity master (' + element.name + ' ' + bodyPlanOf(pet) + ')',
-    category: 'pets',
-    mediaType: 'image',
-    priority: pet.id === 'fire-coalwhisk' ? 'P1' : 'P2',
-    status: 'required-generation',
-    requirementIds: ['REQ-PET-' + pet.id],
-    references,
-    aspectRatio: '4:3',
-    resolution: '1536x1152',
-    background: 'uniform deep charcoal #1A1E28 studio backdrop',
-    palette: [...paletteOf(pet), '#1A1E28'],
-    art,
-    outputContract: '1536x1152 PNG, sRGB 8-bit, single full-body view, uniform #1A1E28 backdrop, no text or watermark.',
-    processing: 'Inspect at 100% and at 128 px; confirm the design-sheet identity, appendage count and palette; export a review crop and the full plate; record the sha256 of the accepted file before marking approved.',
-    acceptance: [
-      'Matches the attached design sheet for face, markings, anatomy, appendage count, costume layers and colour placement.',
-      'Exactly one full-body three-quarter view on a clean #1A1E28 studio field with a soft contact shadow.',
-      'Silhouette reads at 128 px and the palette matches the canonical ' + element.name + ' set.',
-      'No generic race-base body, no human face, no held weapon, no scenery, no text.',
-    ],
-    rejection: 'Identity drift or redesign, a generic race-base body, extra or missing limbs, another view or callout sheet, scenery, text, watermark, or a palette that ignores the canonical element set.',
-    styleLock: 'Luminous Tamer · ' + element.name + ' identity master',
-    workflowNotes: 'Owner approval of this master is required before portrait, idle, action atlas or skill icons are produced. Record the approval in the dashboard review panel; S3 sync is not approval.',
-    priorityReason: 'Identity anchor',
-    statusNote: 'Dependents remain blocked until this master is owner-approved.',
+  const identityRef = pet.sourceCategory === 'standard_gacha'
+    ? '01_REFERENCES/wave1-v2/standard-' + pet.name.toLowerCase() + '.png'
+    : '01_REFERENCES/wave1-v3/' + pet.id + '.png';
+  addReuse({
+    id, path: identityRef, label: pet.name + ' approved identity master', requirementIds,
+    mediaType: 'image', sha256: pet.concept?.sha256,
+    status: pet.concept?.ownerDecision === 'APPROVED' ? 'approved-reuse' : 'reuse-review',
+    notes: 'Existing source-traced individual concept. Confirm identity acceptance once before derivatives. Rights remain a separate gate.',
   });
-
-  return identity;
+  return { id, identityRef, descriptor: 'Preserve the exact ' + pet.name + ' face, markings, material placement and ' + bodyPlanOf(pet) + ' silhouette shown in the image.' };
 }
-
 
 function skillBindingLine(skills) {
   const slots = [
@@ -643,7 +539,7 @@ async function buildPetDependents(pet, identity) {
     'Collection, party portrait and generic Ultimate cut-in use a crop of the approved identity master. Keep its full-body original.';
 
   // Keep a bespoke idle for the pilot and upper presentation classes.
-  if (PILOT_IDS.has(pet.id) || pet.presentationPowerClass === 'S') {
+  if (PILOT_BASES.has(pet.id) || pet.presentationPowerClass === 'S') {
   const idleArt = [
     'Canonical Pet ID ' + pet.id + ', Form ID base. Create a clean 2-by-2 four-frame seamless battle idle loop for ' + pet.name + ', ' + rankLabel(pet) + ' ' + element.name + ' Pet from ' + mapLabel + ' in Aetheria: Soulbound.',
     'Identity lock — attach the approved identity master and reproduce that exact individual in every cell: ' + identity.descriptor + '. This is an animation of the approved master, not a new design or a generic body.',
@@ -657,7 +553,7 @@ async function buildPetDependents(pet, identity) {
     id: base + '-idle',
     name: pet.name + ' battle idle loop (4 frames)',
     category: 'pets',
-    priority: PILOT_IDS.has(pet.id) ? 'P1' : 'P2',
+    priority: PILOT_BASES.has(pet.id) ? 'P1' : 'P2',
     status: identity.paused ? 'paused-owner-direction' : 'required-generation',
     requirementIds: ['REQ-PET-' + pet.id],
     dependsOn,
@@ -684,7 +580,7 @@ async function buildPetDependents(pet, identity) {
   characterClips({
     base, pet, formId: 'base', skills, requirementId: 'REQ-PET-' + pet.id,
     identityReference, description: identity.descriptor,
-    priority: PILOT_IDS.has(pet.id) ? 'P1' : 'P2', paused: identity.paused,
+    priority: PILOT_BASES.has(pet.id) ? 'P1' : 'P2', paused: identity.paused,
   });
 
   // ---- Skill icons ---------------------------------------------------------
@@ -700,7 +596,7 @@ async function buildPetDependents(pet, identity) {
     id: base + '-skills',
     name: pet.name + ' skill icon sheet (4 canonical Skills)',
     category: 'pets',
-    priority: PILOT_IDS.has(pet.id) ? 'P1' : 'P2',
+    priority: PILOT_BASES.has(pet.id) ? 'P1' : 'P2',
     status: identity.paused ? 'paused-owner-direction' : 'required-generation',
     requirementIds: [
       'REQ-SKILL-' + skills.guard,
@@ -804,9 +700,7 @@ function characterClips({ base, pet, formId, skills, requirementId, identityRefe
         'Draw sprite animation frames for Aetheria: Soulbound Pet ID ' + pet.id + ', Form ID ' + formId + '. Catalog rank ' + pet.catalogRank + ', acquisition rarity ' + pet.summonRarity + ', presentation class ' + pet.presentationPowerClass + '. Reproduce exactly the attached approved form master. ' + description,
         'Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and ' + motionOf(pet) + '. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell.',
         layout, timing, ATLAS_REVIEW,
-        pet.id === 'water-foamcurl' ? 'Keep the shell rigid. On Tide Lance drive nose-first out of a narrow fin tuck. On Foam Salve open both fins with a gentle rise and hold the shell steady. On Deep Current unwind from a low tilt into a broad fin sweep. For evolved skills follow the exact form row and approved anatomy.' :
-          pet.id === 'ghost-bellshade' ? 'Keep mask and crown fixed. Lead Shade Lance with the tilted bell, close the existing folds with Phantom Grasp, and elevate the bell before letting the shroud open downward on Void Walker.' :
-            'Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette.',
+        'Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette.',
         'Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.',
       ].join(' '),
       outputContract: layout + ' Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.',
@@ -821,46 +715,16 @@ function characterClips({ base, pet, formId, skills, requirementId, identityRefe
 // Published evolution forms (Coalwhisk, Foamcurl)
 // ---------------------------------------------------------------------------
 
-const FORM_VISUALS = {
-  'fire-coalwhisk': [
-    {
-      roman: 'I',
-      label: 'Awakened',
-      visual: 'the kiln-ceramic body plates thicken by one layer, the coal-carrier harness gains a second ember-seal band, the furnace chest seam brightens to #FFD25E, and the whisker embers lengthen slightly',
-    },
-    {
-      roman: 'II',
-      label: 'Ascendant',
-      visual: 'a paired ember-vent mantle rises over the shoulders, the foreleg bracers become sculpted basalt-and-ember guards, two floating cinder embers orbit the furnace chest core, and restrained #E9C46A gold seams appear at the mantle edge',
-    },
-    {
-      roman: 'III',
-      label: 'Mythic',
-      visual: 'a full cinder regalia with a three-point obsidian crown, layered ember-silk banners at the hips, three floating cinder halos at shoulder height, and a brighter white-gold furnace core behind the chest',
-    },
-  ],
-  'water-foamcurl': [
-    {
-      roman: 'I',
-      label: 'Awakened',
-      visual: 'the pearl shell ridges thicken into a second layer, the side fin fan gains a second inner membrane in #A8F2DE, and the white collar ring widens slightly',
-    },
-    {
-      roman: 'II',
-      label: 'Ascendant',
-      visual: 'riptide fin-blades extend from the forearms, a curved bulwark shell plate rises over the back, and two slow tide rings orbit the body in #40C9E8',
-    },
-    {
-      roman: 'III',
-      label: 'Mythic',
-      visual: 'an abyssal tide mantle with three floating tide rings, a deep-sea pearl core visible through a translucent shell window, and restrained white-gold trim at the collar',
-    },
-  ],
-};
+const FORM_PETS = new Set(['fire-coalwhisk', 'water-foamcurl']);
+const PUBLISHED_FORM_LABELS = [
+  { roman: 'I', label: 'Awakened' },
+  { roman: 'II', label: 'Ascendant' },
+  { roman: 'III', label: 'Mythic' },
+];
 
 async function buildPublishedForms(pet, identity) {
-  const forms = FORM_VISUALS[pet.id];
-  if (!forms) return;
+  if (!FORM_PETS.has(pet.id)) return;
+  const forms = PUBLISHED_FORM_LABELS;
   const base = identity.id;
   const element = elementOf(pet);
   const skillsByForm = [0, 1, 2].map(index => formSkills(pet.id, index));
@@ -873,16 +737,14 @@ async function buildPublishedForms(pet, identity) {
     const dependsOn = [masterByForm[index]];
     const references = [
       index === 0
-        ? (identity.status === 'approved-reuse'
-          ? await archiveRef(identity.identityRef, pet.name + ' approved base master', 'Exact base identity; preserve face, anatomy and materials', identity.id)
-          : masterRef(identity.id, pet.name + ' approved base master', 'Exact base identity; preserve face, anatomy and materials'))
+        ? masterRef(identity.id, pet.name + ' approved base master', 'Exact base identity; preserve face, anatomy and materials')
         : masterRef(masterByForm[index], pet.name + ' Form ' + forms[index - 1].roman + ' approved master', 'Immediate previous published form; build this form from it'),
     ];
 
     const art = [
       'Paint a clean 4:3 full-body studio master of ' + pet.name + ' Form ' + form.roman + ' (' + form.label + ', Lv ' + [20, 40, 60][index] + '), the published evolution of the same ' + element.name + ' ' + bodyPlanOf(pet) + ' Pet from ' + mapNameOf(pet) + ' in Aetheria: Soulbound.',
       'Canonical Pet ID ' + pet.id + ', Form ID ' + skillsByForm[index].id + '. Identity lock — attach ' + (index > 0 ? 'the approved immediately previous form master' : 'the approved base master') + ' and preserve this exact individual: ' + identity.descriptor + '. The face, anatomy, appendage count, body plan and colour anchors never change; only the published evolution layers grow.',
-      'Published growth for this form: ' + form.visual + '.',
+      'Use the form design after the owner binds and approves its visual direction.',
       'Show one full-body three-quarter front view in ' + poseOf(pet) + ' on a uniform deep charcoal backdrop (#1A1E28) with one soft grounded contact shadow and generous margin.',
       'Three-value anime-fantasy rendering, upper-left key light, canonical ' + element.name + ' palette (' + element.palette.join(', ') + '), restrained ' + (index === 2 ? '#E9C46A' : 'warm neutral') + ' trim, silhouette readable at 128 px.',
       'Negative constraints: no redesign or new body plan, no extra limbs, no human face, no held weapon, no scenery, no second view, no text, no watermark.',
@@ -918,7 +780,7 @@ async function buildPublishedForms(pet, identity) {
     const formKit = skillsByForm[index];
     requirementById.get(requirementId).notes = 'Use the exact form master crop for collection. Use the neutral pose from its physical clips as the idle hold, with a shared low-amplitude breathing/float loop. The shared form-change effect swaps to the new art only on the committed transition.';
     const formRef = masterRef(id, pet.name + ' Form ' + form.roman + ' approved master', 'Exact identity and regalia for every frame');
-    characterClips({ base: id, pet, formId: formKit.id, skills: formKit, requirementId, identityReference: formRef, description: form.visual, priority: 'P1' });
+    characterClips({ base: id, pet, formId: formKit.id, skills: formKit, requirementId, identityReference: formRef, description: 'Use the approved form design.', priority: 'P1' });
     const baseKit = skillsOf(allKits, pet.id);
     const changedSlots = ['skill', 'signature', 'ultimate'].filter(slot => formKit[slot] !== baseKit[slot]);
     if (!changedSlots.length) continue;
@@ -2330,13 +2192,14 @@ async function buildVideo() {
     ['video/pilot-bellshade-duel-action-previs', 'Bellshade private duel action previs', 'REQ-PET-ghost-bellshade', 'P1'],
   ];
   for (const [id, name, requirement, priority] of previs) {
-    const record = await loadLegacy(id);
-    const art = legacyArt(record);
+    const pilotId = requirement.startsWith('REQ-PET-') ? requirement.slice('REQ-PET-'.length) : null;
+    const art = pilotId
+      ? 'Use the owner-bound named gallery master for this private fixed-camera duel study. Show a short idle, anticipation, contact and recovery at the same battle scale throughout.'
+      : legacyArt(await loadLegacy(id));
     if (!art) throw new Error('Missing video art for ' + id);
-    const refs = [];
-    if (id.includes('gold')) refs.push(await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Owner Saber benchmark', 'Internal composition and effect benchmark', 'reference/combat-composition'));
-    if (id.includes('foamcurl')) refs.push(await archiveRef('01_REFERENCES/pilot/water-foamcurl.png', 'Foamcurl approved master', 'Exact identity for every frame', id.includes('foamcurl') ? 'pets/pilot-rank-b/water-foamcurl' : 'pets/pilot-rank-b/ghost-bellshade'));
-    if (id.includes('bellshade')) refs.push(await archiveRef('01_REFERENCES/pilot/ghost-bellshade.png', 'Bellshade approved master', 'Exact identity for every frame', id.includes('foamcurl') ? 'pets/pilot-rank-b/water-foamcurl' : 'pets/pilot-rank-b/ghost-bellshade'));
+    const refs = pilotId
+      ? [masterRef('pets/pilot-rank-b/' + pilotId, 'Owner-approved named Pet master')]
+      : [await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Owner Saber benchmark', 'Internal composition and effect benchmark', 'reference/combat-composition')];
     addJob({
       id,
       name,
@@ -2467,6 +2330,9 @@ function addRuntimeRequirements() {
 // ---------------------------------------------------------------------------
 
 function composePrompt(job) {
+  if (job.status === MISSING_IDENTITY) {
+    return [job.statusNote, 'Gallery: ' + GALLERY, job.ownerDecision, 'Shared morphology and prior drafts are insufficient for named identity production.'].join('\n');
+  }
   if (job.status === 'reuse-only') {
     return [
       'REUSE CONTRACT', 'Asset ID: ' + job.id, job.art, job.outputContract,
@@ -2529,7 +2395,7 @@ function composePrompt(job) {
 // Validation and coverage
 // ---------------------------------------------------------------------------
 
-const STATUSES = new Set(['required-generation', 'approved-reuse', 'optional-enhancement', 'blocked-owner-decision', 'blocked-dependency', 'blocked-provider-capability', 'blocked-atlas-qualification', 'reuse-only', 'paused-owner-direction', 'out-of-scope']);
+const STATUSES = new Set([MISSING_IDENTITY, 'required-generation', 'approved-reuse', 'optional-enhancement', 'blocked-owner-decision', 'blocked-dependency', 'blocked-provider-capability', 'blocked-atlas-qualification', 'reuse-only', 'paused-owner-direction', 'out-of-scope']);
 const CATEGORY_ORDER = ['pets', 'bosses', 'maps', 'ui', 'brand', 'vfx', 'items', 'sfx', 'audio', 'video'];
 
 function validate() {
@@ -2545,15 +2411,19 @@ function validate() {
   }
 
   for (const job of jobs) {
-    if (!job.art || job.art.length < 120) problems.push('Missing art: ' + job.id);
-    const prompt = composePrompt(job);
-    if (job.status !== 'reuse-only' && prompt.length < 700) problems.push('Prompt too short (' + prompt.length + '): ' + job.id);
-    if (prompt.length > 25000) problems.push('Prompt too long (' + prompt.length + '): ' + job.id);
-    const routeMarkers = job.status === 'reuse-only' ? ['REUSE CONTRACT', 'Source:', 'Audition:']
-      : job.mediaType === 'audio' ? ['PRODUCTION CONTRACT', 'Technical output:', 'Duration:']
-      : ['PRODUCTION CONTRACT', 'References (attach exactly these'];
-    for (const marker of [...routeMarkers, 'Asset ID:', 'Acceptance criteria:', 'Reject if:', 'Priority:']) {
-      if (!prompt.includes(marker)) problems.push('Prompt missing "' + marker + '": ' + job.id);
+    if (job.status === MISSING_IDENTITY) {
+      if (job.provider || job.references.length || job.art || !job.ownerDecision) problems.push('Invalid gallery hold: ' + job.id);
+    } else {
+      if (!job.art || job.art.length < 120) problems.push('Missing art: ' + job.id);
+      const prompt = composePrompt(job);
+      if (job.status !== 'reuse-only' && prompt.length < 700) problems.push('Prompt too short (' + prompt.length + '): ' + job.id);
+      if (prompt.length > 25000) problems.push('Prompt too long (' + prompt.length + '): ' + job.id);
+      const routeMarkers = job.status === 'reuse-only' ? ['REUSE CONTRACT', 'Source:', 'Audition:']
+        : job.mediaType === 'audio' ? ['PRODUCTION CONTRACT', 'Technical output:', 'Duration:']
+        : ['PRODUCTION CONTRACT', 'References (attach exactly these'];
+      for (const marker of [...routeMarkers, 'Asset ID:', 'Acceptance criteria:', 'Reject if:', 'Priority:']) {
+        if (!prompt.includes(marker)) problems.push('Prompt missing "' + marker + '": ' + job.id);
+      }
     }
     if (!STATUSES.has(job.status)) problems.push('Unknown status ' + job.status + ': ' + job.id);
     if (!job.requirementIds.length) problems.push('No requirement: ' + job.id);
@@ -2584,7 +2454,7 @@ function validate() {
 
   const coreCueCount = jobs.filter(job => job.category === 'sfx' &&
     !job.id.startsWith('sfx/ui/') && !job.id.startsWith('sfx/cinematic/')).length;
-  if (jobs.length !== 404 || coreCueCount !== 35) problems.push('Creative catalog or core combat SFX budget changed');
+  if (jobs.length !== 406 || coreCueCount !== 35) problems.push('Creative catalog or core combat SFX budget changed');
   if (activePets.length !== 55 || wardens.length !== 6 || MAPS.length !== 6) problems.push('Unexpected active roster or map dimensions');
   if (new Set(reuseBindings.map(reuse => reuse.id)).size !== reuseBindings.length) problems.push('Duplicate reuse ID');
   for (const reuse of reuseBindings) {
@@ -2620,6 +2490,28 @@ function validate() {
   }
 }
 
+async function validateLocalGallery(coverage) {
+  const gallery = referenceFile(GALLERY);
+  const html = await readFile(gallery, 'utf8');
+  const data = html.match(/\bconst DATA\s*=\s*(\[[^\n]+\]);/);
+  if (!data) throw new Error('Review gallery card list unavailable');
+  const cards = new Map(JSON.parse(data[1]).map(card => [card.id, card]));
+  const sources = coverage.reuse.filter(asset => asset.mediaType === 'image' &&
+    (asset.id.startsWith('pets/') || asset.id.startsWith('bosses/') || asset.presentationRole === 'shared-morphology'));
+  for (const asset of sources) {
+    const shared = asset.presentationRole === 'shared-morphology';
+    const petId = asset.requirementIds.find(requirement => requirement.startsWith('REQ-PET-'))?.slice('REQ-PET-'.length);
+    const galleryId = shared ? asset.id.slice('reference/'.length) : petId;
+    const card = cards.get(galleryId);
+    const section = shared ? 'shared_race_base' : petByCreativeId.get(petId)?.sourceCategory;
+    if (!card || card.section !== section || !asset.sha256 || asset.sha256 !== card.sha ||
+      !/^[a-z0-9_-]+\/[a-z0-9_-]+\.png$/.test(card.src) ||
+      sha(await readFile(path.join(path.dirname(gallery), card.src))) !== asset.sha256) {
+      throw new Error('Review gallery identity or source digest mismatch: ' + asset.id);
+    }
+  }
+}
+
 function productionOrder() {
   const byId = new Map(jobs.map(job => [job.id, job]));
   const depth = new Map();
@@ -2647,7 +2539,7 @@ function buildCoverage() {
   const orderByAsset = new Map(order.map(entry => [entry.assetId, entry]));
   const assets = jobs.map(job => ({
     id: job.id,
-    kind: job.status === 'reuse-only' ? 'reuse-task' : 'generation',
+    kind: job.status === MISSING_IDENTITY ? 'identity-hold' : job.status === 'reuse-only' ? 'reuse-task' : 'generation',
     path: 'assets/creative/' + job.id,
     name: job.name,
     category: job.category,
@@ -2662,8 +2554,8 @@ function buildCoverage() {
     requirementIds: job.requirementIds,
     dependsOn: job.dependsOn,
     references: job.references.map(reference => ({ ...reference, assetId: reference.assetId ?? null })),
-    sourceFile: job.sourceFile,
-    destination: job.destination,
+    sourceFile: job.status === MISSING_IDENTITY ? null : job.sourceFile,
+    destination: job.status === MISSING_IDENTITY ? null : job.destination,
     order: orderByAsset.get(job.id)?.order ?? null,
     depth: orderByAsset.get(job.id)?.depth ?? null,
   }));
@@ -2697,6 +2589,7 @@ function buildCoverage() {
     product: 'Aetheria: Soulbound',
     scope: 'Full MVP — menu-driven 2.5D match-3 RPG; static Main Lobby; fixed-camera 2.5D combat',
     sources: {
+      gallery: GALLERY,
       roster: 'specs/pet-arena/wave-a-canonical-roster-v1.json',
       skills: 'config/gameplay/arena8-coop-functional-v2.candidate.json',
       coalwhiskForms: 'config/gameplay/arena8-coop-shared-rng-v1.candidate.json',
@@ -2708,7 +2601,8 @@ function buildCoverage() {
     counts: {
       requiredJobs: jobs.filter(job => job.status !== 'optional-enhancement').length,
       catalogJobs: jobs.length,
-      generationJobs: jobs.filter(job => job.status !== 'reuse-only').length,
+      generationJobs: jobs.filter(job => job.status !== 'reuse-only' && job.status !== MISSING_IDENTITY).length,
+      identityHolds: jobs.filter(job => job.status === MISSING_IDENTITY).length,
       reuseTasks: jobs.filter(job => job.status === 'reuse-only').length,
       coreCombatSfxSlots: 35,
       reuseAssets: reuse.length,
@@ -2730,7 +2624,7 @@ function buildCoverage() {
       const shared = sharedRng.pets.find(entry => entry.id === pet.id);
       const kits = [{ formId: 'base', source: bundlePaths.functional, kit: base },
         { formId: 'base', source: bundlePaths.shared, kit: shared }];
-      if (FORM_VISUALS[pet.id]) {
+      if (FORM_PETS.has(pet.id)) {
         for (const index of [0, 1, 2]) {
           const kit = formSkills(pet.id, index);
           kits.push({ formId: kit.id, source: pet.id === 'fire-coalwhisk' ? bundlePaths.shared : bundlePaths.duel, kit });
@@ -2798,6 +2692,13 @@ async function walkAssetRecords(directory, relative = '') {
 }
 
 function jobMeta(job) {
+  if (job.status === MISSING_IDENTITY) {
+    return {
+      category: job.category, mediaType: job.mediaType, priority: job.priority, provider: null,
+      productionStatus: job.status, requirementIds: job.requirementIds, dependsOn: [], references: [],
+      statusNote: job.statusNote, ownerDecision: job.ownerDecision,
+    };
+  }
   return {
     category: job.category,
     mediaType: job.mediaType,
@@ -2890,7 +2791,7 @@ async function pruneObsolete() {
 function printReport(coverage) {
   const c = coverage.counts;
   console.log('Aetheria creative catalog');
-  console.log('  catalog jobs    : ' + c.catalogJobs + ' (' + c.generationJobs + ' generation, ' + c.reuseTasks + ' reuse tasks)');
+  console.log('  catalog jobs    : ' + c.catalogJobs + ' (' + c.generationJobs + ' generation, ' + c.identityHolds + ' identity holds, ' + c.reuseTasks + ' reuse tasks)');
   console.log('  reuse assets    : ' + c.reuseAssets);
   console.log('  requirements    : ' + c.requirements + ' (' + c.runtimePresentations + ' runtime, ' + c.unboundRequirements + ' unbound)');
   console.log('  blocked/paused  : ' + c.blockedJobs);
@@ -3033,7 +2934,7 @@ async function main() {
   // Build every job.
   for (const pet of activePets) {
     if (pet.sourceCategory === 'map_legendary' || pet.sourceCategory === 'limited_event_gacha') continue;
-    const identity = await buildIdentity(pet);
+    const identity = buildIdentity(pet);
     await buildPetDependents(pet, identity);
     await buildPublishedForms(pet, identity);
   }
@@ -3107,6 +3008,7 @@ async function main() {
       }
     }
     if (checkLocal) {
+      await validateLocalGallery(coverage);
       for (const reuse of reuseBindings) {
         const file = referenceFile(reuse.assetPath);
         if (!exists(file)) {
