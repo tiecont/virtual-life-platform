@@ -12,5 +12,12 @@
     "file": "13_PROCESSED/bird-fire-cinderquill-standby/r01/cinderquill-standby-384.png",
     "sha256": "050735747adfab13f5219f2c3bf327f7abdf0c0aaedd3f56699fec02ea83cf25",
     "facing": "left"
+  },
+  {
+    "petId": "bird-water-tidewren",
+    "sourceSha256": "9da40ae0715b776f1675d4c712731feb9a63103808e038a7eef02fb19de2b275",
+    "file": "13_PROCESSED/bird-water-tidewren-standby/r01/tidewren-standby-384.png",
+    "sha256": "53fe1bf62ee0bee58c2ad5b680db3eef1d47d4cc25a53b0a715f56b95d2d5526",
+    "facing": "right"
   }
 ]
