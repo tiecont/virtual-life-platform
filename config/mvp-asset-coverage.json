@@ -19,9 +19,9 @@
     "identityHolds": 30,
     "reuseTasks": 5,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 83,
+    "reuseAssets": 84,
     "approvedReuseAssets": 23,
-    "reuseReviewAssets": 44,
+    "reuseReviewAssets": 45,
     "historicalReferences": 16,
     "requirements": 474,
     "unboundRequirements": 0,
@@ -2055,7 +2055,8 @@
       "assetIds": [
         "pets/families/bird-water-tidewren",
         "pets/families/bird-water-tidewren-actions",
-        "pets/families/bird-water-tidewren-casts"
+        "pets/families/bird-water-tidewren-casts",
+        "existing/standby/bird-water-tidewren"
       ],
       "notes": "Collection, party portrait and generic Ultimate cut-in use a crop of the approved identity master. Keep its full-body original."
     },
@@ -25865,6 +25866,21 @@
         "REQ-PET-bird-fire-cinderquill"
       ],
       "sha256": "050735747adfab13f5219f2c3bf327f7abdf0c0aaedd3f56699fec02ea83cf25",
+      "notes": "Single transparent 384px pose for private battle review. Action and release acceptance remain open.",
+      "presentationRole": "private-standby"
+    },
+    {
+      "id": "existing/standby/bird-water-tidewren",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/13_PROCESSED/bird-water-tidewren-standby/r01/tidewren-standby-384.png",
+      "name": "Tidewren private standby pose",
+      "mediaType": "image",
+      "provider": "Extracted from the named gallery original",
+      "status": "reuse-review",
+      "requirementIds": [
+        "REQ-PET-bird-water-tidewren"
+      ],
+      "sha256": "53fe1bf62ee0bee58c2ad5b680db3eef1d47d4cc25a53b0a715f56b95d2d5526",
       "notes": "Single transparent 384px pose for private battle review. Action and release acceptance remain open.",
       "presentationRole": "private-standby"
     },
