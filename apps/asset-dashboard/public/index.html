@@ -53,7 +53,6 @@
       <div class="section-title">
         <h2 id="editor-title">Tạo prompt asset</h2>
         <div class="title-actions">
-          <a id="open-provider" class="btn-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Mở Gemini ↗</a>
           <button type="button" id="copy">Sao chép prompt</button>
         </div>
       </div>
@@ -88,6 +87,8 @@
         <label for="name">Tên asset</label>
         <input id="name" name="name" maxlength="200" required>
         <label for="prompt">Prompt</label>
+        <p id="image-provider-guide" class="hint" hidden>Chọn công cụ được phép đáp ứng yêu cầu, theo thứ tự Meshy, Tripo Studio, rồi Gemini Pro. Tên Gemini trong prompt đã lưu ghi lại đề xuất của catalog. Giữ nguyên prompt và tham chiếu đã chốt. Khi tải tệp lên, ghi nhà cung cấp thực tế và mã tác vụ.</p>
+        <nav id="provider-links" class="provider-links" aria-label="Công cụ sản xuất" hidden></nav>
         <textarea id="prompt" name="prompt" rows="14" maxlength="25000" required placeholder="Nhập prompt của bạn"></textarea>
         <details id="baseline-wrap" hidden>
           <summary>Prompt gốc của catalog</summary>

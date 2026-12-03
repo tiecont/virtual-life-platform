@@ -18,6 +18,7 @@ main { padding-top: 8px; display: grid; grid-template-columns: minmax(290px, 360
 aside, .editor, dialog { background: #1f2735; border: 1px solid #394254; border-radius: 14px; padding: 18px; }
 .section-title, .row, .actions, .title-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .section-title { justify-content: space-between; margin-bottom: 12px; }
+.provider-links:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 8px; }
 .row select { flex: 1 1 180px; }
 .actions { margin-top: 16px; }
 .filter-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }

@@ -16,6 +16,15 @@ let copyTimer = null;
 const endpoint = (route, path) => route + '?' + new URLSearchParams({ path });
 const stateLabels = { synced: 'Đã xác minh trên S3', pending: 'Chờ đồng bộ S3', missing: 'Thiếu tệp ảnh' };
 const validRefPath = /^(artifacts|assets)\/[a-zA-Z0-9_./-]+$/;
+const providerRoutes = new Map([
+  ['image', [
+    ['1. Meshy', 'https://www.meshy.ai/workspace'],
+    ['2. Tripo Studio', 'https://studio.tripo3d.ai/'],
+    ['3. Gemini Pro (dự phòng)', 'https://gemini.google.com/'],
+  ]],
+  ['music', [['Gemini Music', 'https://gemini.google.com/']]],
+  ['video', [['Google Flow', 'https://flow.google.com/']]],
+]);
 const productionLabels = {
   ready: 'Sẵn sàng', 'blocked-dependency': 'Chờ tham chiếu đã duyệt', 'blocked-owner-decision': 'Chờ chủ sở hữu',
   'blocked-atlas-qualification': 'Chờ kiểm tra atlas thử nghiệm', 'stale-dependency': 'Cần duyệt lại nguồn', retired: 'Đã lưu trữ', 'historical-reference': 'Tham chiếu lịch sử',
@@ -187,7 +196,7 @@ function renderMeta(asset) {
 
   const pills = [];
   if (meta.priority) pills.push(makePill(meta.priority, 'pill pill-priority'));
-  if (meta.provider) pills.push(makePill(meta.provider));
+  if (meta.provider) pills.push(makePill('Đề xuất của catalog · ' + meta.provider));
   if (meta.aspectRatio) pills.push(makePill('Tỷ lệ ' + meta.aspectRatio));
   if (meta.resolution) pills.push(makePill(meta.resolution));
   if (meta.background) pills.push(makePill('Nền: ' + meta.background));
@@ -304,6 +313,32 @@ async function refresh(folder = folderPicker.value) {
   }
 }
 
+function renderProviderRouting(asset, reviewOnly) {
+  const mediaType = asset?.meta?.mediaType;
+  const status = asset ? productionState(asset) : '';
+  const generationRoute = asset && !reviewOnly && status !== 'reused' && !status.startsWith('paused-');
+  const imageGuide = generationRoute && mediaType === 'image';
+  const guide = byId('image-provider-guide');
+  guide.hidden = !imageGuide;
+  const prompt = byId('prompt');
+  if (imageGuide) prompt.setAttribute('aria-describedby', guide.id);
+  else prompt.removeAttribute('aria-describedby');
+
+  const routes = generationRoute && !status.startsWith('blocked-')
+    ? providerRoutes.get(mediaType) ?? [] : [];
+  const links = byId('provider-links');
+  links.hidden = !routes.length;
+  links.replaceChildren(...routes.map(([label, href]) => {
+    const link = document.createElement('a');
+    link.className = 'btn-link';
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = label + ' ↗';
+    return link;
+  }));
+}
+
 function edit(asset = null, updateBookmark = true) {
   selected = asset;
   if (updateBookmark) setAssetBookmark(asset?.path);
@@ -311,14 +346,6 @@ function edit(asset = null, updateBookmark = true) {
   assetForm.reset();
   folderPicker.value = folder;
   byId('editor-title').textContent = asset ? asset.name : 'Tạo prompt asset';
-  const openProvider = byId('open-provider');
-  if (asset?.meta?.provider === 'Google Flow') {
-    openProvider.href = 'https://labs.google/fx/tools/flow';
-    openProvider.textContent = 'Mở Google Flow ↗';
-  } else {
-    openProvider.href = 'https://gemini.google.com/';
-    openProvider.textContent = 'Mở Gemini ↗';
-  }
   byId('destination').hidden = !!asset;
   byId('asset-id').disabled = !!asset;
   byId('name').value = asset?.name ?? '';
@@ -330,10 +357,10 @@ function edit(asset = null, updateBookmark = true) {
   const reuse = asset?.kind === 'reuse';
   const reviewOnly = reuse || asset?.kind === 'reuse-task' || asset?.productionState === 'retired';
   byId('creative-edit').hidden = reviewOnly;
+  renderProviderRouting(asset, reviewOnly);
   byId('baseline-wrap').hidden = !asset?.baselinePrompt || asset.baselinePrompt === asset.prompt;
   byId('baseline-prompt').value = asset?.baselinePrompt ?? '';
   byId('copy').hidden = reviewOnly;
-  openProvider.hidden = reviewOnly || /^(blocked|paused)-/.test(productionState(asset ?? {}));
   byId('image-hint').textContent = 'PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB';
   byId('image-path').textContent = asset?.referencePath ?? image?.path ?? asset?.meta?.destination ?? '';
   byId('s3-key').textContent = image ? stateLabels[image.status] + (image.s3Key ? ' · ' + image.s3Key : '') : '';

@@ -16,10 +16,17 @@ set `ASSET_DASHBOARD_PORT`. Set `ASSET_DASHBOARD_UID` and
    prompt** in the same browser you use to upload the result. The dashboard
    records the exact prompt and reference hashes at copy time. Attach the
    listed versions in the provider conversation.
+   For image jobs, use the first authorized tool that can meet the brief in
+   the order Meshy, Tripo Studio, then Gemini Pro. Saved Gemini wording
+   identifies the catalog's suggested route. Keep the saved prompt and pinned
+   references intact when using another authorized tool. Music uses Gemini
+   Music and video previs uses Google Flow when the job is ready.
 2. Add PNG, JPEG, WebP, WAV, MP3, OGG, MP4 or WebM up to 64 MiB. Catalog
    image jobs require PNG to keep dependent references stable. Save locally
    with **Lưu cục bộ**. The dashboard retains original bytes, provider
    filename, SHA-256, pinned input versions and the operator's provenance note.
+   Enter the tool that produced the uploaded file in **Nhà cung cấp thực tế**
+   and its task ID in **Nguồn và mã tác vụ**.
 3. Review the current version with **Lưu quyết định**. Use owner comments
    for revision notes. The dashboard flags stale derivatives when a
    reviewed reference or their production prompt changes. A previous
