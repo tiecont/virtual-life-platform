@@ -90,6 +90,33 @@ function drawRelease(seconds, cell) {
   ctx.restore();
 }
 
+// Orbit the complete R02 plate in a tilted plane. Each successive pair of source
+// flanks climbs around the same vertical axis, widening above the planted feet.
+function drawChargeVortex(seconds) {
+  const charge = seconds - 0.80;
+  if (charge <= 0 || seconds >= 5.62) return;
+  const lifetime = 2.35;
+  const axis = left + 247;
+  const release = Math.min(1, (5.62 - seconds) / 0.64);
+  for (const birth of [0, 0.74, 1.48, 2.22, 2.96, 3.70]) {
+    const age = charge - birth;
+    if (age <= 0 || age >= lifetime) continue;
+    const rise = age / lifetime;
+    const angle = 2.95 * age + 1.15 * birth;
+    const radius = 0.17 + 0.055 * rise;
+    const height = top + 457 - 380 * rise;
+    const opacity = Math.min(1, age / 0.23, (lifetime - age) / 0.40) * release;
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    ctx.translate(axis, height);
+    ctx.scale(1, 0.28);
+    ctx.rotate(angle);
+    ctx.scale(radius, radius);
+    ctx.drawImage(aura, -aura.width / 2, -aura.height / 2);
+    ctx.restore();
+  }
+}
+
 function draw(seconds) {
   const [, cell, name] = poses.findLast(([start]) => seconds >= start);
   ctx.fillStyle = '#151b23';
@@ -97,12 +124,7 @@ function draw(seconds) {
   ctx.save();
   ctx.translate(actorOrigin.x, actorOrigin.y);
   ctx.scale(actorScale, actorScale);
-  if (seconds >= 0.8 && seconds < 6.9) {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, Math.min(1, (seconds - 0.8) / 2.3, (6.9 - seconds) / 1.6));
-    ctx.drawImage(aura, left + 40, 16, 384, 512);
-    ctx.restore();
-  }
+  drawChargeVortex(seconds);
   const index = cell - 1;
   ctx.drawImage(sheet, index % 4 * 512, Math.floor(index / 4) * 512, 512, 512, left, top, 512, 512);
   if (blade[cell]) {
