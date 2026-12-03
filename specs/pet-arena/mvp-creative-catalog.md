@@ -1,10 +1,26 @@
 # Aetheria: Soulbound Full MVP creative catalog
 
-Use the [Asset Dashboard](../../apps/asset-dashboard/README.md) to work through
-the [production queue](../../config/mvp-asset-coverage.json). Each entry links
-its canonical requirements, dependencies and exact inputs. Its
-`assets/creative/<asset-id>/asset.json` contains the complete copy-ready
-prompt.
+The owner designated the local Asset Dashboard on port 8769 as the standard
+source for production prompts and development documentation on 2026-12-03.
+Open the dashboard for the current asset entry, effective prompt, references
+and review history. Its documentation links open the maintained development
+plan, engineering execution contract, creative catalog and private art bible.
+[Open the Asset Dashboard](http://127.0.0.1:8769/)
+
+Look up the exact asset path. For example, `ui/combat-skill-cards` defines the
+four card frames. The two `pets/pilot-rank-b/*-skills` entries define the
+illustrations for the individual Pets. Use **Sao chép prompt** when preparing
+a provider request to capture the effective prompt and reference versions.
+Record the asset path and those hashes with the output and provider task ID.
+The local source for the effective prompt is `assets/creative/<asset-path>/asset.json`.
+[Production queue](../../config/mvp-asset-coverage.json) · [Local dashboard setup](../../apps/asset-dashboard/README.md)
+
+Use the ten owner-supplied Saber samples under `01_REFERENCES/owner-saber/`
+for the private benchmark. Compare combat framing and board placement with
+`master-combat.png`, and the card, status and HUD treatments with their
+component sheets. The Saber motion sheets guide the named internal study.
+For the playable Pet illustrations, use the exact Pet masters in the selected
+dashboard entry. Its review and rights records govern runtime admission.
 
 ## Asset provider priority and credits
 

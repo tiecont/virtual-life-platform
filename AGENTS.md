@@ -126,6 +126,11 @@ Solo and four-seat cooperative combat use the same fixed-camera 2.5D
 composition. Walkable Central Plaza, 3D world exploration, Plaza footage,
 and mandatory 3D turnarounds, meshes or rigs are outside the Full MVP
 production queue. Preserve historical scenes, captures and source.
+Use the owner's [Asset Dashboard](http://127.0.0.1:8769/) as the standard
+entry point for production prompts and development documents. Select the
+current asset path and its effective prompt and pinned references when
+producing or reviewing media. The dashboard serves the maintained plan,
+execution contract, creative catalog and private art bible.
 Use the [creative catalog](specs/pet-arena/mvp-creative-catalog.md) and its
 coverage matrix under the asset provider priority above. Icarus,
 Pyrecrown and their owner gates remain in the Full MVP.

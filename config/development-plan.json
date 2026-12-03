@@ -8,6 +8,7 @@
   "archive": "archive/pre-cleanup-2026-11-10",
   "policy": {
     "reservationsRequired": false,
+    "developmentReferences": "Use the Aetheria Asset Dashboard at http://127.0.0.1:8769/ for standard production prompts and development documentation. Open the current entry for the task, follow its linked references and record the effective prompt and input revisions used. The dashboard exposes this maintained plan and the execution contract.",
     "independentReviewRequired": false,
     "verification": "Exact committed source, actual checks, self-audit honestly labeled, actual CI before merge",
     "qualification": "Hardware, content rights, signing and deployment requirements apply to their own acceptance or release; do not gate unrelated implementation",
@@ -11455,6 +11456,18 @@
     {
       "id": "VL-198",
       "creativeCatalog": {
+        "dashboard": {
+          "url": "http://127.0.0.1:8769/",
+          "entryKey": "asset path",
+          "productionPrompt": "effective prompt in assets/creative/<asset-path>/asset.json",
+          "documents": {
+            "developmentPlan": "/docs/development-plan",
+            "executionContract": "/docs/execution",
+            "creativeCatalog": "/docs/creative-catalog",
+            "artBible": "/docs/art-bible"
+          },
+          "privateCombatReference": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png"
+        },
         "source": "config/mvp-asset-coverage.json",
         "review": "specs/pet-arena/mvp-creative-catalog.md",
         "delivery": "PR #107",
