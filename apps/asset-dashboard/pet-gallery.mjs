@@ -98,6 +98,8 @@ async function combatPlan() {
 <section aria-labelledby="production-heading"><h2 id="production-heading">Sản xuất theo đòn</h2><label for="combat-subject">Pet, Boss hoặc bàn cờ</label> <select id="combat-subject" disabled></select><p id="combat-status" role="status">Đang tải danh mục…</p><div id="combat-actions"></div></section>
 <script type="module" src="${galleryPath}/combat.js"></script>
 ${steps}<p><a href="/?asset=vfx/pets/saber">Prompt VFX Saber</a> · <a href="/?asset=sfx/pets/saber">Prompt âm chiêu Saber</a></p>
+<section id="pokiwar"><h2>Đối chiếu Pokiwar và làm lại</h2><p><code>${escapeHtml(plan.referenceReview.root)}</code></p><p>${escapeHtml(plan.referenceReview.basis)}</p>${list(plan.referenceReview.checks)}</section>
+<section id="dung-luong"><h2>Dọn dung lượng /home</h2><p>${escapeHtml(plan.workspaceHygiene.cadence)}</p>${list(plan.workspaceHygiene.procedure)}</section>
 <h2>Bàn giao cho game</h2>${list(plan.delivery)}<h2>Kiểm trong trận</h2>${list(plan.acceptance)}
 <p><a href="/docs/development-plan">Kế hoạch MVP đầy đủ</a> · <a href="/docs/creative-catalog">Quy trình sản xuất</a></p></main>`);
 }

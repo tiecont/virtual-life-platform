@@ -58,6 +58,18 @@ The owner confirms that main deploys directly to production and no staging envir
 Source implementation and green CI do not authorize production deployment,
 purchases, signing, media licensing, destructive migrations or public dating.
 
+For every Full MVP combat slice, compare actual playback to the corresponding
+clips in `/home/tiecont/Aetheria-Workspace/pokiwar-combat-reference/`.
+Record concrete mismatches, fix and replay until each applicable detail
+matches or an evidenced improvement is owner-reviewed. Follow the combat plan
+in the 8769 dashboard for the comparison and private-reference boundaries.
+
+At MVP batch start/end and around large imports, builds, captures and renders,
+measure free space on `/home`. Clean unused reproducible caches and scratch
+outputs in identified workspaces after checking ownership, active processes,
+Git state and evidence references. Preserve source, originals, active work,
+profiles and retained evidence. Record before/after free space in HANDOFF.
+
 ## Noninteractive Linux desktop sessions
 
 For the lead and all workers, launch Unity through the installed Editor binary

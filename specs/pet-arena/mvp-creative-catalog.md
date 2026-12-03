@@ -106,6 +106,8 @@ Người chơi phải nhận ra **ai ra đòn, đòn thuộc cấp nào, trúng 
 
 **Vai trò của Flow.** Dùng Flow để thử nhịp giữa các khung, hướng phóng, điểm chạm hoặc để nghe thử âm gốc đi kèm một bản xuất đã có. Dùng nền tảng có khả năng xuất âm riêng cho lô SFX mới. Nhạc chủ đề và nhạc sảnh đã có bản gốc từ Gemini Music. Nghệ sĩ tách lớp nguồn đã duyệt trong Krita, dựng chuyển động hoặc render khi cần trong Blender. Client phát các lớp VFX và các tệp âm theo sự kiện. Video tham khảo nằm ở khu vực xem tư liệu của dashboard.
 
+**Chuẩn Pokiwar.** Đối chiếu từng đòn với clip, mốc hình và trận thật theo [hướng dẫn diễn hoạt](../media/character-performance.md). Khi thấy lệch, sửa và chơi lại chính tình huống đó tới khi khớp từng chi tiết hoặc có bản tốt hơn được duyệt. Mở [chuẩn đối chiếu trên 8769](http://127.0.0.1:8769/gallery/mvp-pets/combat#pokiwar).
+
 **Nghiệm thu.** Lưu nguồn, phiên bản và hash riêng cho VFX và từng âm. 8769 cho biết từng bước từ brief, có tệp để duyệt, đã gắn sự kiện đến đã kiểm trong trận. Khi duyệt một đòn, chơi thật ở 720p và 1080p, quan sát lần lượt với tiếng tắt và bật, so mốc trúng với biến động HP, trạng thái hoặc ô. Thử trên mục tiêu khác, âm nhạc cùng phát, lượt co-op nhiều hiệu ứng, giảm chuyển động và kết nối lại. Một hành động bị từ chối hoặc phát lại sau reconnect phải giữ đúng trạng thái và không lặp tiếng trúng. Lưu đoạn chơi có âm, mã hành động và phiên bản build để chủ dự án duyệt độ nặng và chất âm.
 
 The dashboard offers an existing reusable asset for review first and marks its dependent

@@ -12,8 +12,8 @@
     "independentReviewRequired": false,
     "verification": "Exact committed source, actual checks, self-audit honestly labeled, actual CI before merge",
     "qualification": "Hardware, content rights, signing and deployment requirements apply to their own acceptance or release; do not gate unrelated implementation",
-    "combatPresentation": "The Full MVP uses a static Main Lobby, menu-driven navigation and fixed-camera 2.5D combat with the private Pokiwar timing reference. Evaluate candidates at play distance. Preserve the historical 3D source, the original Icarus masters and the H1–H4 gates.",
-    "priority": "Prioritize the Foamcurl and Bellshade combat benchmark and the playable Guest-to-next-map journey. Advance independent menu, progression, campaign, cooperative and content preparation in parallel. Pause Icarus, Limited cinematics and complex hero rig production. Preserve their masters, task history and approval gates.",
+    "combatPresentation": "The Full MVP uses a static Main Lobby, menu-driven navigation and fixed-camera 2.5D combat with the owner-designated private Pokiwar reference for detailed combat fidelity. Review actual playable footage side by side, correct each discrepancy and replay until matched or an evidenced improvement is accepted. Preserve the historical 3D source, the original Icarus masters and the H1–H4 gates.",
+    "priority": "Prioritize the private Rank S Saber combat presentation benchmark and the first full in-game roster kit on Tidewren. Retain the Foamcurl–Bellshade pilot and the playable Guest-to-next-map journey. Advance independent menu, progression, campaign, cooperative and content preparation in parallel. Pause Icarus, Limited cinematics and complex hero rig production. Preserve their masters, task history and approval gates.",
     "release": "OFFLINE_ONLY / NO_GO_PUBLIC; source or CI acceptance never authorizes PUBLISHED content, public registration, purchases, signing or deployment"
   },
   "initiatives": [
@@ -43,6 +43,27 @@
       "combatAudiovisual": {
         "authority": "http://127.0.0.1:8769/gallery/mvp-pets/combat",
         "objective": "Người chơi nhận ra Pet ra đòn, cấp độ của đòn, mục tiêu và kết quả qua cả hình lẫn tiếng ở góc máy chiến đấu.",
+        "referenceReview": {
+          "root": "/home/tiecont/Aetheria-Workspace/pokiwar-combat-reference/",
+          "index": "Pokiwar_Combat_Reference_Pack/index.html",
+          "manifestSha256": "a91d7d03422e1e3f259ae8404a2124252003a1f8378267c3bd847d327d9fada6",
+          "sourceSha256": "923da88f240d6e50cf238258ff261e05a6b5389d411cbb0578931a36a50222d1",
+          "basis": "Mốc gốc là video 1280×720, 30 hình/giây, dài 23 phút 26 giây và 20 trích đoạn có timestamp. Video nguồn không có track âm thanh. Đối chiếu hình và nhịp bằng bộ này, duyệt tiếng bằng bản phối Aetheria trong trận.",
+          "checks": [
+            "Mỗi đòn và mỗi biến thể Boss hoặc bàn cờ chọn clip tương ứng. Ghi ID, timestamp và điều nhìn thấy. Đối chiếu bố cục, tỷ lệ và hướng hai phe, tư thế, điểm đặt chân/kiếm, hướng và lớp VFX, thời điểm chạm, phản ứng và số sát thương.",
+            "So thứ tự bàn nhận thao tác, vỡ/rơi/lấp, bàn nhường chỗ cho đòn, phản công, hiệu ứng tan, bàn hiện lại và nhận lượt sau. So bản chơi ở cùng kích thước và tốc độ trước khi thử 1080p, co-op bốn người và giảm chuyển động.",
+            "Lưu cặp mốc hình từ clip tham khảo và trận thật, mã build và kết quả từng chi tiết. Chi tiết sai quay lại khâu tạo asset hoặc gắn sự kiện, sửa rồi chơi lại đúng tình huống. Chỉ đóng khi từng mục đạt hoặc chủ dự án duyệt một cải thiện cụ thể với bằng chứng so sánh. Giữ riêng các mục chưa quan sát được."
+          ]
+        },
+        "workspaceHygiene": {
+          "mount": "/home",
+          "cadence": "Đầu và cuối mỗi batch MVP, đồng thời trước và sau các lượt build Unity, render, thu video hoặc tải tài nguyên lớn.",
+          "procedure": [
+            "Đo dung lượng trống của /home và mức sử dụng của các thư mục repo/workspace. Tính đúng một lần khi nhiều đường dẫn trỏ cùng nơi. So dung lượng còn lại với nhu cầu của lượt build tiếp theo.",
+            "Khi job đã dừng, dọn cache build/import/compiler, cache trình duyệt thử và tệp tạm có thể tái tạo đã xác nhận không còn tiến trình hay worktree khác sử dụng. Ưu tiên cache chiếm nhiều chỗ. Kiểm tra worktree, tiến trình, lock và tệp được Git theo dõi trước khi xóa.",
+            "Giữ bản tham chiếu Pokiwar, mẫu Saber, master từ provider, tệp tác giả, dữ liệu chơi, checkpoint, bằng chứng đã dẫn và thay đổi của phiên khác. Đo lại dung lượng thực tế bằng df và ghi phần đã dọn trong HANDOFF hiện hữu."
+          ]
+        },
         "workOrder": [
           {
             "title": "1. Saber hạng S · mẫu chuẩn riêng tư",
@@ -63,7 +84,7 @@
         "delivery": [
           "Mỗi sự kiện có Pet, dạng, hành động, mục tiêu hoặc ô, loại kết quả và mốc lấy đà, phóng, chạm, tan. Chỉ sản xuất các pha thực sự xảy ra.",
           "Giao sprite hoặc flipbook nền trong và các lớp cho trình duyệt hoặc Unity dựng ở đúng vị trí. Giao tệp âm riêng cho từng vai trò, giữ nguồn provider, hash, điểm vào và mức phát.",
-          "Dùng Flow để thử chuyển động, so khung đầu/cuối và đối chiếu thời điểm chạm. Có thể trích âm gốc phù hợp từ kết quả đã có. Ưu tiên nền tảng xuất âm riêng cho các lô SFX mới."
+          "Dùng Flow để thử chuyển động và so mốc chạm. Công cụ Mondo Sónico trong Flow có đường riêng cho Foley, SFX và xuất stem. Đã mở studio thực tế; cần thử một tệp âm riêng và xác nhận chi phí trước khi sản xuất theo lô. Bản Tide Lance hiện có lấy từ track gốc của clip Omni."
         ],
         "acceptance": [
           "Theo dõi riêng đề bài, tệp nguồn, VFX dựng được, âm nghe thử, gắn đúng sự kiện, kiểm trong trận và duyệt của chủ dự án.",

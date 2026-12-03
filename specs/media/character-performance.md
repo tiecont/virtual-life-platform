@@ -14,6 +14,19 @@ The private Pokiwar pack contains 20 silent clips. In clip 01 the grid leaves at
 
 Use the authoritative swap and clear masks to animate gravity and refill. Keep the turn clock live throughout a shot, support reduced motion and return immediately for recovery or an urgent deadline. Inspect a continuous Linux fight with its actual game mix. Label any altered encounter bundle and keep its digest and settlement beside the recording. Measure frame time, FPS, memory and rendering cost at the same resolution on named hardware. For each skill, record elapsed production time, incremental cost, owner interventions and assets reused. After two iterations without visible improvement, identify the cause and change the approach or name the blocker. The owner authorized the two-rank-B solo pilot to proceed independently. The lead reviews its intermediate shots against the source designs. The owner reviews the final match.
 
+For each Full MVP combat review use the owner's folder at
+`/home/tiecont/Aetheria-Workspace/pokiwar-combat-reference/`. Its index and
+manifest identify the clip, original timestamps and frame sequence. Compare an
+actual Aetheria battle at matching 720p scale and playback speed. Record the
+first visible difference for each applicable beat: board resolution and yield,
+caster silhouette and travel, target contact and damage, Boss reaction,
+recovery, board return and next input. Rework the responsible art or event
+binding and replay the same scenario until the details match, or the owner
+accepts a demonstrated improvement. Preserve the evidence for both iterations.
+The source has no audio stream. Review Aetheria's original sound against the
+visible contact and gameplay result. Keep the private reference outside the
+game and provider inputs.
+
 ## Private Icarus player
 
 Build with `node scripts/unity-validate.mjs icarus-first-playable`. Set `UNITY_EDITOR` to the licensed project Editor, `AETHERIA_ICARUS_ACCESSORY_INTAKE` to the folder holding both native Tripo GLBs and their losslessly expanded inputs, `AETHERIA_ICARUS_REVIEW_MOTION` to the approved walk VRMA, and `AETHERIA_ICARUS_PLAYER_OUTPUT` to a new absolute output directory. The build writes the Linux executable, its adjacent data and libraries, and `assembly.json` with the verified source hashes and motion coverage.
