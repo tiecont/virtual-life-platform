@@ -11459,6 +11459,14 @@
         "dashboard": {
           "url": "http://127.0.0.1:8769/",
           "entryKey": "asset path",
+          "verification": {
+            "sourceRevision": "b1a86706f0419d8b1d1326cff6e06588caf3c48a",
+            "checks": [
+              "pnpm plan:status --summary and dashboard ESLint passed. All eight asset dashboard tests passed.",
+              "Local Chrome opened and reloaded the bookmarked card entry on port 8769. The four served documents matched their source bytes, and the copied effective prompt and two approved input hashes matched the dashboard record.",
+              "The local /api/asset intake preserved the first card candidate bytes and actual Meshy provider independently of the brief recommendation. Its review and the revised effective prompt remain in the dashboard history."
+            ]
+          },
           "productionPrompt": "effective prompt in assets/creative/<asset-path>/asset.json",
           "documents": {
             "developmentPlan": "/docs/development-plan",
