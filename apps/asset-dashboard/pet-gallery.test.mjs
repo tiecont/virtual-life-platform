@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, rm, symlink, unlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { servePetGallery } from './pet-gallery.mjs';
+
+const page = '/gallery/mvp-pets';
+const bytes = Buffer.from('gallery test image');
+const digest = createHash('sha256').update(bytes).digest('hex');
+const card = { order: 38, file: 'base-aquatic.png', src: 'concepts-v2/base-aquatic.png', batch: 'v2',
+  section: 'shared_race_base', name: 'Aquatic Race Base', id: 'base-rig-aquatic', element: null, archetype: 'rig_aquatic', sha: digest };
+const manifest = cards => '<script>\nhistory.scrollRestoration = "manual";\nconst DATA = ' + JSON.stringify(cards) + ';\n</script>';
+async function fixture(t) {
+  const directory = await mkdtemp(path.join(tmpdir(), 'pet-gallery-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const root = path.join(directory, 'gallery');
+  await mkdir(path.join(root, 'concepts-v2'), { recursive: true });
+  const writeCards = cards => writeFile(path.join(root, 'review-all.html'), manifest(cards));
+  await writeCards([card]);
+  await writeFile(path.join(root, card.src), bytes);
+  async function request(route, method = 'GET') {
+    const result = { headers: {} };
+    result.handled = await servePetGallery({ method }, {
+      setHeader(name, value) { result.headers[name] = value; },
+      writeHead(status, headers) { result.status = status; Object.assign(result.headers, headers); },
+      end(data) { result.data = data; },
+    }, new URL(route, 'http://127.0.0.1:8769'), root);
+    return result;
+  }
+  return { root, directory, writeCards, request };
+}
+
+test('renders the current list, safely labels private sources and supports read-only images', async t => {
+  const { writeCards, request } = await fixture(t);
+  const image = page + '/image/' + card.id;
+  await writeCards([card, { ...card, id: 'gated', name: '<svg onload="oops">', section: 's_offrate' }]);
+  const result = await request(page);
+  assert.equal(result.status, 200);
+  assert.match(result.data, /Mẫu hình thể dùng chung \(1\)/);
+  assert.match(result.data, /Off-rate S · ngoài phạm vi Full MVP \(1\)/);
+  assert.ok(result.data.includes('&lt;svg onload=&quot;oops&quot;&gt;'));
+  assert.ok(!result.data.includes('<svg') && !result.data.includes('<script'));
+  assert.ok(result.data.includes(image));
+  assert.deepEqual((await request(image)).data, bytes);
+  const head = await request(image, 'HEAD');
+  assert.equal(head.status, 200);
+  assert.equal(head.headers['Content-Length'], bytes.length);
+  assert.equal(head.data, undefined);
+  assert.equal((await request('/other')).handled, false);
+  const post = await request(page, 'POST');
+  assert.equal(post.status, 405);
+  assert.equal(post.headers.Allow, 'GET, HEAD');
+  await writeCards([]);
+  assert.equal((await request(image)).status, 404);
+});
+
+test('rejects missing, changed or unlisted files even when a URL has no hash', async t => {
+  const { root, request } = await fixture(t);
+  const image = page + '/image/' + card.id;
+  await writeFile(path.join(root, card.src), 'changed');
+  assert.equal((await request(image)).status, 409);
+  assert.equal((await request(image, 'HEAD')).status, 409);
+  assert.equal((await request(page + '/image/review-all.html')).status, 404);
+  await unlink(path.join(root, card.src));
+  assert.equal((await request(image)).status, 404);
+  await unlink(path.join(root, 'review-all.html'));
+  assert.equal((await request(page)).status, 404);
+});
+
+test('refuses escaping paths, symlinks and invalid image pins', async t => {
+  const { root, directory, writeCards, request } = await fixture(t);
+  const image = page + '/image/' + card.id;
+  const outside = path.join(directory, 'private.png');
+  await writeFile(outside, bytes);
+  await unlink(path.join(root, card.src));
+  await symlink(outside, path.join(root, card.src));
+  assert.equal((await request(image)).status, 404);
+  await writeCards([{ ...card, src: '../private.png' }]);
+  assert.equal((await request(image)).status, 500);
+  await writeCards([{ ...card, sha: 'invalid' }]);
+  assert.equal((await request(image)).status, 500);
+});

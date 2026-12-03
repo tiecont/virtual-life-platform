@@ -1,0 +1,94 @@
+import { createHash } from 'node:crypto';
+import { constants } from 'node:fs';
+import { open, realpath } from 'node:fs/promises';
+import path from 'node:path';
+
+const galleryPath = '/gallery/mvp-pets';
+const styles = `
+:root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; background: #18212b; color: #ecedf0 }
+body { max-width: 90rem; margin: auto; padding: 1.5rem } a { color: #a8d9ff }
+ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1rem; list-style: none; padding: 0 }
+li { padding: .65rem; background: #222e3b; border-radius: .5rem; overflow-wrap: anywhere }
+img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; background: #151b23 }
+strong, small { display: block; margin-top: .4rem } h2 { margin-top: 2rem }
+`;
+const escapeHtml = value => value.replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+function parseCards(html) {
+  const match = html.match(/^const DATA = (\[[^\n]*\]);\s*$/m);
+  if (!match) throw new Error('Invalid review gallery');
+  const cards = JSON.parse(match[1]);
+  const ids = new Set();
+  if (!Array.isArray(cards)) throw new Error('Invalid review gallery');
+  for (const card of cards) {
+    if (!card || typeof card.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(card.id) || ids.has(card.id) ||
+        typeof card.name !== 'string' || typeof card.section !== 'string' ||
+        typeof card.sha !== 'string' || !/^[a-f0-9]{64}$/.test(card.sha) ||
+        typeof card.src !== 'string' || !/^(?:concepts(?:-v[234])?|icarus)\/[a-z0-9_-]+\.png$/.test(card.src)) {
+      throw new Error('Invalid gallery card');
+    }
+    ids.add(card.id);
+  }
+  return cards;
+}
+
+async function readRegular(root, relative) {
+  const requested = path.join(root, relative);
+  if (await realpath(requested) !== requested) return null;
+  const handle = await open(requested, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    return (await handle.stat()).isFile() ? await handle.readFile() : null;
+  } finally {
+    await handle.close();
+  }
+}
+
+function renderGallery(cards) {
+  const groups = [
+    ['Pet có mẫu riêng', cards.filter(c => !['s_offrate', 'shared_race_base'].includes(c.section))],
+    ['Mẫu hình thể dùng chung', cards.filter(c => c.section === 'shared_race_base')],
+    ['Off-rate S · ngoài phạm vi Full MVP', cards.filter(c => c.section === 's_offrate')],
+  ];
+  const sections = groups.map(([title, items]) => `<section><h2>${title} (${items.length})</h2><ul>${items.map(card => {
+    const src = galleryPath + '/image/' + card.id;
+    return `<li><a href="${src}"><img loading="lazy" src="${src}" alt="${escapeHtml(card.name)}"></a><strong>${escapeHtml(card.name)}</strong><small>${escapeHtml(card.id)}</small></li>`;
+  }).join('')}</ul></section>`).join('');
+  return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thư viện Pet MVP</title><link rel="stylesheet" href="${galleryPath}/style.css"></head><body><a href="/">← Asset Dashboard</a><h1>Thư viện Pet MVP</h1><p>${cards.length} mẫu từ review-all.html</p>${sections}</body></html>`;
+}
+
+export async function servePetGallery(request, response, url, galleryRoot) {
+  const route = url.pathname;
+  if (route !== galleryPath && !route.startsWith(galleryPath + '/')) return false;
+  function send(status, type, data) {
+    response.writeHead(status, { 'Content-Type': type, 'Content-Length': Buffer.byteLength(data), 'Cache-Control': 'no-store' });
+    response.end(request.method === 'HEAD' ? undefined : data);
+    return true;
+  }
+  const unavailable = () => send(404, 'text/plain; charset=utf-8', 'Không tìm thấy mẫu.');
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    response.setHeader('Allow', 'GET, HEAD');
+    return send(405, 'text/plain; charset=utf-8', 'Thư viện chỉ có thể đọc.');
+  }
+  if (route === galleryPath + '/style.css') return send(200, 'text/css; charset=utf-8', styles);
+  const imageId = route.match(/^\/gallery\/mvp-pets\/image\/([a-z0-9][a-z0-9-]*)$/)?.[1];
+  if (!galleryRoot || (!imageId && route !== galleryPath)) return unavailable();
+  try {
+    const root = await realpath(galleryRoot);
+    const manifest = await readRegular(root, 'review-all.html');
+    if (!manifest) return unavailable();
+    const cards = parseCards(manifest.toString('utf8'));
+    if (!imageId) return send(200, 'text/html; charset=utf-8', renderGallery(cards));
+    const card = cards.find(entry => entry.id === imageId);
+    if (!card) return unavailable();
+    const bytes = await readRegular(root, card.src);
+    if (!bytes) return unavailable();
+    if (createHash('sha256').update(bytes).digest('hex') !== card.sha) {
+      return send(409, 'text/plain; charset=utf-8', 'Ảnh khác với bản trong danh mục.');
+    }
+    return send(200, 'image/png', bytes);
+  } catch (error) {
+    if (['ENOENT', 'ENOTDIR', 'ELOOP'].includes(error.code)) return unavailable();
+    return send(500, 'text/plain; charset=utf-8', 'Không đọc được danh mục Pet.');
+  }
+}
