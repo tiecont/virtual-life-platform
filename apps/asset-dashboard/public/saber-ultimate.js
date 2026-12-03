@@ -22,7 +22,7 @@ const play = document.querySelector('#play');
 const replay = document.querySelector('#replay');
 const status = document.querySelector('#status');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-let sheet, aura, glow, beam, animation;
+let sheet, aura, glow, beam, impact, motes, animation;
 const left = 54, top = 22;
 
 async function loadImage(src) {
@@ -55,37 +55,47 @@ const actorOrigin = { x: 26, y: 10 };
 function drawRelease(seconds, cell) {
   if (seconds <= 5.22 || seconds >= 6.62) return;
   ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
+  // R02 already carries straight alpha. The R01 comparison uses its original RGB-on-black sheet.
+  ctx.globalCompositeOperation = impact ? 'source-over' : 'lighter';
   if (seconds < 6.28) {
     const [, , tipX, tipY] = blade[cell];
     const x = actorOrigin.x + (left + tipX) * actorScale;
     const y = actorOrigin.y + (top + tipY) * actorScale;
     const length = Math.hypot(target.x - x, target.y - y);
     // The art enters at x=0, tapers to a point at x=1254, and is centered on row 191.
-    const scale = length / 1254;
     const travel = Math.min(1, Math.max(0, (seconds - 5.22) / 0.22));
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(Math.atan2(target.y - y, target.x - x));
-    ctx.beginPath();
-    ctx.rect(0, -190 * scale, 1376 * scale, 380 * scale);
-    ctx.clip();
     ctx.globalAlpha = Math.min(1, (6.28 - seconds) / 0.34);
-    ctx.drawImage(beam, 0, 4, 1376, 374, -length * (1 - travel), -187 * scale, 1376 * scale, 374 * scale);
+    if (impact) {
+      // R02 socket (361,282) and tip (1773,282): grow uniformly from the socket to the reference target.
+      const releaseScale = length / (1773 - 361) * travel;
+      ctx.scale(releaseScale, releaseScale);
+      ctx.drawImage(beam, -361, -282);
+    } else {
+      const scale = length / 1254;
+      ctx.beginPath();
+      ctx.rect(0, -190 * scale, 1376 * scale, 380 * scale);
+      ctx.clip();
+      ctx.drawImage(beam, 0, 4, 1376, 374, -length * (1 - travel), -187 * scale, 1376 * scale, 374 * scale);
+    }
     ctx.restore();
   }
   if (seconds >= 5.44 && seconds < 6.25) {
     // Contact center at source (343, 630). The burst and ground ring share this registration.
     const age = seconds - 5.44;
-    const scale = 0.22 + 0.10 * Math.min(1, age / 0.16);
+    const scale = (0.22 + 0.10 * Math.min(1, age / 0.16)) * (impact ? 0.71 : 1);
     ctx.globalAlpha = Math.min(1, age / 0.05, (6.25 - seconds) / 0.40);
-    ctx.drawImage(beam, 2, 392, 678, 372, target.x - 341 * scale, target.y - 238 * scale, 678 * scale, 372 * scale);
+    if (impact) ctx.drawImage(impact, target.x - 470 * scale, target.y - 322 * scale, impact.width * scale, impact.height * scale);
+    else ctx.drawImage(beam, 2, 392, 678, 372, target.x - 341 * scale, target.y - 238 * scale, 678 * scale, 372 * scale);
   }
   if (seconds >= 5.62) {
     const age = seconds - 5.62;
-    const scale = 0.28 + age * 0.05;
+    const scale = (0.28 + age * 0.05) * (motes ? 0.70 : 1);
     ctx.globalAlpha = Math.min(1, age / 0.16, (6.62 - seconds) / 0.55);
-    ctx.drawImage(beam, 696, 392, 676, 372, target.x - 338 * scale, target.y - 256 * scale - 18 * age, 676 * scale, 372 * scale);
+    if (motes) ctx.drawImage(motes, target.x - 490 * scale, target.y - 263 * scale - 18 * age, motes.width * scale, motes.height * scale);
+    else ctx.drawImage(beam, 696, 392, 676, 372, target.x - 338 * scale, target.y - 256 * scale - 18 * age, 676 * scale, 372 * scale);
   }
   ctx.restore();
 }
@@ -144,6 +154,7 @@ function draw(seconds) {
   document.querySelector('#pose').textContent = name + ' · Ô nguồn ' + cell + '/16';
   document.querySelector('#clock').value = seconds.toFixed(2) + ' / 8.00 s';
   time.value = String(seconds);
+  document.querySelector('#compare').hash = 't=' + seconds.toFixed(3);
 }
 
 function pause() {
@@ -183,10 +194,14 @@ reduced.addEventListener('change', () => { if (reduced.matches) pause(); });
 video.addEventListener('error', () => { pause(); status.textContent = 'Không tải được phim xoáy sáng.'; });
 
 async function loadStudy() {
-  const [raw, auraImage, glowImage, beamImage] = await Promise.all([
+  const hasExtracts = Boolean(canvas.dataset.impact);
+  const [raw, auraImage, glowImage, beamImage, impactImage, motesImage] = await Promise.all([
     loadImage(canvas.dataset.sheet), loadImage(canvas.dataset.aura), loadImage(canvas.dataset.glow), loadImage(canvas.dataset.beam),
+    ...(hasExtracts ? [loadImage(canvas.dataset.impact), loadImage(canvas.dataset.motes)] : []),
   ]);
-  if (raw.width !== 2048 || raw.height !== 2048 || beamImage.width !== 1376 || beamImage.height !== 768 ||
+  if (raw.width !== 2048 || raw.height !== 2048 || beamImage.width !== (hasExtracts ? 1920 : 1376) ||
+    beamImage.height !== (hasExtracts ? 528 : 768) ||
+    (hasExtracts && [impactImage, motesImage].some(img => img.width !== 960 || img.height !== 535)) ||
     [auraImage, glowImage].some(img => img.width !== 1728 || img.height !== 2304)) {
     throw new Error('Unexpected source dimensions');
   }
@@ -194,6 +209,8 @@ async function loadStudy() {
   aura = auraImage;
   glow = glowImage;
   beam = beamImage;
+  impact = impactImage;
+  motes = motesImage;
   draw(0);
   if (video.readyState < 2) await new Promise((resolve, reject) => {
     if (video.error) return reject(video.error);
@@ -202,6 +219,11 @@ async function loadStudy() {
   });
   play.disabled = replay.disabled = time.disabled = false;
   status.textContent = '';
-  if (!reduced.matches) await start();
+  const at = new window.URLSearchParams(window.location.hash.slice(1)).get('t');
+  if (at !== null && Number.isFinite(Number(at))) {
+    const seconds = Math.max(0, Math.min(8, Number(at)));
+    video.currentTime = seconds;
+    draw(seconds);
+  } else if (!reduced.matches) await start();
 }
 loadStudy().catch(() => { status.textContent = 'Không đọc được nguồn đã ghim. Vui lòng kiểm tra bản gốc.'; });

@@ -33,6 +33,7 @@ canvas { display: block; width: min(100%, 28rem); height: auto; background: #151
 .transport input { width: min(20rem, 75vw) }
 @media (max-width: 48rem) { .study-grid { grid-template-columns: 1fr } }
 button, select { font: inherit; padding: .35rem .65rem }
+.revision { display: inline }
 strong, small { display: block; margin-top: .4rem } h2 { margin-top: 2rem }
 `;
 const escapeHtml = value => value.replace(/[&<>"']/g, char =>
@@ -110,19 +111,30 @@ function saberPreview() {
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Hạng S</title><link rel="stylesheet" href="${galleryPath}/style.css"><script defer src="${saberPath}.js"></script></head><body><a href="${galleryPath}">← Thư viện Pet MVP</a><h1>Saber · Hạng S</h1><p>Hoạt ảnh mẫu riêng tư để tham khảo chuyển động cho PvE.</p><p><a href="${saberPath}/ultimate">Xem nhịp Tuyệt kỹ · 8 giây</a></p><label>Động tác <select id="action">${options}</select></label><canvas width="512" height="512" aria-label="Hoạt ảnh Saber"></canvas><button id="play" type="button" disabled>Phát</button> <button id="replay" type="button" disabled>Phát lại</button><p id="status" role="status">Đang tải…</p></body></html>`;
 }
 
-function saberUltimateStudy() {
+const releaseR02 = Object.fromEntries(Object.entries({
+  'provider-original': '687b203640ad36f3cdfc6fac08f21b42ad5a344176b410de0616e468b8517ec4',
+  'delivery-1920x1080': '271c023a2d995a5744cd63ebbb703be73040f2c6e1808ede00324dc85639c6ab',
+  beam: '5a76dc78466dfd15965df0823edc1d181a79c0749a4a3cb0e8e093b44f3fb25a',
+  impact: 'c426e23cfe1e246e101c1923f5786f7864051de416189f1d949552af46a7ca02',
+  motes: 'ffd649dcbda048983e36a5fa45af687617a9cb301e73cae1f3086fe99b93f091',
+}).map(([file, sha]) => [file, studySource('09_VFX/vfx-ultimate-beam-and-impact/r02/' + file + '.png', sha)]));
+
+function saberUltimateStudy(legacy) {
   const aura = studySource('16_REVISIONS/vfx-golden-aura/r02-original.png', 'fbca36b8dc46e6f116307f1bdc1c4c564fca25e558bc726b09e17a87e16a0042');
   const glow = studySource('16_REVISIONS/vfx-sword-glow/r02-original.png', '289683491a7f469be788d47c76254650f2335958f3fba261e37dd5821071307c');
   const beam = studySource('09_VFX/vfx-ultimate-beam-and-impact/r01-original.png', '23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050');
+  const release = legacy ? `data-beam="${beam}"` :
+    `data-beam="${releaseR02.beam}" data-impact="${releaseR02.impact}" data-motes="${releaseR02.motes}"`;
   const combat = studySource('01_REFERENCES/owner-saber/master-combat.png', '6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b');
   const vortex = studySource('10_VIDEOS/video-gold-vortex/r01-original.mp4', 'f95d3f3cc7a113e15cabdea4615a2e97fd452cb1fc2b5beb7a6a9721d0c37b78');
   return `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Saber · Nhịp Tuyệt kỹ</title><link rel="stylesheet" href="${galleryPath}/style.css"><script type="module" src="${saberPath}/ultimate.js"></script></head>
 <body><a href="${saberPath}">← Saber · Hạng S</a><h1>Saber · Nhịp Tuyệt kỹ</h1><p>Bản dựng riêng tư để duyệt nhịp động tác và hiệu ứng. Tua để so tư thế với xoáy sáng tại cùng thời điểm.</p>
-<div class="study-grid"><figure><canvas width="960" height="560" data-sheet="${saberImage('ultimate')}" data-aura="${aura}" data-glow="${glow}" data-beam="${beam}" aria-label="Saber thi triển Tuyệt kỹ"></canvas><figcaption id="pose">Đang tải tư thế…</figcaption></figure>
+<p>Hiệu ứng phóng · <strong class="revision">${legacy ? 'R01 · Meshy' : 'R02 · Gemini'}</strong> · <a id="compare" href="${saberPath}/ultimate?beam=${legacy ? 'r02' : 'r01'}">So sánh ${legacy ? 'R02' : 'R01'} tại cùng thời điểm</a></p>
+<div class="study-grid"><figure><canvas width="960" height="560" data-sheet="${saberImage('ultimate')}" data-aura="${aura}" data-glow="${glow}" ${release} aria-label="Saber thi triển Tuyệt kỹ"></canvas><figcaption id="pose">Đang tải tư thế…</figcaption></figure>
 <figure><video width="1280" height="720" muted playsinline preload="auto" src="${vortex}" aria-label="Phim tham khảo xoáy sáng"></video><figcaption>Phim tham khảo xoáy sáng · toàn khung gốc, 24 hình/giây. Lõi xoáy đặc dần ở đoạn giữa.</figcaption></figure></div>
 <div class="transport"><button id="play" disabled>Phát</button><button id="replay" disabled>Phát lại</button><label>Thời gian <input id="time" type="range" min="0" max="8" step="0.01" value="0" disabled></label><output id="clock" for="time">0.00 / 8.00 s</output></div>
-<p><a href="/?asset=reference/saber-beam-layers">Dự án Krita với các layer hiệu ứng</a> · <a href="/?asset=reference/saber-beam-template">Template Blender để render hiệu ứng</a></p>
-<p id="status" role="status">Đang tải nguồn…</p><p>Hai dải sáng từ mẫu R02 xoay và dâng quanh Saber khi tụ lực, rồi tan khi phóng. Viền kiếm dùng bản R02. Tia sáng, va chạm và hạt tàn dùng mẫu Meshy riêng tư. Đầu phát sáng sát mép tấm nguồn; bản giao game còn cần lề và kích thước phù hợp.</p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
+<p><a href="/?asset=reference/saber-beam-layers">Dự án Krita R01</a> · <a href="/?asset=reference/saber-beam-template">Template Blender R01</a></p>
+<p id="status" role="status">Đang tải nguồn…</p><p>Hai dải sáng từ mẫu R02 xoay và dâng quanh Saber khi tụ lực, rồi tan khi phóng. Viền kiếm dùng bản R02. ${legacy ? 'R01 dùng tấm Meshy; đuôi tia chạm mép trái.' : 'R02 dùng ba lớp RGBA riêng cho tia, va chạm và hạt tàn. Dấu của nhà cung cấp được giữ trên lớp hạt.'}</p><p>Nguồn R02 · <a href="${releaseR02['provider-original']}">Bản gốc 2752×1536</a> · <a href="${releaseR02['delivery-1920x1080']}">Bản 1920×1080</a></p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
 }
 
 export async function servePetGallery(request, response, url, galleryRoot, coveragePath = process.env.COVERAGE_PATH ?? new URL('../../config/mvp-asset-coverage.json', import.meta.url)) {
@@ -140,7 +152,7 @@ export async function servePetGallery(request, response, url, galleryRoot, cover
   }
   if (route === galleryPath + '/style.css') return send(200, 'text/css; charset=utf-8', styles);
   if (route === saberPath) return send(200, 'text/html; charset=utf-8', saberPreview());
-  if (route === saberPath + '/ultimate') return send(200, 'text/html; charset=utf-8', saberUltimateStudy());
+  if (route === saberPath + '/ultimate') return send(200, 'text/html; charset=utf-8', saberUltimateStudy(url.searchParams.get('beam') === 'r01'));
   if (route === saberPath + '/ultimate.js') return send(200, 'text/javascript; charset=utf-8',
     await readFile(new URL('./public/saber-ultimate.js', import.meta.url)));
   if (route === saberPath + '.js') {

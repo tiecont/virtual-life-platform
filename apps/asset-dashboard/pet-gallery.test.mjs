@@ -119,7 +119,7 @@ test('pins the separate Saber rank S preview ahead of historical cards and uses 
 test('timed Ultimate review links its source poses, full vortex film and both retained R02 plates', async t => {
   const { request } = await fixture(t);
   assert.ok((await request(page + '/saber')).data.includes(page + '/saber/ultimate'));
-  const html = (await request(page + '/saber/ultimate')).data;
+  const html = (await request(page + '/saber/ultimate?beam=r01')).data;
   const sources = [...html.matchAll(/(?:data-sheet|data-aura|data-glow|data-beam|src)="(\/api\/reference[^"]+)"/g)].map(match => match[1]);
   assert.equal(sources.length, 5);
   assert.ok(sources.every(source => /&amp;sha=[a-f0-9]{64}$/.test(source)));
@@ -132,4 +132,22 @@ test('timed Ultimate review links its source poses, full vortex film and both re
   assert.match(html, /<video[^>]+muted playsinline/);
   assert.match(html, /type="range" min="0" max="8"/);
   assert.equal((await request(page + '/saber/ultimate.js')).status, 200);
+});
+
+test('R02 is the default release and links its separately pinned originals and RGBA extracts', async t => {
+  const { request } = await fixture(t);
+  const active = (await request(page + '/saber/ultimate')).data;
+  const reference = (await request(page + '/saber/ultimate?beam=r01')).data;
+  assert.match(active, /R02 · Gemini/);
+  assert.match(reference, /R01 · Meshy/);
+  assert.ok(active.includes('ultimate?beam=r01') && reference.includes('ultimate?beam=r02'));
+  assert.match(active, /Dự án Krita R01/);
+  assert.match(active, /Template Blender R01/);
+  for (const name of ['beam', 'impact', 'motes']) {
+    const attr = new RegExp('data-' + name + '="[^"]+/r02/' + name + '\\.png&amp;sha=[0-9a-f]{64}"');
+    assert.match(active, attr);
+    assert.doesNotMatch(reference, attr);
+  }
+  assert.match(active, /r02\/provider-original\.png&amp;sha=687b203640ad36f3cdfc6fac08f21b42ad5a344176b410de0616e468b8517ec4/);
+  assert.match(active, /r02\/delivery-1920x1080\.png&amp;sha=271c023a2d995a5744cd63ebbb703be73040f2c6e1808ede00324dc85639c6ab/);
 });
