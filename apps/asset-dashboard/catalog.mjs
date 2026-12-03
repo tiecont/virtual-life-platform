@@ -173,7 +173,7 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
       const extras = [...entries.values()].map(asset => asset.meta?.requirementIds ? { ...asset, productionState: 'retired' } : asset);
       return { ...local, assets: [...queue.values(), ...extras], reuse,
         counts: catalog.counts, requirements: catalog.requirements, kitBindings: catalog.kitBindings, productionOrder: catalog.productionOrder,
-        exclusions: catalog.exclusions, sources: catalog.sources };
+        combatPresentation: catalog.combatPresentation, exclusions: catalog.exclusions, sources: catalog.sources };
     },
 
     approvalInputs(asset) {
