@@ -10525,25 +10525,28 @@
     },
     {
       "id": "VL-175",
-      "naturalBrowserCoop": {
-        "coopRevision": "c1c8442b4b2d9a6b81b1e8f09fb001010228bf33",
-        "integratedBrowserRevision": "f31eaa6b5fdfaf058b9dcca4b231319d817107b3",
+      "browserSoloBossQualification": {
+        "sourceRevision": "541673714231929e20a7c6c6265f670cb4183b55",
         "digest": "7db1bdd5e706e092e82f0e7d53ed0786f44e8fd22e1693ad474f4e87c23ee728",
-        "verification": "Four authenticated browser guests earned the three Cinder prerequisites through normal battles. At 0 AP the group won Flarequill, Scorchveil and Cinderquill. One active seat reconnected and recovered. Pyrecrown defeated the group and awarded 25 AP to each guest. The host had 26 solo first clears across six maps before co-op.",
-        "coopEvidence": {
-          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/four-browser-recruitment.json",
-          "sha256": "c478cd08c48af183d216a51e5e441cde5b187a74460e6e20341682cf0af81e38"
+        "result": "32 earned first clears across six maps, 32 owned Pets and 125 AP. Level-60 Coalwhisk lost to Pyrecrown, Lagoonarch, Stormdiadem and Lanternwake in phase one; each qualified loss awarded 25 AP. No solo S victory or 5000-AP qualification recorded.",
+        "evidence": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/rank-s.json",
+          "sha256": "16bf62277fca7447edef76972f5315a6ab7cc4d3c1258b6537c446f6be6732fe"
         },
-        "eligibility": {
-          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/earned-rosters.json",
-          "sha256": "cfe0a3d1f0ecebf16fe45bb26e2bd0392a44b95503aa958238c6939fdeef4bc0"
+        "ownedLoadout": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/boss-earned-loadout.json",
+          "sha256": "0db30645945a2ab3051d1a28f99f6d27d439a1e077edd19c7e16ea07afc7be63"
         },
-        "soloGuide": "Published solo ability costs, targets, cooldowns and cast status are inspectable without consuming a turn. The integrated browser passed Scout settlement, English and Vietnamese inspection, and 320px controls. Fresh Scout winner lost the legacy Warden at 10608/12000 HP.",
-        "campaignEvidence": {
+        "next": "Qualify the owned elemental counter with normal experience and equipment. Keep the supported bundle fixed while measuring the solo balance gap."
+      },
+      "browserAbilityGuide": {
+        "sourceRevision": "f31eaa6b5fdfaf058b9dcca4b231319d817107b3",
+        "check": "Published solo ability costs, targets, cooldowns and cast status are inspectable without consuming a turn. The integrated browser passed Scout settlement, English and Vietnamese inspection, and 320px controls. Fresh Scout winner lost the legacy Warden at 10608/12000 HP.",
+        "evidence": {
           "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/campaign-exact.json",
           "sha256": "c3a48c5b6b084ada2d253dd5f4b18aa89425718974df661de34f291ced5bdfe6"
         },
-        "remaining": "Qualify the legacy 5000 AP Warden, remaining published recruitment routes and independent concurrent solo matches in the private launcher."
+        "remaining": "Qualify remaining solo recruitment and Warden routes and independent simultaneous solo matches in the private launcher."
       },
       "publishedBrowserRecruitment": {
         "sourceRevision": "541673714231929e20a7c6c6265f670cb4183b55",
@@ -11786,6 +11789,21 @@
     },
     {
       "id": "VL-199",
+      "naturalBrowserCoop": {
+        "coopRevision": "c1c8442b4b2d9a6b81b1e8f09fb001010228bf33",
+        "integratedBrowserRevision": "f31eaa6b5fdfaf058b9dcca4b231319d817107b3",
+        "digest": "7db1bdd5e706e092e82f0e7d53ed0786f44e8fd22e1693ad474f4e87c23ee728",
+        "verification": "Four authenticated browser guests earned the three Cinder prerequisites through normal battles. At 0 AP the group won Flarequill, Scorchveil and Cinderquill. One active seat reconnected and recovered. Pyrecrown defeated the group and awarded 25 AP to each guest. The host had 26 solo first clears across six maps before co-op.",
+        "coopEvidence": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/four-browser-recruitment.json",
+          "sha256": "c478cd08c48af183d216a51e5e441cde5b187a74460e6e20341682cf0af81e38"
+        },
+        "eligibility": {
+          "path": "artifacts/rank-b-bellshade-20261203/natural-coop-batch/earned-rosters.json",
+          "sha256": "cfe0a3d1f0ecebf16fe45bb26e2bd0392a44b95503aa958238c6939fdeef4bc0"
+        },
+        "remaining": "Earn the legacy host threshold from ordinary play and qualify its Warden, human acceptance and release separately."
+      },
       "alphaLocalCoopEvidence": {
         "sourceRevision": "94b5e99472380b5824220f57fbdf027677d2fa68",
         "review": "artifacts/product-playable/index.html",
