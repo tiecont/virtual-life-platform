@@ -2265,6 +2265,17 @@ function addReferenceReuse() {
     sha256: '23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050',
     status: 'historical-reference', notes: 'Task 01a23c48-86fd-758b-bc2f-b6a08962d238. Retained private timing study; final margins and resolution require revision.',
   });
+  for (const [id, filename, editor, sha256] of [
+    ['saber-beam-layers', 'gold-beam-layers-r01.kra', 'Krita', '2741e4d01fe40fac2fe5ef4605075678baa73477336924ca4842527b77894bef'],
+    ['saber-beam-template', 'gold-beam-template-r01.blend', 'Blender', '7fa8e64c66682f60945d6d228e9082d57cddaa8e7ef3b6dd79c14f500a34c005'],
+  ]) {
+    addReuse({
+      id: 'reference/' + id, path: '09_VFX/vfx-ultimate-beam-and-impact/' + filename,
+      label: 'Saber · ' + editor + ' · ' + filename, requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
+      provider: editor, mediaType: 'source-project', sha256, status: 'historical-reference',
+      notes: 'Editable private study made from the retained Meshy R01 original. Download and open locally.',
+    });
+  }
   const candidates = [
     ['brand/title-logo', '04_UI/brand-logo/r01-original.png'],
     ['ui/main-lobby', '04_UI/ui-lobby/r01-original.png'],

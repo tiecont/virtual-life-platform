@@ -131,7 +131,13 @@ export function createDashboard({ root, archiveRoot, galleryRoot, coveragePath, 
           if (expectedHashes.some(hash => hash !== actualHash)) {
             throw new InputError('Phiên bản tham chiếu đã thay đổi.', 409);
           }
-          return sendMedia(request, response, mime[path.extname(absolute)], bytes);
+          const ext = path.extname(absolute);
+          if (ext === '.kra' || ext === '.blend') {
+            const name = path.basename(absolute).replace(/[^a-zA-Z0-9._-]/g, '_');
+            response.setHeader('Content-Disposition', 'attachment; filename="' + name + '"');
+            return sendMedia(request, response, 'application/octet-stream', bytes);
+          }
+          return sendMedia(request, response, mime[ext], bytes);
         }
         if (pages.has(url.pathname)) return await streamFile(response, publicRoot, pages.get(url.pathname));
         if (url.pathname === '/archive/14_REVIEW/production.html') {

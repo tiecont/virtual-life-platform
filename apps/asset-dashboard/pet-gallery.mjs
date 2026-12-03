@@ -97,6 +97,7 @@ function saberUltimateStudy() {
 <div class="study-grid"><figure><canvas width="960" height="560" data-sheet="${saberImage('ultimate')}" data-aura="${aura}" data-glow="${glow}" data-beam="${beam}" aria-label="Saber thi triển Tuyệt kỹ"></canvas><figcaption id="pose">Đang tải tư thế…</figcaption></figure>
 <figure><video width="1280" height="720" muted playsinline preload="auto" src="${vortex}" aria-label="Phim tham khảo xoáy sáng"></video><figcaption>Phim tham khảo xoáy sáng · toàn khung gốc, 24 hình/giây. Lõi xoáy đặc dần ở đoạn giữa.</figcaption></figure></div>
 <div class="transport"><button id="play" disabled>Phát</button><button id="replay" disabled>Phát lại</button><label>Thời gian <input id="time" type="range" min="0" max="8" step="0.01" value="0" disabled></label><output id="clock" for="time">0.00 / 8.00 s</output></div>
+<p><a href="/?asset=reference/saber-beam-layers">Dự án Krita với các layer hiệu ứng</a> · <a href="/?asset=reference/saber-beam-template">Template Blender để render hiệu ứng</a></p>
 <p id="status" role="status">Đang tải nguồn…</p><p>Hào quang và viền kiếm dùng bản R02. Tia sáng, va chạm và hạt tàn dùng mẫu Meshy riêng tư. Đầu phát sáng sát mép tấm nguồn; bản giao game còn cần lề và kích thước phù hợp.</p><p><a href="${combat}">Mốc va chạm trên bố cục gốc</a> · móng trước phía dưới bên phải của Spectral Dragon.</p></body></html>`;
 }
 

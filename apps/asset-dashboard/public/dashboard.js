@@ -373,6 +373,10 @@ function edit(asset = null, updateBookmark = true) {
   byId('image-path').textContent = asset?.referencePath ?? image?.path ?? asset?.meta?.destination ?? '';
   byId('s3-key').textContent = image ? stateLabels[image.status] + (image.s3Key ? ' · ' + image.s3Key : '') : '';
   byId('asset-note').textContent = asset?.notes ?? '';
+  const sourceDownload = byId('source-download');
+  sourceDownload.hidden = !(reuse && asset.mediaType === 'source-project' && asset.available && !asset.sourceChanged);
+  sourceDownload.removeAttribute('href');
+  if (!sourceDownload.hidden) sourceDownload.href = endpoint('/api/reference', asset.referencePath) + '&sha=' + asset.sha256;
   const preview = byId('preview');
   byId('media-preview')?.remove();
   const extension = image?.extension ?? asset?.referencePath?.split('.').pop();

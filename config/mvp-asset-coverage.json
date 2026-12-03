@@ -19,10 +19,10 @@
     "identityHolds": 30,
     "reuseTasks": 5,
     "coreCombatSfxSlots": 35,
-    "reuseAssets": 71,
+    "reuseAssets": 73,
     "approvedReuseAssets": 23,
     "reuseReviewAssets": 42,
-    "historicalReferences": 6,
+    "historicalReferences": 8,
     "requirements": 474,
     "unboundRequirements": 0,
     "runtimePresentations": 10,
@@ -11265,6 +11265,8 @@
         "reference/saber-golden-aura-r02",
         "reference/saber-sword-glow-r02",
         "reference/saber-beam-r01",
+        "reference/saber-beam-layers",
+        "reference/saber-beam-template",
         "existing/vfx/gold-standby-aura-and-ground-circle",
         "existing/vfx/gold-slash-and-normal-impact",
         "existing/video/gold-vortex-and-charge-previs"
@@ -26007,6 +26009,34 @@
       ],
       "sha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
       "notes": "Task 01a23c48-86fd-758b-bc2f-b6a08962d238. Retained private timing study; final margins and resolution require revision."
+    },
+    {
+      "id": "reference/saber-beam-layers",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/gold-beam-layers-r01.kra",
+      "name": "Saber · Krita · gold-beam-layers-r01.kra",
+      "mediaType": "source-project",
+      "provider": "Krita",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "2741e4d01fe40fac2fe5ef4605075678baa73477336924ca4842527b77894bef",
+      "notes": "Editable private study made from the retained Meshy R01 original. Download and open locally."
+    },
+    {
+      "id": "reference/saber-beam-template",
+      "kind": "reuse",
+      "path": "artifacts/asset-factory/09_VFX/vfx-ultimate-beam-and-impact/gold-beam-template-r01.blend",
+      "name": "Saber · Blender · gold-beam-template-r01.blend",
+      "mediaType": "source-project",
+      "provider": "Blender",
+      "status": "historical-reference",
+      "requirementIds": [
+        "REQ-VFX-SABER-BENCHMARK"
+      ],
+      "sha256": "7fa8e64c66682f60945d6d228e9082d57cddaa8e7ef3b6dd79c14f500a34c005",
+      "notes": "Editable private study made from the retained Meshy R01 original. Download and open locally."
     },
     {
       "id": "existing/brand/title-logo",
