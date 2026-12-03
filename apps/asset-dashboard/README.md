@@ -19,7 +19,8 @@ set `ASSET_DASHBOARD_PORT`. Set `ASSET_DASHBOARD_UID` and
    For image jobs, use the first authorized tool that can meet the brief in
    the order Meshy, Tripo Studio, then Gemini Pro. Saved Gemini wording
    identifies the catalog's suggested route. Keep the saved prompt and pinned
-   references intact when using another authorized tool. Music uses Gemini
+   references intact when using another authorized tool. A job marked for local
+   reference review sends its text prompt alone and keeps the pinned images on the workstation. Music uses Gemini
    Music and video previs uses Google Flow when the job is ready.
 2. Add PNG, JPEG, WebP, WAV, MP3, OGG, MP4 or WebM up to 64 MiB. Catalog
    image jobs require PNG to keep dependent references stable. Save locally

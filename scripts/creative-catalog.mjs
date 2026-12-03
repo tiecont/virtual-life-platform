@@ -281,6 +281,7 @@ function addJob(job) {
     requirementIds: job.requirementIds,
     dependsOn: [...new Set([...(job.dependsOn ?? []), ...(job.references ?? []).flatMap(ref => ref.assetId ? [ref.assetId] : [])])],
     references: job.references ?? [],
+    referenceHandling: job.referenceHandling,
     aspectRatio: job.aspectRatio ?? defaultAspect(job.mediaType ?? 'image'),
     resolution: job.resolution ?? defaultResolution(job.mediaType ?? 'image'),
     duration: job.duration ?? null,
@@ -1599,7 +1600,12 @@ async function buildVfx() {
       category: 'vfx',
       priority: 'P0',
       requirementIds: [requirement],
-      references: [
+      ...(id === 'vfx/gold-ultimate-beam-and-impact' ? {
+        provider: 'Meshy text-to-image', referenceHandling: 'local-review-only',
+        dependsOn: ['reference/combat-composition', 'reference/saber-ultimate'],
+        statusNote: 'Gửi riêng văn bản cho Meshy. Đối chiếu khung chiến đấu và động tác Ultimate tại máy khi duyệt ảnh.',
+      } : {}),
+      references: id === 'vfx/gold-ultimate-beam-and-impact' ? [] : [
         await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Owner Saber composition', 'Scale and contrast only', 'reference/combat-composition'),
         await archiveRef('01_REFERENCES/owner-saber/saber-ultimate.png', 'Owner Saber effect reference', 'Sacred charge and beam visual language', 'reference/saber-ultimate'),
       ],
@@ -2241,6 +2247,17 @@ function addReferenceReuse() {
     addReuse({ id: 'reference/' + id, path: '01_REFERENCES/owner-saber/' + file, label: file,
       requirementIds: [requirement], mediaType: 'image', notes: 'Owner-supplied binding reference. Reference use only.' });
   }
+  for (const [slug, filename, sha256] of [
+    ['golden-aura', 'vfx-golden-aura', 'fbca36b8dc46e6f116307f1bdc1c4c564fca25e558bc726b09e17a87e16a0042'],
+    ['sword-glow', 'vfx-sword-glow', '289683491a7f469be788d47c76254650f2335958f3fba261e37dd5821071307c'],
+  ]) {
+    addReuse({
+      id: 'reference/saber-' + slug + '-r02', path: '16_REVISIONS/' + filename + '/r02-original.png',
+      label: 'Rank S Saber · ' + slug + ' · R02', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
+      provider: 'Retained private art revision', mediaType: 'image', sha256,
+      status: 'historical-reference', notes: 'Local playback study. Preserve the original and its visible source mark.',
+    });
+  }
   const candidates = [
     ['brand/title-logo', '04_UI/brand-logo/r01-original.png'],
     ['ui/main-lobby', '04_UI/ui-lobby/r01-original.png'],
@@ -2330,6 +2347,7 @@ function addRuntimeRequirements() {
 // ---------------------------------------------------------------------------
 
 function composePrompt(job) {
+  if (job.referenceHandling === 'local-review-only') return job.art;
   if (job.status === MISSING_IDENTITY) {
     return [job.statusNote, 'Gallery: ' + GALLERY, job.ownerDecision, 'Shared morphology and prior drafts are insufficient for named identity production.'].join('\n');
   }
@@ -2421,8 +2439,14 @@ function validate() {
       const routeMarkers = job.status === 'reuse-only' ? ['REUSE CONTRACT', 'Source:', 'Audition:']
         : job.mediaType === 'audio' ? ['PRODUCTION CONTRACT', 'Technical output:', 'Duration:']
         : ['PRODUCTION CONTRACT', 'References (attach exactly these'];
-      for (const marker of [...routeMarkers, 'Asset ID:', 'Acceptance criteria:', 'Reject if:', 'Priority:']) {
-        if (!prompt.includes(marker)) problems.push('Prompt missing "' + marker + '": ' + job.id);
+      if (job.referenceHandling === 'local-review-only') {
+        if (job.references.length || !job.dependsOn.length || !job.outputContract || !job.acceptance.length) {
+          problems.push('Text-only provider brief requires local review dependencies and an output contract: ' + job.id);
+        }
+      } else {
+        for (const marker of [...routeMarkers, 'Asset ID:', 'Acceptance criteria:', 'Reject if:', 'Priority:']) {
+          if (!prompt.includes(marker)) problems.push('Prompt missing "' + marker + '": ' + job.id);
+        }
       }
     }
     if (!STATUSES.has(job.status)) problems.push('Unknown status ' + job.status + ': ' + job.id);
@@ -2556,6 +2580,7 @@ function buildCoverage() {
     ...(job.cells ? { cells: job.cells } : {}),
     ...(job.atlasQualification ? { atlasQualification: job.atlasQualification } : {}),
     ...(job.presentationRole ? { presentationRole: job.presentationRole } : {}),
+    ...(job.referenceHandling ? { referenceHandling: job.referenceHandling } : {}),
     requirementIds: job.requirementIds,
     dependsOn: job.dependsOn,
     references: job.references.map(reference => ({ ...reference, assetId: reference.assetId ?? null })),
@@ -2733,6 +2758,7 @@ function jobMeta(job) {
     ...(job.cells ? { cells: job.cells } : {}),
     ...(job.atlasQualification ? { atlasQualification: job.atlasQualification } : {}),
     ...(job.presentationRole ? { presentationRole: job.presentationRole } : {}),
+    ...(job.referenceHandling ? { referenceHandling: job.referenceHandling } : {}),
   };
 }
 
