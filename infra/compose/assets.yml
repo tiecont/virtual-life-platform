@@ -13,7 +13,7 @@ services:
       ARCHIVE_ROOT: /archive
       COVERAGE_PATH: /catalog/coverage.json
       ICARUS_REFERENCE_ROOT: /references/icarus
-      WAVE1_CONCEPTS_V2_ROOT: /references/wave1-v2
+      PET_GALLERY_ROOT: /references/mvp-wave1
       R04_REFERENCE_ROOT: /references/r04
       UNITY_ASSET_ROOT: /references/unity
       S3_ENDPOINT: ${S3_ENDPOINT:-}
@@ -29,7 +29,7 @@ services:
       - ../../config:/app/config:ro
       - ../../config/mvp-asset-coverage.json:/catalog/coverage.json:ro
       - ../../artifacts/character-production/icarus/references:/references/icarus:ro
-      - ../../artifacts/private-workspace/mvp-wave1/concepts-v2:/references/wave1-v2:ro
+      - ../../artifacts/private-workspace/mvp-wave1:/references/mvp-wave1:ro
       - ../../artifacts/private-workspace/r04-jewels:/references/r04:ro
       - ../../apps/unity-client/Assets/Aetheria:/references/unity:ro
     read_only: true

@@ -190,6 +190,12 @@ function renderMeta(asset) {
   const statusNote = byId('meta-status-note');
   if (meta.statusNote) {
     statusNote.textContent = meta.statusNote;
+    if (meta.productionStatus === 'blocked-missing-gallery-identity') {
+      const link = document.createElement('a');
+      link.href = '/gallery/mvp-pets';
+      link.textContent = 'Xem danh sách hình Pet MVP';
+      statusNote.append(' ', link);
+    }
     statusNote.hidden = false;
   } else {
     statusNote.hidden = true;

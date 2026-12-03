@@ -1,11 +1,17 @@
 {
-  "name": "Sacred Gold radiant vortex and tornado",
-  "prompt": "Paint an isolated 1:1 standalone Sacred Gold VFX pair side-by-side over a flat pure pitch-black background (#000000) for clean additive extraction in Unity. Left half—Radiant Vortex: an upward-spiraling two-band golden wind vortex (#FFF0BE inner ribbon and #E9C46A outer ribbon) rising from a tidy ground ring and leaving an uncluttered dark vertical center channel so a character remains clearly visible inside it. Right half—Magical Tornado: a taller, faceted golden ribbon funnel with crisp dark negative-space gaps between spiraling bands and subtle trailing sparks (#FFD25E) along the outer rim. Render in clean hand-painted anime-fantasy style with sharp ribbon edges and zero muddy white washout. Negative constraints: no characters, no weapons, no background ground plane, no grid lines, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/gold-radiant-vortex-and-tornado\nRequirements: REQ-VFX-SABER-BENCHMARK (Sacred Gold internal visual benchmark)\nPurpose: Sacred Gold radiant vortex and tornado — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Owner Saber composition: Scale and contrast only\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Owner Saber effect reference: Sacred charge and beam visual language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/saber-ultimate\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.\nBackground / alpha: flat black #000000 for additive extraction\nProcessing after download: Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.\nAcceptance criteria:\n  - The effect matches the approved Saber benchmark silhouette and gold craft.\n  - No character, UI, text or third-party mark is baked into the effect.\n  - The benchmark remains internal and is not bound to a playable roster Skill.\nReject if: A character or UI baked into the effect, third-party marks, or use as a commercial roster asset.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: gold-radiant-vortex-and-tornado.png → assets/creative/vfx/gold-radiant-vortex-and-tornado/image.png\nPriority: P3",
-  "revision": "39ed477f-7f7a-48a0-abeb-80d5b4aff144",
-  "updatedAt": "2026-12-01T13:15:08.621Z",
   "image": null,
   "uploads": [],
   "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Sacred Gold radiant vortex and tornado",
+  "prompt": "Paint an isolated 1:1 standalone Sacred Gold VFX pair side-by-side over a flat pure pitch-black background (#000000) for clean additive extraction in Unity. Left half—Radiant Vortex: an upward-spiraling two-band golden wind vortex (#FFF0BE inner ribbon and #E9C46A outer ribbon) rising from a tidy ground ring and leaving an uncluttered dark vertical center channel so a character remains clearly visible inside it. Right half—Magical Tornado: a taller, faceted golden ribbon funnel with crisp dark negative-space gaps between spiraling bands and subtle trailing sparks (#FFD25E) along the outer rim. Render in clean hand-painted anime-fantasy style with sharp ribbon edges and zero muddy white washout. Negative constraints: no characters, no weapons, no background ground plane, no grid lines, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/gold-radiant-vortex-and-tornado\nRequirements: REQ-VFX-SABER-BENCHMARK (Rank S Saber private motion and Sacred Gold effects)\nPurpose: Sacred Gold radiant vortex and tornado — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Owner Saber composition: Scale and contrast only\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Owner Saber effect reference: Sacred charge and beam visual language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/saber-ultimate\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, isolated effects on black, additive blend, no characters or UI.\nBackground / alpha: flat black #000000 for additive extraction\nProcessing after download: Keep as an internal benchmark; do not add Saber to the roster or ship Saber-specific gameplay; compare craft and timing against the game effects.\nAcceptance criteria:\n  - The effect matches the approved Saber benchmark silhouette and gold craft.\n  - No character, UI, text or third-party mark is baked into the effect.\n  - The benchmark remains internal and is not bound to a playable roster Skill.\nReject if: A character or UI baked into the effect, third-party marks, or use as a commercial roster asset.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: gold-radiant-vortex-and-tornado.png → assets/creative/vfx/gold-radiant-vortex-and-tornado/image.png\nPriority: P0",
+  "revision": "4b0acdf0-2ee3-4427-8ac7-e9d7c9cc5792",
+  "updatedAt": "2026-12-03T14:14:34.208Z",
   "revisionHistory": [
     {
       "revision": "4b308264-fd2a-4ab8-9b81-8788fb5387b5",
@@ -19,18 +25,24 @@
         "at": null,
         "note": null
       }
+    },
+    {
+      "revision": "39ed477f-7f7a-48a0-abeb-80d5b4aff144",
+      "updatedAt": "2026-12-01T13:15:08.621Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0f403321295b65f891f5fbcdfd6ef2ff08094defb7e0ec8346c5d94742eaa85c",
+      "catalogPromptSha256": "0f403321295b65f891f5fbcdfd6ef2ff08094defb7e0ec8346c5d94742eaa85c",
+      "mediaSha256": null
     }
   ],
-  "ownerComments": [],
-  "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
-  },
   "meta": {
     "category": "vfx",
     "mediaType": "image",
-    "priority": "P3",
+    "priority": "P0",
     "provider": "Gemini Image",
     "aspectRatio": "16:9",
     "resolution": "1920x1080",

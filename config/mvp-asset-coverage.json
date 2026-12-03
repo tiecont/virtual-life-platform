@@ -90,7 +90,8 @@
     "byPriority": {
       "P2": 265,
       "P1": 101,
-      "P3": 40
+      "P3": 33,
+      "P0": 7
     }
   },
   "kitBindings": [
@@ -11242,7 +11243,7 @@
     {
       "id": "REQ-VFX-SABER-BENCHMARK",
       "kind": "vfx",
-      "label": "Sacred Gold internal visual benchmark",
+      "label": "Rank S Saber private motion and Sacred Gold effects",
       "source": "specs/pet-arena/mvp-creative-catalog.md",
       "presentation": "asset",
       "assetIds": [
@@ -12474,7 +12475,7 @@
       ],
       "sourceFile": "cindrelis-actions.png",
       "destination": "assets/creative/pets/standard-s/cindrelis-actions/image.png",
-      "order": 301,
+      "order": 308,
       "depth": 1
     },
     {
@@ -12510,7 +12511,7 @@
       ],
       "sourceFile": "cindrelis-casts.png",
       "destination": "assets/creative/pets/standard-s/cindrelis-casts/image.png",
-      "order": 302,
+      "order": 309,
       "depth": 1
     },
     {
@@ -12542,7 +12543,7 @@
       ],
       "sourceFile": "cindrelis-skills.png",
       "destination": "assets/creative/pets/standard-s/cindrelis-skills/image.png",
-      "order": 303,
+      "order": 310,
       "depth": 1
     },
     {
@@ -12578,7 +12579,7 @@
       ],
       "sourceFile": "marivell-actions.png",
       "destination": "assets/creative/pets/standard-s/marivell-actions/image.png",
-      "order": 307,
+      "order": 314,
       "depth": 1
     },
     {
@@ -12614,7 +12615,7 @@
       ],
       "sourceFile": "marivell-casts.png",
       "destination": "assets/creative/pets/standard-s/marivell-casts/image.png",
-      "order": 308,
+      "order": 315,
       "depth": 1
     },
     {
@@ -12646,7 +12647,7 @@
       ],
       "sourceFile": "marivell-skills.png",
       "destination": "assets/creative/pets/standard-s/marivell-skills/image.png",
-      "order": 309,
+      "order": 316,
       "depth": 1
     },
     {
@@ -12682,7 +12683,7 @@
       ],
       "sourceFile": "quorion-actions.png",
       "destination": "assets/creative/pets/standard-s/quorion-actions/image.png",
-      "order": 310,
+      "order": 317,
       "depth": 1
     },
     {
@@ -12718,7 +12719,7 @@
       ],
       "sourceFile": "quorion-casts.png",
       "destination": "assets/creative/pets/standard-s/quorion-casts/image.png",
-      "order": 311,
+      "order": 318,
       "depth": 1
     },
     {
@@ -12750,7 +12751,7 @@
       ],
       "sourceFile": "quorion-skills.png",
       "destination": "assets/creative/pets/standard-s/quorion-skills/image.png",
-      "order": 312,
+      "order": 319,
       "depth": 1
     },
     {
@@ -12786,7 +12787,7 @@
       ],
       "sourceFile": "vesperyn-actions.png",
       "destination": "assets/creative/pets/standard-s/vesperyn-actions/image.png",
-      "order": 313,
+      "order": 320,
       "depth": 1
     },
     {
@@ -12822,7 +12823,7 @@
       ],
       "sourceFile": "vesperyn-casts.png",
       "destination": "assets/creative/pets/standard-s/vesperyn-casts/image.png",
-      "order": 314,
+      "order": 321,
       "depth": 1
     },
     {
@@ -12854,7 +12855,7 @@
       ],
       "sourceFile": "vesperyn-skills.png",
       "destination": "assets/creative/pets/standard-s/vesperyn-skills/image.png",
-      "order": 315,
+      "order": 322,
       "depth": 1
     },
     {
@@ -12890,7 +12891,7 @@
       ],
       "sourceFile": "gravorn-actions.png",
       "destination": "assets/creative/pets/standard-s/gravorn-actions/image.png",
-      "order": 304,
+      "order": 311,
       "depth": 1
     },
     {
@@ -12926,7 +12927,7 @@
       ],
       "sourceFile": "gravorn-casts.png",
       "destination": "assets/creative/pets/standard-s/gravorn-casts/image.png",
-      "order": 305,
+      "order": 312,
       "depth": 1
     },
     {
@@ -12958,7 +12959,7 @@
       ],
       "sourceFile": "gravorn-skills.png",
       "destination": "assets/creative/pets/standard-s/gravorn-skills/image.png",
-      "order": 306,
+      "order": 313,
       "depth": 1
     },
     {
@@ -12994,7 +12995,7 @@
       ],
       "sourceFile": "aurelune-actions.png",
       "destination": "assets/creative/pets/standard-s/aurelune-actions/image.png",
-      "order": 298,
+      "order": 305,
       "depth": 1
     },
     {
@@ -13030,7 +13031,7 @@
       ],
       "sourceFile": "aurelune-casts.png",
       "destination": "assets/creative/pets/standard-s/aurelune-casts/image.png",
-      "order": 299,
+      "order": 306,
       "depth": 1
     },
     {
@@ -13062,7 +13063,7 @@
       ],
       "sourceFile": "aurelune-skills.png",
       "destination": "assets/creative/pets/standard-s/aurelune-skills/image.png",
-      "order": 300,
+      "order": 307,
       "depth": 1
     },
     {
@@ -13082,7 +13083,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 1,
+      "order": 8,
       "depth": 0
     },
     {
@@ -13119,7 +13120,7 @@
       ],
       "sourceFile": "fire-coalwhisk-actions.png",
       "destination": "assets/creative/pets/map-regular/fire-coalwhisk-actions/image.png",
-      "order": 229,
+      "order": 236,
       "depth": 1
     },
     {
@@ -13156,7 +13157,7 @@
       ],
       "sourceFile": "fire-coalwhisk-casts.png",
       "destination": "assets/creative/pets/map-regular/fire-coalwhisk-casts/image.png",
-      "order": 230,
+      "order": 237,
       "depth": 1
     },
     {
@@ -13189,7 +13190,7 @@
       ],
       "sourceFile": "fire-coalwhisk-skills.png",
       "destination": "assets/creative/pets/map-regular/fire-coalwhisk-skills/image.png",
-      "order": 231,
+      "order": 238,
       "depth": 1
     },
     {
@@ -13219,7 +13220,7 @@
       ],
       "sourceFile": "fire-coalwhisk-form-i.png",
       "destination": "assets/creative/pets/map-regular/fire-coalwhisk-form-i/image.png",
-      "order": 137,
+      "order": 144,
       "depth": 1
     },
     {
@@ -13586,7 +13587,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 48,
+      "order": 55,
       "depth": 0
     },
     {
@@ -13623,7 +13624,7 @@
       ],
       "sourceFile": "fire-emberloom-actions.png",
       "destination": "assets/creative/pets/map-regular/fire-emberloom-actions/image.png",
-      "order": 232,
+      "order": 239,
       "depth": 1
     },
     {
@@ -13660,7 +13661,7 @@
       ],
       "sourceFile": "fire-emberloom-casts.png",
       "destination": "assets/creative/pets/map-regular/fire-emberloom-casts/image.png",
-      "order": 233,
+      "order": 240,
       "depth": 1
     },
     {
@@ -13693,7 +13694,7 @@
       ],
       "sourceFile": "fire-emberloom-skills.png",
       "destination": "assets/creative/pets/map-regular/fire-emberloom-skills/image.png",
-      "order": 234,
+      "order": 241,
       "depth": 1
     },
     {
@@ -13713,7 +13714,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 50,
+      "order": 57,
       "depth": 0
     },
     {
@@ -13750,7 +13751,7 @@
       ],
       "sourceFile": "fire-kilnback-actions.png",
       "destination": "assets/creative/pets/map-regular/fire-kilnback-actions/image.png",
-      "order": 238,
+      "order": 245,
       "depth": 1
     },
     {
@@ -13787,7 +13788,7 @@
       ],
       "sourceFile": "fire-kilnback-casts.png",
       "destination": "assets/creative/pets/map-regular/fire-kilnback-casts/image.png",
-      "order": 239,
+      "order": 246,
       "depth": 1
     },
     {
@@ -13820,7 +13821,7 @@
       ],
       "sourceFile": "fire-kilnback-skills.png",
       "destination": "assets/creative/pets/map-regular/fire-kilnback-skills/image.png",
-      "order": 240,
+      "order": 247,
       "depth": 1
     },
     {
@@ -13840,7 +13841,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 49,
+      "order": 56,
       "depth": 0
     },
     {
@@ -13877,7 +13878,7 @@
       ],
       "sourceFile": "fire-flarequill-actions.png",
       "destination": "assets/creative/pets/map-regular/fire-flarequill-actions/image.png",
-      "order": 235,
+      "order": 242,
       "depth": 1
     },
     {
@@ -13914,7 +13915,7 @@
       ],
       "sourceFile": "fire-flarequill-casts.png",
       "destination": "assets/creative/pets/map-regular/fire-flarequill-casts/image.png",
-      "order": 236,
+      "order": 243,
       "depth": 1
     },
     {
@@ -13947,7 +13948,7 @@
       ],
       "sourceFile": "fire-flarequill-skills.png",
       "destination": "assets/creative/pets/map-regular/fire-flarequill-skills/image.png",
-      "order": 237,
+      "order": 244,
       "depth": 1
     },
     {
@@ -13967,7 +13968,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 51,
+      "order": 58,
       "depth": 0
     },
     {
@@ -14004,7 +14005,7 @@
       ],
       "sourceFile": "fire-scorchveil-actions.png",
       "destination": "assets/creative/pets/map-regular/fire-scorchveil-actions/image.png",
-      "order": 241,
+      "order": 248,
       "depth": 1
     },
     {
@@ -14041,7 +14042,7 @@
       ],
       "sourceFile": "fire-scorchveil-casts.png",
       "destination": "assets/creative/pets/map-regular/fire-scorchveil-casts/image.png",
-      "order": 242,
+      "order": 249,
       "depth": 1
     },
     {
@@ -14074,7 +14075,7 @@
       ],
       "sourceFile": "fire-scorchveil-skills.png",
       "destination": "assets/creative/pets/map-regular/fire-scorchveil-skills/image.png",
-      "order": 243,
+      "order": 250,
       "depth": 1
     },
     {
@@ -14094,7 +14095,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 67,
+      "order": 74,
       "depth": 0
     },
     {
@@ -14131,7 +14132,7 @@
       ],
       "sourceFile": "water-dewskip-actions.png",
       "destination": "assets/creative/pets/map-regular/water-dewskip-actions/image.png",
-      "order": 289,
+      "order": 296,
       "depth": 1
     },
     {
@@ -14168,7 +14169,7 @@
       ],
       "sourceFile": "water-dewskip-casts.png",
       "destination": "assets/creative/pets/map-regular/water-dewskip-casts/image.png",
-      "order": 290,
+      "order": 297,
       "depth": 1
     },
     {
@@ -14201,7 +14202,7 @@
       ],
       "sourceFile": "water-dewskip-skills.png",
       "destination": "assets/creative/pets/map-regular/water-dewskip-skills/image.png",
-      "order": 291,
+      "order": 298,
       "depth": 1
     },
     {
@@ -14221,7 +14222,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 68,
+      "order": 75,
       "depth": 0
     },
     {
@@ -14258,7 +14259,7 @@
       ],
       "sourceFile": "water-ripplefin-actions.png",
       "destination": "assets/creative/pets/map-regular/water-ripplefin-actions/image.png",
-      "order": 292,
+      "order": 299,
       "depth": 1
     },
     {
@@ -14295,7 +14296,7 @@
       ],
       "sourceFile": "water-ripplefin-casts.png",
       "destination": "assets/creative/pets/map-regular/water-ripplefin-casts/image.png",
-      "order": 293,
+      "order": 300,
       "depth": 1
     },
     {
@@ -14328,7 +14329,7 @@
       ],
       "sourceFile": "water-ripplefin-skills.png",
       "destination": "assets/creative/pets/map-regular/water-ripplefin-skills/image.png",
-      "order": 294,
+      "order": 301,
       "depth": 1
     },
     {
@@ -14348,7 +14349,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 3,
+      "order": 10,
       "depth": 0
     },
     {
@@ -14378,7 +14379,7 @@
       ],
       "sourceFile": "water-foamcurl-idle.png",
       "destination": "assets/creative/pets/pilot-rank-b/water-foamcurl-idle/image.png",
-      "order": 145,
+      "order": 152,
       "depth": 1
     },
     {
@@ -14415,7 +14416,7 @@
       ],
       "sourceFile": "water-foamcurl-actions.png",
       "destination": "assets/creative/pets/pilot-rank-b/water-foamcurl-actions/image.png",
-      "order": 142,
+      "order": 149,
       "depth": 1
     },
     {
@@ -14452,7 +14453,7 @@
       ],
       "sourceFile": "water-foamcurl-casts.png",
       "destination": "assets/creative/pets/pilot-rank-b/water-foamcurl-casts/image.png",
-      "order": 143,
+      "order": 150,
       "depth": 1
     },
     {
@@ -14485,7 +14486,7 @@
       ],
       "sourceFile": "water-foamcurl-skills.png",
       "destination": "assets/creative/pets/pilot-rank-b/water-foamcurl-skills/image.png",
-      "order": 146,
+      "order": 153,
       "depth": 1
     },
     {
@@ -14515,7 +14516,7 @@
       ],
       "sourceFile": "water-foamcurl-form-i.png",
       "destination": "assets/creative/pets/pilot-rank-b/water-foamcurl-form-i/image.png",
-      "order": 144,
+      "order": 151,
       "depth": 1
     },
     {
@@ -14882,7 +14883,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 69,
+      "order": 76,
       "depth": 0
     },
     {
@@ -14919,7 +14920,7 @@
       ],
       "sourceFile": "water-tideweft-actions.png",
       "destination": "assets/creative/pets/map-regular/water-tideweft-actions/image.png",
-      "order": 295,
+      "order": 302,
       "depth": 1
     },
     {
@@ -14956,7 +14957,7 @@
       ],
       "sourceFile": "water-tideweft-casts.png",
       "destination": "assets/creative/pets/map-regular/water-tideweft-casts/image.png",
-      "order": 296,
+      "order": 303,
       "depth": 1
     },
     {
@@ -14989,7 +14990,7 @@
       ],
       "sourceFile": "water-tideweft-skills.png",
       "destination": "assets/creative/pets/map-regular/water-tideweft-skills/image.png",
-      "order": 297,
+      "order": 304,
       "depth": 1
     },
     {
@@ -15009,7 +15010,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 66,
+      "order": 73,
       "depth": 0
     },
     {
@@ -15046,7 +15047,7 @@
       ],
       "sourceFile": "water-abyssail-actions.png",
       "destination": "assets/creative/pets/map-regular/water-abyssail-actions/image.png",
-      "order": 286,
+      "order": 293,
       "depth": 1
     },
     {
@@ -15083,7 +15084,7 @@
       ],
       "sourceFile": "water-abyssail-casts.png",
       "destination": "assets/creative/pets/map-regular/water-abyssail-casts/image.png",
-      "order": 287,
+      "order": 294,
       "depth": 1
     },
     {
@@ -15116,7 +15117,7 @@
       ],
       "sourceFile": "water-abyssail-skills.png",
       "destination": "assets/creative/pets/map-regular/water-abyssail-skills/image.png",
-      "order": 288,
+      "order": 295,
       "depth": 1
     },
     {
@@ -15136,7 +15137,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 47,
+      "order": 54,
       "depth": 0
     },
     {
@@ -15173,7 +15174,7 @@
       ],
       "sourceFile": "electric-zipspool-actions.png",
       "destination": "assets/creative/pets/map-regular/electric-zipspool-actions/image.png",
-      "order": 226,
+      "order": 233,
       "depth": 1
     },
     {
@@ -15210,7 +15211,7 @@
       ],
       "sourceFile": "electric-zipspool-casts.png",
       "destination": "assets/creative/pets/map-regular/electric-zipspool-casts/image.png",
-      "order": 227,
+      "order": 234,
       "depth": 1
     },
     {
@@ -15243,7 +15244,7 @@
       ],
       "sourceFile": "electric-zipspool-skills.png",
       "destination": "assets/creative/pets/map-regular/electric-zipspool-skills/image.png",
-      "order": 228,
+      "order": 235,
       "depth": 1
     },
     {
@@ -15263,7 +15264,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 44,
+      "order": 51,
       "depth": 0
     },
     {
@@ -15300,7 +15301,7 @@
       ],
       "sourceFile": "electric-copperkip-actions.png",
       "destination": "assets/creative/pets/map-regular/electric-copperkip-actions/image.png",
-      "order": 217,
+      "order": 224,
       "depth": 1
     },
     {
@@ -15337,7 +15338,7 @@
       ],
       "sourceFile": "electric-copperkip-casts.png",
       "destination": "assets/creative/pets/map-regular/electric-copperkip-casts/image.png",
-      "order": 218,
+      "order": 225,
       "depth": 1
     },
     {
@@ -15370,7 +15371,7 @@
       ],
       "sourceFile": "electric-copperkip-skills.png",
       "destination": "assets/creative/pets/map-regular/electric-copperkip-skills/image.png",
-      "order": 219,
+      "order": 226,
       "depth": 1
     },
     {
@@ -15390,7 +15391,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 43,
+      "order": 50,
       "depth": 0
     },
     {
@@ -15427,7 +15428,7 @@
       ],
       "sourceFile": "electric-arcshell-actions.png",
       "destination": "assets/creative/pets/map-regular/electric-arcshell-actions/image.png",
-      "order": 214,
+      "order": 221,
       "depth": 1
     },
     {
@@ -15464,7 +15465,7 @@
       ],
       "sourceFile": "electric-arcshell-casts.png",
       "destination": "assets/creative/pets/map-regular/electric-arcshell-casts/image.png",
-      "order": 215,
+      "order": 222,
       "depth": 1
     },
     {
@@ -15497,7 +15498,7 @@
       ],
       "sourceFile": "electric-arcshell-skills.png",
       "destination": "assets/creative/pets/map-regular/electric-arcshell-skills/image.png",
-      "order": 216,
+      "order": 223,
       "depth": 1
     },
     {
@@ -15517,7 +15518,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 45,
+      "order": 52,
       "depth": 0
     },
     {
@@ -15554,7 +15555,7 @@
       ],
       "sourceFile": "electric-pulsecrest-actions.png",
       "destination": "assets/creative/pets/map-regular/electric-pulsecrest-actions/image.png",
-      "order": 220,
+      "order": 227,
       "depth": 1
     },
     {
@@ -15591,7 +15592,7 @@
       ],
       "sourceFile": "electric-pulsecrest-casts.png",
       "destination": "assets/creative/pets/map-regular/electric-pulsecrest-casts/image.png",
-      "order": 221,
+      "order": 228,
       "depth": 1
     },
     {
@@ -15624,7 +15625,7 @@
       ],
       "sourceFile": "electric-pulsecrest-skills.png",
       "destination": "assets/creative/pets/map-regular/electric-pulsecrest-skills/image.png",
-      "order": 222,
+      "order": 229,
       "depth": 1
     },
     {
@@ -15644,7 +15645,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 46,
+      "order": 53,
       "depth": 0
     },
     {
@@ -15681,7 +15682,7 @@
       ],
       "sourceFile": "electric-thundrel-actions.png",
       "destination": "assets/creative/pets/map-regular/electric-thundrel-actions/image.png",
-      "order": 223,
+      "order": 230,
       "depth": 1
     },
     {
@@ -15718,7 +15719,7 @@
       ],
       "sourceFile": "electric-thundrel-casts.png",
       "destination": "assets/creative/pets/map-regular/electric-thundrel-casts/image.png",
-      "order": 224,
+      "order": 231,
       "depth": 1
     },
     {
@@ -15751,7 +15752,7 @@
       ],
       "sourceFile": "electric-thundrel-skills.png",
       "destination": "assets/creative/pets/map-regular/electric-thundrel-skills/image.png",
-      "order": 225,
+      "order": 232,
       "depth": 1
     },
     {
@@ -15771,7 +15772,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 57,
+      "order": 64,
       "depth": 0
     },
     {
@@ -15808,7 +15809,7 @@
       ],
       "sourceFile": "ground-clodkin-actions.png",
       "destination": "assets/creative/pets/map-regular/ground-clodkin-actions/image.png",
-      "order": 259,
+      "order": 266,
       "depth": 1
     },
     {
@@ -15845,7 +15846,7 @@
       ],
       "sourceFile": "ground-clodkin-casts.png",
       "destination": "assets/creative/pets/map-regular/ground-clodkin-casts/image.png",
-      "order": 260,
+      "order": 267,
       "depth": 1
     },
     {
@@ -15878,7 +15879,7 @@
       ],
       "sourceFile": "ground-clodkin-skills.png",
       "destination": "assets/creative/pets/map-regular/ground-clodkin-skills/image.png",
-      "order": 261,
+      "order": 268,
       "depth": 1
     },
     {
@@ -15898,7 +15899,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 56,
+      "order": 63,
       "depth": 0
     },
     {
@@ -15935,7 +15936,7 @@
       ],
       "sourceFile": "ground-burrowick-actions.png",
       "destination": "assets/creative/pets/map-regular/ground-burrowick-actions/image.png",
-      "order": 256,
+      "order": 263,
       "depth": 1
     },
     {
@@ -15972,7 +15973,7 @@
       ],
       "sourceFile": "ground-burrowick-casts.png",
       "destination": "assets/creative/pets/map-regular/ground-burrowick-casts/image.png",
-      "order": 257,
+      "order": 264,
       "depth": 1
     },
     {
@@ -16005,7 +16006,7 @@
       ],
       "sourceFile": "ground-burrowick-skills.png",
       "destination": "assets/creative/pets/map-regular/ground-burrowick-skills/image.png",
-      "order": 258,
+      "order": 265,
       "depth": 1
     },
     {
@@ -16025,7 +16026,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 58,
+      "order": 65,
       "depth": 0
     },
     {
@@ -16062,7 +16063,7 @@
       ],
       "sourceFile": "ground-dunebraid-actions.png",
       "destination": "assets/creative/pets/map-regular/ground-dunebraid-actions/image.png",
-      "order": 262,
+      "order": 269,
       "depth": 1
     },
     {
@@ -16099,7 +16100,7 @@
       ],
       "sourceFile": "ground-dunebraid-casts.png",
       "destination": "assets/creative/pets/map-regular/ground-dunebraid-casts/image.png",
-      "order": 263,
+      "order": 270,
       "depth": 1
     },
     {
@@ -16132,7 +16133,7 @@
       ],
       "sourceFile": "ground-dunebraid-skills.png",
       "destination": "assets/creative/pets/map-regular/ground-dunebraid-skills/image.png",
-      "order": 264,
+      "order": 271,
       "depth": 1
     },
     {
@@ -16152,7 +16153,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 59,
+      "order": 66,
       "depth": 0
     },
     {
@@ -16189,7 +16190,7 @@
       ],
       "sourceFile": "ground-siltmaw-actions.png",
       "destination": "assets/creative/pets/map-regular/ground-siltmaw-actions/image.png",
-      "order": 265,
+      "order": 272,
       "depth": 1
     },
     {
@@ -16226,7 +16227,7 @@
       ],
       "sourceFile": "ground-siltmaw-casts.png",
       "destination": "assets/creative/pets/map-regular/ground-siltmaw-casts/image.png",
-      "order": 266,
+      "order": 273,
       "depth": 1
     },
     {
@@ -16259,7 +16260,7 @@
       ],
       "sourceFile": "ground-siltmaw-skills.png",
       "destination": "assets/creative/pets/map-regular/ground-siltmaw-skills/image.png",
-      "order": 267,
+      "order": 274,
       "depth": 1
     },
     {
@@ -16279,7 +16280,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 60,
+      "order": 67,
       "depth": 0
     },
     {
@@ -16316,7 +16317,7 @@
       ],
       "sourceFile": "ground-terracrest-actions.png",
       "destination": "assets/creative/pets/map-regular/ground-terracrest-actions/image.png",
-      "order": 268,
+      "order": 275,
       "depth": 1
     },
     {
@@ -16353,7 +16354,7 @@
       ],
       "sourceFile": "ground-terracrest-casts.png",
       "destination": "assets/creative/pets/map-regular/ground-terracrest-casts/image.png",
-      "order": 269,
+      "order": 276,
       "depth": 1
     },
     {
@@ -16386,7 +16387,7 @@
       ],
       "sourceFile": "ground-terracrest-skills.png",
       "destination": "assets/creative/pets/map-regular/ground-terracrest-skills/image.png",
-      "order": 270,
+      "order": 277,
       "depth": 1
     },
     {
@@ -16406,7 +16407,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 55,
+      "order": 62,
       "depth": 0
     },
     {
@@ -16443,7 +16444,7 @@
       ],
       "sourceFile": "ghost-wickrift-actions.png",
       "destination": "assets/creative/pets/map-regular/ghost-wickrift-actions/image.png",
-      "order": 253,
+      "order": 260,
       "depth": 1
     },
     {
@@ -16480,7 +16481,7 @@
       ],
       "sourceFile": "ghost-wickrift-casts.png",
       "destination": "assets/creative/pets/map-regular/ghost-wickrift-casts/image.png",
-      "order": 254,
+      "order": 261,
       "depth": 1
     },
     {
@@ -16513,7 +16514,7 @@
       ],
       "sourceFile": "ghost-wickrift-skills.png",
       "destination": "assets/creative/pets/map-regular/ghost-wickrift-skills/image.png",
-      "order": 255,
+      "order": 262,
       "depth": 1
     },
     {
@@ -16533,7 +16534,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 53,
+      "order": 60,
       "depth": 0
     },
     {
@@ -16570,7 +16571,7 @@
       ],
       "sourceFile": "ghost-shroudlet-actions.png",
       "destination": "assets/creative/pets/map-regular/ghost-shroudlet-actions/image.png",
-      "order": 247,
+      "order": 254,
       "depth": 1
     },
     {
@@ -16607,7 +16608,7 @@
       ],
       "sourceFile": "ghost-shroudlet-casts.png",
       "destination": "assets/creative/pets/map-regular/ghost-shroudlet-casts/image.png",
-      "order": 248,
+      "order": 255,
       "depth": 1
     },
     {
@@ -16640,7 +16641,7 @@
       ],
       "sourceFile": "ghost-shroudlet-skills.png",
       "destination": "assets/creative/pets/map-regular/ghost-shroudlet-skills/image.png",
-      "order": 249,
+      "order": 256,
       "depth": 1
     },
     {
@@ -16660,7 +16661,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 2,
+      "order": 9,
       "depth": 0
     },
     {
@@ -16690,7 +16691,7 @@
       ],
       "sourceFile": "ghost-bellshade-idle.png",
       "destination": "assets/creative/pets/pilot-rank-b/ghost-bellshade-idle/image.png",
-      "order": 140,
+      "order": 147,
       "depth": 1
     },
     {
@@ -16727,7 +16728,7 @@
       ],
       "sourceFile": "ghost-bellshade-actions.png",
       "destination": "assets/creative/pets/pilot-rank-b/ghost-bellshade-actions/image.png",
-      "order": 138,
+      "order": 145,
       "depth": 1
     },
     {
@@ -16764,7 +16765,7 @@
       ],
       "sourceFile": "ghost-bellshade-casts.png",
       "destination": "assets/creative/pets/pilot-rank-b/ghost-bellshade-casts/image.png",
-      "order": 139,
+      "order": 146,
       "depth": 1
     },
     {
@@ -16797,7 +16798,7 @@
       ],
       "sourceFile": "ghost-bellshade-skills.png",
       "destination": "assets/creative/pets/pilot-rank-b/ghost-bellshade-skills/image.png",
-      "order": 141,
+      "order": 148,
       "depth": 1
     },
     {
@@ -16817,7 +16818,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 52,
+      "order": 59,
       "depth": 0
     },
     {
@@ -16854,7 +16855,7 @@
       ],
       "sourceFile": "ghost-echowisp-actions.png",
       "destination": "assets/creative/pets/map-regular/ghost-echowisp-actions/image.png",
-      "order": 244,
+      "order": 251,
       "depth": 1
     },
     {
@@ -16891,7 +16892,7 @@
       ],
       "sourceFile": "ghost-echowisp-casts.png",
       "destination": "assets/creative/pets/map-regular/ghost-echowisp-casts/image.png",
-      "order": 245,
+      "order": 252,
       "depth": 1
     },
     {
@@ -16924,7 +16925,7 @@
       ],
       "sourceFile": "ghost-echowisp-skills.png",
       "destination": "assets/creative/pets/map-regular/ghost-echowisp-skills/image.png",
-      "order": 246,
+      "order": 253,
       "depth": 1
     },
     {
@@ -16944,7 +16945,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 54,
+      "order": 61,
       "depth": 0
     },
     {
@@ -16981,7 +16982,7 @@
       ],
       "sourceFile": "ghost-veilrelic-actions.png",
       "destination": "assets/creative/pets/map-regular/ghost-veilrelic-actions/image.png",
-      "order": 250,
+      "order": 257,
       "depth": 1
     },
     {
@@ -17018,7 +17019,7 @@
       ],
       "sourceFile": "ghost-veilrelic-casts.png",
       "destination": "assets/creative/pets/map-regular/ghost-veilrelic-casts/image.png",
-      "order": 251,
+      "order": 258,
       "depth": 1
     },
     {
@@ -17051,7 +17052,7 @@
       ],
       "sourceFile": "ghost-veilrelic-skills.png",
       "destination": "assets/creative/pets/map-regular/ghost-veilrelic-skills/image.png",
-      "order": 252,
+      "order": 259,
       "depth": 1
     },
     {
@@ -17071,7 +17072,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 62,
+      "order": 69,
       "depth": 0
     },
     {
@@ -17108,7 +17109,7 @@
       ],
       "sourceFile": "light-gleamlet-actions.png",
       "destination": "assets/creative/pets/map-regular/light-gleamlet-actions/image.png",
-      "order": 274,
+      "order": 281,
       "depth": 1
     },
     {
@@ -17145,7 +17146,7 @@
       ],
       "sourceFile": "light-gleamlet-casts.png",
       "destination": "assets/creative/pets/map-regular/light-gleamlet-casts/image.png",
-      "order": 275,
+      "order": 282,
       "depth": 1
     },
     {
@@ -17178,7 +17179,7 @@
       ],
       "sourceFile": "light-gleamlet-skills.png",
       "destination": "assets/creative/pets/map-regular/light-gleamlet-skills/image.png",
-      "order": 276,
+      "order": 283,
       "depth": 1
     },
     {
@@ -17198,7 +17199,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 61,
+      "order": 68,
       "depth": 0
     },
     {
@@ -17235,7 +17236,7 @@
       ],
       "sourceFile": "light-dawnpurl-actions.png",
       "destination": "assets/creative/pets/map-regular/light-dawnpurl-actions/image.png",
-      "order": 271,
+      "order": 278,
       "depth": 1
     },
     {
@@ -17272,7 +17273,7 @@
       ],
       "sourceFile": "light-dawnpurl-casts.png",
       "destination": "assets/creative/pets/map-regular/light-dawnpurl-casts/image.png",
-      "order": 272,
+      "order": 279,
       "depth": 1
     },
     {
@@ -17305,7 +17306,7 @@
       ],
       "sourceFile": "light-dawnpurl-skills.png",
       "destination": "assets/creative/pets/map-regular/light-dawnpurl-skills/image.png",
-      "order": 273,
+      "order": 280,
       "depth": 1
     },
     {
@@ -17325,7 +17326,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 64,
+      "order": 71,
       "depth": 0
     },
     {
@@ -17362,7 +17363,7 @@
       ],
       "sourceFile": "light-raymantle-actions.png",
       "destination": "assets/creative/pets/map-regular/light-raymantle-actions/image.png",
-      "order": 280,
+      "order": 287,
       "depth": 1
     },
     {
@@ -17399,7 +17400,7 @@
       ],
       "sourceFile": "light-raymantle-casts.png",
       "destination": "assets/creative/pets/map-regular/light-raymantle-casts/image.png",
-      "order": 281,
+      "order": 288,
       "depth": 1
     },
     {
@@ -17432,7 +17433,7 @@
       ],
       "sourceFile": "light-raymantle-skills.png",
       "destination": "assets/creative/pets/map-regular/light-raymantle-skills/image.png",
-      "order": 282,
+      "order": 289,
       "depth": 1
     },
     {
@@ -17452,7 +17453,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 65,
+      "order": 72,
       "depth": 0
     },
     {
@@ -17489,7 +17490,7 @@
       ],
       "sourceFile": "light-solweft-actions.png",
       "destination": "assets/creative/pets/map-regular/light-solweft-actions/image.png",
-      "order": 283,
+      "order": 290,
       "depth": 1
     },
     {
@@ -17526,7 +17527,7 @@
       ],
       "sourceFile": "light-solweft-casts.png",
       "destination": "assets/creative/pets/map-regular/light-solweft-casts/image.png",
-      "order": 284,
+      "order": 291,
       "depth": 1
     },
     {
@@ -17559,7 +17560,7 @@
       ],
       "sourceFile": "light-solweft-skills.png",
       "destination": "assets/creative/pets/map-regular/light-solweft-skills/image.png",
-      "order": 285,
+      "order": 292,
       "depth": 1
     },
     {
@@ -17579,7 +17580,7 @@
       "references": [],
       "sourceFile": null,
       "destination": null,
-      "order": 63,
+      "order": 70,
       "depth": 0
     },
     {
@@ -17616,7 +17617,7 @@
       ],
       "sourceFile": "light-prismhalo-actions.png",
       "destination": "assets/creative/pets/map-regular/light-prismhalo-actions/image.png",
-      "order": 277,
+      "order": 284,
       "depth": 1
     },
     {
@@ -17653,7 +17654,7 @@
       ],
       "sourceFile": "light-prismhalo-casts.png",
       "destination": "assets/creative/pets/map-regular/light-prismhalo-casts/image.png",
-      "order": 278,
+      "order": 285,
       "depth": 1
     },
     {
@@ -17686,7 +17687,7 @@
       ],
       "sourceFile": "light-prismhalo-skills.png",
       "destination": "assets/creative/pets/map-regular/light-prismhalo-skills/image.png",
-      "order": 279,
+      "order": 286,
       "depth": 1
     },
     {
@@ -17715,7 +17716,7 @@
       ],
       "sourceFile": "dragon-fire-ignivar-idle.png",
       "destination": "assets/creative/pets/families/dragon-fire-ignivar-idle/image.png",
-      "order": 196,
+      "order": 203,
       "depth": 1
     },
     {
@@ -17751,7 +17752,7 @@
       ],
       "sourceFile": "dragon-fire-ignivar-actions.png",
       "destination": "assets/creative/pets/families/dragon-fire-ignivar-actions/image.png",
-      "order": 194,
+      "order": 201,
       "depth": 1
     },
     {
@@ -17787,7 +17788,7 @@
       ],
       "sourceFile": "dragon-fire-ignivar-casts.png",
       "destination": "assets/creative/pets/families/dragon-fire-ignivar-casts/image.png",
-      "order": 195,
+      "order": 202,
       "depth": 1
     },
     {
@@ -17819,7 +17820,7 @@
       ],
       "sourceFile": "dragon-fire-ignivar-skills.png",
       "destination": "assets/creative/pets/families/dragon-fire-ignivar-skills/image.png",
-      "order": 197,
+      "order": 204,
       "depth": 1
     },
     {
@@ -17848,7 +17849,7 @@
       ],
       "sourceFile": "dragon-water-tidecoil-idle.png",
       "destination": "assets/creative/pets/families/dragon-water-tidecoil-idle/image.png",
-      "order": 212,
+      "order": 219,
       "depth": 1
     },
     {
@@ -17884,7 +17885,7 @@
       ],
       "sourceFile": "dragon-water-tidecoil-actions.png",
       "destination": "assets/creative/pets/families/dragon-water-tidecoil-actions/image.png",
-      "order": 210,
+      "order": 217,
       "depth": 1
     },
     {
@@ -17920,7 +17921,7 @@
       ],
       "sourceFile": "dragon-water-tidecoil-casts.png",
       "destination": "assets/creative/pets/families/dragon-water-tidecoil-casts/image.png",
-      "order": 211,
+      "order": 218,
       "depth": 1
     },
     {
@@ -17952,7 +17953,7 @@
       ],
       "sourceFile": "dragon-water-tidecoil-skills.png",
       "destination": "assets/creative/pets/families/dragon-water-tidecoil-skills/image.png",
-      "order": 213,
+      "order": 220,
       "depth": 1
     },
     {
@@ -17981,7 +17982,7 @@
       ],
       "sourceFile": "dragon-electric-voltrazik-idle.png",
       "destination": "assets/creative/pets/families/dragon-electric-voltrazik-idle/image.png",
-      "order": 192,
+      "order": 199,
       "depth": 1
     },
     {
@@ -18017,7 +18018,7 @@
       ],
       "sourceFile": "dragon-electric-voltrazik-actions.png",
       "destination": "assets/creative/pets/families/dragon-electric-voltrazik-actions/image.png",
-      "order": 190,
+      "order": 197,
       "depth": 1
     },
     {
@@ -18053,7 +18054,7 @@
       ],
       "sourceFile": "dragon-electric-voltrazik-casts.png",
       "destination": "assets/creative/pets/families/dragon-electric-voltrazik-casts/image.png",
-      "order": 191,
+      "order": 198,
       "depth": 1
     },
     {
@@ -18085,7 +18086,7 @@
       ],
       "sourceFile": "dragon-electric-voltrazik-skills.png",
       "destination": "assets/creative/pets/families/dragon-electric-voltrazik-skills/image.png",
-      "order": 193,
+      "order": 200,
       "depth": 1
     },
     {
@@ -18114,7 +18115,7 @@
       ],
       "sourceFile": "dragon-ghost-hollowmaw-idle.png",
       "destination": "assets/creative/pets/families/dragon-ghost-hollowmaw-idle/image.png",
-      "order": 200,
+      "order": 207,
       "depth": 1
     },
     {
@@ -18150,7 +18151,7 @@
       ],
       "sourceFile": "dragon-ghost-hollowmaw-actions.png",
       "destination": "assets/creative/pets/families/dragon-ghost-hollowmaw-actions/image.png",
-      "order": 198,
+      "order": 205,
       "depth": 1
     },
     {
@@ -18186,7 +18187,7 @@
       ],
       "sourceFile": "dragon-ghost-hollowmaw-casts.png",
       "destination": "assets/creative/pets/families/dragon-ghost-hollowmaw-casts/image.png",
-      "order": 199,
+      "order": 206,
       "depth": 1
     },
     {
@@ -18218,7 +18219,7 @@
       ],
       "sourceFile": "dragon-ghost-hollowmaw-skills.png",
       "destination": "assets/creative/pets/families/dragon-ghost-hollowmaw-skills/image.png",
-      "order": 201,
+      "order": 208,
       "depth": 1
     },
     {
@@ -18247,7 +18248,7 @@
       ],
       "sourceFile": "dragon-ground-terradrake-idle.png",
       "destination": "assets/creative/pets/families/dragon-ground-terradrake-idle/image.png",
-      "order": 204,
+      "order": 211,
       "depth": 1
     },
     {
@@ -18283,7 +18284,7 @@
       ],
       "sourceFile": "dragon-ground-terradrake-actions.png",
       "destination": "assets/creative/pets/families/dragon-ground-terradrake-actions/image.png",
-      "order": 202,
+      "order": 209,
       "depth": 1
     },
     {
@@ -18319,7 +18320,7 @@
       ],
       "sourceFile": "dragon-ground-terradrake-casts.png",
       "destination": "assets/creative/pets/families/dragon-ground-terradrake-casts/image.png",
-      "order": 203,
+      "order": 210,
       "depth": 1
     },
     {
@@ -18351,7 +18352,7 @@
       ],
       "sourceFile": "dragon-ground-terradrake-skills.png",
       "destination": "assets/creative/pets/families/dragon-ground-terradrake-skills/image.png",
-      "order": 205,
+      "order": 212,
       "depth": 1
     },
     {
@@ -18380,7 +18381,7 @@
       ],
       "sourceFile": "dragon-light-auroryx-idle.png",
       "destination": "assets/creative/pets/families/dragon-light-auroryx-idle/image.png",
-      "order": 208,
+      "order": 215,
       "depth": 1
     },
     {
@@ -18416,7 +18417,7 @@
       ],
       "sourceFile": "dragon-light-auroryx-actions.png",
       "destination": "assets/creative/pets/families/dragon-light-auroryx-actions/image.png",
-      "order": 206,
+      "order": 213,
       "depth": 1
     },
     {
@@ -18452,7 +18453,7 @@
       ],
       "sourceFile": "dragon-light-auroryx-casts.png",
       "destination": "assets/creative/pets/families/dragon-light-auroryx-casts/image.png",
-      "order": 207,
+      "order": 214,
       "depth": 1
     },
     {
@@ -18484,7 +18485,7 @@
       ],
       "sourceFile": "dragon-light-auroryx-skills.png",
       "destination": "assets/creative/pets/families/dragon-light-auroryx-skills/image.png",
-      "order": 209,
+      "order": 216,
       "depth": 1
     },
     {
@@ -18520,7 +18521,7 @@
       ],
       "sourceFile": "bird-fire-cinderquill-actions.png",
       "destination": "assets/creative/pets/families/bird-fire-cinderquill-actions/image.png",
-      "order": 175,
+      "order": 182,
       "depth": 1
     },
     {
@@ -18556,7 +18557,7 @@
       ],
       "sourceFile": "bird-fire-cinderquill-casts.png",
       "destination": "assets/creative/pets/families/bird-fire-cinderquill-casts/image.png",
-      "order": 176,
+      "order": 183,
       "depth": 1
     },
     {
@@ -18588,7 +18589,7 @@
       ],
       "sourceFile": "bird-fire-cinderquill-skills.png",
       "destination": "assets/creative/pets/families/bird-fire-cinderquill-skills/image.png",
-      "order": 177,
+      "order": 184,
       "depth": 1
     },
     {
@@ -18624,7 +18625,7 @@
       ],
       "sourceFile": "bird-water-tidewren-actions.png",
       "destination": "assets/creative/pets/families/bird-water-tidewren-actions/image.png",
-      "order": 187,
+      "order": 194,
       "depth": 1
     },
     {
@@ -18660,7 +18661,7 @@
       ],
       "sourceFile": "bird-water-tidewren-casts.png",
       "destination": "assets/creative/pets/families/bird-water-tidewren-casts/image.png",
-      "order": 188,
+      "order": 195,
       "depth": 1
     },
     {
@@ -18692,7 +18693,7 @@
       ],
       "sourceFile": "bird-water-tidewren-skills.png",
       "destination": "assets/creative/pets/families/bird-water-tidewren-skills/image.png",
-      "order": 189,
+      "order": 196,
       "depth": 1
     },
     {
@@ -18728,7 +18729,7 @@
       ],
       "sourceFile": "bird-electric-arcswift-actions.png",
       "destination": "assets/creative/pets/families/bird-electric-arcswift-actions/image.png",
-      "order": 172,
+      "order": 179,
       "depth": 1
     },
     {
@@ -18764,7 +18765,7 @@
       ],
       "sourceFile": "bird-electric-arcswift-casts.png",
       "destination": "assets/creative/pets/families/bird-electric-arcswift-casts/image.png",
-      "order": 173,
+      "order": 180,
       "depth": 1
     },
     {
@@ -18796,7 +18797,7 @@
       ],
       "sourceFile": "bird-electric-arcswift-skills.png",
       "destination": "assets/creative/pets/families/bird-electric-arcswift-skills/image.png",
-      "order": 174,
+      "order": 181,
       "depth": 1
     },
     {
@@ -18832,7 +18833,7 @@
       ],
       "sourceFile": "bird-ghost-pallidrone-actions.png",
       "destination": "assets/creative/pets/families/bird-ghost-pallidrone-actions/image.png",
-      "order": 178,
+      "order": 185,
       "depth": 1
     },
     {
@@ -18868,7 +18869,7 @@
       ],
       "sourceFile": "bird-ghost-pallidrone-casts.png",
       "destination": "assets/creative/pets/families/bird-ghost-pallidrone-casts/image.png",
-      "order": 179,
+      "order": 186,
       "depth": 1
     },
     {
@@ -18900,7 +18901,7 @@
       ],
       "sourceFile": "bird-ghost-pallidrone-skills.png",
       "destination": "assets/creative/pets/families/bird-ghost-pallidrone-skills/image.png",
-      "order": 180,
+      "order": 187,
       "depth": 1
     },
     {
@@ -18936,7 +18937,7 @@
       ],
       "sourceFile": "bird-ground-dustrunner-actions.png",
       "destination": "assets/creative/pets/families/bird-ground-dustrunner-actions/image.png",
-      "order": 181,
+      "order": 188,
       "depth": 1
     },
     {
@@ -18972,7 +18973,7 @@
       ],
       "sourceFile": "bird-ground-dustrunner-casts.png",
       "destination": "assets/creative/pets/families/bird-ground-dustrunner-casts/image.png",
-      "order": 182,
+      "order": 189,
       "depth": 1
     },
     {
@@ -19004,7 +19005,7 @@
       ],
       "sourceFile": "bird-ground-dustrunner-skills.png",
       "destination": "assets/creative/pets/families/bird-ground-dustrunner-skills/image.png",
-      "order": 183,
+      "order": 190,
       "depth": 1
     },
     {
@@ -19040,7 +19041,7 @@
       ],
       "sourceFile": "bird-light-prismkite-actions.png",
       "destination": "assets/creative/pets/families/bird-light-prismkite-actions/image.png",
-      "order": 184,
+      "order": 191,
       "depth": 1
     },
     {
@@ -19076,7 +19077,7 @@
       ],
       "sourceFile": "bird-light-prismkite-casts.png",
       "destination": "assets/creative/pets/families/bird-light-prismkite-casts/image.png",
-      "order": 185,
+      "order": 192,
       "depth": 1
     },
     {
@@ -19108,7 +19109,7 @@
       ],
       "sourceFile": "bird-light-prismkite-skills.png",
       "destination": "assets/creative/pets/families/bird-light-prismkite-skills/image.png",
-      "order": 186,
+      "order": 193,
       "depth": 1
     },
     {
@@ -19137,7 +19138,7 @@
       ],
       "sourceFile": "cinder-terraces-pyrecrown-phase2.png",
       "destination": "assets/creative/bosses/cinder-terraces-pyrecrown-phase2/image.png",
-      "order": 344,
+      "order": 351,
       "depth": 1
     },
     {
@@ -19255,7 +19256,7 @@
       ],
       "sourceFile": "cinder-terraces-pyrecrown-telegraph-vfx.png",
       "destination": "assets/creative/bosses/cinder-terraces-pyrecrown-telegraph-vfx/image.png",
-      "order": 345,
+      "order": 352,
       "depth": 1
     },
     {
@@ -19284,7 +19285,7 @@
       ],
       "sourceFile": "fire-pyrecrown-idle.png",
       "destination": "assets/creative/pets/wardens/fire-pyrecrown-idle/image.png",
-      "order": 322,
+      "order": 329,
       "depth": 1
     },
     {
@@ -19320,7 +19321,7 @@
       ],
       "sourceFile": "fire-pyrecrown-actions.png",
       "destination": "assets/creative/pets/wardens/fire-pyrecrown-actions/image.png",
-      "order": 320,
+      "order": 327,
       "depth": 1
     },
     {
@@ -19356,7 +19357,7 @@
       ],
       "sourceFile": "fire-pyrecrown-casts.png",
       "destination": "assets/creative/pets/wardens/fire-pyrecrown-casts/image.png",
-      "order": 321,
+      "order": 328,
       "depth": 1
     },
     {
@@ -19388,7 +19389,7 @@
       ],
       "sourceFile": "fire-pyrecrown-skills.png",
       "destination": "assets/creative/pets/wardens/fire-pyrecrown-skills/image.png",
-      "order": 323,
+      "order": 330,
       "depth": 1
     },
     {
@@ -19460,7 +19461,7 @@
       ],
       "sourceFile": "tideglass-lagoon-lagoonarch-phase2.png",
       "destination": "assets/creative/bosses/tideglass-lagoon-lagoonarch-phase2/image.png",
-      "order": 354,
+      "order": 361,
       "depth": 1
     },
     {
@@ -19578,7 +19579,7 @@
       ],
       "sourceFile": "tideglass-lagoon-lagoonarch-telegraph-vfx.png",
       "destination": "assets/creative/bosses/tideglass-lagoon-lagoonarch-telegraph-vfx/image.png",
-      "order": 355,
+      "order": 362,
       "depth": 1
     },
     {
@@ -19607,7 +19608,7 @@
       ],
       "sourceFile": "water-lagoonarch-idle.png",
       "destination": "assets/creative/pets/wardens/water-lagoonarch-idle/image.png",
-      "order": 338,
+      "order": 345,
       "depth": 1
     },
     {
@@ -19643,7 +19644,7 @@
       ],
       "sourceFile": "water-lagoonarch-actions.png",
       "destination": "assets/creative/pets/wardens/water-lagoonarch-actions/image.png",
-      "order": 336,
+      "order": 343,
       "depth": 1
     },
     {
@@ -19679,7 +19680,7 @@
       ],
       "sourceFile": "water-lagoonarch-casts.png",
       "destination": "assets/creative/pets/wardens/water-lagoonarch-casts/image.png",
-      "order": 337,
+      "order": 344,
       "depth": 1
     },
     {
@@ -19711,7 +19712,7 @@
       ],
       "sourceFile": "water-lagoonarch-skills.png",
       "destination": "assets/creative/pets/wardens/water-lagoonarch-skills/image.png",
-      "order": 339,
+      "order": 346,
       "depth": 1
     },
     {
@@ -19783,7 +19784,7 @@
       ],
       "sourceFile": "stormcoil-fields-stormdiadem-phase2.png",
       "destination": "assets/creative/bosses/stormcoil-fields-stormdiadem-phase2/image.png",
-      "order": 352,
+      "order": 359,
       "depth": 1
     },
     {
@@ -19901,7 +19902,7 @@
       ],
       "sourceFile": "stormcoil-fields-stormdiadem-telegraph-vfx.png",
       "destination": "assets/creative/bosses/stormcoil-fields-stormdiadem-telegraph-vfx/image.png",
-      "order": 353,
+      "order": 360,
       "depth": 1
     },
     {
@@ -19930,7 +19931,7 @@
       ],
       "sourceFile": "electric-stormdiadem-idle.png",
       "destination": "assets/creative/pets/wardens/electric-stormdiadem-idle/image.png",
-      "order": 318,
+      "order": 325,
       "depth": 1
     },
     {
@@ -19966,7 +19967,7 @@
       ],
       "sourceFile": "electric-stormdiadem-actions.png",
       "destination": "assets/creative/pets/wardens/electric-stormdiadem-actions/image.png",
-      "order": 316,
+      "order": 323,
       "depth": 1
     },
     {
@@ -20002,7 +20003,7 @@
       ],
       "sourceFile": "electric-stormdiadem-casts.png",
       "destination": "assets/creative/pets/wardens/electric-stormdiadem-casts/image.png",
-      "order": 317,
+      "order": 324,
       "depth": 1
     },
     {
@@ -20034,7 +20035,7 @@
       ],
       "sourceFile": "electric-stormdiadem-skills.png",
       "destination": "assets/creative/pets/wardens/electric-stormdiadem-skills/image.png",
-      "order": 319,
+      "order": 326,
       "depth": 1
     },
     {
@@ -20106,7 +20107,7 @@
       ],
       "sourceFile": "ochre-labyrinth-faultwarden-phase2.png",
       "destination": "assets/creative/bosses/ochre-labyrinth-faultwarden-phase2/image.png",
-      "order": 350,
+      "order": 357,
       "depth": 1
     },
     {
@@ -20224,7 +20225,7 @@
       ],
       "sourceFile": "ochre-labyrinth-faultwarden-telegraph-vfx.png",
       "destination": "assets/creative/bosses/ochre-labyrinth-faultwarden-telegraph-vfx/image.png",
-      "order": 351,
+      "order": 358,
       "depth": 1
     },
     {
@@ -20253,7 +20254,7 @@
       ],
       "sourceFile": "ground-faultwarden-idle.png",
       "destination": "assets/creative/pets/wardens/ground-faultwarden-idle/image.png",
-      "order": 330,
+      "order": 337,
       "depth": 1
     },
     {
@@ -20289,7 +20290,7 @@
       ],
       "sourceFile": "ground-faultwarden-actions.png",
       "destination": "assets/creative/pets/wardens/ground-faultwarden-actions/image.png",
-      "order": 328,
+      "order": 335,
       "depth": 1
     },
     {
@@ -20325,7 +20326,7 @@
       ],
       "sourceFile": "ground-faultwarden-casts.png",
       "destination": "assets/creative/pets/wardens/ground-faultwarden-casts/image.png",
-      "order": 329,
+      "order": 336,
       "depth": 1
     },
     {
@@ -20357,7 +20358,7 @@
       ],
       "sourceFile": "ground-faultwarden-skills.png",
       "destination": "assets/creative/pets/wardens/ground-faultwarden-skills/image.png",
-      "order": 331,
+      "order": 338,
       "depth": 1
     },
     {
@@ -20429,7 +20430,7 @@
       ],
       "sourceFile": "lantern-necropolis-lanternwake-phase2.png",
       "destination": "assets/creative/bosses/lantern-necropolis-lanternwake-phase2/image.png",
-      "order": 348,
+      "order": 355,
       "depth": 1
     },
     {
@@ -20551,7 +20552,7 @@
       ],
       "sourceFile": "lantern-necropolis-lanternwake-telegraph-vfx.png",
       "destination": "assets/creative/bosses/lantern-necropolis-lanternwake-telegraph-vfx/image.png",
-      "order": 349,
+      "order": 356,
       "depth": 1
     },
     {
@@ -20580,7 +20581,7 @@
       ],
       "sourceFile": "ghost-lanternwake-idle.png",
       "destination": "assets/creative/pets/wardens/ghost-lanternwake-idle/image.png",
-      "order": 326,
+      "order": 333,
       "depth": 1
     },
     {
@@ -20616,7 +20617,7 @@
       ],
       "sourceFile": "ghost-lanternwake-actions.png",
       "destination": "assets/creative/pets/wardens/ghost-lanternwake-actions/image.png",
-      "order": 324,
+      "order": 331,
       "depth": 1
     },
     {
@@ -20652,7 +20653,7 @@
       ],
       "sourceFile": "ghost-lanternwake-casts.png",
       "destination": "assets/creative/pets/wardens/ghost-lanternwake-casts/image.png",
-      "order": 325,
+      "order": 332,
       "depth": 1
     },
     {
@@ -20684,7 +20685,7 @@
       ],
       "sourceFile": "ghost-lanternwake-skills.png",
       "destination": "assets/creative/pets/wardens/ghost-lanternwake-skills/image.png",
-      "order": 327,
+      "order": 334,
       "depth": 1
     },
     {
@@ -20756,7 +20757,7 @@
       ],
       "sourceFile": "dawn-prism-sanctum-dawnarchon-phase2.png",
       "destination": "assets/creative/bosses/dawn-prism-sanctum-dawnarchon-phase2/image.png",
-      "order": 346,
+      "order": 353,
       "depth": 1
     },
     {
@@ -20874,7 +20875,7 @@
       ],
       "sourceFile": "dawn-prism-sanctum-dawnarchon-telegraph-vfx.png",
       "destination": "assets/creative/bosses/dawn-prism-sanctum-dawnarchon-telegraph-vfx/image.png",
-      "order": 347,
+      "order": 354,
       "depth": 1
     },
     {
@@ -20903,7 +20904,7 @@
       ],
       "sourceFile": "light-dawnarchon-idle.png",
       "destination": "assets/creative/pets/wardens/light-dawnarchon-idle/image.png",
-      "order": 334,
+      "order": 341,
       "depth": 1
     },
     {
@@ -20939,7 +20940,7 @@
       ],
       "sourceFile": "light-dawnarchon-actions.png",
       "destination": "assets/creative/pets/wardens/light-dawnarchon-actions/image.png",
-      "order": 332,
+      "order": 339,
       "depth": 1
     },
     {
@@ -20975,7 +20976,7 @@
       ],
       "sourceFile": "light-dawnarchon-casts.png",
       "destination": "assets/creative/pets/wardens/light-dawnarchon-casts/image.png",
-      "order": 333,
+      "order": 340,
       "depth": 1
     },
     {
@@ -21007,7 +21008,7 @@
       ],
       "sourceFile": "light-dawnarchon-skills.png",
       "destination": "assets/creative/pets/wardens/light-dawnarchon-skills/image.png",
-      "order": 335,
+      "order": 342,
       "depth": 1
     },
     {
@@ -21094,7 +21095,7 @@
       ],
       "sourceFile": "icarus-skills.png",
       "destination": "assets/creative/pets/limited-s/icarus-skills/image.png",
-      "order": 136,
+      "order": 143,
       "depth": 1
     },
     {
@@ -21136,7 +21137,7 @@
       ],
       "sourceFile": "icarus-signature-card.png",
       "destination": "assets/creative/pets/limited-s/icarus-signature-card/image.png",
-      "order": 135,
+      "order": 142,
       "depth": 1
     },
     {
@@ -21184,7 +21185,7 @@
       ],
       "sourceFile": "icarus-ultimate-previs.mp4",
       "destination": "assets/creative/video/icarus-ultimate-previs/image.mp4",
-      "order": 169,
+      "order": 176,
       "depth": 1
     },
     {
@@ -21224,7 +21225,7 @@
       ],
       "sourceFile": "cinder-terraces-battle-backdrop.png",
       "destination": "assets/creative/maps/cinder-terraces-battle-backdrop/image.png",
-      "order": 4,
+      "order": 11,
       "depth": 0
     },
     {
@@ -21263,7 +21264,7 @@
       ],
       "sourceFile": "cinder-terraces-foreground-and-ambient.png",
       "destination": "assets/creative/maps/cinder-terraces-foreground-and-ambient/image.png",
-      "order": 5,
+      "order": 12,
       "depth": 0
     },
     {
@@ -21303,7 +21304,7 @@
       ],
       "sourceFile": "tideglass-lagoon-battle-backdrop.png",
       "destination": "assets/creative/maps/tideglass-lagoon-battle-backdrop/image.png",
-      "order": 6,
+      "order": 13,
       "depth": 0
     },
     {
@@ -21342,7 +21343,7 @@
       ],
       "sourceFile": "tideglass-lagoon-foreground-and-ambient.png",
       "destination": "assets/creative/maps/tideglass-lagoon-foreground-and-ambient/image.png",
-      "order": 7,
+      "order": 14,
       "depth": 0
     },
     {
@@ -21383,7 +21384,7 @@
       ],
       "sourceFile": "stormcoil-fields-battle-backdrop.png",
       "destination": "assets/creative/maps/stormcoil-fields-battle-backdrop/image.png",
-      "order": 76,
+      "order": 83,
       "depth": 0
     },
     {
@@ -21422,7 +21423,7 @@
       ],
       "sourceFile": "stormcoil-fields-foreground-and-ambient.png",
       "destination": "assets/creative/maps/stormcoil-fields-foreground-and-ambient/image.png",
-      "order": 77,
+      "order": 84,
       "depth": 0
     },
     {
@@ -21463,7 +21464,7 @@
       ],
       "sourceFile": "lantern-necropolis-battle-backdrop.png",
       "destination": "assets/creative/maps/lantern-necropolis-battle-backdrop/image.png",
-      "order": 72,
+      "order": 79,
       "depth": 0
     },
     {
@@ -21502,7 +21503,7 @@
       ],
       "sourceFile": "lantern-necropolis-foreground-and-ambient.png",
       "destination": "assets/creative/maps/lantern-necropolis-foreground-and-ambient/image.png",
-      "order": 73,
+      "order": 80,
       "depth": 0
     },
     {
@@ -21543,7 +21544,7 @@
       ],
       "sourceFile": "ochre-labyrinth-battle-backdrop.png",
       "destination": "assets/creative/maps/ochre-labyrinth-battle-backdrop/image.png",
-      "order": 74,
+      "order": 81,
       "depth": 0
     },
     {
@@ -21582,7 +21583,7 @@
       ],
       "sourceFile": "ochre-labyrinth-foreground-and-ambient.png",
       "destination": "assets/creative/maps/ochre-labyrinth-foreground-and-ambient/image.png",
-      "order": 75,
+      "order": 82,
       "depth": 0
     },
     {
@@ -21623,7 +21624,7 @@
       ],
       "sourceFile": "dawn-prism-sanctum-battle-backdrop.png",
       "destination": "assets/creative/maps/dawn-prism-sanctum-battle-backdrop/image.png",
-      "order": 70,
+      "order": 77,
       "depth": 0
     },
     {
@@ -21662,7 +21663,7 @@
       ],
       "sourceFile": "dawn-prism-sanctum-foreground-and-ambient.png",
       "destination": "assets/creative/maps/dawn-prism-sanctum-foreground-and-ambient/image.png",
-      "order": 71,
+      "order": 78,
       "depth": 0
     },
     {
@@ -21691,7 +21692,7 @@
       ],
       "sourceFile": "coop-boss-lobby.png",
       "destination": "assets/creative/ui/coop-boss-lobby/image.png",
-      "order": 158,
+      "order": 165,
       "depth": 1
     },
     {
@@ -21720,7 +21721,7 @@
       ],
       "sourceFile": "evolution-screen.png",
       "destination": "assets/creative/ui/evolution-screen/image.png",
-      "order": 340,
+      "order": 347,
       "depth": 1
     },
     {
@@ -21749,7 +21750,7 @@
       ],
       "sourceFile": "summoning-screen.png",
       "destination": "assets/creative/ui/summoning-screen/image.png",
-      "order": 343,
+      "order": 350,
       "depth": 1
     },
     {
@@ -21778,7 +21779,7 @@
       ],
       "sourceFile": "skill-training-screen.png",
       "destination": "assets/creative/ui/skill-training-screen/image.png",
-      "order": 342,
+      "order": 349,
       "depth": 1
     },
     {
@@ -21807,7 +21808,7 @@
       ],
       "sourceFile": "settings-screen.png",
       "destination": "assets/creative/ui/settings-screen/image.png",
-      "order": 341,
+      "order": 348,
       "depth": 1
     },
     {
@@ -21836,7 +21837,7 @@
       ],
       "sourceFile": "reward-victory-flow.png",
       "destination": "assets/creative/ui/reward-victory-flow/image.png",
-      "order": 162,
+      "order": 169,
       "depth": 1
     },
     {
@@ -21865,7 +21866,7 @@
       ],
       "sourceFile": "error-empty-reconnect-states.png",
       "destination": "assets/creative/ui/error-empty-reconnect-states/image.png",
-      "order": 159,
+      "order": 166,
       "depth": 1
     },
     {
@@ -21901,7 +21902,7 @@
       ],
       "sourceFile": "combat-top-hud.png",
       "destination": "assets/creative/ui/combat-top-hud/image.png",
-      "order": 156,
+      "order": 163,
       "depth": 1
     },
     {
@@ -21937,7 +21938,7 @@
       ],
       "sourceFile": "combat-multiplayer-kit.png",
       "destination": "assets/creative/ui/combat-multiplayer-kit/image.png",
-      "order": 152,
+      "order": 159,
       "depth": 1
     },
     {
@@ -21973,7 +21974,7 @@
       ],
       "sourceFile": "combat-status-icons.png",
       "destination": "assets/creative/ui/combat-status-icons/image.png",
-      "order": 155,
+      "order": 162,
       "depth": 1
     },
     {
@@ -22009,7 +22010,7 @@
       ],
       "sourceFile": "combat-skill-cards.png",
       "destination": "assets/creative/ui/combat-skill-cards/image.png",
-      "order": 154,
+      "order": 161,
       "depth": 1
     },
     {
@@ -22039,7 +22040,7 @@
       ],
       "sourceFile": "main-lobby.png",
       "destination": "assets/creative/ui/main-lobby/image.png",
-      "order": 161,
+      "order": 168,
       "depth": 1
     },
     {
@@ -22069,7 +22070,7 @@
       ],
       "sourceFile": "adventure-world-map.png",
       "destination": "assets/creative/ui/adventure-world-map/image.png",
-      "order": 148,
+      "order": 155,
       "depth": 1
     },
     {
@@ -22098,7 +22099,7 @@
       ],
       "sourceFile": "adventure-encounter-and-stage-cards.png",
       "destination": "assets/creative/ui/adventure-encounter-and-stage-cards/image.png",
-      "order": 147,
+      "order": 154,
       "depth": 1
     },
     {
@@ -22127,7 +22128,7 @@
       ],
       "sourceFile": "collection-and-pet-detail-shell.png",
       "destination": "assets/creative/ui/collection-and-pet-detail-shell/image.png",
-      "order": 149,
+      "order": 156,
       "depth": 1
     },
     {
@@ -22156,7 +22157,7 @@
       ],
       "sourceFile": "inventory-and-equipment-shell.png",
       "destination": "assets/creative/ui/inventory-and-equipment-shell/image.png",
-      "order": 160,
+      "order": 167,
       "depth": 1
     },
     {
@@ -22193,7 +22194,7 @@
       ],
       "sourceFile": "combat-board-frame.png",
       "destination": "assets/creative/ui/combat-board-frame/image.png",
-      "order": 150,
+      "order": 157,
       "depth": 1
     },
     {
@@ -22374,7 +22375,7 @@
       ],
       "sourceFile": "combat-reward-and-typography.png",
       "destination": "assets/creative/ui/combat-reward-and-typography/image.png",
-      "order": 153,
+      "order": 160,
       "depth": 1
     },
     {
@@ -22403,7 +22404,7 @@
       ],
       "sourceFile": "combat-victory-screen.png",
       "destination": "assets/creative/ui/combat-victory-screen/image.png",
-      "order": 157,
+      "order": 164,
       "depth": 1
     },
     {
@@ -22432,7 +22433,7 @@
       ],
       "sourceFile": "combat-defeat-screen.png",
       "destination": "assets/creative/ui/combat-defeat-screen/image.png",
-      "order": 151,
+      "order": 158,
       "depth": 1
     },
     {
@@ -22453,7 +22454,7 @@
       "references": [],
       "sourceFile": "title-logo.png",
       "destination": "assets/creative/brand/title-logo/image.png",
-      "order": 10,
+      "order": 17,
       "depth": 0
     },
     {
@@ -22473,7 +22474,7 @@
       "references": [],
       "sourceFile": "title-screen.png",
       "destination": "assets/creative/brand/title-screen/image.png",
-      "order": 11,
+      "order": 18,
       "depth": 0
     },
     {
@@ -22493,7 +22494,7 @@
       "references": [],
       "sourceFile": "loading-main-lobby.png",
       "destination": "assets/creative/brand/loading-main-lobby/image.png",
-      "order": 9,
+      "order": 16,
       "depth": 0
     },
     {
@@ -22513,7 +22514,7 @@
       "references": [],
       "sourceFile": "app-icon.png",
       "destination": "assets/creative/brand/app-icon/image.png",
-      "order": 8,
+      "order": 15,
       "depth": 0
     },
     {
@@ -22580,7 +22581,7 @@
       ],
       "sourceFile": "fire-combat-kit.png",
       "destination": "assets/creative/vfx/fire-combat-kit/image.png",
-      "order": 164,
+      "order": 171,
       "depth": 1
     },
     {
@@ -22647,7 +22648,7 @@
       ],
       "sourceFile": "water-combat-kit.png",
       "destination": "assets/creative/vfx/water-combat-kit/image.png",
-      "order": 168,
+      "order": 175,
       "depth": 1
     },
     {
@@ -22714,7 +22715,7 @@
       ],
       "sourceFile": "electric-combat-kit.png",
       "destination": "assets/creative/vfx/electric-combat-kit/image.png",
-      "order": 163,
+      "order": 170,
       "depth": 1
     },
     {
@@ -22781,7 +22782,7 @@
       ],
       "sourceFile": "ghost-combat-kit.png",
       "destination": "assets/creative/vfx/ghost-combat-kit/image.png",
-      "order": 165,
+      "order": 172,
       "depth": 1
     },
     {
@@ -22848,7 +22849,7 @@
       ],
       "sourceFile": "ground-combat-kit.png",
       "destination": "assets/creative/vfx/ground-combat-kit/image.png",
-      "order": 166,
+      "order": 173,
       "depth": 1
     },
     {
@@ -22915,7 +22916,7 @@
       ],
       "sourceFile": "light-combat-kit.png",
       "destination": "assets/creative/vfx/light-combat-kit/image.png",
-      "order": 167,
+      "order": 174,
       "depth": 1
     },
     {
@@ -22942,7 +22943,7 @@
       ],
       "sourceFile": "board-jewel-effects.png",
       "destination": "assets/creative/vfx/board-jewel-effects/image.png",
-      "order": 12,
+      "order": 19,
       "depth": 0
     },
     {
@@ -22969,7 +22970,7 @@
       ],
       "sourceFile": "form-change-burst.png",
       "destination": "assets/creative/vfx/form-change-burst/image.png",
-      "order": 13,
+      "order": 20,
       "depth": 0
     },
     {
@@ -22980,7 +22981,7 @@
       "category": "vfx",
       "mediaType": "image",
       "provider": "Gemini Image",
-      "priority": "P3",
+      "priority": "P0",
       "status": "required-generation",
       "reuseCandidate": "existing/vfx/gold-standby-aura-and-ground-circle",
       "requirementIds": [
@@ -23006,7 +23007,7 @@
       ],
       "sourceFile": "gold-standby-aura-and-ground-circle.png",
       "destination": "assets/creative/vfx/gold-standby-aura-and-ground-circle/image.png",
-      "order": 359,
+      "order": 4,
       "depth": 1
     },
     {
@@ -23017,7 +23018,7 @@
       "category": "vfx",
       "mediaType": "image",
       "provider": "Gemini Image",
-      "priority": "P3",
+      "priority": "P0",
       "status": "required-generation",
       "reuseCandidate": "existing/vfx/gold-slash-and-normal-impact",
       "requirementIds": [
@@ -23043,7 +23044,7 @@
       ],
       "sourceFile": "gold-slash-and-normal-impact.png",
       "destination": "assets/creative/vfx/gold-slash-and-normal-impact/image.png",
-      "order": 358,
+      "order": 3,
       "depth": 1
     },
     {
@@ -23054,7 +23055,7 @@
       "category": "vfx",
       "mediaType": "image",
       "provider": "Gemini Image",
-      "priority": "P3",
+      "priority": "P0",
       "status": "required-generation",
       "requirementIds": [
         "REQ-VFX-SABER-BENCHMARK"
@@ -23079,7 +23080,7 @@
       ],
       "sourceFile": "gold-radiant-vortex-and-tornado.png",
       "destination": "assets/creative/vfx/gold-radiant-vortex-and-tornado/image.png",
-      "order": 357,
+      "order": 2,
       "depth": 1
     },
     {
@@ -23090,7 +23091,7 @@
       "category": "vfx",
       "mediaType": "image",
       "provider": "Gemini Image",
-      "priority": "P3",
+      "priority": "P0",
       "status": "required-generation",
       "requirementIds": [
         "REQ-VFX-SABER-BENCHMARK"
@@ -23115,7 +23116,7 @@
       ],
       "sourceFile": "gold-ultimate-charge-and-intro.png",
       "destination": "assets/creative/vfx/gold-ultimate-charge-and-intro/image.png",
-      "order": 361,
+      "order": 6,
       "depth": 1
     },
     {
@@ -23126,7 +23127,7 @@
       "category": "vfx",
       "mediaType": "image",
       "provider": "Gemini Image",
-      "priority": "P3",
+      "priority": "P0",
       "status": "required-generation",
       "requirementIds": [
         "REQ-VFX-SABER-BENCHMARK"
@@ -23151,7 +23152,7 @@
       ],
       "sourceFile": "gold-ultimate-beam-and-impact.png",
       "destination": "assets/creative/vfx/gold-ultimate-beam-and-impact/image.png",
-      "order": 360,
+      "order": 5,
       "depth": 1
     },
     {
@@ -23162,7 +23163,7 @@
       "category": "vfx",
       "mediaType": "image",
       "provider": "Gemini Image",
-      "priority": "P3",
+      "priority": "P0",
       "status": "required-generation",
       "requirementIds": [
         "REQ-VFX-SABER-BENCHMARK"
@@ -23187,7 +23188,7 @@
       ],
       "sourceFile": "gold-board-row-col-and-holy-glint.png",
       "destination": "assets/creative/vfx/gold-board-row-col-and-holy-glint/image.png",
-      "order": 356,
+      "order": 1,
       "depth": 1
     },
     {
@@ -23214,7 +23215,7 @@
       ],
       "sourceFile": "core-emberglass.png",
       "destination": "assets/creative/items/core-emberglass/image.png",
-      "order": 80,
+      "order": 87,
       "depth": 0
     },
     {
@@ -23241,7 +23242,7 @@
       ],
       "sourceFile": "core-amberlattice.png",
       "destination": "assets/creative/items/core-amberlattice/image.png",
-      "order": 79,
+      "order": 86,
       "depth": 0
     },
     {
@@ -23268,7 +23269,7 @@
       ],
       "sourceFile": "core-prismheart.png",
       "destination": "assets/creative/items/core-prismheart/image.png",
-      "order": 81,
+      "order": 88,
       "depth": 0
     },
     {
@@ -23295,7 +23296,7 @@
       ],
       "sourceFile": "rune-mistquill.png",
       "destination": "assets/creative/items/rune-mistquill/image.png",
-      "order": 84,
+      "order": 91,
       "depth": 0
     },
     {
@@ -23322,7 +23323,7 @@
       ],
       "sourceFile": "rune-whisperknot.png",
       "destination": "assets/creative/items/rune-whisperknot/image.png",
-      "order": 86,
+      "order": 93,
       "depth": 0
     },
     {
@@ -23349,7 +23350,7 @@
       ],
       "sourceFile": "rune-temporal-seal.png",
       "destination": "assets/creative/items/rune-temporal-seal/image.png",
-      "order": 85,
+      "order": 92,
       "depth": 0
     },
     {
@@ -23376,7 +23377,7 @@
       ],
       "sourceFile": "aegis-bastionplate.png",
       "destination": "assets/creative/items/aegis-bastionplate/image.png",
-      "order": 78,
+      "order": 85,
       "depth": 0
     },
     {
@@ -23434,7 +23435,7 @@
       ],
       "sourceFile": "currencies-and-materials-sheet.png",
       "destination": "assets/creative/items/currencies-and-materials-sheet/image.png",
-      "order": 82,
+      "order": 89,
       "depth": 0
     },
     {
@@ -23480,7 +23481,7 @@
       ],
       "sourceFile": "element-emblems-and-rarity-crests.png",
       "destination": "assets/creative/items/element-emblems-and-rarity-crests/image.png",
-      "order": 83,
+      "order": 90,
       "depth": 0
     },
     {
@@ -23501,7 +23502,7 @@
       "references": [],
       "sourceFile": "title-theme.wav",
       "destination": "assets/creative/audio/title-theme/image.wav",
-      "order": 40,
+      "order": 47,
       "depth": 0
     },
     {
@@ -23522,7 +23523,7 @@
       "references": [],
       "sourceFile": "main-lobby-theme.wav",
       "destination": "assets/creative/audio/main-lobby-theme/image.wav",
-      "order": 38,
+      "order": 45,
       "depth": 0
     },
     {
@@ -23542,7 +23543,7 @@
       "references": [],
       "sourceFile": "adventure-world-map-theme.wav",
       "destination": "assets/creative/audio/adventure-world-map-theme/image.wav",
-      "order": 34,
+      "order": 41,
       "depth": 0
     },
     {
@@ -23562,7 +23563,7 @@
       "references": [],
       "sourceFile": "collection-gallery-theme.wav",
       "destination": "assets/creative/audio/collection-gallery-theme/image.wav",
-      "order": 120,
+      "order": 127,
       "depth": 0
     },
     {
@@ -23582,7 +23583,7 @@
       "references": [],
       "sourceFile": "inventory-progression-theme.wav",
       "destination": "assets/creative/audio/inventory-progression-theme/image.wav",
-      "order": 124,
+      "order": 131,
       "depth": 0
     },
     {
@@ -23602,7 +23603,7 @@
       "references": [],
       "sourceFile": "summoning-prism-theme.wav",
       "destination": "assets/creative/audio/summoning-prism-theme/image.wav",
-      "order": 128,
+      "order": 135,
       "depth": 0
     },
     {
@@ -23622,7 +23623,7 @@
       "references": [],
       "sourceFile": "evolution-ascension-cue.wav",
       "destination": "assets/creative/audio/evolution-ascension-cue/image.wav",
-      "order": 123,
+      "order": 130,
       "depth": 0
     },
     {
@@ -23642,7 +23643,7 @@
       "references": [],
       "sourceFile": "cinder-terraces-score.wav",
       "destination": "assets/creative/audio/cinder-terraces-score/image.wav",
-      "order": 37,
+      "order": 44,
       "depth": 0
     },
     {
@@ -23662,7 +23663,7 @@
       "references": [],
       "sourceFile": "warden-pyrecrown-theme.wav",
       "destination": "assets/creative/audio/warden-pyrecrown-theme/image.wav",
-      "order": 42,
+      "order": 49,
       "depth": 0
     },
     {
@@ -23682,7 +23683,7 @@
       "references": [],
       "sourceFile": "tideglass-lagoon-score.wav",
       "destination": "assets/creative/audio/tideglass-lagoon-score/image.wav",
-      "order": 39,
+      "order": 46,
       "depth": 0
     },
     {
@@ -23702,7 +23703,7 @@
       "references": [],
       "sourceFile": "warden-lagoonarch-theme.wav",
       "destination": "assets/creative/audio/warden-lagoonarch-theme/image.wav",
-      "order": 41,
+      "order": 48,
       "depth": 0
     },
     {
@@ -23722,7 +23723,7 @@
       "references": [],
       "sourceFile": "stormcoil-fields-score.wav",
       "destination": "assets/creative/audio/stormcoil-fields-score/image.wav",
-      "order": 127,
+      "order": 134,
       "depth": 0
     },
     {
@@ -23742,7 +23743,7 @@
       "references": [],
       "sourceFile": "warden-stormdiadem-theme.wav",
       "destination": "assets/creative/audio/warden-stormdiadem-theme/image.wav",
-      "order": 133,
+      "order": 140,
       "depth": 0
     },
     {
@@ -23762,7 +23763,7 @@
       "references": [],
       "sourceFile": "lantern-necropolis-score.wav",
       "destination": "assets/creative/audio/lantern-necropolis-score/image.wav",
-      "order": 125,
+      "order": 132,
       "depth": 0
     },
     {
@@ -23782,7 +23783,7 @@
       "references": [],
       "sourceFile": "warden-lanternwake-theme.wav",
       "destination": "assets/creative/audio/warden-lanternwake-theme/image.wav",
-      "order": 132,
+      "order": 139,
       "depth": 0
     },
     {
@@ -23802,7 +23803,7 @@
       "references": [],
       "sourceFile": "ochre-labyrinth-score.wav",
       "destination": "assets/creative/audio/ochre-labyrinth-score/image.wav",
-      "order": 126,
+      "order": 133,
       "depth": 0
     },
     {
@@ -23822,7 +23823,7 @@
       "references": [],
       "sourceFile": "warden-faultwarden-theme.wav",
       "destination": "assets/creative/audio/warden-faultwarden-theme/image.wav",
-      "order": 131,
+      "order": 138,
       "depth": 0
     },
     {
@@ -23842,7 +23843,7 @@
       "references": [],
       "sourceFile": "dawn-prism-sanctum-score.wav",
       "destination": "assets/creative/audio/dawn-prism-sanctum-score/image.wav",
-      "order": 121,
+      "order": 128,
       "depth": 0
     },
     {
@@ -23862,7 +23863,7 @@
       "references": [],
       "sourceFile": "warden-dawnarchon-theme.wav",
       "destination": "assets/creative/audio/warden-dawnarchon-theme/image.wav",
-      "order": 130,
+      "order": 137,
       "depth": 0
     },
     {
@@ -23882,7 +23883,7 @@
       "references": [],
       "sourceFile": "victory-sting.wav",
       "destination": "assets/creative/audio/victory-sting/image.wav",
-      "order": 129,
+      "order": 136,
       "depth": 0
     },
     {
@@ -23902,7 +23903,7 @@
       "references": [],
       "sourceFile": "defeat-sting.wav",
       "destination": "assets/creative/audio/defeat-sting/image.wav",
-      "order": 122,
+      "order": 129,
       "depth": 0
     },
     {
@@ -23922,7 +23923,7 @@
       "references": [],
       "sourceFile": "golden-cinematic-theme.wav",
       "destination": "assets/creative/audio/golden-cinematic-theme/image.wav",
-      "order": 134,
+      "order": 141,
       "depth": 0
     },
     {
@@ -23942,7 +23943,7 @@
       "references": [],
       "sourceFile": "ambience-cinder-terraces.wav",
       "destination": "assets/creative/audio/ambience-cinder-terraces/image.wav",
-      "order": 35,
+      "order": 42,
       "depth": 0
     },
     {
@@ -23962,7 +23963,7 @@
       "references": [],
       "sourceFile": "ambience-tideglass-lagoon.wav",
       "destination": "assets/creative/audio/ambience-tideglass-lagoon/image.wav",
-      "order": 36,
+      "order": 43,
       "depth": 0
     },
     {
@@ -23982,7 +23983,7 @@
       "references": [],
       "sourceFile": "ambience-stormcoil-fields.wav",
       "destination": "assets/creative/audio/ambience-stormcoil-fields/image.wav",
-      "order": 119,
+      "order": 126,
       "depth": 0
     },
     {
@@ -24002,7 +24003,7 @@
       "references": [],
       "sourceFile": "ambience-lantern-necropolis.wav",
       "destination": "assets/creative/audio/ambience-lantern-necropolis/image.wav",
-      "order": 117,
+      "order": 124,
       "depth": 0
     },
     {
@@ -24022,7 +24023,7 @@
       "references": [],
       "sourceFile": "ambience-ochre-labyrinth.wav",
       "destination": "assets/creative/audio/ambience-ochre-labyrinth/image.wav",
-      "order": 118,
+      "order": 125,
       "depth": 0
     },
     {
@@ -24042,7 +24043,7 @@
       "references": [],
       "sourceFile": "ambience-dawn-prism-sanctum.wav",
       "destination": "assets/creative/audio/ambience-dawn-prism-sanctum/image.wav",
-      "order": 116,
+      "order": 123,
       "depth": 0
     },
     {
@@ -24062,7 +24063,7 @@
       "references": [],
       "sourceFile": "skill-cast.wav",
       "destination": "assets/creative/sfx/universal/skill-cast/image.wav",
-      "order": 31,
+      "order": 38,
       "depth": 0
     },
     {
@@ -24082,7 +24083,7 @@
       "references": [],
       "sourceFile": "ultimate-charge.wav",
       "destination": "assets/creative/sfx/universal/ultimate-charge/image.wav",
-      "order": 32,
+      "order": 39,
       "depth": 0
     },
     {
@@ -24102,7 +24103,7 @@
       "references": [],
       "sourceFile": "ultimate-impact.wav",
       "destination": "assets/creative/sfx/universal/ultimate-impact/image.wav",
-      "order": 33,
+      "order": 40,
       "depth": 0
     },
     {
@@ -24122,7 +24123,7 @@
       "references": [],
       "sourceFile": "guard.wav",
       "destination": "assets/creative/sfx/universal/guard/image.wav",
-      "order": 28,
+      "order": 35,
       "depth": 0
     },
     {
@@ -24142,7 +24143,7 @@
       "references": [],
       "sourceFile": "shield.wav",
       "destination": "assets/creative/sfx/universal/shield/image.wav",
-      "order": 30,
+      "order": 37,
       "depth": 0
     },
     {
@@ -24162,7 +24163,7 @@
       "references": [],
       "sourceFile": "heal.wav",
       "destination": "assets/creative/sfx/universal/heal/image.wav",
-      "order": 29,
+      "order": 36,
       "depth": 0
     },
     {
@@ -24182,7 +24183,7 @@
       "references": [],
       "sourceFile": "defeat.wav",
       "destination": "assets/creative/sfx/universal/defeat/image.wav",
-      "order": 27,
+      "order": 34,
       "depth": 0
     },
     {
@@ -24202,7 +24203,7 @@
       "references": [],
       "sourceFile": "fire-impact.wav",
       "destination": "assets/creative/sfx/cinder-terraces/fire-impact/image.wav",
-      "order": 20,
+      "order": 27,
       "depth": 0
     },
     {
@@ -24222,7 +24223,7 @@
       "references": [],
       "sourceFile": "kiln-guard.wav",
       "destination": "assets/creative/sfx/cinder-terraces/kiln-guard/image.wav",
-      "order": 22,
+      "order": 29,
       "depth": 0
     },
     {
@@ -24242,7 +24243,7 @@
       "references": [],
       "sourceFile": "heat-surge.wav",
       "destination": "assets/creative/sfx/cinder-terraces/heat-surge/image.wav",
-      "order": 21,
+      "order": 28,
       "depth": 0
     },
     {
@@ -24262,7 +24263,7 @@
       "references": [],
       "sourceFile": "water-impact.wav",
       "destination": "assets/creative/sfx/tideglass-lagoon/water-impact/image.wav",
-      "order": 26,
+      "order": 33,
       "depth": 0
     },
     {
@@ -24282,7 +24283,7 @@
       "references": [],
       "sourceFile": "pearl-shield.wav",
       "destination": "assets/creative/sfx/tideglass-lagoon/pearl-shield/image.wav",
-      "order": 24,
+      "order": 31,
       "depth": 0
     },
     {
@@ -24302,7 +24303,7 @@
       "references": [],
       "sourceFile": "tideglass-chime.wav",
       "destination": "assets/creative/sfx/tideglass-lagoon/tideglass-chime/image.wav",
-      "order": 25,
+      "order": 32,
       "depth": 0
     },
     {
@@ -24322,7 +24323,7 @@
       "references": [],
       "sourceFile": "current-surge.wav",
       "destination": "assets/creative/sfx/tideglass-lagoon/current-surge/image.wav",
-      "order": 23,
+      "order": 30,
       "depth": 0
     },
     {
@@ -24342,7 +24343,7 @@
       "references": [],
       "sourceFile": "electric-impact.wav",
       "destination": "assets/creative/sfx/stormcoil-fields/electric-impact/image.wav",
-      "order": 106,
+      "order": 113,
       "depth": 0
     },
     {
@@ -24362,7 +24363,7 @@
       "references": [],
       "sourceFile": "copper-guard.wav",
       "destination": "assets/creative/sfx/stormcoil-fields/copper-guard/image.wav",
-      "order": 105,
+      "order": 112,
       "depth": 0
     },
     {
@@ -24382,7 +24383,7 @@
       "references": [],
       "sourceFile": "coil-discharge.wav",
       "destination": "assets/creative/sfx/stormcoil-fields/coil-discharge/image.wav",
-      "order": 104,
+      "order": 111,
       "depth": 0
     },
     {
@@ -24402,7 +24403,7 @@
       "references": [],
       "sourceFile": "thunder-roll.wav",
       "destination": "assets/creative/sfx/stormcoil-fields/thunder-roll/image.wav",
-      "order": 107,
+      "order": 114,
       "depth": 0
     },
     {
@@ -24422,7 +24423,7 @@
       "references": [],
       "sourceFile": "ghost-impact.wav",
       "destination": "assets/creative/sfx/lantern-necropolis/ghost-impact/image.wav",
-      "order": 97,
+      "order": 104,
       "depth": 0
     },
     {
@@ -24442,7 +24443,7 @@
       "references": [],
       "sourceFile": "lantern-guard.wav",
       "destination": "assets/creative/sfx/lantern-necropolis/lantern-guard/image.wav",
-      "order": 98,
+      "order": 105,
       "depth": 0
     },
     {
@@ -24462,7 +24463,7 @@
       "references": [],
       "sourceFile": "bell-toll.wav",
       "destination": "assets/creative/sfx/lantern-necropolis/bell-toll/image.wav",
-      "order": 96,
+      "order": 103,
       "depth": 0
     },
     {
@@ -24482,7 +24483,7 @@
       "references": [],
       "sourceFile": "soul-flame.wav",
       "destination": "assets/creative/sfx/lantern-necropolis/soul-flame/image.wav",
-      "order": 99,
+      "order": 106,
       "depth": 0
     },
     {
@@ -24502,7 +24503,7 @@
       "references": [],
       "sourceFile": "stone-impact.wav",
       "destination": "assets/creative/sfx/ochre-labyrinth/stone-impact/image.wav",
-      "order": 102,
+      "order": 109,
       "depth": 0
     },
     {
@@ -24522,7 +24523,7 @@
       "references": [],
       "sourceFile": "terracotta-guard.wav",
       "destination": "assets/creative/sfx/ochre-labyrinth/terracotta-guard/image.wav",
-      "order": 103,
+      "order": 110,
       "depth": 0
     },
     {
@@ -24542,7 +24543,7 @@
       "references": [],
       "sourceFile": "grit-burst.wav",
       "destination": "assets/creative/sfx/ochre-labyrinth/grit-burst/image.wav",
-      "order": 101,
+      "order": 108,
       "depth": 0
     },
     {
@@ -24562,7 +24563,7 @@
       "references": [],
       "sourceFile": "fault-rumble.wav",
       "destination": "assets/creative/sfx/ochre-labyrinth/fault-rumble/image.wav",
-      "order": 100,
+      "order": 107,
       "depth": 0
     },
     {
@@ -24582,7 +24583,7 @@
       "references": [],
       "sourceFile": "prism-impact.wav",
       "destination": "assets/creative/sfx/dawn-prism-sanctum/prism-impact/image.wav",
-      "order": 95,
+      "order": 102,
       "depth": 0
     },
     {
@@ -24602,7 +24603,7 @@
       "references": [],
       "sourceFile": "light-guard.wav",
       "destination": "assets/creative/sfx/dawn-prism-sanctum/light-guard/image.wav",
-      "order": 94,
+      "order": 101,
       "depth": 0
     },
     {
@@ -24622,7 +24623,7 @@
       "references": [],
       "sourceFile": "dawn-ray.wav",
       "destination": "assets/creative/sfx/dawn-prism-sanctum/dawn-ray/image.wav",
-      "order": 93,
+      "order": 100,
       "depth": 0
     },
     {
@@ -24642,7 +24643,7 @@
       "references": [],
       "sourceFile": "confirm.wav",
       "destination": "assets/creative/sfx/ui/confirm/image.wav",
-      "order": 109,
+      "order": 116,
       "depth": 0
     },
     {
@@ -24662,7 +24663,7 @@
       "references": [],
       "sourceFile": "back.wav",
       "destination": "assets/creative/sfx/ui/back/image.wav",
-      "order": 108,
+      "order": 115,
       "depth": 0
     },
     {
@@ -24682,7 +24683,7 @@
       "references": [],
       "sourceFile": "error.wav",
       "destination": "assets/creative/sfx/ui/error/image.wav",
-      "order": 111,
+      "order": 118,
       "depth": 0
     },
     {
@@ -24702,7 +24703,7 @@
       "references": [],
       "sourceFile": "reward-reveal.wav",
       "destination": "assets/creative/sfx/ui/reward-reveal/image.wav",
-      "order": 114,
+      "order": 121,
       "depth": 0
     },
     {
@@ -24722,7 +24723,7 @@
       "references": [],
       "sourceFile": "level-up.wav",
       "destination": "assets/creative/sfx/ui/level-up/image.wav",
-      "order": 112,
+      "order": 119,
       "depth": 0
     },
     {
@@ -24742,7 +24743,7 @@
       "references": [],
       "sourceFile": "equip.wav",
       "destination": "assets/creative/sfx/ui/equip/image.wav",
-      "order": 110,
+      "order": 117,
       "depth": 0
     },
     {
@@ -24762,7 +24763,7 @@
       "references": [],
       "sourceFile": "tab.wav",
       "destination": "assets/creative/sfx/ui/tab/image.wav",
-      "order": 115,
+      "order": 122,
       "depth": 0
     },
     {
@@ -24782,7 +24783,7 @@
       "references": [],
       "sourceFile": "notification.wav",
       "destination": "assets/creative/sfx/ui/notification/image.wav",
-      "order": 113,
+      "order": 120,
       "depth": 0
     },
     {
@@ -24802,7 +24803,7 @@
       "references": [],
       "sourceFile": "signature-cut-in.wav",
       "destination": "assets/creative/sfx/cinematic/signature-cut-in/image.wav",
-      "order": 90,
+      "order": 97,
       "depth": 0
     },
     {
@@ -24822,7 +24823,7 @@
       "references": [],
       "sourceFile": "form-change.wav",
       "destination": "assets/creative/sfx/cinematic/form-change/image.wav",
-      "order": 89,
+      "order": 96,
       "depth": 0
     },
     {
@@ -24842,7 +24843,7 @@
       "references": [],
       "sourceFile": "warden-transformation.wav",
       "destination": "assets/creative/sfx/cinematic/warden-transformation/image.wav",
-      "order": 92,
+      "order": 99,
       "depth": 0
     },
     {
@@ -24862,7 +24863,7 @@
       "references": [],
       "sourceFile": "evolution-ascension.wav",
       "destination": "assets/creative/sfx/cinematic/evolution-ascension/image.wav",
-      "order": 88,
+      "order": 95,
       "depth": 0
     },
     {
@@ -24882,7 +24883,7 @@
       "references": [],
       "sourceFile": "victory-burst.wav",
       "destination": "assets/creative/sfx/cinematic/victory-burst/image.wav",
-      "order": 91,
+      "order": 98,
       "depth": 0
     },
     {
@@ -24902,7 +24903,7 @@
       "references": [],
       "sourceFile": "defeat-hold.wav",
       "destination": "assets/creative/sfx/cinematic/defeat-hold/image.wav",
-      "order": 87,
+      "order": 94,
       "depth": 0
     },
     {
@@ -24923,7 +24924,7 @@
       "references": [],
       "sourceFile": "select.wav",
       "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/select.wav",
-      "order": 18,
+      "order": 25,
       "depth": 0
     },
     {
@@ -24944,7 +24945,7 @@
       "references": [],
       "sourceFile": "swap.wav",
       "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/swap.wav",
-      "order": 19,
+      "order": 26,
       "depth": 0
     },
     {
@@ -24965,7 +24966,7 @@
       "references": [],
       "sourceFile": "defeat.wav",
       "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/defeat.wav",
-      "order": 16,
+      "order": 23,
       "depth": 0
     },
     {
@@ -24986,7 +24987,7 @@
       "references": [],
       "sourceFile": "match.wav",
       "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/match.wav",
-      "order": 17,
+      "order": 24,
       "depth": 0
     },
     {
@@ -25007,7 +25008,7 @@
       "references": [],
       "sourceFile": "cascade.wav",
       "destination": "apps/unity-client/Assets/Aetheria/Features/PetArena/Presentation/Resources/PrivateDuelAudio/cascade.wav",
-      "order": 14,
+      "order": 21,
       "depth": 0
     },
     {
@@ -25027,18 +25028,18 @@
       "references": [],
       "sourceFile": "fall-refill.wav",
       "destination": "assets/creative/sfx/board/fall-refill/image.wav",
-      "order": 15,
+      "order": 22,
       "depth": 0
     },
     {
       "id": "video/saber-ultimate-intro-previs",
       "kind": "generation",
       "path": "assets/creative/video/saber-ultimate-intro-previs",
-      "name": "Saber character Ultimate intro (internal timing benchmark)",
+      "name": "Rank S Saber Ultimate intro (private motion study)",
       "category": "video",
       "mediaType": "video",
       "provider": "Google Flow",
-      "priority": "P3",
+      "priority": "P0",
       "status": "required-generation",
       "presentationRole": "internal-motion-previs-only",
       "requirementIds": [
@@ -25071,7 +25072,7 @@
       ],
       "sourceFile": "saber-ultimate-intro-previs.mp4",
       "destination": "assets/creative/video/saber-ultimate-intro-previs/image.mp4",
-      "order": 364,
+      "order": 7,
       "depth": 1
     },
     {
@@ -25100,7 +25101,7 @@
       ],
       "sourceFile": "gold-ultimate-beam-previs.mp4",
       "destination": "assets/creative/video/gold-ultimate-beam-previs/image.mp4",
-      "order": 362,
+      "order": 363,
       "depth": 1
     },
     {
@@ -25130,7 +25131,7 @@
       ],
       "sourceFile": "gold-vortex-and-charge-previs.mp4",
       "destination": "assets/creative/video/gold-vortex-and-charge-previs/image.mp4",
-      "order": 363,
+      "order": 364,
       "depth": 1
     },
     {
@@ -25160,7 +25161,7 @@
       ],
       "sourceFile": "pilot-foamcurl-duel-action-previs.mp4",
       "destination": "assets/creative/video/pilot-foamcurl-duel-action-previs/image.mp4",
-      "order": 171,
+      "order": 178,
       "depth": 1
     },
     {
@@ -25190,7 +25191,7 @@
       ],
       "sourceFile": "pilot-bellshade-duel-action-previs.mp4",
       "destination": "assets/creative/video/pilot-bellshade-duel-action-previs/image.mp4",
-      "order": 170,
+      "order": 177,
       "depth": 1
     }
   ],
@@ -26163,2552 +26164,2552 @@
   ],
   "productionOrder": [
     {
-      "assetId": "pets/map-regular/fire-coalwhisk",
+      "assetId": "vfx/gold-board-row-col-and-holy-glint",
       "order": 1,
+      "depth": 1,
+      "priority": "P0",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/gold-radiant-vortex-and-tornado",
+      "order": 2,
+      "depth": 1,
+      "priority": "P0",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/gold-slash-and-normal-impact",
+      "order": 3,
+      "depth": 1,
+      "priority": "P0",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/gold-standby-aura-and-ground-circle",
+      "order": 4,
+      "depth": 1,
+      "priority": "P0",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/gold-ultimate-beam-and-impact",
+      "order": 5,
+      "depth": 1,
+      "priority": "P0",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/gold-ultimate-charge-and-intro",
+      "order": 6,
+      "depth": 1,
+      "priority": "P0",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "video/saber-ultimate-intro-previs",
+      "order": 7,
+      "depth": 1,
+      "priority": "P0",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/fire-coalwhisk",
+      "order": 8,
       "depth": 0,
       "priority": "P1",
       "status": "blocked-missing-gallery-identity"
     },
     {
       "assetId": "pets/pilot-rank-b/ghost-bellshade",
-      "order": 2,
+      "order": 9,
       "depth": 0,
       "priority": "P1",
       "status": "blocked-missing-gallery-identity"
     },
     {
       "assetId": "pets/pilot-rank-b/water-foamcurl",
-      "order": 3,
+      "order": 10,
       "depth": 0,
       "priority": "P1",
       "status": "blocked-missing-gallery-identity"
     },
     {
       "assetId": "maps/cinder-terraces-battle-backdrop",
-      "order": 4,
-      "depth": 0,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "maps/cinder-terraces-foreground-and-ambient",
-      "order": 5,
-      "depth": 0,
-      "priority": "P1",
-      "status": "optional-enhancement"
-    },
-    {
-      "assetId": "maps/tideglass-lagoon-battle-backdrop",
-      "order": 6,
-      "depth": 0,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "maps/tideglass-lagoon-foreground-and-ambient",
-      "order": 7,
-      "depth": 0,
-      "priority": "P1",
-      "status": "optional-enhancement"
-    },
-    {
-      "assetId": "brand/app-icon",
-      "order": 8,
-      "depth": 0,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "brand/loading-main-lobby",
-      "order": 9,
-      "depth": 0,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "brand/title-logo",
-      "order": 10,
-      "depth": 0,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "brand/title-screen",
       "order": 11,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/board-jewel-effects",
+      "assetId": "maps/cinder-terraces-foreground-and-ambient",
       "order": 12,
       "depth": 0,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "optional-enhancement"
     },
     {
-      "assetId": "vfx/form-change-burst",
+      "assetId": "maps/tideglass-lagoon-battle-backdrop",
       "order": 13,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/board/cascade",
+      "assetId": "maps/tideglass-lagoon-foreground-and-ambient",
       "order": 14,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "optional-enhancement"
     },
     {
-      "assetId": "sfx/board/fall-refill",
+      "assetId": "brand/app-icon",
       "order": 15,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/board/invalid-swap",
+      "assetId": "brand/loading-main-lobby",
       "order": 16,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
-      "assetId": "sfx/board/match-clear",
+      "assetId": "brand/title-logo",
       "order": 17,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
-      "assetId": "sfx/board/selection",
+      "assetId": "brand/title-screen",
       "order": 18,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
-      "assetId": "sfx/board/swap",
+      "assetId": "vfx/board-jewel-effects",
       "order": 19,
       "depth": 0,
       "priority": "P1",
-      "status": "reuse-only"
+      "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinder-terraces/fire-impact",
+      "assetId": "vfx/form-change-burst",
       "order": 20,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinder-terraces/heat-surge",
+      "assetId": "sfx/board/cascade",
       "order": 21,
       "depth": 0,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "reuse-only"
     },
     {
-      "assetId": "sfx/cinder-terraces/kiln-guard",
+      "assetId": "sfx/board/fall-refill",
       "order": 22,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/tideglass-lagoon/current-surge",
+      "assetId": "sfx/board/invalid-swap",
       "order": 23,
       "depth": 0,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "reuse-only"
     },
     {
-      "assetId": "sfx/tideglass-lagoon/pearl-shield",
+      "assetId": "sfx/board/match-clear",
       "order": 24,
       "depth": 0,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "reuse-only"
     },
     {
-      "assetId": "sfx/tideglass-lagoon/tideglass-chime",
+      "assetId": "sfx/board/selection",
       "order": 25,
       "depth": 0,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "reuse-only"
     },
     {
-      "assetId": "sfx/tideglass-lagoon/water-impact",
+      "assetId": "sfx/board/swap",
       "order": 26,
       "depth": 0,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "reuse-only"
     },
     {
-      "assetId": "sfx/universal/defeat",
+      "assetId": "sfx/cinder-terraces/fire-impact",
       "order": 27,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/universal/guard",
+      "assetId": "sfx/cinder-terraces/heat-surge",
       "order": 28,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/universal/heal",
+      "assetId": "sfx/cinder-terraces/kiln-guard",
       "order": 29,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/universal/shield",
+      "assetId": "sfx/tideglass-lagoon/current-surge",
       "order": 30,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/universal/skill-cast",
+      "assetId": "sfx/tideglass-lagoon/pearl-shield",
       "order": 31,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/universal/ultimate-charge",
+      "assetId": "sfx/tideglass-lagoon/tideglass-chime",
       "order": 32,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/universal/ultimate-impact",
+      "assetId": "sfx/tideglass-lagoon/water-impact",
       "order": 33,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/adventure-world-map-theme",
+      "assetId": "sfx/universal/defeat",
       "order": 34,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/ambience-cinder-terraces",
+      "assetId": "sfx/universal/guard",
       "order": 35,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/ambience-tideglass-lagoon",
+      "assetId": "sfx/universal/heal",
       "order": 36,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/cinder-terraces-score",
+      "assetId": "sfx/universal/shield",
       "order": 37,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/main-lobby-theme",
+      "assetId": "sfx/universal/skill-cast",
       "order": 38,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/tideglass-lagoon-score",
+      "assetId": "sfx/universal/ultimate-charge",
       "order": 39,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/title-theme",
+      "assetId": "sfx/universal/ultimate-impact",
       "order": 40,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/warden-lagoonarch-theme",
+      "assetId": "audio/adventure-world-map-theme",
       "order": 41,
       "depth": 0,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/warden-pyrecrown-theme",
+      "assetId": "audio/ambience-cinder-terraces",
       "order": 42,
+      "depth": 0,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/ambience-tideglass-lagoon",
+      "order": 43,
+      "depth": 0,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/cinder-terraces-score",
+      "order": 44,
+      "depth": 0,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/main-lobby-theme",
+      "order": 45,
+      "depth": 0,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/tideglass-lagoon-score",
+      "order": 46,
+      "depth": 0,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/title-theme",
+      "order": 47,
+      "depth": 0,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/warden-lagoonarch-theme",
+      "order": 48,
+      "depth": 0,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/warden-pyrecrown-theme",
+      "order": 49,
       "depth": 0,
       "priority": "P1",
       "status": "paused-owner-direction"
     },
     {
       "assetId": "pets/map-regular/electric-arcshell",
-      "order": 43,
-      "depth": 0,
-      "priority": "P2",
-      "status": "blocked-missing-gallery-identity"
-    },
-    {
-      "assetId": "pets/map-regular/electric-copperkip",
-      "order": 44,
-      "depth": 0,
-      "priority": "P2",
-      "status": "blocked-missing-gallery-identity"
-    },
-    {
-      "assetId": "pets/map-regular/electric-pulsecrest",
-      "order": 45,
-      "depth": 0,
-      "priority": "P2",
-      "status": "blocked-missing-gallery-identity"
-    },
-    {
-      "assetId": "pets/map-regular/electric-thundrel",
-      "order": 46,
-      "depth": 0,
-      "priority": "P2",
-      "status": "blocked-missing-gallery-identity"
-    },
-    {
-      "assetId": "pets/map-regular/electric-zipspool",
-      "order": 47,
-      "depth": 0,
-      "priority": "P2",
-      "status": "blocked-missing-gallery-identity"
-    },
-    {
-      "assetId": "pets/map-regular/fire-emberloom",
-      "order": 48,
-      "depth": 0,
-      "priority": "P2",
-      "status": "blocked-missing-gallery-identity"
-    },
-    {
-      "assetId": "pets/map-regular/fire-flarequill",
-      "order": 49,
-      "depth": 0,
-      "priority": "P2",
-      "status": "blocked-missing-gallery-identity"
-    },
-    {
-      "assetId": "pets/map-regular/fire-kilnback",
       "order": 50,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/fire-scorchveil",
+      "assetId": "pets/map-regular/electric-copperkip",
       "order": 51,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ghost-echowisp",
+      "assetId": "pets/map-regular/electric-pulsecrest",
       "order": 52,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ghost-shroudlet",
+      "assetId": "pets/map-regular/electric-thundrel",
       "order": 53,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ghost-veilrelic",
+      "assetId": "pets/map-regular/electric-zipspool",
       "order": 54,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ghost-wickrift",
+      "assetId": "pets/map-regular/fire-emberloom",
       "order": 55,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ground-burrowick",
+      "assetId": "pets/map-regular/fire-flarequill",
       "order": 56,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ground-clodkin",
+      "assetId": "pets/map-regular/fire-kilnback",
       "order": 57,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ground-dunebraid",
+      "assetId": "pets/map-regular/fire-scorchveil",
       "order": 58,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ground-siltmaw",
+      "assetId": "pets/map-regular/ghost-echowisp",
       "order": 59,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/ground-terracrest",
+      "assetId": "pets/map-regular/ghost-shroudlet",
       "order": 60,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/light-dawnpurl",
+      "assetId": "pets/map-regular/ghost-veilrelic",
       "order": 61,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/light-gleamlet",
+      "assetId": "pets/map-regular/ghost-wickrift",
       "order": 62,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/light-prismhalo",
+      "assetId": "pets/map-regular/ground-burrowick",
       "order": 63,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/light-raymantle",
+      "assetId": "pets/map-regular/ground-clodkin",
       "order": 64,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/light-solweft",
+      "assetId": "pets/map-regular/ground-dunebraid",
       "order": 65,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/water-abyssail",
+      "assetId": "pets/map-regular/ground-siltmaw",
       "order": 66,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/water-dewskip",
+      "assetId": "pets/map-regular/ground-terracrest",
       "order": 67,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/water-ripplefin",
+      "assetId": "pets/map-regular/light-dawnpurl",
       "order": 68,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "pets/map-regular/water-tideweft",
+      "assetId": "pets/map-regular/light-gleamlet",
       "order": 69,
       "depth": 0,
       "priority": "P2",
       "status": "blocked-missing-gallery-identity"
     },
     {
-      "assetId": "maps/dawn-prism-sanctum-battle-backdrop",
+      "assetId": "pets/map-regular/light-prismhalo",
       "order": 70,
+      "depth": 0,
+      "priority": "P2",
+      "status": "blocked-missing-gallery-identity"
+    },
+    {
+      "assetId": "pets/map-regular/light-raymantle",
+      "order": 71,
+      "depth": 0,
+      "priority": "P2",
+      "status": "blocked-missing-gallery-identity"
+    },
+    {
+      "assetId": "pets/map-regular/light-solweft",
+      "order": 72,
+      "depth": 0,
+      "priority": "P2",
+      "status": "blocked-missing-gallery-identity"
+    },
+    {
+      "assetId": "pets/map-regular/water-abyssail",
+      "order": 73,
+      "depth": 0,
+      "priority": "P2",
+      "status": "blocked-missing-gallery-identity"
+    },
+    {
+      "assetId": "pets/map-regular/water-dewskip",
+      "order": 74,
+      "depth": 0,
+      "priority": "P2",
+      "status": "blocked-missing-gallery-identity"
+    },
+    {
+      "assetId": "pets/map-regular/water-ripplefin",
+      "order": 75,
+      "depth": 0,
+      "priority": "P2",
+      "status": "blocked-missing-gallery-identity"
+    },
+    {
+      "assetId": "pets/map-regular/water-tideweft",
+      "order": 76,
+      "depth": 0,
+      "priority": "P2",
+      "status": "blocked-missing-gallery-identity"
+    },
+    {
+      "assetId": "maps/dawn-prism-sanctum-battle-backdrop",
+      "order": 77,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
       "assetId": "maps/dawn-prism-sanctum-foreground-and-ambient",
-      "order": 71,
+      "order": 78,
       "depth": 0,
       "priority": "P2",
       "status": "optional-enhancement"
     },
     {
       "assetId": "maps/lantern-necropolis-battle-backdrop",
-      "order": 72,
-      "depth": 0,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "maps/lantern-necropolis-foreground-and-ambient",
-      "order": 73,
-      "depth": 0,
-      "priority": "P2",
-      "status": "optional-enhancement"
-    },
-    {
-      "assetId": "maps/ochre-labyrinth-battle-backdrop",
-      "order": 74,
-      "depth": 0,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "maps/ochre-labyrinth-foreground-and-ambient",
-      "order": 75,
-      "depth": 0,
-      "priority": "P2",
-      "status": "optional-enhancement"
-    },
-    {
-      "assetId": "maps/stormcoil-fields-battle-backdrop",
-      "order": 76,
-      "depth": 0,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "maps/stormcoil-fields-foreground-and-ambient",
-      "order": 77,
-      "depth": 0,
-      "priority": "P2",
-      "status": "optional-enhancement"
-    },
-    {
-      "assetId": "items/aegis-bastionplate",
-      "order": 78,
-      "depth": 0,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "items/core-amberlattice",
       "order": 79,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "items/core-emberglass",
+      "assetId": "maps/lantern-necropolis-foreground-and-ambient",
       "order": 80,
       "depth": 0,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "optional-enhancement"
     },
     {
-      "assetId": "items/core-prismheart",
+      "assetId": "maps/ochre-labyrinth-battle-backdrop",
       "order": 81,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "items/currencies-and-materials-sheet",
+      "assetId": "maps/ochre-labyrinth-foreground-and-ambient",
       "order": 82,
       "depth": 0,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "optional-enhancement"
     },
     {
-      "assetId": "items/element-emblems-and-rarity-crests",
+      "assetId": "maps/stormcoil-fields-battle-backdrop",
       "order": 83,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "items/rune-mistquill",
+      "assetId": "maps/stormcoil-fields-foreground-and-ambient",
       "order": 84,
       "depth": 0,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "optional-enhancement"
     },
     {
-      "assetId": "items/rune-temporal-seal",
+      "assetId": "items/aegis-bastionplate",
       "order": 85,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "items/rune-whisperknot",
+      "assetId": "items/core-amberlattice",
       "order": 86,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinematic/defeat-hold",
+      "assetId": "items/core-emberglass",
       "order": 87,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinematic/evolution-ascension",
+      "assetId": "items/core-prismheart",
       "order": 88,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinematic/form-change",
+      "assetId": "items/currencies-and-materials-sheet",
       "order": 89,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinematic/signature-cut-in",
+      "assetId": "items/element-emblems-and-rarity-crests",
       "order": 90,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinematic/victory-burst",
+      "assetId": "items/rune-mistquill",
       "order": 91,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/cinematic/warden-transformation",
+      "assetId": "items/rune-temporal-seal",
       "order": 92,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/dawn-prism-sanctum/dawn-ray",
+      "assetId": "items/rune-whisperknot",
       "order": 93,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/dawn-prism-sanctum/light-guard",
+      "assetId": "sfx/cinematic/defeat-hold",
       "order": 94,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/dawn-prism-sanctum/prism-impact",
+      "assetId": "sfx/cinematic/evolution-ascension",
       "order": 95,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/lantern-necropolis/bell-toll",
+      "assetId": "sfx/cinematic/form-change",
       "order": 96,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/lantern-necropolis/ghost-impact",
+      "assetId": "sfx/cinematic/signature-cut-in",
       "order": 97,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/lantern-necropolis/lantern-guard",
+      "assetId": "sfx/cinematic/victory-burst",
       "order": 98,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/lantern-necropolis/soul-flame",
+      "assetId": "sfx/cinematic/warden-transformation",
       "order": 99,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ochre-labyrinth/fault-rumble",
+      "assetId": "sfx/dawn-prism-sanctum/dawn-ray",
       "order": 100,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ochre-labyrinth/grit-burst",
+      "assetId": "sfx/dawn-prism-sanctum/light-guard",
       "order": 101,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ochre-labyrinth/stone-impact",
+      "assetId": "sfx/dawn-prism-sanctum/prism-impact",
       "order": 102,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ochre-labyrinth/terracotta-guard",
+      "assetId": "sfx/lantern-necropolis/bell-toll",
       "order": 103,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/stormcoil-fields/coil-discharge",
+      "assetId": "sfx/lantern-necropolis/ghost-impact",
       "order": 104,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/stormcoil-fields/copper-guard",
+      "assetId": "sfx/lantern-necropolis/lantern-guard",
       "order": 105,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/stormcoil-fields/electric-impact",
+      "assetId": "sfx/lantern-necropolis/soul-flame",
       "order": 106,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/stormcoil-fields/thunder-roll",
+      "assetId": "sfx/ochre-labyrinth/fault-rumble",
       "order": 107,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/back",
+      "assetId": "sfx/ochre-labyrinth/grit-burst",
       "order": 108,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/confirm",
+      "assetId": "sfx/ochre-labyrinth/stone-impact",
       "order": 109,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/equip",
+      "assetId": "sfx/ochre-labyrinth/terracotta-guard",
       "order": 110,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/error",
+      "assetId": "sfx/stormcoil-fields/coil-discharge",
       "order": 111,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/level-up",
+      "assetId": "sfx/stormcoil-fields/copper-guard",
       "order": 112,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/notification",
+      "assetId": "sfx/stormcoil-fields/electric-impact",
       "order": 113,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/reward-reveal",
+      "assetId": "sfx/stormcoil-fields/thunder-roll",
       "order": 114,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "sfx/ui/tab",
+      "assetId": "sfx/ui/back",
       "order": 115,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/ambience-dawn-prism-sanctum",
+      "assetId": "sfx/ui/confirm",
       "order": 116,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/ambience-lantern-necropolis",
+      "assetId": "sfx/ui/equip",
       "order": 117,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/ambience-ochre-labyrinth",
+      "assetId": "sfx/ui/error",
       "order": 118,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/ambience-stormcoil-fields",
+      "assetId": "sfx/ui/level-up",
       "order": 119,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/collection-gallery-theme",
+      "assetId": "sfx/ui/notification",
       "order": 120,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/dawn-prism-sanctum-score",
+      "assetId": "sfx/ui/reward-reveal",
       "order": 121,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/defeat-sting",
+      "assetId": "sfx/ui/tab",
       "order": 122,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/evolution-ascension-cue",
+      "assetId": "audio/ambience-dawn-prism-sanctum",
       "order": 123,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/inventory-progression-theme",
+      "assetId": "audio/ambience-lantern-necropolis",
       "order": 124,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/lantern-necropolis-score",
+      "assetId": "audio/ambience-ochre-labyrinth",
       "order": 125,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/ochre-labyrinth-score",
+      "assetId": "audio/ambience-stormcoil-fields",
       "order": 126,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/stormcoil-fields-score",
+      "assetId": "audio/collection-gallery-theme",
       "order": 127,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/summoning-prism-theme",
+      "assetId": "audio/dawn-prism-sanctum-score",
       "order": 128,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/victory-sting",
+      "assetId": "audio/defeat-sting",
       "order": 129,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/warden-dawnarchon-theme",
+      "assetId": "audio/evolution-ascension-cue",
       "order": 130,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/warden-faultwarden-theme",
+      "assetId": "audio/inventory-progression-theme",
       "order": 131,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/warden-lanternwake-theme",
+      "assetId": "audio/lantern-necropolis-score",
       "order": 132,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/warden-stormdiadem-theme",
+      "assetId": "audio/ochre-labyrinth-score",
       "order": 133,
       "depth": 0,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "audio/golden-cinematic-theme",
+      "assetId": "audio/stormcoil-fields-score",
       "order": 134,
+      "depth": 0,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/summoning-prism-theme",
+      "order": 135,
+      "depth": 0,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/victory-sting",
+      "order": 136,
+      "depth": 0,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/warden-dawnarchon-theme",
+      "order": 137,
+      "depth": 0,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/warden-faultwarden-theme",
+      "order": 138,
+      "depth": 0,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/warden-lanternwake-theme",
+      "order": 139,
+      "depth": 0,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/warden-stormdiadem-theme",
+      "order": 140,
+      "depth": 0,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "audio/golden-cinematic-theme",
+      "order": 141,
       "depth": 0,
       "priority": "P3",
       "status": "optional-enhancement"
     },
     {
       "assetId": "pets/limited-s/icarus-signature-card",
-      "order": 135,
+      "order": 142,
       "depth": 1,
       "priority": "P1",
       "status": "blocked-owner-decision"
     },
     {
       "assetId": "pets/limited-s/icarus-skills",
-      "order": 136,
+      "order": 143,
       "depth": 1,
       "priority": "P1",
       "status": "blocked-owner-decision"
     },
     {
       "assetId": "pets/map-regular/fire-coalwhisk-form-i",
-      "order": 137,
-      "depth": 1,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/pilot-rank-b/ghost-bellshade-actions",
-      "order": 138,
-      "depth": 1,
-      "priority": "P1",
-      "status": "blocked-atlas-qualification"
-    },
-    {
-      "assetId": "pets/pilot-rank-b/ghost-bellshade-casts",
-      "order": 139,
-      "depth": 1,
-      "priority": "P1",
-      "status": "blocked-atlas-qualification"
-    },
-    {
-      "assetId": "pets/pilot-rank-b/ghost-bellshade-idle",
-      "order": 140,
-      "depth": 1,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/pilot-rank-b/ghost-bellshade-skills",
-      "order": 141,
-      "depth": 1,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/pilot-rank-b/water-foamcurl-actions",
-      "order": 142,
-      "depth": 1,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/pilot-rank-b/water-foamcurl-casts",
-      "order": 143,
-      "depth": 1,
-      "priority": "P1",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/pilot-rank-b/water-foamcurl-form-i",
       "order": 144,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/pilot-rank-b/water-foamcurl-idle",
+      "assetId": "pets/pilot-rank-b/ghost-bellshade-actions",
       "order": 145,
       "depth": 1,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/pilot-rank-b/water-foamcurl-skills",
+      "assetId": "pets/pilot-rank-b/ghost-bellshade-casts",
       "order": 146,
       "depth": 1,
       "priority": "P1",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "ui/adventure-encounter-and-stage-cards",
+      "assetId": "pets/pilot-rank-b/ghost-bellshade-idle",
       "order": 147,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/adventure-world-map",
+      "assetId": "pets/pilot-rank-b/ghost-bellshade-skills",
       "order": 148,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/collection-and-pet-detail-shell",
+      "assetId": "pets/pilot-rank-b/water-foamcurl-actions",
       "order": 149,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-board-frame",
+      "assetId": "pets/pilot-rank-b/water-foamcurl-casts",
       "order": 150,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-defeat-screen",
+      "assetId": "pets/pilot-rank-b/water-foamcurl-form-i",
       "order": 151,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-multiplayer-kit",
+      "assetId": "pets/pilot-rank-b/water-foamcurl-idle",
       "order": 152,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-reward-and-typography",
+      "assetId": "pets/pilot-rank-b/water-foamcurl-skills",
       "order": 153,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-skill-cards",
+      "assetId": "ui/adventure-encounter-and-stage-cards",
       "order": 154,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-status-icons",
+      "assetId": "ui/adventure-world-map",
       "order": 155,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-top-hud",
+      "assetId": "ui/collection-and-pet-detail-shell",
       "order": 156,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/combat-victory-screen",
+      "assetId": "ui/combat-board-frame",
       "order": 157,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/coop-boss-lobby",
+      "assetId": "ui/combat-defeat-screen",
       "order": 158,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/error-empty-reconnect-states",
+      "assetId": "ui/combat-multiplayer-kit",
       "order": 159,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/inventory-and-equipment-shell",
+      "assetId": "ui/combat-reward-and-typography",
       "order": 160,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/main-lobby",
+      "assetId": "ui/combat-skill-cards",
       "order": 161,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/reward-victory-flow",
+      "assetId": "ui/combat-status-icons",
       "order": 162,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/electric-combat-kit",
+      "assetId": "ui/combat-top-hud",
       "order": 163,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/fire-combat-kit",
+      "assetId": "ui/combat-victory-screen",
       "order": 164,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/ghost-combat-kit",
+      "assetId": "ui/coop-boss-lobby",
       "order": 165,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/ground-combat-kit",
+      "assetId": "ui/error-empty-reconnect-states",
       "order": 166,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/light-combat-kit",
+      "assetId": "ui/inventory-and-equipment-shell",
       "order": 167,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/water-combat-kit",
+      "assetId": "ui/main-lobby",
       "order": 168,
       "depth": 1,
       "priority": "P1",
       "status": "required-generation"
     },
     {
-      "assetId": "video/icarus-ultimate-previs",
+      "assetId": "ui/reward-victory-flow",
       "order": 169,
+      "depth": 1,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/electric-combat-kit",
+      "order": 170,
+      "depth": 1,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/fire-combat-kit",
+      "order": 171,
+      "depth": 1,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/ghost-combat-kit",
+      "order": 172,
+      "depth": 1,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/ground-combat-kit",
+      "order": 173,
+      "depth": 1,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/light-combat-kit",
+      "order": 174,
+      "depth": 1,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "vfx/water-combat-kit",
+      "order": 175,
+      "depth": 1,
+      "priority": "P1",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "video/icarus-ultimate-previs",
+      "order": 176,
       "depth": 1,
       "priority": "P1",
       "status": "blocked-owner-decision"
     },
     {
       "assetId": "video/pilot-bellshade-duel-action-previs",
-      "order": 170,
+      "order": 177,
       "depth": 1,
       "priority": "P1",
       "status": "optional-enhancement"
     },
     {
       "assetId": "video/pilot-foamcurl-duel-action-previs",
-      "order": 171,
+      "order": 178,
       "depth": 1,
       "priority": "P1",
       "status": "optional-enhancement"
     },
     {
       "assetId": "pets/families/bird-electric-arcswift-actions",
-      "order": 172,
-      "depth": 1,
-      "priority": "P2",
-      "status": "blocked-atlas-qualification"
-    },
-    {
-      "assetId": "pets/families/bird-electric-arcswift-casts",
-      "order": 173,
-      "depth": 1,
-      "priority": "P2",
-      "status": "blocked-atlas-qualification"
-    },
-    {
-      "assetId": "pets/families/bird-electric-arcswift-skills",
-      "order": 174,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/families/bird-fire-cinderquill-actions",
-      "order": 175,
-      "depth": 1,
-      "priority": "P2",
-      "status": "blocked-atlas-qualification"
-    },
-    {
-      "assetId": "pets/families/bird-fire-cinderquill-casts",
-      "order": 176,
-      "depth": 1,
-      "priority": "P2",
-      "status": "blocked-atlas-qualification"
-    },
-    {
-      "assetId": "pets/families/bird-fire-cinderquill-skills",
-      "order": 177,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/families/bird-ghost-pallidrone-actions",
-      "order": 178,
-      "depth": 1,
-      "priority": "P2",
-      "status": "blocked-atlas-qualification"
-    },
-    {
-      "assetId": "pets/families/bird-ghost-pallidrone-casts",
       "order": 179,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/bird-ghost-pallidrone-skills",
+      "assetId": "pets/families/bird-electric-arcswift-casts",
       "order": 180,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/families/bird-ground-dustrunner-actions",
-      "order": 181,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/bird-ground-dustrunner-casts",
+      "assetId": "pets/families/bird-electric-arcswift-skills",
+      "order": 181,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/families/bird-fire-cinderquill-actions",
       "order": 182,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/bird-ground-dustrunner-skills",
+      "assetId": "pets/families/bird-fire-cinderquill-casts",
       "order": 183,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/families/bird-light-prismkite-actions",
-      "order": 184,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/bird-light-prismkite-casts",
+      "assetId": "pets/families/bird-fire-cinderquill-skills",
+      "order": 184,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/families/bird-ghost-pallidrone-actions",
       "order": 185,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/bird-light-prismkite-skills",
+      "assetId": "pets/families/bird-ghost-pallidrone-casts",
       "order": 186,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/families/bird-water-tidewren-actions",
-      "order": 187,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/bird-water-tidewren-casts",
+      "assetId": "pets/families/bird-ghost-pallidrone-skills",
+      "order": 187,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/families/bird-ground-dustrunner-actions",
       "order": 188,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/bird-water-tidewren-skills",
+      "assetId": "pets/families/bird-ground-dustrunner-casts",
       "order": 189,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/families/dragon-electric-voltrazik-actions",
-      "order": 190,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-electric-voltrazik-casts",
+      "assetId": "pets/families/bird-ground-dustrunner-skills",
+      "order": 190,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/families/bird-light-prismkite-actions",
       "order": 191,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-electric-voltrazik-idle",
+      "assetId": "pets/families/bird-light-prismkite-casts",
       "order": 192,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-electric-voltrazik-skills",
+      "assetId": "pets/families/bird-light-prismkite-skills",
       "order": 193,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-fire-ignivar-actions",
+      "assetId": "pets/families/bird-water-tidewren-actions",
       "order": 194,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-fire-ignivar-casts",
+      "assetId": "pets/families/bird-water-tidewren-casts",
       "order": 195,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-fire-ignivar-idle",
+      "assetId": "pets/families/bird-water-tidewren-skills",
       "order": 196,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-fire-ignivar-skills",
+      "assetId": "pets/families/dragon-electric-voltrazik-actions",
       "order": 197,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-ghost-hollowmaw-actions",
+      "assetId": "pets/families/dragon-electric-voltrazik-casts",
       "order": 198,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-ghost-hollowmaw-casts",
+      "assetId": "pets/families/dragon-electric-voltrazik-idle",
       "order": 199,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-ghost-hollowmaw-idle",
+      "assetId": "pets/families/dragon-electric-voltrazik-skills",
       "order": 200,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-ghost-hollowmaw-skills",
+      "assetId": "pets/families/dragon-fire-ignivar-actions",
       "order": 201,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-ground-terradrake-actions",
+      "assetId": "pets/families/dragon-fire-ignivar-casts",
       "order": 202,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-ground-terradrake-casts",
+      "assetId": "pets/families/dragon-fire-ignivar-idle",
       "order": 203,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-ground-terradrake-idle",
+      "assetId": "pets/families/dragon-fire-ignivar-skills",
       "order": 204,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-ground-terradrake-skills",
+      "assetId": "pets/families/dragon-ghost-hollowmaw-actions",
       "order": 205,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-light-auroryx-actions",
+      "assetId": "pets/families/dragon-ghost-hollowmaw-casts",
       "order": 206,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-light-auroryx-casts",
+      "assetId": "pets/families/dragon-ghost-hollowmaw-idle",
       "order": 207,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-light-auroryx-idle",
+      "assetId": "pets/families/dragon-ghost-hollowmaw-skills",
       "order": 208,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-light-auroryx-skills",
+      "assetId": "pets/families/dragon-ground-terradrake-actions",
       "order": 209,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-water-tidecoil-actions",
+      "assetId": "pets/families/dragon-ground-terradrake-casts",
       "order": 210,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/families/dragon-water-tidecoil-casts",
+      "assetId": "pets/families/dragon-ground-terradrake-idle",
       "order": 211,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-water-tidecoil-idle",
+      "assetId": "pets/families/dragon-ground-terradrake-skills",
       "order": 212,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/families/dragon-water-tidecoil-skills",
+      "assetId": "pets/families/dragon-light-auroryx-actions",
       "order": 213,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-arcshell-actions",
+      "assetId": "pets/families/dragon-light-auroryx-casts",
       "order": 214,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-arcshell-casts",
+      "assetId": "pets/families/dragon-light-auroryx-idle",
       "order": 215,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/map-regular/electric-arcshell-skills",
+      "assetId": "pets/families/dragon-light-auroryx-skills",
       "order": 216,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/map-regular/electric-copperkip-actions",
+      "assetId": "pets/families/dragon-water-tidecoil-actions",
       "order": 217,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-copperkip-casts",
+      "assetId": "pets/families/dragon-water-tidecoil-casts",
       "order": 218,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-copperkip-skills",
+      "assetId": "pets/families/dragon-water-tidecoil-idle",
       "order": 219,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/map-regular/electric-pulsecrest-actions",
+      "assetId": "pets/families/dragon-water-tidecoil-skills",
       "order": 220,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/map-regular/electric-pulsecrest-casts",
+      "assetId": "pets/map-regular/electric-arcshell-actions",
       "order": 221,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-pulsecrest-skills",
+      "assetId": "pets/map-regular/electric-arcshell-casts",
       "order": 222,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/electric-thundrel-actions",
-      "order": 223,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-thundrel-casts",
+      "assetId": "pets/map-regular/electric-arcshell-skills",
+      "order": 223,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/electric-copperkip-actions",
       "order": 224,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-thundrel-skills",
+      "assetId": "pets/map-regular/electric-copperkip-casts",
       "order": 225,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/electric-zipspool-actions",
-      "order": 226,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-zipspool-casts",
+      "assetId": "pets/map-regular/electric-copperkip-skills",
+      "order": 226,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/electric-pulsecrest-actions",
       "order": 227,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/electric-zipspool-skills",
+      "assetId": "pets/map-regular/electric-pulsecrest-casts",
       "order": 228,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/fire-coalwhisk-actions",
-      "order": 229,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-coalwhisk-casts",
+      "assetId": "pets/map-regular/electric-pulsecrest-skills",
+      "order": 229,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/electric-thundrel-actions",
       "order": 230,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-coalwhisk-skills",
+      "assetId": "pets/map-regular/electric-thundrel-casts",
       "order": 231,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/fire-emberloom-actions",
-      "order": 232,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-emberloom-casts",
+      "assetId": "pets/map-regular/electric-thundrel-skills",
+      "order": 232,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/electric-zipspool-actions",
       "order": 233,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-emberloom-skills",
+      "assetId": "pets/map-regular/electric-zipspool-casts",
       "order": 234,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/fire-flarequill-actions",
-      "order": 235,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-flarequill-casts",
+      "assetId": "pets/map-regular/electric-zipspool-skills",
+      "order": 235,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/fire-coalwhisk-actions",
       "order": 236,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-flarequill-skills",
+      "assetId": "pets/map-regular/fire-coalwhisk-casts",
       "order": 237,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/fire-kilnback-actions",
-      "order": 238,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-kilnback-casts",
+      "assetId": "pets/map-regular/fire-coalwhisk-skills",
+      "order": 238,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/fire-emberloom-actions",
       "order": 239,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-kilnback-skills",
+      "assetId": "pets/map-regular/fire-emberloom-casts",
       "order": 240,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/fire-scorchveil-actions",
-      "order": 241,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-scorchveil-casts",
+      "assetId": "pets/map-regular/fire-emberloom-skills",
+      "order": 241,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/fire-flarequill-actions",
       "order": 242,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/fire-scorchveil-skills",
+      "assetId": "pets/map-regular/fire-flarequill-casts",
       "order": 243,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ghost-echowisp-actions",
-      "order": 244,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-echowisp-casts",
+      "assetId": "pets/map-regular/fire-flarequill-skills",
+      "order": 244,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/fire-kilnback-actions",
       "order": 245,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-echowisp-skills",
+      "assetId": "pets/map-regular/fire-kilnback-casts",
       "order": 246,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ghost-shroudlet-actions",
-      "order": 247,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-shroudlet-casts",
+      "assetId": "pets/map-regular/fire-kilnback-skills",
+      "order": 247,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/fire-scorchveil-actions",
       "order": 248,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-shroudlet-skills",
+      "assetId": "pets/map-regular/fire-scorchveil-casts",
       "order": 249,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ghost-veilrelic-actions",
-      "order": 250,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-veilrelic-casts",
+      "assetId": "pets/map-regular/fire-scorchveil-skills",
+      "order": 250,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ghost-echowisp-actions",
       "order": 251,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-veilrelic-skills",
+      "assetId": "pets/map-regular/ghost-echowisp-casts",
       "order": 252,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ghost-wickrift-actions",
-      "order": 253,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-wickrift-casts",
+      "assetId": "pets/map-regular/ghost-echowisp-skills",
+      "order": 253,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ghost-shroudlet-actions",
       "order": 254,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ghost-wickrift-skills",
+      "assetId": "pets/map-regular/ghost-shroudlet-casts",
       "order": 255,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ground-burrowick-actions",
-      "order": 256,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-burrowick-casts",
+      "assetId": "pets/map-regular/ghost-shroudlet-skills",
+      "order": 256,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ghost-veilrelic-actions",
       "order": 257,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-burrowick-skills",
+      "assetId": "pets/map-regular/ghost-veilrelic-casts",
       "order": 258,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ground-clodkin-actions",
-      "order": 259,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-clodkin-casts",
+      "assetId": "pets/map-regular/ghost-veilrelic-skills",
+      "order": 259,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ghost-wickrift-actions",
       "order": 260,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-clodkin-skills",
+      "assetId": "pets/map-regular/ghost-wickrift-casts",
       "order": 261,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ground-dunebraid-actions",
-      "order": 262,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-dunebraid-casts",
+      "assetId": "pets/map-regular/ghost-wickrift-skills",
+      "order": 262,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ground-burrowick-actions",
       "order": 263,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-dunebraid-skills",
+      "assetId": "pets/map-regular/ground-burrowick-casts",
       "order": 264,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ground-siltmaw-actions",
-      "order": 265,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-siltmaw-casts",
+      "assetId": "pets/map-regular/ground-burrowick-skills",
+      "order": 265,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ground-clodkin-actions",
       "order": 266,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-siltmaw-skills",
+      "assetId": "pets/map-regular/ground-clodkin-casts",
       "order": 267,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/ground-terracrest-actions",
-      "order": 268,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-terracrest-casts",
+      "assetId": "pets/map-regular/ground-clodkin-skills",
+      "order": 268,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ground-dunebraid-actions",
       "order": 269,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/ground-terracrest-skills",
+      "assetId": "pets/map-regular/ground-dunebraid-casts",
       "order": 270,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/light-dawnpurl-actions",
-      "order": 271,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-dawnpurl-casts",
+      "assetId": "pets/map-regular/ground-dunebraid-skills",
+      "order": 271,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ground-siltmaw-actions",
       "order": 272,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-dawnpurl-skills",
+      "assetId": "pets/map-regular/ground-siltmaw-casts",
       "order": 273,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/light-gleamlet-actions",
-      "order": 274,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-gleamlet-casts",
+      "assetId": "pets/map-regular/ground-siltmaw-skills",
+      "order": 274,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/ground-terracrest-actions",
       "order": 275,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-gleamlet-skills",
+      "assetId": "pets/map-regular/ground-terracrest-casts",
       "order": 276,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/light-prismhalo-actions",
-      "order": 277,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-prismhalo-casts",
+      "assetId": "pets/map-regular/ground-terracrest-skills",
+      "order": 277,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/light-dawnpurl-actions",
       "order": 278,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-prismhalo-skills",
+      "assetId": "pets/map-regular/light-dawnpurl-casts",
       "order": 279,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/light-raymantle-actions",
-      "order": 280,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-raymantle-casts",
+      "assetId": "pets/map-regular/light-dawnpurl-skills",
+      "order": 280,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/light-gleamlet-actions",
       "order": 281,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-raymantle-skills",
+      "assetId": "pets/map-regular/light-gleamlet-casts",
       "order": 282,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/light-solweft-actions",
-      "order": 283,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-solweft-casts",
+      "assetId": "pets/map-regular/light-gleamlet-skills",
+      "order": 283,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/light-prismhalo-actions",
       "order": 284,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/light-solweft-skills",
+      "assetId": "pets/map-regular/light-prismhalo-casts",
       "order": 285,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/water-abyssail-actions",
-      "order": 286,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-abyssail-casts",
+      "assetId": "pets/map-regular/light-prismhalo-skills",
+      "order": 286,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/light-raymantle-actions",
       "order": 287,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-abyssail-skills",
+      "assetId": "pets/map-regular/light-raymantle-casts",
       "order": 288,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/water-dewskip-actions",
-      "order": 289,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-dewskip-casts",
+      "assetId": "pets/map-regular/light-raymantle-skills",
+      "order": 289,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/light-solweft-actions",
       "order": 290,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-dewskip-skills",
+      "assetId": "pets/map-regular/light-solweft-casts",
       "order": 291,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/water-ripplefin-actions",
-      "order": 292,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-ripplefin-casts",
+      "assetId": "pets/map-regular/light-solweft-skills",
+      "order": 292,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/water-abyssail-actions",
       "order": 293,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-ripplefin-skills",
+      "assetId": "pets/map-regular/water-abyssail-casts",
       "order": 294,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/map-regular/water-tideweft-actions",
-      "order": 295,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-tideweft-casts",
+      "assetId": "pets/map-regular/water-abyssail-skills",
+      "order": 295,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/water-dewskip-actions",
       "order": 296,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/map-regular/water-tideweft-skills",
+      "assetId": "pets/map-regular/water-dewskip-casts",
       "order": 297,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/standard-s/aurelune-actions",
-      "order": 298,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/aurelune-casts",
+      "assetId": "pets/map-regular/water-dewskip-skills",
+      "order": 298,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/water-ripplefin-actions",
       "order": 299,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/aurelune-skills",
+      "assetId": "pets/map-regular/water-ripplefin-casts",
       "order": 300,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/standard-s/cindrelis-actions",
-      "order": 301,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/cindrelis-casts",
+      "assetId": "pets/map-regular/water-ripplefin-skills",
+      "order": 301,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/map-regular/water-tideweft-actions",
       "order": 302,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/cindrelis-skills",
+      "assetId": "pets/map-regular/water-tideweft-casts",
       "order": 303,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/standard-s/gravorn-actions",
-      "order": 304,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/gravorn-casts",
+      "assetId": "pets/map-regular/water-tideweft-skills",
+      "order": 304,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/standard-s/aurelune-actions",
       "order": 305,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/gravorn-skills",
+      "assetId": "pets/standard-s/aurelune-casts",
       "order": 306,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/standard-s/marivell-actions",
-      "order": 307,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/marivell-casts",
+      "assetId": "pets/standard-s/aurelune-skills",
+      "order": 307,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/standard-s/cindrelis-actions",
       "order": 308,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/marivell-skills",
+      "assetId": "pets/standard-s/cindrelis-casts",
       "order": 309,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/standard-s/quorion-actions",
-      "order": 310,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/quorion-casts",
+      "assetId": "pets/standard-s/cindrelis-skills",
+      "order": 310,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/standard-s/gravorn-actions",
       "order": 311,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/quorion-skills",
+      "assetId": "pets/standard-s/gravorn-casts",
       "order": 312,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/standard-s/vesperyn-actions",
-      "order": 313,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/vesperyn-casts",
+      "assetId": "pets/standard-s/gravorn-skills",
+      "order": 313,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/standard-s/marivell-actions",
       "order": 314,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/standard-s/vesperyn-skills",
+      "assetId": "pets/standard-s/marivell-casts",
       "order": 315,
-      "depth": 1,
-      "priority": "P2",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "pets/wardens/electric-stormdiadem-actions",
-      "order": 316,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/electric-stormdiadem-casts",
+      "assetId": "pets/standard-s/marivell-skills",
+      "order": 316,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/standard-s/quorion-actions",
       "order": 317,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/electric-stormdiadem-idle",
+      "assetId": "pets/standard-s/quorion-casts",
       "order": 318,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/electric-stormdiadem-skills",
+      "assetId": "pets/standard-s/quorion-skills",
       "order": 319,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/fire-pyrecrown-actions",
+      "assetId": "pets/standard-s/vesperyn-actions",
       "order": 320,
       "depth": 1,
       "priority": "P2",
-      "status": "paused-owner-direction"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/fire-pyrecrown-casts",
+      "assetId": "pets/standard-s/vesperyn-casts",
       "order": 321,
       "depth": 1,
       "priority": "P2",
-      "status": "paused-owner-direction"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/fire-pyrecrown-idle",
+      "assetId": "pets/standard-s/vesperyn-skills",
       "order": 322,
       "depth": 1,
       "priority": "P2",
-      "status": "paused-owner-direction"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/fire-pyrecrown-skills",
+      "assetId": "pets/wardens/electric-stormdiadem-actions",
       "order": 323,
       "depth": 1,
       "priority": "P2",
-      "status": "paused-owner-direction"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/ghost-lanternwake-actions",
+      "assetId": "pets/wardens/electric-stormdiadem-casts",
       "order": 324,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/ghost-lanternwake-casts",
+      "assetId": "pets/wardens/electric-stormdiadem-idle",
       "order": 325,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/ghost-lanternwake-idle",
+      "assetId": "pets/wardens/electric-stormdiadem-skills",
       "order": 326,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/ghost-lanternwake-skills",
+      "assetId": "pets/wardens/fire-pyrecrown-actions",
       "order": 327,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "paused-owner-direction"
     },
     {
-      "assetId": "pets/wardens/ground-faultwarden-actions",
+      "assetId": "pets/wardens/fire-pyrecrown-casts",
       "order": 328,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "paused-owner-direction"
     },
     {
-      "assetId": "pets/wardens/ground-faultwarden-casts",
+      "assetId": "pets/wardens/fire-pyrecrown-idle",
       "order": 329,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "paused-owner-direction"
     },
     {
-      "assetId": "pets/wardens/ground-faultwarden-idle",
+      "assetId": "pets/wardens/fire-pyrecrown-skills",
       "order": 330,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "paused-owner-direction"
     },
     {
-      "assetId": "pets/wardens/ground-faultwarden-skills",
+      "assetId": "pets/wardens/ghost-lanternwake-actions",
       "order": 331,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/light-dawnarchon-actions",
+      "assetId": "pets/wardens/ghost-lanternwake-casts",
       "order": 332,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/light-dawnarchon-casts",
+      "assetId": "pets/wardens/ghost-lanternwake-idle",
       "order": 333,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/light-dawnarchon-idle",
+      "assetId": "pets/wardens/ghost-lanternwake-skills",
       "order": 334,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/light-dawnarchon-skills",
+      "assetId": "pets/wardens/ground-faultwarden-actions",
       "order": 335,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/water-lagoonarch-actions",
+      "assetId": "pets/wardens/ground-faultwarden-casts",
       "order": 336,
       "depth": 1,
       "priority": "P2",
       "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "pets/wardens/water-lagoonarch-casts",
+      "assetId": "pets/wardens/ground-faultwarden-idle",
       "order": 337,
       "depth": 1,
       "priority": "P2",
-      "status": "blocked-atlas-qualification"
+      "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/water-lagoonarch-idle",
+      "assetId": "pets/wardens/ground-faultwarden-skills",
       "order": 338,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "pets/wardens/water-lagoonarch-skills",
+      "assetId": "pets/wardens/light-dawnarchon-actions",
       "order": 339,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "ui/evolution-screen",
+      "assetId": "pets/wardens/light-dawnarchon-casts",
       "order": 340,
       "depth": 1,
       "priority": "P2",
-      "status": "required-generation"
+      "status": "blocked-atlas-qualification"
     },
     {
-      "assetId": "ui/settings-screen",
+      "assetId": "pets/wardens/light-dawnarchon-idle",
       "order": 341,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/skill-training-screen",
+      "assetId": "pets/wardens/light-dawnarchon-skills",
       "order": 342,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
-      "assetId": "ui/summoning-screen",
+      "assetId": "pets/wardens/water-lagoonarch-actions",
       "order": 343,
+      "depth": 1,
+      "priority": "P2",
+      "status": "blocked-atlas-qualification"
+    },
+    {
+      "assetId": "pets/wardens/water-lagoonarch-casts",
+      "order": 344,
+      "depth": 1,
+      "priority": "P2",
+      "status": "blocked-atlas-qualification"
+    },
+    {
+      "assetId": "pets/wardens/water-lagoonarch-idle",
+      "order": 345,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "pets/wardens/water-lagoonarch-skills",
+      "order": 346,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "ui/evolution-screen",
+      "order": 347,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "ui/settings-screen",
+      "order": 348,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "ui/skill-training-screen",
+      "order": 349,
+      "depth": 1,
+      "priority": "P2",
+      "status": "required-generation"
+    },
+    {
+      "assetId": "ui/summoning-screen",
+      "order": 350,
       "depth": 1,
       "priority": "P2",
       "status": "required-generation"
     },
     {
       "assetId": "bosses/cinder-terraces-pyrecrown-phase2",
-      "order": 344,
+      "order": 351,
       "depth": 1,
       "priority": "P3",
       "status": "paused-owner-direction"
     },
     {
       "assetId": "bosses/cinder-terraces-pyrecrown-telegraph-vfx",
-      "order": 345,
+      "order": 352,
       "depth": 1,
       "priority": "P3",
       "status": "paused-owner-direction"
     },
     {
       "assetId": "bosses/dawn-prism-sanctum-dawnarchon-phase2",
-      "order": 346,
-      "depth": 1,
-      "priority": "P3",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "bosses/dawn-prism-sanctum-dawnarchon-telegraph-vfx",
-      "order": 347,
-      "depth": 1,
-      "priority": "P3",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "bosses/lantern-necropolis-lanternwake-phase2",
-      "order": 348,
-      "depth": 1,
-      "priority": "P3",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "bosses/lantern-necropolis-lanternwake-telegraph-vfx",
-      "order": 349,
-      "depth": 1,
-      "priority": "P3",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "bosses/ochre-labyrinth-faultwarden-phase2",
-      "order": 350,
-      "depth": 1,
-      "priority": "P3",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "bosses/ochre-labyrinth-faultwarden-telegraph-vfx",
-      "order": 351,
-      "depth": 1,
-      "priority": "P3",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "bosses/stormcoil-fields-stormdiadem-phase2",
-      "order": 352,
-      "depth": 1,
-      "priority": "P3",
-      "status": "required-generation"
-    },
-    {
-      "assetId": "bosses/stormcoil-fields-stormdiadem-telegraph-vfx",
       "order": 353,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "bosses/tideglass-lagoon-lagoonarch-phase2",
+      "assetId": "bosses/dawn-prism-sanctum-dawnarchon-telegraph-vfx",
       "order": 354,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "bosses/tideglass-lagoon-lagoonarch-telegraph-vfx",
+      "assetId": "bosses/lantern-necropolis-lanternwake-phase2",
       "order": 355,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/gold-board-row-col-and-holy-glint",
+      "assetId": "bosses/lantern-necropolis-lanternwake-telegraph-vfx",
       "order": 356,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/gold-radiant-vortex-and-tornado",
+      "assetId": "bosses/ochre-labyrinth-faultwarden-phase2",
       "order": 357,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/gold-slash-and-normal-impact",
+      "assetId": "bosses/ochre-labyrinth-faultwarden-telegraph-vfx",
       "order": 358,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/gold-standby-aura-and-ground-circle",
+      "assetId": "bosses/stormcoil-fields-stormdiadem-phase2",
       "order": 359,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/gold-ultimate-beam-and-impact",
+      "assetId": "bosses/stormcoil-fields-stormdiadem-telegraph-vfx",
       "order": 360,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "vfx/gold-ultimate-charge-and-intro",
+      "assetId": "bosses/tideglass-lagoon-lagoonarch-phase2",
       "order": 361,
       "depth": 1,
       "priority": "P3",
       "status": "required-generation"
     },
     {
-      "assetId": "video/gold-ultimate-beam-previs",
+      "assetId": "bosses/tideglass-lagoon-lagoonarch-telegraph-vfx",
       "order": 362,
       "depth": 1,
       "priority": "P3",
-      "status": "optional-enhancement"
+      "status": "required-generation"
     },
     {
-      "assetId": "video/gold-vortex-and-charge-previs",
+      "assetId": "video/gold-ultimate-beam-previs",
       "order": 363,
       "depth": 1,
       "priority": "P3",
       "status": "optional-enhancement"
     },
     {
-      "assetId": "video/saber-ultimate-intro-previs",
+      "assetId": "video/gold-vortex-and-charge-previs",
       "order": 364,
       "depth": 1,
       "priority": "P3",
-      "status": "required-generation"
+      "status": "optional-enhancement"
     },
     {
       "assetId": "pets/map-regular/fire-coalwhisk-form-i-actions",

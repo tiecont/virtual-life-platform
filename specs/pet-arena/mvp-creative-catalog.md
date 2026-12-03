@@ -70,7 +70,7 @@ candidate awaiting review, optional enhancements and exclusions. The owner
 approves the exact file and hash. Commercial rights, packaged runtime admission
 and release remain separate. S3 verifies copied bytes.
 
-The owner’s Pet image list is `artifacts/private-workspace/mvp-wave1/review-all.html`.
+Open [the MVP Pet gallery](http://127.0.0.1:8769/gallery/mvp-pets) for the owner’s visual list and the additional private Rank S Saber selection. The original Pet image list is `artifacts/private-workspace/mvp-wave1/review-all.html`.
 Its 41 entries cover 25 named active Pets, six gated Off-rate candidates and ten
 shared race bases. Match a named Pet ID to its gallery entry and verify the image
 SHA-256 before using the file or an archive copy. Use the reviewed individual
@@ -85,7 +85,7 @@ The historical `batch-v1` design sheets are outside the Pet image list.
 
 ## Production order
 
-1. Open the existing approved inputs and candidates. Review the static lobby,
+1. Prioritize the private Rank S Saber motion and Sacred Gold effect studies. Review the existing master, idle, normal attack, skill and Ultimate sheets from the owner’s Saber collection before requesting new work. Open the existing approved inputs and candidates. Review the static lobby,
    brand, board, map, and audio candidates before spending on replacements.
    Choose a named Pet with a matching gallery image for individual art review.
 2. Complete the static UI screens. Use their layout and the approved
@@ -97,7 +97,7 @@ The historical `batch-v1` design sheets are outside the Pet image list.
 4. Complete the other maps, collectible Warden kits and both Boss phases.
    Cover phase attacks, transformation and defeat on separate logical clips.
    Bind audio and effects to the committed events.
-5. Complete the required internal Saber benchmark and qualify audio routes.
+5. Qualify audio routes and the remaining cinematic cues.
    Run optional motion studies only when they improve an unresolved review.
    Keep the Icarus and Pyrecrown gates visible throughout.
 

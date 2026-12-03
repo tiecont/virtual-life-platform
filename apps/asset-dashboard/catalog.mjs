@@ -179,7 +179,19 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
 
     async identityOnHold(id) {
       const catalog = await coverage();
-      return catalog?.assets.some(asset => asset.id === id && asset.status === 'blocked-missing-gallery-identity') ?? false;
+      if (!catalog) return false;
+      const jobs = new Map(catalog.assets.map(asset => [asset.id, asset]));
+      const pending = [id];
+      const visited = new Set();
+      while (pending.length) {
+        const current = pending.pop();
+        if (visited.has(current)) continue;
+        visited.add(current);
+        const job = jobs.get(current);
+        if (job?.status === 'blocked-missing-gallery-identity') return true;
+        if (job) pending.push(...job.dependsOn);
+      }
+      return false;
     },
 
     async reference(reference) {

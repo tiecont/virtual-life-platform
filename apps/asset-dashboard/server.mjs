@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createLibrary, InputError, MAX_MEDIA } from './library.mjs';
 
 import { createCatalog, parseInputVersions } from './catalog.mjs';
+import { servePetGallery } from './pet-gallery.mjs';
 
 const publicRoot = fileURLToPath(new URL('./public/', import.meta.url));
 const sourceRoot = fileURLToPath(new URL('../../', import.meta.url));
@@ -25,7 +26,6 @@ const mime = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
   '.ogg': 'audio/ogg', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.webm': 'video/webm',
 };
-const archivePaths = /^(?:14_REVIEW\/production\.(?:html|css|js)|03_PROMPTS\/manual\/[a-zA-Z0-9_./-]+\.(?:json|md)|(?:01_REFERENCES|0[4-9]_[A-Z]+|1[0-3]_[A-Z]+|15_APPROVED|16_REVISIONS)\/[a-zA-Z0-9_./-]+)$/;
 
 function json(response, status, body) {
   response.writeHead(status, { 'Content-Type': mime['.json'] }).end(JSON.stringify(body));
@@ -81,7 +81,7 @@ function sendMedia(request, response, contentType, bytes) {
     'Content-Length': end - start + 1 }).end(bytes.subarray(start, end + 1));
 }
 
-export function createDashboard({ root, archiveRoot, coveragePath, referenceRoots = {}, origin, env = process.env, transport }) {
+export function createDashboard({ root, archiveRoot, galleryRoot, coveragePath, referenceRoots = {}, origin, env = process.env, transport }) {
   const library = createLibrary({ root, env, transport });
   const catalog = createCatalog({ root, coveragePath, referenceRoots, readGenerated: relative => library.image(relative) });
   const currentManifest = async () => catalog.list(await library.list());
@@ -94,6 +94,7 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
     if (request.headers.host !== host) return json(response, 403, { error: 'Mở bằng địa chỉ 127.0.0.1 của dashboard.' });
     try {
       const url = new URL(request.url, origin);
+      if (await servePetGallery(request, response, url, galleryRoot)) return;
       const relative = url.searchParams.get('path');
       const document = documents.get(url.pathname);
       if (document) {
@@ -133,11 +134,13 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
           return sendMedia(request, response, mime[path.extname(absolute)], bytes);
         }
         if (pages.has(url.pathname)) return await streamFile(response, publicRoot, pages.get(url.pathname));
+        if (url.pathname === '/archive/14_REVIEW/production.html') {
+          return response.writeHead(302, { Location: '/' }).end();
+        }
         if (archiveRoot && url.pathname.startsWith('/archive/')) {
-          const archiveFile = decodeURIComponent(url.pathname.slice('/archive/'.length));
-          if (archivePaths.test(archiveFile) && archiveFile.split('/').every(segment => segment && segment !== '.' && segment !== '..')) {
-            return await streamFile(response, archiveRoot, archiveFile);
-          }
+          const reference = 'artifacts/asset-factory/' + decodeURIComponent(url.pathname.slice('/archive/'.length));
+          await catalog.reference(reference);
+          return response.writeHead(302, { Location: '/api/reference?' + new URLSearchParams({ path: reference }) }).end();
         }
         return json(response, 404, { error: 'Không tìm thấy tệp hoặc thư viện cũ.' });
       }
@@ -202,11 +205,12 @@ export function createDashboard({ root, archiveRoot, coveragePath, referenceRoot
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const archiveRoot = process.env.ARCHIVE_ROOT ?? path.resolve('artifacts/asset-factory');
   createDashboard({
+    galleryRoot: process.env.PET_GALLERY_ROOT ?? path.resolve('artifacts/private-workspace/mvp-wave1'),
     coveragePath: process.env.COVERAGE_PATH ?? path.resolve('config/mvp-asset-coverage.json'),
     referenceRoots: {
       'artifacts/asset-factory/': archiveRoot,
       'artifacts/character-production/icarus/references/': process.env.ICARUS_REFERENCE_ROOT ?? path.resolve('artifacts/character-production/icarus/references'),
-      'artifacts/private-workspace/mvp-wave1/concepts-v2/': process.env.WAVE1_CONCEPTS_V2_ROOT ?? path.resolve('artifacts/private-workspace/mvp-wave1/concepts-v2'),
+      'artifacts/private-workspace/mvp-wave1/concepts-v2/': path.join(process.env.PET_GALLERY_ROOT ?? path.resolve('artifacts/private-workspace/mvp-wave1'), 'concepts-v2'),
       'artifacts/private-workspace/r04-jewels/': process.env.R04_REFERENCE_ROOT ?? path.resolve('artifacts/private-workspace/r04-jewels'),
       'apps/unity-client/Assets/Aetheria/': process.env.UNITY_ASSET_ROOT ?? path.resolve('apps/unity-client/Assets/Aetheria'),
     },

@@ -222,6 +222,11 @@ test('dashboard serves only the four allowlisted read-only documents at their ca
     assert.equal((await request('/docs/art-bible', 'POST')).status, 405);
     assert.equal((await request('/docs/00_ART_BIBLE/art-bible.md')).status, 404);
     assert.equal((await request('/archive/00_ART_BIBLE/art-bible.md')).status, 404);
+    const legacyQueue = await request('/archive/14_REVIEW/production.html');
+    assert.equal(legacyQueue.status, 302);
+    assert.equal(legacyQueue.headers.location, '/');
+    assert.equal((await request('/archive/03_PROMPTS/manual/catalog.json')).status, 404);
+    assert.equal((await request('/archive/01_REFERENCES/current-portraits/cinder-terraces-warden.png')).status, 404);
     assert.equal((await requestWithHost(port, '/docs/art-bible', 'localhost:8769')).status, 403);
     await rm(bible);
     assert.equal((await request('/docs/art-bible')).status, 404);

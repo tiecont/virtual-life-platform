@@ -265,7 +265,7 @@ function addReuse({ id, path: assetPath, label, requirementIds, provider = 'Exis
   return binding;
 }
 
-const PRIORITY_ORDER = { P1: 1, P2: 2, P3: 3 };
+const PRIORITY_ORDER = { P0: 0, P1: 1, P2: 2, P3: 3 };
 
 function addJob(job) {
   if (jobs.some(existing => existing.id === job.id)) throw new Error('Duplicate job ' + job.id);
@@ -1597,7 +1597,7 @@ async function buildVfx() {
       id,
       name,
       category: 'vfx',
-      priority: 'P3',
+      priority: 'P0',
       requirementIds: [requirement],
       references: [
         await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Owner Saber composition', 'Scale and contrast only', 'reference/combat-composition'),
@@ -2175,8 +2175,8 @@ async function buildVideo() {
   addJob({
     id: 'video/saber-ultimate-intro-previs',
     presentationRole: 'internal-motion-previs-only',
-    name: 'Saber character Ultimate intro (internal timing benchmark)',
-    category: 'video', mediaType: 'video', priority: 'P3', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
+    name: 'Rank S Saber Ultimate intro (private motion study)',
+    category: 'video', mediaType: 'video', priority: 'P0', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
     references: [saberMaster, await archiveRef('01_REFERENCES/owner-saber/saber-ultimate.png', 'Internal Ultimate study', 'Charge and contact silhouettes', 'reference/saber-ultimate'),
       await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Combat composition', 'Landing, board and opponent anchors', 'reference/combat-composition')],
     aspectRatio: '16:9', resolution: '1920x1080 24fps', duration: '8 seconds',
@@ -2526,8 +2526,13 @@ function productionOrder() {
     return value;
   }
   return [...jobs]
-    .map(job => ({ job, depth: depthOf(job.id) }))
-    .sort((a, b) => a.depth - b.depth
+    .map(job => ({
+      job,
+      depth: depthOf(job.id),
+      // Owner-priority studies with retained references have no production job to wait for.
+      first: job.priority === 'P0' && job.dependsOn.every(id => !byId.has(id)),
+    }))
+    .sort((a, b) => Number(b.first) - Number(a.first) || a.depth - b.depth
       || (PRIORITY_ORDER[a.job.priority] ?? 9) - (PRIORITY_ORDER[b.job.priority] ?? 9)
       || CATEGORY_ORDER.indexOf(a.job.category) - CATEGORY_ORDER.indexOf(b.job.category)
       || a.job.id.localeCompare(b.job.id))
@@ -2876,7 +2881,7 @@ async function main() {
     ...MAPS.map(map => ['REQ-VFX-ELEMENT-' + map.element, ELEMENT[map.element].name + ' elemental combat kit']),
     ['REQ-VFX-BOARD', 'Board clear, selection and multiplier VFX'],
     ['REQ-VFX-FORM-CHANGE', 'Form-change transformation VFX'],
-    ['REQ-VFX-SABER-BENCHMARK', 'Sacred Gold internal visual benchmark'],
+    ['REQ-VFX-SABER-BENCHMARK', 'Rank S Saber private motion and Sacred Gold effects'],
   ];
   for (const [id, label] of vfxRequirements) addRequirement({ id, kind: 'vfx', label, source: 'specs/pet-arena/mvp-creative-catalog.md' });
   const itemRequirements = [
