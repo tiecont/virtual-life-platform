@@ -2235,7 +2235,7 @@ const saberMoves = [
   {slot: 'ultimate', label: 'Tuyệt kỹ', source: 'reference/saber-ultimate', direction: 'Gather the open-centre vortex around the blade, release the directed beam, then break the contact burst into motes. Use the private timing study for the 5.22 s release.'},
 ];
 
-const audioProvider = 'Gemini · standalone dry SFX export (capability pending)';
+const audioProvider = 'Google Flow · Mondo Sónico dry SFX stem (export trial pending)';
 const boardEffectCues = [];
 const wardenReceiverCues = new Map();
 const phaseSound = {
@@ -2251,11 +2251,11 @@ function singleCue({id, name, phrase, duration, trigger, requirements, priority,
     id, name, category: 'sfx', mediaType: 'audio', presentationRole: 'pet-combat-single-cue',
     provider: audioProvider, references, requirementIds: requirements, priority, duration, resolution: '48 kHz 24-bit mono',
     status: paused ? 'paused-owner-direction' : 'blocked-provider-capability',
-    statusNote: 'Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.',
+    statusNote: 'The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.',
     art: sfxArt(phrase, 'one legible onset', duration, phrase, 'clean decay to silence', '-6 dBFS peak'),
     outputContract: 'One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.',
     processing: (audition ? 'Review retained audition ' + audition + ' first. Extract this exact phase only if it separates cleanly, then review the resulting WAV separately. ' : '') +
-      'Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.',
+      'Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.',
     acceptance: [scope, 'Trigger once: ' + trigger + '. Check the phase in isolation, silence outside its envelope, mute and replay.'],
     rejection: 'A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.',
   });

@@ -9,15 +9,28 @@
     "note": null
   },
   "name": "Board · heart-heal",
-  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: rounded warm droplet from the jewel track. Transient: one legible onset. Duration: 100–320 ms. Layers: rounded warm droplet from the jewel track. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board-effects/heart-heal\nRequirements: REQ-VFX-BOARD\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 100–320 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Verify against committed JewelFeedback. Keep board yield separate from actual Boss damage.\n  - Trigger once: committed jewel feedback heart-heal on its named seat; the row carries no cell coordinate. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/board-effects/heart-heal/image.wav\nPriority: P2",
-  "revision": "48a76af3-7b72-4847-b1c2-a8da2f94801a",
-  "updatedAt": "2026-12-03T15:47:03.174Z",
-  "revisionHistory": [],
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: rounded warm droplet from the jewel track. Transient: one legible onset. Duration: 100–320 ms. Layers: rounded warm droplet from the jewel track. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board-effects/heart-heal\nRequirements: REQ-VFX-BOARD\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 100–320 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Verify against committed JewelFeedback. Keep board yield separate from actual Boss damage.\n  - Trigger once: committed jewel feedback heart-heal on its named seat; the row carries no cell coordinate. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/board-effects/heart-heal/image.wav\nPriority: P2",
+  "revision": "2e3dcc32-2a90-4d0b-9207-68248449b872",
+  "updatedAt": "2026-12-03T15:52:21.629Z",
+  "revisionHistory": [
+    {
+      "revision": "48a76af3-7b72-4847-b1c2-a8da2f94801a",
+      "updatedAt": "2026-12-03T15:47:03.174Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "2dd1da8377637168946ef5535a0b66cb97776cfc3345034e7f744126bfce5775",
+      "catalogPromptSha256": "2dd1da8377637168946ef5535a0b66cb97776cfc3345034e7f744126bfce5775",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
     "aspectRatio": "audio/video",
     "resolution": "48 kHz 24-bit mono",
     "duration": "100–320 ms",
@@ -36,11 +49,11 @@
     "dependsOn": [],
     "productionStatus": "blocked-provider-capability",
     "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
-    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
     "sourceFile": "heart-heal.wav",
     "destination": "assets/creative/sfx/board-effects/heart-heal/image.wav",
     "reuseJustification": null,
-    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
     "presentationRole": "pet-combat-single-cue"
   }
 }

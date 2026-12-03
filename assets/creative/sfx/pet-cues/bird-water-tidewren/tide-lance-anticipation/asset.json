@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Tidewren · Tide Lance · anticipation",
-  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: Tide Lance (damage) for Tidewren, an inward gathering swell that stops just before the action, wet flick, liquid contact, sparse droplets. Transient: one legible onset. Duration: 350–800 ms. Layers: Tide Lance (damage) for Tidewren, an inward gathering swell that stops just before the action, wet flick, liquid contact, sparse droplets. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/bird-water-tidewren/tide-lance-anticipation\nRequirements: REQ-PET-bird-water-tidewren\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 350–800 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Check the accepted actor action and actual receiver in a published-ruleset fight.\n  - Trigger once: Tide Lance anticipation on the fresh authoritative action or its confirmed effect on boss. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/bird-water-tidewren/tide-lance-anticipation/image.wav\nPriority: P1",
-  "revision": "65bdd817-8fd6-40be-9d21-b62a12c05b95",
-  "updatedAt": "2026-12-03T15:48:11.616Z",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: Tide Lance (damage) for Tidewren, an inward gathering swell that stops just before the action, wet flick, liquid contact, sparse droplets. Transient: one legible onset. Duration: 350–800 ms. Layers: Tide Lance (damage) for Tidewren, an inward gathering swell that stops just before the action, wet flick, liquid contact, sparse droplets. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/bird-water-tidewren/tide-lance-anticipation\nRequirements: REQ-PET-bird-water-tidewren\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 350–800 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Check the accepted actor action and actual receiver in a published-ruleset fight.\n  - Trigger once: Tide Lance anticipation on the fresh authoritative action or its confirmed effect on boss. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/bird-water-tidewren/tide-lance-anticipation/image.wav\nPriority: P1",
+  "revision": "964cdef3-12e2-4e91-9ab1-fd203738af62",
+  "updatedAt": "2026-12-03T15:52:21.287Z",
   "revisionHistory": [
     {
       "revision": "32ae893b-61ea-4ea8-872d-8e04e9187639",
@@ -36,13 +36,25 @@
       "promptSha256": "67aa169c02f86deb40806f5181cfe62a0b54faf0a1b85e42163a004e3c63b978",
       "catalogPromptSha256": "67aa169c02f86deb40806f5181cfe62a0b54faf0a1b85e42163a004e3c63b978",
       "mediaSha256": null
+    },
+    {
+      "revision": "65bdd817-8fd6-40be-9d21-b62a12c05b95",
+      "updatedAt": "2026-12-03T15:48:11.616Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "7d7b73d844cf2e4fcde19effd48116ef6953a57932ad746b8022fd7c42c7423c",
+      "catalogPromptSha256": "7d7b73d844cf2e4fcde19effd48116ef6953a57932ad746b8022fd7c42c7423c",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
     "aspectRatio": "audio/video",
     "resolution": "48 kHz 24-bit mono",
     "duration": "350–800 ms",
@@ -71,11 +83,11 @@
     ],
     "productionStatus": "blocked-provider-capability",
     "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
-    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
     "sourceFile": "tide-lance-anticipation.wav",
     "destination": "assets/creative/sfx/pet-cues/bird-water-tidewren/tide-lance-anticipation/image.wav",
     "reuseJustification": null,
-    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
     "presentationRole": "pet-combat-single-cue"
   }
 }

@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Saber · Hạng S · Đánh thường · contact",
-  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a single close steel sword slash for Saber · Hạng S, one compact contact transient with a fast material decay, bright steel blade and taut gold wind. Transient: one legible onset. Duration: 140–300 ms. Layers: a single close steel sword slash for Saber · Hạng S, one compact contact transient with a fast material decay, bright steel blade and taut gold wind. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/saber/normal-contact\nRequirements: REQ-VFX-SABER-BENCHMARK\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png (asset reference/saber-nomal-attack) — saber-nomal-attack.png: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 140–300 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Audition in the dedicated private Saber timing scene.\n  - Trigger once: Đánh thường contact marker in the private sheet choreography. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/saber/normal-contact/image.wav\nPriority: P0",
-  "revision": "5b3d9d33-4647-499b-ae29-adb6b580cfd7",
-  "updatedAt": "2026-12-03T15:48:11.574Z",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a single close steel sword slash for Saber · Hạng S, one compact contact transient with a fast material decay, bright steel blade and taut gold wind. Transient: one legible onset. Duration: 140–300 ms. Layers: a single close steel sword slash for Saber · Hạng S, one compact contact transient with a fast material decay, bright steel blade and taut gold wind. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/saber/normal-contact\nRequirements: REQ-VFX-SABER-BENCHMARK\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png (asset reference/saber-nomal-attack) — saber-nomal-attack.png: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 140–300 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Audition in the dedicated private Saber timing scene.\n  - Trigger once: Đánh thường contact marker in the private sheet choreography. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/saber/normal-contact/image.wav\nPriority: P0",
+  "revision": "d85e610b-e1c6-45fa-a028-5dd7f2474a82",
+  "updatedAt": "2026-12-03T15:52:21.163Z",
   "revisionHistory": [
     {
       "revision": "18d6600c-c117-4256-b401-da28fde6cee6",
@@ -36,13 +36,25 @@
       "promptSha256": "da1c73ae5dfa03db54af26cec127b176ca7b47d8155c3d8f2805ead068afccba",
       "catalogPromptSha256": "da1c73ae5dfa03db54af26cec127b176ca7b47d8155c3d8f2805ead068afccba",
       "mediaSha256": null
+    },
+    {
+      "revision": "5b3d9d33-4647-499b-ae29-adb6b580cfd7",
+      "updatedAt": "2026-12-03T15:48:11.574Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ca15be23e2a021696ffdc3e874cbb16eab54b4c39ec2bcc259b23deb56dd808f",
+      "catalogPromptSha256": "ca15be23e2a021696ffdc3e874cbb16eab54b4c39ec2bcc259b23deb56dd808f",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P0",
-    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
     "aspectRatio": "audio/video",
     "resolution": "48 kHz 24-bit mono",
     "duration": "140–300 ms",
@@ -71,11 +83,11 @@
     ],
     "productionStatus": "blocked-provider-capability",
     "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
-    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
     "sourceFile": "normal-contact.wav",
     "destination": "assets/creative/sfx/pet-cues/saber/normal-contact/image.wav",
     "reuseJustification": null,
-    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
     "presentationRole": "pet-combat-single-cue"
   }
 }

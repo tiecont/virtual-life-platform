@@ -9,15 +9,28 @@
     "note": null
   },
   "name": "Dawnarchon · shield-hit",
-  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a hollow, deflected contact for Dawnarchon, bright onset, glass-like contact and fine chime tail. Transient: one legible onset. Duration: 150–320 ms. Layers: a hollow, deflected contact for Dawnarchon, bright onset, glass-like contact and fine chime tail. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/wardens/dawn-prism-sanctum-warden/shield-hit\nRequirements: REQ-WARDEN-dawn-prism-sanctum\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 150–320 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Review only on the receiving Warden in its own encounter.\n  - Trigger once: confirmed shield absorption on this Warden. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/wardens/dawn-prism-sanctum-warden/shield-hit/image.wav\nPriority: P2",
-  "revision": "9dd19f6c-b70e-4efe-9a55-7148d1470f2d",
-  "updatedAt": "2026-12-03T15:47:03.167Z",
-  "revisionHistory": [],
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a hollow, deflected contact for Dawnarchon, bright onset, glass-like contact and fine chime tail. Transient: one legible onset. Duration: 150–320 ms. Layers: a hollow, deflected contact for Dawnarchon, bright onset, glass-like contact and fine chime tail. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/wardens/dawn-prism-sanctum-warden/shield-hit\nRequirements: REQ-WARDEN-dawn-prism-sanctum\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 150–320 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Review only on the receiving Warden in its own encounter.\n  - Trigger once: confirmed shield absorption on this Warden. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/wardens/dawn-prism-sanctum-warden/shield-hit/image.wav\nPriority: P2",
+  "revision": "dcddc29b-4e46-429e-b5d6-b42da416b88b",
+  "updatedAt": "2026-12-03T15:52:21.604Z",
+  "revisionHistory": [
+    {
+      "revision": "9dd19f6c-b70e-4efe-9a55-7148d1470f2d",
+      "updatedAt": "2026-12-03T15:47:03.167Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "4864dfb0044405906ccb8e8271b1a61be3cc0efdf467aa91c04b98627a1ad138",
+      "catalogPromptSha256": "4864dfb0044405906ccb8e8271b1a61be3cc0efdf467aa91c04b98627a1ad138",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
     "aspectRatio": "audio/video",
     "resolution": "48 kHz 24-bit mono",
     "duration": "150–320 ms",
@@ -36,11 +49,11 @@
     "dependsOn": [],
     "productionStatus": "blocked-provider-capability",
     "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
-    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
     "sourceFile": "shield-hit.wav",
     "destination": "assets/creative/sfx/wardens/dawn-prism-sanctum-warden/shield-hit/image.wav",
     "reuseJustification": null,
-    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
     "presentationRole": "pet-combat-single-cue"
   }
 }

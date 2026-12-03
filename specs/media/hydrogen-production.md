@@ -55,6 +55,8 @@ packing, binding and verification. Keep stock library clips and locally
 synthesized sound effects in historical evidence. Only bind qualified provider
 audio to a named battle or interface event.
 
+The Google Labs Flow Tool Mondo Sónico offers individual Foley, SFX and ambience tracks and stem export. Its controls were visible in the owner's empty Flow project. Verify the cost and an exported, isolated original cue before batch use. [Google Labs tool description](https://blog.google/innovation-and-ai/models-and-research/google-labs/six-new-tools-built-by-creatives/)
+
 For the Full MVP combat queue, request clean one-shot SFX for each action phase and receiver on a platform that can deliver isolated audio. Review a retained Flow soundtrack only for its exact named cue. Use Flow frames as timing guides. Deliver transparent VFX layers and play them against the committed actor, target or board cells. The [combat production plan](../pet-arena/mvp-creative-catalog.md#kế-hoạch-hình-và-âm-cho-từng-đòn) describes the Saber benchmark, first playable Pet and in-match acceptance.
 
 ## From a submission to a candidate

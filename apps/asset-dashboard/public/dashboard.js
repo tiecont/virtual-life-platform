@@ -22,6 +22,7 @@ const providerRoutes = new Map([
     ['2. Tripo Studio', 'https://studio.tripo3d.ai/'],
     ['3. Gemini Pro (dự phòng)', 'https://gemini.google.com/'],
   ]],
+  ['audio', [['Mondo Sónico · kiểm tra xuất âm riêng', 'https://flow.google.com/shared/tool/3bc30441-f559-4ab8-a1b7-6e7046613ad2']]],
   ['music', [['Gemini Music', 'https://gemini.google.com/']]],
   ['video', [['Google Flow', 'https://flow.google.com/']]],
 ]);
@@ -331,7 +332,8 @@ function renderProviderRouting(asset, reviewOnly) {
   if (imageGuide) prompt.setAttribute('aria-describedby', guide.id);
   else prompt.removeAttribute('aria-describedby');
 
-  const routes = generationRoute && !status.startsWith('blocked-')
+  const canInspectAudioTool = mediaType === 'audio' && status === 'blocked-provider-capability';
+  const routes = generationRoute && (!status.startsWith('blocked-') || canInspectAudioTool)
     ? providerRoutes.get(mediaType) ?? [] : [];
   const links = byId('provider-links');
   links.hidden = !routes.length;

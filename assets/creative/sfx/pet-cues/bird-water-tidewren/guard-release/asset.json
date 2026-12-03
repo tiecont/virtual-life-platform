@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Tidewren · Guard · release",
-  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: Guard (buff) for Tidewren, a sharp outward sweep with a clearly audible leading edge, wet flick, liquid contact, sparse droplets. Transient: one legible onset. Duration: 180–360 ms. Layers: Guard (buff) for Tidewren, a sharp outward sweep with a clearly audible leading edge, wet flick, liquid contact, sparse droplets. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/bird-water-tidewren/guard-release\nRequirements: REQ-PET-bird-water-tidewren\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 180–360 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Check the accepted actor action and actual receiver in a published-ruleset fight.\n  - Trigger once: Guard release on the fresh authoritative action or its confirmed effect on self-actor. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/bird-water-tidewren/guard-release/image.wav\nPriority: P1",
-  "revision": "6ce8c788-4df3-4673-995a-4a0a8cdf9b6c",
-  "updatedAt": "2026-12-03T15:48:11.610Z",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: Guard (buff) for Tidewren, a sharp outward sweep with a clearly audible leading edge, wet flick, liquid contact, sparse droplets. Transient: one legible onset. Duration: 180–360 ms. Layers: Guard (buff) for Tidewren, a sharp outward sweep with a clearly audible leading edge, wet flick, liquid contact, sparse droplets. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/bird-water-tidewren/guard-release\nRequirements: REQ-PET-bird-water-tidewren\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 180–360 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Check the accepted actor action and actual receiver in a published-ruleset fight.\n  - Trigger once: Guard release on the fresh authoritative action or its confirmed effect on self-actor. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/bird-water-tidewren/guard-release/image.wav\nPriority: P1",
+  "revision": "b3e26f00-b14b-45c1-a0be-e54916f7c099",
+  "updatedAt": "2026-12-03T15:52:21.268Z",
   "revisionHistory": [
     {
       "revision": "da65fb29-f0a4-4e41-8898-f011647697f2",
@@ -36,13 +36,25 @@
       "promptSha256": "11ee3f8b1d042b1ee623d094b5878ec4776c14b9199ed20f650bda1f676b3a6a",
       "catalogPromptSha256": "11ee3f8b1d042b1ee623d094b5878ec4776c14b9199ed20f650bda1f676b3a6a",
       "mediaSha256": null
+    },
+    {
+      "revision": "6ce8c788-4df3-4673-995a-4a0a8cdf9b6c",
+      "updatedAt": "2026-12-03T15:48:11.610Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "234838c9419d84043b9835e5aab45dff1fa9c28afc48b3f433eab6544bfe3a41",
+      "catalogPromptSha256": "234838c9419d84043b9835e5aab45dff1fa9c28afc48b3f433eab6544bfe3a41",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
     "aspectRatio": "audio/video",
     "resolution": "48 kHz 24-bit mono",
     "duration": "180–360 ms",
@@ -71,11 +83,11 @@
     ],
     "productionStatus": "blocked-provider-capability",
     "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
-    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
     "sourceFile": "guard-release.wav",
     "destination": "assets/creative/sfx/pet-cues/bird-water-tidewren/guard-release/image.wav",
     "reuseJustification": null,
-    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
     "presentationRole": "pet-combat-single-cue"
   }
 }
