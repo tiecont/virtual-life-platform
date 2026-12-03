@@ -1,0 +1,47 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Aurelune · original battle sounds by move",
+  "prompt": "Produce an original audio-only game SFX set for Aurelune. Standard S collectible, presentation Power Class A, Light, quadruped. Base form only. Sound material: bright onset, glass-like contact and fine chime tail.\n1. Normal attack — Anchor the Aurelune strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-light-aurelune-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ray Lance [pet-v31-light-aurelune-ray-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Dawn Cleanse [pet-v31-light-aurelune-dawn-cleanse] — Give the release its own silhouette and longer accent than the primary skill. Show a lifting ring that sheds negative-status motes from the ally (allies).\n5. Ray Dawn Prism [pet-v31-light-aurelune-ray-dawn-prism] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nGive the ordinary strike a short attack, each cast a distinct release, and the Ultimate a legible buildup, contact and tail. Record original caster, target and optional sustain stems independently.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/pet-v31-light-aurelune\nRequirements: REQ-PET-pet-v31-light-aurelune\nProduction route: Authorized original audio generation\nDuration: One discrete attack per take with a clean release and decay.\nTechnical output: 48 kHz WAV per move and phase, with start/contact/tail sample offsets. Supply the original export and its generation receipt. Use a labeled audition reel with gaps for the dashboard.\nProcessing: Generate original sound with an authorized provider. A text-only Flow generation may supply isolated native audio; extract the recorded stream. Flow video is timing reference by default. Locally trim, convert and mix only.\nAcceptance criteria:\n  - Audition on a real committed action, once per event; distinguish launch from actual impact and verify mute, replay and recovery.\n  - Preserve provider, generation ID, original file hash and cue trim. Private review precedes release.\nReject if: Stock libraries, locally synthesized waveforms, music, dialogue, and ambience masking the action.\nDelivery: assets/creative/sfx/pets/pet-v31-light-aurelune/image.wav\nPriority: P2",
+  "revision": "e14f11e9-643b-4c88-a0ce-95b6622158e6",
+  "updatedAt": "2026-12-03T15:44:01.736Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Authorized original audio generation",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "One discrete attack per take with a clean release and decay.",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Audition on a real committed action, once per event; distinguish launch from actual impact and verify mute, replay and recovery.",
+      "Preserve provider, generation ID, original file hash and cue trim. Private review precedes release."
+    ],
+    "requirementIds": [
+      "REQ-PET-pet-v31-light-aurelune"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/standard-s/aurelune"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "48 kHz WAV per move and phase, with start/contact/tail sample offsets. Supply the original export and its generation receipt. Use a labeled audition reel with gaps for the dashboard.",
+    "processing": "Generate original sound with an authorized provider. A text-only Flow generation may supply isolated native audio; extract the recorded stream. Flow video is timing reference by default. Locally trim, convert and mix only.",
+    "sourceFile": "pet-v31-light-aurelune.wav",
+    "destination": "assets/creative/sfx/pets/pet-v31-light-aurelune/image.wav",
+    "reuseJustification": null,
+    "presentationRole": "pet-combat-sfx"
+  }
+}

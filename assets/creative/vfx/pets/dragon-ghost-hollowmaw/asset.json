@@ -1,0 +1,47 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Hollowmaw · battle effects by move",
+  "prompt": "Create effects-only sprites for Hollowmaw. S-class Dragon family Pet, presentation Power Class S, Ghost, floating. Base form only. Visual material: translucent wisps and a broken spectral rim.\n1. Normal attack — Anchor the Hollowmaw strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [dragon-ghost-hollowmaw-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Shade Lance [dragon-ghost-hollowmaw-shade-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Shade Phantom Grasp [dragon-ghost-hollowmaw-shade-phantom-grasp] — Give the release its own silhouette and longer accent than the primary skill. Show a persistent broken-seal mark on the opponent (boss).\n5. Shade Void Walker [dragon-ghost-hollowmaw-shade-void-walker] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/pets/dragon-ghost-hollowmaw\nRequirements: REQ-PET-dragon-ghost-hollowmaw (Hollowmaw (ghost floating))\nPurpose: Hollowmaw · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/dragon-ghost-hollowmaw\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: dragon-ghost-hollowmaw.png → assets/creative/vfx/pets/dragon-ghost-hollowmaw/image.png\nPriority: P2",
+  "revision": "e3c9c817-62c0-4b4c-9c1f-4ba59ec19770",
+  "updatedAt": "2026-12-03T15:44:01.772Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "6:5",
+    "resolution": "1536x1280",
+    "background": "straight alpha",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.",
+      "Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX."
+    ],
+    "requirementIds": [
+      "REQ-PET-dragon-ghost-hollowmaw"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/dragon-ghost-hollowmaw"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.",
+    "processing": "Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.",
+    "sourceFile": "dragon-ghost-hollowmaw.png",
+    "destination": "assets/creative/vfx/pets/dragon-ghost-hollowmaw/image.png",
+    "reuseJustification": null,
+    "presentationRole": "pet-combat-vfx"
+  }
+}

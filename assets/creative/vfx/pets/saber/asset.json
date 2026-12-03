@@ -1,0 +1,49 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Hạng S · battle effects by move",
+  "prompt": "Create effects-only sprites for Saber · Hạng S. Private owner-sheet study. Reconcile existing gold slash, blade glow, vortex, R02 beam, impact, motes and original Flow vortex sound before commissioning missing phases. No published gameplay kit or damage binding. Visual material: gold blade edge, directional wind and compact sacred light.\n1. Đánh thường — Sword-edge glint, short slash arc, compact contact and clear recovery.\n2. Kỹ năng — Follow the skill sheet’s sword pose and release direction. Keep charge, slash and contact distinct.\n3. Tuyệt kỹ — Gather the open-centre vortex around the blade, release the directed beam, then break the contact burst into motes. Use the private timing study for the 5.22 s release.\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/pets/saber\nRequirements: REQ-VFX-SABER-BENCHMARK (Rank S Saber private motion and Sacred Gold effects)\nPurpose: Saber · Hạng S · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/saber-nomal-attack\n  - reference/saber-skill\n  - reference/saber-ultimate\nAspect ratio: 6:3 · Resolution/duration: 1536x768\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: saber.png → assets/creative/vfx/pets/saber/image.png\nPriority: P0",
+  "revision": "75d11adb-7715-4a90-80c4-78fe23912cc9",
+  "updatedAt": "2026-12-03T15:44:01.700Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P0",
+    "provider": "Gemini Image",
+    "aspectRatio": "6:3",
+    "resolution": "1536x768",
+    "background": "straight alpha",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.",
+      "Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/saber-nomal-attack",
+      "reference/saber-skill",
+      "reference/saber-ultimate"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.",
+    "processing": "Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.",
+    "sourceFile": "saber.png",
+    "destination": "assets/creative/vfx/pets/saber/image.png",
+    "reuseJustification": null,
+    "presentationRole": "pet-combat-vfx"
+  }
+}

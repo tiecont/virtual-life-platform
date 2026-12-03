@@ -43,6 +43,7 @@ const bundlePaths = {
   shared: 'config/gameplay/arena8-coop-shared-rng-v1.candidate.json',
   duel: 'config/gameplay/private/pet-b-duel.candidate.json',
 };
+const combatPresentationQueue = [];
 const skillEvidence = new Map();
 for (const [key, bundle] of Object.entries({ functional, shared: sharedRng, duel: privateDuel })) {
   for (const skill of bundle.skills) {
@@ -2208,7 +2209,124 @@ async function buildVideo() {
   }
 }
 
+// The gallery governs visual identity. Move IDs and targets come from the actual bundle.
+const tideLance = 'bird-water-tidewren-tide-lance';
+const tideLanceAudition = 'existing/sfx/' + tideLance;
+const combatColumns = ['anticipation', 'release', 'travel', 'contact', 'hold', 'recovery'];
+const combatMaterials = {
+  fire: ['ember ribbon, compact hot core, separated sparks', 'airy ignition, sharp crack, short cinder tail'],
+  water: ['narrow water ribbon, specular crest and separate splash beads', 'wet flick, liquid contact, sparse droplets'],
+  electric: ['branching current with a bright leading point', 'brief electrical buildup, dry snap and fast discharge'],
+  ghost: ['translucent wisps and a broken spectral rim', 'hollow onset, low breath of air and fading resonance'],
+  ground: ['stone facets with a low dust skirt', 'granular scrape, stone contact and settling grit'],
+  light: ['prismatic glints with a pale rim and visible centre', 'bright onset, glass-like contact and fine chime tail'],
+};
+const slotPhases = {
+  guard: 'Close around the protected recipient on application; separate the onset from a held shield.',
+  skill: 'Use a short caster lead-in and one legible release.',
+  signature: 'Give the release its own silhouette and longer accent than the primary skill.',
+  ultimate: 'Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect.',
+  fireZone: 'Place the ongoing zone at the committed board region; emit ticks only on their receipts.',
+};
+const saberMoves = [
+  {slot: 'normal', label: 'Đánh thường', source: 'reference/saber-nomal-attack', direction: 'Sword-edge glint, short slash arc, compact contact and clear recovery.'},
+  {slot: 'skill', label: 'Kỹ năng', source: 'reference/saber-skill', direction: 'Follow the skill sheet’s sword pose and release direction. Keep charge, slash and contact distinct.'},
+  {slot: 'ultimate', label: 'Tuyệt kỹ', source: 'reference/saber-ultimate', direction: 'Gather the open-centre vortex around the blade, release the directed beam, then break the contact burst into motes. Use the private timing study for the 5.22 s release.'},
+];
+
+function combatMediaJobs(entry, dependencies, requirementIds, status, priority) {
+  const {petId, name, moves} = entry;
+  const [visualMaterial, soundMaterial] = petId === 'saber'
+    ? ['gold blade edge, directional wind and compact sacred light', 'blade sweep, concentrated wind and beam crack']
+    : combatMaterials[entry.element];
+  const sequence = moves.map((move, i) => (i + 1) + '. ' + move.label +
+    (move.skillId ? ' [' + move.skillId + ']' : '') + ' — ' + move.direction).join('\n');
+  const common = {dependsOn: dependencies, requirementIds, status, priority};
+  const visual = addJob({
+    ...common, id: 'vfx/pets/' + petId, name: name + ' · battle effects by move', category: 'vfx',
+    provider: 'Gemini Image', presentationRole: 'pet-combat-vfx',
+    resolution: '1536x' + (256 * moves.length), aspectRatio: '6:' + moves.length, background: 'straight alpha',
+    art: 'Create effects-only sprites for ' + name + '. ' + entry.scope + ' Visual material: ' + visualMaterial + '.\n' + sequence +
+      '\nOne row per move in that exact order. Six columns: ' + combatColumns.join(', ') +
+      '. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.',
+    outputContract: 'Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.',
+    processing: 'Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.',
+    acceptance: ['Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.',
+      'Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.'],
+    rejection: 'Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.',
+  });
+  const audio = addJob({
+    ...common, id: 'sfx/pets/' + petId, name: name + ' · original battle sounds by move', category: 'sfx',
+    mediaType: 'audio', provider: 'Authorized original audio generation', presentationRole: 'pet-combat-sfx',
+    duration: 'One discrete attack per take with a clean release and decay.',
+    art: 'Produce an original audio-only game SFX set for ' + name + '. ' + entry.scope + ' Sound material: ' + soundMaterial + '.\n' + sequence +
+      '\nGive the ordinary strike a short attack, each cast a distinct release, and the Ultimate a legible buildup, contact and tail. Record original caster, target and optional sustain stems independently.' +
+      (moves.some(move => move.auditionId) ? ' Audition the retained named Tide Lance take first. Its existing audio is scoped to this move alone.' : ''),
+    outputContract: '48 kHz WAV per move and phase, with start/contact/tail sample offsets. Supply the original export and its generation receipt. Use a labeled audition reel with gaps for the dashboard.',
+    processing: 'Generate original sound with an authorized provider. A text-only Flow generation may supply isolated native audio; extract the recorded stream. Flow video is timing reference by default. Locally trim, convert and mix only.',
+    acceptance: ['Audition on a real committed action, once per event; distinguish launch from actual impact and verify mute, replay and recovery.',
+      'Preserve provider, generation ID, original file hash and cue trim. Private review precedes release.'],
+    rejection: 'Stock libraries, locally synthesized waveforms, music, dialogue, and ambience masking the action.',
+  });
+  entry.production = {vfx: visual.id, sfx: audio.id};
+}
+
+function buildCombatPresentation() {
+  const saber = {petId: 'saber', name: 'Saber · Hạng S', scope: 'Private owner-sheet study. Reconcile existing gold slash, blade glow, vortex, R02 beam, impact, motes and original Flow vortex sound before commissioning missing phases. No published gameplay kit or damage binding.',
+    moves: saberMoves, availability: 'private-study'};
+  combatMediaJobs(saber, saberMoves.map(move => move.source), ['REQ-VFX-SABER-BENCHMARK'], 'required-generation', 'P0');
+  combatPresentationQueue.push(saber);
+
+  const priorityPets = privateStandbys.map(pose => pose.petId);
+  function ranked(pet) {
+    if (priorityPets.includes(pet.id)) return priorityPets.indexOf(pet.id);
+    if (pet.sourceCategory === 'map_regular') return 100;
+    return pet === icarus || pet.id === 'fire-pyrecrown' ? 80 : 50;
+  }
+  for (const pet of [...activePets].sort((a, b) => ranked(a) - ranked(b))) {
+    const kit = sharedRng.pets.find(item => item.id === pet.id);
+    const moves = [{slot: 'normal', label: 'Normal attack', direction: 'Anchor the ' + pet.name + ' strike to the normal action contact frame; separate release, opponent contact and short recovery.'}];
+    for (const slot of KIT_SLOTS.filter(key => kit[key])) {
+      const id = kit[slot];
+      const ability = sharedRng.skills.find(skill => skill.id === id);
+      const {kind, target} = ability.effect;
+      const label = ability.displayName ?? ability.name ?? id.replace(pet.id + '-', '').split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
+      moves.push({slot, skillId: id, label, effect: kind, target, direction: slotPhases[slot] + ' Show ' + effectVisuals[kind] + ' (' + target + ').',
+        ...(id === tideLance ? {auditionId: tideLanceAudition} : {})});
+    }
+    const entry = {petId: pet.id, name: pet.name, scope: rankLabel(pet) + ', ' + elementOf(pet).name + ', ' + bodyPlanOf(pet) + '. Base form only.',
+      source: bundlePaths.shared, element: pet.element, form: 'base', moves};
+    if (FORM_PETS.has(pet.id)) {
+      entry.formBindings = [0, 1, 2].map(i => {
+        const form = formSkills(pet.id, i);
+        return {id: form.id, unlockLevel: form.unlockLevel, source: pet.id === 'fire-coalwhisk' ? bundlePaths.shared : bundlePaths.duel,
+          overrides: Object.fromEntries(KIT_SLOTS.filter(slot => form[slot] && form[slot] !== kit[slot]).map(slot => [slot, form[slot]]))};
+      });
+    }
+    const map = MAPS.find(map => map.wardenId === pet.id);
+    const identity = map ? 'bosses/' + map.id + '-' + pet.name.toLowerCase() + '-key-art' :
+      pet === icarus ? 'pets/limited-s/icarus' : identityId(pet);
+    entry.identity = identity;
+    if (pet.sourceCategory === 'map_regular') {
+      entry.availability = MISSING_IDENTITY;
+    } else {
+      const paused = pet === icarus || map?.id === 'cinder-terraces';
+      entry.availability = paused ? 'paused-owner-direction' : 'named-source-review';
+      combatMediaJobs(entry, [identity], ['REQ-PET-' + pet.id], paused ? 'paused-owner-direction' : 'required-generation', ranked(pet) < 50 ? 'P1' : 'P2');
+    }
+    combatPresentationQueue.push(entry);
+  }
+}
+
 function addReferenceReuse() {
+  addReuse({id: tideLanceAudition, label: 'Tidewren · Tide Lance · original Flow SFX audition', mediaType: 'audio',
+    path: '12_SFX/' + tideLance + '/r01/tidewren-tide-lance.wav', sha256: 'c856781ffebdab406e9fe685071a92e0d03d4748bd3fd848cb5c8659c7d8f4c0',
+    requirementIds: ['REQ-PET-bird-water-tidewren', 'REQ-SKILL-' + tideLance], status: 'reuse-review', provider: 'Google Flow · Omni 1.2 Flash',
+    notes: 'Private named cue. Original audio at 3.32–5.62 s, 48 kHz stereo PCM, 2.30 s. Release and contact are separate audible events. Review before binding.'});
+  addReuse({id: 'reference/' + tideLance + '-flow', label: 'Tidewren · Tide Lance · original provider export', mediaType: 'video',
+    path: '12_SFX/' + tideLance + '/r01/provider-original.mp4', sha256: '37199ec24c0de21af3e3160ac5b489bf0fdf9f6a67f11ba4ded5c94572a9b0a7',
+    requirementIds: ['REQ-SKILL-' + tideLance], status: 'historical-reference', provider: 'Google Flow · Omni 1.2 Flash',
+    notes: 'Source of the named audio audition. The timing slate and generated bird are private reference only.'});
   addReuse({
     id: 'reference/saber-vortex-provider-audio', path: '13_PROCESSED/video-gold-vortex/r01/provider-audio.wav',
     label: 'Saber vortex study · original Flow audio', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
@@ -2522,8 +2640,8 @@ function validate() {
   }
 
   const coreCueCount = jobs.filter(job => job.category === 'sfx' &&
-    !job.id.startsWith('sfx/ui/') && !job.id.startsWith('sfx/cinematic/')).length;
-  if (jobs.length !== 406 || coreCueCount !== 35) problems.push('Creative catalog or core combat SFX budget changed');
+    !job.id.startsWith('sfx/pets/') && !job.id.startsWith('sfx/ui/') && !job.id.startsWith('sfx/cinematic/')).length;
+  if (jobs.filter(job => !job.presentationRole?.startsWith('pet-combat-')).length !== 406 || coreCueCount !== 35) problems.push('Creative catalog or core combat SFX budget changed');
   if (activePets.length !== 55 || wardens.length !== 6 || MAPS.length !== 6) problems.push('Unexpected active roster or map dimensions');
   if (new Set(reuseBindings.map(reuse => reuse.id)).size !== reuseBindings.length) problems.push('Duplicate reuse ID');
   for (const reuse of reuseBindings) {
@@ -2599,9 +2717,10 @@ function productionOrder() {
       job,
       depth: depthOf(job.id),
       // Owner-priority studies with retained references have no production job to wait for.
+      saberEffects: job.priority === 'P0' && job.presentationRole?.startsWith('pet-combat-'),
       first: job.priority === 'P0' && job.dependsOn.every(id => !byId.has(id)),
     }))
-    .sort((a, b) => Number(b.first) - Number(a.first) || a.depth - b.depth
+    .sort((a, b) => Number(Boolean(b.saberEffects)) - Number(Boolean(a.saberEffects)) || Number(b.first) - Number(a.first) || a.depth - b.depth
       || (PRIORITY_ORDER[a.job.priority] ?? 9) - (PRIORITY_ORDER[b.job.priority] ?? 9)
       || CATEGORY_ORDER.indexOf(a.job.category) - CATEGORY_ORDER.indexOf(b.job.category)
       || a.job.id.localeCompare(b.job.id))
@@ -2693,6 +2812,25 @@ function buildCoverage() {
       byMediaType,
       byStatus,
       byPriority,
+    },
+    combatPresentation: {
+      phases: combatColumns,
+      layers: {
+        caster: 'Anticipation and release follow the actor socket of the actual move.',
+        travel: 'Use only for a move with authored travel. Clip or omit for self, ally or instantaneous effects.',
+        bossContact: 'Place the move-specific impact at the confirmed opponent; apply one layer per committed target. Support stays at the actual recipient.',
+        board: {vfx: 'vfx/board-jewel-effects', sfx: ['sfx/board/match-clear', 'sfx/board/cascade', 'sfx/board/fall-refill'],
+          binding: 'Anchor the clear, cascading and refill passes to the affected board cells and their committed step. An actor strike alone never alters the board.'},
+      },
+      wardens: MAPS.map(map => {
+        const boss = sharedRng.bosses.find(entry => entry.mapId === map.id);
+        return {bossId: boss.id, mapId: map.id, source: bundlePaths.shared, phase2Targets: boss.phase.attackTargets,
+          phases: [WARDEN_ATTACKS[map.id].phase1, WARDEN_ATTACKS[map.id].phase2],
+          ...(boss.formSkills ? {formSkillIds: boss.formSkills.map(skill => skill.id)} : {}),
+          telegraphVfx: 'bosses/' + map.id + '-' + map.warden.toLowerCase() + '-telegraph-vfx',
+          binding: 'Draw the telegraph on the threatened seats, then resolve a separate contact only on affected targets. Transform once at the committed phase transition.'};
+      }),
+      queue: combatPresentationQueue,
     },
     kitBindings: activePets.flatMap(pet => {
       const base = allKits.get(pet.id);
@@ -3037,6 +3175,7 @@ async function main() {
   buildBoardAudio();
   await buildVideo();
   addReferenceReuse();
+  buildCombatPresentation();
   for (const id of ['ui/combat-top-hud', 'ui/combat-status-icons', 'ui/combat-skill-cards', 'ui/combat-board-frame']) {
     bind('REQ-UI-ARENA', id);
     bind('REQ-UI-SOLO-HUD', id);
