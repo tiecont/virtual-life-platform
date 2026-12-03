@@ -164,7 +164,11 @@ let position = 0;
 
 function syncReference() {
   if (!reference.open) return;
-  if (!video.hasAttribute('src')) video.src = video.dataset.src;
+  if (!video.hasAttribute('src')) {
+    video.preload = 'auto';
+    video.src = video.dataset.src;
+    video.load();
+  }
   if (video.readyState < 1) return;
   video.currentTime = position;
   if (playing) video.play().catch(() => {});
