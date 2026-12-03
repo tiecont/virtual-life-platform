@@ -9,10 +9,23 @@
     "note": null
   },
   "name": "Vesperyn · battle effects by move",
-  "prompt": "Create effects-only sprites for Vesperyn. Standard S collectible, presentation Power Class A, Ghost, spectral. Base form only. Visual material: translucent wisps and a broken spectral rim.\n1. Normal attack — Anchor the Vesperyn strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-ghost-vesperyn-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Shade Lance [pet-v31-ghost-vesperyn-shade-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Shade Phantom Grasp [pet-v31-ghost-vesperyn-shade-phantom-grasp] — Give the release its own silhouette and longer accent than the primary skill. Show a persistent broken-seal mark on the opponent (boss).\n5. Shade Void Walker [pet-v31-ghost-vesperyn-shade-void-walker] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/pets/pet-v31-ghost-vesperyn\nRequirements: REQ-PET-pet-v31-ghost-vesperyn (Vesperyn (ghost spectral))\nPurpose: Vesperyn · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/standard-s/vesperyn\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: pet-v31-ghost-vesperyn.png → assets/creative/vfx/pets/pet-v31-ghost-vesperyn/image.png\nPriority: P2",
-  "revision": "207f9ff4-8d2f-4157-8d2b-7535b7b598ba",
-  "updatedAt": "2026-12-03T15:44:01.728Z",
-  "revisionHistory": [],
+  "prompt": "Create effects-only sprites for Vesperyn. Standard S collectible, presentation Power Class A, Ghost, spectral. Base form only. Visual material: translucent wisps and a broken spectral rim.\n1. Normal attack — Anchor the Vesperyn strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-ghost-vesperyn-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Shade Lance [pet-v31-ghost-vesperyn-shade-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Shade Phantom Grasp [pet-v31-ghost-vesperyn-shade-phantom-grasp] — Give the release its own silhouette and longer accent than the primary skill. Show a persistent broken-seal mark on the opponent (boss).\n5. Shade Void Walker [pet-v31-ghost-vesperyn-shade-void-walker] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — submit the art brief alone. Inspect pinned sources locally; external upload is outside this brief.\nAsset ID: vfx/pets/pet-v31-ghost-vesperyn\nRequirements: REQ-PET-pet-v31-ghost-vesperyn (Vesperyn (ghost spectral))\nPurpose: Vesperyn · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (local comparison only):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-vesperyn.png (asset pets/standard-s/vesperyn) — Vesperyn approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/standard-s/vesperyn\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: pet-v31-ghost-vesperyn.png → assets/creative/vfx/pets/pet-v31-ghost-vesperyn/image.png\nPriority: P2",
+  "revision": "0b2e6867-6399-4c1d-9759-1c2b0b9b438f",
+  "updatedAt": "2026-12-03T15:47:02.939Z",
+  "revisionHistory": [
+    {
+      "revision": "207f9ff4-8d2f-4157-8d2b-7535b7b598ba",
+      "updatedAt": "2026-12-03T15:44:01.728Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ff42f12ea28a26ab9a62907b984c36bf54e6c2ab6be83a9d2155a39bca8b8072",
+      "catalogPromptSha256": "ff42f12ea28a26ab9a62907b984c36bf54e6c2ab6be83a9d2155a39bca8b8072",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "vfx",
     "mediaType": "image",
@@ -23,7 +36,15 @@
     "background": "straight alpha",
     "styleLock": null,
     "palette": [],
-    "references": [],
+    "references": [
+      {
+        "assetId": "pets/standard-s/vesperyn",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-vesperyn.png",
+        "sha256": "d9f231ee05de4de7777faac80dda0282cd757f68596a440cf7704657ff70ad9a",
+        "label": "Vesperyn approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
     "workflowNotes": null,
     "checklist": [
       "Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.",
@@ -42,6 +63,7 @@
     "sourceFile": "pet-v31-ghost-vesperyn.png",
     "destination": "assets/creative/vfx/pets/pet-v31-ghost-vesperyn/image.png",
     "reuseJustification": null,
-    "presentationRole": "pet-combat-vfx"
+    "presentationRole": "pet-combat-vfx",
+    "referenceHandling": "local-comparison"
   }
 }

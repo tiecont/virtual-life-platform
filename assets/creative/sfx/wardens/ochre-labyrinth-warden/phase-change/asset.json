@@ -1,0 +1,46 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Faultwarden · phase-change",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a swelling transformation accent for Faultwarden, granular scrape, stone contact and settling grit. Transient: one legible onset. Duration: 450–850 ms. Layers: a swelling transformation accent for Faultwarden, granular scrape, stone contact and settling grit. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/wardens/ochre-labyrinth-warden/phase-change\nRequirements: REQ-WARDEN-ochre-labyrinth\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 450–850 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Review only on the receiving Warden in its own encounter.\n  - Trigger once: first transition into Warden phase two. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/wardens/ochre-labyrinth-warden/phase-change/image.wav\nPriority: P2",
+  "revision": "5fc351a7-6d41-4c30-a2e6-3043b4bfbab8",
+  "updatedAt": "2026-12-03T15:47:03.161Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "450–850 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Review only on the receiving Warden in its own encounter.",
+      "Trigger once: first transition into Warden phase two. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-ochre-labyrinth"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "sourceFile": "phase-change.wav",
+    "destination": "assets/creative/sfx/wardens/ochre-labyrinth-warden/phase-change/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

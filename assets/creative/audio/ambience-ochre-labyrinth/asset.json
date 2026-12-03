@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Ochre Labyrinth ambience loop",
-  "prompt": "Create an original 60-second seamless ambient soundscape for Ochre Labyrinth in Aetheria: Soulbound: fine dust motes, sparse falling grit, a low heat-haze band and two slow sand wisps, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-ochre-labyrinth\nRequirements: REQ-AMBIENCE-ochre-labyrinth\nProduction route: Local sound design\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-ochre-labyrinth/image.wav\nPriority: P2",
-  "revision": "49887ed6-236f-4c2b-b483-81ff09081358",
-  "updatedAt": "2026-12-01T15:13:59.086Z",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Ochre Labyrinth in Aetheria: Soulbound: fine dust motes, sparse falling grit, a low heat-haze band and two slow sand wisps, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-ochre-labyrinth\nRequirements: REQ-AMBIENCE-ochre-labyrinth\nProduction route: Gemini · standalone original audio export (capability verification required)\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-ochre-labyrinth/image.wav\nPriority: P2",
+  "revision": "3faf35cd-97c7-4617-991d-0db59b41b173",
+  "updatedAt": "2026-12-03T15:47:02.827Z",
   "revisionHistory": [
     {
       "revision": "21203559-a5f7-4839-b048-b545a16ccba4",
@@ -33,13 +33,25 @@
       "promptSha256": "328330311b4d46b1b2cf31cd8f569ec2c1a5ffe37a0ae9a1b20f19afc1ad3e81",
       "catalogPromptSha256": "328330311b4d46b1b2cf31cd8f569ec2c1a5ffe37a0ae9a1b20f19afc1ad3e81",
       "mediaSha256": null
+    },
+    {
+      "revision": "49887ed6-236f-4c2b-b483-81ff09081358",
+      "updatedAt": "2026-12-01T15:13:59.086Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "d12870b3d7a9af57bfe938de22f1c28dc8117ae5cbd62e1f6b8aedd79fc7027b",
+      "catalogPromptSha256": "d12870b3d7a9af57bfe938de22f1c28dc8117ae5cbd62e1f6b8aedd79fc7027b",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "audio",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Local sound design",
+    "provider": "Gemini · standalone original audio export (capability verification required)",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit stereo",
     "duration": "60 second seamless loop",

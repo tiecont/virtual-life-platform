@@ -9,25 +9,69 @@
     "note": null
   },
   "name": "Ignivar · original battle sounds by move",
-  "prompt": "Produce an original audio-only game SFX set for Ignivar. S-class Dragon family Pet, presentation Power Class S, Fire, quadruped. Base form only. Sound material: airy ignition, sharp crack, short cinder tail.\n1. Normal attack — Anchor the Ignivar strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [dragon-fire-ignivar-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ember Lance [dragon-fire-ignivar-ember-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Ember Solar Flare [dragon-fire-ignivar-ember-solar-flare] — Give the release its own silhouette and longer accent than the primary skill. Show a hollow protective shell around each affected ally (allies).\n5. Blazing Descent [dragon-fire-ignivar-blazing-descent] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nGive the ordinary strike a short attack, each cast a distinct release, and the Ultimate a legible buildup, contact and tail. Record original caster, target and optional sustain stems independently.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/dragon-fire-ignivar\nRequirements: REQ-PET-dragon-fire-ignivar\nProduction route: Authorized original audio generation\nDuration: One discrete attack per take with a clean release and decay.\nTechnical output: 48 kHz WAV per move and phase, with start/contact/tail sample offsets. Supply the original export and its generation receipt. Use a labeled audition reel with gaps for the dashboard.\nProcessing: Generate original sound with an authorized provider. A text-only Flow generation may supply isolated native audio; extract the recorded stream. Flow video is timing reference by default. Locally trim, convert and mix only.\nAcceptance criteria:\n  - Audition on a real committed action, once per event; distinguish launch from actual impact and verify mute, replay and recovery.\n  - Preserve provider, generation ID, original file hash and cue trim. Private review precedes release.\nReject if: Stock libraries, locally synthesized waveforms, music, dialogue, and ambience masking the action.\nDelivery: assets/creative/sfx/pets/dragon-fire-ignivar/image.wav\nPriority: P2",
-  "revision": "5ad4c5b4-5351-4622-8ec0-3315038026eb",
-  "updatedAt": "2026-12-03T15:44:01.761Z",
-  "revisionHistory": [],
+  "prompt": "Plan separate original sounds for Ignivar. S-class Dragon family Pet, presentation Power Class S, Fire, quadruped. Base form only. Sound material: airy ignition, sharp crack, short cinder tail.\n1. Normal attack — Anchor the Ignivar strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [dragon-fire-ignivar-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ember Lance [dragon-fire-ignivar-ember-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Ember Solar Flare [dragon-fire-ignivar-ember-solar-flare] — Give the release its own silhouette and longer accent than the primary skill. Show a hollow protective shell around each affected ally (allies).\n5. Blazing Descent [dragon-fire-ignivar-blazing-descent] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / release / planned / planned\nsignature / application / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/dragon-fire-ignivar\nRequirements: REQ-PET-dragon-fire-ignivar\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-fire-ignivar.png (asset pets/families/dragon-fire-ignivar) — Ignivar approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/dragon-fire-ignivar/image.wav\nPriority: P2",
+  "revision": "702f8125-2e04-4870-a49a-3a6251137411",
+  "updatedAt": "2026-12-03T15:48:11.701Z",
+  "revisionHistory": [
+    {
+      "revision": "5ad4c5b4-5351-4622-8ec0-3315038026eb",
+      "updatedAt": "2026-12-03T15:44:01.761Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "6b8bccaae9032629f9c0daa941bb7475b186c443707702533ee029304307e903",
+      "catalogPromptSha256": "6b8bccaae9032629f9c0daa941bb7475b186c443707702533ee029304307e903",
+      "mediaSha256": null
+    },
+    {
+      "revision": "685ce466-720e-4ba8-b883-9926931e5f1f",
+      "updatedAt": "2026-12-03T15:47:03.018Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "7f2ccd9eb60192f7e53ebe37a9baecbbc33c7a009cd8382478eba5a65129d25e",
+      "catalogPromptSha256": "7f2ccd9eb60192f7e53ebe37a9baecbbc33c7a009cd8382478eba5a65129d25e",
+      "mediaSha256": null
+    },
+    {
+      "revision": "d7afb495-7616-4df9-806f-c032ef8e9852",
+      "updatedAt": "2026-12-03T15:47:46.555Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "7f2ccd9eb60192f7e53ebe37a9baecbbc33c7a009cd8382478eba5a65129d25e",
+      "catalogPromptSha256": "7f2ccd9eb60192f7e53ebe37a9baecbbc33c7a009cd8382478eba5a65129d25e",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Authorized original audio generation",
+    "provider": "Planning brief",
     "aspectRatio": "audio/video",
     "resolution": "48 kHz 24-bit stereo",
-    "duration": "One discrete attack per take with a clean release and decay.",
+    "duration": "See individual phase deliveries.",
     "styleLock": null,
     "palette": [],
-    "references": [],
+    "references": [
+      {
+        "assetId": "pets/families/dragon-fire-ignivar",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-fire-ignivar.png",
+        "sha256": "a8f7f1bcb16bfd7bfa8c441f3ec3fa3af18c0056f2e57a2fcd3080abf3b7af9a",
+        "label": "Ignivar approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
     "workflowNotes": null,
     "checklist": [
-      "Audition on a real committed action, once per event; distinguish launch from actual impact and verify mute, replay and recovery.",
-      "Preserve provider, generation ID, original file hash and cue trim. Private review precedes release."
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
     ],
     "requirementIds": [
       "REQ-PET-dragon-fire-ignivar"
@@ -36,12 +80,13 @@
     "dependsOn": [
       "pets/families/dragon-fire-ignivar"
     ],
-    "productionStatus": "required-generation",
-    "outputContract": "48 kHz WAV per move and phase, with start/contact/tail sample offsets. Supply the original export and its generation receipt. Use a labeled audition reel with gaps for the dashboard.",
-    "processing": "Generate original sound with an authorized provider. A text-only Flow generation may supply isolated native audio; extract the recorded stream. Flow video is timing reference by default. Locally trim, convert and mix only.",
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
     "sourceFile": "dragon-fire-ignivar.wav",
     "destination": "assets/creative/sfx/pets/dragon-fire-ignivar/image.wav",
     "reuseJustification": null,
-    "presentationRole": "pet-combat-sfx"
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
   }
 }

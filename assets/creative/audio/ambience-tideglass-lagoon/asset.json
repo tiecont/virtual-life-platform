@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Tideglass Lagoon ambience loop",
-  "prompt": "Create an original 60-second seamless ambient soundscape for Tideglass Lagoon in Aetheria: Soulbound: drifting pearl bubbles, soft tide shimmer, two slow fish-shadow silhouettes and a sea-mist band, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-tideglass-lagoon\nRequirements: REQ-AMBIENCE-tideglass-lagoon\nProduction route: Local sound design\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-tideglass-lagoon/image.wav\nPriority: P1",
-  "revision": "bae3c639-7816-4702-8964-c23514f6de10",
-  "updatedAt": "2026-12-01T15:13:59.070Z",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Tideglass Lagoon in Aetheria: Soulbound: drifting pearl bubbles, soft tide shimmer, two slow fish-shadow silhouettes and a sea-mist band, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-tideglass-lagoon\nRequirements: REQ-AMBIENCE-tideglass-lagoon\nProduction route: Gemini · standalone original audio export (capability verification required)\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-tideglass-lagoon/image.wav\nPriority: P1",
+  "revision": "54d89b66-7126-4855-a69e-d17b65445374",
+  "updatedAt": "2026-12-03T15:47:02.812Z",
   "revisionHistory": [
     {
       "revision": "101fd80e-2787-468b-9939-7157376853c4",
@@ -33,13 +33,25 @@
       "promptSha256": "81239e99f33b09192d4b81565b9e753d489119cfab95ea5b9798f90088df9d3d",
       "catalogPromptSha256": "81239e99f33b09192d4b81565b9e753d489119cfab95ea5b9798f90088df9d3d",
       "mediaSha256": null
+    },
+    {
+      "revision": "bae3c639-7816-4702-8964-c23514f6de10",
+      "updatedAt": "2026-12-01T15:13:59.070Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "12dfb64a56a0b455a01dbd8466e083058350175ea2661351718a0e57ef12c552",
+      "catalogPromptSha256": "12dfb64a56a0b455a01dbd8466e083058350175ea2661351718a0e57ef12c552",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "audio",
     "mediaType": "audio",
     "priority": "P1",
-    "provider": "Local sound design",
+    "provider": "Gemini · standalone original audio export (capability verification required)",
     "aspectRatio": "audio",
     "resolution": "48 kHz 24-bit stereo",
     "duration": "60 second seamless loop",

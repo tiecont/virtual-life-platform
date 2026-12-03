@@ -1,0 +1,46 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Board · astral-upgrade",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a compact ascending glass shimmer from the jewel track. Transient: one legible onset. Duration: 100–320 ms. Layers: a compact ascending glass shimmer from the jewel track. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board-effects/astral-upgrade\nRequirements: REQ-VFX-BOARD\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 100–320 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Verify against committed JewelFeedback. Keep board yield separate from actual Boss damage.\n  - Trigger once: committed jewel feedback astral-upgrade on its verified cell. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/board-effects/astral-upgrade/image.wav\nPriority: P2",
+  "revision": "aba49366-fd4f-4a19-aeef-297a7b589a4f",
+  "updatedAt": "2026-12-03T15:47:03.189Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "100–320 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Verify against committed JewelFeedback. Keep board yield separate from actual Boss damage.",
+      "Trigger once: committed jewel feedback astral-upgrade on its verified cell. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-VFX-BOARD"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "sourceFile": "astral-upgrade.wav",
+    "destination": "assets/creative/sfx/board-effects/astral-upgrade/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

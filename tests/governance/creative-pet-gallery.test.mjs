@@ -48,9 +48,9 @@ test('shared pilot morphology is retained separately from all named production d
 
 test('private rank S Saber visual studies lead the queue with their retained references', () => {
   const studies = catalog.assets.filter(job => job.priority === 'P0');
-  assert.equal(studies.length, 9);
+  assert.equal(studies.length, 17);
   assert.ok(studies.every(job => job.requirementIds.includes('REQ-VFX-SABER-BENCHMARK')));
-  assert.ok(studies.some(job => job.id === 'video/saber-ultimate-intro-previs'));
+  assert.equal(assets.get('video/saber-ultimate-intro-previs').status, 'optional-enhancement');
   assert.deepEqual(catalog.productionOrder.slice(0, studies.length).map(job => job.assetId).sort(), studies.map(job => job.id).sort());
   const order = new Map(catalog.productionOrder.map(job => [job.assetId, job.order]));
   for (const job of catalog.assets) {
@@ -69,7 +69,7 @@ test('Saber leads the private action queue and only named identities have media 
   assert.equal(saber.availability, 'private-study');
   assert.deepEqual(saber.moves.map(move => move.label), ['Đánh thường', 'Kỹ năng', 'Tuyệt kỹ']);
   assert.ok(saber.moves.every(move => !move.skillId && catalog.reuse.some(source => source.id === move.source)));
-  assert.deepEqual(catalog.productionOrder.slice(0, 2).map(row => row.assetId), [saber.production.vfx, saber.production.sfx]);
+  assert.equal(catalog.productionOrder[0].assetId, saber.production.vfx);
   assert.deepEqual(phases, ['anticipation', 'release', 'travel', 'contact', 'hold', 'recovery']);
   assert.ok(assets.has(layers.board.vfx));
   assert.ok(layers.board.sfx.every(id => assets.has(id)));
@@ -100,4 +100,38 @@ test('Saber leads the private action queue and only named identities have media 
   const audio = catalog.reuse.find(item => item.id === auditions[0].auditionId);
   assert.equal(audio.sha256, 'c856781ffebdab406e9fe685071a92e0d03d4748bd3fd848cb5c8659c7d8f4c0');
   assert.equal(audio.status, 'reuse-review');
+});
+
+test('phase intake isolates Saber and Tidewren sounds, Warden receivers and board feedback', async () => {
+  const {queue: [saber, tide, ...others], wardens, layers} = catalog.combatPresentation;
+  assert.equal(tide.petId, 'bird-water-tidewren');
+  assert.equal(saber.audioDeliverables.length, 9);
+  const tideLance = tide.moves.find(move => move.auditionId);
+  assert.equal(tideLance.playVerification.sha256, catalog.reuse.find(row => row.id === tideLance.auditionId).sha256);
+  assert.ok(catalog.productionOrder.find(row => row.priority !== 'P0').assetId.includes('/tide-lance-'));
+  for (const entry of [saber, tide, ...others].filter(entry => entry.production)) {
+    const visual = assets.get(entry.production.vfx);
+    assert.equal(visual.referenceHandling, 'local-comparison');
+    assert.ok(visual.references.length);
+    for (const ref of visual.references) {
+      assert.equal(ref.sha256, catalog.reuse.find(source => source.id === ref.assetId).sha256);
+    }
+    const parent = assets.get(entry.production.sfx);
+    assert.equal(parent.presentationRole, 'pet-combat-sfx-brief');
+    assert.match(parent.status, /^(blocked|paused)-/);
+    if (entry !== saber && entry !== tide) assert.ok(entry.audioDeliverables.every(row => !row.assetId));
+  }
+  const rows = [...saber.audioDeliverables, ...tide.audioDeliverables, ...wardens.flatMap(w => w.receiverCues), ...layers.board.effects];
+  assert.equal(rows.length, new Set(rows.map(row => assets.get(row.assetId).destination)).size);
+  for (const row of rows) {
+    const cue = assets.get(row.assetId);
+    assert.match(cue.destination, /\.wav$/);
+    assert.match(cue.status, /blocked-provider-capability|paused-owner-direction/);
+    const record = await json(cue.path + '/asset.json');
+    assert.match(record.baselinePrompt ?? record.prompt, /One original dry sound/);
+  }
+  for (const w of wardens) assert.deepEqual(w.receiverCues.map(row => row.phase), ['hp-hit', 'shield-hit', 'phase-change', 'defeat']);
+  assert.equal(layers.board.effects.length, 11);
+  assert.equal(layers.board.sfx.length, 6);
+  assert.ok(layers.board.skillEffects.some(row => row.skillId === 'pet-v3-fire-icarus-fire-zone'));
 });

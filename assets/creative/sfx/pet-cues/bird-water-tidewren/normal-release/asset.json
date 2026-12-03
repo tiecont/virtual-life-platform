@@ -1,0 +1,81 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tidewren · Normal attack · release",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: Normal attack (normal strike) for Tidewren, a sharp outward sweep with a clearly audible leading edge, wet flick, liquid contact, sparse droplets. Transient: one legible onset. Duration: 180–360 ms. Layers: Normal attack (normal strike) for Tidewren, a sharp outward sweep with a clearly audible leading edge, wet flick, liquid contact, sparse droplets. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/bird-water-tidewren/normal-release\nRequirements: REQ-PET-bird-water-tidewren\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 180–360 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Check the accepted actor action and actual receiver in a published-ruleset fight.\n  - Trigger once: Normal attack release on the fresh authoritative action or its confirmed effect on opponent. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/bird-water-tidewren/normal-release/image.wav\nPriority: P1",
+  "revision": "01b7ed47-b040-4683-9e29-f2d7aaba7637",
+  "updatedAt": "2026-12-03T15:48:11.604Z",
+  "revisionHistory": [
+    {
+      "revision": "f8fd4ef9-465f-48ee-99df-5eafd7d91a19",
+      "updatedAt": "2026-12-03T15:47:02.877Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "095f7cee8cb1490a843d3ae23ff6611ccd5ae483682e54382ae13b35896cd4a0",
+      "catalogPromptSha256": "095f7cee8cb1490a843d3ae23ff6611ccd5ae483682e54382ae13b35896cd4a0",
+      "mediaSha256": null
+    },
+    {
+      "revision": "c0d660a9-219b-4bfd-8fb9-965d79b67622",
+      "updatedAt": "2026-12-03T15:47:46.406Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "095f7cee8cb1490a843d3ae23ff6611ccd5ae483682e54382ae13b35896cd4a0",
+      "catalogPromptSha256": "095f7cee8cb1490a843d3ae23ff6611ccd5ae483682e54382ae13b35896cd4a0",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "180–360 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-water-tidewren",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png",
+        "sha256": "9da40ae0715b776f1675d4c712731feb9a63103808e038a7eef02fb19de2b275",
+        "label": "Tidewren approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Check the accepted actor action and actual receiver in a published-ruleset fight.",
+      "Trigger once: Normal attack release on the fresh authoritative action or its confirmed effect on opponent. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-water-tidewren"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-water-tidewren"
+    ],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "sourceFile": "normal-release.wav",
+    "destination": "assets/creative/sfx/pet-cues/bird-water-tidewren/normal-release/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

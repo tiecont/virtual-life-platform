@@ -9,25 +9,69 @@
     "note": null
   },
   "name": "Vesperyn · original battle sounds by move",
-  "prompt": "Produce an original audio-only game SFX set for Vesperyn. Standard S collectible, presentation Power Class A, Ghost, spectral. Base form only. Sound material: hollow onset, low breath of air and fading resonance.\n1. Normal attack — Anchor the Vesperyn strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-ghost-vesperyn-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Shade Lance [pet-v31-ghost-vesperyn-shade-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Shade Phantom Grasp [pet-v31-ghost-vesperyn-shade-phantom-grasp] — Give the release its own silhouette and longer accent than the primary skill. Show a persistent broken-seal mark on the opponent (boss).\n5. Shade Void Walker [pet-v31-ghost-vesperyn-shade-void-walker] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nGive the ordinary strike a short attack, each cast a distinct release, and the Ultimate a legible buildup, contact and tail. Record original caster, target and optional sustain stems independently.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/pet-v31-ghost-vesperyn\nRequirements: REQ-PET-pet-v31-ghost-vesperyn\nProduction route: Authorized original audio generation\nDuration: One discrete attack per take with a clean release and decay.\nTechnical output: 48 kHz WAV per move and phase, with start/contact/tail sample offsets. Supply the original export and its generation receipt. Use a labeled audition reel with gaps for the dashboard.\nProcessing: Generate original sound with an authorized provider. A text-only Flow generation may supply isolated native audio; extract the recorded stream. Flow video is timing reference by default. Locally trim, convert and mix only.\nAcceptance criteria:\n  - Audition on a real committed action, once per event; distinguish launch from actual impact and verify mute, replay and recovery.\n  - Preserve provider, generation ID, original file hash and cue trim. Private review precedes release.\nReject if: Stock libraries, locally synthesized waveforms, music, dialogue, and ambience masking the action.\nDelivery: assets/creative/sfx/pets/pet-v31-ghost-vesperyn/image.wav\nPriority: P2",
-  "revision": "34783504-8d83-4033-8c69-5142b8c20a6e",
-  "updatedAt": "2026-12-03T15:44:01.729Z",
-  "revisionHistory": [],
+  "prompt": "Plan separate original sounds for Vesperyn. Standard S collectible, presentation Power Class A, Ghost, spectral. Base form only. Sound material: hollow onset, low breath of air and fading resonance.\n1. Normal attack — Anchor the Vesperyn strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-ghost-vesperyn-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Shade Lance [pet-v31-ghost-vesperyn-shade-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Shade Phantom Grasp [pet-v31-ghost-vesperyn-shade-phantom-grasp] — Give the release its own silhouette and longer accent than the primary skill. Show a persistent broken-seal mark on the opponent (boss).\n5. Shade Void Walker [pet-v31-ghost-vesperyn-shade-void-walker] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / anticipation / planned / planned\nsignature / release / planned / planned\nsignature / contact / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/pet-v31-ghost-vesperyn\nRequirements: REQ-PET-pet-v31-ghost-vesperyn\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-vesperyn.png (asset pets/standard-s/vesperyn) — Vesperyn approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/pet-v31-ghost-vesperyn/image.wav\nPriority: P2",
+  "revision": "609f20d3-0d4b-48eb-9596-fc1d8c6268c9",
+  "updatedAt": "2026-12-03T15:48:11.670Z",
+  "revisionHistory": [
+    {
+      "revision": "34783504-8d83-4033-8c69-5142b8c20a6e",
+      "updatedAt": "2026-12-03T15:44:01.729Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "1bf71f0d55624db348792bb9117589052b1c85ed781e78e1f1388ffdfdf0f077",
+      "catalogPromptSha256": "1bf71f0d55624db348792bb9117589052b1c85ed781e78e1f1388ffdfdf0f077",
+      "mediaSha256": null
+    },
+    {
+      "revision": "dd92619c-fdce-45d8-8e9a-78819f32c7c8",
+      "updatedAt": "2026-12-03T15:47:02.943Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "39e8d197af58c5065fa2428a92f194e1b0da38a691db2f92c1be71c3ea1a9e8f",
+      "catalogPromptSha256": "39e8d197af58c5065fa2428a92f194e1b0da38a691db2f92c1be71c3ea1a9e8f",
+      "mediaSha256": null
+    },
+    {
+      "revision": "3323bd84-5e9c-4381-8574-f537923d0297",
+      "updatedAt": "2026-12-03T15:47:46.507Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "39e8d197af58c5065fa2428a92f194e1b0da38a691db2f92c1be71c3ea1a9e8f",
+      "catalogPromptSha256": "39e8d197af58c5065fa2428a92f194e1b0da38a691db2f92c1be71c3ea1a9e8f",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "sfx",
     "mediaType": "audio",
     "priority": "P2",
-    "provider": "Authorized original audio generation",
+    "provider": "Planning brief",
     "aspectRatio": "audio/video",
     "resolution": "48 kHz 24-bit stereo",
-    "duration": "One discrete attack per take with a clean release and decay.",
+    "duration": "See individual phase deliveries.",
     "styleLock": null,
     "palette": [],
-    "references": [],
+    "references": [
+      {
+        "assetId": "pets/standard-s/vesperyn",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-vesperyn.png",
+        "sha256": "d9f231ee05de4de7777faac80dda0282cd757f68596a440cf7704657ff70ad9a",
+        "label": "Vesperyn approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
     "workflowNotes": null,
     "checklist": [
-      "Audition on a real committed action, once per event; distinguish launch from actual impact and verify mute, replay and recovery.",
-      "Preserve provider, generation ID, original file hash and cue trim. Private review precedes release."
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
     ],
     "requirementIds": [
       "REQ-PET-pet-v31-ghost-vesperyn"
@@ -36,12 +80,13 @@
     "dependsOn": [
       "pets/standard-s/vesperyn"
     ],
-    "productionStatus": "required-generation",
-    "outputContract": "48 kHz WAV per move and phase, with start/contact/tail sample offsets. Supply the original export and its generation receipt. Use a labeled audition reel with gaps for the dashboard.",
-    "processing": "Generate original sound with an authorized provider. A text-only Flow generation may supply isolated native audio; extract the recorded stream. Flow video is timing reference by default. Locally trim, convert and mix only.",
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
     "sourceFile": "pet-v31-ghost-vesperyn.wav",
     "destination": "assets/creative/sfx/pets/pet-v31-ghost-vesperyn/image.wav",
     "reuseJustification": null,
-    "presentationRole": "pet-combat-sfx"
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
   }
 }

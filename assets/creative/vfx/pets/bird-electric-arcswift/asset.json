@@ -9,10 +9,23 @@
     "note": null
   },
   "name": "Arcswift · battle effects by move",
-  "prompt": "Create effects-only sprites for Arcswift. A-class Bird family Pet, presentation Power Class A, Electric, avian. Base form only. Visual material: branching current with a bright leading point.\n1. Normal attack — Anchor the Arcswift strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [bird-electric-arcswift-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Volt Lance [bird-electric-arcswift-volt-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Voltage Transfer [bird-electric-arcswift-voltage-transfer] — Give the release its own silhouette and longer accent than the primary skill. Show an amber resource ribbon from source to the selected ally (lowest-rage-ally).\n5. Volt Storm Crown [bird-electric-arcswift-volt-storm-crown] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/pets/bird-electric-arcswift\nRequirements: REQ-PET-bird-electric-arcswift (Arcswift (electric avian))\nPurpose: Arcswift · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-electric-arcswift\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-electric-arcswift.png → assets/creative/vfx/pets/bird-electric-arcswift/image.png\nPriority: P2",
-  "revision": "f2fa7585-3cbb-4865-bf6f-aacabcb99b2b",
-  "updatedAt": "2026-12-03T15:44:01.784Z",
-  "revisionHistory": [],
+  "prompt": "Create effects-only sprites for Arcswift. A-class Bird family Pet, presentation Power Class A, Electric, avian. Base form only. Visual material: branching current with a bright leading point.\n1. Normal attack — Anchor the Arcswift strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [bird-electric-arcswift-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Volt Lance [bird-electric-arcswift-volt-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Voltage Transfer [bird-electric-arcswift-voltage-transfer] — Give the release its own silhouette and longer accent than the primary skill. Show an amber resource ribbon from source to the selected ally (lowest-rage-ally).\n5. Volt Storm Crown [bird-electric-arcswift-volt-storm-crown] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — submit the art brief alone. Inspect pinned sources locally; external upload is outside this brief.\nAsset ID: vfx/pets/bird-electric-arcswift\nRequirements: REQ-PET-bird-electric-arcswift (Arcswift (electric avian))\nPurpose: Arcswift · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (local comparison only):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-electric-arcswift.png (asset pets/families/bird-electric-arcswift) — Arcswift approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-electric-arcswift\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-electric-arcswift.png → assets/creative/vfx/pets/bird-electric-arcswift/image.png\nPriority: P2",
+  "revision": "96a1ff0d-40b6-47b5-9161-068e5058c77d",
+  "updatedAt": "2026-12-03T15:47:03.069Z",
+  "revisionHistory": [
+    {
+      "revision": "f2fa7585-3cbb-4865-bf6f-aacabcb99b2b",
+      "updatedAt": "2026-12-03T15:44:01.784Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "a37d0cd1f3229799d3f06ae9d49217ba8b2382bea8aa37d2bf55c98b17951bfe",
+      "catalogPromptSha256": "a37d0cd1f3229799d3f06ae9d49217ba8b2382bea8aa37d2bf55c98b17951bfe",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "vfx",
     "mediaType": "image",
@@ -23,7 +36,15 @@
     "background": "straight alpha",
     "styleLock": null,
     "palette": [],
-    "references": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-electric-arcswift",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-electric-arcswift.png",
+        "sha256": "7c77e9e106350e2a542b45c4bf07cedf9514b85f1de57ba6e617ca01194de276",
+        "label": "Arcswift approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
     "workflowNotes": null,
     "checklist": [
       "Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.",
@@ -42,6 +63,7 @@
     "sourceFile": "bird-electric-arcswift.png",
     "destination": "assets/creative/vfx/pets/bird-electric-arcswift/image.png",
     "reuseJustification": null,
-    "presentationRole": "pet-combat-vfx"
+    "presentationRole": "pet-combat-vfx",
+    "referenceHandling": "local-comparison"
   }
 }

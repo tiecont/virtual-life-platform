@@ -1,0 +1,81 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Hạng S · Kỹ năng · anticipation",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a focused blade-light sweep for Saber · Hạng S, an inward gathering swell that stops just before the action, bright steel blade and taut gold wind. Transient: one legible onset. Duration: 350–800 ms. Layers: a focused blade-light sweep for Saber · Hạng S, an inward gathering swell that stops just before the action, bright steel blade and taut gold wind. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/saber/skill-anticipation\nRequirements: REQ-VFX-SABER-BENCHMARK\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-skill.png (asset reference/saber-skill) — saber-skill.png: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Gemini · standalone dry SFX export (capability pending)\nDuration: 350–800 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.\nAcceptance criteria:\n  - Audition in the dedicated private Saber timing scene.\n  - Trigger once: Kỹ năng anticipation marker in the private sheet choreography. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/saber/skill-anticipation/image.wav\nPriority: P0",
+  "revision": "08893d01-bc72-41e3-8ce0-df3ec71a4c16",
+  "updatedAt": "2026-12-03T15:48:11.577Z",
+  "revisionHistory": [
+    {
+      "revision": "47161477-0005-4976-8a44-61051d5aeb50",
+      "updatedAt": "2026-12-03T15:47:02.858Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "8e0519b78dd8297fc50f8811f56a3b7a33ac51e886b6170745c0deab0e4f2a1a",
+      "catalogPromptSha256": "8e0519b78dd8297fc50f8811f56a3b7a33ac51e886b6170745c0deab0e4f2a1a",
+      "mediaSha256": null
+    },
+    {
+      "revision": "bfcd63bf-8988-4d93-b51a-185bb44a946c",
+      "updatedAt": "2026-12-03T15:47:46.362Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "8e0519b78dd8297fc50f8811f56a3b7a33ac51e886b6170745c0deab0e4f2a1a",
+      "catalogPromptSha256": "8e0519b78dd8297fc50f8811f56a3b7a33ac51e886b6170745c0deab0e4f2a1a",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P0",
+    "provider": "Gemini · standalone dry SFX export (capability pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "350–800 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "reference/saber-skill",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-skill.png",
+        "sha256": "d3eabdbe947985c5aff91cfaf09dde56c6ce6d921b6ff2ee4b9796701bc3609b",
+        "label": "saber-skill.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Audition in the dedicated private Saber timing scene.",
+      "Trigger once: Kỹ năng anticipation marker in the private sheet choreography. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/saber-skill"
+    ],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Use the authorized Gemini standalone audio surface only after confirming dry SFX export. Keep pending if it produces music only. Flow footage is timing reference; an existing clean native audio track may be auditioned separately.",
+    "sourceFile": "skill-anticipation.wav",
+    "destination": "assets/creative/sfx/pet-cues/saber/skill-anticipation/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Verify that the authorized Gemini surface can export an isolated original sound, its reference permission and cost before submission.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

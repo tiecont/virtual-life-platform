@@ -9,10 +9,23 @@
     "note": null
   },
   "name": "Marivell · battle effects by move",
-  "prompt": "Create effects-only sprites for Marivell. Standard S collectible, presentation Power Class A, Water, radial. Base form only. Visual material: narrow water ribbon, specular crest and separate splash beads.\n1. Normal attack — Anchor the Marivell strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-water-marivell-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Tide Lance [pet-v31-water-marivell-tide-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Tidal Mending [pet-v31-water-marivell-tidal-mending] — Give the release its own silhouette and longer accent than the primary skill. Show an inward restorative bloom at the affected ally (allies).\n5. Tide Deep Current [pet-v31-water-marivell-tide-deep-current] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: vfx/pets/pet-v31-water-marivell\nRequirements: REQ-PET-pet-v31-water-marivell (Marivell (water radial))\nPurpose: Marivell · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/standard-s/marivell\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: pet-v31-water-marivell.png → assets/creative/vfx/pets/pet-v31-water-marivell/image.png\nPriority: P2",
-  "revision": "241fe462-6650-4a42-8059-b97866efcff9",
-  "updatedAt": "2026-12-03T15:44:01.718Z",
-  "revisionHistory": [],
+  "prompt": "Create effects-only sprites for Marivell. Standard S collectible, presentation Power Class A, Water, radial. Base form only. Visual material: narrow water ribbon, specular crest and separate splash beads.\n1. Normal attack — Anchor the Marivell strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-water-marivell-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Tide Lance [pet-v31-water-marivell-tide-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Tidal Mending [pet-v31-water-marivell-tidal-mending] — Give the release its own silhouette and longer accent than the primary skill. Show an inward restorative bloom at the affected ally (allies).\n5. Tide Deep Current [pet-v31-water-marivell-tide-deep-current] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — submit the art brief alone. Inspect pinned sources locally; external upload is outside this brief.\nAsset ID: vfx/pets/pet-v31-water-marivell\nRequirements: REQ-PET-pet-v31-water-marivell (Marivell (water radial))\nPurpose: Marivell · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (local comparison only):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-marivell.png (asset pets/standard-s/marivell) — Marivell approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/standard-s/marivell\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: pet-v31-water-marivell.png → assets/creative/vfx/pets/pet-v31-water-marivell/image.png\nPriority: P2",
+  "revision": "3efdabab-7497-4185-bd1f-687568f5f4d0",
+  "updatedAt": "2026-12-03T15:47:02.923Z",
+  "revisionHistory": [
+    {
+      "revision": "241fe462-6650-4a42-8059-b97866efcff9",
+      "updatedAt": "2026-12-03T15:44:01.718Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "af28f83a98b74728aed02cd79d37434ef2fad9b201172778e7420217edfc74a7",
+      "catalogPromptSha256": "af28f83a98b74728aed02cd79d37434ef2fad9b201172778e7420217edfc74a7",
+      "mediaSha256": null
+    }
+  ],
   "meta": {
     "category": "vfx",
     "mediaType": "image",
@@ -23,7 +36,15 @@
     "background": "straight alpha",
     "styleLock": null,
     "palette": [],
-    "references": [],
+    "references": [
+      {
+        "assetId": "pets/standard-s/marivell",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-marivell.png",
+        "sha256": "eb65756aed5a2a27b26655b30dea698fd93b8297cc28797049ec440bdd8f99e8",
+        "label": "Marivell approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
     "workflowNotes": null,
     "checklist": [
       "Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.",
@@ -42,6 +63,7 @@
     "sourceFile": "pet-v31-water-marivell.png",
     "destination": "assets/creative/vfx/pets/pet-v31-water-marivell/image.png",
     "reuseJustification": null,
-    "presentationRole": "pet-combat-vfx"
+    "presentationRole": "pet-combat-vfx",
+    "referenceHandling": "local-comparison"
   }
 }
