@@ -148,9 +148,9 @@
         },
         "workOrder": [
           {
-            "title": "1. Saber hạng S · mẫu chuẩn riêng tư",
-            "deliver": "Tạo master bằng Meshy theo hàng sản xuất 8769 rồi đưa chủ dự án duyệt. Giấu lưỡi khi standby, đánh thường, đỡ đòn và Invisible Air. Chỉ hiện trọn Excalibur trong Ultimate rồi giấu lại khi hồi thế.",
-            "evidence": "Standby Meshy R03 đã lên 8769, chỉ thấy chuôi và hộ thủ, giáp vai được khôi phục. Chờ chủ dự án duyệt trước các tư thế phụ thuộc. Ba bộ âm và phần dựng trong trận vẫn mở."
+            "title": "1. Saber–Stormdiadem · trận chuẩn riêng tư",
+            "deliver": "Chơi một trận hoàn chỉnh từ chọn Saber đến nhận kết quả máy chủ. Dùng một mặt sân Stormcoil liền mạch; đặt chân hai nhân vật bằng điểm neo trong game. Gom HP, Mana, Nộ và một thẻ Excalibur sát dưới bàn; kỹ năng khác kích hoạt theo ngọc. Giữ lưỡi ẩn ở standby, đánh thường, đỡ và Invisible Air; chỉ hiện trọn Excalibur trong Ultimate. Đối chiếu bố cục, đòn trúng, bàn nhường chỗ và mở lại với clip Pokiwar; duyệt riêng âm theo đòn và chuyển động nhân vật.",
+            "evidence": "Bản trình duyệt riêng 834556e87e0f8508b4aff3a31912097bbb397257 đã chơi ở 1280×720 và nhận kết quả thắng từ máy chủ tại revision trận 20. Saber còn 32 HP, Stormdiadem hết HP ở pha 2. Đã xác nhận đánh thường, Invisible Air, Excalibur và phản công có VFX riêng. Video, khung hình, nguồn Meshy và ảnh so sánh được giữ ở checkpoint G3-VL-179. Tư thế và hoạt ảnh Saber còn chờ chủ dự án duyệt. Foley thử từ Gemini đã lưu nguồn; từng cue cần được kiểm tra và gắn đúng đòn."
           },
           {
             "title": "2. Tidewren · kiểm chứng trong trận solo",
