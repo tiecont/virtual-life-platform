@@ -11613,6 +11613,26 @@
     },
     {
       "id": "VL-198",
+      "browserCommittedContact": {
+        "browserRevision": "de559894d3316a15b0b66f96404f3057823a5fdf",
+        "sandbox": "Private recruitment browser using published configuration 7db1bdd5…",
+        "verified": "Tidewren → Cinderquill, normal motion: opposing HP 735→422, caster and receiver motion, 0 board opacity at impact, board restored to 1 on recovery. Existing original Tide Lance audio played once. Reduced motion: stationary actors and board, readable target result. Confirmed Sword strike also exercised in reduced-motion run.",
+        "scope": "Committed receiver cues and sprite transforms. Distinct Tidewren projectile, impact artwork, counter choreography, final audio timing and co-op remain open.",
+        "evidence": {
+          "normal-motion.json": {
+            "path": "artifacts/rank-b-bellshade-20261203/committed-contact-batch/solo/normal-motion.json",
+            "sha256": "8859b22d0b5e1bcab5b0b9ddf1fbe925d37c91d7e198b6513f83ad935238116b"
+          },
+          "reduced-motion.json": {
+            "path": "artifacts/rank-b-bellshade-20261203/committed-contact-batch/solo/reduced-motion.json",
+            "sha256": "038386552084ecb591c6770367749f07d8e968ceee1a20ca4c1b7f1b09dd998a"
+          },
+          "tide-lance-contact-720.png": {
+            "path": "artifacts/rank-b-bellshade-20261203/committed-contact-batch/solo/tide-lance-contact-720.png",
+            "sha256": "6b8aa974e8d4b8cb78f4227f490bfeb71d814ee1dc4a05ca3495e714480f851c"
+          }
+        }
+      },
       "combatAudiovisualProduction": {
         "plan": "http://127.0.0.1:8769/gallery/mvp-pets/combat",
         "ownerDecision": "2026-12-03",
