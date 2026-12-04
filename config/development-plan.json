@@ -58,6 +58,15 @@
             "Sản xuất backdrop Cinder bằng Meshy theo prompt đã sửa trên 8769. Giữ sáng trên sàn và quanh nhân vật, điểm nhấn ở lửa, vùng giữa ít chi tiết. Mở rộng sang từng bản đồ sau khi xem trận mẫu.",
             "Dựng đủ lớp minh họa thẻ, status HUD, idle, charge/release, contact và recovery. So hình trước/sau trong trận và trong giảm chuyển động. QA co-op, 1080p và chữ Việt trước khi đóng gate."
           ],
+          "referenceMatchAcceptance": {
+            "firstMatch": "Tidewren–Cinderquill ở 720p, từ chọn ô tới nhận kết quả và trở lại lượt. So trên cùng góc máy với các mốc board, đòn nước, phản công và hồi thế trong bộ clip.",
+            "criteria": [
+              "Hai Pet đặt chân đúng địa hình, tỷ lệ đủ lớn để thấy hướng và tư thế. Nền có vùng được chiếu sáng, màu có điểm nhấn riêng của Aetheria. HUD và bốn thẻ kỹ năng nằm trong khung.",
+              "Cả đòn thường, skill, đòn địch và Ultimate đều đọc được điểm bắt đầu, nơi chạm và phản ứng. Nhìn và nghe được sự khác nhau giữa các mức lực.",
+              "Bàn trả quyền nhập đúng lúc, ô và số rõ khi rơi lấp, âm thanh có nguồn đúng sự kiện và hình giữ được mốc cần thiết ở chế độ giảm chuyển động."
+            ],
+            "decision": "Đánh giá từng tiêu chí bằng trận ghi thật. Chỉ nhân rộng mẫu đã qua review. Giữ thiết kế, hình và âm thanh nguyên bản của Aetheria."
+          },
           "cinderR01": {
             "dashboard": "http://127.0.0.1:8769/?asset=maps%2Fcinder-terraces-battle-backdrop",
             "candidate": "Cinder R01 got the volcanic identity and contains no visible UI or characters.",
