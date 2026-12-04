@@ -11726,7 +11726,7 @@
       "manualSaberProduction": {
         "status": "Meshy R03 concealed standby is uploaded and awaiting owner review",
         "standbyTask": "01a240e5-c05b-71ef-a38c-57398d5509f0",
-        "standbySha256": "69690081a29809c7185366f098f57fa33cb3ff43c99f69d2acd02f389cc8f44f",
+        "standbySha256": "760777a804094f57d566762543a3e1c400cd9a96f05f3de93b005aa139d3e3d3",
         "dashboard": "http://localhost:8769/?collection=saber",
         "imageRoute": "Meshy image generation, preferably Meshy MCP. Preserve attribution for existing sources.",
         "scope": "Private Saber visual benchmark under owner review. Conceal the physical blade during standby, normal, guard and Invisible Air. Reveal it only during the Excalibur Ultimate and conceal it again at recovery.",
