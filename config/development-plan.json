@@ -72,8 +72,8 @@
         "workOrder": [
           {
             "title": "1. Saber hạng S · mẫu chuẩn riêng tư",
-            "deliver": "Dựng đánh thường, kỹ năng và tuyệt kỹ từ bộ hình chủ dự án đã gửi. Duyệt đường kiếm, lực chạm, lớp phản ứng mục tiêu và bộ âm riêng của từng đòn ở kích thước chơi.",
-            "evidence": "Đã có sheet động tác và lớp tia, va chạm, hạt tàn để xem thử trên 8769. Ba bộ âm Saber và trận đấu sử dụng chúng còn chờ sản xuất, tích hợp và duyệt."
+            "deliver": "Chủ dự án tự tạo và chọn master theo hàng sản xuất thủ công. Giấu lưỡi khi standby, đánh thường, đỡ đòn và Invisible Air. Chỉ hiện trọn Excalibur trong Ultimate rồi giấu lại khi hồi thế.",
+            "evidence": "Các sheet cũ và lớp tia, va chạm, hạt tàn vẫn là tư liệu riêng. Saber và các master thay thế đang chờ chủ dự án chọn, ba bộ âm và phần dựng trong trận vẫn mở."
           },
           {
             "title": "2. Tidewren · kiểm chứng trong trận solo",
@@ -11688,6 +11688,13 @@
             "sha256": "a9ca3ae85b910a4e911688e55080ffac1905e8effaf355548259579552a7dbd0"
           }
         }
+      },
+      "manualSaberProduction": {
+        "status": "Awaiting owner-generated candidates and review",
+        "dashboard": "http://localhost:8769/?collection=saber",
+        "scope": "Private Saber visual benchmark under owner review. Conceal the physical blade during standby, normal, guard and Invisible Air. Reveal it only during the Excalibur Ultimate and conceal it again at recovery.",
+        "first": "pets/saber-manual/standby",
+        "ownerMedia": "12 manual image jobs and 3 optional Flow motion studies. Agent processing, animation, VFX, audio and integration follow reviewed source."
       },
       "privateSaberSourceDelivery": {
         "sourceRevision": "c5b2a2f92a14e86925c5fa586738166bf56c3ef8",

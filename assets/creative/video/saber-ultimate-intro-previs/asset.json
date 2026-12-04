@@ -8,10 +8,10 @@
     "at": null,
     "note": null
   },
-  "name": "Rank S Saber Ultimate intro (private motion study)",
-  "prompt": "Create one silent private Aetheria animation timing study using the exact attached Saber benchmark identity. Fixed three-quarter camera. Start from the matching left-ground standby frame. From 0–2 s lift the sword and hold the silhouette. From 2–4 s gather a narrow sacred gold vortex behind the blade with clear face and hands. From 4–5 s release a thin directed beam toward the right contact anchor. At 5 s show one compact impact accent, then settle and return to the initial readable pose by 8 s. Keep the middle board rectangle and HUD zones free of opaque effects. No cuts, captions, damage numbers, baked board, camera shake, extra actors, or commercial use.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Google Flow conversation.\nAsset ID: video/saber-ultimate-intro-previs\nRequirements: REQ-VFX-SABER-BENCHMARK (Rank S Saber private motion and Sacred Gold effects)\nPurpose: Rank S Saber Ultimate intro (private motion study) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Google Flow / video\nUse Google Flow with the listed stills. This is a private motion study. Keep its unmodified video master; the target resolution and trim below are local delivery specs.\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png (asset reference/saber-master-frame) — Internal Saber identity master: Exact benchmark face, armor, cape and sword\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — Internal Ultimate study: Charge and contact silhouettes\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Combat composition: Landing, board and opponent anchors\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/saber-master-frame\n  - reference/saber-ultimate\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080 24fps · 8 seconds\nTechnical output: One 8 s 16:9 silent video. Deliver an unmodified original and a private 1080p H.264 review copy.\nBackground / alpha: not applicable\nProcessing after download: Keep source and extract frames at 0, 2, 4, 5 and 8 seconds. Compare to the reference silhouette and isolate timings from the footage for runtime choreography. Reduced-motion review uses the 2 s pose and a static target ring.\nAcceptance criteria:\n  - Exact internal identity and clear five-beat timing.\n  - Board zone remains legible at 720p and there is no fan-facing inclusion.\nReject if: A wrong identity, a redesign or palette drift from the approved master, missing or misordered action phases, a wrong grid or background, overlapping cell boundaries, baked-in text or UI, watermark, third-party logo, or unreadable silhouettes at the stated runtime size.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: saber-ultimate-intro-previs.mp4 → assets/creative/video/saber-ultimate-intro-previs/image.mp4\nPriority: P3",
-  "revision": "e9a6c790-8e8b-43ac-adb3-4dfb03a4aad2",
-  "updatedAt": "2026-12-03T15:47:02.849Z",
+  "name": "Saber · Flow · nhịp Ultimate Excalibur",
+  "prompt": "Study the Ultimate progression. Begin with concealed low-ready. Dissolve Invisible Air before revealing the entire physical sword. Make one shallow camera push at reveal, lift for charge, then return to the fixed battle framing for a decisive screen-right release and compact impact on an empty offset target mark. Dissipate the light, let the actor recover and finish on the opening framing.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: approved isolated physical Excalibur for exact weapon construction during reveal.\nReference 3: approved anticipation, air release and hand-aligned full reveal.\nReference 4: approved charge, release, follow-through and final concealed standby.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nThe sword is fully hidden before reveal, exactly one complete physical Excalibur is visible from reveal through follow-through, and it is fully hidden after recovery. Keep the body, weapon and golden emission visually distinct.\n\n16:9 framing. One silent uninterrupted timing take, roughly 5–8 seconds starting and ending on a stable pose. Leave full body and weapon clearance. Dark neutral stage, no HUD, board, enemy artwork, captions, logos, trails across the face, or camera shake.",
+  "revision": "3bd215fe-1de9-415b-8cd1-c0b158a66456",
+  "updatedAt": "2026-12-04T03:13:17.584Z",
   "revisionHistory": [
     {
       "revision": "15b63ca0-a23e-418d-b3dd-81db80a24517",
@@ -48,59 +48,100 @@
       "promptSha256": "df00c29e79348dca577ec22f245ce6c1b12f41addf3dbe67c90d6c1a1ef95118",
       "catalogPromptSha256": "df00c29e79348dca577ec22f245ce6c1b12f41addf3dbe67c90d6c1a1ef95118",
       "mediaSha256": null
+    },
+    {
+      "revision": "e9a6c790-8e8b-43ac-adb3-4dfb03a4aad2",
+      "updatedAt": "2026-12-03T15:47:02.849Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3a7589a89adea0e251e3150699931a4c1424ea3d172812bee38b1ab7b0384c66",
+      "catalogPromptSha256": "3a7589a89adea0e251e3150699931a4c1424ea3d172812bee38b1ab7b0384c66",
+      "mediaSha256": null
+    },
+    {
+      "revision": "34126f61-c709-4213-beec-8278b4862332",
+      "updatedAt": "2026-12-04T03:12:35.201Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "40955b216e4b9312d33c73a6be4246303d87736620970d2833b0014f1df1b876",
+      "catalogPromptSha256": "40955b216e4b9312d33c73a6be4246303d87736620970d2833b0014f1df1b876",
+      "mediaSha256": null
     }
   ],
   "meta": {
     "category": "video",
     "mediaType": "video",
-    "priority": "P3",
-    "provider": "Google Flow",
+    "priority": "P1",
+    "provider": "Google Flow · Image-to-Video / Frames",
     "aspectRatio": "16:9",
-    "resolution": "1920x1080 24fps",
-    "duration": "8 seconds",
+    "resolution": "1920×1080, 24 fps",
+    "background": "Nền tối trung tính",
     "styleLock": null,
     "palette": [],
     "references": [
       {
-        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
-        "label": "Internal Saber identity master",
-        "role": "Exact benchmark face, armor, cape and sword",
-        "assetId": "reference/saber-master-frame"
+        "assetId": "pets/saber-manual/standby",
+        "path": "assets/creative/pets/saber-manual/standby/image.png",
+        "label": "Standby đã duyệt",
+        "role": "Chuẩn gương mặt, giáp, góc máy, chiều cao, pivot và cách cầm kiếm ẩn.",
+        "library": true
       },
       {
-        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
-        "label": "Internal Ultimate study",
-        "role": "Charge and contact silhouettes",
-        "assetId": "reference/saber-ultimate"
+        "assetId": "pets/saber-manual/physical-excalibur",
+        "path": "assets/creative/pets/saber-manual/physical-excalibur/image.png",
+        "label": "Excalibur tách nền đã duyệt",
+        "role": "Khớp chính xác cán, hộ thủ và lưỡi trong pha hiện kiếm.",
+        "library": true
       },
       {
-        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
-        "label": "Combat composition",
-        "role": "Landing, board and opponent anchors",
-        "assetId": "reference/combat-composition"
+        "assetId": "pets/saber-manual/ultimate-reveal",
+        "path": "assets/creative/pets/saber-manual/ultimate-reveal/image.png",
+        "label": "Tư thế mở Ultimate đã duyệt",
+        "role": "Mốc chuyển từ giấu lưỡi sang hiện Excalibur.",
+        "library": true
+      },
+      {
+        "assetId": "pets/saber-manual/ultimate-release",
+        "path": "assets/creative/pets/saber-manual/ultimate-release/image.png",
+        "label": "Tư thế phóng Ultimate đã duyệt",
+        "role": "Hướng vung, điểm phóng và mốc trở lại kiếm ẩn.",
+        "library": true
       }
     ],
-    "workflowNotes": null,
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
     "checklist": [
-      "Exact internal identity and clear five-beat timing.",
-      "Board zone remains legible at 720p and there is no fan-facing inclusion."
+      "Đúng thứ tự nhịp và trạng thái kiếm. Danh tính, tay, tỷ lệ và hướng nhìn ổn định."
     ],
     "requirementIds": [
       "REQ-VFX-SABER-BENCHMARK"
     ],
     "requirement": "REQ-VFX",
     "dependsOn": [
-      "reference/saber-master-frame",
-      "reference/saber-ultimate",
-      "reference/combat-composition"
+      "pets/saber-manual/standby",
+      "pets/saber-manual/physical-excalibur",
+      "pets/saber-manual/ultimate-reveal",
+      "pets/saber-manual/ultimate-release"
     ],
     "productionStatus": "optional-enhancement",
-    "outputContract": "One 8 s 16:9 silent video. Deliver an unmodified original and a private 1080p H.264 review copy.",
-    "processing": "Keep source and extract frames at 0, 2, 4, 5 and 8 seconds. Compare to the reference silhouette and isolate timings from the footage for runtime choreography. Reduced-motion review uses the 2 s pose and a static target ring.",
+    "outputContract": "MP4 ngang, một take liên tục, bản xuất gốc để tham chiếu nhịp.",
+    "processing": "Agent lấy mốc nhịp từ bản gốc và đối chiếu bản dựng trong game.",
     "sourceFile": "saber-ultimate-intro-previs.mp4",
     "destination": "assets/creative/video/saber-ultimate-intro-previs/image.mp4",
     "reuseJustification": null,
-    "statusNote": "Use the retained private timing study. Commission a further silent previs only for a specifically requested unresolved motion question.",
-    "presentationRole": "internal-motion-previs-only"
+    "saberManual": {
+      "stage": "F",
+      "stageName": "Tham chiếu chuyển động tùy chọn",
+      "order": 15,
+      "purpose": "Thử nhịp hiện kiếm, nhấn va chạm và trở lại bố cục chiến đấu.",
+      "assignment": "OWNER_VIDEO_GENERATION",
+      "correction": "Reshoot only the broken motion segment. Match body and hand continuity across the adjacent keyframes and recover to the supplied concealed standby without a hard cut."
+    },
+    "rejection": "Cắt cảnh sai nhịp, đổi mặt/giáp, lộ kiếm sai giai đoạn, thiếu hồi thế."
   }
 }

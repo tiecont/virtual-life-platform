@@ -1,0 +1,81 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Idle · hai tư thế thở",
+  "prompt": "Draw two equally sized cells left to right: (1) relaxed low-ready with gaze forward and rear heel rooted; (2) a small inhale, with the chest lifting, cloth settling outward slightly and the grip and feet still locked. The two poses should loop with minimal interpolation.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: old neutral stance and cape silhouette; ignore visible blade.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nInvisible Air conceals the entire physical blade, including its edge, tip, outline, shadow and reflection. Retain only the established grip and visible hilt. The hands must imply a continuous invisible sword axis. No gold emission, substitute blade or solid wind silhouette.\n\n3:2 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
+  "revision": "96d41cb0-3aef-498b-8d91-f8e91e4f7ace",
+  "updatedAt": "2026-12-04T03:13:17.548Z",
+  "revisionHistory": [
+    {
+      "revision": "9ce2d0a2-e262-48dd-af25-109a4e4ee543",
+      "updatedAt": "2026-12-04T03:12:35.181Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "32232bdcd228c67ffa092ba3ff8dc3a3d5654a3ebc8d2a0057dd42760a911db4",
+      "catalogPromptSha256": "32232bdcd228c67ffa092ba3ff8dc3a3d5654a3ebc8d2a0057dd42760a911db4",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "aspectRatio": "3:2",
+    "resolution": "1536×1024",
+    "background": "Nền trong suốt",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/saber-manual/standby",
+        "path": "assets/creative/pets/saber-manual/standby/image.png",
+        "label": "Standby đã duyệt",
+        "role": "Chuẩn gương mặt, giáp, góc máy, chiều cao, pivot và cách cầm kiếm ẩn.",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+        "label": "Sheet đứng cũ",
+        "role": "Chỉ lấy góc máy, tỷ lệ và trọng tâm. Bỏ kiếm đang lộ.",
+        "sha256": "30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c"
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Hai tư thế chuyển êm, chân và tay không trượt."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "pets/saber-manual/standby"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 3:2. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "idle.png",
+    "destination": "assets/creative/pets/saber-manual/idle/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "B",
+      "stageName": "Tư thế đánh thường",
+      "order": 3,
+      "purpose": "Tạo hai điểm đầu và cuối nhịp thở với chân cắm đất.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Restore the supplied three-quarter camera, common ground pivot and full silhouette with 10% clearance. Remove any baked scenery. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose."
+    },
+    "rejection": "Lộ lưỡi kiếm, lệch định danh hoặc pivot, mất nhịp chuyển động, thừa hiệu ứng, cắt tay/chân."
+  }
+}

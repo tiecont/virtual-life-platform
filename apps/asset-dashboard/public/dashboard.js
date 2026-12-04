@@ -12,6 +12,7 @@ let library = { assets: [], folders: [''] };
 let selected = null;
 let initialized = false;
 let copyTimer = null;
+const saberCollection = new URL(window.location.href).searchParams.get('collection') === 'saber';
 
 const endpoint = (route, path) => route + '?' + new URLSearchParams({ path });
 const stateLabels = { synced: 'Đã xác minh trên S3', pending: 'Chờ đồng bộ S3', missing: 'Thiếu tệp ảnh' };
@@ -43,7 +44,8 @@ function productionState(asset) {
 }
 
 function assetEntries() {
-  return [...library.assets, ...(library.reuse ?? [])];
+  return saberCollection ? library.assets.filter(asset => asset.meta?.saberManual)
+    : [...library.assets, ...(library.reuse ?? [])];
 }
 
 function setAssetBookmark(path = null) {
@@ -109,6 +111,43 @@ function populateFolderFilter() {
   folderFilter.value = [...counts.keys()].includes(previous) ? previous : '';
 }
 
+function renderSaberCollection() {
+  const panel = byId('saber-collection');
+  const review = library.saberManual;
+  if (!saberCollection || !review) return;
+  panel.hidden = false;
+  const images = library.assets.filter(asset => asset.meta?.saberManual?.assignment === 'OWNER_IMAGE_GENERATION').length;
+  const videos = assetEntries().length - images;
+  byId('saber-summary').textContent = `${images} mục ảnh · ${videos} video tham khảo tùy chọn. Bắt đầu với standby giấu kiếm.`;
+  byId('saber-reuse').replaceChildren(...review.reuse.map(({id, note}) => {
+    const reference = library.reuse.find(asset => asset.id === id);
+    const item = document.createElement('li');
+    if (reference?.available && !reference.sourceChanged) {
+      const link = document.createElement('a');
+      link.href = endpoint('/api/reference', reference.referencePath) + '&sha=' + reference.sourceSha256;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = reference.name;
+      item.append(link);
+    } else {
+      item.textContent = (reference?.name ?? id) + ' · Chưa có tệp khớp';
+    }
+    const description = document.createElement('p');
+    description.textContent = note;
+    item.append(description);
+    return item;
+  }));
+  byId('saber-technical').replaceChildren(...review.technical.map(task => {
+    const item = document.createElement('li');
+    const name = document.createElement('strong');
+    name.textContent = task.name;
+    const description = document.createElement('p');
+    description.textContent = task.assignment + ' · ' + task.work;
+    item.append(name, description);
+    return item;
+  }));
+}
+
 function renderList() {
   const query = byId('search').value.trim().toLowerCase();
   const folder = folderFilter.value;
@@ -127,12 +166,13 @@ function renderList() {
     return haystack.includes(query);
   });
 
-  const order = asset => asset.order ?? (asset.kind === 'reuse' ? 0 : 99999);
+  const order = asset => asset.meta?.saberManual?.order ?? asset.order ?? (asset.kind === 'reuse' ? 0 : 99999);
   items.sort((a, b) => order(a) - order(b) || a.path.localeCompare(b.path));
 
   byId('list-count').textContent = `Hiển thị ${items.length} / ${assetEntries().length} asset`;
 
-  byId('asset-list').replaceChildren(...items.map(asset => {
+  let lastStage;
+  byId('asset-list').replaceChildren(...items.flatMap(asset => {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
@@ -159,7 +199,13 @@ function renderList() {
     button.append(header, sub);
     button.onclick = () => edit(asset);
     item.append(button);
-    return item;
+    const manual = asset.meta?.saberManual;
+    if (!saberCollection || manual.stage === lastStage) return [item];
+    lastStage = manual.stage;
+    const heading = document.createElement('li');
+    heading.className = 'meta-label';
+    heading.textContent = manual.stage + ' · ' + manual.stageName;
+    return [heading, item];
   }));
 
   if (!items.length) {
@@ -230,15 +276,27 @@ function renderMeta(asset) {
     return chip;
   }));
 
-  const refs = Array.isArray(meta.references)
-    ? meta.references.filter(ref => typeof ref?.path === 'string' && validRefPath.test(ref.path) && !ref.path.includes('..'))
+  const manual = meta.saberManual;
+  byId('manual-job').hidden = !manual;
+  if (manual) {
+    byId('manual-purpose').textContent = manual.purpose;
+    byId('manual-output').textContent = [meta.outputContract, 'Tên file ' + meta.sourceFile, 'Lưu tại ' + meta.destination].join(' · ');
+    byId('manual-rejection').textContent = 'Cần sửa nếu ' + meta.rejection;
+    byId('manual-correction').value = manual.correction;
+    byId('copy-correction').disabled = Boolean(asset.hasInputs && !asset.inputVersions);
+  }
+  const entries = asset.previewReferences ?? meta.references;
+  const refs = Array.isArray(entries)
+    ? entries.filter(ref => typeof ref?.path === 'string' && validRefPath.test(ref.path) && !ref.path.includes('..'))
     : [];
   byId('meta-refs-wrap').hidden = !refs.length;
-  byId('meta-refs').replaceChildren(...refs.map(ref => {
+  byId('meta-refs').replaceChildren(...refs.map((ref, index) => {
     const input = asset.inputVersions?.references.find(entry => ref.assetId ? entry.assetId === ref.assetId : entry.path === ref.path);
     const referencePath = input?.path ?? ref.path;
     let archiveUrl = referencePath.startsWith('assets/creative/') ? endpoint('/api/image', ref.assetId) : endpoint('/api/reference', referencePath);
-    if (input) archiveUrl += '&sha=' + input.sha256;
+    const pinnedHash = input?.sha256 ?? ref.sha256;
+    if (pinnedHash) archiveUrl += '&sha=' + pinnedHash;
+    const previewAvailable = !ref.unavailable && (!manual || !ref.assetId || Boolean(pinnedHash));
     const card = document.createElement('div');
     card.className = 'ref-card';
 
@@ -247,7 +305,7 @@ function renderMeta(asset) {
     thumbLink.target = '_blank';
     thumbLink.rel = 'noopener noreferrer';
     const img = document.createElement('img');
-    img.src = archiveUrl;
+    if (previewAvailable) img.src = archiveUrl;
     img.alt = ref.label || ref.path;
     img.loading = 'lazy';
     thumbLink.append(img);
@@ -255,9 +313,10 @@ function renderMeta(asset) {
     const body = document.createElement('div');
     body.className = 'ref-info';
     const title = document.createElement('strong');
-    title.textContent = ref.label || ref.path.split('/').pop();
+    title.textContent = (manual ? (index + 1) + '. ' : '') + (ref.label || ref.path.split('/').pop());
     const role = document.createElement('span');
-    role.textContent = ref.role || ref.path;
+    role.textContent = (ref.role || ref.path) + (ref.candidate ? ' · Bản tải lên đang chờ duyệt.' : '');
+    if (!previewAvailable) role.textContent += ref.assetId ? ' · Chờ tệp từ mục phụ thuộc.' : ' · Thiếu tệp khớp.';
     const links = document.createElement('div');
     links.className = 'ref-links';
     const view = document.createElement('a');
@@ -269,10 +328,17 @@ function renderMeta(asset) {
     dl.href = archiveUrl;
     dl.download = ref.path.split('/').pop();
     dl.textContent = 'Tải ảnh';
-    links.append(view, dl);
+    if (previewAvailable) links.append(view, dl);
+    else if (ref.assetId) {
+      const job = document.createElement('a');
+      job.href = '/?' + new URLSearchParams({collection: 'saber', asset: ref.assetId});
+      job.textContent = 'Mở mục phụ thuộc';
+      links.append(job);
+    }
     body.append(title, role, links);
 
-    card.append(thumbLink, body);
+    if (previewAvailable) card.append(thumbLink);
+    card.append(body);
     return card;
   }));
 
@@ -310,6 +376,7 @@ async function refresh(folder = folderPicker.value) {
   folderPicker.replaceChildren(...library.folders.map(value => new Option(value || 'assets/creative', value)));
   folderPicker.value = library.folders.includes(folder) ? folder : '';
   populateFolderFilter();
+  renderSaberCollection();
   renderList();
   if (!initialized && !selected) {
     initialized = true;
@@ -317,15 +384,21 @@ async function refresh(folder = folderPicker.value) {
     const requested = new URL(window.location.href).searchParams.get('asset');
     const asset = assets.find(entry => entry.path === requested);
     if (!asset) setAssetBookmark();
-    edit(asset ?? library.assets[0] ?? assets[0], false);
+    const first = saberCollection ? assets.find(item => item.meta.saberManual.order === 1) : library.assets[0] ?? assets[0];
+    edit(asset ?? first, false);
   }
+}
+
+function waitingForManualInputs(asset) {
+  return Boolean(asset?.meta?.saberManual && asset.hasInputs && !asset.inputVersions);
 }
 
 function renderProviderRouting(asset, reviewOnly) {
   const mediaType = asset?.meta?.mediaType;
   const status = asset ? productionState(asset) : '';
   const generationRoute = asset && !reviewOnly && status !== 'reused' && !status.startsWith('paused-');
-  const imageGuide = generationRoute && mediaType === 'image';
+  const manual = asset?.meta?.saberManual;
+  const imageGuide = generationRoute && mediaType === 'image' && !manual;
   const guide = byId('image-provider-guide');
   guide.hidden = !imageGuide;
   const prompt = byId('prompt');
@@ -333,8 +406,9 @@ function renderProviderRouting(asset, reviewOnly) {
   else prompt.removeAttribute('aria-describedby');
 
   const canInspectAudioTool = mediaType === 'audio' && status === 'blocked-provider-capability';
-  const routes = generationRoute && (!status.startsWith('blocked-') || canInspectAudioTool)
-    ? providerRoutes.get(mediaType) ?? [] : [];
+  const routes = !generationRoute || (status.startsWith('blocked-') && !canInspectAudioTool) ? []
+    : manual && mediaType === 'image' ? [['Gemini Image', 'https://gemini.google.com/']]
+    : providerRoutes.get(mediaType) ?? [];
   const links = byId('provider-links');
   links.hidden = !routes.length;
   links.replaceChildren(...routes.map(([label, href]) => {
@@ -371,7 +445,10 @@ function edit(asset = null, updateBookmark = true) {
   byId('baseline-wrap').hidden = !asset?.baselinePrompt || asset.baselinePrompt === asset.prompt;
   byId('baseline-prompt').value = asset?.baselinePrompt ?? '';
   byId('copy').hidden = reviewOnly || Boolean(asset?.hasInputs && !asset.inputVersions);
-  byId('image-hint').textContent = 'PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB';
+  const waitingForInputs = waitingForManualInputs(asset);
+  byId('image').disabled = waitingForInputs;
+  byId('image-hint').textContent = waitingForInputs ? 'Lưu nguồn và duyệt các mục phụ thuộc trước khi tải bản tạo.'
+    : 'PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB';
   byId('image-path').textContent = asset?.referencePath ?? image?.path ?? asset?.meta?.destination ?? '';
   byId('s3-key').textContent = image ? stateLabels[image.status] + (image.s3Key ? ' · ' + image.s3Key : '') : '';
   byId('asset-note').textContent = asset?.notes ?? '';
@@ -509,9 +586,23 @@ byId('copy').onclick = async () => {
   }
 };
 
+byId('copy-correction').onclick = async () => {
+  if (!selected?.inputVersions) return;
+  const correction = byId('manual-correction');
+  localStorage.setItem(inputKey(selected), JSON.stringify(selected.inputVersions));
+  try {
+    await navigator.clipboard.writeText(correction.value);
+    message('Đã sao chép prompt sửa.');
+  } catch {
+    correction.select();
+    message('Prompt sửa đã được chọn. Dùng Ctrl+C để sao chép.');
+  }
+};
+
 function busy(value) {
   for (const control of document.querySelectorAll('#asset-form input, #asset-form textarea, #asset-form select, #asset-form button, #create, .asset-item')) {
-    control.disabled = value || (control.id === 'asset-id' && !!selected);
+    control.disabled = value || (control.id === 'asset-id' && !!selected) ||
+      (control.id === 'image' && waitingForManualInputs(selected));
   }
 }
 

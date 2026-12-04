@@ -15,6 +15,7 @@
  *
  * The compiler updates the baseline and preserves owner overrides, media and reviews.
  */
+import { saberManualJobs, saberManualReview } from './saber-manual-catalog.mjs';
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
@@ -310,6 +311,7 @@ function addJob(job) {
     presentationRole: job.presentationRole,
     atlasQualification: job.atlasQualification,
     reuseCandidate: job.reuseCandidate,
+    saberManual: job.saberManual,
   };
   for (const requirementId of record.requirementIds) bind(requirementId, record.id);
   jobs.push(record);
@@ -2153,21 +2155,6 @@ async function buildSfx() {
 // ---------------------------------------------------------------------------
 
 async function buildVideo() {
-  const saberMaster = await archiveRef('01_REFERENCES/owner-saber/saber-master-frame.png', 'Internal Saber identity master', 'Exact benchmark face, armor, cape and sword', 'reference/saber-master-frame');
-  addJob({
-    id: 'video/saber-ultimate-intro-previs',
-    presentationRole: 'internal-motion-previs-only',
-    name: 'Rank S Saber Ultimate intro (private motion study)',
-    category: 'video', mediaType: 'video', priority: 'P3', status: 'optional-enhancement',
-    statusNote: 'Use the retained private timing study. Commission a further silent previs only for a specifically requested unresolved motion question.', requirementIds: ['REQ-VFX-SABER-BENCHMARK'],
-    references: [saberMaster, await archiveRef('01_REFERENCES/owner-saber/saber-ultimate.png', 'Internal Ultimate study', 'Charge and contact silhouettes', 'reference/saber-ultimate'),
-      await archiveRef('01_REFERENCES/owner-saber/master-combat.png', 'Combat composition', 'Landing, board and opponent anchors', 'reference/combat-composition')],
-    aspectRatio: '16:9', resolution: '1920x1080 24fps', duration: '8 seconds',
-    art: 'Create one silent private Aetheria animation timing study using the exact attached Saber benchmark identity. Fixed three-quarter camera. Start from the matching left-ground standby frame. From 0–2 s lift the sword and hold the silhouette. From 2–4 s gather a narrow sacred gold vortex behind the blade with clear face and hands. From 4–5 s release a thin directed beam toward the right contact anchor. At 5 s show one compact impact accent, then settle and return to the initial readable pose by 8 s. Keep the middle board rectangle and HUD zones free of opaque effects. No cuts, captions, damage numbers, baked board, camera shake, extra actors, or commercial use.',
-    outputContract: 'One 8 s 16:9 silent video. Deliver an unmodified original and a private 1080p H.264 review copy.',
-    processing: 'Keep source and extract frames at 0, 2, 4, 5 and 8 seconds. Compare to the reference silhouette and isolate timings from the footage for runtime choreography. Reduced-motion review uses the 2 s pose and a static target ring.',
-    acceptance: ['Exact internal identity and clear five-beat timing.', 'Board zone remains legible at 720p and there is no fan-facing inclusion.'],
-  });
   const previs = [
     ['video/gold-ultimate-beam-previs', 'Sacred Gold beam release previs (internal benchmark)', 'REQ-VFX-SABER-BENCHMARK', 'P3'],
     ['video/gold-vortex-and-charge-previs', 'Sacred Gold vortex and charge previs (internal benchmark)', 'REQ-VFX-SABER-BENCHMARK', 'P3'],
@@ -2230,9 +2217,9 @@ const slotPhases = {
   fireZone: 'Tint the board while the committed Fire Zone is active. Place damage accents only at the affected Boss on confirmed ticks.',
 };
 const saberMoves = [
-  {slot: 'normal', label: 'Đánh thường', source: 'reference/saber-nomal-attack', direction: 'Sword-edge glint, short slash arc, compact contact and clear recovery.'},
-  {slot: 'skill', label: 'Kỹ năng', source: 'reference/saber-skill', direction: 'Follow the skill sheet’s sword pose and release direction. Keep charge, slash and contact distinct.'},
-  {slot: 'ultimate', label: 'Tuyệt kỹ', source: 'reference/saber-ultimate', direction: 'Gather the open-centre vortex around the blade, release the directed beam, then break the contact burst into motes. Use the private timing study for the 5.22 s release.'},
+  {slot: 'normal', label: 'Đánh thường', source: 'reference/saber-nomal-attack', direction: 'Conceal the physical blade; use subtle pale wind pressure, compact contact and clear recovery.'},
+  {slot: 'skill', label: 'Kỹ năng', source: 'reference/saber-skill', direction: 'Keep the blade concealed. Use the older poses only for movement; separate white-blue wind compression, release and contact.'},
+  {slot: 'ultimate', label: 'Tuyệt kỹ', source: 'reference/saber-ultimate', direction: 'Start concealed, dissipate Invisible Air, reveal the complete weapon, charge and release in distinct beats, then return to concealment.'},
 ];
 
 const audioProvider = 'Google Flow · Mondo Sónico dry SFX stem (export trial pending)';
@@ -2340,7 +2327,10 @@ function combatMediaJobs(entry, dependencies, requirementIds, status, priority) 
   configureAudio(entry, requirementIds, priority, status === 'paused-owner-direction', references);
   const common = {dependsOn: dependencies, requirementIds, status, priority};
   const visual = addJob({
-    ...common, id: 'vfx/pets/' + petId, name: name + ' · battle effects by move', category: 'vfx',
+    ...common, ...(petId === 'saber' ? {
+      status: 'blocked-owner-decision',
+      statusNote: 'Private technical planning record. Follow the manual Saber collection for creative masters, then compose effects from the selected originals.',
+    } : {}), id: 'vfx/pets/' + petId, name: name + ' · battle effects by move', category: 'vfx',
     provider: 'Gemini Image', presentationRole: 'pet-combat-vfx', references, referenceHandling: 'local-comparison',
     resolution: '1536x' + (256 * moves.length), aspectRatio: '6:' + moves.length, background: 'straight alpha',
     art: 'Create effects-only sprites for ' + name + '. ' + entry.scope + ' Visual material: ' + visualMaterial + '.\n' + sequence +
@@ -2617,7 +2607,7 @@ function addRuntimeRequirements() {
 // ---------------------------------------------------------------------------
 
 function composePrompt(job) {
-  if (job.referenceHandling === 'local-review-only') return job.art;
+  if (job.saberManual || job.referenceHandling === 'local-review-only') return job.art;
   if (job.status === MISSING_IDENTITY) {
     return [job.statusNote, 'Gallery: ' + GALLERY, job.ownerDecision, 'Shared morphology and prior drafts are insufficient for named identity production.'].join('\n');
   }
@@ -2710,7 +2700,13 @@ function validate() {
       const routeMarkers = job.status === 'reuse-only' ? ['REUSE CONTRACT', 'Source:', 'Audition:']
         : job.mediaType === 'audio' ? ['PRODUCTION CONTRACT', 'Technical output:', 'Duration:']
         : ['PRODUCTION CONTRACT', job.referenceHandling === 'local-comparison' ? 'References (local comparison only)' : 'References (attach exactly these'];
-      if (job.referenceHandling === 'local-review-only') {
+      if (job.saberManual) {
+        const expectedKind = job.mediaType === 'video' ? 'OWNER_VIDEO_GENERATION' : 'OWNER_IMAGE_GENERATION';
+        if (job.saberManual.assignment !== expectedKind || !job.saberManual.correction || !job.saberManual.purpose || !job.references.length ||
+            !job.outputContract || !job.acceptance.length || /artifacts\/|assets\/creative\/|REQ-VFX-/.test(prompt)) {
+          problems.push('Incomplete manual Saber brief or local metadata in provider prompt: ' + job.id);
+        }
+      } else if (job.referenceHandling === 'local-review-only') {
         if (job.references.length || !job.dependsOn.length || !job.outputContract || !job.acceptance.length) {
           problems.push('Text-only provider brief requires local review dependencies and an output contract: ' + job.id);
         }
@@ -2749,7 +2745,9 @@ function validate() {
 
   const coreCueCount = jobs.filter(job => job.category === 'sfx' &&
     !job.presentationRole?.startsWith('pet-combat-') && !job.id.startsWith('sfx/ui/') && !job.id.startsWith('sfx/cinematic/')).length;
-  if (jobs.filter(job => !job.presentationRole?.startsWith('pet-combat-')).length !== 406 || coreCueCount !== 35) problems.push('Creative catalog or core combat SFX budget changed');
+  const baselineJobs = jobs.filter(job => !job.presentationRole?.startsWith('pet-combat-') &&
+    (!job.saberManual || job.id === 'video/saber-ultimate-intro-previs'));
+  if (baselineJobs.length !== 406 || coreCueCount !== 35) problems.push('Creative catalog or core combat SFX budget changed');
   if (activePets.length !== 55 || wardens.length !== 6 || MAPS.length !== 6) problems.push('Unexpected active roster or map dimensions');
   if (new Set(reuseBindings.map(reuse => reuse.id)).size !== reuseBindings.length) problems.push('Duplicate reuse ID');
   for (const reuse of reuseBindings) {
@@ -2855,6 +2853,7 @@ function buildCoverage() {
     ...(job.atlasQualification ? { atlasQualification: job.atlasQualification } : {}),
     ...(job.presentationRole ? { presentationRole: job.presentationRole } : {}),
     ...(job.referenceHandling ? { referenceHandling: job.referenceHandling } : {}),
+    ...(job.saberManual ? { saberManual: job.saberManual, rejection: job.rejection } : {}),
     requirementIds: job.requirementIds,
     dependsOn: job.dependsOn,
     references: job.references.map(reference => ({ ...reference, assetId: reference.assetId ?? null })),
@@ -2923,6 +2922,7 @@ function buildCoverage() {
       byStatus,
       byPriority,
     },
+    saberManual: saberManualReview,
     combatPresentation: {
       phases: combatColumns,
       layers: {
@@ -3054,6 +3054,7 @@ function jobMeta(job) {
     ...(job.atlasQualification ? { atlasQualification: job.atlasQualification } : {}),
     ...(job.presentationRole ? { presentationRole: job.presentationRole } : {}),
     ...(job.referenceHandling ? { referenceHandling: job.referenceHandling } : {}),
+    ...(job.saberManual ? { saberManual: job.saberManual, rejection: job.rejection } : {}),
   };
 }
 
@@ -3286,6 +3287,7 @@ async function main() {
   await buildSfx();
   buildBoardAudio();
   await buildVideo();
+  for (const job of saberManualJobs) addJob(job);
   addReferenceReuse();
   buildCombatPresentation();
   buildReceiverAudio();

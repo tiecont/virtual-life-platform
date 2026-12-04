@@ -85,6 +85,13 @@ The historical `batch-v1` design sheets are outside the Pet image list.
 
 ## Production order
 
+For the private Saber benchmark, open the [manual queue on 8769](http://localhost:8769/?collection=saber).
+The owner generates and selects the new master images. Use the supplied sheets to
+compare identity and movement. Ordinary play conceals the physical blade; the
+Excalibur Ultimate reveals it and returns to concealment during recovery.
+Existing Sacred Gold layers remain available for private review and compositing.
+
+
 1. Build the private Rank S Saber **normal attack, skill and Ultimate** at the fixed gameplay camera. Use the owner's three action sheets and Sacred Gold layers. Establish a distinct silhouette, contact and sound for each. Keep her private benchmark separate from collectible Pet IDs.
 2. Put one roster Pet through the same pipeline in a server-authoritative browser battle. Start with Tidewren, whose named master and Tide Lance sound candidate already exist. Verify its normal attack, published kit and receiver reactions with the board and HUD visible. Use the earned solo route, then check shared-board targeting in four-seat PvE.
 3. Expand those playable effects to the named active roster, both forms as specified by the published kit, the six Wardens and both Boss phases. Run the jobs that have their required references. Keep unresolved named identities visible in the queue. For support, board actions and Boss attacks, use the actual beneficiaries, cells and phase in the confirmed result.

@@ -1,0 +1,85 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Standby giấu kiếm · master dùng cho chiến đấu",
+  "prompt": "Create one clean full-body concealed-weapon standby master for the supplied Saber artwork. Set the near foot slightly ahead, bend both knees softly, keep the rear foot bearing more weight, and hold the established hilt naturally at low ready near the near hip. Align the wrists along an implied invisible blade angled slightly down-right. Her gaze tracks an off-frame opponent. Keep hair and cape at rest.\n\nReference 1: exact face, hairstyle, body proportions, armor, clothing, hilt and materials; ignore its visible blade and baked gold effects.\nReference 2: battle-facing silhouette, scale and foot cadence only; ignore the visible blade and pink field.\nReference 3: fixed combat angle and actor-to-board scale only; exclude its scenery, HUD and enemy.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nInvisible Air conceals the entire physical blade, including its edge, tip, outline, shadow and reflection. Retain only the established grip and visible hilt. The hands must imply a continuous invisible sword axis. No gold emission, substitute blade or solid wind silhouette.\n\n3:4 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
+  "revision": "cbfbc7a3-c1f3-4452-873e-11794b674940",
+  "updatedAt": "2026-12-04T03:13:17.538Z",
+  "revisionHistory": [
+    {
+      "revision": "5b0bca14-f501-4d41-a4cf-88d317d946f6",
+      "updatedAt": "2026-12-04T03:12:35.176Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "aspectRatio": "3:4",
+    "resolution": "1536×2048",
+    "background": "Nền trong suốt",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+        "label": "Master của chủ dự án",
+        "role": "Định danh gương mặt, tóc, giáp, tỷ lệ và chuôi. Bỏ kiếm lộ và vệt sáng ở bản thường.",
+        "sha256": "9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+        "label": "Sheet đứng cũ",
+        "role": "Chỉ lấy góc máy, tỷ lệ và trọng tâm. Bỏ kiếm đang lộ.",
+        "sha256": "30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Bố cục trận gốc",
+        "role": "Chỉ lấy góc, kích thước và khoảng trống giữa hai phe.",
+        "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Khớp gương mặt, tóc, giáp, tỷ lệ và chuôi theo master.",
+      "Thấy đủ dáng, pivot ổn định, kiếm ẩn hoàn toàn và nền sạch."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 3:4. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "standby.png",
+    "destination": "assets/creative/pets/saber-manual/standby/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "A",
+      "stageName": "Định danh và vũ khí",
+      "order": 1,
+      "purpose": "Chốt silhouette nhân vật bên trái sân và cách cầm Excalibur khi lưỡi được giấu.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Correct the grip: wrap fingers naturally around the same hilt, align both wrists on its axis and preserve the approved arm silhouette and pivot. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose. Change only the weapon state: conceal the physical blade, edge, tip, shadow and reflection. Keep the approved hilt, hand grip and invisible striking axis. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose."
+    },
+    "rejection": "Lộ hoặc vẽ bóng lưỡi kiếm, đổi giáp/mặt, có hào quang vàng cố định, hoặc mất silhouette."
+  }
+}

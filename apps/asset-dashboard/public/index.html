@@ -11,6 +11,7 @@
   <header class="top">
     <div><p class="brand">AETHERIA · SOULBOUND</p><h1>Asset Dashboard</h1></div>
     <nav class="document-links" aria-label="Tài liệu">
+      <a href="/?collection=saber">Saber · Sản xuất thủ công</a>
       <a href="/gallery/mvp-pets/combat">Kế hoạch VFX và âm chiến đấu ↗</a>
       <a href="/docs/creative-catalog" target="_blank" rel="noopener">Danh mục sáng tạo ↗</a>
       <a href="/docs/art-bible" target="_blank" rel="noopener">Cẩm nang mỹ thuật · Art Bible ↗</a>
@@ -23,6 +24,12 @@
     <aside>
       <div class="section-title"><h2>Thư viện</h2><button type="button" id="create">Tạo prompt asset</button>
       <button type="button" id="export">Xuất manifest</button></div>
+      <section id="saber-collection" hidden>
+        <h3>Sản xuất Saber</h3>
+        <p id="saber-summary"></p>
+        <details><summary>Ảnh và dự án hiện có</summary><ul id="saber-reuse"></ul></details>
+        <details><summary>Phần agent thực hiện sau khi duyệt nguồn</summary><ul id="saber-technical"></ul></details>
+      </section>
       <label for="search">Tìm asset</label>
       <input id="search" type="search" placeholder="Tên, đường dẫn hoặc từ khoá prompt">
       <div class="filter-bar">
@@ -72,6 +79,17 @@
         <div id="meta-workflow-wrap" class="meta-block" hidden>
           <span class="meta-label">Hướng dẫn sản xuất</span>
           <p id="meta-workflow" class="hint"></p>
+        </div>
+        <div id="manual-job" class="meta-block" hidden>
+          <p id="manual-purpose"></p>
+          <p id="manual-output"></p>
+          <p id="manual-rejection"></p>
+          <details>
+            <summary>Prompt sửa lỗi</summary>
+            <p>Đính kèm bản cần sửa cùng các ảnh gốc của mục này.</p>
+            <textarea id="manual-correction" rows="5" readonly aria-label="Prompt sửa lỗi"></textarea>
+            <button type="button" id="copy-correction">Sao chép prompt sửa</button>
+          </details>
         </div>
         <div id="meta-checklist-wrap" class="meta-block" hidden>
           <span class="meta-label">Checklist duyệt ảnh trước khi lưu</span>

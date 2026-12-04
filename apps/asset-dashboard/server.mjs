@@ -85,12 +85,20 @@ export function createDashboard({ root, archiveRoot, galleryRoot, coveragePath, 
   const library = createLibrary({ root, env, transport });
   const catalog = createCatalog({ root, coveragePath, referenceRoots, readGenerated: relative => library.image(relative) });
   const currentManifest = async () => catalog.list(await library.list());
-  const host = new URL(origin).host;
+  const canonical = new URL(origin);
+  const host = canonical.host;
+  const localhost = canonical.hostname === '127.0.0.1' ? new URL(origin.replace('127.0.0.1', 'localhost')).host : null;
   let writing = false;
   return createServer(async (request, response) => {
     response.setHeader('Content-Security-Policy', "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.setHeader('Cache-Control', 'no-store');
+    if (request.headers.host === localhost && ['GET', 'HEAD'].includes(request.method)) {
+      const requested = new URL(request.url, origin);
+      if (requested.origin === canonical.origin && requested.pathname === '/') {
+        return response.writeHead(302, { Location: origin + requested.pathname + requested.search }).end();
+      }
+    }
     if (request.headers.host !== host) return json(response, 403, { error: 'Mở bằng địa chỉ 127.0.0.1 của dashboard.' });
     try {
       const url = new URL(request.url, origin);

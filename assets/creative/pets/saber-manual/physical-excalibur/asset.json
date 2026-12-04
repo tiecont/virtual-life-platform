@@ -1,0 +1,79 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Excalibur vật lý tách nền",
+  "prompt": "Extract the existing physical Excalibur design from the supplied owner artwork as one complete isolated sword. Match its guard geometry, grip length, pommel, blade taper, central ridge and point; keep the same element proportions. Present point upper right and hilt lower left in a single clean prop view with a minimal three-quarter face showing the metal planes.\n\nReference 1: existing weapon hilt, guard and blue-gold accents; the character is excluded from the output.\nReference 2: older motion sheet for overhead lift and release silhouette only; ignore its earlier full-blade visibility.\n\nNo character appears. Preserve the original design, brushed silver blade planes, dark blue grip and restrained warm metal guard.\n\nUse low-distortion perspective and a neutral upper-left key, with the entire blade measurable from pommel to tip.\n\nOne completely visible physical sword for the Ultimate reveal asset. Use ordinary material highlights, with no magic emission, duplicate outlines or trail.\n\n3:2 framing. Straight-alpha PNG. Center the complete sword and leave at least 12% clear padding around tip and pommel. No hand, scabbard, props, environment, text or watermark.",
+  "revision": "b138ca03-4de0-4d60-ad3c-d7e2c5e2c62e",
+  "updatedAt": "2026-12-04T03:13:17.544Z",
+  "revisionHistory": [
+    {
+      "revision": "1d6feb91-16dd-4e6b-9906-4ecc20d63f4e",
+      "updatedAt": "2026-12-04T03:12:35.179Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0515dd22b9d5386b5e6649d587cf7012d8d959f2506326365f40feb472df1ab6",
+      "catalogPromptSha256": "0515dd22b9d5386b5e6649d587cf7012d8d959f2506326365f40feb472df1ab6",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "aspectRatio": "3:2",
+    "resolution": "1536×1024",
+    "background": "Nền trong suốt",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+        "label": "Master của chủ dự án",
+        "role": "Định danh gương mặt, tóc, giáp, tỷ lệ và chuôi. Bỏ kiếm lộ và vệt sáng ở bản thường.",
+        "sha256": "9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "label": "Sheet tuyệt kỹ cũ",
+        "role": "Tham khảo tư thế nâng và phóng. Tuân thủ mốc hiện và ẩn kiếm của prompt mới.",
+        "sha256": "0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5"
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Đủ từ chuôi tới mũi. Khớp hộ thủ, cán và tỷ lệ lưỡi trong ảnh chủ dự án.",
+      "Nền trong và tách hoàn toàn khỏi glow."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 3:2. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "physical-excalibur.png",
+    "destination": "assets/creative/pets/saber-manual/physical-excalibur/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "A",
+      "stageName": "Định danh và vũ khí",
+      "order": 2,
+      "purpose": "Tách đúng một thanh kiếm vật lý để căn theo tay ở mốc hiện kiếm.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Restore the guard, grip and blade taper from Reference 1. Extend the crop to fit the entire tip and pommel. Preserve the original materials and remove all bloom."
+    },
+    "rejection": "Thêm thanh kiếm thứ hai, đổi thiết kế, sáng vàng che vật liệu hoặc mất mũi kiếm."
+  }
+}

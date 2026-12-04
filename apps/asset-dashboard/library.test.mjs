@@ -47,10 +47,15 @@ test('library.list discovers seeded nested creative assets and preserves meta', 
     assert.ok(!asset.prompt.includes('AETHERIA ASSET ID'), `Forbidden ID prefix in ${asset.path}`);
     assert.ok(asset.meta && typeof asset.meta === 'object', `Missing meta in ${asset.path}`);
 
-    for (const ref of asset.meta.references ?? []) {
+    for (const [index, ref] of (asset.meta.references ?? []).entries()) {
       assert.match(ref.path, /^(artifacts|assets)\/[a-zA-Z0-9_./-]+$/);
       assert.ok(!ref.path.includes('..'));
-      assert.ok(brief.includes(ref.path), asset.path);
+      if (asset.meta.saberManual) {
+        assert.ok(brief.includes('Reference ' + (index + 1) + ':'), asset.path);
+        assert.ok(!brief.includes(ref.path), asset.path);
+      } else {
+        assert.ok(brief.includes(ref.path), asset.path);
+      }
     }
 
     for (const hex of asset.meta.palette ?? []) {
@@ -101,7 +106,7 @@ test('compiler refreshes the baseline while keeping owner overrides, uploads and
   const exec = promisify(execFile);
   try {
     for (const source of ['assets/creative', 'specs/pet-arena', 'config/gameplay', 'config/mvp-asset-coverage.json',
-      'scripts/creative-catalog.mjs', 'scripts/media/assets-s3.mjs', 'apps/asset-dashboard/library.mjs']) {
+      'scripts/creative-catalog.mjs', 'scripts/saber-manual-catalog.mjs', 'scripts/media/assets-s3.mjs', 'apps/asset-dashboard/library.mjs']) {
       await mkdir(path.dirname(path.join(sandbox, source)), { recursive: true });
       await cp(path.join(repoRoot, source), path.join(sandbox, source), { recursive: true });
     }

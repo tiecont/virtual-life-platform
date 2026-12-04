@@ -135,6 +135,14 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
             if (!inputs.some(ref => ref.assetId === id)) inputs.push({ assetId: id, ...approvedSources.get(id) });
           }
         }
+        const previewReferences = asset.meta?.saberManual ? await Promise.all(references.map(async ref => {
+          if (ref.assetId) {
+            const dependency = entries.get(ref.assetId) ?? queue.get(ref.assetId);
+            return dependency?.image?.sha256 ? {...ref, sha256: dependency.image.sha256, candidate: !approvedSources.has(ref.assetId)} : ref;
+          }
+          const actual = await readHash(ref.path);
+          return {...ref, unavailable: !actual || Boolean(ref.sha256 && ref.sha256 !== actual)};
+        })) : undefined;
         const inputVersions = !prerequisites.length && !missingReferences.length && (!isHeld || hasMedia) ? {
           promptSha256: digest(asset.prompt), catalogPromptSha256: digest(asset.baselinePrompt ?? asset.prompt), references: inputs,
         } : null;
@@ -167,13 +175,13 @@ export function createCatalog({ root, coveragePath, referenceRoots, readGenerate
         else if (job.status === 'optional-enhancement') productionState = job.status;
         queue.set(job.id, { ...asset, kind: job.kind, order: job.order, prerequisites, missingReferences, productionState,
           missingGalleryIdentity: missingIdentities.has(job.id),
-          inputVersions, hasInputs, staleInputs: Boolean(outdated), reuseCandidate: job.reuseCandidate ?? null });
+          inputVersions, previewReferences, hasInputs, staleInputs: Boolean(outdated), reuseCandidate: job.reuseCandidate ?? null });
         entries.delete(job.id);
       }
       const extras = [...entries.values()].map(asset => asset.meta?.requirementIds ? { ...asset, productionState: 'retired' } : asset);
       return { ...local, assets: [...queue.values(), ...extras], reuse,
         counts: catalog.counts, requirements: catalog.requirements, kitBindings: catalog.kitBindings, productionOrder: catalog.productionOrder,
-        combatPresentation: catalog.combatPresentation, exclusions: catalog.exclusions, sources: catalog.sources };
+        combatPresentation: catalog.combatPresentation, saberManual: catalog.saberManual, exclusions: catalog.exclusions, sources: catalog.sources };
     },
 
     approvalInputs(asset) {

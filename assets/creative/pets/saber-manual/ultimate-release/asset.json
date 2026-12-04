@@ -1,0 +1,97 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Excalibur · phóng, theo đà, trở về kiếm ẩn",
+  "prompt": "Create a two-by-two character-only sheet. Top left: hold the overhead charge peak with the revealed sword, weight centered. Top right: step firmly right and cut through a strong diagonal release, hand axis pointing at an off-frame opponent. Bottom left: carry torso and sword through the follow-through with the revealed blade still readable. Bottom right: return to the concealed low-ready stance, hips and planted feet aligned to the standby reference. Leave generous rightward clearance. Draw no beam.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: approved isolated physical Excalibur for exact weapon construction during reveal.\nReference 3: approved two-state reveal and last raised sword pose for continuous body and grip.\nReference 4: older motion sheet for overhead lift and release silhouette only; ignore its earlier full-blade visibility.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nExactly one physical sword in the first three cells. In the final cell the physical blade, shadow and reflection are fully hidden again. Weapon glow, beam, impact and dust stay on independent tracks.\n\n3:2 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
+  "revision": "89b9f57c-56bd-4d6e-a9ac-4c331ef56c2c",
+  "updatedAt": "2026-12-04T03:13:17.569Z",
+  "revisionHistory": [
+    {
+      "revision": "70b14f00-e526-4447-9eef-1234ffc76cb6",
+      "updatedAt": "2026-12-04T03:12:35.193Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3a60232af9de81a8af0c10a0265d70a6402fd42360b9ba1c178abdf2f2702df5",
+      "catalogPromptSha256": "3a60232af9de81a8af0c10a0265d70a6402fd42360b9ba1c178abdf2f2702df5",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "aspectRatio": "3:2",
+    "resolution": "1536×1024",
+    "background": "Nền trong suốt",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/saber-manual/standby",
+        "path": "assets/creative/pets/saber-manual/standby/image.png",
+        "label": "Standby đã duyệt",
+        "role": "Chuẩn gương mặt, giáp, góc máy, chiều cao, pivot và cách cầm kiếm ẩn.",
+        "library": true
+      },
+      {
+        "assetId": "pets/saber-manual/physical-excalibur",
+        "path": "assets/creative/pets/saber-manual/physical-excalibur/image.png",
+        "label": "Excalibur tách nền đã duyệt",
+        "role": "Khớp chính xác cán, hộ thủ và lưỡi trong pha hiện kiếm.",
+        "library": true
+      },
+      {
+        "assetId": "pets/saber-manual/ultimate-reveal",
+        "path": "assets/creative/pets/saber-manual/ultimate-reveal/image.png",
+        "label": "Tư thế mở Ultimate đã duyệt",
+        "role": "Mốc chuyển từ giấu lưỡi sang hiện Excalibur.",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "label": "Sheet tuyệt kỹ cũ",
+        "role": "Tham khảo tư thế nâng và phóng. Tuân thủ mốc hiện và ẩn kiếm của prompt mới.",
+        "sha256": "0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5"
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Mốc phóng rõ, đủ lưỡi ở ba ô đầu. Ô cuối trở lại tư thế và kiếm ẩn của standby."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "pets/saber-manual/standby",
+      "pets/saber-manual/physical-excalibur",
+      "pets/saber-manual/ultimate-reveal"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 3:2. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "ultimate-release.png",
+    "destination": "assets/creative/pets/saber-manual/ultimate-release/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "D",
+      "stageName": "Ultimate Excalibur",
+      "order": 10,
+      "purpose": "Giao nhịp phóng và theo đà với kiếm hiện trước khi trở lại giấu kiếm.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Remove all attached beam and glow. Preserve the approved poses, face and light, keep the physical sword visible in the first three poses and conceal it fully in the final pose."
+    },
+    "rejection": "Gắn tia vào tranh nhân vật, sai mốc giấu kiếm, đổi góc máy hoặc cắt kiếm."
+  }
+}

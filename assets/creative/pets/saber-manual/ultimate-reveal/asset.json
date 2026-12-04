@@ -1,0 +1,89 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Excalibur · lấy đà, tháo gió, hiện kiếm",
+  "prompt": "Create a two-by-two character-only sheet. Top left: closed anticipation with hilt low and both knees loaded. Top right: lift the hilt toward upper center as Invisible Air slackens; physical blade still concealed. Bottom left: the first complete reveal, with the exact isolated sword aligned to both wrists, clarity from guard to tip and no light covering the profile. Bottom right: both hands carry the revealed sword above the crown, hips stable, gaze downrange, ready for charge. Maintain one continuous grip and equal root scale.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: approved isolated physical Excalibur for exact weapon construction during reveal.\nReference 3: older motion sheet for overhead lift and release silhouette only; ignore its earlier full-blade visibility.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nOnly the bottom two cells show the physical blade. Keep the sword physically aligned, with empty transparent space around it. Air dissipation and charge glints are separate layers.\n\n3:2 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
+  "revision": "31ceffed-b386-42d4-b5ec-c79e8bab378d",
+  "updatedAt": "2026-12-04T03:13:17.566Z",
+  "revisionHistory": [
+    {
+      "revision": "224c12bd-6d56-47a7-92d8-4cfa488d7312",
+      "updatedAt": "2026-12-04T03:12:35.191Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e3031bd75699920f2d43142bbd8308f1e9a88c0db9b9631252e1860005c41e8d",
+      "catalogPromptSha256": "e3031bd75699920f2d43142bbd8308f1e9a88c0db9b9631252e1860005c41e8d",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "aspectRatio": "3:2",
+    "resolution": "1536×1024",
+    "background": "Nền trong suốt",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/saber-manual/standby",
+        "path": "assets/creative/pets/saber-manual/standby/image.png",
+        "label": "Standby đã duyệt",
+        "role": "Chuẩn gương mặt, giáp, góc máy, chiều cao, pivot và cách cầm kiếm ẩn.",
+        "library": true
+      },
+      {
+        "assetId": "pets/saber-manual/physical-excalibur",
+        "path": "assets/creative/pets/saber-manual/physical-excalibur/image.png",
+        "label": "Excalibur tách nền đã duyệt",
+        "role": "Khớp chính xác cán, hộ thủ và lưỡi trong pha hiện kiếm.",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "label": "Sheet tuyệt kỹ cũ",
+        "role": "Tham khảo tư thế nâng và phóng. Tuân thủ mốc hiện và ẩn kiếm của prompt mới.",
+        "sha256": "0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5"
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Hai ô đầu giấu kiếm, hai ô sau hiện đúng một kiếm. Tay và hộ thủ liền mạch."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "pets/saber-manual/standby",
+      "pets/saber-manual/physical-excalibur"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 3:2. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "ultimate-reveal.png",
+    "destination": "assets/creative/pets/saber-manual/ultimate-reveal/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "D",
+      "stageName": "Ultimate Excalibur",
+      "order": 9,
+      "purpose": "Khóa mốc giấu kiếm, tháo gió và hiện hoàn chỉnh Excalibur.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Correct only the reveal boundary. Keep the blade fully absent in both top cells. In both lower cells restore the exact complete sword from Reference 2 and align the guard with the existing grip; keep the high blade tip inside the crop. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose."
+    },
+    "rejection": "Lộ kiếm sớm, hiện hai kiếm, sai grip hoặc cắt mũi ở tư thế cao."
+  }
+}
