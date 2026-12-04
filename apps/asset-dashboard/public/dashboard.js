@@ -18,11 +18,7 @@ const endpoint = (route, path) => route + '?' + new URLSearchParams({ path });
 const stateLabels = { synced: 'Đã xác minh trên S3', pending: 'Chờ đồng bộ S3', missing: 'Thiếu tệp ảnh' };
 const validRefPath = /^(artifacts|assets)\/[a-zA-Z0-9_./-]+$/;
 const providerRoutes = new Map([
-  ['image', [
-    ['1. Meshy', 'https://www.meshy.ai/workspace'],
-    ['2. Tripo Studio', 'https://studio.tripo3d.ai/'],
-    ['3. Gemini Pro (dự phòng)', 'https://gemini.google.com/'],
-  ]],
+  ['image', [['Meshy Image', 'https://www.meshy.ai/workspace']]],
   ['audio', [['Mondo Sónico · kiểm tra xuất âm riêng', 'https://flow.google.com/shared/tool/3bc30441-f559-4ab8-a1b7-6e7046613ad2']]],
   ['music', [['Gemini Music', 'https://gemini.google.com/']]],
   ['video', [['Google Flow', 'https://flow.google.com/']]],
@@ -250,7 +246,8 @@ function renderMeta(asset) {
 
   const pills = [];
   if (meta.priority) pills.push(makePill(meta.priority, 'pill pill-priority'));
-  if (meta.provider) pills.push(makePill('Đề xuất của catalog · ' + meta.provider));
+  if (meta.mediaType === 'image') pills.push(makePill('Ảnh mới · Meshy'));
+  else if (meta.provider) pills.push(makePill('Đề xuất của catalog · ' + meta.provider));
   if (meta.aspectRatio) pills.push(makePill('Tỷ lệ ' + meta.aspectRatio));
   if (meta.resolution) pills.push(makePill(meta.resolution));
   if (meta.background) pills.push(makePill('Nền: ' + meta.background));
@@ -397,8 +394,7 @@ function renderProviderRouting(asset, reviewOnly) {
   const mediaType = asset?.meta?.mediaType;
   const status = asset ? productionState(asset) : '';
   const generationRoute = asset && !reviewOnly && status !== 'reused' && !status.startsWith('paused-');
-  const manual = asset?.meta?.saberManual;
-  const imageGuide = generationRoute && mediaType === 'image' && !manual;
+  const imageGuide = generationRoute && mediaType === 'image';
   const guide = byId('image-provider-guide');
   guide.hidden = !imageGuide;
   const prompt = byId('prompt');
@@ -407,7 +403,6 @@ function renderProviderRouting(asset, reviewOnly) {
 
   const canInspectAudioTool = mediaType === 'audio' && status === 'blocked-provider-capability';
   const routes = !generationRoute || (status.startsWith('blocked-') && !canInspectAudioTool) ? []
-    : manual && mediaType === 'image' ? [['Gemini Image', 'https://gemini.google.com/']]
     : providerRoutes.get(mediaType) ?? [];
   const links = byId('provider-links');
   links.hidden = !routes.length;

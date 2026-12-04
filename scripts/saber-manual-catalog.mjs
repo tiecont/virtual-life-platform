@@ -49,7 +49,7 @@ const jobs = [];
 function add({slug, assetId = id(slug), name, phase, refs, direction, aspect = '3:2', resolution = '1536×1024', type = 'image',
   framing = sprite, rules = hidden, identityNote = identity, cameraNote = camera, acceptance, reject, correction}) {
   const clip = type === 'video';
-  const mode = clip ? 'Google Flow · Image-to-Video / Frames' : 'Gemini Image · tạo ảnh từ ảnh tham chiếu';
+  const mode = clip ? 'Google Flow · Image-to-Video / Frames' : 'Meshy Image · Image-to-Image (MCP)';
   const ordered = refs.map((ref, index) => `Reference ${index + 1}: ${ref.promptRole}.`).join('\n');
   jobs.push({
     id: assetId, name: 'Saber · ' + name, category: clip ? 'video' : phase === 'E' ? 'vfx' : 'pets',

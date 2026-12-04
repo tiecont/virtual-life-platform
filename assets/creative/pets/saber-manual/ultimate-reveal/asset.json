@@ -10,12 +10,24 @@
   },
   "name": "Saber · Excalibur · lấy đà, tháo gió, hiện kiếm",
   "prompt": "Create a two-by-two character-only sheet. Top left: closed anticipation with hilt low and both knees loaded. Top right: lift the hilt toward upper center as Invisible Air slackens; physical blade still concealed. Bottom left: the first complete reveal, with the exact isolated sword aligned to both wrists, clarity from guard to tip and no light covering the profile. Bottom right: both hands carry the revealed sword above the crown, hips stable, gaze downrange, ready for charge. Maintain one continuous grip and equal root scale.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: approved isolated physical Excalibur for exact weapon construction during reveal.\nReference 3: older motion sheet for overhead lift and release silhouette only; ignore its earlier full-blade visibility.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nOnly the bottom two cells show the physical blade. Keep the sword physically aligned, with empty transparent space around it. Air dissipation and charge glints are separate layers.\n\n3:2 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
-  "revision": "31ceffed-b386-42d4-b5ec-c79e8bab378d",
-  "updatedAt": "2026-12-04T03:13:17.566Z",
+  "revision": "c5cdccd8-5810-44b4-afa1-ca79a34d368a",
+  "updatedAt": "2026-12-04T11:48:56.858Z",
   "revisionHistory": [
     {
       "revision": "224c12bd-6d56-47a7-92d8-4cfa488d7312",
       "updatedAt": "2026-12-04T03:12:35.191Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e3031bd75699920f2d43142bbd8308f1e9a88c0db9b9631252e1860005c41e8d",
+      "catalogPromptSha256": "e3031bd75699920f2d43142bbd8308f1e9a88c0db9b9631252e1860005c41e8d",
+      "mediaSha256": null
+    },
+    {
+      "revision": "31ceffed-b386-42d4-b5ec-c79e8bab378d",
+      "updatedAt": "2026-12-04T03:13:17.566Z",
       "review": {
         "status": "pending",
         "at": null,
@@ -30,7 +42,7 @@
     "category": "pets",
     "mediaType": "image",
     "priority": "P1",
-    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
     "aspectRatio": "3:2",
     "resolution": "1536×1024",
     "background": "Nền trong suốt",

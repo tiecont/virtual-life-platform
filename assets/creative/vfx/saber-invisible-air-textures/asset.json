@@ -10,12 +10,24 @@
   },
   "name": "Saber · Invisible Air · lớp gió trắng xanh",
   "prompt": "Create a 2×2 effects-only texture sheet for Invisible Air. Top left: one thin tapering white-blue wind ribbon flowing left to right with a faint inner filament. Top right: one hollow pressure ring with a sharp leading lip and soft feathered tail. Bottom left: one narrow rightward crescent slash, visibly airy and thinner at both tips. Bottom right: a handful of separate dissipating condensation motes, fading gently toward the edges.\n\nReference 1: approved action direction only; exclude character and hilt from the texture.\n\nElegant cool anime-fantasy rendering, pearly white and desaturated cyan with controlled highlights.\n\nOrthographic texture views. Use a slight fixed three-quarter ellipse only for the ring.\n\nCreate a sense of invisible blade pressure solely through wind and open negative space. No sword, hilt, character, gold, smoke wall or debris silhouette. Distortion mask and evolving vortex will be authored independently.\n\n1:1 framing. Four equal 512-pixel cells with generous gutters, transparent alpha with a soft clean fade, or pure black #000000 for additive blending when alpha is unavailable. No drawn dividers, labels, watermarks or merged cells.",
-  "revision": "f991a34f-5e5b-4212-8b77-fef4d3ba2a0d",
-  "updatedAt": "2026-12-04T03:13:17.575Z",
+  "revision": "6b100962-cf13-4a88-ba1d-23dc0d474269",
+  "updatedAt": "2026-12-04T11:48:56.877Z",
   "revisionHistory": [
     {
       "revision": "5e54009a-dc9a-48ad-a7d6-ed5e2c90528d",
       "updatedAt": "2026-12-04T03:12:35.196Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5a0e4ebef7cce90ad278f038074bd653b29eb572d49a00e0cfc353b227142b65",
+      "catalogPromptSha256": "5a0e4ebef7cce90ad278f038074bd653b29eb572d49a00e0cfc353b227142b65",
+      "mediaSha256": null
+    },
+    {
+      "revision": "f991a34f-5e5b-4212-8b77-fef4d3ba2a0d",
+      "updatedAt": "2026-12-04T03:13:17.575Z",
       "review": {
         "status": "pending",
         "at": null,
@@ -30,7 +42,7 @@
     "category": "vfx",
     "mediaType": "image",
     "priority": "P1",
-    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
     "aspectRatio": "1:1",
     "resolution": "1024×1024",
     "background": "Alpha thẳng hoặc đen tuyệt đối theo prompt",

@@ -30706,7 +30706,7 @@
       "name": "Saber · Standby giấu kiếm · master dùng cho chiến đấu",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -30757,7 +30757,7 @@
       "name": "Saber · Excalibur vật lý tách nền",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -30801,7 +30801,7 @@
       "name": "Saber · Idle · hai tư thế thở",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -30847,7 +30847,7 @@
       "name": "Saber · Đánh thường · nén, chạm, thu",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -30893,7 +30893,7 @@
       "name": "Saber · Đỡ đòn · vào thế và hứng lực",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -30932,7 +30932,7 @@
       "name": "Saber · Trúng đòn · giật lùi và lấy lại trụ",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -30971,7 +30971,7 @@
       "name": "Saber · Bị hạ · hụt trụ và giữ dáng cuối",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -31010,7 +31010,7 @@
       "name": "Saber · Invisible Air · sheet tư thế nhân vật",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -31056,7 +31056,7 @@
       "name": "Saber · Excalibur · lấy đà, tháo gió, hiện kiếm",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -31110,7 +31110,7 @@
       "name": "Saber · Excalibur · phóng, theo đà, trở về kiếm ẩn",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -31172,7 +31172,7 @@
       "name": "Saber · Excalibur · tranh cut-in điện ảnh",
       "category": "pets",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {
@@ -31234,7 +31234,7 @@
       "name": "Saber · Invisible Air · lớp gió trắng xanh",
       "category": "vfx",
       "mediaType": "image",
-      "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+      "provider": "Meshy Image · Image-to-Image (MCP)",
       "priority": "P1",
       "status": "required-generation",
       "saberManual": {

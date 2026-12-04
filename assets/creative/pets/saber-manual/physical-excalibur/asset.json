@@ -10,12 +10,24 @@
   },
   "name": "Saber · Excalibur vật lý tách nền",
   "prompt": "Extract the existing physical Excalibur design from the supplied owner artwork as one complete isolated sword. Match its guard geometry, grip length, pommel, blade taper, central ridge and point; keep the same element proportions. Present point upper right and hilt lower left in a single clean prop view with a minimal three-quarter face showing the metal planes.\n\nReference 1: existing weapon hilt, guard and blue-gold accents; the character is excluded from the output.\nReference 2: older motion sheet for overhead lift and release silhouette only; ignore its earlier full-blade visibility.\n\nNo character appears. Preserve the original design, brushed silver blade planes, dark blue grip and restrained warm metal guard.\n\nUse low-distortion perspective and a neutral upper-left key, with the entire blade measurable from pommel to tip.\n\nOne completely visible physical sword for the Ultimate reveal asset. Use ordinary material highlights, with no magic emission, duplicate outlines or trail.\n\n3:2 framing. Straight-alpha PNG. Center the complete sword and leave at least 12% clear padding around tip and pommel. No hand, scabbard, props, environment, text or watermark.",
-  "revision": "b138ca03-4de0-4d60-ad3c-d7e2c5e2c62e",
-  "updatedAt": "2026-12-04T03:13:17.544Z",
+  "revision": "c9bf6d99-69a1-4333-aa3f-369fb9493fe4",
+  "updatedAt": "2026-12-04T11:48:56.820Z",
   "revisionHistory": [
     {
       "revision": "1d6feb91-16dd-4e6b-9906-4ecc20d63f4e",
       "updatedAt": "2026-12-04T03:12:35.179Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0515dd22b9d5386b5e6649d587cf7012d8d959f2506326365f40feb472df1ab6",
+      "catalogPromptSha256": "0515dd22b9d5386b5e6649d587cf7012d8d959f2506326365f40feb472df1ab6",
+      "mediaSha256": null
+    },
+    {
+      "revision": "b138ca03-4de0-4d60-ad3c-d7e2c5e2c62e",
+      "updatedAt": "2026-12-04T03:13:17.544Z",
       "review": {
         "status": "pending",
         "at": null,
@@ -30,7 +42,7 @@
     "category": "pets",
     "mediaType": "image",
     "priority": "P1",
-    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
     "aspectRatio": "3:2",
     "resolution": "1536×1024",
     "background": "Nền trong suốt",

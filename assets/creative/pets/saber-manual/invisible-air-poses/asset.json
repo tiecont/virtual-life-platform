@@ -10,12 +10,24 @@
   },
   "name": "Saber · Invisible Air · sheet tư thế nhân vật",
   "prompt": "Make a three-column, two-row grid of five distinct character-only poses, with the last cell empty. Read row-major: ready with the hilt close, compress with a grounded rearward weight shift and tightly aligned wrists, release toward screen right with a lead-foot drive and open chest, follow through with shoulders ahead of the hips, recover to low ready. Leave room in front of the hilt for separately composited white-blue pressure and transparent wind distortion.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: old wrist path and shoulder direction only; ignore gold decoration and exposed blade.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nInvisible Air conceals the entire physical blade, including its edge, tip, outline, shadow and reflection. Retain only the established grip and visible hilt. The hands must imply a continuous invisible sword axis. No gold emission, substitute blade or solid wind silhouette.\n\n3:2 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
-  "revision": "8a45e85d-4ddf-47ff-9104-5c5a0591da90",
-  "updatedAt": "2026-12-04T03:13:17.563Z",
+  "revision": "27759e95-4c9b-40a7-8a5c-f68cdaf128fd",
+  "updatedAt": "2026-12-04T11:48:56.853Z",
   "revisionHistory": [
     {
       "revision": "1df2e520-52d0-4348-ab49-41ac5325e16b",
       "updatedAt": "2026-12-04T03:12:35.190Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "a2b2e8a0f6ace6ac8f833d0b2cfaf5a1f6aaf016af1a6ede0185340ed2233100",
+      "catalogPromptSha256": "a2b2e8a0f6ace6ac8f833d0b2cfaf5a1f6aaf016af1a6ede0185340ed2233100",
+      "mediaSha256": null
+    },
+    {
+      "revision": "8a45e85d-4ddf-47ff-9104-5c5a0591da90",
+      "updatedAt": "2026-12-04T03:13:17.563Z",
       "review": {
         "status": "pending",
         "at": null,
@@ -30,7 +42,7 @@
     "category": "pets",
     "mediaType": "image",
     "priority": "P1",
-    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
     "aspectRatio": "3:2",
     "resolution": "1536×1024",
     "background": "Nền trong suốt",

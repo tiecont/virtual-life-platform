@@ -10,12 +10,24 @@
   },
   "name": "Saber · Trúng đòn · giật lùi và lấy lại trụ",
   "prompt": "Draw two equal cells left to right. First absorb a hit from screen right: chest and shoulder recoil, head follows a beat later, rear heel catches the body and the protected grip drops close to the hip. Second recover balance with the knee bent and gaze returning to the opponent. Keep this defensive recoil distinct from an outgoing attack.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nInvisible Air conceals the entire physical blade, including its edge, tip, outline, shadow and reflection. Retain only the established grip and visible hilt. The hands must imply a continuous invisible sword axis. No gold emission, substitute blade or solid wind silhouette.\n\n3:2 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
-  "revision": "ca446ca6-f305-4e57-90ce-1296b0f678ff",
-  "updatedAt": "2026-12-04T03:13:17.557Z",
+  "revision": "4bdcda93-7377-44e3-8128-ee811088c1f2",
+  "updatedAt": "2026-12-04T11:48:56.842Z",
   "revisionHistory": [
     {
       "revision": "7df9b926-ef3e-40f6-be81-c4e99d349205",
       "updatedAt": "2026-12-04T03:12:35.187Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "aa2d947377ba7a8bfabf41a336a8756b3df4f5fd2aab714cea566951c1287afc",
+      "catalogPromptSha256": "aa2d947377ba7a8bfabf41a336a8756b3df4f5fd2aab714cea566951c1287afc",
+      "mediaSha256": null
+    },
+    {
+      "revision": "ca446ca6-f305-4e57-90ce-1296b0f678ff",
+      "updatedAt": "2026-12-04T03:13:17.557Z",
       "review": {
         "status": "pending",
         "at": null,
@@ -30,7 +42,7 @@
     "category": "pets",
     "mediaType": "image",
     "priority": "P1",
-    "provider": "Gemini Image · tạo ảnh từ ảnh tham chiếu",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
     "aspectRatio": "3:2",
     "resolution": "1536×1024",
     "background": "Nền trong suốt",

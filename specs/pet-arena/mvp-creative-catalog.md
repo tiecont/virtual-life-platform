@@ -12,10 +12,7 @@ four card frames. The two `pets/pilot-rank-b/*-skills` entries define the
 illustrations for the individual Pets. Use **Sao chép prompt** when preparing
 a provider request to capture the effective prompt and reference versions.
 Record the asset path and those hashes with the output and provider task ID.
-Some retained image briefs name Gemini as their catalog provider. The dashboard
-shows the current image production order alongside those briefs. Choose the
-first capable provider in that order and enter its name and task ID when
-uploading the original.
+Use Meshy for new image assets and record the actual model and task ID at intake. The dashboard shows the active route alongside retained briefs. Keep provider attribution on existing originals.
 The local source for the effective prompt is `assets/creative/<asset-path>/asset.json`.
 [Production queue](../../config/mvp-asset-coverage.json) · [Local dashboard setup](../../apps/asset-dashboard/README.md)
 
@@ -28,11 +25,13 @@ dashboard entry. Its review and rights records govern runtime admission.
 
 ## Asset provider priority and credits
 
-The owner's 2026-12-03 decision applies to Full MVP asset work, including resumed
-sessions, until the owner changes it. Reconcile the asset ledger, existing
-provider jobs and downloaded outputs for the named gap. Use Meshy first and
-Tripo next where their tools fit the asset. Use Gemini Pro or Google Flow
-when the preferred tools cannot deliver the required medium or quality.
+On 2026-12-04 the owner directed all newly generated image assets to Meshy
+and requested Meshy MCP for routine work. Use the authenticated Chrome
+workspace when a needed Meshy capability is available there. Reconcile
+the asset ledger, provider tasks and downloaded originals before submitting.
+Music, audio, video and 3D tasks follow their separate provider capability
+and authorization. The image rule concerns new generation; retain the
+actual provider of existing assets.
 
 The lead may choose the model, submit jobs and revise assets using existing
 account credits without asking for per-job cost approval. Spend where a job

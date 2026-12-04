@@ -98,6 +98,12 @@ independent production work. Reconcile the existing chat before resubmitting.
 
 ## Visual and audiovisual production
 
+Use Meshy for new image assets under the owner's 2026-12-04 direction.
+Prefer Meshy MCP for supported image jobs and the authorized Chrome Meshy
+workspace for compatible browser workflows. Retain the true provider of all
+existing assets. The rest of the audiovisual and 3D routing is unchanged.
+
+
 For Full MVP assets, apply the owner's standing Meshy-first, Tripo-second
 order and credit authorization on every implementation resume. The lead chooses
 models and uses existing credits without per-job cost approval. When Meshy MCP
