@@ -29,7 +29,7 @@ const stage = {
   D: 'Ultimate Excalibur', E: 'Texture VFX', F: 'Tham chiếu chuyển động tùy chọn',
 };
 const purposes = {
-  standby: 'Chốt silhouette nhân vật bên trái sân và cách cầm Excalibur khi lưỡi được giấu.',
+  standby: 'Chốt dáng Saber chống chuôi thẳng trước người, mũi kiếm ẩn hướng xuống sàn. Duyệt luồng khí xanh ở bản ghép riêng.',
   'physical-excalibur': 'Tách đúng một thanh kiếm vật lý để căn theo tay ở mốc hiện kiếm.',
   idle: 'Tạo hai điểm đầu và cuối nhịp thở với chân cắm đất.',
   'normal-attack': 'Lấy các mốc chuyển trọng tâm, chạm và hồi của cú chém ngắn.',
@@ -87,8 +87,8 @@ add({slug: 'standby', name: 'Standby giấu kiếm · master dùng cho chiến �
   refs: [ref(ownerMaster, 'exact face, hairstyle, body proportions, armor, clothing, hilt and materials; ignore its visible blade and baked gold effects'),
     ref(old.idle, 'battle-facing silhouette, scale and foot cadence only; ignore the visible blade and pink field'),
     ref(old.combat, 'fixed combat angle and actor-to-board scale only; exclude its scenery, HUD and enemy')],
-  direction: 'Create one clean full-body concealed-weapon standby master for the supplied Saber artwork. Set the near foot slightly ahead, bend both knees softly, keep the rear foot bearing more weight, and hold the established hilt naturally at low ready near the near hip. Align the wrists along an implied invisible blade angled slightly down-right. Her gaze tracks an off-frame opponent. Keep hair and cape at rest.',
-  aspect: '3:4', resolution: '1536×2048', acceptance: ['Khớp gương mặt, tóc, giáp, tỷ lệ và chuôi theo master.', 'Thấy đủ dáng, pivot ổn định, kiếm ẩn hoàn toàn và nền sạch.'],
+  direction: 'Create one clean full-body concealed-weapon standby master for the supplied Saber artwork. Stand with both feet grounded and the near foot slightly ahead. Rest both hands naturally on the same vertical hilt in front of the torso, with relaxed shoulders and set wrists. Point the implied invisible straight blade down from the crossguard to a point on the floor between and slightly ahead of the feet. Keep the guard and grip visible and leave a clean open area below the guard for a separate cyan wind layer in the review composite. Keep hair and cape at rest and gaze toward the opponent.',
+  aspect: '3:4', resolution: '1536×2048', acceptance: ['Khớp gương mặt, tóc, giáp, tỷ lệ và chuôi theo master.', 'Hai chân đặt đất, tay chồng lên chuôi thẳng và hướng mũi kiếm ẩn xuống sàn. Không vẽ cạnh, mũi hay bóng lưỡi kiếm.', 'Bản ghép duyệt thể hiện khí xanh quanh trục kiếm. Master nhân vật và nguồn khí giữ riêng.'],
   reject: 'Lộ hoặc vẽ bóng lưỡi kiếm, đổi giáp/mặt, có hào quang vàng cố định, hoặc mất silhouette.', correction: correctGrip + ' ' + correctBlade});
 add({slug: 'physical-excalibur', name: 'Excalibur vật lý tách nền', phase: 'A',
   refs: [ref(ownerMaster, 'existing weapon hilt, guard and blue-gold accents; the character is excluded from the output'), refUltimate],

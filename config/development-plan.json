@@ -11810,14 +11810,17 @@
         "pending": "Board source and Cinder ambient layers still require exact prompt coverage and playable event binding. Standby Saber awaits owner review."
       },
       "manualSaberProduction": {
-        "status": "Meshy R03 concealed standby is uploaded and awaiting owner review",
-        "standbyTask": "01a240e5-c05b-71ef-a38c-57398d5509f0",
-        "standbySha256": "760777a804094f57d566762543a3e1c400cd9a96f05f3de93b005aa139d3e3d3",
+        "status": "Meshy R06 planted concealed stance is uploaded and awaiting owner review",
+        "standbyTask": "01a24104-56ce-755b-9c96-ac6f74a67f6c",
+        "standbySha256": "4db64cdc131a4609afcdfb53dfab8d70ed853cfdea6b4e833617e628de5b9e77",
         "dashboard": "http://localhost:8769/?collection=saber",
         "imageRoute": "Meshy image generation, preferably Meshy MCP. Preserve attribution for existing sources.",
         "scope": "Private Saber visual benchmark under owner review. Conceal the physical blade during standby, normal, guard and Invisible Air. Reveal it only during the Excalibur Ultimate and conceal it again at recovery.",
-        "standbyPresentation": "R03 is the transparent still for pose review. The in-game standby also requires grounded idle animation and a separate thin white-blue Invisible Air ribbon rotating around the hidden weapon axis, attached to the hilt. Inspect its coil in motion at 720p, with readable hands, a visible hilt, and the blade fully concealed. Wind disperses before the Ultimate reveal and returns after the blade is concealed again.",
+        "standbyPresentation": "The owner directs a vertical planted stance: both hands rest on the hilt and the invisible tip meets the floor between and ahead of the feet. The R06 character and original cyan wind are separate Meshy source plates. The in-game standby also requires grounded idle animation and a thin rotating Invisible Air ribbon. Inspect the coil in motion at 720p, with readable hands and hilt and the blade fully concealed. Wind disperses before the Ultimate reveal and returns after the blade is concealed.",
+        "rankSCombatCards": "The private Saber–Stormdiadem browser candidate exposes one manual Pet card, Excalibur. Server-authored match triggers and resource requirements activate the other moves. HP, Mana and Rage have distinct original Aetheria cards that show actual committed jewel gains. Remaining production includes owner pose approval, all animated phases, Boss visual kit, original audio, and a full staged reference comparison.",
         "first": "pets/saber-manual/standby",
+        "plantedReviewComposite": "artifacts/rank-b-bellshade-20261203/saber-stormdiadem-scope/planted-standby/r06-planted-wind-review.jpg",
+        "plantedReviewCompositeSha256": "193311e2171c56ac184f4c11550fa30dc9e287b7eace93b0140c30f7025f6b79",
         "ownerMedia": "12 manual image jobs and 3 optional Flow motion studies. Agent processing, animation, VFX, audio and integration follow reviewed source."
       },
       "privateSaberSourceDelivery": {

@@ -30713,7 +30713,7 @@
         "stage": "A",
         "stageName": "Định danh và vũ khí",
         "order": 1,
-        "purpose": "Chốt silhouette nhân vật bên trái sân và cách cầm Excalibur khi lưỡi được giấu.",
+        "purpose": "Chốt dáng Saber chống chuôi thẳng trước người, mũi kiếm ẩn hướng xuống sàn. Duyệt luồng khí xanh ở bản ghép riêng.",
         "assignment": "OWNER_IMAGE_GENERATION",
         "correction": "Correct the grip: wrap fingers naturally around the same hilt, align both wrists on its axis and preserve the approved arm silhouette and pivot. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose. Change only the weapon state: conceal the physical blade, edge, tip, shadow and reflection. Keep the approved hilt, hand grip and invisible striking axis. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose."
       },
