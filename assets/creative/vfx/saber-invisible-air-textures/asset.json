@@ -9,9 +9,9 @@
     "note": null
   },
   "name": "Saber · Invisible Air · lớp gió trắng xanh",
-  "prompt": "Create a 2×2 effects-only texture sheet for Invisible Air. Top left: one thin tapering white-blue wind ribbon flowing left to right with a faint inner filament. Top right: one hollow pressure ring with a sharp leading lip and soft feathered tail. Bottom left: one narrow rightward crescent slash, visibly airy and thinner at both tips. Bottom right: a handful of separate dissipating condensation motes, fading gently toward the edges.\n\nReference 1: approved action direction only; exclude character and hilt from the texture.\n\nElegant cool anime-fantasy rendering, pearly white and desaturated cyan with controlled highlights.\n\nOrthographic texture views. Use a slight fixed three-quarter ellipse only for the ring.\n\nCreate a sense of invisible blade pressure solely through wind and open negative space. No sword, hilt, character, gold, smoke wall or debris silhouette. Distortion mask and evolving vortex will be authored independently.\n\n1:1 framing. Four equal 512-pixel cells with generous gutters, transparent alpha with a soft clean fade, or pure black #000000 for additive blending when alpha is unavailable. No drawn dividers, labels, watermarks or merged cells.",
-  "revision": "6b100962-cf13-4a88-ba1d-23dc0d474269",
-  "updatedAt": "2026-12-04T11:48:56.877Z",
+  "prompt": "Create a 2×2 effects-only texture sheet for Invisible Air. Top left: one thin tapering white-blue ribbon with a faint inner filament and a loose open helical bend. This ribbon will be instanced in front of and behind the invisible weapon axis for a gentle continuous standby spiral. Top right: one hollow pressure ring with a sharp leading lip and soft feathered tail. Bottom left: one narrow rightward crescent slash, visibly airy and thinner at both tips. Bottom right: a handful of separate dissipating condensation motes, fading gently toward the edges.\n\nReference 1: approved action direction only; exclude character and hilt from the texture.\n\nElegant cool anime-fantasy rendering, pearly white and desaturated cyan with controlled highlights.\n\nOrthographic texture views. Use a slight fixed three-quarter ellipse only for the ring.\n\nCreate a sense of invisible blade pressure solely through wind and open negative space. No sword, hilt, character, gold, smoke wall or debris silhouette. Distortion mask and evolving vortex will be authored independently.\n\n1:1 framing. Four equal 512-pixel cells with generous gutters, transparent alpha with a soft clean fade, or pure black #000000 for additive blending when alpha is unavailable. No drawn dividers, labels, watermarks or merged cells.",
+  "revision": "ec82ca44-2da6-4e9a-acbd-846f79f1b5c4",
+  "updatedAt": "2026-12-04T12:17:28.736Z",
   "revisionHistory": [
     {
       "revision": "5e54009a-dc9a-48ad-a7d6-ed5e2c90528d",
@@ -28,6 +28,18 @@
     {
       "revision": "f991a34f-5e5b-4212-8b77-fef4d3ba2a0d",
       "updatedAt": "2026-12-04T03:13:17.575Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5a0e4ebef7cce90ad278f038074bd653b29eb572d49a00e0cfc353b227142b65",
+      "catalogPromptSha256": "5a0e4ebef7cce90ad278f038074bd653b29eb572d49a00e0cfc353b227142b65",
+      "mediaSha256": null
+    },
+    {
+      "revision": "6b100962-cf13-4a88-ba1d-23dc0d474269",
+      "updatedAt": "2026-12-04T11:48:56.877Z",
       "review": {
         "status": "pending",
         "at": null,
@@ -59,7 +71,8 @@
     ],
     "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
     "checklist": [
-      "Tách sạch được 4 lớp, tâm vòng thoáng, vệt chém mảnh và gió tan mềm."
+      "Tách sạch được 4 lớp, tâm vòng thoáng, vệt chém mảnh và gió tan mềm.",
+      "Dải gió đủ mảnh để quay quanh trục kiếm ẩn ở thế chờ mà vẫn đọc rõ tay và chuôi."
     ],
     "requirementIds": [
       "REQ-VFX-SABER-BENCHMARK"
@@ -78,7 +91,7 @@
       "stage": "E",
       "stageName": "Texture VFX",
       "order": 12,
-      "purpose": "Cung cấp bốn chất liệu gió tách được để dựng trong game.",
+      "purpose": "Cung cấp lớp gió xoay quanh trục kiếm ẩn khi Saber đứng chờ, cùng các lớp nén, chém và tan.",
       "assignment": "OWNER_IMAGE_GENERATION",
       "correction": "Replace only the opaque material inside each wind trail with transparent white-blue air pressure. Keep four separate cells, their existing positions and the open center of the ring."
     },

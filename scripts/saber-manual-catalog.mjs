@@ -40,7 +40,7 @@ const purposes = {
   'ultimate-reveal': 'Khóa mốc giấu kiếm, tháo gió và hiện hoàn chỉnh Excalibur.',
   'ultimate-release': 'Giao nhịp phóng và theo đà với kiếm hiện trước khi trở lại giấu kiếm.',
   'cut-in': 'Tạo tranh riêng cho khoảnh khắc hiện kiếm, chừa vùng ghép hiệu ứng.',
-  'saber-invisible-air-textures': 'Cung cấp bốn chất liệu gió tách được để dựng trong game.',
+  'saber-invisible-air-textures': 'Cung cấp lớp gió xoay quanh trục kiếm ẩn khi Saber đứng chờ, cùng các lớp nén, chém và tan.',
   'saber-normal-motion-previs': 'Thử nhịp thân người và điểm chạm của đánh thường.',
   'saber-invisible-air-previs': 'Thử thứ tự dồn, phóng và tan gió qua một take.',
   'saber-ultimate-intro-previs': 'Thử nhịp hiện kiếm, nhấn va chạm và trở lại bố cục chiến đấu.',
@@ -146,12 +146,12 @@ add({slug: 'cut-in', phase: 'D', name: 'Excalibur · tranh cut-in điện ảnh'
   correction: 'Reduce only the gold bloom at the face and gloves. Restore the original blue-and-silver costume and the approved sword, with safe clearance around all three.'});
 add({slug: 'saber-invisible-air-textures', assetId: 'vfx/saber-invisible-air-textures', phase: 'E', name: 'Invisible Air · lớp gió trắng xanh',
   refs: [ref(windPoses, 'approved action direction only; exclude character and hilt from the texture')],
-  direction: 'Create a 2×2 effects-only texture sheet for Invisible Air. Top left: one thin tapering white-blue wind ribbon flowing left to right with a faint inner filament. Top right: one hollow pressure ring with a sharp leading lip and soft feathered tail. Bottom left: one narrow rightward crescent slash, visibly airy and thinner at both tips. Bottom right: a handful of separate dissipating condensation motes, fading gently toward the edges.',
+  direction: 'Create a 2×2 effects-only texture sheet for Invisible Air. Top left: one thin tapering white-blue ribbon with a faint inner filament and a loose open helical bend. This ribbon will be instanced in front of and behind the invisible weapon axis for a gentle continuous standby spiral. Top right: one hollow pressure ring with a sharp leading lip and soft feathered tail. Bottom left: one narrow rightward crescent slash, visibly airy and thinner at both tips. Bottom right: a handful of separate dissipating condensation motes, fading gently toward the edges.',
   aspect: '1:1', resolution: '1024×1024', identityNote: 'Elegant cool anime-fantasy rendering, pearly white and desaturated cyan with controlled highlights.',
   cameraNote: 'Orthographic texture views. Use a slight fixed three-quarter ellipse only for the ring.',
   rules: 'Create a sense of invisible blade pressure solely through wind and open negative space. No sword, hilt, character, gold, smoke wall or debris silhouette. Distortion mask and evolving vortex will be authored independently.',
   framing: 'Four equal 512-pixel cells with generous gutters, transparent alpha with a soft clean fade, or pure black #000000 for additive blending when alpha is unavailable. No drawn dividers, labels, watermarks or merged cells.',
-  acceptance: ['Tách sạch được 4 lớp, tâm vòng thoáng, vệt chém mảnh và gió tan mềm.'], reject: 'Có hình kiếm, màu vàng, nền xám hoặc dính giữa các ô.',
+  acceptance: ['Tách sạch được 4 lớp, tâm vòng thoáng, vệt chém mảnh và gió tan mềm.', 'Dải gió đủ mảnh để quay quanh trục kiếm ẩn ở thế chờ mà vẫn đọc rõ tay và chuôi.'], reject: 'Có hình kiếm, màu vàng, nền xám hoặc dính giữa các ô.',
   correction: 'Replace only the opaque material inside each wind trail with transparent white-blue air pressure. Keep four separate cells, their existing positions and the open center of the ring.'});
 
 function video(slug, name, refs, direction, rules, assetId = 'video/' + slug) {
@@ -193,7 +193,7 @@ export const saberManualReview = {
     {assignment:'AGENT_IMAGE_PROCESSING', name:'Tách, căn pivot và kiểm alpha', work:'Sau khi có nguồn duyệt, giữ nguyên master, tách ô theo ID, kiểm viền và căn chung gốc chân. Chuẩn bị sprite và trục chuôi–mũi thành lớp riêng.'},
     {assignment:'AGENT_ANIMATION', name:'Dựng chuyển động và nối lại thế chờ', work:'Nội suy giữa các tư thế đã duyệt. Kiểm chuyển trọng tâm, cổ tay, bàn chân, giữ/trả kiếm ẩn và chuyển động giảm ở đúng nhịp.'},
     {assignment:'AGENT_BLENDER_VFX', name:'Dựng gió, tụ lực và beam riêng lớp', work:'Dùng texture gió và nguồn vàng đã duyệt. Tái dùng mẫu R02, dùng mask hay shader cho méo khí, cho vortex tâm thoáng, tách lõi, thân, rìa, va chạm và tàn dư.'},
-    {assignment:'AGENT_RUNTIME_VFX', name:'Gắn VFX vào tay, đường phóng và mục tiêu', work:'Canh glow theo trục thanh kiếm thật. Giữ VFX rời nhân vật. Kiểm khoảng trống HUD, tương phản, đúng mục tiêu, hồi thế và giảm chuyển động.'},
+    {assignment:'AGENT_RUNTIME_VFX', name:'Gắn VFX vào tay, đường phóng và mục tiêu', work:'Ở thế chờ, neo dải gió trắng xanh vào chuôi và cho xoay trước–sau quanh trục kiếm ẩn. Giữ tay và hộ thủ dễ đọc. Nén gió khi lấy đà, phóng và tan ở điểm chạm, rồi nối vòng nhẹ khi về thế chờ. Tách lớp gió trước lúc hiện kiếm vật lý của Ultimate và nối lại sau khi kiếm được giấu. Giảm chuyển động dùng một lớp gió mờ, ổn định quanh cùng trục. Kiểm khoảng trống HUD, tương phản và đúng mục tiêu.'},
     {assignment:'AGENT_AUDIO', name:'Phụ trách âm riêng của ba đòn', work:'Tách vệt gió nhẹ cho đánh thường, nén/phóng/chạm cho Invisible Air và tụ lực/phóng/trúng/tan cho Excalibur. Chỉ xét tệp gốc từ nền tảng được phép; nghe cùng VFX và nhạc để duyệt.'},
     {assignment:'AGENT_INTEGRATION', name:'Ráp mẫu riêng và đưa chủ dự án duyệt', work:'Sau khi có các master được duyệt, kiểm 720p/1080p, nhịp chạm, góc máy, hồi thế, vũ khí và âm đồng bộ. Quay bản chơi thật. Giữ Saber trong phạm vi benchmark riêng.'},
   ],

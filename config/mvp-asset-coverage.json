@@ -181,7 +181,7 @@
       {
         "assignment": "AGENT_RUNTIME_VFX",
         "name": "Gắn VFX vào tay, đường phóng và mục tiêu",
-        "work": "Canh glow theo trục thanh kiếm thật. Giữ VFX rời nhân vật. Kiểm khoảng trống HUD, tương phản, đúng mục tiêu, hồi thế và giảm chuyển động."
+        "work": "Ở thế chờ, neo dải gió trắng xanh vào chuôi và cho xoay trước–sau quanh trục kiếm ẩn. Giữ tay và hộ thủ dễ đọc. Nén gió khi lấy đà, phóng và tan ở điểm chạm, rồi nối vòng nhẹ khi về thế chờ. Tách lớp gió trước lúc hiện kiếm vật lý của Ultimate và nối lại sau khi kiếm được giấu. Giảm chuyển động dùng một lớp gió mờ, ổn định quanh cùng trục. Kiểm khoảng trống HUD, tương phản và đúng mục tiêu."
       },
       {
         "assignment": "AGENT_AUDIO",
@@ -31241,7 +31241,7 @@
         "stage": "E",
         "stageName": "Texture VFX",
         "order": 12,
-        "purpose": "Cung cấp bốn chất liệu gió tách được để dựng trong game.",
+        "purpose": "Cung cấp lớp gió xoay quanh trục kiếm ẩn khi Saber đứng chờ, cùng các lớp nén, chém và tan.",
         "assignment": "OWNER_IMAGE_GENERATION",
         "correction": "Replace only the opaque material inside each wind trail with transparent white-blue air pressure. Keep four separate cells, their existing positions and the open center of the ring."
       },

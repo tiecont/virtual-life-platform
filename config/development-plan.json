@@ -11816,6 +11816,7 @@
         "dashboard": "http://localhost:8769/?collection=saber",
         "imageRoute": "Meshy image generation, preferably Meshy MCP. Preserve attribution for existing sources.",
         "scope": "Private Saber visual benchmark under owner review. Conceal the physical blade during standby, normal, guard and Invisible Air. Reveal it only during the Excalibur Ultimate and conceal it again at recovery.",
+        "standbyPresentation": "R03 is the transparent still for pose review. The in-game standby also requires grounded idle animation and a separate thin white-blue Invisible Air ribbon rotating around the hidden weapon axis, attached to the hilt. Inspect its coil in motion at 720p, with readable hands, a visible hilt, and the blade fully concealed. Wind disperses before the Ultimate reveal and returns after the blade is concealed again.",
         "first": "pets/saber-manual/standby",
         "ownerMedia": "12 manual image jobs and 3 optional Flow motion studies. Agent processing, animation, VFX, audio and integration follow reviewed source."
       },
