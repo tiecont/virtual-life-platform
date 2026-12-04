@@ -1199,6 +1199,10 @@ async function buildIcarus() {
 
 const MAP_COMPOSITION = 'Use top-left origin on the 1920×1080 composition. Ally ground anchor x18% y91%, opponent ground anchor x86% y90%. Keep the board opening x32–68% y14–73% calm and matte. Keep mirrored top bars clear at x0–36% and x63–100%, y0–18%, plus status rows below to y23%. Preserve the vertical allied portrait rail at x0.5–9% y23–63% and the four card wells at x26–74% y73–98%. Keep landmarks and glare away from the rails, ground anchors and character silhouette.';
 
+const MAP_PLAY_LIGHTING = 'Light both actor landings as the focal areas with a clear key and colored fill. Keep the playable floor and center visibly lit. Use broad, quiet midtone shapes behind the board and dark values selectively in recesses. Preserve distinct value separation around the silhouettes, brighter elemental accents at the edges, and coherent shadows at both foot anchors.';
+
+const CINDER_BATTLE_ART = 'Paint an original 16:9 fixed-camera 2.5D volcanic caldera arena in luminous anime-fantasy style for Aetheria: Soulbound. Use the project overview for approximate landing proportions only, the battle concept for warm directional lighting only, and the combat master for screen-space placement only. Build the left side from broad heat-scarred basalt treads with an apricot-lit landing. Give the opposed six-horn caldera dais at right dark kiln masonry and a clean top plane with warm side light. Between them put a wide, quiet mid-value ash-stone floor. Use a pale smoky apricot sky, warm gold key light, cool slate fill and selective burgundy shadows. Localize saturated orange to embers and firing kilns. The landmarks are basalt terraces, that opposing kiln arch and the distant rocky caldera. Negative constraints: no cherry blossoms or pink foliage, marble palace, white towers, floating islands, pagodas, shrines, characters, baked effects, board, HUD, text or watermark.';
+
 const MAP_ART = {
   'cinder-terraces': {
     backdrop: 'basalt terrace landing and a six-horn caldera dais under a smoky apricot sky',
@@ -1250,7 +1254,8 @@ async function buildMaps() {
     for (const kind of ['battle-backdrop', 'foreground-and-ambient']) {
       const id = base + '-' + kind;
       const record = await loadLegacy(id);
-      let art = legacyArt(record);
+      const cinderBattle = map.id === 'cinder-terraces' && kind === 'battle-backdrop';
+      let art = cinderBattle ? CINDER_BATTLE_ART : legacyArt(record);
       if (!art) {
         if (kind === 'battle-backdrop') {
           art = 'Paint an original 16:9 fixed side-on 2.5D battle background for ' + map.name + ' in Aetheria: Soulbound: ' + MAP_ART[map.id].backdrop + '. Build one naturally composed arena with an allied stone landing on the lower left, a calm low-contrast board backing across the middle, and a Boss dais with a readable crown arch on the lower right. ' + MAP_COMPOSITION + ' Use the canonical ' + element.name + ' palette (' + element.palette.join(', ') + ') with upper-left key light and crisp anime-fantasy painting. Negative constraints: no characters, no Pets, no Boss, no Match-3 board, no UI, no text, no watermark.';
@@ -1262,7 +1267,7 @@ async function buildMaps() {
       }
       if (kind === 'battle-backdrop') {
         art = art.replace(/Composition binding \(normalized 1920x1080\):.*?(?=Negative constraints:)/s, '').trim();
-        art += '\n\nCATALOG DIRECTION. ' + MAP_COMPOSITION;
+        art += '\n\nCATALOG DIRECTION. ' + MAP_COMPOSITION + ' ' + MAP_PLAY_LIGHTING;
       }
       addJob({
         id,
@@ -1270,6 +1275,7 @@ async function buildMaps() {
         category: 'maps',
         priority,
         status: kind === 'foreground-and-ambient' ? 'optional-enhancement' : 'required-generation',
+        ...(kind === 'battle-backdrop' ? { provider: 'Meshy Image' } : {}),
         requirementIds: kind === 'battle-backdrop' ? [requirementId, 'REQ-MAP-SELECTION-' + map.id] : [requirementId],
         references: refs,
         aspectRatio: '16:9',
@@ -1283,10 +1289,10 @@ async function buildMaps() {
             ? '1920x1080 PNG, sRGB, complete vista with a quiet lower third for runtime labels.'
             : '1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.',
         processing: kind === 'battle-backdrop'
-          ? 'Overlay the approved composition guide; verify the two ground anchors, board safe area and HUD clearance at 1920x1080 and 1280x720; darken the board backing if any detail competes with jewels; record sha256.'
+          ? 'Overlay the approved composition guide; inspect both foot anchors, board and HUD at 1920x1080 and in a live 1280x720 encounter. Control competing detail locally behind the board. Verify midtones, silhouette separation and map identity. Record sha256.'
           : 'Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.',
         acceptance: kind === 'battle-backdrop'
-          ? ['Allied landing, board backing and Boss dais are all present in one natural composition.', 'Board safe area is low-contrast and free of faces, props and lettering.', 'HUD and skill-card zones remain calm and uncluttered.', 'Matches the approved master-combat composition and the map identity.', 'No characters, UI, text or watermark.']
+          ? ['Allied landing, board backing and Boss dais are all present in one natural composition.', 'Both actor landing areas are visibly lit and stand apart from the floor.', 'Board safe area is muted, lit, and free of faces, props and lettering.', 'HUD and skill-card zones remain calm and uncluttered.', 'Matches the approved master-combat composition and the map identity.', 'No characters, UI, text or watermark.']
           : kind === 'selection-key-art'
             ? ['The location reads as the correct map at thumbnail size.', 'The lower third is quiet enough for runtime stage labels.', 'No characters, UI, text or watermark.']
             : ['Four separated ambient effects with padding.', 'Nothing overlaps the board safe area or HUD zones.', 'Effects are subtle and loopable.', 'No characters, architecture, UI, text or watermark.'],

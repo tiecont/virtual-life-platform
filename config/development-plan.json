@@ -43,6 +43,40 @@
       "combatAudiovisual": {
         "authority": "http://127.0.0.1:8769/gallery/mvp-pets/combat",
         "objective": "Người chơi nhận ra Pet ra đòn, cấp độ của đòn, mục tiêu và kết quả qua cả hình lẫn tiếng ở góc máy chiến đấu.",
+        "visualQuality": {
+          "ownerDecision": "2026-12-04",
+          "priority": "Sửa ánh sáng và bố cục của trận mẫu 720p trước khi nhân rộng các kit. Tiếp tục các hạng mục gameplay đủ dependency.",
+          "objective": "Hoàn thành Full MVP G1–G8 có thể chơi trên trình duyệt. Nâng ánh sáng, màu, bố cục và nhịp giao chiến theo bằng chứng từ Pokiwar và mẫu Aetheria của chủ dự án. Nghiệm thu trong trận thật bằng hình/âm nguyên bản trên solo, co-op bốn người và trận Warden.",
+          "diagnosis": [
+            "Giao diện phủ màu xanh đen trên toàn khung. Lớp phủ solo đạt 91% ở mép trên, 41% quanh trung tâm và 94% ở đáy. Co-op có lớp phủ tương tự. Nền gốc Cinder sáng hơn nhiều so với ảnh trong trận.",
+            "Cinder Terraces runtime hiển thị sân đá sáng và hoa anh đào. Hàng backdrop núi lửa thực trên 8769 chưa có candidate lúc chẩn đoán. Brief cũ khuyến khích làm vùng giữa quá tối và các ảnh tham chiếu trộn tín hiệu nhận diện với bố cục.",
+            "Header lớn, bàn và hàng kỹ năng có bề rộng khác nhau. Kỹ năng bị cắt cuối khung 720p. Pet chưa có bóng tiếp xúc phù hợp mặt sàn. Các đòn thiếu diễn xuất cơ thể, và thẻ thiếu minh họa riêng đủ bộ."
+          ],
+          "passes": [
+            "Lấy một mốc sân sáng và một mốc Dark/Fire cinematic từ clip riêng; ghi timestamp, crop, vùng đo và mức sáng trung vị. Duyệt silhouette Pet, mức sáng trung gian, điểm nhấn màu và vùng yên tĩnh quanh board.",
+            "Dùng cùng hậu cảnh và mốc camera cho solo/co-op. Giữ HUD có tương phản riêng, căn bàn với thẻ kỹ năng, cố định điểm đặt chân và bóng đổ theo nền từng map. Nhìn thấy hai phe và bốn nút kỹ năng ở 720p.",
+            "Sản xuất backdrop Cinder bằng Meshy theo prompt đã sửa trên 8769. Giữ sáng trên sàn và quanh nhân vật, điểm nhấn ở lửa, vùng giữa ít chi tiết. Mở rộng sang từng bản đồ sau khi xem trận mẫu.",
+            "Dựng đủ lớp minh họa thẻ, status HUD, idle, charge/release, contact và recovery. So hình trước/sau trong trận và trong giảm chuyển động. QA co-op, 1080p và chữ Việt trước khi đóng gate."
+          ],
+          "firstPlayableCorrection": {
+            "sourceRevision": "0015cd59cf0a06ba69456550d3991570f9bdf872",
+            "actual": "Trận solo Tidewren–Cinderquill ở 1280×720. Trung vị luma Y sRGB 67→135 trên thang 255. Crop vùng game của một khung Pokiwar tham chiếu có trung vị 160. Bàn và thẻ kỹ năng cùng rộng 389 px, cuối hàng thẻ y=679. Trình duyệt 390px không tràn ngang.",
+            "receipts": [
+              {
+                "path": "artifacts/rank-b-bellshade-20261203/battle-visual-direction/solo-visual-check.json",
+                "sha256": "791235cf4142d82cce96a89d0b8f8ed0f36ee1541f48791c81c2465905ea2bb9"
+              },
+              {
+                "path": "artifacts/rank-b-bellshade-20261203/battle-visual-direction/solo-before.png",
+                "sha256": "4e50b9d0f6fe46c2a0e39e4f2f300d838ba4a92c918c98675beba9451cbf9716"
+              },
+              {
+                "path": "artifacts/rank-b-bellshade-20261203/battle-visual-direction/solo-after.png",
+                "sha256": "f5dd426ba2618356e4e000c363c11699746885061f0d57883788f5a0cecbd02d"
+              }
+            ]
+          }
+        },
         "referenceReview": {
           "root": "/home/tiecont/Aetheria-Workspace/pokiwar-combat-reference/",
           "index": "Pokiwar_Combat_Reference_Pack/index.html",
@@ -92,7 +126,7 @@
           {
             "title": "2. Tidewren · kiểm chứng trong trận solo",
             "deliver": "Đánh thường thể hiện nhịp vỗ cánh và điểm tiếp xúc. Tide Lance phóng vào địch. Rain Song hồi phục đồng minh. Ultimate Tide Deep Current có nhịp tụ lực và tác động lên địch. Dùng đúng dạng và hành động do trận cấp.",
-            "evidence": "Trong trận solo riêng tư, Tidewren phát đúng âm Tide Lance dài 2,30 giây khi máy chủ xác nhận chiêu. Ở lượt kiểm tra, HP đối thủ giảm từ 735 xuống 555. Các lớp âm theo pha, toàn bộ VFX của bộ chiêu và bản phối cuối còn mở."
+            "evidence": "Trận solo Tide Lance có lớp tụ lực, đường phóng và điểm chạm từ Meshy đã chạy trên đúng kết quả máy chủ, cùng cue Tide Lance 2,30 giây. Khung 720p được sửa ánh sáng và căn lại bàn + thẻ. Diễn xuất cơ thể, âm theo pha, các chiêu còn lại và bản phối cuối vẫn mở."
           },
           {
             "title": "3. Các Pet MVP, sáu Boss và bàn cờ",
@@ -11722,6 +11756,35 @@
             "sha256": "a9ca3ae85b910a4e911688e55080ffac1905e8effaf355548259579552a7dbd0"
           }
         }
+      },
+      "meshyFirstBatch": {
+        "status": "Private source production and local solo playback",
+        "credits": {
+          "used": 57,
+          "sharedBalanceAfterFirstBatch": 1213
+        },
+        "saber": {
+          "path": "artifacts/rank-b-bellshade-20261203/saber-meshy-standby/provider-receipt.json",
+          "sha256": "8661fd42411310eea411f29be2f683b9824458025b71dbfb857fd25673156252"
+        },
+        "tideLance": {
+          "task": "01a240e5-b42e-70e7-9db7-4c5d1f872869",
+          "revision": "ee7dc448983f66a57de7cd64422b8cf5fd7879ba",
+          "actual": "Original Meshy charge, projectile and splash bound to one committed Tide Lance. Both normal and reduced-motion live browsers exercised the authored phases and the pinned cast audio. The wing performance, dry stems and final mix remain open.",
+          "evidence": {
+            "path": "artifacts/rank-b-bellshade-20261203/meshy-batch-water/reference-comparison.json",
+            "sha256": "a8c0fa5989e8baaacba7168767237f12fcb3a9a036f327858b1569256947237d"
+          }
+        },
+        "boardSource": {
+          "path": "artifacts/rank-b-bellshade-20261203/meshy-batch-board/provenance.json",
+          "sha256": "ca89c2dd74758518cc3be1a60ca02155441f4780c03675ba1cb68dd40d344273"
+        },
+        "cinderAmbientSource": {
+          "path": "artifacts/rank-b-bellshade-20261203/meshy-batch-map/provider-ledger.json",
+          "sha256": "027fcf5ff768f8b87ea0ffc9a8de403b62bf14a734cd5b13b2fbd1929f1c4c34"
+        },
+        "pending": "Board source and Cinder ambient layers still require exact prompt coverage and playable event binding. Standby Saber awaits owner review."
       },
       "manualSaberProduction": {
         "status": "Meshy R03 concealed standby is uploaded and awaiting owner review",
