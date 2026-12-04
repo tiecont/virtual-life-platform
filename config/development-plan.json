@@ -69,11 +69,25 @@
             "Giữ bản tham chiếu Pokiwar, mẫu Saber, master từ provider, tệp tác giả, dữ liệu chơi, checkpoint, bằng chứng đã dẫn và thay đổi của phiên khác. Đo lại dung lượng thực tế bằng df và ghi phần đã dọn trong HANDOFF hiện hữu."
           ]
         },
+        "meshyProduction": {
+          "ownerDecision": "2026-12-04",
+          "goal": "Hoàn thành Full MVP browser G1–G8. Dùng Pokiwar làm chuẩn nhịp đọc được của đòn, phản ứng mục tiêu, chuyển bàn và trở lại lượt. Dùng hình và âm nguyên bản của Aetheria.",
+          "imageProvider": "Meshy Image · ưu tiên MCP. Dùng các prompt đang có trên 8769, ưu tiên những job đủ nguồn và không tạo lại asset đã đạt. Chủ dự án duyệt chi phí các lượt tạo cần thiết. Lưu số credit thực tế và nguồn chính xác.",
+          "assignment": [
+            "Terra 6.1 và Luna 6 xử lý các nhóm ảnh độc lập, mỗi nhóm có vùng ghi riêng trong artifacts và nộp source, mốc chuyển động, lớp alpha, ID và hash.",
+            "Lead phụ trách gameplay, kiểm tra quyền và trạng thái dữ liệu, gắn ảnh/âm đúng sự kiện, phê duyệt kỹ thuật, chạy trận thật và cập nhật backlog."
+          ],
+          "acceptance": [
+            "Một kit cần đủ tư thế lấy đà, phát chiêu, chạm, phản ứng và hồi thế tương ứng chiêu; các mốc không áp dụng được ghi rõ. Sheet hoặc ảnh đẹp là đầu vào; so chuyển động ở tỷ lệ chơi và ghi bằng chứng trước khi nhân rộng.",
+            "Mỗi màu/phần cơ thể giữ nhận diện. Dùng lớp rời, pivot ổn định, hướng nguồn/đích và điểm chạm rõ. Giữ các mốc quan trọng ở chế độ giảm chuyển động.",
+            "Owner duyệt từng mốc phụ thuộc của Saber. Các lô Pet, board, cảnh và Boss độc lập tiếp tục theo điều kiện sẵn sàng."
+          ]
+        },
         "workOrder": [
           {
             "title": "1. Saber hạng S · mẫu chuẩn riêng tư",
-            "deliver": "Chủ dự án tự tạo và chọn master theo hàng sản xuất thủ công. Giấu lưỡi khi standby, đánh thường, đỡ đòn và Invisible Air. Chỉ hiện trọn Excalibur trong Ultimate rồi giấu lại khi hồi thế.",
-            "evidence": "Các sheet cũ và lớp tia, va chạm, hạt tàn vẫn là tư liệu riêng. Saber và các master thay thế đang chờ chủ dự án chọn, ba bộ âm và phần dựng trong trận vẫn mở."
+            "deliver": "Tạo master bằng Meshy theo hàng sản xuất 8769 rồi đưa chủ dự án duyệt. Giấu lưỡi khi standby, đánh thường, đỡ đòn và Invisible Air. Chỉ hiện trọn Excalibur trong Ultimate rồi giấu lại khi hồi thế.",
+            "evidence": "Standby Meshy R03 đã lên 8769, chỉ thấy chuôi và hộ thủ, giáp vai được khôi phục. Chờ chủ dự án duyệt trước các tư thế phụ thuộc. Ba bộ âm và phần dựng trong trận vẫn mở."
           },
           {
             "title": "2. Tidewren · kiểm chứng trong trận solo",
@@ -11710,7 +11724,9 @@
         }
       },
       "manualSaberProduction": {
-        "status": "Awaiting owner-generated candidates and review",
+        "status": "Meshy R03 concealed standby is uploaded and awaiting owner review",
+        "standbyTask": "01a240e5-c05b-71ef-a38c-57398d5509f0",
+        "standbySha256": "69690081a29809c7185366f098f57fa33cb3ff43c99f69d2acd02f389cc8f44f",
         "dashboard": "http://localhost:8769/?collection=saber",
         "imageRoute": "Meshy image generation, preferably Meshy MCP. Preserve attribution for existing sources.",
         "scope": "Private Saber visual benchmark under owner review. Conceal the physical blade during standby, normal, guard and Invisible Air. Reveal it only during the Excalibur Ultimate and conceal it again at recovery.",
