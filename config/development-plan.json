@@ -59,11 +59,17 @@
             "Dựng đủ lớp minh họa thẻ, status HUD, idle, charge/release, contact và recovery. So hình trước/sau trong trận và trong giảm chuyển động. QA co-op, 1080p và chữ Việt trước khi đóng gate."
           ],
           "referenceMatchAcceptance": {
-            "firstMatch": "Tidewren–Cinderquill ở 720p, từ chọn ô tới nhận kết quả và trở lại lượt. So trên cùng góc máy với các mốc board, đòn nước, phản công và hồi thế trong bộ clip.",
+            "firstMatch": "Saber–Stormdiadem là trận mẫu hiện hành ở 720p. Tidewren–Cinderquill giữ vai trò đối chứng cho nhịp phóng và điểm chạm.",
             "criteria": [
-              "Hai Pet đặt chân đúng địa hình, tỷ lệ đủ lớn để thấy hướng và tư thế. Nền có vùng được chiếu sáng, màu có điểm nhấn riêng của Aetheria. HUD và bốn thẻ kỹ năng nằm trong khung.",
+              "Hai Pet đặt chân đúng địa hình, tỷ lệ đủ lớn để thấy hướng và tư thế. Nền có vùng được chiếu sáng, màu có điểm nhấn riêng của Aetheria. HUD và hàng thẻ nằm trọn trong khung. Mẫu hạng S có ba thẻ tài nguyên và một thẻ Ultimate.",
               "Cả đòn thường, skill, đòn địch và Ultimate đều đọc được điểm bắt đầu, nơi chạm và phản ứng. Nhìn và nghe được sự khác nhau giữa các mức lực.",
               "Bàn trả quyền nhập đúng lúc, ô và số rõ khi rơi lấp, âm thanh có nguồn đúng sự kiện và hình giữ được mốc cần thiết ở chế độ giảm chuyển động."
+            ],
+            "referenceSampling": [
+              "Đọc bố cục trên vùng game của clip 17. Nhìn nhanh được hai cụm avatar và chỉ số, bộ đếm giữa màn, bàn là điểm nhìn khi chọn ngọc, hình người và điểm chạm là điểm nhìn khi đánh.",
+              "Lấy mốc clip 17 ở khoảng 0,5 giây khi bàn đang hiện, 2 giây khi chỉ còn biểu tượng ngọc, 3,5 giây khi cảnh đổi ánh sáng phản công và 6 giây khi bàn trở lại cùng số sát thương. Dùng clip 16 để đối chiếu rơi lấp và clip 13 để đối chiếu lấy đà, đường phóng và va chạm.",
+              "Giữ góc nhìn, vị trí hai Pet, bộ đếm và bar tĩnh giữa các pha. Trong trận Saber, hiển thị ba thẻ tài nguyên và một thẻ Ultimate. Đặt số sát thương cạnh nhân vật nhận đòn để không che mặt.",
+              "Các clip nguồn không có track tiếng. Dùng chúng để lấy mốc hình rồi nghe bản phối nguyên bản của Aetheria trên trận thật."
             ],
             "decision": "Đánh giá từng tiêu chí bằng trận ghi thật. Chỉ nhân rộng mẫu đã qua review. Giữ thiết kế, hình và âm thanh nguyên bản của Aetheria."
           },
