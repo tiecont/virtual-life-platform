@@ -58,6 +58,20 @@
             "Sản xuất backdrop Cinder bằng Meshy theo prompt đã sửa trên 8769. Giữ sáng trên sàn và quanh nhân vật, điểm nhấn ở lửa, vùng giữa ít chi tiết. Mở rộng sang từng bản đồ sau khi xem trận mẫu.",
             "Dựng đủ lớp minh họa thẻ, status HUD, idle, charge/release, contact và recovery. So hình trước/sau trong trận và trong giảm chuyển động. QA co-op, 1080p và chữ Việt trước khi đóng gate."
           ],
+          "cinderR01": {
+            "dashboard": "http://127.0.0.1:8769/?asset=maps%2Fcinder-terraces-battle-backdrop",
+            "candidate": "Cinder R01 got the volcanic identity and contains no visible UI or characters.",
+            "limitations": "The original is 1376×768. The middle crosses the mountain horizon, and both landing elevations miss the two foot anchors. Requires a corrected composition and live review before binding.",
+            "credits": 9,
+            "intake": {
+              "path": "artifacts/rank-b-bellshade-20261203/battle-visual-direction/cinder-source/intake.json",
+              "sha256": "1528d6ffb41ad904b54b3d98cdb37c1b1d90855ed5f72c27be3e4a4fe1cb70cf"
+            },
+            "visualReducedMotion": {
+              "path": "artifacts/rank-b-bellshade-20261203/battle-visual-direction/solo-visual-reduced.json",
+              "sha256": "40e16abe40c1e1b06cea0ff23e83282f5947437bc06d82a16d70470b10ac8cda"
+            }
+          },
           "firstPlayableCorrection": {
             "sourceRevision": "0015cd59cf0a06ba69456550d3991570f9bdf872",
             "actual": "Trận solo Tidewren–Cinderquill ở 1280×720. Trung vị luma Y sRGB 67→135 trên thang 255. Crop vùng game của một khung Pokiwar tham chiếu có trung vị 160. Bàn và thẻ kỹ năng cùng rộng 389 px, cuối hàng thẻ y=679. Trình duyệt 390px không tràn ngang.",
