@@ -8,20 +8,24 @@ import { CombatAudio } from './scene/audio'
 import { Cues } from './scene/cues'
 import { BOARD_X, BOARD_Y, gems, H, TILE, W } from './scene/paint'
 import { Hud, resources } from './ui/hud'
+import { selectBoardCell } from './ui/board-selection'
+import { CardCutIn } from './ui/card-cutin'
+import { icon, type IconName } from './ui/icons'
+import { bindSeedControls } from './ui/seed-controls'
 import { Tuner } from './ui/tuner'
 
-const descriptions: Record<string, [string, string, string]> = {
-  crimson_nova: ['Bộc Phá Nguyên Tố', 'Tấn công · Thiêu đốt', '✹'],
-  aegis_ward: ['Hộ Thuẫn Linh Giáp', 'Khiên · Giảm sát thương', '⬟'],
-  siphon_fang: ['Hấp Tinh Đoạt Nộ', 'Hút Mana và Nộ', 'ϟ'],
-  prism_shift: ['Chuyển Hóa Ngũ Hành', 'Đổi Khiên thành ngọc Hệ', '❖'],
+const descriptions: Record<string, [string, string, IconName]> = {
+  crimson_nova: ['Bộc Phá Nguyên Tố', 'Tấn công và thiêu đốt', 'burn'],
+  aegis_ward: ['Hộ Thuẫn Linh Giáp', 'Khiên và giảm sát thương', 'shield'],
+  siphon_fang: ['Hấp Tinh Đoạt Nộ', 'Hút Mana và Nộ', 'siphon'],
+  prism_shift: ['Chuyển Hóa Ngũ Hành', 'Đổi Khiên thành ngọc Hệ', 'elemental'],
 }
 
 const root = document.querySelector<HTMLElement>('#app')!
 root.innerHTML = `
-  <header class="top"><div class="brand"><span aria-hidden="true">✦</span> Pokiwar</div>
-    <p data-turn aria-live="polite">Đang tải trận đấu…</p>
-    <button type="button" data-mute aria-pressed="false">♪ Âm thanh</button>
+  <header class="top"><div class="brand">${icon('brand')} Pokiwar</div>
+    <p data-turn aria-live="polite">Đang tải trận đấu...</p>
+    <button type="button" data-mute aria-pressed="false">${icon('sound_on')}<span>Âm thanh</span></button>
   </header>
   <main class="layout">
     <section class="duel" aria-label="Đấu trường Ngũ Hành">
@@ -30,13 +34,17 @@ root.innerHTML = `
         <div class="canvas" aria-hidden="true"></div>
         <div class="pet player" data-pet="player"></div>
         <div class="pet opponent" data-pet="opponent"></div>
-        <div class="gem-guide" aria-label="Loại ngọc">${Object.values(gems).map((gem) =>
-          `<span style="color:#${gem.tone.toString(16)}"><b aria-hidden="true">${gem.glyph}</b> ${gem.label}</span>`).join('')}</div>
+        <div class="gem-guide" aria-label="Loại ngọc">${Object.entries(gems).map(([kind, gem]) =>
+          `<span style="color:#${gem.tone.toString(16)}">${icon(kind as IconName)} ${gem.label}</span>`).join('')}</div>
         <aside class="wave-tally" aria-label="Ngọc chờ xử lý" hidden>
           <strong>Ngọc chờ xử lý</strong><div data-tally-rows></div>
         </aside>
-        <div class="board-hit" role="group" aria-label="Bàn cờ 8 × 8"></div>
+        <div class="board-hit" role="group" aria-label="Bàn cờ 8 x 8"></div>
         <div class="result" hidden><strong></strong><small></small></div>
+        <div class="card-cutin" hidden>
+          <div class="cutin-backdrop"></div>
+          <div class="cutin-panel" role="status"></div>
+        </div>
       </div>
       <div class="cards" aria-label="Thẻ kỹ năng"></div>
       <p class="error" role="alert" hidden></p>
@@ -44,9 +52,9 @@ root.innerHTML = `
     <details class="tuner" open>
       <summary>Timing Tuner</summary>
       <div class="tuner-body">
-        <div class="seed-tools"><label for="seed">Seed</label><input id="seed" inputmode="numeric" value="42" maxlength="20">
-          <div class="controls"><button type="button" data-start>Trận mới</button><button type="button" data-replay>Đấu lại đúng Seed</button></div>
-        </div>
+        <form class="seed-tools"><label for="seed">Seed</label><input id="seed" inputmode="numeric" value="42">
+          <div class="controls"><button type="button" data-start>Trận mới</button><button type="submit" data-replay>Đấu lại đúng Seed</button></div>
+        </form>
         <div class="speed-line"><span>Tốc độ</span><div data-speeds class="segmented"></div></div>
         <div class="knobs" data-knobs></div>
         <div class="controls io"><button type="button" data-reset>Reset mặc định</button><button type="button" data-copy>Copy JSON</button><button type="button" data-export>Xuất JSON</button></div>
@@ -62,7 +70,8 @@ const arena = new Arena()
 const hud = new Hud(root, arena)
 const audio = new CombatAudio()
 const tuner = new Tuner(root.querySelector('.tuner')!)
-const cues = new Cues(arena, hud, audio)
+const cutIn = new CardCutIn(root.querySelector('.card-cutin')!)
+const cues = new Cues(arena, hud, audio, cutIn)
 const board = root.querySelector<HTMLElement>('.board-hit')!
 const cards = root.querySelector<HTMLElement>('.cards')!
 const result = root.querySelector<HTMLElement>('.result')!
@@ -121,7 +130,7 @@ const duel = new Duel(new WasmCombatAdapter(), director, {
     updateLabels(view)
     updateCards(resolution.cards)
     root.querySelector('[data-event-log]')!.textContent = director.played.map(({ seq, group, blocking, event }) =>
-      `${String(seq).padStart(2, '0')}  ${String(group).padStart(2, '0')}  ${blocking ? '◆' : '·'}  ${event.type}`).join('\n')
+      `${String(seq).padStart(2, '0')}  ${String(group).padStart(2, '0')}  ${blocking ? 'B' : '-'}  ${event.type}`).join('\n')
     root.dataset.hash = resolution.state_hash
     if (view.phase.type === 'ended') {
       result.hidden = false
@@ -163,17 +172,17 @@ function updateLabels(view: ViewState) {
 
 function updateCards(current: Card[]) {
   current.forEach((card, index) => {
-    const [name, summary, icon] = descriptions[card.id] ?? [card.id, '', '✦']
+    const [name, summary, iconName] = descriptions[card.id] ?? [card.id, '', 'brand']
     const button = buttons[index]
     button.dataset.card = card.id
     const cost = Object.entries(card.cost).filter(([, amount]) => amount > 0)
-      .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']][1]}`).join(' · ')
+      .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`).join(' - ')
     // All interpolated labels are from the local presentation dictionary or numeric Rust fields.
     button.innerHTML = '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
-    button.querySelector('.card-icon')!.textContent = icon
+    button.querySelector('.card-icon')!.innerHTML = icon(iconName)
     button.querySelector('strong')!.textContent = name
     button.querySelector('small')!.textContent = summary
-    button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : ''].filter(Boolean).join(' · ')
+    button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : ''].filter(Boolean).join(' - ')
   })
 }
 
@@ -189,9 +198,7 @@ function swap(from: number, to: number) {
 }
 
 function clickCell(cell: number) {
-  if (selected === undefined) selection(cell)
-  else if (selected === cell) selection()
-  else swap(selected, cell)
+  selectBoardCell(selected, cell, selection, swap)
 }
 
 board.addEventListener('pointerdown', (event) => {
@@ -204,7 +211,7 @@ window.addEventListener('pointerup', (event) => {
   const to = cellAt(document.elementFromPoint(event.clientX, event.clientY))
   if (to === undefined) return
   if (to === from) clickCell(to)
-  else swap(from, to)
+  else selectBoardCell(from, to, selection, swap)
 })
 window.addEventListener('pointercancel', () => { pressed = undefined })
 board.addEventListener('click', (event) => {
@@ -217,26 +224,17 @@ function showError(reason: unknown) {
   error.hidden = false
 }
 
-start.onclick = () => {
-  const value = seed.value.trim()
-  if (!/^\d{1,20}$/.test(value) || BigInt(value) > 0xffff_ffff_ffff_ffffn) {
-    showError(new Error('Seed phải là số nguyên từ 0 đến 18446744073709551615.'))
-    return
-  }
+bindSeedControls(root.querySelector<HTMLFormElement>('.seed-tools')!, seed, start, (value) => {
   void audio.unlock()
-  void duel.start(BigInt(value))
-}
-replay.onclick = () => {
-  if (duel.seed === undefined) return
-  seed.value = String(duel.seed)
-  void audio.unlock()
-  void duel.start(duel.seed)
-}
+  void duel.start(value)
+}, showError)
 mute.onclick = () => {
   audio.setMuted(!audio.muted)
   if (!audio.muted) void audio.unlock()
   mute.setAttribute('aria-pressed', String(audio.muted))
-  mute.textContent = audio.muted ? '♪ Đã tắt âm' : '♪ Âm thanh'
+  mute.innerHTML = audio.muted
+    ? `${icon('sound_off')}<span>Đã tắt âm</span>`
+    : `${icon('sound_on')}<span>Âm thanh</span>`
 }
 
 start.disabled = true

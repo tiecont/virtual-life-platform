@@ -1,10 +1,11 @@
-import { Container, Graphics } from 'pixi.js'
+import { Graphics } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
-import { coords, elementHue, gems, H, label, PET_X, PET_Y, TILE, W } from './paint'
+import { coords, elementHue, gems, label, PET_X, PET_Y, TILE, W } from './paint'
 import { wait, type Playback } from '../combat/timing'
 import { resourceFlights } from '../combat/resource-flight'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
 import type { CombatAudio } from './audio'
+import type { CardCutIn } from '../ui/card-cutin'
 
 const resourceHue = { shield: 0xf5c679, mana: 0x74dfff, rage: 0xcda2ff, elemental_charge: 0x8ce5af }
 type Point = { x: number; y: number }
@@ -17,7 +18,12 @@ interface CueHud {
 }
 export class Cues {
   private attackElement: Element | null = null
-  constructor(private readonly arena: Arena, private readonly hud: CueHud, private readonly audio: CombatAudio) {}
+  constructor(
+    private readonly arena: Arena,
+    private readonly hud: CueHud,
+    private readonly audio: CombatAudio,
+    private readonly cardCutIn: CardCutIn,
+  ) {}
 
   async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback, wave?: EventOf<'match_cleared'>) {
     const t = p.settings
@@ -50,7 +56,8 @@ export class Cues {
         return
       }
       case 'card_cut_in_triggered':
-        return this.cutIn(event, p)
+        this.audio.cue('card', p.settings)
+        return this.cardCutIn.show(event, p)
       case 'board_gems_transformed':
         return this.transform(event, p)
       case 'resource_drained':
@@ -71,7 +78,7 @@ export class Cues {
           cell, piece: this.arena.add(cell, gem), rows: drop_rows,
         })), p)
       case 'board_shuffled':
-        await this.banner(event.reason === 'deadlock' ? 'Xáo bàn · Hết nước đi' : 'Xáo bàn · Kết thúc chuỗi', p.ms(t.deadlock.banner_ms))
+        await this.banner(event.reason === 'deadlock' ? 'Xáo bàn - Hết nước đi' : 'Xáo bàn - Kết thúc chuỗi', p.ms(t.deadlock.banner_ms))
         await animate(p.ms(t.deadlock.shuffle_ms / 2), (q) => { this.arena.pieces.alpha = 1 - q })
         this.arena.replace(event.cells)
         await animate(p.ms(t.deadlock.shuffle_ms / 2), (q) => { this.arena.pieces.alpha = q })
@@ -91,7 +98,7 @@ export class Cues {
       case 'status_ticked':
         this.hud.update(event)
         if (event.damage > 0) {
-          await this.floatNumber(PET_X[event.target], PET_Y, `−${event.damage}`, 0xff9d79, p.ms(t.impact.damage_number_pop_ms))
+          await this.floatNumber(PET_X[event.target], PET_Y, `-${event.damage}`, 0xff9d79, p.ms(t.impact.damage_number_pop_ms))
         }
         return
       case 'turn_started':
@@ -236,29 +243,6 @@ export class Cues {
     light.destroy()
   }
 
-  private async cutIn(event: EventOf<'card_cut_in_triggered'>, p: Playback) {
-    const { card_cutin: beat } = p.settings
-    this.audio.cue('card', p.settings)
-    const shade = new Graphics().rect(0, 0, W, H).fill(0x030713)
-    const plate = new Container()
-    const frame = new Graphics().roundRect(-266,-32,532,64,7).fill(0x121b30)
-      .stroke({ color: elementHue[event.element], width: 2 })
-    const title = label(event.card_name, 26)
-    plate.addChild(frame, title)
-    this.arena.effects.addChild(shade, plate)
-    plate.position.set(-W / 2, 194)
-    await animate(p.ms(beat.enter_ms), (q) => {
-      shade.alpha = q * beat.backdrop_dim_alpha
-      plate.x = -W / 2 + W * easeOut(q)
-    })
-    await wait(p.ms(beat.hold_ms))
-    await animate(p.ms(beat.exit_ms), (q) => {
-      shade.alpha = (1 - q) * beat.backdrop_dim_alpha
-      plate.x = W / 2 + W * q
-    })
-    shade.destroy(); plate.destroy({ children: true })
-  }
-
   private async transform(event: EventOf<'board_gems_transformed'>, p: Playback) {
     const beat = p.settings.gem_transform
     await Promise.all(event.changes.map(async ({ cell, to_gem }, i) => {
@@ -370,8 +354,8 @@ export class Cues {
         source.scale.y += (1 - source.scale.y) * q
         this.arena.pieces.alpha = 0.35 + 0.65 * q
       }),
-      ...(event.hp_damage ? [this.floatNumber(point.x, point.y - 16, `−${event.hp_damage}`, 0xff8e82, p.ms(impact.damage_number_pop_ms))] : []),
-      ...(event.shield_absorbed ? [this.floatNumber(point.x + 38, point.y + 14, `⬟ ${event.shield_absorbed}`, 0xffdf9e, p.ms(impact.damage_number_pop_ms))] : []),
+      ...(event.hp_damage ? [this.floatNumber(point.x, point.y - 16, `-${event.hp_damage}`, 0xff8e82, p.ms(impact.damage_number_pop_ms))] : []),
+      ...(event.shield_absorbed ? [this.floatNumber(point.x + 38, point.y + 14, `Khiên ${event.shield_absorbed}`, 0xffdf9e, p.ms(impact.damage_number_pop_ms))] : []),
     ])
     flash.destroy()
   }

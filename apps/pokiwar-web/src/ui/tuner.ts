@@ -19,7 +19,7 @@ export class Tuner {
     const speedRow = root.querySelector('[data-speeds]')!
     for (const speed of SPEEDS) {
       const button = document.createElement('button')
-      button.textContent = `${speed.toFixed(1)}×`
+      button.textContent = `${speed.toFixed(1)}x`
       button.type = 'button'
       button.onclick = () => { this.speed = speed; this.paintSpeed() }
       this.speeds.push(button)
@@ -37,10 +37,12 @@ export class Tuner {
         if (Array.isArray(initial)) continue
         const row = document.createElement('label')
         const caption = document.createElement('span')
+        caption.id = `timing-${group}-${key}`
         caption.textContent = key.replace(/_/g, ' ')
         row.append(caption)
         const control = typeof initial === 'string' ? document.createElement('select') : document.createElement('input')
         if (control instanceof HTMLSelectElement) {
+          row.className = 'select-knob'
           control.append(new Option('easeOutCubic'), new Option('linear'))
         } else {
           control.type = 'number'
@@ -50,6 +52,7 @@ export class Tuner {
           control.max = key.endsWith('_ms') ? '10000' : ratio ? '1' : '500'
           control.step = key.endsWith('_ms') || key.endsWith('_px') ? '1' : 'any'
         }
+        control.setAttribute('aria-labelledby', caption.id)
         control.value = String(initial)
         control.onchange = () => {
           const sectionValues = this.settings[group as TimingGroup] as Record<string, unknown>

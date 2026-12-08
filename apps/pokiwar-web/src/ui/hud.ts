@@ -1,17 +1,14 @@
 import type { Arena } from '../scene/arena'
 import { gems } from '../scene/paint'
+import { icon } from './icons'
 import type { BattleEvent, EventOf, Gem, Pet, Resource, Side, Status, ViewState } from '../combat/wire'
 
-export const resources = {
-  shield: ['⬟', 'Khiên'],
-  mana: ['◈', 'Mana'],
-  rage: ['ϟ', 'Nộ'],
-  elemental_charge: ['❖', 'Điện tích hệ'],
-} as const
-const statuses: Record<Status, [string, string]> = {
-  burn: ['✹', 'Thiêu đốt'], damage_reduction: ['⬟', 'Giảm sát thương'],
-  poison: ['✦', 'Độc xuyên khiên'], shield_regen: ['◉', 'Hồi khiên'],
-  atk_up: ['↑', 'Tăng công'], def_up: ['↑', 'Tăng thủ'],
+export const resources: Record<Resource, string> = {
+  shield: 'Khiên', mana: 'Mana', rage: 'Nộ', elemental_charge: 'Điện tích hệ',
+}
+const statuses: Record<Status, string> = {
+  burn: 'Thiêu đốt', damage_reduction: 'Giảm sát thương', poison: 'Độc xuyên khiên',
+  shield_regen: 'Hồi khiên', atk_up: 'Tăng công', def_up: 'Tăng thủ',
 }
 const sides = ['player', 'opponent'] as const
 const bars = ['hp', 'shield', 'mana', 'rage', 'elemental_charge'] as const
@@ -30,8 +27,9 @@ export class Hud {
       this.root.querySelector<HTMLElement>(`[data-pet="${side}"]`)!.innerHTML =
         `<div class="pet-heading"><span data-element></span><h2 data-name></h2></div>
           <div class="pet-bars">${bars.map((kind) => {
-            const [icon, name] = kind === 'hp' ? ['♥','HP'] : resources[kind]
-            return `<div class="meter ${kind}" data-bar="${kind}"><span class="meter-title"><span aria-hidden="true">${icon}</span> ${name}</span><span class="meter-value"></span><div class="track" role="progressbar" aria-label="${name}"><i></i></div></div>`
+            const name = kind === 'hp' ? 'HP' : resources[kind]
+            const graphic = icon(kind === 'elemental_charge' ? 'elemental' : kind)
+            return `<div class="meter ${kind}" data-bar="${kind}"><span class="meter-title">${graphic} ${name}</span><span class="meter-value"></span><div class="track" role="progressbar" aria-label="${name}"><i></i></div></div>`
           }).join('')}</div><div class="statuses" data-statuses></div>`
     }
   }
@@ -74,14 +72,12 @@ export class Hud {
       row.className = 'tally-row'
       row.dataset.gem = kind
       row.style.setProperty('--gem-tone', `#${gem.tone.toString(16)}`)
-      const icon = document.createElement('span')
-      icon.textContent = gem.glyph
-      icon.setAttribute('aria-hidden', 'true')
+      row.innerHTML = icon(kind)
       const caption = document.createElement('span')
       caption.textContent = gem.label
       const quantity = document.createElement('strong')
-      quantity.textContent = `×${count}`
-      row.append(icon, caption, quantity)
+      quantity.textContent = `x${count}`
+      row.append(caption, quantity)
       return row
     }))
   }
@@ -108,7 +104,7 @@ export class Hud {
   }
 
   private showTurn(side: Side, number: number) {
-    this.turn(`Lượt ${number} · ${side === 'player' ? 'Đến lượt bạn' : 'Thủy Long đang đi'}`)
+    this.turn(`Lượt ${number} - ${side === 'player' ? 'Đến lượt bạn' : 'Thủy Long đang đi'}`)
     this.root.dataset.actor = side
   }
 
@@ -154,7 +150,7 @@ export class Hud {
         break
       }
       case 'match_ended':
-        this.turn(`Kết thúc · Lượt ${event.turn_number}`)
+        this.turn(`Kết thúc - Lượt ${event.turn_number}`)
         break
     }
   }
@@ -169,12 +165,13 @@ export class Hud {
     for (const key of bars) this.drawMeter(panel, pet, key)
     const list = panel.querySelector('[data-statuses]')!
     list.replaceChildren(...pet.statuses.map((status) => {
-      const [icon, description] = statuses[status.kind]
+      const description = statuses[status.kind]
       const badge = document.createElement('span')
       badge.className = `status ${status.kind}`
-      badge.title = `${description} · ${status.remaining_turns} lượt`
+      badge.title = `${description} - ${status.remaining_turns} lượt`
       badge.setAttribute('aria-label', badge.title)
-      badge.textContent = `${icon} ${status.remaining_turns}`
+      badge.innerHTML = icon(status.kind)
+      badge.append(String(status.remaining_turns))
       return badge
     }))
   }
