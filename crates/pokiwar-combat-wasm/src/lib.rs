@@ -2,8 +2,8 @@
 #![forbid(unsafe_code)]
 
 use pokiwar_combat_core::{
-    BattleEventEnvelope, CombatAction, CombatConfig, Cost, MatchPhase, MatchState, TurnResolution,
-    apply_action, choose_ai_action, start_match,
+    BattleEventEnvelope, CardEffect, CombatAction, CombatConfig, Cost, MatchPhase, MatchState,
+    Side, TurnResolution, apply_action, choose_ai_action, start_match,
 };
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
@@ -80,7 +80,8 @@ struct BrowserResolution {
 
 #[derive(Serialize)]
 struct CardView {
-    id: &'static str,
+    id: String,
+    name: String,
     cost: Cost,
     cooldown_remaining: u8,
     available: bool,
@@ -99,26 +100,32 @@ fn encode(resolution: TurnResolution, config: &CombatConfig) -> JsonResult<Strin
 
 fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> CardView {
     let actor = state.active_side;
-    let card = config.cards[slot];
-    use pokiwar_combat_core::CardEffect;
-    let id = match card.effect {
-        CardEffect::CrimsonNova { .. } => "crimson_nova",
-        CardEffect::AegisWard { .. } => "aegis_ward",
-        CardEffect::SiphonFang { .. } => "siphon_fang",
-        CardEffect::PrismShift => "prism_shift",
+    let (id, name, cost) = if let Some(loadouts) = &config.side_loadouts {
+        let card = &loadouts[Side::Player as usize][slot];
+        (card.id.clone(), card.name.clone(), card.cost)
+    } else {
+        let card = config.cards[slot];
+        let (id, name) = match card.effect {
+            CardEffect::CrimsonNova { .. } => ("crimson_nova", "Bộc Phá Nguyên Tố"),
+            CardEffect::AegisWard { .. } => ("aegis_ward", "Hộ Thuẫn Linh Giáp"),
+            CardEffect::SiphonFang { .. } => ("siphon_fang", "Hấp Tinh Đoạt Nộ"),
+            CardEffect::PrismShift => ("prism_shift", "Chuyển Hóa Ngũ Hành"),
+        };
+        (id.to_owned(), name.to_owned(), card.cost)
     };
     let action = CombatAction::UseCard {
-        actor,
+        actor: Side::Player,
         slot_index: slot as u8,
     };
     CardView {
         id,
-        cost: card.cost,
+        name,
+        cost,
         cooldown_remaining: state.pets[0].cards[slot].cooldown_remaining,
         // The pure reducer owns legality. The probe cannot mutate state or emit
         // events into the match; the returned resolution is discarded.
         available: state.phase == MatchPhase::Playing
-            && actor == pokiwar_combat_core::Side::Player
+            && actor == Side::Player
             && apply_action(state, config, action).is_ok(),
     }
 }
@@ -166,5 +173,74 @@ mod tests {
             .is_err()
         );
         assert!(start(1, Some("{}")).is_err());
+    }
+
+    #[test]
+    fn bridge_supports_side_loadouts_and_second_actor_bonus() {
+        use pokiwar_combat_core::{Element, LoadoutCard, LoadoutCardEffect};
+        let mut custom = CombatConfig::phase1_fixture();
+        custom.pets[0].id = "ferrokit".into();
+        custom.pets[0].name = "Kim Linh Miêu".into();
+        custom.pets[0].element = Element::Metal;
+        custom.second_actor_bonus_mana = 20;
+        custom.second_actor_bonus_shield = 110;
+        let card = |id: &str, name: &str, effect| LoadoutCard {
+            id: id.into(),
+            name: name.into(),
+            cost: Cost {
+                mana: 20,
+                rage: 0,
+                elemental_charge: 0,
+            },
+            cooldown: 2,
+            ends_turn: true,
+            effect,
+        };
+        let player_cards = [
+            card(
+                "iron_edge",
+                "Kim Phong Sắc Kiếm",
+                LoadoutCardEffect::PowerStrike {
+                    base: 195,
+                    self_status: None,
+                    target_status: None,
+                },
+            ),
+            card(
+                "aegis_ward",
+                "Hộ Thuẫn Linh Giáp",
+                LoadoutCardEffect::ResourceDrain {
+                    mana_limit: 10,
+                    rage_limit: 10,
+                    transfer_pm: 500,
+                },
+            ),
+            card(
+                "siphon_fang",
+                "Hấp Tinh Đoạt Nộ",
+                LoadoutCardEffect::ResourceDrain {
+                    mana_limit: 25,
+                    rage_limit: 25,
+                    transfer_pm: 500,
+                },
+            ),
+            card(
+                "prism_shift",
+                "Chuyển Hóa Ngũ Hành",
+                LoadoutCardEffect::ResourceDrain {
+                    mana_limit: 5,
+                    rage_limit: 5,
+                    transfer_pm: 500,
+                },
+            ),
+        ];
+        custom.side_loadouts = Some([player_cards.clone(), player_cards]);
+        let encoded = serde_json::to_string(&custom).unwrap();
+        let opened: serde_json::Value = decode(&start(7, Some(&encoded)).unwrap()).unwrap();
+        assert_eq!(opened["cards"][0]["id"], "iron_edge");
+        assert_eq!(opened["cards"][0]["name"], "Kim Phong Sắc Kiếm");
+        let parsed = decode::<MatchState>(opened["state_json"].as_str().unwrap()).unwrap();
+        assert_eq!(parsed.pets[1].mana, 20);
+        assert_eq!(parsed.pets[1].shield, 110);
     }
 }

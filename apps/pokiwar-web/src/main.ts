@@ -1,8 +1,19 @@
 import './style.css'
 import { WasmCombatAdapter } from './combat/adapter'
+import {
+  CARD_PRESENTATION,
+  CATALOG_PETS,
+  ELEMENT_LABELS,
+  RIG_LABELS,
+  TIER_LABELS,
+  buildCatalogMatchConfig,
+  getLoadoutCards,
+  getPet,
+  type PetTier,
+} from './combat/catalog'
 import { BattleDirector } from './combat/director'
 import { Duel } from './combat/duel'
-import type { Card, ViewState } from './combat/wire'
+import type { Card, Side, ViewState } from './combat/wire'
 import { Arena } from './scene/arena'
 import { CombatAudio } from './scene/audio'
 import { Cues } from './scene/cues'
@@ -14,11 +25,23 @@ import { icon, type IconName } from './ui/icons'
 import { bindSeedControls } from './ui/seed-controls'
 import { Tuner } from './ui/tuner'
 
-const descriptions: Record<string, [string, string, IconName]> = {
-  crimson_nova: ['Bộc Phá Nguyên Tố', 'Tấn công và thiêu đốt', 'burn'],
-  aegis_ward: ['Hộ Thuẫn Linh Giáp', 'Khiên và giảm sát thương', 'shield'],
-  siphon_fang: ['Hấp Tinh Đoạt Nộ', 'Hút Mana và Nộ', 'siphon'],
-  prism_shift: ['Chuyển Hóa Ngũ Hành', 'Đổi Khiên thành ngọc Hệ', 'elemental'],
+let playerPetId = 'pyreclaw'
+let opponentPetId = 'tidelume'
+
+function renderPetOptions(selectedId: string): string {
+  const tiers: PetTier[] = ['basic', 's', 'mega']
+  return tiers
+    .map((tier) => {
+      const options = CATALOG_PETS.filter((pet) => pet.tier === tier)
+        .map((pet) => {
+          const selected = pet.id === selectedId ? ' selected' : ''
+          const meta = `${ELEMENT_LABELS[pet.element]} · ${RIG_LABELS[pet.rig_archetype]}`
+          return `<option value="${pet.id}"${selected}>${pet.name} (${meta})</option>`
+        })
+        .join('')
+      return `<optgroup label="${TIER_LABELS[tier]}">${options}</optgroup>`
+    })
+    .join('')
 }
 
 const root = document.querySelector<HTMLElement>('#app')!
@@ -29,6 +52,18 @@ root.innerHTML = `
   </header>
   <main class="layout">
     <section class="duel" aria-label="Đấu trường Ngũ Hành">
+      <section class="roster-bar" aria-label="Chọn 15 Pet và đội hình">
+        <div class="roster-pick" data-side-pick="player">
+          <label for="select-player-pet">Pet của bạn</label>
+          <select id="select-player-pet" data-select-pet="player">${renderPetOptions(playerPetId)}</select>
+          <small class="roster-meta" data-roster-meta="player"></small>
+        </div>
+        <div class="roster-pick" data-side-pick="opponent">
+          <label for="select-opponent-pet">Pet đối thủ (AI)</label>
+          <select id="select-opponent-pet" data-select-pet="opponent">${renderPetOptions(opponentPetId)}</select>
+          <small class="roster-meta" data-roster-meta="opponent"></small>
+        </div>
+      </section>
       <div class="stage">
         <h1>Đấu trường Ngũ Hành</h1>
         <div class="canvas" aria-hidden="true"></div>
@@ -80,8 +115,22 @@ const seed = root.querySelector<HTMLInputElement>('#seed')!
 const start = root.querySelector<HTMLButtonElement>('[data-start]')!
 const replay = root.querySelector<HTMLButtonElement>('[data-replay]')!
 const mute = root.querySelector<HTMLButtonElement>('[data-mute]')!
-const hitZone = { left: BOARD_X / W, top: BOARD_Y / H, width: TILE * 8 / W, height: TILE * 8 / H }
+const playerSelect = root.querySelector<HTMLSelectElement>('[data-select-pet="player"]')!
+const opponentSelect = root.querySelector<HTMLSelectElement>('[data-select-pet="opponent"]')!
+const hitZone = { left: BOARD_X / W, top: BOARD_Y / H, width: (TILE * 8) / W, height: (TILE * 8) / H }
 for (const [key, fraction] of Object.entries(hitZone)) board.style.setProperty(key, `${fraction * 100}%`)
+
+function updateRosterMeta(side: Side, petId: string) {
+  const pet = getPet(petId)
+  const cardNames = getLoadoutCards(pet)
+    .map((card) => CARD_PRESENTATION[card.id]?.name ?? card.name)
+    .join(' · ')
+  const meta = root.querySelector<HTMLElement>(`[data-roster-meta="${side}"]`)!
+  meta.textContent = `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]} · ${RIG_LABELS[pet.rig_archetype]} — ${cardNames}`
+}
+
+updateRosterMeta('player', playerPetId)
+updateRosterMeta('opponent', opponentPetId)
 
 const cells = Array.from({ length: 64 }, (_, index) => {
   const button = document.createElement('button')
@@ -107,20 +156,30 @@ const buttons = Array.from({ length: 4 }, (_, index) => {
 })
 cards.append(...buttons)
 
-const director = new BattleDirector((event, group, timing, wave) => {
-  root.dataset.cue = event.type
-  return cues.play(event, group, timing, wave)
-}, () => changed(), {
-  settled: (waves) => hud.showTally(waves),
-  paid: (wave) => hud.payTally(wave),
-})
-const duel = new Duel(new WasmCombatAdapter(), director, {
+const adapter = new WasmCombatAdapter(buildCatalogMatchConfig(playerPetId, opponentPetId))
+const director = new BattleDirector(
+  (event, group, timing, wave) => {
+    root.dataset.cue = event.type
+    return cues.play(event, group, timing, wave)
+  },
+  () => changed(),
+  {
+    settled: (waves) => hud.showTally(waves),
+    paid: (wave) => hud.payTally(wave),
+  },
+)
+
+const duel = new Duel(adapter, director, {
   timing: tuner.current,
   changed,
   started(view) {
     result.hidden = true
     error.hidden = true
-    for (const pet of Object.values(arena.pets)) { pet.angle = 0; pet.alpha = 1; pet.scale.set(1) }
+    for (const pet of Object.values(arena.pets)) {
+      pet.angle = 0
+      pet.alpha = 1
+      pet.scale.set(1)
+    }
     hud.sync(view)
   },
   present(view, resolution) {
@@ -129,8 +188,9 @@ const duel = new Duel(new WasmCombatAdapter(), director, {
     arena.replace(view.board.flat())
     updateLabels(view)
     updateCards(resolution.cards)
-    root.querySelector('[data-event-log]')!.textContent = director.played.map(({ seq, group, blocking, event }) =>
-      `${String(seq).padStart(2, '0')}  ${String(group).padStart(2, '0')}  ${blocking ? 'B' : '-'}  ${event.type}`).join('\n')
+    root.querySelector('[data-event-log]')!.textContent = director.played
+      .map(({ seq, group, blocking, event }) => `${String(seq).padStart(2, '0')}  ${String(group).padStart(2, '0')}  ${blocking ? 'B' : '-'}  ${event.type}`)
+      .join('\n')
     root.dataset.hash = resolution.state_hash
     if (view.phase.type === 'ended') {
       result.hidden = false
@@ -155,35 +215,71 @@ function changed() {
   const canInput = duel.canInput
   board.dataset.locked = String(!canInput)
   board.setAttribute('aria-busy', String(!canInput && duel.busy))
-  if (!canInput) { selection(); pressed = undefined }
+  if (!canInput) {
+    selection()
+    pressed = undefined
+  }
   for (const button of cells) button.disabled = !canInput
   for (const [index, button] of buttons.entries()) {
     button.disabled = !canInput || !duel.resolution?.cards[index]?.available
   }
   start.disabled = duel.busy
   replay.disabled = duel.busy || duel.seed === undefined
+  playerSelect.disabled = duel.busy
+  opponentSelect.disabled = duel.busy
 }
 
 function updateLabels(view: ViewState) {
   for (const [i, gem] of view.board.flat().entries()) {
-    cells[i].setAttribute('aria-label', `Hàng ${Math.floor(i / 8) + 1}, cột ${i % 8 + 1}: ${gem ? gems[gem].label : 'trống'}`)
+    cells[i].setAttribute('aria-label', `Hàng ${Math.floor(i / 8) + 1}, cột ${(i % 8) + 1}: ${gem ? gems[gem].label : 'trống'}`)
   }
 }
 
 function updateCards(current: Card[]) {
   current.forEach((card, index) => {
-    const [name, summary, iconName] = descriptions[card.id] ?? [card.id, '', 'brand']
+    const entry = CARD_PRESENTATION[card.id]
+    const name = entry?.name ?? card.name ?? card.id
+    const summary = entry?.summary ?? ''
+    const iconName: IconName = entry?.icon ?? 'brand'
     const button = buttons[index]
     button.dataset.card = card.id
-    const cost = Object.entries(card.cost).filter(([, amount]) => amount > 0)
-      .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`).join(' - ')
+    const cost = Object.entries(card.cost)
+      .filter(([, amount]) => amount > 0)
+      .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`)
+      .join(' - ')
     // All interpolated labels are from the local presentation dictionary or numeric Rust fields.
-    button.innerHTML = '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
+    button.innerHTML =
+      '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
     button.querySelector('.card-icon')!.innerHTML = icon(iconName)
     button.querySelector('strong')!.textContent = name
     button.querySelector('small')!.textContent = summary
-    button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : ''].filter(Boolean).join(' - ')
+    button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : '']
+      .filter(Boolean)
+      .join(' - ')
   })
+}
+
+async function applySelectedPets() {
+  if (duel.busy) return
+  playerPetId = playerSelect.value
+  opponentPetId = opponentSelect.value
+  updateRosterMeta('player', playerPetId)
+  updateRosterMeta('opponent', opponentPetId)
+  const playerPet = getPet(playerPetId)
+  const opponentPet = getPet(opponentPetId)
+  adapter.setConfig(buildCatalogMatchConfig(playerPetId, opponentPetId))
+  await arena.setPets(playerPet, opponentPet)
+  const nextSeed = /^\d+$/.test(seed.value.trim()) ? BigInt(seed.value.trim()) : 42n
+  await duel.start(nextSeed)
+}
+
+playerSelect.onchange = () => {
+  void audio.unlock()
+  void applySelectedPets().catch(showError)
+}
+opponentSelect.onchange = () => {
+  void audio.unlock()
+  void applySelectedPets().catch(showError)
 }
 
 function cellAt(target: EventTarget | null) {
@@ -213,7 +309,9 @@ window.addEventListener('pointerup', (event) => {
   if (to === from) clickCell(to)
   else selectBoardCell(from, to, selection, swap)
 })
-window.addEventListener('pointercancel', () => { pressed = undefined })
+window.addEventListener('pointercancel', () => {
+  pressed = undefined
+})
 board.addEventListener('click', (event) => {
   const cell = cellAt(event.target)
   if (duel.canInput && event.detail === 0 && cell !== undefined) clickCell(cell)
@@ -224,19 +322,29 @@ function showError(reason: unknown) {
   error.hidden = false
 }
 
-bindSeedControls(root.querySelector<HTMLFormElement>('.seed-tools')!, seed, start, (value) => {
-  void audio.unlock()
-  void duel.start(value)
-}, showError)
+bindSeedControls(
+  root.querySelector<HTMLFormElement>('.seed-tools')!,
+  seed,
+  start,
+  (value) => {
+    void audio.unlock()
+    void duel.start(value)
+  },
+  showError,
+)
 mute.onclick = () => {
   audio.setMuted(!audio.muted)
   if (!audio.muted) void audio.unlock()
   mute.setAttribute('aria-pressed', String(audio.muted))
-  mute.innerHTML = audio.muted
-    ? `${icon('sound_off')}<span>Đã tắt âm</span>`
-    : `${icon('sound_on')}<span>Âm thanh</span>`
+  mute.innerHTML = audio.muted ? `${icon('sound_off')}<span>Đã tắt âm</span>` : `${icon('sound_on')}<span>Âm thanh</span>`
 }
 
 start.disabled = true
 replay.disabled = true
-void arena.open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle).then(() => duel.start(42n)).catch(showError)
+void arena
+  .open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle, {
+    player: getPet(playerPetId),
+    opponent: getPet(opponentPetId),
+  })
+  .then(() => duel.start(42n))
+  .catch(showError)

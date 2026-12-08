@@ -1,6 +1,7 @@
 import { Graphics } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
 import { coords, elementHue, gems, label, PET_X, PET_Y, TILE, W } from './paint'
+import { drawElementActionChannel, drawElementImpact, drawStatusAura } from './vfx'
 import { wait, type Playback } from '../combat/timing'
 import { resourceFlights } from '../combat/resource-flight'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
@@ -86,10 +87,9 @@ export class Cues {
       case 'extra_turn_granted':
         return this.banner('Thêm lượt!', p.ms(t.turn.extra_turn_banner_ms))
       case 'pet_fainted': {
-        const pet = this.arena.pets[event.side]
+        const rig = this.arena.rigs[event.side]
         await animate(p.ms(t.pet_action.recover_ms + t.impact.vfx_linger_ms), (q) => {
-          pet.angle = (event.side === 'player' ? -1 : 1) * 15 * q
-          pet.alpha = 1 - 0.68 * q
+          rig.applyPose('faint', q)
         })
         return
       }
@@ -101,8 +101,16 @@ export class Cues {
           await this.floatNumber(PET_X[event.target], PET_Y, `-${event.damage}`, 0xff9d79, p.ms(t.impact.damage_number_pop_ms))
         }
         return
+      case 'status_applied': {
+        this.hud.update(event)
+        const aura = new Graphics()
+        aura.position.set(PET_X[event.target], PET_Y - 6)
+        this.arena.effects.addChild(aura)
+        await animate(p.ms(t.energy_orb.bar_flash_ms * 2), (q) => drawStatusAura(aura, event.kind, q))
+        aura.destroy()
+        return
+      }
       case 'turn_started':
-      case 'status_applied':
       case 'status_expired':
       case 'match_ended':
         this.hud.update(event)
@@ -273,6 +281,7 @@ export class Cues {
   private async windup(event: EventOf<'pet_action_started'>, p: Playback) {
     const beat = p.settings.pet_action
     const pet = this.arena.pets[event.actor]
+    const rig = this.arena.rigs[event.actor]
     const home = PET_X[event.actor]
     const direction = event.actor === 'player' ? 1 : -1
     this.attackElement = event.element
@@ -282,6 +291,7 @@ export class Cues {
     await animate(p.ms(beat.windup_ms), (q) => {
       pet.x = home - direction * 12 * q
       pet.scale.set(1 + q * 0.1, 1 - q * 0.12)
+      rig.applyPose(event.action_kind === 'sword_strike' ? 'attack' : 'cast', q * 0.25)
       this.arena.pieces.alpha = 1 - 0.65 * q
       motion.clear().ellipse(pet.x, PET_Y + 43, 22 + q * 19, 7 + q * 4)
         .stroke({ color: hue, width: 2, alpha: q * 0.8 })
@@ -291,6 +301,7 @@ export class Cues {
         pet.x = home - direction * 12 + direction * (beat.lunge_distance_px + 12) * easeOut(q)
         pet.y = PET_Y - Math.sin(q * Math.PI) * 19
         pet.scale.set(1.1 - q * 0.1, 0.88 + q * 0.12)
+        rig.applyPose('attack', 0.25 + q * 0.75)
         motion.clear().moveTo(home - direction * 33, PET_Y + 21)
           .quadraticCurveTo(pet.x - direction * 43, pet.y - 12, pet.x + direction * 43, pet.y - 8)
           .stroke({ color: hue, width: 6, alpha: Math.sin(q * Math.PI) * 0.75 })
@@ -300,13 +311,10 @@ export class Cues {
         pet.x = home - direction * 12 * (1 - q)
         pet.y = PET_Y - 22 * easeOut(q)
         pet.scale.set(1, 0.88 + q * 0.25)
-        const firing = Math.max(0, (q - 0.55) / 0.45)
-        const hand = pet.x + direction * 45
-        const bolt = hand + (PET_X[event.target] - hand) * firing
-        motion.clear().circle(bolt, pet.y - 10, 4 + q * 10).fill({ color: hue, alpha: 0.57 })
-          .circle(bolt, pet.y - 10, 4 + q * 2).fill(0xfff5e2)
-        if (firing > 0) motion.moveTo(hand, pet.y - 10).lineTo(bolt, pet.y - 10)
-          .stroke({ color: hue, width: 4, alpha: 0.63 })
+        rig.applyPose('cast', 0.25 + q * 0.75)
+        const handX = pet.x + direction * 45
+        const handY = pet.y - 10
+        drawElementActionChannel(motion, event.element, handX, handY, PET_X[event.target], PET_Y - 8, q, hue)
       })
     }
     motion.destroy()
@@ -326,37 +334,45 @@ export class Cues {
     await wait(p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`]))
     this.arena.frozen = false
     const source = this.arena.pets[event.actor]
+    const sourceRig = this.arena.rigs[event.actor]
     const origin = { x: source.x, y: source.y }
     const target = this.arena.pets[event.target]
+    const targetRig = this.arena.rigs[event.target]
     const targetHome = PET_X[event.target]
     const recoil = event.target === 'player' ? -1 : 1
     const amplitude = impact[`shake_px_${event.hit_stop_tier}`]
     const vfx = Math.max(impact.hit_flash_ms, impact.vfx_linger_ms)
     await Promise.all([
       animate(p.ms(vfx), (q) => {
-        flash.clear().circle(0, 0, 14 + q * 65).stroke({ color: hue, width: 4 * (1 - q) + 1, alpha: 1 - q })
-        for (let i = 0; i < 10; i++) {
-          const angle = i * Math.PI / 5 + 0.3
-          flash.circle(Math.cos(angle) * 57 * q, Math.sin(angle) * 44 * q, 3 * (1 - q)).fill(hue)
-        }
-        const flare = Math.max(0, 1 - q * vfx / Math.max(1, impact.hit_flash_ms))
-        flash.ellipse(0, 0, 31, 19).fill({ color: 0xffffff, alpha: flare * 0.75 })
-        if (q < 0.58) flash.moveTo(origin.x - point.x, origin.y - point.y + 6)
-          .quadraticCurveTo((origin.x - point.x) / 2, -49, 0, 0)
-          .stroke({ color: hue, width: 4, alpha: 0.78 * (1 - q / 0.58) })
+        const flare = Math.max(0, 1 - (q * vfx) / Math.max(1, impact.hit_flash_ms))
+        drawElementImpact(
+          flash,
+          this.attackElement,
+          q,
+          flare,
+          hue,
+          origin.x - point.x,
+          origin.y - point.y + 6,
+        )
       }),
       animate(p.ms(impact.screen_shake_ms), (q) => {
         this.arena.world.x = Math.sin(q * 33) * amplitude * (1 - q)
         target.x = targetHome + recoil * Math.sin(q * Math.PI) * (5 + amplitude * 0.6)
+        targetRig.applyPose('hit', q)
       }),
       animate(p.ms(pet_action.recover_ms), (q) => {
-        source.position.set(origin.x + (PET_X[event.actor] - origin.x) * easeOut(q), origin.y + (PET_Y - origin.y) * easeOut(q))
+        source.position.set(
+          origin.x + (PET_X[event.actor] - origin.x) * easeOut(q),
+          origin.y + (PET_Y - origin.y) * easeOut(q),
+        )
         source.scale.y += (1 - source.scale.y) * q
         this.arena.pieces.alpha = 0.35 + 0.65 * q
       }),
       ...(event.hp_damage ? [this.floatNumber(point.x, point.y - 16, `-${event.hp_damage}`, 0xff8e82, p.ms(impact.damage_number_pop_ms))] : []),
       ...(event.shield_absorbed ? [this.floatNumber(point.x + 38, point.y + 14, `Khiên ${event.shield_absorbed}`, 0xffdf9e, p.ms(impact.damage_number_pop_ms))] : []),
     ])
+    sourceRig.resetAfterTurn()
+    targetRig.resetAfterTurn()
     flash.destroy()
   }
 

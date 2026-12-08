@@ -1,5 +1,5 @@
 import type { Arena } from '../scene/arena'
-import { gems } from '../scene/paint'
+import { elementHue, gems } from '../scene/paint'
 import { icon } from './icons'
 import type { BattleEvent, EventOf, Gem, Pet, Resource, Side, Status, ViewState } from '../combat/wire'
 
@@ -104,7 +104,8 @@ export class Hud {
   }
 
   private showTurn(side: Side, number: number) {
-    this.turn(`Lượt ${number} - ${side === 'player' ? 'Đến lượt bạn' : 'Thủy Long đang đi'}`)
+    const opponentName = this.pet('opponent')?.stats.name ?? 'Đối thủ'
+    this.turn(`Lượt ${number} - ${side === 'player' ? 'Đến lượt bạn' : `${opponentName} đang đi`}`)
     this.root.dataset.actor = side
   }
 
@@ -159,6 +160,7 @@ export class Hud {
     const pet = this.pet(side)
     if (!pet) return
     const panel = this.panel(side)
+    panel.style.setProperty('--pet-color', `#${elementHue[pet.stats.element].toString(16).padStart(6, '0')}`)
     panel.querySelector('[data-name]')!.textContent = pet.stats.name
     panel.querySelector('[data-element]')!.textContent =
       { fire: 'Hỏa', water: 'Thủy', earth: 'Thổ', metal: 'Kim', wood: 'Mộc' }[pet.stats.element]

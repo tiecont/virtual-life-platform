@@ -9,7 +9,11 @@ export interface CombatEngineAdapter {
 
 export class WasmCombatAdapter implements CombatEngineAdapter {
   #ready = init()
-  constructor(private readonly configJson?: string) {}
+  constructor(private configJson?: string) {}
+
+  setConfig(configJson?: string) {
+    this.configJson = configJson
+  }
 
   async start(seed: bigint): Promise<Resolution> {
     await this.#ready

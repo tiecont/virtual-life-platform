@@ -63,6 +63,7 @@ export type EventOf<K extends keyof EventMap> = Extract<BattleEvent, { type: K }
 export interface Envelope { seq: number; group: number; blocking: boolean; event: BattleEvent }
 export interface Card {
   id: string
+  name?: string
   cost: Omit<Values, 'shield'>
   cooldown_remaining: number
   available: boolean
