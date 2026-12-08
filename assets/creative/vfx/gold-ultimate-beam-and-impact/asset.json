@@ -1,17 +1,52 @@
 {
-  "image": null,
-  "uploads": [],
+  "image": {
+    "extension": "png",
+    "sha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050"
+  },
+  "uploads": [
+    {
+      "sha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
+      "file": "originals/23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050.png",
+      "originalName": "original.png",
+      "provider": "Meshy · nano-banana-pro",
+      "provenance": "Meshy MCP text-to-image nano-banana-pro, task 01a23c48-86fd-758b-bc2f-b6a08962d238. 9 General credits. Text-only original effect; the two private references were used solely for local comparison. Retained original RGB PNG 1376x768.",
+      "promptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+      "catalogPromptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+      "inputVersions": {
+        "promptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+        "catalogPromptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+        "references": [
+          {
+            "assetId": "reference/combat-composition",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          },
+          {
+            "assetId": "reference/saber-ultimate",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+            "sha256": "0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5"
+          }
+        ]
+      },
+      "references": [],
+      "at": "2026-12-03T14:24:51.112Z"
+    }
+  ],
   "sync": null,
   "ownerComments": [],
   "review": {
-    "status": "pending",
-    "at": null,
-    "note": null
+    "status": "rejected",
+    "note": "Lead visual review: use for the private Rank S timing study. The tail touches the left edge, separator lines need clean crop gutters, and the source is 1376×768 against a 1920×1080 delivery target. A production replacement must meet those three criteria.",
+    "at": "2026-12-03T14:24:51.549Z",
+    "sha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
+    "promptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+    "catalogPromptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+    "inputVersions": null
   },
   "name": "Sacred Gold Ultimate beam, impact and motes",
   "prompt": "Paint a 16:9 standalone Sacred Gold Ultimate VFX sheet containing three separated horizontal assets stacked with clean gaps on a pure pitch-black background (#000000). Top third—Directional Gold Beam: a crisp horizontal beam moving left to right with a narrow brilliant white-gold core (#FFF0BE), warm golden envelope (#FFD25E and #E9C46A), and gentle outer falloff, keeping both ends unobstructed inside margins. Bottom-left—Ultimate Impact Burst: an outward ground-level radial blast with two crisp separated readability layers (sharp inner shock-petals and warm outer gold crescent flare). Bottom-right—Aftermath Particles: a sparse, balanced cluster of softly fading gold diamond sparks and tiny drifting ember motes. Negative constraints: no characters, no weapons, no Boss targets, no text, and no watermark.",
-  "revision": "baf478b4-2e3d-4aa7-aab2-5df222b28681",
-  "updatedAt": "2026-12-03T14:21:41.703Z",
+  "revision": "94ac63a8-df61-4ee2-8962-c335650be37d",
+  "updatedAt": "2026-12-03T14:24:51.549Z",
   "revisionHistory": [
     {
       "revision": "88837bdb-accb-4479-9ea3-e8d559486e93",
@@ -49,6 +84,28 @@
       "promptSha256": "b9873c2ad8f686a628bba3d9d1a0f36eddd8f4dee54108d922b85417042b7286",
       "catalogPromptSha256": "b9873c2ad8f686a628bba3d9d1a0f36eddd8f4dee54108d922b85417042b7286",
       "mediaSha256": null
+    },
+    {
+      "revision": "baf478b4-2e3d-4aa7-aab2-5df222b28681",
+      "updatedAt": "2026-12-03T14:21:41.703Z",
+      "name": "Sacred Gold Ultimate beam, impact and motes",
+      "promptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+      "mediaSha256": null,
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "fc28d659-853f-4300-81d9-6df70153dfa4",
+      "updatedAt": "2026-12-03T14:24:51.112Z",
+      "name": "Sacred Gold Ultimate beam, impact and motes",
+      "promptSha256": "aaafb663f77b3e3542b7434c4cda1d7f2b5615c3f1e958eaf04102580a82a5c4",
+      "mediaSha256": "23fdec6d8b26884f4e1a8587088dd4ac128dd42bd011e91000bd72587dfb6050",
+      "review": {
+        "status": "pending"
+      }
     }
   ],
   "meta": {
