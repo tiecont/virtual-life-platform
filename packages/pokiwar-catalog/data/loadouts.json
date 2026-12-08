@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "loadouts": [
+    {
+      "evolution_line": "ferro_line",
+      "element": "metal",
+      "card_ids": ["iron_edge", "aegis_ward", "siphon_fang", "prism_shift"]
+    },
+    {
+      "evolution_line": "sylva_line",
+      "element": "wood",
+      "card_ids": ["venom_bloom", "aegis_ward", "siphon_fang", "prism_shift"]
+    },
+    {
+      "evolution_line": "tide_line",
+      "element": "water",
+      "card_ids": ["crimson_nova", "tide_sanctuary", "siphon_fang", "prism_shift"]
+    },
+    {
+      "evolution_line": "pyre_line",
+      "element": "fire",
+      "card_ids": ["crimson_nova", "aegis_ward", "ember_lance", "prism_shift"]
+    },
+    {
+      "evolution_line": "terra_line",
+      "element": "earth",
+      "card_ids": ["crimson_nova", "bastion_fortify", "siphon_fang", "prism_shift"]
+    }
+  ]
+}
