@@ -32,6 +32,9 @@ root.innerHTML = `
         <div class="pet opponent" data-pet="opponent"></div>
         <div class="gem-guide" aria-label="Loại ngọc">${Object.values(gems).map((gem) =>
           `<span style="color:#${gem.tone.toString(16)}"><b aria-hidden="true">${gem.glyph}</b> ${gem.label}</span>`).join('')}</div>
+        <aside class="wave-tally" aria-label="Ngọc đã ăn" hidden>
+          <strong data-tally-title></strong><div data-tally-rows></div>
+        </aside>
         <div class="board-hit" role="group" aria-label="Bàn cờ 8 × 8"></div>
         <div class="result" hidden><strong></strong><small></small></div>
       </div>

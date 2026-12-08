@@ -95,6 +95,16 @@ button:disabled { cursor: default; opacity: .56; }
   padding-left: 12px; border-left: 1px solid #485572; font-size: clamp(7px, 1vw, 13px);
 }
 .gem-guide b { display: inline-block; text-align: center; width: 14px; }
+.wave-tally {
+  position: absolute; right: 4%; top: 51%; width: 21%; padding: 10px 12px;
+  background: #101a2bea; border: 1px solid #344765; border-radius: 9px;
+  font-size: clamp(7px, 1vw, 12px); pointer-events: none;
+}
+.wave-tally > strong { display: block; color: var(--amber); margin-bottom: 6px; }
+.tally-row { display: grid; grid-template-columns: 1em 1fr auto; gap: 5px; align-items: center; padding: 3px 0; }
+.tally-row > :first-child, .tally-row > strong { color: var(--gem-tone); }
+.tally-row > strong { font-variant-numeric: tabular-nums; }
+.stage[data-board-frozen="true"] .board-hit { box-shadow: 0 0 0 2px #e8bc785e; border-radius: 9px; }
 .board-hit { position: absolute; display: grid; grid: repeat(8, 1fr) / repeat(8, 1fr); touch-action: none; }
 .board-hit button {
   background: transparent; border: 0; padding: 0; border-radius: 7px; opacity: 1; touch-action: none;
@@ -176,6 +186,8 @@ output:empty { display: none; }
   .hp .track { height: 4px; }
   .gem-guide { left: 3%; gap: 5px; padding-left: 2px; }
   .gem-guide b { width: 8px; }
+  .wave-tally { right: 2.5%; width: 23%; padding: 4px; }
+  .tally-row { gap: 3px; padding: 1px 0; }
   .cards { grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .card { min-height: 55px; }
 }

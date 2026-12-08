@@ -2,6 +2,7 @@ import { Container, Graphics } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
 import { coords, elementHue, gems, H, label, PET_X, PET_Y, TILE, W } from './paint'
 import { wait, type Playback } from '../combat/timing'
+import { resourceFlights } from '../combat/resource-flight'
 import type { BattleEvent, Element, EventOf, Resource, Side } from '../combat/wire'
 import type { CombatAudio } from './audio'
 
@@ -9,6 +10,9 @@ const resourceHue = { shield: 0xf5c679, mana: 0x74dfff, rage: 0xcda2ff, elementa
 type Point = { x: number; y: number }
 interface CueHud {
   update(event: BattleEvent): void
+  showTally(event: EventOf<'match_cleared'>): void
+  clearTally(): void
+  showResource(side: Side, resource: Resource, value: number): boolean
   point(side: Side, resource: Resource): Point
   flash(side: Side, resource: Resource, duration: number): Promise<void>
 }
@@ -28,12 +32,17 @@ export class Cues {
       case 'match_cleared':
         return this.clear(event, p)
       case 'energy_orbs_launched':
-        return this.orbs(event, p)
+        // The group's resource commit owns the shared flight clock.
+        return
       case 'resource_updated': {
         const incoming = group.filter((cue): cue is EventOf<'energy_orbs_launched'> => cue.type === 'energy_orbs_launched')
-        if (incoming.length) await wait(p.ms(t.energy_orb.flight_ms))
+        if (incoming.length) {
+          await this.collect(incoming, event, p)
+          this.hud.update(event)
+          return
+        }
         this.hud.update(event)
-        const resources = new Set(incoming.map((cue) => cue.target_resource))
+        const resources = new Set<Resource>()
         if (event.delta_shield) resources.add('shield')
         if (event.delta_mana) resources.add('mana')
         if (event.delta_rage) resources.add('rage')
@@ -52,6 +61,7 @@ export class Cues {
       case 'damage_impact':
         return this.impact(event, p)
       case 'gems_fell': {
+        this.hud.clearTally()
         const moves = event.moves.map((move) => ({ ...move, piece: this.arena.cells.get(move.from) }))
         for (const move of moves) this.arena.cells.delete(move.from)
         return this.refill(moves.map(({ to, from, gem, piece }) => ({
@@ -117,20 +127,26 @@ export class Cues {
 
   private async clear(event: EventOf<'match_cleared'>, p: Playback) {
     const { match_clear: beat, cascade } = p.settings
-    if (event.wave > 1) await wait(p.ms(cascade.pause_between_waves_ms))
+    // Count the committed matches with the layout held as soon as the wave
+    // begins. The cascade breath is part of this preview.
+    this.hud.showTally(event)
+    const preview = Math.max(beat.anticipate_pulse_ms, event.wave > 1 ? cascade.pause_between_waves_ms : 0)
     this.audio.cue('match', p.settings, event.combo_index)
     await Promise.all(event.clusters.map(async (cluster, index) => {
-      if (index) await wait(p.ms(index * beat.stagger_per_cluster_ms))
+      if (index && beat.stagger_per_cluster_ms) await wait(p.ms(index * beat.stagger_per_cluster_ms))
       const pieces = cluster.cells.flatMap((cell) => this.arena.cells.get(cell) ?? [])
       const color = gems[cluster.gem].tone
-      await animate(p.ms(beat.anticipate_pulse_ms), (q) => {
+      const shape = { line3: '', line4: '4 VIÊN', line5: '5 VIÊN', shape_l: 'HÌNH L', shape_t: 'HÌNH T' }[cluster.shape]
+      const banner = shape
+        ? this.banner(shape, p.ms(Math.min(beat.match4_banner_ms, preview + beat.burst_ms)), 229 + 22 * index)
+        : Promise.resolve()
+      await animate(p.ms(preview), (q) => {
         for (const piece of pieces) { piece.tint = 0xffeedd; piece.scale.set(1 + q * 0.18) }
       })
       const ring = new Graphics()
-      const start = coords(cluster.anchor_cell)
-      ring.position.copyFrom(start)
+      ring.position.copyFrom(coords(cluster.anchor_cell))
       this.arena.effects.addChild(ring)
-      const burst = animate(p.ms(beat.burst_ms), (q) => {
+      await animate(p.ms(beat.burst_ms), (q) => {
         ring.clear().circle(0, 0, 5 + q * 39).stroke({ color, alpha: 1 - q, width: 3 })
         for (let i = 0; i < 9; i++) {
           const angle = i / 9 * Math.PI * 2
@@ -138,32 +154,86 @@ export class Cues {
         }
         for (const piece of pieces) { piece.alpha = 1 - q; piece.scale.set(1.18 + q * 0.32) }
       })
-      const shape = { line3: '', line4: '4 VIÊN', line5: '5 VIÊN', shape_l: 'HÌNH L', shape_t: 'HÌNH T' }[cluster.shape]
-      await Promise.all([burst, shape
-        ? this.banner(shape, p.ms(beat.match4_banner_ms), 229 + 22 * index)
-        : Promise.resolve()])
       ring.destroy()
       for (const cell of cluster.cells) { this.arena.cells.get(cell)?.destroy(); this.arena.cells.delete(cell) }
+      await banner
     }))
   }
 
-  private orbs(event: EventOf<'energy_orbs_launched'>, p: Playback) {
-    const { energy_orb: beat } = p.settings
-    const end = this.hud.point(event.actor, event.target_resource)
-    return Promise.all(event.source_cells.slice(0, event.orb_count).map(async (cell, i) => {
-      if (i) await wait(p.ms(beat.stagger_per_orb_ms * i))
-      await this.orb(coords(cell), end, resourceHue[event.target_resource], p.ms(beat.flight_ms), beat.arc_height_px)
-    })).then(() => undefined)
+  private async collect(
+    incoming: readonly EventOf<'energy_orbs_launched'>[],
+    commit: EventOf<'resource_updated'>,
+    p: Playback,
+  ) {
+    const beat = p.settings.energy_orb
+    const flightMs = p.ms(beat.flight_ms)
+    const scheduled = resourceFlights(incoming, commit, flightMs, p.ms(beat.stagger_per_orb_ms))
+    if (!scheduled.length) return
+    const endpoints = new Map<Resource, Point>()
+    const flights = scheduled.map((flight) => {
+      if (!endpoints.has(flight.resource)) {
+        endpoints.set(flight.resource, this.hud.point(commit.side, flight.resource))
+      }
+      const light = this.makeOrb(resourceHue[flight.resource])
+      light.visible = false
+      return { ...flight, light, start: coords(flight.cell), end: endpoints.get(flight.resource)! }
+    })
+    let landed = 0
+    let elapsed = 0
+    let previousFrame = performance.now()
+    try {
+      await new Promise<void>((resolve, reject) => {
+        const frame = (now: number) => {
+          try {
+            // Keep each landing beat visible on slow frames. Excess wall time
+            // never jumps across the next jewel's landing.
+            elapsed = Math.min(flights[landed].land, elapsed + Math.max(0, now - previousFrame))
+            previousFrame = now
+            while (landed < flights.length && flights[landed].land <= elapsed) {
+              const { resource, value, light } = flights[landed++]
+              light.visible = false
+              if (this.hud.showResource(commit.side, resource, value)) {
+                // The flash tails off under the next chip/beat.
+                void this.hud.flash(commit.side, resource, p.ms(beat.bar_flash_ms))
+              }
+            }
+            if (landed === flights.length) {
+              resolve()
+              return
+            }
+            for (let i = landed; i < flights.length; i++) {
+              const { start, end, launch, light } = flights[i]
+              if (launch > elapsed) break
+              light.visible = true
+              this.moveOrb(light, start, end, (elapsed - launch) / flightMs, beat.arc_height_px)
+            }
+            requestAnimationFrame(frame)
+          } catch (error) {
+            reject(error)
+          }
+        }
+        frame(previousFrame)
+      })
+    } finally {
+      for (const { light } of flights) light.destroy()
+    }
   }
 
-  private async orb(start: Point, end: Point, tint: number, duration: number, arc: number) {
+  private makeOrb(tint: number) {
     const light = new Graphics().circle(0,0,9).fill({ color: tint, alpha: 0.23 })
       .circle(0,0,4.3).fill(tint).circle(0,0,2).fill(0xffffff)
     this.arena.effects.addChild(light)
-    await animate(duration, (q) => {
-      const x = start.x + (end.x - start.x) * q, y = start.y + (end.y - start.y) * q
-      light.position.set(x, y - 4 * arc * q * (1 - q))
-    })
+    return light
+  }
+
+  private moveOrb(light: Graphics, start: Point, end: Point, q: number, arc: number) {
+    const x = start.x + (end.x - start.x) * q, y = start.y + (end.y - start.y) * q
+    light.position.set(x, y - 4 * arc * q * (1 - q))
+  }
+
+  private async orb(start: Point, end: Point, tint: number, duration: number, arc: number) {
+    const light = this.makeOrb(tint)
+    await animate(duration, (q) => this.moveOrb(light, start, end, q, arc))
     light.destroy()
   }
 

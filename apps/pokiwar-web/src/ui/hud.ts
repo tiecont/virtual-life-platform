@@ -1,5 +1,6 @@
 import type { Arena } from '../scene/arena'
-import type { BattleEvent, Pet, Resource, Side, Status, ViewState } from '../combat/wire'
+import { gems } from '../scene/paint'
+import type { BattleEvent, EventOf, Gem, Pet, Resource, Side, Status, ViewState } from '../combat/wire'
 
 export const resources = {
   shield: ['⬟', 'Khiên'],
@@ -17,7 +18,13 @@ const bars = ['hp', 'shield', 'mana', 'rage', 'elemental_charge'] as const
 
 export class Hud {
   private pets?: [Pet, Pet]
+  private readonly tally: HTMLElement
+  private readonly stage: HTMLElement
+  private readonly flashes = new WeakMap<HTMLElement, Animation>()
+
   constructor(private readonly root: HTMLElement, private readonly arena: Arena) {
+    this.stage = this.root.querySelector<HTMLElement>('.stage')!
+    this.tally = this.stage.querySelector<HTMLElement>('.wave-tally')!
     for (const side of sides) {
       this.root.querySelector<HTMLElement>(`[data-pet="${side}"]`)!.innerHTML =
         `<div class="pet-heading"><span data-element></span><h2 data-name></h2></div>
@@ -32,7 +39,46 @@ export class Hud {
   private pet(side: Side) { return this.pets?.[side === 'player' ? 0 : 1] }
   private turn(text: string) { this.root.querySelector<HTMLElement>('[data-turn]')!.textContent = text }
 
+  showTally(event: EventOf<'match_cleared'>) {
+    const counts = new Map<Gem, number>()
+    for (const { gem, cells } of event.clusters) counts.set(gem, (counts.get(gem) ?? 0) + cells.length)
+    this.stage.dataset.boardFrozen = 'true'
+    this.tally.hidden = false
+    this.tally.querySelector('[data-tally-title]')!.textContent =
+      event.combo_index > 1 ? `Ngọc đã ăn · Combo ${event.combo_index}` : 'Ngọc đã ăn'
+    this.tally.querySelector('[data-tally-rows]')!.replaceChildren(...Array.from(counts, ([kind, count]) => {
+      const gem = gems[kind]
+      const row = document.createElement('div')
+      row.className = 'tally-row'
+      row.dataset.gem = kind
+      row.style.setProperty('--gem-tone', `#${gem.tone.toString(16)}`)
+      const icon = document.createElement('span')
+      icon.textContent = gem.glyph
+      icon.setAttribute('aria-hidden', 'true')
+      const caption = document.createElement('span')
+      caption.textContent = gem.label
+      const quantity = document.createElement('strong')
+      quantity.textContent = `×${count}`
+      row.append(icon, caption, quantity)
+      return row
+    }))
+  }
+
+  clearTally() {
+    this.tally.hidden = true
+    delete this.stage.dataset.boardFrozen
+  }
+
+  showResource(side: Side, resource: Resource, value: number): boolean {
+    const pet = this.pet(side)
+    if (!pet || pet[resource] === value) return false
+    pet[resource] = value
+    this.drawMeter(this.panel(side), pet, resource)
+    return true
+  }
+
   sync(state: ViewState) {
+    this.clearTally()
     this.pets = structuredClone(state.pets)
     for (const side of sides) this.draw(side)
     if (state.phase.type === 'playing') this.showTurn(state.active_side, state.turn_number)
@@ -51,8 +97,7 @@ export class Hud {
       case 'resource_updated': {
         const pet = this.pet(event.side)
         if (!pet) break
-        for (const key of Object.keys(resources) as Resource[]) pet[key] = event[key]
-        this.draw(event.side)
+        for (const key of Object.keys(resources) as Resource[]) this.showResource(event.side, key, event[key])
         break
       }
       case 'resource_drained': {
@@ -98,15 +143,7 @@ export class Hud {
     panel.querySelector('[data-name]')!.textContent = pet.stats.name
     panel.querySelector('[data-element]')!.textContent =
       { fire: 'Hỏa', water: 'Thủy', earth: 'Thổ', metal: 'Kim', wood: 'Mộc' }[pet.stats.element]
-    for (const key of bars) {
-      const bar = panel.querySelector<HTMLElement>(`[data-bar="${key}"]`)!
-      const range = bar.querySelector('.track')!
-      const max = pet.stats[`max_${key}`]
-      bar.querySelector('.meter-value')!.textContent = `${pet[key]}`
-      range.setAttribute('aria-valuemax', String(max))
-      range.setAttribute('aria-valuenow', String(pet[key]))
-      bar.querySelector<HTMLElement>('i')!.style.width = `${max ? pet[key] * 100 / max : 0}%`
-    }
+    for (const key of bars) this.drawMeter(panel, pet, key)
     const list = panel.querySelector('[data-statuses]')!
     list.replaceChildren(...pet.statuses.map((status) => {
       const [icon, description] = statuses[status.kind]
@@ -119,6 +156,16 @@ export class Hud {
     }))
   }
 
+  private drawMeter(panel: HTMLElement, pet: Pet, key: typeof bars[number]) {
+    const bar = panel.querySelector<HTMLElement>(`[data-bar="${key}"]`)!
+    const range = bar.querySelector('.track')!
+    const max = pet.stats[`max_${key}`]
+    bar.querySelector('.meter-value')!.textContent = `${pet[key]}`
+    range.setAttribute('aria-valuemax', String(max))
+    range.setAttribute('aria-valuenow', String(pet[key]))
+    bar.querySelector<HTMLElement>('i')!.style.width = `${max ? pet[key] * 100 / max : 0}%`
+  }
+
   point(side: Side, resource: Resource) {
     const rect = this.panel(side).querySelector(`[data-bar="${resource}"] .track`)!.getBoundingClientRect()
     return this.arena.mapPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
@@ -126,6 +173,10 @@ export class Hud {
 
   async flash(side: Side, resource: Resource, duration: number) {
     const bar = this.panel(side).querySelector<HTMLElement>(`[data-bar="${resource}"] .track`)!
-    await bar.animate([{ filter: 'brightness(2.8)' }, { filter: 'brightness(1)' }], { duration }).finished
+    this.flashes.get(bar)?.cancel()
+    const flash = bar.animate([{ filter: 'brightness(2.8)' }, { filter: 'brightness(1)' }], { duration })
+    this.flashes.set(bar, flash)
+    await flash.finished.catch(() => {})
+    if (this.flashes.get(bar) === flash) this.flashes.delete(bar)
   }
 }
