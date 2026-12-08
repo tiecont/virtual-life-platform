@@ -1,0 +1,215 @@
+use serde::{Deserialize, Serialize};
+
+use crate::{CombatError, Element, StatusInstance, StatusKind};
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct PetConfig {
+    pub id: String,
+    pub name: String,
+    pub element: Element,
+    pub max_hp: u32,
+    pub atk: u32,
+    pub def: u32,
+    pub speed: u32,
+    pub max_shield: u32,
+    pub max_mana: u16,
+    pub max_rage: u16,
+    pub max_elemental_charge: u16,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct Cost {
+    pub mana: u16,
+    pub rage: u16,
+    pub elemental_charge: u16,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum CardEffect {
+    CrimsonNova {
+        base: u32,
+        per_elemental: u32,
+        burn: StatusInstance,
+    },
+    AegisWard {
+        shield: u32,
+        reduction: StatusInstance,
+    },
+    SiphonFang {
+        mana_limit: u16,
+        rage_limit: u16,
+        transfer_pm: u16,
+    },
+    PrismShift,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct CardConfig {
+    pub cost: Cost,
+    pub cooldown: u8,
+    pub ends_turn: bool,
+    pub effect: CardEffect,
+}
+
+impl CardEffect {
+    pub(crate) const fn identity(self) -> (&'static str, &'static str) {
+        match self {
+            Self::CrimsonNova { .. } => ("crimson_nova", "Bộc Phá Nguyên Tố"),
+            Self::AegisWard { .. } => ("aegis_ward", "Hộ Thuẫn Linh Giáp"),
+            Self::SiphonFang { .. } => ("siphon_fang", "Hấp Tinh Đoạt Nộ"),
+            Self::PrismShift => ("prism_shift", "Chuyển Hóa Ngũ Hành"),
+        }
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct CombatConfig {
+    pub pets: [PetConfig; 2],
+    pub cards: [CardConfig; 4],
+    pub max_turns_per_match: u16,
+    pub max_extra_turns_per_turn: u8,
+    pub advantage_mult_pm: u16,
+    pub neutral_mult_pm: u16,
+    pub disadvantage_mult_pm: u16,
+    pub def_scale: u16,
+    pub sword_atk_pm: u16,
+    pub shield_per_gem: u16,
+    pub mana_per_gem: u16,
+    pub rage_per_gem: u16,
+    pub elemental_charge_per_gem: u16,
+    pub elemental_atk_pm: u16,
+}
+
+impl CombatConfig {
+    /// Source fixture for the standalone Phase 1 duel.
+    pub fn phase1_fixture() -> Self {
+        Self {
+            pets: [
+                PetConfig {
+                    id: "pyreclaw".into(),
+                    name: "Hỏa Sư".into(),
+                    element: Element::Fire,
+                    max_hp: 1200,
+                    atk: 64,
+                    def: 32,
+                    speed: 105,
+                    max_shield: 400,
+                    max_mana: 100,
+                    max_rage: 100,
+                    max_elemental_charge: 100,
+                },
+                PetConfig {
+                    id: "tidelume".into(),
+                    name: "Thủy Long".into(),
+                    element: Element::Water,
+                    max_hp: 1300,
+                    atk: 58,
+                    def: 40,
+                    speed: 98,
+                    max_shield: 450,
+                    max_mana: 100,
+                    max_rage: 100,
+                    max_elemental_charge: 100,
+                },
+            ],
+            cards: [
+                CardConfig {
+                    cost: Cost {
+                        mana: 30,
+                        rage: 20,
+                        elemental_charge: 0,
+                    },
+                    cooldown: 2,
+                    ends_turn: true,
+                    effect: CardEffect::CrimsonNova {
+                        base: 90,
+                        per_elemental: 18,
+                        burn: StatusInstance {
+                            kind: StatusKind::Burn,
+                            magnitude_pm: 30,
+                            remaining_turns: 2,
+                        },
+                    },
+                },
+                CardConfig {
+                    cost: Cost {
+                        mana: 25,
+                        ..Cost::default()
+                    },
+                    cooldown: 3,
+                    ends_turn: false,
+                    effect: CardEffect::AegisWard {
+                        shield: 120,
+                        reduction: StatusInstance {
+                            kind: StatusKind::DamageReduction,
+                            magnitude_pm: 400,
+                            remaining_turns: 2,
+                        },
+                    },
+                },
+                CardConfig {
+                    cost: Cost {
+                        mana: 20,
+                        ..Cost::default()
+                    },
+                    cooldown: 2,
+                    ends_turn: false,
+                    effect: CardEffect::SiphonFang {
+                        mana_limit: 25,
+                        rage_limit: 25,
+                        transfer_pm: 500,
+                    },
+                },
+                CardConfig {
+                    cost: Cost {
+                        mana: 30,
+                        ..Cost::default()
+                    },
+                    cooldown: 2,
+                    ends_turn: false,
+                    effect: CardEffect::PrismShift,
+                },
+            ],
+            max_turns_per_match: 60,
+            max_extra_turns_per_turn: 2,
+            advantage_mult_pm: 1250,
+            neutral_mult_pm: 1000,
+            disadvantage_mult_pm: 800,
+            def_scale: 10,
+            sword_atk_pm: 400,
+            shield_per_gem: 18,
+            mana_per_gem: 10,
+            rage_per_gem: 10,
+            elemental_charge_per_gem: 10,
+            elemental_atk_pm: 380,
+        }
+    }
+
+    pub(crate) fn validate(&self) -> Result<(), CombatError> {
+        if self.max_turns_per_match == 0
+            || self.max_extra_turns_per_turn > 2
+            || self
+                .pets
+                .iter()
+                .any(|pet| pet.max_hp == 0 || pet.max_shield > i32::MAX as u32)
+            || self.cards.iter().any(|card| {
+                let invalid_effect = match card.effect {
+                    CardEffect::CrimsonNova { burn, .. } => {
+                        burn.kind != StatusKind::Burn || burn.remaining_turns == 0
+                    }
+                    CardEffect::AegisWard { reduction, .. } => {
+                        reduction.kind != StatusKind::DamageReduction
+                            || reduction.remaining_turns == 0
+                    }
+                    CardEffect::SiphonFang { transfer_pm, .. } => transfer_pm > 1000,
+                    CardEffect::PrismShift => false,
+                };
+                invalid_effect || card.cooldown == 0
+            })
+        {
+            return Err(CombatError::InvalidConfig);
+        }
+        Ok(())
+    }
+}

@@ -1,0 +1,21 @@
+//! Deterministic, standalone Pokiwar duel rules.
+#![forbid(unsafe_code)]
+
+mod ai;
+mod board;
+mod config;
+mod damage;
+mod events;
+mod model;
+mod reducer;
+
+pub use ai::choose_ai_action;
+pub use board::{BOARD_CELLS, BOARD_SIDE, Board, MatchCluster, MatchShape};
+pub use config::{CardConfig, CardEffect, CombatConfig, Cost, PetConfig};
+pub use damage::{ElementRelation, element_multiplier_pm, element_relation};
+pub use events::*;
+pub use model::*;
+pub use reducer::{apply_action, start_match};
+
+#[cfg(test)]
+mod tests;
