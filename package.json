@@ -14,6 +14,7 @@
     "preview:status": "node scripts/local-preview.mjs status",
     "preview:logs": "node scripts/local-preview.mjs logs",
     "preview:test": "node scripts/local-preview-smoke.mjs",
+    "play:pokiwar": "pnpm --filter pokiwar-web dev",
     "play:linux": "node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --pet-arena --movement --linux-play",
     "play:linux:shared": "node scripts/with-test-db.mjs node --import tsx scripts/play-linux-functional.mjs --shared",
     "qa:linux:solo-shared": "node scripts/with-test-db.mjs node --import tsx scripts/play-linux-functional.mjs --shared-capture",

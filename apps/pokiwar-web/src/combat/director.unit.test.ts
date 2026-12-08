@@ -1,0 +1,140 @@
+import { readFileSync } from 'node:fs'
+import { initSync, start_match_json, apply_action_json } from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
+import { describe, expect, it, vi } from 'vitest'
+import { BattleDirector } from './director'
+import { Duel } from './duel'
+import { freshTiming, playback } from './timing'
+import type { CombatEngineAdapter } from './adapter'
+import type { Action, BattleEvent, Envelope, Resolution, ViewState } from './wire'
+
+const timing = () => {
+  const settings = freshTiming()
+  settings.turn.ai_think_delay_ms = 0
+  return playback(settings, 1)
+}
+const turn = (side: 'player' | 'opponent'): BattleEvent => ({ type: 'turn_started', side, turn_number: 1 })
+const lunge: BattleEvent = { type: 'pet_action_started', actor: 'player', target: 'opponent', action_kind: 'sword_strike', element: null, vfx_key: 'slash' }
+const impact: BattleEvent = {
+  type: 'damage_impact', actor: 'player', target: 'opponent', raw_damage: 100, mitigated_damage: 90, hp_damage: 60,
+  shield_absorbed: 30, element_relation: 'neutral', target_hp_after: 940, target_shield_after: 0,
+  hit_stop_tier: 'medium', combo_index: 1, vfx_key: 'slash',
+}
+function signal() {
+  let open!: () => void
+  const pending = new Promise<void>((resolve) => { open = resolve })
+  return { pending, open }
+}
+function result(side: 'player' | 'opponent', events: Envelope[], cursor: bigint): Resolution {
+  const view = { active_side: side, turn_number: 1, phase: { type: 'playing' } } satisfies Partial<ViewState>
+  const state = JSON.stringify(view).replace(/}$/, `,"rng_state":${cursor}}`)
+  return { state_json: state, state_hash: String(cursor), cards: [], events }
+}
+const envelope = (seq: number, group: number, blocking: boolean, event: BattleEvent): Envelope => ({ seq, group, blocking, event })
+
+describe('BattleDirector', () => {
+  it('starts peers concurrently, waits for the full group and finishes windup before impact', async () => {
+    const trailing = signal(), started = signal(), mid = signal()
+    const trace: string[] = []
+    const director = new BattleDirector(async (event) => {
+      trace.push(event.type)
+      if (event.type === 'gems_fell') await trailing.pending
+      if (event.type === 'pet_action_started') {
+        started.open()
+        await mid.pending
+      }
+    }, (busy) => trace.push(busy ? 'locked' : 'released'))
+    const run = director.play([
+      envelope(0, 1, false, { type: 'gems_fell', wave: 1, moves: [] }),
+      envelope(1, 1, true, { type: 'gems_spawned', wave: 1, spawns: [] }),
+      envelope(2, 2, true, lunge),
+      envelope(3, 3, true, impact),
+    ], timing())
+    expect(trace).toEqual(['locked', 'gems_fell', 'gems_spawned'])
+    expect(director.running).toBe(true)
+    trailing.open()
+    await started.pending
+    expect(trace.at(-1)).toBe('pet_action_started')
+    expect(trace).not.toContain('damage_impact')
+    mid.open()
+    await run
+    expect(trace.slice(-2)).toEqual(['damage_impact', 'released'])
+    expect(director.running).toBe(false)
+  })
+
+  it('rejects a malformed stream without scheduling animations', async () => {
+    const cue = vi.fn(async () => {})
+    const director = new BattleDirector(cue, () => {})
+    await expect(director.play([envelope(0, 1, false, lunge)], timing())).rejects.toThrow('barrier')
+    await expect(director.play([envelope(0, 1, true, lunge), envelope(1, 1, true, impact)], timing())).rejects.toThrow('seq/group')
+    expect(cue).not.toHaveBeenCalled()
+  })
+
+  it('finishes outstanding group effects before reopening input after an animation error', async () => {
+    const slow = signal()
+    const director = new BattleDirector(async (event) => {
+      if (event.type === 'pet_action_started') throw new Error('failed cue')
+      await slow.pending
+    }, () => {})
+    const pending = director.play([envelope(0, 1, false, lunge), envelope(1, 1, true, impact)], timing())
+    expect(director.running).toBe(true)
+    slow.open()
+    await expect(pending).rejects.toThrow('failed cue')
+    expect(director.running).toBe(false)
+  })
+})
+
+describe('Duel input', () => {
+  it('stays locked across playback, AI thinking and AI animation, then reopens only for the player', async () => {
+    const enterAi = signal(), ai = signal(), enterFinalCue = signal(), finalCue = signal()
+    const state = result('player', [], 18446744073709551615n)
+    const awaitingAi = result('opponent', [envelope(0, 1, true, turn('opponent'))], 40n)
+    const back = result('player', [envelope(0, 1, true, turn('player'))], 41n)
+    const action: Action = { type: 'swap', actor: 'opponent', from: 7, to: 15 }
+    const engine: CombatEngineAdapter = {
+      start: vi.fn(async () => state),
+      apply: vi.fn(async (_state, input) => input.actor === 'player' ? awaitingAi : back),
+      chooseAi: vi.fn(async () => { enterAi.open(); await ai.pending; return action }),
+    }
+    const cue = new BattleDirector(async (event) => {
+      if (event.type === 'turn_started' && event.side === 'player') {
+        enterFinalCue.open()
+        await finalCue.pending
+      }
+    }, () => {})
+    const duel = new Duel(engine, cue, { timing, changed() {}, started() {}, present() {}, error(reason) { throw reason } })
+    await duel.start(42n)
+    expect(duel.canInput).toBe(true)
+    const played = duel.play({ type: 'swap', actor: 'player', from: 0, to: 1 })
+    expect(duel.canInput).toBe(false)
+    await enterAi.pending
+    expect(duel.canInput).toBe(false)
+    expect(engine.chooseAi).toHaveBeenCalledWith(awaitingAi.state_json)
+    await duel.play({ type: 'use_card', actor: 'player', slot_index: 0 })
+    expect(engine.apply).toHaveBeenCalledTimes(1)
+    expect(engine.apply).toHaveBeenCalledWith(state.state_json, { type: 'swap', actor: 'player', from: 0, to: 1 })
+    ai.open()
+    await enterFinalCue.pending
+    expect(duel.canInput).toBe(false)
+    finalCue.open()
+    await played
+    expect(engine.apply).toHaveBeenCalledTimes(2)
+    expect(duel.canInput).toBe(true)
+  })
+})
+
+it('receives the actual WASM cut-in tag before windup, impact and Burn', async () => {
+  const wasm = new URL('../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar_bg.wasm', import.meta.url)
+  initSync({ module: readFileSync(wasm) })
+  const initial: Resolution = JSON.parse(start_match_json(10n))
+  const setup: Resolution = JSON.parse(apply_action_json(initial.state_json, undefined,
+    JSON.stringify({ type: 'swap', actor: 'player', from: 46, to: 47 })))
+  expect(setup.cards[0].available).toBe(true)
+  const result: Resolution = JSON.parse(apply_action_json(setup.state_json, undefined,
+    JSON.stringify({ type: 'use_card', actor: 'player', slot_index: 0 })))
+  const order: BattleEvent['type'][] = []
+  const director = new BattleDirector(async (event) => { order.push(event.type) }, () => {})
+  await director.play(result.events, timing())
+  expect(order.slice(0, 5)).toEqual([
+    'card_cut_in_triggered', 'resource_updated', 'pet_action_started', 'damage_impact', 'status_applied',
+  ] satisfies BattleEvent['type'][])
+})
