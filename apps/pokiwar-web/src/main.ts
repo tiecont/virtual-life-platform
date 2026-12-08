@@ -32,8 +32,8 @@ root.innerHTML = `
         <div class="pet opponent" data-pet="opponent"></div>
         <div class="gem-guide" aria-label="Loại ngọc">${Object.values(gems).map((gem) =>
           `<span style="color:#${gem.tone.toString(16)}"><b aria-hidden="true">${gem.glyph}</b> ${gem.label}</span>`).join('')}</div>
-        <aside class="wave-tally" aria-label="Ngọc đã ăn" hidden>
-          <strong data-tally-title></strong><div data-tally-rows></div>
+        <aside class="wave-tally" aria-label="Ngọc chờ xử lý" hidden>
+          <strong>Ngọc chờ xử lý</strong><div data-tally-rows></div>
         </aside>
         <div class="board-hit" role="group" aria-label="Bàn cờ 8 × 8"></div>
         <div class="result" hidden><strong></strong><small></small></div>
@@ -98,10 +98,13 @@ const buttons = Array.from({ length: 4 }, (_, index) => {
 })
 cards.append(...buttons)
 
-const director = new BattleDirector((event, group, timing) => {
+const director = new BattleDirector((event, group, timing, wave) => {
   root.dataset.cue = event.type
-  return cues.play(event, group, timing)
-}, () => changed())
+  return cues.play(event, group, timing, wave)
+}, () => changed(), {
+  settled: (waves) => hud.showTally(waves),
+  paid: (wave) => hud.payTally(wave),
+})
 const duel = new Duel(new WasmCombatAdapter(), director, {
   timing: tuner.current,
   changed,
@@ -117,7 +120,7 @@ const duel = new Duel(new WasmCombatAdapter(), director, {
     arena.replace(view.board.flat())
     updateLabels(view)
     updateCards(resolution.cards)
-    root.querySelector('[data-event-log]')!.textContent = resolution.events.map(({ seq, group, blocking, event }) =>
+    root.querySelector('[data-event-log]')!.textContent = director.played.map(({ seq, group, blocking, event }) =>
       `${String(seq).padStart(2, '0')}  ${String(group).padStart(2, '0')}  ${blocking ? '◆' : '·'}  ${event.type}`).join('\n')
     root.dataset.hash = resolution.state_hash
     if (view.phase.type === 'ended') {

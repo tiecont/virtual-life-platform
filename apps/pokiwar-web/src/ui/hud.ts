@@ -20,6 +20,7 @@ export class Hud {
   private pets?: [Pet, Pet]
   private readonly tally: HTMLElement
   private readonly stage: HTMLElement
+  private readonly tallyCounts = new Map<Gem, number>()
   private readonly flashes = new WeakMap<HTMLElement, Animation>()
 
   constructor(private readonly root: HTMLElement, private readonly arena: Arena) {
@@ -39,14 +40,35 @@ export class Hud {
   private pet(side: Side) { return this.pets?.[side === 'player' ? 0 : 1] }
   private turn(text: string) { this.root.querySelector<HTMLElement>('[data-turn]')!.textContent = text }
 
-  showTally(event: EventOf<'match_cleared'>) {
-    const counts = new Map<Gem, number>()
-    for (const { gem, cells } of event.clusters) counts.set(gem, (counts.get(gem) ?? 0) + cells.length)
+  showTally(waves: readonly EventOf<'match_cleared'>[]) {
+    this.tallyCounts.clear()
+    for (const { clusters } of waves) {
+      for (const { gem, cells } of clusters) {
+        this.tallyCounts.set(gem, (this.tallyCounts.get(gem) ?? 0) + cells.length)
+      }
+    }
     this.stage.dataset.boardFrozen = 'true'
     this.tally.hidden = false
-    this.tally.querySelector('[data-tally-title]')!.textContent =
-      event.combo_index > 1 ? `Ngọc đã ăn · Combo ${event.combo_index}` : 'Ngọc đã ăn'
-    this.tally.querySelector('[data-tally-rows]')!.replaceChildren(...Array.from(counts, ([kind, count]) => {
+    this.drawTally()
+  }
+
+  payTally({ clusters }: EventOf<'match_cleared'>) {
+    for (const { gem, cells } of clusters) {
+      const remaining = (this.tallyCounts.get(gem) ?? 0) - cells.length
+      if (remaining > 0) this.tallyCounts.set(gem, remaining)
+      else this.tallyCounts.delete(gem)
+    }
+    if (this.tallyCounts.size === 0) this.tally.hidden = true
+    this.drawTally()
+  }
+
+  tallyPoint(gem: Gem) {
+    const rect = this.tally.querySelector(`[data-gem="${gem}"] :first-child`)?.getBoundingClientRect()
+    return rect && this.arena.mapPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+  }
+
+  private drawTally() {
+    this.tally.querySelector('[data-tally-rows]')!.replaceChildren(...Array.from(this.tallyCounts, ([kind, count]) => {
       const gem = gems[kind]
       const row = document.createElement('div')
       row.className = 'tally-row'
@@ -64,7 +86,8 @@ export class Hud {
     }))
   }
 
-  clearTally() {
+  private clearTally() {
+    this.tallyCounts.clear()
     this.tally.hidden = true
     delete this.stage.dataset.boardFrozen
   }

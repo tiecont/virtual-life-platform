@@ -3,15 +3,14 @@ import { animate, Arena, easeOut } from './arena'
 import { coords, elementHue, gems, H, label, PET_X, PET_Y, TILE, W } from './paint'
 import { wait, type Playback } from '../combat/timing'
 import { resourceFlights } from '../combat/resource-flight'
-import type { BattleEvent, Element, EventOf, Resource, Side } from '../combat/wire'
+import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
 import type { CombatAudio } from './audio'
 
 const resourceHue = { shield: 0xf5c679, mana: 0x74dfff, rage: 0xcda2ff, elemental_charge: 0x8ce5af }
 type Point = { x: number; y: number }
 interface CueHud {
   update(event: BattleEvent): void
-  showTally(event: EventOf<'match_cleared'>): void
-  clearTally(): void
+  tallyPoint(gem: Gem): Point | undefined
   showResource(side: Side, resource: Resource, value: number): boolean
   point(side: Side, resource: Resource): Point
   flash(side: Side, resource: Resource, duration: number): Promise<void>
@@ -20,7 +19,7 @@ export class Cues {
   private attackElement: Element | null = null
   constructor(private readonly arena: Arena, private readonly hud: CueHud, private readonly audio: CombatAudio) {}
 
-  async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback) {
+  async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback, wave?: EventOf<'match_cleared'>) {
     const t = p.settings
     switch (event.type) {
       case 'match_started':
@@ -37,7 +36,7 @@ export class Cues {
       case 'resource_updated': {
         const incoming = group.filter((cue): cue is EventOf<'energy_orbs_launched'> => cue.type === 'energy_orbs_launched')
         if (incoming.length) {
-          await this.collect(incoming, event, p)
+          await this.collect(incoming, event, p, wave)
           this.hud.update(event)
           return
         }
@@ -61,7 +60,6 @@ export class Cues {
       case 'damage_impact':
         return this.impact(event, p)
       case 'gems_fell': {
-        this.hud.clearTally()
         const moves = event.moves.map((move) => ({ ...move, piece: this.arena.cells.get(move.from) }))
         for (const move of moves) this.arena.cells.delete(move.from)
         return this.refill(moves.map(({ to, from, gem, piece }) => ({
@@ -127,9 +125,6 @@ export class Cues {
 
   private async clear(event: EventOf<'match_cleared'>, p: Playback) {
     const { match_clear: beat, cascade } = p.settings
-    // Count the committed matches with the layout held as soon as the wave
-    // begins. The cascade breath is part of this preview.
-    this.hud.showTally(event)
     const preview = Math.max(beat.anticipate_pulse_ms, event.wave > 1 ? cascade.pause_between_waves_ms : 0)
     this.audio.cue('match', p.settings, event.combo_index)
     await Promise.all(event.clusters.map(async (cluster, index) => {
@@ -164,19 +159,23 @@ export class Cues {
     incoming: readonly EventOf<'energy_orbs_launched'>[],
     commit: EventOf<'resource_updated'>,
     p: Playback,
+    wave?: EventOf<'match_cleared'>,
   ) {
     const beat = p.settings.energy_orb
     const flightMs = p.ms(beat.flight_ms)
     const scheduled = resourceFlights(incoming, commit, flightMs, p.ms(beat.stagger_per_orb_ms))
     if (!scheduled.length) return
     const endpoints = new Map<Resource, Point>()
+    const gemByCell = new Map(wave?.clusters.flatMap(({ gem, cells }) => cells.map((cell) => [cell, gem] as const)))
     const flights = scheduled.map((flight) => {
       if (!endpoints.has(flight.resource)) {
         endpoints.set(flight.resource, this.hud.point(commit.side, flight.resource))
       }
       const light = this.makeOrb(resourceHue[flight.resource])
       light.visible = false
-      return { ...flight, light, start: coords(flight.cell), end: endpoints.get(flight.resource)! }
+      const gem = gemByCell.get(flight.cell)
+      const start = (gem && this.hud.tallyPoint(gem)) || coords(flight.cell)
+      return { ...flight, light, start, end: endpoints.get(flight.resource)! }
     })
     let landed = 0
     let elapsed = 0

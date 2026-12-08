@@ -138,3 +138,68 @@ it('receives the actual WASM cut-in tag before windup, impact and Burn', async (
     'card_cut_in_triggered', 'resource_updated', 'pet_action_started', 'damage_impact', 'status_applied',
   ] satisfies BattleEvent['type'][])
 })
+
+function cascadeFixture(targetHp?: number): Resolution {
+  const wasm = new URL('../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar_bg.wasm', import.meta.url)
+  initSync({ module: readFileSync(wasm) })
+  const initial: Resolution = JSON.parse(start_match_json(4n))
+  const state = targetHp === undefined
+    ? initial.state_json
+    : initial.state_json.replace('"hp":1300', `"hp":${targetHp}`)
+  return JSON.parse(apply_action_json(state, undefined,
+    JSON.stringify({ type: 'swap', actor: 'player', from: 14, to: 22 })))
+}
+
+it('settles all three WASM board waves, freezes once, and then pays their effects in order', async () => {
+  const result = cascadeFixture()
+  const finalSpawn = signal(), landing = signal()
+  const trace: string[] = []
+  const settled = vi.fn((waves: readonly Extract<BattleEvent, { type: 'match_cleared' }>[]) => {
+    trace.push(`freeze:${waves.map((wave) => wave.wave).join(',')}`)
+  })
+  const paid = vi.fn((wave: Extract<BattleEvent, { type: 'match_cleared' }>) => {
+    trace.push(`paid:${wave.wave}`)
+  })
+  const director = new BattleDirector(async (event, _, _timing, wave) => {
+    trace.push(wave ? `${event.type}:${wave.wave}` : event.type)
+    if (event.type === 'gems_spawned' && event.wave === 3) {
+      finalSpawn.open()
+      await landing.pending
+    }
+  }, (running) => trace.push(running ? 'locked' : 'released'), { settled, paid })
+
+  const run = director.play(result.events, timing())
+  await finalSpawn.pending
+  expect(trace).toEqual(['locked', 'gems_swapped',
+    'match_cleared', 'gems_fell', 'gems_spawned',
+    'match_cleared', 'gems_fell', 'gems_spawned',
+    'match_cleared', 'gems_fell', 'gems_spawned'])
+  expect(director.running).toBe(true)
+  expect(settled).not.toHaveBeenCalled()
+  landing.open()
+  await run
+  expect(trace.slice(11)).toEqual([
+    'freeze:1,2,3',
+    'energy_orbs_launched:1', 'resource_updated:1', 'pet_action_started:1', 'damage_impact:1', 'paid:1',
+    'pet_action_started:2', 'damage_impact:2', 'paid:2',
+    'energy_orbs_launched:3', 'resource_updated:3', 'paid:3',
+    'turn_ended', 'turn_started', 'released',
+  ])
+  expect(settled).toHaveBeenCalledTimes(1)
+  expect(director.played).toHaveLength(result.events.length)
+  expect(director.played.map((entry) => entry.seq).sort((a, b) => a - b))
+    .toEqual(result.events.map((entry) => entry.seq))
+})
+
+it('plays the committed knockout without inventing a refill or a subsequent payout', async () => {
+  const result = cascadeFixture(1)
+  const trace: string[] = []
+  const director = new BattleDirector(async (event) => { trace.push(event.type) }, () => {}, {
+    settled: () => { trace.push('freeze') }, paid: () => { trace.push('paid') },
+  })
+  await director.play(result.events, timing())
+  expect(trace).toEqual([
+    'gems_swapped', 'match_cleared', 'freeze', 'energy_orbs_launched', 'resource_updated',
+    'pet_action_started', 'damage_impact', 'paid', 'pet_fainted', 'match_ended',
+  ])
+})
