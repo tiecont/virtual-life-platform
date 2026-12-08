@@ -71,8 +71,8 @@
         "rage": 0,
         "elemental_charge": 0
       },
-      "cooldown": 2,
-      "ends_turn": false,
+      "cooldown": 3,
+      "ends_turn": true,
       "effect": {
         "type": "gem_transform",
         "from_gem": "shield",
@@ -92,10 +92,10 @@
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
-        "base": 145,
+        "base": 195,
         "self_status": {
           "kind": "atk_up",
-          "magnitude_pm": 250,
+          "magnitude_pm": 300,
           "remaining_turns": 2
         },
         "target_status": null
@@ -136,10 +136,10 @@
       "ends_turn": false,
       "effect": {
         "type": "guard_buff",
-        "shield": 95,
+        "shield": 80,
         "self_status": {
           "kind": "shield_regen",
-          "magnitude_pm": 160,
+          "magnitude_pm": 135,
           "remaining_turns": 3
         }
       }
@@ -179,11 +179,11 @@
       "ends_turn": false,
       "effect": {
         "type": "guard_buff",
-        "shield": 115,
+        "shield": 100,
         "self_status": {
           "kind": "def_up",
-          "magnitude_pm": 350,
-          "remaining_turns": 3
+          "magnitude_pm": 280,
+          "remaining_turns": 2
         }
       }
     }

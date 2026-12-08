@@ -27,9 +27,15 @@ pub fn start_match(seed: u64, config: &CombatConfig) -> Result<TurnResolution, C
             Side::Opponent
         }
     });
+    let mut pets = config.pets.clone().map(PetState::new);
+    let second = &mut pets[first_actor.other().index()];
+    second.mana = config.second_actor_bonus_mana.min(second.stats.max_mana);
+    second.shield = config
+        .second_actor_bonus_shield
+        .min(second.stats.max_shield);
     let state = MatchState {
         board,
-        pets: config.pets.clone().map(PetState::new),
+        pets,
         rng_state: rng.0,
         active_side: first_actor,
         turn_number: 1,

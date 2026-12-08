@@ -176,8 +176,9 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
 | `cards` | `[CardSlotState; 4]` | 4 Thẻ Bài mang vào trận + cooldown còn lại |
 
 ### 6.2. Thứ tự lượt & Luật hành động trong lượt
-- **Lượt đầu tiên**: Pet có `speed` cao hơn đi trước; nếu bằng nhau, `Side::Player` đi trước.
-- **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của các thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); sau đó tick các trạng thái đầu lượt. Tài nguyên khởi đầu bằng 0, HP bằng `max_hp`, mọi cooldown bằng 0.
+- **Lượt đầu tiên**: Pet có `speed` cao hơn đi trước; nếu bằng nhau, `Side::Player` đi trước (trừ khi cấu hình chỉ định `first_actor_override`).
+- **Bù tài nguyên cho người đi sau (Second-Actor Compensation)**: Trong `CombatConfig`, hai trường `second_actor_bonus_mana` và `second_actor_bonus_shield` (mặc định `0` ở fixture GĐ1; mặc định **`20 Mana` và `110 Khiên`** ở catalog cân bằng GĐ2+) được cộng trực tiếp cho `first_actor.other()` ngay khi khởi tạo trận (chặn trần theo `max_mana` / `max_shield`) để giảm lợi thế người đi đầu xuống $\le 58\%$.
+- **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của các thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); sau đó tick các trạng thái đầu lượt. Người đi trước bắt đầu với tài nguyên bằng 0; người đi sau nhận thêm phần bù nếu cấu hình khác 0; HP khởi đầu của cả 2 bên bằng `max_hp`, mọi cooldown bằng 0.
 - **Trong lượt, người chơi có thể chọn**:
   1. `UseCard { actor, slot_index }`:
      - Kiểm tra thẻ tồn tại, `cooldown_remaining == 0`, đủ `mana` / `rage` / `elemental_charge`. Lệnh không hợp lệ trả lỗi và giữ nguyên trạng thái.
@@ -263,6 +264,8 @@ Cả 2 Pet trong GĐ1 dùng chung bộ 4 Thẻ Bài chuẩn này:
 | 3 | `prism_shift` | **Chuyển Hóa Ngũ Hành** | `30 / 0 / 0` | `2 lượt` | **`false`** | Biến toàn bộ ngọc `Shield` trên bàn cờ 8×8 thành ngọc `Elemental` (phát `BoardGemsTransformed`). Nếu tạo thành cụm ăn ngọc mới, **lập tức giải quyết cascade đầy đủ** (không tính vào streak extra turn). Nếu đối thủ chưa gục, người chơi vẫn giữ quyền `Swap` trong lượt! |
 
 *Ghi chú về `prism_shift` nếu trên bàn không có viên `Shield` nào*: Lệnh trả lỗi và giữ nguyên tài nguyên, cooldown và bàn cờ.
+
+*Ghi chú cân bằng GĐ2 (`packages/pokiwar-catalog`)*: Trong catalog 15 Pet & 9 Thẻ bài từ GĐ2 trở đi, `prism_shift` được chỉnh sang `ends_turn = true`, `cooldown = 3` để tránh chuỗi biến ngọc + cascade miễn phí không mất lượt, đồng thời bật phần bù người đi sau (`second_actor_bonus_mana = 20`, `second_actor_bonus_shield = 110`) để giữ tỉ lệ thắng `first_actor` $\le 58\%$. Fixture GĐ1 (`CombatConfig::phase1_fixture()`) vẫn giữ nguyên cấu hình cũ để bảo toàn tương thích ngược.
 
 ---
 

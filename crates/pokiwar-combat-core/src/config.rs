@@ -111,6 +111,9 @@ pub(crate) struct ResolvedCard<'a> {
     pub effect: LoadoutCardEffect,
 }
 
+pub const DEFAULT_SECOND_ACTOR_BONUS_MANA: u16 = 20;
+pub const DEFAULT_SECOND_ACTOR_BONUS_SHIELD: u32 = 110;
+
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct CombatConfig {
     pub pets: [PetConfig; 2],
@@ -119,6 +122,10 @@ pub struct CombatConfig {
     pub side_loadouts: Option<[[LoadoutCard; 4]; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub first_actor_override: Option<Side>,
+    #[serde(default)]
+    pub second_actor_bonus_mana: u16,
+    #[serde(default)]
+    pub second_actor_bonus_shield: u32,
     pub max_turns_per_match: u16,
     pub max_extra_turns_per_turn: u8,
     pub advantage_mult_pm: u16,
@@ -277,6 +284,8 @@ impl CombatConfig {
             ],
             side_loadouts: None,
             first_actor_override: None,
+            second_actor_bonus_mana: 0,
+            second_actor_bonus_shield: 0,
             max_turns_per_match: 60,
             max_extra_turns_per_turn: 2,
             advantage_mult_pm: 1250,
@@ -317,6 +326,7 @@ impl CombatConfig {
 
         if self.max_turns_per_match == 0
             || self.max_extra_turns_per_turn > 2
+            || self.second_actor_bonus_shield > i32::MAX as u32
             || self
                 .pets
                 .iter()

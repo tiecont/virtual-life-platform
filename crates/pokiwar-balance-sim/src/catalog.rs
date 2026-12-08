@@ -5,7 +5,8 @@ use std::{
 };
 
 use pokiwar_combat_core::{
-    CombatConfig, Cost, Element, LoadoutCard, LoadoutCardEffect, PetConfig, Side, StatusInstance,
+    CombatConfig, Cost, DEFAULT_SECOND_ACTOR_BONUS_MANA, DEFAULT_SECOND_ACTOR_BONUS_SHIELD,
+    Element, LoadoutCard, LoadoutCardEffect, PetConfig, Side, StatusInstance,
 };
 use serde::{Deserialize, Serialize};
 
@@ -462,6 +463,8 @@ impl Catalog {
             self.loadout_for_pet(opponent)?,
         ]);
         config.first_actor_override = Some(first_actor);
+        config.second_actor_bonus_mana = DEFAULT_SECOND_ACTOR_BONUS_MANA;
+        config.second_actor_bonus_shield = DEFAULT_SECOND_ACTOR_BONUS_SHIELD;
         Ok(config)
     }
 }

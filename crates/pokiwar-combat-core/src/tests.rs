@@ -835,3 +835,29 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
         250
     );
 }
+
+#[test]
+fn second_actor_receives_clamped_starting_compensation() {
+    let mut config = fixture();
+    config.second_actor_bonus_mana = 150;
+    config.second_actor_bonus_shield = 999;
+
+    // Speed order: Player goes first, so Opponent gets the clamped bonus.
+    let by_speed = start(12, &config);
+    assert_eq!(by_speed.active_side, Side::Player);
+    assert_eq!(by_speed.pets[0].mana, 0);
+    assert_eq!(by_speed.pets[0].shield, 0);
+    assert_eq!(by_speed.pets[1].mana, by_speed.pets[1].stats.max_mana);
+    assert_eq!(by_speed.pets[1].shield, by_speed.pets[1].stats.max_shield);
+
+    // Override: Opponent goes first, so Player gets the bonus.
+    config.first_actor_override = Some(Side::Opponent);
+    config.second_actor_bonus_mana = 20;
+    config.second_actor_bonus_shield = 110;
+    let overridden = start(12, &config);
+    assert_eq!(overridden.active_side, Side::Opponent);
+    assert_eq!(overridden.pets[0].mana, 20);
+    assert_eq!(overridden.pets[0].shield, 110);
+    assert_eq!(overridden.pets[1].mana, 0);
+    assert_eq!(overridden.pets[1].shield, 0);
+}
