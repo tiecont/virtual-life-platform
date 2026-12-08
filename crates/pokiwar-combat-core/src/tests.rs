@@ -725,3 +725,113 @@ fn a_card_on_cooldown_and_a_prism_shift_without_shields_are_rejected() {
         Err(CombatError::CardHasNoEffect)
     );
 }
+
+#[test]
+fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
+    let mut config = fixture();
+    config.first_actor_override = Some(Side::Opponent);
+    let make_cards = |strike_id: &str, self_status: StatusInstance| {
+        [
+            LoadoutCard {
+                id: strike_id.into(),
+                name: "Kim Phong Sắc Kiếm".into(),
+                cost: Cost {
+                    mana: 20,
+                    rage: 10,
+                    elemental_charge: 0,
+                },
+                cooldown: 2,
+                ends_turn: true,
+                effect: LoadoutCardEffect::PowerStrike {
+                    base: 100,
+                    self_status: Some(self_status),
+                    target_status: Some(StatusInstance {
+                        kind: StatusKind::Poison,
+                        magnitude_pm: 40,
+                        remaining_turns: 2,
+                    }),
+                },
+            },
+            LoadoutCard {
+                id: "bastion_fortify".into(),
+                name: "Thổ Bích Kiên Thành".into(),
+                cost: Cost {
+                    mana: 20,
+                    rage: 0,
+                    elemental_charge: 0,
+                },
+                cooldown: 3,
+                ends_turn: false,
+                effect: LoadoutCardEffect::GuardBuff {
+                    shield: 90,
+                    self_status: StatusInstance {
+                        kind: StatusKind::ShieldRegen,
+                        magnitude_pm: 150,
+                        remaining_turns: 2,
+                    },
+                },
+            },
+            LoadoutCard {
+                id: "siphon_fang".into(),
+                name: "Hấp Tinh Đoạt Nộ".into(),
+                cost: Cost {
+                    mana: 20,
+                    rage: 0,
+                    elemental_charge: 0,
+                },
+                cooldown: 2,
+                ends_turn: false,
+                effect: LoadoutCardEffect::ResourceDrain {
+                    mana_limit: 25,
+                    rage_limit: 25,
+                    transfer_pm: 500,
+                },
+            },
+            LoadoutCard {
+                id: "prism_shift".into(),
+                name: "Chuyển Hóa Ngũ Hành".into(),
+                cost: Cost {
+                    mana: 30,
+                    rage: 0,
+                    elemental_charge: 0,
+                },
+                cooldown: 2,
+                ends_turn: false,
+                effect: LoadoutCardEffect::GemTransform {
+                    from_gem: GemKind::Shield,
+                    to_gem: GemKind::Elemental,
+                },
+            },
+        ]
+    };
+    let atk_up = StatusInstance {
+        kind: StatusKind::AtkUp,
+        magnitude_pm: 250,
+        remaining_turns: 2,
+    };
+    config.side_loadouts = Some([
+        make_cards("iron_edge", atk_up),
+        make_cards("ember_lance", atk_up),
+    ]);
+
+    let mut state = start(9, &config);
+    assert_eq!(state.active_side, Side::Opponent);
+    state.pets[1].mana = 100;
+    state.pets[1].rage = 100;
+    let after_guard = cast(&state, &config, 1).next_state;
+    assert_eq!(after_guard.active_side, Side::Opponent);
+    assert_eq!(after_guard.pets[1].shield, 90);
+    assert_eq!(after_guard.pets[1].status_pm(StatusKind::ShieldRegen), 150);
+
+    let after_strike = cast(&after_guard, &config, 0);
+    assert_eq!(after_strike.next_state.active_side, Side::Player);
+    assert!(after_strike.next_state.pets[0].hp < state.pets[0].hp);
+    assert_eq!(
+        after_strike.next_state.pets[0].status_pm(StatusKind::Poison),
+        40
+    );
+    assert_eq!(
+        after_strike.next_state.pets[1].status_pm(StatusKind::AtkUp),
+        250
+    );
+}

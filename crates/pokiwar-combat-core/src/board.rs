@@ -246,15 +246,19 @@ impl Board {
         (moves, spawns)
     }
 
-    pub(crate) fn transform_shields(&mut self) -> Vec<GemTransformChange> {
+    pub(crate) fn transform_gems(
+        &mut self,
+        from_gem: GemKind,
+        to_gem: GemKind,
+    ) -> Vec<GemTransformChange> {
         let mut changes = Vec::new();
         for cell in 0..BOARD_CELLS as u8 {
-            if self.gem(cell) == Some(GemKind::Shield) {
-                self.set(cell, Some(GemKind::Elemental));
+            if self.gem(cell) == Some(from_gem) {
+                self.set(cell, Some(to_gem));
                 changes.push(GemTransformChange {
                     cell,
-                    from_gem: GemKind::Shield,
-                    to_gem: GemKind::Elemental,
+                    from_gem,
+                    to_gem,
                 });
             }
         }

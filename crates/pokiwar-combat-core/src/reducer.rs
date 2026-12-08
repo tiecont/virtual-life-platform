@@ -1,12 +1,15 @@
 use std::cmp::Ordering;
 
 use crate::{
-    BattleEvent, Board, CardConfig, CardEffect, CombatAction, CombatConfig, CombatError, Cost,
-    Element, ElementRelation, GemKind, HitStopTier, MatchCluster, MatchEndReason, MatchPhase,
-    MatchState, PetActionKind, PetState, ResourceKind, Side, StatusInstance, StatusKind,
-    TurnResolution,
+    BattleEvent, Board, CombatAction, CombatConfig, CombatError, Cost, Element, ElementRelation,
+    GemKind, HitStopTier, LoadoutCardEffect, MatchCluster, MatchEndReason, MatchPhase, MatchState,
+    PetActionKind, PetState, ResourceKind, Side, StatusInstance, StatusKind, TurnResolution,
     board::SplitMix64,
-    damage::{absorb_damage, cluster_damage, mitigated_damage, nova_damage, permille, to_u32},
+    config::ResolvedCard,
+    damage::{
+        absorb_damage, cluster_damage, mitigated_damage, nova_damage, permille,
+        power_strike_damage, to_u32,
+    },
     element_relation,
     events::EventStream,
 };
@@ -17,11 +20,13 @@ pub fn start_match(seed: u64, config: &CombatConfig) -> Result<TurnResolution, C
     config.validate()?;
     let mut rng = SplitMix64(seed);
     let board = Board::generate(&mut rng);
-    let first_actor = if config.pets[0].speed >= config.pets[1].speed {
-        Side::Player
-    } else {
-        Side::Opponent
-    };
+    let first_actor = config.first_actor_override.unwrap_or_else(|| {
+        if config.pets[0].speed >= config.pets[1].speed {
+            Side::Player
+        } else {
+            Side::Opponent
+        }
+    });
     let state = MatchState {
         board,
         pets: config.pets.clone().map(PetState::new),
@@ -296,7 +301,7 @@ impl<'a> Turn<'a> {
         }
     }
 
-    fn attack(&mut self, actor: Side, attack: Attack) {
+    fn attack(&mut self, actor: Side, attack: Attack<'_>) {
         if attack.raw == 0 {
             return;
         }
@@ -335,10 +340,9 @@ impl<'a> Turn<'a> {
         let index = usize::from(slot);
         let card = self
             .config
-            .cards
-            .get(index)
+            .card_for(actor, index)
             .ok_or(CombatError::UnknownCard)?;
-        check_card(&self.state, index, card)?;
+        check_card(&self.state, index, &card)?;
         let pet = self.state.pet_mut(actor);
         let before = Resources::read(pet);
         let Cost {
@@ -350,12 +354,13 @@ impl<'a> Turn<'a> {
         pet.rage -= rage;
         pet.elemental_charge -= elemental_charge;
         pet.cards[index].cooldown_remaining = card.cooldown;
-        let (id, name) = card.effect.identity();
+        let card_id = card.id.to_owned();
+        let card_name = card.name.to_owned();
         self.events.barrier(BattleEvent::CardCutInTriggered {
             actor,
             slot,
-            card_id: id.into(),
-            card_name: name.into(),
+            card_id: card_id.clone(),
+            card_name,
             element: pet.stats.element,
             mana_spent: mana,
             rage_spent: rage,
@@ -364,10 +369,10 @@ impl<'a> Turn<'a> {
         self.events.barrier(Resources::delta(actor, before, pet));
 
         match card.effect {
-            CardEffect::CrimsonNova {
+            LoadoutCardEffect::BoardSurge {
                 base,
                 per_elemental,
-                burn,
+                target_status,
             } => {
                 let target = actor.other();
                 let caster = self.state.pet(actor);
@@ -376,7 +381,7 @@ impl<'a> Turn<'a> {
                     self.state.pet(target),
                     base,
                     per_elemental,
-                    elemental_count(&self.state.board),
+                    gem_count(&self.state.board, GemKind::Elemental),
                     self.config,
                 );
                 self.attack(
@@ -385,17 +390,23 @@ impl<'a> Turn<'a> {
                         kind: PetActionKind::CardCast,
                         element: Some(caster.stats.element),
                         raw,
-                        vfx_key: id,
+                        vfx_key: &card_id,
                         hit_stop_tier: HitStopTier::Heavy,
                         combo_index: 1,
                     },
                 );
-                if raw != 0 && self.playing() {
-                    self.apply_status(target, burn, true);
+                if raw != 0
+                    && self.playing()
+                    && let Some(status) = target_status
+                {
+                    self.apply_status(target, status, true);
                 }
             }
-            CardEffect::AegisWard { shield, reduction } => {
-                self.apply_status(actor, reduction, false);
+            LoadoutCardEffect::GuardBuff {
+                shield,
+                self_status,
+            } => {
+                self.apply_status(actor, self_status, false);
                 let pet = self.state.pet_mut(actor);
                 let before = Resources::read(pet);
                 let mut after = before;
@@ -403,19 +414,48 @@ impl<'a> Turn<'a> {
                 after.write(pet);
                 self.events.barrier(Resources::delta(actor, before, pet));
             }
-            CardEffect::SiphonFang {
+            LoadoutCardEffect::ResourceDrain {
                 mana_limit,
                 rage_limit,
                 transfer_pm,
             } => {
                 self.siphon(actor, mana_limit, rage_limit, transfer_pm);
             }
-            CardEffect::PrismShift => {
+            LoadoutCardEffect::GemTransform { from_gem, to_gem } => {
                 self.events.barrier(BattleEvent::BoardGemsTransformed {
                     actor,
-                    changes: self.state.board.transform_shields(),
+                    changes: self.state.board.transform_gems(from_gem, to_gem),
                 });
                 self.cascade(actor);
+            }
+            LoadoutCardEffect::PowerStrike {
+                base,
+                self_status,
+                target_status,
+            } => {
+                if let Some(status) = self_status {
+                    self.apply_status(actor, status, true);
+                }
+                let target = actor.other();
+                let caster = self.state.pet(actor);
+                let raw = power_strike_damage(caster, self.state.pet(target), base, self.config);
+                self.attack(
+                    actor,
+                    Attack {
+                        kind: PetActionKind::CardCast,
+                        element: Some(caster.stats.element),
+                        raw,
+                        vfx_key: &card_id,
+                        hit_stop_tier: HitStopTier::Heavy,
+                        combo_index: 1,
+                    },
+                );
+                if raw != 0
+                    && self.playing()
+                    && let Some(status) = target_status
+                {
+                    self.apply_status(target, status, true);
+                }
             }
         }
         if self.playing() && card.ends_turn {
@@ -592,7 +632,7 @@ impl<'a> Turn<'a> {
 pub(crate) fn check_card(
     state: &MatchState,
     index: usize,
-    card: &CardConfig,
+    card: &ResolvedCard<'_>,
 ) -> Result<(), CombatError> {
     let pet = state.pet(state.active_side);
     if pet.cards[index].cooldown_remaining != 0 {
@@ -604,19 +644,16 @@ pub(crate) fn check_card(
     {
         return Err(CombatError::InsufficientResources);
     }
-    if card.effect == CardEffect::PrismShift
-        && !state.board.cells().any(|gem| gem == Some(GemKind::Shield))
+    if let LoadoutCardEffect::GemTransform { from_gem, .. } = card.effect
+        && gem_count(&state.board, from_gem) == 0
     {
         return Err(CombatError::CardHasNoEffect);
     }
     Ok(())
 }
 
-pub(crate) fn elemental_count(board: &Board) -> usize {
-    board
-        .cells()
-        .filter(|gem| *gem == Some(GemKind::Elemental))
-        .count()
+pub(crate) fn gem_count(board: &Board, kind: GemKind) -> usize {
+    board.cells().filter(|gem| *gem == Some(kind)).count()
 }
 
 pub(crate) fn siphon_gain(drained: u16, transfer_pm: u16, current: u16, max: u16) -> u16 {
@@ -624,11 +661,11 @@ pub(crate) fn siphon_gain(drained: u16, transfer_pm: u16, current: u16, max: u16
     amount.min(u64::from(max.saturating_sub(current))) as u16
 }
 
-struct Attack {
+struct Attack<'a> {
     kind: PetActionKind,
     element: Option<Element>,
     raw: u32,
-    vfx_key: &'static str,
+    vfx_key: &'a str,
     hit_stop_tier: HitStopTier,
     combo_index: u8,
 }

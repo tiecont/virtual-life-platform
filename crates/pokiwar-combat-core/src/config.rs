@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{CombatError, Element, StatusInstance, StatusKind};
+use crate::{CombatError, Element, GemKind, Side, StatusInstance, StatusKind};
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct PetConfig {
@@ -63,10 +63,62 @@ impl CardEffect {
     }
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum LoadoutCardEffect {
+    BoardSurge {
+        base: u32,
+        per_elemental: u32,
+        target_status: Option<StatusInstance>,
+    },
+    GuardBuff {
+        shield: u32,
+        self_status: StatusInstance,
+    },
+    ResourceDrain {
+        mana_limit: u16,
+        rage_limit: u16,
+        transfer_pm: u16,
+    },
+    GemTransform {
+        from_gem: GemKind,
+        to_gem: GemKind,
+    },
+    PowerStrike {
+        base: u32,
+        self_status: Option<StatusInstance>,
+        target_status: Option<StatusInstance>,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct LoadoutCard {
+    pub id: String,
+    pub name: String,
+    pub cost: Cost,
+    pub cooldown: u8,
+    pub ends_turn: bool,
+    pub effect: LoadoutCardEffect,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct ResolvedCard<'a> {
+    pub id: &'a str,
+    pub name: &'a str,
+    pub cost: Cost,
+    pub cooldown: u8,
+    pub ends_turn: bool,
+    pub effect: LoadoutCardEffect,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct CombatConfig {
     pub pets: [PetConfig; 2],
     pub cards: [CardConfig; 4],
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side_loadouts: Option<[[LoadoutCard; 4]; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub first_actor_override: Option<Side>,
     pub max_turns_per_match: u16,
     pub max_extra_turns_per_turn: u8,
     pub advantage_mult_pm: u16,
@@ -82,6 +134,58 @@ pub struct CombatConfig {
 }
 
 impl CombatConfig {
+    pub(crate) fn card_for(&self, side: Side, slot: usize) -> Option<ResolvedCard<'_>> {
+        if let Some(loadouts) = &self.side_loadouts {
+            let card = loadouts[side.index()].get(slot)?;
+            return Some(ResolvedCard {
+                id: &card.id,
+                name: &card.name,
+                cost: card.cost,
+                cooldown: card.cooldown,
+                ends_turn: card.ends_turn,
+                effect: card.effect,
+            });
+        }
+        let card = self.cards.get(slot)?;
+        let (id, name) = card.effect.identity();
+        let effect = match card.effect {
+            CardEffect::CrimsonNova {
+                base,
+                per_elemental,
+                burn,
+            } => LoadoutCardEffect::BoardSurge {
+                base,
+                per_elemental,
+                target_status: Some(burn),
+            },
+            CardEffect::AegisWard { shield, reduction } => LoadoutCardEffect::GuardBuff {
+                shield,
+                self_status: reduction,
+            },
+            CardEffect::SiphonFang {
+                mana_limit,
+                rage_limit,
+                transfer_pm,
+            } => LoadoutCardEffect::ResourceDrain {
+                mana_limit,
+                rage_limit,
+                transfer_pm,
+            },
+            CardEffect::PrismShift => LoadoutCardEffect::GemTransform {
+                from_gem: GemKind::Shield,
+                to_gem: GemKind::Elemental,
+            },
+        };
+        Some(ResolvedCard {
+            id,
+            name,
+            cost: card.cost,
+            cooldown: card.cooldown,
+            ends_turn: card.ends_turn,
+            effect,
+        })
+    }
+
     /// Source fixture for the standalone Phase 1 duel.
     pub fn phase1_fixture() -> Self {
         Self {
@@ -171,6 +275,8 @@ impl CombatConfig {
                     effect: CardEffect::PrismShift,
                 },
             ],
+            side_loadouts: None,
+            first_actor_override: None,
             max_turns_per_match: 60,
             max_extra_turns_per_turn: 2,
             advantage_mult_pm: 1250,
@@ -187,6 +293,28 @@ impl CombatConfig {
     }
 
     pub(crate) fn validate(&self) -> Result<(), CombatError> {
+        let valid_status =
+            |status: StatusInstance| status.remaining_turns > 0 && status.magnitude_pm > 0;
+        let valid_loadout_card = |card: &LoadoutCard| {
+            let valid_effect = match card.effect {
+                LoadoutCardEffect::BoardSurge { target_status, .. } => {
+                    target_status.is_none_or(valid_status)
+                }
+                LoadoutCardEffect::GuardBuff { self_status, .. } => valid_status(self_status),
+                LoadoutCardEffect::ResourceDrain { transfer_pm, .. } => transfer_pm <= 1000,
+                LoadoutCardEffect::GemTransform { from_gem, to_gem } => from_gem != to_gem,
+                LoadoutCardEffect::PowerStrike {
+                    self_status,
+                    target_status,
+                    ..
+                } => self_status.is_none_or(valid_status) && target_status.is_none_or(valid_status),
+            };
+            !card.id.trim().is_empty()
+                && !card.name.trim().is_empty()
+                && card.cooldown > 0
+                && valid_effect
+        };
+
         if self.max_turns_per_match == 0
             || self.max_extra_turns_per_turn > 2
             || self
@@ -206,6 +334,12 @@ impl CombatConfig {
                     CardEffect::PrismShift => false,
                 };
                 invalid_effect || card.cooldown == 0
+            })
+            || self.side_loadouts.as_ref().is_some_and(|loadouts| {
+                loadouts
+                    .iter()
+                    .flatten()
+                    .any(|card| !valid_loadout_card(card))
             })
         {
             return Err(CombatError::InvalidConfig);

@@ -109,6 +109,24 @@ pub(crate) fn nova_damage(
     ))
 }
 
+pub(crate) fn power_strike_damage(
+    actor: &PetState,
+    target: &PetState,
+    base: u32,
+    config: &CombatConfig,
+) -> u32 {
+    let effective_atk = permille(
+        u64::from(actor.stats.atk),
+        1000 + u64::from(actor.status_pm(StatusKind::AtkUp)),
+    );
+    to_u32(raw_damage(
+        u64::from(base) + effective_atk,
+        1000,
+        1000,
+        element_multiplier_pm(actor.stats.element, target.stats.element, config),
+    ))
+}
+
 pub(crate) fn absorb_damage(target: &mut PetState, damage: u32, bypass_shield: bool) -> (u32, u32) {
     let absorbed = if bypass_shield {
         0

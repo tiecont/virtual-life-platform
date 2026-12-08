@@ -11,7 +11,9 @@ mod reducer;
 
 pub use ai::choose_ai_action;
 pub use board::{BOARD_CELLS, BOARD_SIDE, Board, MatchCluster, MatchShape};
-pub use config::{CardConfig, CardEffect, CombatConfig, Cost, PetConfig};
+pub use config::{
+    CardConfig, CardEffect, CombatConfig, Cost, LoadoutCard, LoadoutCardEffect, PetConfig,
+};
 pub use damage::{ElementRelation, element_multiplier_pm, element_relation};
 pub use events::*;
 pub use model::*;
