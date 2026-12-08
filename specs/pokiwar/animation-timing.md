@@ -63,10 +63,10 @@ Tài liệu này biến toàn bộ phần "thẩm mỹ thời gian (timing & fee
 
 | Khóa JSON | Mặc định | Khoảng chỉnh | Ý nghĩa & Tác động |
 |---|---|---|---|
-| `gem_transform.wave_ms` | `240` | `140 – 400 ms` | Thời gian sóng ánh sáng quét qua từng viên ngọc biến màu (`elemental_shift`). |
+| `gem_transform.wave_ms` | `240` | `140 – 400 ms` | Thời gian sóng ánh sáng quét qua từng viên ngọc biến màu (`prism_shift`). |
 | `gem_transform.flash_ms` | `140` | `80 – 250 ms` | Chớp lóe ngay lúc viên ngọc đổi sang màu mới. |
 | `gem_transform.stagger_per_cell_ms` | `18` | `0 – 45 ms` | Độ trễ lan truyền giữa các viên bị biến đổi để thấy hiệu ứng gợn sóng từ trái sang phải. |
-| `resource_drain.flight_ms` | `300` | `180 – 500 ms` | Thời gian luồng năng lượng bị hút bay từ thanh đối thủ về thanh người dùng (`spirit_siphon`). |
+| `resource_drain.flight_ms` | `300` | `180 – 500 ms` | Thời gian luồng năng lượng bị hút bay từ thanh đối thủ về thanh người dùng (`siphon_fang`). |
 | `resource_drain.stagger_ms` | `40` | `15 – 90 ms` | Độ trễ giữa hạt Mana và hạt Nộ khi hút cùng lúc. |
 
 ---
@@ -89,7 +89,7 @@ Tài liệu này biến toàn bộ phần "thẩm mỹ thời gian (timing & fee
 |---|---|---|---|
 | `impact.hit_stop_light_ms` | `45` | `20 – 80 ms` | Khựng khung hình cho đòn đánh nhỏ (ăn 3 Kiếm/Ngũ Hành wave 1). |
 | `impact.hit_stop_medium_ms` | `65` | `40 – 110 ms` | Khựng khung hình cho đòn 4/5/L/T hoặc combo cao. |
-| `impact.hit_stop_heavy_ms` | `95` | `60 – 160 ms` | Khựng khung hình cho Thẻ Bài nổ sát thương lớn (`board_surge`). |
+| `impact.hit_stop_heavy_ms` | `95` | `60 – 160 ms` | Khựng khung hình cho Thẻ Bài nổ sát thương lớn (`crimson_nova`). |
 | `impact.screen_shake_ms` | `180` | `100 – 320 ms` | Thời gian sân đấu rung nhẹ sau va chạm. |
 | `impact.shake_px_light` | `4` | `1 – 8 px` | Biên độ rung (px) của tier `Light`. |
 | `impact.shake_px_medium` | `8` | `4 – 14 px` | Biên độ rung (px) của tier `Medium`. |

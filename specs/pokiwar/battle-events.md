@@ -17,7 +17,7 @@ Mỗi lần gọi `apply_action(...)` trả về danh sách có thứ tự `Vec<
 pub struct BattleEventEnvelope {
     /// Số thứ tự tăng dần nghiêm ngặt trong TurnResolution (0, 1, 2, ...)
     pub seq: u32,
-    /// Nhóm diễn hoạt: các sự kiện liên tiếp có cùng `group` (và `blocking == false`)
+    /// Nhóm diễn hoạt: các sự kiện liên tiếp có cùng `group` trước phần tử chốt
     /// được phép chạy song song trong cùng một nhịp (VD: GemsFell + GemsSpawned).
     pub group: u16,
     /// Nếu true, BattleDirector BẮT BUỘC đợi toàn bộ nhóm/sự kiện này kết thúc
@@ -26,6 +26,8 @@ pub struct BattleEventEnvelope {
     pub event: BattleEvent,
 }
 ```
+
+Trong mỗi kết quả, `group` bắt đầu từ 1 và tăng dần theo nhịp. Mỗi nhóm kết thúc bằng đúng một sự kiện `blocking: true`.
 
 TypeScript tương ứng trên client (`apps/pokiwar-web`):
 ```ts
@@ -180,7 +182,7 @@ pub enum BattleEvent {
     },
     BoardShuffled {
         cells: Vec<GemKind>, // đúng 64 phần tử
-        reason: String,      // "deadlock"
+        reason: String,      // "deadlock" hoặc "cascade_limit"
     },
     ExtraTurnGranted {
         side: Side,
@@ -243,14 +245,16 @@ Các struct con:
 [8] BoardShuffled (nếu deadlock: 450ms banner + 320ms xáo)  -- blocking: true
       │
       ▼
-[9] ExtraTurnGranted (520ms banner) HOẶC TurnEnded (220ms chuyển lượt) -> mở khóa input
+[9] Tick cuối lượt → ExtraTurnGranted (nếu có) → TurnEnded → TurnStarted → tick đầu lượt → mở khóa input
+    Nếu hết lượt tối đa: TurnEnded → MatchEnded, không mở lượt mới.
 ```
 
 ### 3.2. Nhịp cho 4 Thẻ Bài đặc trưng
-- **`board_surge` (Nổ theo số ngọc)**: `CardCutInTriggered` (blocking) $\rightarrow$ highlight nhẹ các ô ngọc cùng hệ trên bàn $\rightarrow$ `PetActionStarted` (blocking) $\rightarrow$ `DamageImpact` (`Heavy` hit-stop, blocking).
-- **`aegis_ward` (Khiên theo lượt)**: `CardCutInTriggered` (blocking) $\rightarrow$ `ResourceUpdated` (nảy thanh Khiên) + `StatusApplied` (bật vầng hào quang Khiên quanh Pet, cùng group). Không kết thúc lượt $\rightarrow$ mở lại input cho người chơi đổi ngọc.
-- **`spirit_siphon` (Hút Mana/Nộ)**: `CardCutInTriggered` (blocking) $\rightarrow$ `ResourceDrained` (bay hạt năng lượng ngược từ thanh đối thủ về thanh bản thân, blocking) $\rightarrow$ mở lại input.
-- **`elemental_shift` (Đổi màu ngọc)**: `CardCutInTriggered` (blocking) $\rightarrow$ `BoardGemsTransformed` (gợn sóng ánh sáng đổi màu từng ô, blocking) $\rightarrow$ nếu tạo ra match tự động, chạy tiếp `[2]..[7]` như một cascade bình thường $\rightarrow$ mở lại input (nếu đối thủ chưa gục).
+- Mọi thẻ bắt đầu bằng `CardCutInTriggered` rồi một `ResourceUpdated` ở nhóm riêng để cập nhật chi phí.
+- **`crimson_nova` (Nổ theo số ngọc)**: `PetActionStarted` (blocking, nhóm riêng) → `DamageImpact` (`Heavy`, blocking, nhóm kế tiếp) → `StatusApplied` (`Burn`, blocking, nhóm riêng ngay sau va chạm nếu mục tiêu còn sống).
+- **`aegis_ward` (Khiên theo lượt)**: `StatusApplied` (vầng hào quang Khiên, không chặn) → `ResourceUpdated` (nảy thanh Khiên, chốt cùng nhóm). Giữ lượt.
+- **`siphon_fang` (Hút Mana/Nộ)**: `ResourceDrained` (bay hạt giữa hai HUD, blocking) → cập nhật hai HUD; giữ lượt.
+- **`prism_shift` (Đổi màu ngọc)**: `BoardGemsTransformed` (gợn sóng đổi màu, blocking) → xử lý cascade và deadlock nếu có; giữ lượt nếu trận còn tiếp diễn.
 
 ### 3.3. Bảng quy tắc Barrier & Song song
 
@@ -260,15 +264,19 @@ Các struct con:
 | `GemsSwapped`, `SwapRejected` | `true` | Không | Hoán đổi 2 ô trong `swap.duration_ms` (hoặc rung trả về nếu rejected). |
 | `MatchCleared` | `true` | Không | Gồng nhẹ (`anticipate_pulse_ms`), nổ hạt + phát SFX nâng cao độ theo `combo_index`, xóa ô trên lưới. |
 | `EnergyOrbsLaunched` | `false` | Có (cùng 1 wave) | Sinh các hạt ánh sáng bay vòng cung từ `source_cells` tới đúng thanh `target_resource`. |
-| `ResourceUpdated` | `true` (đánh dấu cuối group quỹ đạo) | Có (nối đuôi wave) | Khi hạt bay chạm đích, cập nhật số trên thanh HUD + flash thanh (`bar_flash_ms`) trước khi chuyển sang Pet đánh. |
+| `ResourceUpdated` | `true` | Chốt nhóm quỹ đạo hoặc nhóm của `aegis_ward`; các lần cập nhật khác có nhóm riêng | Cập nhật thanh HUD và flash thanh (`bar_flash_ms`). Nếu có hạt bay, cập nhật khi hạt chạm đích. |
 | `CardCutInTriggered` | `true` | Không | Làm tối nền, trượt banner Thẻ Bài vào-giữ-ra (`card_cutin.*`), khóa thao tác trong khi chạy. |
 | `BoardGemsTransformed` | `true` | Không | Lật/biến màu từng ô trong `changes` theo độ trễ `stagger_per_cell_ms`. |
 | `ResourceDrained` | `true` | Không | Hạt hút bay từ thanh mục tiêu về thanh người dùng (`resource_drain.flight_ms`), sau đó cập nhật cả 2 HUD. |
-| `PetActionStarted` | `true` | Không | Pet gồng thế (`windup_ms`) rồi lao tới / giơ tay tung chiêu (`lunge_ms` / `cast_pose_ms`). |
+| `StatusApplied` | `true` riêng; `false` khi đi cùng `ResourceUpdated` của `aegis_ward` | Chỉ dùng chung cho `aegis_ward` | Bật hiệu ứng trạng thái. Burn của `crimson_nova` vào nhóm mới ngay sau `DamageImpact`. |
+| `StatusTicked` | `true` | Không | Hiển thị tick đầu lượt (sát thương hoặc hồi Khiên) trước khi phát tick/hết hạn tiếp theo. `damage` là lượng HP thực mất. `ResourceUpdated` theo ngay trong nhóm riêng nếu Khiên đổi. |
+| `StatusExpired` | `true` | Không | Tắt hiệu ứng sau tick cuối hoặc trước khi chuyển lượt nếu trạng thái hết hạn cuối lượt. |
+| `TurnEnded` | `true` | Không | Chốt lượt hiện tại trước `TurnStarted` hoặc `MatchEnded`. Với lượt thưởng, `next_side` trùng `side`. |
+| `PetActionStarted` | `true` | Nhóm riêng trước `DamageImpact` | Pet gồng thế (`windup_ms`) rồi lao tới / giơ tay tung chiêu (`lunge_ms` / `cast_pose_ms`). |
 | `DamageImpact` | `true` | Không | Dừng khung hình theo `hit_stop_tier`, bật VFX tại mục tiêu, rung sân đấu, chớp trắng mục tiêu, bắn số sát thương (số sát thương trôi nền không chặn bước rơi ngọc sau khi hit-stop + thu thế xong), cập nhật HP/Shield. |
 | `GemsFell` & `GemsSpawned` | `GemsFell`: `false`, `GemsSpawned`: `true` | **Có (cùng `group`)** | Chạy song song toàn bộ ngọc rơi & ngọc mới sinh từ trên bàn cờ; chỉ khi viên cuối cùng nảy chạm đáy (`bounce_settle_ms`) mới qua bước tiếp. |
 | `BoardShuffled` | `true` | Không | Hiện thông báo hết nước đi (`deadlock.banner_ms`), xáo 64 ô về vị trí mới (`deadlock.shuffle_ms`). |
-| `ExtraTurnGranted` | `true` | Không | Hiện banner "THÊM LƯỢT!" (`turn.extra_turn_banner_ms`) rồi mở khóa input cho cùng phe. |
+| `ExtraTurnGranted` | `true` | Không | Hiện banner "THÊM LƯỢT!" (`turn.extra_turn_banner_ms`) trước khi chốt lượt hiện tại. |
 | `PetFainted`, `MatchEnded` | `true` | Không | Phát hoạt ảnh ngã gục, hiện bảng Victory/Defeat. |
 
 ### 3.4. Quy tắc tốc độ phát (`1.0×`, `1.5×`, `2.0×`)
@@ -283,7 +291,7 @@ Các struct con:
 ```json
 [
   { "seq": 0, "group": 1, "blocking": true,
-    "event": { "type": "gems_swapped", "actor": "player", "from": 18, "to": 19 } },
+    "event": { "type": "gems_swapped", "actor": "player", "from": 34, "to": 35 } },
   { "seq": 1, "group": 2, "blocking": true,
     "event": {
       "type": "match_cleared", "actor": "player", "wave": 1, "combo_index": 1,
@@ -292,7 +300,7 @@ Các struct con:
       ]
     }
   },
-  { "seq": 2, "group": 3, "blocking": false,
+  { "seq": 2, "group": 3, "blocking": true,
     "event": {
       "type": "pet_action_started", "actor": "player", "target": "opponent",
       "action_kind": "sword_strike", "element": null, "vfx_key": "slash_physical"
@@ -322,7 +330,7 @@ Các struct con:
       "spawns": [
         { "cell": 3, "gem": "mana", "drop_rows": 1 },
         { "cell": 11, "gem": "mana", "drop_rows": 2 },
-        { "cell": 19, "gem": "rage", "drop_rows": 3 },
+        { "cell": 19, "gem": "mana", "drop_rows": 3 },
         { "cell": 27, "gem": "elemental", "drop_rows": 4 }
       ]
     }
@@ -366,6 +374,10 @@ Các struct con:
       "type": "extra_turn_granted", "side": "player",
       "reason": "match_shape", "streak_count": 1
     }
-  }
+  },
+  { "seq": 12, "group": 10, "blocking": true,
+    "event": { "type": "turn_ended", "side": "player", "next_side": "player", "turn_number": 1 } },
+  { "seq": 13, "group": 11, "blocking": true,
+    "event": { "type": "turn_started", "side": "player", "turn_number": 2 } }
 ]
 ```

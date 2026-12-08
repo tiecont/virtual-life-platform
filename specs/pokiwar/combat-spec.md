@@ -20,11 +20,11 @@ Tài liệu này định nghĩa toàn bộ luật chơi, toán học số nguyê
    pub fn apply_action(
        state: &MatchState,
        config: &CombatConfig,
-       action: PlayerAction,
+       action: CombatAction,
    ) -> Result<TurnResolution, CombatError>
    ```
    - `TurnResolution` trả về `{ next_state: MatchState, events: Vec<BattleEventEnvelope>, state_hash: u64 }`.
-   - `state_hash` là mã băm tất định (FNV-1a 64-bit / Blake3 rút gọn trên biểu diễn canonical của `MatchState`) dùng để đối chiếu client WASM vs server Authoritative ở GĐ4.
+   - `state_hash` là mã băm tất định (FNV-1a 64-bit trên JSON compact của `MatchState` theo thứ tự trường khai báo, không có map) dùng để đối chiếu client WASM vs server Authoritative ở GĐ4.
 
 ---
 
@@ -80,15 +80,15 @@ pub enum GemKind {
 }
 ```
 
-Giá trị cơ bản trên **1 viên ngọc** khi ăn (giả sử cụm 3 viên là `3 × base`, nhân thêm hệ số hình dạng & cascade):
+Giá trị cơ bản trên **1 viên ngọc** khi ăn (giả sử cụm 3 viên là `3 × base`, áp dụng hệ số hình dạng và cascade cho sát thương, hệ số hình dạng riêng cho Khiên):
 
 | Loại Ngọc | Tác dụng chính | Giá trị cơ bản / 1 viên (mặc định trong `CombatConfig`) |
 |---|---|---|
-| `Sword` (Kiếm) | Gây sát thương vật lý lên đối thủ | `sword_atk_pm = 400‰` của `actor.atk` mỗi viên (tức 3 viên = `1.20 × atk` sát thương gốc, `Neutral`) |
+| `Sword` (Kiếm) | Gây sát thương vật lý lên đối thủ | `sword_atk_pm = 400‰` của `effective_atk` mỗi viên (tức 3 viên = `1.20 × atk` sát thương gốc, `Neutral`) |
 | `Shield` (Khiên) | Cộng Khiên (`shield`) cho bản thân (chặn tối đa `max_shield`) | `shield_per_gem = 18` điểm Khiên mỗi viên (3 viên = `+54` Khiên) |
 | `Mana` (Mana) | Cộng Mana cho bản thân (chặn tối đa `max_mana`) | `mana_per_gem = 10` Mana mỗi viên (3 viên = `+30` Mana) |
 | `Rage` (Nộ) | Cộng Nộ cho bản thân (chặn tối đa `max_rage`) | `rage_per_gem = 10` Nộ mỗi viên (3 viên = `+30` Nộ) |
-| `Elemental` (Ngũ Hành) | Cộng `elemental_charge` VÀ gây sát thương theo **Ngũ Hành của Pet hành động** (áp dụng ma trận khắc chế) | `elemental_charge_per_gem = 10` điểm/viên + `elemental_atk_pm = 380‰` của `actor.atk` mỗi viên |
+| `Elemental` (Ngũ Hành) | Cộng `elemental_charge` VÀ gây sát thương theo **Ngũ Hành của Pet hành động** (áp dụng ma trận khắc chế) | `elemental_charge_per_gem = 10` điểm/viên + `elemental_atk_pm = 380‰` của `effective_atk` mỗi viên |
 
 *Ghi chú*: Để cảm giác Pokiwar rõ rệt, mỗi viên `Sword` hoặc `Elemental` trong cụm ăn ngọc góp phần tạo nên một đợt đánh hoàn chỉnh của cụm/làn sóng thay vì bắn lắt nhắt từng viên một.
 
@@ -102,8 +102,8 @@ Giá trị cơ bản trên **1 viên ngọc** khi ăn (giả sử cụm 3 viên 
   2. **Có ít nhất 1 nước đi hợp lệ** (`find_legal_moves(board).is_empty() == false`).
 - Thử tối đa `MAX_BOARD_GEN_ATTEMPTS = 64` lần. Nếu vẫn chưa đạt (xác suất cực thấp), dùng `fallback_board()` cố định đã kiểm chứng không match sẵn và có nước đi hợp lệ.
 
-### 4.2. Hoán đổi hợp lệ (`PlayerAction::Swap { from, to }`)
-Nước đi `Swap { from, to }` chỉ hợp lệ khi thỏa đủ 4 điều kiện:
+### 4.2. Hoán đổi hợp lệ (`CombatAction::Swap { actor, from, to }`)
+Nước đi `Swap { actor, from, to }` chỉ hợp lệ khi thỏa đủ 4 điều kiện:
 1. Trận đấu ở pha `MatchPhase::Playing` và đúng lượt của `actor`.
 2. `from < 64 && to < 64`, hai ô kề nhau theo 4 hướng vuông góc (`|row(from) - row(to)| + |col(from) - col(to)| == 1`).
 3. `board[from] != board[to]`.
@@ -119,14 +119,15 @@ Nước đi `Swap { from, to }` chỉ hợp lệ khi thỏa đủ 4 điều ki�
 
 | `MatchShape` | Điều kiện hình học | `shape_mult_pm` | Thưởng Extra Turn | Bonus tài nguyên cụm |
 |---|---|---|---|---|
-| `Line3` | Chỉ có 1 đoạn chạy (ngang hoặc dọc) độ dài = 3 | `1000‰ (1.00×)` | Không | `0` |
-| `Line4` | Chỉ có 1 đoạn chạy (ngang hoặc dọc) độ dài = 4 | `1500‰ (1.50×)` | **Có** | `+0` |
+| `Line3` | Đoạn dài nhất = 3, không có giao ngang-dọc | `1000‰ (1.00×)` | Không | `0` |
+| `Line4` | Đoạn dài nhất = 4, không có giao ngang-dọc | `1500‰ (1.50×)` | **Có** | `+0` |
 | `Line5` | Có ít nhất 1 đoạn chạy thẳng (ngang hoặc dọc) độ dài $\ge 5$ mà không kèm nhánh giao | `2000‰ (2.00×)` | **Có** | `+10 Mana`, `+10 Nộ` |
 | `ShapeL` | Có cả đoạn ngang và đoạn dọc giao nhau tại **đầu mút** của cả hai đoạn (tạo góc vuông L, $\ge 5$ ô) | `1850‰ (1.85×)` | **Có** | `+8 Mana`, `+8 Nộ` |
 | `ShapeT` | Có cả đoạn ngang và đoạn dọc giao nhau tại **điểm giữa** của ít nhất 1 đoạn (tạo chữ T hoặc dấu `+`, $\ge 5$ ô) | `2000‰ (2.00×)` | **Có** | `+10 Mana`, `+10 Nộ` |
 
 *Quy tắc ưu tiên phân loại khi cụm phức tạp (VD: T hoặc + có 1 nhánh dài 5)*:
 - Nếu vừa có giao cắt ngang-dọc vừa có nhánh dài $\ge 5$, chọn hệ số cao hơn (`max(2000, ...)` — `ShapeT` và `Line5` đều `2000‰`). Nếu giao nhau tại điểm giữa (hoặc nhiều hơn 1 ngã tư) $\rightarrow$ `ShapeT`; nếu giao tại góc $\rightarrow$ `ShapeL`; nếu không giao $\rightarrow$ phân theo độ dài thẳng (`Line5` nếu $\ge 5$, `Line4` nếu $= 4$, `Line3` nếu $= 3$).
+- Các ô trong cụm được sắp theo chỉ số tăng dần. Dùng ô giữa (chỉ số vị trí `(len - 1) / 2` trong danh sách) làm `anchor_cell`.
 - **Giới hạn Extra Turn liên tiếp**: `MAX_CONSECUTIVE_EXTRA_TURNS = 2`. Nghĩa là một người chơi có thể hành động tối đa `1 lượt gốc + 2 lượt thưởng = 3 lần hoán đổi liên tiếp` trong 1 chuỗi, tránh khóa bàn vô hạn trong PvP/PvE.
 
 ---
@@ -142,12 +143,12 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
 3. **Tích lũy tài nguyên & bay hạt (`EnergyOrbsLaunched` → `ResourceUpdated`)**:
    - Cộng dồn `Shield`, `Mana`, `Rage`, `ElementalCharge` (có áp dụng `shape_mult_pm` cho Shield theo tỉ lệ `1000 + (shape_mult_pm - 1000)/2`, và bonus Mana/Nộ của `Line5`/`ShapeL`/`ShapeT`), cập nhật vào `PetState` (chặn trần `max_*`).
 4. **Thực thi đòn đánh từ ngọc công (`Sword` & `Elemental`)**:
-   - Nếu làn sóng có tổng sát thương `Sword` hoặc `Elemental` $> 0$: phát `PetActionStarted` rồi `DamageImpact` lên đối thủ.
+   - Nếu làn sóng có tổng sát thương `Sword` hoặc `Elemental` $> 0$: gộp từng loại đòn theo wave, xử lý Kiếm trước và Ngũ Hành sau. Tính và cộng sát thương thô từng cụm với hệ số riêng, rồi giảm trừ theo Thủ/Khiên cho từng loại đòn. Mỗi đòn phát `PetActionStarted` rồi `DamageImpact`.
    - **Kiểm tra hạ gục tức thì**: Nếu `opponent.hp == 0` sau `DamageImpact`, phát `PetFainted` + `MatchEnded` và **DỪNG NGAY LẬP TỨC** (không chạy trọng lực/cascade dư thừa sau khi trận đã kết thúc).
 5. **Trọng lực & Rơi ngọc mới (`GemsFell` + `GemsSpawned`)**:
    - Xử lý từng cột `col = 0..8`: dồn các viên còn lại xuống đáy (`row = 7` lên `0`), ghi nhận danh sách `{ from, to, gem }` vào `GemsFell`.
-   - Các ô trống ở đỉnh cột được sinh ngọc mới từ `SplitMix64` theo thứ tự cột `0..8`, từ trên xuống dưới, ghi nhận `{ cell, gem, drop_rows }` vào `GemsSpawned` (với `drop_rows` là số ô viên ngọc rơi từ phía trên đỉnh bàn cờ xuống `cell`).
-6. **Lặp lại**: Tăng `wave += 1`. Nếu `wave <= MAX_CASCADE_WAVES (20)` và bàn cờ còn cụm khớp mới $\rightarrow$ quay lại bước 1.
+   - Các ô trống ở đỉnh cột được sinh ngọc mới từ `SplitMix64` theo thứ tự cột `0..8`, từ trên xuống dưới, ghi nhận `{ cell, gem, drop_rows }` vào `GemsSpawned` (với `drop_rows` là số ô viên ngọc rơi từ phía trên đỉnh bàn cờ xuống `cell`, bằng `row + 1`).
+6. **Lặp lại**: Tăng `wave += 1`. Nếu `wave <= MAX_CASCADE_WAVES (20)` và bàn cờ còn cụm khớp mới $\rightarrow$ quay lại bước 1. Nếu sau wave 20 bàn vẫn còn match, đưa bàn về trạng thái ổn định bằng cùng quy trình xáo, với `reason: "cascade_limit"`.
 
 ### 5.2. Xử lý hết nước đi (`Deadlock Shuffle`)
 - Ngay khi cascade kết thúc (không còn cụm khớp nào) và cả 2 Pet đều còn sống:
@@ -176,21 +177,26 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
 
 ### 6.2. Thứ tự lượt & Luật hành động trong lượt
 - **Lượt đầu tiên**: Pet có `speed` cao hơn đi trước; nếu bằng nhau, `Side::Player` đi trước.
-- **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của các thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); kích hoạt các status `OnOwnerTurnStart` (như Burn nếu có ở GĐ2).
+- **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của các thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); sau đó tick các trạng thái đầu lượt. Tài nguyên khởi đầu bằng 0, HP bằng `max_hp`, mọi cooldown bằng 0.
 - **Trong lượt, người chơi có thể chọn**:
-  1. `UseCard { slot_index: u8 }`:
-     - Kiểm tra thẻ tồn tại, `cooldown_remaining == 0`, đủ `mana` / `rage` / `elemental_charge`, không bị `Silence`/`Stun`.
+  1. `UseCard { actor, slot_index }`:
+     - Kiểm tra thẻ tồn tại, `cooldown_remaining == 0`, đủ `mana` / `rage` / `elemental_charge`. Lệnh không hợp lệ trả lỗi và giữ nguyên trạng thái.
      - Trừ tài nguyên, đặt `cooldown_remaining = card.cooldown`.
      - Phát `CardCutInTriggered` và thực thi hiệu ứng thẻ.
-     - Nếu `card.ends_turn == true`: kết thúc lượt (trừ khi thẻ cấp extra turn), chuyển sang đối thủ.
+     - Nếu `card.ends_turn == true`: kết thúc lượt và chuyển sang đối thủ.
      - Nếu `card.ends_turn == false` (thẻ phòng thủ, hút tài nguyên, biến đổi ngọc): **chưa mất lượt**, người chơi vẫn tiếp tục thao tác (có thể dùng thẻ khác hoặc `Swap` ngay trong lượt đó).
   2. `Swap { from, to }`:
      - Thực hiện hoán đổi và toàn bộ chuỗi cascade.
-     - Nếu có cụm đạt `extra_turn` và `extra_turn_streak < MAX_CONSECUTIVE_EXTRA_TURNS (2)`: tăng `extra_turn_streak += 1`, phát `ExtraTurnGranted`, **giữ nguyên `active_side`** cho lượt kế tiếp.
-     - Ngược lại: reset `extra_turn_streak = 0`, chạy bước **Cuối lượt** (tick/hết hạn các Buff tính theo cuối lượt như `DamageReduction`), phát `TurnEnded`, chuyển `active_side` sang đối thủ.
+     - Mỗi lượt tiêu hao chạy bước cuối lượt để giảm thời hạn buff. Nếu có cụm đủ điều kiện và streak chưa đạt `max_extra_turns_per_turn = 2`, tăng streak, phát `ExtraTurnGranted` và giữ phe cho lượt kế tiếp. Nếu không, đặt streak về 0 và chọn phe đối thủ. Phát `TurnEnded` trước khi mở lượt tiếp theo. Lượt thưởng cũng giảm cooldown, tick trạng thái và tính vào giới hạn tổng. Lượt cuối phát `TurnEnded` rồi `MatchEnded` mà không cấp lượt thưởng.
 
 ### 6.3. Công thức sát thương chuẩn (Integer Permille Pipeline)
 Cho mỗi đòn đánh có `base_power: u32`, `attack_element: Option<Element>` (`None` nếu là `Sword` vật lý, `Some(actor.element)` nếu là `Elemental` hoặc thẻ hệ):
+
+**Công/Thủ hiệu dụng** (nhân trên `u64`, chia nguyên xuống):
+
+- `effective_atk = atk * (1000 + atk_up_pm) / 1000`. Dùng để tính sức mạnh gốc của ngọc Kiếm và Ngũ Hành.
+- `effective_def = def * (1000 + def_up_pm) / 1000`. Dùng thay Thủ cơ bản ở bước 3.
+- Thiếu buff tương ứng thì hệ số cộng bằng 0. Khi áp lại `AtkUp` hoặc `DefUp`, lấy riêng giá trị lớn hơn giữa cường độ cũ và mới, và giữa thời hạn còn lại và mới (`RefreshMax`). Không cộng cường độ của cùng trạng thái.
 
 1. **Hệ số tổng hợp**:
    - `shape_mult = cluster.shape_mult_pm` (với Thẻ Bài: `1000‰`).
@@ -201,7 +207,7 @@ Cho mỗi đòn đánh có `base_power: u32`, `attack_element: Option<Element>` 
    *(mỗi phép chia đều làm tròn xuống ngay sau phép nhân tương ứng để tránh tràn `u64` và đồng bộ 100%)*.
 3. **Giảm trừ theo Thủ (`def`)**:
    - Hằng số mặc định `DEF_SCALE = 10` (`def = 50` giảm `33.3%` sát thương, `def = 100` giảm `50%`).
-   $$\text{after\_def} = \max\left(1, \left\lfloor \frac{\text{raw} \times 1000}{1000 + \text{defender.def} \times 10} \right\rfloor\right)$$
+   $$\text{after\_def} = \max\left(1, \left\lfloor \frac{\text{raw} \times 1000}{1000 + \text{effective_def} \times 10} \right\rfloor\right)$$
 4. **Giảm trừ theo Buff `DamageReduction`**:
    - Cộng tổng `magnitude_pm` của các status `DamageReduction` trên người thủ, chặn trần tối đa `MAX_DMG_REDUCTION_PM = 750` (75%).
    $$\text{mitigated\_damage} = \max\left(1, \left\lfloor \frac{\text{after\_def} \times (1000 - \text{reduction\_pm})}{1000} \right\rfloor\right)$$
@@ -212,9 +218,15 @@ Cho mỗi đòn đánh có `base_power: u32`, `attack_element: Option<Element>` 
    - `defender.hp = defender.hp.saturating_sub(hp_damage)`
 
 ### 6.4. Hệ thống Buff / Debuff (`StatusKind`)
-- GĐ1 bắt buộc có: `DamageReduction { magnitude_pm: u16, remaining_turns: u8 }` (giảm sát thương nhận vào theo %, giảm `remaining_turns` khi kết thúc lượt của chủ sở hữu).
-- Cấu trúc mở sẵn cho GĐ2+: `Burn` (sát thương mỗi đầu lượt), `AtkUp`, `DefDown`, `Stun`, `Silence`.
-- Chính sách cộng dồn mặc định cho `DamageReduction`: `RefreshMax` (lấy `max` cường độ và `max` số lượt còn lại, không cộng dồn vô hạn).
+| Trạng thái | Cách tính | Thời điểm giảm thời hạn |
+|---|---|---|
+| `Burn` | `max_hp * magnitude_pm / 1000`, trừ Khiên trước HP, bỏ qua Thủ và giảm sát thương | Sau tick đầu lượt chủ sở hữu |
+| `Poison` | `max_hp * magnitude_pm / 1000`, trừ thẳng HP, bỏ qua Khiên, Thủ và giảm sát thương | Sau tick đầu lượt chủ sở hữu |
+| `ShieldRegen` | `max_shield * magnitude_pm / 1000`, cộng Khiên đến trần | Sau tick đầu lượt chủ sở hữu |
+| `AtkUp`, `DefUp` | Công/Thủ hiệu dụng theo §6.3 | Cuối lượt chủ sở hữu |
+| `DamageReduction` | Giảm sát thương theo §6.3, chặn hiệu lực ở `750‰` | Cuối lượt chủ sở hữu |
+
+Mỗi loại dùng `RefreshMax`. Tick đầu lượt theo thứ tự bảng, phát `StatusTicked` rồi `StatusExpired` nếu hết thời hạn. Nếu tick hạ gục Pet, kết thúc trận ngay. Tên loại trong JSON dùng `snake_case`.
 
 ---
 
@@ -223,28 +235,34 @@ Cho mỗi đòn đánh có `base_power: u32`, `attack_element: Option<Element>` 
 ### 7.1. Hai Pet mẫu (tôn vinh đối xứng Ngũ Hành)
 | Thuộc tính | Pet A — Người chơi (`pyreclaw` / **Hỏa Sư**) | Pet B — AI (`tidelume` / **Thủy Long**) |
 |---|---|---|
-| Hệ Ngũ Hành | `Fire` (Hỏa) | `Water` (Thủy) |
+| `id` | `pyreclaw` | `tidelume` |
+| `name` | Hỏa Sư | Thủy Long |
+| `element` | `Fire` (Hỏa) | `Water` (Thủy) |
 | `max_hp` | `1200` | `1300` |
 | `atk` | `64` | `58` |
 | `def` | `32` | `40` |
 | `speed` | `105` | `98` |
 | `max_shield` | `400` | `450` |
-| `max_mana` / `max_rage` / `max_elemental_charge` | `100 / 100 / 100` | `100 / 100 / 100` |
+| `max_mana` | `100` | `100` |
+| `max_rage` | `100` | `100` |
+| `max_elemental_charge` | `100` | `100` |
+
+Thông số chung của fixture GĐ1: `max_turns_per_match = 60`, `max_extra_turns_per_turn = 2`, `def_scale = 10`, hệ số Ngũ Hành `1250 / 1000 / 800‰`. Các giá trị ngọc và hình dạng theo §3.2 và §4.3.
 
 *Lý do thiết kế*: Thủy Long khắc Hỏa Sư (`1.25×` vs `0.80×` ở đòn hệ), nhưng Hỏa Sư có `atk` và `speed` cao hơn, đòn `Sword` đánh trung tính (`1.00×`) và có thể lật kèo nhờ 4 Thẻ Bài chiến thuật (tạo Khiên, hút Mana/Nộ, đổi màu ngọc tạo combo, nổ đếm ngọc trên bàn). Điều này giúp kiểm chứng cả khắc chế Ngũ Hành lẫn chiến thuật Thẻ Bài ngay ở GĐ1.
 
 ### 7.2. Bốn Thẻ Bài đại diện cho 4 cơ chế đặc trưng của Pokiwar
 
-Cả 2 Pet trong GĐ1 dùng chung bộ 4 Thẻ Bài chuẩn này (thẻ `board_surge` & `elemental_shift` tự thích ứng theo `actor.element`):
+Cả 2 Pet trong GĐ1 dùng chung bộ 4 Thẻ Bài chuẩn này:
 
-| Slot | `card_id` | Tên hiển thị | Chi phí | Cooldown | `ends_turn` | Cơ chế & Công thức chính xác |
+| Slot | `card_id` | Tên hiển thị | Chi phí (Mana / Nộ / Điện tích) | Cooldown | `ends_turn` | Cơ chế & Công thức chính xác |
 |---|---|---|---|---|---|---|
-| 0 | `board_surge` | **Bộc Phá Nguyên Tố** | `30 Mana`, `20 Nộ` | `2 lượt` | **`true`** | Đếm số viên ngọc `Elemental` đang có trên bàn cờ 8×8 (`count`). Gây sát thương hệ của Pet: `base_power = 90 + count * 18` (áp dụng công thức chuẩn + Ngũ Hành). |
-| 1 | `aegis_ward` | **Hộ Thuẫn Linh Giáp** | `25 Mana` | `3 lượt` | **`false`** | Cấp trạng thái `DamageReduction(400‰ = 40%, 2 lượt)` cho bản thân VÀ cộng ngay `+120` Khiên (`shield`). Không mất lượt. |
-| 2 | `spirit_siphon` | **Hấp Tinh Đoạt Nộ** | `20 Mana` | `2 lượt` | **`false`** | Hút tối đa `25 Mana` và `25 Nộ` của đối thủ (`drained = min(25, target.res)`), chuyển `50%` lượng hút được (`drained / 2`, làm tròn xuống) cho bản thân. Không mất lượt. |
-| 3 | `elemental_shift` | **Chuyển Hóa Ngũ Hành** | `30 Mana` | `2 lượt` | **`false`** | Biến toàn bộ ngọc `Shield` trên bàn cờ 8×8 thành ngọc `Elemental` (phát `BoardGemsTransformed`). Nếu tạo thành cụm ăn ngọc mới, **lập tức giải quyết cascade đầy đủ** (không tính vào streak extra turn). Nếu đối thủ chưa gục, người chơi vẫn giữ quyền `Swap` trong lượt! |
+| 0 | `crimson_nova` | **Bộc Phá Nguyên Tố** | `30 / 20 / 0` | `2 lượt` | **`true`** | Đếm số viên ngọc `Elemental` đang có trên bàn cờ 8×8 (`count`). Gây sát thương hệ của Pet: `base_power = 90 + count * 18` (hệ của Pet, hệ số hình dạng và combo đều `1000‰`). Nếu mục tiêu còn sống sau va chạm, áp `Burn(30‰, 2 lượt)`. |
+| 1 | `aegis_ward` | **Hộ Thuẫn Linh Giáp** | `25 / 0 / 0` | `3 lượt` | **`false`** | Cấp trạng thái `DamageReduction(400‰ = 40%, 2 lượt)` cho bản thân VÀ cộng ngay `+120` Khiên (`shield`). Không mất lượt. |
+| 2 | `siphon_fang` | **Hấp Tinh Đoạt Nộ** | `20 / 0 / 0` | `2 lượt` | **`false`** | Hút tối đa `25 Mana` và `25 Nộ` của đối thủ (`drained = min(25, target.res)`), chuyển `500‰` lượng hút được (`drained / 2`, làm tròn xuống) cho bản thân. Không mất lượt. |
+| 3 | `prism_shift` | **Chuyển Hóa Ngũ Hành** | `30 / 0 / 0` | `2 lượt` | **`false`** | Biến toàn bộ ngọc `Shield` trên bàn cờ 8×8 thành ngọc `Elemental` (phát `BoardGemsTransformed`). Nếu tạo thành cụm ăn ngọc mới, **lập tức giải quyết cascade đầy đủ** (không tính vào streak extra turn). Nếu đối thủ chưa gục, người chơi vẫn giữ quyền `Swap` trong lượt! |
 
-*Ghi chú về `elemental_shift` nếu trên bàn không có viên `Shield` nào*: Lệnh vẫn hợp lệ nếu không muốn chặn tay người chơi, hoặc trả về `CardNoEffect` nếu cần — trong GĐ1 cho phép từ chối sử dụng (`ActionRejected`) nếu số viên `source_gem == 0` để tránh người chơi bấm nhầm mất `30 Mana` vô ích.
+*Ghi chú về `prism_shift` nếu trên bàn không có viên `Shield` nào*: Lệnh trả lỗi và giữ nguyên tài nguyên, cooldown và bàn cờ.
 
 ---
 
@@ -252,15 +270,17 @@ Cả 2 Pet trong GĐ1 dùng chung bộ 4 Thẻ Bài chuẩn này (thẻ `board_s
 
 ### 8.1. Điều kiện kết thúc trận (`MatchEnded`)
 1. **Hạ gục (`Knockout`)**: Ngay sau bất kỳ đòn đánh/tick nào khiến `side.hp == 0`, bên còn lại thắng ngay lập tức.
-2. **Hết lượt tối đa (`TurnLimit`)**: Nếu tổng số lượt đạt `MAX_TURNS = 100`, bên có tỉ lệ máu còn lại cao hơn (`hp * opponent.max_hp > opponent.hp * self.max_hp`) thắng; nếu bằng nhau, `Draw`.
+2. **Hết lượt tối đa (`TurnLimit`)**: Nếu tổng số lượt đạt `max_turns_per_match` (GĐ1: `60`), bên có tỉ lệ máu còn lại cao hơn (`hp * opponent.max_hp > opponent.hp * self.max_hp`) thắng; nếu bằng nhau, `Draw`.
 
-### 8.2. AI đối thủ tất định (`ai_choose_action`)
-Hàm `ai_choose_action(state: &MatchState, config: &CombatConfig) -> PlayerAction` nằm trong `pokiwar-combat-core`, **chỉ đọc thông tin công khai** (không nhìn trước kết quả PRNG của các viên ngọc sắp rơi), cho kết quả tất định 100%:
+### 8.2. AI đối thủ tất định (`choose_ai_action`)
+Hàm `choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatAction` nằm trong `pokiwar-combat-core`, **chỉ đọc thông tin công khai** (không nhìn trước kết quả PRNG của các viên ngọc sắp rơi), cho kết quả tất định 100%:
 1. **Dùng Thẻ Bài trước nếu có lợi rõ rệt**:
-   - Dùng `board_surge` ngay nếu ước tính hạ gục được đối thủ hoặc bàn cờ có $\ge 10$ viên `Elemental`.
+   - Dùng `crimson_nova` ngay nếu ước tính hạ gục được đối thủ hoặc bàn cờ có $\ge 10$ viên `Elemental`.
    - Dùng `aegis_ward` nếu chưa có `DamageReduction` và `hp < 70%` hoặc đối thủ đang đầy `Mana/Nộ`.
-   - Dùng `spirit_siphon` nếu đối thủ có `mana + rage >= 40` và bản thân không bị tràn.
-   - Dùng `elemental_shift` nếu việc biến đổi tạo được cụm ăn $\ge 4$ ô hoặc nhiều cụm cùng lúc.
+   - Dùng `siphon_fang` nếu đối thủ có `mana + rage >= 40` và bản thân không bị tràn.
+   - Dùng `prism_shift` nếu việc biến đổi tạo được cụm ăn $\ge 4$ ô hoặc nhiều cụm cùng lúc.
 2. **Chọn nước `Swap` tốt nhất**:
    - Duyệt toàn bộ nước `Swap` hợp lệ trên bàn cờ, mô phỏng **chỉ bước khớp ban đầu** (không nhìn ngọc rơi từ PRNG):
    - Điểm ưu tiên: `ShapeT / Line5 / ShapeL (+500)` > `Line4 (+380)` > tổng sát thương `Sword/Elemental` ước tính > `Shield` (tăng trọng số khi `hp < 50%`) > `Mana/Rage` (tăng trọng số khi thẻ đang gần đủ năng lượng).
+
+Khi bằng điểm, chọn cặp ô theo thứ tự chỉ số tăng dần. AI ưu tiên thẻ theo thứ tự liệt kê ở trên và không tiêu hao RNG để chọn.
