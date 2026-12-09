@@ -18,6 +18,7 @@
     "@opentelemetry/api": "1.10.0",
     "@opentelemetry/sdk-trace": "3.0.0",
     "@upstash/redis": "1.41.0",
+    "@aetheria/asset-manifest-core": "workspace:*",
     "@aetheria/boardgame-core": "workspace:*",
     "@aetheria/contracts": "workspace:*",
     "@aetheria/deadline-world": "workspace:*",

@@ -1,0 +1,220 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
+import type { AdminAssetMode } from '../../../../../server/asset-mode';
+import BlueprintTab from './components/blueprint-tab';
+import ConceptTab from './components/concept-tab';
+import IntakeTab from './components/intake-tab';
+import PublishTab from './components/publish-tab';
+import { STUDIO_STEPS, type StudioTab } from './constants';
+import { useAudioIntakePreview } from './hooks/use-audio-intake-preview';
+import { usePetWorkspace } from './hooks/use-pet-workspace';
+
+export default function PetStudio({
+  mode,
+  initialPetKey,
+}: {
+  mode: AdminAssetMode;
+  initialPetKey?: string;
+}) {
+  const { setNotice } = useAdminSession();
+  const [activeTab, setActiveTab] = useState<StudioTab>('concept');
+
+  const audioIntake = useAudioIntakePreview();
+  const workspace = usePetWorkspace({
+    mode,
+    initialPetKey,
+    onClearPendingRaw: audioIntake.clearPendingRaw,
+    getPendingRawList: audioIntake.getPendingRawList,
+  });
+
+  const {
+    busy,
+    overview,
+    registries,
+    localPets,
+    selectedPetKey,
+    selectedPetSummary,
+    blueprint,
+    blueprintCheck,
+    draft,
+    displayedCompiled,
+    compileError,
+    buildLogs,
+  } = workspace;
+
+  const wingQuota = overview?.wing_quota;
+  const wingRatioPercent = wingQuota?.ratioPercent ?? 0;
+  const corePreviewUrl = audioIntake.pendingRaw.core_body_raw?.dataUrl ?? '';
+  const auraPreviewUrl = audioIntake.pendingRaw.back_aura_raw?.dataUrl ?? '';
+  const petDisplayName = blueprint?.pet.name ?? draft.petName;
+
+  function isStepDone(stepId: StudioTab): boolean {
+    if (stepId === 'concept') return Boolean(displayedCompiled && !compileError);
+    if (stepId === 'intake') {
+      return Boolean(
+        selectedPetSummary && Object.keys(selectedPetSummary.intake_files ?? {}).length > 0,
+      );
+    }
+    if (stepId === 'blueprint') return Boolean(blueprintCheck?.valid);
+    return Boolean(
+      selectedPetSummary?.qa_report?.validated &&
+        Number(selectedPetSummary?.qa_report?.sim_matches ?? 0) >= 20 &&
+        Number(selectedPetSummary?.qa_report?.sim_crashes ?? 1) === 0,
+    );
+  }
+
+  return (
+    <section className="studio-light-surface" data-element={draft.axes.element}>
+      <div className="page-heading">
+        <div>
+          <p className="eyebrow">SOP v3.3 · Open Combinatorial Fantasy</p>
+          <h1 tabIndex={-1}>Xưởng Chế Tác Pet</h1>
+          <p className="muted">
+            Chọn trực tiếp các trục thiết kế, tư thế, biểu cảm và hình thái điểm neo — biên dịch 6
+            file prompt tức thì.
+          </p>
+        </div>
+      </div>
+
+      {mode === 'production' ? (
+        <section className="aetheria-card">
+          <h2>Pet Production Studio Đã Khóa Ở Chế Độ Production</h2>
+          <p className="muted">
+            Theo SOP Law 13, môi trường Production không biên dịch prompt hay ghi file cục bộ. Hãy mở{' '}
+            <Link href="/admin/assets">Universal Asset Manager (Control Tower)</Link> để duyệt
+            Compatibility Gate, chạy Batch Release nguyên tử hoặc Rollback phiên bản.
+          </p>
+        </section>
+      ) : (
+        <>
+          <section className="aetheria-card studio-toolbar">
+            <label className="sop-inline-label" htmlFor="pet-studio-selector">
+              <span>Hồ sơ Pet đang làm việc:</span>
+              <select
+                id="pet-studio-selector"
+                className="aetheria-field"
+                value={selectedPetKey}
+                onChange={(e) => workspace.selectExistingPet(e.target.value)}
+              >
+                <option value="">-- Tự thiết kế Pet mới từ Tab 1 --</option>
+                {localPets.map((p) => (
+                  <option key={p.asset_key} value={p.asset_key}>
+                    {p.display_name} ({p.asset_key})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {wingQuota ? (
+              <div className="studio-wing-box">
+                <div className="studio-wing-head">
+                  <span>
+                    <strong>Giới hạn Cánh Catalog (SOP Law 4):</strong> {wingQuota.wingedCount}/
+                    {wingQuota.totalCount} ({wingQuota.ratioPercent}% / {wingQuota.limitPercent}% max)
+                  </span>
+                  <span className={`sample-status ${wingQuota.exceedsLimit ? 'stale' : 'fresh'}`}>
+                    {wingQuota.exceedsLimit ? 'VƯỢT NGƯỠNG 25%' : 'AN TOÀN'}
+                  </span>
+                </div>
+                <progress
+                  className={`studio-progress ${wingQuota.exceedsLimit ? 'over' : ''}`}
+                  value={wingQuota.ratioPercent}
+                  max={100}
+                />
+              </div>
+            ) : null}
+          </section>
+
+          <div className="studio-stepper" role="tablist" aria-label="4 Bước Sản Xuất Pet">
+            {STUDIO_STEPS.map((step) => {
+              const done = isStepDone(step.id);
+              const active = activeTab === step.id;
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  className={`studio-step-btn ${active ? 'active' : ''} ${done ? 'done' : ''}`}
+                  onClick={() => setActiveTab(step.id)}
+                >
+                  <span className="studio-step-num">{done && !active ? '✓' : step.num}</span>
+                  <span>
+                    <span className="studio-step-title">{step.title}</span>
+                    <span className="studio-step-sub">{step.sub}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {activeTab === 'concept' ? (
+            <ConceptTab
+              busy={busy}
+              wingRatioPercent={wingRatioPercent}
+              draft={draft}
+              displayedCompiled={displayedCompiled}
+              compileError={compileError}
+              onUpdateAxes={workspace.updateAxes}
+              onUpdateMeta={(patch) => workspace.dispatch({ type: 'SET_META', patch })}
+              onToggleMotif={workspace.toggleCulturalMotif}
+              onApplyPreset={workspace.applyPreset}
+              onRandomMutation={workspace.handleRandomMutation}
+              onApplyDeconstructed={(payload) =>
+                workspace.dispatch({ type: 'APPLY_DECONSTRUCTED', ...payload })
+              }
+              onCompileViaApi={workspace.handleCompileViaApi}
+              onInitIntake={workspace.handleInitIntake}
+              onCopyError={setNotice}
+            />
+          ) : null}
+
+          {activeTab === 'intake' ? (
+            <IntakeTab
+              busy={busy}
+              petDisplayName={petDisplayName}
+              canSave={Boolean(blueprint || displayedCompiled)}
+              pendingRaw={audioIntake.pendingRaw}
+              audioMetrics={audioIntake.audioMetrics}
+              corePreviewUrl={corePreviewUrl}
+              auraPreviewUrl={auraPreviewUrl}
+              onSelectRawFile={audioIntake.handleSelectRawFile}
+              onPlayAudio={audioIntake.playWebAudioSlot}
+              onSaveIntake={() => workspace.handleSaveIntakeFiles(true)}
+            />
+          ) : null}
+
+          {activeTab === 'blueprint' ? (
+            <BlueprintTab
+              busy={busy}
+              blueprint={blueprint}
+              blueprintCheck={blueprintCheck}
+              registries={registries}
+              onUpdateMotionRig={workspace.updateBlueprintMotionRig}
+              onUpdateStat={workspace.updateBlueprintStat}
+              onSaveBlueprint={() => workspace.handleSaveIntakeFiles(false)}
+            />
+          ) : null}
+
+          {activeTab === 'publish' ? (
+            <PublishTab
+              busy={busy}
+              petDisplayName={petDisplayName}
+              blueprint={blueprint}
+              blueprintCheck={blueprintCheck}
+              selectedPetSummary={selectedPetSummary}
+              buildLogs={buildLogs}
+              corePreviewUrl={corePreviewUrl}
+              auraPreviewUrl={auraPreviewUrl}
+              onRunLocalBuild={workspace.handleRunLocalBuild}
+              onPublishBundle={workspace.handlePublishPetBundle}
+            />
+          ) : null}
+        </>
+      )}
+    </section>
+  );
+}
