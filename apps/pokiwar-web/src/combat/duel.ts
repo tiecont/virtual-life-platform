@@ -16,6 +16,7 @@ export class Duel {
   resolution?: Resolution
   seed?: bigint
   busy = false
+  readonly playerActions: Action[] = []
   constructor(
     private readonly engine: CombatEngineAdapter,
     private readonly director: BattleDirector,
@@ -31,6 +32,7 @@ export class Duel {
     await this.#run(async () => {
       const first = await this.engine.start(seed)
       this.seed = seed
+      this.playerActions.length = 0
       this.ui.started(JSON.parse(first.state_json) as ViewState)
       await this.#present(first)
     })
@@ -39,7 +41,14 @@ export class Duel {
   async play(action: Action) {
     if (!this.canInput || !this.resolution) return
     const committedState = this.resolution.state_json
-    await this.#run(async () => this.#present(await this.engine.apply(committedState, action)))
+    await this.#run(async () => {
+      const resolution = await this.engine.apply(committedState, action)
+      const rejected = resolution.events.some((envelope) => envelope.event.type === 'swap_rejected')
+      if (action.actor === 'player' && !rejected) {
+        this.playerActions.push(action)
+      }
+      await this.#present(resolution)
+    })
   }
 
   async #run(action: () => Promise<void>) {

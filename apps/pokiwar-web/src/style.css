@@ -194,6 +194,17 @@ output:empty { display: none; }
   margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 170px; overflow: auto; font-size: 11px; color: var(--muted);
 }
 .top-right { justify-self: end; display: inline-flex; align-items: center; gap: 10px; }
+.backend-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+  border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em;
+  border: 1px solid #354764; background: #142034; color: #f6d4ab;
+}
+.backend-badge[data-backend-status="server"] {
+  border-color: #3a8b68; background: #122b23; color: #95f2c2;
+}
+.backend-badge[data-backend-status="local"] {
+  border-color: #8f6b36; background: #261e12; color: #ffd49a;
+}
 .mode-switch { display: inline-flex; gap: 6px; }
 .pve-hub {
   margin-bottom: 10px; padding: 12px; display: grid; gap: 10px;
