@@ -17,6 +17,13 @@ describe('pokiwar-catalog validator', () => {
     expect(bundle.petsFile.pets).toHaveLength(15);
     expect(bundle.cardsFile.cards.length).toBeGreaterThanOrEqual(4);
     expect(bundle.loadoutsFile.loadouts).toHaveLength(5);
+    expect(bundle.campaignsFile.regions).toHaveLength(3);
+    expect(bundle.campaignsFile.stages).toHaveLength(18);
+    expect(
+      bundle.campaignsFile.stages.filter((stage) => stage.stage_kind === 'boss'),
+    ).toHaveLength(3);
+    expect(bundle.progressionFile.levels).toHaveLength(30);
+    expect(bundle.progressionFile.capture_orbs).toHaveLength(3);
   });
 
   it('rejects missing element / wrong pet count', async () => {
@@ -84,5 +91,41 @@ describe('pokiwar-catalog validator', () => {
     expect(result.errors.some((err) => err.includes('Missing required Phase 1 card: prism_shift'))).toBe(
       true,
     );
+  });
+
+  it('rejects wrong region count, missing boss stage, and stage unlock cycles', async () => {
+    const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
+    bundle.campaignsFile.regions.pop();
+    bundle.campaignsFile.stages[5].stage_kind = 'pet';
+    bundle.campaignsFile.stages[0].unlock_after_stage_id = 'r1_s2';
+    const result = validateCatalog(bundle);
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((err) => err.includes('exactly 3 regions'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('exactly 3 boss stages'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('Stage unlock cycle detected'))).toBe(true);
+  });
+
+  it('rejects invalid campaign pet/element refs and float/negative rewards', async () => {
+    const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
+    bundle.campaignsFile.stages[0].enemy_pet_id = 'ghost_pet';
+    bundle.campaignsFile.stages[0].per_win_rewards.element_stones.element = 'void' as never;
+    bundle.campaignsFile.stages[0].per_win_rewards.beri = -50;
+    bundle.campaignsFile.stages[1].per_win_rewards.exp = 12.5;
+    const result = validateCatalog(bundle);
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((err) => err.includes('unknown pet "ghost_pet"'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('element_stones.element is invalid'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('per_win_rewards.beri'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('per_win_rewards.exp'))).toBe(true);
+  });
+
+  it('rejects capture orb drop tables whose weights do not sum to 1000', async () => {
+    const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
+    bundle.progressionFile.capture_orbs[0].drop_table[0].weight_pm += 25;
+    bundle.progressionFile.levels[0].exp_to_next = -1;
+    const result = validateCatalog(bundle);
+    expect(result.valid).toBe(false);
+    expect(result.errors.some((err) => err.includes('weights must sum to 1000'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('levels[0].exp_to_next'))).toBe(true);
   });
 });

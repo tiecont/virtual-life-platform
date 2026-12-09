@@ -1,15 +1,19 @@
 import {
   ELEMENTS,
   GEM_KINDS,
+  ORB_REWARD_KINDS,
   PET_TIERS,
   RIG_ARCHETYPES,
+  STAGE_KINDS,
   STATUS_KINDS,
   type CardCatalogEntry,
   type CardEffectSpec,
   type CatalogBundle,
   type Element,
+  type OrbRewardKind,
   type PetCatalogEntry,
   type PetTier,
+  type StageKind,
   type StatusInstance,
   type ValidationResult,
 } from './types.js';
@@ -17,6 +21,12 @@ import {
 const EXPECTED_PET_COUNT = 15;
 const EXPECTED_PETS_PER_ELEMENT = 3;
 const EXPECTED_CARDS_PER_LOADOUT = 4;
+const EXPECTED_REGION_COUNT = 3;
+const EXPECTED_STAGES_PER_REGION = 6;
+const EXPECTED_STAGE_COUNT = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
+const EXPECTED_BOSS_COUNT = 3;
+const EXPECTED_MAX_LEVEL = 30;
+const PERMILLE_TOTAL = 1000;
 const PHASE1_PET_IDS = ['pyreclaw', 'tidelume'] as const;
 const PHASE1_CARD_IDS = ['crimson_nova', 'aegis_ward', 'siphon_fang', 'prism_shift'] as const;
 
@@ -411,6 +421,436 @@ function validateLoadouts(
   }
 }
 
+function validateCampaigns(
+  campaignsFile: unknown,
+  petsById: Map<string, PetCatalogEntry>,
+  maxLevel: number,
+  errors: string[],
+): void {
+  if (
+    !isRecord(campaignsFile) ||
+    campaignsFile.schema_version !== 1 ||
+    !Array.isArray(campaignsFile.regions) ||
+    !Array.isArray(campaignsFile.stages)
+  ) {
+    errors.push('campaigns.json must have schema_version === 1, regions array, and stages array');
+    return;
+  }
+
+  if (campaignsFile.regions.length !== EXPECTED_REGION_COUNT) {
+    errors.push(
+      `campaigns.json must define exactly ${EXPECTED_REGION_COUNT} regions, got ${campaignsFile.regions.length}`,
+    );
+  }
+  if (campaignsFile.stages.length !== EXPECTED_STAGE_COUNT) {
+    errors.push(
+      `campaigns.json must define exactly ${EXPECTED_STAGE_COUNT} stages, got ${campaignsFile.stages.length}`,
+    );
+  }
+
+  const regionIds = new Set<string>();
+  const regionOrders = new Set<number>();
+
+  for (const [index, raw] of campaignsFile.regions.entries()) {
+    const label = `regions[${index}]`;
+    if (!isRecord(raw)) {
+      errors.push(`${label} must be an object`);
+      continue;
+    }
+    if (!isNonEmptyString(raw.id)) {
+      errors.push(`${label}.id must be a non-empty string`);
+    } else if (regionIds.has(raw.id)) {
+      errors.push(`Duplicate region id "${raw.id}"`);
+    } else {
+      regionIds.add(raw.id);
+    }
+
+    if (!isIntInRange(raw.order, 1, EXPECTED_REGION_COUNT)) {
+      errors.push(`${label}.order must be an integer in 1..=${EXPECTED_REGION_COUNT}`);
+    } else if (regionOrders.has(raw.order)) {
+      errors.push(`Duplicate region order ${raw.order}`);
+    } else {
+      regionOrders.add(raw.order);
+    }
+
+    if (!isNonEmptyString(raw.name)) {
+      errors.push(`${label}.name must be a non-empty string`);
+    }
+    if (!isNonEmptyString(raw.description)) {
+      errors.push(`${label}.description must be a non-empty string`);
+    }
+    if (!PET_TIERS.includes(raw.recommended_tier as PetTier)) {
+      errors.push(`${label}.recommended_tier is invalid: ${String(raw.recommended_tier)}`);
+    }
+  }
+
+  const stagesById = new Map<string, { unlockAfter: string | null; label: string }>();
+  const regionOrdersSeen = new Map<string, Set<number>>();
+  const regionKindsCount = new Map<string, { pet: number; boss: number }>();
+  let totalBossCount = 0;
+
+  for (const [index, raw] of campaignsFile.stages.entries()) {
+    const label = `stages[${index}]`;
+    if (!isRecord(raw)) {
+      errors.push(`${label} must be an object`);
+      continue;
+    }
+
+    if (!isNonEmptyString(raw.id)) {
+      errors.push(`${label}.id must be a non-empty string`);
+    } else if (stagesById.has(raw.id)) {
+      errors.push(`Duplicate stage id "${raw.id}"`);
+    }
+
+    if (!isNonEmptyString(raw.region_id) || !regionIds.has(raw.region_id)) {
+      errors.push(`${label}.region_id references unknown region "${String(raw.region_id)}"`);
+    } else {
+      const orders = regionOrdersSeen.get(raw.region_id) ?? new Set<number>();
+      if (!isIntInRange(raw.order, 1, EXPECTED_STAGES_PER_REGION)) {
+        errors.push(`${label}.order must be an integer in 1..=${EXPECTED_STAGES_PER_REGION}`);
+      } else if (orders.has(raw.order)) {
+        errors.push(`Region "${raw.region_id}" has duplicate stage order ${raw.order}`);
+      } else {
+        orders.add(raw.order);
+        regionOrdersSeen.set(raw.region_id, orders);
+      }
+
+      const kinds = regionKindsCount.get(raw.region_id) ?? { pet: 0, boss: 0 };
+      if (raw.stage_kind === 'pet') {
+        kinds.pet += 1;
+      } else if (raw.stage_kind === 'boss') {
+        kinds.boss += 1;
+      }
+      regionKindsCount.set(raw.region_id, kinds);
+    }
+
+    if (!isNonEmptyString(raw.name)) {
+      errors.push(`${label}.name must be a non-empty string`);
+    }
+
+    if (!STAGE_KINDS.includes(raw.stage_kind as StageKind)) {
+      errors.push(`${label}.stage_kind is invalid: ${String(raw.stage_kind)}`);
+    } else if (raw.stage_kind === 'boss') {
+      totalBossCount += 1;
+    }
+
+    if (!isNonEmptyString(raw.enemy_pet_id) || !petsById.has(raw.enemy_pet_id)) {
+      errors.push(`${label}.enemy_pet_id references unknown pet "${String(raw.enemy_pet_id)}"`);
+    }
+    if (!isNonEmptyString(raw.milestone_pet_id) || !petsById.has(raw.milestone_pet_id)) {
+      errors.push(
+        `${label}.milestone_pet_id references unknown pet "${String(raw.milestone_pet_id)}"`,
+      );
+    }
+
+    if (!isIntInRange(raw.enemy_level, 1, maxLevel)) {
+      errors.push(`${label}.enemy_level must be an integer in 1..=${maxLevel}`);
+    }
+    if (!isIntInRange(raw.required_wins, 1, U8_MAX)) {
+      errors.push(`${label}.required_wins must be an integer in 1..=${U8_MAX}`);
+    }
+
+    if (raw.unlock_after_stage_id !== null && !isNonEmptyString(raw.unlock_after_stage_id)) {
+      errors.push(`${label}.unlock_after_stage_id must be null or a non-empty string`);
+    } else if (isNonEmptyString(raw.id) && !stagesById.has(raw.id)) {
+      stagesById.set(raw.id, {
+        unlockAfter: raw.unlock_after_stage_id as string | null,
+        label,
+      });
+    }
+
+    if (!isRecord(raw.per_win_rewards)) {
+      errors.push(`${label}.per_win_rewards must be an object`);
+      continue;
+    }
+
+    const rewards = raw.per_win_rewards;
+    for (const field of ['beri', 'exp', 'spirit_essence', 'guardian_soul'] as const) {
+      if (!isIntInRange(rewards[field], 0, I32_MAX)) {
+        errors.push(`${label}.per_win_rewards.${field} must be an integer in 0..=${I32_MAX}`);
+      }
+    }
+
+    if (!isRecord(rewards.element_stones)) {
+      errors.push(`${label}.per_win_rewards.element_stones must be an object`);
+    } else {
+      if (!ELEMENTS.includes(rewards.element_stones.element as Element)) {
+        errors.push(
+          `${label}.per_win_rewards.element_stones.element is invalid: ${String(rewards.element_stones.element)}`,
+        );
+      }
+      if (!isIntInRange(rewards.element_stones.amount, 0, I32_MAX)) {
+        errors.push(
+          `${label}.per_win_rewards.element_stones.amount must be an integer in 0..=${I32_MAX}`,
+        );
+      }
+    }
+
+    if (!isRecord(rewards.capture_orbs)) {
+      errors.push(`${label}.per_win_rewards.capture_orbs must be an object`);
+    } else {
+      for (const orbKey of ['tier1', 'tier2', 'tier3'] as const) {
+        if (!isIntInRange(rewards.capture_orbs[orbKey], 0, I32_MAX)) {
+          errors.push(
+            `${label}.per_win_rewards.capture_orbs.${orbKey} must be an integer in 0..=${I32_MAX}`,
+          );
+        }
+      }
+    }
+  }
+
+  if (totalBossCount !== EXPECTED_BOSS_COUNT) {
+    errors.push(
+      `campaigns.json must contain exactly ${EXPECTED_BOSS_COUNT} boss stages, got ${totalBossCount}`,
+    );
+  }
+
+  for (const regionId of regionIds) {
+    const kinds = regionKindsCount.get(regionId) ?? { pet: 0, boss: 0 };
+    if (kinds.pet !== 5 || kinds.boss !== 1) {
+      errors.push(
+        `Region "${regionId}" must contain exactly 5 pet stages and 1 boss stage, got ${kinds.pet} pet / ${kinds.boss} boss`,
+      );
+    }
+  }
+
+  // Validate unlock_after_stage_id references and ensure DAG has no cycles
+  for (const [stageId, info] of stagesById.entries()) {
+    if (info.unlockAfter !== null && !stagesById.has(info.unlockAfter)) {
+      errors.push(
+        `Stage "${stageId}" unlock_after_stage_id references unknown stage "${info.unlockAfter}"`,
+      );
+    }
+  }
+
+  const visitState = new Map<string, 'visiting' | 'visited'>();
+  for (const startId of stagesById.keys()) {
+    let cursor: string | null = startId;
+    const chain = new Set<string>();
+    while (cursor !== null) {
+      const state = visitState.get(cursor);
+      if (state === 'visited') {
+        break;
+      }
+      if (state === 'visiting' || chain.has(cursor)) {
+        errors.push(`Stage unlock cycle detected involving "${cursor}"`);
+        break;
+      }
+      chain.add(cursor);
+      visitState.set(cursor, 'visiting');
+      cursor = stagesById.get(cursor)?.unlockAfter ?? null;
+    }
+    for (const id of chain) {
+      visitState.set(id, 'visited');
+    }
+  }
+}
+
+function validateProgression(progressionFile: unknown, errors: string[]): number {
+  if (!isRecord(progressionFile) || progressionFile.schema_version !== 1) {
+    errors.push('progression.json must have schema_version === 1');
+    return EXPECTED_MAX_LEVEL;
+  }
+
+  const maxLevel = progressionFile.max_level;
+  if (!isIntInRange(maxLevel, 2, 100) || maxLevel !== EXPECTED_MAX_LEVEL) {
+    errors.push(
+      `progression.json max_level must be integer ${EXPECTED_MAX_LEVEL}, got ${String(maxLevel)}`,
+    );
+  }
+  const effectiveMaxLevel = typeof maxLevel === 'number' && Number.isInteger(maxLevel) ? maxLevel : EXPECTED_MAX_LEVEL;
+
+  if (!Array.isArray(progressionFile.levels) || progressionFile.levels.length !== effectiveMaxLevel) {
+    errors.push(
+      `progression.json levels must contain exactly ${effectiveMaxLevel} entries`,
+    );
+  } else {
+    let prevHp = -1;
+    let prevAtk = -1;
+    let prevDef = -1;
+    let prevSpd = -1;
+
+    for (const [index, raw] of progressionFile.levels.entries()) {
+      const label = `levels[${index}]`;
+      const expectedLevel = index + 1;
+      if (!isRecord(raw)) {
+        errors.push(`${label} must be an object`);
+        continue;
+      }
+      if (raw.level !== expectedLevel) {
+        errors.push(`${label}.level must equal ${expectedLevel}, got ${String(raw.level)}`);
+      }
+      if (expectedLevel < effectiveMaxLevel) {
+        if (!isIntInRange(raw.exp_to_next, 1, I32_MAX)) {
+          errors.push(`${label}.exp_to_next must be a positive integer`);
+        }
+        if (!isIntInRange(raw.beri_to_next, 1, I32_MAX)) {
+          errors.push(`${label}.beri_to_next must be a positive integer`);
+        }
+      } else {
+        if (raw.exp_to_next !== 0 || raw.beri_to_next !== 0) {
+          errors.push(`${label} (max level) must have exp_to_next === 0 and beri_to_next === 0`);
+        }
+      }
+
+      for (const bonusKey of ['hp_bonus_pm', 'atk_bonus_pm', 'def_bonus_pm', 'speed_bonus_pm'] as const) {
+        if (!isIntInRange(raw[bonusKey], 0, U16_MAX)) {
+          errors.push(`${label}.${bonusKey} must be an integer in 0..=${U16_MAX}`);
+        }
+      }
+
+      if (typeof raw.hp_bonus_pm === 'number' && raw.hp_bonus_pm < prevHp) {
+        errors.push(`${label}.hp_bonus_pm must not decrease across levels`);
+      }
+      if (typeof raw.atk_bonus_pm === 'number' && raw.atk_bonus_pm < prevAtk) {
+        errors.push(`${label}.atk_bonus_pm must not decrease across levels`);
+      }
+      if (typeof raw.def_bonus_pm === 'number' && raw.def_bonus_pm < prevDef) {
+        errors.push(`${label}.def_bonus_pm must not decrease across levels`);
+      }
+      if (typeof raw.speed_bonus_pm === 'number' && raw.speed_bonus_pm < prevSpd) {
+        errors.push(`${label}.speed_bonus_pm must not decrease across levels`);
+      }
+      prevHp = Number(raw.hp_bonus_pm ?? prevHp);
+      prevAtk = Number(raw.atk_bonus_pm ?? prevAtk);
+      prevDef = Number(raw.def_bonus_pm ?? prevDef);
+      prevSpd = Number(raw.speed_bonus_pm ?? prevSpd);
+    }
+  }
+
+  if (!Array.isArray(progressionFile.evolutions)) {
+    errors.push('progression.json evolutions must be an array');
+  } else {
+    const seenPairs = new Set<string>();
+    for (const [index, raw] of progressionFile.evolutions.entries()) {
+      const label = `evolutions[${index}]`;
+      if (!isRecord(raw)) {
+        errors.push(`${label} must be an object`);
+        continue;
+      }
+      const pair = `${String(raw.from_tier)}->${String(raw.to_tier)}`;
+      if (pair !== 'basic->s' && pair !== 's->mega') {
+        errors.push(`${label} must evolve basic->s or s->mega, got "${pair}"`);
+      } else if (seenPairs.has(pair)) {
+        errors.push(`Duplicate evolution recipe "${pair}"`);
+      } else {
+        seenPairs.add(pair);
+      }
+
+      if (!isIntInRange(raw.min_pet_level, 1, effectiveMaxLevel)) {
+        errors.push(`${label}.min_pet_level must be an integer in 1..=${effectiveMaxLevel}`);
+      }
+      for (const costField of [
+        'element_stones',
+        'spirit_essence',
+        'guardian_soul',
+        'pet_shards',
+        'beri_cost',
+      ] as const) {
+        if (!isIntInRange(raw[costField], 0, I32_MAX)) {
+          errors.push(`${label}.${costField} must be an integer in 0..=${I32_MAX}`);
+        }
+      }
+    }
+    if (!seenPairs.has('basic->s') || !seenPairs.has('s->mega')) {
+      errors.push('progression.json evolutions must cover both basic->s and s->mega');
+    }
+  }
+
+  if (!isRecord(progressionFile.duplicate_shard_conversion)) {
+    errors.push('progression.json duplicate_shard_conversion must be an object');
+  } else {
+    for (const tier of PET_TIERS) {
+      if (!isIntInRange(progressionFile.duplicate_shard_conversion[tier], 1, U16_MAX)) {
+        errors.push(
+          `progression.json duplicate_shard_conversion.${tier} must be a positive integer`,
+        );
+      }
+    }
+  }
+
+  if (!Array.isArray(progressionFile.capture_orbs) || progressionFile.capture_orbs.length !== 3) {
+    errors.push('progression.json capture_orbs must define exactly 3 tiers (1, 2, 3)');
+  } else {
+    const seenOrbTiers = new Set<number>();
+    const seenOrbIds = new Set<string>();
+    for (const [index, raw] of progressionFile.capture_orbs.entries()) {
+      const label = `capture_orbs[${index}]`;
+      if (!isRecord(raw)) {
+        errors.push(`${label} must be an object`);
+        continue;
+      }
+      if (!isIntInRange(raw.tier, 1, 3)) {
+        errors.push(`${label}.tier must be integer 1, 2, or 3`);
+      } else if (seenOrbTiers.has(raw.tier)) {
+        errors.push(`Duplicate capture orb tier ${raw.tier}`);
+      } else {
+        seenOrbTiers.add(raw.tier);
+      }
+
+      if (!isNonEmptyString(raw.id)) {
+        errors.push(`${label}.id must be a non-empty string`);
+      } else if (seenOrbIds.has(raw.id)) {
+        errors.push(`Duplicate capture orb id "${raw.id}"`);
+      } else {
+        seenOrbIds.add(raw.id);
+      }
+
+      if (!isNonEmptyString(raw.name)) {
+        errors.push(`${label}.name must be a non-empty string`);
+      }
+      if (!isIntInRange(raw.beri_open_cost, 0, I32_MAX)) {
+        errors.push(`${label}.beri_open_cost must be an integer in 0..=${I32_MAX}`);
+      }
+
+      if (!Array.isArray(raw.drop_table) || raw.drop_table.length === 0) {
+        errors.push(`${label}.drop_table must be a non-empty array`);
+        continue;
+      }
+
+      let totalWeight = 0;
+      for (const [dropIdx, drop] of raw.drop_table.entries()) {
+        const dropLabel = `${label}.drop_table[${dropIdx}]`;
+        if (!isRecord(drop)) {
+          errors.push(`${dropLabel} must be an object`);
+          continue;
+        }
+        if (!ORB_REWARD_KINDS.includes(drop.reward_kind as OrbRewardKind)) {
+          errors.push(`${dropLabel}.reward_kind is invalid: ${String(drop.reward_kind)}`);
+        }
+        const needsPetTier = drop.reward_kind === 'pet' || drop.reward_kind === 'pet_shard';
+        if (needsPetTier) {
+          if (!PET_TIERS.includes(drop.pet_tier as PetTier)) {
+            errors.push(`${dropLabel}.pet_tier must be basic|s|mega for "${String(drop.reward_kind)}"`);
+          }
+        } else if (drop.pet_tier !== null) {
+          errors.push(`${dropLabel}.pet_tier must be null for "${String(drop.reward_kind)}"`);
+        }
+
+        if (!isIntInRange(drop.amount, 1, I32_MAX)) {
+          errors.push(`${dropLabel}.amount must be a positive integer`);
+        }
+        if (!isIntInRange(drop.weight_pm, 1, PERMILLE_TOTAL)) {
+          errors.push(`${dropLabel}.weight_pm must be an integer in 1..=${PERMILLE_TOTAL}`);
+        } else {
+          totalWeight += drop.weight_pm;
+        }
+        if (!isNonEmptyString(drop.label)) {
+          errors.push(`${dropLabel}.label must be a non-empty string`);
+        }
+      }
+
+      if (totalWeight !== PERMILLE_TOTAL) {
+        errors.push(
+          `${label}.drop_table weights must sum to ${PERMILLE_TOTAL}, got ${totalWeight}`,
+        );
+      }
+    }
+  }
+
+  return effectiveMaxLevel;
+}
+
 export function validateCatalog(bundle: CatalogBundle | unknown): ValidationResult {
   const errors: string[] = [];
   if (!isRecord(bundle)) {
@@ -418,8 +858,10 @@ export function validateCatalog(bundle: CatalogBundle | unknown): ValidationResu
   }
 
   const cardsById = validateCards(bundle.cardsFile, errors);
-  const { lineToElement } = validatePets(bundle.petsFile, errors);
+  const { petsById, lineToElement } = validatePets(bundle.petsFile, errors);
   validateLoadouts(bundle.loadoutsFile, cardsById, lineToElement, errors);
+  const maxLevel = validateProgression(bundle.progressionFile, errors);
+  validateCampaigns(bundle.campaignsFile, petsById, maxLevel, errors);
 
   return {
     valid: errors.length === 0,

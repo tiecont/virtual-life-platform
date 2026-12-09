@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "max_level": 30,
+  "levels": [
+    { "level": 1, "exp_to_next": 100, "beri_to_next": 120, "hp_bonus_pm": 0, "atk_bonus_pm": 0, "def_bonus_pm": 0, "speed_bonus_pm": 0 },
+    { "level": 2, "exp_to_next": 140, "beri_to_next": 160, "hp_bonus_pm": 25, "atk_bonus_pm": 25, "def_bonus_pm": 25, "speed_bonus_pm": 10 },
+    { "level": 3, "exp_to_next": 185, "beri_to_next": 210, "hp_bonus_pm": 50, "atk_bonus_pm": 50, "def_bonus_pm": 50, "speed_bonus_pm": 20 },
+    { "level": 4, "exp_to_next": 235, "beri_to_next": 270, "hp_bonus_pm": 75, "atk_bonus_pm": 75, "def_bonus_pm": 75, "speed_bonus_pm": 30 },
+    { "level": 5, "exp_to_next": 290, "beri_to_next": 340, "hp_bonus_pm": 100, "atk_bonus_pm": 100, "def_bonus_pm": 100, "speed_bonus_pm": 40 },
+    { "level": 6, "exp_to_next": 350, "beri_to_next": 420, "hp_bonus_pm": 125, "atk_bonus_pm": 125, "def_bonus_pm": 125, "speed_bonus_pm": 50 },
+    { "level": 7, "exp_to_next": 415, "beri_to_next": 510, "hp_bonus_pm": 150, "atk_bonus_pm": 150, "def_bonus_pm": 150, "speed_bonus_pm": 60 },
+    { "level": 8, "exp_to_next": 485, "beri_to_next": 610, "hp_bonus_pm": 175, "atk_bonus_pm": 175, "def_bonus_pm": 175, "speed_bonus_pm": 70 },
+    { "level": 9, "exp_to_next": 560, "beri_to_next": 720, "hp_bonus_pm": 200, "atk_bonus_pm": 200, "def_bonus_pm": 200, "speed_bonus_pm": 80 },
+    { "level": 10, "exp_to_next": 640, "beri_to_next": 840, "hp_bonus_pm": 225, "atk_bonus_pm": 225, "def_bonus_pm": 225, "speed_bonus_pm": 90 },
+    { "level": 11, "exp_to_next": 725, "beri_to_next": 970, "hp_bonus_pm": 250, "atk_bonus_pm": 250, "def_bonus_pm": 250, "speed_bonus_pm": 100 },
+    { "level": 12, "exp_to_next": 815, "beri_to_next": 1110, "hp_bonus_pm": 275, "atk_bonus_pm": 275, "def_bonus_pm": 275, "speed_bonus_pm": 110 },
+    { "level": 13, "exp_to_next": 910, "beri_to_next": 1260, "hp_bonus_pm": 300, "atk_bonus_pm": 300, "def_bonus_pm": 300, "speed_bonus_pm": 120 },
+    { "level": 14, "exp_to_next": 1010, "beri_to_next": 1420, "hp_bonus_pm": 325, "atk_bonus_pm": 325, "def_bonus_pm": 325, "speed_bonus_pm": 130 },
+    { "level": 15, "exp_to_next": 1115, "beri_to_next": 1590, "hp_bonus_pm": 350, "atk_bonus_pm": 350, "def_bonus_pm": 350, "speed_bonus_pm": 140 },
+    { "level": 16, "exp_to_next": 1225, "beri_to_next": 1770, "hp_bonus_pm": 375, "atk_bonus_pm": 375, "def_bonus_pm": 375, "speed_bonus_pm": 150 },
+    { "level": 17, "exp_to_next": 1340, "beri_to_next": 1960, "hp_bonus_pm": 400, "atk_bonus_pm": 400, "def_bonus_pm": 400, "speed_bonus_pm": 160 },
+    { "level": 18, "exp_to_next": 1460, "beri_to_next": 2160, "hp_bonus_pm": 425, "atk_bonus_pm": 425, "def_bonus_pm": 425, "speed_bonus_pm": 170 },
+    { "level": 19, "exp_to_next": 1585, "beri_to_next": 2370, "hp_bonus_pm": 450, "atk_bonus_pm": 450, "def_bonus_pm": 450, "speed_bonus_pm": 180 },
+    { "level": 20, "exp_to_next": 1715, "beri_to_next": 2590, "hp_bonus_pm": 475, "atk_bonus_pm": 475, "def_bonus_pm": 475, "speed_bonus_pm": 190 },
+    { "level": 21, "exp_to_next": 1850, "beri_to_next": 2820, "hp_bonus_pm": 500, "atk_bonus_pm": 500, "def_bonus_pm": 500, "speed_bonus_pm": 200 },
+    { "level": 22, "exp_to_next": 1990, "beri_to_next": 3060, "hp_bonus_pm": 525, "atk_bonus_pm": 525, "def_bonus_pm": 525, "speed_bonus_pm": 210 },
+    { "level": 23, "exp_to_next": 2135, "beri_to_next": 3310, "hp_bonus_pm": 550, "atk_bonus_pm": 550, "def_bonus_pm": 550, "speed_bonus_pm": 220 },
+    { "level": 24, "exp_to_next": 2285, "beri_to_next": 3570, "hp_bonus_pm": 575, "atk_bonus_pm": 575, "def_bonus_pm": 575, "speed_bonus_pm": 230 },
+    { "level": 25, "exp_to_next": 2440, "beri_to_next": 3840, "hp_bonus_pm": 600, "atk_bonus_pm": 600, "def_bonus_pm": 600, "speed_bonus_pm": 240 },
+    { "level": 26, "exp_to_next": 2600, "beri_to_next": 4120, "hp_bonus_pm": 625, "atk_bonus_pm": 625, "def_bonus_pm": 625, "speed_bonus_pm": 250 },
+    { "level": 27, "exp_to_next": 2765, "beri_to_next": 4410, "hp_bonus_pm": 650, "atk_bonus_pm": 650, "def_bonus_pm": 650, "speed_bonus_pm": 260 },
+    { "level": 28, "exp_to_next": 2935, "beri_to_next": 4710, "hp_bonus_pm": 675, "atk_bonus_pm": 675, "def_bonus_pm": 675, "speed_bonus_pm": 270 },
+    { "level": 29, "exp_to_next": 3110, "beri_to_next": 5020, "hp_bonus_pm": 700, "atk_bonus_pm": 700, "def_bonus_pm": 700, "speed_bonus_pm": 280 },
+    { "level": 30, "exp_to_next": 0, "beri_to_next": 0, "hp_bonus_pm": 725, "atk_bonus_pm": 725, "def_bonus_pm": 725, "speed_bonus_pm": 290 }
+  ],
+  "evolutions": [
+    {
+      "from_tier": "basic",
+      "to_tier": "s",
+      "min_pet_level": 10,
+      "element_stones": 25,
+      "spirit_essence": 10,
+      "guardian_soul": 3,
+      "pet_shards": 15,
+      "beri_cost": 2500
+    },
+    {
+      "from_tier": "s",
+      "to_tier": "mega",
+      "min_pet_level": 20,
+      "element_stones": 60,
+      "spirit_essence": 30,
+      "guardian_soul": 12,
+      "pet_shards": 35,
+      "beri_cost": 10000
+    }
+  ],
+  "duplicate_shard_conversion": {
+    "basic": 10,
+    "s": 25,
+    "mega": 60
+  },
+  "capture_orbs": [
+    {
+      "tier": 1,
+      "id": "orb_tier_1",
+      "name": "Tinh Cầu Sơ Cấp",
+      "beri_open_cost": 100,
+      "drop_table": [
+        { "reward_kind": "pet", "pet_tier": "basic", "amount": 1, "weight_pm": 60, "label": "Pet ngẫu nhiên bậc Cơ Bản" },
+        { "reward_kind": "pet_shard", "pet_tier": "basic", "amount": 3, "weight_pm": 240, "label": "3 Mảnh Pet bậc Cơ Bản" },
+        { "reward_kind": "element_stone", "pet_tier": null, "amount": 3, "weight_pm": 420, "label": "3 Đá Ngũ Hành ngẫu nhiên" },
+        { "reward_kind": "spirit_essence", "pet_tier": null, "amount": 2, "weight_pm": 180, "label": "2 Linh Thể" },
+        { "reward_kind": "beri", "pet_tier": null, "amount": 300, "weight_pm": 100, "label": "300 Beri" }
+      ]
+    },
+    {
+      "tier": 2,
+      "id": "orb_tier_2",
+      "name": "Tinh Cầu Trung Cấp",
+      "beri_open_cost": 350,
+      "drop_table": [
+        { "reward_kind": "pet", "pet_tier": "s", "amount": 1, "weight_pm": 50, "label": "Pet ngẫu nhiên bậc S" },
+        { "reward_kind": "pet", "pet_tier": "basic", "amount": 1, "weight_pm": 110, "label": "Pet ngẫu nhiên bậc Cơ Bản" },
+        { "reward_kind": "pet_shard", "pet_tier": "s", "amount": 4, "weight_pm": 220, "label": "4 Mảnh Pet bậc S" },
+        { "reward_kind": "element_stone", "pet_tier": null, "amount": 6, "weight_pm": 300, "label": "6 Đá Ngũ Hành ngẫu nhiên" },
+        { "reward_kind": "spirit_essence", "pet_tier": null, "amount": 4, "weight_pm": 200, "label": "4 Linh Thể" },
+        { "reward_kind": "guardian_soul", "pet_tier": null, "amount": 1, "weight_pm": 120, "label": "1 Hồn Hộ Vệ" }
+      ]
+    },
+    {
+      "tier": 3,
+      "id": "orb_tier_3",
+      "name": "Tinh Cầu Cao Cấp",
+      "beri_open_cost": 800,
+      "drop_table": [
+        { "reward_kind": "pet", "pet_tier": "mega", "amount": 1, "weight_pm": 40, "label": "Pet ngẫu nhiên bậc Mega" },
+        { "reward_kind": "pet", "pet_tier": "s", "amount": 1, "weight_pm": 140, "label": "Pet ngẫu nhiên bậc S" },
+        { "reward_kind": "pet_shard", "pet_tier": "mega", "amount": 5, "weight_pm": 220, "label": "5 Mảnh Pet bậc Mega" },
+        { "reward_kind": "pet_shard", "pet_tier": "s", "amount": 6, "weight_pm": 200, "label": "6 Mảnh Pet bậc S" },
+        { "reward_kind": "guardian_soul", "pet_tier": null, "amount": 2, "weight_pm": 220, "label": "2 Hồn Hộ Vệ" },
+        { "reward_kind": "spirit_essence", "pet_tier": null, "amount": 8, "weight_pm": 180, "label": "8 Linh Thể" }
+      ]
+    }
+  ]
+}

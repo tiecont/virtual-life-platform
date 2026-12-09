@@ -1,7 +1,14 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { CardsFile, CatalogBundle, LoadoutsFile, PetsFile } from './types.js';
+import type {
+  CampaignsFile,
+  CardsFile,
+  CatalogBundle,
+  LoadoutsFile,
+  PetsFile,
+  ProgressionFile,
+} from './types.js';
 import { validateCatalog } from './validator.js';
 
 export * from './types.js';
@@ -11,16 +18,20 @@ const PACKAGE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const DEFAULT_DATA_DIR = resolve(PACKAGE_DIR, 'data');
 
 export async function loadCatalogBundle(dataDir: string = DEFAULT_DATA_DIR): Promise<CatalogBundle> {
-  const [petsRaw, cardsRaw, loadoutsRaw] = await Promise.all([
+  const [petsRaw, cardsRaw, loadoutsRaw, campaignsRaw, progressionRaw] = await Promise.all([
     readFile(resolve(dataDir, 'pets.json'), 'utf8'),
     readFile(resolve(dataDir, 'cards.json'), 'utf8'),
     readFile(resolve(dataDir, 'loadouts.json'), 'utf8'),
+    readFile(resolve(dataDir, 'campaigns.json'), 'utf8'),
+    readFile(resolve(dataDir, 'progression.json'), 'utf8'),
   ]);
 
   return {
     petsFile: JSON.parse(petsRaw) as PetsFile,
     cardsFile: JSON.parse(cardsRaw) as CardsFile,
     loadoutsFile: JSON.parse(loadoutsRaw) as LoadoutsFile,
+    campaignsFile: JSON.parse(campaignsRaw) as CampaignsFile,
+    progressionFile: JSON.parse(progressionRaw) as ProgressionFile,
   };
 }
 
