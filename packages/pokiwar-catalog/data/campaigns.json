@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "regions": [
+    {
+      "id": "region_1",
+      "order": 1,
+      "name": "Đảo Ngũ Hành Khởi Nguyên",
+      "recommended_tier": "basic",
+      "description": "Vùng đất sơ khai quy tụ 5 Pet Ngũ Hành bậc Cơ Bản và thử thách Boss Viêm Vương Sư."
+    },
+    {
+      "id": "region_2",
+      "order": 2,
+      "name": "Thung Lũng Huyền Tinh",
+      "recommended_tier": "s",
+      "description": "Chiến trường dành cho đội hình bậc S thu thập Linh Thể, Hồn Hộ Vệ và đối đầu Huyền Hải Long Thần."
+    },
+    {
+      "id": "region_3",
+      "order": 3,
+      "name": "Đỉnh Thần Vực Ngũ Hành",
+      "recommended_tier": "mega",
+      "description": "Đỉnh cao PvE sơ khởi quy tụ 5 Pet Mega cùng Boss Chí Tôn Thái Dương Hỏa Đế."
+    }
+  ],
+  "stages": [
+    {
+      "id": "r1_s1",
+      "region_id": "region_1",
+      "order": 1,
+      "name": "Rừng Mầm Xanh",
+      "stage_kind": "pet",
+      "enemy_pet_id": "sylvabud",
+      "enemy_level": 1,
+      "required_wins": 3,
+      "unlock_after_stage_id": null,
+      "milestone_pet_id": "sylvabud",
+      "per_win_rewards": {
+        "beri": 120,
+        "exp": 45,
+        "element_stones": { "element": "wood", "amount": 2 },
+        "spirit_essence": 1,
+        "guardian_soul": 0,
+        "capture_orbs": { "tier1": 1, "tier2": 0, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r1_s2",
+      "region_id": "region_1",
+      "order": 2,
+      "name": "Vịnh Thủy Triều",
+      "stage_kind": "pet",
+      "enemy_pet_id": "tidelume",
+      "enemy_level": 3,
+      "required_wins": 3,
+      "unlock_after_stage_id": "r1_s1",
+      "milestone_pet_id": "tidelume",
+      "per_win_rewards": {
+        "beri": 130,
+        "exp": 50,
+        "element_stones": { "element": "water", "amount": 2 },
+        "spirit_essence": 1,
+        "guardian_soul": 0,
+        "capture_orbs": { "tier1": 1, "tier2": 0, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r1_s3",
+      "region_id": "region_1",
+      "order": 3,
+      "name": "Mỏm Tro Tàn",
+      "stage_kind": "pet",
+      "enemy_pet_id": "pyreclaw",
+      "enemy_level": 5,
+      "required_wins": 3,
+      "unlock_after_stage_id": "r1_s2",
+      "milestone_pet_id": "pyreclaw",
+      "per_win_rewards": {
+        "beri": 140,
+        "exp": 55,
+        "element_stones": { "element": "fire", "amount": 2 },
+        "spirit_essence": 2,
+        "guardian_soul": 0,
+        "capture_orbs": { "tier1": 1, "tier2": 0, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r1_s4",
+      "region_id": "region_1",
+      "order": 4,
+      "name": "Xưởng Khoáng Kim",
+      "stage_kind": "pet",
+      "enemy_pet_id": "ferrokit",
+      "enemy_level": 7,
+      "required_wins": 3,
+      "unlock_after_stage_id": "r1_s3",
+      "milestone_pet_id": "ferrokit",
+      "per_win_rewards": {
+        "beri": 150,
+        "exp": 60,
+        "element_stones": { "element": "metal", "amount": 3 },
+        "spirit_essence": 2,
+        "guardian_soul": 0,
+        "capture_orbs": { "tier1": 1, "tier2": 0, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r1_s5",
+      "region_id": "region_1",
+      "order": 5,
+      "name": "Hẻm Núi Thổ Nham",
+      "stage_kind": "pet",
+      "enemy_pet_id": "terrapup",
+      "enemy_level": 9,
+      "required_wins": 3,
+      "unlock_after_stage_id": "r1_s4",
+      "milestone_pet_id": "terrapup",
+      "per_win_rewards": {
+        "beri": 160,
+        "exp": 65,
+        "element_stones": { "element": "earth", "amount": 3 },
+        "spirit_essence": 2,
+        "guardian_soul": 0,
+        "capture_orbs": { "tier1": 1, "tier2": 0, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r1_boss",
+      "region_id": "region_1",
+      "order": 6,
+      "name": "Boss: Đền Viêm Vương Sư",
+      "stage_kind": "boss",
+      "enemy_pet_id": "pyremane",
+      "enemy_level": 12,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r1_s5",
+      "milestone_pet_id": "pyremane",
+      "per_win_rewards": {
+        "beri": 240,
+        "exp": 100,
+        "element_stones": { "element": "fire", "amount": 4 },
+        "spirit_essence": 3,
+        "guardian_soul": 1,
+        "capture_orbs": { "tier1": 0, "tier2": 1, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r2_s1",
+      "region_id": "region_2",
+      "order": 1,
+      "name": "Rừng Gai Thanh Mộc",
+      "stage_kind": "pet",
+      "enemy_pet_id": "sylvathorn",
+      "enemy_level": 13,
+      "required_wins": 4,
+      "unlock_after_stage_id": "r1_boss",
+      "milestone_pet_id": "sylvathorn",
+      "per_win_rewards": {
+        "beri": 260,
+        "exp": 115,
+        "element_stones": { "element": "wood", "amount": 4 },
+        "spirit_essence": 3,
+        "guardian_soul": 1,
+        "capture_orbs": { "tier1": 0, "tier2": 1, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r2_s2",
+      "region_id": "region_2",
+      "order": 2,
+      "name": "Ghềnh Thương Hải",
+      "stage_kind": "pet",
+      "enemy_pet_id": "tidecrest",
+      "enemy_level": 15,
+      "required_wins": 4,
+      "unlock_after_stage_id": "r2_s1",
+      "milestone_pet_id": "tidecrest",
+      "per_win_rewards": {
+        "beri": 280,
+        "exp": 125,
+        "element_stones": { "element": "water", "amount": 4 },
+        "spirit_essence": 3,
+        "guardian_soul": 1,
+        "capture_orbs": { "tier1": 0, "tier2": 1, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r2_s3",
+      "region_id": "region_2",
+      "order": 3,
+      "name": "Pháo Đài Bạch Kim",
+      "stage_kind": "pet",
+      "enemy_pet_id": "ferroblade",
+      "enemy_level": 17,
+      "required_wins": 4,
+      "unlock_after_stage_id": "r2_s2",
+      "milestone_pet_id": "ferroblade",
+      "per_win_rewards": {
+        "beri": 300,
+        "exp": 135,
+        "element_stones": { "element": "metal", "amount": 4 },
+        "spirit_essence": 4,
+        "guardian_soul": 1,
+        "capture_orbs": { "tier1": 0, "tier2": 1, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r2_s4",
+      "region_id": "region_2",
+      "order": 4,
+      "name": "Vực Nham Thạch",
+      "stage_kind": "pet",
+      "enemy_pet_id": "terraguard",
+      "enemy_level": 19,
+      "required_wins": 4,
+      "unlock_after_stage_id": "r2_s3",
+      "milestone_pet_id": "terraguard",
+      "per_win_rewards": {
+        "beri": 320,
+        "exp": 145,
+        "element_stones": { "element": "earth", "amount": 5 },
+        "spirit_essence": 4,
+        "guardian_soul": 1,
+        "capture_orbs": { "tier1": 0, "tier2": 1, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r2_s5",
+      "region_id": "region_2",
+      "order": 5,
+      "name": "Hỏa Ngục Cực Viêm",
+      "stage_kind": "pet",
+      "enemy_pet_id": "pyremane",
+      "enemy_level": 20,
+      "required_wins": 4,
+      "unlock_after_stage_id": "r2_s4",
+      "milestone_pet_id": "pyremane",
+      "per_win_rewards": {
+        "beri": 340,
+        "exp": 155,
+        "element_stones": { "element": "fire", "amount": 5 },
+        "spirit_essence": 4,
+        "guardian_soul": 1,
+        "capture_orbs": { "tier1": 0, "tier2": 1, "tier3": 0 }
+      }
+    },
+    {
+      "id": "r2_boss",
+      "region_id": "region_2",
+      "order": 6,
+      "name": "Boss: Thâm Uyên Long Thần",
+      "stage_kind": "boss",
+      "enemy_pet_id": "abysslume",
+      "enemy_level": 22,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r2_s5",
+      "milestone_pet_id": "abysslume",
+      "per_win_rewards": {
+        "beri": 480,
+        "exp": 220,
+        "element_stones": { "element": "water", "amount": 6 },
+        "spirit_essence": 6,
+        "guardian_soul": 2,
+        "capture_orbs": { "tier1": 0, "tier2": 1, "tier3": 1 }
+      }
+    },
+    {
+      "id": "r3_s1",
+      "region_id": "region_3",
+      "order": 1,
+      "name": "Thánh Lâm Cổ Thụ",
+      "stage_kind": "pet",
+      "enemy_pet_id": "verdantix",
+      "enemy_level": 23,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r2_boss",
+      "milestone_pet_id": "verdantix",
+      "per_win_rewards": {
+        "beri": 460,
+        "exp": 210,
+        "element_stones": { "element": "wood", "amount": 6 },
+        "spirit_essence": 5,
+        "guardian_soul": 2,
+        "capture_orbs": { "tier1": 0, "tier2": 0, "tier3": 1 }
+      }
+    },
+    {
+      "id": "r3_s2",
+      "region_id": "region_3",
+      "order": 2,
+      "name": "Điện Thánh Kim",
+      "stage_kind": "pet",
+      "enemy_pet_id": "aegisking",
+      "enemy_level": 25,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r3_s1",
+      "milestone_pet_id": "aegisking",
+      "per_win_rewards": {
+        "beri": 490,
+        "exp": 225,
+        "element_stones": { "element": "metal", "amount": 6 },
+        "spirit_essence": 5,
+        "guardian_soul": 2,
+        "capture_orbs": { "tier1": 0, "tier2": 0, "tier3": 1 }
+      }
+    },
+    {
+      "id": "r3_s3",
+      "region_id": "region_3",
+      "order": 3,
+      "name": "Trụ Thạch Đại Địa",
+      "stage_kind": "pet",
+      "enemy_pet_id": "titancrag",
+      "enemy_level": 26,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r3_s2",
+      "milestone_pet_id": "titancrag",
+      "per_win_rewards": {
+        "beri": 520,
+        "exp": 240,
+        "element_stones": { "element": "earth", "amount": 7 },
+        "spirit_essence": 6,
+        "guardian_soul": 2,
+        "capture_orbs": { "tier1": 0, "tier2": 0, "tier3": 1 }
+      }
+    },
+    {
+      "id": "r3_s4",
+      "region_id": "region_3",
+      "order": 4,
+      "name": "Hải Vực Hỗn Mang",
+      "stage_kind": "pet",
+      "enemy_pet_id": "abysslume",
+      "enemy_level": 28,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r3_s3",
+      "milestone_pet_id": "abysslume",
+      "per_win_rewards": {
+        "beri": 550,
+        "exp": 255,
+        "element_stones": { "element": "water", "amount": 7 },
+        "spirit_essence": 6,
+        "guardian_soul": 2,
+        "capture_orbs": { "tier1": 0, "tier2": 0, "tier3": 1 }
+      }
+    },
+    {
+      "id": "r3_s5",
+      "region_id": "region_3",
+      "order": 5,
+      "name": "Nhật Luân Hỏa Đỉnh",
+      "stage_kind": "pet",
+      "enemy_pet_id": "solpyreon",
+      "enemy_level": 29,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r3_s4",
+      "milestone_pet_id": "solpyreon",
+      "per_win_rewards": {
+        "beri": 580,
+        "exp": 270,
+        "element_stones": { "element": "fire", "amount": 8 },
+        "spirit_essence": 7,
+        "guardian_soul": 2,
+        "capture_orbs": { "tier1": 0, "tier2": 0, "tier3": 1 }
+      }
+    },
+    {
+      "id": "r3_boss",
+      "region_id": "region_3",
+      "order": 6,
+      "name": "Boss: Chí Tôn Thái Dương Hỏa Đế",
+      "stage_kind": "boss",
+      "enemy_pet_id": "solpyreon",
+      "enemy_level": 30,
+      "required_wins": 5,
+      "unlock_after_stage_id": "r3_s5",
+      "milestone_pet_id": "solpyreon",
+      "per_win_rewards": {
+        "beri": 800,
+        "exp": 360,
+        "element_stones": { "element": "fire", "amount": 10 },
+        "spirit_essence": 10,
+        "guardian_soul": 4,
+        "capture_orbs": { "tier1": 0, "tier2": 0, "tier3": 2 }
+      }
+    }
+  ]
+}

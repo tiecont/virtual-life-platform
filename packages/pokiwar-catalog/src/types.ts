@@ -112,10 +112,121 @@ export interface LoadoutsFile {
   loadouts: LoadoutCatalogEntry[];
 }
 
+export const STAGE_KINDS = ['pet', 'boss'] as const;
+export type StageKind = (typeof STAGE_KINDS)[number];
+
+export interface CampaignRegion {
+  id: string;
+  order: number;
+  name: string;
+  recommended_tier: PetTier;
+  description: string;
+}
+
+export interface ElementStoneReward {
+  element: Element;
+  amount: number;
+}
+
+export interface CaptureOrbRewards {
+  tier1: number;
+  tier2: number;
+  tier3: number;
+}
+
+export interface StageRewards {
+  beri: number;
+  exp: number;
+  element_stones: ElementStoneReward;
+  spirit_essence: number;
+  guardian_soul: number;
+  capture_orbs: CaptureOrbRewards;
+}
+
+export interface CampaignStage {
+  id: string;
+  region_id: string;
+  order: number;
+  name: string;
+  stage_kind: StageKind;
+  enemy_pet_id: string;
+  enemy_level: number;
+  required_wins: number;
+  unlock_after_stage_id: string | null;
+  milestone_pet_id: string;
+  per_win_rewards: StageRewards;
+}
+
+export interface CampaignsFile {
+  schema_version: number;
+  regions: CampaignRegion[];
+  stages: CampaignStage[];
+}
+
+export interface PetLevelEntry {
+  level: number;
+  exp_to_next: number;
+  beri_to_next: number;
+  hp_bonus_pm: number;
+  atk_bonus_pm: number;
+  def_bonus_pm: number;
+  speed_bonus_pm: number;
+}
+
+export interface EvolutionRecipe {
+  from_tier: PetTier;
+  to_tier: PetTier;
+  min_pet_level: number;
+  element_stones: number;
+  spirit_essence: number;
+  guardian_soul: number;
+  pet_shards: number;
+  beri_cost: number;
+}
+
+export type DuplicateShardConversion = Record<PetTier, number>;
+
+export const ORB_REWARD_KINDS = [
+  'pet',
+  'pet_shard',
+  'element_stone',
+  'spirit_essence',
+  'guardian_soul',
+  'beri',
+] as const;
+export type OrbRewardKind = (typeof ORB_REWARD_KINDS)[number];
+
+export interface CaptureOrbDropEntry {
+  reward_kind: OrbRewardKind;
+  pet_tier: PetTier | null;
+  amount: number;
+  weight_pm: number;
+  label: string;
+}
+
+export interface CaptureOrbConfig {
+  tier: 1 | 2 | 3;
+  id: string;
+  name: string;
+  beri_open_cost: number;
+  drop_table: CaptureOrbDropEntry[];
+}
+
+export interface ProgressionFile {
+  schema_version: number;
+  max_level: number;
+  levels: PetLevelEntry[];
+  evolutions: EvolutionRecipe[];
+  duplicate_shard_conversion: DuplicateShardConversion;
+  capture_orbs: CaptureOrbConfig[];
+}
+
 export interface CatalogBundle {
   petsFile: PetsFile;
   cardsFile: CardsFile;
   loadoutsFile: LoadoutsFile;
+  campaignsFile: CampaignsFile;
+  progressionFile: ProgressionFile;
 }
 
 export interface ValidationResult {

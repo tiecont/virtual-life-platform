@@ -16,7 +16,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Pokiwar catalog valid: ${bundle.petsFile.pets.length} pets, ${bundle.cardsFile.cards.length} cards, ${bundle.loadoutsFile.loadouts.length} loadouts.`,
+    `Pokiwar catalog valid: ${bundle.petsFile.pets.length} pets, ${bundle.cardsFile.cards.length} cards, ${bundle.loadoutsFile.loadouts.length} loadouts, ${bundle.campaignsFile.regions.length} regions/${bundle.campaignsFile.stages.length} stages, ${bundle.progressionFile.levels.length} levels, ${bundle.progressionFile.capture_orbs.length} capture orbs.`,
   );
 }
 
