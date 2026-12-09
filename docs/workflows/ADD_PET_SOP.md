@@ -217,7 +217,7 @@ Admin Portal **hiển thị thanh thống kê trực tiếp** tỷ lệ Pet có 
 
 ### **Trục 8 — Khí chất (vibe) & Hạt nhân nguyên bản (seed)**
 
-* **Khí chất (`vibe`):** `fierce_agile`, `regal_mystic`, `brutal_heavy`, `mischievous_dark`, `ancient_divine`, `playful_bright`.
+* **Khí chất (`vibe`):** `fierce_agile`, `regal_mystic`, `ethereal_dreamy` (*Mộng ảo – Thanh tao*, dùng cho tiên linh / mỹ nhân dạ hội), `brutal_heavy`, `mischievous_dark`, `ancient_divine`, `playful_bright`.
 * **Ý tưởng hạt nhân (`seed`):** Văn bản ngắn gọn (1–2 câu) định danh nét độc bản không trùng lặp (có thể tự nhập, bấm **`Random Mutation`** hoặc sinh gián tiếp từ **`Reference Deconstructor`**).
 
 ## **3.2. Cơ chế Biên Dịch 2 Tầng & Random Mutation trong Code**

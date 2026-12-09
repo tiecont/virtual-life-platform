@@ -63,6 +63,7 @@ export type SilhouetteAnchor = (typeof SILHOUETTE_ANCHORS)[number];
 export const VIBE_TONES = [
   'fierce_agile',
   'regal_mystic',
+  'ethereal_dreamy',
   'brutal_heavy',
   'mischievous_dark',
   'ancient_divine',

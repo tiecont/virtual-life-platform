@@ -166,4 +166,35 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     const blockedWingMutation = generateRandomMutation(25, () => 0.99);
     expect(blockedWingMutation.axes.silhouette_anchor).not.toBe('winged_majesty');
   });
+
+  it('compiles graceful ethereal anime spirit maidens cleanly without combat-only bias or crimson lock', () => {
+    const bundle = compilePetPrompts(
+      {
+        element: 'dark',
+        tier: 'mega_s',
+        material: 'shadow_cloth',
+        entity_archetype: 'humanoid_avatar',
+        motion_rig: 'floating_hover',
+        cultural_motif: ['gothic_abyss', 'royal_celestial'],
+        composition_geometry: 'asymmetric_dynamic',
+        silhouette_anchor: 'flowing_ribbons_tails',
+        vibe: 'ethereal_dreamy',
+        seed: 'Nữ tinh linh đêm trăng mặc đầm dạ hội lam tím, tóc bạc bay bồng bềnh và tay nâng hoa ánh sáng',
+      },
+      { petId: 'dark_moon_maiden_mega_s', petName: 'Nguyệt Hoa Tinh Linh' },
+    );
+
+    const concept = bundle.prompts['01_concept.txt'];
+    expect(concept).toContain('fantasy creature/spirit character sprite');
+    expect(concept).toContain('ethereal, dreamy, graceful noble elegance');
+    expect(concept).toContain('#0B0A18');
+    expect(concept).toContain('15% empty margin');
+    expect(concept).toContain('NO WINGS');
+    expect(concept).not.toContain('combat stance');
+    expect(concept).not.toContain('blood crimson');
+    expect(validatePetBlueprintV33(bundle.blueprintDraft)).toEqual({
+      valid: true,
+      errors: [],
+    });
+  });
 });

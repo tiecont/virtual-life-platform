@@ -29,6 +29,7 @@ import {
   MOTION_RIG_SPECS,
   normalizePetDesignAxes,
   SILHOUETTE_ANCHORS,
+  VIBE_SPECS,
   VIBE_TONES,
   type BodyPlan,
   type CompiledPromptBundle,
@@ -856,7 +857,7 @@ export default function PetStudio({
                   >
                     {VIBE_TONES.map((v) => (
                       <option key={v} value={v}>
-                        {v}
+                        {v} — {VIBE_SPECS[v].label}
                       </option>
                     ))}
                   </select>

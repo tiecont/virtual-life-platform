@@ -14,7 +14,7 @@ import type { BodyPlan, DesignMaterial, SilhouetteAnchor, VibeTone } from './typ
  * Camera stance / facing angle is governed by `composition_geometry`.
  */
 export const WORLD_LOCK_V33_DARK =
-  '2010s Asian Flash webgame RPG monster/hero sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp dynamic black/colored ink lineart with crisp tapered tips, sleek glossy hard-edged vector gradients, vibrant high-contrast lighting (strictly no 3D render, no plastic/clay texture, no painterly oil). Full body and all weapons/ribbons completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so bright white-core highlights pop vividly.';
+  '2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp dynamic black/colored ink lineart with crisp tapered tips, sleek glossy hard-edged vector gradients, vibrant high-contrast lighting (strictly no 3D render, no plastic/clay texture, no painterly oil). Full body and all weapons/ribbons completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so bright white-core highlights pop vividly.';
 
 /**
  * SOP v3.3 streamlined WORLD_LOCK for `common_1` (Light #FFFFFF).
@@ -73,8 +73,8 @@ export const ELEMENT_SPECS: Record<
   },
   dark: {
     label: 'Ám',
-    palette: 'abyssal violet-black, blood crimson, cold silver, neon magenta core',
-    motifs: 'shadow puppeteer threads, razor-edged dark mist, arcane seals',
+    palette: 'deep midnight indigo, abyssal violet-black, cold starlight silver, neon magenta-cyan luminous accents (or crimson highlights for fierce/brutal tones)',
+    motifs: 'shadow silk ribbons, crescent moon charms, razor-edged dark mist, arcane starlight seals',
     fallbackAudioVfx: 'fire',
     absorbColor: '#D67BFF',
   },
@@ -171,7 +171,7 @@ const MATERIAL_BY_ELEMENT_DESCRIPTOR: Record<PetElement, Record<DesignMaterial, 
     armored_metal: 'night-silver and abyssal-black cursed armor with neon violet core seams',
     pure_energy: 'hard-edged abyssal violet plasma tendrils and razor dark-matter crescents',
     mecha: 'stealth violet-black phantom mech frame with crimson hunter visors',
-    shadow_cloth: 'elongated blood-violet puppet-master silk ribbons trailing glowing rune threads',
+    shadow_cloth: 'flowing midnight-indigo and neon-magenta layered silk gowns or elongated shadow ribbons trailing luminous starlight/rune threads',
   },
 };
 
@@ -188,8 +188,8 @@ export const ENTITY_ARCHETYPE_SPECS: Record<
     prompt: 'mythic creature anatomy (ferocious beast, sacred bird, deep-sea leviathan, serpentine dragon, or armored insectoid champion)',
   },
   humanoid_avatar: {
-    label: 'Nhân Hình / Thần Chiến / Rối Ma',
-    prompt: 'stylized 3.5-5.5 head Flash RPG warrior/sage/puppeteer humanoid silhouette with expressive posture and ornate silhouette accents',
+    label: 'Nhân Hình / Thần Chiến / Tiên Linh',
+    prompt: 'stylized 3.5-5.5 head Flash RPG war deity, ethereal spirit maiden, celestial enchantress, mystic sage, or arcane puppeteer silhouette with expressive poise, windswept flowing hair/garments, and ornate silhouette accents',
   },
   elemental_cosmic: {
     label: 'Thực Thể Nguyên Tố / Hư Không',
@@ -259,7 +259,7 @@ export const CULTURAL_MOTIF_SPECS: Record<
   },
   gothic_abyss: {
     label: 'Gothic / Hắc Ám Hư Không',
-    prompt: 'dark aristocratic gothic spires, tattered abyssal lace/crowns, chained lantern motifs, and eerie magenta-crimson glow',
+    prompt: 'dark aristocratic gothic crowns or crescent horns, ornate layered gothic-lace garments or spire silhouettes, starlight crystal chains, and luminous neon-magenta/violet glow',
   },
   royal_celestial: {
     label: 'Hoàng Gia / Thánh Kỵ Sĩ',
@@ -277,7 +277,7 @@ export const COMPOSITION_GEOMETRY_SPECS: Record<
 > = {
   asymmetric_dynamic: {
     label: 'Góc 3/4 Phải Bất Đối Xứng (Asymmetric Dynamic)',
-    prompt: 'three-quarter dynamic combat stance facing RIGHT with bold diagonal asymmetrical tension',
+    prompt: 'three-quarter dynamic poised stance facing RIGHT with bold diagonal asymmetrical tension',
   },
   sacred_symmetry: {
     label: 'Đối Xứng Thần Thánh / Mandala (Sacred Symmetry)',
@@ -402,7 +402,7 @@ export const SILHOUETTE_ANCHOR_SPECS: Record<
   },
   winged_majesty: {
     label: 'Đôi cánh lớn sắc cạnh (<= 25%)',
-    prompt: 'dramatic silhouette anchored by razor-tipped crystalline/energy blade-wings spread cleanly behind the shoulders',
+    prompt: 'dramatic silhouette anchored by razor-tipped crystalline/energy blade-wings or luminous ornate filigree butterfly-crystal wings spread cleanly behind the shoulders',
     hasWings: true,
   },
 };
@@ -410,6 +410,10 @@ export const SILHOUETTE_ANCHOR_SPECS: Record<
 export const VIBE_SPECS: Record<VibeTone, { label: string; prompt: string }> = {
   fierce_agile: { label: 'Sắc lạnh – Nhanh nhẹn', prompt: 'fierce, sharp-eyed, razor-fast predatory focus' },
   regal_mystic: { label: 'Thần bí – Cao quý', prompt: 'regal, serene, mystical sovereign presence' },
+  ethereal_dreamy: {
+    label: 'Mộng ảo – Thanh tao',
+    prompt: 'ethereal, dreamy, graceful noble elegance with serene anime charm, windswept hair and luminous delicate accents',
+  },
   brutal_heavy: { label: 'Cuồng bạo – Nặng nề', prompt: 'overwhelming, immovable juggernaut intensity' },
   mischievous_dark: { label: 'Tinh quái – Hiểm ác', prompt: 'cunning, eerie, grinning abyssal trickster aura' },
   ancient_divine: { label: 'Cổ đại – Uy nghiêm', prompt: 'transcendent, sacred, timeless cosmic deity aura' },
