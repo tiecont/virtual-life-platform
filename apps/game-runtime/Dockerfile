@@ -13,6 +13,7 @@ COPY crates/aetheria-pet-arena crates/aetheria-pet-arena
 COPY crates/pokiwar-combat-core crates/pokiwar-combat-core
 COPY crates/pokiwar-combat-wasm crates/pokiwar-combat-wasm
 COPY crates/pokiwar-balance-sim crates/pokiwar-balance-sim
+COPY crates/pokiwar-progression crates/pokiwar-progression
 COPY proto/native proto/native
 COPY config/aurora-blockout-collision.json config/aurora-blockout-collision.json
 RUN cargo build --release --locked --package aetheria-game-runtime

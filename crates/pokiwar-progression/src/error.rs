@@ -1,0 +1,107 @@
+use std::fmt;
+
+/// Errors returned by catalog loading, validation, and progression transitions.
+#[derive(Debug, Clone, Eq, PartialEq)]
+pub enum ProgressionError {
+    Io(String),
+    Json(String),
+    CatalogInvalid(Vec<String>),
+    StageNotFound(String),
+    StageLocked {
+        stage_id: String,
+        required_stage_id: String,
+    },
+    PetNotFound(String),
+    PetNotOwned(String),
+    PetAlreadyOwned(String),
+    StarterMustBeBasic {
+        pet_id: String,
+    },
+    InvalidLevel {
+        pet_id: String,
+        level: u8,
+        max_level: u8,
+    },
+    AlreadyMaxLevel {
+        pet_id: String,
+        max_level: u8,
+    },
+    InsufficientResources {
+        resource: String,
+        required: u64,
+        available: u64,
+    },
+    CannotEvolve {
+        pet_id: String,
+        reason: String,
+    },
+    LevelTooLowForEvolution {
+        pet_id: String,
+        current_level: u8,
+        required_level: u8,
+    },
+    InvalidOrbTier(u8),
+}
+
+impl fmt::Display for ProgressionError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Io(msg) => write!(f, "I/O error: {msg}"),
+            Self::Json(msg) => write!(f, "JSON parse error: {msg}"),
+            Self::CatalogInvalid(errors) => {
+                write!(f, "invalid Pokiwar catalog ({} error(s)):", errors.len())?;
+                for err in errors {
+                    write!(f, "\n  - {err}")?;
+                }
+                Ok(())
+            }
+            Self::StageNotFound(stage_id) => write!(f, "unknown campaign stage: {stage_id}"),
+            Self::StageLocked {
+                stage_id,
+                required_stage_id,
+            } => write!(
+                f,
+                "stage '{stage_id}' is locked until '{required_stage_id}' has at least 1 win"
+            ),
+            Self::PetNotFound(pet_id) => write!(f, "unknown pet: {pet_id}"),
+            Self::PetNotOwned(pet_id) => write!(f, "pet is not owned: {pet_id}"),
+            Self::PetAlreadyOwned(pet_id) => write!(f, "target pet is already owned: {pet_id}"),
+            Self::StarterMustBeBasic { pet_id } => {
+                write!(f, "starter pet '{pet_id}' must be basic tier")
+            }
+            Self::InvalidLevel {
+                pet_id,
+                level,
+                max_level,
+            } => write!(
+                f,
+                "invalid level {level} for pet '{pet_id}' (expected 1..={max_level})"
+            ),
+            Self::AlreadyMaxLevel { pet_id, max_level } => {
+                write!(f, "pet '{pet_id}' is already at max level {max_level}")
+            }
+            Self::InsufficientResources {
+                resource,
+                required,
+                available,
+            } => write!(
+                f,
+                "insufficient {resource}: required {required}, available {available}"
+            ),
+            Self::CannotEvolve { pet_id, reason } => {
+                write!(f, "pet '{pet_id}' cannot evolve: {reason}")
+            }
+            Self::LevelTooLowForEvolution {
+                pet_id,
+                current_level,
+                required_level,
+            } => write!(
+                f,
+                "pet '{pet_id}' requires level {required_level} to evolve (current {current_level})"
+            ),
+            Self::InvalidOrbTier(tier) => write!(f, "invalid capture orb tier: {tier}"),
+        }
+    }
+}
+
+impl std::error::Error for ProgressionError {}
