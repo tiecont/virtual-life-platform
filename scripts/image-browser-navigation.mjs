@@ -85,3 +85,51 @@ export async function navigateImagePage(page, path, attempts, origin) {
     } finally {observedPage.off('requestfailed', failed); observedPage.off('request', requested);}
   }
 }
+
+// Transient Docker interface updates can abort a browser mutation with net::ERR_NETWORK_CHANGED
+// while leaving the UI's pending idempotency key intact for an explicit user retry.
+export async function submitIdempotentGuest(page, trigger, attempts, origin, {timeoutMs = 10000, retryDelayMs = 300} = {}) {
+  const targetUrl = new URL('/v1/session/guest', origin).href;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    let onResponse, onRequestFailed, timer;
+    const outcome = await new Promise((resolve, reject) => {
+      let settled = false;
+      const finish = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        fn(value);
+      };
+      onResponse = response => {
+        const req = response.request?.();
+        if (req?.method?.() === 'POST' && req?.url?.() === targetUrl) finish(resolve, {kind: 'response', response});
+      };
+      onRequestFailed = request => {
+        if (request?.method?.() === 'POST' && request?.url?.() === targetUrl) finish(resolve, {kind: 'failed', code: request.failure?.()?.errorText ?? ''});
+      };
+      timer = setTimeout(() => finish(reject, Error('Timed out waiting for guest session response')), timeoutMs);
+      page.on('response', onResponse);
+      page.on('requestfailed', onRequestFailed);
+      Promise.resolve().then(trigger).catch(err => finish(reject, err));
+    }).finally(() => {
+      if (onResponse) page.off('response', onResponse);
+      if (onRequestFailed) page.off('requestfailed', onRequestFailed);
+    });
+    if (outcome.kind === 'response') {
+      const status = outcome.response.status();
+      attempts.push({path: '/v1/session/guest', attempt, result: 'RESPONDED', status});
+      if (attempt === 1) assert.equal(status, 201);
+      else assert(status === 201 || status === 200, 'Expected 201 or idempotent 200 replay, got ' + status);
+      return outcome.response;
+    }
+    if (outcome.code === 'net::ERR_NETWORK_CHANGED') {
+      attempts.push({path: '/v1/session/guest', attempt, result: 'ERR_NETWORK_CHANGED'});
+      if (attempt === 3) throw Error('Guest submit interrupted by net::ERR_NETWORK_CHANGED after 3 attempts');
+      if (retryDelayMs > 0) await new Promise(ok => setTimeout(ok, retryDelayMs));
+      continue;
+    }
+    const code = /^net::ERR_[A-Z_]+$/.test(outcome.code) ? outcome.code : 'OTHER_FAILURE';
+    attempts.push({path: '/v1/session/guest', attempt, result: code});
+    throw Error('Guest submit failed: ' + code);
+  }
+}

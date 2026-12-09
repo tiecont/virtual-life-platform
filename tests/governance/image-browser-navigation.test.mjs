@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {navigateImagePage as navigate,observeImageBrowser} from '../../scripts/image-browser-navigation.mjs';
+import {navigateImagePage as navigate,observeImageBrowser,submitIdempotentGuest} from '../../scripts/image-browser-navigation.mjs';
 
 const navigateImagePage = (page, path, attempts) => navigate(page, path, attempts, 'https://localhost:1234');
 const changed = () => Error('page.goto: net::ERR_NETWORK_CHANGED at https://localhost:1234/\nCall log:');
@@ -223,4 +223,67 @@ test('application requests, external assets, other failures and mutations never 
   }]);
   await assert.rejects(navigateImagePage(await f.context.newPage(), '/admin', []), /mutation/);
   assert.equal(f.pages.length, 1);
+});
+
+function guestSubmissionPage(outcomes) {
+  const listeners = new Map();
+  return {
+    listeners,
+    on(name, fn) {
+      const list = listeners.get(name) ?? [];
+      list.push(fn);
+      listeners.set(name, list);
+    },
+    off(name, fn) {
+      const list = (listeners.get(name) ?? []).filter(item => item !== fn);
+      if (list.length) listeners.set(name, list); else listeners.delete(name);
+    },
+    trigger() {
+      const next = outcomes.shift();
+      assert(next, 'Missing mock outcome for guest trigger');
+      const req = {method: () => next.method ?? 'POST', url: () => next.url ?? 'https://localhost:1234/v1/session/guest', failure: () => ({errorText: next.errorText ?? ''})};
+      if (next.kind === 'response') {
+        for (const fn of listeners.get('response') ?? []) fn({request: () => req, status: () => next.status});
+      } else if (next.kind === 'failed') {
+        for (const fn of listeners.get('requestfailed') ?? []) fn(req);
+      }
+    },
+  };
+}
+test('submitIdempotentGuest retries transient ERR_NETWORK_CHANGED and accepts 201 or 200 replay', async () => {
+  for (const replayStatus of [201, 200]) {
+    const page = guestSubmissionPage([
+      {kind: 'failed', errorText: 'net::ERR_NETWORK_CHANGED'},
+      {kind: 'response', status: replayStatus},
+    ]);
+    const attempts = [];
+    const res = await submitIdempotentGuest(page, () => page.trigger(), attempts, 'https://localhost:1234', {retryDelayMs: 0});
+    assert.equal(res.status(), replayStatus);
+    assert.deepEqual(attempts, [
+      {path: '/v1/session/guest', attempt: 1, result: 'ERR_NETWORK_CHANGED'},
+      {path: '/v1/session/guest', attempt: 2, result: 'RESPONDED', status: replayStatus},
+    ]);
+    assert.equal(page.listeners.size, 0);
+  }
+});
+test('submitIdempotentGuest rejects non-201 on first attempt, non-network-change errors, and bounds retries at 3', async () => {
+  const firstReplay = guestSubmissionPage([{kind: 'response', status: 200}]);
+  await assert.rejects(submitIdempotentGuest(firstReplay, () => firstReplay.trigger(), [], 'https://localhost:1234', {retryDelayMs: 0}));
+  assert.equal(firstReplay.listeners.size, 0);
+
+  const refused = guestSubmissionPage([{kind: 'failed', errorText: 'net::ERR_CONNECTION_REFUSED'}]);
+  const refusedAttempts = [];
+  await assert.rejects(submitIdempotentGuest(refused, () => refused.trigger(), refusedAttempts, 'https://localhost:1234', {retryDelayMs: 0}), /ERR_CONNECTION_REFUSED/);
+  assert.equal(refusedAttempts.length, 1);
+  assert.equal(refused.listeners.size, 0);
+
+  const repeated = guestSubmissionPage([
+    {kind: 'failed', errorText: 'net::ERR_NETWORK_CHANGED'},
+    {kind: 'failed', errorText: 'net::ERR_NETWORK_CHANGED'},
+    {kind: 'failed', errorText: 'net::ERR_NETWORK_CHANGED'},
+  ]);
+  const repeatedAttempts = [];
+  await assert.rejects(submitIdempotentGuest(repeated, () => repeated.trigger(), repeatedAttempts, 'https://localhost:1234', {retryDelayMs: 0}), /3 attempts/);
+  assert.equal(repeatedAttempts.length, 3);
+  assert.equal(repeated.listeners.size, 0);
 });
