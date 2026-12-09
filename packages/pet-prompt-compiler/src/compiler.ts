@@ -13,13 +13,17 @@ import {
   type PetBlueprintV33,
 } from '@aetheria/asset-manifest-core';
 import {
+  ANCHOR_FORMS_BY_SILHOUETTE,
+  ANCHOR_FORM_SPECS,
   COMPOSITION_GEOMETRY_SPECS,
   CULTURAL_MOTIF_SPECS,
   ELEMENT_SPECS,
   ENTITY_ARCHETYPE_SPECS,
+  EXPRESSION_SPECS,
   LEGACY_BODY_PLAN_MAP,
   MATERIAL_SPECS,
   MOTION_RIG_SPECS,
+  POSE_ARCHETYPE_SPECS,
   SILHOUETTE_ANCHOR_SPECS,
   TIER_BUDGET_SPECS,
   VIBE_SPECS,
@@ -28,15 +32,22 @@ import {
   lookupElementMaterialBlend,
 } from './matrices';
 import {
+  ANCHOR_FORMS,
+  EXPRESSION_STYLES,
+  POSE_ARCHETYPES,
   SILHOUETTE_ANCHORS,
   VIBE_TONES,
+  type AnchorForm,
   type BodyPlan,
   type CompilePetOptions,
   type CompiledPromptBundle,
   type DesignMaterial,
+  type ExpressionStyle,
   type PetDesignAxes,
   type PetDesignAxesInput,
+  type PoseArchetype,
   type RandomMutationSuggestion,
+  type SilhouetteAnchor,
   type WingQuotaReport,
 } from './types';
 
@@ -110,6 +121,36 @@ export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes
     throw new Error(`Invalid composition_geometry "${String(composition_geometry)}"`);
   }
 
+  let pose_archetype: PoseArchetype | undefined;
+  if (input.pose_archetype !== undefined) {
+    if (!(POSE_ARCHETYPES as readonly string[]).includes(input.pose_archetype)) {
+      throw new Error(`Invalid pose_archetype "${String(input.pose_archetype)}"`);
+    }
+    pose_archetype = input.pose_archetype;
+  }
+
+  let expression: ExpressionStyle | undefined;
+  if (input.expression !== undefined) {
+    if (!(EXPRESSION_STYLES as readonly string[]).includes(input.expression)) {
+      throw new Error(`Invalid expression "${String(input.expression)}"`);
+    }
+    expression = input.expression;
+  }
+
+  let anchor_form: AnchorForm | undefined;
+  if (input.anchor_form !== undefined) {
+    if (!(ANCHOR_FORMS as readonly string[]).includes(input.anchor_form)) {
+      throw new Error(`Invalid anchor_form "${String(input.anchor_form)}"`);
+    }
+    const allowedForms = ANCHOR_FORMS_BY_SILHOUETTE[input.silhouette_anchor];
+    if (!allowedForms.includes(input.anchor_form)) {
+      throw new Error(
+        `anchor_form "${input.anchor_form}" does not belong to silhouette_anchor "${input.silhouette_anchor}"`,
+      );
+    }
+    anchor_form = input.anchor_form;
+  }
+
   return {
     element: input.element,
     tier: input.tier,
@@ -119,10 +160,83 @@ export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes
     cultural_motif,
     composition_geometry,
     silhouette_anchor: input.silhouette_anchor,
+    ...(anchor_form ? { anchor_form } : {}),
     vibe: input.vibe,
+    ...(pose_archetype ? { pose_archetype } : {}),
+    ...(expression ? { expression } : {}),
     seed: input.seed,
     ...(input.body_plan ? { body_plan: input.body_plan } : {}),
   };
+}
+
+export function getAnchorFormsForSilhouette(anchor: SilhouetteAnchor): readonly AnchorForm[] {
+  return ANCHOR_FORMS_BY_SILHOUETTE[anchor];
+}
+
+export function resolveExpressionStyle(axes: PetDesignAxes): ExpressionStyle {
+  if (axes.expression) {
+    return axes.expression;
+  }
+  switch (axes.vibe) {
+    case 'ethereal_dreamy':
+    case 'regal_mystic':
+      return 'aloof_regal';
+    case 'fierce_agile':
+    case 'brutal_heavy':
+      return 'fierce_battle';
+    case 'mischievous_dark':
+      return 'mischievous_smirk';
+    case 'ancient_divine':
+      return 'divine_stoic';
+    case 'playful_bright':
+      return 'gentle_dreamy';
+  }
+}
+
+/**
+ * Resolves an explicit `pose_archetype` or chooses an expressive default derived
+ * from `(motion_rig, composition_geometry, silhouette_anchor, vibe)` so Pet avatars
+ * naturally exhibit varied silhouettes instead of locking onto a single stance.
+ */
+export function resolvePoseArchetype(axes: PetDesignAxes): PoseArchetype {
+  if (axes.pose_archetype) {
+    return axes.pose_archetype;
+  }
+  if (axes.composition_geometry === 'sacred_symmetry' || axes.motion_rig === 'radiant_emblem') {
+    return 'sacred_meditation';
+  }
+  if (
+    axes.motion_rig === 'grounded_heavy' ||
+    axes.composition_geometry === 'dominant_monolith' ||
+    axes.vibe === 'brutal_heavy'
+  ) {
+    return 'colossus_guard';
+  }
+  if (
+    axes.silhouette_anchor === 'low_predator_coil' ||
+    (axes.motion_rig === 'grounded_agile' && axes.vibe === 'fierce_agile')
+  ) {
+    return 'predator_prowl';
+  }
+  if (axes.vibe === 'fierce_agile' || axes.silhouette_anchor === 'oversized_weapon') {
+    return 'dynamic_strike';
+  }
+  if (axes.vibe === 'mischievous_dark' || axes.composition_geometry === 'spiral_vortex') {
+    return 'acrobatic_twist';
+  }
+  if (axes.vibe === 'ancient_divine') {
+    return 'sovereign_command';
+  }
+  if (axes.vibe === 'regal_mystic') {
+    return axes.motion_rig === 'floating_hover' ? 'perched_leisure' : 'sovereign_command';
+  }
+  if (axes.vibe === 'ethereal_dreamy') {
+    return axes.motion_rig === 'floating_hover' ? 'serene_drift' : 'gentle_grace';
+  }
+  if (axes.vibe === 'playful_bright') {
+    return 'gentle_grace';
+  }
+  return 'mighty_surge';
 }
 
 /**
@@ -212,15 +326,25 @@ export function compilePetPrompts(
   const skillDescription = trimTrailingDots(rawSkillDescription);
   const seedSubject = trimTrailingDots(axes.seed) || petName;
   const nowIso = options.nowIso ?? new Date().toISOString();
+  const resolvedPose = resolvePoseArchetype(axes);
+  const poseSpec = POSE_ARCHETYPE_SPECS[resolvedPose];
+  const resolvedExpression = resolveExpressionStyle(axes);
+  const expressionSpec = EXPRESSION_SPECS[resolvedExpression];
+  const anchorFormSpec = axes.anchor_form ? ANCHOR_FORM_SPECS[axes.anchor_form] : null;
+  const isCompactWrap = anchorFormSpec?.compactWrap === true;
 
-  const isUnarmedLevitation =
-    axes.entity_archetype === 'humanoid_avatar' &&
+  const isZoomedHumanoid =
+    axes.entity_archetype === 'humanoid_avatar' && axes.tier !== 'common_1';
+  const isUnarmedRangedHumanoid =
+    isZoomedHumanoid &&
     axes.silhouette_anchor !== 'oversized_weapon' &&
     attackStyle === 'ranged';
 
-  const effectiveNegativePrompt = isUnarmedLevitation
+  const effectiveNegativePrompt = isUnarmedRangedHumanoid
     ? `${negativePrompt}, no handheld sword, no spear, no halberd, no bulky medieval knight armor, no symmetrical circular halo ring behind head, no traditional Xianxia robe, no busy gold trim clutter, no big round anime head, no close-up portrait, no giant human figure filling the frame`
-    : negativePrompt;
+    : isZoomedHumanoid
+      ? `${negativePrompt}, no big round anime head, no close-up portrait, no giant human figure filling the frame`
+      : negativePrompt;
 
   const needsBackAura = [
     'legendary',
@@ -232,6 +356,19 @@ export function compilePetPrompts(
     'special_fantasy',
   ].includes(axes.tier);
 
+  const silhouetteFocusLine = anchorFormSpec
+    ? `Silhouette Focus (${axes.silhouette_anchor} · ${axes.anchor_form}): ${anchorFormSpec.prompt} (bold graphic cel-vector shapes, crisp Big-Medium-Small contrast, strictly no symmetrical circular halo ring and no close-up portrait framing).`
+    : `Silhouette Focus: ${anchorSpec.prompt}.`;
+
+  const expressionLine =
+    axes.tier === 'common_1' && !axes.expression
+      ? `Face & Expression: expressive bright starter creature charm (${vibeSpec.prompt}).`
+      : `Face & Expression (${resolvedExpression}): ${expressionSpec.prompt}.`;
+
+  const cameraScaleLine = isCompactWrap
+    ? `Camera Scale Law: wide zoomed-out distant full-stage shot — render the slender humanoid figure SMALL in the center-lower middle (tiny head < 1/12 image height, full humanoid body only ~45-50% of canvas height, never filling 70%+ of canvas height) framed dramatically by colossal wrapping fantasy structures towering high above and enveloping cleanly around the figure${isUnarmedRangedHumanoid ? ' — strictly zero handheld weapon' : ''}.`
+    : `Camera Scale Law: wide zoomed-out distant full-stage shot — render the slender humanoid figure SMALL in the center-lower middle (tiny head < 1/12 image height, full humanoid body only ~45-50% of canvas height, never filling 70%+ of canvas height) while colossal surrounding fantasy structures tower high above the head and explode 3.5-4x wider to both sides${isUnarmedRangedHumanoid ? ' — strictly zero handheld weapon' : ''}.`;
+
   const conceptParts = [
     worldLock,
     `Subject: ${seedSubject}.`,
@@ -239,16 +376,14 @@ export function compilePetPrompts(
     `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
     `Entity Archetype (${axes.entity_archetype}): ${archetypeSpec.prompt}.`,
     `Motion Rig Posture (${axes.motion_rig}): ${rigSpec.prompt}.`,
+    `Pose & Body Language (${resolvedPose}): ${poseSpec.prompt}.`,
+    expressionLine,
     `Cultural Motif Blend (${axes.cultural_motif.join(' + ')}): ${motifSpecs.map((s) => s.prompt).join(' fused with ')}.`,
     `Composition & Camera Geometry (${axes.composition_geometry}): ${compositionSpec.prompt}.`,
-    `Silhouette Focus: ${anchorSpec.prompt}.`,
-    ...(isUnarmedLevitation
-      ? [
-          'Camera Scale & Pose: wide zoomed-out distant shot — render the slender long-legged figure SMALL in the center-lower middle (tiny head < 1/12 image height, full slender body only ~45-50% of canvas height, never filling 70%+ of height); head gently tilted looking sideways, slender legs tucked/pointed diagonally in stylized high-contrast stockings/heels, delicate hands cradling a floating luminous blossom/prism while colossal fantasy structures tower high above her head and explode wide to both sides — zero handheld weapon, zero upright front-facing stance.',
-        ]
-      : []),
+    silhouetteFocusLine,
+    ...(isZoomedHumanoid ? [cameraScaleLine] : []),
     `Tier Design Budget (${axes.tier}): ${tierBudgetSummary}.`,
-    `Vibe & Expression: ${vibeSpec.prompt}.`,
+    `Vibe & Atmosphere: ${vibeSpec.prompt}.`,
     `Negative constraints: ${effectiveNegativePrompt}.`,
   ];
 
@@ -495,6 +630,9 @@ export function compilePetPrompts(
     motionRig: axes.motion_rig,
     culturalMotifs: [...axes.cultural_motif],
     compositionGeometry: axes.composition_geometry,
+    poseArchetype: resolvedPose,
+    expressionStyle: resolvedExpression,
+    anchorForm: axes.anchor_form ?? null,
     motionPreset: axes.motion_rig,
     tierBudgetSummary,
     elementMaterialBlend,
@@ -581,10 +719,43 @@ export function generateRandomMutation(
       ? 'playful_bright'
       : pick(VIBE_TONES.filter((v) => v !== 'playful_bright'), rng);
 
+  const compatiblePosePool: readonly PoseArchetype[] =
+    composition_geometry === 'sacred_symmetry' || motion_rig === 'radiant_emblem'
+      ? ['sacred_meditation', 'sovereign_command', 'gentle_grace']
+      : motion_rig === 'grounded_heavy'
+        ? ['colossus_guard', 'mighty_surge', 'sovereign_command']
+        : motion_rig === 'floating_hover'
+          ? [
+              'serene_drift',
+              'gentle_grace',
+              'perched_leisure',
+              'sovereign_command',
+              'mighty_surge',
+              'dynamic_strike',
+              'acrobatic_twist',
+            ]
+          : [
+              'predator_prowl',
+              'dynamic_strike',
+              'mighty_surge',
+              'sovereign_command',
+              'acrobatic_twist',
+              'gentle_grace',
+            ];
+  const pose_archetype = pick(compatiblePosePool, rng);
+  const anchor_form = pick(ANCHOR_FORMS_BY_SILHOUETTE[silhouette_anchor], rng);
+  const expressionPool: readonly ExpressionStyle[] =
+    tier === 'common_1'
+      ? ['gentle_dreamy', 'mischievous_smirk', 'fierce_battle']
+      : EXPRESSION_STYLES;
+  const expression = pick(expressionPool, rng);
+
   const archetypeLabel = ENTITY_ARCHETYPE_SPECS[entity_archetype].label;
   const motifLabels = motifPair.map((m) => CULTURAL_MOTIF_SPECS[m].label).join(' × ');
-  const anchorLabel = SILHOUETTE_ANCHOR_SPECS[silhouette_anchor].label;
+  const anchorLabel = ANCHOR_FORM_SPECS[anchor_form].label;
   const compositionLabel = COMPOSITION_GEOMETRY_SPECS[composition_geometry].label;
+  const poseLabel = POSE_ARCHETYPE_SPECS[pose_archetype].label;
+  const expressionLabel = EXPRESSION_SPECS[expression].label;
   const elementLabel = ELEMENT_SPECS[pair.element].label;
   const materialLabel = MATERIAL_SPECS[pair.material].label;
 
@@ -602,7 +773,7 @@ export function generateRandomMutation(
       ? 'ranged'
       : 'melee';
 
-  const seed = `Dị biến ${pair.noun}: thực thể thuộc nhóm ${archetypeLabel} kết hợp đối lập giữa ${motifLabels}, bố cục ${compositionLabel} và điểm nhấn ${anchorLabel} (${materialLabel} hệ ${elementLabel}).`;
+  const seed = `Dị biến ${pair.noun}: thực thể thuộc nhóm ${archetypeLabel} (${materialLabel} hệ ${elementLabel}), dáng ${poseLabel}, thần thái ${expressionLabel}, phối đối lập giữa ${motifLabels}, bố cục ${compositionLabel} và hình thái ${anchorLabel}.`;
   const skillName = `Dị Biến ${elementLabel} Ấn`;
   const skillDescription = `Kích hoạt ${skillName} với ${anchorLabel}, bùng nổ ${elementLabel} theo phong cách ${motifLabels}.`;
 
@@ -615,7 +786,10 @@ export function generateRandomMutation(
     cultural_motif: [motifPair[0], motifPair[1]],
     composition_geometry,
     silhouette_anchor,
+    anchor_form,
     vibe,
+    pose_archetype,
+    expression,
     seed,
   };
 
@@ -626,6 +800,6 @@ export function generateRandomMutation(
     attackStyle,
     skillName,
     skillDescription,
-    mutationRationale: `Phối đối lập [${motifLabels}] + [${archetypeLabel}/${motion_rig}] (${allowWings ? 'Wing Quota an toàn' : 'Đã khóa không cánh do Wing Quota >= 25%'})`,
+    mutationRationale: `Phối đối lập [${motifLabels}] + [${archetypeLabel}/${motion_rig}/${poseLabel}/${expressionLabel}] (${allowWings ? 'Wing Quota an toàn' : 'Đã khóa không cánh do Wing Quota >= 25%'})`,
   };
 }

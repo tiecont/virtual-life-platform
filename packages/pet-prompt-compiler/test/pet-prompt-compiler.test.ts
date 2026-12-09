@@ -4,13 +4,21 @@ import {
   validatePetBlueprintV33,
 } from '@aetheria/asset-manifest-core';
 import {
+  ANCHOR_FORMS,
+  ANCHOR_FORMS_BY_SILHOUETTE,
+  ANCHOR_FORM_SPECS,
   BODY_PLANS,
+  EXPRESSION_STYLES,
+  POSE_ARCHETYPES,
   SILHOUETTE_ANCHORS,
   buildDynamicNegative,
   compilePetPrompts,
   computeWingQuota,
   generateRandomMutation,
+  getAnchorFormsForSilhouette,
   mapLegacyBodyPlanToV33,
+  resolveExpressionStyle,
+  resolvePoseArchetype,
   type PetDesignAxes,
   type PetDesignAxesInput,
 } from '../src/index';
@@ -229,12 +237,15 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     expect(concept).toContain('45-50%');
     expect(concept).toContain('6.5-7 head');
     expect(concept).toContain('cel/vector');
-    expect(concept).toContain('Camera Scale & Pose: wide zoomed-out distant shot');
+    expect(concept).toContain('Camera Scale Law: wide zoomed-out distant full-stage shot');
+    expect(concept).toContain('Pose & Body Language (serene_drift):');
     expect(concept).toContain('no close-up portrait, no giant human figure filling the frame');
     expect(concept).toContain('no symmetrical circular halo ring behind head');
     expect(concept).toContain('no busy gold trim clutter');
     expect(concept).not.toContain('oversized weapon');
     expect(concept).not.toContain('halberd/scepter');
+    expect(concept).not.toContain('legs tucked/pointed diagonally');
+    expect(concept).not.toContain('stockings/heels');
     expect(concept).not.toContain('..');
 
     const skillCard = galaxyBundle.prompts['04_skill_card.txt'];
@@ -262,5 +273,200 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
       tier: 'S',
     });
     expect(sRankBundle.prompts['06_back_aura.txt']).toBeNull();
+
+    const wingedSeraphBundle = compilePetPrompts(
+      {
+        element: 'light',
+        tier: 'galaxy',
+        material: 'mecha',
+        entity_archetype: 'humanoid_avatar',
+        motion_rig: 'floating_hover',
+        cultural_motif: ['royal_celestial', 'cyber_mecha'],
+        composition_geometry: 'asymmetric_dynamic',
+        silhouette_anchor: 'winged_majesty',
+        vibe: 'ethereal_dreamy',
+        seed: 'Small slender cyber-seraph spirit dwarfed by colossal articulated prism blade-wings',
+      },
+      {
+        petId: 'light_lumina_seraph_galaxy',
+        petName: 'Thiên Cơ Lưu Quang',
+        attackStyle: 'ranged',
+      },
+    );
+    const wingedConcept = wingedSeraphBundle.prompts['01_concept.txt'];
+    expect(wingedConcept).toContain('multi-tiered mechanical-crystal blade-wing arrays');
+    expect(wingedConcept).not.toContain('NO WINGS');
+    expect(wingedConcept).not.toContain('oversized weapon');
+    expect(wingedConcept).toContain('no close-up portrait');
+  });
+
+  it('supports all 10 diverse Pose Archetypes and smart pose auto-resolution without locking humanoid avatars to one stance', () => {
+    const seenPoseSections = new Set<string>();
+    for (const pose of POSE_ARCHETYPES) {
+      const bundle = compilePetPrompts(
+        {
+          element: 'light',
+          tier: 'galaxy',
+          material: 'mecha',
+          entity_archetype: 'humanoid_avatar',
+          motion_rig: 'floating_hover',
+          cultural_motif: ['royal_celestial', 'cyber_mecha'],
+          composition_geometry: 'asymmetric_dynamic',
+          silhouette_anchor: 'winged_majesty',
+          vibe: 'ethereal_dreamy',
+          pose_archetype: pose,
+          seed: 'Small slender cyber-seraph fantasy spirit surrounded by monumental prism wings',
+        },
+        { petId: `seraph_${pose}`, petName: `Seraph ${pose}`, attackStyle: 'ranged' },
+      );
+
+      expect(bundle.poseArchetype).toBe(pose);
+      const concept = bundle.prompts['01_concept.txt'];
+      const poseLine = concept
+        .split('\n')
+        .find((line) => line.startsWith(`Pose & Body Language (${pose}):`));
+      expect(poseLine).toBeDefined();
+      seenPoseSections.add(poseLine!);
+
+      expect(concept).toContain('Camera Scale Law: wide zoomed-out distant full-stage shot');
+      expect(concept).not.toContain('cradling a floating luminous blossom');
+      expect(concept).not.toContain('stockings/heels');
+      expect(concept).not.toContain('legs tucked/pointed diagonally');
+      expect(validatePetBlueprintV33(bundle.blueprintDraft)).toEqual({
+        valid: true,
+        errors: [],
+      });
+    }
+    expect(seenPoseSections.size).toBe(POSE_ARCHETYPES.length);
+
+    expect(
+      resolvePoseArchetype({
+        ...BASE_AXES,
+        composition_geometry: 'sacred_symmetry',
+      }),
+    ).toBe('sacred_meditation');
+    expect(
+      resolvePoseArchetype({
+        ...BASE_AXES,
+        motion_rig: 'grounded_heavy',
+      }),
+    ).toBe('colossus_guard');
+    expect(
+      resolvePoseArchetype({
+        ...BASE_AXES,
+        motion_rig: 'floating_hover',
+        vibe: 'ethereal_dreamy',
+      }),
+    ).toBe('serene_drift');
+    expect(
+      resolvePoseArchetype({
+        ...BASE_AXES,
+        motion_rig: 'grounded_agile',
+        vibe: 'fierce_agile',
+      }),
+    ).toBe('predator_prowl');
+
+    expect(() =>
+      compilePetPrompts({
+        ...BASE_AXES,
+        pose_archetype: 'invalid_pose' as never,
+      }),
+    ).toThrow(/Invalid pose_archetype/);
+
+    const mutated = generateRandomMutation(10, () => 0.42);
+    expect(POSE_ARCHETYPES).toContain(mutated.axes.pose_archetype!);
+    expect(EXPRESSION_STYLES).toContain(mutated.axes.expression!);
+    expect(getAnchorFormsForSilhouette(mutated.axes.silhouette_anchor)).toContain(
+      mutated.axes.anchor_form!,
+    );
+  });
+
+  it('supports all 6 Expression Styles and 22 contextual Anchor Forms with zero prompt contradiction', () => {
+    const seenExpr = new Set<string>();
+    for (const expr of EXPRESSION_STYLES) {
+      const bundle = compilePetPrompts(
+        {
+          ...BASE_AXES,
+          entity_archetype: 'humanoid_avatar',
+          tier: 'galaxy',
+          vibe: 'ethereal_dreamy',
+          expression: expr,
+          seed: 'Small slender celestial spirit maiden',
+        },
+        { petId: `expr_${expr}`, attackStyle: 'ranged' },
+      );
+      expect(bundle.expressionStyle).toBe(expr);
+      const exprLine = bundle.prompts['01_concept.txt']
+        .split('\n')
+        .find((line) => line.startsWith(`Face & Expression (${expr}):`));
+      expect(exprLine).toBeDefined();
+      seenExpr.add(exprLine!);
+    }
+    expect(seenExpr.size).toBe(EXPRESSION_STYLES.length);
+
+    // Closed eyes must never fight open-eye vibe descriptors
+    const closedEyesPrompt = compilePetPrompts({
+      ...BASE_AXES,
+      entity_archetype: 'humanoid_avatar',
+      tier: 'galaxy',
+      vibe: 'ethereal_dreamy',
+      expression: 'eyes_closed_serene',
+    }).prompts['01_concept.txt'];
+    expect(closedEyesPrompt).toContain('eyes peacefully closed');
+    expect(closedEyesPrompt).not.toContain('cool aloof narrow almond eyes');
+
+    // All 22 contextual anchor_forms compile cleanly with their parent silhouette_anchor
+    const seenForms = new Set<string>();
+    for (const anchor of SILHOUETTE_ANCHORS) {
+      const forms = ANCHOR_FORMS_BY_SILHOUETTE[anchor];
+      expect(forms.length).toBeGreaterThanOrEqual(3);
+      for (const form of forms) {
+        const bundle = compilePetPrompts({
+          ...BASE_AXES,
+          silhouette_anchor: anchor,
+          anchor_form: form,
+        });
+        expect(bundle.anchorForm).toBe(form);
+        expect(bundle.prompts['01_concept.txt']).toContain(
+          `Silhouette Focus (${anchor} · ${form}):`,
+        );
+        seenForms.add(form);
+      }
+    }
+    expect(seenForms.size).toBe(ANCHOR_FORMS.length);
+
+    // Compact mantle wrap wings avoid forced 3.5-4x wide spread contradiction in Camera Scale Law
+    const wrappedWings = compilePetPrompts(
+      {
+        element: 'light',
+        tier: 'galaxy',
+        material: 'mecha',
+        entity_archetype: 'humanoid_avatar',
+        motion_rig: 'floating_hover',
+        silhouette_anchor: 'winged_majesty',
+        anchor_form: 'wings_mantle_wrap',
+        vibe: 'ethereal_dreamy',
+        expression: 'eyes_closed_serene',
+        seed: 'Small slender cyber-seraph spirit wrapped in luminous crystal cloak-wings',
+      },
+      { attackStyle: 'ranged' },
+    );
+    expect(ANCHOR_FORM_SPECS.wings_mantle_wrap.compactWrap).toBe(true);
+    expect(wrappedWings.prompts['01_concept.txt']).toContain('enveloping royal cloak-mantle');
+    expect(wrappedWings.prompts['01_concept.txt']).toContain('enveloping cleanly around the figure');
+
+    // Mismatched anchor_form fails fast
+    expect(() =>
+      compilePetPrompts({
+        ...BASE_AXES,
+        silhouette_anchor: 'flowing_ribbons_tails',
+        anchor_form: 'wings_mantle_wrap',
+      }),
+    ).toThrow(/does not belong to silhouette_anchor/);
+
+    expect(resolveExpressionStyle({ ...BASE_AXES, vibe: 'ancient_divine' })).toBe('divine_stoic');
+    expect(resolveExpressionStyle({ ...BASE_AXES, vibe: 'mischievous_dark' })).toBe(
+      'mischievous_smirk',
+    );
   });
 });

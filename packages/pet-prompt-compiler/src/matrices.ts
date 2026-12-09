@@ -6,7 +6,15 @@ import type {
   PetElement,
   PetTier,
 } from '@aetheria/asset-manifest-core';
-import type { BodyPlan, DesignMaterial, SilhouetteAnchor, VibeTone } from './types';
+import type {
+  AnchorForm,
+  BodyPlan,
+  DesignMaterial,
+  ExpressionStyle,
+  PoseArchetype,
+  SilhouetteAnchor,
+  VibeTone,
+} from './types';
 
 /**
  * SOP v3.3 streamlined WORLD_LOCK (Dark #0B0A18):
@@ -189,7 +197,7 @@ export const ENTITY_ARCHETYPE_SPECS: Record<
   },
   humanoid_avatar: {
     label: 'Nhân Hình / Thần Chiến / Tiên Linh',
-    prompt: 'wide zoomed-out full-stage Pokiwar/AoQi fantasy spirit sprite: the slender long-legged 6.5-7 head humanoid figure herself is drawn SMALL and delicate in the lower-center of the canvas (tiny refined head occupying less than 1/12 of the image height, narrow delicate waist and long slender legs intact, entire human body height only ~45-50% of the canvas), dwarfed like a small jewel at the center of colossal surrounding fantasy structures — oversized horns/scrollwork towering high ABOVE her tiny head, and enormous billowing hair waves, gravity-defying detached sleeves, and jagged layered drapery exploding 3.5-4x wider than her body to the far left and far right (never a large close-up human portrait filling 70%+ of the height)',
+    prompt: 'wide zoomed-out full-stage Pokiwar/AoQi fantasy spirit sprite: the slender 6.5-7 head humanoid figure is drawn SMALL and delicate in the lower-center of the canvas (tiny refined head occupying less than 1/12 of the image height, narrow waist and full slender limbs intact, entire humanoid body height only ~45-50% of the canvas), dwarfed like a small jewel at the center of colossal surrounding fantasy structures towering high above the head and expanding 3.5-4x wider than the body to the far left and far right (never a large close-up human portrait filling 70%+ of the height)',
   },
   elemental_cosmic: {
     label: 'Thực Thể Nguyên Tố / Hư Không',
@@ -277,7 +285,7 @@ export const COMPOSITION_GEOMETRY_SPECS: Record<
 > = {
   asymmetric_dynamic: {
     label: 'Góc 3/4 Phải Bất Đối Xứng (Asymmetric Dynamic)',
-    prompt: 'dramatic 3/4 tilted S-curve levitating composition facing RIGHT with wide horizontal asymmetrical sweep (1.3x wider than tall, never stiff front-facing upright symmetry)',
+    prompt: 'dramatic 3/4 asymmetrical composition facing RIGHT with wide horizontal visual sweep (1.3x wider than tall, never stiff flat front-facing symmetry)',
   },
   sacred_symmetry: {
     label: 'Đối Xứng Thần Thánh / Mandala (Sacred Symmetry)',
@@ -382,7 +390,7 @@ export const SILHOUETTE_ANCHOR_SPECS: Record<
   },
   flowing_ribbons_tails: {
     label: 'Dải lụa dài / Đa đuôi uốn chữ S',
-    prompt: 'wide zoomed-out horizontal macro-composition where the small slender figure is dwarfed by colossal surrounding fantasy forms: ONE giant thick glossy curling baroque scrollwork sculpture towering high above her tiny head and sweeping 3.5-4x wider than her torso to the far LEFT, balanced by impossibly enormous billowing hair waves and wildly flared two-tone skirt hems sweeping 3.5-4x wider to the far RIGHT, plus bold graphic ribbons looping across the front (massive Big-Medium-Small graphic contrast, strictly no symmetrical circular halo ring or close-up portrait framing)',
+    prompt: 'wide zoomed-out horizontal macro-composition where the small core figure is dwarfed by colossal surrounding fantasy forms: sweeping thick glossy baroque scrollwork/crests towering high above the head and sweeping 3.5-4x wider than the torso, balanced by enormous billowing hair waves, multi-tails, or wildly flared two-tone drapery ribbons sweeping 3.5-4x wider to the opposite side (massive Big-Medium-Small graphic contrast, strictly no symmetrical circular halo ring or close-up portrait framing)',
     hasWings: false,
   },
   orbiting_relics: {
@@ -402,8 +410,293 @@ export const SILHOUETTE_ANCHOR_SPECS: Record<
   },
   winged_majesty: {
     label: 'Đôi cánh lớn sắc cạnh (<= 25%)',
-    prompt: 'extravagant asymmetrical fantasy silhouette anchored by stylized razor-tipped crystal/energy filigree blade-wings or floating articulated light-ribbon wing-sculptures sweeping widely behind the shoulders (ornate graphic vector shapes, never stiff realistic bird wings)',
+    prompt: 'wide zoomed-out horizontal macro-composition where the small core figure is dwarfed by colossal asymmetric multi-tiered mechanical-crystal blade-wing arrays / luminous filigree wing-sculptures towering high above the head and spanning 3.5-4x wider than the core body to the far left and far right, composed of floating articulated geometric prism-feather segments, sleek cyber-alloy struts, and drifting razor-clean crystal light-feathers (bold graphic cel-vector shapes, strictly no stiff realistic bird wings, no circular halo ring, and no close-up portrait framing)',
     hasWings: true,
+  },
+};
+
+export const ANCHOR_FORMS_BY_SILHOUETTE: Record<SilhouetteAnchor, readonly AnchorForm[]> = {
+  winged_majesty: [
+    'wings_wide_spread',
+    'wings_mantle_wrap',
+    'wings_asymmetric_pair',
+    'wings_floating_shards',
+  ],
+  flowing_ribbons_tails: [
+    'ribbons_s_curve',
+    'ribbons_wide_fan',
+    'ribbons_crown_arch',
+  ],
+  orbiting_relics: [
+    'relics_concentric_ring',
+    'relics_blade_fan',
+    'relics_hanging_chains',
+  ],
+  oversized_weapon: [
+    'weapon_back_cross',
+    'weapon_planted_ground',
+    'weapon_forward_sweep',
+  ],
+  asymmetric_limb: [
+    'limb_giant_scythe',
+    'limb_colossal_gauntlet',
+    'limb_spectral_arm',
+  ],
+  low_predator_coil: [
+    'coil_tight_ambush',
+    'coil_serpent_spiral',
+    'coil_pounce_arch',
+  ],
+  spectral_vortex: [
+    'vortex_rising_cyclone',
+    'vortex_twin_streams',
+    'vortex_crescent_surge',
+  ],
+};
+
+export const ANCHOR_FORM_SPECS: Record<
+  AnchorForm,
+  { label: string; anchor: SilhouetteAnchor; compactWrap?: boolean; prompt: string }
+> = {
+  // winged_majesty
+  wings_wide_spread: {
+    label: 'Cánh xòe rộng uy nghi',
+    anchor: 'winged_majesty',
+    prompt:
+      'colossal multi-tiered radiant blade-wings unfurled wide to full span arching far above the head and sweeping 3.5-4x wider left and right in grand sweeping wing-plumes',
+  },
+  wings_mantle_wrap: {
+    label: 'Cánh ôm cuộn áo choàng',
+    anchor: 'winged_majesty',
+    compactWrap: true,
+    prompt:
+      'colossal sculpted prism-wings folded and curving inward around the shoulders and torso like an enveloping royal cloak-mantle or crescent cocoon with towering high-collared wingtips rising above the head',
+  },
+  wings_asymmetric_pair: {
+    label: 'Cánh bất đối xứng (1 lớn – 1 mảnh rời)',
+    anchor: 'winged_majesty',
+    prompt:
+      'striking asymmetrical wing pair featuring one towering colossal main wing sweeping dramatically high to one side balanced by shattered floating crystal/mechanical wing-fragments hovering on the opposite side',
+  },
+  wings_floating_shards: {
+    label: 'Cánh tách mảnh cơ khí / pha lê bay rời',
+    anchor: 'winged_majesty',
+    prompt:
+      'multi-tiered mechanical-crystal blade-wing arrays composed of detached articulated prism-feather modules, levitating geometric struts, and crisp kinetic energy-feather wakes fanning cleanly outward without rigid meat-bird bones',
+  },
+  // flowing_ribbons_tails
+  ribbons_s_curve: {
+    label: 'Dải lụa / Đuôi uốn sóng chữ S',
+    anchor: 'flowing_ribbons_tails',
+    prompt:
+      'sweeping S-curved giant curling baroque silk ribbons and twin-tone drapery waves looping sinuously around the figure and expanding 3.5-4x wider across the canvas',
+  },
+  ribbons_wide_fan: {
+    label: 'Tỏa ngang kiểu cánh quạt',
+    anchor: 'flowing_ribbons_tails',
+    prompt:
+      'layered tails, banner tassels, and flared hems fanning out horizontally to both left and right like an unfolded ceremonial fan spanning 3.5-4x wider than the core body',
+  },
+  ribbons_crown_arch: {
+    label: 'Vòng cung dựng cao như vương miện',
+    anchor: 'flowing_ribbons_tails',
+    prompt:
+      'sky-high billowing silk arches and stylized scrolls vaulting high overhead like an ornate celestial canopy before cascading cleanly toward both sides',
+  },
+  // orbiting_relics
+  relics_concentric_ring: {
+    label: 'Vòng ấn đồng tâm',
+    anchor: 'orbiting_relics',
+    prompt:
+      'concentric levitating astral rune-rings and celestial astrolabe arcs orbiting symmetrically around the core silhouette with crisp geometric light nodes',
+  },
+  relics_blade_fan: {
+    label: 'Phi kiếm / Pha lê xếp quạt',
+    anchor: 'orbiting_relics',
+    prompt:
+      'array of sharp floating spirit-blades and faceted elemental talismans fanned behind the figure like a lethal halo-arsenal',
+  },
+  relics_hanging_chains: {
+    label: 'Dây xích tinh thể rủ tầng',
+    anchor: 'orbiting_relics',
+    prompt:
+      'elevated celestial filigree frames suspending dangling crystal chimes, star chains, and glowing relic pendulums swaying gently in depth',
+  },
+  // oversized_weapon
+  weapon_back_cross: {
+    label: 'Vũ khí vắt chéo sau lưng',
+    anchor: 'oversized_weapon',
+    prompt:
+      'monumental oversized signature weapon slung or levitating diagonally behind the shoulders to create an unmistakable oblique X-silhouette',
+  },
+  weapon_planted_ground: {
+    label: 'Cắm đất / Trụ lực hiên ngang',
+    anchor: 'oversized_weapon',
+    prompt:
+      'colossal great-weapon planted vertically or at an anchor tilt beside the figure as a proud regal pillar of dominance',
+  },
+  weapon_forward_sweep: {
+    label: 'Vung chéo sẵn sàng tung đòn',
+    anchor: 'oversized_weapon',
+    prompt:
+      'oversized weapon swept outward in a crisp forward cleave arc trailing razor-edged vector energy ribbons',
+  },
+  // asymmetric_limb
+  limb_giant_scythe: {
+    label: 'Càng lưỡi liềm ngoại cỡ',
+    anchor: 'asymmetric_limb',
+    prompt:
+      'one monstrous serrated scythe-blade limb 2.5x larger than the body arching menacingly forward beside a sleek balanced off-hand',
+  },
+  limb_colossal_gauntlet: {
+    label: 'Thiết quyền / Cự giáp một tay',
+    anchor: 'asymmetric_limb',
+    prompt:
+      'one massive armored siege-gauntlet or elemental smash-claw bristling with geometric bevels and core conduits',
+  },
+  limb_spectral_arm: {
+    label: 'Tay ma thuật bán trong suốt',
+    anchor: 'asymmetric_limb',
+    prompt:
+      'one colossal translucent hard-edged spirit/energy limb coalescing outward from a stylized cuff or rune-seal with crisp internal plasma lines',
+  },
+  // low_predator_coil
+  coil_tight_ambush: {
+    label: 'Cuộn gọn rình mồi sát đất',
+    anchor: 'low_predator_coil',
+    compactWrap: true,
+    prompt:
+      'tightly coiled spring-loaded ambush silhouette hugging the lower plane with tail, horns, and blades tucked cleanly for an instant pounce',
+  },
+  coil_serpent_spiral: {
+    label: 'Xoắn ốc linh xà uyển chuyển',
+    anchor: 'low_predator_coil',
+    prompt:
+      'sinuous looping S-coil wrapping horizontally and vertically around center screen with flared fins framing every turn',
+  },
+  coil_pounce_arch: {
+    label: 'Uốn lưng vồ mồi vươn tới',
+    anchor: 'low_predator_coil',
+    prompt:
+      'dramatically arched feline/predatory pounce spine with hind limbs coiled back and fore-claws stretching forward in tension',
+  },
+  // spectral_vortex
+  vortex_rising_cyclone: {
+    label: 'Lốc xoáy cuộn đứng từ dưới lên',
+    anchor: 'spectral_vortex',
+    prompt:
+      'narrow sharp-edged spiral gale/energy cyclone swirling upward around the lower silhouette and flaring outward behind the shoulders',
+  },
+  vortex_twin_streams: {
+    label: 'Song long năng lượng quấn hai bên',
+    anchor: 'spectral_vortex',
+    prompt:
+      'two contrasting hard-edged elemental ribbons/streams spiraling asymmetrically up both left and right sides around the figure',
+  },
+  vortex_crescent_surge: {
+    label: 'Sóng trăng khuyết bùng nổ phía sau',
+    anchor: 'spectral_vortex',
+    prompt:
+      'sweeping crescent tidal surge of sharp stylized mist, embers, or astral shards bursting cleanly behind the figure',
+  },
+};
+
+export const EXPRESSION_SPECS: Record<ExpressionStyle, { label: string; prompt: string }> = {
+  aloof_regal: {
+    label: 'Lạnh lùng · Kiêu kỳ',
+    prompt:
+      'cool aloof narrow almond eyes, serene aristocratic composure, untouchable noble gaze (never big round cute anime eyes)',
+  },
+  gentle_dreamy: {
+    label: 'Dịu dàng · Mộng mơ',
+    prompt:
+      'soft wistful half-lidded gaze, gentle serene expression, poetic warmth and delicate composure',
+  },
+  fierce_battle: {
+    label: 'Uy mãnh · Chiến đấu',
+    prompt:
+      'razor-sharp fierce narrowed eyes, intense commanding battle focus, fearless determined expression',
+  },
+  mischievous_smirk: {
+    label: 'Tinh quái · Cười nhếch',
+    prompt:
+      'cunning asymmetrical smirk, gleaming sly narrowed eyes, eerie playful confidence',
+  },
+  eyes_closed_serene: {
+    label: 'Nhắm mắt · Bình thản',
+    prompt:
+      'eyes peacefully closed with delicate crisp eyelashes, serene transcendent expression untouched by chaos',
+  },
+  divine_stoic: {
+    label: 'Thần thánh · Vô cảm',
+    prompt:
+      'emotionless timeless deity expression, luminous glowing irises (or sacred core eye), absolute cosmic stillness',
+  },
+};
+
+export const POSE_ARCHETYPE_SPECS: Record<
+  PoseArchetype,
+  { label: string; group: string; prompt: string }
+> = {
+  serene_drift: {
+    label: 'Thư thái · Thả trôi',
+    group: 'Thư thái',
+    prompt:
+      'weightless reclining or lazily drifting mid-air on silk ribbons, clouds, or astral currents; gently arched relaxed torso, unhurried dreamy posture, limbs trailing effortlessly in zero gravity',
+  },
+  gentle_grace: {
+    label: 'Nhẹ nhàng · Thanh tao',
+    group: 'Nhẹ nhàng',
+    prompt:
+      'gentle poised hover or soft delicate step, subtle graceful gesture channeling a small luminous spark, petal, or energy wisp with serene flowing elegance (never stiff upright symmetry)',
+  },
+  perched_leisure: {
+    label: 'Ngồi vắt vẻo · Tựa pháp khí',
+    group: 'Thư thái',
+    prompt:
+      'casually perched or lounging effortlessly atop a giant crescent, floating crystal shard, articulated wing-frame, lantern, or coiled tail with relaxed asymmetrical dangling posture and effortless poise',
+  },
+  sovereign_command: {
+    label: 'Uy nghiêm · Hiệu lệnh',
+    group: 'Mạnh mẽ',
+    prompt:
+      'commanding elevated sovereign posture — chin slightly raised, arms/limbs/crests gracefully extended outward in a sweeping authoritative gesture directing colossal surrounding blade-wings, orbiting relics, or energy constructs, staggered mid-air stance radiating imperial dominance',
+  },
+  mighty_surge: {
+    label: 'Mạnh mẽ · Bùng nổ',
+    group: 'Mạnh mẽ',
+    prompt:
+      'explosive power-unleash stance — chest braced forward, head raised fiercely, limbs and surrounding elemental crests erupting outward in raw kinetic force and overwhelming battle energy',
+  },
+  dynamic_strike: {
+    label: 'Lao chéo · Tốc độ',
+    group: 'Mạnh mẽ',
+    prompt:
+      'high-speed diagonal lunge or mid-air sweeping dash, torso twisted sharply in forward momentum with hair, ribbons, blades, or energy wakes streaming violently behind like a comet',
+  },
+  acrobatic_twist: {
+    label: 'Xoay mình · Ngoái nhìn',
+    group: 'Nhẹ nhàng',
+    prompt:
+      'theatrical mid-air spiral S-curve twist with back partially turned and an alluring sharp over-the-shoulder glance, swirling draperies, tail, or energy ribbons coiling dynamically around the body axis',
+  },
+  sacred_meditation: {
+    label: 'Tọa thiền · Đồng tâm',
+    group: 'Thần thánh',
+    prompt:
+      'still transcendent meditative hover or balanced sacred-throne alignment centered serenely inside geometric rings or Mandala arrays, poised in timeless divine calm',
+  },
+  predator_prowl: {
+    label: 'Săn mồi · Khom thấp',
+    group: 'Chiến đấu',
+    prompt:
+      'low-slung coiled predatory crouch or ambush stance hugging the lower plane, head lowered with razor-sharp focus, claws, blades, or horns angled forward ready to strike',
+  },
+  colossus_guard: {
+    label: 'Trụ vững · Cự nhân',
+    group: 'Mạnh mẽ',
+    prompt:
+      'immovable heavyweight bastion stance anchored firmly to the ground plane with broad towering shoulders, colossal shield/armor plates, and unshakable guardian weight',
   },
 };
 
@@ -412,7 +705,7 @@ export const VIBE_SPECS: Record<VibeTone, { label: string; prompt: string }> = {
   regal_mystic: { label: 'Thần bí – Cao quý', prompt: 'regal, serene, mystical sovereign presence' },
   ethereal_dreamy: {
     label: 'Mộng ảo – Thanh tao',
-    prompt: 'ethereal, dreamy, graceful noble elegance with cool aloof narrow almond eyes, tilted 3/4 sideways glance, and poetic theatrical poise (never big round cute anime eyes)',
+    prompt: 'ethereal, dreamy, graceful noble elegance and poetic theatrical aura',
   },
   brutal_heavy: { label: 'Cuồng bạo – Nặng nề', prompt: 'overwhelming, immovable juggernaut intensity' },
   mischievous_dark: { label: 'Tinh quái – Hiểm ác', prompt: 'cunning, eerie, grinning abyssal trickster aura' },
@@ -427,8 +720,8 @@ export const TIER_BUDGET_SPECS: Record<PetTier, string> = {
   S: 'crisp S-rank fixed champion silhouette with 1 unmistakable focal motif and sleek dynamic trims; forbid giant galaxy halos',
   legendary: 'mythic sacred beast/champion with ancient rune markings and orbiting elemental motifs',
   mega: 'high-contrast combat-refined armor and sharp biological blades, fierce edge',
-  mega_s: 'wide zoomed-out grand stage composition: SMALL slender long-legged figure (~45-50% canvas height, tiny <1/12 head) dwarfed by colossal towering glossy scrollwork arching far above her head and massive horizontal hair/drapery waves spanning 3.5-4x her body width left and right (no circular back rings or busy gold trim)',
-  galaxy: 'wide zoomed-out grand stage composition: SMALL slender long-legged figure (~45-50% canvas height, tiny <1/12 head) dwarfed by colossal towering glossy scrollwork arching far above her head and massive horizontal hair/drapery waves spanning 3.5-4x her body width left and right (no circular back rings or busy gold trim)',
+  mega_s: 'wide zoomed-out grand stage composition: small core figure (~45-50% canvas height, tiny <1/12 head for humanoids) dwarfed by colossal towering fantasy crests, wings, scrollwork, or constructs arching far above and expanding 3.5-4x wider left and right (no circular back rings or busy gold trim)',
+  galaxy: 'wide zoomed-out grand stage composition: small core figure (~45-50% canvas height, tiny <1/12 head for humanoids) dwarfed by colossal towering fantasy crests, wings, scrollwork, or constructs arching far above and expanding 3.5-4x wider left and right (no circular back rings or busy gold trim)',
   galaxy_awakened: 'awakened transcendent fantasy silhouette with radiant crystalline energy fractures, expanded sweeping filigree crests, and intensified celestial star-aura',
   titan: 'heavy broad-shouldered colossus silhouette with exposed reactor core and massive geometric plates',
   ancient: 'surreal divine symmetrical/sacred geometry construct with concentric rings or celestial eyes',

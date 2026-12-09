@@ -18,24 +18,33 @@ import {
   type PetBlueprintV33,
 } from '@aetheria/asset-manifest-core';
 import {
+  ANCHOR_FORM_SPECS,
   compilePetPrompts,
   COMPOSITION_GEOMETRY_SPECS,
   CULTURAL_MOTIF_SPECS,
   DESIGN_MATERIALS,
   ELEMENT_SPECS,
   ENTITY_ARCHETYPE_SPECS,
+  EXPRESSION_SPECS,
+  EXPRESSION_STYLES,
   generateRandomMutation,
+  getAnchorFormsForSilhouette,
   MATERIAL_SPECS,
   MOTION_RIG_SPECS,
   normalizePetDesignAxes,
+  POSE_ARCHETYPES,
+  POSE_ARCHETYPE_SPECS,
   SILHOUETTE_ANCHOR_SPECS,
   SILHOUETTE_ANCHORS,
   VIBE_SPECS,
   VIBE_TONES,
+  type AnchorForm,
   type BodyPlan,
   type CompiledPromptBundle,
   type DesignMaterial,
+  type ExpressionStyle,
   type PetDesignAxes,
+  type PoseArchetype,
   type SilhouetteAnchor,
   type VibeTone,
 } from '@aetheria/pet-prompt-compiler';
@@ -123,7 +132,10 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
       cultural_motif: ['gothic_abyss', 'royal_celestial'],
       composition_geometry: 'asymmetric_dynamic',
       silhouette_anchor: 'flowing_ribbons_tails',
+      anchor_form: 'ribbons_s_curve',
       vibe: 'ethereal_dreamy',
+      pose_archetype: 'gentle_grace',
+      expression: 'gentle_dreamy',
       seed: 'Wide zoomed-out distant full-stage shot showing a SMALL slender long-legged midnight fantasy spirit placed in the lower-center (tiny head less than 1/12 of image height, entire body height only ~45-50% of the canvas), fragile 7-head proportions with cool aloof face, oversized glossy black crescent horns and bold neon-magenta crystal rose crest towering above her tiny head, gravity-defying detached floating sky-blue lined sleeves suspended by glowing stars, sleeveless dark midnight-indigo couture dress with electric-cyan inner lining and jagged petal-cut long indigo stockings, cradling a glowing flower with drifting petals, dwarfed by ONE colossal thick glossy neon-magenta curling baroque scrollwork sculpture towering far above her head and extending 4x her body width to the far left, and massive silver-white billowing hair waves + wildly flared two-tone skirt tails exploding 4x her body width to the far right, zero circular halo and zero weapon.',
     },
   },
@@ -144,11 +156,14 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
       cultural_motif: ['royal_celestial', 'cyber_mecha'],
       composition_geometry: 'asymmetric_dynamic',
       silhouette_anchor: 'winged_majesty',
-      vibe: 'ethereal_dreamy',
-      seed: 'Wide zoomed-out distant full-stage shot showing a SMALL slender long-legged cyber-celestial fantasy spirit placed in the lower-center (tiny head less than 1/12 of image height, entire body height only ~45-50% of the canvas), fragile 7-head proportions with cool aloof sideways gaze, oversized glossy midnight-obsidian crescent cyber horns fused cleanly into hair, gravity-defying detached floating sky-blue sleeves suspended by glowing prism stars, sleeveless asymmetrical midnight-indigo and pearl-white high-fashion fantasy dress with electric-cyan inner lining and jagged petal-cut long indigo stockings (clean bold 4-color cel/vector shapes, minimal gold accents), legs tilted diagonally mid-air cradling a floating glowing cyan prism blossom with drifting petals, dwarfed by colossal glossy cyan-white cyber-sculptural ribbon blade-wings towering far above her head and spanning 4x her body width left and right, zero halo ring and zero weapon.',
+      anchor_form: 'wings_floating_shards',
+      vibe: 'regal_mystic',
+      pose_archetype: 'sovereign_command',
+      expression: 'aloof_regal',
+      seed: 'Wide zoomed-out distant full-stage shot showing a SMALL slender cyber-seraph fantasy spirit placed in the lower-center (tiny head less than 1/12 of image height, entire humanoid body only ~45-50% of the canvas), fragile 7-head proportions, pale pearl-blush wind-swept hair waves, sleek crystal-prism spirit ear-fins and asymmetrical floating geometric shard crown, gravity-defying detached floating cyan-lined sleeves suspended by luminous prism nodes, sleeveless asymmetrical pearl-white and deep obsidian-indigo couture mantle with electric-cyan inner lining and sleek asymmetric thigh-high greaves (clean bold 4-color cel/vector shapes, minimal pale-gold mechanical accents), dwarfed by COLOSSAL multi-tiered cyber-mechanical crystal blade-wings, zero circular halo ring and zero handheld weapon.',
     },
     seedWithoutWings:
-      'Wide zoomed-out distant full-stage shot showing a SMALL slender long-legged cyber-celestial fantasy spirit placed in the lower-center (tiny head less than 1/12 of image height, entire body height only ~45-50% of the canvas), fragile 7-head proportions with cool aloof sideways gaze, oversized glossy midnight-obsidian crescent cyber horns fused cleanly into hair, gravity-defying detached floating sky-blue sleeves suspended by glowing prism stars, sleeveless asymmetrical midnight-indigo and pearl-white high-fashion fantasy dress with electric-cyan inner lining and jagged petal-cut long indigo stockings (clean bold 4-color cel/vector shapes, minimal gold accents), legs tilted diagonally mid-air cradling a floating glowing cyan prism blossom with drifting petals, dwarfed by ONE colossal thick glossy luminous cyan-and-white curling cyber-baroque scrollwork sculpture towering high above her tiny head and extending 4x her body width to the far left balanced by massive silver-white hair waves and wildly flared sky-blue-lined skirt tails exploding 4x her body width to the far right, zero wings, zero circular halo, and zero weapon.',
+      'Wide zoomed-out distant full-stage shot showing a SMALL slender cyber-celestial fantasy spirit placed in the lower-center (tiny head less than 1/12 of image height, entire body height only ~45-50% of the canvas), fragile 7-head proportions, oversized glossy midnight-obsidian crescent cyber horns fused cleanly into hair, gravity-defying detached floating sky-blue sleeves suspended by glowing prism stars, sleeveless asymmetrical midnight-indigo and pearl-white high-fashion fantasy dress with electric-cyan inner lining and sleek thigh-high greaves (clean bold 4-color cel/vector shapes, minimal gold accents), dwarfed by ONE colossal thick glossy luminous cyan-and-white curling cyber-baroque scrollwork sculpture balanced by massive silver-white hair waves and wildly flared sky-blue-lined tail ribbons, zero wings, zero circular halo, and zero weapon.',
   },
   {
     id: 'solar_astrolabe',
@@ -167,7 +182,10 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
       cultural_motif: ['mythic_ancient', 'royal_celestial'],
       composition_geometry: 'sacred_symmetry',
       silhouette_anchor: 'orbiting_relics',
+      anchor_form: 'relics_concentric_ring',
       vibe: 'ancient_divine',
+      pose_archetype: 'sacred_meditation',
+      expression: 'divine_stoic',
       seed: 'Thánh vật nhật luân cổ đại xoay đồng tâm với con mắt thiên cầu phát sáng ở lõi trung tâm và 6 mảnh ấn vàng kim lơ lửng đối xứng.',
     },
   },
@@ -188,7 +206,10 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
       cultural_motif: ['xuanhuan', 'tribal_primal'],
       composition_geometry: 'asymmetric_dynamic',
       silhouette_anchor: 'asymmetric_limb',
+      anchor_form: 'limb_giant_scythe',
       vibe: 'fierce_agile',
+      pose_archetype: 'predator_prowl',
+      expression: 'fierce_battle',
       seed: 'Bọ ngựa tinh thể ngọc bích rừng cổ với 1 càng lưỡi liềm khổng lồ bất đối xứng',
     },
   },
@@ -234,6 +255,7 @@ export default function PetStudio({
   const [showNegatives, setShowNegatives] = useState<boolean>(false);
   const [showDeconstructor, setShowDeconstructor] = useState<boolean>(false);
   const [seedAutoSynced, setSeedAutoSynced] = useState<boolean>(false);
+  const [activePresetId, setActivePresetId] = useState<string | null>(null);
 
   // Tab 1: Reference Deconstructor
   const [refImageDataUrl, setRefImageDataUrl] = useState<string>('');
@@ -350,19 +372,43 @@ export default function PetStudio({
     const motifLabels = nextAxes.cultural_motif
       .map((m) => CULTURAL_MOTIF_SPECS[m].label)
       .join(' × ');
-    const anchorLabel = SILHOUETTE_ANCHOR_SPECS[nextAxes.silhouette_anchor].label;
+    const anchorLabel = nextAxes.anchor_form
+      ? ANCHOR_FORM_SPECS[nextAxes.anchor_form].label
+      : SILHOUETTE_ANCHOR_SPECS[nextAxes.silhouette_anchor].label;
     const compositionLabel = COMPOSITION_GEOMETRY_SPECS[nextAxes.composition_geometry].label;
+    const poseText = nextAxes.pose_archetype
+      ? `, dáng ${POSE_ARCHETYPE_SPECS[nextAxes.pose_archetype].label}`
+      : '';
+    const expressionText = nextAxes.expression
+      ? `, biểu cảm ${EXPRESSION_SPECS[nextAxes.expression].label}`
+      : '';
     const elementLabel = ELEMENT_SPECS[nextAxes.element].label;
     const materialLabel = MATERIAL_SPECS[nextAxes.material].label;
-    return `Thực thể hệ ${elementLabel} thuộc nhóm ${archetypeLabel} (${materialLabel}), phối phong cách ${motifLabels}, bố cục ${compositionLabel} và điểm nhấn ${anchorLabel}.`;
+    return `Thực thể hệ ${elementLabel} thuộc nhóm ${archetypeLabel} (${materialLabel})${poseText}${expressionText}, phối phong cách ${motifLabels}, bố cục ${compositionLabel} và hình thái ${anchorLabel}.`;
   }
 
   function updateAxes(patch: Partial<PetDesignAxes>): void {
     setApiCompiled(null);
     setAxes((prev) => {
       const merged = { ...prev, ...patch };
+      if (patch.silhouette_anchor !== undefined && patch.anchor_form === undefined) {
+        const validForms = getAnchorFormsForSilhouette(patch.silhouette_anchor);
+        if (merged.anchor_form && !validForms.includes(merged.anchor_form)) {
+          merged.anchor_form = undefined;
+        }
+      }
       if (patch.seed === undefined && seedAutoSynced) {
         return { ...merged, seed: buildAutoSyncedSeed(merged) };
+      }
+      if (patch.seed === undefined && patch.silhouette_anchor !== undefined && activePresetId) {
+        const preset = FANTASY_PRESETS.find((p) => p.id === activePresetId);
+        if (preset) {
+          const syncedSeed =
+            patch.silhouette_anchor === 'winged_majesty'
+              ? preset.axes.seed
+              : (preset.seedWithoutWings ?? preset.axes.seed);
+          return { ...merged, seed: syncedSeed };
+        }
       }
       return merged;
     });
@@ -372,6 +418,7 @@ export default function PetStudio({
     setSelectedPetKey(key);
     setApiCompiled(null);
     setSeedAutoSynced(false);
+    setActivePresetId(null);
     const match = localPets.find((p) => p.asset_key === key);
     if (match?.blueprint) {
       setPetId(match.asset_key);
@@ -405,11 +452,20 @@ export default function PetStudio({
     const safeAnchor: SilhouetteAnchor = wingBlocked
       ? 'flowing_ribbons_tails'
       : preset.axes.silhouette_anchor;
+    const safeAnchorForm: AnchorForm | undefined = wingBlocked
+      ? 'ribbons_s_curve'
+      : preset.axes.anchor_form;
     const nextSeed =
       wingBlocked && preset.seedWithoutWings ? preset.seedWithoutWings : preset.axes.seed;
     setApiCompiled(null);
     setSeedAutoSynced(false);
-    setAxes({ ...preset.axes, silhouette_anchor: safeAnchor, seed: nextSeed });
+    setActivePresetId(preset.id);
+    setAxes({
+      ...preset.axes,
+      silhouette_anchor: safeAnchor,
+      anchor_form: safeAnchorForm,
+      seed: nextSeed,
+    });
     setPetId(preset.petId);
     setPetName(preset.petName);
     setAttackStyle(preset.attackStyle);
@@ -452,6 +508,7 @@ export default function PetStudio({
     const mutation = generateRandomMutation(overview?.wing_quota?.ratioPercent ?? 0);
     setApiCompiled(null);
     setSeedAutoSynced(true);
+    setActivePresetId(null);
     setAxes(mutation.axes);
     setPetId(mutation.suggestedPetId);
     setPetName(mutation.suggestedPetName);
@@ -514,6 +571,7 @@ export default function PetStudio({
       }
       setApiCompiled(null);
       setSeedAutoSynced(false);
+      setActivePresetId(null);
       setAxes(data.axes);
       if (data.suggestedPetId) setPetId(data.suggestedPetId);
       if (data.suggestedPetName) setPetName(data.suggestedPetName);
@@ -1220,6 +1278,36 @@ export default function PetStudio({
                   </div>
 
                   <div className="chip-group-label">
+                    <span>Hình Thái Điểm Neo (Anchor Form · Động theo Điểm Neo)</span>
+                    <span className="sample-status fresh">
+                      {axes.anchor_form
+                        ? ANCHOR_FORM_SPECS[axes.anchor_form].label
+                        : 'Tự động'}
+                    </span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Anchor Form">
+                    <button
+                      type="button"
+                      aria-pressed={!axes.anchor_form}
+                      className={`choice-chip ${!axes.anchor_form ? 'selected' : ''}`}
+                      onClick={() => updateAxes({ anchor_form: undefined })}
+                    >
+                      ✦ Tự động
+                    </button>
+                    {getAnchorFormsForSilhouette(axes.silhouette_anchor).map((form: AnchorForm) => (
+                      <button
+                        key={form}
+                        type="button"
+                        aria-pressed={axes.anchor_form === form}
+                        className={`choice-chip ${axes.anchor_form === form ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ anchor_form: form })}
+                      >
+                        {ANCHOR_FORM_SPECS[form].label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
                     <span>Khí Chất &amp; Thần Thái (Vibe Tone)</span>
                   </div>
                   <div className="chip-grid" role="group" aria-label="Vibe Tone">
@@ -1232,6 +1320,66 @@ export default function PetStudio({
                         onClick={() => updateAxes({ vibe })}
                       >
                         {VIBE_SPECS[vibe].label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Tư Thế &amp; Ngôn Ngữ Cơ Thể (Pose Archetype · 10 Khuôn Dáng)</span>
+                    <span className="sample-status fresh">
+                      {displayedCompiled?.poseArchetype
+                        ? POSE_ARCHETYPE_SPECS[displayedCompiled.poseArchetype].label
+                        : 'Tự động'}
+                    </span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Pose Archetype">
+                    <button
+                      type="button"
+                      aria-pressed={!axes.pose_archetype}
+                      className={`choice-chip ${!axes.pose_archetype ? 'selected' : ''}`}
+                      onClick={() => updateAxes({ pose_archetype: undefined })}
+                    >
+                      ✦ Tự động theo Khung &amp; Khí chất
+                    </button>
+                    {POSE_ARCHETYPES.map((pose: PoseArchetype) => (
+                      <button
+                        key={pose}
+                        type="button"
+                        aria-pressed={axes.pose_archetype === pose}
+                        className={`choice-chip ${axes.pose_archetype === pose ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ pose_archetype: pose })}
+                      >
+                        {POSE_ARCHETYPE_SPECS[pose].label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Biểu Cảm &amp; Ánh Mắt (Expression · 6 Sắc Thái)</span>
+                    <span className="sample-status fresh">
+                      {displayedCompiled?.expressionStyle
+                        ? EXPRESSION_SPECS[displayedCompiled.expressionStyle].label
+                        : 'Tự động'}
+                    </span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Expression Style">
+                    <button
+                      type="button"
+                      aria-pressed={!axes.expression}
+                      className={`choice-chip ${!axes.expression ? 'selected' : ''}`}
+                      onClick={() => updateAxes({ expression: undefined })}
+                    >
+                      ✦ Tự động theo Khí chất
+                    </button>
+                    {EXPRESSION_STYLES.map((expr: ExpressionStyle) => (
+                      <button
+                        key={expr}
+                        type="button"
+                        aria-pressed={axes.expression === expr}
+                        className={`choice-chip ${axes.expression === expr ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ expression: expr })}
+                      >
+                        {EXPRESSION_SPECS[expr].label}
                       </button>
                     ))}
                   </div>
@@ -1251,6 +1399,7 @@ export default function PetStudio({
                       value={axes.seed}
                       onChange={(e) => {
                         setSeedAutoSynced(false);
+                        setActivePresetId(null);
                         updateAxes({ seed: e.target.value });
                       }}
                     />

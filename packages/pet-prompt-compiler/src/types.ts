@@ -71,6 +71,63 @@ export const VIBE_TONES = [
 ] as const;
 export type VibeTone = (typeof VIBE_TONES)[number];
 
+export const POSE_ARCHETYPES = [
+  'serene_drift',
+  'gentle_grace',
+  'perched_leisure',
+  'sovereign_command',
+  'mighty_surge',
+  'dynamic_strike',
+  'acrobatic_twist',
+  'sacred_meditation',
+  'predator_prowl',
+  'colossus_guard',
+] as const;
+export type PoseArchetype = (typeof POSE_ARCHETYPES)[number];
+
+export const EXPRESSION_STYLES = [
+  'aloof_regal',
+  'gentle_dreamy',
+  'fierce_battle',
+  'mischievous_smirk',
+  'eyes_closed_serene',
+  'divine_stoic',
+] as const;
+export type ExpressionStyle = (typeof EXPRESSION_STYLES)[number];
+
+export const ANCHOR_FORMS = [
+  // winged_majesty
+  'wings_wide_spread',
+  'wings_mantle_wrap',
+  'wings_asymmetric_pair',
+  'wings_floating_shards',
+  // flowing_ribbons_tails
+  'ribbons_s_curve',
+  'ribbons_wide_fan',
+  'ribbons_crown_arch',
+  // orbiting_relics
+  'relics_concentric_ring',
+  'relics_blade_fan',
+  'relics_hanging_chains',
+  // oversized_weapon
+  'weapon_back_cross',
+  'weapon_planted_ground',
+  'weapon_forward_sweep',
+  // asymmetric_limb
+  'limb_giant_scythe',
+  'limb_colossal_gauntlet',
+  'limb_spectral_arm',
+  // low_predator_coil
+  'coil_tight_ambush',
+  'coil_serpent_spiral',
+  'coil_pounce_arch',
+  // spectral_vortex
+  'vortex_rising_cyclone',
+  'vortex_twin_streams',
+  'vortex_crescent_surge',
+] as const;
+export type AnchorForm = (typeof ANCHOR_FORMS)[number];
+
 export interface PetDesignAxes {
   element: PetElement;
   tier: PetTier;
@@ -80,7 +137,10 @@ export interface PetDesignAxes {
   cultural_motif: CulturalMotif[];
   composition_geometry: CompositionGeometry;
   silhouette_anchor: SilhouetteAnchor;
+  anchor_form?: AnchorForm;
   vibe: VibeTone;
+  pose_archetype?: PoseArchetype;
+  expression?: ExpressionStyle;
   seed: string;
   body_plan?: BodyPlan;
 }
@@ -95,7 +155,10 @@ export interface PetDesignAxesInput {
   composition_geometry?: CompositionGeometry;
   body_plan?: BodyPlan;
   silhouette_anchor: SilhouetteAnchor;
+  anchor_form?: AnchorForm;
   vibe: VibeTone;
+  pose_archetype?: PoseArchetype;
+  expression?: ExpressionStyle;
   seed: string;
 }
 
@@ -144,6 +207,9 @@ export interface CompiledPromptBundle {
   motionRig: MotionRig;
   culturalMotifs: CulturalMotif[];
   compositionGeometry: CompositionGeometry;
+  poseArchetype: PoseArchetype;
+  expressionStyle: ExpressionStyle;
+  anchorForm: AnchorForm | null;
   motionPreset: string;
   tierBudgetSummary: string;
   elementMaterialBlend: string;
