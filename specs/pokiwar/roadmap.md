@@ -17,7 +17,7 @@ Dự án được tổ chức xoay quanh 6 nhóm hạng mục bắt buộc để
 | 3 | **Art & Animation Pipeline** | Bộ khung chuyển động tách lớp chuẩn hóa (Idle nhịp thở/lơ lửng, Attack, Cast, Hit, Faint) + kho VFX dùng chung theo 5 hệ Ngũ Hành + Cut-in Thẻ Bài | Pet luôn có nhịp thở khi chờ lượt; kỹ năng mãn nhãn nhờ Cut-in + VFX dùng chung theo hệ thay vì vẽ hoạt ảnh tay riêng cho từng Pet. |
 | 4 | **Content, Economy & Progression** | `packages/pokiwar-catalog` (data-driven JSON + schema validator) & `crates/pokiwar-balance-sim` (AI vs AI headless simulator) | Ma trận khắc chế Ngũ Hành, bậc Pet (Cơ bản → S → Mega → Galaxy/Titan), tiến hóa/đột phá, mảnh trùng, Thẻ Bài, Tinh cầu, Đá Ngũ Hành, Linh Thể, Hồn Hộ Vệ; kiểm soát lạm phát bằng simulator. |
 | 5 | **Game Modes & Backend Authority** | `apps/game-runtime` + `apps/platform-api` (WebSocket Stateful Room / Actor + PostgreSQL) dùng lại chính `crates/pokiwar-combat-core` | PvE Tinh cầu + bắt Pet hoang dã trong trận + Boss đa pha + PvP 1v1 Xếp hạng Authoritative Server (client chỉ gửi tọa độ hoán đổi / slot thẻ, server trả `BattleEvent[]`). |
-| 6 | **Meta, Social & Virtual Life** | Các gói thế giới & xã hội hiện có trong repo (chỉ mở khóa lại ở Giai đoạn 4 sau khi PvE & PvP 1v1 ổn định) | Là lớp cộng hưởng bọc ngoài lõi chiến đấu, không làm phân tán hay phình phạm vi khi lõi combat chưa hoàn hảo. |
+| 6 | **Meta & Social Worlds** | Các gói thế giới & xã hội hiện có trong repo (chỉ mở khóa lại ở Giai đoạn 4 sau khi PvE & PvP 1v1 ổn định) | Là lớp cộng hưởng bọc ngoài lõi chiến đấu, không làm phân tán hay phình phạm vi khi lõi combat chưa hoàn hảo. |
 
 ---
 
@@ -32,7 +32,7 @@ Dự án được tổ chức xoay quanh 6 nhóm hạng mục bắt buộc để
 
 ### 2.2. Danh sách ĐÓNG BĂNG (FROZEN — Không phát triển cho đến Cổng Giai đoạn 4)
 Các module dưới đây được **giữ nguyên trong repo** (không xóa, không phá vỡ CI/migration lịch sử) nhưng bị **đóng băng phát triển** trong suốt Giai đoạn 0 → 3:
-- Toàn bộ thế giới Virtual Life: `packages/deadline-world`, `packages/lantern-lodge-world`, `packages/library-world`, `packages/lounge-world`, `packages/maid-world`, `packages/park-world`, `packages/restaurant-world`.
+- Toàn bộ thế giới xã hội (Social Worlds): `packages/deadline-world`, `packages/lantern-lodge-world`, `packages/library-world`, `packages/lounge-world`, `packages/maid-world`, `packages/park-world`, `packages/restaurant-world`.
 - Các route mạng xã hội, avatar 3D/phòng 3D, hẹn hò/dating trong `apps/portal-web` (`features/appearance`, `features/character`, `features/city`, `features/dating`, `features/hospitality`, `apps/portal-web/app/worlds/*`).
 - Client gốc `apps/unity-client` (giữ làm tài liệu/kiểm chuẩn native lịch sử; không thêm tính năng Pokiwar mới vào Unity trước khi Web Golden Vertical Slice vượt cổng GĐ1–2).
 - Hệ thống 19 nguyên tố / 240 draft / co-op 4 chỗ cũ trong `crates/aetheria-pet-arena` (giữ nguyên để bảo toàn khả năng tương thích migration & check cũ, không mở rộng thêm).
@@ -104,8 +104,8 @@ apps/platform-api/                 # [GĐ3-4] Lưu tài khoản, kho Pet, Tinh c
 - **Phạm vi**: Bản đồ 3 Tinh cầu đầu tiên (15–20 ải + 3 Boss cuối tinh cầu); cơ chế dùng Tinh cầu bắt Pet hoang dã ngay trong trận (tỉ lệ tăng theo HP địch thấp); kho Pet, Đá Ngũ Hành, tiến hóa bậc cao, lắp/nâng cấp Thẻ Bài, xử lý mảnh Pet trùng; nối `game-server` lưu tiến trình & xác thực vượt ải.
 - **Cổng kiểm duyệt GĐ3 (Gate 3)**: Vòng lặp cày ải → bắt Pet → nâng cấp/tiến hóa → đánh Boss 3 Tinh cầu chạy ổn định qua server có kiểm chứng trạng thái, dữ liệu lưu bền vững qua PostgreSQL.
 
-### Giai đoạn 4: Đấu trường PvP Authoritative & Mở khóa Virtual Life (4–8 tuần)
-- **Phạm vi**: Đưa `pokiwar-combat-core` chạy chế độ Authoritative Room qua WebSocket cho PvP 1v1 Xếp hạng (client chỉ gửi tọa độ hoán đổi hoặc lệnh thẻ bài, server phát `BattleEvent[]` cho cả 2 máy). Sau khi PvE & PvP 1v1 ổn định và có phản hồi chơi thử tích cực, mở khóa lại lớp Virtual Life (thời trang, phòng trưng bày Pet, Boss khung giờ vàng, 3v3/5v5).
+### Giai đoạn 4: Đấu trường PvP Authoritative & Mở khóa Social Worlds (4–8 tuần)
+- **Phạm vi**: Đưa `pokiwar-combat-core` chạy chế độ Authoritative Room qua WebSocket cho PvP 1v1 Xếp hạng (client chỉ gửi tọa độ hoán đổi hoặc lệnh thẻ bài, server phát `BattleEvent[]` cho cả 2 máy). Sau khi PvE & PvP 1v1 ổn định và có phản hồi chơi thử tích cực, mở khóa lại lớp Social Worlds (thời trang, phòng trưng bày Pet, Boss khung giờ vàng, 3v3/5v5).
 - **Cổng kiểm duyệt GĐ4 (Gate 4)**: PvP 1v1 không thể gian lận trạng thái bàn cờ/sát thương từ client, đồng bộ diễn hoạt 2 máy khớp 100%, reconnect không mất trận.
 
 ---
