@@ -219,7 +219,7 @@ export function compilePetPrompts(
     attackStyle === 'ranged';
 
   const effectiveNegativePrompt = isUnarmedLevitation
-    ? `${negativePrompt}, no handheld sword, no spear, no halberd, no bulky medieval knight armor, no symmetrical circular halo ring behind head, no traditional Xianxia robe, no busy gold trim clutter, no big round anime head`
+    ? `${negativePrompt}, no handheld sword, no spear, no halberd, no bulky medieval knight armor, no symmetrical circular halo ring behind head, no traditional Xianxia robe, no busy gold trim clutter, no big round anime head, no close-up portrait, no giant human figure filling the frame`
     : negativePrompt;
 
   const needsBackAura = [
@@ -244,7 +244,7 @@ export function compilePetPrompts(
     `Silhouette Focus: ${anchorSpec.prompt}.`,
     ...(isUnarmedLevitation
       ? [
-          'Hand & Pose Direction: strictly unarmed theatrical 3/4 side-tilted levitating poise (small head gently tilted looking sideways, slender legs tucked/pointed diagonally in stylized high-contrast stockings/heels, delicate hands cradling a floating luminous elemental blossom/prism with drifting glowing petals — zero handheld weapon, zero upright front-facing stance).',
+          'Camera Scale & Pose: wide zoomed-out distant shot — render the slender long-legged figure SMALL in the center-lower middle (tiny head < 1/12 image height, full slender body only ~45-50% of canvas height, never filling 70%+ of height); head gently tilted looking sideways, slender legs tucked/pointed diagonally in stylized high-contrast stockings/heels, delicate hands cradling a floating luminous blossom/prism while colossal fantasy structures tower high above her head and explode wide to both sides — zero handheld weapon, zero upright front-facing stance.',
         ]
       : []),
     `Tier Design Budget (${axes.tier}): ${tierBudgetSummary}.`,

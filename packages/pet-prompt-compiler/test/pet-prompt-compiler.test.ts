@@ -224,13 +224,14 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     );
 
     const concept = galaxyBundle.prompts['01_concept.txt'];
+    expect(concept).toContain('wide zoomed-out');
+    expect(concept).toContain('1/12');
+    expect(concept).toContain('45-50%');
     expect(concept).toContain('6.5-7 head');
-    expect(concept).toContain('30%');
-    expect(concept).toContain('70-75%');
     expect(concept).toContain('cel/vector');
-    expect(concept).toContain('Hand & Pose Direction: strictly unarmed theatrical 3/4 side-tilted levitating poise');
+    expect(concept).toContain('Camera Scale & Pose: wide zoomed-out distant shot');
+    expect(concept).toContain('no close-up portrait, no giant human figure filling the frame');
     expect(concept).toContain('no symmetrical circular halo ring behind head');
-    expect(concept).toContain('no traditional Xianxia robe');
     expect(concept).toContain('no busy gold trim clutter');
     expect(concept).not.toContain('oversized weapon');
     expect(concept).not.toContain('halberd/scepter');

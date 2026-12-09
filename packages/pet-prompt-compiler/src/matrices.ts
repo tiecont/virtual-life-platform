@@ -189,7 +189,7 @@ export const ENTITY_ARCHETYPE_SPECS: Record<
   },
   humanoid_avatar: {
     label: 'Nhân Hình / Thần Chiến / Tiên Linh',
-    prompt: 'high-fashion 2D Flash/manhua fantasy spirit deity (slender 6.5-7 head tall fragile-elegant proportions, tiny refined head, narrow delicate shoulders, cool aloof almond eyes — never big-headed round-faced generic anime or armored human soldier): delicate core figure (~25-30% of visual footprint) enveloped by a wide horizontal-sweeping surreal fantasy macro-silhouette (~70-75% of visual mass) featuring colossal thick glossy baroque scrollwork/energy structures, impossibly wide billowing hair waves, gravity-defying detached sleeves or impossible fantasy couture, and oversized non-human horns/crests',
+    prompt: 'wide zoomed-out full-stage Pokiwar/AoQi fantasy spirit sprite: the slender long-legged 6.5-7 head humanoid figure herself is drawn SMALL and delicate in the lower-center of the canvas (tiny refined head occupying less than 1/12 of the image height, narrow delicate waist and long slender legs intact, entire human body height only ~45-50% of the canvas), dwarfed like a small jewel at the center of colossal surrounding fantasy structures — oversized horns/scrollwork towering high ABOVE her tiny head, and enormous billowing hair waves, gravity-defying detached sleeves, and jagged layered drapery exploding 3.5-4x wider than her body to the far left and far right (never a large close-up human portrait filling 70%+ of the height)',
   },
   elemental_cosmic: {
     label: 'Thực Thể Nguyên Tố / Hư Không',
@@ -382,7 +382,7 @@ export const SILHOUETTE_ANCHOR_SPECS: Record<
   },
   flowing_ribbons_tails: {
     label: 'Dải lụa dài / Đa đuôi uốn chữ S',
-    prompt: 'bold wide horizontal asymmetrical macro-silhouette (1.3x wider than tall) anchored by ONE colossal thick glossy baroque scrollwork/crystal-ribbon sculpture sweeping dramatically huge on one side (3x thicker than the figure torso), balanced by massive horizontal billowing hair waves and jagged wind-swept asymmetrical drapery shooting toward the opposite side, plus sparse bold accent ribbons and minimal star-crystal pendants (strong Big-Medium-Small graphic shape hierarchy, strictly no symmetrical halo ring or busy tiny bead chains everywhere)',
+    prompt: 'wide zoomed-out horizontal macro-composition where the small slender figure is dwarfed by colossal surrounding fantasy forms: ONE giant thick glossy curling baroque scrollwork sculpture towering high above her tiny head and sweeping 3.5-4x wider than her torso to the far LEFT, balanced by impossibly enormous billowing hair waves and wildly flared two-tone skirt hems sweeping 3.5-4x wider to the far RIGHT, plus bold graphic ribbons looping across the front (massive Big-Medium-Small graphic contrast, strictly no symmetrical circular halo ring or close-up portrait framing)',
     hasWings: false,
   },
   orbiting_relics: {
@@ -427,8 +427,8 @@ export const TIER_BUDGET_SPECS: Record<PetTier, string> = {
   S: 'crisp S-rank fixed champion silhouette with 1 unmistakable focal motif and sleek dynamic trims; forbid giant galaxy halos',
   legendary: 'mythic sacred beast/champion with ancient rune markings and orbiting elemental motifs',
   mega: 'high-contrast combat-refined armor and sharp biological blades, fierce edge',
-  mega_s: '25-30% slender core / 70-75% wide horizontal surreal fantasy macro-silhouette with colossal thick glossy scrollwork sculpture, massive sweeping hair waves, and gravity-defying asymmetric two-tone drapery',
-  galaxy: '25-30% slender core / 70-75% wide horizontal surreal cosmic-fantasy macro-silhouette with ONE colossal glossy ornamental scrollwork crest (3x torso width), sweeping billowing hair, and gravity-defying asymmetric two-tone couture (no circular back rings or busy gold trim)',
+  mega_s: 'wide zoomed-out grand stage composition: SMALL slender long-legged figure (~45-50% canvas height, tiny <1/12 head) dwarfed by colossal towering glossy scrollwork arching far above her head and massive horizontal hair/drapery waves spanning 3.5-4x her body width left and right (no circular back rings or busy gold trim)',
+  galaxy: 'wide zoomed-out grand stage composition: SMALL slender long-legged figure (~45-50% canvas height, tiny <1/12 head) dwarfed by colossal towering glossy scrollwork arching far above her head and massive horizontal hair/drapery waves spanning 3.5-4x her body width left and right (no circular back rings or busy gold trim)',
   galaxy_awakened: 'awakened transcendent fantasy silhouette with radiant crystalline energy fractures, expanded sweeping filigree crests, and intensified celestial star-aura',
   titan: 'heavy broad-shouldered colossus silhouette with exposed reactor core and massive geometric plates',
   ancient: 'surreal divine symmetrical/sacred geometry construct with concentric rings or celestial eyes',
