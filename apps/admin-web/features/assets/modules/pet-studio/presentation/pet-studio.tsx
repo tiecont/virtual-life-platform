@@ -4,17 +4,30 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ALL_PET_TIERS,
+  COMPOSITION_GEOMETRIES,
+  CULTURAL_MOTIFS,
+  ENTITY_ARCHETYPES,
   isFixedLegendaryTier,
+  MOTION_RIGS,
   PET_ELEMENTS,
-  validatePetBlueprintV32,
+  validatePetBlueprintV33,
+  type CompositionGeometry,
+  type CulturalMotif,
   type EngineCapabilities,
-  type PetBlueprintV32,
+  type EntityArchetype,
+  type MotionRig,
+  type PetBlueprintV33,
   type PetElement,
   type PetTier,
 } from '@aetheria/asset-manifest-core';
 import {
-  BODY_PLANS,
+  COMPOSITION_GEOMETRY_SPECS,
+  CULTURAL_MOTIF_SPECS,
   DESIGN_MATERIALS,
+  ENTITY_ARCHETYPE_SPECS,
+  generateRandomMutation,
+  MOTION_RIG_SPECS,
+  normalizePetDesignAxes,
   SILHOUETTE_ANCHORS,
   VIBE_TONES,
   type BodyPlan,
@@ -82,12 +95,15 @@ export default function PetStudio({
   const [registries, setRegistries] = useState<EngineCapabilities | null>(null);
   const [selectedPetKey, setSelectedPetKey] = useState<string>(initialPetKey ?? '');
 
-  // Tab 1: 7-Axis Concept & Prompt Compiler
+  // Tab 1: SOP v3.3 Open Combinatorial Fantasy Axes & Prompt Compiler
   const [axes, setAxes] = useState<PetDesignAxes>({
     element: 'wood',
     tier: 'S',
     material: 'crystal',
-    body_plan: 'insectoid_armored',
+    entity_archetype: 'beast_mythic',
+    motion_rig: 'grounded_agile',
+    cultural_motif: ['xuanhuan', 'tribal_primal'],
+    composition_geometry: 'asymmetric_dynamic',
     silhouette_anchor: 'asymmetric_limb',
     vibe: 'fierce_agile',
     seed: 'Crystal forest mantis with emerald scythe limbs',
@@ -102,6 +118,15 @@ export default function PetStudio({
   const [compiled, setCompiled] = useState<CompiledPromptBundle | null>(null);
   const [activePromptTab, setActivePromptTab] = useState<keyof CompiledPromptBundle['prompts']>('01_concept.txt');
 
+  // Tab 1: Reference Deconstructor (local-only Vision LLM DNA extractor)
+  const [refImageDataUrl, setRefImageDataUrl] = useState<string>('');
+  const [refMimeType, setRefMimeType] = useState<string>('image/png');
+  const [refFileName, setRefFileName] = useState<string>('');
+  const [refHint, setRefHint] = useState<string>('');
+  const [refDragActive, setRefDragActive] = useState<boolean>(false);
+  const [refAnalysisMessage, setRefAnalysisMessage] = useState<string>('');
+  const [refErrorMessage, setRefErrorMessage] = useState<string>('');
+
   // Tab 2: Raw image/audio previews (in-memory only until uploaded to R2 + .asset-cache)
   const [pendingRaw, setPendingRaw] = useState<Record<string, RawUploadEntry & { dataUrl: string }>>({});
   const [audioMetrics, setAudioMetrics] = useState<Record<string, { durationSec: number }>>({});
@@ -109,7 +134,7 @@ export default function PetStudio({
   const audioBuffersRef = useRef<Record<string, AudioBuffer>>({});
 
   // Tab 3: Blueprint JSON Editor
-  const [blueprint, setBlueprint] = useState<PetBlueprintV32 | null>(null);
+  const [blueprint, setBlueprint] = useState<PetBlueprintV33 | null>(null);
 
   // Tab 4: Build SSE, 7-Button Sandbox & Publish
   const [buildLogs, setBuildLogs] = useState<string[]>([]);
@@ -142,15 +167,22 @@ export default function PetStudio({
         setSelectedPetKey(target.asset_key);
         setPetId(target.asset_key);
         setPetName(target.blueprint.pet.name);
-        setAxes({
-          element: target.blueprint.pet.design_axes.element,
-          tier: target.blueprint.pet.design_axes.tier,
-          material: target.blueprint.pet.design_axes.material as DesignMaterial,
-          body_plan: target.blueprint.pet.design_axes.body_plan as BodyPlan,
-          silhouette_anchor: target.blueprint.pet.design_axes.silhouette_anchor as SilhouetteAnchor,
-          vibe: target.blueprint.pet.design_axes.vibe as VibeTone,
-          seed: target.blueprint.pet.design_axes.seed,
-        });
+        setAxes(
+          normalizePetDesignAxes({
+            element: target.blueprint.pet.design_axes.element,
+            tier: target.blueprint.pet.design_axes.tier,
+            material: target.blueprint.pet.design_axes.material as DesignMaterial,
+            entity_archetype: target.blueprint.pet.design_axes.entity_archetype,
+            motion_rig:
+              target.blueprint.pet.design_axes.motion_rig ?? target.blueprint.choreography.motion_rig,
+            cultural_motif: target.blueprint.pet.design_axes.cultural_motif,
+            composition_geometry: target.blueprint.pet.design_axes.composition_geometry,
+            body_plan: target.blueprint.pet.design_axes.body_plan as BodyPlan | undefined,
+            silhouette_anchor: target.blueprint.pet.design_axes.silhouette_anchor as SilhouetteAnchor,
+            vibe: target.blueprint.pet.design_axes.vibe as VibeTone,
+            seed: target.blueprint.pet.design_axes.seed,
+          }),
+        );
         setAttackStyle(target.blueprint.pet.attack_style);
         setBlueprint(target.blueprint);
       }
@@ -182,19 +214,130 @@ export default function PetStudio({
     if (match?.blueprint) {
       setPetId(match.asset_key);
       setPetName(match.blueprint.pet.name);
-      setAxes({
-        element: match.blueprint.pet.design_axes.element,
-        tier: match.blueprint.pet.design_axes.tier,
-        material: match.blueprint.pet.design_axes.material as DesignMaterial,
-        body_plan: match.blueprint.pet.design_axes.body_plan as BodyPlan,
-        silhouette_anchor: match.blueprint.pet.design_axes.silhouette_anchor as SilhouetteAnchor,
-        vibe: match.blueprint.pet.design_axes.vibe as VibeTone,
-        seed: match.blueprint.pet.design_axes.seed,
-      });
+      setAxes(
+        normalizePetDesignAxes({
+          element: match.blueprint.pet.design_axes.element,
+          tier: match.blueprint.pet.design_axes.tier,
+          material: match.blueprint.pet.design_axes.material as DesignMaterial,
+          entity_archetype: match.blueprint.pet.design_axes.entity_archetype,
+          motion_rig:
+            match.blueprint.pet.design_axes.motion_rig ?? match.blueprint.choreography.motion_rig,
+          cultural_motif: match.blueprint.pet.design_axes.cultural_motif,
+          composition_geometry: match.blueprint.pet.design_axes.composition_geometry,
+          body_plan: match.blueprint.pet.design_axes.body_plan as BodyPlan | undefined,
+          silhouette_anchor: match.blueprint.pet.design_axes.silhouette_anchor as SilhouetteAnchor,
+          vibe: match.blueprint.pet.design_axes.vibe as VibeTone,
+          seed: match.blueprint.pet.design_axes.seed,
+        }),
+      );
       setAttackStyle(match.blueprint.pet.attack_style);
       setBlueprint(match.blueprint);
       setPendingRaw({});
       setStatusMessage(`Selected ${match.asset_key}`);
+    }
+  }
+
+  function toggleCulturalMotif(motif: CulturalMotif): void {
+    const selected = axes.cultural_motif.includes(motif);
+    if (selected) {
+      if (axes.cultural_motif.length <= 1) {
+        setStatusMessage('Bắt buộc chọn ít nhất 1 Cultural Motif.');
+        return;
+      }
+      setAxes({
+        ...axes,
+        cultural_motif: axes.cultural_motif.filter((m) => m !== motif),
+      });
+      return;
+    }
+    if (axes.cultural_motif.length >= 2) {
+      setStatusMessage('Tối đa phối 2 Cultural Motif cùng lúc (bỏ chọn 1 motif trước).');
+      return;
+    }
+    setAxes({
+      ...axes,
+      cultural_motif: [...axes.cultural_motif, motif],
+    });
+  }
+
+  function handleRandomMutation(): void {
+    const mutation = generateRandomMutation(overview?.wing_quota?.ratioPercent ?? 0);
+    setAxes(mutation.axes);
+    setPetId(mutation.suggestedPetId);
+    setPetName(mutation.suggestedPetName);
+    setAttackStyle(mutation.attackStyle);
+    setSkillName(mutation.skillName);
+    setSkillDescription(mutation.skillDescription);
+    setCompiled(null);
+    setStatusMessage(`Random Mutation: ${mutation.mutationRationale}`);
+  }
+
+  async function handleSelectReferenceFile(file: File | null): Promise<void> {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setRefErrorMessage('Vui lòng chọn file ảnh PNG, JPEG hoặc WebP.');
+      return;
+    }
+    const dataUrl = await readFileAsDataUrl(file);
+    setRefImageDataUrl(dataUrl);
+    setRefMimeType(file.type || 'image/png');
+    setRefFileName(file.name);
+    setRefErrorMessage('');
+    setRefAnalysisMessage('');
+  }
+
+  async function handleDeconstructReference(): Promise<void> {
+    if (!refImageDataUrl) {
+      setRefErrorMessage('Kéo-thả hoặc chọn 1 ảnh tham khảo trước khi bóc tách DNA.');
+      return;
+    }
+    setBusy(true);
+    setRefErrorMessage('');
+    setRefAnalysisMessage('');
+    try {
+      const res = await fetch('/api/admin/pet-studio/deconstruct-reference', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          imageBase64: refImageDataUrl,
+          mimeType: refMimeType,
+          hint: refHint.trim() || undefined,
+          currentWingRatio: overview?.wing_quota?.ratioPercent ?? 0,
+        }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        message?: string;
+        provider?: string;
+        model?: string;
+        axes?: PetDesignAxes;
+        attackStyle?: 'melee' | 'ranged';
+        suggestedPetId?: string;
+        suggestedPetName?: string;
+        analysisNotes?: string;
+        ipSafetyNotice?: string;
+      };
+      if (!res.ok || !data.ok || !data.axes) {
+        const msg = data.message ?? `Reference Deconstructor failed (${res.status})`;
+        setRefErrorMessage(msg);
+        setStatusMessage(msg);
+        return;
+      }
+      setAxes(data.axes);
+      if (data.suggestedPetId) setPetId(data.suggestedPetId);
+      if (data.suggestedPetName) setPetName(data.suggestedPetName);
+      if (data.attackStyle) setAttackStyle(data.attackStyle);
+      setCompiled(null);
+      const summary = `${data.ipSafetyNotice ?? ''} [${data.provider}/${data.model}] ${data.analysisNotes ?? ''}`.trim();
+      setRefAnalysisMessage(summary);
+      setStatusMessage(summary);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Reference Deconstructor failed';
+      setRefErrorMessage(msg);
+      setStatusMessage(msg);
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -407,7 +550,7 @@ export default function PetStudio({
   }
 
   const blueprintCheck = useMemo(
-    () => (blueprint ? validatePetBlueprintV32(blueprint) : null),
+    () => (blueprint ? validatePetBlueprintV33(blueprint) : null),
     [blueprint],
   );
 
@@ -427,7 +570,8 @@ export default function PetStudio({
           A
         </span>
         <span>
-          AETHERIA: SOULBOUND <span className="brand-subtitle">Pet Production Studio (SOP v3.2)</span>
+          AETHERIA: SOULBOUND{' '}
+          <span className="brand-subtitle">Pet Production Studio (SOP v3.3 · Open Combinatorial)</span>
         </span>
         <span className={`sop-mode-badge ${mode === 'production' ? 'prod' : 'local'}`}>
           {mode === 'production' ? 'PRODUCTION LOCKED' : 'LOCAL STUDIO MODE'}
@@ -499,7 +643,7 @@ export default function PetStudio({
               [
                 ['concept', 'Tab 1 · Concept & Prompt Compiler'],
                 ['intake', 'Tab 2 · Raw Intake & Arena Preview'],
-                ['blueprint', 'Tab 3 · Blueprint v3.2 Editor'],
+                ['blueprint', 'Tab 3 · Blueprint v3.3 Editor'],
                 ['publish', 'Tab 4 · Local Build, 7-State Sandbox & Publish'],
               ] as const
             ).map(([tabId, label]) => (
@@ -518,7 +662,73 @@ export default function PetStudio({
 
           {activeTab === 'concept' ? (
             <section className="aetheria-card">
-              <h2>Tab 1 · 7-Axis Prompt Compiler (Tier-1 Rule Engine)</h2>
+              <div className="card-heading">
+                <h2>Tab 1 · SOP v3.3 Open Combinatorial Prompt Compiler</h2>
+                <button
+                  type="button"
+                  className="aetheria-button secondary"
+                  disabled={busy}
+                  onClick={handleRandomMutation}
+                >
+                  Random Mutation
+                </button>
+              </div>
+
+              <div className="sop-deconstructor-card">
+                <div className="card-heading">
+                  <h3>Reference Deconstructor (Bóc tách DNA từ ảnh tham khảo · Local Only)</h3>
+                  <span className="sample-status fresh">Anti-IP Copy Guardrail Active</span>
+                </div>
+                <p className="small muted">
+                  Chỉ phân tích cấu trúc thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif văn hóa) và tái tạo
+                  thành <code>seed</code> nguyên bản — tuyệt đối không sao chép nhân vật hay IP gốc.
+                </p>
+                <div
+                  className={`sop-dropzone ${refDragActive ? 'active' : ''}`}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setRefDragActive(true);
+                  }}
+                  onDragLeave={() => setRefDragActive(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setRefDragActive(false);
+                    void handleSelectReferenceFile(e.dataTransfer.files?.[0] ?? null);
+                  }}
+                >
+                  {refImageDataUrl ? (
+                    <img src={refImageDataUrl} alt="Reference preview" className="sop-ref-preview" />
+                  ) : (
+                    <span className="small muted">Kéo-thả ảnh tham khảo (PNG / JPEG / WebP) vào đây</span>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="aetheria-field"
+                    onChange={(e) => void handleSelectReferenceFile(e.target.files?.[0] ?? null)}
+                  />
+                  {refFileName ? <span className="small muted">Đã nạp: {refFileName}</span> : null}
+                </div>
+                <div className="sop-action-row">
+                  <input
+                    className="aetheria-field"
+                    placeholder="Gợi ý hướng dị biến / chất liệu (tùy chọn)..."
+                    value={refHint}
+                    onChange={(e) => setRefHint(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="aetheria-button"
+                    disabled={busy || !refImageDataUrl}
+                    onClick={() => void handleDeconstructReference()}
+                  >
+                    Bóc tách DNA &amp; Auto-Fill Tab 1
+                  </button>
+                </div>
+                {refErrorMessage ? <p className="small sop-blocked-text">{refErrorMessage}</p> : null}
+                {refAnalysisMessage ? <p className="small">{refAnalysisMessage}</p> : null}
+              </div>
+
               <div className="sop-form-grid">
                 <label>
                   Pet ID
@@ -571,21 +781,57 @@ export default function PetStudio({
                   </select>
                 </label>
                 <label>
-                  Body Plan (Axis 4)
+                  Entity Archetype (Axis 4A · Hình thể Fantasy)
                   <select
                     className="aetheria-field"
-                    value={axes.body_plan}
-                    onChange={(e) => setAxes({ ...axes, body_plan: e.target.value as BodyPlan })}
+                    value={axes.entity_archetype}
+                    onChange={(e) =>
+                      setAxes({ ...axes, entity_archetype: e.target.value as EntityArchetype })
+                    }
                   >
-                    {BODY_PLANS.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
+                    {ENTITY_ARCHETYPES.map((arch) => (
+                      <option key={arch} value={arch}>
+                        {arch} — {ENTITY_ARCHETYPE_SPECS[arch].label}
                       </option>
                     ))}
                   </select>
                 </label>
                 <label>
-                  Silhouette Anchor (Axis 5 ·{' '}
+                  Motion Rig (Axis 4B · Khung Vật Lý Registry)
+                  <select
+                    className="aetheria-field"
+                    value={axes.motion_rig}
+                    onChange={(e) => setAxes({ ...axes, motion_rig: e.target.value as MotionRig })}
+                  >
+                    {MOTION_RIGS.map((rig) => (
+                      <option key={rig} value={rig}>
+                        {rig} — {MOTION_RIG_SPECS[rig].label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Composition Geometry (Axis 5 ·{' '}
+                  {axes.composition_geometry === 'sacred_symmetry'
+                    ? 'NO forced facing RIGHT'
+                    : 'Camera & Stance'}
+                  )
+                  <select
+                    className="aetheria-field"
+                    value={axes.composition_geometry}
+                    onChange={(e) =>
+                      setAxes({ ...axes, composition_geometry: e.target.value as CompositionGeometry })
+                    }
+                  >
+                    {COMPOSITION_GEOMETRIES.map((geom) => (
+                      <option key={geom} value={geom}>
+                        {geom} — {COMPOSITION_GEOMETRY_SPECS[geom].label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  Silhouette Anchor (Axis 6 ·{' '}
                   {axes.silhouette_anchor === 'winged_majesty' ? 'WINGS ALLOWED' : 'NO WINGS INJECTED'})
                   <select
                     className="aetheria-field"
@@ -602,7 +848,7 @@ export default function PetStudio({
                   </select>
                 </label>
                 <label>
-                  Vibe Tone (Axis 6)
+                  Vibe Tone (Axis 7)
                   <select
                     className="aetheria-field"
                     value={axes.vibe}
@@ -631,8 +877,32 @@ export default function PetStudio({
                   <input className="aetheria-field" value={skillName} onChange={(e) => setSkillName(e.target.value)} />
                 </label>
               </div>
+
+              <div>
+                <span className="small">
+                  <strong>Cultural Motif (Chọn 1 hoặc phối tối đa 2 tag):</strong>{' '}
+                  <code>{axes.cultural_motif.join(' + ')}</code>
+                </span>
+                <div className="sop-filter-bar" role="group" aria-label="Cultural Motif Tags">
+                  {CULTURAL_MOTIFS.map((motif) => {
+                    const selected = axes.cultural_motif.includes(motif);
+                    return (
+                      <button
+                        key={motif}
+                        type="button"
+                        aria-pressed={selected}
+                        className={`sop-pill ${selected ? 'selected' : ''}`}
+                        onClick={() => toggleCulturalMotif(motif)}
+                      >
+                        {motif} · {CULTURAL_MOTIF_SPECS[motif].label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <label>
-                Creative Seed (Axis 7)
+                Creative Seed (Ý tưởng hạt nhân nguyên bản)
                 <input className="aetheria-field" value={axes.seed} onChange={(e) => setAxes({ ...axes, seed: e.target.value })} />
               </label>
               <label>
@@ -646,7 +916,7 @@ export default function PetStudio({
 
               <div className="sop-action-row">
                 <button type="button" className="aetheria-button" disabled={busy} onClick={() => void handleCompilePrompts()}>
-                  Compile 5 Prompts & Draft Blueprint v3.2
+                  Compile 5 Prompts &amp; Draft Blueprint v3.3
                 </button>
                 {compiled ? (
                   <button
@@ -783,14 +1053,14 @@ export default function PetStudio({
 
           {activeTab === 'blueprint' ? (
             <section className="aetheria-card">
-              <h2>Tab 3 · Blueprint v3.2 Editor (Registry-Locked)</h2>
+              <h2>Tab 3 · Blueprint v3.3 Editor (Registry-Locked)</h2>
               {!blueprint ? (
                 <p className="muted">Select an existing Pet or compile one in Tab 1 first.</p>
               ) : (
                 <>
                   <div className="sop-metrics-row">
                     <span className={`sample-status ${blueprintCheck?.valid ? 'fresh' : 'stale'}`}>
-                      {blueprintCheck?.valid ? 'Blueprint v3.2 Valid' : 'Schema Error'}
+                      {blueprintCheck?.valid ? `Blueprint ${blueprint.schema_version} Valid` : 'Schema Error'}
                     </span>
                     <span className="sample-status fresh">
                       progression_type: {blueprint.pet.progression_type} (SOP Law 3 locked)
@@ -805,18 +1075,39 @@ export default function PetStudio({
 
                   <div className="sop-form-grid">
                     <label>
-                      Motion Preset (Registry)
+                      Motion Rig (Registry)
                       <select
                         className="aetheria-field"
-                        value={blueprint.choreography.motion_preset}
-                        onChange={(e) =>
+                        value={blueprint.choreography.motion_rig ?? blueprint.choreography.motion_preset}
+                        onChange={(e) => {
+                          const nextMotion = e.target.value;
+                          const isRig = (MOTION_RIGS as readonly string[]).includes(nextMotion);
                           setBlueprint({
                             ...blueprint,
-                            choreography: { ...blueprint.choreography, motion_preset: e.target.value },
-                          })
-                        }
+                            pet: isRig
+                              ? {
+                                  ...blueprint.pet,
+                                  design_axes: {
+                                    ...blueprint.pet.design_axes,
+                                    motion_rig: nextMotion as MotionRig,
+                                  },
+                                }
+                              : blueprint.pet,
+                            choreography: {
+                              ...blueprint.choreography,
+                              ...(isRig ? { motion_rig: nextMotion as MotionRig } : {}),
+                              motion_preset: nextMotion,
+                            },
+                          });
+                        }}
                       >
-                        {(registries?.motion_presets ?? [blueprint.choreography.motion_preset]).map((preset) => (
+                        {Array.from(
+                          new Set([
+                            ...(registries?.motion_rigs ?? MOTION_RIGS),
+                            ...(registries?.motion_presets ?? []),
+                            blueprint.choreography.motion_rig ?? blueprint.choreography.motion_preset,
+                          ]),
+                        ).map((preset) => (
                           <option key={preset} value={preset}>
                             {preset}
                           </option>
@@ -894,7 +1185,7 @@ export default function PetStudio({
                     disabled={busy || !blueprintCheck?.valid}
                     onClick={() => void handleSaveIntakeFiles(false)}
                   >
-                    Save Blueprint v3.2
+                    Save Blueprint {blueprint.schema_version}
                   </button>
                 </>
               )}

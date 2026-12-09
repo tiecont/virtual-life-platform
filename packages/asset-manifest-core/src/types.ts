@@ -21,6 +21,43 @@ export type ProgressionType = 'evolvable' | 'fixed_legendary';
 export const PET_ELEMENTS = ['metal', 'wood', 'water', 'fire', 'earth', 'light', 'dark'] as const;
 export type PetElement = (typeof PET_ELEMENTS)[number];
 
+export const MOTION_RIGS = [
+  'grounded_small',
+  'grounded_agile',
+  'grounded_heavy',
+  'floating_hover',
+  'serpentine_coil',
+  'radiant_emblem',
+] as const;
+export type MotionRig = (typeof MOTION_RIGS)[number];
+
+export const ENTITY_ARCHETYPES = [
+  'beast_mythic',
+  'humanoid_avatar',
+  'elemental_cosmic',
+  'living_relic',
+  'duo_swarm',
+] as const;
+export type EntityArchetype = (typeof ENTITY_ARCHETYPES)[number];
+
+export const CULTURAL_MOTIFS = [
+  'xuanhuan',
+  'mythic_ancient',
+  'cyber_mecha',
+  'gothic_abyss',
+  'royal_celestial',
+  'tribal_primal',
+] as const;
+export type CulturalMotif = (typeof CULTURAL_MOTIFS)[number];
+
+export const COMPOSITION_GEOMETRIES = [
+  'asymmetric_dynamic',
+  'sacred_symmetry',
+  'spiral_vortex',
+  'dominant_monolith',
+] as const;
+export type CompositionGeometry = (typeof COMPOSITION_GEOMETRIES)[number];
+
 export interface AssetRef {
   r2_key: string;
   sha256: string;
@@ -39,6 +76,7 @@ export interface RequiredCapabilities {
   min_engine_schema: string;
   board_ops: string[];
   motion_presets: string[];
+  motion_rigs?: string[];
   statuses: string[];
 }
 
@@ -57,7 +95,7 @@ export interface QaReport {
 }
 
 export interface AssetManifestV32 {
-  manifest_version: '3.2.0';
+  manifest_version: '3.2.0' | '3.3.0';
   asset_type: AssetType;
   asset_key: string;
   display_name: string;
@@ -73,6 +111,8 @@ export interface AssetManifestV32 {
   published_by: string;
 }
 
+export type AssetManifestV33 = AssetManifestV32;
+
 export interface ParsedAssetVersion {
   raw: string;
   major: number;
@@ -86,6 +126,7 @@ export interface EngineCapabilities {
   engine_schema_version: string;
   board_ops: readonly string[];
   motion_presets: readonly string[];
+  motion_rigs?: readonly string[];
   statuses: readonly string[];
   vfx_contracts?: readonly string[];
   ui_frames?: readonly string[];
@@ -142,7 +183,7 @@ export interface BatchCompatibilityReport {
 }
 
 export interface PetBlueprintV32 {
-  schema_version: '3.2.0';
+  schema_version: '3.2.0' | '3.3.0';
   pet: {
     id: string;
     name: string;
@@ -153,7 +194,11 @@ export interface PetBlueprintV32 {
       element: PetElement;
       tier: PetTier;
       material: string;
-      body_plan: string;
+      entity_archetype?: EntityArchetype;
+      motion_rig?: MotionRig;
+      body_plan?: string;
+      cultural_motif?: CulturalMotif[];
+      composition_geometry?: CompositionGeometry;
       silhouette_anchor: string;
       vibe: string;
       has_wings: boolean;
@@ -182,6 +227,7 @@ export interface PetBlueprintV32 {
   rendering: Record<string, unknown>;
   choreography: {
     battle_entry: string;
+    motion_rig?: MotionRig;
     motion_preset: string;
     [key: string]: unknown;
   };
@@ -195,3 +241,5 @@ export interface PetBlueprintV32 {
     last_published_at: string | null;
   };
 }
+
+export type PetBlueprintV33 = PetBlueprintV32;

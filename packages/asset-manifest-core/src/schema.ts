@@ -1,7 +1,11 @@
 import {
   ASSET_TYPES,
+  COMPOSITION_GEOMETRIES,
+  CULTURAL_MOTIFS,
+  ENTITY_ARCHETYPES,
   EVOLVABLE_TIERS,
   FIXED_LEGENDARY_TIERS,
+  MOTION_RIGS,
   PET_ELEMENTS,
   type AssetManifestV32,
   type AssetType,
@@ -43,15 +47,17 @@ export interface SchemaValidationResult {
   errors: string[];
 }
 
-/** Strictly validates an SOP v3.2 immutable bundle `manifest.json`. */
+/** Strictly validates an SOP v3.2 or v3.3 immutable bundle `manifest.json`. */
 export function validateAssetManifest(input: unknown): SchemaValidationResult {
   const errors: string[] = [];
   if (!isRecord(input)) {
     return { valid: false, errors: ['manifest must be a JSON object'] };
   }
 
-  if (input.manifest_version !== '3.2.0') {
-    errors.push(`manifest_version must be "3.2.0", got "${String(input.manifest_version)}"`);
+  if (input.manifest_version !== '3.2.0' && input.manifest_version !== '3.3.0') {
+    errors.push(
+      `manifest_version must be "3.2.0" or "3.3.0", got "${String(input.manifest_version)}"`,
+    );
   }
 
   const assetType = input.asset_type;
@@ -148,6 +154,12 @@ export function validateAssetManifest(input: unknown): SchemaValidationResult {
         errors.push(`required_capabilities.${listKey} must be an array of non-empty strings`);
       }
     }
+    if (
+      req.motion_rigs !== undefined &&
+      (!Array.isArray(req.motion_rigs) || req.motion_rigs.some((v) => !isNonEmptyString(v)))
+    ) {
+      errors.push('required_capabilities.motion_rigs must be an array of non-empty strings');
+    }
   }
 
   if (!Array.isArray(input.asset_dependencies)) {
@@ -239,20 +251,24 @@ function findSpawnReferences(value: unknown, path: string, hits: string[]): void
 }
 
 /**
- * Validates a Pet `blueprint.json` against SOP v3.2 Pokiwar hard rules:
- * - `schema_version === "3.2.0"`
+ * Validates a Pet `blueprint.json` against SOP v3.2 / v3.3 Pokiwar hard rules:
+ * - `schema_version === "3.2.0" | "3.3.0"`
  * - `S+` tiers MUST use `fixed_legendary` with `evolution === null`
  * - `common_1/2/3` MUST use `evolvable`
  * - `choreography.battle_entry === "simultaneous_idle"` (forbidden to define `spawn`)
+ * - In `3.3.0`, validates `entity_archetype`, `motion_rig`, `cultural_motif` (1-2 unique), and `composition_geometry`
  */
-export function validatePetBlueprintV32(input: unknown): SchemaValidationResult {
+export function validatePetBlueprintV33(input: unknown): SchemaValidationResult {
   const errors: string[] = [];
   if (!isRecord(input)) {
     return { valid: false, errors: ['blueprint.json must be a JSON object'] };
   }
 
-  if (input.schema_version !== '3.2.0') {
-    errors.push(`schema_version must be "3.2.0", got "${String(input.schema_version)}"`);
+  const schemaVersion = input.schema_version;
+  if (schemaVersion !== '3.2.0' && schemaVersion !== '3.3.0') {
+    errors.push(
+      `schema_version must be "3.2.0" or "3.3.0", got "${String(schemaVersion)}"`,
+    );
   }
 
   if (!isRecord(input.pet)) {
@@ -291,6 +307,54 @@ export function validatePetBlueprintV32(input: unknown): SchemaValidationResult 
       errors.push(`Tier "${tier}" must use progression_type === "evolvable"`);
     }
 
+    if (schemaVersion === '3.3.0') {
+      if (!isRecord(pet.design_axes)) {
+        errors.push('pet.design_axes must be an object in schema_version 3.3.0');
+      } else {
+        const axes = pet.design_axes;
+        if (
+          typeof axes.entity_archetype !== 'string' ||
+          !(ENTITY_ARCHETYPES as readonly string[]).includes(axes.entity_archetype)
+        ) {
+          errors.push(
+            `pet.design_axes.entity_archetype must be one of ${ENTITY_ARCHETYPES.join(', ')}`,
+          );
+        }
+        if (
+          typeof axes.motion_rig !== 'string' ||
+          !(MOTION_RIGS as readonly string[]).includes(axes.motion_rig)
+        ) {
+          errors.push(`pet.design_axes.motion_rig must be one of ${MOTION_RIGS.join(', ')}`);
+        }
+        if (!Array.isArray(axes.cultural_motif)) {
+          errors.push('pet.design_axes.cultural_motif must be an array of 1 to 2 motifs');
+        } else {
+          const validMotifs = new Set<string>(CULTURAL_MOTIFS);
+          const unique = new Set<string>();
+          for (const item of axes.cultural_motif) {
+            if (typeof item !== 'string' || !validMotifs.has(item)) {
+              errors.push(`pet.design_axes.cultural_motif contains invalid motif: "${String(item)}"`);
+            } else {
+              unique.add(item);
+            }
+          }
+          if (axes.cultural_motif.length < 1 || axes.cultural_motif.length > 2) {
+            errors.push('pet.design_axes.cultural_motif must contain 1 or 2 motifs');
+          } else if (unique.size !== axes.cultural_motif.length) {
+            errors.push('pet.design_axes.cultural_motif cannot contain duplicate motifs');
+          }
+        }
+        if (
+          typeof axes.composition_geometry !== 'string' ||
+          !(COMPOSITION_GEOMETRIES as readonly string[]).includes(axes.composition_geometry)
+        ) {
+          errors.push(
+            `pet.design_axes.composition_geometry must be one of ${COMPOSITION_GEOMETRIES.join(', ')}`,
+          );
+        }
+      }
+    }
+
     if (!isRecord(pet.base_stats)) {
       errors.push('pet.base_stats must be an object');
     } else {
@@ -314,6 +378,22 @@ export function validatePetBlueprintV32(input: unknown): SchemaValidationResult 
     if (!isNonEmptyString(input.choreography.motion_preset)) {
       errors.push('choreography.motion_preset must be a non-empty string');
     }
+    if (schemaVersion === '3.3.0') {
+      if (
+        typeof input.choreography.motion_rig !== 'string' ||
+        !(MOTION_RIGS as readonly string[]).includes(input.choreography.motion_rig)
+      ) {
+        errors.push(
+          `choreography.motion_rig must be one of ${MOTION_RIGS.join(', ')} in schema_version 3.3.0`,
+        );
+      }
+    } else if (
+      input.choreography.motion_rig !== undefined &&
+      (typeof input.choreography.motion_rig !== 'string' ||
+        !(MOTION_RIGS as readonly string[]).includes(input.choreography.motion_rig))
+    ) {
+      errors.push(`choreography.motion_rig is invalid: "${String(input.choreography.motion_rig)}"`);
+    }
   }
 
   const spawnHits: string[] = [];
@@ -331,6 +411,10 @@ export function validatePetBlueprintV32(input: unknown): SchemaValidationResult 
   }
 
   return { valid: errors.length === 0, errors };
+}
+
+export function validatePetBlueprintV32(input: unknown): SchemaValidationResult {
+  return validatePetBlueprintV33(input);
 }
 
 export type ValidatedPetBlueprint = PetBlueprintV32;

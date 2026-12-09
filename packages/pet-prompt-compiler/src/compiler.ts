@@ -1,23 +1,43 @@
 import {
+  COMPOSITION_GEOMETRIES,
+  CULTURAL_MOTIFS,
+  ENTITY_ARCHETYPES,
+  MOTION_RIGS,
+  PET_ELEMENTS,
+  ALL_PET_TIERS,
   isFixedLegendaryTier,
-  type PetBlueprintV32,
+  type CompositionGeometry,
+  type CulturalMotif,
+  type EntityArchetype,
+  type MotionRig,
+  type PetBlueprintV33,
 } from '@aetheria/asset-manifest-core';
 import {
-  BODY_PLAN_SPECS,
+  COMPOSITION_GEOMETRY_SPECS,
+  CULTURAL_MOTIF_SPECS,
   ELEMENT_SPECS,
+  ENTITY_ARCHETYPE_SPECS,
+  LEGACY_BODY_PLAN_MAP,
   MATERIAL_SPECS,
+  MOTION_RIG_SPECS,
   SILHOUETTE_ANCHOR_SPECS,
   TIER_BUDGET_SPECS,
   VIBE_SPECS,
-  WORLD_LOCK_COMMON_1_LIGHT,
-  WORLD_LOCK_V3_DARK,
+  WORLD_LOCK_V33_COMMON_1_LIGHT,
+  WORLD_LOCK_V33_DARK,
   lookupElementMaterialBlend,
 } from './matrices';
-import type {
-  CompilePetOptions,
-  CompiledPromptBundle,
-  PetDesignAxes,
-  WingQuotaReport,
+import {
+  SILHOUETTE_ANCHORS,
+  VIBE_TONES,
+  type BodyPlan,
+  type CompilePetOptions,
+  type CompiledPromptBundle,
+  type DesignMaterial,
+  type PetDesignAxes,
+  type PetDesignAxesInput,
+  type RandomMutationSuggestion,
+  type WingQuotaReport,
 } from './types';
 
 const BASE_NEGATIVE = [
@@ -36,13 +56,83 @@ const BASE_NEGATIVE = [
   'no cropped limbs/weapons',
 ];
 
+export function mapLegacyBodyPlanToV33(bodyPlan: BodyPlan): {
+  entity_archetype: EntityArchetype;
+  motion_rig: MotionRig;
+} {
+  return LEGACY_BODY_PLAN_MAP[bodyPlan] ?? {
+    entity_archetype: 'beast_mythic',
+    motion_rig: 'grounded_agile',
+  };
+}
+
 /**
- * Builds SOP v3.2 Dynamic Negative Prompt:
+ * Normalizes SOP v3.3 axes and seamlessly migrates legacy SOP v3.2 `body_plan`
+ * inputs to the decoupled `(entity_archetype, motion_rig)` pair + creative axes.
+ */
+export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes {
+  const mappedLegacy = input.body_plan ? mapLegacyBodyPlanToV33(input.body_plan) : null;
+
+  const entity_archetype: EntityArchetype =
+    input.entity_archetype ?? mappedLegacy?.entity_archetype ?? 'beast_mythic';
+  if (!(ENTITY_ARCHETYPES as readonly string[]).includes(entity_archetype)) {
+    throw new Error(`Invalid entity_archetype "${String(entity_archetype)}"`);
+  }
+
+  const motion_rig: MotionRig =
+    input.motion_rig ?? mappedLegacy?.motion_rig ?? 'grounded_agile';
+  if (!(MOTION_RIGS as readonly string[]).includes(motion_rig)) {
+    throw new Error(`Invalid motion_rig "${String(motion_rig)}"`);
+  }
+
+  let rawMotifs: string[];
+  if (input.cultural_motif === undefined) {
+    rawMotifs = ['xuanhuan'];
+  } else if (Array.isArray(input.cultural_motif)) {
+    rawMotifs = [...new Set(input.cultural_motif)];
+  } else {
+    rawMotifs = [input.cultural_motif];
+  }
+
+  if (rawMotifs.length < 1 || rawMotifs.length > 2) {
+    throw new Error('cultural_motif must contain 1 or 2 unique motifs');
+  }
+  for (const motif of rawMotifs) {
+    if (!(CULTURAL_MOTIFS as readonly string[]).includes(motif)) {
+      throw new Error(`Invalid cultural_motif "${motif}"`);
+    }
+  }
+  const cultural_motif = rawMotifs as CulturalMotif[];
+
+  const composition_geometry: CompositionGeometry =
+    input.composition_geometry ?? 'asymmetric_dynamic';
+  if (!(COMPOSITION_GEOMETRIES as readonly string[]).includes(composition_geometry)) {
+    throw new Error(`Invalid composition_geometry "${String(composition_geometry)}"`);
+  }
+
+  return {
+    element: input.element,
+    tier: input.tier,
+    material: input.material,
+    entity_archetype,
+    motion_rig,
+    cultural_motif,
+    composition_geometry,
+    silhouette_anchor: input.silhouette_anchor,
+    vibe: input.vibe,
+    seed: input.seed,
+    ...(input.body_plan ? { body_plan: input.body_plan } : {}),
+  };
+}
+
+/**
+ * Builds SOP v3.3 Dynamic Negative Prompt:
  * - Always injects `NO WINGS` when `silhouette_anchor !== 'winged_majesty'`
  * - Injects `no chibi` when `tier !== 'common_1'`
  * - Restricts giant galaxy halo rings for `common_1..3` and `S`
  */
-export function buildDynamicNegative(axes: PetDesignAxes): string {
+export function buildDynamicNegative(input: PetDesignAxesInput): string {
+  const axes = normalizePetDesignAxes(input);
   const parts = [...BASE_NEGATIVE];
   if (axes.silhouette_anchor !== 'winged_majesty') {
     parts.push('NO WINGS', 'no feathered wings', 'no insect wings', 'no energy wings');
@@ -78,28 +168,33 @@ export function computeWingQuota(
 }
 
 function defaultPetId(axes: PetDesignAxes): string {
-  return `${axes.element}_${axes.material}_${axes.tier.toLowerCase()}`
+  return `${axes.element}_${axes.entity_archetype}_${axes.tier.toLowerCase()}`
     .replace(/[^a-z0-9_]+/g, '_')
     .slice(0, 64);
 }
 
 /**
- * Deterministic Tier-1 Rule Engine (0ms): compiles 7 design axes into all 5 SOP v3.2
- * prompt files plus a valid `blueprint.json` v3.2 draft.
+ * Deterministic Tier-1 Rule Engine (0ms): compiles SOP v3.3 decoupled combinatorial axes
+ * into all 5 prompt files plus a valid `blueprint.json` v3.3 draft.
  */
 export function compilePetPrompts(
-  axes: PetDesignAxes,
+  input: PetDesignAxesInput,
   options: CompilePetOptions = {},
 ): CompiledPromptBundle {
+  const axes = normalizePetDesignAxes(input);
   const petId = (options.petId?.trim() || defaultPetId(axes)).toLowerCase();
   const elementSpec = ELEMENT_SPECS[axes.element];
   const materialSpec = MATERIAL_SPECS[axes.material];
-  const bodySpec = BODY_PLAN_SPECS[axes.body_plan];
+  const archetypeSpec = ENTITY_ARCHETYPE_SPECS[axes.entity_archetype];
+  const rigSpec = MOTION_RIG_SPECS[axes.motion_rig];
+  const motifSpecs = axes.cultural_motif.map((m) => CULTURAL_MOTIF_SPECS[m]);
+  const compositionSpec = COMPOSITION_GEOMETRY_SPECS[axes.composition_geometry];
   const anchorSpec = SILHOUETTE_ANCHOR_SPECS[axes.silhouette_anchor];
   const vibeSpec = VIBE_SPECS[axes.vibe];
 
   const progressionType = isFixedLegendaryTier(axes.tier) ? 'fixed_legendary' : 'evolvable';
-  const worldLock = axes.tier === 'common_1' ? WORLD_LOCK_COMMON_1_LIGHT : WORLD_LOCK_V3_DARK;
+  const worldLock =
+    axes.tier === 'common_1' ? WORLD_LOCK_V33_COMMON_1_LIGHT : WORLD_LOCK_V33_DARK;
   const tierBudgetSummary = TIER_BUDGET_SPECS[axes.tier];
   const elementMaterialBlend = lookupElementMaterialBlend(axes.element, axes.material);
   const negativePrompt = buildDynamicNegative(axes);
@@ -117,7 +212,10 @@ export function compilePetPrompts(
     `Subject: ${axes.seed.trim() || petName}.`,
     `Element & Palette (${elementSpec.label}): ${elementSpec.palette}; motifs: ${elementSpec.motifs}.`,
     `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
-    `Anatomy & Stance: ${bodySpec.prompt}.`,
+    `Entity Archetype (${axes.entity_archetype}): ${archetypeSpec.prompt}.`,
+    `Motion Rig Posture (${axes.motion_rig}): ${rigSpec.prompt}.`,
+    `Cultural Motif Blend (${axes.cultural_motif.join(' + ')}): ${motifSpecs.map((s) => s.prompt).join(' fused with ')}.`,
+    `Composition & Camera Geometry (${axes.composition_geometry}): ${compositionSpec.prompt}.`,
     `Silhouette Focus: ${anchorSpec.prompt}.`,
     `Tier Design Budget (${axes.tier}): ${tierBudgetSummary}.`,
     `Vibe & Expression: ${vibeSpec.prompt}.`,
@@ -126,10 +224,10 @@ export function compilePetPrompts(
 
   const cleanPassPrompt = [
     'Clean production sprite pass based strictly on the attached concept art.',
-    'Preserve 100% of the creature\'s exact design, pose, face, armor, weapons, dynamic tapered lineart, and glossy Flash vector gradients.',
+    "Preserve 100% of the creature's exact design, pose, composition geometry, face/core, armor, relics, dynamic tapered lineart, and glossy Flash vector gradients.",
     axes.tier === 'common_1'
       ? 'Keep clean crisp edges on a flat pure white (#FFFFFF) background with zero cast floor shadow or floating dust.'
-      : 'Remove any cast shadow, floating detached dust, soft foggy outer glow/mist bleeding into the background, and background magic rings so the character has razor-clean solid outer silhouette edges on a flat solid deep midnight-navy (#0B0A18) background for lossless AI alpha matting.',
+      : 'Remove any cast shadow, floating detached dust, soft foggy outer glow/mist bleeding into the background, and detached floor rings so the character has razor-clean solid outer silhouette edges on a flat solid deep midnight-navy (#0B0A18) background for lossless AI alpha matting.',
     'Do not redesign or alter proportions.',
     `Negative constraints: ${negativePrompt}.`,
   ].join('\n');
@@ -147,14 +245,14 @@ export function compilePetPrompts(
   const skillCardPrompt = [
     `2010s Asian Flash anime RPG skill card illustration (16:9 / 4:3) featuring the attached ${petName}, preserving exact proportions, tapered lineart, and glossy vector gradient shading of the attached sprite.`,
     `Dynamic action close-up shot unleashing: ${skillDescription}.`,
-    `Dramatic angular speed lines and stylized hard-edged ${elementMaterialBlend} energy burst background.`,
+    `Dramatic angular speed lines and stylized hard-edged ${elementMaterialBlend} energy burst background matching ${motifSpecs.map((m) => m.label).join(' + ')} aesthetics.`,
     'High contrast focal point centered in frame, readable at small UI scale.',
     'Negative constraints: no text, no numbers, no card frame border, no 3D render.',
   ].join('\n\n');
 
   const audioPrompt = [
     `=== 05_audio_sfx.txt for ${petName} (${petId}) ===`,
-    `Element fallback: ${elementSpec.fallbackAudioVfx} | Material timbre: ${materialSpec.sfx}`,
+    `Element fallback: ${elementSpec.fallbackAudioVfx} | Material timbre: ${materialSpec.sfx} | Rig: ${axes.motion_rig}`,
     `4A. attack_normal.wav (0.4s-0.8s): Punchy ${attackStyle} strike with ${materialSpec.sfx} and crisp ${axes.element} impact burst, clean -14 LUFS target.`,
     `4B. skill_${skillId}.wav (1.0s-1.8s): Dramatic charge-up chime + unleashed ${skillName} burst combining ${materialSpec.sfx} + ${vibeSpec.label} resonance.`,
     `4C. hit_voice.wav (0.25s-0.5s): Sharp metallic/crystalline recoil hit reaction matching ${materialSpec.label}.`,
@@ -162,15 +260,19 @@ export function compilePetPrompts(
     `4E. victory.wav (0.7s-1.3s): Bright triumphant crystalline/fanfare flourish in ${elementSpec.label} timbre.`,
   ].join('\n');
 
-  const needsBackAura = ['galaxy', 'galaxy_awakened', 'titan', 'ancient', 'legendary'].includes(
-    axes.tier,
-  );
+  const needsBackAura = [
+    'galaxy',
+    'galaxy_awakened',
+    'titan',
+    'ancient',
+    'legendary',
+  ].includes(axes.tier);
   const vfxImpact = `vfx_${axes.element}_${axes.material}_slash`;
   const vfxCardImpact = `vfx_${axes.element}_${axes.material}_burst`;
   const uiFrame = `card_frame_${axes.element}`;
 
-  const blueprintDraft: PetBlueprintV32 = {
-    schema_version: '3.2.0',
+  const blueprintDraft: PetBlueprintV33 = {
+    schema_version: '3.3.0',
     pet: {
       id: petId,
       name: petName,
@@ -181,7 +283,10 @@ export function compilePetPrompts(
         element: axes.element,
         tier: axes.tier,
         material: axes.material,
-        body_plan: axes.body_plan,
+        entity_archetype: axes.entity_archetype,
+        motion_rig: axes.motion_rig,
+        cultural_motif: [...axes.cultural_motif],
+        composition_geometry: axes.composition_geometry,
         silhouette_anchor: axes.silhouette_anchor,
         vibe: axes.vibe,
         has_wings: anchorSpec.hasWings,
@@ -243,8 +348,9 @@ export function compilePetPrompts(
     },
     choreography: {
       battle_entry: 'simultaneous_idle',
-      motion_preset: bodySpec.motionPreset,
-      idle: { motion: `${bodySpec.motionPreset}_idle`, ambient_vfx: vfxImpact },
+      motion_rig: axes.motion_rig,
+      motion_preset: axes.motion_rig,
+      idle: { motion: rigSpec.defaultIdleMotion, ambient_vfx: vfxImpact },
       normal_attack: {
         trigger: 'sword_match',
         motion: attackStyle === 'melee' ? 'melee_dash_strike' : 'ranged_cast_bolt',
@@ -344,7 +450,11 @@ export function compilePetPrompts(
     petId,
     progressionType,
     hasWings: anchorSpec.hasWings,
-    motionPreset: bodySpec.motionPreset,
+    entityArchetype: axes.entity_archetype,
+    motionRig: axes.motion_rig,
+    culturalMotifs: [...axes.cultural_motif],
+    compositionGeometry: axes.composition_geometry,
+    motionPreset: axes.motion_rig,
     tierBudgetSummary,
     elementMaterialBlend,
     negativePrompt,
@@ -356,5 +466,124 @@ export function compilePetPrompts(
       '05_audio_sfx.txt': audioPrompt,
     },
     blueprintDraft,
+  };
+}
+
+const CONTRASTING_MOTIF_PAIRS: ReadonlyArray<readonly [CulturalMotif, CulturalMotif]> = [
+  ['xuanhuan', 'cyber_mecha'],
+  ['gothic_abyss', 'royal_celestial'],
+  ['tribal_primal', 'cyber_mecha'],
+  ['mythic_ancient', 'cyber_mecha'],
+  ['xuanhuan', 'gothic_abyss'],
+  ['tribal_primal', 'royal_celestial'],
+];
+
+const ARCHETYPE_COMPATIBLE_RIGS: Record<EntityArchetype, readonly MotionRig[]> = {
+  beast_mythic: ['grounded_small', 'grounded_agile', 'grounded_heavy', 'floating_hover', 'serpentine_coil'],
+  humanoid_avatar: ['grounded_agile', 'grounded_heavy', 'floating_hover'],
+  elemental_cosmic: ['floating_hover', 'serpentine_coil', 'radiant_emblem', 'grounded_small'],
+  living_relic: ['radiant_emblem', 'floating_hover', 'grounded_heavy'],
+  duo_swarm: ['grounded_agile', 'floating_hover', 'grounded_small'],
+};
+
+const CONTRASTING_ELEMENT_MATERIAL: ReadonlyArray<{
+  element: (typeof PET_ELEMENTS)[number];
+  material: DesignMaterial;
+  noun: string;
+}> = [
+  { element: 'wood', material: 'mecha', noun: 'Cơ Giáp Sinh Học Ngũ Mộc' },
+  { element: 'fire', material: 'shadow_cloth', noun: 'Lụa Hỏa Hồn Ma Mị' },
+  { element: 'water', material: 'crystal', noun: 'Tinh Băng Thâm Hải' },
+  { element: 'earth', material: 'pure_energy', noun: 'Cự Thạch Năng Lượng Địa Mạch' },
+  { element: 'metal', material: 'organic', noun: 'Linh Thú Kim Tiêm Sinh Thể' },
+  { element: 'light', material: 'armored_metal', noun: 'Thánh Khí Nhật Luân Cổ' },
+  { element: 'dark', material: 'crystal', noun: 'Hư Không Tử Tinh Đoạt Hồn' },
+];
+
+function pick<T>(items: readonly T[], rng: () => number): T {
+  const idx = Math.min(items.length - 1, Math.max(0, Math.floor(rng() * items.length)));
+  return items[idx] as T;
+}
+
+/**
+ * Generates an unexpected combinatorial SOP v3.3 mutation pairing contrasting motifs,
+ * materials, and composition geometries while respecting SOP Law 4 (`currentWingRatio >= 25%`
+ * automatically excludes `winged_majesty`).
+ */
+export function generateRandomMutation(
+  currentWingRatio = 0,
+  rng: () => number = Math.random,
+): RandomMutationSuggestion {
+  const effectiveRatioPercent =
+    currentWingRatio > 0 && currentWingRatio < 1 ? currentWingRatio * 100 : currentWingRatio;
+  const allowWings = effectiveRatioPercent < 25;
+
+  const anchorPool = allowWings
+    ? SILHOUETTE_ANCHORS
+    : SILHOUETTE_ANCHORS.filter((a) => a !== 'winged_majesty');
+
+  const highTiers = ALL_PET_TIERS.filter((t) => t !== 'common_2' && t !== 'common_3');
+  const pair = pick(CONTRASTING_ELEMENT_MATERIAL, rng);
+  const tier = pick(highTiers, rng);
+  const entity_archetype = pick(ENTITY_ARCHETYPES, rng);
+  const rigPool = ARCHETYPE_COMPATIBLE_RIGS[entity_archetype];
+  const motion_rig = pick(rigPool, rng);
+  const motifPair = pick(CONTRASTING_MOTIF_PAIRS, rng);
+  const composition_geometry: CompositionGeometry =
+    entity_archetype === 'living_relic' || tier === 'ancient'
+      ? pick(['sacred_symmetry', 'spiral_vortex', 'dominant_monolith'] as const, rng)
+      : pick(COMPOSITION_GEOMETRIES, rng);
+  const silhouette_anchor = pick(anchorPool, rng);
+  const vibe =
+    tier === 'common_1'
+      ? 'playful_bright'
+      : pick(VIBE_TONES.filter((v) => v !== 'playful_bright'), rng);
+
+  const archetypeLabel = ENTITY_ARCHETYPE_SPECS[entity_archetype].label;
+  const motifLabels = motifPair.map((m) => CULTURAL_MOTIF_SPECS[m].label).join(' × ');
+  const anchorLabel = SILHOUETTE_ANCHOR_SPECS[silhouette_anchor].label;
+  const compositionLabel = COMPOSITION_GEOMETRY_SPECS[composition_geometry].label;
+  const elementLabel = ELEMENT_SPECS[pair.element].label;
+  const materialLabel = MATERIAL_SPECS[pair.material].label;
+
+  const suffix = Math.floor(rng() * 900 + 100);
+  const suggestedPetId = `${pair.element}_${entity_archetype}_${motifPair[0]}_${suffix}`
+    .toLowerCase()
+    .replace(/[^a-z0-9_]+/g, '_')
+    .slice(0, 64);
+
+  const suggestedPetName = `${pair.noun} (${motifLabels})`;
+  const attackStyle: 'melee' | 'ranged' =
+    entity_archetype === 'living_relic' ||
+    entity_archetype === 'elemental_cosmic' ||
+    motion_rig === 'radiant_emblem'
+      ? 'ranged'
+      : 'melee';
+
+  const seed = `Dị biến ${pair.noun}: thực thể thuộc nhóm ${archetypeLabel} kết hợp đối lập giữa ${motifLabels}, bố cục ${compositionLabel} và điểm nhấn ${anchorLabel} (${materialLabel} hệ ${elementLabel}).`;
+  const skillName = `Dị Biến ${elementLabel} Ấn`;
+  const skillDescription = `Kích hoạt ${skillName} với ${anchorLabel}, bùng nổ ${elementLabel} theo phong cách ${motifLabels}.`;
+
+  const axes: PetDesignAxes = {
+    element: pair.element,
+    tier,
+    material: pair.material,
+    entity_archetype,
+    motion_rig,
+    cultural_motif: [motifPair[0], motifPair[1]],
+    composition_geometry,
+    silhouette_anchor,
+    vibe,
+    seed,
+  };
+
+  return {
+    axes,
+    suggestedPetId,
+    suggestedPetName,
+    attackStyle,
+    skillName,
+    skillDescription,
+    mutationRationale: `Phối đối lập [${motifLabels}] + [${archetypeLabel}/${motion_rig}] (${allowWings ? 'Wing Quota an toàn' : 'Đã khóa không cánh do Wing Quota >= 25%'})`,
   };
 }

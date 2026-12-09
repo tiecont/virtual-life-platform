@@ -1,11 +1,29 @@
-import type { PetElement, PetTier } from '@aetheria/asset-manifest-core';
+import type {
+  CompositionGeometry,
+  CulturalMotif,
+  EntityArchetype,
+  MotionRig,
+  PetElement,
+  PetTier,
+} from '@aetheria/asset-manifest-core';
 import type { BodyPlan, DesignMaterial, SilhouetteAnchor, VibeTone } from './types';
 
-export const WORLD_LOCK_V3_DARK =
-  '2010s Asian Flash webgame RPG monster/hero sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp dynamic black/colored ink lineart with crisp tapered tips, sleek glossy hard-edged vector gradients, vibrant high-contrast colors, three-quarter dynamic combat stance facing RIGHT. Full body and all weapons/ribbons completely inside frame with at least 15% empty margin on all four sides, centered, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so bright white-core highlights pop vividly.';
+/**
+ * SOP v3.3 streamlined WORLD_LOCK (Dark #0B0A18):
+ * Locks ONLY 2D Flash Vector Gradient DNA + technical framing hygiene.
+ * Camera stance / facing angle is governed by `composition_geometry`.
+ */
+export const WORLD_LOCK_V33_DARK =
+  '2010s Asian Flash webgame RPG monster/hero sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp dynamic black/colored ink lineart with crisp tapered tips, sleek glossy hard-edged vector gradients, vibrant high-contrast lighting (strictly no 3D render, no plastic/clay texture, no painterly oil). Full body and all weapons/ribbons completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so bright white-core highlights pop vividly.';
 
-export const WORLD_LOCK_COMMON_1_LIGHT =
-  '2010s Asian Flash webgame RPG starter creature sprite (AoQi Legend / Pokiwar aesthetic), clean bold dark ink outlines, crisp flat-to-soft Flash vector shading, maximum 3 clear main colors, compact cute 1.5-1.8 head ratio facing RIGHT. Full body centered inside frame with at least 15% empty margin on all four sides, isolated on a clean flat solid pure white background (#FFFFFF).';
+/**
+ * SOP v3.3 streamlined WORLD_LOCK for `common_1` (Light #FFFFFF).
+ */
+export const WORLD_LOCK_V33_COMMON_1_LIGHT =
+  '2010s Asian Flash webgame RPG starter creature sprite (AoQi Legend / Pokiwar aesthetic), clean bold dark ink outlines, crisp flat-to-soft Flash vector gradient shading, maximum 3 clear main colors, compact cute 1.5-1.8 head ratio (strictly no 3D render or painterly oil). Full body centered inside frame with at least 15% empty margin on all four sides, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid pure white background (#FFFFFF).';
+
+export const WORLD_LOCK_V3_DARK = WORLD_LOCK_V33_DARK;
+export const WORLD_LOCK_COMMON_1_LIGHT = WORLD_LOCK_V33_COMMON_1_LIGHT;
 
 export const ELEMENT_SPECS: Record<
   PetElement,
@@ -161,6 +179,137 @@ export function lookupElementMaterialBlend(element: PetElement, material: Design
   return MATERIAL_BY_ELEMENT_DESCRIPTOR[element][material];
 }
 
+export const ENTITY_ARCHETYPE_SPECS: Record<
+  EntityArchetype,
+  { label: string; prompt: string }
+> = {
+  beast_mythic: {
+    label: 'Thần Thú / Linh Điểu / Côn Trùng',
+    prompt: 'mythic creature anatomy (ferocious beast, sacred bird, deep-sea leviathan, serpentine dragon, or armored insectoid champion)',
+  },
+  humanoid_avatar: {
+    label: 'Nhân Hình / Thần Chiến / Rối Ma',
+    prompt: 'stylized 3.5-5.5 head Flash RPG warrior/sage/puppeteer humanoid silhouette with expressive posture and ornate silhouette accents',
+  },
+  elemental_cosmic: {
+    label: 'Thực Thể Nguyên Tố / Hư Không',
+    prompt: 'non-anatomical living elemental/void entity, radiant plasma wisp, slime core, or astral spirit coalescing into sharp blades',
+  },
+  living_relic: {
+    label: 'Pháp Bảo / Thánh Vật Thành Tinh',
+    prompt: 'sentient sacred artifact construct (floating solar-astrolabe dial, flying spirit-forged blades, ancient rune bell, or glowing soul lantern) animated by an inner core eye',
+  },
+  duo_swarm: {
+    label: 'Hợp Thể / Kỵ Sĩ / Triệu Hồi',
+    prompt: 'unified duo/swarm composition pairing a crisp miniature herald or commander with a looming spectral guardian or synchronized construct swarm',
+  },
+};
+
+export const MOTION_RIG_SPECS: Record<
+  MotionRig,
+  { label: string; prompt: string; defaultIdleMotion: string }
+> = {
+  grounded_small: {
+    label: 'Chân ngắn / Nhảy nhẹ (Critter)',
+    prompt: 'compact low center-of-gravity nimble stance ready to hop cleanly from the ground anchor',
+    defaultIdleMotion: 'grounded_small_idle',
+  },
+  grounded_agile: {
+    label: 'Linh hoạt / Lao chém (Agile)',
+    prompt: 'poised agile predator or swift martial stance balanced on slender limbs ready to dash and strike',
+    defaultIdleMotion: 'grounded_agile_idle',
+  },
+  grounded_heavy: {
+    label: 'Hạng nặng / Trụ vững (Titan)',
+    prompt: 'planted immovable heavyweight stance with wide armored shoulders anchored firmly to the ground plane',
+    defaultIdleMotion: 'grounded_heavy_idle',
+  },
+  floating_hover: {
+    label: 'Lơ lửng trọng lực nhẹ (Hover)',
+    prompt: 'weightless levitating posture hovering cleanly above the ground anchor with drifting ribbons or thrusters',
+    defaultIdleMotion: 'floating_hover_idle',
+  },
+  serpentine_coil: {
+    label: 'Uốn lượn chữ S (Serpent)',
+    prompt: 'undulating S-curved serpentine coil wrapping dynamically around its vertical center axis',
+    defaultIdleMotion: 'serpentine_coil_idle',
+  },
+  radiant_emblem: {
+    label: 'Thánh vật xoay đồng tâm (Emblem)',
+    prompt: 'rotating concentric sacred-relic emblem anchored at center screen with orbiting floating satellites',
+    defaultIdleMotion: 'radiant_emblem_idle',
+  },
+};
+
+export const CULTURAL_MOTIF_SPECS: Record<
+  CulturalMotif,
+  { label: string; prompt: string }
+> = {
+  xuanhuan: {
+    label: 'Tiên Hiệp / Huyền Huyễn',
+    prompt: 'Xianxia/Xuanhuan celestial cultivation ornaments, jade seals, windswept silk sashes, and flying spirit talismans',
+  },
+  mythic_ancient: {
+    label: 'Thần Thoại Cổ Đại / Sa Mạc',
+    prompt: 'timeless ancient temple reliefs, sacred sun-moon rings, obelisk geometry, and weathered gold rune carvings',
+  },
+  cyber_mecha: {
+    label: 'Cơ Khí Tương Lai / Cyber',
+    prompt: 'sleek high-tech cybernetic panels, glowing optical visors, hard-surface energy conduits, and precision thruster vents',
+  },
+  gothic_abyss: {
+    label: 'Gothic / Hắc Ám Hư Không',
+    prompt: 'dark aristocratic gothic spires, tattered abyssal lace/crowns, chained lantern motifs, and eerie magenta-crimson glow',
+  },
+  royal_celestial: {
+    label: 'Hoàng Gia / Thánh Kỵ Sĩ',
+    prompt: 'imperial royal crest filigree, regal pauldrons, ceremonial halberd/scepter flourishes, and luminous heraldic trims',
+  },
+  tribal_primal: {
+    label: 'Bộ Lạc / Hoang Dã Nguyên Thủy',
+    prompt: 'primal totem war-paint patterns, carved fang/horn ornaments, wild bone charms, and untamed elemental fury',
+  },
+};
+
+export const COMPOSITION_GEOMETRY_SPECS: Record<
+  CompositionGeometry,
+  { label: string; prompt: string }
+> = {
+  asymmetric_dynamic: {
+    label: 'Góc 3/4 Phải Bất Đối Xứng (Asymmetric Dynamic)',
+    prompt: 'three-quarter dynamic combat stance facing RIGHT with bold diagonal asymmetrical tension',
+  },
+  sacred_symmetry: {
+    label: 'Đối Xứng Thần Thánh / Mandala (Sacred Symmetry)',
+    prompt: 'iconic front-facing sacred symmetry and concentric Mandala circular geometry, balanced like a timeless celestial emblem (centered, no side profile requirement)',
+  },
+  spiral_vortex: {
+    label: 'Xoáy Ly Tâm Uốn Lượn (Spiral Vortex)',
+    prompt: 'dynamic centrifugal spiral-vortex composition sweeping limbs, tails, or energy streams around a glowing center',
+  },
+  dominant_monolith: {
+    label: 'Khối Nặng Trụ Vững (Dominant Monolith)',
+    prompt: 'imposing towering monolithic silhouette grounded with massive broad upper silhouette and unwavering structural weight',
+  },
+};
+
+export const LEGACY_BODY_PLAN_MAP: Record<
+  BodyPlan,
+  { entity_archetype: EntityArchetype; motion_rig: MotionRig }
+> = {
+  starter_critter: { entity_archetype: 'beast_mythic', motion_rig: 'grounded_small' },
+  agile_quadruped: { entity_archetype: 'beast_mythic', motion_rig: 'grounded_agile' },
+  insectoid_armored: { entity_archetype: 'beast_mythic', motion_rig: 'grounded_agile' },
+  celestial_humanoid: { entity_archetype: 'humanoid_avatar', motion_rig: 'floating_hover' },
+  xuanhuan_avatar: { entity_archetype: 'humanoid_avatar', motion_rig: 'grounded_agile' },
+  mystic_puppeteer: { entity_archetype: 'humanoid_avatar', motion_rig: 'floating_hover' },
+  heavy_titan: { entity_archetype: 'humanoid_avatar', motion_rig: 'grounded_heavy' },
+  serpentine_dragon: { entity_archetype: 'beast_mythic', motion_rig: 'serpentine_coil' },
+  floating_entity: { entity_archetype: 'elemental_cosmic', motion_rig: 'floating_hover' },
+  duo_rider: { entity_archetype: 'duo_swarm', motion_rig: 'grounded_agile' },
+};
+
+/** @deprecated Legacy SOP v3.2 body plan descriptors kept for backward compatibility. */
 export const BODY_PLAN_SPECS: Record<
   BodyPlan,
   { label: string; prompt: string; motionPreset: string }

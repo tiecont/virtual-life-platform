@@ -1,8 +1,8 @@
-# **SOP v3.2: HỆ THỐNG QUẢN LÝ TOÀN BỘ GAME ASSETS & SẢN XUẤT PET CHUẨN POKIWAR**
+# **SOP v3.3: HỆ THỐNG QUẢN LÝ TOÀN BỘ GAME ASSETS & SẢN XUẤT PET CHUẨN POKIWAR**
 
-## ***Universal Asset Versioning • 2-Stage Promotion (Local Publish \-\> Prod Release) • Dynamic Prompt Compiler • R2 Immutable Bundles • PostgreSQL • Admin Portal***
+## ***Open Combinatorial Fantasy System • Universal Asset Versioning • 2-Stage Promotion (Local Publish \-\> Prod Release) • Dynamic Prompt Compiler • R2 Immutable Bundles • PostgreSQL • Admin Portal***
 
-Tài liệu quy chuẩn toàn diện (Single Source of Truth) cho toàn bộ vòng đời quản lý, versioning, đóng gói và phát hành 2 chặng cho TOÀN BỘ tài nguyên game (Pet, VFX, Audio, Arena, Board, UI, Item), tích hợp dây chuyền thiết kế, sinh prompt động và kiểm định Pet chuẩn Pokiwar bản web Flash gốc.
+Tài liệu quy chuẩn toàn diện (Single Source of Truth) cho toàn bộ vòng đời quản lý, versioning, đóng gói và phát hành 2 chặng cho TOÀN BỘ tài nguyên game (Pet, VFX, Audio, Arena, Board, UI, Item), tích hợp dây chuyền thiết kế tự do đa hệ văn hóa (**SOP v3.3 Open Combinatorial Fantasy System**), sinh prompt động và kiểm định Pet chuẩn Pokiwar bản web Flash gốc.
 
 * **Phân vai vận hành:**  
   * **Người phát triển (Creative Director / Live-Ops Admin):** Ở **Local Admin Portal**, tạo/upload và tối ưu mọi loại assets game (`pet`, `vfx`, `audio`, `arena`, `board`, `ui`, `item`) kèm versioning rồi bấm **Publish Bundle** đẩy lên Cloudflare R2. Sau khi code Production sẵn sàng, vào **Production Admin Portal** kiểm tra Compatibility Gate và bấm **Release (Go Live)** hoặc **Rollback**.  
@@ -13,8 +13,8 @@ Tài liệu quy chuẩn toàn diện (Single Source of Truth) cho toàn bộ vò
 
 * **PHẦN 1:** Hệ thống Phân bậc Pokiwar (10 Hạng mục) & Chuẩn hóa Vòng đời 8 Chặng  
 * **PHẦN 2:** DNA Đồ họa Flash Vector, Quy trình Assets 2-Pass & Bản đồ Tài nguyên  
-* **PHẦN 3:** Kiến trúc Dynamic Prompt Compiler (7 Trục Sáng Tạo & Biên Dịch 2 Tầng)  
-* **PHẦN 4:** Kiến trúc Quản Lý & Versioning Toàn Bộ Game Assets (Universal Asset Model • Lưu trữ 3 Tầng • manifest.json • PostgreSQL Schema • Blueprint v3.2)  
+* **PHẦN 3:** Kiến trúc Dynamic Prompt Compiler v3.3 (Tách Hình Thể & Khung Vật Lý • Cultural Motif • Composition Geometry • Biên Dịch 2 Tầng & Random Mutation)  
+* **PHẦN 4:** Kiến trúc Quản Lý & Versioning Toàn Bộ Game Assets (Universal Asset Model • Lưu trữ 3 Tầng • manifest.json • PostgreSQL Schema • Blueprint v3.3)  
 * **PHẦN 5:** Đặc Tả Admin Portal Dual-Mode (Universal Asset Manager • Pet Production Studio • Production Release Control Tower & API Contract)  
 * **PHẦN 6:** Quy Trình Vận Hành Local \-\> Production (Bước 0–7, Publish Bundle & Prod Release), Mẫu Lệnh Giao Việc & 14 Điều Luật Cứng cho AI Agent
 
@@ -81,7 +81,7 @@ Không ép AI làm cả 2 việc cùng lúc trong 1 prompt:
 
 ## **2.3. Bản đồ Tổng thể Assets suốt vòng đời Pet**
 
-70% hiệu ứng thuộc **Thư viện Dùng Chung** (5 khung thẻ bài Ngũ Hành, bộ Motion Presets theo body\_plan, gói VFX 5 hệ, gói SFX mặc định 5 hệ, từ điển Board Mutation Primitives). Danh mục Assets đầu vào cho mỗi Pet mới:
+70% hiệu ứng thuộc **Thư viện Dùng Chung** (5 khung thẻ bài Ngũ Hành, bộ 6 Motion Rig vật lý trong Registry, gói VFX 5 hệ, gói SFX mặc định 5 hệ, từ điển Board Mutation Primitives). Danh mục Assets đầu vào cho mỗi Pet mới:
 
 | STT | Chặng vòng đời | Asset đầu vào (Lưu trên R2 intake/\<pet\_id\>/, khai báo r2\_key trong blueprint.json) | Loại | Bắt buộc | Nguồn sinh từ Dynamic Compiler |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -100,11 +100,11 @@ Không ép AI làm cả 2 việc cùng lúc trong 1 prompt:
 
 *\*Toàn bộ file ảnh .png và âm thanh .wav đầu vào được upload lên Cloudflare R2 từ Admin Portal (không commit file nhị phân vào Git); chỉ blueprint.json và prompts/\*.txt nằm trực tiếp trong Git repo.\**
 
-# **PHẦN 3: KIẾN TRÚC DYNAMIC PROMPT COMPILER (7 TRỤC SÁNG TẠO & BIÊN DỊCH 2 TẦNG)**
+# **PHẦN 3: KIẾN TRÚC DYNAMIC PROMPT COMPILER v3.3 (OPEN COMBINATORIAL FANTASY SYSTEM)**
 
-Thay vì dùng các mẫu prompt cố định gây đồng phục hóa, toàn bộ quá trình sinh prompt (ảnh \+ thẻ bài \+ âm thanh) được vận hành bởi **Dynamic Pet Prompt Compiler** gồm **7 Trục Thông Số** và **2 Tầng Biên Dịch**.
+Để mở khóa độ đa dạng tạo hình không giới hạn mà vẫn khóa chặt DNA 2D Flash Vector và khả năng vận hành của Combat Engine, Dynamic Prompt Compiler v3.3 tách đôi **Hình thể thị giác (`entity_archetype`)** khỏi **Khung chuyển động vật lý (`motion_rig`)**, đồng thời bổ sung trục **Motif văn hóa (`cultural_motif`)** và **Bố cục hình học (`composition_geometry`)**.
 
-## **3.1. Bộ 7 Trục Thông Số Đầu Vào (Đầu vào cho UI Admin Portal)**
+## **3.1. Bộ Trục Thông Số Mở (Đầu vào cho UI Admin Portal Tab 1)**
 
 ### **Trục 1 — Hệ Ngũ Hành (element)**
 
@@ -126,7 +126,7 @@ Chọn 1 trong 10 mã tại Bảng 1.2 (`common_1, common_2, common_3, S, legend
   * `common_1/2/3`: Bắt buộc `progression_type = "evolvable"`, tối giản 3 màu, cấm vòng thiên hà/hào quang lớn.  
   * `S`: Bắt buộc `fixed_legendary`, độ chi tiết vừa đủ sắc nét, tối đa 1–2 mảnh năng lượng nhỏ bay kèm, cấm hào quang quá lớn để giữ khoảng trống phân cấp cho Mega/Galaxy.  
   * `mega / mega_s`: Mở khóa giáp vũ trang sinh học sắc nhọn hoặc dải lụa siêu nhiên, độ tương phản cao.  
-  * `galaxy / galaxy_awakened / titan / ancient`: Mở khóa luật bất đối xứng cực đoan, viền vàng/bạc tinh xảo, lõi trắng phát quang cực mạnh và `back_aura` ấn trận/vầng sáng phía sau.
+  * `galaxy / galaxy_awakened / titan / ancient`: Mở khóa luật bất đối xứng cực đoan hoặc đối xứng thần thánh Mandala, viền vàng/bạc tinh xảo, lõi trắng phát quang cực mạnh và `back_aura` ấn trận/vầng sáng phía sau.
 
 ### **Trục 3 — Chất liệu chủ đạo (material) — Tác động cả Hình ảnh lẫn Âm thanh SFX**
 
@@ -139,22 +139,69 @@ Chọn 1 trong 10 mã tại Bảng 1.2 (`common_1, common_2, common_3, S, legend
 | `mecha` | Cơ khí / Công nghệ | `thick interlocking geometric mecha plates, visible precision joints, glowing reactor cores and visor optics` | `hydraulic servo punch, heavy bass mechanical slam, charging laser hum` |
 | `shadow_cloth` | Vải lụa / Bóng tối / Rối | `flowing elongated razor-tipped silk ribbons, ornate dark cloth folds, ethereal floating threads or spirit seals` | `eerie silk whip snap, hollow spectral echo, ominous mystical bell` |
 
-### **Trục 4 — Hình thể & Khung chuyển động (body\_plan) — Ánh xạ thẳng vào Motion Preset**
+### **Trục 4A — Đại nhóm Hình thể Fantasy (entity\_archetype)**
 
-| Mã (id) | Tên hiển thị | Tỷ lệ & Tư thế biên dịch | Motion Preset Client |
+Tách rời hoàn toàn khỏi skeleton chuyển động để nghệ sĩ thoải mái sáng tạo mọi dạng tồn tại từ sinh vật, thần chiến đến pháp bảo thành tinh:
+
+| Mã (id) | Tên hiển thị | Phạm vi tạo hình mở rộng |
+| :---- | :---- | :---- |
+| `beast_mythic` | Thần Thú / Linh Điểu / Côn Trùng | Dã thú bốn chân, thần điểu, hải thú, rồng phương Đông, bọ ngựa/bọ cạp giáp xác. |
+| `humanoid_avatar` | Nhân Hình / Thần Chiến / Rối Ma | Tỷ lệ 3.5–5.5 đầu kiểu Flash chiến thần, tiên tử, tinh linh hoặc rối ma điều khiển dây tơ. |
+| `elemental_cosmic` | Thực Thể Nguyên Tố / Hư Không | Tinh linh thuần năng lượng, khối plasma, slime nguyên tố, thực thể hư không phi giải phẫu. |
+| `living_relic` | Pháp Bảo / Thánh Vật Thành Tinh | Nhật luân cổ đại, phi kiếm thành tinh, chuông cổ, đèn lồng hồn phách có lõi mắt phát sáng. |
+| `duo_swarm` | Hợp Thể / Kỵ Sĩ / Triệu Hồi | Tổ hợp 2 thực thể thống nhất (tiểu tinh linh + cự thú hộ vệ, pháp sư + rối chiến hoặc bầy vệ tinh). |
+
+### **Trục 4B — Khung Chuyển Động Vật Lý (motion\_rig) — Khóa cứng 6 Rig vào Engine Capabilities Registry**
+
+6 khung vật lý được khai báo trong `assets/style-guide/registries/capabilities.json` (`motion_rigs`) để Combat Engine & Battle Director nội suy chuyển động đồng bộ:
+
+| Mã (motion\_rig) | Tên hiển thị | Hành vi vật lý trong trận | Default Idle Motion |
 | :---- | :---- | :---- | :---- |
-| `starter_critter` | Thú nhỏ gọn (Chibi) | 1.5–1.8 đầu, thân tròn gọn, mắt to biểu cảm, đứng 4 chân hoặc nhún nhẹ. | `motion_critter_hop` |
-| `agile_quadruped` | Dã thú bốn chân sắc bén | Dáng thú săn mồi thanh thoát (hổ, sói, cáo, linh miêu), không chibi, tư thế vồ hoặc lao chéo. | `motion_quadruped_prowl` |
-| `insectoid_armored` | Côn trùng / Giáp xác chiến | Thân phân đốt sắc cạnh (bọ ngựa, bọ cạp, bọ cánh cứng), chân mảnh gác mũi, lưỡi càng sắc. | `motion_insect_dart` |
-| `celestial_humanoid` | Nhân hình Tinh Linh | Tỷ lệ 3.5–4.2 đầu kiểu 2D JRPG, dáng lơ lửng thanh thoát, mắt sáng sắc lạnh, giáp tinh xảo. | `motion_hover_warrior` |
-| `xuanhuan_avatar` | Thần Chiến / Ma Thần Á Đông | Tỷ lệ 4.5–5.5 đầu kiểu Shadow Sword (đầu nhỏ sắc, tóc dựng dài bồng bềnh, chân thon kết thúc mũi giáp nhọn chữ V, đứng choãi rộng). | `motion_avatar_stance` |
-| `mystic_puppeteer` | Pháp sư / Tiên tử / Rối ma | Tỷ lệ 2.8–3.5 đầu, trang phục lụa dài bay lượn, cầm pháp khí/đèn lồng/dây tơ điều khiển. | `motion_mystic_float` |
-| `heavy_titan` | Cự nhân / Hiệp sĩ trọng giáp | Khối hình học đầm chắc, vai cực rộng, trụ vững nặng nề, khiên tháp hoặc trọng pháo. | `motion_titan_heavy` |
-| `serpentine_dragon` | Rồng Đông Á / Linh xà | Thân uốn lượn chữ S gọn trong khung vuông, không chân hoặc chân ngắn, bờm và vây sắc bén. | `motion_serpent_coil` |
-| `floating_entity` | Thực thể nguyên tố lơ lửng | Không chân (hồn lửa, thủy linh, tinh cầu cổ đại), thân kết thúc bằng xoáy năng lượng hoặc dải sáng. | `motion_entity_orbit` |
-| `duo_rider` | Song sinh / Kỵ sĩ & Rối | Hai thực thể phối hợp thành 1 khối thống nhất (tiểu tinh linh cưỡi cự thú hoặc pháp sư kèm rối chiến sau lưng). | `motion_duo_sync` |
+| `grounded_small` | Chân ngắn / Nhảy nhẹ | Trọng tâm thấp, nhún nhảy gọn quanh bệ đứng. | `grounded_small_idle` |
+| `grounded_agile` | Linh hoạt / Lao chém | Tư thế săn mồi/võ sĩ đứng chắc, lao nhanh cận chiến sắc bén. | `grounded_agile_idle` |
+| `grounded_heavy` | Hạng nặng / Trụ vững | Khối nặng bám trụ kiên cố, rung chấn khi di chuyển/đánh. | `grounded_heavy_idle` |
+| `floating_hover` | Lơ lửng trọng lực nhẹ | Trôi lơ lửng không chạm đất, nhịp phất dải lụa/vòng năng lượng. | `floating_hover_idle` |
+| `serpentine_coil` | Uốn lượn chữ S | Cuộn thân uốn sóng dọc trục đứng, lao xiên khi tấn công. | `serpentine_coil_idle` |
+| `radiant_emblem` | Thánh vật xoay đồng tâm | Xoay vòng ấn/vệ tinh quanh tâm giữa khung (lý tưởng cho `living_relic` / `ancient`). | `radiant_emblem_idle` |
 
-### **Trục 5 — Điểm neo bóng dáng (silhouette\_anchor) — Luật Chống Spam Cánh**
+#### **Bảng Ánh xạ Tương thích Ngược (`blueprint.json` v3.2 `body_plan` -> v3.3)**
+
+Các `blueprint.json` cũ dùng `body_plan` vẫn được compiler & validator tự động quy đổi không gãy dữ liệu:
+
+| `body_plan` (v3.2 Legacy) | `entity_archetype` (v3.3) | `motion_rig` (v3.3) |
+| :---- | :---- | :---- |
+| `starter_critter` | `beast_mythic` | `grounded_small` |
+| `agile_quadruped` / `insectoid_armored` | `beast_mythic` | `grounded_agile` |
+| `celestial_humanoid` / `mystic_puppeteer` | `humanoid_avatar` | `floating_hover` |
+| `xuanhuan_avatar` | `humanoid_avatar` | `grounded_agile` |
+| `heavy_titan` | `humanoid_avatar` | `grounded_heavy` |
+| `serpentine_dragon` | `beast_mythic` | `serpentine_coil` |
+| `floating_entity` | `elemental_cosmic` | `floating_hover` |
+| `duo_rider` | `duo_swarm` | `grounded_agile` |
+
+### **Trục 5 — Phong Cách Văn Hóa / Mỹ Thuật (`cultural_motif`, chọn 1 hoặc phối tối đa 2)**
+
+| Mã (id) | Tên hiển thị | Ngôn ngữ trang trí biên dịch vào Prompt |
+| :---- | :---- | :---- |
+| `xuanhuan` | Tiên Hiệp / Huyền Huyễn | Ấn ngọc, dải lụa tiên hiệp bay gió, bùa chú và phi kiếm Á Đông. |
+| `mythic_ancient` | Thần Thoại Cổ Đại / Sa Mạc | Phù điêu đền cổ, vòng nhật nguyệt, khối tháp obelisk và cổ ngữ vàng đồng. |
+| `cyber_mecha` | Cơ Khí Tương Lai / Cyber | Mảng giáp hợp kim sắc nét, kính visor quang học, ống dẫn năng lượng và động cơ phản lực. |
+| `gothic_abyss` | Gothic / Hắc Ám Hư Không | Đỉnh nhọn kiến trúc Gothic, vương miện hắc ám, đèn lồng xiềng xích và ánh tím huyết. |
+| `royal_celestial` | Hoàng Gia / Thánh Kỵ Sĩ | Hoa văn hoàng tộc tinh xảo, giáp vai nghi lễ, trường kích/quyền trượng thánh kỵ sĩ. |
+| `tribal_primal` | Bộ Lạc / Hoang Dã Nguyên Thủy | Hoa văn chiến tranh bộ lạc, nanh vuốt chạm khắc, bùa xương thú nguyên thủy. |
+
+### **Trục 6 — Bố Cục Hình Học & Góc Máy (`composition_geometry`)**
+
+Gỡ bỏ khóa cứng góc nhìn 3/4 ở `WORLD_LOCK` để `ancient` và `living_relic` đạt đúng thế uy nghi:
+
+| Mã (id) | Tên hiển thị | Luật góc nhìn & Bố cục |
+| :---- | :---- | :---- |
+| `asymmetric_dynamic` | Góc 3/4 Phải Bất Đối Xứng | Góc 3/4 chiến đấu hướng sang PHẢI (`facing RIGHT`), nhấn đường chéo bất đối xứng (mặc định cho đa số Pet). |
+| `sacred_symmetry` | Đối Xứng Thần Thánh / Mandala | **Gỡ bỏ lệnh `facing RIGHT`:** góc chính diện đối xứng tâm hoặc vòng tròn Mandala (dành cho `ancient` hoặc `living_relic`). |
+| `spiral_vortex` | Xoáy Ly Tâm Uốn Lượn | Đường xoắn ốc năng lượng/đuôi/lụa cuộn động từ tâm khung hình. |
+| `dominant_monolith` | Khối Nặng Trụ Vững | Bố cục tháp khối vững chãi từ dưới lên trên, mở rộng vai/thân trên áp đảo. |
+
+### **Trục 7 — Điểm neo bóng dáng (silhouette\_anchor) — Luật Chống Spam Cánh**
 
 Admin Portal **hiển thị thanh thống kê trực tiếp** tỷ lệ Pet có cánh hiện tại trong Catalog và cảnh báo vàng nếu vượt mốc **25%**.
 
@@ -168,42 +215,33 @@ Admin Portal **hiển thị thanh thống kê trực tiếp** tỷ lệ Pet có 
 | `spectral_vortex` | Xoáy năng lượng / Màn sương sắc cạnh | Phù hợp thực thể phi vật chất, lơ lửng trên xoáy nguyên tố góc cạnh. **`Tự động bơm NO WINGS`**. |
 | `winged_majesty` | Đôi cánh lớn sắc cạnh (Giới hạn \<= 25%) | Chỉ mở khi chọn đúng mục này: cánh năng lượng/tinh thể/lông vũ vuốt nhọn như lưỡi kiếm xòe rộng sau lưng. |
 
-### **Trục 6 — Khí chất (vibe)**
+### **Trục 8 — Khí chất (vibe) & Hạt nhân nguyên bản (seed)**
 
-Chọn 1 trong 6 sắc thái: `fierce_agile` (Sắc lạnh – Nhanh nhẹn), `regal_mystic` (Thần bí – Cao quý), `brutal_heavy` (Cuồng bạo – Nặng nề), `mischievous_dark` (Tinh quái – Hiểm ác), `ancient_divine` (Cổ đại – Uy nghiêm), `playful_bright` (Thân thiện – Tươi sáng — mặc định cho `common_1`).
+* **Khí chất (`vibe`):** `fierce_agile`, `regal_mystic`, `brutal_heavy`, `mischievous_dark`, `ancient_divine`, `playful_bright`.
+* **Ý tưởng hạt nhân (`seed`):** Văn bản ngắn gọn (1–2 câu) định danh nét độc bản không trùng lặp (có thể tự nhập, bấm **`Random Mutation`** hoặc sinh gián tiếp từ **`Reference Deconstructor`**).
 
-### **Trục 7 — Ý tưởng hạt nhân (seed) & Ghi chú bất đối xứng**
-
-Ô nhập văn bản tự do ngắn gọn (1–2 câu tiếng Việt hoặc tiếng Anh) để định danh nét độc bản không trùng lặp (ví dụ: "bọ ngựa pha lê rừng cổ có 1 càng lưỡi liềm khổng lồ", "kiếm khách bán thân quấn băng có cánh tay trái bọc đầu rồng sắt và đại kiếm vắt chéo sau lưng").
-
-## **3.2. Cơ chế Biên Dịch 2 Tầng trong Code**
+## **3.2. Cơ chế Biên Dịch 2 Tầng & Random Mutation trong Code**
 
 ### **Tầng 1: Deterministic Rule Engine (Bắt buộc — Chạy tức thì 0ms trong Admin Portal)**
 
-Hàm thuần `compilePetPrompts(axes: PetDesignAxes): CompiledPromptBundle` thực hiện 4 phép tính cứng:
+Hàm thuần `compilePetPrompts(axes: PetDesignAxesInput): CompiledPromptBundle` thực hiện 4 phép tính cứng:
 
-11. **Khóa DNA Thế giới (WORLD\_LOCK\_V3):**  
-    * `2010s Asian Flash webgame RPG monster/hero sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp dynamic black/colored ink lineart with crisp tapered tips, sleek glossy hard-edged vector gradients, vibrant high-contrast colors, three-quarter dynamic combat stance facing RIGHT.`  
-    * `Full body and all weapons/ribbons completely inside frame with at least 15% empty margin on all four sides, centered, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so bright white-core highlights pop vividly.`  
-    * *(Riêng common\_1 đổi nền sang \#FFFFFF và nới viền sang clean bold dark outlines, crisp flat-to-soft Flash vector shading).*  
-12. **Giao thoa Hệ × Chất liệu (Element × Material Matrix):** Tra bảng tổ hợp 7×6 để tạo cụm mô tả màu sắc \+ chất liệu mượt mà (ví dụ `wood + crystal` \-\> *"faceted translucent emerald-jade crystal plates with glowing lime-gold leaf-vein cores"*).  
-13. **Bơm Bộ lọc Loại trừ Động (Dynamic Negative Injection):**  
-    * Luôn có: `no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons`.  
-    * Nếu `silhouette_anchor !== 'winged_majesty'`: tự động cộng **`NO WINGS, no feathered wings, no insect wings, no energy wings`**.  
-    * Nếu `tier !== 'common_1'`: tự động cộng `no chibi, no baby proportions, no oversized cute head, no cute round cartoon eyes`.  
-    * Nếu `tier` thuộc `['common_1', 'common_2', 'common_3', 'S']`: tự động cộng `no giant galaxy halo ring behind back, no excessive visual clutter`.  
-14. **Xuất đồng bộ trọn gói 5 file Prompt:**  
-    * **`01_concept.txt (Bước 1A):`** Ghép đầy đủ DNA \+ 7 trục \+ Creative Seed \+ Dynamic Negative.  
-    * **`02_clean_pass.txt (Bước 1B — Img2Img):`** Clean production sprite pass based strictly on the attached concept art. Preserve 100% of the creature's exact design, pose, face, armor, weapons, dynamic tapered lineart, and glossy Flash vector gradients. Remove any cast shadow, floating detached dust, soft foggy outer glow/mist bleeding into the background, and background magic rings so the character has razor-clean solid outer silhouette edges on a flat solid deep midnight-navy (\#0B0A18) background for lossless AI alpha matting. Do not redesign or alter proportions.  
-    * **`03_evolution.txt (Chỉ sinh khi progression_type === 'evolvable'):`** Prompt Img2Img kế thừa mặt và bảng màu cấp trước để nâng lên cấp 2/3.  
-    * **`04_skill_card.txt (Tranh mặt Thẻ Bài 16:9 / 4:3):`** 2010s Asian Flash anime RPG skill card illustration featuring the attached \[SUBJECT\], preserving exact proportions, tapered lineart, and glossy vector gradient shading of the attached sprite. Dynamic action close-up shot unleashing \[SKILL\_ACTION\_DESCRIPTION\], dramatic angular speed lines and stylized hard-edged \[ELEMENT \+ MATERIAL\] energy burst background. High contrast focal point centered in frame, readable at small UI scale. No text, no numbers, no card frame border, no 3D render.  
-    * **`05_audio_sfx.txt (Bộ 5 Prompt âm thanh khớp element + material + tier):`** Gồm 4A (attack\_normal.wav, 0.4s–0.8s), 4B (skill\_\<id\>.wav, 1.0s–1.8s), 4C (hit\_voice.wav, 0.25s–0.5s), 4D (faint.wav, 0.6s–1.2s), 4E (victory.wav, 0.7s–1.3s).
+11. **WORLD\_LOCK\_V33 tinh gọn:**  
+    * Chỉ khóa **chất liệu đồ họa 2D Flash Vector Gradient** (nét mực sắc bén biến thiên, chuyển sắc bóng bẩy tương phản cao trên nền `#0B0A18` hoặc `#FFFFFF` cho `common_1`, cấm 3D/nhựa/sơn dầu mờ) và **vệ sinh kỹ thuật** (chừa lề ít nhất 15% bốn phía, không bóng sàn, không chữ/UI).  
+    * **Không ép cứng `facing RIGHT` trong WORLD\_LOCK:** chỉ áp dụng `facing RIGHT` khi `composition_geometry === 'asymmetric_dynamic'`; khi `composition_geometry === 'sacred_symmetry'` trình biên dịch sinh bố cục đối xứng tâm không có `facing RIGHT`.  
+12. **Giao thoa Hệ × Chất liệu (Element × Material Matrix):** Tra bảng tổ hợp 7×6 để tạo cụm mô tả màu sắc \+ chất liệu mượt mà.  
+13. **Bơm Bộ lọc Loại trừ Động (Dynamic Negative Injection):** Giữ nguyên bộ lọc cấm 3D, cấm bóng sàn, tự động bơm `NO WINGS` khi `silhouette_anchor !== 'winged_majesty'`, bơm `no chibi` cho `tier !== 'common_1'`, và giới hạn hào quang thiên hà ở bậc `common_1..3, S`.  
+14. **Xuất đồng bộ trọn gói 5 file Prompt \+ Draft `blueprint.json` v3.3 (`schema_version: "3.3.0"`):** `01_concept.txt`, `02_clean_pass.txt`, `03_evolution.txt` (null với bậc S+), `04_skill_card.txt`, `05_audio_sfx.txt`.
 
-### **Tầng 2: Creative Weaver (Tùy chọn — Nút "Nâng cấp sáng tạo bằng AI" trên Admin Portal)**
+### **Hàm Đột Biến Ngẫu Nhiên: `generateRandomMutation(currentWingRatio)`**
 
-Nhận bản nháp từ Tầng 1 và gọi LLM API (Gemini / OpenAI) với system prompt chỉ được phép **trau chuốt câu chữ hình ảnh, tăng độ bất đối xứng và chi tiết độc bản cho seed**, nhưng **cấm xóa hoặc làm yếu bất kỳ từ khóa nào trong WORLD\_LOCK\_V3 và DYNAMIC\_NEGATIVE**.
+Phối ngẫu nhiên các cặp trục **đối lập về văn hóa và vật liệu** (ví dụ `xuanhuan` × `cyber_mecha`, `gothic_abyss` × `royal_celestial`, `wood` × `mecha`, `living_relic` × `radiant_emblem` × `sacred_symmetry`) để gợi ý nhanh ý tưởng dị biến trên Tab 1. Nếu `currentWingRatio >= 25%` (hoặc `>= 0.25`), hàm **tự động loại `winged_majesty`** khỏi tập lựa chọn.
 
-# **PHẦN 4: KIẾN TRÚC QUẢN LÝ & VERSIONING TOÀN BỘ GAME ASSETS (SOP v3.2)**
+### **Tầng 2 & Reference Deconstructor (Vision LLM — Chỉ chạy tại Local)**
+
+Widget **Reference Deconstructor** gọi `POST /api/admin/pet-studio/deconstruct-reference` (chặn cứng ở `production` mode) với system prompt chỉ cho phép AI **bóc tách cấu trúc thiết kế trừu tượng** (tỷ lệ, bố cục, tương phản sáng tối, motif văn hóa, điểm neo) và viết lại thành **`seed` nguyên bản 100%** + tự điền toàn bộ trục Tab 1; **tuyệt đối cấm sao chép nhân vật, trang phục hay IP gốc**.
+
+# **PHẦN 4: KIẾN TRÚC QUẢN LÝ & VERSIONING TOÀN BỘ GAME ASSETS (SOP v3.3)**
 
 ## **4.1. Danh mục Toàn bộ Loại Assets được Quản lý & Serve trong Game (asset\_type)**
 
@@ -232,28 +270,29 @@ Mọi tài nguyên phục vụ cho Client/Server game đều được chuẩn h�
 * **Tầng 3 — PostgreSQL Production & Redis Cache (Single Source of Truth cho Live Game):**  
   * Chỉ Production Admin Portal mới có quyền ghi vào PostgreSQL Production khi bạn bấm **Release** (hoặc Rollback / Unpublish). Bất cứ khi nào có thay đổi Release/Rollback, transaction DB tự động tăng **`catalog_version`** (số nguyên tăng dần) và bắn tín hiệu làm mới cache Redis. Game Server và Client dựa vào `catalog_version` để hot-reload đúng bản tài nguyên đang active mà không cần restart server.
 
-## **4.3. Hợp đồng manifest.json Thống Nhất cho Mọi Loại Asset (Bundle Manifest v3.2)**
+## **4.3. Hợp đồng manifest.json Thống Nhất cho Mọi Loại Asset (Bundle Manifest v3.3)**
 
-Mỗi khi bấm Publish Bundle ở Local, CLI sinh ra file `bundles/<asset_type>/<asset_key>/<version>/manifest.json` theo cấu trúc chuẩn sau:
+Mỗi khi bấm Publish Bundle ở Local, CLI sinh ra file `bundles/<asset_type>/<asset_key>/<version>/manifest.json` theo cấu trúc chuẩn sau (`3.3.0` cho bundle v3.3 có `motion_rigs`, vẫn tương thích ngược với `3.2.0`):
 
 ```json
 {
-  "manifest_version": "3.2.0",
+  "manifest_version": "3.3.0",
   "asset_type": "pet",
-  "asset_key": "wood_jade_mantis_s",
-  "display_name": "Bọ Ngựa Ngọc Bích",
+  "asset_key": "light_solar_astrolabe_ancient",
+  "display_name": "Thái Dương Tinh Bàn",
   "version": "v1.0.0-9c4f21a8",
   "content_sha256": "9c4f21a87e2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d",
-  "r2_prefix": "bundles/pet/wood_jade_mantis_s/v1.0.0-9c4f21a8/",
+  "r2_prefix": "bundles/pet/light_solar_astrolabe_ancient/v1.0.0-9c4f21a8/",
   "files": [
-    { "path": "sprite.webp", "r2_key": "bundles/pet/wood_jade_mantis_s/v1.0.0-9c4f21a8/sprite.webp", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "size_bytes": 68420, "mime_type": "image/webp" },
-    { "path": "portrait_128.webp", "r2_key": "bundles/pet/wood_jade_mantis_s/v1.0.0-9c4f21a8/portrait_128.webp", "sha256": "589152346b4c96570530b213f5b14f832b86b18c6da585a47b4452a500095931", "size_bytes": 12450, "mime_type": "image/webp" },
-    { "path": "runtime_meta.json", "r2_key": "bundles/pet/wood_jade_mantis_s/v1.0.0-9c4f21a8/runtime_meta.json", "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb", "size_bytes": 2180, "mime_type": "application/json" }
+    { "path": "sprite.webp", "r2_key": "bundles/pet/light_solar_astrolabe_ancient/v1.0.0-9c4f21a8/sprite.webp", "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "size_bytes": 68420, "mime_type": "image/webp" },
+    { "path": "portrait_128.webp", "r2_key": "bundles/pet/light_solar_astrolabe_ancient/v1.0.0-9c4f21a8/portrait_128.webp", "sha256": "589152346b4c96570530b213f5b14f832b86b18c6da585a47b4452a500095931", "size_bytes": 12450, "mime_type": "image/webp" },
+    { "path": "runtime_meta.json", "r2_key": "bundles/pet/light_solar_astrolabe_ancient/v1.0.0-9c4f21a8/runtime_meta.json", "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb", "size_bytes": 2180, "mime_type": "application/json" }
   ],
   "required_capabilities": {
-    "min_engine_schema": "3.2.0",
+    "min_engine_schema": "3.3.0",
     "board_ops": ["CONVERT_GEMS"],
-    "motion_presets": ["motion_insect_dart"],
+    "motion_presets": ["radiant_emblem"],
+    "motion_rigs": ["radiant_emblem"],
     "statuses": []
   },
   "asset_dependencies": [
@@ -326,11 +365,11 @@ aetheria-soulbound/
         └── ADD_PET_SOP.md                 # Bản sao nội bộ SOP v3.2 trong repo
 ```
 
-## **4.6. Mẫu chuẩn blueprint.json cho Pet (Schema v3.2)**
+## **4.6. Mẫu chuẩn blueprint.json cho Pet (Schema v3.3)**
 
 ```json
 {
-  "schema_version": "3.2.0",
+  "schema_version": "3.3.0",
   "pet": {
     "id": "wood_jade_mantis_s",
     "name": "Bọ Ngựa Ngọc Bích",
@@ -341,7 +380,10 @@ aetheria-soulbound/
       "element": "wood",
       "tier": "S",
       "material": "crystal",
-      "body_plan": "insectoid_armored",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": ["xuanhuan", "tribal_primal"],
+      "composition_geometry": "asymmetric_dynamic",
       "silhouette_anchor": "asymmetric_limb",
       "vibe": "fierce_agile",
       "has_wings": false,
@@ -386,8 +428,9 @@ aetheria-soulbound/
   },
   "choreography": {
     "battle_entry": "simultaneous_idle",
-    "motion_preset": "motion_insect_dart",
-    "idle": { "motion": "insect_poised_breathe", "ambient_vfx": "vfx_wood_crystal_glint" },
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": { "motion": "grounded_agile_idle", "ambient_vfx": "vfx_wood_crystal_glint" },
     "normal_attack": {
       "trigger": "sword_match",
       "motion": "melee_scythe_dash",
@@ -507,7 +550,7 @@ Một mã nguồn Admin Portal duy nhất nhưng phân tách quyền hạn tuy�
 
 Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trước, điều chỉnh Tab 4 khớp mô hình 2 chặng:
 
-* **Tab 1 — Dynamic Prompt Studio:** Thanh Wing Quota Meter \<= 25%, bộ chọn 7 trục, xem trước 5 prompt tức thì, nút Khởi tạo Intake trong Git (assets/intake/pet/\<pet\_id\>/).  
+* **Tab 1 — Dynamic Prompt Studio (SOP v3.3 Open Combinatorial):** Thanh Wing Quota Meter \<= 25%, bộ chọn `entity_archetype` (5) \+ `motion_rig` (6) \+ `cultural_motif` (chọn 1 hoặc phối tối đa 2) \+ `composition_geometry` (4, bỏ ép `facing RIGHT` với `sacred_symmetry`), nút **`Random Mutation`** phối dị biến tránh cánh khi `>= 25%`, và widget **`Reference Deconstructor`** (chỉ bật ở `ADMIN_ASSET_MODE=local`, kéo-thả ảnh tham khảo để Vision LLM bóc tách ngữ pháp thiết kế trừu tượng thành `seed` nguyên bản và auto-fill Tab 1, tuyệt đối không sao chép IP gốc). Xem trước 5 prompt tức thì và bấm Khởi tạo Intake trong Git (`assets/intake/pet/<pet_id>/`).  
 * **Tab 2 — Asset Intake, Live Arena QC & Lưu R2:** Kéo-thả ảnh 2-Pass \+ âm thanh, Live Arena Mockup 128px / 200px \+ Audio QC Bar \+ nút Lưu Assets lên R2 & Cập nhật Repo (upload lên R2 intake/pet/\<pet\_id\>/... qua module R2 có sẵn, tính sha256 và ghi blueprint.json).  
 * **Tab 3 — Blueprint & Skill Sequence Editor:** Khóa fixed\_legendary cho bậc S+, khóa simultaneous\_idle (không Spawn), dropdown execution\_sequence khóa theo Registry và tự động trích xuất danh sách asset\_dependencies (vfx, ui, audio).  
 * **Tab 4 — Local Pipeline Runner, Pet Sandbox & Publish Bundle (local mode):** Chạy Bước 0 (sync-intake từ R2 về .asset-cache/) \-\> Bước 1–7 local ra assets/runtime/pet/\<pet\_id\>/. Test trên Pet Sandbox 7 nút (không có nút Spawn). Nút Publish Pet Bundle to R2 (chỉ mở khi pass Validate \+ 20 trận sim 0 crash \+ tick QC Sandbox): tự động đóng gói manifest.json, đẩy immutable lên R2 bundles/pet/\<pet\_id\>/\<version\>/ và cập nhật khối publishing trong blueprint.json. Sau đó hiển thị thông báo mở Production Release Control Tower để kiểm tra Compatibility Gate và bấm Go Live.
@@ -516,8 +559,9 @@ Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trư
 
 * **Nhóm Local Studio API (chỉ bật khi ADMIN\_ASSET\_MODE=local):**  
   * `GET /api/admin/assets/local-overview` — Danh sách intake/runtime local, thống kê theo asset\_type và wing\_ratio.  
-  * `GET /api/admin/assets/registries` — Trả về toàn bộ Code Registries (board\_ops, motions, statuses) và danh sách Asset Keys hiện có.  
-  * `POST /api/admin/pet-studio/compile` — Biên dịch 7 trục \-\> 5 prompt \+ nháp blueprint.json v3.2.  
+  * `GET /api/admin/assets/registries` — Trả về toàn bộ Code Registries (`board_ops`, `motion_rigs`, `motion_presets`, `statuses`) và danh sách Asset Keys hiện có.  
+  * `POST /api/admin/pet-studio/compile` — Biên dịch bộ trục SOP v3.3 (hoặc tương thích ngược `body_plan`) \-\> 5 prompt \+ nháp `blueprint.json` v3.3.  
+  * `POST /api/admin/pet-studio/deconstruct-reference` — Chỉ bật ở `local` mode (`assertLocalAssetMode`): nhận ảnh tham khảo, gọi Vision LLM (Gemini/OpenAI theo biến môi trường) chỉ bóc tách DNA thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif) và tái tạo `seed` nguyên bản \+ auto-fill các trục Tab 1 (tuyệt đối không sao chép IP gốc; báo lỗi cấu hình rõ ràng nếu chưa có API key).  
   * `POST /api/admin/assets/:assetType/:assetKey/intake` — Khởi tạo hoặc upload raw assets lên R2 intake/\<type\>/\<key\>/, tính sha256, ghi JSON vào Git repo.  
   * `POST /api/admin/assets/:assetType/:assetKey/build` — Chạy CLI pipeline local (SSE streaming log; với pet chạy Bước 0–7).  
   * `POST /api/admin/assets/:assetType/:assetKey/publish` — Đóng gói manifest.json và đẩy immutable bundle lên R2 bundles/\<type\>/\<key\>/\<version\>/.  

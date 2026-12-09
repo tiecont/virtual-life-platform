@@ -1,6 +1,6 @@
 {
-  "schema_version": "3.2.0",
-  "engine_schema_version": "3.2.0",
+  "schema_version": "3.3.0",
+  "engine_schema_version": "3.3.0",
   "board_ops": [
     "CONVERT_GEMS",
     "CLEAR_ROW",
@@ -9,7 +9,21 @@
     "LOCK_GEMS",
     "PURIFY_BOARD"
   ],
+  "motion_rigs": [
+    "grounded_small",
+    "grounded_agile",
+    "grounded_heavy",
+    "floating_hover",
+    "serpentine_coil",
+    "radiant_emblem"
+  ],
   "motion_presets": [
+    "grounded_small",
+    "grounded_agile",
+    "grounded_heavy",
+    "floating_hover",
+    "serpentine_coil",
+    "radiant_emblem",
     "motion_critter_hop",
     "motion_quadruped_prowl",
     "motion_insect_dart",

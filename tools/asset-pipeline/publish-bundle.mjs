@@ -73,10 +73,16 @@ export async function publishBundle({
   const version = formatAssetVersion(major, minor, patch, contentSha256);
   const r2Prefix = `bundles/${assetType}/${assetKey}/${version}/`;
 
+  const isV33 =
+    intakeDoc.schema_version === '3.3.0' ||
+    runtimeMeta.schema_version === '3.3.0' ||
+    Boolean(intakeDoc.choreography?.motion_rig);
+  const targetSchemaVersion = isV33 ? '3.3.0' : '3.2.0';
+
   const requiredCapabilities =
     assetType === 'pet'
       ? {
-          min_engine_schema: '3.2.0',
+          min_engine_schema: targetSchemaVersion,
           board_ops: (intakeDoc.skill_cards ?? []).flatMap((card) =>
             (card.execution_sequence ?? [])
               .filter((step) => step.action === 'BOARD_MUTATE' && typeof step.operation === 'string')
@@ -85,17 +91,20 @@ export async function publishBundle({
           motion_presets: intakeDoc.choreography?.motion_preset
             ? [intakeDoc.choreography.motion_preset]
             : [],
+          ...(intakeDoc.choreography?.motion_rig
+            ? { motion_rigs: [intakeDoc.choreography.motion_rig] }
+            : {}),
           statuses: [],
         }
       : (intakeDoc.required_capabilities ?? {
-          min_engine_schema: '3.2.0',
+          min_engine_schema: targetSchemaVersion,
           board_ops: [],
           motion_presets: [],
           statuses: [],
         });
 
   const manifest = {
-    manifest_version: '3.2.0',
+    manifest_version: targetSchemaVersion,
     asset_type: assetType,
     asset_key: assetKey,
     display_name:
@@ -111,9 +120,13 @@ export async function publishBundle({
       r2_key: `${r2Prefix}${entry.path}`,
     })),
     required_capabilities: {
-      min_engine_schema: requiredCapabilities.min_engine_schema || '3.2.0',
+      min_engine_schema: requiredCapabilities.min_engine_schema || targetSchemaVersion,
       board_ops: [...new Set(requiredCapabilities.board_ops ?? [])],
       motion_presets: [...new Set(requiredCapabilities.motion_presets ?? [])],
+      ...(Array.isArray(requiredCapabilities.motion_rigs) &&
+      requiredCapabilities.motion_rigs.length > 0
+        ? { motion_rigs: [...new Set(requiredCapabilities.motion_rigs)] }
+        : {}),
       statuses: [...new Set(requiredCapabilities.statuses ?? [])],
     },
     asset_dependencies: intakeDoc.asset_dependencies ?? [],

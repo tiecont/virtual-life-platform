@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validatePetBlueprintV32 } from '../../packages/asset-manifest-core/dist/index.js';
+import { validatePetBlueprintV33 } from '../../packages/asset-manifest-core/dist/index.js';
 import { syncIntake } from '../asset-pipeline/sync-intake.mjs';
 
 function hasBinary(cmd) {
@@ -43,10 +43,10 @@ export async function buildPetLocal({
     log(`[Step 0/7] sync-intake skipped (--skip-sync)`);
   }
 
-  // Step 1: validate-intake blueprint.json v3.2
-  log(`[Step 1/7] Validating blueprint.json v3.2`);
+  // Step 1: validate-intake blueprint.json v3.2 / v3.3
+  log(`[Step 1/7] Validating blueprint.json v3.2/v3.3`);
   const blueprint = JSON.parse(await readFile(blueprintPath, 'utf8'));
-  const bpCheck = validatePetBlueprintV32(blueprint);
+  const bpCheck = validatePetBlueprintV33(blueprint);
   if (!bpCheck.valid) {
     throw new Error(`SOP Law 8 Fail-Fast (blueprint.json invalid): ${bpCheck.errors.join('; ')}`);
   }
@@ -54,8 +54,14 @@ export async function buildPetLocal({
   // Step 2: validate-refs against Registry (Fail-Fast)
   log(`[Step 2/7] Validating capabilities & asset_dependencies against Registry`);
   const registry = JSON.parse(await readFile(registryPath, 'utf8'));
+  const knownMotionRigs = registry.motion_rigs ?? registry.motion_presets ?? [];
+  const knownMotionPresets = new Set([...(registry.motion_presets ?? []), ...knownMotionRigs]);
+  const motionRig = blueprint.choreography?.motion_rig;
+  if (motionRig && !knownMotionRigs.includes(motionRig)) {
+    throw new Error(`SOP Law 8 Fail-Fast: unknown motion_rig "${motionRig}"`);
+  }
   const motionPreset = blueprint.choreography?.motion_preset;
-  if (!registry.motion_presets.includes(motionPreset)) {
+  if (!knownMotionPresets.has(motionPreset)) {
     throw new Error(`SOP Law 8 Fail-Fast: unknown motion_preset "${motionPreset}"`);
   }
   for (const card of blueprint.skill_cards ?? []) {
@@ -115,13 +121,14 @@ export async function buildPetLocal({
   // Step 5: bind-choreography -> runtime_meta.json
   log(`[Step 5/7] Binding simultaneous_idle choreography -> runtime_meta.json`);
   const runtimeMeta = {
-    schema_version: '3.2.0',
+    schema_version: blueprint.schema_version ?? '3.3.0',
     pet_id: blueprint.pet.id,
     name: blueprint.pet.name,
     element: blueprint.pet.element,
     tier: blueprint.pet.tier,
     progression_type: blueprint.pet.progression_type,
     battle_entry: 'simultaneous_idle',
+    motion_rig: blueprint.choreography.motion_rig ?? null,
     motion_preset: blueprint.choreography.motion_preset,
     back_aura: blueprint.rendering?.back_aura ?? { enabled: false, blend_mode: 'additive' },
     audio_fallback: {

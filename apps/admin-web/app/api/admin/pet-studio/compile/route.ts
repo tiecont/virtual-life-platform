@@ -1,11 +1,15 @@
-import { compilePetPrompts, type CompilePetOptions, type PetDesignAxes } from '@aetheria/pet-prompt-compiler';
+import {
+  compilePetPrompts,
+  type CompilePetOptions,
+  type PetDesignAxesInput,
+} from '@aetheria/pet-prompt-compiler';
 import { assertLocalAssetMode, jsonNoStore } from '../../../../../server/asset-mode';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 interface CompileBody {
-  axes?: PetDesignAxes;
+  axes?: PetDesignAxesInput;
   options?: CompilePetOptions;
 }
 

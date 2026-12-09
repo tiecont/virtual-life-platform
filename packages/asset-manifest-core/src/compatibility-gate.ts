@@ -94,7 +94,8 @@ export function evaluateCompatibilityGate(
       );
     }
     const knownBoardOps = new Set(engine.board_ops);
-    const knownMotions = new Set(engine.motion_presets);
+    const knownMotionRigs = new Set(engine.motion_rigs ?? engine.motion_presets);
+    const knownMotions = new Set([...engine.motion_presets, ...(engine.motion_rigs ?? [])]);
     const knownStatuses = new Set(engine.statuses);
 
     const missingCaps: string[] = [];
@@ -103,6 +104,9 @@ export function evaluateCompatibilityGate(
     }
     for (const preset of req.motion_presets) {
       if (!knownMotions.has(preset)) missingCaps.push(`motion_preset:${preset}`);
+    }
+    for (const rig of req.motion_rigs ?? []) {
+      if (!knownMotionRigs.has(rig)) missingCaps.push(`motion_rig:${rig}`);
     }
     for (const status of req.statuses) {
       if (!knownStatuses.has(status)) missingCaps.push(`status:${status}`);

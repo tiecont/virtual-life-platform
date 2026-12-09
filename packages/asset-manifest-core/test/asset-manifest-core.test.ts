@@ -7,10 +7,12 @@ import {
   satisfiesMinVersion,
   validateAssetManifest,
   validatePetBlueprintV32,
+  validatePetBlueprintV33,
   type ActiveAssetRecord,
   type AssetManifestV32,
   type EngineCapabilities,
   type PetBlueprintV32,
+  type PetBlueprintV33,
 } from '../src/index';
 
 const SHA_A = '9c4f21a87e2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d';
@@ -239,5 +241,91 @@ describe('asset-manifest-core', () => {
     );
     expect(badQa.status).toBe('BLOCKED');
     expect(badQa.checks.integrity_qa.passed).toBe(false);
+  });
+
+  it('validates SOP v3.3 blueprints with 6 motion_rigs, entity_archetype, cultural_motif, composition_geometry, and blocks unregistered motion_rig', () => {
+    const validV33: PetBlueprintV33 = {
+      schema_version: '3.3.0',
+      pet: {
+        id: 'light_solar_astrolabe_ancient',
+        name: 'Thái Dương Tinh Bàn',
+        element: 'light',
+        tier: 'ancient',
+        progression_type: 'fixed_legendary',
+        design_axes: {
+          element: 'light',
+          tier: 'ancient',
+          material: 'armored_metal',
+          entity_archetype: 'living_relic',
+          motion_rig: 'radiant_emblem',
+          cultural_motif: ['mythic_ancient', 'royal_celestial'],
+          composition_geometry: 'sacred_symmetry',
+          silhouette_anchor: 'orbiting_relics',
+          vibe: 'ancient_divine',
+          has_wings: false,
+          seed: 'Thánh vật nhật luân cổ đại xoay đồng tâm',
+        },
+        attack_style: 'ranged',
+        scale_ratio: 0.95,
+        acquisition: { methods: ['stage_boss_drop'], album_hint: 'Boss drop' },
+        evolution: null,
+        fixed_upgrade: { max_stars: 5, breakthrough_levels: [25], aura_vfx_by_star: {} },
+        base_stats: { hp: 1620, atk: 205, def: 120 },
+      },
+      rendering: {},
+      choreography: {
+        battle_entry: 'simultaneous_idle',
+        motion_rig: 'radiant_emblem',
+        motion_preset: 'radiant_emblem',
+      },
+      audio: {},
+      skill_cards: [{ id: 'nhat_luan_chan_nguyen' }],
+    };
+    expect(validatePetBlueprintV33(validV33)).toEqual({ valid: true, errors: [] });
+
+    const invalidV33 = structuredClone(validV33);
+    invalidV33.pet.design_axes.cultural_motif = ['xuanhuan', 'cyber_mecha', 'gothic_abyss'];
+    (invalidV33.choreography as { motion_rig: string }).motion_rig = 'unknown_rig';
+    const invalidRes = validatePetBlueprintV33(invalidV33);
+    expect(invalidRes.valid).toBe(false);
+    expect(invalidRes.errors.some((e) => e.includes('cultural_motif'))).toBe(true);
+    expect(invalidRes.errors.some((e) => e.includes('motion_rig'))).toBe(true);
+
+    const vfx = makeVfxManifest();
+    const releasedVfx: ActiveAssetRecord = {
+      asset_type: 'vfx',
+      asset_key: vfx.asset_key,
+      status: 'released',
+      active_version: vfx.version,
+      active_r2_prefix: vfx.r2_prefix,
+      active_manifest: vfx,
+    };
+    const v33Manifest = makePetManifest({
+      manifest_version: '3.3.0',
+      required_capabilities: {
+        min_engine_schema: '3.2.0',
+        board_ops: ['CONVERT_GEMS'],
+        motion_presets: ['radiant_emblem'],
+        motion_rigs: ['radiant_emblem'],
+        statuses: [],
+      },
+    });
+    const blockedRig = evaluateCompatibilityGate(v33Manifest, {
+      engineCapabilities: CAPABILITIES,
+      releasedAssets: [releasedVfx],
+    });
+    expect(blockedRig.status).toBe('BLOCKED');
+    expect(blockedRig.checks.code_capability.reasons.some((r) => r.includes('motion_rig:radiant_emblem'))).toBe(true);
+
+    const readyRig = evaluateCompatibilityGate(v33Manifest, {
+      engineCapabilities: {
+        ...CAPABILITIES,
+        engine_schema_version: '3.3.0',
+        motion_rigs: ['grounded_agile', 'radiant_emblem'],
+        motion_presets: [...CAPABILITIES.motion_presets, 'radiant_emblem'],
+      },
+      releasedAssets: [releasedVfx],
+    });
+    expect(readyRig.status).toBe('READY');
   });
 });

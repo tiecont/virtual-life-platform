@@ -52,3 +52,7 @@
 .sandbox-state-hit .sop-core-layer{transform:translateX(-12px);filter:brightness(1.8)}
 .sandbox-state-faint .sop-core-layer{transform:translateY(16px) rotate(-14deg);opacity:.38}
 .sandbox-state-victory .sop-core-layer{transform:translateY(-10px) scale(1.08)}
+.sop-deconstructor-card{border:1px dashed var(--aetheria-border);border-radius:12px;padding:16px;margin:12px 0 18px;background:rgba(15,23,42,.03)}
+.sop-dropzone{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border:1.5px dashed var(--aetheria-border);border-radius:10px;padding:12px;margin:8px 0;background:var(--aetheria-canvas)}
+.sop-dropzone.active{border-color:var(--aetheria-accent);background:var(--aetheria-accent-soft)}
+.sop-ref-preview{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#0b0a18;padding:4px}

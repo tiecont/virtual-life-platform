@@ -1,4 +1,27 @@
-import type { PetBlueprintV32, PetElement, PetTier } from '@aetheria/asset-manifest-core';
+import {
+  COMPOSITION_GEOMETRIES,
+  CULTURAL_MOTIFS,
+  ENTITY_ARCHETYPES,
+  MOTION_RIGS,
+  type CompositionGeometry,
+  type CulturalMotif,
+  type EntityArchetype,
+  type MotionRig,
+  type PetBlueprintV33,
+  type PetElement,
+  type PetTier,
+} from '@aetheria/asset-manifest-core';
+
+export {
+  COMPOSITION_GEOMETRIES,
+  CULTURAL_MOTIFS,
+  ENTITY_ARCHETYPES,
+  MOTION_RIGS,
+  type CompositionGeometry,
+  type CulturalMotif,
+  type EntityArchetype,
+  type MotionRig,
+};
 
 export const DESIGN_MATERIALS = [
   'crystal',
@@ -10,6 +33,7 @@ export const DESIGN_MATERIALS = [
 ] as const;
 export type DesignMaterial = (typeof DESIGN_MATERIALS)[number];
 
+/** @deprecated Legacy SOP v3.2 collapsed axis. Prefer `entity_archetype` + `motion_rig`. */
 export const BODY_PLANS = [
   'starter_critter',
   'agile_quadruped',
@@ -22,6 +46,7 @@ export const BODY_PLANS = [
   'floating_entity',
   'duo_rider',
 ] as const;
+/** @deprecated Legacy SOP v3.2 collapsed axis. Prefer `EntityArchetype` + `MotionRig`. */
 export type BodyPlan = (typeof BODY_PLANS)[number];
 
 export const SILHOUETTE_ANCHORS = [
@@ -49,10 +74,38 @@ export interface PetDesignAxes {
   element: PetElement;
   tier: PetTier;
   material: DesignMaterial;
-  body_plan: BodyPlan;
+  entity_archetype: EntityArchetype;
+  motion_rig: MotionRig;
+  cultural_motif: CulturalMotif[];
+  composition_geometry: CompositionGeometry;
   silhouette_anchor: SilhouetteAnchor;
   vibe: VibeTone;
   seed: string;
+  body_plan?: BodyPlan;
+}
+
+export interface PetDesignAxesInput {
+  element: PetElement;
+  tier: PetTier;
+  material: DesignMaterial;
+  entity_archetype?: EntityArchetype;
+  motion_rig?: MotionRig;
+  cultural_motif?: CulturalMotif | CulturalMotif[];
+  composition_geometry?: CompositionGeometry;
+  body_plan?: BodyPlan;
+  silhouette_anchor: SilhouetteAnchor;
+  vibe: VibeTone;
+  seed: string;
+}
+
+export interface RandomMutationSuggestion {
+  axes: PetDesignAxes;
+  suggestedPetId: string;
+  suggestedPetName: string;
+  attackStyle: 'melee' | 'ranged';
+  skillName: string;
+  skillDescription: string;
+  mutationRationale: string;
 }
 
 export interface CompilePetOptions {
@@ -85,10 +138,14 @@ export interface CompiledPromptBundle {
   petId: string;
   progressionType: 'evolvable' | 'fixed_legendary';
   hasWings: boolean;
+  entityArchetype: EntityArchetype;
+  motionRig: MotionRig;
+  culturalMotifs: CulturalMotif[];
+  compositionGeometry: CompositionGeometry;
   motionPreset: string;
   tierBudgetSummary: string;
   elementMaterialBlend: string;
   negativePrompt: string;
   prompts: CompiledPromptFiles;
-  blueprintDraft: PetBlueprintV32;
+  blueprintDraft: PetBlueprintV33;
 }

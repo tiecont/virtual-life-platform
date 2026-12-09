@@ -6,7 +6,7 @@ import path from 'node:path';
 import {
   ASSET_TYPES,
   validateAssetManifest,
-  validatePetBlueprintV32,
+  validatePetBlueprintV33,
   type AssetManifestV32,
   type AssetType,
   type EngineCapabilities,
@@ -256,7 +256,7 @@ export async function scanLocalOverview(
           blueprintValid = false;
           validationErrors = ['Missing blueprint.json'];
         } else {
-          const check = validatePetBlueprintV32(blueprint);
+          const check = validatePetBlueprintV33(blueprint);
           blueprintValid = check.valid;
           validationErrors = check.errors;
           displayName = blueprint.pet?.name ?? assetKey;
@@ -328,9 +328,9 @@ export async function saveAssetIntake(
   let blueprintDoc: PetBlueprintV32 | null = null;
   if (assetType === 'pet') {
     if (payload.blueprint !== undefined) {
-      const check = validatePetBlueprintV32(payload.blueprint);
+      const check = validatePetBlueprintV33(payload.blueprint);
       if (!check.valid) {
-        throw new Error(`Invalid blueprint.json v3.2: ${check.errors.join('; ')}`);
+        throw new Error(`Invalid blueprint.json v3.2/v3.3: ${check.errors.join('; ')}`);
       }
       blueprintDoc = structuredClone(payload.blueprint) as PetBlueprintV32;
     } else {
@@ -455,9 +455,9 @@ export async function saveAssetIntake(
   }
 
   if (assetType === 'pet' && blueprintDoc) {
-    const check = validatePetBlueprintV32(blueprintDoc);
+    const check = validatePetBlueprintV33(blueprintDoc);
     if (!check.valid) {
-      throw new Error(`Invalid updated blueprint.json v3.2: ${check.errors.join('; ')}`);
+      throw new Error(`Invalid updated blueprint.json v3.2/v3.3: ${check.errors.join('; ')}`);
     }
     await writeFile(path.join(intakeDir, 'blueprint.json'), `${JSON.stringify(blueprintDoc, null, 2)}\n`, 'utf8');
     savedFiles.push(`assets/intake/pet/${rawKey}/blueprint.json`);
