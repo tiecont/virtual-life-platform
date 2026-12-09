@@ -1,7 +1,7 @@
 # Lộ Trình Tái Cấu Trúc & Đóng Băng Phạm Vi (Pokiwar Roadmap — Phase 0 Charter)
 
-Trạng thái: **CHỜ DUYỆT CỔNG GIAI ĐOẠN 0 (PHASE 0 GATE)**  
-Ngày lập: 2026-12-08  
+Trạng thái: **GĐ0–GĐ2 ĐÃ HOÀN THÀNH · ĐANG TRIỂN KHAI GIAI ĐOẠN 3 (PVE & PROGRESSION)**  
+Ngày cập nhật: 2026-12-09  
 Mục tiêu: Tái cấu trúc dự án Aetheria thành kiến trúc tập trung 100% vào lõi chiến đấu giải đố đối kháng chuẩn Pokiwar, khóa chặt từng giai đoạn bằng cổng kiểm duyệt cứng trước khi mở rộng nội dung, PvE và PvP Authoritative.
 
 ---
@@ -16,7 +16,7 @@ Dự án được tổ chức xoay quanh 6 nhóm hạng mục bắt buộc để
 | 2 | **Presentation & Game Feel** | `apps/pokiwar-web` (TypeScript + PixiJS 8.22.0 + Web Audio API) với `BattleDirector` & `ActionQueue` đọc trực tiếp từ `specs/pokiwar/animation-timing.json` | Nhịp thở từng bước rõ ràng: Đổi ngọc → Nổ → Năng lượng bay → Nảy thanh → Pet gồng/lao → Va chạm + VFX + Hit-stop + Rung màn hình + Số sát thương → Rơi ngọc mới. Không nổ loạn xạ. |
 | 3 | **Art & Animation Pipeline** | Bộ khung chuyển động tách lớp chuẩn hóa (Idle nhịp thở/lơ lửng, Attack, Cast, Hit, Faint) + kho VFX dùng chung theo 5 hệ Ngũ Hành + Cut-in Thẻ Bài | Pet luôn có nhịp thở khi chờ lượt; kỹ năng mãn nhãn nhờ Cut-in + VFX dùng chung theo hệ thay vì vẽ hoạt ảnh tay riêng cho từng Pet. |
 | 4 | **Content, Economy & Progression** | `packages/pokiwar-catalog` (data-driven JSON + schema validator) & `crates/pokiwar-balance-sim` (AI vs AI headless simulator) | Ma trận khắc chế Ngũ Hành, bậc Pet (Cơ bản → S → Mega → Galaxy/Titan), tiến hóa/đột phá, mảnh trùng, Thẻ Bài, Tinh cầu, Đá Ngũ Hành, Linh Thể, Hồn Hộ Vệ; kiểm soát lạm phát bằng simulator. |
-| 5 | **Game Modes & Backend Authority** | `apps/game-runtime` + `apps/platform-api` (WebSocket Stateful Room / Actor + PostgreSQL) dùng lại chính `crates/pokiwar-combat-core` | PvE Tinh cầu + bắt Pet hoang dã trong trận + Boss đa pha + PvP 1v1 Xếp hạng Authoritative Server (client chỉ gửi tọa độ hoán đổi / slot thẻ, server trả `BattleEvent[]`). |
+| 5 | **Game Modes & Backend Authority** | `apps/game-runtime` + `apps/platform-api` (WebSocket Stateful Room / Actor + PostgreSQL) dùng lại chính `crates/pokiwar-combat-core` | PvE 3 Khu vực (18 ải: nhận Pet qua mốc `required_wins`, Tinh cầu mở ngoài trận) + Boss cuối khu vực + PvP Authoritative Server (`1v1` Chuyên nghiệp, `3v3` Tự do, `5v5` Thần Vực / Bá Vương). |
 | 6 | **Meta & Social Worlds** | Các gói thế giới & xã hội hiện có trong repo (chỉ mở khóa lại ở Giai đoạn 4 sau khi PvE & PvP 1v1 ổn định) | Là lớp cộng hưởng bọc ngoài lõi chiến đấu, không làm phân tán hay phình phạm vi khi lõi combat chưa hoàn hảo. |
 
 ---
@@ -85,28 +85,34 @@ apps/platform-api/                 # [GĐ3-4] Lưu tài khoản, kho Pet, Tinh c
 
 > **Nguyên tắc thép**: Chưa qua cổng kiểm duyệt của giai đoạn trước thì **tuyệt đối không** mở code của giai đoạn sau.
 
-### Giai đoạn 0: Cắt gọt, Đóng băng phạm vi & Bộ đặc tả (1–2 tuần) — *ĐANG THỰC HIỆN*
-- **Sản phẩm bàn giao**: 5 tệp trong `specs/pokiwar/` (`roadmap.md`, `combat-spec.md`, `battle-events.md`, `animation-timing.md`, `animation-timing.json`).
-- **Cổng kiểm duyệt GĐ0 (Gate 0)**: Chủ dự án đọc và xác nhận thông số Ngũ Hành, 5 loại ngọc, cơ chế 4 Thẻ Bài (`ends_turn`), giới hạn Extra Turn, thứ tự `BattleEvent[]` và bộ timing khởi điểm.
+### Giai đoạn 0: Cắt gọt, Đóng băng phạm vi & Bộ đặc tả (1–2 tuần) — *ĐÃ HOÀN THÀNH*
+- **Sản phẩm bàn giao**: Bộ đặc tả trong `specs/pokiwar/` (`roadmap.md`, `combat-spec.md`, `battle-events.md`, `animation-timing.md`, `animation-timing.json`).
+- **Cổng kiểm duyệt GĐ0 (Gate 0)**: Chủ dự án đã duyệt thông số Ngũ Hành, 5 loại ngọc, cơ chế Thẻ Bài (`ends_turn`), giới hạn Extra Turn, thứ tự `BattleEvent[]` và bộ timing khởi điểm.
 
-### Giai đoạn 1: "Golden Vertical Slice" — 1 Bàn cờ, 2 Pet, 4 Thẻ Bài (3–5 tuần)
-- **Phạm vi**: Không đăng nhập, không server, không cửa hàng. Xây `pokiwar-combat-core` + `pokiwar-combat-wasm` + `apps/pokiwar-web` với 2 Pet mẫu, 5 loại ngọc, 4 Thẻ Bài đặc trưng, AI đối thủ, âm thanh tăng cao độ theo chuỗi combo, Pet có nhịp thở khi chờ lượt, và bảng Timing Tuner trực tiếp trên web.
-- **Cổng kiểm duyệt GĐ1 (Gate 1)**:
-  1. Unit test Rust (`cargo test`) phủ đủ ăn 3/4/5/L/T, cascade nhiều tầng, deadlock shuffle, cap extra turn, Ngũ Hành, 4 thẻ bài, tính tất định giữa native & WASM.
-  2. Hai Pet chuyển động nhịp thở mượt khi chờ lượt; nhịp `Đổi ngọc → Nổ → Hạt bay → Pet lao → Hit-stop + VFX + Số sát thương → Rơi ngọc mới` ăn khớp từng nhịp, không nổ chồng chéo.
-  3. Chủ dự án trực tiếp chơi đi chơi lại với AI trong 30 phút và xác nhận "đã cuốn như Pokiwar".
+### Giai đoạn 1: "Golden Vertical Slice" — 1 Bàn cờ, 2 Pet, 4 Thẻ Bài (3–5 tuần) — *ĐÃ HOÀN THÀNH*
+- **Phạm vi**: Không đăng nhập, không server, không cửa hàng. Xây `pokiwar-combat-core` + `pokiwar-combat-wasm` + `apps/pokiwar-web` với 2 Pet mẫu (`pyreclaw`, `tidelume`), 5 loại ngọc, 4 Thẻ Bài đặc trưng, AI đối thủ, âm thanh tăng cao độ theo chuỗi combo, Pet có nhịp thở khi chờ lượt, và bảng Timing Tuner trực tiếp trên web.
+- **Cổng kiểm duyệt GĐ1 (Gate 1)**: Đã qua (`pokiwar-combat-core`, `pokiwar-combat-wasm`, `apps/pokiwar-web` vận hành đúng nhịp từng bước).
 
-### Giai đoạn 2: Hệ thống hóa Dữ liệu & Công xưởng Pet/VFX (3–4 tuần)
-- **Phạm vi**: Chuẩn hóa 1–2 bộ khung chuyển động dùng chung (nhóm Pet đi bộ & Pet bay) + kho VFX 5 hệ Ngũ Hành; mở rộng `packages/pokiwar-catalog` lên 15 Pet khởi đầu (3 Pet/hệ, mỗi hệ 1 dòng tiến hóa) + schema validator; chạy `crates/pokiwar-balance-sim` (AI vs AI).
-- **Cổng kiểm duyệt GĐ2 (Gate 2)**: Schema validator xanh 100%; không có Pet/Thẻ nào vượt ngưỡng tỉ lệ thắng bất thường trong `balance-sim`; sản xuất Pet mới chỉ cần khai báo dữ liệu + asset chuẩn, không phải viết lại code hiệu ứng.
+### Giai đoạn 2: Hệ thống hóa Dữ liệu & Công xưởng Pet/VFX (3–4 tuần) — *ĐÃ HOÀN THÀNH*
+- **Phạm vi**: Chuẩn hóa 2 bộ khung chuyển động dùng chung (`walker` & `flyer`, đủ 5 trạng thái `Idle`/`Attack`/`Cast`/`Hit`/`Faint`) + kho VFX 5 hệ Ngũ Hành; mở rộng `packages/pokiwar-catalog` lên 15 Pet khởi đầu (3 Pet/hệ, mỗi hệ 1 dòng tiến hóa `basic → s → mega`) + 9 Thẻ Bài + 5 Loadout + schema validator; chạy `crates/pokiwar-balance-sim` đạt **0 Balance Flags**.
+- **Cổng kiểm duyệt GĐ2 (Gate 2)**: Đã qua (Schema validator xanh 100%, 0 Balance Flags trên 600 trận vòng tròn, bộ chọn 15 Pet hoạt động trên `apps/pokiwar-web`).
 
-### Giai đoạn 3: Vòng lặp PvE, Thu phục Pet & Tiến hóa (4–6 tuần)
-- **Phạm vi**: Bản đồ 3 Tinh cầu đầu tiên (15–20 ải + 3 Boss cuối tinh cầu); cơ chế dùng Tinh cầu bắt Pet hoang dã ngay trong trận (tỉ lệ tăng theo HP địch thấp); kho Pet, Đá Ngũ Hành, tiến hóa bậc cao, lắp/nâng cấp Thẻ Bài, xử lý mảnh Pet trùng; nối `game-server` lưu tiến trình & xác thực vượt ải.
-- **Cổng kiểm duyệt GĐ3 (Gate 3)**: Vòng lặp cày ải → bắt Pet → nâng cấp/tiến hóa → đánh Boss 3 Tinh cầu chạy ổn định qua server có kiểm chứng trạng thái, dữ liệu lưu bền vững qua PostgreSQL.
+### Giai đoạn 3: Vòng lặp PvE, Thu thập Pet theo mốc thắng & Tiến hóa (4–6 tuần) — *ĐANG TRIỂN KHAI*
+- **Đặc tả liên quan**: Xem chi tiết tại [pve-spec.md](pve-spec.md).
+- **Quy tắc chuẩn Pokiwar gốc**:
+  - **Trong trận đấu**: Thuần đối kháng 8×8 cho tới `Knockout` (giữ nguyên 100% điều kiện kết thúc trận của `pokiwar-combat-core`; **không** có cơ chế ném Tinh cầu bắt Pet giữa trận khi HP thấp).
+  - **Nhận Pet PvE**: Thắng đủ số trận quy định (`required_wins`) tại từng ải Pet/Boss → nhận thẳng `milestone_pet_id` (nếu đã sở hữu Pet đó sẽ tự quy đổi thành **Mảnh Pet**).
+  - **Tinh cầu (cấp 1, 2, 3)**: Vật phẩm dùng **ngoài trận** để mở/triệu hồi Pet, Mảnh Pet hoặc nguyên liệu nâng cấp.
+- **Phạm vi**: Bản đồ **3 Khu vực đầu tiên (18 ải = 3 khu vực × (5 ải Pet + 1 ải Boss cuối khu vực))**; kho Pet, nâng cấp cấp độ (`EXP + Beri`), tiến hóa `basic → s → mega` bằng **Đá Ngũ Hành + Linh Thể + Hồn Hộ Vệ + Mảnh Pet**, quy đổi Pet trùng thành Mảnh Pet, lắp/nâng cấp Thẻ Bài; nối `game-server` / `crates/pokiwar-progression` lưu tiến trình & xác thực vượt ải.
+- **Cổng kiểm duyệt GĐ3 (Gate 3)**: Vòng lặp cày ải → nhận Pet theo mốc thắng → mở Tinh cầu ngoài trận → nâng cấp/tiến hóa → đánh Boss 3 Khu vực chạy ổn định qua server có kiểm chứng trạng thái, dữ liệu lưu bền vững qua PostgreSQL.
 
 ### Giai đoạn 4: Đấu trường PvP Authoritative & Mở khóa Social Worlds (4–8 tuần)
-- **Phạm vi**: Đưa `pokiwar-combat-core` chạy chế độ Authoritative Room qua WebSocket cho PvP 1v1 Xếp hạng (client chỉ gửi tọa độ hoán đổi hoặc lệnh thẻ bài, server phát `BattleEvent[]` cho cả 2 máy). Sau khi PvE & PvP 1v1 ổn định và có phản hồi chơi thử tích cực, mở khóa lại lớp Social Worlds (thời trang, phòng trưng bày Pet, Boss khung giờ vàng, 3v3/5v5).
-- **Cổng kiểm duyệt GĐ4 (Gate 4)**: PvP 1v1 không thể gian lận trạng thái bàn cờ/sát thương từ client, đồng bộ diễn hoạt 2 máy khớp 100%, reconnect không mất trận.
+- **Phạm vi**: Đưa `pokiwar-combat-core` chạy chế độ Authoritative Room qua WebSocket cho Đấu trường PvP gồm đủ **3 chế độ chuẩn Pokiwar**:
+  1. **Chuyên nghiệp (`1v1`)**: Xếp hạng solo 1v1 đối kháng trực tiếp.
+  2. **Tự do (`3v3`)**: Đấu đội 3v3 linh hoạt đội hình.
+  3. **Thần Vực / Bá Vương (`5v5`)**: Đấu trường quy mô 5v5 tranh hạng đỉnh cao.
+  Client chỉ gửi tọa độ hoán đổi hoặc lệnh thẻ bài, server trả `BattleEvent[]` đồng bộ cho các máy. Sau khi PvE & PvP 1v1 ổn định và có phản hồi chơi thử tích cực, mở khóa lại lớp Social Worlds (thời trang, phòng trưng bày Pet, Boss khung giờ vàng).
+- **Cổng kiểm duyệt GĐ4 (Gate 4)**: PvP không thể gian lận trạng thái bàn cờ/sát thương từ client, đồng bộ diễn hoạt khớp 100%, reconnect không mất trận.
 
 ---
 
