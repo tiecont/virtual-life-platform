@@ -1,0 +1,95 @@
+{
+  "name": "Dewskip skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID water-dewskip, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard water-dewskip-guard (Guard) — water-dewskip-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill water-dewskip-tide-lance (Tide Lance) — water-dewskip-tide-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature water-dewskip-springwell (Springwell) — water-dewskip-springwell (heal on lowest-ally: an inward restorative bloom at the affected ally); bottom-right Ultimate water-dewskip-tide-deep-current (Tide Deep Current) — water-dewskip-tide-deep-current (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/water-dewskip-skills\nRequirements: REQ-SKILL-water-dewskip-guard (Guard); REQ-SKILL-water-dewskip-tide-lance (Tide Lance); REQ-SKILL-water-dewskip-springwell (Springwell); REQ-SKILL-water-dewskip-tide-deep-current (Tide Deep Current)\nPurpose: Dewskip skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/water-dewskip/image.png (asset pets/map-regular/water-dewskip) — Dewskip approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/water-dewskip\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard water-dewskip-guard; top-right Skill water-dewskip-tide-lance; bottom-left Signature water-dewskip-springwell; bottom-right Ultimate water-dewskip-tide-deep-current.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Water palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-dewskip-skills.png → assets/creative/pets/map-regular/water-dewskip-skills/image.png\nPriority: P2",
+  "revision": "3a6251d1-c72a-4015-b5db-088892481d9d",
+  "updatedAt": "2026-12-01T13:15:08.353Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "12c32191-1147-4181-bf96-cf9c07e730ac",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "9c5a3868-176a-4b3a-9982-592b37074039",
+      "updatedAt": "2026-12-01T12:30:06.372Z"
+    },
+    {
+      "revision": "205c4041-2472-4096-9b6f-5aa02a28769a",
+      "updatedAt": "2026-12-01T12:30:39.882Z"
+    },
+    {
+      "revision": "31859e3c-3f86-4b8c-9b4a-a208152b7885",
+      "updatedAt": "2026-12-01T12:30:43.723Z"
+    },
+    {
+      "revision": "e0d3bc18-3f00-4d37-992b-11beca29c53e",
+      "updatedAt": "2026-12-01T12:30:51.086Z"
+    },
+    {
+      "revision": "daca2b93-f8f8-4470-9713-0ade4f8d7185",
+      "updatedAt": "2026-12-01T12:31:04.611Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/water-dewskip",
+        "path": "assets/creative/pets/map-regular/water-dewskip/image.png",
+        "label": "Dewskip approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
+    "checklist": [
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard water-dewskip-guard; top-right Skill water-dewskip-tide-lance; bottom-left Signature water-dewskip-springwell; bottom-right Ultimate water-dewskip-tide-deep-current.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Water palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-water-dewskip-guard",
+      "REQ-SKILL-water-dewskip-tide-lance",
+      "REQ-SKILL-water-dewskip-springwell",
+      "REQ-SKILL-water-dewskip-tide-deep-current"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/water-dewskip"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "water-dewskip-skills.png",
+    "destination": "assets/creative/pets/map-regular/water-dewskip-skills/image.png",
+    "reuseJustification": null
+  }
+}

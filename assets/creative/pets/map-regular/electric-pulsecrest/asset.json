@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Pulsecrest · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Pulsecrest.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "0429e466-77ce-4c92-ab9c-e00a5ade0412",
+  "updatedAt": "2026-12-03T14:10:47.024Z",
+  "revisionHistory": [
+    {
+      "revision": "eee8c180-8a47-402d-bd0c-cdf488e98216",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "c100179e-1f2f-41ba-abac-583230619b05",
+      "updatedAt": "2026-12-01T12:30:06.385Z"
+    },
+    {
+      "revision": "35ce154d-e185-4911-9016-fbda8c79d7fb",
+      "updatedAt": "2026-12-01T12:30:39.917Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "050be441-a58c-42c5-a47d-38841d6de4c7",
+      "updatedAt": "2026-12-01T13:15:08.413Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "576a32b5-5854-4dd3-8d9d-db22f3a2022b",
+      "updatedAt": "2026-12-01T13:20:42.419Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "8524a74a94b15c242b9ca1e146ae79b681b741855e57ac3ea27b49de4b388c98",
+      "catalogPromptSha256": "8524a74a94b15c242b9ca1e146ae79b681b741855e57ac3ea27b49de4b388c98",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-electric-pulsecrest"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Pulsecrest.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

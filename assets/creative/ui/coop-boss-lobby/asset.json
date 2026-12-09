@@ -1,0 +1,88 @@
+{
+  "name": "Cooperative Boss lobby",
+  "prompt": "Paint a production-ready static 16:9 Cooperative Boss lobby for Aetheria: Soulbound. Left two-thirds: a wide room panel with four equal vertical participant bays, each with an empty portrait well, a name plate well, a mini HP well, a ready badge socket and an explicit empty-seat state; the host bay carries a small gold crown socket. Right third: a composed Boss preview dais with an empty Warden artwork well, a three-bar resource well and a numeric countdown well. Top: a thin mirrored header with a room-code well and a quiet back control. Bottom: two primary plates, ready and leave, with disabled, active and reconnecting states shown as separate small component callouts. Midnight slate #131822/#1F2735, cyan #38BDF8, gold #E9C46A, pearl #FFF0BE. Fixed 16:9 composition at 1920x1080 with a 12 px safe margin; all primary controls sit inside the middle 84% and every interactive well is at least 44x44 px at 720p. Do not bake runtime text, numbers, names, currency values, countdowns or localisation. Negative constraints: no characters, no baked labels, no rates, no prices, no End Turn, no x1/x2, no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/coop-boss-lobby\nRequirements: REQ-UI-COOP-LOBBY (Cooperative Boss lobby)\nPurpose: Cooperative Boss lobby — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: coop-boss-lobby.png → assets/creative/ui/coop-boss-lobby/image.png\nPriority: P1",
+  "revision": "819b252b-1a4b-4bf8-a853-5a2e100ab9fb",
+  "updatedAt": "2026-12-01T13:26:20.916Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "generated",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "revision": "18d3243e-c122-4dde-a569-eb6d8e908ec2",
+      "updatedAt": "2026-12-01T12:30:06.449Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "6af54c3d-4867-4356-a553-b4f74bc3e411",
+      "updatedAt": "2026-12-01T13:15:08.604Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-COOP-LOBBY"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "coop-boss-lobby.png",
+    "destination": "assets/creative/ui/coop-boss-lobby/image.png",
+    "reuseJustification": null
+  }
+}

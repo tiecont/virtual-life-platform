@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Abyssail · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Abyssail.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "80ad9d28-cc3a-469d-97f2-61538d3656d2",
+  "updatedAt": "2026-12-03T14:10:46.971Z",
+  "revisionHistory": [
+    {
+      "revision": "d2ff817d-339f-49ce-92c0-dd799399743f",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "c9debc4e-bd44-4588-ad72-91ce8c3068e7",
+      "updatedAt": "2026-12-01T12:30:06.378Z"
+    },
+    {
+      "revision": "ad1c7667-00e6-4e25-a616-d9e9dcf53aa3",
+      "updatedAt": "2026-12-01T12:30:39.896Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "49d54032-fca0-45b3-9d60-fec76ec629f0",
+      "updatedAt": "2026-12-01T13:15:08.392Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "0a260a84-b13a-4b45-b795-c55ada08c176",
+      "updatedAt": "2026-12-01T13:20:42.415Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "a5c9386f09a83232298c9cc9d4676c1ab9164551b828139686a52987d65d5f25",
+      "catalogPromptSha256": "a5c9386f09a83232298c9cc9d4676c1ab9164551b828139686a52987d65d5f25",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-water-abyssail"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Abyssail.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

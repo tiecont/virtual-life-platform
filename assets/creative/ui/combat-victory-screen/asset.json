@@ -1,0 +1,88 @@
+{
+  "name": "Combat victory screen",
+  "prompt": "Paint a 16:9 static Victory celebration screen composition for Aetheria: Soulbound in luminous anime-fantasy style. Frame an open skyward vista of warm dawn sunlight breaking behind subtle translucent golden prism rays (#E9C46A and #FFF0BE) and ascending cyan-gold light motes (#40C9E8), transitioning down into a calm, grounded midnight-blue atmospheric lower half (#131822 to #1F2735). Near the upper quarter, leave an airy, lightly framed golden-rimmed arch crest space reserved for a separate runtime Victory banner. Across the center-lower third, keep a broad dark slate-glass tray zone with subtle cyan side bevels completely empty and quiet so runtime loot icons, EXP bars, and action buttons read clearly. Maintain strong value hierarchy and restrained luminous glow around the edges only. Negative constraints: no words, no 'VICTORY' text, no numbers, no reward items, no Pets, no characters, and no watermark.\n\nCATALOG DIRECTION.  Design one complete screen shell, reserving positions for shared components. Reuse the common navigation, dialogs and buttons at runtime. Do not render duplicate kits.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-victory-screen\nRequirements: REQ-UI-VICTORY (Victory screen)\nPurpose: Combat victory screen — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: combat-victory-screen.png → assets/creative/ui/combat-victory-screen/image.png\nPriority: P1",
+  "revision": "a2c68aff-e3f9-4e0d-b2ba-4715ab2a8e41",
+  "updatedAt": "2026-12-01T13:26:20.924Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "9d4535d7-f7d9-40ed-8b4f-543323532a82",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "a150e902-4284-460a-bb0e-e71b13ef7aa5",
+      "updatedAt": "2026-12-01T12:30:06.458Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "2f107b02-3f94-44a5-a076-3f7961ec5ac3",
+      "updatedAt": "2026-12-01T13:15:08.613Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-VICTORY"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Preview the full screen at 720p with runtime component overlays and localized text. Retain the provider master.",
+    "sourceFile": "combat-victory-screen.png",
+    "destination": "assets/creative/ui/combat-victory-screen/image.png",
+    "reuseJustification": null
+  }
+}

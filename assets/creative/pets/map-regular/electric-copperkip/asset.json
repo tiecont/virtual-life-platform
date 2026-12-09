@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Copperkip · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Copperkip.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "9a79222e-ad8d-4941-a707-a05c8d807093",
+  "updatedAt": "2026-12-03T14:10:47.000Z",
+  "revisionHistory": [
+    {
+      "revision": "93a2681d-2ce9-4a55-a484-b2990b6cee25",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "117a29ed-c7c5-44a4-b6ef-2be7178bc2a3",
+      "updatedAt": "2026-12-01T12:30:06.381Z"
+    },
+    {
+      "revision": "3327072c-aa50-4cee-b767-5bbedb8557fa",
+      "updatedAt": "2026-12-01T12:30:39.907Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "c72b5d3f-1251-454b-95de-af942f3dfc4a",
+      "updatedAt": "2026-12-01T13:15:08.404Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "3ea4d64d-5930-4f79-b97e-bd62833065b9",
+      "updatedAt": "2026-12-01T13:20:42.417Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e759465cdb889fdfa414da95772ac0fe59e0ea68110a5358e828f1938887911b",
+      "catalogPromptSha256": "e759465cdb889fdfa414da95772ac0fe59e0ea68110a5358e828f1938887911b",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-electric-copperkip"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Copperkip.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

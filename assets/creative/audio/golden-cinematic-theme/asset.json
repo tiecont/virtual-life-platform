@@ -1,0 +1,71 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Sacred Gold Ultimate cinematic score (internal benchmark)",
+  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Sacred Gold Ultimate Cinematic Score), targeting 30-45s cue with dramatic sacred crescendo synchronized to a standalone golden vortex, charge, and beam release, 124 BPM. Open with shimmering suspended strings and resonant temple chimes, build rapid rhythmic string ostinato during a four-bar charge tension rise, erupt at the peak into soaring full brass and timpani proclaiming the rising-fourth motif, and resolve cleanly into a luminous celesta shimmer tail. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/golden-cinematic-theme\nRequirements: REQ-VFX-SABER-BENCHMARK (Rank S Saber private motion and Sacred Gold effects)\nPurpose: Sacred Gold Ultimate cinematic score (internal benchmark) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 45–60 second loop\nTechnical output: 45–60 s cinematic loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated.\nBackground / alpha: not applicable\nProcessing after download: Keep as an internal benchmark; do not ship as a Saber roster theme or a commercial character cue.\nAcceptance criteria:\n  - Matches the approved Saber cinematic language.\n  - No third-party melody or vocal.\n  - Remains internal.\nReject if: A third-party melody, vocals, or use as a commercial roster cue.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: golden-cinematic-theme.wav → assets/creative/audio/golden-cinematic-theme/image.wav\nPriority: P3",
+  "revision": "01e92807-3c53-4cf3-b7f5-9fd2605dea10",
+  "updatedAt": "2026-12-03T14:14:34.253Z",
+  "revisionHistory": [
+    {
+      "revision": "65a87bd5-481c-4332-bae4-66078c52781b",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "9b6c1ad0-a556-45ef-a716-07c7d91eb7be",
+      "updatedAt": "2026-12-01T12:30:06.480Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "7b5fa8d1-2cd0-473d-8469-1498bb3555e0",
+      "updatedAt": "2026-12-01T13:15:08.638Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "2d3aac14bd51e220a2b5ad06a6c269f5418e8f5384c884a1228f6972721dccd0",
+      "catalogPromptSha256": "2d3aac14bd51e220a2b5ad06a6c269f5418e8f5384c884a1228f6972721dccd0",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "audio",
+    "mediaType": "music",
+    "priority": "P3",
+    "provider": "Gemini Music",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "45–60 second loop",
+    "styleLock": "Sacred Gold benchmark (internal)",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Matches the approved Saber cinematic language.",
+      "No third-party melody or vocal.",
+      "Remains internal."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "45–60 s cinematic loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated.",
+    "processing": "Keep as an internal benchmark; do not ship as a Saber roster theme or a commercial character cue.",
+    "sourceFile": "golden-cinematic-theme.wav",
+    "destination": "assets/creative/audio/golden-cinematic-theme/image.wav",
+    "reuseJustification": null
+  }
+}

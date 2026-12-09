@@ -5,6 +5,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Aetheria.PetArena.Infrastructure;
 using Aetheria.PetArena.Vfx;
+using Aetheria.World.Domain;
+using Aetheria.World.Presentation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -19,10 +21,12 @@ namespace Aetheria.PetArena.Presentation
         private readonly CancellationTokenSource lifetime = new CancellationTokenSource();
         private readonly HashSet<string> renderedReceipts = new HashSet<string>();
         private Wave1LocalApi api;
+        private PetArenaMvpController stage;
         private PanelSettings panel;
         private VisualElement root, board;
         private ScrollView content;
         private Wave1Manifest chapterManifest;
+        private Arena8RecruitmentCatalog recruitmentCatalog;
         private Wave1State state;
         private WaveAArtifactState artifacts;
         private Arena8View view;
@@ -33,11 +37,19 @@ namespace Aetheria.PetArena.Presentation
         private string webOrigin;
         private int selectedCell = -1;
         private bool busy, boss, loadedSession;
+        private string alphaEncounter;
 
         public void Initialize(PetArenaMvpController arena, string origin)
         {
+            stage = arena;
+            if (CoopWorldEntry.IcarusCinderCampaign)
+            {
+                selectedPet = FindFirstObjectByType<CoopWorldEntry>()?.SelectedCampaignPet ?? "pet-v3-fire-icarus";
+                boss = true;
+            }
             webOrigin = Environment.GetEnvironmentVariable("AETHERIA_WAVE1_WEB_ORIGIN") ?? "http://127.0.0.1:3300";
-            ArenaPresentationKit.Ensure(gameObject).PlayBgm(ArenaBgm.Lobby);
+            if (!IsPrivatePetDuel && !CoopWorldEntry.IsAlphaCampaign)
+                ArenaPresentationKit.Ensure(gameObject).PlayBgm(ArenaBgm.Lobby);
             BuildDocument();
             ConfigureTransport();
             if (nativeUnavailable) notice = UnconfiguredTransportNotice();
@@ -52,6 +64,25 @@ namespace Aetheria.PetArena.Presentation
                 {
                     notice = "Check the local API and session directory: " + exception.Message;
                 }
+            }
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                var world = FindFirstObjectByType<CoopWorldEntry>();
+                var pending = world?.TakeAlphaEncounter();
+                if (pending.HasValue)
+                {
+                    selectedMap = pending.Value.MapId;
+                    selectedPet = pending.Value.PetId;
+                    alphaEncounter = pending.Value.EncounterId;
+                }
+                Draw();
+                if (CanEnterAlphaBattle) Run(EnterAlphaBattle, "Entering the arena…");
+                return;
+            }
+            if (IsPrivatePetDuel)
+            {
+                StartPrivateDuelLobby();
+                return;
             }
             Draw();
             if (NativeCaptureDirectory() != null)
@@ -89,6 +120,11 @@ namespace Aetheria.PetArena.Presentation
             root = document.rootVisualElement;
             var stylesheet = Resources.Load<StyleSheet>("Wave1");
             if (stylesheet != null) root.styleSheets.Add(stylesheet);
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                root.AddToClassList("alpha-ui");
+                if (Resources.Load<StyleSheet>("AlphaPlaza") is { } alphaSheet) root.styleSheets.Add(alphaSheet);
+            }
             root.style.flexGrow = 1;
         }
 
@@ -112,17 +148,30 @@ namespace Aetheria.PetArena.Presentation
 
         private void Draw()
         {
+            if (IsPrivatePetDuel) { DrawPrivateDuel(); return; }
+            if (functionalHud != null) return;
             root.Clear();
+            CampaignLocale.ApplyFont(root);
+            if (CoopWorldEntry.IsAlphaCampaign)
+            {
+                DrawAlphaBattleEntry();
+                return;
+            }
+            if (nativeMode && nativeView?.Terminal == false)
+            {
+                DrawNativeCombat();
+                FocusFirst();
+                return;
+            }
             var panelElement = new VisualElement();
             panelElement.AddToClassList("arena-panel");
-            if (nativeMode && nativeView?.Terminal == false) panelElement.style.width = 620;
             panelElement.style.paddingLeft = 24;
             panelElement.style.paddingRight = 24;
             panelElement.style.paddingTop = 18;
             panelElement.style.paddingBottom = 18;
             root.Add(panelElement);
-            panelElement.Add(Label("AETHERIA / SOULBOUND", "arena-eyebrow"));
-            panelElement.Add(Label("Arena8 · authoritative 8×8", "arena-title"));
+            panelElement.Add(Label(CampaignLocale.Text("brand.title", "Aetheria: SoulBound"), "arena-eyebrow"));
+            panelElement.Add(Label(CampaignLocale.Text("brand.subtitle", "Pet Arena"), "arena-title"));
             var transport = nativeMode ? "native arena8.view.v1" : "HTTP compatibility bridge";
             var meta = state == null ? "Local authoritative campaign · " + transport :
                 state.wallet.coins + " coins · " + state.campaign.clearedMaps.Length + " chapters cleared · " + transport;
@@ -149,12 +198,45 @@ namespace Aetheria.PetArena.Presentation
             }
             if (!loadedSession) DrawSession();
             else if (state == null) content.Add(Label("Loading the persisted roster and campaign…"));
-            else if (nativeMode && nativeView != null && !nativeView.Terminal) DrawNativeCombat();
             else if (nativeMode && nativeView != null) DrawNativeTerminal();
             else if (!nativeMode && view != null && !view.terminal) DrawCombat();
             else if (!nativeMode && view != null) DrawTerminal();
             else DrawLobby();
+            if (!loadedSession || (view == null && nativeView == null)) CampaignLocale.AddSelector(content, Draw);
             FocusFirst();
+        }
+
+        private bool CanEnterAlphaBattle =>
+            alphaEncounter != null && loadedSession && api != null && UsesFunctionalBoard;
+
+        private async Task EnterAlphaBattle()
+        {
+            state = await api.GetWave1State(lifetime.Token);
+            if (state.FindPet(selectedPet) == null)
+                throw new InvalidOperationException("This Pet is no longer in your collection. Choose another Pet in Central Plaza.");
+            await AllocateFunctional(selectedMap, alphaEncounter);
+        }
+
+        private void DrawAlphaBattleEntry()
+        {
+            var entry = new VisualElement();
+            entry.AddToClassList("arena-panel");
+            root.Add(entry);
+            var title = WorldMapCatalog.TryGet(selectedMap, out var map)
+                ? map.DisplayName : "Pet Arena";
+            entry.Add(Label(title, "arena-title"));
+            if (busy)
+            {
+                entry.Add(Label(notice));
+                return;
+            }
+            if (!string.IsNullOrEmpty(notice)) entry.Add(Label(notice, "arena-notice"));
+            if (CanEnterAlphaBattle)
+                entry.Add(new Button(() => Run(EnterAlphaBattle, "Entering the arena…")) { text = "Retry arena entry" });
+            else
+                entry.Add(Label("Choose a Pet and encounter through a portal in Central Plaza."));
+            entry.Add(new Button(() => WorldSceneFlow.Load(
+                WorldMapCatalog.CentralPlazaSceneName)) { text = "Return to Central Plaza" });
         }
 
         private void DrawSession()
@@ -173,6 +255,7 @@ namespace Aetheria.PetArena.Presentation
 
         private async Task LoadLobby()
         {
+            recruitmentCatalog = null;
             chapterManifest ??= await api.Get<Wave1Manifest>("/manifest", lifetime.Token);
             if (chapterManifest?.maps == null || chapterManifest.maps.Length == 0)
                 throw new InvalidOperationException("Campaign chapters are unavailable.");
@@ -196,7 +279,7 @@ namespace Aetheria.PetArena.Presentation
 
         private void DrawLobby()
         {
-            content.Add(Label("1 · Choose an owned Pet", "arena-title"));
+            content.Add(Label(CampaignLocale.Text("nav.my_pets", "My Pets"), "arena-title"));
             foreach (var pet in state.pets)
             {
                 var chosen = pet.petId == selectedPet;
@@ -204,20 +287,45 @@ namespace Aetheria.PetArena.Presentation
                     () => { selectedPet = pet.petId; Draw(); }, enabled: true);
             }
 
-            content.Add(Label("2 · Choose a chapter", "arena-title"));
+            content.Add(Label(CampaignLocale.Text("nav.campaign_regular", "Campaign Map"), "arena-title"));
             foreach (var chapter in chapterManifest.maps)
             {
                 var open = ChapterOpen(chapter.id);
                 foreach (var bossEncounter in new[] { false, true })
                 {
                     var selected = chapter.id == selectedMap && bossEncounter == boss;
-                    Button(chapter.name + (bossEncounter ? " · Boss" : " · Regular") +
+                    Button(CampaignLocale.Text("map." + chapter.id.Replace('-', '_'), chapter.name) + (bossEncounter ? " · Boss" : " · Regular") +
                         (open ? (selected ? " · selected" : "") : " · Locked"),
                         () => { selectedMap = chapter.id; boss = bossEncounter; Draw(); }, enabled: open);
                 }
             }
 
-            content.Add(Label("3 · Artifact loadout (optional)", "arena-title"));
+            if (UsesFunctionalBoard)
+            {
+                var title = CampaignLocale.Text("map.recruitment", "Recruitment encounters");
+                Button(title, () => Run(async () =>
+                {
+                    recruitmentCatalog = await api.GetRecruitmentCatalog(lifetime.Token);
+                }, title));
+                if (recruitmentCatalog?.routes != null)
+                {
+                    if (recruitmentCatalog.routes.Length == 0)
+                        content.Add(Label(CampaignLocale.Text("map.no_recruitment", "No recruitment encounters available.")));
+                    var byId = recruitmentCatalog.routes.ToDictionary(route => route.id);
+                    foreach (var route in recruitmentCatalog.routes)
+                    {
+                        var mapName = CampaignLocale.Text("map." + route.mapId.Replace('-', '_'), route.mapId);
+                        var routeLabel = mapName + " · " + route.name + (route.cleared ? " ✓" : "");
+                        if (!route.canEnterSolo && route.prerequisiteEncounterId != null &&
+                            byId.TryGetValue(route.prerequisiteEncounterId, out var prerequisite) && !prerequisite.cleared)
+                            routeLabel += " · " + CampaignLocale.Text("map.requires_clear", "Requires clear") + " " + prerequisite.name;
+                        Button(routeLabel, () => Run(() => AllocateMatch(route.mapId, route.id), route.name),
+                            enabled: route.canEnterSolo && state.FindPet(selectedPet) != null);
+                    }
+                }
+            }
+
+            content.Add(Label(CampaignLocale.Text("nav.artifacts", "Artifacts & Bag"), "arena-title"));
             var petArtifact = artifacts?.FindPet(selectedPet);
             content.Add(Label(petArtifact == null ? "No Artifact snapshot yet." :
                 "Equipped: core=" + (petArtifact.slots.core ?? "—") +
@@ -237,7 +345,9 @@ namespace Aetheria.PetArena.Presentation
 
             var map = selectedMap;
             var encounter = map + (boss ? "-boss" : "-regular");
-            Button("Enter authoritative match", () => Run(() => AllocateMatch(map, encounter), "Allocating match"), enabled: map != null && ChapterOpen(map));
+            var label = UsesFunctionalBoard ? "Enter functional battle" : "Enter authoritative match";
+            Button(label, () => Run(() => AllocateMatch(map, encounter), "Allocating match"),
+                enabled: map != null && ChapterOpen(map));
             if (!string.IsNullOrEmpty(notice)) content.Add(Label(notice));
         }
 

@@ -1,5 +1,6 @@
 packages:
   - apps/*
+  - '!apps/asset-dashboard'
   - packages/*
 minimumReleaseAgeExclude:
   - next@16.4.4

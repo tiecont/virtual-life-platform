@@ -1,0 +1,70 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Match and clear",
+  "prompt": "Delivery cue REQ-SFX-BOARD-MATCH-CLEAR. Play once on the committed match and clear event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a brief bright glass release for a committed jewel clear. Transient: clean immediate onset. Duration: 80–320 ms. Layers: a brief bright glass release for a committed jewel clear. Decay: short dry tail. Peak and dynamic range: -12 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board/match-clear\nRequirements: REQ-SFX-BOARD-MATCH-CLEAR\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 80–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/board/match-clear/image.wav\nPriority: P1",
+  "revision": "03f24bd1-e997-43c5-9ba0-f21d58da758a",
+  "updatedAt": "2026-12-03T15:34:48.458Z",
+  "revisionHistory": [
+    {
+      "revision": "06e78370-89e4-445d-8fba-76f02d125035",
+      "updatedAt": "2026-12-01T13:41:24.599Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ced4e53f91a2761daaefa6b57e222730cf4ed11189a61d4b65df7cdac41ae9e7",
+      "catalogPromptSha256": "ced4e53f91a2761daaefa6b57e222730cf4ed11189a61d4b65df7cdac41ae9e7",
+      "mediaSha256": null
+    },
+    {
+      "revision": "4dbf0950-64e0-47fd-baa1-9d0e7bf61bb6",
+      "updatedAt": "2026-12-01T15:13:59.337Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9afd4f8f619ede023161a741269905c494fca9c8ca08ef06edc91e41e142a1fd",
+      "catalogPromptSha256": "9afd4f8f619ede023161a741269905c494fca9c8ca08ef06edc91e41e142a1fd",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "80–320 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-BOARD-MATCH-CLEAR"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "match-clear.wav",
+    "destination": "assets/creative/sfx/board/match-clear/image.wav",
+    "reuseJustification": null
+  }
+}

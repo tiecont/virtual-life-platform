@@ -1,0 +1,81 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Icarus · battle effects by move",
+  "prompt": "Create effects-only sprites for Icarus. Limited S flagship, presentation Power Class S, Fire, humanoid. Base form only. Visual material: ember ribbon, compact hot core, separated sparks.\n1. Normal attack — Anchor the Icarus strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v3-fire-icarus-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ember Lance [pet-v3-fire-icarus-ember-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Ember Solar Flare [pet-v3-fire-icarus-ember-solar-flare] — Give the release its own silhouette and longer accent than the primary skill. Show a directed hit with a distinct contact point (boss).\n5. Ember Phoenix Ascendant [pet-v3-fire-icarus-ember-phoenix-ascendant] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\n6. Fire Zone [pet-v3-fire-icarus-fire-zone] — Tint the board while the committed Fire Zone is active. Place damage accents only at the affected Boss on confirmed ticks. Show a bounded lingering field with separate committed tick accents (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — submit the art brief alone. Inspect pinned sources locally; external upload is outside this brief.\nAsset ID: vfx/pets/pet-v3-fire-icarus\nRequirements: REQ-PET-pet-v3-fire-icarus (Icarus (fire humanoid))\nPurpose: Icarus · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (local comparison only):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png (asset pets/limited-s/icarus) — Icarus approved native identity master: Local visual comparison only. Keep private source pixels off the provider.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/limited-s/icarus\nAspect ratio: 6:6 · Resolution/duration: 1536x1536\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: paused-owner-direction. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner direction: production remains paused.\nSource filename → destination: pet-v3-fire-icarus.png → assets/creative/vfx/pets/pet-v3-fire-icarus/image.png\nPriority: P2",
+  "revision": "571e7bdc-49a9-43e3-b6e4-fce8bd7e3ff4",
+  "updatedAt": "2026-12-03T15:47:46.606Z",
+  "revisionHistory": [
+    {
+      "revision": "f0b1d17f-907b-4c78-a630-74065f9a28d8",
+      "updatedAt": "2026-12-03T15:44:01.803Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "af310b1b1527dc15aaa8e233be462afc4211f1a6e6f5532120b2af508db8c8a7",
+      "catalogPromptSha256": "af310b1b1527dc15aaa8e233be462afc4211f1a6e6f5532120b2af508db8c8a7",
+      "mediaSha256": null
+    },
+    {
+      "revision": "9a9a8611-e431-4cee-af3f-8beaf2f38782",
+      "updatedAt": "2026-12-03T15:47:03.105Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "40066961b717c1b932544370fd5c425be3cc59823359c0b126157dc1b25b3281",
+      "catalogPromptSha256": "40066961b717c1b932544370fd5c425be3cc59823359c0b126157dc1b25b3281",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "6:6",
+    "resolution": "1536x1536",
+    "background": "straight alpha",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/limited-s/icarus",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png",
+        "sha256": "dbeee9e7f68a63d2180fd1294a058444df18647cb9ffe3df89c02c13c5c6cde4",
+        "label": "Icarus approved native identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.",
+      "Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX."
+    ],
+    "requirementIds": [
+      "REQ-PET-pet-v3-fire-icarus"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/limited-s/icarus"
+    ],
+    "productionStatus": "paused-owner-direction",
+    "outputContract": "Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.",
+    "processing": "Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.",
+    "sourceFile": "pet-v3-fire-icarus.png",
+    "destination": "assets/creative/vfx/pets/pet-v3-fire-icarus/image.png",
+    "reuseJustification": null,
+    "presentationRole": "pet-combat-vfx",
+    "referenceHandling": "local-comparison"
+  }
+}

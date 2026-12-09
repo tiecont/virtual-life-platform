@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Dawnpurl · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Dawnpurl.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "1b130f0d-9c57-4434-adb0-31cf7fea04a9",
+  "updatedAt": "2026-12-03T14:10:47.236Z",
+  "revisionHistory": [
+    {
+      "revision": "25a858ae-fb9d-4bfb-851a-945dbafe2b4b",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "1edb1aab-a571-48fb-a52c-e7146367d45c",
+      "updatedAt": "2026-12-01T12:30:06.407Z"
+    },
+    {
+      "revision": "6682451e-8b2d-433d-b636-ab5fb57fc11c",
+      "updatedAt": "2026-12-01T12:30:39.972Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "fe83eede-82e2-49bb-8ec8-3dfcec691152",
+      "updatedAt": "2026-12-01T13:15:08.495Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "e3dd32cc-6a59-4223-be49-1f7d246557f1",
+      "updatedAt": "2026-12-01T13:20:42.451Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "a9b0733df36fa3de1a2eaa050241306101235e67d6024ccb67bb710f99df4818",
+      "catalogPromptSha256": "a9b0733df36fa3de1a2eaa050241306101235e67d6024ccb67bb710f99df4818",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-light-dawnpurl"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Dawnpurl.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

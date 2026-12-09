@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Prismkite · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Prismkite. A-class Bird family Pet, presentation Power Class A, Light, avian. Base form only. Sound material: bright onset, glass-like contact and fine chime tail.\n1. Normal attack — Anchor the Prismkite strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [bird-light-prismkite-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ray Lance [bird-light-prismkite-ray-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Ray Prism Burst [bird-light-prismkite-ray-prism-burst] — Give the release its own silhouette and longer accent than the primary skill. Show a hollow protective shell around each affected ally (allies).\n5. Ray Dawn Prism [bird-light-prismkite-ray-dawn-prism] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / release / planned / planned\nsignature / application / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/bird-light-prismkite\nRequirements: REQ-PET-bird-light-prismkite\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-light-prismkite.png (asset pets/families/bird-light-prismkite) — Prismkite approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/bird-light-prismkite/image.wav\nPriority: P2",
+  "revision": "601d538d-9943-408f-b2b5-ba4bf1ad6dde",
+  "updatedAt": "2026-12-03T15:48:11.736Z",
+  "revisionHistory": [
+    {
+      "revision": "e9e81fce-c19d-4b8e-808c-92031cafb79b",
+      "updatedAt": "2026-12-03T15:44:01.800Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "8ecdcdab7af2e92b99b0118ded3dc2b89105ebe656f711a26c4ce3a895c92f77",
+      "catalogPromptSha256": "8ecdcdab7af2e92b99b0118ded3dc2b89105ebe656f711a26c4ce3a895c92f77",
+      "mediaSha256": null
+    },
+    {
+      "revision": "0e4f5b12-526f-46d0-9ca9-a3fef1628998",
+      "updatedAt": "2026-12-03T15:47:03.101Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3b00fa806847a565f18fef32eae704cf18541e9ee5cf89ffafc0ac046c6b014e",
+      "catalogPromptSha256": "3b00fa806847a565f18fef32eae704cf18541e9ee5cf89ffafc0ac046c6b014e",
+      "mediaSha256": null
+    },
+    {
+      "revision": "1c94b757-5a16-4a43-9296-46bf19a0d3e2",
+      "updatedAt": "2026-12-03T15:47:46.601Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3b00fa806847a565f18fef32eae704cf18541e9ee5cf89ffafc0ac046c6b014e",
+      "catalogPromptSha256": "3b00fa806847a565f18fef32eae704cf18541e9ee5cf89ffafc0ac046c6b014e",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-light-prismkite",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-light-prismkite.png",
+        "sha256": "3e691c5b8b5c6969b9d8ebd29cb2d5fb4645a54a951f91755f048e7a5a355cb1",
+        "label": "Prismkite approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-light-prismkite"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-light-prismkite"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "bird-light-prismkite.wav",
+    "destination": "assets/creative/sfx/pets/bird-light-prismkite/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

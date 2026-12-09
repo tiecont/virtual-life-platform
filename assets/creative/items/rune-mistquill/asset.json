@@ -1,0 +1,74 @@
+{
+  "name": "Rune · Mistquill",
+  "prompt": "Paint one isolated 1:1 original equipment icon for rune-mistquill, a canonical rune Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center an upright sleek sea-glass diamond talisman (#0C2C4A and #1B72C9) carved with a single flowing feather-wave crest in bright cyan enamel (#40C9E8) and pale mint pearl inlay (#A8F2DE), tipped with a tiny silver-cyan quill finial. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: items/rune-mistquill\nRequirements: REQ-ARTIFACT-rune-mistquill (Rune · Mistquill)\nPurpose: Rune · Mistquill — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/items/artifact_rune.png — Rune · Mistquill slot reference: Slot silhouette and material family\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.\nBackground / alpha: isolated icon on a clean alpha-friendly field\nProcessing after download: Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.\nAcceptance criteria:\n  - The artifact reads by silhouette at 64 px.\n  - The slot identity (Core, Rune, Aegis) is visually distinct.\n  - No text, numerals, watermark or unrelated icon clutter.\nReject if: Slot ambiguity, text, watermark, or an icon that only reads at large size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: rune-mistquill.png → assets/creative/items/rune-mistquill/image.png\nPriority: P2",
+  "revision": "723457cb-37b1-46aa-8a24-da4408b4faa7",
+  "updatedAt": "2026-12-01T13:15:08.625Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "25c9f505-89c3-41b4-adf9-569baa691311",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "9f88d948-ebe3-4124-ba9f-bfa080167622",
+      "updatedAt": "2026-12-01T12:30:06.468Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "items",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "isolated icon on a clean alpha-friendly field",
+    "styleLock": "Luminous Tamer · artifact icon",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/artifact_rune.png",
+        "label": "Rune · Mistquill slot reference",
+        "role": "Slot silhouette and material family"
+      }
+    ],
+    "workflowNotes": "Artifacts are data-driven; no bespoke 3D geometry is required.",
+    "checklist": [
+      "The artifact reads by silhouette at 64 px.",
+      "The slot identity (Core, Rune, Aegis) is visually distinct.",
+      "No text, numerals, watermark or unrelated icon clutter."
+    ],
+    "requirementIds": [
+      "REQ-ARTIFACT-rune-mistquill"
+    ],
+    "requirement": "REQ-ARTIFACT",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.",
+    "processing": "Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.",
+    "sourceFile": "rune-mistquill.png",
+    "destination": "assets/creative/items/rune-mistquill/image.png",
+    "reuseJustification": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Jewel swap",
+  "prompt": "Delivery cue REQ-SFX-BOARD-SWAP. Play once on the committed jewel swap event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: two neighbouring jewels sliding into place. Transient: clean immediate onset. Duration: 80–320 ms. Layers: two neighbouring jewels sliding into place. Decay: short dry tail. Peak and dynamic range: -12 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board/swap\nRequirements: REQ-SFX-BOARD-SWAP\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 80–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/board/swap/image.wav\nPriority: P1",
+  "revision": "8834d44e-83ac-40c8-a8fa-3bd5810cdbe6",
+  "updatedAt": "2026-12-03T15:34:48.450Z",
+  "revisionHistory": [
+    {
+      "revision": "763cb0e6-ee17-49aa-9f81-c9c5372cf2ba",
+      "updatedAt": "2026-12-01T13:41:24.595Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "6cdf5785de65cabb09aa01f0167cce01ebf1381efaf178be42372837949e12c8",
+      "catalogPromptSha256": "6cdf5785de65cabb09aa01f0167cce01ebf1381efaf178be42372837949e12c8",
+      "mediaSha256": null
+    },
+    {
+      "revision": "761f56fd-3b1d-47d8-8b5e-e9dc83373865",
+      "updatedAt": "2026-12-01T15:13:59.330Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5314b0c85e897008335cda2d3633abf3b722d5988fc022d9d048b8375c87dceb",
+      "catalogPromptSha256": "5314b0c85e897008335cda2d3633abf3b722d5988fc022d9d048b8375c87dceb",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "80–320 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-BOARD-SWAP"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "swap.wav",
+    "destination": "assets/creative/sfx/board/swap/image.wav",
+    "reuseJustification": null
+  }
+}

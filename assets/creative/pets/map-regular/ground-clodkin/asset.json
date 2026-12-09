@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Clodkin · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Clodkin.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "54e17ea0-7d13-4668-8b95-80e8d8731522",
+  "updatedAt": "2026-12-03T14:10:47.052Z",
+  "revisionHistory": [
+    {
+      "revision": "39e74ffa-974b-42bb-a7f9-972503a82d37",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "52d21bd6-a632-4ee7-b764-004d635f6dcf",
+      "updatedAt": "2026-12-01T12:30:06.387Z"
+    },
+    {
+      "revision": "d4cbb290-b13c-4c96-b4b6-4fc8f19279fe",
+      "updatedAt": "2026-12-01T12:30:39.927Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "ebb2c2c2-5c49-4e72-baed-5db7e34802b2",
+      "updatedAt": "2026-12-01T13:15:08.424Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "5756d1b5-be4e-470a-8e9b-e3eece9283a8",
+      "updatedAt": "2026-12-01T13:20:42.422Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "1eb035a99eaa359149ed4e8aaa09485f544a545d23d1ead1c6ca52631cb6f5c0",
+      "catalogPromptSha256": "1eb035a99eaa359149ed4e8aaa09485f544a545d23d1ead1c6ca52631cb6f5c0",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ground-clodkin"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Clodkin.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

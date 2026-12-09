@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Dewskip · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Dewskip.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "135c2195-fdd6-4382-a834-562f74f9508e",
+  "updatedAt": "2026-12-03T14:10:46.886Z",
+  "revisionHistory": [
+    {
+      "revision": "ec13a544-318c-4b61-894d-fbc1068d740b",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "f12ebba1-ab1d-4e76-bfd3-c4deeea1f168",
+      "updatedAt": "2026-12-01T12:30:06.371Z"
+    },
+    {
+      "revision": "eb6030cc-3a92-47e9-8f26-70c210d43fe9",
+      "updatedAt": "2026-12-01T12:30:39.881Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f3b5aeb1-3bd0-4f47-96b9-b9d1ea09fe45",
+      "updatedAt": "2026-12-01T13:15:08.349Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "3a201d91-739d-4d14-9d5b-f57a35eb85ce",
+      "updatedAt": "2026-12-01T13:20:42.410Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3632df8239c0cc2b7533d5ab75233d621c8f78bd71c547bfd9acfdb7b300ff5d",
+      "catalogPromptSha256": "3632df8239c0cc2b7533d5ab75233d621c8f78bd71c547bfd9acfdb7b300ff5d",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-water-dewskip"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Dewskip.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

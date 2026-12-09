@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Scorchveil · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Scorchveil.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "8a808b51-0ddd-4bd7-a65c-bfcdf3b2ae2a",
+  "updatedAt": "2026-12-03T14:10:46.875Z",
+  "revisionHistory": [
+    {
+      "revision": "9f20f7e3-c0da-4405-b85e-ab96cd4e504c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "aa256a12-48ac-467c-947e-3edc3c9057ce",
+      "updatedAt": "2026-12-01T12:30:06.370Z"
+    },
+    {
+      "revision": "2a2af6ca-a4c0-4072-bd38-cd50839faf97",
+      "updatedAt": "2026-12-01T12:30:39.879Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "fb49bae8-6cab-4494-be03-6cb3f952cadc",
+      "updatedAt": "2026-12-01T13:15:08.342Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "5ac37119-a690-440d-a7d2-2f3928098d63",
+      "updatedAt": "2026-12-01T13:20:42.409Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "fb9ee43190a956899322835f78516f97a10f81f96b1cb16db65425bbb79183ba",
+      "catalogPromptSha256": "fb9ee43190a956899322835f78516f97a10f81f96b1cb16db65425bbb79183ba",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-fire-scorchveil"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Scorchveil.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

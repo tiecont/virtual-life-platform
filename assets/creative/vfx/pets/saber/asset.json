@@ -1,0 +1,110 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Hạng S · battle effects by move",
+  "prompt": "Create effects-only sprites for Saber · Hạng S. Private owner-sheet study. Reconcile existing gold slash, blade glow, vortex, R02 beam, impact, motes and original Flow vortex sound before commissioning missing phases. No published gameplay kit or damage binding. Visual material: gold blade edge, directional wind and compact sacred light.\n1. Đánh thường — Conceal the physical blade; use subtle pale wind pressure, compact contact and clear recovery.\n2. Kỹ năng — Keep the blade concealed. Use the older poses only for movement; separate white-blue wind compression, release and contact.\n3. Tuyệt kỹ — Start concealed, dissipate Invisible Air, reveal the complete weapon, charge and release in distinct beats, then return to concealment.\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — submit the art brief alone. Inspect pinned sources locally; external upload is outside this brief.\nAsset ID: vfx/pets/saber\nRequirements: REQ-VFX-SABER-BENCHMARK (Rank S Saber private motion and Sacred Gold effects)\nPurpose: Saber · Hạng S · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (local comparison only):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png (asset reference/saber-nomal-attack) — saber-nomal-attack.png: Local visual comparison only. Keep private source pixels off the provider.\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-skill.png (asset reference/saber-skill) — saber-skill.png: Local visual comparison only. Keep private source pixels off the provider.\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — saber-ultimate.png: Local visual comparison only. Keep private source pixels off the provider.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/saber-nomal-attack\n  - reference/saber-skill\n  - reference/saber-ultimate\nAspect ratio: 6:3 · Resolution/duration: 1536x768\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render in the dedicated private Saber timing scene at 720p; verify blade, target, recovery and reduced motion.\n  - Check target contact against the private scene marker and keep the study outside gameplay.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: blocked-owner-decision. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: saber.png → assets/creative/vfx/pets/saber/image.png\nPriority: P0",
+  "revision": "05f9b1b8-9acb-4320-8c87-ea9b78ffa88d",
+  "updatedAt": "2026-12-04T03:15:04.595Z",
+  "revisionHistory": [
+    {
+      "revision": "75d11adb-7715-4a90-80c4-78fe23912cc9",
+      "updatedAt": "2026-12-03T15:44:01.700Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "c406cd063791114973982757131faf22d12a9da7337bf8922ae204c463df4277",
+      "catalogPromptSha256": "c406cd063791114973982757131faf22d12a9da7337bf8922ae204c463df4277",
+      "mediaSha256": null
+    },
+    {
+      "revision": "e966149a-f326-4050-ba6f-af7e000412b8",
+      "updatedAt": "2026-12-03T15:47:02.870Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "513be5dd7b495d30d3fb2335b4121843ccae231dcf981aa634d25c512ad360d9",
+      "catalogPromptSha256": "513be5dd7b495d30d3fb2335b4121843ccae231dcf981aa634d25c512ad360d9",
+      "mediaSha256": null
+    },
+    {
+      "revision": "62e182d2-08de-4e67-a6c3-b4c840464531",
+      "updatedAt": "2026-12-04T03:12:35.210Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3b48e0e021c99de21dd2de6a07a6e39f0674d83e23afb427c3aa00116c740d5b",
+      "catalogPromptSha256": "3b48e0e021c99de21dd2de6a07a6e39f0674d83e23afb427c3aa00116c740d5b",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P0",
+    "provider": "Gemini Image",
+    "aspectRatio": "6:3",
+    "resolution": "1536x768",
+    "background": "straight alpha",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "reference/saber-nomal-attack",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png",
+        "sha256": "0ae7dcdf53cde4eecc5d0e15291f4c113e766f4ebc28b23fdbb4ea74aa09cba3",
+        "label": "saber-nomal-attack.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      },
+      {
+        "assetId": "reference/saber-skill",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-skill.png",
+        "sha256": "d3eabdbe947985c5aff91cfaf09dde56c6ce6d921b6ff2ee4b9796701bc3609b",
+        "label": "saber-skill.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      },
+      {
+        "assetId": "reference/saber-ultimate",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "sha256": "0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5",
+        "label": "saber-ultimate.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Render in the dedicated private Saber timing scene at 720p; verify blade, target, recovery and reduced motion.",
+      "Check target contact against the private scene marker and keep the study outside gameplay."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/saber-nomal-attack",
+      "reference/saber-skill",
+      "reference/saber-ultimate"
+    ],
+    "productionStatus": "blocked-owner-decision",
+    "outputContract": "Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.",
+    "processing": "Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.",
+    "sourceFile": "saber.png",
+    "destination": "assets/creative/vfx/pets/saber/image.png",
+    "reuseJustification": null,
+    "statusNote": "Private technical planning record. Follow the manual Saber collection for creative masters, then compose effects from the selected originals.",
+    "presentationRole": "pet-combat-vfx",
+    "referenceHandling": "local-comparison"
+  }
+}

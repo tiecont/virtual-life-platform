@@ -1,0 +1,74 @@
+{
+  "name": "Core · Emberglass",
+  "prompt": "Paint one isolated 1:1 original equipment icon for core-emberglass, a canonical core Artifact in Aetheria: Soulbound, rendered in crisp anime-fantasy RPG icon style. Center a faceted spherical heart-core of translucent vermilion kiln-glass (#D8332A to #FF7A3D) cradling a bright apricot ember droplet (#FFD25E) suspended inside, embraced by four minimalist dark-obsidian ceramic claw prongs (#4A1410) with crisp warm-gold edge bevels. Place the single object cleanly inside a flat matte deep charcoal background (#1A1E28) with generous fifteen-percent empty padding around all four edges and no cast box border. Light firmly from the upper left using three strong value steps, crisp painted bevel edges, and restrained specular glint so the center silhouette reads unmistakably when scaled down to 32 by 32 pixels in an inventory grid. Negative constraints: no UI slot frame, no rarity border, no text, no numbers, no stack counts, no extra floating clutter, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: items/core-emberglass\nRequirements: REQ-ARTIFACT-core-emberglass (Core · Emberglass)\nPurpose: Core · Emberglass — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/items/artifact_core.png — Core · Emberglass slot reference: Slot silhouette and material family\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.\nBackground / alpha: isolated icon on a clean alpha-friendly field\nProcessing after download: Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.\nAcceptance criteria:\n  - The artifact reads by silhouette at 64 px.\n  - The slot identity (Core, Rune, Aegis) is visually distinct.\n  - No text, numerals, watermark or unrelated icon clutter.\nReject if: Slot ambiguity, text, watermark, or an icon that only reads at large size.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: core-emberglass.png → assets/creative/items/core-emberglass/image.png\nPriority: P2",
+  "revision": "9d2d6d41-7160-4922-a05e-7f82ca21e7e9",
+  "updatedAt": "2026-12-01T13:15:08.623Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "54057950-ee23-4755-91a1-c8e804340130",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "8c3ddfc0-33ad-4759-be88-bb1a4f45a699",
+      "updatedAt": "2026-12-01T12:30:06.466Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "items",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "isolated icon on a clean alpha-friendly field",
+    "styleLock": "Luminous Tamer · artifact icon",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/artifact_core.png",
+        "label": "Core · Emberglass slot reference",
+        "role": "Slot silhouette and material family"
+      }
+    ],
+    "workflowNotes": "Artifacts are data-driven; no bespoke 3D geometry is required.",
+    "checklist": [
+      "The artifact reads by silhouette at 64 px.",
+      "The slot identity (Core, Rune, Aegis) is visually distinct.",
+      "No text, numerals, watermark or unrelated icon clutter."
+    ],
+    "requirementIds": [
+      "REQ-ARTIFACT-core-emberglass"
+    ],
+    "requirement": "REQ-ARTIFACT",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, isolated artifact icon, transparent or clean removable background, no text.",
+    "processing": "Key the background if needed, export 512 px and 128 px icons, verify readability at 64 px, and record sha256.",
+    "sourceFile": "core-emberglass.png",
+    "destination": "assets/creative/items/core-emberglass/image.png",
+    "reuseJustification": null
+  }
+}

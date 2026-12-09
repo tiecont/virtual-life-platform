@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Echowisp · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Echowisp.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "12168394-bd72-4f18-b411-522ccc969822",
+  "updatedAt": "2026-12-03T14:10:47.181Z",
+  "revisionHistory": [
+    {
+      "revision": "9f0f4500-390c-4f77-916a-890731762cdc",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "532571f1-a582-4a23-b8b7-1a317f5ec3e5",
+      "updatedAt": "2026-12-01T12:30:06.402Z"
+    },
+    {
+      "revision": "16167395-7c2a-4bae-964f-dbef13e30af0",
+      "updatedAt": "2026-12-01T12:30:39.957Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "16951d00-8503-405f-a25c-ca7ef6d581aa",
+      "updatedAt": "2026-12-01T13:15:08.480Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "08dce232-bceb-4fa5-a52a-cb21363ab11c",
+      "updatedAt": "2026-12-01T13:20:42.432Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e4429b02d74e80c06220a205151199a548d52a35b4b2cfa43afe78c5bc2eadbd",
+      "catalogPromptSha256": "e4429b02d74e80c06220a205151199a548d52a35b4b2cfa43afe78c5bc2eadbd",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ghost-echowisp"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Echowisp.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "Emberloom skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID fire-emberloom, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard fire-emberloom-guard (Guard) — fire-emberloom-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill fire-emberloom-ember-lance (Ember Lance) — fire-emberloom-ember-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature fire-emberloom-ember-solar-flare (Ember Solar Flare) — fire-emberloom-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally); bottom-right Ultimate fire-emberloom-blazing-descent (Blazing Descent) — fire-emberloom-blazing-descent (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/fire-emberloom-skills\nRequirements: REQ-SKILL-fire-emberloom-guard (Guard); REQ-SKILL-fire-emberloom-ember-lance (Ember Lance); REQ-SKILL-fire-emberloom-ember-solar-flare (Ember Solar Flare); REQ-SKILL-fire-emberloom-blazing-descent (Blazing Descent)\nPurpose: Emberloom skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/fire-emberloom/image.png (asset pets/map-regular/fire-emberloom) — Emberloom approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/fire-emberloom\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard fire-emberloom-guard; top-right Skill fire-emberloom-ember-lance; bottom-left Signature fire-emberloom-ember-solar-flare; bottom-right Ultimate fire-emberloom-blazing-descent.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Fire palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: fire-emberloom-skills.png → assets/creative/pets/map-regular/fire-emberloom-skills/image.png\nPriority: P2",
+  "revision": "80b05b6c-def7-4e3a-a402-b0e59a4c07d6",
+  "updatedAt": "2026-12-01T13:15:08.333Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "65aea592-2537-4fcb-9999-d023945b22e9",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "3e0e248f-ce23-464f-8d83-014bee08ecd2",
+      "updatedAt": "2026-12-01T12:30:06.366Z"
+    },
+    {
+      "revision": "e95cd2c3-96d8-40b7-bff5-0c1ce442cd58",
+      "updatedAt": "2026-12-01T12:30:39.875Z"
+    },
+    {
+      "revision": "b11d27d7-8000-4959-b744-f1fdaa0e1331",
+      "updatedAt": "2026-12-01T12:30:43.712Z"
+    },
+    {
+      "revision": "f09a15a8-eb01-41f6-88bf-cd6e57a41c45",
+      "updatedAt": "2026-12-01T12:30:51.070Z"
+    },
+    {
+      "revision": "f71872e3-03c6-4e06-904c-5aaccf0431c4",
+      "updatedAt": "2026-12-01T12:31:04.598Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/fire-emberloom",
+        "path": "assets/creative/pets/map-regular/fire-emberloom/image.png",
+        "label": "Emberloom approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
+    "checklist": [
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard fire-emberloom-guard; top-right Skill fire-emberloom-ember-lance; bottom-left Signature fire-emberloom-ember-solar-flare; bottom-right Ultimate fire-emberloom-blazing-descent.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Fire palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-fire-emberloom-guard",
+      "REQ-SKILL-fire-emberloom-ember-lance",
+      "REQ-SKILL-fire-emberloom-ember-solar-flare",
+      "REQ-SKILL-fire-emberloom-blazing-descent"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/fire-emberloom"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "fire-emberloom-skills.png",
+    "destination": "assets/creative/pets/map-regular/fire-emberloom-skills/image.png",
+    "reuseJustification": null
+  }
+}

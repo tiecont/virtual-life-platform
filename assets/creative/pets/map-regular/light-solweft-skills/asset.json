@@ -1,0 +1,95 @@
+{
+  "name": "Solweft skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID light-solweft, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard light-solweft-guard (Guard) — light-solweft-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill light-solweft-ray-lance (Ray Lance) — light-solweft-ray-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature light-solweft-ray-prism-burst (Ray Prism Burst) — light-solweft-ray-prism-burst (shield on allies: a hollow protective shell around each affected ally); bottom-right Ultimate light-solweft-ray-dawn-prism (Ray Dawn Prism) — light-solweft-ray-dawn-prism (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/light-solweft-skills\nRequirements: REQ-SKILL-light-solweft-guard (Guard); REQ-SKILL-light-solweft-ray-lance (Ray Lance); REQ-SKILL-light-solweft-ray-prism-burst (Ray Prism Burst); REQ-SKILL-light-solweft-ray-dawn-prism (Ray Dawn Prism)\nPurpose: Solweft skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/light-solweft/image.png (asset pets/map-regular/light-solweft) — Solweft approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/light-solweft\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard light-solweft-guard; top-right Skill light-solweft-ray-lance; bottom-left Signature light-solweft-ray-prism-burst; bottom-right Ultimate light-solweft-ray-dawn-prism.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Light palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: light-solweft-skills.png → assets/creative/pets/map-regular/light-solweft-skills/image.png\nPriority: P2",
+  "revision": "f772dcd8-4374-4486-9893-13b05cd379f6",
+  "updatedAt": "2026-12-01T13:15:08.510Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "d27e7e5d-cd0a-4ad1-b8a3-2d714318c84c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "bb23fc02-ddf2-4dec-af82-a57d0ddb9760",
+      "updatedAt": "2026-12-01T12:30:06.411Z"
+    },
+    {
+      "revision": "11d523e9-e912-44e9-8f1e-4d9587a0b042",
+      "updatedAt": "2026-12-01T12:30:39.984Z"
+    },
+    {
+      "revision": "0155099a-d793-405c-bbd0-2320ccd66ce0",
+      "updatedAt": "2026-12-01T12:30:43.795Z"
+    },
+    {
+      "revision": "72ef92c4-5e86-488c-abff-24c655d564e8",
+      "updatedAt": "2026-12-01T12:30:51.206Z"
+    },
+    {
+      "revision": "9cd54c98-c054-4591-b2a9-02ad441c653d",
+      "updatedAt": "2026-12-01T12:31:04.733Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/light-solweft",
+        "path": "assets/creative/pets/map-regular/light-solweft/image.png",
+        "label": "Solweft approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
+    "checklist": [
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard light-solweft-guard; top-right Skill light-solweft-ray-lance; bottom-left Signature light-solweft-ray-prism-burst; bottom-right Ultimate light-solweft-ray-dawn-prism.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Light palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-light-solweft-guard",
+      "REQ-SKILL-light-solweft-ray-lance",
+      "REQ-SKILL-light-solweft-ray-prism-burst",
+      "REQ-SKILL-light-solweft-ray-dawn-prism"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/light-solweft"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "light-solweft-skills.png",
+    "destination": "assets/creative/pets/map-regular/light-solweft-skills/image.png",
+    "reuseJustification": null
+  }
+}

@@ -14,6 +14,7 @@ const AllocateInput=z.strictObject({
   petId:z.string().regex(/^[a-z][a-z0-9-]{2,63}$/),
   mapId:z.string().regex(/^[a-z][a-z0-9-]{2,63}$/),
   encounterId:z.string().regex(/^[a-z][a-z0-9-]{2,63}$/),
+  boardRuleset:z.literal('functional').optional(),
 });
 
 // Local-only native allocation route. It returns only the ticket, transport
@@ -50,6 +51,9 @@ export function registerNativeArena8(
       if(!limits.take('arena8-native-session:'+identity.hash(credential),60))
         throw new DomainError('RATE_LIMITED',429,'Please wait before retrying');
     });
+    // Player-facing evolution catalog for the Pet collection. Read-only,
+    // authenticated and served from the active published bundle.
+    api.get('/pets/wave-a/arena8/evolution',async()=>arena8.evolution());
     api.post('/pets/wave-a/arena8/native/allocate',{bodyLimit:1024},req=>{
       const credential=credentials.get(req);
       const accountId=accounts.get(req);
@@ -59,6 +63,7 @@ export function registerNativeArena8(
       const body=AllocateInput.parse(req.body);
       return provisioner.allocate(accountId,credential,body.requestId,{
         petId:body.petId,mapId:body.mapId,encounterId:body.encounterId,
+        ...(body.boardRuleset?{boardRuleset:body.boardRuleset}:{}),
       });
     });
     api.post('/pets/wave-a/arena8/native/matches/:matchId/settle',{bodyLimit:1024},async req=>{

@@ -1,0 +1,88 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Ochre Labyrinth · Grit burst",
+  "prompt": "Delivery cue REQ-SFX-MAP-ochre-labyrinth-GRIT-BURST. Play once on the committed grit burst event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a short abrasive dust burst. Transient: 0 ms abrasive scrape. Duration: 240–340 ms. Layers: sand scrape, small pebbles, airy tail. Decay: fast 220 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ochre-labyrinth/grit-burst\nRequirements: REQ-SFX-MAP-ochre-labyrinth-GRIT-BURST\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 240–340 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ochre-labyrinth/grit-burst/image.wav\nPriority: P2",
+  "revision": "7b13419c-dea7-4618-8ac3-561deb931ae7",
+  "updatedAt": "2026-12-03T15:34:48.325Z",
+  "revisionHistory": [
+    {
+      "revision": "88c0cd9d-8e42-4815-ad2e-a31a586f6940",
+      "updatedAt": "2026-12-01T12:30:06.493Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "783252c1-8718-4a49-b7ee-170cb07fea73",
+      "updatedAt": "2026-12-01T13:15:08.655Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "914e533e-9c76-4dee-96ee-1f7434dabd5c",
+      "updatedAt": "2026-12-01T13:26:20.945Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "babb9e6bea2fa1d3a671c67b47df80b5acf555366dc34090dbce376db0fbf2c4",
+      "catalogPromptSha256": "babb9e6bea2fa1d3a671c67b47df80b5acf555366dc34090dbce376db0fbf2c4",
+      "mediaSha256": null
+    },
+    {
+      "revision": "8952dc17-2490-42a7-b83a-aee1893938a7",
+      "updatedAt": "2026-12-01T15:13:59.225Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e937f2f63ec3714e29d9f5a123d11f31b48d11df19fc78336adda8056de180fe",
+      "catalogPromptSha256": "e937f2f63ec3714e29d9f5a123d11f31b48d11df19fc78336adda8056de180fe",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "240–340 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-MAP-ochre-labyrinth-GRIT-BURST"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "grit-burst.wav",
+    "destination": "assets/creative/sfx/ochre-labyrinth/grit-burst/image.wav",
+    "reuseJustification": null
+  }
+}

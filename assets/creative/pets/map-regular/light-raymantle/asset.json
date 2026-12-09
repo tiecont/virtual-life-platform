@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Raymantle · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Raymantle.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "f8f54c30-e0aa-4bc3-a92b-e753e99b5e8e",
+  "updatedAt": "2026-12-03T14:10:47.252Z",
+  "revisionHistory": [
+    {
+      "revision": "601a1be3-da2f-49de-a584-8a61a91a8bec",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "e79c65c5-c5ea-4bed-96dd-e21db2c2b098",
+      "updatedAt": "2026-12-01T12:30:06.409Z"
+    },
+    {
+      "revision": "609b03ae-fb0f-4266-9d3c-8111b2243ee1",
+      "updatedAt": "2026-12-01T12:30:39.976Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "eec02b02-f4e8-4254-a3bb-0867f37ded1f",
+      "updatedAt": "2026-12-01T13:15:08.500Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "1a6229d2-f844-462a-beb0-191691e19971",
+      "updatedAt": "2026-12-01T13:20:42.453Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "80e3a276bcc04e640b83eb7d721f83fefb1dc49e97920a1da48c8e2d3ac8502e",
+      "catalogPromptSha256": "80e3a276bcc04e640b83eb7d721f83fefb1dc49e97920a1da48c8e2d3ac8502e",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-light-raymantle"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Raymantle.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

@@ -1,0 +1,7 @@
+# Controlled refinement of an approved character
+
+Start with the manifest-pinned VRM, the existing authored motion, a named visual defect and its original scene capture. Retain original files read-only. On Icarus, use Blender 5.3 in background with `--python-exit-code 1 --python scripts/art/audit_icarus_source.py -- ORIGINAL.vrm NEW_REPORT.json`. Inspect the per-primitive geometry, skin, UV and surface data, and open the original renders at their intended size. Polygon count and apparent texture resolution cannot establish likeness or edge flow. Inspect framing and shader import before editing source topology.
+
+Capture A with the exact native body, wing and bow. Capture B with rendering changes only. Reserve C for a separately owner-approved technical-art change and D for the accepted performance integrated with committed gameplay. Match pose, camera, light and output resolution across technical comparisons. Retain continuous motion, intermediate frames, close-ups and return-to-rest views. An unavailable variant stays open.
+
+The historical CaptureRefinementABC and BuildBodyLayersRendered procedures contain rejected undercloth corrections. Keep their evidence isolated. Investigate hand and thigh contacts on the original body through joint pose, retargeting, garment articulation and collision. Obtain a specific owner decision before authoring missing facial geometry or a skin derivative. Record observed defects and artistic review in the [acceptance ledger](../../../../specs/acceptance/character-visual-fidelity.md).

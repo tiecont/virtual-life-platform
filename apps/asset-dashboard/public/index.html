@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aetheria · Asset Dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><p class="brand">AETHERIA · SOULBOUND</p><h1>Asset Dashboard</h1></div>
+    <nav class="document-links" aria-label="Tài liệu">
+      <a href="/?collection=saber">Saber · Sản xuất thủ công</a>
+      <a href="/gallery/mvp-pets/combat">Kế hoạch VFX và âm chiến đấu ↗</a>
+      <a href="/docs/creative-catalog" target="_blank" rel="noopener">Danh mục sáng tạo ↗</a>
+      <a href="/docs/art-bible" target="_blank" rel="noopener">Cẩm nang mỹ thuật · Art Bible ↗</a>
+      <a href="/docs/development-plan" target="_blank" rel="noopener">Kế hoạch phát triển ↗</a>
+      <a href="/docs/execution" target="_blank" rel="noopener">Quy trình kỹ thuật ↗</a>
+      <a href="/gallery/mvp-pets">Hình Pet trong danh sách MVP ↗</a>
+    </nav>
+  </header>
+  <main>
+    <aside>
+      <div class="section-title"><h2>Thư viện</h2><button type="button" id="create">Tạo prompt asset</button>
+      <button type="button" id="export">Xuất manifest</button></div>
+      <section id="saber-collection" hidden>
+        <h3>Sản xuất Saber</h3>
+        <p id="saber-summary"></p>
+        <details><summary>Ảnh và dự án hiện có</summary><ul id="saber-reuse"></ul></details>
+        <details><summary>Phần agent thực hiện sau khi duyệt nguồn</summary><ul id="saber-technical"></ul></details>
+      </section>
+      <label for="search">Tìm asset</label>
+      <input id="search" type="search" placeholder="Tên, đường dẫn hoặc từ khoá prompt">
+      <div class="filter-bar">
+        <select id="folder-filter" aria-label="Lọc theo thư mục">
+          <option value="">Tất cả thư mục</option>
+        </select>
+        <select id="status-filter" aria-label="Lọc theo tiến độ sản xuất">
+          <option value="all">Mọi trạng thái</option>
+          <option value="ready">Sẵn sàng</option>
+          <option value="awaiting-review">Chờ duyệt</option>
+          <option value="reuse-review">Duyệt để tái sử dụng</option>
+          <option value="approved">Đã duyệt</option>
+          <option value="reused">Tái sử dụng</option>
+          <option value="blocked-missing-gallery-identity">Chưa có ảnh định danh trong gallery MVP</option>
+          <option value="blocked-dependency">Chờ tham chiếu đã duyệt</option>
+          <option value="blocked-owner-decision">Chờ chủ sở hữu</option>
+          <option value="blocked-atlas-qualification">Chờ kiểm tra atlas thử nghiệm</option>
+          <option value="stale-dependency">Cần duyệt lại nguồn</option>
+          <option value="blocked-provider-capability">Công cụ chưa đáp ứng</option>
+          <option value="paused-owner-direction">Tạm dừng</option>
+          <option value="revision-requested">Cần sửa</option>
+          <option value="optional-enhancement">Tuỳ chọn</option>
+          <option value="missing">Thiếu tệp</option>
+        </select>
+      </div>
+      <p id="list-count" class="hint"></p>
+      <ul id="asset-list"></ul>
+    </aside>
+    <section class="editor">
+      <div class="section-title">
+        <h2 id="editor-title">Tạo prompt asset</h2>
+        <div class="title-actions">
+          <button type="button" id="copy">Sao chép prompt</button>
+        </div>
+      </div>
+      <div id="meta-panel" class="meta-panel" hidden>
+        <p id="meta-status-note" class="status-note" hidden></p>
+        <div id="meta-pills" class="meta-pills"></div>
+        <div id="meta-palette-wrap" class="meta-block" hidden>
+          <span class="meta-label">Bảng màu chuẩn</span>
+          <div id="meta-palette" class="swatch-row"></div>
+        </div>
+        <div id="meta-refs-wrap" class="meta-block" hidden>
+          <span class="meta-label">Tệp tham chiếu cần đính kèm</span>
+          <div id="meta-refs" class="ref-grid"></div>
+        </div>
+        <div id="meta-workflow-wrap" class="meta-block" hidden>
+          <span class="meta-label">Hướng dẫn sản xuất</span>
+          <p id="meta-workflow" class="hint"></p>
+        </div>
+        <div id="manual-job" class="meta-block" hidden>
+          <p id="manual-purpose"></p>
+          <p id="manual-output"></p>
+          <p id="manual-rejection"></p>
+          <details>
+            <summary>Prompt sửa lỗi</summary>
+            <p>Đính kèm bản cần sửa cùng các ảnh gốc của mục này.</p>
+            <textarea id="manual-correction" rows="5" readonly aria-label="Prompt sửa lỗi"></textarea>
+            <button type="button" id="copy-correction">Sao chép prompt sửa</button>
+          </details>
+        </div>
+        <div id="meta-checklist-wrap" class="meta-block" hidden>
+          <span class="meta-label">Checklist duyệt ảnh trước khi lưu</span>
+          <ul id="meta-checklist" class="checklist"></ul>
+        </div>
+      </div>
+      <form id="asset-form">
+        <div id="destination">
+          <label for="folder">Thư mục lưu</label>
+          <div class="row"><select id="folder" name="folder"></select><button type="button" id="add-folder">Tạo thư mục con</button></div>
+          <label for="asset-id">ID asset</label>
+          <input id="asset-id" name="id" maxlength="64" pattern="[a-z0-9][a-z0-9_\-]{0,63}" required placeholder="Ví dụ: fire-boss-portrait">
+        </div>
+        <div id="creative-edit">
+        <label for="name">Tên asset</label>
+        <input id="name" name="name" maxlength="200" required>
+        <label for="prompt">Prompt</label>
+        <p id="image-provider-guide" class="hint" hidden>Tạo ảnh mới bằng Meshy. Ưu tiên Meshy MCP khi nhận được tệp tham chiếu; dùng Meshy trong Chrome khi cần thao tác trên giao diện. Giữ prompt và tham chiếu đã chốt. Khi tải tệp lên, ghi rõ nhà cung cấp thực tế và mã tác vụ.</p>
+        <nav id="provider-links" class="provider-links" aria-label="Công cụ sản xuất" hidden></nav>
+        <textarea id="prompt" name="prompt" rows="14" maxlength="25000" required placeholder="Nhập prompt của bạn"></textarea>
+        <details id="baseline-wrap" hidden>
+          <summary>Prompt gốc của catalog</summary>
+          <textarea id="baseline-prompt" rows="8" readonly aria-label="Prompt gốc của catalog"></textarea>
+        </details>
+        <p id="prompt-stats" class="hint"></p>
+        <label for="image" id="image-label">Tệp tải lên (tuỳ chọn)</label>
+        <input type="file" id="image" name="image" accept="image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,audio/ogg,video/mp4,video/webm">
+        <p class="hint" id="image-hint">PNG, JPEG, WebP, WAV, MP3, OGG, MP4, WebM · tối đa 64 MiB</p>
+        <label for="actual-provider">Nhà cung cấp thực tế (tuỳ chọn)</label>
+        <input id="actual-provider" name="actualProvider" maxlength="120" aria-describedby="actual-provider-hint">
+        <p class="hint" id="actual-provider-hint">Áp dụng cho tệp mới. Nếu để trống, dashboard dùng nhà cung cấp được đề xuất trong catalog, nếu có.</p>
+        <label for="provenance">Nguồn và mã tác vụ (tuỳ chọn)</label>
+        <input id="provenance" name="provenance" maxlength="2000">
+        </div>
+        <div id="current" hidden>
+          <img id="preview" alt="Ảnh hiện tại" hidden>
+          <p id="image-path" class="path"></p>
+          <p id="s3-key" class="path"></p>
+          <p id="asset-note" class="hint"></p>
+          <a id="source-download" hidden>Tải dự án nguồn</a>
+          <button type="button" id="reuse-candidate" hidden>Xem tệp hiện có để duyệt</button>
+          <div id="review-panel" hidden>
+            <label for="review-status">Quyết định duyệt</label>
+            <select id="review-status">
+              <option value="pending">Chờ duyệt</option>
+              <option value="approved">Đã duyệt</option>
+              <option value="rejected">Cần sửa</option>
+            </select>
+            <label for="review-note">Ghi chú duyệt</label>
+            <textarea id="review-note" rows="2" maxlength="2000"></textarea>
+            <button type="button" id="save-review">Lưu quyết định</button>
+          </div>
+          <details id="revision-history" hidden>
+            <summary>Lịch sử phiên bản</summary>
+            <ul id="revision-list"></ul>
+          </details>
+        </div>
+        <div id="comments-wrap" hidden>
+          <label for="comment">Nhận xét của chủ sở hữu</label>
+          <textarea id="comment" rows="3" maxlength="2000" placeholder="Nhận xét"></textarea>
+          <div class="actions"><button type="button" id="add-comment">Thêm nhận xét</button></div>
+          <ul id="comments-list" class="checklist"></ul>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary" id="submit">Lưu cục bộ</button>
+          <button type="button" id="retry" hidden>Đồng bộ S3</button>
+        </div>
+      </form>
+      <p role="status" id="message"></p>
+    </section>
+  </main>
+  <dialog id="folder-dialog">
+    <form id="folder-form">
+      <h2>Tạo thư mục con</h2>
+      <p id="folder-parent" class="path"></p>
+      <label for="folder-name">Tên thư mục</label>
+      <input id="folder-name" name="name" maxlength="64" pattern="[a-z0-9][a-z0-9_\-]{0,63}" required>
+      <div class="actions"><button type="submit" class="primary">Tạo thư mục</button><button type="button" id="cancel-folder">Đóng</button></div>
+      <p role="status" id="folder-message"></p>
+    </form>
+  </dialog>
+</body>
+</html>

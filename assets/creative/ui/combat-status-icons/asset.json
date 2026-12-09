@@ -1,0 +1,91 @@
+{
+  "name": "Combat status icon kit (8 statuses)",
+  "prompt": "Create a production-ready 4-by-2 combat status icon sheet for Aetheria: Soulbound on a uniform deep midnight-slate #131822 field, eight equal padded cells, no divider lines. Each icon is a bold silhouette readable at 24 px with a small empty turn-count badge socket at the lower right: (1) attack up, (2) defense up, (3) vulnerability, (4) armor break, (5) curse, (6) damage over time, (7) chill, (8) shield. Use a consistent circular pearl-and-slate frame, cyan #38BDF8 for buffs, vermilion #D8332A for debuffs, jade #4FC79A for restorative, with a dark inner disc so the glyph reads on any card. Negative constraints: no text, no numbers, no tooltips, no characters, no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-status-icons\nRequirements: REQ-UI-STATUS-ICONS (Status icons)\nPurpose: Combat status icon kit (8 statuses) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/combat_status_icons.png (asset reference/combat-status-icons) — Owner-approved status icon sheet: Icon framing and badge socket\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/combat-status-icons\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: combat-status-icons.png → assets/creative/ui/combat-status-icons/image.png\nPriority: P1",
+  "revision": "108ca19b-8223-47fe-b57d-fcfbadf487a1",
+  "updatedAt": "2026-12-01T13:26:20.919Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "4e7726a1-f1e7-4b38-b1b5-19b70ccee917",
+      "updatedAt": "2026-12-01T12:30:06.452Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "201fcfa1-9ee2-4d80-8157-7375349d3ce7",
+      "updatedAt": "2026-12-01T13:15:08.607Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_status_icons.png",
+        "label": "Owner-approved status icon sheet",
+        "role": "Icon framing and badge socket",
+        "assetId": "reference/combat-status-icons"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-STATUS-ICONS"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/combat-status-icons"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "combat-status-icons.png",
+    "destination": "assets/creative/ui/combat-status-icons/image.png",
+    "reuseJustification": null
+  }
+}

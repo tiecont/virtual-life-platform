@@ -1,0 +1,152 @@
+import { Application, Container, Graphics } from 'pixi.js'
+import { BOARD_X, BOARD_Y, coords, elementHue, H, jewel, PET_X, PET_Y, TILE, W } from './paint'
+import { PetRig, type PetVisualSpec } from './pet-rig'
+import type { Gem, Side } from '../combat/wire'
+import type { Timing } from '../combat/timing'
+
+export function animate(duration: number, draw: (progress: number) => void): Promise<void> {
+  if (duration <= 0) {
+    draw(1)
+    return Promise.resolve()
+  }
+  const started = performance.now()
+  return new Promise((resolve) => {
+    const tick = (now: number) => {
+      const progress = Math.max(0, Math.min(1, (now - started) / duration))
+      draw(progress)
+      if (progress === 1) resolve()
+      else requestAnimationFrame(tick)
+    }
+    draw(0)
+    requestAnimationFrame(tick)
+  })
+}
+export const easeOut = (p: number) => 1 - (1 - p) ** 3
+
+const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
+  player: { id: 'pyreclaw', element: 'fire', tier: 'basic', rig_archetype: 'walker' },
+  opponent: { id: 'tidelume', element: 'water', tier: 'basic', rig_archetype: 'flyer' },
+}
+
+export class Arena {
+  readonly app = new Application()
+  readonly world = new Container()
+  readonly floor = new Graphics()
+  readonly effects = new Container()
+  readonly pieces = new Container()
+  readonly cells = new Map<number, Graphics>()
+  readonly pets = { player: new Container(), opponent: new Container() }
+  readonly rigs = {
+    player: new PetRig('player', DEFAULT_SPECS.player),
+    opponent: new PetRig('opponent', DEFAULT_SPECS.opponent),
+  }
+  readonly cursor = new Graphics()
+  frozen = false
+
+  async open(
+    host: HTMLElement,
+    idle: () => Timing['pet_idle'],
+    initialSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS,
+  ) {
+    await this.app.init({
+      width: W,
+      height: H,
+      antialias: true,
+      backgroundAlpha: 0,
+      resolution: Math.min(devicePixelRatio, 2),
+      autoDensity: true,
+      preference: 'webgl',
+    })
+    host.append(this.app.canvas)
+    this.app.stage.addChild(this.world)
+    this.world.addChild(this.floor, this.pieces, this.cursor, this.effects)
+
+    for (const side of ['player', 'opponent'] as const) {
+      const pet = this.pets[side]
+      pet.position.set(PET_X[side], PET_Y)
+      pet.addChild(this.rigs[side].root)
+      this.world.addChildAt(pet, 1)
+    }
+
+    await this.setPets(initialSpecs.player, initialSpecs.opponent)
+
+    this.app.ticker.add(() => {
+      if (this.frozen) return
+      const now = performance.now()
+      const settings = idle()
+      this.rigs.player.updateIdle(now, settings)
+      this.rigs.opponent.updateIdle(now, settings)
+    })
+  }
+
+  async setPets(playerSpec: PetVisualSpec, opponentSpec: PetVisualSpec) {
+    const specs: Record<Side, PetVisualSpec> = { player: playerSpec, opponent: opponentSpec }
+    this.drawFloor(specs)
+    await Promise.all([
+      this.loadSideRig('player', playerSpec),
+      this.loadSideRig('opponent', opponentSpec),
+    ])
+  }
+
+  private async loadSideRig(side: Side, spec: PetVisualSpec) {
+    this.pets[side].position.set(PET_X[side], PET_Y)
+    this.pets[side].angle = 0
+    this.pets[side].alpha = 1
+    this.pets[side].scale.set(1)
+    this.rigs[side].rebuild(spec)
+  }
+
+  private drawFloor(specs: Record<Side, PetVisualSpec>) {
+    const g = this.floor
+    g.clear()
+    for (const side of ['player', 'opponent'] as const) {
+      const x = PET_X[side]
+      const color = elementHue[specs[side].element]
+      g.ellipse(x, 199, 111, 29).fill({ color, alpha: 0.14 })
+        .ellipse(x, 195, 101, 18).stroke({ color, alpha: 0.56, width: 1 })
+        .ellipse(x, 195, 73, 12).stroke({ color, alpha: 0.28, width: 1 })
+        .ellipse(x, 194, 62, 8).fill({ color: 0x080e1c, alpha: 0.54 })
+      for (let i = 0; i < 14; i++) {
+        const dx = ((i * 59) % 243) - 121
+        const dy = (i * 37) % 157
+        g.circle(x + dx, 48 + dy, i % 3 === 0 ? 1.8 : 0.85).fill({ color, alpha: 0.26 + (i % 3) * 0.16 })
+      }
+    }
+    g.roundRect(BOARD_X - 10, BOARD_Y - 10, TILE * 8 + 20, TILE * 8 + 20, 19)
+      .fill({ color: 0x080e1c, alpha: 0.92 }).stroke({ color: 0x344967, width: 1 })
+    for (let i = 0; i < 64; i++) {
+      const { x, y } = coords(i)
+      g.roundRect(x - TILE / 2 + 2, y - TILE / 2 + 2, TILE - 4, TILE - 4, 8)
+        .fill((Math.floor(i / 8) + (i % 8)) % 2 ? 0x151e31 : 0x1a253a)
+    }
+  }
+
+  add(cell: number, gem: Gem) {
+    const piece = jewel(gem)
+    const { x, y } = coords(cell)
+    piece.position.set(x, y)
+    this.pieces.addChild(piece)
+    this.cells.set(cell, piece)
+    return piece
+  }
+
+  replace(cells: readonly (Gem | null)[]) {
+    for (const piece of this.pieces.removeChildren()) piece.destroy()
+    this.cells.clear()
+    cells.forEach((gem, cell) => {
+      if (gem) this.add(cell, gem)
+    })
+  }
+
+  select(cell?: number) {
+    this.cursor.clear()
+    if (cell === undefined) return
+    const { x, y } = coords(cell)
+    this.cursor.roundRect(x - 21, y - 21, 42, 42, 9).stroke({ color: 0xffe0a0, width: 2.2 })
+  }
+
+  mapPoint(x: number, y: number) {
+    const rect = this.app.canvas.getBoundingClientRect()
+    return { x: ((x - rect.left) * W) / rect.width, y: ((y - rect.top) * H) / rect.height }
+  }
+}

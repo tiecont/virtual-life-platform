@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Faultwarden · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Faultwarden. Warden boss, presentation Power Class S, Ground, humanoid. Base form only. Sound material: granular scrape, stone contact and settling grit.\n1. Normal attack — Anchor the Faultwarden strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [ground-faultwarden-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Stone Lance [ground-faultwarden-stone-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Stone Fault Line [ground-faultwarden-stone-fault-line] — Give the release its own silhouette and longer accent than the primary skill. Show a fractured downward mark on the opponent (boss).\n5. Stone Continental Slam [ground-faultwarden-stone-continental-slam] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / anticipation / planned / planned\nsignature / release / planned / planned\nsignature / contact / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/ground-faultwarden\nRequirements: REQ-PET-ground-faultwarden\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-faultwarden.png (asset bosses/ochre-labyrinth-faultwarden-key-art) — Faultwarden retained Warden key art: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/ground-faultwarden/image.wav\nPriority: P2",
+  "revision": "f9a51f2c-ce7a-4a56-989b-dbc27f3b2a64",
+  "updatedAt": "2026-12-03T15:48:11.689Z",
+  "revisionHistory": [
+    {
+      "revision": "024f39aa-7a31-47dc-8458-47137ac10742",
+      "updatedAt": "2026-12-03T15:44:01.746Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "29ebe60bcdade151004a92ac2562c0eef1076fd3c9ac39c93dc914eb14c4d2d0",
+      "catalogPromptSha256": "29ebe60bcdade151004a92ac2562c0eef1076fd3c9ac39c93dc914eb14c4d2d0",
+      "mediaSha256": null
+    },
+    {
+      "revision": "c52ab389-47fc-4c0d-893d-0bc9c53bdf18",
+      "updatedAt": "2026-12-03T15:47:02.990Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "48b70b0458399a8a954e64a25f7afec42625ac69aaeee8feb8dbb3711132147d",
+      "catalogPromptSha256": "48b70b0458399a8a954e64a25f7afec42625ac69aaeee8feb8dbb3711132147d",
+      "mediaSha256": null
+    },
+    {
+      "revision": "031091ea-b1d4-4df3-afcb-d7645e805724",
+      "updatedAt": "2026-12-03T15:47:46.537Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "48b70b0458399a8a954e64a25f7afec42625ac69aaeee8feb8dbb3711132147d",
+      "catalogPromptSha256": "48b70b0458399a8a954e64a25f7afec42625ac69aaeee8feb8dbb3711132147d",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "bosses/ochre-labyrinth-faultwarden-key-art",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-faultwarden.png",
+        "sha256": "688f8395bbc3c2c6ab1e3ba2548e4a92bdecc8db759ace4f37a5eeaf8e938458",
+        "label": "Faultwarden retained Warden key art",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-ground-faultwarden"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "bosses/ochre-labyrinth-faultwarden-key-art"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "ground-faultwarden.wav",
+    "destination": "assets/creative/sfx/pets/ground-faultwarden/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

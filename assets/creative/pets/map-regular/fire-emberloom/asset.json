@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Emberloom · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Emberloom.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "93f3637b-b39a-4058-a615-8282e078b86b",
+  "updatedAt": "2026-12-03T14:10:46.832Z",
+  "revisionHistory": [
+    {
+      "revision": "c21cf043-cb9d-49ea-afd8-b268d20d5f1a",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "e2295fb8-24ee-4500-8940-55b0e06b8f57",
+      "updatedAt": "2026-12-01T12:30:06.365Z"
+    },
+    {
+      "revision": "025c4e98-7cf4-46a5-ac0b-c1a3bf2b429f",
+      "updatedAt": "2026-12-01T12:30:39.871Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f1b4a423-1ee8-4ef7-81b2-0fbae18b7915",
+      "updatedAt": "2026-12-01T13:15:08.331Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "31a3cead-f956-457c-8e1f-4a9ff5499271",
+      "updatedAt": "2026-12-01T13:20:42.406Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "b033ab3f269dc70b9767d9a4d4330687c2b579f04370cbd6f7d6019cf727a321",
+      "catalogPromptSha256": "b033ab3f269dc70b9767d9a4d4330687c2b579f04370cbd6f7d6019cf727a321",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-fire-emberloom"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Emberloom.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Gleamlet · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Gleamlet.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "f783a135-824a-476c-8ba4-c538b279f911",
+  "updatedAt": "2026-12-03T14:10:47.222Z",
+  "revisionHistory": [
+    {
+      "revision": "4c1bd38f-210e-4ac1-bb15-889b85ad1ffe",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "04f6643c-172c-4bd9-b9c8-40f53d3ae7cd",
+      "updatedAt": "2026-12-01T12:30:06.405Z"
+    },
+    {
+      "revision": "a5fcba43-50c8-4a17-a9c9-150087470391",
+      "updatedAt": "2026-12-01T12:30:39.965Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "fd90fb48-848d-48c1-9fec-0e3f8792d5e3",
+      "updatedAt": "2026-12-01T13:15:08.490Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "790a7f1a-38ce-4609-8f72-c0e961356118",
+      "updatedAt": "2026-12-01T13:20:42.448Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3f3adc044f81ec8dc237ee1e97ee98729ca8a15128e4f2233b2b1aebfe1b30eb",
+      "catalogPromptSha256": "3f3adc044f81ec8dc237ee1e97ee98729ca8a15128e4f2233b2b1aebfe1b30eb",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-light-gleamlet"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Gleamlet.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

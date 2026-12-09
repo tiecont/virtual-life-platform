@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Lanternwake · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Lanternwake. Warden boss, presentation Power Class S, Ghost, spectral. Base form only. Sound material: hollow onset, low breath of air and fading resonance.\n1. Normal attack — Anchor the Lanternwake strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [ghost-lanternwake-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Shade Lance [ghost-lanternwake-shade-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Shade Phantom Grasp [ghost-lanternwake-shade-phantom-grasp] — Give the release its own silhouette and longer accent than the primary skill. Show a hollow protective shell around each affected ally (allies).\n5. Shade Void Walker [ghost-lanternwake-shade-void-walker] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / release / planned / planned\nsignature / application / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/ghost-lanternwake\nRequirements: REQ-PET-ghost-lanternwake\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lanternwake.png (asset bosses/lantern-necropolis-lanternwake-key-art) — Lanternwake retained Warden key art: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/ghost-lanternwake/image.wav\nPriority: P2",
+  "revision": "038daa0e-6793-4e5d-afb1-b98e2bc77101",
+  "updatedAt": "2026-12-03T15:48:11.693Z",
+  "revisionHistory": [
+    {
+      "revision": "4e81237d-c40a-489b-a53d-17306a0d0574",
+      "updatedAt": "2026-12-03T15:44:01.750Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5cbd6bbd1efc1d201859c32b7464ac73423b858368e3e564c52233dc9ad41a12",
+      "catalogPromptSha256": "5cbd6bbd1efc1d201859c32b7464ac73423b858368e3e564c52233dc9ad41a12",
+      "mediaSha256": null
+    },
+    {
+      "revision": "78c09a63-827a-4792-bf1b-a18cf4404058",
+      "updatedAt": "2026-12-03T15:47:03.000Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5f5add19be26337556234897c61a853fed9d03132f6739d8eb827205b351d119",
+      "catalogPromptSha256": "5f5add19be26337556234897c61a853fed9d03132f6739d8eb827205b351d119",
+      "mediaSha256": null
+    },
+    {
+      "revision": "94942d4b-5ac6-436a-87fe-43fbdc3b9536",
+      "updatedAt": "2026-12-03T15:47:46.543Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5f5add19be26337556234897c61a853fed9d03132f6739d8eb827205b351d119",
+      "catalogPromptSha256": "5f5add19be26337556234897c61a853fed9d03132f6739d8eb827205b351d119",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "bosses/lantern-necropolis-lanternwake-key-art",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lanternwake.png",
+        "sha256": "4551d93eb6f959a7cdd1c60ebc93aec2dda7b1399a2da507a7391b8258e8fde5",
+        "label": "Lanternwake retained Warden key art",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-ghost-lanternwake"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "bosses/lantern-necropolis-lanternwake-key-art"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "ghost-lanternwake.wav",
+    "destination": "assets/creative/sfx/pets/ghost-lanternwake/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

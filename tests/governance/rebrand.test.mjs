@@ -32,7 +32,7 @@ test('manifests expose only the canonical package scope and crate names',async()
   const manifests=execFileSync('git',['ls-files','-z','--','package.json','packages/*/package.json','apps/*/package.json'],{encoding:'utf8'}).split('\0').filter(Boolean);
   const names=[];
   for(const path of manifests)names.push(JSON.parse(await readFile(path,'utf8')).name);
-  assert(names.every(name=>name==='aetheria-soulbound'||name.startsWith('@aetheria/')),'Unexpected workspace package name');
+  assert(names.every(name=>name==='aetheria-soulbound'||name.startsWith('@aetheria/')||/^pokiwar-[a-z0-9-]+$/.test(name)),'Unexpected workspace package name');
 
   const crates=execFileSync('git',['ls-files','-z','--','Cargo.toml','crates/*/Cargo.toml','apps/*/Cargo.toml'],{encoding:'utf8'}).split('\0').filter(Boolean);
   const expected=new Set([

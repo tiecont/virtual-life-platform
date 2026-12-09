@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Icarus · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Icarus. Limited S flagship, presentation Power Class S, Fire, humanoid. Base form only. Sound material: airy ignition, sharp crack, short cinder tail.\n1. Normal attack — Anchor the Icarus strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v3-fire-icarus-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ember Lance [pet-v3-fire-icarus-ember-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Ember Solar Flare [pet-v3-fire-icarus-ember-solar-flare] — Give the release its own silhouette and longer accent than the primary skill. Show a directed hit with a distinct contact point (boss).\n5. Ember Phoenix Ascendant [pet-v3-fire-icarus-ember-phoenix-ascendant] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\n6. Fire Zone [pet-v3-fire-icarus-fire-zone] — Tint the board while the committed Fire Zone is active. Place damage accents only at the affected Boss on confirmed ticks. Show a bounded lingering field with separate committed tick accents (boss).\nIndividual deliveries:\nnormal / release / planned / paused-owner-direction\nnormal / contact / planned / paused-owner-direction\nguard / release / planned / paused-owner-direction\nguard / application / planned / paused-owner-direction\nskill / anticipation / planned / paused-owner-direction\nskill / release / planned / paused-owner-direction\nskill / contact / planned / paused-owner-direction\nsignature / anticipation / planned / paused-owner-direction\nsignature / release / planned / paused-owner-direction\nsignature / contact / planned / paused-owner-direction\nultimate / anticipation / planned / paused-owner-direction\nultimate / release / planned / paused-owner-direction\nultimate / contact / planned / paused-owner-direction\nultimate / recovery / planned / paused-owner-direction\nfireZone / anticipation / planned / paused-owner-direction\nfireZone / release / planned / paused-owner-direction\nfireZone / contact / planned / paused-owner-direction\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/pet-v3-fire-icarus\nRequirements: REQ-PET-pet-v3-fire-icarus\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png (asset pets/limited-s/icarus) — Icarus approved native identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/pet-v3-fire-icarus/image.wav\nPriority: P2",
+  "revision": "2fca4207-ba65-46e5-88e0-2aff997ce7ee",
+  "updatedAt": "2026-12-03T15:48:11.740Z",
+  "revisionHistory": [
+    {
+      "revision": "99342a67-59e5-4cf1-8244-08d24fffb46b",
+      "updatedAt": "2026-12-03T15:44:01.805Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "d63c11549d8124a0522268710291c6b36a9fe38093718f9bda6b2a90667e4033",
+      "catalogPromptSha256": "d63c11549d8124a0522268710291c6b36a9fe38093718f9bda6b2a90667e4033",
+      "mediaSha256": null
+    },
+    {
+      "revision": "6979d495-20fb-4b0b-9543-a8c731765a2a",
+      "updatedAt": "2026-12-03T15:47:03.109Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "213ddb67cb762ceffabd719f5e425c1e214de882db6eba625ec39699f8dad209",
+      "catalogPromptSha256": "213ddb67cb762ceffabd719f5e425c1e214de882db6eba625ec39699f8dad209",
+      "mediaSha256": null
+    },
+    {
+      "revision": "c954e281-d136-493b-9aac-eca212f3a717",
+      "updatedAt": "2026-12-03T15:47:46.611Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "fd7fef90cbc526b1b0ce3a35ce18c527eac49c37e84c9af1b3e3c6133e3e6230",
+      "catalogPromptSha256": "fd7fef90cbc526b1b0ce3a35ce18c527eac49c37e84c9af1b3e3c6133e3e6230",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/limited-s/icarus",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-extra/icarus-s-limited.png",
+        "sha256": "dbeee9e7f68a63d2180fd1294a058444df18647cb9ffe3df89c02c13c5c6cde4",
+        "label": "Icarus approved native identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-pet-v3-fire-icarus"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/limited-s/icarus"
+    ],
+    "productionStatus": "paused-owner-direction",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "pet-v3-fire-icarus.wav",
+    "destination": "assets/creative/sfx/pets/pet-v3-fire-icarus/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

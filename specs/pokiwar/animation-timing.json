@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "playback": {
+    "speed_presets": [1.0, 1.5, 2.0],
+    "hit_stop_speed_scale": 0.5
+  },
+  "swap": {
+    "duration_ms": 180,
+    "reject_bounce_ms": 140,
+    "easing": "easeOutCubic"
+  },
+  "match_clear": {
+    "anticipate_pulse_ms": 70,
+    "burst_ms": 150,
+    "stagger_per_cluster_ms": 45,
+    "match4_banner_ms": 260
+  },
+  "energy_orb": {
+    "flight_ms": 260,
+    "stagger_per_orb_ms": 35,
+    "arc_height_px": 64,
+    "bar_flash_ms": 120
+  },
+  "card_cutin": {
+    "enter_ms": 180,
+    "hold_ms": 420,
+    "exit_ms": 160,
+    "backdrop_dim_alpha": 0.55
+  },
+  "gem_transform": {
+    "wave_ms": 240,
+    "flash_ms": 140,
+    "stagger_per_cell_ms": 18
+  },
+  "resource_drain": {
+    "flight_ms": 300,
+    "stagger_ms": 40
+  },
+  "pet_action": {
+    "windup_ms": 140,
+    "lunge_ms": 120,
+    "cast_pose_ms": 220,
+    "recover_ms": 180,
+    "lunge_distance_px": 96
+  },
+  "impact": {
+    "hit_stop_light_ms": 45,
+    "hit_stop_medium_ms": 65,
+    "hit_stop_heavy_ms": 95,
+    "screen_shake_ms": 180,
+    "shake_px_light": 4,
+    "shake_px_medium": 8,
+    "shake_px_heavy": 14,
+    "damage_number_pop_ms": 650,
+    "hit_flash_ms": 110,
+    "vfx_linger_ms": 220
+  },
+  "board_refill": {
+    "fall_per_row_ms": 48,
+    "fall_min_ms": 110,
+    "fall_max_ms": 340,
+    "bounce_settle_ms": 70
+  },
+  "cascade": {
+    "pause_between_waves_ms": 110
+  },
+  "deadlock": {
+    "banner_ms": 450,
+    "shuffle_ms": 320
+  },
+  "turn": {
+    "extra_turn_banner_ms": 520,
+    "handoff_pause_ms": 220,
+    "ai_think_delay_ms": 420
+  },
+  "pet_idle": {
+    "breath_cycle_ms": 2200,
+    "breath_scale_y": 0.035,
+    "float_cycle_ms": 2600,
+    "float_amplitude_px": 6
+  },
+  "audio": {
+    "combo_pitch_step_semitones": 1.5,
+    "combo_pitch_max_semitones": 12.0,
+    "match_sfx_gain": 0.85,
+    "impact_sfx_gain": 0.95
+  }
+}

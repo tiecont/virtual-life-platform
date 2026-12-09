@@ -1,0 +1,79 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Dawn Prism Sanctum ambience loop",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Dawn Prism Sanctum in Aetheria: Soulbound: slow prism dust, a soft dawn ray band, two drifting feather-light motes and a gentle gold shimmer, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-dawn-prism-sanctum\nRequirements: REQ-AMBIENCE-dawn-prism-sanctum\nProduction route: Gemini · standalone original audio export (capability verification required)\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-dawn-prism-sanctum/image.wav\nPriority: P2",
+  "revision": "15373faa-c74e-43a2-82e8-253ca0a446d2",
+  "updatedAt": "2026-12-03T15:47:02.831Z",
+  "revisionHistory": [
+    {
+      "revision": "5d625650-e0cf-4d01-962e-56ceeedf6440",
+      "updatedAt": "2026-12-01T12:30:06.482Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "b8a83a07-9498-4139-9203-cbc13b294f04",
+      "updatedAt": "2026-12-01T13:15:08.643Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "56b694805f70f3bdeb32414d20a44625c60a0dda5c86dbfec3dc44011564cb90",
+      "catalogPromptSha256": "56b694805f70f3bdeb32414d20a44625c60a0dda5c86dbfec3dc44011564cb90",
+      "mediaSha256": null
+    },
+    {
+      "revision": "f7049d10-ef2f-43e5-9bd6-b8370e6860a6",
+      "updatedAt": "2026-12-01T15:13:59.092Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0bebb50ea753b15192f88d1eb2f66cd9a1da3cee408cffebdbbadff9bd9ebf43",
+      "catalogPromptSha256": "0bebb50ea753b15192f88d1eb2f66cd9a1da3cee408cffebdbbadff9bd9ebf43",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "audio",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini · standalone original audio export (capability verification required)",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60 second seamless loop",
+    "styleLock": "Aetheria ambience",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "A seamless 60-second ambience with no music, melody or rhythm.",
+      "Map identity is audible without masking music or SFX.",
+      "No voices, combat impacts or abrupt seam."
+    ],
+    "requirementIds": [
+      "REQ-AMBIENCE-dawn-prism-sanctum"
+    ],
+    "requirement": "REQ-AMBIENCE",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.",
+    "processing": "Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.",
+    "sourceFile": "ambience-dawn-prism-sanctum.wav",
+    "destination": "assets/creative/audio/ambience-dawn-prism-sanctum/image.wav",
+    "reuseJustification": null
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Stormcoil Fields ambient and foreground kit",
+  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Stormcoil Fields in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge wind-bent amber reed tuft silhouette, right-edge lacquered copper coil fence post with a white ceramic insulator cap, and six separated ambient sprites across the center: drifting golden pollen motes, miniature violet static ticks, and wind-blown reed wisps, using the exact Stormcoil Fields materials and Electric palette (#2B1B33, #F2A93B, #FFE066, #7A5CFF) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: maps/stormcoil-fields-foreground-and-ambient\nRequirements: REQ-MAP-stormcoil-fields (Stormcoil Fields battle environment)\nPurpose: Stormcoil Fields ambient and foreground kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/stormcoil-fields.png — Stormcoil Fields approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png — Stormcoil Fields existing generation: Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse.\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.\nBackground / alpha: pure black #000000 for additive/alpha extraction\nProcessing after download: Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.\nAcceptance criteria:\n  - Four separated ambient effects with padding.\n  - Nothing overlaps the board safe area or HUD zones.\n  - Effects are subtle and loopable.\n  - No characters, architecture, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: stormcoil-fields-foreground-and-ambient.png → assets/creative/maps/stormcoil-fields-foreground-and-ambient/image.png\nPriority: P2",
+  "revision": "dc483bb3-a102-4ec4-a628-350a1d1692cf",
+  "updatedAt": "2026-12-01T13:15:08.602Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "64e15333-a9b5-46fc-967e-86d4de7fb206",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "f2ce4314-b4f2-4c49-9bb2-99adbaa28421",
+      "updatedAt": "2026-12-01T12:30:06.442Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "maps",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "pure black #000000 for additive/alpha extraction",
+    "styleLock": "Luminous Tamer · Stormcoil Fields environment",
+    "palette": [
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/stormcoil-fields.png",
+        "label": "Stormcoil Fields approved map overview",
+        "role": "Location identity, material language and palette"
+      },
+      {
+        "path": "artifacts/asset-factory/07_MAPS/map-stormcoil-fields-battle/r01-original.png",
+        "label": "Stormcoil Fields existing generation",
+        "role": "Review this candidate first. Preserve the place identity; align to the combat master and resolve board contrast and extraction / rights before reuse."
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
+      }
+    ],
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
+    "checklist": [
+      "Four separated ambient effects with padding.",
+      "Nothing overlaps the board safe area or HUD zones.",
+      "Effects are subtle and loopable.",
+      "No characters, architecture, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-stormcoil-fields"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.",
+    "processing": "Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.",
+    "sourceFile": "stormcoil-fields-foreground-and-ambient.png",
+    "destination": "assets/creative/maps/stormcoil-fields-foreground-and-ambient/image.png",
+    "reuseJustification": null
+  }
+}

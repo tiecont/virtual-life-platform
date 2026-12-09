@@ -1,0 +1,59 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Board · chill-consumed",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a short brittle ice release from the jewel track. Transient: one legible onset. Duration: 100–320 ms. Layers: a short brittle ice release from the jewel track. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board-effects/chill-consumed\nRequirements: REQ-VFX-BOARD\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 100–320 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Verify against committed JewelFeedback. Keep board yield separate from actual Boss damage.\n  - Trigger once: committed jewel feedback chill-consumed on shared consumption. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/board-effects/chill-consumed/image.wav\nPriority: P2",
+  "revision": "4bd18801-32b8-4112-9588-b606f70affe9",
+  "updatedAt": "2026-12-03T15:52:21.667Z",
+  "revisionHistory": [
+    {
+      "revision": "ebb076d1-1375-4fb6-83c8-20c06412a06a",
+      "updatedAt": "2026-12-03T15:47:03.187Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "64cb74a3d8cc843e5ac947c42f1df16cd587faf14b04216411b75eb21428cb4e",
+      "catalogPromptSha256": "64cb74a3d8cc843e5ac947c42f1df16cd587faf14b04216411b75eb21428cb4e",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "100–320 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Verify against committed JewelFeedback. Keep board yield separate from actual Boss damage.",
+      "Trigger once: committed jewel feedback chill-consumed on shared consumption. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-VFX-BOARD"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
+    "sourceFile": "chill-consumed.wav",
+    "destination": "assets/creative/sfx/board-effects/chill-consumed/image.wav",
+    "reuseJustification": null,
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "Pyrecrown telegraph and Phase 2 signature VFX",
+  "prompt": "Canonical Boss ID cinder-terraces-warden. Phase I committed Phase I attack uses its committed target. Phase II committed Phase II attack uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Paint an isolated 2-by-2 Boss telegraph and signature VFX sheet for Pyrecrown (Fire Warden) on a flat pure black background (#000000) for additive Unity compositing, with wide padding and no divider lines. Cells read left-to-right, top-to-bottom: (1) Phase I ground warning — a cracked hexagonal basalt warning ring with six vent ticks; (2) Phase II ground warning — a wider double ring with rising molten columns at each vent; (3) Phase II signature impact — a low molten shockwave arc with obsidian ash shards; (4) transformation burst — the six chimney vents ignite in sequence as the crown widens. Use an airy perimeter at each committed target for warnings. Hold as long as the telegraph is active. At contact, play a 120 ms target accent then a 240 ms fade. Anchor transformation on the Boss at the committed phase event, 150 ms gather and 300 ms ring decay. Use additive black textures with no camera flash. Reduced motion uses a static outlined marker and a short opacity fade. Keep all HUD and board values readable. Crisp hand-painted anime-fantasy shapes, Fire palette with the rare Warden accent. Negative constraints: no Warden body, no characters, no UI text, no exclamation marks, no board jewels, no divider lines, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/cinder-terraces-pyrecrown-telegraph-vfx\nRequirements: REQ-WARDEN-cinder-terraces (Pyrecrown Warden combat presentation)\nPurpose: Pyrecrown telegraph and Phase 2 signature VFX — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png (asset bosses/cinder-terraces-pyrecrown-key-art) — Pyrecrown approved key art: Material and palette authority for the effects\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/cinder-terraces-pyrecrown-key-art\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px effects on black, additive blend, no alpha channel required.\nBackground / alpha: pure black #000000 for additive blending, no alpha required\nProcessing after download: Slice four cells; verify black levels at 0; set additive/screen blend; expose duration, origin and target anchors; confirm reduced-motion substitution with a static warning icon.\nAcceptance criteria:\n  - Four independent effects in the documented order.\n  - Phase I and Phase II warnings are distinguishable by shape, not only colour.\n  - Warning effects leave the 8x8 board cells and HP bars legible.\n  - No Warden body, text, board jewels or divider lines.\nReject if: Baked Warden body, a single generic warning, a colour-only phase distinction, text, UI marks, divider lines or watermark.\nProduction disposition: paused-owner-direction. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nOwner direction: production remains paused.\nSource filename → destination: cinder-terraces-pyrecrown-telegraph-vfx.png → assets/creative/bosses/cinder-terraces-pyrecrown-telegraph-vfx/image.png\nPriority: P3",
+  "revision": "33ba202b-0c08-4fc0-990f-405faa6220a5",
+  "updatedAt": "2026-12-01T13:15:08.566Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "6b0b6cd7-54c9-4ce4-8bf4-58c08750e09c",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "86ce7f9a-69af-48cc-82fb-e72944c9af87",
+      "updatedAt": "2026-12-01T12:30:06.432Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "bosses",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "pure black #000000 for additive blending, no alpha required",
+    "styleLock": "Luminous Tamer · Warden telegraph VFX",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#F6E7B8"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-pyrecrown.png",
+        "label": "Pyrecrown approved key art",
+        "role": "Material and palette authority for the effects",
+        "assetId": "bosses/cinder-terraces-pyrecrown-key-art"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Four independent effects in the documented order.",
+      "Phase I and Phase II warnings are distinguishable by shape, not only colour.",
+      "Warning effects leave the 8x8 board cells and HP bars legible.",
+      "No Warden body, text, board jewels or divider lines."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-cinder-terraces"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/cinder-terraces-pyrecrown-key-art"
+    ],
+    "productionStatus": "paused-owner-direction",
+    "outputContract": "1024x1024 PNG, four 512 px effects on black, additive blend, no alpha channel required.",
+    "processing": "Slice four cells; verify black levels at 0; set additive/screen blend; expose duration, origin and target anchors; confirm reduced-motion substitution with a static warning icon.",
+    "sourceFile": "cinder-terraces-pyrecrown-telegraph-vfx.png",
+    "destination": "assets/creative/bosses/cinder-terraces-pyrecrown-telegraph-vfx/image.png",
+    "reuseJustification": null
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "Pulsecrest skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID electric-pulsecrest, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard electric-pulsecrest-guard (Guard) — electric-pulsecrest-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill electric-pulsecrest-volt-lance (Volt Lance) — electric-pulsecrest-volt-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature electric-pulsecrest-voltage-transfer (Voltage Transfer) — electric-pulsecrest-voltage-transfer (rage-transfer on lowest-rage-ally: an amber resource ribbon from source to the selected ally); bottom-right Ultimate electric-pulsecrest-volt-storm-crown (Volt Storm Crown) — electric-pulsecrest-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/electric-pulsecrest-skills\nRequirements: REQ-SKILL-electric-pulsecrest-guard (Guard); REQ-SKILL-electric-pulsecrest-volt-lance (Volt Lance); REQ-SKILL-electric-pulsecrest-voltage-transfer (Voltage Transfer); REQ-SKILL-electric-pulsecrest-volt-storm-crown (Volt Storm Crown)\nPurpose: Pulsecrest skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/electric-pulsecrest/image.png (asset pets/map-regular/electric-pulsecrest) — Pulsecrest approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/electric-pulsecrest\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard electric-pulsecrest-guard; top-right Skill electric-pulsecrest-volt-lance; bottom-left Signature electric-pulsecrest-voltage-transfer; bottom-right Ultimate electric-pulsecrest-volt-storm-crown.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Electric palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: electric-pulsecrest-skills.png → assets/creative/pets/map-regular/electric-pulsecrest-skills/image.png\nPriority: P2",
+  "revision": "848fec96-1e65-467a-a6b5-ed8d5ac66757",
+  "updatedAt": "2026-12-01T13:15:08.417Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "62ec0c07-6d58-40e5-8530-2e95fdc93ead",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "c456d564-f12b-46a6-aebb-2b77d91f1293",
+      "updatedAt": "2026-12-01T12:30:06.386Z"
+    },
+    {
+      "revision": "77f3ae61-1bd2-4190-a91f-b1477cb9ce04",
+      "updatedAt": "2026-12-01T12:30:39.920Z"
+    },
+    {
+      "revision": "aef653dc-68b6-4bdd-877a-e671ad69c903",
+      "updatedAt": "2026-12-01T12:30:43.755Z"
+    },
+    {
+      "revision": "6cd5241b-a43a-4d1d-a56f-f2dca05dd6dd",
+      "updatedAt": "2026-12-01T12:30:51.125Z"
+    },
+    {
+      "revision": "beb758e0-920b-466d-9846-efdbf83076b6",
+      "updatedAt": "2026-12-01T12:31:04.660Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
+    "palette": [
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/electric-pulsecrest",
+        "path": "assets/creative/pets/map-regular/electric-pulsecrest/image.png",
+        "label": "Pulsecrest approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
+    "checklist": [
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard electric-pulsecrest-guard; top-right Skill electric-pulsecrest-volt-lance; bottom-left Signature electric-pulsecrest-voltage-transfer; bottom-right Ultimate electric-pulsecrest-volt-storm-crown.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Electric palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-electric-pulsecrest-guard",
+      "REQ-SKILL-electric-pulsecrest-volt-lance",
+      "REQ-SKILL-electric-pulsecrest-voltage-transfer",
+      "REQ-SKILL-electric-pulsecrest-volt-storm-crown"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/map-regular/electric-pulsecrest"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "electric-pulsecrest-skills.png",
+    "destination": "assets/creative/pets/map-regular/electric-pulsecrest-skills/image.png",
+    "reuseJustification": null
+  }
+}

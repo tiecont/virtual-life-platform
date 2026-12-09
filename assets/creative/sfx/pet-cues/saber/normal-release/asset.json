@@ -1,0 +1,93 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Hạng S · Đánh thường · release",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a single close steel sword slash for Saber · Hạng S, a sharp outward sweep with a clearly audible leading edge, bright steel blade and taut gold wind. Transient: one legible onset. Duration: 180–360 ms. Layers: a single close steel sword slash for Saber · Hạng S, a sharp outward sweep with a clearly audible leading edge, bright steel blade and taut gold wind. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/saber/normal-release\nRequirements: REQ-VFX-SABER-BENCHMARK\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png (asset reference/saber-nomal-attack) — saber-nomal-attack.png: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 180–360 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Audition in the dedicated private Saber timing scene.\n  - Trigger once: Đánh thường release marker in the private sheet choreography. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/saber/normal-release/image.wav\nPriority: P0",
+  "revision": "5511dd7b-e3cd-4eee-b8fa-7e2219af1fbb",
+  "updatedAt": "2026-12-03T15:52:21.153Z",
+  "revisionHistory": [
+    {
+      "revision": "37502a45-1947-4b5f-8e6d-101bb029d5b1",
+      "updatedAt": "2026-12-03T15:47:02.854Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "69f6cae93d2881f0c4337d010046011238e665ec13185ade504f401cbc1bd112",
+      "catalogPromptSha256": "69f6cae93d2881f0c4337d010046011238e665ec13185ade504f401cbc1bd112",
+      "mediaSha256": null
+    },
+    {
+      "revision": "ab559439-62b9-4907-aebf-532460884cd9",
+      "updatedAt": "2026-12-03T15:47:46.345Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "69f6cae93d2881f0c4337d010046011238e665ec13185ade504f401cbc1bd112",
+      "catalogPromptSha256": "69f6cae93d2881f0c4337d010046011238e665ec13185ade504f401cbc1bd112",
+      "mediaSha256": null
+    },
+    {
+      "revision": "d8dfbc0b-111c-4312-931f-d02a47b48cb7",
+      "updatedAt": "2026-12-03T15:48:11.568Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "2272b5afff69d979cacad61015ba11a54aa9316b6388e6626b44b9516121857d",
+      "catalogPromptSha256": "2272b5afff69d979cacad61015ba11a54aa9316b6388e6626b44b9516121857d",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P0",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "180–360 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "reference/saber-nomal-attack",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png",
+        "sha256": "0ae7dcdf53cde4eecc5d0e15291f4c113e766f4ebc28b23fdbb4ea74aa09cba3",
+        "label": "saber-nomal-attack.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Audition in the dedicated private Saber timing scene.",
+      "Trigger once: Đánh thường release marker in the private sheet choreography. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/saber-nomal-attack"
+    ],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
+    "sourceFile": "normal-release.wav",
+    "destination": "assets/creative/sfx/pet-cues/saber/normal-release/image.wav",
+    "reuseJustification": null,
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

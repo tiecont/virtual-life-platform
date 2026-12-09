@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Siltmaw · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Siltmaw.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "cd6d1eda-a821-4b1f-a7ab-87d2a088c075",
+  "updatedAt": "2026-12-03T14:10:47.101Z",
+  "revisionHistory": [
+    {
+      "revision": "bdee655a-c59f-42ec-9c55-962780be8cd9",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "2d9b4f35-57b7-49da-bea0-2d10a514cf33",
+      "updatedAt": "2026-12-01T12:30:06.394Z"
+    },
+    {
+      "revision": "ce078fa5-4d3f-40e4-ac76-9d0c53755737",
+      "updatedAt": "2026-12-01T12:30:39.936Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f950a781-96ae-4dc1-8e98-550ac7e5f82e",
+      "updatedAt": "2026-12-01T13:15:08.446Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "6a222d46-64d3-42d0-a922-a2cbb2779ebe",
+      "updatedAt": "2026-12-01T13:20:42.425Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "16e1276f408e8f6a45e480a8ff4bfe6861ec11c73ebeb1f5583380815e9d102a",
+      "catalogPromptSha256": "16e1276f408e8f6a45e480a8ff4bfe6861ec11c73ebeb1f5583380815e9d102a",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ground-siltmaw"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Siltmaw.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

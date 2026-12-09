@@ -1,0 +1,88 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tideglass Lagoon · Current surge",
+  "prompt": "Delivery cue REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE. Play once on the committed current surge event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a sweeping directional water rush. Transient: soft 40 ms onset. Duration: 700–900 ms. Layers: water rush, low pressure, foam edge. Decay: smooth 600 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/tideglass-lagoon/current-surge\nRequirements: REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 700–900 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/tideglass-lagoon/current-surge/image.wav\nPriority: P1",
+  "revision": "a340a261-11b0-46e4-a39f-3956c1fc9ce7",
+  "updatedAt": "2026-12-03T15:34:48.259Z",
+  "revisionHistory": [
+    {
+      "revision": "375db351-7e98-4b12-8d1e-e7e8337676bc",
+      "updatedAt": "2026-12-01T12:30:06.489Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f52b5e70-eda9-43c6-8dcf-1ec9c157050a",
+      "updatedAt": "2026-12-01T13:15:08.650Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "ab64a235-884e-4449-8f79-50a713a2d3db",
+      "updatedAt": "2026-12-01T13:26:20.940Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3b15fea1efa602d7098cb7cdecb9a503bb9c37b5688076e9f2ff88379cadc313",
+      "catalogPromptSha256": "3b15fea1efa602d7098cb7cdecb9a503bb9c37b5688076e9f2ff88379cadc313",
+      "mediaSha256": null
+    },
+    {
+      "revision": "be238498-a682-4ec8-8a8e-ddd06c356690",
+      "updatedAt": "2026-12-01T15:13:59.165Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "06192fdd2bbc80328d472b7e4d28e9126f0f0af51c23cb3131a6c677648064d1",
+      "catalogPromptSha256": "06192fdd2bbc80328d472b7e4d28e9126f0f0af51c23cb3131a6c677648064d1",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "700–900 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-MAP-tideglass-lagoon-CURRENT-SURGE"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "current-surge.wav",
+    "destination": "assets/creative/sfx/tideglass-lagoon/current-surge/image.wav",
+    "reuseJustification": null
+  }
+}

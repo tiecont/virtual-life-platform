@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Dunebraid · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Dunebraid.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "0cabdde2-fb53-4c9c-b1ac-044a7b617669",
+  "updatedAt": "2026-12-03T14:10:47.082Z",
+  "revisionHistory": [
+    {
+      "revision": "7f57c3f3-cb65-4487-a7a2-33ea45e2c1be",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "ff878ec3-f1c6-49db-84ea-60a7d923ae8d",
+      "updatedAt": "2026-12-01T12:30:06.392Z"
+    },
+    {
+      "revision": "e751081c-f5a2-4176-96c4-2ad0cf140952",
+      "updatedAt": "2026-12-01T12:30:39.932Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "eca7fd57-ddb4-4053-b08f-d3c1663ac3fc",
+      "updatedAt": "2026-12-01T13:15:08.441Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "85dc1c34-1f29-4283-bc5c-92b8589653d9",
+      "updatedAt": "2026-12-01T13:20:42.424Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "31bf89434ebe797f1b8502d24ce5c336e51cd4b2339e3bd0b6ccc08ee6a0262c",
+      "catalogPromptSha256": "31bf89434ebe797f1b8502d24ce5c336e51cd4b2339e3bd0b6ccc08ee6a0262c",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ground-dunebraid"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Dunebraid.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

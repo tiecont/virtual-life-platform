@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Arcshell · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Arcshell.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "ac5cba93-df2c-4c49-adc7-eb0d89c35a76",
+  "updatedAt": "2026-12-03T14:10:47.011Z",
+  "revisionHistory": [
+    {
+      "revision": "fceae7fd-7f13-4c86-829d-687cf4545a83",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "169686e1-ba85-4eef-bd8b-88405a40285a",
+      "updatedAt": "2026-12-01T12:30:06.383Z"
+    },
+    {
+      "revision": "b40ed946-fe5d-40de-9068-3d5c42271ac0",
+      "updatedAt": "2026-12-01T12:30:39.913Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "a7c17213-9c60-4437-9737-f99bf02ffdcf",
+      "updatedAt": "2026-12-01T13:15:08.408Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f072c9c7-c3ea-475b-a4d4-09d1ecfd1eaa",
+      "updatedAt": "2026-12-01T13:20:42.418Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e97fe32c32cb424b4db508afa1fc01516ab45feb205624bbe2bc94ad5b570f37",
+      "catalogPromptSha256": "e97fe32c32cb424b4db508afa1fc01516ab45feb205624bbe2bc94ad5b570f37",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-electric-arcshell"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Arcshell.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

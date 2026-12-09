@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Ripplefin · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Ripplefin.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "da5d4e06-1d96-4a88-b8c6-1d11959e1edd",
+  "updatedAt": "2026-12-03T14:10:46.898Z",
+  "revisionHistory": [
+    {
+      "revision": "68bc395b-0a9b-4a61-a93a-728dbbf835c3",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "49699c52-7935-4322-adb2-bb5ed2a19641",
+      "updatedAt": "2026-12-01T12:30:06.373Z"
+    },
+    {
+      "revision": "237e19de-bb26-41d8-ace9-35fbe44bdbf9",
+      "updatedAt": "2026-12-01T12:30:39.883Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "380ed341-a4ad-49d8-a26f-425f5e41a057",
+      "updatedAt": "2026-12-01T13:15:08.355Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "13756f58-b423-489e-9575-7c7562fddc42",
+      "updatedAt": "2026-12-01T13:20:42.411Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "5daa0eeb06dfa6ba8e02cfacd3db188e532b280d6319351d56aefe47071b08cc",
+      "catalogPromptSha256": "5daa0eeb06dfa6ba8e02cfacd3db188e532b280d6319351d56aefe47071b08cc",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-water-ripplefin"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Ripplefin.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

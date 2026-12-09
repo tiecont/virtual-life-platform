@@ -2,6 +2,8 @@
 .idea
 **/node_modules
 **/dist
+!crates/pokiwar-combat-wasm/browser/dist
+!crates/pokiwar-combat-wasm/browser/dist/**
 **/.next*
 **/*.tsbuildinfo
 **/.env

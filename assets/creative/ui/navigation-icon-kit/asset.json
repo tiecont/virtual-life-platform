@@ -1,0 +1,106 @@
+{
+  "name": "Lobby navigation icon kit",
+  "prompt": "Create a clean 16:9 isolated UI component sheet on a flat dark midnight-slate background (#131822) matching the attached HUD trim language. Arrange five pairs of original menu icons evenly across two horizontal rows with generous clear spacing between every item: (1) Adventure—a compass rose over layered mountain peaks; (2) Collection—an open leather-and-prism beast folio; (3) Inventory—a buckled satchel with crystal clasp; (4) Summoning—a paired-prism archway; (5) Settings—a precision star-gear. Show each icon twice: left in quiet matte slate-silver normal state (#94A3B8) and right in illuminated selected state with warm gold (#ECC987) and crisp cyan rim light (#38BDF8). Along the bottom row, include two wide blank beveled navigation button plates (#1F2735 with gold and cyan trim)—one resting state and one illuminated active state—with completely empty interiors for runtime text. Negative constraints: no text, no letters, no numbers, no overlapping boxes, no drop shadows touching neighbors, and no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/navigation-icon-kit\nRequirements: REQ-UI-NAV (Navigation icons)\nPurpose: Lobby navigation icon kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] assets/creative/ui/main-lobby/image.png (asset ui/main-lobby) — Approved static lobby screen: Spacing and component placement. If the dashboard lists this dependency as reused, attach artifacts/asset-factory/04_UI/ui-lobby/r01-original.png in place of that PNG.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - ui/main-lobby\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: navigation-icon-kit.png → assets/creative/ui/navigation-icon-kit/image.png\nPriority: P2",
+  "revision": "e1cc9e1b-e2f1-4b9b-93d4-1108ce7b698a",
+  "updatedAt": "2026-12-01T13:26:20.922Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "64ca6439-471e-4ea1-91b8-22c8d81a94cf",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "05b5ceb8-c7e5-4cc4-b1e0-d4b0bf3c6fe8",
+      "updatedAt": "2026-12-01T12:30:06.457Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "9c11435c-e995-4337-a09b-e59350a68ca4",
+      "updatedAt": "2026-12-01T13:15:08.610Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "2cbc8f0a-5633-47d5-8ef9-06c5f7603168",
+      "updatedAt": "2026-12-01T13:20:07.612Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "assetId": "ui/main-lobby",
+        "path": "assets/creative/ui/main-lobby/image.png",
+        "label": "Approved static lobby screen",
+        "role": "Spacing and component placement",
+        "library": true,
+        "alternatePath": "artifacts/asset-factory/04_UI/ui-lobby/r01-original.png"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-NAV"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "ui/main-lobby"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "navigation-icon-kit.png",
+    "destination": "assets/creative/ui/navigation-icon-kit/image.png",
+    "reuseJustification": null
+  }
+}

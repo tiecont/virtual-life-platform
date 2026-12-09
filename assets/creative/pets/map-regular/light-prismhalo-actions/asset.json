@@ -1,0 +1,113 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Prismhalo base physical and reaction clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID light-prismhalo, Form ID base. Catalog rank A, acquisition rarity map-regular, presentation class A. Reproduce exactly the attached approved form master. Follow the named gallery master after owner binding Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and stacked coils that compress and release, head lead, tail follow-through and a stable central mass. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; tighten lower coils and raise the head; stronger load; extend the head and front of the coil in order; follow through; recover. Guard light-prismhalo-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; wrap torso with the central coil; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; snap the upper coil back, then damp the tail; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; lower the head across relaxed coils; settle; hold; repeat the exact hold. Use a 12 fps one-shot per row. Normal attack contacts on frame 4. Guard holds frame 3 and defeat holds frame 6. Skip empty cells. When no dedicated idle exists, hold the first Normal Attack frame and apply a shared restrained breathing or floating loop around the unchanged pivot. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/map-regular/light-prismhalo-actions\nRequirements: REQ-PET-light-prismhalo (Prismhalo (light serpentine))\nPurpose: Prismhalo base physical and reaction clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] assets/creative/pets/map-regular/light-prismhalo/image.png (asset pets/map-regular/light-prismhalo) — Prismhalo approved identity master: Exact identity authority for this dependent asset\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/map-regular/light-prismhalo\nAspect ratio: 3:2 · Resolution/duration: 2304x1536\nTechnical output: Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; tighten lower coils and raise the head; stronger load; extend the head and front of the coil in order; follow through; recover. Guard light-prismhalo-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; wrap torso with the central coil; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; snap the upper coil back, then damp the tail; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; lower the head across relaxed coils; settle; hold; repeat the exact hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: light-prismhalo-actions.png → assets/creative/pets/map-regular/light-prismhalo-actions/image.png\nPriority: P2",
+  "revision": "c1fa4bf6-f579-4dc7-a437-9893e275cdc6",
+  "updatedAt": "2026-12-03T14:10:47.295Z",
+  "revisionHistory": [
+    {
+      "revision": "bbf80e60-ed0b-46cd-832a-56d03ffd9909",
+      "updatedAt": "2026-12-01T12:30:06.413Z"
+    },
+    {
+      "revision": "3ec16ff9-87b9-4173-ae89-407d260bd602",
+      "updatedAt": "2026-12-01T12:30:39.987Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "61d3fdb0-3341-45de-8088-da73319ec40c",
+      "updatedAt": "2026-12-01T13:15:08.514Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "57198bb4-4a9b-4903-adf1-71d77bc3e0b1",
+      "updatedAt": "2026-12-01T13:27:24.177Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "56de2779d39edf67282ff168b8cb033649851dda85503e0ed449b82cf56920c5",
+      "catalogPromptSha256": "56de2779d39edf67282ff168b8cb033649851dda85503e0ed449b82cf56920c5",
+      "mediaSha256": null
+    },
+    {
+      "revision": "26c5e1ce-267b-4833-8c53-58528ecf9539",
+      "updatedAt": "2026-12-01T13:41:24.237Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "a0e2f043a277318b635829ecb9de630fe3ff6bd03050800a031134e21608725c",
+      "catalogPromptSha256": "a0e2f043a277318b635829ecb9de630fe3ff6bd03050800a031134e21608725c",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "3:2",
+    "resolution": "2304x1536",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF"
+    ],
+    "references": [
+      {
+        "assetId": "pets/map-regular/light-prismhalo",
+        "path": "assets/creative/pets/map-regular/light-prismhalo/image.png",
+        "label": "Prismhalo approved identity master",
+        "role": "Exact identity authority for this dependent asset",
+        "library": true
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-light-prismhalo"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/map-regular/light-prismhalo"
+    ],
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 4 rows in 2304×1536 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Normal Attack frames 1–6: standby; tighten lower coils and raise the head; stronger load; extend the head and front of the coil in order; follow through; recover. Guard light-prismhalo-guard (buff on self-actor: a close protective or empowering ring at the affected actor), frames 1–6: ready; wrap torso with the central coil; closed hold; open gradually; neutral; empty. Hit frames 1–6: neutral; contact flinch; snap the upper coil back, then damp the tail; damp rebound; neutral; empty. Defeat frames 1–6: last stance; lose support; lower the head across relaxed coils; settle; hold; repeat the exact hold. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "light-prismhalo-actions.png",
+    "destination": "assets/creative/pets/map-regular/light-prismhalo-actions/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

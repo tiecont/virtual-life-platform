@@ -4,7 +4,7 @@ import {DomainError} from '../../../../../shared/common/errors';
 import {WAVE1_PETS} from '../../wave1/domain/catalog';
 import {MAPS} from '../../wave1/domain/manifest';
 
-export type AllocateInput=Readonly<{petId:string;mapId:string;encounterId:string}>;
+export type AllocateInput=Readonly<{petId:string;mapId:string;encounterId:string;boardRuleset?:'functional'}>;
 export type Arena8Artifact=Readonly<{definitionId:string;upgradeLevel:number}>;
 export type OwnedArena8Allocation=Readonly<{level:number;artifacts:readonly Arena8Artifact[]}>;
 
@@ -17,6 +17,7 @@ export const conflict=(message:string)=>new DomainError('REQUEST_CONFLICT',409,m
 export const unavailable=(message:string)=>new DomainError('WORLD_UNAVAILABLE',503,message);
 
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+export const PRIVATE_DUEL_ENCOUNTER='private-pet-duel';
 const MAP_IDS:ReadonlySet<string>=new Set(MAPS.map(map=>map.id));
 
 export function arena8CampaignMap(mapId:string){

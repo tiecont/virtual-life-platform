@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Wickrift · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Wickrift.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "e62f5e11-212c-41aa-92ae-a3feb975353e",
+  "updatedAt": "2026-12-03T14:10:47.128Z",
+  "revisionHistory": [
+    {
+      "revision": "72873de2-d42b-4a49-b598-d7d238219674",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "db0c8b39-1458-481a-b920-4c1f702787b5",
+      "updatedAt": "2026-12-01T12:30:06.397Z"
+    },
+    {
+      "revision": "fc48a67e-9d79-4e28-856e-3818bb024558",
+      "updatedAt": "2026-12-01T12:30:39.944Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f313ff96-6a65-46e9-98f3-7e4b047778c0",
+      "updatedAt": "2026-12-01T13:15:08.457Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "c286ecd2-5a3f-48b6-9263-c21b9ea83489",
+      "updatedAt": "2026-12-01T13:20:42.427Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "86792ae0a29b2711658d0d2fa6c23f8d387f635ea5dca564e2a4b284fa61a133",
+      "catalogPromptSha256": "86792ae0a29b2711658d0d2fa6c23f8d387f635ea5dca564e2a4b284fa61a133",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ghost-wickrift"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Wickrift.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

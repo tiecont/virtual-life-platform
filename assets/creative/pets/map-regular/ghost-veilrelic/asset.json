@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Veilrelic · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Veilrelic.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "6475f3f0-7eeb-4dd7-8f7e-32d475c78340",
+  "updatedAt": "2026-12-03T14:10:47.202Z",
+  "revisionHistory": [
+    {
+      "revision": "94232060-3983-4aa8-b81a-9af39b7ed1da",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "8a1c3bf2-77c0-415c-927e-0dc63a6c09cb",
+      "updatedAt": "2026-12-01T12:30:06.403Z"
+    },
+    {
+      "revision": "0cc87dab-82a5-47dc-a8ad-a53a54c9e23a",
+      "updatedAt": "2026-12-01T12:30:39.960Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "c46d0b6d-8d1c-4d60-869e-f8cf1e105509",
+      "updatedAt": "2026-12-01T13:15:08.485Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "f181e445-a23b-47bc-b70f-68c2ea9d992b",
+      "updatedAt": "2026-12-01T13:20:42.435Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "31d1a43657832f55e225449d0d558aba48055795659b613f5b7e886a15cbd8bd",
+      "catalogPromptSha256": "31d1a43657832f55e225449d0d558aba48055795659b613f5b7e886a15cbd8bd",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ghost-veilrelic"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Veilrelic.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

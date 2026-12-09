@@ -1,0 +1,88 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Ochre Labyrinth · Stone impact",
+  "prompt": "Delivery cue REQ-SFX-MAP-ochre-labyrinth-STONE-IMPACT. Play once on the committed stone impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a heavy stone crush with granular grit. Transient: 0 ms stone crunch. Duration: 260–380 ms. Layers: stone crunch, grit scatter, low thud. Decay: fast 240 ms decay. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ochre-labyrinth/stone-impact\nRequirements: REQ-SFX-MAP-ochre-labyrinth-STONE-IMPACT\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 260–380 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ochre-labyrinth/stone-impact/image.wav\nPriority: P2",
+  "revision": "78674800-f5ff-4794-ad70-7231bef89347",
+  "updatedAt": "2026-12-03T15:34:48.312Z",
+  "revisionHistory": [
+    {
+      "revision": "5c1dec96-fd5e-49bd-a925-cd0866e45b67",
+      "updatedAt": "2026-12-01T12:30:06.492Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "43428f9b-0e3d-40ec-aad2-7b2595e15e4b",
+      "updatedAt": "2026-12-01T13:15:08.654Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "6a2dcb9a-243d-488d-9d3d-8ce6eac22eec",
+      "updatedAt": "2026-12-01T13:26:20.944Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "6d6874fe32887a50e57ebef8cabb22a2baf754ae9ce31667f85086eeceffff69",
+      "catalogPromptSha256": "6d6874fe32887a50e57ebef8cabb22a2baf754ae9ce31667f85086eeceffff69",
+      "mediaSha256": null
+    },
+    {
+      "revision": "0340c32b-2ce3-4b27-8bb9-e376ce491a4d",
+      "updatedAt": "2026-12-01T15:13:59.211Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "19da712807d18272e475333d9088be61c45cc0ef8284eb45f403fd2fade60fa6",
+      "catalogPromptSha256": "19da712807d18272e475333d9088be61c45cc0ef8284eb45f403fd2fade60fa6",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "260–380 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-MAP-ochre-labyrinth-STONE-IMPACT"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "stone-impact.wav",
+    "destination": "assets/creative/sfx/ochre-labyrinth/stone-impact/image.wav",
+    "reuseJustification": null
+  }
+}

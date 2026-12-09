@@ -1,0 +1,30 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Foamcurl · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Foamcurl.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "f71d2877-ab53-4e53-862e-5a62d8740857",
+  "updatedAt": "2026-12-03T14:10:46.909Z",
+  "revisionHistory": [],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-water-foamcurl"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Foamcurl.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

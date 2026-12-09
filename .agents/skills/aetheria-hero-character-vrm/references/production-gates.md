@@ -1,5 +1,7 @@
 # Production Gates And Delivery
 
+For the first Icarus playable, G4 uses the immutable native Charakuru and Tripo assets. Inspect actual Unity import and runtime selection. The Limited kit budgets and LOD deliverables below apply to a future optimized delivery only after separate owner direction. Preserve H1–H4, rights and visual review.
+
 Paths are relative to the repository root. Prefer existing character sources,
 specifications, contracts and helpers over parallel manifests or services.
 

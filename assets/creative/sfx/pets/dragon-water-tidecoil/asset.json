@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tidecoil · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Tidecoil. S-class Dragon family Pet, presentation Power Class S, Water, serpentine. Base form only. Sound material: wet flick, liquid contact, sparse droplets.\n1. Normal attack — Anchor the Tidecoil strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [dragon-water-tidecoil-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Tide Lance [dragon-water-tidecoil-tide-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Mana Current [dragon-water-tidecoil-mana-current] — Give the release its own silhouette and longer accent than the primary skill. Show a blue inward resource ribbon into the selected ally (lowest-mana-ally).\n5. Tide Deep Current [dragon-water-tidecoil-tide-deep-current] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / release / planned / planned\nsignature / application / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/dragon-water-tidecoil\nRequirements: REQ-PET-dragon-water-tidecoil\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-water-tidecoil.png (asset pets/families/dragon-water-tidecoil) — Tidecoil approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/dragon-water-tidecoil/image.wav\nPriority: P2",
+  "revision": "978cd22c-334b-4eda-bb5e-e12c4876a66d",
+  "updatedAt": "2026-12-03T15:48:11.705Z",
+  "revisionHistory": [
+    {
+      "revision": "7813e2fe-c12a-4a21-998d-f519e5089c4f",
+      "updatedAt": "2026-12-03T15:44:01.766Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "7d53a1e2f73ecef04b242fd66f2ebe271a968a18a053e3ddba49ba17778e7a51",
+      "catalogPromptSha256": "7d53a1e2f73ecef04b242fd66f2ebe271a968a18a053e3ddba49ba17778e7a51",
+      "mediaSha256": null
+    },
+    {
+      "revision": "4d1abc71-5938-4eff-af0b-01c82f2b38e0",
+      "updatedAt": "2026-12-03T15:47:03.031Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "84427ee9970373a11193aecd65d595525cfeb1bdc1100abf1a43e203a35af9ca",
+      "catalogPromptSha256": "84427ee9970373a11193aecd65d595525cfeb1bdc1100abf1a43e203a35af9ca",
+      "mediaSha256": null
+    },
+    {
+      "revision": "e1e062ad-1978-4382-ac6c-84f7287bed49",
+      "updatedAt": "2026-12-03T15:47:46.560Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "84427ee9970373a11193aecd65d595525cfeb1bdc1100abf1a43e203a35af9ca",
+      "catalogPromptSha256": "84427ee9970373a11193aecd65d595525cfeb1bdc1100abf1a43e203a35af9ca",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/dragon-water-tidecoil",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-water-tidecoil.png",
+        "sha256": "2563148522bcf5a0f85e27c59416429bd28ad3da241210a9baa53f80f14b8e2e",
+        "label": "Tidecoil approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-dragon-water-tidecoil"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/dragon-water-tidecoil"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "dragon-water-tidecoil.wav",
+    "destination": "assets/creative/sfx/pets/dragon-water-tidecoil/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

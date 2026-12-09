@@ -1,0 +1,59 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Pyrecrown · phase-change",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a swelling transformation accent for Pyrecrown, airy ignition, sharp crack, short cinder tail. Transient: one legible onset. Duration: 450–850 ms. Layers: a swelling transformation accent for Pyrecrown, airy ignition, sharp crack, short cinder tail. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/wardens/cinder-terraces-warden/phase-change\nRequirements: REQ-WARDEN-cinder-terraces\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 450–850 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Review only on the receiving Warden in its own encounter.\n  - Trigger once: first transition into Warden phase two. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/wardens/cinder-terraces-warden/phase-change/image.wav\nPriority: P2",
+  "revision": "203642b8-7ff5-4c1f-9006-887087bbbbc2",
+  "updatedAt": "2026-12-03T15:52:21.426Z",
+  "revisionHistory": [
+    {
+      "revision": "6b78bf6d-70ff-4c58-a107-b138c795c28d",
+      "updatedAt": "2026-12-03T15:47:03.128Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ea11891faf2f439a316dbcb197601b8d574da214d4ad9cac761a794311b0a04a",
+      "catalogPromptSha256": "ea11891faf2f439a316dbcb197601b8d574da214d4ad9cac761a794311b0a04a",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "450–850 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Review only on the receiving Warden in its own encounter.",
+      "Trigger once: first transition into Warden phase two. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-cinder-terraces"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [],
+    "productionStatus": "paused-owner-direction",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
+    "sourceFile": "phase-change.wav",
+    "destination": "assets/creative/sfx/wardens/cinder-terraces-warden/phase-change/image.wav",
+    "reuseJustification": null,
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

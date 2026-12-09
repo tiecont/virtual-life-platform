@@ -1,7 +1,7 @@
 {
   "name": "Aetheria.Icarus.Presentation",
   "rootNamespace": "Aetheria.Icarus",
-  "references": [],
+  "references": ["VRM10", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,

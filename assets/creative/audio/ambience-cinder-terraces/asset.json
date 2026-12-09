@@ -1,0 +1,79 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Cinder Terraces ambience loop",
+  "prompt": "Create an original 60-second seamless ambient soundscape for Cinder Terraces in Aetheria: Soulbound: rising ember motes, thin heat shimmer ribbons, two slow ember sparks and a faint kiln ash drift, plus the quiet room tone of the space. No music, no melody, no rhythm, no voices, no footsteps, no combat impacts. Layer three to five continuous beds: a low air tone, a material-specific texture, a sparse intermittent detail and a distant depth tail. Keep peak level at -12 dBFS and leave dynamic headroom for music and SFX. Negative constraints: no musical notes, no vocals, no effects from Earth media, no recognizable third-party ambience, no abrupt loop seam.\n\nPRODUCTION CONTRACT\nAsset ID: audio/ambience-cinder-terraces\nRequirements: REQ-AMBIENCE-cinder-terraces\nProduction route: Gemini · standalone original audio export (capability verification required)\nDuration: 60 second seamless loop\nTechnical output: Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.\nProcessing: Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.\nAcceptance criteria:\n  - A seamless 60-second ambience with no music, melody or rhythm.\n  - Map identity is audible without masking music or SFX.\n  - No voices, combat impacts or abrupt seam.\nReject if: Music, melody, vocals, footsteps, combat impacts, a hard loop seam, or a third-party recording.\nDelivery: assets/creative/audio/ambience-cinder-terraces/image.wav\nPriority: P1",
+  "revision": "12ddcda9-2dce-4100-b623-f23185b39d83",
+  "updatedAt": "2026-12-03T15:47:02.805Z",
+  "revisionHistory": [
+    {
+      "revision": "85caf39a-2c77-4e9b-805a-d3cb1ada3462",
+      "updatedAt": "2026-12-01T12:30:06.481Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "fc01cfdb-278e-4742-ad88-42afffc5143b",
+      "updatedAt": "2026-12-01T13:15:08.639Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "fe29727f5dfd0d7dd79e3c751871dc90085ce44855c4a16ec123112e80a9605d",
+      "catalogPromptSha256": "fe29727f5dfd0d7dd79e3c751871dc90085ce44855c4a16ec123112e80a9605d",
+      "mediaSha256": null
+    },
+    {
+      "revision": "1b5f2631-c1b7-4f58-8e15-a02981c2a81f",
+      "updatedAt": "2026-12-01T15:13:59.063Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "b5e6c4d21a455989de4d82a0679dd2fedb6600d11e3cb54d71a498d248bdd189",
+      "catalogPromptSha256": "b5e6c4d21a455989de4d82a0679dd2fedb6600d11e3cb54d71a498d248bdd189",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "audio",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini · standalone original audio export (capability verification required)",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60 second seamless loop",
+    "styleLock": "Aetheria ambience",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "A seamless 60-second ambience with no music, melody or rhythm.",
+      "Map identity is audible without masking music or SFX.",
+      "No voices, combat impacts or abrupt seam."
+    ],
+    "requirementIds": [
+      "REQ-AMBIENCE-cinder-terraces"
+    ],
+    "requirement": "REQ-AMBIENCE",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60 s loop, 48 kHz 24-bit stereo WAV, peak -12 dBFS, no music.",
+    "processing": "Verify a click-free loop, 60 s duration and -12 dBFS peak; document the layered sources; keep the provider master.",
+    "sourceFile": "ambience-cinder-terraces.wav",
+    "destination": "assets/creative/audio/ambience-cinder-terraces/image.wav",
+    "reuseJustification": null
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Tideglass Lagoon ambient and foreground kit",
+  "prompt": "Create an isolated 16:9 parallax foreground and ambient sprite kit for Tideglass Lagoon in Aetheria: Soulbound, arranged cleanly with generous separation over a pure flat pitch-black background (#000000) for clean Unity slicing and additive/alpha extraction. Include left-edge wet limestone coral cluster with pale sea-glass fronds, right-edge pearl reef-fan framing piece, and six separated ambient sprites across the center: pale mint caustic light rings, floating pearl foam droplets, and curved water sheen glints, using the exact Tideglass Lagoon materials and Water palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) with crisp anime-fantasy painted silhouettes. Keep every foreground prop and particle sprite strictly separated with ample empty black space around each piece so none overlap or touch. Negative constraints: no full horizon background, no Match-3 board, no characters, no Boss, no grid lines, no text, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: maps/tideglass-lagoon-foreground-and-ambient\nRequirements: REQ-MAP-tideglass-lagoon (Tideglass Lagoon battle environment)\nPurpose: Tideglass Lagoon ambient and foreground kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/tideglass-lagoon.png — Tideglass Lagoon approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/01_REFERENCES/map-concepts/tideglass-lagoon-battle-concept.webp — Tideglass Lagoon battle concept: Supporting battle layout and lighting study\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.\nBackground / alpha: pure black #000000 for additive/alpha extraction\nProcessing after download: Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.\nAcceptance criteria:\n  - Four separated ambient effects with padding.\n  - Nothing overlaps the board safe area or HUD zones.\n  - Effects are subtle and loopable.\n  - No characters, architecture, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: optional-enhancement. The existing runtime route meets the MVP requirement; produce this only if it improves review or readability.\nSource filename → destination: tideglass-lagoon-foreground-and-ambient.png → assets/creative/maps/tideglass-lagoon-foreground-and-ambient/image.png\nPriority: P1",
+  "revision": "f1f6278e-4071-492e-ba9a-8452e6de95a3",
+  "updatedAt": "2026-12-01T13:15:08.601Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "f65aafb7-01c9-47d4-9898-6abf0c8148d3",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "8fee1084-904b-4663-b363-996ba8237adc",
+      "updatedAt": "2026-12-01T12:30:06.440Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "maps",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "pure black #000000 for additive/alpha extraction",
+    "styleLock": "Luminous Tamer · Tideglass Lagoon environment",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/tideglass-lagoon.png",
+        "label": "Tideglass Lagoon approved map overview",
+        "role": "Location identity, material language and palette"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/map-concepts/tideglass-lagoon-battle-concept.webp",
+        "label": "Tideglass Lagoon battle concept",
+        "role": "Supporting battle layout and lighting study"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
+      }
+    ],
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
+    "checklist": [
+      "Four separated ambient effects with padding.",
+      "Nothing overlaps the board safe area or HUD zones.",
+      "Effects are subtle and loopable.",
+      "No characters, architecture, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-tideglass-lagoon"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "1920x1080 PNG, four separated effects on pure black, additive blend, no alpha required.",
+    "processing": "Inspect at full size and thumbnail; slice the ambient effects into separate textures; verify black levels at 0 for additive; record sha256.",
+    "sourceFile": "tideglass-lagoon-foreground-and-ambient.png",
+    "destination": "assets/creative/maps/tideglass-lagoon-foreground-and-ambient/image.png",
+    "reuseJustification": null
+  }
+}

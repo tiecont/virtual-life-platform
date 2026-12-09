@@ -1,0 +1,120 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Hạng S · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Saber · Hạng S. Private owner-sheet study. Reconcile existing gold slash, blade glow, vortex, R02 beam, impact, motes and original Flow vortex sound before commissioning missing phases. No published gameplay kit or damage binding. Sound material: blade sweep, concentrated wind and beam crack.\n1. Đánh thường — Conceal the physical blade; use subtle pale wind pressure, compact contact and clear recovery.\n2. Kỹ năng — Keep the blade concealed. Use the older poses only for movement; separate white-blue wind compression, release and contact.\n3. Tuyệt kỹ — Start concealed, dissipate Invisible Air, reveal the complete weapon, charge and release in distinct beats, then return to concealment.\nIndividual deliveries:\nnormal / release / sfx/pet-cues/saber/normal-release / blocked-provider-capability\nnormal / contact / sfx/pet-cues/saber/normal-contact / blocked-provider-capability\nskill / anticipation / sfx/pet-cues/saber/skill-anticipation / blocked-provider-capability\nskill / release / sfx/pet-cues/saber/skill-release / blocked-provider-capability\nskill / contact / sfx/pet-cues/saber/skill-contact / blocked-provider-capability\nultimate / anticipation / sfx/pet-cues/saber/ultimate-anticipation / blocked-provider-capability\nultimate / release / sfx/pet-cues/saber/ultimate-release / blocked-provider-capability\nultimate / contact / sfx/pet-cues/saber/ultimate-contact / blocked-provider-capability\nultimate / recovery / sfx/pet-cues/saber/ultimate-recovery / blocked-provider-capability\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/saber\nRequirements: REQ-VFX-SABER-BENCHMARK\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png (asset reference/saber-nomal-attack) — saber-nomal-attack.png: Local visual comparison only. Keep private source pixels off the provider.\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-skill.png (asset reference/saber-skill) — saber-skill.png: Local visual comparison only. Keep private source pixels off the provider.\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png (asset reference/saber-ultimate) — saber-ultimate.png: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/saber/image.wav\nPriority: P0",
+  "revision": "ec95e375-5090-45b3-8039-378f431891de",
+  "updatedAt": "2026-12-04T03:12:35.214Z",
+  "revisionHistory": [
+    {
+      "revision": "2aa5709f-c6d9-4f9a-998c-b2c7e701b8c2",
+      "updatedAt": "2026-12-03T15:44:01.703Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "34cfef4fe95c198726b5c4915782e2c347646efeddc97d4b582253d618b6e6e0",
+      "catalogPromptSha256": "34cfef4fe95c198726b5c4915782e2c347646efeddc97d4b582253d618b6e6e0",
+      "mediaSha256": null
+    },
+    {
+      "revision": "006532c3-e59a-4871-9123-b6d2de9b161d",
+      "updatedAt": "2026-12-03T15:47:02.874Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "b369a9cf6ca9fb47b0cc3f6bc23cf86cde1af1ac348e71d5be160bcc43b0a753",
+      "catalogPromptSha256": "b369a9cf6ca9fb47b0cc3f6bc23cf86cde1af1ac348e71d5be160bcc43b0a753",
+      "mediaSha256": null
+    },
+    {
+      "revision": "0be160de-adb5-4388-bd1e-c6b871d6fd41",
+      "updatedAt": "2026-12-03T15:47:46.400Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "b369a9cf6ca9fb47b0cc3f6bc23cf86cde1af1ac348e71d5be160bcc43b0a753",
+      "catalogPromptSha256": "b369a9cf6ca9fb47b0cc3f6bc23cf86cde1af1ac348e71d5be160bcc43b0a753",
+      "mediaSha256": null
+    },
+    {
+      "revision": "55ea29b4-c201-4f8d-b150-2583331069ae",
+      "updatedAt": "2026-12-03T15:48:11.601Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "175998421cdc0281f8a3912dcf93559026c4292a96f779b77eba31ef9c8a6330",
+      "catalogPromptSha256": "175998421cdc0281f8a3912dcf93559026c4292a96f779b77eba31ef9c8a6330",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P0",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "reference/saber-nomal-attack",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-nomal-attack.png",
+        "sha256": "0ae7dcdf53cde4eecc5d0e15291f4c113e766f4ebc28b23fdbb4ea74aa09cba3",
+        "label": "saber-nomal-attack.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      },
+      {
+        "assetId": "reference/saber-skill",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-skill.png",
+        "sha256": "d3eabdbe947985c5aff91cfaf09dde56c6ce6d921b6ff2ee4b9796701bc3609b",
+        "label": "saber-skill.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      },
+      {
+        "assetId": "reference/saber-ultimate",
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-ultimate.png",
+        "sha256": "0a5301c2143ca7cc34e6be9315724d81c94c5a5e456cfe6cca1df0216a2046f5",
+        "label": "saber-ultimate.png",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "reference/saber-nomal-attack",
+      "reference/saber-skill",
+      "reference/saber-ultimate"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "saber.wav",
+    "destination": "assets/creative/sfx/pets/saber/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

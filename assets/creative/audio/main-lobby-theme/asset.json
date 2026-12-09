@@ -1,0 +1,70 @@
+{
+  "name": "Static Main Lobby theme",
+  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Static Main Lobby Theme), targeting 60-90s loop with serene sunlit morning comfort and unhurried camaraderie, 86 BPM in F Major. Lead with an expressive concert flute singing the rising-fourth and two-step descending motif over soft plucked acoustic harp, warm pizzicato strings keeping an unhurried walking pulse, gentle marimba accents, and a sustained open fifth resolution that loops seamlessly back to bar one. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/main-lobby-theme\nRequirements: REQ-MUSIC-MAIN-LOBBY (Static Main Lobby theme)\nPurpose: Static Main Lobby theme — Review existing candidate artifacts/asset-factory/11_MUSIC/music-lobby/r01-original.mp3 first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.\nBackground / alpha: not applicable\nProcessing after download: Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.\nAcceptance criteria:\n  - Original instrumental with no vocals, lyrics, chanting or spoken word.\n  - The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.\n  - No third-party melody, no sound effects, no abrupt cutoff.\n  - Meets the stated loudness and format.\nReject if: Vocals, a lifted third-party melody, clipping or a hard cut at the edit boundary.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/11_MUSIC/music-lobby/r01-original.mp3 first. Generate only if it cannot meet this contract.\nSource filename → destination: main-lobby-theme.wav → assets/creative/audio/main-lobby-theme/image.wav\nPriority: P1",
+  "revision": "53d56ec5-09fb-45e6-8ea8-f88d200443f9",
+  "updatedAt": "2026-12-01T13:26:20.928Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "a2efe575-7c94-491a-9ab4-22afe0623223",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "825fb9f7-7348-426f-b3d5-81d4d35e583c",
+      "updatedAt": "2026-12-01T12:30:06.471Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "6c1d6e51-e126-4701-b0ea-c8f76a4e8f56",
+      "updatedAt": "2026-12-01T13:15:08.629Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "music",
+    "priority": "P1",
+    "provider": "Gemini Music",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
+    "references": [],
+    "workflowNotes": "Shared motif: a rising fourth call answered by a short falling two-step response. Menu and map loops never include Warden phase escalation.",
+    "checklist": [
+      "Original instrumental with no vocals, lyrics, chanting or spoken word.",
+      "The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.",
+      "No third-party melody, no sound effects, no abrupt cutoff.",
+      "Meets the stated loudness and format."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-MAIN-LOBBY"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.",
+    "processing": "Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.",
+    "sourceFile": "main-lobby-theme.wav",
+    "destination": "assets/creative/audio/main-lobby-theme/image.wav",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/11_MUSIC/music-lobby/r01-original.mp3 first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/audio/main-lobby-theme"
+  }
+}

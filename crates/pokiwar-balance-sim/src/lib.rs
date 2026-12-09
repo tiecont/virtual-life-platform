@@ -1,0 +1,124 @@
+//! Headless AI-vs-AI balance simulator for the Pokiwar 15-pet catalog.
+#![forbid(unsafe_code)]
+
+pub mod catalog;
+pub mod report;
+pub mod sim;
+
+pub use catalog::{
+    CardCatalogEntry, CardsFile, Catalog, CatalogError, LoadoutCatalogEntry, LoadoutsFile,
+    PetCatalogEntry, PetTier, PetsFile, RigArchetype, default_catalog_dir,
+};
+pub use report::{format_json, format_markdown};
+pub use sim::{
+    BalanceFlag, BalanceFlagKind, CardStatsReport, ELEMENTS_ORDER, ElementCellStats,
+    ElementMatrixReport, ElementSummaryStats, MatchSummaryReport, PetStatsReport, SimOptions,
+    SimulationReport, TierFilter, TierStatsReport, compute_balance_flags, run_simulation,
+};
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn load_live_catalog() -> Catalog {
+        Catalog::load_from_dir(&default_catalog_dir()).expect("live catalog must be valid")
+    }
+
+    #[test]
+    fn loads_and_validates_live_15_pet_catalog() {
+        let catalog = load_live_catalog();
+        assert_eq!(catalog.pets.len(), 15);
+        assert!(catalog.cards.len() >= 4);
+        assert_eq!(catalog.loadouts.len(), 5);
+        for tier in PetTier::ALL {
+            assert_eq!(catalog.pets_in_tier(tier).len(), 5);
+        }
+    }
+
+    #[test]
+    fn rejects_invalid_catalogs() {
+        let dir = default_catalog_dir();
+        let pets_raw: PetsFile =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("pets.json")).unwrap()).unwrap();
+        let cards_raw: CardsFile =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("cards.json")).unwrap())
+                .unwrap();
+        let loadouts_raw: LoadoutsFile =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("loadouts.json")).unwrap())
+                .unwrap();
+
+        // Case 1: evolution cycle
+        let mut cyclic_pets = pets_raw.clone();
+        cyclic_pets.pets[0].evolves_from = Some(cyclic_pets.pets[2].id.clone());
+        assert!(Catalog::from_parts(cyclic_pets, cards_raw.clone(), loadouts_raw.clone()).is_err());
+
+        // Case 2: missing card reference in loadout
+        let mut bad_loadouts = loadouts_raw.clone();
+        bad_loadouts.loadouts[0].card_ids[0] = "missing_card".to_string();
+        assert!(Catalog::from_parts(pets_raw.clone(), cards_raw.clone(), bad_loadouts).is_err());
+
+        // Case 3: duplicate pet ID
+        let mut dup_pets = pets_raw.clone();
+        dup_pets.pets[1].id = dup_pets.pets[0].id.clone();
+        assert!(Catalog::from_parts(dup_pets, cards_raw.clone(), loadouts_raw.clone()).is_err());
+
+        // Case 4: stat regression across tiers
+        let mut regressed_pets = pets_raw;
+        regressed_pets.pets[1].atk = regressed_pets.pets[0].atk;
+        assert!(Catalog::from_parts(regressed_pets, cards_raw, loadouts_raw).is_err());
+    }
+
+    #[test]
+    fn simulation_is_100_percent_deterministic_for_same_seed() {
+        let catalog = load_live_catalog();
+        let opts = SimOptions {
+            tier: TierFilter::Basic,
+            games_per_pair: 4,
+            seed: 2026,
+        };
+        let first = run_simulation(&catalog, opts).unwrap();
+        let second = run_simulation(&catalog, opts).unwrap();
+        assert_eq!(first, second);
+        assert_eq!(first.summary.total_matches, 40);
+        // 50/50 alternating starts -> each pet has 16 games (4 opponents * 4 games).
+        for pet in &first.tiers[0].pets {
+            assert_eq!(pet.games, 16);
+        }
+    }
+
+    #[test]
+    fn balance_flags_trigger_on_extremes_and_unused_cards() {
+        let catalog = load_live_catalog();
+        let mut report = run_simulation(
+            &catalog,
+            SimOptions {
+                tier: TierFilter::Basic,
+                games_per_pair: 2,
+                seed: 7,
+            },
+        )
+        .unwrap();
+        report.tiers[0].pets[0].winrate_pct = 75.0;
+        report.tiers[0].pets[1].winrate_pct = 25.0;
+        report.summary.turn_limit_pct = 15.0;
+        report.cards[0].activations = 0;
+
+        let flags = compute_balance_flags(&report);
+        assert!(
+            flags
+                .iter()
+                .any(|f| f.kind == BalanceFlagKind::PetWinrateHigh)
+        );
+        assert!(
+            flags
+                .iter()
+                .any(|f| f.kind == BalanceFlagKind::PetWinrateLow)
+        );
+        assert!(
+            flags
+                .iter()
+                .any(|f| f.kind == BalanceFlagKind::HighTurnLimitRate)
+        );
+        assert!(flags.iter().any(|f| f.kind == BalanceFlagKind::UnusedCard));
+    }
+}

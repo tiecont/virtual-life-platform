@@ -1,0 +1,70 @@
+{
+  "name": "Title theme",
+  "prompt": "Compose an original instrumental fantasy RPG track for Aetheria: Soulbound (Audio · Main Title & Horizon Theme), targeting 60-90s loop with wide heroic wonder and gentle storybook warmth, 92 BPM in D Lydian. Start with solo crystalline celesta and warm harp arpeggios stating Aetheria's rising-fourth call followed by a gentle two-step descending answer, then swell cleanly into lyrical high strings, French horn warmth, and soft orchestral chimes for a sweeping six-element horizon vista. Maintain crisp acoustic clarity across separate orchestral and solo voices, clean dynamic headroom without heavy limiting or distortion, a well-defined opening downbeat, and a clean sustained tail that supports seamless looping or editing in Unity. Translate the physical materials of the setting directly into instrumental timbre and rhythmic pulse while keeping Aetheria's signature rising-fourth call and short falling response motif recognizable. Negative constraints: strictly NO vocals, NO choral chanting, NO lyrics, NO spoken words, NO sound effects, NO recognizable third-party game or anime melodies, and NO abrupt cut-offs.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Music conversation.\nAsset ID: audio/title-theme\nRequirements: REQ-MUSIC-TITLE (Title theme)\nPurpose: Title theme — Review existing candidate artifacts/asset-factory/11_MUSIC/music-title/r01-original.mp3 first. Generate only if it cannot meet this contract.\nProvider / media type: Gemini Music / music\nUse Gemini Pro Create music, instrumental. Shared original motif: scale degrees 1–4, answered by 3–2–1, a two-beat call and a two-beat answer. Request an identifiable edit point with a clear tail. Download the original MP3. The WAV format, duration and loop are local delivery specifications.\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: audio · Resolution/duration: 48 kHz 24-bit stereo · 60–90 second seamless loop\nTechnical output: Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.\nBackground / alpha: not applicable\nProcessing after download: Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.\nAcceptance criteria:\n  - Original instrumental with no vocals, lyrics, chanting or spoken word.\n  - The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.\n  - No third-party melody, no sound effects, no abrupt cutoff.\n  - Meets the stated loudness and format.\nReject if: Vocals, a lifted third-party melody, clipping or a hard cut at the edit boundary.\nProduction disposition: required-generation. Review existing candidate artifacts/asset-factory/11_MUSIC/music-title/r01-original.mp3 first. Generate only if it cannot meet this contract.\nSource filename → destination: title-theme.wav → assets/creative/audio/title-theme/image.wav\nPriority: P1",
+  "revision": "dd34238e-74a7-452c-99b5-c6cb9bab1968",
+  "updatedAt": "2026-12-01T13:26:20.928Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "571c6cf0-3151-401d-a156-a3ccb645d153",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "a883060e-3a60-4db6-8505-8ff3a6028028",
+      "updatedAt": "2026-12-01T12:30:06.471Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "d613e75d-536a-4d93-a8da-36288111abe4",
+      "updatedAt": "2026-12-01T13:15:08.628Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "audio",
+    "mediaType": "music",
+    "priority": "P1",
+    "provider": "Gemini Music",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "60–90 second seamless loop",
+    "styleLock": "Aetheria shared musical identity",
+    "palette": [],
+    "references": [],
+    "workflowNotes": "Shared motif: a rising fourth call answered by a short falling two-step response. Menu and map loops never include Warden phase escalation.",
+    "checklist": [
+      "Original instrumental with no vocals, lyrics, chanting or spoken word.",
+      "The Aetheria rising-fourth call is recognisable and the loop returns cleanly to bar one.",
+      "No third-party melody, no sound effects, no abrupt cutoff.",
+      "Meets the stated loudness and format."
+    ],
+    "requirementIds": [
+      "REQ-MUSIC-TITLE"
+    ],
+    "requirement": "REQ-MUSIC",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Seamless 60–90 s loop, 48 kHz 24-bit stereo WAV, -16 LUFS integrated, -1 dBTP, clean loop point.",
+    "processing": "Trim to the authored loop, verify the loop point by ear and waveform, measure LUFS/true peak, and keep the untouched provider master.",
+    "sourceFile": "title-theme.wav",
+    "destination": "assets/creative/audio/title-theme/image.wav",
+    "reuseJustification": "Review existing candidate artifacts/asset-factory/11_MUSIC/music-title/r01-original.mp3 first. Generate only if it cannot meet this contract.",
+    "reuseCandidate": "existing/audio/title-theme"
+  }
+}

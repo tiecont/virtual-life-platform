@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Burrowick · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Burrowick.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "a6e8e5b2-5a7f-4d4d-a4b9-57c7d9f87d11",
+  "updatedAt": "2026-12-03T14:10:47.067Z",
+  "revisionHistory": [
+    {
+      "revision": "1c1eacda-2845-43b9-b01a-b73746f9b017",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "a50a6a4e-79d2-48e0-b47c-9df5492376e9",
+      "updatedAt": "2026-12-01T12:30:06.389Z"
+    },
+    {
+      "revision": "7fc410e1-5b2e-4d93-83ad-ac0488e795f7",
+      "updatedAt": "2026-12-01T12:30:39.930Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "0ae19c2a-99e7-4538-8725-bf2a81885b54",
+      "updatedAt": "2026-12-01T13:15:08.429Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "93707be7-5c21-438f-932b-93227701fa4f",
+      "updatedAt": "2026-12-01T13:20:42.423Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "617fffe2b9ba220cd2bdb96f0c2f8304fc7b398c55b0c7bdb391289cd53cb62f",
+      "catalogPromptSha256": "617fffe2b9ba220cd2bdb96f0c2f8304fc7b398c55b0c7bdb391289cd53cb62f",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ground-burrowick"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Burrowick.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

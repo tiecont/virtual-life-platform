@@ -1,0 +1,87 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Bị hạ · hụt trụ và giữ dáng cuối",
+  "prompt": "Draw two equal cells left to right: a stagger with the front knee giving way and the grip dropping, followed by a composed one-knee defeat hold with hands and face readable and the body supported by the bent rear leg. Keep center of gravity plausible and cloth clear of the face. Keep sufficient lower clearance for the kneel.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nInvisible Air conceals the entire physical blade, including its edge, tip, outline, shadow and reflection. Retain only the established grip and visible hilt. The hands must imply a continuous invisible sword axis. No gold emission, substitute blade or solid wind silhouette.\n\n3:2 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
+  "revision": "3b146c5d-4501-45cd-89b6-7de8b1e163d2",
+  "updatedAt": "2026-12-04T11:48:56.847Z",
+  "revisionHistory": [
+    {
+      "revision": "ec7d1cd8-9383-4f55-8808-eda255927381",
+      "updatedAt": "2026-12-04T03:12:35.188Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "38a4891f4580b55f8ca5f2ed45ec3a5ddae272220deb5160d6a584b8e83afc62",
+      "catalogPromptSha256": "38a4891f4580b55f8ca5f2ed45ec3a5ddae272220deb5160d6a584b8e83afc62",
+      "mediaSha256": null
+    },
+    {
+      "revision": "33e2bdaa-33f5-4482-a94e-be7e9b28a41b",
+      "updatedAt": "2026-12-04T03:13:17.559Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "38a4891f4580b55f8ca5f2ed45ec3a5ddae272220deb5160d6a584b8e83afc62",
+      "catalogPromptSha256": "38a4891f4580b55f8ca5f2ed45ec3a5ddae272220deb5160d6a584b8e83afc62",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
+    "aspectRatio": "3:2",
+    "resolution": "1536×1024",
+    "background": "Nền trong suốt",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/saber-manual/standby",
+        "path": "assets/creative/pets/saber-manual/standby/image.png",
+        "label": "Standby đã duyệt",
+        "role": "Chuẩn gương mặt, giáp, góc máy, chiều cao, pivot và cách cầm kiếm ẩn.",
+        "library": true
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Dáng cuối vững, mặt và tay đọc được, có đủ khoảng trống chân."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "pets/saber-manual/standby"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 3:2. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "defeat.png",
+    "destination": "assets/creative/pets/saber-manual/defeat/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "B",
+      "stageName": "Tư thế đánh thường",
+      "order": 7,
+      "purpose": "Tạo điểm hụt trụ và tư thế bị hạ có thể giữ trên màn hình.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Restore the supplied three-quarter camera, common ground pivot and full silhouette with 10% clearance. Remove any baked scenery. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose."
+    },
+    "rejection": "Lộ lưỡi kiếm, lệch định danh hoặc pivot, mất nhịp chuyển động, thừa hiệu ứng, cắt tay/chân."
+  }
+}

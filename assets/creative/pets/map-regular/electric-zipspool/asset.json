@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Zipspool · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Zipspool.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "8f547055-54f9-4420-b965-c3c56d4b65f6",
+  "updatedAt": "2026-12-03T14:10:46.983Z",
+  "revisionHistory": [
+    {
+      "revision": "aeb82dc6-5d3f-4e69-8139-fa7b48b86a85",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "4a4318a9-86d1-48cc-aec5-65806f74fc3c",
+      "updatedAt": "2026-12-01T12:30:06.380Z"
+    },
+    {
+      "revision": "4f103ec7-f564-469a-a397-bea448c92259",
+      "updatedAt": "2026-12-01T12:30:39.901Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "7f452652-46fb-4cff-b298-aa3f0d4694b8",
+      "updatedAt": "2026-12-01T13:15:08.398Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "8286e431-6bdc-4c0b-84de-97474358d6d1",
+      "updatedAt": "2026-12-01T13:20:42.416Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "dc23255d15d0225aec3ef9fdc42285bdd5859f5716832b352b94aa07436b75f4",
+      "catalogPromptSha256": "dc23255d15d0225aec3ef9fdc42285bdd5859f5716832b352b94aa07436b75f4",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-electric-zipspool"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Zipspool.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

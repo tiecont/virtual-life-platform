@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Flarequill · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Flarequill.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "5d497154-bd56-431e-b6f0-d30873074bb2",
+  "updatedAt": "2026-12-03T14:10:46.864Z",
+  "revisionHistory": [
+    {
+      "revision": "2a91d3f2-2859-40f7-b4c3-37f8f16cf570",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "4908a4d2-8f6e-4473-b559-f777b20877da",
+      "updatedAt": "2026-12-01T12:30:06.368Z"
+    },
+    {
+      "revision": "de550eff-cfd3-4bbf-90a2-8e054cfef928",
+      "updatedAt": "2026-12-01T12:30:39.877Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "37e4e4c2-dfd7-478a-8ceb-f9ea636d5626",
+      "updatedAt": "2026-12-01T13:15:08.337Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "50701ac2-0b25-4756-9c79-bdc2fe3827a9",
+      "updatedAt": "2026-12-01T13:20:42.407Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "a40537d6fc07375273a137e501ea47bc26fda5fec4aad54034f0a8e0bd9f2529",
+      "catalogPromptSha256": "a40537d6fc07375273a137e501ea47bc26fda5fec4aad54034f0a8e0bd9f2529",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-fire-flarequill"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Flarequill.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

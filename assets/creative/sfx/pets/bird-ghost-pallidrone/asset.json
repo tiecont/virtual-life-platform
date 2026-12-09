@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Pallidrone · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Pallidrone. A-class Bird family Pet, presentation Power Class A, Ghost, avian. Base form only. Sound material: hollow onset, low breath of air and fading resonance.\n1. Normal attack — Anchor the Pallidrone strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [bird-ghost-pallidrone-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Shade Lance [bird-ghost-pallidrone-shade-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Shade Phantom Grasp [bird-ghost-pallidrone-shade-phantom-grasp] — Give the release its own silhouette and longer accent than the primary skill. Show a hollow protective shell around each affected ally (allies).\n5. Shade Void Walker [bird-ghost-pallidrone-shade-void-walker] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / release / planned / planned\nsignature / application / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/bird-ghost-pallidrone\nRequirements: REQ-PET-bird-ghost-pallidrone\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-ghost-pallidrone.png (asset pets/families/bird-ghost-pallidrone) — Pallidrone approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/bird-ghost-pallidrone/image.wav\nPriority: P2",
+  "revision": "01cda3cd-8c36-44ef-adba-2ce64086803f",
+  "updatedAt": "2026-12-03T15:48:11.728Z",
+  "revisionHistory": [
+    {
+      "revision": "3c407a95-459a-4c0b-8c8b-fdc82957bbf7",
+      "updatedAt": "2026-12-03T15:44:01.790Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "bf55f8481527b9ae2bc722229f6bbd01b2901a5c17510b267ef6d1e58417b3dd",
+      "catalogPromptSha256": "bf55f8481527b9ae2bc722229f6bbd01b2901a5c17510b267ef6d1e58417b3dd",
+      "mediaSha256": null
+    },
+    {
+      "revision": "d12eb661-cff9-462d-9d41-e84c7544533d",
+      "updatedAt": "2026-12-03T15:47:03.082Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "2022cc46c0c0b4ee1edefb581231c396c0bbfb013dab918627dcb5c644105b1b",
+      "catalogPromptSha256": "2022cc46c0c0b4ee1edefb581231c396c0bbfb013dab918627dcb5c644105b1b",
+      "mediaSha256": null
+    },
+    {
+      "revision": "caa5866a-813d-4782-a4e0-0eec37ec68f7",
+      "updatedAt": "2026-12-03T15:47:46.591Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "2022cc46c0c0b4ee1edefb581231c396c0bbfb013dab918627dcb5c644105b1b",
+      "catalogPromptSha256": "2022cc46c0c0b4ee1edefb581231c396c0bbfb013dab918627dcb5c644105b1b",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-ghost-pallidrone",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-ghost-pallidrone.png",
+        "sha256": "50f41a9e0c4b807aa5b09772ca112c89eebe83b2f4556206187e793feb7d31a7",
+        "label": "Pallidrone approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-ghost-pallidrone"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-ghost-pallidrone"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "bird-ghost-pallidrone.wav",
+    "destination": "assets/creative/sfx/pets/bird-ghost-pallidrone/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

@@ -10,7 +10,11 @@
 //! MVP elements and the minimum match run) lives in the engine. Everything an
 //! author tunes lives here.
 
-use super::loadout::ArtifactCatalog;
+use super::{
+    campaign_routes::{CampaignRoute, validate_routes},
+    functional::{FunctionalTiles, TileKind},
+    loadout::ArtifactCatalog,
+};
 use crate::arena8::{
     Element,
     binding::{IDENTITIES, RosterState},
@@ -25,6 +29,16 @@ use std::collections::{BTreeMap, BTreeSet};
 pub const ENGINE_CAPABILITY: &str = "arena8-coop-v1";
 /// Supported bundle schema version.
 pub const CONFIG_SCHEMA_VERSION: u32 = 2;
+pub const FUNCTIONAL_SCHEMA_VERSION: u32 = 3;
+pub const FUNCTIONAL_ENGINE_CAPABILITY: &str = "arena8-coop-v2";
+pub const V3_SCHEMA_VERSION: u32 = 4;
+pub const V3_ENGINE_CAPABILITY: &str = "arena8-coop-v3";
+pub const ADVANCED_SCHEMA_VERSION: u32 = 5;
+pub const ADVANCED_ENGINE_CAPABILITY: &str = "arena8-coop-v4";
+pub const SHARED_RNG_SCHEMA_VERSION: u32 = 6;
+pub const SHARED_RNG_ENGINE_CAPABILITY: &str = "arena8-coop-v5";
+pub const CAMPAIGN_ROUTE_SCHEMA_VERSION: u32 = 7;
+pub const CAMPAIGN_ROUTE_ENGINE_CAPABILITY: &str = "arena8-coop-v6";
 const HISTORICAL_SCHEMA_VERSION: u32 = 1;
 /// Structural ceiling on cascade depth. The authored value may be lower.
 pub const MAX_CASCADE_LIMIT: u8 = 64;
@@ -41,6 +55,12 @@ pub struct CoopConfig {
     pub config_id: String,
     pub content_revision: u32,
     pub board: BoardConfig,
+    #[serde(default, deserialize_with = "super::advanced::present_value")]
+    pub advanced_jewels: Option<super::advanced::AdvancedJewels>,
+    #[serde(default, deserialize_with = "super::advanced::present_value")]
+    pub campaign_routes: Option<Vec<CampaignRoute>>,
+    #[serde(default, deserialize_with = "super::advanced::present_value")]
+    pub private_duel: Option<PrivateDuelConfig>,
     pub party: PartyConfig,
     pub resources: ResourceConfig,
     pub damage: DamageConfig,
@@ -54,6 +74,67 @@ pub struct CoopConfig {
     pub pets: Vec<PetConfig>,
     pub rewards: RewardsConfig,
     pub(super) terminal_outcome_policy: Option<TerminalOutcomePolicy>,
+}
+
+/// Private server-controlled one-on-one encounter over two canonical Pet kits.
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PrivateDuelConfig {
+    pub pet_ids: [String; 2],
+    pub level: u8,
+    pub max_rounds: u16,
+}
+
+impl PrivateDuelConfig {
+    pub const ENCOUNTER_ID: &str = "private-pet-duel";
+
+    fn validate(&self, bundle: &CoopConfig) -> Result<(), ConfigError> {
+        if bundle.schema_version != SHARED_RNG_SCHEMA_VERSION
+            || !bundle.config_id.starts_with("private-pet-duel-")
+            || !(1..=60).contains(&self.level)
+            || self.max_rounds == 0
+            || self.max_rounds >= super::TECHNICAL_MAX_TURNS_V3 / 2
+            || self.pet_ids[0] == self.pet_ids[1]
+        {
+            return Err(ConfigError::Party);
+        }
+        for id in &self.pet_ids {
+            let pet = bundle.pet(id).ok_or(ConfigError::Pet)?;
+            if pet.power_class != "b"
+                || pet.fire_zone.is_some()
+                || pet.all_skill_ids().into_iter().any(|id| {
+                    bundle.skill(id).is_some_and(|skill| {
+                        matches!(
+                            skill.effect.kind,
+                            EffectKind::ManaRestore | EffectKind::RageTransfer
+                        )
+                    })
+                })
+            {
+                return Err(ConfigError::Pet);
+            }
+        }
+        Ok(())
+    }
+
+    fn to_value(&self) -> Value {
+        list([
+            Value::Text("private-pet-duel-v1".into()),
+            Value::List(self.pet_ids.iter().cloned().map(Value::Text).collect()),
+            Value::Uint(self.level.into()),
+            Value::Uint(self.max_rounds.into()),
+        ])
+    }
+
+    pub fn opponent_of(&self, pet_id: &str) -> Option<&str> {
+        if pet_id == self.pet_ids[0] {
+            Some(&self.pet_ids[1])
+        } else if pet_id == self.pet_ids[1] {
+            Some(&self.pet_ids[0])
+        } else {
+            None
+        }
+    }
 }
 
 /// Opt-in turn ordering for new bundles. An omitted policy preserves replay
@@ -110,9 +191,12 @@ impl RewardsConfig {
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct BoardConfig {
+    #[serde(default)]
     pub spawn_weights: Vec<SpawnWeight>,
+    pub functional_tiles: Option<FunctionalTiles>,
     pub dead_board_policy: DeadBoardPolicy,
     pub generation_attempts: u16,
+    pub initial_board_policy: Option<InitialBoardPolicy>,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
@@ -120,6 +204,12 @@ pub struct BoardConfig {
 pub struct SpawnWeight {
     pub element: String,
     pub weight: u32,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum InitialBoardPolicy {
+    Constructive,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -133,7 +223,7 @@ pub enum DeadBoardPolicy {
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PartyConfig {
     pub seats: u8,
-    pub max_rounds: u16,
+    pub max_rounds: Option<u16>,
     pub max_cascades: u8,
     pub turn_timeout_ms: u32,
 }
@@ -297,11 +387,149 @@ pub struct BossConfig {
     pub phase: PhaseConfig,
     pub attack_model: BossAttackModel,
     pub telegraph_turns: u8,
+    pub form_skills: Option<[BossFormSkill; 2]>,
     /// Achievement Points an account must hold to create a room for this Boss.
     /// Authored and published; the engine carries it into the content digest but
     /// does not spend it during combat.
     pub required_room_points: u32,
     pub reward_policy: Option<EncounterRewards>,
+    pub solo: Option<SoloBossConfig>,
+    pub regular: Option<RegularEncounterConfig>,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct BossFormSkill {
+    pub id: String,
+    pub attack_model: BossAttackModel,
+    pub telegraph_turns: u8,
+}
+
+/// Encounter values for the independently versioned one-seat ruleset.
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct SoloBossConfig {
+    pub max_hp: u32,
+    pub base_damage: u32,
+    pub per_round_damage: u32,
+    pub minimum_damage: u32,
+    pub max_rounds: Option<u16>,
+}
+
+impl SoloBossConfig {
+    fn validate(&self, schema_version: u32) -> Result<(), ConfigError> {
+        match (schema_version, self.max_rounds) {
+            (V3_SCHEMA_VERSION | ADVANCED_SCHEMA_VERSION, None) => Ok(()),
+            (
+                FUNCTIONAL_SCHEMA_VERSION | V3_SCHEMA_VERSION | ADVANCED_SCHEMA_VERSION,
+                Some(rounds),
+            ) if (1..=super::MAX_TURNS).contains(&rounds) => Ok(()),
+            _ => Err(ConfigError::Boss),
+        }
+    }
+
+    fn to_value(&self) -> Value {
+        list([
+            Value::Text("solo".into()),
+            Value::Uint(self.max_hp.into()),
+            Value::Uint(self.base_damage.into()),
+            Value::Uint(self.per_round_damage.into()),
+            Value::Uint(self.minimum_damage.into()),
+            self.max_rounds
+                .map_or(Value::Null, |rounds| Value::Uint(rounds.into())),
+        ])
+    }
+}
+
+/// A map's independent one-seat encounter with a single enemy phase.
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct RegularEncounterConfig {
+    pub id: String,
+    pub name: String,
+    pub element: String,
+    pub max_hp: u32,
+    pub defense: u32,
+    pub crit_rate_bp: u16,
+    pub crit_damage_bp: u16,
+    pub attack_model: BossAttackModel,
+    pub telegraph_turns: u8,
+    pub max_rounds: Option<u16>,
+    pub reward_policy: RegularRewardPolicy,
+}
+
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct RegularRewardPolicy {
+    pub first_clear: EncounterPayout,
+    pub repeat_clear: EncounterPayout,
+    pub defeat: EncounterPayout,
+}
+
+impl RegularEncounterConfig {
+    fn validate(&self, parent: &BossConfig, schema_version: u32) -> Result<(), ConfigError> {
+        let map = parent.map_id.as_deref().ok_or(ConfigError::Boss)?;
+        let valid_rounds = match (schema_version, self.max_rounds) {
+            (
+                V3_SCHEMA_VERSION
+                | ADVANCED_SCHEMA_VERSION
+                | SHARED_RNG_SCHEMA_VERSION
+                | CAMPAIGN_ROUTE_SCHEMA_VERSION,
+                None,
+            ) => true,
+            (
+                FUNCTIONAL_SCHEMA_VERSION | V3_SCHEMA_VERSION | ADVANCED_SCHEMA_VERSION,
+                Some(rounds),
+            ) => (1..=super::MAX_TURNS).contains(&rounds),
+            _ => false,
+        };
+        if !stable_id(&self.id)
+            || self.id.strip_suffix("-regular") != Some(map)
+            || self.name.is_empty()
+            || self.name.len() > 128
+            || self.name.trim() != self.name
+            || self.element != parent.element
+            || self.max_hp == 0
+            || self.defense == 0
+            || self.crit_rate_bp > 10_000
+            || self.crit_damage_bp < 10_000
+            || !(1..=8).contains(&self.telegraph_turns)
+            || !valid_rounds
+        {
+            return Err(ConfigError::Boss);
+        }
+        self.attack_model.validate()?;
+        for payout in [
+            &self.reward_policy.first_clear,
+            &self.reward_policy.repeat_clear,
+            &self.reward_policy.defeat,
+        ] {
+            payout.validate()?;
+        }
+        Ok(())
+    }
+
+    fn to_value(&self) -> Value {
+        list([
+            Value::Text("regular".into()),
+            Value::Text(self.id.clone()),
+            Value::Text(self.name.clone()),
+            Value::Text(self.element.clone()),
+            Value::Uint(self.max_hp.into()),
+            Value::Uint(self.defense.into()),
+            Value::Uint(self.crit_rate_bp.into()),
+            Value::Uint(self.crit_damage_bp.into()),
+            self.attack_model.to_value(),
+            Value::Uint(self.telegraph_turns.into()),
+            self.max_rounds
+                .map_or(Value::Null, |rounds| Value::Uint(rounds.into())),
+            list([
+                self.reward_policy.first_clear.to_value(),
+                self.reward_policy.repeat_clear.to_value(),
+                self.reward_policy.defeat.to_value(),
+            ]),
+        ])
+    }
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
@@ -430,6 +658,41 @@ pub enum EffectTarget {
     LowestManaAlly,
 }
 
+/// One published evolutionary form. A Pet owns at most three, unlocked at
+/// strictly increasing levels after the base roster entry. A form may scale the
+/// grown stats and bind a different authored ability into each slot; the engine
+/// never invents a value that the bundle does not carry.
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct PetFormConfig {
+    pub id: String,
+    pub unlock_level: u8,
+    #[serde(default = "full_stat_pm")]
+    pub health_pm: u16,
+    #[serde(default = "full_stat_pm")]
+    pub attack_pm: u16,
+    #[serde(default = "full_stat_pm")]
+    pub defense_pm: u16,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub skill: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub signature: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ultimate: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub guard: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fire_zone: Option<String>,
+}
+
+fn full_stat_pm() -> u16 {
+    1_000
+}
+
+pub const PET_FORM_COUNT: usize = 3;
+pub const PET_FORM_MIN_PM: u16 = 500;
+pub const PET_FORM_MAX_PM: u16 = 2_000;
+
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct PetConfig {
@@ -450,6 +713,8 @@ pub struct PetConfig {
     pub guard: String,
     #[serde(default)]
     pub fire_zone: Option<String>,
+    #[serde(default)]
+    pub forms: Vec<PetFormConfig>,
 }
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
@@ -485,12 +750,14 @@ pub enum ConfigError {
     DuplicateElement,
     Effectiveness,
     SpawnWeights,
+    FunctionalTiles,
     Party,
     Resources,
     Damage,
     MultiplierSchedule,
     Boss,
     BossPhase,
+    CampaignRoute,
     DuplicateSkill,
     MissingSkill,
     Skill,
@@ -513,12 +780,16 @@ impl ConfigError {
             Self::DuplicateElement => "gameplay configuration repeats an element",
             Self::Effectiveness => "gameplay elemental matrix is incomplete or invalid",
             Self::SpawnWeights => "gameplay board spawn weights are invalid",
+            Self::FunctionalTiles => "functional tile identities or policies are invalid",
             Self::Party => "gameplay party structure is invalid",
             Self::Resources => "gameplay resource configuration is invalid",
             Self::Damage => "gameplay damage configuration is invalid",
             Self::MultiplierSchedule => "gameplay multiplier schedule is invalid",
             Self::Boss => "gameplay Boss configuration is invalid",
             Self::BossPhase => "gameplay Boss phase configuration is outside the supported range",
+            Self::CampaignRoute => {
+                "gameplay campaign route identity, prerequisite or profile is invalid"
+            }
             Self::DuplicateSkill => "gameplay configuration repeats a skill id",
             Self::MissingSkill => "gameplay configuration has no skills",
             Self::Skill => "gameplay skill configuration is invalid",
@@ -555,10 +826,38 @@ impl CoopConfig {
 
     /// Full semantic validation of the configuration graph.
     pub fn validate(&self) -> Result<(), ConfigError> {
-        if !matches!(
-            self.schema_version,
-            HISTORICAL_SCHEMA_VERSION | CONFIG_SCHEMA_VERSION
-        ) || self.engine_capability != ENGINE_CAPABILITY
+        let capability_matches = match self.schema_version {
+            HISTORICAL_SCHEMA_VERSION | CONFIG_SCHEMA_VERSION => {
+                self.engine_capability == ENGINE_CAPABILITY && self.board.functional_tiles.is_none()
+            }
+            FUNCTIONAL_SCHEMA_VERSION => {
+                self.engine_capability == FUNCTIONAL_ENGINE_CAPABILITY
+                    && self.board.functional_tiles.is_some()
+            }
+            V3_SCHEMA_VERSION => {
+                self.engine_capability == V3_ENGINE_CAPABILITY
+                    && self.board.functional_tiles.is_some()
+            }
+            ADVANCED_SCHEMA_VERSION => {
+                self.engine_capability == ADVANCED_ENGINE_CAPABILITY
+                    && self.board.functional_tiles.is_some()
+            }
+            SHARED_RNG_SCHEMA_VERSION => {
+                self.engine_capability == SHARED_RNG_ENGINE_CAPABILITY
+                    && self.board.functional_tiles.is_some()
+            }
+            CAMPAIGN_ROUTE_SCHEMA_VERSION => {
+                self.engine_capability == CAMPAIGN_ROUTE_ENGINE_CAPABILITY
+                    && self.board.functional_tiles.is_some()
+                    && self.has_artifact_catalog()
+            }
+            _ => false,
+        };
+        if !capability_matches
+            || self.advanced_jewels.is_some()
+                != (self.schema_version == ADVANCED_SCHEMA_VERSION || self.shared_jewel_rng())
+            || self.campaign_routes.is_some()
+                != (self.schema_version == CAMPAIGN_ROUTE_SCHEMA_VERSION)
             || self.config_id.is_empty()
             || self.config_id.len() > 64
             || !self
@@ -567,45 +866,70 @@ impl CoopConfig {
                 .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'.')
             || self.content_revision == 0
             || (self.schema_version == HISTORICAL_SCHEMA_VERSION
-                && self.terminal_outcome_policy.is_some())
+                && (self.terminal_outcome_policy.is_some()
+                    || self.board.initial_board_policy.is_some()))
         {
             return Err(ConfigError::Identity);
         }
-        self.board.validate()?;
-        self.party.validate()?;
+        self.board.validate(self.shared_jewel_rng())?;
+        if let Some(functional) = &self.board.functional_tiles {
+            functional.validate(&self.resources)?;
+            if self.resources.mana_per_tile != 0
+                || self.resources.mana_own_bonus != 0
+                || self.resources.rage_per_tile != 0
+                || self.damage.own_tile_weight_pm != 1_000
+                || self.board.initial_board_policy != Some(InitialBoardPolicy::Constructive)
+                || self.board.generation_attempts > 256
+            {
+                return Err(ConfigError::FunctionalTiles);
+            }
+        }
+        self.party.validate(self.schema_version)?;
         self.resources.validate()?;
         self.damage.validate()?;
         match (&self.artifacts, self.damage.artifact_scale_pm) {
             (None, Some(_)) => {} // Previously published scalar-based bundles.
-            (Some(artifacts), None) if self.schema_version == CONFIG_SCHEMA_VERSION => {
+            (Some(artifacts), None) if self.versioned_roster() => {
                 artifacts.validate()?;
             }
             _ => return Err(ConfigError::Artifact),
         }
         let elements = self.element_index()?;
         let mut immunity = false;
-        for profile in &self.elements {
+        for (attacker, profile) in elements.iter().enumerate() {
             if self.schema_version == HISTORICAL_SCHEMA_VERSION
                 && profile.boss_crit_damage_bonus_bp.is_some()
             {
                 return Err(ConfigError::ElementSet);
             }
             profile.validate()?;
-            // The MVP matrix intentionally carries at least one immunity across
-            // the whole attacker/defender graph, not one per attacker row.
-            immunity |= profile.effectiveness_table()?.contains(&0);
+            let table = profile.effectiveness_table()?;
+            if self.shared_jewel_rng() && (table[attacker] != 1_000 || table.contains(&0)) {
+                return Err(ConfigError::Effectiveness);
+            }
+            immunity |= table.contains(&0);
         }
-        if !immunity {
+        // Historical bundles required at least one immunity in the matrix.
+        if !self.shared_jewel_rng() && !immunity {
             return Err(ConfigError::Effectiveness);
         }
         self.multiplier.validate()?;
+        if self.board.functional_tiles.is_some() {
+            self.multiplier
+                .validate_functional(self.shared_jewel_rng())?;
+        }
         let bosses = match (self.schema_version, &self.boss, &self.bosses) {
             (HISTORICAL_SCHEMA_VERSION, Some(boss), None) => std::slice::from_ref(boss),
-            (CONFIG_SCHEMA_VERSION, None, Some(bosses))
-                if !bosses.is_empty() && bosses.len() <= 6 =>
-            {
-                bosses
-            }
+            (
+                CONFIG_SCHEMA_VERSION
+                | FUNCTIONAL_SCHEMA_VERSION
+                | V3_SCHEMA_VERSION
+                | ADVANCED_SCHEMA_VERSION
+                | SHARED_RNG_SCHEMA_VERSION
+                | CAMPAIGN_ROUTE_SCHEMA_VERSION,
+                None,
+                Some(bosses),
+            ) if !bosses.is_empty() && bosses.len() <= 6 => bosses,
             _ => return Err(ConfigError::Boss),
         };
         let mut boss_ids = BTreeSet::new();
@@ -614,10 +938,21 @@ impl CoopConfig {
         for boss in bosses {
             match (self.schema_version, boss.map_id.as_deref()) {
                 (HISTORICAL_SCHEMA_VERSION, None) => (),
-                (CONFIG_SCHEMA_VERSION, Some(map)) if stable_id(map) && map_ids.insert(map) => (),
+                (
+                    CONFIG_SCHEMA_VERSION
+                    | FUNCTIONAL_SCHEMA_VERSION
+                    | V3_SCHEMA_VERSION
+                    | ADVANCED_SCHEMA_VERSION
+                    | SHARED_RNG_SCHEMA_VERSION
+                    | CAMPAIGN_ROUTE_SCHEMA_VERSION,
+                    Some(map),
+                ) if stable_id(map) && map_ids.insert(map) => {}
                 _ => return Err(ConfigError::Boss),
             }
-            if !stable_id(&boss.id) || !boss_ids.insert(&boss.id) {
+            if !stable_id(&boss.id) || !boss_ids.insert(boss.id.as_str()) {
+                return Err(ConfigError::Boss);
+            }
+            if boss.form_skills.is_some() && !self.shared_jewel_rng() {
                 return Err(ConfigError::Boss);
             }
             if self.schema_version == HISTORICAL_SCHEMA_VERSION
@@ -631,6 +966,32 @@ impl CoopConfig {
                 prerequisites.insert(map, required);
             }
             boss.validate(elements)?;
+            if let Some(solo) = &boss.solo {
+                if !matches!(
+                    self.schema_version,
+                    FUNCTIONAL_SCHEMA_VERSION | V3_SCHEMA_VERSION | ADVANCED_SCHEMA_VERSION
+                ) || !self.has_artifact_catalog()
+                {
+                    return Err(ConfigError::Boss);
+                }
+                solo.validate(self.schema_version)?;
+                boss.solo_profile(solo).validate(elements)?;
+            }
+            if let Some(regular) = &boss.regular {
+                if !matches!(
+                    self.schema_version,
+                    FUNCTIONAL_SCHEMA_VERSION
+                        | V3_SCHEMA_VERSION
+                        | ADVANCED_SCHEMA_VERSION
+                        | SHARED_RNG_SCHEMA_VERSION
+                        | CAMPAIGN_ROUTE_SCHEMA_VERSION
+                ) || !self.has_artifact_catalog()
+                    || !boss_ids.insert(regular.id.as_str())
+                {
+                    return Err(ConfigError::Boss);
+                }
+                regular.validate(boss, self.schema_version)?;
+            }
             if let Some(pet_ids) = boss
                 .reward_policy
                 .as_ref()
@@ -651,6 +1012,13 @@ impl CoopConfig {
         }
         let skills = self.skill_index()?;
         self.pets_validate(elements, &skills)?;
+        if let Some(duel) = &self.private_duel {
+            duel.validate(self)?;
+        }
+        validate_routes(self, elements, &boss_ids)?;
+        if let Some(advanced) = &self.advanced_jewels {
+            advanced.validate(self)?;
+        }
         self.rewards.validate()?;
         Ok(())
     }
@@ -687,7 +1055,47 @@ impl CoopConfig {
         if let Some(TerminalOutcomePolicy::BossDefeatFirst) = self.terminal_outcome_policy {
             fields.push(Value::Text("boss-defeat-first".into()));
         }
+        if let Some(advanced) = &self.advanced_jewels {
+            fields.push(advanced.to_value());
+        }
+        if let Some(routes) = &self.campaign_routes {
+            fields.push(list([
+                Value::Text("campaign-routes-v1".into()),
+                list(routes.iter().map(CampaignRoute::to_value)),
+            ]));
+        }
+        if let Some(duel) = &self.private_duel {
+            fields.push(duel.to_value());
+        }
         Value::List(fields)
+    }
+
+    pub(super) fn versioned_roster(&self) -> bool {
+        self.schema_version != HISTORICAL_SCHEMA_VERSION
+    }
+
+    pub fn is_v3(&self) -> bool {
+        matches!(
+            self.schema_version,
+            V3_SCHEMA_VERSION
+                | ADVANCED_SCHEMA_VERSION
+                | SHARED_RNG_SCHEMA_VERSION
+                | CAMPAIGN_ROUTE_SCHEMA_VERSION
+        )
+    }
+
+    pub fn shared_jewel_rng(&self) -> bool {
+        matches!(
+            self.schema_version,
+            SHARED_RNG_SCHEMA_VERSION | CAMPAIGN_ROUTE_SCHEMA_VERSION
+        )
+    }
+
+    pub fn campaign_route(&self, id: &str) -> Option<&CampaignRoute> {
+        self.campaign_routes
+            .as_ref()?
+            .iter()
+            .find(|route| route.id == id)
     }
 
     pub fn has_artifact_catalog(&self) -> bool {
@@ -854,23 +1262,28 @@ impl CoopConfig {
             }
             match (self.schema_version, &pet.catalog) {
                 (HISTORICAL_SCHEMA_VERSION, None) => (),
-                (CONFIG_SCHEMA_VERSION, Some(catalog))
-                    if catalog.name.trim() == catalog.name
-                        && !catalog.name.is_empty()
-                        && catalog.name.len() <= 128
-                        && catalog.map_id.as_deref().is_none_or(stable_id)
-                        && matches!(pet.power_class.as_str(), "s" | "a" | "b")
-                        && matches!(
-                            pet.rarity.as_str(),
-                            "limited-s"
-                                | "standard-s"
-                                | "map-legendary"
-                                | "map-regular"
-                                | "family-exploration"
-                        )
-                        && !crate::arena8::binding::identity(&pet.id).is_some_and(|identity| {
-                            identity.roster_state == crate::arena8::binding::RosterState::Candidate
-                        }) => {}
+                (
+                    CONFIG_SCHEMA_VERSION
+                    | FUNCTIONAL_SCHEMA_VERSION
+                    | V3_SCHEMA_VERSION
+                    | ADVANCED_SCHEMA_VERSION
+                    | SHARED_RNG_SCHEMA_VERSION
+                    | CAMPAIGN_ROUTE_SCHEMA_VERSION,
+                    Some(catalog),
+                ) if catalog.name.trim() == catalog.name
+                    && !catalog.name.is_empty()
+                    && catalog.name.len() <= 128
+                    && catalog.map_id.as_deref().is_none_or(stable_id)
+                    && matches!(pet.power_class.as_str(), "s" | "a" | "b")
+                    && matches!(
+                        pet.rarity.as_str(),
+                        "limited-s"
+                            | "standard-s"
+                            | "map-legendary"
+                            | "map-regular"
+                            | "family-exploration"
+                    )
+                    && self.valid_catalog_identity(pet, catalog) => {}
                 _ => return Err(ConfigError::Pet),
             }
             if pet.crit_rate_bp > 10_000 || pet.crit_damage_bp == 0 {
@@ -910,13 +1323,102 @@ impl CoopConfig {
                     }
                 }
             }
+            if !pet.forms.is_empty() {
+                if pet.forms.len() != PET_FORM_COUNT {
+                    return Err(ConfigError::Pet);
+                }
+                let mut form_ids = BTreeSet::new();
+                let mut previous = 1u8;
+                for form in &pet.forms {
+                    if !stable_id(&form.id)
+                        || !form_ids.insert(form.id.as_str())
+                        || form.unlock_level <= previous
+                        || form.unlock_level > 100
+                        || [form.health_pm, form.attack_pm, form.defense_pm]
+                            .iter()
+                            .any(|&pm| !(PET_FORM_MIN_PM..=PET_FORM_MAX_PM).contains(&pm))
+                    {
+                        return Err(ConfigError::Pet);
+                    }
+                    previous = form.unlock_level;
+                    for (binding, kind) in [
+                        (form.guard.as_ref(), SkillKind::Guard),
+                        (form.skill.as_ref(), SkillKind::Skill),
+                        (form.signature.as_ref(), SkillKind::Signature),
+                        (form.ultimate.as_ref(), SkillKind::Ultimate),
+                        (form.fire_zone.as_ref(), SkillKind::FireZone),
+                    ] {
+                        if let Some(binding) = binding {
+                            let skill = skills
+                                .get(binding.as_str())
+                                .ok_or(ConfigError::MissingReference)?;
+                            if skill.kind != kind {
+                                return Err(ConfigError::Skill);
+                            }
+                        }
+                    }
+                }
+                // Every evolved form must resolve a complete kit at its level.
+                for form in &pet.forms {
+                    if pet
+                        .skill_ids_for(form.unlock_level)
+                        .into_iter()
+                        .flatten()
+                        .any(|id| !skills.contains_key(id))
+                    {
+                        return Err(ConfigError::MissingReference);
+                    }
+                }
+                // Growing a form to the level cap must stay representable.
+                if let Some(growth) = &pet.growth {
+                    for form in &pet.forms {
+                        for (base, rate, pm) in [
+                            (pet.max_hp, growth.health_bp, form.health_pm),
+                            (pet.attack, growth.attack_bp, form.attack_pm),
+                            (pet.defense, growth.defense_bp, form.defense_pm),
+                        ] {
+                            let grown = growth.stat(base, rate, 99)?;
+                            u32::try_from(u64::from(grown) * u64::from(pm) / 1_000)
+                                .map_err(|_| ConfigError::Arithmetic)?;
+                        }
+                    }
+                }
+            }
         }
         Ok(())
+    }
+
+    fn valid_catalog_identity(&self, pet: &PetConfig, catalog: &PetCatalog) -> bool {
+        let Some(identity) = crate::arena8::binding::identity(&pet.id) else {
+            return true;
+        };
+        if identity.roster_state == RosterState::Candidate {
+            return self.shared_jewel_rng()
+                && pet.element() == Ok(identity.element)
+                && pet.rarity == "standard-s"
+                && pet.power_class == "s"
+                && catalog.map_id.is_none();
+        }
+        if self.shared_jewel_rng() && matches!(identity.family, "dragon" | "bird") {
+            return pet.element() == Ok(identity.element)
+                && MAPS.iter().any(|map| {
+                    map.element.index() == identity.element.index()
+                        && Some(map.id) == catalog.map_id.as_deref()
+                });
+        }
+        true
     }
 }
 
 impl BoardConfig {
-    fn validate(&self) -> Result<(), ConfigError> {
+    fn validate(&self, shared_jewel_rng: bool) -> Result<(), ConfigError> {
+        if let Some(functional) = &self.functional_tiles {
+            if !self.spawn_weights.is_empty() || self.generation_attempts == 0 {
+                return Err(ConfigError::SpawnWeights);
+            }
+            functional.spawn_table(shared_jewel_rng)?;
+            return Ok(());
+        }
         if self.spawn_weights.len() != 6 {
             return Err(ConfigError::SpawnWeights);
         }
@@ -937,9 +1439,15 @@ impl BoardConfig {
         Ok(())
     }
 
-    /// Weighted element spawn table in canonical element order.
-    pub fn spawn_table(&self) -> Result<([u32; 6], u32), ConfigError> {
-        let mut table = [0u32; 6];
+    /// Weighted spawn table in the canonical order for the bundle's board capability.
+    pub(super) fn spawn_table(
+        &self,
+        shared_jewel_rng: bool,
+    ) -> Result<([u32; TileKind::SHARED.len()], u32), ConfigError> {
+        if let Some(functional) = &self.functional_tiles {
+            return functional.spawn_table(shared_jewel_rng);
+        }
+        let mut table = [0u32; TileKind::SHARED.len()];
         for weight in &self.spawn_weights {
             table[parse_element(&weight.element)?.index()] = weight.weight;
         }
@@ -954,7 +1462,7 @@ impl BoardConfig {
     }
 
     fn to_value(&self) -> Value {
-        list([
+        let mut fields = vec![
             Value::List(
                 self.spawn_weights
                     .iter()
@@ -968,18 +1476,44 @@ impl BoardConfig {
             ),
             Value::Text(dead_board_name(self.dead_board_policy).into()),
             Value::Uint(u64::from(self.generation_attempts)),
-        ])
+        ];
+        if let Some(InitialBoardPolicy::Constructive) = self.initial_board_policy {
+            fields.push(Value::Text("constructive".into()));
+        }
+        if let Some(functional) = &self.functional_tiles {
+            fields.push(functional.to_value());
+        }
+        Value::List(fields)
     }
 }
 
 impl PartyConfig {
-    fn validate(&self) -> Result<(), ConfigError> {
+    fn validate(&self, schema_version: u32) -> Result<(), ConfigError> {
+        let valid_rounds = match (schema_version, self.max_rounds) {
+            (
+                V3_SCHEMA_VERSION
+                | ADVANCED_SCHEMA_VERSION
+                | SHARED_RNG_SCHEMA_VERSION
+                | CAMPAIGN_ROUTE_SCHEMA_VERSION,
+                None,
+            ) => true,
+            (SHARED_RNG_SCHEMA_VERSION | CAMPAIGN_ROUTE_SCHEMA_VERSION, Some(_)) => false,
+            (_, Some(rounds)) => (1..=1_000).contains(&rounds),
+            _ => false,
+        };
+        let valid_timeout = if matches!(
+            schema_version,
+            SHARED_RNG_SCHEMA_VERSION | CAMPAIGN_ROUTE_SCHEMA_VERSION
+        ) {
+            self.turn_timeout_ms == 15_000
+        } else {
+            (1_000..=300_000).contains(&self.turn_timeout_ms)
+        };
         if usize::from(self.seats) != crate::arena8::coop::SEATS
-            || self.max_rounds == 0
-            || self.max_rounds > 1_000
+            || !valid_rounds
             || self.max_cascades == 0
             || self.max_cascades > MAX_CASCADE_LIMIT
-            || self.turn_timeout_ms < 1_000
+            || !valid_timeout
         {
             return Err(ConfigError::Party);
         }
@@ -989,7 +1523,8 @@ impl PartyConfig {
     fn to_value(&self) -> Value {
         list([
             Value::Uint(u64::from(self.seats)),
-            Value::Uint(u64::from(self.max_rounds)),
+            self.max_rounds
+                .map_or(Value::Null, |rounds| Value::Uint(u64::from(rounds))),
             Value::Uint(u64::from(self.max_cascades)),
             Value::Uint(u64::from(self.turn_timeout_ms)),
         ])
@@ -1117,20 +1652,49 @@ impl MultiplierConfig {
         Ok(())
     }
 
+    fn validate_functional(&self, shared_jewel_rng: bool) -> Result<(), ConfigError> {
+        // Bound the integer precision of shared-board sampling. Historical
+        // schedules retain their original accepted range and encoding.
+        const MAX_SHARED_MULTIPLIER_BUDGET: u32 = 8_000_000;
+        let mut previous = (0, 0);
+        for (tier, weights) in self.weights() {
+            if (tier == 1 && weights != (1_000, 1_000))
+                || weights.0 <= previous.0
+                || weights.1 <= previous.1
+                || weights.1 > 100_000
+            {
+                return Err(ConfigError::MultiplierSchedule);
+            }
+            previous = weights;
+        }
+        for stage in &self.schedule {
+            let budget = self.weight_budget(stage.from)?;
+            if shared_jewel_rng && budget > MAX_SHARED_MULTIPLIER_BUDGET {
+                return Err(ConfigError::MultiplierSchedule);
+            }
+        }
+        Ok(())
+    }
+
     /// Authored damage contribution of an existing tile multiplier.
     pub fn damage_weight(&self, multiplier: u8) -> Result<u32, ConfigError> {
-        self.weights()
-            .get(&multiplier)
-            .map(|weights| weights.0)
+        self.configured_tier(multiplier)
+            .map(|tier| tier.damage_weight_pm)
             .ok_or(ConfigError::MultiplierSchedule)
     }
 
     /// Authored resource contribution of an existing tile multiplier.
     pub fn resource_weight(&self, multiplier: u8) -> Result<u32, ConfigError> {
-        self.weights()
-            .get(&multiplier)
-            .map(|weights| weights.1)
+        self.configured_tier(multiplier)
+            .map(|tier| tier.resource_weight_pm)
             .ok_or(ConfigError::MultiplierSchedule)
+    }
+
+    fn configured_tier(&self, multiplier: u8) -> Option<&MultiplierTier> {
+        self.schedule
+            .iter()
+            .flat_map(|stage| &stage.tiers)
+            .find(|tier| tier.multiplier == multiplier)
     }
 
     fn weights(&self) -> BTreeMap<u8, (u32, u32)> {
@@ -1297,7 +1861,16 @@ impl ElementProfile {
 }
 
 impl BossConfig {
-    fn validate(&self, elements: [&ElementProfile; 6]) -> Result<(), ConfigError> {
+    pub(super) fn solo_profile(&self, solo: &SoloBossConfig) -> Self {
+        let mut profile = self.clone();
+        profile.max_hp = solo.max_hp;
+        profile.attack_model.base_damage = solo.base_damage;
+        profile.attack_model.per_round_damage = solo.per_round_damage;
+        profile.attack_model.minimum_damage = solo.minimum_damage;
+        profile
+    }
+
+    pub(super) fn validate(&self, elements: [&ElementProfile; 6]) -> Result<(), ConfigError> {
         let element = parse_element(&self.element)?;
         if self.id.is_empty()
             || self.name.is_empty()
@@ -1330,7 +1903,24 @@ impl BossConfig {
             return Err(ConfigError::BossPhase);
         }
         self.attack_model.validate()?;
+        if let Some([first, second]) = &self.form_skills {
+            if first.id == second.id {
+                return Err(ConfigError::Boss);
+            }
+            for skill in [first, second] {
+                if !stable_id(&skill.id) || !(1..=8).contains(&skill.telegraph_turns) {
+                    return Err(ConfigError::Boss);
+                }
+                skill.attack_model.validate()?;
+            }
+        }
         Ok(())
+    }
+
+    pub fn form_skill(&self, phase: u8) -> Option<&BossFormSkill> {
+        self.form_skills
+            .as_ref()?
+            .get(usize::from(phase.checked_sub(1)?))
     }
 
     pub fn element(&self) -> Result<Element, ConfigError> {
@@ -1361,7 +1951,7 @@ impl BossConfig {
             .ok_or(ConfigError::Arithmetic)
     }
 
-    fn to_value(&self) -> Value {
+    pub(super) fn to_value(&self) -> Value {
         let mut fields = vec![
             Value::Text(self.id.clone()),
             Value::Text(self.name.clone()),
@@ -1399,6 +1989,24 @@ impl BossConfig {
         if let Some(required) = &self.required_map_clear {
             // Append only when authored to preserve existing published digests.
             fields.push(Value::Text(required.clone()));
+        }
+        if let Some(solo) = &self.solo {
+            fields.push(solo.to_value());
+        }
+        if let Some(regular) = &self.regular {
+            fields.push(regular.to_value());
+        }
+        if let Some(skills) = &self.form_skills {
+            fields.push(list([
+                Value::Text("form-skills".into()),
+                list(skills.iter().map(|skill| {
+                    list([
+                        Value::Text(skill.id.clone()),
+                        skill.attack_model.to_value(),
+                        Value::Uint(skill.telegraph_turns.into()),
+                    ])
+                })),
+            ]));
         }
         Value::List(fields)
     }
@@ -1701,6 +2309,75 @@ impl PetConfig {
         ]
     }
 
+    /// Index of the active evolutionary form, zero-based, or None for the
+    /// base roster entry. Forms are validated to be ordered by unlock level.
+    pub fn form_index(&self, level: u8) -> Option<usize> {
+        let mut active = None;
+        for (index, form) in self.forms.iter().enumerate() {
+            if level < form.unlock_level {
+                break;
+            }
+            active = Some(index);
+        }
+        active
+    }
+
+    /// Zero for the base form and 1..=3 for the published evolutionary forms.
+    pub fn form_stage(&self, level: u8) -> u8 {
+        self.form_index(level)
+            .map_or(0, |index| u8::try_from(index + 1).unwrap_or(u8::MAX))
+    }
+
+    pub fn form(&self, level: u8) -> Option<&PetFormConfig> {
+        self.form_index(level)
+            .and_then(|index| self.forms.get(index))
+    }
+
+    /// The authored kit for the active form. A form that does not override a
+    /// slot keeps the base binding for that slot.
+    pub fn skill_ids_for(&self, level: u8) -> [Option<&str>; 5] {
+        let base = self.skill_ids();
+        let Some(form) = self.form(level) else {
+            return base;
+        };
+        [
+            form.guard.as_deref().or(base[0]),
+            form.skill.as_deref().or(base[1]),
+            form.signature.as_deref().or(base[2]),
+            form.ultimate.as_deref().or(base[3]),
+            form.fire_zone.as_deref().or(base[4]),
+        ]
+    }
+
+    /// Every authored ability binding, base kit and form overrides included.
+    pub fn all_skill_ids(&self) -> Vec<&str> {
+        let mut ids: Vec<&str> = self.skill_ids().into_iter().flatten().collect();
+        for form in &self.forms {
+            ids.extend(
+                [
+                    form.guard.as_deref(),
+                    form.skill.as_deref(),
+                    form.signature.as_deref(),
+                    form.ultimate.as_deref(),
+                    form.fire_zone.as_deref(),
+                ]
+                .into_iter()
+                .flatten(),
+            );
+        }
+        ids.sort_unstable();
+        ids.dedup();
+        ids
+    }
+
+    /// Permille multipliers applied to the level-grown stats. The base form is
+    /// always 1.000 so existing identities keep their published totals.
+    pub fn stat_pm_for(&self, level: u8) -> (u16, u16, u16) {
+        self.form(level).map_or((1_000, 1_000, 1_000), |form| {
+            (form.health_pm, form.attack_pm, form.defense_pm)
+        })
+    }
+
     fn to_value(&self) -> Value {
         let mut fields = vec![
             Value::Text(self.id.clone()),
@@ -1736,6 +2413,37 @@ impl PetConfig {
                 Value::Int(i64::from(growth.bias_pm)),
             ]));
         }
+        if !self.forms.is_empty() {
+            fields.push(Value::List(
+                self.forms
+                    .iter()
+                    .map(|form| {
+                        list([
+                            Value::Text(form.id.clone()),
+                            Value::Uint(u64::from(form.unlock_level)),
+                            Value::Uint(u64::from(form.health_pm)),
+                            Value::Uint(u64::from(form.attack_pm)),
+                            Value::Uint(u64::from(form.defense_pm)),
+                            form.guard
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.skill
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.signature
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.ultimate
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                            form.fire_zone
+                                .as_ref()
+                                .map_or(Value::Null, |id| Value::Text(id.clone())),
+                        ])
+                    })
+                    .collect(),
+            ));
+        }
         Value::List(fields)
     }
 }
@@ -1769,7 +2477,7 @@ const fn skill_kind_name(kind: SkillKind) -> &'static str {
     }
 }
 
-const fn effect_kind_name(kind: EffectKind) -> &'static str {
+pub const fn effect_kind_name(kind: EffectKind) -> &'static str {
     match kind {
         EffectKind::Damage => "damage",
         EffectKind::DamageOverTime => "damage-over-time",
@@ -1785,7 +2493,7 @@ const fn effect_kind_name(kind: EffectKind) -> &'static str {
     }
 }
 
-const fn effect_target_name(target: EffectTarget) -> &'static str {
+pub const fn effect_target_name(target: EffectTarget) -> &'static str {
     match target {
         EffectTarget::Boss => "boss",
         EffectTarget::SelfActor => "self-actor",

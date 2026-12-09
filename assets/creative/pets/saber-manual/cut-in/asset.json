@@ -1,0 +1,110 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Excalibur · tranh cut-in điện ảnh",
+  "prompt": "Paint one widescreen private Excalibur Ultimate cut-in composition for the moment immediately after reveal. Frame the character waist-up at a slightly lower three-quarter camera angle with the entire visible sword and both gloves inside the frame; keep the face high-left and the sword diagonal through center. Use focused gold rim light with a dark blue edge falloff and ample negative space.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: approved isolated physical Excalibur for exact weapon construction during reveal.\nReference 3: approved fully revealed pre-charge pose and hand alignment.\nReference 4: screen-space density and room for a return to the fight; do not paint its board or HUD.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nCinematic three-quarter view from slightly below eye level, facing screen right, with restrained perspective.\n\nShow the single physical Excalibur clearly. Keep the atmosphere behind the character and sword; reserve the actual charge, beam and impact for other layers.\n\n16:9 framing. Neutral navy atmosphere only. No battlefield, board, UI, text, enemy, impact, extra weapon or watermark. Leave a safe margin around hair, sword and hands.",
+  "revision": "7033c757-6433-44d0-b934-7e5aa92a55b5",
+  "updatedAt": "2026-12-04T11:48:56.868Z",
+  "revisionHistory": [
+    {
+      "revision": "4055ffb6-0e9e-4d77-becb-4a198f386fa2",
+      "updatedAt": "2026-12-04T03:12:35.195Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "77d5fb222f5f81e3c65440451471be7c9446260a40bb98f4dba3014fb6ea6c76",
+      "catalogPromptSha256": "77d5fb222f5f81e3c65440451471be7c9446260a40bb98f4dba3014fb6ea6c76",
+      "mediaSha256": null
+    },
+    {
+      "revision": "402dd6ab-303a-49ac-a189-86fd6e0af0d5",
+      "updatedAt": "2026-12-04T03:13:17.572Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "77d5fb222f5f81e3c65440451471be7c9446260a40bb98f4dba3014fb6ea6c76",
+      "catalogPromptSha256": "77d5fb222f5f81e3c65440451471be7c9446260a40bb98f4dba3014fb6ea6c76",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
+    "aspectRatio": "16:9",
+    "resolution": "1920×1080",
+    "background": "Nền tối trung tính",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/saber-manual/standby",
+        "path": "assets/creative/pets/saber-manual/standby/image.png",
+        "label": "Standby đã duyệt",
+        "role": "Chuẩn gương mặt, giáp, góc máy, chiều cao, pivot và cách cầm kiếm ẩn.",
+        "library": true
+      },
+      {
+        "assetId": "pets/saber-manual/physical-excalibur",
+        "path": "assets/creative/pets/saber-manual/physical-excalibur/image.png",
+        "label": "Excalibur tách nền đã duyệt",
+        "role": "Khớp chính xác cán, hộ thủ và lưỡi trong pha hiện kiếm.",
+        "library": true
+      },
+      {
+        "assetId": "pets/saber-manual/ultimate-reveal",
+        "path": "assets/creative/pets/saber-manual/ultimate-reveal/image.png",
+        "label": "Tư thế mở Ultimate đã duyệt",
+        "role": "Mốc chuyển từ giấu lưỡi sang hiện Excalibur.",
+        "library": true
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Bố cục trận gốc",
+        "role": "Chỉ lấy góc, kích thước và khoảng trống giữa hai phe.",
+        "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Mặt, tay và kiếm rõ; ánh vàng có kiểm soát, chừa vùng cắt.",
+      "Không lẫn nền trận hoặc điểm va chạm."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "pets/saber-manual/standby",
+      "pets/saber-manual/physical-excalibur",
+      "pets/saber-manual/ultimate-reveal"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 16:9. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "cut-in.png",
+    "destination": "assets/creative/pets/saber-manual/cut-in/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "D",
+      "stageName": "Ultimate Excalibur",
+      "order": 11,
+      "purpose": "Tạo tranh riêng cho khoảnh khắc hiện kiếm, chừa vùng ghép hiệu ứng.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Reduce only the gold bloom at the face and gloves. Restore the original blue-and-silver costume and the approved sword, with safe clearance around all three."
+    },
+    "rejection": "Cận cảnh cắt kiếm hoặc tay, che mặt bằng glow, costume drift hoặc có HUD."
+  }
+}

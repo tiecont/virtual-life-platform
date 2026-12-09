@@ -1,0 +1,156 @@
+{
+  "image": {
+    "extension": "png",
+    "sha256": "ef2bb3df378a1e46659040392e16bb4e929cd2d403639f7dd9aef693ce80daca"
+  },
+  "uploads": [
+    {
+      "sha256": "ef2bb3df378a1e46659040392e16bb4e929cd2d403639f7dd9aef693ce80daca",
+      "file": "originals/ef2bb3df378a1e46659040392e16bb4e929cd2d403639f7dd9aef693ce80daca.png",
+      "originalName": "cinder-terraces-meshy-r01.png",
+      "provider": "Meshy MCP · nano-banana-pro",
+      "provenance": "Private Cinder Terraces R01. Meshy task 01a240f0-cfaf-7084-ab90-324aecd5bfab, 9 credits. Provider master ef2bb3df378a1e46659040392e16bb4e929cd2d403639f7dd9aef693ce80daca (1376 × 768). Transmitted prompt 2422cc5ea8e7743503b2afdba1aafafef525d97d8c9753d6ccaaa910e9276e4b. Correct volcanic identity. At 720p the board sightline crosses the mountain horizon and the two foot anchors miss level landings. Review candidate only. Requires composition correction and live encounter checks before admission.",
+      "promptSha256": "588d3c017961ac4e67ad9f582933fe5fa32828669f0020d24b0c8c05baa6c34d",
+      "catalogPromptSha256": "588d3c017961ac4e67ad9f582933fe5fa32828669f0020d24b0c8c05baa6c34d",
+      "inputVersions": {
+        "promptSha256": "588d3c017961ac4e67ad9f582933fe5fa32828669f0020d24b0c8c05baa6c34d",
+        "catalogPromptSha256": "588d3c017961ac4e67ad9f582933fe5fa32828669f0020d24b0c8c05baa6c34d",
+        "references": [
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/map-current/cinder-terraces.png",
+            "sha256": "704e3595fa9d6199cf9826f74cdfbaf180c1d45c51baf53ca2d594db43dc61d1"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/map-concepts/cinder-terraces-battle-concept.webp",
+            "sha256": "ea66cd937fc0d61a384d3101558550c373157371009e8013fba09a7c3254fe80"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/map-current/cinder-terraces.png",
+        "artifacts/asset-factory/01_REFERENCES/map-concepts/cinder-terraces-battle-concept.webp",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png"
+      ],
+      "at": "2026-12-04T12:06:05.728Z"
+    }
+  ],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending"
+  },
+  "name": "Cinder Terraces battle backdrop",
+  "prompt": "Paint an original 16:9 fixed-camera 2.5D volcanic caldera arena in luminous anime-fantasy style for Aetheria: Soulbound. Use the project overview for approximate landing proportions only, the battle concept for warm directional lighting only, and the combat master for screen-space placement only. Build the left side from broad heat-scarred basalt treads with an apricot-lit landing. Give the opposed six-horn caldera dais at right dark kiln masonry and a clean top plane with warm side light. Between them put a wide, quiet mid-value ash-stone floor. Use a pale smoky apricot sky, warm gold key light, cool slate fill and selective burgundy shadows. Localize saturated orange to embers and firing kilns. The landmarks are basalt terraces, that opposing kiln arch and the distant rocky caldera. Negative constraints: no cherry blossoms or pink foliage, marble palace, white towers, floating islands, pagodas, shrines, characters, baked effects, board, HUD, text or watermark.\n\nCATALOG DIRECTION. Use top-left origin on the 1920×1080 composition. Ally ground anchor x18% y91%, opponent ground anchor x86% y90%. Keep the board opening x32–68% y14–73% calm and matte. Keep mirrored top bars clear at x0–36% and x63–100%, y0–18%, plus status rows below to y23%. Preserve the vertical allied portrait rail at x0.5–9% y23–63% and the four card wells at x26–74% y73–98%. Keep landmarks and glare away from the rails, ground anchors and character silhouette. Light both actor landings as the focal areas with a clear key and colored fill. Keep the playable floor and center visibly lit. Use broad, quiet midtone shapes behind the board and dark values selectively in recesses. Preserve distinct value separation around the silhouettes, brighter elemental accents at the edges, and coherent shadows at both foot anchors.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Meshy Image conversation.\nAsset ID: maps/cinder-terraces-battle-backdrop\nRequirements: REQ-MAP-cinder-terraces (Cinder Terraces battle environment); REQ-MAP-SELECTION-cinder-terraces (Cinder Terraces menu and encounter crop)\nPurpose: Cinder Terraces battle backdrop — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Meshy Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/map-current/cinder-terraces.png — Cinder Terraces approved map overview: Location identity, material language and palette\n  [2] artifacts/asset-factory/01_REFERENCES/map-concepts/cinder-terraces-battle-concept.webp — Cinder Terraces battle concept: Supporting battle layout and lighting study\n  [3] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png — Approved combat master: Binding screen-space composition\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, complete painted background with no characters or UI, board safe area detail-free.\nBackground / alpha: complete painted background, no transparency\nProcessing after download: Overlay the approved composition guide; inspect both foot anchors, board and HUD at 1920x1080 and in a live 1280x720 encounter. Control competing detail locally behind the board. Verify midtones, silhouette separation and map identity. Record sha256.\nAcceptance criteria:\n  - Allied landing, board backing and Boss dais are all present in one natural composition.\n  - Both actor landing areas are visibly lit and stand apart from the floor.\n  - Board safe area is muted, lit, and free of faces, props and lettering.\n  - HUD and skill-card zones remain calm and uncluttered.\n  - Matches the approved master-combat composition and the map identity.\n  - No characters, UI, text or watermark.\nReject if: A different arena layout, a detailed or high-contrast board area, characters, UI, text, watermark, or ambient effects that cover HUD/board zones.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: cinder-terraces-battle-backdrop.png → assets/creative/maps/cinder-terraces-battle-backdrop/image.png\nPriority: P1",
+  "revision": "55ae7c03-d268-4158-bbc4-b998e3150def",
+  "updatedAt": "2026-12-04T12:06:05.728Z",
+  "revisionHistory": [
+    {
+      "revision": "d0c276cf-302f-4a8d-9423-4caf23cf58fb",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "649999d7-e097-405d-9912-1f6409939ade",
+      "updatedAt": "2026-12-01T12:30:06.439Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "88bf8b85-4b2a-4e47-ba90-0581780507f4",
+      "updatedAt": "2026-12-01T13:15:08.600Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "4d319aa9-647f-4f34-b720-ec64cd742cc0",
+      "updatedAt": "2026-12-01T13:26:20.908Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "36ad4fb52b37ba08c77c9b0eb6370f42bcce0cbd08e3ac9615e0583a91da3570",
+      "catalogPromptSha256": "36ad4fb52b37ba08c77c9b0eb6370f42bcce0cbd08e3ac9615e0583a91da3570",
+      "mediaSha256": null
+    },
+    {
+      "revision": "1842ccae-dc3d-4bcf-bc65-51f967ab1897",
+      "updatedAt": "2026-12-04T12:03:10.582Z",
+      "name": "Cinder Terraces battle backdrop",
+      "promptSha256": "588d3c017961ac4e67ad9f582933fe5fa32828669f0020d24b0c8c05baa6c34d",
+      "mediaSha256": null,
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "meta": {
+    "category": "maps",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Meshy Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete painted background, no transparency",
+    "styleLock": "Luminous Tamer · Cinder Terraces environment",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/map-current/cinder-terraces.png",
+        "label": "Cinder Terraces approved map overview",
+        "role": "Location identity, material language and palette"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/map-concepts/cinder-terraces-battle-concept.webp",
+        "label": "Cinder Terraces battle concept",
+        "role": "Supporting battle layout and lighting study"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding screen-space composition"
+      }
+    ],
+    "workflowNotes": "This plate is the same composition for solo and four-seat combat. The board is a runtime jewel grid, never painted into the plate.",
+    "checklist": [
+      "Allied landing, board backing and Boss dais are all present in one natural composition.",
+      "Both actor landing areas are visibly lit and stand apart from the floor.",
+      "Board safe area is muted, lit, and free of faces, props and lettering.",
+      "HUD and skill-card zones remain calm and uncluttered.",
+      "Matches the approved master-combat composition and the map identity.",
+      "No characters, UI, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-MAP-cinder-terraces",
+      "REQ-MAP-SELECTION-cinder-terraces"
+    ],
+    "requirement": "REQ-MAP",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, complete painted background with no characters or UI, board safe area detail-free.",
+    "processing": "Overlay the approved composition guide; inspect both foot anchors, board and HUD at 1920x1080 and in a live 1280x720 encounter. Control competing detail locally behind the board. Verify midtones, silhouette separation and map identity. Record sha256.",
+    "sourceFile": "cinder-terraces-battle-backdrop.png",
+    "destination": "assets/creative/maps/cinder-terraces-battle-backdrop/image.png",
+    "reuseJustification": null
+  }
+}

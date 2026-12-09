@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Dustrunner · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Dustrunner. A-class Bird family Pet, presentation Power Class A, Ground, avian. Base form only. Sound material: granular scrape, stone contact and settling grit.\n1. Normal attack — Anchor the Dustrunner strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [bird-ground-dustrunner-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Stone Lance [bird-ground-dustrunner-stone-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Stone Fault Line [bird-ground-dustrunner-stone-fault-line] — Give the release its own silhouette and longer accent than the primary skill. Show a fractured downward mark on the opponent (boss).\n5. Stone Continental Slam [bird-ground-dustrunner-stone-continental-slam] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / anticipation / planned / planned\nsignature / release / planned / planned\nsignature / contact / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/bird-ground-dustrunner\nRequirements: REQ-PET-bird-ground-dustrunner\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-ground-dustrunner.png (asset pets/families/bird-ground-dustrunner) — Dustrunner approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/bird-ground-dustrunner/image.wav\nPriority: P2",
+  "revision": "62781e1a-eeba-4af8-a455-59866fdb2666",
+  "updatedAt": "2026-12-03T15:48:11.732Z",
+  "revisionHistory": [
+    {
+      "revision": "3f2ba69c-0482-42b1-ad61-893bee9b83fc",
+      "updatedAt": "2026-12-03T15:44:01.796Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3c7ddb950c6d9d613e13bb20351c751d4fedda327a6b0133a64cf8ffac81696a",
+      "catalogPromptSha256": "3c7ddb950c6d9d613e13bb20351c751d4fedda327a6b0133a64cf8ffac81696a",
+      "mediaSha256": null
+    },
+    {
+      "revision": "a167b049-9f20-40ac-adbf-82f7314f00c6",
+      "updatedAt": "2026-12-03T15:47:03.092Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3c3de3ef65cb1a428b8ee13f9a775310b56fadb3ec7883c173eb23c36e4a90d7",
+      "catalogPromptSha256": "3c3de3ef65cb1a428b8ee13f9a775310b56fadb3ec7883c173eb23c36e4a90d7",
+      "mediaSha256": null
+    },
+    {
+      "revision": "fa9368cc-9e5c-4677-a896-2e9c5148c19c",
+      "updatedAt": "2026-12-03T15:47:46.597Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3c3de3ef65cb1a428b8ee13f9a775310b56fadb3ec7883c173eb23c36e4a90d7",
+      "catalogPromptSha256": "3c3de3ef65cb1a428b8ee13f9a775310b56fadb3ec7883c173eb23c36e4a90d7",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-ground-dustrunner",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-ground-dustrunner.png",
+        "sha256": "286123371dd682a5e7940a41a039fa5bec02501e2e5ced39277c6e04abf8f674",
+        "label": "Dustrunner approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-ground-dustrunner"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-ground-dustrunner"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "bird-ground-dustrunner.wav",
+    "destination": "assets/creative/sfx/pets/bird-ground-dustrunner/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

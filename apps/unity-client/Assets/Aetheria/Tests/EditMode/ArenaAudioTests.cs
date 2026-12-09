@@ -227,6 +227,9 @@ namespace Aetheria.Tests.EditMode
                 Assert.That(director.Score, Is.EqualTo(ArenaCombatScore.Boss));
                 Assert.That(director.MusicSource.clip, Is.Not.Null);
                 Assert.That(director.MusicSource.outputAudioMixerGroup, Is.Not.Null);
+                Assert.That(director.MusicSource.clip.name, Is.EqualTo("coop-boss"));
+                Assert.That(director.SetCombatScore(ArenaCombatScore.BossPhaseTwo), Is.True);
+                Assert.That(director.MusicSource.clip.name, Is.EqualTo("coop-boss-phase-2"));
                 Assert.That(director.SetCombatScore(ArenaCombatScore.None), Is.True);
                 Assert.That(director.MusicSource.clip, Is.Null);
                 Assert.That(director.SetAmbience(ArenaAmbience.None), Is.True);
@@ -246,6 +249,25 @@ namespace Aetheria.Tests.EditMode
             {
                 Object.DestroyImmediate(host);
                 ArenaAudioMixerRouter.Apply(mixer, ArenaAudioSettings.CreateTransient());
+            }
+        }
+
+
+        [Test]
+        public void EvolutionMomentPlaysTheAuthoredRewardCueOnce()
+        {
+            var host = new GameObject("evolution-cue-test");
+            try
+            {
+                var director = CreateDirector(host);
+                Assert.That(director.PlayedCueCount, Is.Zero);
+                Aetheria.PetArena.Presentation.Arena8EvolutionMoment.PlayCue();
+                Assert.That(director.PlayedCueCount, Is.EqualTo(1));
+                Assert.That(director.LastCue, Is.EqualTo(ArenaAudioCue.Reward));
+            }
+            finally
+            {
+                Object.DestroyImmediate(host);
             }
         }
 
@@ -272,6 +294,24 @@ namespace Aetheria.Tests.EditMode
             finally
             {
                 Object.DestroyImmediate(host);
+            }
+        }
+
+        [Test]
+        public void DevelopmentLibraryResolvesImportedCombatCuesAndEnvironmentLoops()
+        {
+            var library = AssetDatabase.LoadAssetAtPath<ArenaAudioLibrary>(LibraryPath);
+            foreach (var cue in new[] { ArenaAudioCue.TileMatch, ArenaAudioCue.BossWarning,
+                ArenaAudioCue.Impact, ArenaAudioCue.Victory, ArenaAudioCue.Defeat })
+            {
+                Assert.That(library.TryGetCue(cue, out var clip, out _, out _), Is.True, cue.ToString());
+                Assert.That(AssetDatabase.GetAssetPath(clip), Does.EndWith(".ogg"));
+                Assert.That(clip.samples, Is.GreaterThan(0));
+            }
+            foreach (var map in new[] { ArenaAmbience.Fire, ArenaAmbience.Water })
+            {
+                Assert.That(library.TryGetAmbience(map, out var clip, out _), Is.True, map.ToString());
+                Assert.That(clip.length, Is.GreaterThan(3f));
             }
         }
 

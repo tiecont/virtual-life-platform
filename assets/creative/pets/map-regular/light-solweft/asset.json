@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Solweft · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Solweft.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "dbe55e07-4482-46af-9dbb-e0c0a89a4bc2",
+  "updatedAt": "2026-12-03T14:10:47.269Z",
+  "revisionHistory": [
+    {
+      "revision": "bbb6da9f-e7e2-4663-9ab2-c318ff05ef45",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "3435ff29-e0c6-4717-b443-6f991d41bd5e",
+      "updatedAt": "2026-12-01T12:30:06.410Z"
+    },
+    {
+      "revision": "5d537451-ad15-4fb1-9679-ff043d11de51",
+      "updatedAt": "2026-12-01T12:30:39.980Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "1239dd1c-10ec-4eaa-8094-b37e97d9c26e",
+      "updatedAt": "2026-12-01T13:15:08.505Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "8ff350c7-5e78-4502-a5c4-19be3522d994",
+      "updatedAt": "2026-12-01T13:20:42.454Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "58abc6e39fde9c197250d5a80f70ca75af936f4af689d0379ef4890070b9c500",
+      "catalogPromptSha256": "58abc6e39fde9c197250d5a80f70ca75af936f4af689d0379ef4890070b9c500",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-light-solweft"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Solweft.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

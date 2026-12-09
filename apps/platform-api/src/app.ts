@@ -123,6 +123,7 @@ import {registerArena8} from './features/pets/modules/wave-a-arena8/presentation
 import {Arena8Service} from './features/pets/modules/wave-a-arena8/application/service';
 import {readOwnedArena8Allocation} from './features/pets/modules/wave-a-arena8/application/allocation';
 import {ARENA8_NATIVE_TICKET_KEY_ID,NativeArena8Provisioner} from './features/pets/modules/wave-a-arena8/application/native-provisioner';
+import {FunctionalSoloAllocation} from './features/pets/modules/wave-a-arena8/infrastructure/functional-allocation';
 import {NativeArena8MatchStore} from './features/pets/modules/wave-a-arena8/infrastructure/native-match-store';
 import {LocalNativeArena8Runtime} from './features/pets/modules/wave-a-arena8/infrastructure/native-runtime';
 import {registerNativeArena8} from './features/pets/modules/wave-a-arena8/presentation/native-http';
@@ -142,11 +143,18 @@ class SafeHttpErrors implements ExceptionFilter {
 Catch()(SafeHttpErrors);
 class AppModule {}
 Module({})(AppModule);
-export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connect'>, logging = false, options: { now?: () => number; logStream?: {write(message:string):void}; socialPresence?: SocialPresencePort; worlds?: WorldRuntimeOptions; safety?: SafetyRuntimeOptions; hospitality?: { staff?: HospitalityStaffPort; completionSinks?: readonly HospitalityCompletionSink[] }; events?: { organizers?: EventOrganizerPort }; progression?: { policy: unknown;correctionOperators?:readonly string[] };dating?:{eligibility?:SyntheticDatingEligibility};deadlineIdentity?:DeadlineIdentityPort;games?:{engine:GameRulesEngine;factories:readonly GameInitialFactory[]};petArenaWave1?:{enabled:boolean;entropy?:Wave1Entropy};petArtifacts?:{enabled:boolean};petArena8?:{enabled:boolean;supervisorUrl:string;supervisorToken:string};petArena8Native?:{enabled:boolean;binary:string;databaseUrl:string;role:string;caFile:string;storageKey:string;storageKeyId:string;httpsOrigin:string;certFile:string;keyFile:string};gameplayConfig?:{validator?:GameplayBundleValidator;simulator?:GameplaySimulator};coopProvisioner?:CoopMatchProvisioner } = {}) {
+export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connect'>, logging = false, options: { now?: () => number; logStream?: {write(message:string):void}; socialPresence?: SocialPresencePort; worlds?: WorldRuntimeOptions; safety?: SafetyRuntimeOptions; hospitality?: { staff?: HospitalityStaffPort; completionSinks?: readonly HospitalityCompletionSink[] }; events?: { organizers?: EventOrganizerPort }; progression?: { policy: unknown;correctionOperators?:readonly string[] };dating?:{eligibility?:SyntheticDatingEligibility};deadlineIdentity?:DeadlineIdentityPort;games?:{engine:GameRulesEngine;factories:readonly GameInitialFactory[]};petArenaWave1?:{enabled:boolean;entropy?:Wave1Entropy};petArtifacts?:{enabled:boolean};petArena8?:{enabled:boolean;supervisorUrl:string;supervisorToken:string};petArena8Native?:{enabled:boolean;privateDuel?:boolean;binary:string;databaseUrl:string;role:string;caFile:string;storageKey:string;storageKeyId:string;httpsOrigin:string;certFile:string;keyFile:string};gameplayConfig?:{validator?:GameplayBundleValidator;simulator?:GameplaySimulator};coopProvisioner?:CoopMatchProvisioner } = {}) {
   if(options.petArenaWave1?.enabled&&config.NODE_ENV==='production')throw Error('Wave 1 Pet Arena preview is local/test only');
   if(options.petArtifacts?.enabled&&config.NODE_ENV==='production')throw Error('Wave A Artifacts preview is local/test only');
   if(options.petArena8?.enabled&&config.NODE_ENV==='production')throw Error('Arena8 local integration is local/test only');
   if(options.petArena8Native?.enabled&&config.NODE_ENV==='production')throw Error('Native Arena8 allocation is local/test only');
+  if(options.petArena8Native?.privateDuel){
+    const target=new URL(config.DATABASE_URL);
+    if(!options.petArena8Native.enabled||config.NODE_ENV!=='test'||!['127.0.0.1','::1'].includes(config.HOST)
+      ||config.TRUSTED_PROXY_IP||!['127.0.0.1','localhost','[::1]'].includes(target.hostname)
+      ||!/^aetheria_soulbound_test(?:_|$)/.test(target.pathname.slice(1)))
+      throw Error('Private Pet duels require a disposable local test runtime');
+  }
   if(options.games){const target=new URL(config.DATABASE_URL);if(config.NODE_ENV!=='test'||!['127.0.0.1','localhost','[::1]'].includes(target.hostname)||!/^aetheria_soulbound_test(?:_|$)/.test(target.pathname.slice(1)))throw Error('Synthetic game rules require disposable local test runtime');}
   const safetyPolicy = await loadSafetyPolicy(options.safety?.policy,config.SAFETY_POLICY_FILE);
   const mediaClearance=await MediaClearanceGate.create(await loadMediaClearance(),[],options.now);
@@ -331,8 +339,10 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
   identity.registerDeletionOwner('coopSettlement',(account,transaction)=>coopSettlement.settleBeforeErasure(account,transaction));
   const coopSkills=new CoopSkillService(db);
   identity.registerExportOwner('coopSkillLevels',(account,transaction)=>coopSkills.exportAccount(transaction,account));
-  if(config.LOCAL_COOP_ROOMS==='1'){
-    let provisioner:CoopMatchProvisioner|undefined=options.coopProvisioner,ownedProvisioner=false;
+  const coopRoomsEnabled=config.LOCAL_COOP_ROOMS==='1';
+  const soloNativeAvailable=options.petArena8Native?.enabled===true&&!!gameplayValidator;
+  if(coopRoomsEnabled||soloNativeAvailable){
+    let provisioner:CoopMatchProvisioner|undefined=coopRoomsEnabled?options.coopProvisioner:undefined,ownedProvisioner=false;
     if(!provisioner&&config.LOCAL_COOP_NATIVE==='1'){
       const binary=config.LOCAL_ARENA8_NATIVE_BINARY,databaseUrl=config.LOCAL_ARENA8_NATIVE_DATABASE_URL;
       const role=config.LOCAL_ARENA8_NATIVE_DB_ROLE,caFile=config.LOCAL_ARENA8_NATIVE_CA_FILE;
@@ -349,7 +359,7 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
         store:new CoopMatchStore(db),admission,
         issuer:new RuntimeTicketIssuer(identity,keyId,keys.privateKey,admission.admission),
         runtime:new LocalNativeCoopRuntime({
-          binary,databaseUrl,role,caFile,storageKey,storageKeyId,
+          binary,historicalBinary:config.LOCAL_COOP_HISTORICAL_RUNTIME_BINARY,databaseUrl,role,caFile,storageKey,storageKeyId,
           publicKey:keys.publicKey.export({format:'jwk'}).x!,keyId,origin:httpsOrigin,
           certFile,keyFile,
         }),
@@ -359,8 +369,8 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
       ownedProvisioner=true;
     }
     if(provisioner)await provisioner.recover();
-    const coopRooms=new CoopRoomService(db,new CoopRoomStore(),coopSkills,provisioner);
-    registerCoopRooms(http,config,identity,coopRooms,coopSkills,options.now);
+    const coopRooms=new CoopRoomService(db,new CoopRoomStore(),coopSkills,provisioner,soloNativeAvailable);
+    registerCoopRooms(http,config,identity,coopRooms,coopSkills,options.now,!coopRoomsEnabled);
     if(ownedProvisioner&&provisioner){
       const owned=provisioner;
       http.addHook('preClose',async()=>{await owned.close();});
@@ -380,12 +390,14 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
     const provisioner=new NativeArena8Provisioner({
       ownership:(account,input)=>readOwnedArena8Allocation(db,account,input),
       matches:new NativeArena8MatchStore(db),
+      ...(gameplayValidator?{functional:new FunctionalSoloAllocation(db,coopSkills,gameplayValidator,undefined,native.privateDuel)}:{}),
       admission,
       issuer:new RuntimeTicketIssuer(
         identity,ARENA8_NATIVE_TICKET_KEY_ID,keys.privateKey,admission.admission,
       ),
       runtime:new LocalNativeArena8Runtime({
-        binary:native.binary,databaseUrl:native.databaseUrl,role:native.role,
+        binary:native.binary,historicalBinary:config.LOCAL_COOP_HISTORICAL_RUNTIME_BINARY,
+        databaseUrl:native.databaseUrl,role:native.role,
         caFile:native.caFile,publicKey:keys.publicKey.export({format:'jwk'}).x!,
         keyId:ARENA8_NATIVE_TICKET_KEY_ID,origin:native.httpsOrigin,
         storageKey:native.storageKey,storageKeyId:native.storageKeyId,
@@ -393,6 +405,7 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
       }),
       httpsOrigin:native.httpsOrigin,
     });
+    await provisioner.recover();
     registerNativeArena8(http,config,identity,provisioner,
       new Arena8Service(db,'http://127.0.0.1:1','native-settlement-only'.padEnd(32,'x')),
       true,options.now);

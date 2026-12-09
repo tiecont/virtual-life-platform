@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Prismhalo · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Prismhalo.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "d192bd96-6b11-425f-a2f9-6a49ce960f7e",
+  "updatedAt": "2026-12-03T14:10:47.291Z",
+  "revisionHistory": [
+    {
+      "revision": "1b7f0ed7-9b8c-419d-bcde-278504f0b3af",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "14478a68-7bdd-494f-9671-df00dff40e50",
+      "updatedAt": "2026-12-01T12:30:06.412Z"
+    },
+    {
+      "revision": "b08ce2ce-497c-4e45-9901-cb4bf391db43",
+      "updatedAt": "2026-12-01T12:30:39.985Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "8d541d6d-8ef8-4e09-92f5-0fee7953bd6d",
+      "updatedAt": "2026-12-01T13:15:08.512Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "e96f6395-9c5d-477c-a880-cc8796100212",
+      "updatedAt": "2026-12-01T13:20:42.454Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "a1886ef9f71ee5ab132f887c5e663c800f1932a2c7e0347283e273e639d19629",
+      "catalogPromptSha256": "a1886ef9f71ee5ab132f887c5e663c800f1932a2c7e0347283e273e639d19629",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-light-prismhalo"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Prismhalo.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

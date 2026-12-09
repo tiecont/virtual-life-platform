@@ -1403,6 +1403,33 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
+name = "pokiwar-balance-sim"
+version = "0.1.0"
+dependencies = [
+ "pokiwar-combat-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pokiwar-combat-core"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pokiwar-combat-wasm"
+version = "0.1.0"
+dependencies = [
+ "pokiwar-combat-core",
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "polyval"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

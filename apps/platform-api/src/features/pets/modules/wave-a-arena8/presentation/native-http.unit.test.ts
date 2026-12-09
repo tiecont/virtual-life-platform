@@ -42,16 +42,24 @@ async function fixture(enabled=true){
   const config=readConfig({NODE_ENV:'test',DATABASE_URL:'postgresql://fixture@127.0.0.1/aetheria_soulbound_test',SESSION_SECRET:'native-arena8-route-test-only-secret-000001'});
   const identity=identityFixture();
   const allocate=vi.fn(async()=>VIEW);
+  const evolution=vi.fn(async()=>({
+    configDigest:'ab'.repeat(32),
+    pets:[{id:'fire-coalwhisk',name:'Coalwhisk',element:'fire',forms:[
+      {id:'fire-coalwhisk-form-i',unlockLevel:20,healthPm:1060,attackPm:1080,defensePm:1040,
+        kit:{guard:null,skill:null,signature:null,ultimate:null,fireZone:null}},
+    ]}],
+  }));
   const provisioner={allocate} as unknown as NativeArena8Provisioner;
   await http.register(cookie,{secret:config.SESSION_SECRET});
-  registerNativeArena8(http,config,identity as unknown as IdentityService,provisioner,{} as never,enabled);
+  registerNativeArena8(http,config,identity as unknown as IdentityService,provisioner,{evolution} as never,enabled);
   await http.ready();
   const headers={
     origin:'http://127.0.0.1:3300',
     cookie:'city_session='+encodeURIComponent(http.signCookie(CREDENTIAL)),
     'x-csrf-token':'fixture-csrf',
   };
-  return {http,identity,allocate,headers,
+  return {http,identity,allocate,evolution,headers,
+    get:()=>http.inject({method:'GET',url:'/v1/pets/wave-a/arena8/evolution',headers}),
     post:(overrides:{headers?:Record<string,string>;payload?:unknown}={})=>http.inject({
       method:'POST',url:'/v1/pets/wave-a/arena8/native/allocate',
       headers:{...headers,...overrides.headers},
@@ -76,6 +84,20 @@ describe('native Arena8 allocation route',()=>{
         petId:'ember-cub',mapId:'cinder-terraces',encounterId:'cinder-terraces-regular',
       });
       expect(f.identity.verifyCsrf).toHaveBeenCalledWith(CREDENTIAL,'fixture-csrf');
+    }finally{await f.http.close();}
+  });
+
+  it('serves the published evolution catalog to an authenticated session only',async()=>{
+    const f=await fixture();
+    try{
+      const response=await f.get();
+      expect(response.statusCode).toBe(200);
+      expect(response.headers['cache-control']).toBe('private, no-store');
+      expect(response.json().pets[0].forms[0]).toMatchObject({unlockLevel:20,healthPm:1060});
+      expect(f.evolution).toHaveBeenCalledTimes(1);
+      const anonymous=await f.http.inject({method:'GET',url:'/v1/pets/wave-a/arena8/evolution',
+        headers:{...f.headers,cookie:''}});
+      expect(anonymous.statusCode).toBe(401);
     }finally{await f.http.close();}
   });
 

@@ -2,9 +2,11 @@ import {spawn, spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {hashRegularFile, unityDataDigest} from './private-linux-player-files.mjs';
+import {privatePetDuelBundle} from './private-pet-duel-config.mjs';
 
 const action = process.argv[2] ?? 'tests';
-if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
+if (!['prepare', 'tests', 'linux', 'linux-player-tests', 'windows-mono', 'world', 'icarus-first-playable', 'pet-duel-linux', 'pet-duel-layout'].includes(action) || process.argv.length > 3) throw Error('Unknown Unity validation action');
 const project = resolve('apps/unity-client');
 const directory = resolve('artifacts/unity', new Date().toISOString().replaceAll(/[:.]/g, '-') + '-' + randomUUID().slice(0, 8));
 await mkdir(directory, {recursive: true});
@@ -13,6 +15,30 @@ const file = resolve(directory, 'result.json');
 async function save() {
   await writeFile(file, JSON.stringify(report, null, 2) + '\n');
 }
+async function checkDuelArt() {
+  const root = process.env.AETHERIA_DUEL_ART;
+  if (!root || resolve(root) !== root)
+    throw Error('AETHERIA_DUEL_ART must be the absolute directory of the private actor intake');
+  const bundle = await privatePetDuelBundle(process.cwd());
+  const intake = JSON.parse(await readFile(resolve(root, 'duel-art.json'), 'utf8'));
+  const {petIds} = bundle.privateDuel;
+  if (!Array.isArray(intake.actors) || intake.actors.length !== petIds.length)
+    throw Error('The private build must bind exactly the published Pet pair');
+  for (const petId of petIds) {
+    const pet = bundle.pets.find(entry => entry.id === petId);
+    const actor = intake.actors.find(entry => entry.petId === petId);
+    if (pet?.powerClass !== 'b' || !actor || actor.displayName !== pet.catalog.name || typeof actor.sourceFacesRight !== 'boolean')
+      throw Error('The private build must use the canonical rank B identity for ' + petId);
+    const expected = [pet.guard, pet.skill, pet.signature, pet.ultimate].filter(Boolean).sort();
+    const moves = actor.clips.filter(clip => clip.pose === 'Skill');
+    if (moves.some(move => !Array.isArray(move.impacts) || move.impacts.length === 0))
+      throw Error('Each canonical move needs its own authored visual effect for ' + petId);
+    const actual = moves.map(move => move.skillId).sort();
+    if (JSON.stringify(expected) !== JSON.stringify(actual))
+      throw Error('The private build must bind every canonical move exactly once for ' + petId);
+  }
+}
+
 async function run(args, name) {
   const command = [process.env.UNITY_EDITOR, '-batchmode', '-nographics', '-projectPath', project, '-logFile', resolve(directory, name + '.log'), ...args];
   const code = await new Promise(ok => {
@@ -37,8 +63,8 @@ async function runPlayer(executable, args, timeoutMs) {
   });
 }
 
-// Renders the committed hub and two arena scenes from a real Linux development
-// player, walks the actual portal/return flow and verifies the captured PNGs.
+// Renders the committed hub and six arenas from a real Linux development
+// player, exercises portal interactions and verifies the captured PNGs.
 async function runWorldEvidence() {
   if (process.platform !== 'linux') throw Error('World render evidence requires a Linux workstation');
   await run(['-executeMethod', 'Aetheria.Editor.ProjectBuild.Linux', '-quit'], 'Linux');
@@ -57,8 +83,13 @@ async function runWorldEvidence() {
   if (facts.status !== 'ok') throw Error('World evidence capture reported failure: ' + facts.error);
   if (!facts.graphicsDeviceType || /Null/i.test(facts.graphicsDeviceType))
     throw Error('World evidence ran without a graphics device.');
-  const expected = ['01-central-plaza-spawn.png', '02-central-plaza-fire-portal.png',
-    '03-cinder-terraces-arena.png', '04-central-plaza-return.png', '05-tideglass-lagoon-arena.png'];
+  const arenas = [
+    ['cinder-terraces', 'CinderTerraces'], ['tideglass-lagoon', 'TideglassLagoon'],
+    ['stormcoil-fields', 'StormcoilFields'], ['lantern-necropolis', 'LanternNecropolis'],
+    ['ochre-labyrinth', 'OchreLabyrinth'], ['dawn-prism-sanctum', 'DawnPrismSanctum'],
+  ];
+  const expected = ['01-central-plaza-spawn.png', '02-central-plaza-fire-portal.png', '04-central-plaza-return.png',
+    ...arenas.map(([id]) => id + '-arena.png')];
   const byFile = new Map((facts.captures ?? []).map(capture => [capture.file, capture]));
   for (const name of expected) {
     const capture = byFile.get(name);
@@ -71,14 +102,15 @@ async function runWorldEvidence() {
     if (!capture.scene || capture.rendererCount < 50) throw Error('Rendered scene is empty: ' + name);
   }
   const scenes = new Set((facts.captures ?? []).map(capture => capture.scene));
-  for (const scene of ['CentralPlaza', 'CinderTerraces', 'TideglassLagoon'])
-    if (!scenes.has(scene)) throw Error('World evidence did not load ' + scene);
-  const boards = (facts.captures ?? []).filter(capture => capture.boardTileCount === 64);
-  if (boards.length < 2) throw Error('Both 8x8 arena boards must be rendered with 64 visible tiles.');
   const transitions = facts.transitions ?? '';
-  for (const transition of ['CentralPlaza -> CinderTerraces', 'CinderTerraces -> CentralPlaza',
-    'CentralPlaza -> TideglassLagoon'])
-    if (!transitions.includes(transition)) throw Error('World evidence missed transition: ' + transition);
+  if (!scenes.has('CentralPlaza')) throw Error('World evidence did not load Central Plaza.');
+  for (const [id, scene] of arenas) {
+    const capture = byFile.get(id + '-arena.png');
+    if (capture.scene !== scene || capture.boardTileCount !== 64)
+      throw Error('Expected a visible 64-tile arena in ' + scene);
+    for (const transition of ['CentralPlaza -> ' + scene, scene + ' -> CentralPlaza'])
+      if (!transitions.includes(transition)) throw Error('World evidence missed transition: ' + transition);
+  }
   report.worldEvidence = {
     graphicsDeviceType: facts.graphicsDeviceType,
     graphicsDeviceName: facts.graphicsDeviceName,
@@ -119,6 +151,23 @@ try {
         throw Error('Both actual Linux player blockout tests must pass without skips');
     } else if (action === 'world') {
       await runWorldEvidence();
+    } else if (action === 'pet-duel-linux' || action === 'pet-duel-layout') {
+      if (action === 'pet-duel-linux') await checkDuelArt();
+      const target = resolve(project, 'Builds/PrivateDuel');
+      const method = action === 'pet-duel-layout' ? 'ProjectBuild.PrivateDuelLinux' : 'PrivateDuelBuild.Linux';
+      await run(['-executeMethod', 'Aetheria.Editor.' + method, '-quit'], action);
+      const receipt = {revision: report.sourceRevision, mode: action === 'pet-duel-layout' ? 'layout-only' : 'private-pet-duel',
+        executableSha256: await hashRegularFile(resolve(target, 'Aetheria')),
+        dataPackageSha256: await unityDataDigest(resolve(target, 'Aetheria_Data'))};
+      if (action === 'pet-duel-linux') {
+        const intake = resolve(process.env.AETHERIA_DUEL_ART, 'duel-art.json');
+        receipt.artManifestSha256 = await hashRegularFile(intake);
+        receipt.petIds = JSON.parse(await readFile(intake, 'utf8')).actors.map(a => a.petId);
+      }
+      await writeFile(resolve(target, 'assembly.json'), JSON.stringify(receipt, null, 2) + '\n');
+    } else if (action === 'icarus-first-playable') {
+      process.env.AETHERIA_ICARUS_BUILD_REVISION = report.sourceRevision;
+      await run(['-executeMethod', 'Aetheria.Editor.IcarusFirstPlayableBuild.Linux', '-quit'], action);
     } else if (action !== 'prepare') {
       const method = action === 'linux' ? 'Linux' : 'WindowsMono';
       await run(['-executeMethod', 'Aetheria.Editor.ProjectBuild.' + method, '-quit'], action);

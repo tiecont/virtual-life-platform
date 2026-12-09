@@ -1,0 +1,88 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Ochre Labyrinth · Terracotta guard",
+  "prompt": "Delivery cue REQ-SFX-MAP-ochre-labyrinth-TERRACOTTA-GUARD. Play once on the committed terracotta guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a clay brace with a short hollow ring. Transient: 0 ms clay clack. Duration: 220–320 ms. Layers: clay clack, hollow ring, dust settle. Decay: quick 200 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ochre-labyrinth/terracotta-guard\nRequirements: REQ-SFX-MAP-ochre-labyrinth-TERRACOTTA-GUARD\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 220–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ochre-labyrinth/terracotta-guard/image.wav\nPriority: P2",
+  "revision": "3aedd330-185a-462a-8600-3eaa6252285b",
+  "updatedAt": "2026-12-03T15:34:48.318Z",
+  "revisionHistory": [
+    {
+      "revision": "5bf5d9d5-8436-4c08-b2e1-972fab4ece28",
+      "updatedAt": "2026-12-01T12:30:06.493Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "db600b15-d474-4f1f-86ff-ebc77e1b5e23",
+      "updatedAt": "2026-12-01T13:15:08.655Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "18744f15-1a25-4340-a12b-af072ae07cf3",
+      "updatedAt": "2026-12-01T13:26:20.944Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "351e10c9397cde62933a435e28d171cc44cb7ee25114351a147a03c9104fe9f5",
+      "catalogPromptSha256": "351e10c9397cde62933a435e28d171cc44cb7ee25114351a147a03c9104fe9f5",
+      "mediaSha256": null
+    },
+    {
+      "revision": "d9974c8f-871b-4339-9bef-02449bcd1d0b",
+      "updatedAt": "2026-12-01T15:13:59.220Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "7169026ebc8e37b4d4a7efc556888705ecbd1faa414b7b3816d08b09c1eb2b25",
+      "catalogPromptSha256": "7169026ebc8e37b4d4a7efc556888705ecbd1faa414b7b3816d08b09c1eb2b25",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "220–320 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-MAP-ochre-labyrinth-TERRACOTTA-GUARD"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "terracotta-guard.wav",
+    "destination": "assets/creative/sfx/ochre-labyrinth/terracotta-guard/image.wav",
+    "reuseJustification": null
+  }
+}

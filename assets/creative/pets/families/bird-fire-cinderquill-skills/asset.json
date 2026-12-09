@@ -1,0 +1,94 @@
+{
+  "name": "Cinderquill skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID bird-fire-cinderquill, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard bird-fire-cinderquill-guard (Fire Cinderquill Guard) — bird-fire-cinderquill-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill bird-fire-cinderquill-ember-lance (Fire Cinderquill Ember Lance) — bird-fire-cinderquill-ember-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature bird-fire-cinderquill-ember-solar-flare (Fire Cinderquill Ember Solar Flare) — bird-fire-cinderquill-ember-solar-flare (shield on allies: a hollow protective shell around each affected ally); bottom-right Ultimate bird-fire-cinderquill-blazing-descent (Fire Cinderquill Blazing Descent) — bird-fire-cinderquill-blazing-descent (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/bird-fire-cinderquill-skills\nRequirements: REQ-SKILL-bird-fire-cinderquill-guard (Fire Cinderquill Guard); REQ-SKILL-bird-fire-cinderquill-ember-lance (Fire Cinderquill Ember Lance); REQ-SKILL-bird-fire-cinderquill-ember-solar-flare (Fire Cinderquill Ember Solar Flare); REQ-SKILL-bird-fire-cinderquill-blazing-descent (Fire Cinderquill Blazing Descent)\nPurpose: Cinderquill skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-fire-cinderquill.png (asset pets/families/bird-fire-cinderquill) — Cinderquill approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-fire-cinderquill\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard bird-fire-cinderquill-guard; top-right Skill bird-fire-cinderquill-ember-lance; bottom-left Signature bird-fire-cinderquill-ember-solar-flare; bottom-right Ultimate bird-fire-cinderquill-blazing-descent.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Fire palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-fire-cinderquill-skills.png → assets/creative/pets/families/bird-fire-cinderquill-skills/image.png\nPriority: P2",
+  "revision": "e0dd74e5-966b-41ae-8502-0ca6c9ae0cb5",
+  "updatedAt": "2026-12-01T13:15:08.558Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "0a4d7681-15b4-470b-8a98-7b33028d5ba9",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "7de7a386-e345-4f5f-84bb-ea30261288aa",
+      "updatedAt": "2026-12-01T12:30:06.425Z"
+    },
+    {
+      "revision": "aa25aa9a-6bc7-4d7e-8d91-d4a1c4289382",
+      "updatedAt": "2026-12-01T12:30:40.005Z"
+    },
+    {
+      "revision": "8f48f96a-fc3b-40d1-9092-e650f83de465",
+      "updatedAt": "2026-12-01T12:30:43.814Z"
+    },
+    {
+      "revision": "e1483b2f-a1a6-4cff-a8af-45201bad1e1b",
+      "updatedAt": "2026-12-01T12:30:51.235Z"
+    },
+    {
+      "revision": "0eb4f796-e2e5-444a-9909-d637549b1c76",
+      "updatedAt": "2026-12-01T12:31:04.760Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
+    "palette": [
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-fire-cinderquill.png",
+        "label": "Cinderquill approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/bird-fire-cinderquill"
+      }
+    ],
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
+    "checklist": [
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard bird-fire-cinderquill-guard; top-right Skill bird-fire-cinderquill-ember-lance; bottom-left Signature bird-fire-cinderquill-ember-solar-flare; bottom-right Ultimate bird-fire-cinderquill-blazing-descent.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Fire palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-bird-fire-cinderquill-guard",
+      "REQ-SKILL-bird-fire-cinderquill-ember-lance",
+      "REQ-SKILL-bird-fire-cinderquill-ember-solar-flare",
+      "REQ-SKILL-bird-fire-cinderquill-blazing-descent"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/families/bird-fire-cinderquill"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "bird-fire-cinderquill-skills.png",
+    "destination": "assets/creative/pets/families/bird-fire-cinderquill-skills/image.png",
+    "reuseJustification": null
+  }
+}

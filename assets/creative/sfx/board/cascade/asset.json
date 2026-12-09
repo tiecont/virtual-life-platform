@@ -1,0 +1,70 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Cascade",
+  "prompt": "Delivery cue REQ-SFX-BOARD-CASCADE. Play once on the committed cascade event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a cluster of light crystal taps for a subsequent cascade step. Transient: clean immediate onset. Duration: 80–320 ms. Layers: a cluster of light crystal taps for a subsequent cascade step. Decay: short dry tail. Peak and dynamic range: -12 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board/cascade\nRequirements: REQ-SFX-BOARD-CASCADE\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 80–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/board/cascade/image.wav\nPriority: P1",
+  "revision": "045df099-fcf5-4f20-b028-c4bfc8525910",
+  "updatedAt": "2026-12-03T15:34:48.463Z",
+  "revisionHistory": [
+    {
+      "revision": "f893e702-60a2-421e-afec-d2503a62689a",
+      "updatedAt": "2026-12-01T13:41:24.601Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ca2990a10a063bb0b4659527f9998801bc72db2fe6c5c474a6eb313efd76f159",
+      "catalogPromptSha256": "ca2990a10a063bb0b4659527f9998801bc72db2fe6c5c474a6eb313efd76f159",
+      "mediaSha256": null
+    },
+    {
+      "revision": "cb5f887e-e77b-4864-8a38-6029c527e465",
+      "updatedAt": "2026-12-01T15:13:59.341Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f2efb65b7c1e504b3c4c911b709870a37666c05ec3622a708fa66eabba870a0c",
+      "catalogPromptSha256": "f2efb65b7c1e504b3c4c911b709870a37666c05ec3622a708fa66eabba870a0c",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "80–320 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-BOARD-CASCADE"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "cascade.wav",
+    "destination": "assets/creative/sfx/board/cascade/image.wav",
+    "reuseJustification": null
+  }
+}

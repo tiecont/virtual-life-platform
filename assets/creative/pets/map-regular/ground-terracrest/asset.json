@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Terracrest · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Terracrest.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "23fbc7d5-32d4-4472-86e1-85a4530b9648",
+  "updatedAt": "2026-12-03T14:10:47.115Z",
+  "revisionHistory": [
+    {
+      "revision": "5e02dc53-0dd5-4e69-b6ca-6113dbcead7d",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "c8ad6ca7-da23-4310-ba2d-8c327dabd6f5",
+      "updatedAt": "2026-12-01T12:30:06.395Z"
+    },
+    {
+      "revision": "0c31d209-87f7-4c18-af57-bb1dd320c402",
+      "updatedAt": "2026-12-01T12:30:39.940Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "9588c93a-e6f3-4f77-b280-056511af9b64",
+      "updatedAt": "2026-12-01T13:15:08.452Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "88a0c429-d5d5-4b11-baf9-ad14aeb81a8d",
+      "updatedAt": "2026-12-01T13:20:42.426Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "79f70eecc67df55d694d00fa4b328625778286bdf05ca282547a1462fa81227b",
+      "catalogPromptSha256": "79f70eecc67df55d694d00fa4b328625778286bdf05ca282547a1462fa81227b",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ground-terracrest"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Terracrest.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

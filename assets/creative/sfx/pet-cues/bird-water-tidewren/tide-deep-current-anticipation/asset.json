@@ -1,0 +1,93 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tidewren · Tide Deep Current · anticipation",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: Tide Deep Current (damage) for Tidewren, an inward gathering swell that stops just before the action, wet flick, liquid contact, sparse droplets. Transient: one legible onset. Duration: 350–800 ms. Layers: Tide Deep Current (damage) for Tidewren, an inward gathering swell that stops just before the action, wet flick, liquid contact, sparse droplets. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/bird-water-tidewren/tide-deep-current-anticipation\nRequirements: REQ-PET-bird-water-tidewren\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 350–800 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Check the accepted actor action and actual receiver in a published-ruleset fight.\n  - Trigger once: Tide Deep Current anticipation on the fresh authoritative action or its confirmed effect on boss. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/bird-water-tidewren/tide-deep-current-anticipation/image.wav\nPriority: P1",
+  "revision": "993c9be6-b797-4ab9-bfd8-f9c5eaff014c",
+  "updatedAt": "2026-12-03T15:52:21.335Z",
+  "revisionHistory": [
+    {
+      "revision": "8f1d99cb-345d-40ca-a8ac-eb7638a603a9",
+      "updatedAt": "2026-12-03T15:47:02.892Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e684637adc69caaa555065f13b81a050de3d61aebecab1570381f4e3d8aaeac7",
+      "catalogPromptSha256": "e684637adc69caaa555065f13b81a050de3d61aebecab1570381f4e3d8aaeac7",
+      "mediaSha256": null
+    },
+    {
+      "revision": "3b8f937d-6b32-43f1-9c73-e8d134d7a396",
+      "updatedAt": "2026-12-03T15:47:46.455Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e684637adc69caaa555065f13b81a050de3d61aebecab1570381f4e3d8aaeac7",
+      "catalogPromptSha256": "e684637adc69caaa555065f13b81a050de3d61aebecab1570381f4e3d8aaeac7",
+      "mediaSha256": null
+    },
+    {
+      "revision": "7a9dcd1f-12e5-44d1-879a-3f981587d47d",
+      "updatedAt": "2026-12-03T15:48:11.634Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e4b58bdd006b7d9c2162c678c1e67b01a1b314fe79f96e2a4db9cf4315a030fc",
+      "catalogPromptSha256": "e4b58bdd006b7d9c2162c678c1e67b01a1b314fe79f96e2a4db9cf4315a030fc",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "350–800 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-water-tidewren",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png",
+        "sha256": "9da40ae0715b776f1675d4c712731feb9a63103808e038a7eef02fb19de2b275",
+        "label": "Tidewren approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Check the accepted actor action and actual receiver in a published-ruleset fight.",
+      "Trigger once: Tide Deep Current anticipation on the fresh authoritative action or its confirmed effect on boss. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-water-tidewren"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-water-tidewren"
+    ],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
+    "sourceFile": "tide-deep-current-anticipation.wav",
+    "destination": "assets/creative/sfx/pet-cues/bird-water-tidewren/tide-deep-current-anticipation/image.wav",
+    "reuseJustification": null,
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

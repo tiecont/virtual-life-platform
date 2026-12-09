@@ -1,0 +1,93 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tidewren · Rain Song · application",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: Rain Song (heal) for Tidewren, a soft closing accent on the benefiting recipient, wet flick, liquid contact, sparse droplets. Transient: one legible onset. Duration: 220–450 ms. Layers: Rain Song (heal) for Tidewren, a soft closing accent on the benefiting recipient, wet flick, liquid contact, sparse droplets. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pet-cues/bird-water-tidewren/rain-song-application\nRequirements: REQ-PET-bird-water-tidewren\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 220–450 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Check the accepted actor action and actual receiver in a published-ruleset fight.\n  - Trigger once: Rain Song application on the fresh authoritative action or its confirmed effect on allies. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/pet-cues/bird-water-tidewren/rain-song-application/image.wav\nPriority: P1",
+  "revision": "4e12e9b1-be01-4419-8516-e96311cab828",
+  "updatedAt": "2026-12-03T15:52:21.329Z",
+  "revisionHistory": [
+    {
+      "revision": "afc1f597-f5a9-40dd-97ee-1f1909838771",
+      "updatedAt": "2026-12-03T15:47:02.890Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f1f0470c568bddca6e4042126fd90e15dcaf763a44d917a920fd223942d87edc",
+      "catalogPromptSha256": "f1f0470c568bddca6e4042126fd90e15dcaf763a44d917a920fd223942d87edc",
+      "mediaSha256": null
+    },
+    {
+      "revision": "acbf73f4-6537-47c3-8e33-982d3f6458cc",
+      "updatedAt": "2026-12-03T15:47:46.450Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f1f0470c568bddca6e4042126fd90e15dcaf763a44d917a920fd223942d87edc",
+      "catalogPromptSha256": "f1f0470c568bddca6e4042126fd90e15dcaf763a44d917a920fd223942d87edc",
+      "mediaSha256": null
+    },
+    {
+      "revision": "3e7f29ef-d5b9-4943-8f44-d5bd085e57c2",
+      "updatedAt": "2026-12-03T15:48:11.630Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "c59fea3c6e5f8d0517dd4a82c5aba9d21fd80bc443c51a2adef389f8c264c3dc",
+      "catalogPromptSha256": "c59fea3c6e5f8d0517dd4a82c5aba9d21fd80bc443c51a2adef389f8c264c3dc",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "220–450 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-water-tidewren",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png",
+        "sha256": "9da40ae0715b776f1675d4c712731feb9a63103808e038a7eef02fb19de2b275",
+        "label": "Tidewren approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Check the accepted actor action and actual receiver in a published-ruleset fight.",
+      "Trigger once: Rain Song application on the fresh authoritative action or its confirmed effect on allies. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-water-tidewren"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-water-tidewren"
+    ],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
+    "sourceFile": "rain-song-application.wav",
+    "destination": "assets/creative/sfx/pet-cues/bird-water-tidewren/rain-song-application/image.wav",
+    "reuseJustification": null,
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

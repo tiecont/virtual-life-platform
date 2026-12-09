@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Tidewren · battle effects by move",
+  "prompt": "Create effects-only sprites for Tidewren. A-class Bird family Pet, presentation Power Class A, Water, avian. Base form only. Visual material: narrow water ribbon, specular crest and separate splash beads.\n1. Normal attack — Anchor the Tidewren strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [bird-water-tidewren-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Tide Lance [bird-water-tidewren-tide-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Rain Song [bird-water-tidewren-rain-song] — Give the release its own silhouette and longer accent than the primary skill. Show an inward restorative bloom at the affected ally (allies).\n5. Tide Deep Current [bird-water-tidewren-tide-deep-current] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nOne row per move in that exact order. Six columns: anticipation, release, travel, contact, hold, recovery. Use empty transparent cells when the move has no travel or hold. Keep body animation on the character track.\n\nPRODUCTION CONTRACT — submit the art brief alone. Inspect pinned sources locally; external upload is outside this brief.\nAsset ID: vfx/pets/bird-water-tidewren\nRequirements: REQ-PET-bird-water-tidewren (Tidewren (water avian))\nPurpose: Tidewren · battle effects by move — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (local comparison only):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png (asset pets/families/bird-water-tidewren) — Tidewren approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-water-tidewren\nAspect ratio: 6:5 · Resolution/duration: 1536x1280\nTechnical output: Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.\nBackground / alpha: straight alpha\nProcessing after download: Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.\nAcceptance criteria:\n  - Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.\n  - Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX.\nReject if: Merged body, board or HUD artwork, an invented target, a clipped trail, or an opaque cell background.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-water-tidewren.png → assets/creative/vfx/pets/bird-water-tidewren/image.png\nPriority: P1",
+  "revision": "0914ba9c-6546-4dd9-8ac6-68e98e674eae",
+  "updatedAt": "2026-12-03T15:47:02.902Z",
+  "revisionHistory": [
+    {
+      "revision": "a5e98cdd-023b-45fd-a1d5-3b07cbb82a78",
+      "updatedAt": "2026-12-03T15:44:01.715Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0afd3bc26ef753fd95105028aa9a4b7b17fc439b47446d785aa7fa563c3bfce6",
+      "catalogPromptSha256": "0afd3bc26ef753fd95105028aa9a4b7b17fc439b47446d785aa7fa563c3bfce6",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "vfx",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "6:5",
+    "resolution": "1536x1280",
+    "background": "straight alpha",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/bird-water-tidewren",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-water-tidewren.png",
+        "sha256": "9da40ae0715b776f1675d4c712731feb9a63103808e038a7eef02fb19de2b275",
+        "label": "Tidewren approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Render the separate phases in an actual battle at 720p. Check both actor positions, visible target, clean recovery and reduced motion.",
+      "Enemy contacts require committed damage or shield absorption. Full-screen video and a flattened character plate cannot qualify as runtime VFX."
+    ],
+    "requirementIds": [
+      "REQ-PET-bird-water-tidewren"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/bird-water-tidewren"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "Straight-alpha PNG master, six 256 px columns. Export individual frames with move, phase, sequence, pivot and attachment in a slice map. Preserve the effect edge with padding.",
+    "processing": "Attach anticipation to the caster, travel between committed anchors, hostile impact to the affected Boss or opponent and support to the actual recipient. Keep board cells in their own overlay. Reduce motion to contact or support only.",
+    "sourceFile": "bird-water-tidewren.png",
+    "destination": "assets/creative/vfx/pets/bird-water-tidewren/image.png",
+    "reuseJustification": null,
+    "presentationRole": "pet-combat-vfx",
+    "referenceHandling": "local-comparison"
+  }
+}

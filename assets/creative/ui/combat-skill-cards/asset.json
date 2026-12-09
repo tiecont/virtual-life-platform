@@ -1,0 +1,373 @@
+{
+  "name": "Combat skill card kit",
+  "prompt": "Create a new Aetheria: Soulbound HUD production art sheet. Attachments 1 and 2 are approved Saber battle composition and skill-card art direction references; use them only for style and hierarchy. Create ORIGINAL lightweight square illustration frames for the four skill roles in the 64-pixel private pilot icon slot. This is a focused component pass within the combat-skill-cards catalog sheet. Render on a wide 16:9 canvas at highest native resolution with a uniform midnight-slate field. Upper row: four separate MATCHING square window frames sharing one footprint and four equal sides, with an uninterrupted empty square illustration opening occupying at least 82% of BOTH outer width AND outer height. Target 52×52 pixels of unobscured picture inside a 64×64 tile. Treat each as a delicate 3px metal picture rim. Four tiny engraved corner motifs INSIDE the rim: slate/cyan shield, blue-steel crossed blades, violet/gold lozenge, gold/pearl crown. Corner motifs must stay flush within the rim. No caps above the silhouette, no medallion in the center. Frames terminate within a common square. Under the four tiles, leave a generous horizontal clear gutter. Below the gutter, place completely independent empty full-width name bands, cost sockets, and pip strips, to be attached OUTSIDE the picture by the runtime; these never consume any area of the square icon. Bottom row: five isolated thin state rim samples in order plain, lifted, inset, desaturated, luminous. Keep the picture openings completely empty. Clean straight 9-slice runs and minimal highlight; even roomy gutters. Sheet resembles a real art-only component atlas after type and icon layers hidden. No typography, figures, calls to action, labels, captions, digits, reference pixels or publishing marks in the art. No diagrams, thumbnails, palettes, simulated checkerboard or visible measurements. Deliver the finished image.",
+  "revision": "81fc6256-5057-42a6-8f3f-d935c11f808c",
+  "updatedAt": "2026-12-03T13:53:45.515Z",
+  "image": {
+    "extension": "png",
+    "sha256": "6eec70a5fb504099f94764f4acf191c9afd1b9ae05230cfc27e848e3586ecfef"
+  },
+  "uploads": [
+    {
+      "sha256": "d50e20875e233813e4193e5898af1f64664b8ab0762d2e689cfc6a6cf5d1e64f",
+      "file": "originals/d50e20875e233813e4193e5898af1f64664b8ab0762d2e689cfc6a6cf5d1e64f.png",
+      "originalName": "combat-skill-cards.png",
+      "provider": "Meshy",
+      "provenance": "Meshy / nano-banana-pro / 01a23c0a-d98d-7059-b6c1-4a0364da699a. 9 General credits. Original private frame-kit candidate. Exact dashboard prompt and two approved reference hashes preserved.",
+      "promptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "inputVersions": {
+        "promptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "references": [
+          {
+            "assetId": "reference/combat-composition",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          },
+          {
+            "assetId": "reference/combat-skill-cards",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png",
+            "sha256": "c994450260ddb8f131369d216091d461787e7a2dbfca2dfa739a71001f23006f"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png"
+      ],
+      "at": "2026-12-03T13:18:00.751Z"
+    },
+    {
+      "sha256": "cc8cef3ccdd7e730ba6398356fdc86b5288de243e41c98d0992f123d957e754b",
+      "file": "originals/cc8cef3ccdd7e730ba6398356fdc86b5288de243e41c98d0992f123d957e754b.png",
+      "originalName": "combat-skill-cards.png",
+      "provider": "Google Gemini",
+      "provenance": "Google Gemini / Hydrogen High / Create images / e595d654ed898980/bv9o7ebv9o7ebv9o. No separate debit visible; actual credits not verified. Original private frame-kit candidate. Exact dashboard prompt and two approved reference hashes preserved.",
+      "promptSha256": "9e9eda96a7284f8c3a0f74cb8bbc60117958662b508a4758170a4f7580f0031e",
+      "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "inputVersions": {
+        "promptSha256": "9e9eda96a7284f8c3a0f74cb8bbc60117958662b508a4758170a4f7580f0031e",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "references": [
+          {
+            "assetId": "reference/combat-composition",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          },
+          {
+            "assetId": "reference/combat-skill-cards",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png",
+            "sha256": "c994450260ddb8f131369d216091d461787e7a2dbfca2dfa739a71001f23006f"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png"
+      ],
+      "at": "2026-12-03T13:31:32.275Z"
+    },
+    {
+      "sha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+      "file": "originals/4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15.png",
+      "originalName": "meshy-r3-master.png",
+      "provider": "Meshy",
+      "provenance": "Meshy / GPT Image 2 image-to-image / 01a23c1e-12ac-73d1-8bff-9d47e0be4d01. 12 credits. Both pinned inputs attached in dashboard order. Original private R3 frame candidate.",
+      "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+      "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "inputVersions": {
+        "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "references": [
+          {
+            "assetId": "reference/combat-composition",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          },
+          {
+            "assetId": "reference/combat-skill-cards",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png",
+            "sha256": "c994450260ddb8f131369d216091d461787e7a2dbfca2dfa739a71001f23006f"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png"
+      ],
+      "at": "2026-12-03T13:37:13.647Z"
+    },
+    {
+      "sha256": "6eec70a5fb504099f94764f4acf191c9afd1b9ae05230cfc27e848e3586ecfef",
+      "file": "originals/6eec70a5fb504099f94764f4acf191c9afd1b9ae05230cfc27e848e3586ecfef.png",
+      "originalName": "gemini-large-well.png",
+      "provider": "Google Gemini",
+      "provenance": "Gemini / Hydrogen High / fb8eb5deee2d633a / ywakskywakskywak. Two approved Saber inputs attached in order. Original 2752×1536. No numeric debit displayed.",
+      "promptSha256": "af43514fb751898a0c3d7a19a248880ac49bb99f572b3dc0aea5c8e09f25d98f",
+      "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "inputVersions": {
+        "promptSha256": "af43514fb751898a0c3d7a19a248880ac49bb99f572b3dc0aea5c8e09f25d98f",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "references": [
+          {
+            "assetId": "reference/combat-composition",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          },
+          {
+            "assetId": "reference/combat-skill-cards",
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png",
+            "sha256": "c994450260ddb8f131369d216091d461787e7a2dbfca2dfa739a71001f23006f"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png"
+      ],
+      "at": "2026-12-03T13:53:45.046Z"
+    }
+  ],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "f8729f19-5a6f-433a-8e69-583779de98d3",
+      "updatedAt": "2026-12-01T12:30:06.453Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "da0d9e16-a739-44dd-894d-c32ade9d0ced",
+      "updatedAt": "2026-12-01T13:15:08.607Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "d8abfde0-469d-4722-ba38-c78ab34528d7",
+      "updatedAt": "2026-12-01T13:26:20.920Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "mediaSha256": null,
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "b2d1da87-12c7-45ec-a87f-5f96be08a229",
+      "updatedAt": "2026-12-03T13:18:00.751Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "mediaSha256": "d50e20875e233813e4193e5898af1f64664b8ab0762d2e689cfc6a6cf5d1e64f",
+      "review": {
+        "status": "pending"
+      }
+    },
+    {
+      "revision": "fd0664da-b048-4e69-8f90-b36af9bb8227",
+      "updatedAt": "2026-12-03T13:18:01.815Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+      "mediaSha256": "d50e20875e233813e4193e5898af1f64664b8ab0762d2e689cfc6a6cf5d1e64f",
+      "review": {
+        "status": "rejected",
+        "note": "Kiểm tra riêng: bản Meshy 1376×768 có chữ trên bốn khung và trên các mẫu trạng thái; ô ready còn chữ “cast”. Thiếu dãy chấm hồi chiêu và vùng tên trống để đặt chữ trong game. Yêu cầu sửa theo kích thước 1920×1080. Giữ bản gốc trong lịch sử.",
+        "at": "2026-12-03T13:18:01.814Z",
+        "sha256": "d50e20875e233813e4193e5898af1f64664b8ab0762d2e689cfc6a6cf5d1e64f",
+        "promptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "inputVersions": null
+      }
+    },
+    {
+      "revision": "ee8c97ab-82d3-4dc1-b262-122decd1e160",
+      "updatedAt": "2026-12-03T13:18:02.240Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "9e9eda96a7284f8c3a0f74cb8bbc60117958662b508a4758170a4f7580f0031e",
+      "mediaSha256": "d50e20875e233813e4193e5898af1f64664b8ab0762d2e689cfc6a6cf5d1e64f",
+      "review": {
+        "status": "pending"
+      }
+    },
+    {
+      "revision": "678b65a8-8a39-434a-98e1-b8745fbcf505",
+      "updatedAt": "2026-12-03T13:31:32.275Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "9e9eda96a7284f8c3a0f74cb8bbc60117958662b508a4758170a4f7580f0031e",
+      "mediaSha256": "cc8cef3ccdd7e730ba6398356fdc86b5288de243e41c98d0992f123d957e754b",
+      "review": {
+        "status": "pending"
+      }
+    },
+    {
+      "revision": "58c36d6f-f61c-480b-9188-1d27f1b60979",
+      "updatedAt": "2026-12-03T13:32:11.997Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "9e9eda96a7284f8c3a0f74cb8bbc60117958662b508a4758170a4f7580f0031e",
+      "mediaSha256": "cc8cef3ccdd7e730ba6398356fdc86b5288de243e41c98d0992f123d957e754b",
+      "review": {
+        "status": "rejected",
+        "note": "Duyệt kỹ thuật bản riêng: đã có bốn vai trò, ô tranh/tên/chi phí trống, hàng chấm và năm mẫu trạng thái. Thân khung khoảng 550 × 680 px, alpha toàn ảnh 255, có dấu sáng bốn cánh ở lề phải dưới. Cần bốn mô-đun vuông, nguồn đáp ứng điều kiện dấu nhận diện, và kiểm tra 9-slice, độ rõ chấm cùng chữ tiếng Việt ở 720p. Giữ nguyên hai master để đối chiếu.",
+        "at": "2026-12-03T13:32:11.997Z",
+        "sha256": "cc8cef3ccdd7e730ba6398356fdc86b5288de243e41c98d0992f123d957e754b",
+        "promptSha256": "9e9eda96a7284f8c3a0f74cb8bbc60117958662b508a4758170a4f7580f0031e",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "inputVersions": null
+      }
+    },
+    {
+      "revision": "4584e949-ccc5-4034-a500-02c1f176b982",
+      "updatedAt": "2026-12-03T13:37:13.648Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+      "mediaSha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+      "review": {
+        "status": "pending"
+      }
+    },
+    {
+      "revision": "a2747a7c-6daf-44e7-a471-860627862630",
+      "updatedAt": "2026-12-03T13:37:43.233Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+      "mediaSha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+      "review": {
+        "status": "rejected",
+        "note": "Đã kiểm tra master Meshy 1536×864 tại 97 px và 93 px. Bốn crest phân biệt được, có ba ô chấm và năm trạng thái của Guard. Bề ngang khung 339–342 px, chiều cao 384–394 px. Ba tên kỹ năng Bellshade dài lấn vào ô hồi chiêu và ô chi phí chật ở mức 100. Cần nguồn vuông 1920×1080 với vùng tên tách riêng; giữ nguyên master và tám hình minh họa đang dùng.",
+        "at": "2026-12-03T13:37:43.233Z",
+        "sha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+        "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "inputVersions": null
+      }
+    },
+    {
+      "revision": "92c252ec-e30d-4952-8f6a-c95ab893e9d7",
+      "updatedAt": "2026-12-03T13:44:28.696Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+      "mediaSha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+      "review": {
+        "status": "rejected",
+        "note": "Đã kiểm tra master Meshy 1536×864 tại 97 px và 93 px. Bốn crest phân biệt được, có ba ô chấm và năm trạng thái của Guard. Bề ngang khung 339–342 px, chiều cao 384–394 px. Ba tên kỹ năng Bellshade dài lấn vào ô hồi chiêu và ô chi phí chật ở mức 100. Cần nguồn vuông 1920×1080 với vùng tên tách riêng; giữ nguyên master và tám hình minh họa đang dùng.",
+        "at": "2026-12-03T13:37:43.233Z",
+        "sha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+        "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "inputVersions": null
+      }
+    },
+    {
+      "revision": "958400cb-e7e8-4c83-b76c-af9264dddd2d",
+      "updatedAt": "2026-12-03T13:46:10.994Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+      "mediaSha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+      "review": {
+        "status": "rejected",
+        "note": "Đã kiểm tra master Meshy 1536×864 tại 97 px và 93 px. Bốn crest phân biệt được, có ba ô chấm và năm trạng thái của Guard. Bề ngang khung 339–342 px, chiều cao 384–394 px. Ba tên kỹ năng Bellshade dài lấn vào ô hồi chiêu và ô chi phí chật ở mức 100. Cần nguồn vuông 1920×1080 với vùng tên tách riêng; giữ nguyên master và tám hình minh họa đang dùng.",
+        "at": "2026-12-03T13:37:43.233Z",
+        "sha256": "4bb491f29d90846b126c762978e9a8ca748420eefe4797a8967bb934937cbc15",
+        "promptSha256": "dbdbc7fb0fe6b8a169f7ed0f74f59853164e432f40781e88caf8017a125aeba2",
+        "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+        "inputVersions": null
+      }
+    },
+    {
+      "revision": "d93d2e9d-9db2-4f49-aaca-d8ace55b1cfe",
+      "updatedAt": "2026-12-03T13:53:45.046Z",
+      "name": "Combat skill card kit",
+      "promptSha256": "af43514fb751898a0c3d7a19a248880ac49bb99f572b3dc0aea5c8e09f25d98f",
+      "mediaSha256": "6eec70a5fb504099f94764f4acf191c9afd1b9ae05230cfc27e848e3586ecfef",
+      "review": {
+        "status": "pending"
+      }
+    }
+  ],
+  "ownerComments": [
+    {
+      "id": "22f1541b-9d3f-487b-9885-566241cffdc6",
+      "text": "Mẫu Guard riêng, ảnh vuông 1024×1024 RGBA. Meshy gpt-image-2 / 01a23c23-b8a3-7647-bec0-2a9dfdda2ff0 / 12 credit. SHA-256 77263c0f409a412aadf883acdb5b680c43738edf0a3376f6268022f53f3b5259. Prompt 90fcfec7422fa7b6b94781dae6fb3ac947e61ccef2292c7cd6d9975aae3c8fbc. Đã giữ hai nguồn Saber theo đúng thứ tự. Ở 126 và 140 px, vùng tên đủ chỗ cho “Phòng thủ”; vùng giá bên trong cao 9 px, trong khi “Miễn phí” cần 15 px. Thử chi phí ở nhãn ngoài. Hồ sơ riêng: artifacts/rank-b-bellshade-20261203/card-frame-guard-module/review.json.",
+      "at": "2026-12-03T13:44:28.696Z"
+    },
+    {
+      "id": "11631bc6-5603-4f31-9892-d04b74262412",
+      "text": "Thử Guard trên trận Bellshade ở 1280×720 và chiều rộng 320 px. Khung 100 px đặt vào hàng 44 px che chữ. Dành riêng hàng 64 px cho khung thì nhãn giá, trạng thái và nút Chi tiết đều nằm đúng vị trí. Hình Pet còn khoảng 24 px; cần cải thiện độ rõ và thử cả bốn vai trò trước khi dùng trong game. Trận giữ nguyên phiên bản 1 khi đọc thẻ. Hồ sơ cards-qa/guard-study-reserved/live-cyjKYu/ghost-bellshade-vi/study.json.",
+      "at": "2026-12-03T13:46:10.994Z"
+    }
+  ],
+  "review": {
+    "status": "rejected",
+    "note": "Bốn vùng minh họa chừa 370×370 px trong mô-đun 520 px. Khi hiển thị ở 64 px, mỗi hình có 45,5 px. Hàng giá và hồi chiêu tách khỏi tranh. Master đầy đủ có dấu Gemini ở góc phải dưới. Giữ nguyên master làm bằng chứng kích thước và yêu cầu nguồn nghệ thuật đáp ứng điều kiện dùng trong game.",
+    "at": "2026-12-03T13:53:45.515Z",
+    "sha256": "6eec70a5fb504099f94764f4acf191c9afd1b9ae05230cfc27e848e3586ecfef",
+    "promptSha256": "af43514fb751898a0c3d7a19a248880ac49bb99f572b3dc0aea5c8e09f25d98f",
+    "catalogPromptSha256": "6cd3f3a9f984fc9d098cecb911aacfdd119d6c7b178ec731a0d892675ae4d593",
+    "inputVersions": null
+  },
+  "meta": {
+    "category": "ui",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "complete UI field as described, alpha-friendly edges",
+    "styleLock": "Luminous Tamer · Midnight Prism UI",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Approved combat master",
+        "role": "Binding combat composition. For menu screens use trim, palette and visual hierarchy only.",
+        "assetId": "reference/combat-composition"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png",
+        "label": "Owner-approved skill card sheet",
+        "role": "Card frame and state language",
+        "assetId": "reference/combat-skill-cards"
+      }
+    ],
+    "workflowNotes": "Runtime text, numbers and localisation are composed by Unity on top of these wells.",
+    "checklist": [
+      "The screen or kit matches the approved fixed composition and the documented zones.",
+      "Every runtime text, number and icon well is empty and large enough for its runtime content.",
+      "No End Turn or x1/x2 control appears in the approved primary visual.",
+      "Components read at 720p and slice cleanly.",
+      "No characters, baked labels, logos or watermark."
+    ],
+    "requirementIds": [
+      "REQ-UI-SKILL-CARDS"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [
+      "reference/combat-composition",
+      "reference/combat-skill-cards"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.",
+    "processing": "Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.",
+    "sourceFile": "combat-skill-cards.png",
+    "destination": "assets/creative/ui/combat-skill-cards/image.png",
+    "reuseJustification": null
+  },
+  "baselinePrompt": "Create a production-ready isolated illustrated skill-card kit for Aetheria: Soulbound on a uniform deep midnight-slate #131822 field. Four 1:1 card frames in a row: Guard (slate-and-cyan shield crest frame), Skill (blue-steel frame), Signature (violet-gold frame) and Ultimate (gold-and-pearl frame with a small crown socket). Each card has a large empty illustration well, a name plate well, a cost socket and a cooldown pip row. Show default, hover (lifted rim), pressed, disabled (desaturated) and ready-to-cast (active gold glow) as separate compact state callouts. Keep the illustrated-card silhouette from the approved master, with crisp bevels and a readable 320 px thumbnail. Isolated component kit on a uniform deep midnight-slate #131822 field with generous separation, clean alpha-friendly edges and no baked runtime text. Every component must 9-slice cleanly and stay legible at 720p. Negative constraints: no characters, no text, no numbers, no End Turn, no x1/x2, no watermark.\n\nCATALOG DIRECTION.  Make a modular component sheet. Preserve the geometry and relative proportions in the approved screen layout.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: ui/combat-skill-cards\nRequirements: REQ-UI-SKILL-CARDS (Illustrated skill cards)\nPurpose: Combat skill card kit — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png (asset reference/combat-composition) — Approved combat master: Binding combat composition. For menu screens use trim, palette and visual hierarchy only.\n  [2] artifacts/asset-factory/01_REFERENCES/owner-saber/combat_skill_cards.png (asset reference/combat-skill-cards) — Owner-approved skill card sheet: Card frame and state language\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - reference/combat-composition\n  - reference/combat-skill-cards\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, component wells empty, alpha-friendly edges, no baked runtime text or numbers.\nBackground / alpha: complete UI field as described, alpha-friendly edges\nProcessing after download: Slice each module with uniform padding and verify 9-slice and 720p legibility. Retain the provider master.\nAcceptance criteria:\n  - The screen or kit matches the approved fixed composition and the documented zones.\n  - Every runtime text, number and icon well is empty and large enough for its runtime content.\n  - No End Turn or x1/x2 control appears in the approved primary visual.\n  - Components read at 720p and slice cleanly.\n  - No characters, baked labels, logos or watermark.\nReject if: A different composition, baked text or numbers, an End Turn or x1/x2 control, unreadable components at 720p, characters or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: combat-skill-cards.png → assets/creative/ui/combat-skill-cards/image.png\nPriority: P1"
+}

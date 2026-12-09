@@ -1,0 +1,211 @@
+use serde::{Deserialize, Serialize};
+
+use crate::{BattleEventEnvelope, Board, MatchEndReason, PetConfig};
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Side {
+    Player,
+    Opponent,
+}
+
+impl Side {
+    pub const fn other(self) -> Self {
+        match self {
+            Self::Player => Self::Opponent,
+            Self::Opponent => Self::Player,
+        }
+    }
+
+    pub(crate) const fn index(self) -> usize {
+        match self {
+            Self::Player => 0,
+            Self::Opponent => 1,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[repr(u8)]
+#[serde(rename_all = "snake_case")]
+pub enum Element {
+    Metal = 0,
+    Wood = 1,
+    Water = 2,
+    Fire = 3,
+    Earth = 4,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[repr(u8)]
+#[serde(rename_all = "snake_case")]
+pub enum GemKind {
+    Sword = 0,
+    Shield = 1,
+    Mana = 2,
+    Rage = 3,
+    Elemental = 4,
+}
+
+impl GemKind {
+    pub(crate) const ALL: [Self; 5] = [
+        Self::Sword,
+        Self::Shield,
+        Self::Mana,
+        Self::Rage,
+        Self::Elemental,
+    ];
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StatusKind {
+    Burn,
+    Poison,
+    ShieldRegen,
+    AtkUp,
+    DefUp,
+    DamageReduction,
+}
+
+impl StatusKind {
+    pub(crate) const fn ticks_at_start(self) -> bool {
+        matches!(self, Self::Burn | Self::Poison | Self::ShieldRegen)
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct StatusInstance {
+    pub kind: StatusKind,
+    pub magnitude_pm: u16,
+    pub remaining_turns: u8,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct CardSlotState {
+    pub cooldown_remaining: u8,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct PetState {
+    pub stats: PetConfig,
+    pub hp: u32,
+    pub shield: u32,
+    pub mana: u16,
+    pub rage: u16,
+    pub elemental_charge: u16,
+    pub statuses: Vec<StatusInstance>,
+    pub cards: [CardSlotState; 4],
+}
+
+impl PetState {
+    pub(crate) fn new(stats: PetConfig) -> Self {
+        Self {
+            hp: stats.max_hp,
+            stats,
+            shield: 0,
+            mana: 0,
+            rage: 0,
+            elemental_charge: 0,
+            statuses: Vec::new(),
+            cards: [CardSlotState::default(); 4],
+        }
+    }
+
+    pub(crate) fn status_pm(&self, kind: StatusKind) -> u16 {
+        self.statuses
+            .iter()
+            .find(|status| status.kind == kind)
+            .map_or(0, |status| status.magnitude_pm)
+    }
+
+    pub(crate) fn refresh_status(&mut self, mut status: StatusInstance) -> StatusInstance {
+        match self
+            .statuses
+            .binary_search_by_key(&status.kind, |entry| entry.kind)
+        {
+            Ok(index) => {
+                let active = &mut self.statuses[index];
+                status.magnitude_pm = status.magnitude_pm.max(active.magnitude_pm);
+                status.remaining_turns = status.remaining_turns.max(active.remaining_turns);
+                *active = status;
+            }
+            Err(index) => self.statuses.insert(index, status),
+        }
+        status
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum MatchPhase {
+    Playing,
+    Ended {
+        winner: Option<Side>,
+        reason: MatchEndReason,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct MatchState {
+    pub board: Board,
+    pub pets: [PetState; 2],
+    pub rng_state: u64,
+    pub active_side: Side,
+    pub turn_number: u16,
+    pub extra_turn_streak: u8,
+    pub phase: MatchPhase,
+}
+
+impl MatchState {
+    pub fn pet(&self, side: Side) -> &PetState {
+        &self.pets[side.index()]
+    }
+
+    pub(crate) fn pet_mut(&mut self, side: Side) -> &mut PetState {
+        &mut self.pets[side.index()]
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum CombatAction {
+    Swap { actor: Side, from: u8, to: u8 },
+    UseCard { actor: Side, slot_index: u8 },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct TurnResolution {
+    pub next_state: MatchState,
+    pub events: Vec<BattleEventEnvelope>,
+    pub state_hash: u64,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum CombatError {
+    InvalidConfig,
+    InvalidState,
+    MatchFinished,
+    WrongActor,
+    UnknownCard,
+    CardOnCooldown,
+    InsufficientResources,
+    CardHasNoEffect,
+}
+
+impl std::fmt::Display for CombatError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(match self {
+            Self::InvalidConfig => "invalid combat configuration",
+            Self::InvalidState => "invalid match state",
+            Self::MatchFinished => "match has ended",
+            Self::WrongActor => "actor does not own the current turn",
+            Self::UnknownCard => "card slot does not exist",
+            Self::CardOnCooldown => "card is on cooldown",
+            Self::InsufficientResources => "insufficient resources to play the card",
+            Self::CardHasNoEffect => "card has no effect on this board",
+        })
+    }
+}
+
+impl std::error::Error for CombatError {}

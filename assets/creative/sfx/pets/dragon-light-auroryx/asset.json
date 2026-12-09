@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Auroryx · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Auroryx. S-class Dragon family Pet, presentation Power Class S, Light, quadruped. Base form only. Sound material: bright onset, glass-like contact and fine chime tail.\n1. Normal attack — Anchor the Auroryx strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [dragon-light-auroryx-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ray Lance [dragon-light-auroryx-ray-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Ray Prism Burst [dragon-light-auroryx-ray-prism-burst] — Give the release its own silhouette and longer accent than the primary skill. Show a hollow protective shell around each affected ally (allies).\n5. Ray Dawn Prism [dragon-light-auroryx-ray-dawn-prism] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / release / planned / planned\nsignature / application / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/dragon-light-auroryx\nRequirements: REQ-PET-dragon-light-auroryx\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-light-auroryx.png (asset pets/families/dragon-light-auroryx) — Auroryx approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/dragon-light-auroryx/image.wav\nPriority: P2",
+  "revision": "59db0cef-ef04-4007-a366-cdbbbad9133e",
+  "updatedAt": "2026-12-03T15:48:11.720Z",
+  "revisionHistory": [
+    {
+      "revision": "68e47d22-8d48-44e2-8e46-aae7362f0c99",
+      "updatedAt": "2026-12-03T15:44:01.782Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "0dc4835ed831931b496d01ede62f65cee88a81fc7a3b426c2223b56522f7385d",
+      "catalogPromptSha256": "0dc4835ed831931b496d01ede62f65cee88a81fc7a3b426c2223b56522f7385d",
+      "mediaSha256": null
+    },
+    {
+      "revision": "7bf3b0ca-6b4a-4b98-82e6-7b30dff0b39f",
+      "updatedAt": "2026-12-03T15:47:03.065Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9e625cef343e699ebd74cabae9c8a2fc1c295f75ee5407dd0cc12cb285627f64",
+      "catalogPromptSha256": "9e625cef343e699ebd74cabae9c8a2fc1c295f75ee5407dd0cc12cb285627f64",
+      "mediaSha256": null
+    },
+    {
+      "revision": "0249549d-c808-4b60-b98f-1404cc7fff75",
+      "updatedAt": "2026-12-03T15:47:46.580Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9e625cef343e699ebd74cabae9c8a2fc1c295f75ee5407dd0cc12cb285627f64",
+      "catalogPromptSha256": "9e625cef343e699ebd74cabae9c8a2fc1c295f75ee5407dd0cc12cb285627f64",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/families/dragon-light-auroryx",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-light-auroryx.png",
+        "sha256": "9998c68dd613df3a39e85e9cebdfc559684ead676fc4c55a8dab591d996a9167",
+        "label": "Auroryx approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-dragon-light-auroryx"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/dragon-light-auroryx"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "dragon-light-auroryx.wav",
+    "destination": "assets/creative/sfx/pets/dragon-light-auroryx/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}

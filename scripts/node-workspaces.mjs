@@ -7,6 +7,14 @@ export async function readNodeWorkspace(root,path) {
   try {return JSON.parse(await readFile(resolve(root,path,'package.json'),'utf8'));}
   catch(error) {
     if(error.code!=='ENOENT')throw error;
+    if (path === 'apps/asset-dashboard') {
+      // The private production utility ships directly from its standalone Dockerfile.
+      const dockerfile = await readFile(resolve(root, path, 'Dockerfile'), 'utf8');
+      const workspace = await readFile(resolve(root, 'pnpm-workspace.yaml'), 'utf8');
+      assert(workspace.includes("- '!apps/asset-dashboard'"), 'Dashboard must be excluded from the pnpm graph');
+      assert(dockerfile.includes('CMD ["node", "apps/asset-dashboard/server.mjs"]'), 'Missing standalone dashboard entrypoint');
+      return null;
+    }
     if(path==='apps/unity-client'){
       const version=await readFile(resolve(root,path,'ProjectSettings/ProjectVersion.txt'),'utf8');
       assert(/^m_EditorVersion: \d+\.\d+\.\d+f\d+$/m.test(version),'Unity application needs exact stable Editor pin');

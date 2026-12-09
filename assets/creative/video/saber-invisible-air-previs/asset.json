@@ -1,0 +1,83 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Saber · Flow · nhịp Invisible Air",
+  "prompt": "Study the Invisible Air skill. With the camera locked, gather faint white-blue pressure close to the hilt, increase compression without blocking the face, release once toward screen right and allow the air to dissipate as the body returns to low ready.\n\nReference 1: approved concealed-weapon standby for identity, battle perspective, scale and hand grip.\nReference 2: approved compressed, released and recovered body poses.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nInvisible Air conceals the entire physical blade, including its edge, tip, outline, shadow and reflection. Retain only the established grip and visible hilt. The hands must imply a continuous invisible sword axis. No gold emission, substitute blade or solid wind silhouette.\n\n16:9 framing. One silent uninterrupted timing take, roughly 5–8 seconds starting and ending on a stable pose. Leave full body and weapon clearance. Dark neutral stage, no HUD, board, enemy artwork, captions, logos, trails across the face, or camera shake.",
+  "revision": "8593eb77-74bd-4c6e-b685-ba8d3d5844ed",
+  "updatedAt": "2026-12-04T03:13:17.581Z",
+  "revisionHistory": [
+    {
+      "revision": "a00e7039-9e0a-42c4-bc48-0339fcc5afa1",
+      "updatedAt": "2026-12-04T03:12:35.199Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ce121c37c385deb81ee298361b15d3beb0cd88763710b8439e2287ae42dc9581",
+      "catalogPromptSha256": "ce121c37c385deb81ee298361b15d3beb0cd88763710b8439e2287ae42dc9581",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "video",
+    "mediaType": "video",
+    "priority": "P1",
+    "provider": "Google Flow · Image-to-Video / Frames",
+    "aspectRatio": "16:9",
+    "resolution": "1920×1080, 24 fps",
+    "background": "Nền tối trung tính",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/saber-manual/standby",
+        "path": "assets/creative/pets/saber-manual/standby/image.png",
+        "label": "Standby đã duyệt",
+        "role": "Chuẩn gương mặt, giáp, góc máy, chiều cao, pivot và cách cầm kiếm ẩn.",
+        "library": true
+      },
+      {
+        "assetId": "pets/saber-manual/invisible-air-poses",
+        "path": "assets/creative/pets/saber-manual/invisible-air-poses/image.png",
+        "label": "Tư thế Invisible Air đã duyệt",
+        "role": "Bám chuỗi dồn gió, phóng, hồi thế với lưỡi luôn ẩn.",
+        "library": true
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Đúng thứ tự nhịp và trạng thái kiếm. Danh tính, tay, tỷ lệ và hướng nhìn ổn định."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [
+      "pets/saber-manual/standby",
+      "pets/saber-manual/invisible-air-poses"
+    ],
+    "productionStatus": "optional-enhancement",
+    "outputContract": "MP4 ngang, một take liên tục, bản xuất gốc để tham chiếu nhịp.",
+    "processing": "Agent lấy mốc nhịp từ bản gốc và đối chiếu bản dựng trong game.",
+    "sourceFile": "saber-invisible-air-previs.mp4",
+    "destination": "assets/creative/video/saber-invisible-air-previs/image.mp4",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "F",
+      "stageName": "Tham chiếu chuyển động tùy chọn",
+      "order": 14,
+      "purpose": "Thử thứ tự dồn, phóng và tan gió qua một take.",
+      "assignment": "OWNER_VIDEO_GENERATION",
+      "correction": "Reshoot only the broken motion segment. Match body and hand continuity across the adjacent keyframes and recover to the supplied concealed standby without a hard cut."
+    },
+    "rejection": "Cắt cảnh sai nhịp, đổi mặt/giáp, lộ kiếm sai giai đoạn, thiếu hồi thế."
+  }
+}

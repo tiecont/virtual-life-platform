@@ -2,9 +2,28 @@ using System;
 
 namespace Aetheria.PetArena.Infrastructure
 {
+    [Serializable] public sealed class Arena8RecruitmentCatalog
+    {
+        public int configVersion;
+        public Arena8RecruitmentRoute[] routes;
+    }
+
+    [Serializable] public sealed class Arena8RecruitmentRoute
+    {
+        public string id, mapId, name, opponentPetId, prerequisiteEncounterId, mode;
+        public bool cleared, canEnterSolo, canHostCoop;
+        public int hostPointsNeeded;
+    }
+
     [Serializable] public sealed class Arena8AllocateRequest
     {
         public string requestId, petId, mapId, encounterId;
+    }
+
+    [Serializable] public sealed class Arena8FunctionalAllocateRequest
+    {
+        public string requestId, petId, mapId, encounterId;
+        public string boardRuleset = "functional";
     }
 
     [Serializable] public sealed class Arena8AllocateResponse
@@ -20,7 +39,7 @@ namespace Aetheria.PetArena.Infrastructure
     // optional ticket-scope hints and never client-selected authority.
     [Serializable] public sealed class Arena8NativeAllocation
     {
-        public string ticket, wssUrl, httpsOrigin, contentHash, bootId, matchId, expiresAt, principal;
+        public string ticket, wssUrl, httpsOrigin, contentHash, bootId, matchId, expiresAt, principal, ruleset, clientBuild;
     }
 
     [Serializable] public sealed class Arena8Allocation

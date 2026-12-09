@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Thundrel · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Thundrel.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "a123d056-75ac-4be5-b028-8657254046e9",
+  "updatedAt": "2026-12-03T14:10:47.037Z",
+  "revisionHistory": [
+    {
+      "revision": "24abf035-d8ec-4db7-9743-eecdaa8ab6aa",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "80bedcec-742f-4039-9bc4-2e621c30e603",
+      "updatedAt": "2026-12-01T12:30:06.386Z"
+    },
+    {
+      "revision": "8ac9c2d5-7600-4c6a-acde-82d1c4b74157",
+      "updatedAt": "2026-12-01T12:30:39.922Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "6dbcb535-7683-4769-85b7-391fdcd4acf7",
+      "updatedAt": "2026-12-01T13:15:08.418Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "b6d7d4b2-bc6c-4d8e-9840-f6e1dca930a2",
+      "updatedAt": "2026-12-01T13:20:42.420Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "60c8911992f0e2ceb3a4a1eb593e6c8239425e9731ce90533f65263a8bf94b47",
+      "catalogPromptSha256": "60c8911992f0e2ceb3a4a1eb593e6c8239425e9731ce90533f65263a8bf94b47",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-electric-thundrel"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Thundrel.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

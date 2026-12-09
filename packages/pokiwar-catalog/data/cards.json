@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "crimson_nova",
+      "name": "Bộc Phá Nguyên Tố",
+      "element": "fire",
+      "cost": {
+        "mana": 30,
+        "rage": 20,
+        "elemental_charge": 0
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 90,
+        "per_elemental": 18,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 30,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "aegis_ward",
+      "name": "Hộ Thuẫn Linh Giáp",
+      "element": null,
+      "cost": {
+        "mana": 25,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 120,
+        "self_status": {
+          "kind": "damage_reduction",
+          "magnitude_pm": 400,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "siphon_fang",
+      "name": "Hấp Tinh Đoạt Nộ",
+      "element": null,
+      "cost": {
+        "mana": 20,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 2,
+      "ends_turn": false,
+      "effect": {
+        "type": "resource_drain",
+        "mana_limit": 25,
+        "rage_limit": 25,
+        "transfer_pm": 500
+      }
+    },
+    {
+      "id": "prism_shift",
+      "name": "Chuyển Hóa Ngũ Hành",
+      "element": null,
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "iron_edge",
+      "name": "Kim Phong Sắc Kiếm",
+      "element": "metal",
+      "cost": {
+        "mana": 25,
+        "rage": 15,
+        "elemental_charge": 0
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 195,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 300,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "venom_bloom",
+      "name": "Độc Đằng Nở Hoa",
+      "element": "wood",
+      "cost": {
+        "mana": 30,
+        "rage": 15,
+        "elemental_charge": 0
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 75,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 35,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "tide_sanctuary",
+      "name": "Thủy Linh Hộ Giới",
+      "element": "water",
+      "cost": {
+        "mana": 25,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 80,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 135,
+          "remaining_turns": 3
+        }
+      }
+    },
+    {
+      "id": "ember_lance",
+      "name": "Hỏa Thương Xuyên Giáp",
+      "element": "fire",
+      "cost": {
+        "mana": 20,
+        "rage": 15,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 140,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 35,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "bastion_fortify",
+      "name": "Thổ Bích Kiên Thành",
+      "element": "earth",
+      "cost": {
+        "mana": 25,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 100,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 280,
+          "remaining_turns": 2
+        }
+      }
+    }
+  ]
+}

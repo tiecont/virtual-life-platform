@@ -1,0 +1,77 @@
+{
+  "name": "Lagoonarch Phase 2 awakening form",
+  "prompt": "Canonical Boss ID tideglass-lagoon-warden. Phase I committed Phase I attack uses its committed target. Phase II committed Phase II attack uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Paint Lagoonarch's Phase 2 Awakened Warden form facing left in a 4:3 studio composition on deep charcoal (#1A1E28), using the approved key art as the exact anatomical base. Preserve the exact silhouette, limb count and crown; show the transformation through the published material change: the coral crown opens and the tide rings reverse direction. Keep the glow confined to seams and the core (under 15% of the subject), preserve negative-space gaps, and keep the silhouette crisp at 512 px. Negative constraints: no human face, no held weapon, no environment, no screen-filling storm, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/tideglass-lagoon-lagoonarch-phase2\nRequirements: REQ-WARDEN-FORM-tideglass-lagoon-warden-2 (Lagoonarch Form 2)\nPurpose: Lagoonarch Phase 2 awakening form — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lagoonarch.png (asset bosses/tideglass-lagoon-lagoonarch-key-art) — Lagoonarch approved key art: Exact anatomical base; preserve silhouette, limbs and crown\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/tideglass-lagoon-lagoonarch-key-art\nAspect ratio: 4:3 · Resolution/duration: 1536x1152\nTechnical output: 1536x1152 PNG, sRGB 8-bit, one full-body view facing left, uniform #1A1E28 backdrop.\nBackground / alpha: uniform deep charcoal #1A1E28 studio backdrop\nProcessing after download: Compare the silhouette and crown with the key art at 100% and 512 px; confirm the transformation is legible without extra limbs; record the accepted sha256.\nAcceptance criteria:\n  - Same Warden identity, limb count and crown as the approved key art.\n  - The Phase 2 transformation is readable at 512 px through material and crown change, not by a colour wash.\n  - Glow stays subordinate and does not hide the silhouette.\n  - No human face, weapon, environment, text or watermark.\nReject if: A new species or silhouette, extra limbs, a full-screen effect, an environment plate, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: tideglass-lagoon-lagoonarch-phase2.png → assets/creative/bosses/tideglass-lagoon-lagoonarch-phase2/image.png\nPriority: P3",
+  "revision": "da73b451-bf50-4d69-815e-4bf40e5d41de",
+  "updatedAt": "2026-12-01T13:15:08.568Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "1ce1aada-2389-4e77-a45f-71fc8f66f5e4",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "ca072e10-b619-4058-a270-fb04bf3359bd",
+      "updatedAt": "2026-12-01T12:30:06.432Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "bosses",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "4:3",
+    "resolution": "1536x1152",
+    "background": "uniform deep charcoal #1A1E28 studio backdrop",
+    "styleLock": "Luminous Tamer · Warden Phase 2",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#141016",
+      "#F6E7B8",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lagoonarch.png",
+        "label": "Lagoonarch approved key art",
+        "role": "Exact anatomical base; preserve silhouette, limbs and crown",
+        "assetId": "bosses/tideglass-lagoon-lagoonarch-key-art"
+      }
+    ],
+    "workflowNotes": "Form II identity is presented by this plate plus the combat atlas and telegraph kit.",
+    "checklist": [
+      "Same Warden identity, limb count and crown as the approved key art.",
+      "The Phase 2 transformation is readable at 512 px through material and crown change, not by a colour wash.",
+      "Glow stays subordinate and does not hide the silhouette.",
+      "No human face, weapon, environment, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-FORM-tideglass-lagoon-warden-2"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/tideglass-lagoon-lagoonarch-key-art"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1536x1152 PNG, sRGB 8-bit, one full-body view facing left, uniform #1A1E28 backdrop.",
+    "processing": "Compare the silhouette and crown with the key art at 100% and 512 px; confirm the transformation is legible without extra limbs; record the accepted sha256.",
+    "sourceFile": "tideglass-lagoon-lagoonarch-phase2.png",
+    "destination": "assets/creative/bosses/tideglass-lagoon-lagoonarch-phase2/image.png",
+    "reuseJustification": null
+  }
+}

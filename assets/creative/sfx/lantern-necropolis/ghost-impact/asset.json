@@ -1,0 +1,88 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Lantern Necropolis · Ghost impact",
+  "prompt": "Delivery cue REQ-SFX-MAP-lantern-necropolis-GHOST-IMPACT. Play once on the committed ghost impact event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a hollow soul-flame hit with a whispery tail. Transient: soft 15 ms onset. Duration: 300–450 ms. Layers: hollow bell, airy whisper, cold shimmer. Decay: smooth 350 ms decay. Peak and dynamic range: -9 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/lantern-necropolis/ghost-impact\nRequirements: REQ-SFX-MAP-lantern-necropolis-GHOST-IMPACT\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 300–450 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/lantern-necropolis/ghost-impact/image.wav\nPriority: P2",
+  "revision": "e8830065-933b-41c3-ab9d-77ba4e0820ab",
+  "updatedAt": "2026-12-03T15:34:48.286Z",
+  "revisionHistory": [
+    {
+      "revision": "dec16ba9-0037-4032-ad04-d421f9abe788",
+      "updatedAt": "2026-12-01T12:30:06.491Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "40c1e1f8-5dc8-4e15-8a49-90258473d3db",
+      "updatedAt": "2026-12-01T13:15:08.652Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "5a6065db-4d7a-484d-a780-6f7228e79109",
+      "updatedAt": "2026-12-01T13:26:20.942Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f8698ff6c68c3e98f1a3a51aa828f6778447c88516407b70920c1049ba2c4adf",
+      "catalogPromptSha256": "f8698ff6c68c3e98f1a3a51aa828f6778447c88516407b70920c1049ba2c4adf",
+      "mediaSha256": null
+    },
+    {
+      "revision": "68bfbbe3-1941-464d-83f4-d1083c875474",
+      "updatedAt": "2026-12-01T15:13:59.192Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9a6ab362905f66eb6725367e96113fdf7cef92584bcfb1d300692ab4a699818b",
+      "catalogPromptSha256": "9a6ab362905f66eb6725367e96113fdf7cef92584bcfb1d300692ab4a699818b",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "300–450 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-MAP-lantern-necropolis-GHOST-IMPACT"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "ghost-impact.wav",
+    "destination": "assets/creative/sfx/lantern-necropolis/ghost-impact/image.wav",
+    "reuseJustification": null
+  }
+}

@@ -17,6 +17,7 @@ namespace Aetheria.PetArena.Vfx
         private ArenaAudioSettings settings;
         private AudioSource[] voices;
         private AudioSource musicSource;
+        private AudioClip privateBossScore;
         private AudioSource ambienceSource;
         private Transform audioRoot;
         private AudioClip[] cueFallbacks;
@@ -97,6 +98,8 @@ namespace Aetheria.PetArena.Vfx
         {
             library = audioLibrary;
         }
+
+        public void SetPrivateBossScore(AudioClip clip) => privateBossScore = clip;
 
         public bool ApplySettings()
         {
@@ -256,9 +259,21 @@ namespace Aetheria.PetArena.Vfx
         {
             if (value == ArenaCombatScore.None) return null;
             EnsureInitialized();
+            if (value == ArenaCombatScore.Boss && privateBossScore != null) return privateBossScore;
             if (library != null && library.TryGetMusic(value, out var overrideClip, out _) &&
                 overrideClip != null)
                 return overrideClip;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            // These local compositions have a separate owner listening and rights gate.
+            var track = value == ArenaCombatScore.Boss ? "coop-boss" :
+                value == ArenaCombatScore.BossPhaseTwo ? "coop-boss-phase-2" : null;
+            if (track != null)
+            {
+                var developmentClip = Resources.Load<AudioClip>("WaveD4/Audio/Music/" + track);
+                if (developmentClip != null) return developmentClip;
+            }
+#endif
+            if (value == ArenaCombatScore.BossPhaseTwo) return ResolveMusicClip(ArenaCombatScore.Boss);
             var index = (int)value;
             if (index < 0 || index >= musicFallbacks.Length) return null;
             if (musicFallbacks[index] == null)

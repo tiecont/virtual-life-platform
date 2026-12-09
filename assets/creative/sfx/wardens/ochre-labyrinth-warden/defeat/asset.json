@@ -1,0 +1,59 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Faultwarden · defeat",
+  "prompt": "Create an original isolated sound effect for Aetheria: Soulbound: a weighted fall and final fading accent for Faultwarden, granular scrape, stone contact and settling grit. Transient: one legible onset. Duration: 450–850 ms. Layers: a weighted fall and final fading accent for Faultwarden, granular scrape, stone contact and settling grit. Decay: clean decay to silence. Peak and dynamic range: -6 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/wardens/ochre-labyrinth-warden/defeat\nRequirements: REQ-WARDEN-ochre-labyrinth\nProduction route: Google Flow · Mondo Sónico dry SFX stem (export trial pending)\nDuration: 450–850 ms\nTechnical output: One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.\nProcessing: Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.\nAcceptance criteria:\n  - Review only on the receiving Warden in its own encounter.\n  - Trigger once: fresh authoritative defeat of this Warden. Check the phase in isolation, silence outside its envelope, mute and replay.\nReject if: A reel containing other phases, a stock sound, local synthesis, dialogue, a music bed or ambience.\nDelivery: assets/creative/sfx/wardens/ochre-labyrinth-warden/defeat/image.wav\nPriority: P2",
+  "revision": "65a7633e-73d7-404e-81d6-0c987b16787e",
+  "updatedAt": "2026-12-03T15:52:21.585Z",
+  "revisionHistory": [
+    {
+      "revision": "65670219-3a11-495a-9d71-b057f18676b8",
+      "updatedAt": "2026-12-03T15:47:03.164Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "ad4b7f03add8da5e8ba75fe5fc587ec4c0b5a1d1a537e1e2db57e2e491e97b72",
+      "catalogPromptSha256": "ad4b7f03add8da5e8ba75fe5fc587ec4c0b5a1d1a537e1e2db57e2e491e97b72",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Google Flow · Mondo Sónico dry SFX stem (export trial pending)",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "450–850 ms",
+    "styleLock": null,
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "Review only on the receiving Warden in its own encounter.",
+      "Trigger once: fresh authoritative defeat of this Warden. Check the phase in isolation, silence outside its envelope, mute and replay."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-ochre-labyrinth"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [],
+    "productionStatus": "blocked-provider-capability",
+    "outputContract": "One original dry sound in one mono 48 kHz WAV for this phase. Store its untouched provider export, job ID, digest and trim offsets. A multi-phase reel cannot satisfy this record.",
+    "processing": "Request only this event on the Mondo Sónico SFX or Foley track and export its individual stem after checking the quoted cost. Qualify the first isolated file before any batch. Use only authorized inputs. Flow video can guide timing; retained footage with clean native sound has its own audition.",
+    "sourceFile": "defeat.wav",
+    "destination": "assets/creative/sfx/wardens/ochre-labyrinth-warden/defeat/image.wav",
+    "reuseJustification": null,
+    "statusNote": "The authorized account opened Mondo Sónico with Foley, SFX and Stems controls. Verify the single-stem export, permitted inputs and run cost before production.",
+    "presentationRole": "pet-combat-single-cue"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Universal · Ultimate charge",
+  "prompt": "Delivery cue REQ-SFX-UNIVERSAL-ULTIMATE-CHARGE. Play once on the committed ultimate charge event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a rising gathering hum with accelerating sparkle. Transient: slow 40 ms onset, no hard transient. Duration: 1200–1600 ms. Layers: low rising hum, filtered noise riser, sparse high chimes. Decay: holds then cuts at the release point. Peak and dynamic range: -10 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/universal/ultimate-charge\nRequirements: REQ-SFX-UNIVERSAL-ULTIMATE-CHARGE\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 1200–1600 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/universal/ultimate-charge/image.wav\nPriority: P1",
+  "revision": "ca190bb2-ca67-40f8-83cc-bbce15c33459",
+  "updatedAt": "2026-12-03T15:34:48.161Z",
+  "revisionHistory": [
+    {
+      "revision": "generated",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "revision": "f96c8234-4ee9-402f-bf49-d9210c3bcf13",
+      "updatedAt": "2026-12-01T12:30:06.484Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "50619358-6217-4cdf-bf50-0b50d3d96ca1",
+      "updatedAt": "2026-12-01T13:15:08.645Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "58ffb9c1-95a1-4930-a07b-0593007cec52",
+      "updatedAt": "2026-12-01T13:26:20.936Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "f80b31480d5da3e28d18e516ff335eac13baede3e244f0c6c8790b18828b8fb5",
+      "catalogPromptSha256": "f80b31480d5da3e28d18e516ff335eac13baede3e244f0c6c8790b18828b8fb5",
+      "mediaSha256": null
+    },
+    {
+      "revision": "46512b84-233b-4b1a-8288-5010360d6bd7",
+      "updatedAt": "2026-12-01T15:13:59.106Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "952307285156e537e820d3909ded5b311a0eeade66c57845e52df019afb4a3fb",
+      "catalogPromptSha256": "952307285156e537e820d3909ded5b311a0eeade66c57845e52df019afb4a3fb",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "1200–1600 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-UNIVERSAL-ULTIMATE-CHARGE"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "ultimate-charge.wav",
+    "destination": "assets/creative/sfx/universal/ultimate-charge/image.wav",
+    "reuseJustification": null
+  }
+}

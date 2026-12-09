@@ -1,0 +1,75 @@
+{
+  "name": "Dawnarchon telegraph and Phase 2 signature VFX",
+  "prompt": "Canonical Boss ID dawn-prism-sanctum-warden. Phase I committed Phase I attack uses its committed target. Phase II committed Phase II attack uses up to 2 server-selected targets. Paint one reusable contact per target. Apply status marks only when the committed event applies them. The transformation changes form once and adds no attack. Paint an isolated 2-by-2 Boss telegraph and signature VFX sheet for Dawnarchon (Light Warden) on a flat pure black background (#000000) for additive Unity compositing, with wide padding and no divider lines. Cells read left-to-right, top-to-bottom: (1) Phase I ground warning — a prism-arch warning ring with facet ticks; (2) Phase II ground warning — a split-arch warning with three ray markers; (3) Phase II signature impact — a focused dawn prism star with a white-gold core; (4) transformation burst — the broken dawn arch re-aligns and the halo facets open. Use an airy perimeter at each committed target for warnings. Hold as long as the telegraph is active. At contact, play a 120 ms target accent then a 240 ms fade. Anchor transformation on the Boss at the committed phase event, 150 ms gather and 300 ms ring decay. Use additive black textures with no camera flash. Reduced motion uses a static outlined marker and a short opacity fade. Keep all HUD and board values readable. Crisp hand-painted anime-fantasy shapes, Light palette with the rare Warden accent. Negative constraints: no Warden body, no characters, no UI text, no exclamation marks, no board jewels, no divider lines, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: bosses/dawn-prism-sanctum-dawnarchon-telegraph-vfx\nRequirements: REQ-WARDEN-dawn-prism-sanctum (Dawnarchon Warden combat presentation)\nPurpose: Dawnarchon telegraph and Phase 2 signature VFX — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png (asset bosses/dawn-prism-sanctum-dawnarchon-key-art) — Dawnarchon approved key art: Material and palette authority for the effects\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/dawn-prism-sanctum-dawnarchon-key-art\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px effects on black, additive blend, no alpha channel required.\nBackground / alpha: pure black #000000 for additive blending, no alpha required\nProcessing after download: Slice four cells; verify black levels at 0; set additive/screen blend; expose duration, origin and target anchors; confirm reduced-motion substitution with a static warning icon.\nAcceptance criteria:\n  - Four independent effects in the documented order.\n  - Phase I and Phase II warnings are distinguishable by shape, not only colour.\n  - Warning effects leave the 8x8 board cells and HP bars legible.\n  - No Warden body, text, board jewels or divider lines.\nReject if: Baked Warden body, a single generic warning, a colour-only phase distinction, text, UI marks, divider lines or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: dawn-prism-sanctum-dawnarchon-telegraph-vfx.png → assets/creative/bosses/dawn-prism-sanctum-dawnarchon-telegraph-vfx/image.png\nPriority: P3",
+  "revision": "d169d514-cabb-4f9b-a4f9-c24938ff9b01",
+  "updatedAt": "2026-12-01T13:15:08.596Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "c0ab0745-2a8e-4217-9879-d9d3a6f26f9d",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "968a3e03-7951-43b8-9aac-8be172db16d9",
+      "updatedAt": "2026-12-01T12:30:06.438Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "bosses",
+    "mediaType": "image",
+    "priority": "P3",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "pure black #000000 for additive blending, no alpha required",
+    "styleLock": "Luminous Tamer · Warden telegraph VFX",
+    "palette": [
+      "#5A4726",
+      "#E9CFA0",
+      "#FFF0BE",
+      "#6FD3FF",
+      "#F6E7B8"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-dawnarchon.png",
+        "label": "Dawnarchon approved key art",
+        "role": "Material and palette authority for the effects",
+        "assetId": "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Four independent effects in the documented order.",
+      "Phase I and Phase II warnings are distinguishable by shape, not only colour.",
+      "Warning effects leave the 8x8 board cells and HP bars legible.",
+      "No Warden body, text, board jewels or divider lines."
+    ],
+    "requirementIds": [
+      "REQ-WARDEN-dawn-prism-sanctum"
+    ],
+    "requirement": "REQ-WARDEN",
+    "dependsOn": [
+      "bosses/dawn-prism-sanctum-dawnarchon-key-art"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px effects on black, additive blend, no alpha channel required.",
+    "processing": "Slice four cells; verify black levels at 0; set additive/screen blend; expose duration, origin and target anchors; confirm reduced-motion substitution with a static warning icon.",
+    "sourceFile": "dawn-prism-sanctum-dawnarchon-telegraph-vfx.png",
+    "destination": "assets/creative/bosses/dawn-prism-sanctum-dawnarchon-telegraph-vfx/image.png",
+    "reuseJustification": null
+  }
+}

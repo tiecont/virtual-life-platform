@@ -1,0 +1,78 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Coalwhisk · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Coalwhisk.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "52503736-0523-4464-b056-9f3e274da978",
+  "updatedAt": "2026-12-03T14:10:46.770Z",
+  "revisionHistory": [
+    {
+      "revision": "0ccfdb2c-9927-4c7d-afa4-633032a53e79",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "b247a182-0d0d-4335-b9e3-4aa94d44cca0",
+      "updatedAt": "2026-12-01T12:30:06.361Z"
+    },
+    {
+      "revision": "d850c57c-c66c-41ab-93eb-387786daf352",
+      "updatedAt": "2026-12-01T12:30:39.861Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "6e5307dc-eec0-468a-bf04-a557055806aa",
+      "updatedAt": "2026-12-01T13:15:08.315Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "bad997c1-4f30-4dca-8481-2fba5c9cc66b",
+      "updatedAt": "2026-12-01T13:20:42.393Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "4fbd36b9-c18e-4b03-b9c1-d75bc83d7f40",
+      "updatedAt": "2026-12-01T13:26:20.869Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "775330bd6100c66a86cd5401ea89959ffd2125575def910b08b44de865987c94",
+      "catalogPromptSha256": "775330bd6100c66a86cd5401ea89959ffd2125575def910b08b44de865987c94",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-fire-coalwhisk"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Coalwhisk.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

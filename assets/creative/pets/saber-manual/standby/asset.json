@@ -1,0 +1,250 @@
+{
+  "image": {
+    "extension": "png",
+    "sha256": "4db64cdc131a4609afcdfb53dfab8d70ed853cfdea6b4e833617e628de5b9e77"
+  },
+  "uploads": [
+    {
+      "sha256": "69690081a29809c7185366f098f57fa33cb3ff43c99f69d2acd02f389cc8f44f",
+      "file": "originals/69690081a29809c7185366f098f57fa33cb3ff43c99f69d2acd02f389cc8f44f.png",
+      "originalName": "saber-standby-meshy-r03.png",
+      "provider": "Meshy MCP · nano-banana-pro",
+      "provenance": "Standby R03, Meshy MCP nano-banana-pro, task 01a240e5-c05b-71ef-a38c-57398d5509f0. Preview only; master SHA-256 82ceff39a9ae097b74e040539e086ae6737a9b435c45892e550e2dc20791f3ec. Exact transmitted prompt SHA-256 ce4125b46f679f77d11687deac7b20239b1eb6cdca660f055f7e802d09ec224a; original and receipt retained locally. Root dashboard references pinned at initial generation; R03 edits the retained R02 master from task 01a240e3-f383-7135-a93f-4878eb534136 against the same pinned owner identity master. Local treatment is background extraction and padded framing.",
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "inputVersions": {
+        "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+        "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+        "references": [
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+            "sha256": "9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+            "sha256": "30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png"
+      ],
+      "at": "2026-12-04T11:53:39.563Z"
+    },
+    {
+      "sha256": "760777a804094f57d566762543a3e1c400cd9a96f05f3de93b005aa139d3e3d3",
+      "file": "originals/760777a804094f57d566762543a3e1c400cd9a96f05f3de93b005aa139d3e3d3.png",
+      "originalName": "saber-standby-meshy-r03-clean-alpha.png",
+      "provider": "Meshy MCP · nano-banana-pro",
+      "provenance": "Standby R03, Meshy MCP nano-banana-pro, task 01a240e5-c05b-71ef-a38c-57398d5509f0. Preview only; master SHA-256 82ceff39a9ae097b74e040539e086ae6737a9b435c45892e550e2dc20791f3ec. Exact transmitted prompt SHA-256 ce4125b46f679f77d11687deac7b20239b1eb6cdca660f055f7e802d09ec224a; original and receipt retained locally. Root dashboard references pinned at initial generation; R03 edits the retained R02 master from task 01a240e3-f383-7135-a93f-4878eb534136 against the same pinned owner identity master. Local treatment is background extraction, single-pixel matte decontamination and padded framing.",
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "inputVersions": {
+        "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+        "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+        "references": [
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+            "sha256": "9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+            "sha256": "30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png"
+      ],
+      "at": "2026-12-04T11:56:09.238Z"
+    },
+    {
+      "sha256": "4db64cdc131a4609afcdfb53dfab8d70ed853cfdea6b4e833617e628de5b9e77",
+      "file": "originals/4db64cdc131a4609afcdfb53dfab8d70ed853cfdea6b4e833617e628de5b9e77.png",
+      "originalName": "r06-review-3x4.png",
+      "provider": "Meshy MCP · gpt-image-2",
+      "provenance": "Private H1 R06 vertical planted stance. Task 01a24104-56ce-755b-9c96-ac6f74a67f6c; 12 credits. Master SHA-256 48b67a16dee2aa6473794e57f8e58a71e32776948984a9fba28763f6d9406cff. Transmitted prompt SHA-256 c87cad7f24e2f08270f5850a04aa54a04cddfae0ebfc610e252cf704272232f2. Inputs actually transmitted: provider R05 and pinned owner master. Original preserved; 3:4 framing crop for pose review. A separate blue wind review composite uses Meshy task 01a24105-93c5-733e-bc95-c3dcb6db4aa1; composite SHA-256 193311e2171c56ac184f4c11550fa30dc9e287b7eace93b0140c30f7025f6b79. Small gold ornament below guard and matte cleanup remain for review. This is a still pose source awaiting approval.",
+      "promptSha256": "2ae58b6d1defc972a452dbf6bc22cf573e70728ac5cc079c02b16212aafedb6b",
+      "catalogPromptSha256": "2ae58b6d1defc972a452dbf6bc22cf573e70728ac5cc079c02b16212aafedb6b",
+      "inputVersions": {
+        "promptSha256": "2ae58b6d1defc972a452dbf6bc22cf573e70728ac5cc079c02b16212aafedb6b",
+        "catalogPromptSha256": "2ae58b6d1defc972a452dbf6bc22cf573e70728ac5cc079c02b16212aafedb6b",
+        "references": [
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+            "sha256": "9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+            "sha256": "30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c"
+          },
+          {
+            "assetId": null,
+            "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+            "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+          }
+        ]
+      },
+      "references": [
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+        "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png"
+      ],
+      "at": "2026-12-04T12:31:08.070Z"
+    }
+  ],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending"
+  },
+  "name": "Saber · Standby giấu kiếm · master dùng cho chiến đấu",
+  "prompt": "Create one clean full-body concealed-weapon standby master for the supplied Saber artwork. Stand with both feet grounded and the near foot slightly ahead. Rest both hands naturally on the same vertical hilt in front of the torso, with relaxed shoulders and set wrists. Point the implied invisible straight blade down from the crossguard to a point on the floor between and slightly ahead of the feet. Keep the guard and grip visible and leave a clean open area below the guard for a separate cyan wind layer in the review composite. Keep hair and cape at rest and gaze toward the opponent.\n\nReference 1: exact face, hairstyle, body proportions, armor, clothing, hilt and materials; ignore its visible blade and baked gold effects.\nReference 2: battle-facing silhouette, scale and foot cadence only; ignore the visible blade and pink field.\nReference 3: fixed combat angle and actor-to-board scale only; exclude its scenery, HUD and enemy.\n\nMatch the supplied owner artwork: the exact face, eyes, blond bun and blue ribbon, blue-and-silver armored costume, fabric cuts, seam placement, body proportions and matte/metal material separation. Use compact, elegant anime-fantasy painting with a soft neutral upper-left key and modest cool fill. Preserve armor shape and color between poses.\n\nFixed side-on 2.5D battle view in three-quarter front perspective, standing on the left side of the arena and facing screen right, with no lens or camera-height changes.\n\nInvisible Air conceals the entire physical blade, including its edge, tip, outline, shadow and reflection. Retain only the established grip and visible hilt. The hands must imply a continuous invisible sword axis. No gold emission, substitute blade or solid wind silhouette.\n\n3:4 framing. Character only, straight-alpha transparent PNG. Entire hair, hands, feet, cloth and any allowed weapon fit with at least 10% empty margin at the edges. Set the common ground pivot to 50% of cell width and 88% of cell height, keep identical head scale and horizon, and leave space in the direction of the action. No scenery, floor plane, opponent, target impact, HUD, text, watermark or decorative emblems.",
+  "revision": "47d6d095-5f99-4967-8d40-1e896f59129d",
+  "updatedAt": "2026-12-04T12:31:08.070Z",
+  "revisionHistory": [
+    {
+      "revision": "5b0bca14-f501-4d41-a4cf-88d317d946f6",
+      "updatedAt": "2026-12-04T03:12:35.176Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "mediaSha256": null
+    },
+    {
+      "revision": "cbfbc7a3-c1f3-4452-873e-11794b674940",
+      "updatedAt": "2026-12-04T03:13:17.538Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "mediaSha256": null
+    },
+    {
+      "revision": "f97a6105-93f0-40c2-a669-f45af539b6c2",
+      "updatedAt": "2026-12-04T11:48:56.812Z",
+      "name": "Saber · Standby giấu kiếm · master dùng cho chiến đấu",
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "mediaSha256": null,
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "a389b456-28f5-4ad0-aa8a-fcab5b407702",
+      "updatedAt": "2026-12-04T11:53:39.563Z",
+      "name": "Saber · Standby giấu kiếm · master dùng cho chiến đấu",
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "mediaSha256": "69690081a29809c7185366f098f57fa33cb3ff43c99f69d2acd02f389cc8f44f",
+      "review": {
+        "status": "pending"
+      }
+    },
+    {
+      "revision": "7d698019-31c4-49b4-98ea-6971e6004d6a",
+      "updatedAt": "2026-12-04T11:56:09.238Z",
+      "review": {
+        "status": "pending"
+      },
+      "promptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "catalogPromptSha256": "3e6fbee17921b0ec88549ed7ea7d87dd2d9b69098d4fe3bfa4fab669692e6017",
+      "mediaSha256": "760777a804094f57d566762543a3e1c400cd9a96f05f3de93b005aa139d3e3d3"
+    },
+    {
+      "revision": "171faaae-91e1-48c8-9f55-8ab6e0c43a3e",
+      "updatedAt": "2026-12-04T12:30:02.064Z",
+      "name": "Saber · Standby giấu kiếm · master dùng cho chiến đấu",
+      "promptSha256": "2ae58b6d1defc972a452dbf6bc22cf573e70728ac5cc079c02b16212aafedb6b",
+      "mediaSha256": "760777a804094f57d566762543a3e1c400cd9a96f05f3de93b005aa139d3e3d3",
+      "review": {
+        "status": "pending"
+      }
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Meshy Image · Image-to-Image (MCP)",
+    "aspectRatio": "3:4",
+    "resolution": "1536×2048",
+    "background": "Nền trong suốt",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-master-frame.png",
+        "label": "Master của chủ dự án",
+        "role": "Định danh gương mặt, tóc, giáp, tỷ lệ và chuôi. Bỏ kiếm lộ và vệt sáng ở bản thường.",
+        "sha256": "9ebfd99040fb1e8af919bbbaf11f49898f27b97482594810ef6e38e04ad135b0"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/saber-idle.png",
+        "label": "Sheet đứng cũ",
+        "role": "Chỉ lấy góc máy, tỷ lệ và trọng tâm. Bỏ kiếm đang lộ.",
+        "sha256": "30c2c9f201fefb5b2bec814efa73b2059425e2504115545b1d70fd87c5f7a99c"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/owner-saber/master-combat.png",
+        "label": "Bố cục trận gốc",
+        "role": "Chỉ lấy góc, kích thước và khoảng trống giữa hai phe.",
+        "sha256": "6d833ceb041ba4b078073e546e82091f2c435a2c552998616f9303dc6fb7bd0b"
+      }
+    ],
+    "workflowNotes": "Đính kèm đúng thứ tự. Dùng một cuộc trò chuyện mới, sao chép prompt tiếng Anh rồi lưu bản xuất cùng tên công cụ và ID tác vụ. Duyệt nguồn trước khi làm các bước phụ thuộc.",
+    "checklist": [
+      "Khớp gương mặt, tóc, giáp, tỷ lệ và chuôi theo master.",
+      "Hai chân đặt đất, tay chồng lên chuôi thẳng và hướng mũi kiếm ẩn xuống sàn. Không vẽ cạnh, mũi hay bóng lưỡi kiếm.",
+      "Bản ghép duyệt thể hiện khí xanh quanh trục kiếm. Master nhân vật và nguồn khí giữ riêng."
+    ],
+    "requirementIds": [
+      "REQ-VFX-SABER-BENCHMARK"
+    ],
+    "requirement": "REQ-VFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Một PNG 3:4. Giữ bản xuất gốc và ranh giới từng ô nếu là sheet.",
+    "processing": "Agent kiểm tra ở kích thước chơi, giữ bản gốc và tách/pivot khi cần.",
+    "sourceFile": "standby.png",
+    "destination": "assets/creative/pets/saber-manual/standby/image.png",
+    "reuseJustification": null,
+    "saberManual": {
+      "stage": "A",
+      "stageName": "Định danh và vũ khí",
+      "order": 1,
+      "purpose": "Chốt dáng Saber chống chuôi thẳng trước người, mũi kiếm ẩn hướng xuống sàn. Duyệt luồng khí xanh ở bản ghép riêng.",
+      "assignment": "OWNER_IMAGE_GENERATION",
+      "correction": "Correct the grip: wrap fingers naturally around the same hilt, align both wrists on its axis and preserve the approved arm silhouette and pivot. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose. Change only the weapon state: conceal the physical blade, edge, tip, shadow and reflection. Keep the approved hilt, hand grip and invisible striking axis. Keep the approved face, hair, body proportions, costume, camera, scale, pivot and lighting exactly as they are. Edit only the requested region or pose."
+    },
+    "rejection": "Lộ hoặc vẽ bóng lưỡi kiếm, đổi giáp/mặt, có hào quang vàng cố định, hoặc mất silhouette."
+  }
+}

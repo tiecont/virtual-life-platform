@@ -1,0 +1,88 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "UI · Back",
+  "prompt": "Delivery cue REQ-SFX-UI-BACK. Play once on the committed back event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a muted slate click with a short falling tone. Transient: 0 ms click. Duration: 80–130 ms. Layers: slate click, short falling tone. Decay: quick 70 ms decay. Peak and dynamic range: -14 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/ui/back\nRequirements: REQ-SFX-UI-BACK\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 80–130 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/ui/back/image.wav\nPriority: P2",
+  "revision": "58bf5f97-c93f-46b2-84a9-defe200edf92",
+  "updatedAt": "2026-12-03T15:34:48.358Z",
+  "revisionHistory": [
+    {
+      "revision": "1a179cd5-3b1a-4d90-9f47-949dbef0c266",
+      "updatedAt": "2026-12-01T12:30:06.497Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "35df8a4a-75e4-476c-9d04-a96186b4f01c",
+      "updatedAt": "2026-12-01T13:15:08.658Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "43dd472a-d2be-4b7a-ab4c-e9596d452f40",
+      "updatedAt": "2026-12-01T13:26:20.947Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "841e75a5d806dfb8d3f777f604141d5a1b2140b969aa750bfe289a5e7710ff7b",
+      "catalogPromptSha256": "841e75a5d806dfb8d3f777f604141d5a1b2140b969aa750bfe289a5e7710ff7b",
+      "mediaSha256": null
+    },
+    {
+      "revision": "3954a557-6494-4f4b-aaed-4578ce5cc62a",
+      "updatedAt": "2026-12-01T15:13:59.261Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9d97784e63d88f09bf0f2b9716c40798178ffe921fe1d91110c7fd2c4f0e51a4",
+      "catalogPromptSha256": "9d97784e63d88f09bf0f2b9716c40798178ffe921fe1d91110c7fd2c4f0e51a4",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "80–130 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-UI-BACK"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "back.wav",
+    "destination": "assets/creative/sfx/ui/back/image.wav",
+    "reuseJustification": null
+  }
+}

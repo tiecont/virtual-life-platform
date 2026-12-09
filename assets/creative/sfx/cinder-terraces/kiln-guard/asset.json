@@ -1,0 +1,88 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Cinder Terraces · Kiln guard",
+  "prompt": "Delivery cue REQ-SFX-MAP-cinder-terraces-KILN-GUARD. Play once on the committed kiln guard event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a ceramic shield brace with a short kiln ring. Transient: 0 ms ceramic clack. Duration: 220–300 ms. Layers: ceramic clack, warm hum, ash settle. Decay: quick 200 ms decay. Peak and dynamic range: -8 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/cinder-terraces/kiln-guard\nRequirements: REQ-SFX-MAP-cinder-terraces-KILN-GUARD\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 220–300 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/cinder-terraces/kiln-guard/image.wav\nPriority: P1",
+  "revision": "30578629-17c8-4f8d-b620-499e27f8e5c9",
+  "updatedAt": "2026-12-03T15:34:48.231Z",
+  "revisionHistory": [
+    {
+      "revision": "bb02830c-1d70-4586-b9c7-ee8e75754246",
+      "updatedAt": "2026-12-01T12:30:06.488Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "54e4b7ed-957f-4199-a0f0-3bcf26d2266b",
+      "updatedAt": "2026-12-01T13:15:08.648Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "a82bca2a-db70-415c-938b-081f9be34bed",
+      "updatedAt": "2026-12-01T13:26:20.939Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "6705c8b1888897a08f41df20367ddf4da5978ab616f9987f7bc1041d65d8eb0f",
+      "catalogPromptSha256": "6705c8b1888897a08f41df20367ddf4da5978ab616f9987f7bc1041d65d8eb0f",
+      "mediaSha256": null
+    },
+    {
+      "revision": "ebd7018f-a2ac-4efd-a109-4ba294a1fca7",
+      "updatedAt": "2026-12-01T15:13:59.140Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e11260b7eeaa1e9e360f1d4e7f7825b7052834109cf8cf443978a6334f9be468",
+      "catalogPromptSha256": "e11260b7eeaa1e9e360f1d4e7f7825b7052834109cf8cf443978a6334f9be468",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "220–300 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-MAP-cinder-terraces-KILN-GUARD"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "kiln-guard.wav",
+    "destination": "assets/creative/sfx/cinder-terraces/kiln-guard/image.wav",
+    "reuseJustification": null
+  }
+}

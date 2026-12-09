@@ -1,0 +1,69 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Shroudlet · gallery identity required",
+  "prompt": "The review gallery has no individual identity entry for Shroudlet.\nGallery: artifacts/private-workspace/mvp-wave1/review-all.html\nBind this named Pet to an individual gallery entry before producing its artwork.\nShared morphology and prior drafts are insufficient for named identity production.",
+  "revision": "9c8757d1-1249-4eae-80db-f6c1b6d18bb8",
+  "updatedAt": "2026-12-03T14:10:47.142Z",
+  "revisionHistory": [
+    {
+      "revision": "95ab3eaf-143f-4ffb-8bb0-727ad19e3281",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "d0ad4022-1ab0-4330-b869-b36f9c69d923",
+      "updatedAt": "2026-12-01T12:30:06.399Z"
+    },
+    {
+      "revision": "1da84b7d-925a-4bd9-80a8-f9c3297d3029",
+      "updatedAt": "2026-12-01T12:30:39.949Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "2ac633d6-b4a6-4eab-a684-91d7e7f43f49",
+      "updatedAt": "2026-12-01T13:15:08.466Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "c9d80df5-fdff-4458-abf8-e1f848f62966",
+      "updatedAt": "2026-12-01T13:20:42.429Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "666eb1b4d4d413d66c3de5b18a22a7518010913e5b45f593cb511758ed0b5a93",
+      "catalogPromptSha256": "666eb1b4d4d413d66c3de5b18a22a7518010913e5b45f593cb511758ed0b5a93",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": null,
+    "productionStatus": "blocked-missing-gallery-identity",
+    "requirementIds": [
+      "REQ-PET-ghost-shroudlet"
+    ],
+    "dependsOn": [],
+    "references": [],
+    "statusNote": "The review gallery has no individual identity entry for Shroudlet.",
+    "ownerDecision": "Bind this named Pet to an individual gallery entry before producing its artwork."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "name": "Element seals and power-class crests",
+  "prompt": "Create a crisp 16:9 isolated emblem sheet on a flat deep charcoal background (#1A1E28) for Aetheria: Soulbound, arranged in two clean horizontal rows with generous padding. Top row—six original circular/faceted Element Seals readable by shape alone at 24 pixels: (1) Fire (#D8332A kiln flame petal); (2) Water (#40C9E8 curling tide drop); (3) Electric (#F2A93B sharp twin-bolt coil); (4) Ghost (#6C4BD6 bell-wisp crescent); (5) Ground (#C97A3C stepped terrace diamond); (6) Light (#FFF0BE four-point prism star). Bottom row—four escalating Power-Class Crests without text: (1) Rank B—clean chamfered teal hex shield (#7FE0D0); (2) Rank A—winged violet amethyst diamond crest (#B9A6F2); (3) Standard S—faceted warm-gold crown crest (#E9C46A); (4) Limited S—ornate pearl-ivory and white-gold double-winged prism diadem (#FFF0BE and #E9C46A). Negative constraints: no text letters, no numbers, no grid lines, no characters, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: items/element-emblems-and-rarity-crests\nRequirements: REQ-EMBLEM-ELEMENT (Element seals); REQ-EMBLEM-RARITY (Power-class crests)\nPurpose: Element seals and power-class crests — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/items/rarity_b.png — Rank B reference: Crest silhouette\n  [2] artifacts/asset-factory/01_REFERENCES/items/rarity_a.png — Rank A reference: Crest silhouette\n  [3] artifacts/asset-factory/01_REFERENCES/items/rarity_s.png — Standard S reference: Crest silhouette\n  [4] artifacts/asset-factory/01_REFERENCES/items/rarity_limited.png — Limited S reference: Crest silhouette\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, ten isolated emblems, no text or letters.\nBackground / alpha: deep charcoal #1A1E28, isolated emblems\nProcessing after download: Slice six element seals and four power-class crests; export 128 px and 48 px; verify shape-only distinction at 24 px; record sha256.\nAcceptance criteria:\n  - All six elements are distinguishable by shape at 24 px, not only by colour.\n  - The four power-class crests escalate visually from B to Limited S.\n  - No letters, numbers, text or watermark.\nReject if: Colour-only element distinction, illegible crests, letters, numbers or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: element-emblems-and-rarity-crests.png → assets/creative/items/element-emblems-and-rarity-crests/image.png\nPriority: P2",
+  "revision": "fd340c97-f7e2-44da-8993-f545f253ea73",
+  "updatedAt": "2026-12-01T13:15:08.628Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "5373511e-3cb9-4803-a6d6-4504486c8c6e",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "7dffb6c6-c383-4fcd-96fb-ee48034070d2",
+      "updatedAt": "2026-12-01T12:30:06.470Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "items",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "deep charcoal #1A1E28, isolated emblems",
+    "styleLock": "Luminous Tamer · emblem craft",
+    "palette": [
+      "#D8332A",
+      "#40C9E8",
+      "#F2A93B",
+      "#6C4BD6",
+      "#C97A3C",
+      "#FFF0BE",
+      "#7FE0D0",
+      "#B9A6F2",
+      "#E9C46A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/rarity_b.png",
+        "label": "Rank B reference",
+        "role": "Crest silhouette"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/rarity_a.png",
+        "label": "Rank A reference",
+        "role": "Crest silhouette"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/rarity_s.png",
+        "label": "Standard S reference",
+        "role": "Crest silhouette"
+      },
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/items/rarity_limited.png",
+        "label": "Limited S reference",
+        "role": "Crest silhouette"
+      }
+    ],
+    "workflowNotes": "Presentation power class is a visual badge, not a gameplay stat or acquisition rarity.",
+    "checklist": [
+      "All six elements are distinguishable by shape at 24 px, not only by colour.",
+      "The four power-class crests escalate visually from B to Limited S.",
+      "No letters, numbers, text or watermark."
+    ],
+    "requirementIds": [
+      "REQ-EMBLEM-ELEMENT",
+      "REQ-EMBLEM-RARITY"
+    ],
+    "requirement": "REQ-EMBLEM",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, ten isolated emblems, no text or letters.",
+    "processing": "Slice six element seals and four power-class crests; export 128 px and 48 px; verify shape-only distinction at 24 px; record sha256.",
+    "sourceFile": "element-emblems-and-rarity-crests.png",
+    "destination": "assets/creative/items/element-emblems-and-rarity-crests/image.png",
+    "reuseJustification": null
+  }
+}

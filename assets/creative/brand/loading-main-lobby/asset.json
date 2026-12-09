@@ -1,0 +1,72 @@
+{
+  "name": "Loading backdrop (static Main Lobby)",
+  "prompt": "Paint a calm 16:9 landscape loading screen illustration set in Static Main Lobby at first light for Aetheria: Soulbound, in gentle anime-fantasy style. Compose a low-angle eye-level vista along a warm carved limestone walkway (#EBC48A) flanked by simple carved stone balustrades, leading toward an open arched gate in the mid-distance. A single tiny luminous ember petal (#FF7A3D) drifts gently through the morning air near the left foreground toward the gate, while through the open arch a calm narrow channel reflects Tideglass Lagoon in wet blue enamel (#40C9E8) and pale mint caustic rings (#A8F2DE). Morning sunlight enters from the upper left (#FFF0BE), sculpting crisp painted silhouettes, soft gradients, and three large readable value masses with one clear focal point at the sunlit gate. Deliberately darken and quiet the bottom twenty percent of the frame into cool deep slate shadow (#131822) with smooth unornamented stone paving so runtime loading bars and tip text remain completely legible. Negative constraints: no characters, no Pets, no combat, no text, no loading bar drawn into the art, no logos, and no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: brand/loading-main-lobby\nRequirements: REQ-UI-LOADING (Loading screen)\nPurpose: Loading backdrop (static Main Lobby) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  none — this job must be generated from the prompt alone.\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  none.\nAspect ratio: 16:9 · Resolution/duration: 1920x1080\nTechnical output: 1920x1080 PNG, sRGB, clean edges, no third-party mark or watermark.\nBackground / alpha: as described, no baked UI text beyond the wordmark\nProcessing after download: Export the stated resolution plus a 720p preview; verify the wordmark reads at 480 px wide and the icon at 48 px; record sha256.\nAcceptance criteria:\n  - The mark or screen reads at its smallest runtime size.\n  - No third-party logo, no watermark and no unintended text.\n  - Palette and lighting match the Midnight Prism/Elemental direction.\nReject if: Illegible small-size mark, unintended text, third-party logo or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: loading-main-lobby.png → assets/creative/brand/loading-main-lobby/image.png\nPriority: P1",
+  "revision": "5978e892-b817-44c6-9255-309ddf63a84a",
+  "updatedAt": "2026-12-01T13:15:08.615Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "12b6ac52-fdbd-4c59-810c-fb20fbe6a2db",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "5f0a0521-5776-46d3-ab8d-b542501e8aaf",
+      "updatedAt": "2026-12-01T12:30:06.459Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "brand",
+    "mediaType": "image",
+    "priority": "P1",
+    "provider": "Gemini Image",
+    "aspectRatio": "16:9",
+    "resolution": "1920x1080",
+    "background": "as described, no baked UI text beyond the wordmark",
+    "styleLock": "Luminous Tamer · brand",
+    "palette": [
+      "#131822",
+      "#1F2735",
+      "#38BDF8",
+      "#E9C46A",
+      "#FFF0BE",
+      "#40C9E8",
+      "#B9A6F2",
+      "#4FC79A",
+      "#4A1410",
+      "#D8332A",
+      "#FF7A3D",
+      "#FFD25E"
+    ],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The mark or screen reads at its smallest runtime size.",
+      "No third-party logo, no watermark and no unintended text.",
+      "Palette and lighting match the Midnight Prism/Elemental direction."
+    ],
+    "requirementIds": [
+      "REQ-UI-LOADING"
+    ],
+    "requirement": "REQ-UI",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "1920x1080 PNG, sRGB, clean edges, no third-party mark or watermark.",
+    "processing": "Export the stated resolution plus a 720p preview; verify the wordmark reads at 480 px wide and the icon at 48 px; record sha256.",
+    "sourceFile": "loading-main-lobby.png",
+    "destination": "assets/creative/brand/loading-main-lobby/image.png",
+    "reuseJustification": null
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "Lagoonarch battle idle loop (4 frames)",
+  "prompt": "Canonical Pet ID water-lagoonarch, Form ID base. Create a clean 2-by-2 four-frame seamless battle idle loop for Lagoonarch, Warden boss, presentation Power Class S Water Pet from Tideglass Lagoon in Aetheria: Soulbound. Identity lock — attach the approved identity master and reproduce that exact individual in every cell: Preserve the approved Lagoonarch crown, body and appendages.. This is an animation of the approved master, not a new design or a generic body. Facing screen-right in three-quarter front view at a fixed battle scale. Frames read left-to-right, top-to-bottom: (1) neutral rest; (2) inhale or lift with the core rising about 2%; (3) peak breath with the crest or tail at its widest; (4) exhale returning to frame 1. Use rooted stance with short weight shifts, frond unfurl and seed-pod recoil. Each of the four 512 px cells uses the same body scale, same palette (#0C2C4A, #1B72C9, #40C9E8, #A8F2DE) and the same bottom-centre ground anchor with 8% bottom padding and 6% side padding; no limb, wing, cloth or tail may cross a cell boundary. Use a uniform chroma-key magenta background (#FF00FF) with no shadows cast onto it, no grid lines, no dividers and no frame numbers. Three-value anime-fantasy rendering, upper-left key light, silhouette readable at 128 px. Negative constraints: no attack, guard, hit or defeat pose, no new costume, no human face, no held weapon, no scenery, no text, no watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/wardens/water-lagoonarch-idle\nRequirements: REQ-PET-water-lagoonarch (Lagoonarch (water plant))\nPurpose: Lagoonarch battle idle loop (4 frames) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lagoonarch.png (asset bosses/tideglass-lagoon-lagoonarch-key-art) — Lagoonarch approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - bosses/tideglass-lagoon-lagoonarch-key-art\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px cells, chroma #FF00FF background, straight alpha after extraction, 6 fps seamless loop.\nBackground / alpha: uniform chroma-key magenta #FF00FF for alpha extraction\nProcessing after download: Slice into four 512 px cells; key #FF00FF at 6–12% tolerance; trim transparent padding uniformly; set pivot 50% width and 92% height; export 512 px source cells and 256 px runtime cells; verify frame 4 to frame 1 continuity.\nAcceptance criteria:\n  - Exactly four equal cells in a 2x2 grid, read left-to-right then top-to-bottom.\n  - All four frames show the same character at the same scale and palette as the approved master.\n  - Frame 4 returns cleanly to frame 1 with no pop in the crest, cloth or tail.\n  - No cell boundary contact, no grid, no cast shadow on the chroma field, no text.\nReject if: A new design or scale drift, a mixed-action sheet, non-looping frames, chroma spill inside the silhouette, grid lines, cropped limbs, text or watermark.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: water-lagoonarch-idle.png → assets/creative/pets/wardens/water-lagoonarch-idle/image.png\nPriority: P2",
+  "revision": "2a8e9cc9-65ca-49fc-aced-39a24e44644f",
+  "updatedAt": "2026-12-01T13:20:42.466Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "2a26d302-53ac-4149-89b3-b14e94f06c02",
+      "updatedAt": "2026-12-01T13:15:08.571Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "uniform chroma-key magenta #FF00FF for alpha extraction",
+    "styleLock": "Luminous Tamer · 2.5D battle animation",
+    "palette": [
+      "#0C2C4A",
+      "#1B72C9",
+      "#40C9E8",
+      "#A8F2DE",
+      "#FF00FF"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/boss-lagoonarch.png",
+        "label": "Lagoonarch approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "bosses/tideglass-lagoon-lagoonarch-key-art"
+      }
+    ],
+    "workflowNotes": "Only the idle loop lives here. Attacks, guard, skill, signature, ultimate and reactions live in the action atlas.",
+    "checklist": [
+      "Exactly four equal cells in a 2x2 grid, read left-to-right then top-to-bottom.",
+      "All four frames show the same character at the same scale and palette as the approved master.",
+      "Frame 4 returns cleanly to frame 1 with no pop in the crest, cloth or tail.",
+      "No cell boundary contact, no grid, no cast shadow on the chroma field, no text."
+    ],
+    "requirementIds": [
+      "REQ-PET-water-lagoonarch"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "bosses/tideglass-lagoon-lagoonarch-key-art"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px cells, chroma #FF00FF background, straight alpha after extraction, 6 fps seamless loop.",
+    "processing": "Slice into four 512 px cells; key #FF00FF at 6–12% tolerance; trim transparent padding uniformly; set pivot 50% width and 92% height; export 512 px source cells and 256 px runtime cells; verify frame 4 to frame 1 continuity.",
+    "sourceFile": "water-lagoonarch-idle.png",
+    "destination": "assets/creative/pets/wardens/water-lagoonarch-idle/image.png",
+    "reuseJustification": null
+  }
+}

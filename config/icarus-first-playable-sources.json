@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "ownerDecisionRevision": "52643163c5e35fd2f2ec133e91d12361dfbd5cf6",
+  "assets": [
+    {
+      "id": "body",
+      "provider": "Charakuru",
+      "sourcePath": "apps/unity-client/Assets/Aetheria/ArtStudies/Icarus/Source/Icarus.vrm",
+      "sha256": "f1d2b65daca064e5e04af5c12235b5ea2bc6cb6a246399ec621723c575e0286a",
+      "bytes": 16892316,
+      "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
+      "approvalReceiptPath": "specs/pet-arena/icarus-art-direction.md",
+      "approvalReceiptSha256": "c28a979293102dd045f669e3bb609e7155f0867c8a7f82da2b358e6e68402d09",
+      "approvalScope": "Original development body",
+      "nativeVisuals": {
+        "triangles": 101991,
+        "baseColorDimensions": [
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ],
+          [
+            4096,
+            4096
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wings",
+      "provider": "Tripo Studio",
+      "sourcePath": "artifacts/character-performance/tripo-surface-authorized/wings-tripo-surface.glb",
+      "sha256": "aecab581674c6ff7f788e1abebbba4e4bc3b3d570e5f41c0f4064634b4c0bbb1",
+      "bytes": 3263712,
+      "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
+      "approvalReceiptPath": "specs/media/tripo-build-refine.md",
+      "approvalReceiptSha256": "0331f4bb2a153327dd64b9debd68bf515372747ed8d20d708cd94eda0b592691",
+      "approvalScope": "Owner-reviewed native textured surface",
+      "losslessAdaptations": [
+        {
+          "method": "meshopt-buffer-expansion",
+          "sha256": "633440588129f67dac15147b7dfdde9bc29506d11ee1f1f5c456486a7f84812e",
+          "equivalenceReceiptSha256": "7ea2962e57db672d46d80322c172135290643e0dd37b6b3d9de0f236af0c4144"
+        }
+      ],
+      "providerTaskId": "01a222bc-3040-7e55-a413-ddd015bbb1c5",
+      "providerModelId": "01a222bc-cc44-7d15-a27c-74963b429a8d",
+      "nativeVisuals": {
+        "triangles": 17782,
+        "baseColorDimensions": [
+          [
+            4096,
+            4096
+          ]
+        ]
+      },
+      "colorReference": {
+        "intakeRelativePath": "wing/front | Mặt sau (mặt chính hiển thị huy hiệu vàng & ngọc ruby):.png",
+        "sha256": "801b8b3a06cba1bae66baf1059de3b43984b9fa60fe18d094ee8bc2f9cae21d4",
+        "scope": "Detached accessory color comparison in the private player"
+      }
+    },
+    {
+      "id": "bow",
+      "provider": "Tripo Studio",
+      "sourcePath": "artifacts/character-performance/tripo-surface-authorized/bow-tripo-surface.glb",
+      "sha256": "663f63a3dc4948ae94f1a4e12e37db2339468c817ffbe7339ac433b695c01572",
+      "bytes": 3772796,
+      "approvalReceiptRevision": "5639edcadc8e90808d20179d144a3a7d37eb8c0a",
+      "approvalReceiptPath": "specs/media/tripo-build-refine.md",
+      "approvalReceiptSha256": "0331f4bb2a153327dd64b9debd68bf515372747ed8d20d708cd94eda0b592691",
+      "approvalScope": "Owner-reviewed native textured surface",
+      "losslessAdaptations": [
+        {
+          "method": "meshopt-buffer-expansion",
+          "sha256": "c0649c387d03e862149f702c7f6d3f8018cd234bf05be5f283084e942dc76823",
+          "equivalenceReceiptSha256": "4c72a0b0cbf95a5910bab642e5f4acc7be421c5fe570beafa265f731e0132e68"
+        }
+      ],
+      "providerTaskId": "01a222bc-ad76-770c-8e58-3ea1ea698ccb",
+      "providerModelId": "01a222bd-6397-74f9-aaad-c93976c36cca",
+      "nativeVisuals": {
+        "triangles": 4989,
+        "baseColorDimensions": [
+          [
+            4096,
+            4096
+          ],
+          [
+            512,
+            512
+          ]
+        ]
+      },
+      "colorReference": {
+        "intakeRelativePath": "bow/left.png",
+        "sha256": "f5166e719fb6a8858f46a4cfc3f4269986384a69700d9cf3e88909cc2fde4ab3",
+        "scope": "Detached accessory color comparison in the private player"
+      }
+    }
+  ],
+  "appearanceReference": {
+    "authority": "specs/pet-arena/references/icarus/production-v3-pilot.json",
+    "selectedSource": "references/selected_design_01.png",
+    "sha256": "6bb497272dde6d6fa74a1eb4fccf88a60ae147ed529bd894f23e86441623c7fc",
+    "scope": "Owner-selected design direction"
+  }
+}

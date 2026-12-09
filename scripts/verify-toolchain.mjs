@@ -26,7 +26,7 @@ export function workspaceGraph(projects) {
   const edges = new Map();
   for (const project of projects) {
     const names = new Set();
-    assert(/^@aetheria\/[a-z][a-z0-9-]*$/.test(project.manifest.name), 'Invalid workspace name');
+    assert(/^(@aetheria\/[a-z][a-z0-9-]*|pokiwar-[a-z0-9-]+)$/.test(project.manifest.name), 'Invalid workspace name');
     if (project.path.startsWith('apps/') || !sourceOnly.has(project.manifest.name)) {
       assert(project.manifest.scripts?.build, 'Missing build target: ' + project.manifest.name);
       assert(project.manifest.scripts?.typecheck, 'Missing typecheck target: ' + project.manifest.name);

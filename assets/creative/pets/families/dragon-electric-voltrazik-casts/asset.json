@@ -1,0 +1,87 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Voltrazik base cast clips",
+  "prompt": "Draw sprite animation frames for Aetheria: Soulbound Pet ID dragon-electric-voltrazik, Form ID base. Catalog rank null, acquisition rarity family-exploration, presentation class S. Reproduce exactly the attached approved form master. Preserve the exact Voltrazik face, markings, material placement and biped silhouette shown in the image. Use the fixed battle camera, three-quarter front facing right, consistent scale, upper-left light and two wide feet, hip-led torque, clear arm arcs and a stable tail counterweight. Keep the contact or hover pivot at (50%, 92%) in every cell, with 8% bottom and at least 6% side padding. Keep appendages inside their own cell. Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill dragon-electric-voltrazik-volt-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature dragon-electric-voltrazik-voltage-transfer (rage-transfer on lowest-rage-ally: an amber resource ribbon from source to the selected ally). Acting: plant wide and close the established guard, then ease toward the benefiting actor. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate dragon-electric-voltrazik-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Acting: load low and uncoil into one wide sweeping release, with the trailing anatomy finishing last. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Use a 12 fps one-shot per row with frame 4 as contact or release. Runtime applies only the committed target and event. Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production. Choose the actual leading limb or material edge from the approved individual master. Preserve appendage count and keep contact and recovery distinct in silhouette. Leave negative space clear. Draw the character and its existing equipment only. Render with straight alpha or choose a single key color absent from the subject. Keep the same key across all cells. No grid lines, frame labels, background, baked VFX or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/dragon-electric-voltrazik-casts\nRequirements: REQ-PET-dragon-electric-voltrazik (Voltrazik (electric biped))\nPurpose: Voltrazik base cast clips — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-electric-voltrazik.png (asset pets/families/dragon-electric-voltrazik) — Voltrazik approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/dragon-electric-voltrazik\nAspect ratio: 2:1 · Resolution/duration: 2304x1152\nTechnical output: Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill dragon-electric-voltrazik-volt-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature dragon-electric-voltrazik-voltage-transfer (rage-transfer on lowest-rage-ally: an amber resource ribbon from source to the selected ally). Acting: plant wide and close the established guard, then ease toward the benefiting actor. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate dragon-electric-voltrazik-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Acting: load low and uncoil into one wide sweeping release, with the trailing anatomy finishing last. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.\nBackground / alpha: straight alpha preferred; otherwise use one flat key color absent from the approved palette\nProcessing after download: Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.\nAcceptance criteria:\n  - Exact form silhouette, scale and materials in every frame.\n  - Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p.\nReject if: Missing transition poses, sliding pivot, layout drift, mixed clips, clipped anatomy, ghost key fringes or baked effects.\nProduction disposition: blocked-atlas-qualification. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: dragon-electric-voltrazik-casts.png → assets/creative/pets/families/dragon-electric-voltrazik-casts/image.png\nPriority: P2",
+  "revision": "d34dd0b3-c176-42db-b6b4-54f22336956a",
+  "updatedAt": "2026-12-01T13:41:24.270Z",
+  "revisionHistory": [
+    {
+      "revision": "dc39d36b-3e5a-4ed2-b2b5-ff2f6422800f",
+      "updatedAt": "2026-12-01T13:15:08.542Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    },
+    {
+      "revision": "10692ca2-2ebf-423c-8a2a-da7466fdb47d",
+      "updatedAt": "2026-12-01T13:27:24.188Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "47044f24121376721c8675d94a008ce4e014f2759cffa5e99c409630765f5512",
+      "catalogPromptSha256": "47044f24121376721c8675d94a008ce4e014f2759cffa5e99c409630765f5512",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "2:1",
+    "resolution": "2304x1152",
+    "background": "straight alpha preferred; otherwise use one flat key color absent from the approved palette",
+    "styleLock": null,
+    "palette": [
+      "#2B2A18",
+      "#C9A227",
+      "#F2C94C",
+      "#9BF6E4"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/dragon-electric-voltrazik.png",
+        "label": "Voltrazik approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/dragon-electric-voltrazik"
+      }
+    ],
+    "workflowNotes": "Review this exact Foamcurl pair at 1280×720 and 1920×1080 in the actual battle camera, with effects disabled first. Check body scale, recognizable silhouettes, clip sequence, frame-4 contact, timing, pivot drift and cropped appendages. Approve the pair at play distance before bulk atlas production.",
+    "checklist": [
+      "Exact form silhouette, scale and materials in every frame.",
+      "Complete ordered clip rows, stable pivot, clear contact and recovery, clean alpha at 720p."
+    ],
+    "requirementIds": [
+      "REQ-PET-dragon-electric-voltrazik"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/families/dragon-electric-voltrazik"
+    ],
+    "productionStatus": "blocked-atlas-qualification",
+    "outputContract": "Six columns × 3 rows in 2304×1152 pixels. Each cell is 384×384. Read every row left to right as a separate clip. Skill dragon-electric-voltrazik-volt-lance (damage on boss: a directed hit with a distinct contact point). Acting: compress to a narrow aim pose, then transfer over the lead foot with the existing limb leading. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Signature dragon-electric-voltrazik-voltage-transfer (rage-transfer on lowest-rage-ally: an amber resource ribbon from source to the selected ally). Acting: plant wide and close the established guard, then ease toward the benefiting actor. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Ultimate dragon-electric-voltrazik-volt-storm-crown (damage on boss: a directed hit with a distinct contact point). Acting: load low and uncoil into one wide sweeping release, with the trailing anatomy finishing last. Frames 1–6: standby; start that preparation; strongest anticipation; the specified release; full follow-through; settle. Source PNG. Export 256×256 runtime cells for roughly 180–290 displayed pixels at 720p–1080p.",
+    "processing": "Retain original. Slice cells, remove the keyed background if needed, preserve edge colors and the pivot without per-frame trimming. Preview the one-shot rows independently against the idle plate. Reduced motion holds each contact or release pose with the same committed event timing.",
+    "sourceFile": "dragon-electric-voltrazik-casts.png",
+    "destination": "assets/creative/pets/families/dragon-electric-voltrazik-casts/image.png",
+    "reuseJustification": null,
+    "atlasQualification": {
+      "state": "awaiting-pilot-validation",
+      "pilotAssets": [
+        "pets/pilot-rank-b/water-foamcurl-actions",
+        "pets/pilot-rank-b/water-foamcurl-casts"
+      ]
+    }
+  }
+}

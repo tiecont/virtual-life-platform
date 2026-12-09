@@ -1,0 +1,94 @@
+{
+  "name": "Dustrunner skill icon sheet (4 canonical Skills)",
+  "prompt": "Paint four isolated illustrated skill panels for canonical Pet ID bird-ground-dustrunner, Base form. Use a 2×2 equal-cell grid on #1A1E28 with an 8% edge margin per cell. Use only the approved master’s costume, anatomy and material motifs. Use restrained upper-left lighting and one strong silhouette per tile. Canonical Skill binding — this sheet carries exactly these four Skill IDs in this fixed order: top-left Guard bird-ground-dustrunner-guard (Ground Dustrunner Guard) — bird-ground-dustrunner-guard (buff on self-actor: a close protective or empowering ring at the affected actor); top-right Skill bird-ground-dustrunner-stone-lance (Ground Dustrunner Stone Lance) — bird-ground-dustrunner-stone-lance (damage on boss: a directed hit with a distinct contact point); bottom-left Signature bird-ground-dustrunner-stone-fault-line (Ground Dustrunner Stone Fault Line) — bird-ground-dustrunner-stone-fault-line (debuff on boss: a fractured downward mark on the opponent); bottom-right Ultimate bird-ground-dustrunner-stone-continental-slam (Ground Dustrunner Stone Continental Slam) — bird-ground-dustrunner-stone-continental-slam (damage on boss: a directed hit with a distinct contact point). Paint the named effect of each Skill, not a generic element glyph. When a skill has multiple candidate effects, separate the branches within the same icon by using a common casting motif and a neutral target-independent silhouette. Gameplay target markers come from the committed event. Keep the tile readable at 32 pixels, with no text, board jewel, divider, baked cost or watermark.\n\nPRODUCTION CONTRACT — paste this whole text and attach exactly the listed references in a fresh Gemini Image conversation.\nAsset ID: pets/families/bird-ground-dustrunner-skills\nRequirements: REQ-SKILL-bird-ground-dustrunner-guard (Ground Dustrunner Guard); REQ-SKILL-bird-ground-dustrunner-stone-lance (Ground Dustrunner Stone Lance); REQ-SKILL-bird-ground-dustrunner-stone-fault-line (Ground Dustrunner Stone Fault Line); REQ-SKILL-bird-ground-dustrunner-stone-continental-slam (Ground Dustrunner Stone Continental Slam)\nPurpose: Dustrunner skill icon sheet (4 canonical Skills) — required for the Aetheria: Soulbound Full MVP presentation\nProvider / media type: Gemini Image / image\nReferences (attach exactly these, in this order):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-ground-dustrunner.png (asset pets/families/bird-ground-dustrunner) — Dustrunner approved identity master: Exact identity authority; reproduce this individual in every frame\nRequired approved dependencies (do not start before these are owner-approved in the dashboard):\n  - pets/families/bird-ground-dustrunner\nAspect ratio: 1:1 · Resolution/duration: 1024x1024\nTechnical output: 1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.\nBackground / alpha: flat deep charcoal #1A1E28, opaque icon tiles\nProcessing after download: Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.\nAcceptance criteria:\n  - Four icons sit in four equal padded quadrants with no divider lines.\n  - Top-left Guard bird-ground-dustrunner-guard; top-right Skill bird-ground-dustrunner-stone-lance; bottom-left Signature bird-ground-dustrunner-stone-fault-line; bottom-right Ultimate bird-ground-dustrunner-stone-continental-slam.\n  - Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.\n  - The icon motifs use the approved identity master materials and the canonical Ground palette.\nReject if: A generic glyph set, a wrong Skill order, missing Skill identity, text or cooldown numbers, divider lines, board jewels, watermark, or an unreadable silhouette at 32 px.\nProduction disposition: required-generation. Produce this deliverable when the listed prerequisites and any owner hold are resolved.\nSource filename → destination: bird-ground-dustrunner-skills.png → assets/creative/pets/families/bird-ground-dustrunner-skills/image.png\nPriority: P2",
+  "revision": "e93c9581-c1e3-4f38-8dc5-ea510279b127",
+  "updatedAt": "2026-12-01T13:15:08.563Z",
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "revisionHistory": [
+    {
+      "revision": "f138c4ef-9c11-4666-907f-974b8ce92e46",
+      "updatedAt": "2026-12-01T11:02:52.980511Z"
+    },
+    {
+      "revision": "f3d0c3a8-6c2e-4bd4-b7b0-6c1ad1087124",
+      "updatedAt": "2026-12-01T12:30:06.430Z"
+    },
+    {
+      "revision": "03e152ed-84b2-446e-a455-9e4473007e47",
+      "updatedAt": "2026-12-01T12:30:40.017Z"
+    },
+    {
+      "revision": "b1ff5ca4-2ada-4528-93dd-bae693a01982",
+      "updatedAt": "2026-12-01T12:30:43.821Z"
+    },
+    {
+      "revision": "dc435034-a0ed-4257-b50f-4c81b82c4307",
+      "updatedAt": "2026-12-01T12:30:51.246Z"
+    },
+    {
+      "revision": "286729b9-c373-431e-82ae-f1f06fc2f567",
+      "updatedAt": "2026-12-01T12:31:04.775Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      }
+    }
+  ],
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "meta": {
+    "category": "pets",
+    "mediaType": "image",
+    "priority": "P2",
+    "provider": "Gemini Image",
+    "aspectRatio": "1:1",
+    "resolution": "1024x1024",
+    "background": "flat deep charcoal #1A1E28, opaque icon tiles",
+    "styleLock": "Luminous Tamer · 32 px skill glyphs",
+    "palette": [
+      "#3E2A18",
+      "#C97A3C",
+      "#EBC48A",
+      "#4FC79A",
+      "#1A1E28"
+    ],
+    "references": [
+      {
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v3/bird-ground-dustrunner.png",
+        "label": "Dustrunner approved identity master",
+        "role": "Exact identity authority; reproduce this individual in every frame",
+        "assetId": "pets/families/bird-ground-dustrunner"
+      }
+    ],
+    "workflowNotes": "The four slots bind to the published kit. The ultimate icon also illustrates the Ultimate cut-in when no dedicated cinematic card exists.",
+    "checklist": [
+      "Four icons sit in four equal padded quadrants with no divider lines.",
+      "Top-left Guard bird-ground-dustrunner-guard; top-right Skill bird-ground-dustrunner-stone-lance; bottom-left Signature bird-ground-dustrunner-stone-fault-line; bottom-right Ultimate bird-ground-dustrunner-stone-continental-slam.",
+      "Each icon is distinguishable by silhouette at 32 px and contains no text, cooldown number or board jewel.",
+      "The icon motifs use the approved identity master materials and the canonical Ground palette."
+    ],
+    "requirementIds": [
+      "REQ-SKILL-bird-ground-dustrunner-guard",
+      "REQ-SKILL-bird-ground-dustrunner-stone-lance",
+      "REQ-SKILL-bird-ground-dustrunner-stone-fault-line",
+      "REQ-SKILL-bird-ground-dustrunner-stone-continental-slam"
+    ],
+    "requirement": "REQ-SKILL",
+    "dependsOn": [
+      "pets/families/bird-ground-dustrunner"
+    ],
+    "productionStatus": "required-generation",
+    "outputContract": "1024x1024 PNG, four 512 px opaque icon tiles, sRGB, no alpha required, no text or numbers.",
+    "processing": "Slice into four 512 px tiles in the fixed order; inspect at 64 px and 32 px; export 512 px and 128 px variants; bind the four files to the canonical Skill IDs in the runtime skill-card data.",
+    "sourceFile": "bird-ground-dustrunner-skills.png",
+    "destination": "assets/creative/pets/families/bird-ground-dustrunner-skills/image.png",
+    "reuseJustification": null
+  }
+}

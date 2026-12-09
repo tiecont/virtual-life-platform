@@ -1,0 +1,70 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Jewel selection",
+  "prompt": "Delivery cue REQ-SFX-BOARD-SELECTION. Play once on the committed jewel selection event or the matching local UI action. The map prefixes select the palette of the cue and do not change the event. Create an original isolated sound effect for Aetheria: Soulbound: a single soft glass jewel focus tick. Transient: clean immediate onset. Duration: 80–320 ms. Layers: a single soft glass jewel focus tick. Decay: short dry tail. Peak and dynamic range: -12 dBFS peak, controlled headroom, no clipping. Render mono 48 kHz 24-bit, dry, with no music, no ambience bed and no reverb beyond the stated decay. Negative constraints: no vocals, no dialogue, no melody, no music, no recognizable third-party sound, no gore, no harsh white-noise burst, no DC offset, no clipping.\n\nPRODUCTION CONTRACT\nAsset ID: sfx/board/selection\nRequirements: REQ-SFX-BOARD-SELECTION\nProduction route: Gemini or an authorized platform with original audio output\nDuration: 80–320 ms\nTechnical output: Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.\nProcessing: Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.\nAcceptance criteria:\n  - The transient and duration match the brief and read at low game volume.\n  - The stated layers are audible and the decay ends cleanly.\n  - No music, voice, ambience bed, clipping or DC offset.\nReject if: A musical cue, a voice, an ambience bed, a missed transient, clipping, or an effect that masks the board feedback.\nDelivery: assets/creative/sfx/board/selection/image.wav\nPriority: P1",
+  "revision": "6f957b75-083b-44b9-86b5-276dd127f111",
+  "updatedAt": "2026-12-03T15:34:48.444Z",
+  "revisionHistory": [
+    {
+      "revision": "a824c869-a756-4e58-8bf7-905a746d7f55",
+      "updatedAt": "2026-12-01T13:41:24.594Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "55d916786da36c1127fb5236eacfa780be573a8ad785ff97d9a5a8492301d045",
+      "catalogPromptSha256": "55d916786da36c1127fb5236eacfa780be573a8ad785ff97d9a5a8492301d045",
+      "mediaSha256": null
+    },
+    {
+      "revision": "54621fe6-17ce-4d23-a2f5-06066cba47df",
+      "updatedAt": "2026-12-01T15:13:59.327Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "e7e8828f172732a2b42ee0fdcb0795bed165e9e94622f0b929038841d09dbb27",
+      "catalogPromptSha256": "e7e8828f172732a2b42ee0fdcb0795bed165e9e94622f0b929038841d09dbb27",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P1",
+    "provider": "Gemini or an authorized platform with original audio output",
+    "aspectRatio": "audio",
+    "resolution": "48 kHz 24-bit mono",
+    "duration": "80–320 ms",
+    "styleLock": "Aetheria combat SFX",
+    "palette": [],
+    "references": [],
+    "workflowNotes": null,
+    "checklist": [
+      "The transient and duration match the brief and read at low game volume.",
+      "The stated layers are audible and the decay ends cleanly.",
+      "No music, voice, ambience bed, clipping or DC offset."
+    ],
+    "requirementIds": [
+      "REQ-SFX-BOARD-SELECTION"
+    ],
+    "requirement": "REQ-SFX",
+    "dependsOn": [],
+    "productionStatus": "required-generation",
+    "outputContract": "Isolated one-shot mono WAV, 48 kHz 24-bit, peak as stated, no music or ambience, clean transient and controlled decay.",
+    "processing": "Trim leading silence, verify duration and peak, confirm the transient survives Unity compression, document sample rate and bit depth, keep the provider master.",
+    "sourceFile": "selection.wav",
+    "destination": "assets/creative/sfx/board/selection/image.wav",
+    "reuseJustification": null
+  }
+}

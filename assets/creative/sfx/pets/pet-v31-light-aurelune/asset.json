@@ -1,0 +1,92 @@
+{
+  "image": null,
+  "uploads": [],
+  "sync": null,
+  "ownerComments": [],
+  "review": {
+    "status": "pending",
+    "at": null,
+    "note": null
+  },
+  "name": "Aurelune · original battle sounds by move",
+  "prompt": "Plan separate original sounds for Aurelune. Standard S collectible, presentation Power Class A, Light, quadruped. Base form only. Sound material: bright onset, glass-like contact and fine chime tail.\n1. Normal attack — Anchor the Aurelune strike to the normal action contact frame; separate release, opponent contact and short recovery.\n2. Guard [pet-v31-light-aurelune-guard] — Close around the protected recipient on application; separate the onset from a held shield. Show a close protective or empowering ring at the affected actor (self-actor).\n3. Ray Lance [pet-v31-light-aurelune-ray-lance] — Use a short caster lead-in and one legible release. Show a directed hit with a distinct contact point (boss).\n4. Dawn Cleanse [pet-v31-light-aurelune-dawn-cleanse] — Give the release its own silhouette and longer accent than the primary skill. Show a lifting ring that sheds negative-status motes from the ally (allies).\n5. Ray Dawn Prism [pet-v31-light-aurelune-ray-dawn-prism] — Separate buildup, release, arrival and dissipating tail; reserve the strongest accent for the confirmed effect. Show a directed hit with a distinct contact point (boss).\nIndividual deliveries:\nnormal / release / planned / planned\nnormal / contact / planned / planned\nguard / release / planned / planned\nguard / application / planned / planned\nskill / anticipation / planned / planned\nskill / release / planned / planned\nskill / contact / planned / planned\nsignature / release / planned / planned\nsignature / application / planned / planned\nultimate / anticipation / planned / planned\nultimate / release / planned / planned\nultimate / contact / planned / planned\nultimate / recovery / planned / planned\n\nPRODUCTION CONTRACT\nAsset ID: sfx/pets/pet-v31-light-aurelune\nRequirements: REQ-PET-pet-v31-light-aurelune\nLocal comparison only (keep these private sources off the provider):\n  [1] artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-aurelune.png (asset pets/standard-s/aurelune) — Aurelune approved identity master: Local visual comparison only. Keep private source pixels off the provider.\nProduction route: Planning brief\nDuration: See individual phase deliveries.\nTechnical output: Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.\nProcessing: Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.\nAcceptance criteria:\n  - Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel.\nReject if: A multi-phase recording used as evidence for individual phase approvals.\nDelivery: assets/creative/sfx/pets/pet-v31-light-aurelune/image.wav\nPriority: P2",
+  "revision": "67c0f708-8de7-4bf2-bcbb-24a64b64314b",
+  "updatedAt": "2026-12-03T15:48:11.677Z",
+  "revisionHistory": [
+    {
+      "revision": "e14f11e9-643b-4c88-a0ce-95b6622158e6",
+      "updatedAt": "2026-12-03T15:44:01.736Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "8ded99d284189e2d2f5eb67eb64e2f1c424523e2d282d9afff489ee9b3446e2e",
+      "catalogPromptSha256": "8ded99d284189e2d2f5eb67eb64e2f1c424523e2d282d9afff489ee9b3446e2e",
+      "mediaSha256": null
+    },
+    {
+      "revision": "9303af7d-e8f6-4ec5-8f76-cab23f084929",
+      "updatedAt": "2026-12-03T15:47:02.958Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9f075863ca36a9fd2e92a96aa6d6398b220b86407431ce40e6a9352293316193",
+      "catalogPromptSha256": "9f075863ca36a9fd2e92a96aa6d6398b220b86407431ce40e6a9352293316193",
+      "mediaSha256": null
+    },
+    {
+      "revision": "5ff904be-93de-44c8-85f5-0b4b4736a772",
+      "updatedAt": "2026-12-03T15:47:46.519Z",
+      "review": {
+        "status": "pending",
+        "at": null,
+        "note": null
+      },
+      "promptSha256": "9f075863ca36a9fd2e92a96aa6d6398b220b86407431ce40e6a9352293316193",
+      "catalogPromptSha256": "9f075863ca36a9fd2e92a96aa6d6398b220b86407431ce40e6a9352293316193",
+      "mediaSha256": null
+    }
+  ],
+  "meta": {
+    "category": "sfx",
+    "mediaType": "audio",
+    "priority": "P2",
+    "provider": "Planning brief",
+    "aspectRatio": "audio/video",
+    "resolution": "48 kHz 24-bit stereo",
+    "duration": "See individual phase deliveries.",
+    "styleLock": null,
+    "palette": [],
+    "references": [
+      {
+        "assetId": "pets/standard-s/aurelune",
+        "path": "artifacts/asset-factory/01_REFERENCES/wave1-v2/standard-aurelune.png",
+        "sha256": "76b5d54b6b6fddad4d998c5a2e1fbd0f4eb1139ebfa5fec8a042d1b247f37994",
+        "label": "Aurelune approved identity master",
+        "role": "Local visual comparison only. Keep private source pixels off the provider."
+      }
+    ],
+    "workflowNotes": null,
+    "checklist": [
+      "Evaluate each move and phase separately. The parent stays a planning brief regardless of an uploaded reel."
+    ],
+    "requirementIds": [
+      "REQ-PET-pet-v31-light-aurelune"
+    ],
+    "requirement": "REQ-PET",
+    "dependsOn": [
+      "pets/standard-s/aurelune"
+    ],
+    "productionStatus": "blocked-dependency",
+    "outputContract": "Tracking parent only. Every move and phase needs its own reviewable WAV, provider receipt and event check.",
+    "processing": "Audition the existing named sources first. Require separate phase records before intake. Text-only standalone original audio is the default route.",
+    "sourceFile": "pet-v31-light-aurelune.wav",
+    "destination": "assets/creative/sfx/pets/pet-v31-light-aurelune/image.wav",
+    "reuseJustification": null,
+    "statusNote": "Planning brief only. Review each independently identified WAV. A reel cannot approve this kit.",
+    "presentationRole": "pet-combat-sfx-brief"
+  }
+}
