@@ -1440,6 +1440,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "pokiwar-server"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "pokiwar-combat-core",
+ "pokiwar-progression",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-postgres",
+ "tower",
+ "uuid",
+]
+
+[[package]]
 name = "polyval"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
