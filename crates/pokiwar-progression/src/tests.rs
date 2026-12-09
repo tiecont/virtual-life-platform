@@ -328,7 +328,7 @@ fn capture_orb_opening_is_deterministic_atomic_and_matches_drop_distribution() {
     for i in 0..10_000u64 {
         let out = open_capture_orb(&catalog, &mut tester, 3, 2026 + i).unwrap();
         match out.reward {
-            OrbRewardOutcome::Pet(_) => pet_rolls += 1,
+            OrbRewardOutcome::Pet { .. } => pet_rolls += 1,
             OrbRewardOutcome::PetShard { .. } => shard_rolls += 1,
             OrbRewardOutcome::GuardianSoul { .. } => soul_rolls += 1,
             OrbRewardOutcome::SpiritEssence { .. } => essence_rolls += 1,
@@ -350,4 +350,30 @@ fn capture_orb_opening_is_deterministic_atomic_and_matches_drop_distribution() {
         (1600..=2000).contains(&essence_rolls),
         "essence_rolls={essence_rolls}"
     );
+}
+
+#[test]
+fn orb_reward_pet_round_trips_through_json_without_duplicate_kind_tag() {
+    for reward in [
+        OrbRewardOutcome::Pet {
+            grant: PetGrantOutcome::UnlockedNew {
+                pet_id: "sylvabud".to_string(),
+            },
+        },
+        OrbRewardOutcome::Pet {
+            grant: PetGrantOutcome::ConvertedDuplicateToShards {
+                pet_id: "pyreclaw".to_string(),
+                evolution_line: "pyre_line".to_string(),
+                shards_awarded: 10,
+            },
+        },
+    ] {
+        let json = serde_json::to_string(&reward).unwrap();
+        assert_eq!(json.matches("\"kind\"").count(), 2);
+        let value: serde_json::Value = serde_json::from_str(&json).unwrap();
+        assert_eq!(value["kind"], "pet");
+        assert!(value["grant"]["kind"].as_str().is_some());
+        let decoded: OrbRewardOutcome = serde_json::from_str(&json).unwrap();
+        assert_eq!(decoded, reward);
+    }
 }

@@ -463,7 +463,7 @@ pub fn open_capture_orb(
             let idx = rng.next_range(pool.len() as u64) as usize;
             let chosen_pet = pool[idx];
             let grant = grant_pet_or_shards(catalog, profile, &chosen_pet.id)?;
-            OrbRewardOutcome::Pet(grant)
+            OrbRewardOutcome::Pet { grant }
         }
         OrbRewardKind::PetShard => {
             let tier = selected

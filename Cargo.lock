@@ -1424,6 +1424,7 @@ name = "pokiwar-combat-wasm"
 version = "0.1.0"
 dependencies = [
  "pokiwar-combat-core",
+ "pokiwar-progression",
  "serde",
  "serde_json",
  "wasm-bindgen",
