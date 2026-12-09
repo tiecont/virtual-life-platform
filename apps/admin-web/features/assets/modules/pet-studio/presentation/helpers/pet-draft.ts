@@ -1,0 +1,199 @@
+import type { PetBlueprintV33 } from '@aetheria/asset-manifest-core';
+import {
+  ANCHOR_FORMS,
+  ANCHOR_FORM_SPECS,
+  BODY_PLANS,
+  COMPOSITION_GEOMETRY_SPECS,
+  CULTURAL_MOTIF_SPECS,
+  DESIGN_MATERIALS,
+  ELEMENT_SPECS,
+  ENTITY_ARCHETYPE_SPECS,
+  EXPRESSION_SPECS,
+  EXPRESSION_STYLES,
+  MATERIAL_SPECS,
+  POSE_ARCHETYPES,
+  POSE_ARCHETYPE_SPECS,
+  SILHOUETTE_ANCHOR_SPECS,
+  SILHOUETTE_ANCHORS,
+  VIBE_TONES,
+  compilePetPrompts,
+  getAnchorFormsForSilhouette,
+  normalizePetDesignAxes,
+  type BodyPlan,
+  type CompiledPromptBundle,
+  type DesignMaterial,
+  type ExpressionStyle,
+  type PetDesignAxes,
+  type PoseArchetype,
+  type SilhouetteAnchor,
+  type VibeTone,
+} from '@aetheria/pet-prompt-compiler';
+import { FANTASY_PRESETS } from '../constants';
+
+export interface PetDraftState {
+  axes: PetDesignAxes;
+  petId: string;
+  petName: string;
+  attackStyle: 'melee' | 'ranged';
+  skillName: string;
+  skillDescription: string;
+  seedAutoSynced: boolean;
+  activePresetId: string | null;
+}
+
+const DEFAULT_PRESET = FANTASY_PRESETS[3];
+
+export const DEFAULT_PET_DRAFT: PetDraftState = {
+  axes: DEFAULT_PRESET.axes,
+  petId: DEFAULT_PRESET.petId,
+  petName: DEFAULT_PRESET.petName,
+  attackStyle: DEFAULT_PRESET.attackStyle,
+  skillName: DEFAULT_PRESET.skillName,
+  skillDescription: DEFAULT_PRESET.skillDescription,
+  seedAutoSynced: false,
+  activePresetId: DEFAULT_PRESET.id,
+};
+
+function narrowEnum<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  fallback: T,
+): T {
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value)
+    ? (value as T)
+    : fallback;
+}
+
+function narrowOptionalEnum<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+): T | undefined {
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value)
+    ? (value as T)
+    : undefined;
+}
+
+/**
+ * Shared single-source hydrator from persisted `blueprint.json` -> `PetDraftState`.
+ * Safely narrows dynamic JSON fields and normalizes legacy SOP v3.2 `body_plan` data.
+ */
+export function hydratePetDraftFromBlueprint(
+  blueprint: PetBlueprintV33,
+  assetKey: string,
+): PetDraftState {
+  const rawAxes = blueprint.pet.design_axes as unknown as Record<string, unknown>;
+  const silhouetteAnchor: SilhouetteAnchor = narrowEnum(
+    rawAxes.silhouette_anchor,
+    SILHOUETTE_ANCHORS,
+    'asymmetric_limb',
+  );
+  const rawAnchorForm = narrowOptionalEnum(rawAxes.anchor_form, ANCHOR_FORMS);
+  const validAnchorForm =
+    rawAnchorForm && getAnchorFormsForSilhouette(silhouetteAnchor).includes(rawAnchorForm)
+      ? rawAnchorForm
+      : undefined;
+
+  const normalizedAxes = normalizePetDesignAxes({
+    element: blueprint.pet.design_axes.element,
+    tier: blueprint.pet.design_axes.tier,
+    material: narrowEnum<DesignMaterial>(rawAxes.material, DESIGN_MATERIALS, 'crystal'),
+    entity_archetype: blueprint.pet.design_axes.entity_archetype,
+    motion_rig:
+      blueprint.pet.design_axes.motion_rig ?? blueprint.choreography.motion_rig,
+    cultural_motif: blueprint.pet.design_axes.cultural_motif,
+    composition_geometry: blueprint.pet.design_axes.composition_geometry,
+    body_plan: narrowOptionalEnum<BodyPlan>(rawAxes.body_plan, BODY_PLANS),
+    silhouette_anchor: silhouetteAnchor,
+    anchor_form: validAnchorForm,
+    vibe: narrowEnum<VibeTone>(rawAxes.vibe, VIBE_TONES, 'fierce_agile'),
+    pose_archetype: narrowOptionalEnum<PoseArchetype>(rawAxes.pose_archetype, POSE_ARCHETYPES),
+    expression: narrowOptionalEnum<ExpressionStyle>(rawAxes.expression, EXPRESSION_STYLES),
+    seed: blueprint.pet.design_axes.seed,
+  });
+
+  const firstSkill = blueprint.skill_cards?.[0];
+  const skillName =
+    typeof firstSkill?.name === 'string' && firstSkill.name.trim()
+      ? firstSkill.name.trim()
+      : 'Tuyệt Kỹ Nguyên Tố';
+  const skillDescription =
+    typeof firstSkill?.description === 'string' && firstSkill.description.trim()
+      ? firstSkill.description.trim()
+      : `Kích hoạt tuyệt kỹ ${ELEMENT_SPECS[normalizedAxes.element].label}.`;
+  return {
+    axes: normalizedAxes,
+    petId: assetKey,
+    petName: blueprint.pet.name,
+    attackStyle: blueprint.pet.attack_style,
+    skillName,
+    skillDescription,
+    seedAutoSynced: false,
+    activePresetId: null,
+  };
+}
+
+export function buildAutoSyncedSeed(nextAxes: PetDesignAxes): string {
+  const archetypeLabel = ENTITY_ARCHETYPE_SPECS[nextAxes.entity_archetype].label;
+  const motifLabels = nextAxes.cultural_motif
+    .map((m) => CULTURAL_MOTIF_SPECS[m].label)
+    .join(' × ');
+  const anchorLabel = nextAxes.anchor_form
+    ? ANCHOR_FORM_SPECS[nextAxes.anchor_form].label
+    : SILHOUETTE_ANCHOR_SPECS[nextAxes.silhouette_anchor].label;
+  const compositionLabel = COMPOSITION_GEOMETRY_SPECS[nextAxes.composition_geometry].label;
+  const poseText = nextAxes.pose_archetype
+    ? `, dáng ${POSE_ARCHETYPE_SPECS[nextAxes.pose_archetype].label}`
+    : '';
+  const expressionText = nextAxes.expression
+    ? `, biểu cảm ${EXPRESSION_SPECS[nextAxes.expression].label}`
+    : '';
+  const elementLabel = ELEMENT_SPECS[nextAxes.element].label;
+  const materialLabel = MATERIAL_SPECS[nextAxes.material].label;
+  return `Thực thể hệ ${elementLabel} thuộc nhóm ${archetypeLabel} (${materialLabel})${poseText}${expressionText}, phối phong cách ${motifLabels}, bố cục ${compositionLabel} và hình thái ${anchorLabel}.`;
+}
+
+export function getDraftSignature(draft: PetDraftState): string {
+  return JSON.stringify({
+    axes: draft.axes,
+    petId: draft.petId.trim(),
+    petName: draft.petName.trim(),
+    attackStyle: draft.attackStyle,
+    skillName: draft.skillName.trim(),
+    skillDescription: draft.skillDescription.trim(),
+  });
+}
+
+/**
+ * Compiles live prompt bundle using the real current timestamp (unless explicitly overridden in tests)
+ * and surfaces concrete compilation errors instead of silently swallowing them.
+ */
+export function compileDraftSafe(
+  draft: PetDraftState,
+  nowIso?: string,
+): { bundle: CompiledPromptBundle | null; error: string | null } {
+  try {
+    const bundle = compilePetPrompts(draft.axes, {
+      petId: draft.petId.trim() || undefined,
+      petName: draft.petName.trim() || undefined,
+      attackStyle: draft.attackStyle,
+      skillName: draft.skillName.trim() || undefined,
+      skillDescription: draft.skillDescription.trim() || undefined,
+      nowIso: nowIso ?? new Date().toISOString(),
+    });
+    return { bundle, error: null };
+  } catch (err) {
+    return {
+      bundle: null,
+      error: err instanceof Error ? err.message : 'Lỗi biên dịch prompt SOP v3.3.',
+    };
+  }
+}
+
+export function readFileAsDataUrl(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
+}

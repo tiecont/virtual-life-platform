@@ -1,0 +1,656 @@
+'use client';
+
+import { useState } from 'react';
+import {
+  COMPOSITION_GEOMETRIES,
+  CULTURAL_MOTIFS,
+  ENTITY_ARCHETYPES,
+  EVOLVABLE_TIERS,
+  FIXED_LEGENDARY_TIERS,
+  isFixedLegendaryTier,
+  MOTION_RIGS,
+  PET_ELEMENTS,
+  type CulturalMotif,
+} from '@aetheria/asset-manifest-core';
+import {
+  ANCHOR_FORM_SPECS,
+  COMPOSITION_GEOMETRY_SPECS,
+  CULTURAL_MOTIF_SPECS,
+  DESIGN_MATERIALS,
+  ELEMENT_SPECS,
+  ENTITY_ARCHETYPE_SPECS,
+  EXPRESSION_SPECS,
+  EXPRESSION_STYLES,
+  getAnchorFormsForSilhouette,
+  MATERIAL_SPECS,
+  MOTION_RIG_SPECS,
+  POSE_ARCHETYPES,
+  POSE_ARCHETYPE_SPECS,
+  SILHOUETTE_ANCHOR_SPECS,
+  SILHOUETTE_ANCHORS,
+  VIBE_SPECS,
+  VIBE_TONES,
+  type AnchorForm,
+  type CompiledPromptBundle,
+  type ExpressionStyle,
+  type PetDesignAxes,
+  type PoseArchetype,
+} from '@aetheria/pet-prompt-compiler';
+import { FANTASY_PRESETS, PROMPT_FILES, type QuickFantasyPreset } from '../constants';
+import type { PetDraftState } from '../helpers/pet-draft';
+import { useReferenceDeconstructor } from '../hooks/use-reference-deconstructor';
+import ReferenceDeconstructorPanel from './reference-deconstructor-panel';
+
+export interface ConceptTabProps {
+  busy: boolean;
+  wingRatioPercent: number;
+  draft: PetDraftState;
+  displayedCompiled: CompiledPromptBundle | null;
+  compileError: string | null;
+  onUpdateAxes: (patch: Partial<PetDesignAxes>) => void;
+  onUpdateMeta: (
+    patch: Partial<
+      Pick<PetDraftState, 'petId' | 'petName' | 'attackStyle' | 'skillName' | 'skillDescription'>
+    >,
+  ) => void;
+  onToggleMotif: (motif: CulturalMotif) => void;
+  onApplyPreset: (preset: QuickFantasyPreset) => void;
+  onRandomMutation: () => void;
+  onApplyDeconstructed: (payload: {
+    axes: PetDesignAxes;
+    petId?: string;
+    petName?: string;
+    attackStyle?: 'melee' | 'ranged';
+  }) => void;
+  onCompileViaApi: () => Promise<CompiledPromptBundle | null>;
+  onInitIntake: () => Promise<void>;
+  onCopyError: (msg: string) => void;
+}
+
+export default function ConceptTab({
+  busy,
+  wingRatioPercent,
+  draft,
+  displayedCompiled,
+  compileError,
+  onUpdateAxes,
+  onUpdateMeta,
+  onToggleMotif,
+  onApplyPreset,
+  onRandomMutation,
+  onApplyDeconstructed,
+  onCompileViaApi,
+  onInitIntake,
+  onCopyError,
+}: ConceptTabProps) {
+  const { axes, petId, petName, attackStyle, skillName, skillDescription } = draft;
+
+  const [activePromptTab, setActivePromptTab] =
+    useState<keyof CompiledPromptBundle['prompts']>('01_concept.txt');
+  const [copiedPromptKey, setCopiedPromptKey] = useState<string>('');
+  const [showNegatives, setShowNegatives] = useState<boolean>(false);
+
+  const deconstructor = useReferenceDeconstructor({
+    wingRatioPercent,
+    onApplyDeconstructed,
+  });
+
+  const activePromptText = displayedCompiled?.prompts[activePromptTab] ?? null;
+
+  async function handleCopyActivePrompt(): Promise<void> {
+    if (!activePromptText) return;
+    try {
+      await navigator.clipboard.writeText(activePromptText);
+      setCopiedPromptKey(activePromptTab);
+      setTimeout(() => setCopiedPromptKey(''), 1800);
+    } catch {
+      onCopyError('Trình duyệt chặn clipboard; hãy bôi đen và copy trực tiếp trong khung.');
+    }
+  }
+
+  return (
+    <div className="studio-workbench">
+      {/* LEFT COLUMN: VISUAL FANTASY BUILDER */}
+      <div className="studio-builder-col">
+        <section className="studio-section">
+          <div className="studio-section-header">
+            <h3>Khởi Tạo Nhanh &amp; Công Cụ Sáng Tạo</h3>
+            <span className="studio-section-badge">Quick Start</span>
+          </div>
+          <div className="preset-strip">
+            {FANTASY_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                className="preset-chip"
+                onClick={() => onApplyPreset(preset)}
+              >
+                ✦ {preset.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="aetheria-button secondary"
+              onClick={onRandomMutation}
+            >
+              🎲 Đột Biến Ngẫu Nhiên
+            </button>
+            <button
+              type="button"
+              className="aetheria-button secondary"
+              aria-expanded={deconstructor.showDeconstructor}
+              onClick={() => deconstructor.setShowDeconstructor((v) => !v)}
+            >
+              {deconstructor.showDeconstructor ? 'Ẩn Bóc Tách Ảnh Mẫu' : '🧬 Bóc Tách Từ Ảnh Mẫu'}
+            </button>
+          </div>
+
+          {deconstructor.showDeconstructor ? (
+            <ReferenceDeconstructorPanel
+              busy={busy || deconstructor.deconstructing}
+              refImageDataUrl={deconstructor.refImageDataUrl}
+              refFileName={deconstructor.refFileName}
+              refHint={deconstructor.refHint}
+              onRefHintChange={deconstructor.setRefHint}
+              refDragActive={deconstructor.refDragActive}
+              onDragActiveChange={deconstructor.setRefDragActive}
+              refErrorMessage={deconstructor.refErrorMessage}
+              refAnalysisMessage={deconstructor.refAnalysisMessage}
+              onSelectFile={deconstructor.handleSelectReferenceFile}
+              onDeconstruct={deconstructor.handleDeconstructReference}
+            />
+          ) : null}
+        </section>
+
+        {/* SECTION 1: IDENTITY, ELEMENT & TIER */}
+        <section className="studio-section">
+          <div className="studio-section-header">
+            <h3>1. Danh Tính, Hệ Ngũ Hành &amp; Phân Bậc</h3>
+            <span className="studio-section-badge">
+              {isFixedLegendaryTier(axes.tier) ? 'S+ Fixed Legendary' : 'Evolvable 1→3'}
+            </span>
+          </div>
+
+          <div className="chip-group-label">
+            <span>Hệ Ngũ Hành (Element)</span>
+            <span className="small muted">{ELEMENT_SPECS[axes.element].label}</span>
+          </div>
+          <div className="element-orb-grid" role="group" aria-label="Chọn Hệ Ngũ Hành">
+            {PET_ELEMENTS.map((el) => (
+              <button
+                key={el}
+                type="button"
+                aria-pressed={axes.element === el}
+                className={`element-orb ${axes.element === el ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ element: el })}
+              >
+                <span className="orb-dot" data-el={el} aria-hidden="true" />
+                <span>{ELEMENT_SPECS[el].label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Nhóm Tiến Hóa Căn Bản (Common 1 → 3)</span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Bậc Căn Bản">
+            {EVOLVABLE_TIERS.map((tier) => (
+              <button
+                key={tier}
+                type="button"
+                aria-pressed={axes.tier === tier}
+                className={`choice-chip ${axes.tier === tier ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ tier })}
+              >
+                {tier}
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Nhóm Bậc S+ Cố Định Ngoại Hình (SOP Law 3 · Khóa evolution = null)</span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Bậc S+ Cố Định">
+            {FIXED_LEGENDARY_TIERS.map((tier) => (
+              <button
+                key={tier}
+                type="button"
+                aria-pressed={axes.tier === tier}
+                className={`choice-chip ${axes.tier === tier ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ tier })}
+              >
+                {tier}
+              </button>
+            ))}
+          </div>
+
+          <div className="sop-form-grid">
+            <label>
+              Tên Pet Hiển Thị
+              <input
+                className="aetheria-field"
+                value={petName}
+                onChange={(e) => onUpdateMeta({ petName: e.target.value })}
+              />
+            </label>
+            <label>
+              Pet ID (slug định danh)
+              <input
+                className="aetheria-field"
+                value={petId}
+                onChange={(e) => onUpdateMeta({ petId: e.target.value })}
+              />
+            </label>
+          </div>
+        </section>
+
+        {/* SECTION 2: ENTITY ARCHETYPE, MOTION RIG, MATERIAL */}
+        <section className="studio-section">
+          <div className="studio-section-header">
+            <h3>2. Hình Thể Fantasy, Khung Chuyển Động &amp; Chất Liệu</h3>
+            <span className="studio-section-badge">SOP v3.3 Decoupled</span>
+          </div>
+
+          <div className="chip-group-label">
+            <span>Đại Nhóm Hình Thể (Entity Archetype · 5 Nhóm)</span>
+          </div>
+          <div className="archetype-grid" role="group" aria-label="Entity Archetype">
+            {ENTITY_ARCHETYPES.map((arch) => (
+              <button
+                key={arch}
+                type="button"
+                aria-pressed={axes.entity_archetype === arch}
+                className={`archetype-card ${axes.entity_archetype === arch ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ entity_archetype: arch })}
+              >
+                <span className="archetype-title">{ENTITY_ARCHETYPE_SPECS[arch].label}</span>
+                <span className="archetype-sub">{arch}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Khung Vật Lý (Motion Rig · Khóa cứng 6 Rig trong Registry)</span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Motion Rig">
+            {MOTION_RIGS.map((rig) => (
+              <button
+                key={rig}
+                type="button"
+                aria-pressed={axes.motion_rig === rig}
+                className={`choice-chip ${axes.motion_rig === rig ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ motion_rig: rig })}
+              >
+                {MOTION_RIG_SPECS[rig].label}
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Chất Liệu Chủ Đạo (Material · Ảnh hưởng cả Hình &amp; Âm Thanh SFX)</span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Material">
+            {DESIGN_MATERIALS.map((mat) => (
+              <button
+                key={mat}
+                type="button"
+                aria-pressed={axes.material === mat}
+                className={`choice-chip ${axes.material === mat ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ material: mat })}
+              >
+                {MATERIAL_SPECS[mat].label}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 3: CULTURAL MOTIF, COMPOSITION, SILHOUETTE ANCHOR, POSE, EXPRESSION */}
+        <section className="studio-section">
+          <div className="studio-section-header">
+            <h3>3. Phong Cách, Bố Cục, Điểm Neo, Tư Thế &amp; Biểu Cảm</h3>
+            <span className="studio-section-badge">{axes.cultural_motif.length}/2 Motif</span>
+          </div>
+
+          <div className="chip-group-label">
+            <span>Phong Cách Văn Hóa (Cultural Motif · Chọn 1 hoặc phối 2)</span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Cultural Motif Tags">
+            {CULTURAL_MOTIFS.map((motif) => {
+              const selected = axes.cultural_motif.includes(motif);
+              return (
+                <button
+                  key={motif}
+                  type="button"
+                  aria-pressed={selected}
+                  className={`choice-chip ${selected ? 'selected' : ''}`}
+                  onClick={() => onToggleMotif(motif)}
+                >
+                  {selected ? '✦ ' : ''}
+                  {CULTURAL_MOTIF_SPECS[motif].label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Bố Cục &amp; Góc Máy (Composition Geometry)</span>
+            {axes.composition_geometry === 'sacred_symmetry' ? (
+              <span className="sample-status fresh">Gỡ ép facing RIGHT (Mandala)</span>
+            ) : null}
+          </div>
+          <div className="archetype-grid" role="group" aria-label="Composition Geometry">
+            {COMPOSITION_GEOMETRIES.map((geom) => (
+              <button
+                key={geom}
+                type="button"
+                aria-pressed={axes.composition_geometry === geom}
+                className={`archetype-card ${axes.composition_geometry === geom ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ composition_geometry: geom })}
+              >
+                <span className="archetype-title">{COMPOSITION_GEOMETRY_SPECS[geom].label}</span>
+                <span className="archetype-sub">{geom}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Điểm Neo Bóng Dáng (Silhouette Anchor · Luật Chống Spam Cánh)</span>
+            <span
+              className={`sample-status ${axes.silhouette_anchor === 'winged_majesty' ? 'stale' : 'fresh'}`}
+            >
+              {axes.silhouette_anchor === 'winged_majesty'
+                ? 'Cho phép Cánh (<= 25%)'
+                : 'Tự động bơm NO WINGS'}
+            </span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Silhouette Anchor">
+            {SILHOUETTE_ANCHORS.map((anchor) => (
+              <button
+                key={anchor}
+                type="button"
+                aria-pressed={axes.silhouette_anchor === anchor}
+                className={`choice-chip ${anchor === 'winged_majesty' ? 'wing-warn' : ''} ${
+                  axes.silhouette_anchor === anchor ? 'selected' : ''
+                }`}
+                onClick={() => onUpdateAxes({ silhouette_anchor: anchor })}
+              >
+                {SILHOUETTE_ANCHOR_SPECS[anchor].label}
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Hình Thái Điểm Neo (Anchor Form · Động theo Điểm Neo)</span>
+            <span className="sample-status fresh">
+              {axes.anchor_form ? ANCHOR_FORM_SPECS[axes.anchor_form].label : 'Tự động'}
+            </span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Anchor Form">
+            <button
+              type="button"
+              aria-pressed={!axes.anchor_form}
+              className={`choice-chip ${!axes.anchor_form ? 'selected' : ''}`}
+              onClick={() => onUpdateAxes({ anchor_form: undefined })}
+            >
+              ✦ Tự động
+            </button>
+            {getAnchorFormsForSilhouette(axes.silhouette_anchor).map((form: AnchorForm) => (
+              <button
+                key={form}
+                type="button"
+                aria-pressed={axes.anchor_form === form}
+                className={`choice-chip ${axes.anchor_form === form ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ anchor_form: form })}
+              >
+                {ANCHOR_FORM_SPECS[form].label}
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Khí Chất &amp; Thần Thái (Vibe Tone)</span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Vibe Tone">
+            {VIBE_TONES.map((vibe) => (
+              <button
+                key={vibe}
+                type="button"
+                aria-pressed={axes.vibe === vibe}
+                className={`choice-chip ${axes.vibe === vibe ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ vibe })}
+              >
+                {VIBE_SPECS[vibe].label}
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Tư Thế &amp; Ngôn Ngữ Cơ Thể (Pose Archetype · 10 Khuôn Dáng)</span>
+            <span className="sample-status fresh">
+              {displayedCompiled?.poseArchetype
+                ? POSE_ARCHETYPE_SPECS[displayedCompiled.poseArchetype].label
+                : 'Tự động'}
+            </span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Pose Archetype">
+            <button
+              type="button"
+              aria-pressed={!axes.pose_archetype}
+              className={`choice-chip ${!axes.pose_archetype ? 'selected' : ''}`}
+              onClick={() => onUpdateAxes({ pose_archetype: undefined })}
+            >
+              ✦ Tự động theo Khung &amp; Khí chất
+            </button>
+            {POSE_ARCHETYPES.map((pose: PoseArchetype) => (
+              <button
+                key={pose}
+                type="button"
+                aria-pressed={axes.pose_archetype === pose}
+                className={`choice-chip ${axes.pose_archetype === pose ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ pose_archetype: pose })}
+              >
+                {POSE_ARCHETYPE_SPECS[pose].label}
+              </button>
+            ))}
+          </div>
+
+          <div className="chip-group-label">
+            <span>Biểu Cảm &amp; Ánh Mắt (Expression · 6 Sắc Thái)</span>
+            <span className="sample-status fresh">
+              {displayedCompiled?.expressionStyle
+                ? EXPRESSION_SPECS[displayedCompiled.expressionStyle].label
+                : 'Tự động'}
+            </span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Expression Style">
+            <button
+              type="button"
+              aria-pressed={!axes.expression}
+              className={`choice-chip ${!axes.expression ? 'selected' : ''}`}
+              onClick={() => onUpdateAxes({ expression: undefined })}
+            >
+              ✦ Tự động theo Khí chất
+            </button>
+            {EXPRESSION_STYLES.map((expr: ExpressionStyle) => (
+              <button
+                key={expr}
+                type="button"
+                aria-pressed={axes.expression === expr}
+                className={`choice-chip ${axes.expression === expr ? 'selected' : ''}`}
+                onClick={() => onUpdateAxes({ expression: expr })}
+              >
+                {EXPRESSION_SPECS[expr].label}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 4: CREATIVE SEED & SKILL CARD */}
+        <section className="studio-section">
+          <div className="studio-section-header">
+            <h3>4. Ý Tưởng Hạt Nhân &amp; Tuyệt Kỹ Thẻ Bài</h3>
+            <span className="studio-section-badge">Skill Cut-in</span>
+          </div>
+
+          <label>
+            Creative Seed (Mô tả tự do ngoại hình, trang phục, vũ khí độc bản)
+            <textarea
+              className="aetheria-field studio-textarea"
+              value={axes.seed}
+              onChange={(e) => onUpdateAxes({ seed: e.target.value })}
+            />
+          </label>
+
+          <div className="chip-group-label">
+            <span>Kiểu Đánh Thường (Normal Attack)</span>
+          </div>
+          <div className="chip-grid" role="group" aria-label="Attack Style">
+            <button
+              type="button"
+              aria-pressed={attackStyle === 'melee'}
+              className={`choice-chip ${attackStyle === 'melee' ? 'selected' : ''}`}
+              onClick={() => onUpdateMeta({ attackStyle: 'melee' })}
+            >
+              ⚔️ Cận chiến (Melee Dash)
+            </button>
+            <button
+              type="button"
+              aria-pressed={attackStyle === 'ranged'}
+              className={`choice-chip ${attackStyle === 'ranged' ? 'selected' : ''}`}
+              onClick={() => onUpdateMeta({ attackStyle: 'ranged' })}
+            >
+              ✨ Tầm xa / Pháp thuật (Ranged Bolt)
+            </button>
+          </div>
+
+          <div className="sop-form-grid">
+            <label>
+              Tên Thẻ Bài Tuyệt Kỹ
+              <input
+                className="aetheria-field"
+                value={skillName}
+                onChange={(e) => onUpdateMeta({ skillName: e.target.value })}
+              />
+            </label>
+            <label>
+              Mô Tả Hiệu Ứng Chiêu Thức
+              <input
+                className="aetheria-field"
+                value={skillDescription}
+                onChange={(e) => onUpdateMeta({ skillDescription: e.target.value })}
+              />
+            </label>
+          </div>
+        </section>
+      </div>
+
+      {/* RIGHT COLUMN: STICKY LIVE PREVIEW & 6-FILE PROMPT VIEWER */}
+      <aside className="studio-preview-col" aria-label="Xem trước Prompt trực tiếp">
+        <section className="live-pet-card">
+          <div className="live-pet-title-row">
+            <div>
+              <p className="live-pet-name">{petName || petId || 'Pet Chưa Đặt Tên'}</p>
+              <span className="live-pet-id">{displayedCompiled?.petId ?? petId}</span>
+            </div>
+            <span className="sample-status fresh">
+              {displayedCompiled?.progressionType ?? 'fixed_legendary'}
+            </span>
+          </div>
+
+          <div className="live-axes-summary">
+            <span className="live-tag">{ELEMENT_SPECS[axes.element].label}</span>
+            <span className="live-tag">Tier: {axes.tier}</span>
+            <span className="live-tag">{MATERIAL_SPECS[axes.material].label}</span>
+            <span className="live-tag">{MOTION_RIG_SPECS[axes.motion_rig].label}</span>
+            <span className="live-tag">{axes.cultural_motif.join(' + ')}</span>
+            <span className="live-tag">{VIBE_SPECS[axes.vibe].label}</span>
+          </div>
+
+          {compileError ? (
+            <div className="studio-error-banner" role="alert">
+              Lỗi biên dịch prompt: {compileError}
+            </div>
+          ) : null}
+
+          {displayedCompiled ? (
+            <p className="small muted">
+              <strong>Tier Budget:</strong> {displayedCompiled.tierBudgetSummary}
+            </p>
+          ) : null}
+
+          <div className="sop-action-row">
+            <button
+              type="button"
+              className="aetheria-button"
+              disabled={busy || !displayedCompiled}
+              onClick={() => void onInitIntake()}
+            >
+              ✦ Khởi Tạo &amp; Lưu Intake Vào Repo
+            </button>
+            <button
+              type="button"
+              className="aetheria-button secondary"
+              disabled={busy}
+              onClick={() => void onCompileViaApi()}
+            >
+              Xác Thực API
+            </button>
+          </div>
+        </section>
+
+        <section className="prompt-viewer-card">
+          <div className="prompt-toolbar">
+            <h3>6 File Prompt Tự Động (Live 0ms)</h3>
+            <div className="preset-strip">
+              <button
+                type="button"
+                className="preset-chip"
+                onClick={() => setShowNegatives((v) => !v)}
+              >
+                {showNegatives ? 'Ẩn Negative' : 'Xem Negative'}
+              </button>
+              <button
+                type="button"
+                className="aetheria-button secondary"
+                disabled={!activePromptText}
+                onClick={() => void handleCopyActivePrompt()}
+              >
+                {copiedPromptKey === activePromptTab ? '✓ Đã Copy!' : '📋 Copy Prompt'}
+              </button>
+            </div>
+          </div>
+
+          {showNegatives && displayedCompiled ? (
+            <p className="small muted">
+              <strong>Dynamic Negative:</strong> <code>{displayedCompiled.negativePrompt}</code>
+            </p>
+          ) : null}
+
+          <div className="sop-filter-bar" role="tablist" aria-label="Chọn File Prompt">
+            {PROMPT_FILES.map((pf) => (
+              <button
+                key={pf.key}
+                type="button"
+                role="tab"
+                aria-selected={activePromptTab === pf.key}
+                className={`sop-pill ${activePromptTab === pf.key ? 'selected' : ''}`}
+                onClick={() => setActivePromptTab(pf.key)}
+              >
+                {pf.shortLabel}
+              </button>
+            ))}
+          </div>
+
+          <pre className="sop-terminal">
+            {activePromptText ??
+              (compileError
+                ? `Không thể biên dịch prompt: ${compileError}`
+                : activePromptTab === '06_back_aura.txt'
+                  ? '(null — Chỉ các bậc từ legendary / mega_s trở lên mới cần lớp hào quang nền Back Aura #000000)'
+                  : '(null — Bậc S+ khóa cứng fixed_legendary; không sinh prompt tiến hóa đổi dáng theo SOP Law 3)')}
+          </pre>
+        </section>
+      </aside>
+    </div>
+  );
+}

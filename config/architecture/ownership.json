@@ -175,7 +175,13 @@
     "native_device_sessions": "platform.identity",
     "native_access_grants": "platform.identity",
     "native_refresh_spent": "platform.identity",
-    "native_socket_tickets": "platform.identity"
+    "native_socket_tickets": "platform.identity",
+    "game_assets": "platform.gameplay-config",
+    "game_asset_versions": "platform.gameplay-config",
+    "asset_release_batches": "platform.gameplay-config",
+    "game_catalog_state": "platform.gameplay-config",
+    "pets": "platform.gameplay-config",
+    "pet_skill_cards": "platform.gameplay-config"
   },
   "journalTable": "city_schema_migrations",
   "legacyDatabases": "not managed by city migrations",

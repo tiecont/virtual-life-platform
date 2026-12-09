@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "2aa2b3f935e027967f72b0a9bb4cbbd9856019084989fa9f46910d88c0a9d6c4",
+  "lockSha256": "3d3ce72aad96d1f2648a375b573ec2d7e72b7c0a0bb5f1332bb00a94a8c27dc3",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -39,7 +39,9 @@
     "optionalDependencies": {}
   },
   "buildOrder": [
+    "@aetheria/asset-manifest-core",
     "@aetheria/contracts",
+    "@aetheria/pet-prompt-compiler",
     "@aetheria/admin-web",
     "@aetheria/boardgame-core",
     "@aetheria/client-sdk",
@@ -70,7 +72,9 @@
       "build": "next build --webpack",
       "typecheck": "tsc --noEmit",
       "dependencies": [
+        "@aetheria/asset-manifest-core",
         "@aetheria/contracts",
+        "@aetheria/pet-prompt-compiler",
         "@aetheria/ui"
       ],
       "configurationDependencies": [],
@@ -95,6 +99,39 @@
         "optionalDependencies": {}
       },
       "applicationConsumers": []
+    },
+    {
+      "name": "@aetheria/asset-manifest-core",
+      "path": "packages/asset-manifest-core",
+      "kind": "compiled-package",
+      "build": "tsc -p tsconfig.json",
+      "typecheck": "tsc -p tsconfig.json --noEmit",
+      "dependencies": [
+        "@aetheria/config"
+      ],
+      "configurationDependencies": [
+        "@aetheria/config"
+      ],
+      "compilerInputs": [
+        {
+          "path": "packages/asset-manifest-core/tsconfig.json",
+          "sha256": "25d2284942fcc973651445e7af4de072d0993497ff01a1aed3799f56dcf3dcd0"
+        },
+        {
+          "path": "packages/config/tsconfig.json",
+          "sha256": "59d7f6d19d9dea8134d5b9804652a4ec2c6ae44265e3d9cfd331262f59267b40"
+        }
+      ],
+      "externalPins": {
+        "dependencies": {},
+        "devDependencies": {},
+        "peerDependencies": {},
+        "optionalDependencies": {}
+      },
+      "applicationConsumers": [
+        "@aetheria/admin-web",
+        "@aetheria/platform-api"
+      ]
     },
     {
       "name": "@aetheria/boardgame-core",
@@ -595,6 +632,39 @@
       ]
     },
     {
+      "name": "@aetheria/pet-prompt-compiler",
+      "path": "packages/pet-prompt-compiler",
+      "kind": "compiled-package",
+      "build": "tsc -p tsconfig.json",
+      "typecheck": "tsc -p tsconfig.json --noEmit",
+      "dependencies": [
+        "@aetheria/asset-manifest-core",
+        "@aetheria/config"
+      ],
+      "configurationDependencies": [
+        "@aetheria/config"
+      ],
+      "compilerInputs": [
+        {
+          "path": "packages/pet-prompt-compiler/tsconfig.json",
+          "sha256": "25d2284942fcc973651445e7af4de072d0993497ff01a1aed3799f56dcf3dcd0"
+        },
+        {
+          "path": "packages/config/tsconfig.json",
+          "sha256": "59d7f6d19d9dea8134d5b9804652a4ec2c6ae44265e3d9cfd331262f59267b40"
+        }
+      ],
+      "externalPins": {
+        "dependencies": {},
+        "devDependencies": {},
+        "peerDependencies": {},
+        "optionalDependencies": {}
+      },
+      "applicationConsumers": [
+        "@aetheria/admin-web"
+      ]
+    },
+    {
       "name": "@aetheria/pixi-scene",
       "path": "packages/pixi-scene",
       "kind": "compiled-package",
@@ -638,6 +708,7 @@
       "build": "node ../../scripts/clean-api-output.mjs && tsc -p tsconfig.json && node ../../scripts/copy-migrations.mjs",
       "typecheck": "tsc -p tsconfig.json --noEmit",
       "dependencies": [
+        "@aetheria/asset-manifest-core",
         "@aetheria/boardgame-core",
         "@aetheria/config",
         "@aetheria/contracts",

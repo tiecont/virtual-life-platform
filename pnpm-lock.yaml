@@ -86,9 +86,15 @@ importers:
 
   apps/admin-web:
     dependencies:
+      '@aetheria/asset-manifest-core':
+        specifier: workspace:*
+        version: link:../../packages/asset-manifest-core
       '@aetheria/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@aetheria/pet-prompt-compiler':
+        specifier: workspace:*
+        version: link:../../packages/pet-prompt-compiler
       '@aetheria/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -160,6 +166,9 @@ importers:
 
   apps/platform-api:
     dependencies:
+      '@aetheria/asset-manifest-core':
+        specifier: workspace:*
+        version: link:../../packages/asset-manifest-core
       '@aetheria/boardgame-core':
         specifier: workspace:*
         version: link:../../packages/boardgame-core
@@ -309,6 +318,8 @@ importers:
         specifier: 4.8.4
         version: 4.8.4(supports-color@10.2.2)
 
+  packages/asset-manifest-core: {}
+
   packages/boardgame-core:
     dependencies:
       '@aetheria/contracts':
@@ -422,6 +433,12 @@ importers:
       '@aetheria/world-sdk':
         specifier: workspace:*
         version: link:../world-sdk
+
+  packages/pet-prompt-compiler:
+    dependencies:
+      '@aetheria/asset-manifest-core':
+        specifier: workspace:*
+        version: link:../asset-manifest-core
 
   packages/pixi-scene:
     dependencies:

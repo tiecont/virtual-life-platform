@@ -44,7 +44,10 @@
         "features/gameplay/modules/config/infrastructure/engine-simulator",
         "features/gameplay/modules/config/application/operator-gameplay-config",
         "features/gameplay/modules/config/application/seed-gameplay-config",
-        "features/gameplay/modules/config/presentation/operator-http"
+        "features/gameplay/modules/config/presentation/operator-http",
+        "features/gameplay/modules/asset-releases/infrastructure/store",
+        "features/gameplay/modules/asset-releases/application/service",
+        "features/gameplay/modules/asset-releases/presentation/http"
       ],
       "targetBoundary": "Rust owns the bundle schema, digest and rule execution; Nest stores and publishes only engine-validated bundles"
     },

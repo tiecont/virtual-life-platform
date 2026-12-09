@@ -1,0 +1,624 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  validatePetBlueprintV33,
+  type CulturalMotif,
+  type EngineCapabilities,
+  type MotionRig,
+  type PetBlueprintV33,
+} from '@aetheria/asset-manifest-core';
+import {
+  generateRandomMutation,
+  getAnchorFormsForSilhouette,
+  type CompiledPromptBundle,
+  type PetDesignAxes,
+  type SilhouetteAnchor,
+} from '@aetheria/pet-prompt-compiler';
+import { useAdminSession } from '../../../../../operations/modules/shell/presentation/admin-session-context';
+import type { AdminAssetMode } from '../../../../../../server/asset-mode';
+import type {
+  LocalAssetSummary,
+  LocalOverviewResult,
+  RawUploadEntry,
+} from '../../../../../../server/local-studio';
+import { FANTASY_PRESETS, type QuickFantasyPreset } from '../constants';
+import {
+  DEFAULT_PET_DRAFT,
+  buildAutoSyncedSeed,
+  compileDraftSafe,
+  getDraftSignature,
+  hydratePetDraftFromBlueprint,
+  type PetDraftState,
+} from '../helpers/pet-draft';
+
+type DraftAction =
+  | { type: 'SET_AXES'; patch: Partial<PetDesignAxes> }
+  | { type: 'SET_META'; patch: Partial<Pick<PetDraftState, 'petId' | 'petName' | 'attackStyle' | 'skillName' | 'skillDescription'>> }
+  | { type: 'APPLY_PRESET'; preset: QuickFantasyPreset; wingBlocked: boolean }
+  | { type: 'APPLY_MUTATION'; mutation: ReturnType<typeof generateRandomMutation> }
+  | { type: 'HYDRATE_PET'; blueprint: PetBlueprintV33; assetKey: string }
+  | {
+      type: 'APPLY_DECONSTRUCTED';
+      axes: PetDesignAxes;
+      petId?: string;
+      petName?: string;
+      attackStyle?: 'melee' | 'ranged';
+    };
+
+function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftState {
+  switch (action.type) {
+    case 'SET_AXES': {
+      const merged: PetDesignAxes = { ...state.axes, ...action.patch };
+      if (action.patch.silhouette_anchor !== undefined && action.patch.anchor_form === undefined) {
+        const validForms = getAnchorFormsForSilhouette(action.patch.silhouette_anchor);
+        if (merged.anchor_form && !validForms.includes(merged.anchor_form)) {
+          merged.anchor_form = undefined;
+        }
+      }
+
+      let nextSeed = merged.seed;
+      let nextSeedAutoSynced = state.seedAutoSynced;
+      let nextActivePresetId = state.activePresetId;
+
+      if (action.patch.seed !== undefined) {
+        nextSeedAutoSynced = false;
+        nextActivePresetId = null;
+      } else if (state.seedAutoSynced) {
+        nextSeed = buildAutoSyncedSeed(merged);
+      } else if (action.patch.silhouette_anchor !== undefined && state.activePresetId) {
+        const preset = FANTASY_PRESETS.find((p) => p.id === state.activePresetId);
+        if (preset) {
+          nextSeed =
+            action.patch.silhouette_anchor === 'winged_majesty'
+              ? preset.axes.seed
+              : (preset.seedWithoutWings ?? preset.axes.seed);
+        }
+      }
+
+      return {
+        ...state,
+        axes: { ...merged, seed: nextSeed },
+        seedAutoSynced: nextSeedAutoSynced,
+        activePresetId: nextActivePresetId,
+      };
+    }
+    case 'SET_META':
+      return { ...state, ...action.patch };
+    case 'APPLY_PRESET': {
+      const { preset, wingBlocked } = action;
+      const safeAnchor: SilhouetteAnchor = wingBlocked
+        ? 'flowing_ribbons_tails'
+        : preset.axes.silhouette_anchor;
+      const safeAnchorForm = wingBlocked ? 'ribbons_s_curve' : preset.axes.anchor_form;
+      const nextSeed =
+        wingBlocked && preset.seedWithoutWings ? preset.seedWithoutWings : preset.axes.seed;
+      return {
+        axes: {
+          ...preset.axes,
+          silhouette_anchor: safeAnchor,
+          anchor_form: safeAnchorForm,
+          seed: nextSeed,
+        },
+        petId: preset.petId,
+        petName: preset.petName,
+        attackStyle: preset.attackStyle,
+        skillName: preset.skillName,
+        skillDescription: preset.skillDescription,
+        seedAutoSynced: false,
+        activePresetId: preset.id,
+      };
+    }
+    case 'APPLY_MUTATION': {
+      const { mutation } = action;
+      return {
+        axes: mutation.axes,
+        petId: mutation.suggestedPetId,
+        petName: mutation.suggestedPetName,
+        attackStyle: mutation.attackStyle,
+        skillName: mutation.skillName,
+        skillDescription: mutation.skillDescription,
+        seedAutoSynced: true,
+        activePresetId: null,
+      };
+    }
+    case 'HYDRATE_PET':
+      return hydratePetDraftFromBlueprint(action.blueprint, action.assetKey);
+    case 'APPLY_DECONSTRUCTED':
+      return {
+        ...state,
+        axes: action.axes,
+        petId: action.petId ?? state.petId,
+        petName: action.petName ?? state.petName,
+        attackStyle: action.attackStyle ?? state.attackStyle,
+        seedAutoSynced: false,
+        activePresetId: null,
+      };
+  }
+}
+
+export function usePetWorkspace({
+  mode,
+  initialPetKey,
+  onClearPendingRaw,
+  getPendingRawList,
+}: {
+  mode: AdminAssetMode;
+  initialPetKey?: string;
+  onClearPendingRaw: () => void;
+  getPendingRawList: () => Array<RawUploadEntry & { dataUrl: string }>;
+}) {
+  const { session, setNotice } = useAdminSession();
+
+  const [busy, setBusy] = useState(false);
+  const [overview, setOverview] = useState<LocalOverviewResult | null>(null);
+  const [registries, setRegistries] = useState<EngineCapabilities | null>(null);
+  const [selectedPetKey, setSelectedPetKey] = useState<string>(initialPetKey ?? '');
+  const [blueprint, setBlueprint] = useState<PetBlueprintV33 | null>(null);
+  const [draft, dispatch] = useReducer(petDraftReducer, DEFAULT_PET_DRAFT);
+  const [apiVerification, setApiVerification] = useState<{
+    signature: string;
+    bundle: CompiledPromptBundle;
+  } | null>(null);
+  const [buildLogs, setBuildLogs] = useState<string[]>([]);
+
+  const selectedPetKeyRef = useRef<string>(initialPetKey ?? '');
+  const loadedScopeRef = useRef<string | null>(null);
+
+  const updateSelectedPetKey = useCallback((nextKey: string) => {
+    selectedPetKeyRef.current = nextKey;
+    setSelectedPetKey(nextKey);
+  }, []);
+
+  // Bug 1 Fix: loadWorkspace no longer depends on selectedPetKey, preventing double-fetch & reload loops.
+  const loadWorkspace = useCallback(
+    async (preferredKey?: string) => {
+      if (mode !== 'local' || !session) return;
+      setBusy(true);
+      try {
+        const [ovRes, regRes] = await Promise.all([
+          fetch('/api/admin/assets/local-overview', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+          }),
+          fetch('/api/admin/assets/registries', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+          }),
+        ]);
+        const ovJson = (await ovRes.json()) as LocalOverviewResult & { message?: string };
+        if (!ovRes.ok) throw new Error(ovJson.message ?? 'Không tải được dữ liệu workspace');
+        setOverview(ovJson);
+        if (regRes.ok) {
+          setRegistries((await regRes.json()) as EngineCapabilities);
+        }
+
+        const pets = ovJson.assets.filter((a) => a.asset_type === 'pet');
+        const lookupKey = preferredKey ?? selectedPetKeyRef.current;
+        const target = pets.find((p) => p.asset_key === lookupKey) ?? pets[0] ?? null;
+        if (target?.blueprint) {
+          updateSelectedPetKey(target.asset_key);
+          dispatch({
+            type: 'HYDRATE_PET',
+            blueprint: target.blueprint,
+            assetKey: target.asset_key,
+          });
+          setBlueprint(target.blueprint);
+        }
+        setNotice(`Sẵn sàng — Đã nạp ${pets.length} hồ sơ Pet từ assets/intake/pet/.`);
+      } catch (err) {
+        setNotice(err instanceof Error ? err.message : 'Không thể tải Pet Studio');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [mode, session, setNotice, updateSelectedPetKey],
+  );
+
+  useEffect(() => {
+    if (mode !== 'local' || !session) return;
+    const scopeKey = `${mode}:${session.subject}`;
+    if (loadedScopeRef.current === scopeKey) return;
+    loadedScopeRef.current = scopeKey;
+    void loadWorkspace(initialPetKey);
+  }, [mode, session, initialPetKey, loadWorkspace]);
+
+  const localPets = useMemo(
+    () => (overview?.assets ?? []).filter((a) => a.asset_type === 'pet'),
+    [overview],
+  );
+
+  const selectedPetSummary: LocalAssetSummary | null = useMemo(
+    () => localPets.find((p) => p.asset_key === selectedPetKey) ?? null,
+    [localPets, selectedPetKey],
+  );
+
+  // Bug 2 Fix: Single compilation source with surfaced errors, real timestamps, and exact signature validation.
+  const draftSignature = useMemo(() => getDraftSignature(draft), [draft]);
+  const compileResult = useMemo(() => compileDraftSafe(draft), [draft]);
+  const displayedCompiled =
+    apiVerification?.signature === draftSignature ? apiVerification.bundle : compileResult.bundle;
+  const compileError = compileResult.error;
+
+  const updateAxes = useCallback((patch: Partial<PetDesignAxes>) => {
+    dispatch({ type: 'SET_AXES', patch });
+  }, []);
+
+  const applyPreset = useCallback(
+    (preset: QuickFantasyPreset) => {
+      const quotaRatio = overview?.wing_quota?.ratioPercent ?? 0;
+      const wingBlocked =
+        preset.axes.silhouette_anchor === 'winged_majesty' && quotaRatio >= 25;
+      dispatch({ type: 'APPLY_PRESET', preset, wingBlocked });
+      setNotice(
+        `Đã nạp mẫu "${preset.label}"${
+          wingBlocked
+            ? ' (tự chuyển sang dải lụa/hoa văn flowing_ribbons_tails + cập nhật seed sạch NO WINGS do Wing Quota >= 25%)'
+            : ''
+        }. Prompt đã tự động cập nhật ở cột phải!`,
+      );
+    },
+    [overview?.wing_quota?.ratioPercent, setNotice],
+  );
+
+  const toggleCulturalMotif = useCallback(
+    (motif: CulturalMotif) => {
+      const current = draft.axes.cultural_motif;
+      if (current.includes(motif)) {
+        if (current.length <= 1) {
+          setNotice('Bắt buộc giữ ít nhất 1 Cultural Motif.');
+          return;
+        }
+        dispatch({
+          type: 'SET_AXES',
+          patch: { cultural_motif: current.filter((m) => m !== motif) },
+        });
+        return;
+      }
+      if (current.length >= 2) {
+        dispatch({
+          type: 'SET_AXES',
+          patch: { cultural_motif: [current[1], motif] },
+        });
+        setNotice('Đã xoay sang cặp 2 Cultural Motif mới nhất.');
+        return;
+      }
+      dispatch({
+        type: 'SET_AXES',
+        patch: { cultural_motif: [...current, motif] },
+      });
+    },
+    [draft.axes.cultural_motif, setNotice],
+  );
+
+  const handleRandomMutation = useCallback(() => {
+    const ratio = overview?.wing_quota?.ratioPercent ?? 0;
+    const mutation = generateRandomMutation(ratio);
+    dispatch({ type: 'APPLY_MUTATION', mutation });
+    setNotice(`Đột biến ngẫu nhiên: ${mutation.mutationRationale}`);
+  }, [overview?.wing_quota?.ratioPercent, setNotice]);
+
+  // Switching pets uses in-memory `localPets` directly — zero extra network fetches.
+  const selectExistingPet = useCallback(
+    (key: string) => {
+      updateSelectedPetKey(key);
+      if (!key) {
+        onClearPendingRaw();
+        setNotice('Chế độ thiết kế Pet mới từ Tab 1.');
+        return;
+      }
+      const match = localPets.find((p) => p.asset_key === key);
+      if (match?.blueprint) {
+        dispatch({
+          type: 'HYDRATE_PET',
+          blueprint: match.blueprint,
+          assetKey: match.asset_key,
+        });
+        setBlueprint(match.blueprint);
+        onClearPendingRaw();
+        setNotice(`Đã chuyển sang Pet ${match.blueprint.pet.name} (${match.asset_key}).`);
+      }
+    },
+    [localPets, onClearPendingRaw, setNotice, updateSelectedPetKey],
+  );
+
+  const handleCompileViaApi = useCallback(async (): Promise<CompiledPromptBundle | null> => {
+    if (!session) return null;
+    setBusy(true);
+    try {
+      const res = await fetch('/api/admin/pet-studio/compile', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          'x-csrf-token': session.csrfToken,
+        },
+        body: JSON.stringify({
+          axes: draft.axes,
+          options: {
+            petId: draft.petId.trim() || undefined,
+            petName: draft.petName.trim() || undefined,
+            attackStyle: draft.attackStyle,
+            skillName: draft.skillName.trim() || undefined,
+            skillDescription: draft.skillDescription.trim() || undefined,
+          },
+        }),
+      });
+      const data = (await res.json()) as CompiledPromptBundle & { message?: string };
+      if (!res.ok) throw new Error(data.message ?? 'Biên dịch prompt qua API thất bại');
+      setApiVerification({ signature: draftSignature, bundle: data });
+      dispatch({ type: 'SET_META', patch: { petId: data.petId } });
+      setBlueprint(data.blueprintDraft);
+      setNotice(
+        `Đã xác thực API thành công cho ${data.petId} (${data.progressionType}, NO WINGS=${!data.hasWings}).`,
+      );
+      return data;
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Compile failed');
+      return null;
+    } finally {
+      setBusy(false);
+    }
+  }, [draft, draftSignature, session, setNotice]);
+
+  const handleInitIntake = useCallback(async () => {
+    if (!session) return;
+    const bundle = displayedCompiled ?? (await handleCompileViaApi());
+    if (!bundle) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(bundle.petId)}/intake`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          'x-csrf-token': session.csrfToken,
+        },
+        body: JSON.stringify({
+          blueprint:
+            blueprint && blueprint.pet.id === bundle.petId ? blueprint : bundle.blueprintDraft,
+          prompts: bundle.prompts,
+        }),
+      });
+      const data = (await res.json()) as { saved_files?: string[]; message?: string };
+      if (!res.ok) throw new Error(data.message ?? 'Khởi tạo Intake thất bại');
+      updateSelectedPetKey(bundle.petId);
+      setBlueprint(bundle.blueprintDraft);
+      setNotice(
+        `Đã lưu hồ sơ Intake vào assets/intake/pet/${bundle.petId}/ (${data.saved_files?.length ?? 0} files). Chuyển sang Bước 2 để nạp ảnh & âm thanh!`,
+      );
+      await loadWorkspace(bundle.petId);
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Init intake failed');
+    } finally {
+      setBusy(false);
+    }
+  }, [
+    blueprint,
+    displayedCompiled,
+    handleCompileViaApi,
+    loadWorkspace,
+    session,
+    setNotice,
+    updateSelectedPetKey,
+  ]);
+
+  const handleSaveIntakeFiles = useCallback(
+    async (includeRaw: boolean) => {
+      if (!session) return;
+      const targetBlueprint = blueprint ?? displayedCompiled?.blueprintDraft;
+      if (!targetBlueprint) {
+        setNotice('Hãy chọn hoặc biên dịch 1 Pet ở Bước 1 trước.');
+        return;
+      }
+      const targetId = targetBlueprint.pet.id;
+      setBusy(true);
+      try {
+        const rawFiles = includeRaw
+          ? getPendingRawList().map(({ slot, fileName, contentBase64, contentType }) => ({
+              slot,
+              fileName,
+              contentBase64,
+              contentType,
+            }))
+          : [];
+        const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(targetId)}/intake`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'content-type': 'application/json',
+            'x-csrf-token': session.csrfToken,
+          },
+          body: JSON.stringify({ blueprint: targetBlueprint, rawFiles }),
+        });
+        const data = (await res.json()) as {
+          saved_files?: string[];
+          uploaded_r2_keys?: string[];
+          message?: string;
+        };
+        if (!res.ok) throw new Error(data.message ?? 'Lưu file thất bại');
+        if (includeRaw) onClearPendingRaw();
+        setNotice(
+          `Đã lưu ${targetId} (${data.saved_files?.length ?? 0} file local, R2 uploads=${data.uploaded_r2_keys?.length ?? 0})`,
+        );
+        await loadWorkspace(targetId);
+      } catch (err) {
+        setNotice(err instanceof Error ? err.message : 'Save failed');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [
+      blueprint,
+      displayedCompiled,
+      getPendingRawList,
+      loadWorkspace,
+      onClearPendingRaw,
+      session,
+      setNotice,
+    ],
+  );
+
+  const handleRunLocalBuild = useCallback(
+    async (allowMissingRaw: boolean, simMatches: number) => {
+      if (!session) return;
+      const key = blueprint?.pet.id || selectedPetKey;
+      if (!key) return;
+      setBusy(true);
+      setBuildLogs([`Bắt đầu Build Bước 0–7 cho pet:${key}...`]);
+      try {
+        const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/build`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'content-type': 'application/json',
+            'x-csrf-token': session.csrfToken,
+          },
+          body: JSON.stringify({ allowMissingRaw, simMatches }),
+        });
+        if (!res.ok || !res.body) {
+          const err = (await res.json().catch(() => ({}))) as { message?: string };
+          throw new Error(err.message ?? `Build failed (${res.status})`);
+        }
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const events = buffer.split('\n\n');
+          buffer = events.pop() ?? '';
+          for (const chunk of events) {
+            const dataLine = chunk.split('\n').find((l) => l.startsWith('data:'));
+            if (!dataLine) continue;
+            const payload = JSON.parse(dataLine.slice(5).trim()) as {
+              line?: string;
+              message?: string;
+            };
+            if (payload.line) setBuildLogs((prev) => [...prev, payload.line as string]);
+            else if (payload.message) setBuildLogs((prev) => [...prev, `ERROR: ${payload.message}`]);
+          }
+        }
+        await loadWorkspace(key);
+      } catch (err) {
+        setBuildLogs((prev) => [
+          ...prev,
+          `FAILED: ${err instanceof Error ? err.message : String(err)}`,
+        ]);
+      } finally {
+        setBusy(false);
+      }
+    },
+    [blueprint?.pet.id, loadWorkspace, selectedPetKey, session],
+  );
+
+  const handlePublishPetBundle = useCallback(
+    async (semver: string, dryRun: boolean) => {
+      if (!session) return;
+      const key = blueprint?.pet.id || selectedPetKey;
+      if (!key) return;
+      setBusy(true);
+      try {
+        const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/publish`, {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'content-type': 'application/json',
+            'x-csrf-token': session.csrfToken,
+          },
+          body: JSON.stringify({ semver, dryRun }),
+        });
+        const data = (await res.json()) as {
+          version?: string;
+          r2Prefix?: string;
+          message?: string;
+        };
+        if (!res.ok) throw new Error(data.message ?? 'Publish failed');
+        setNotice(
+          `Đã Publish Pet Bundle ${data.version ?? semver} -> ${data.r2Prefix ?? 'local'}${dryRun ? ' (dry-run)' : ''}`,
+        );
+        await loadWorkspace(key);
+      } catch (err) {
+        setNotice(err instanceof Error ? err.message : 'Publish failed');
+      } finally {
+        setBusy(false);
+      }
+    },
+    [blueprint?.pet.id, loadWorkspace, selectedPetKey, session, setNotice],
+  );
+
+  const blueprintCheck = useMemo(
+    () => (blueprint ? validatePetBlueprintV33(blueprint) : null),
+    [blueprint],
+  );
+
+  const updateBlueprintMotionRig = useCallback((nextMotion: string, validRigs: readonly string[]) => {
+    setBlueprint((prev) => {
+      if (!prev) return prev;
+      const isRig = validRigs.includes(nextMotion);
+      return {
+        ...prev,
+        pet: isRig
+          ? {
+              ...prev.pet,
+              design_axes: {
+                ...prev.pet.design_axes,
+                motion_rig: nextMotion as MotionRig,
+              },
+            }
+          : prev.pet,
+        choreography: {
+          ...prev.choreography,
+          ...(isRig ? { motion_rig: nextMotion as MotionRig } : {}),
+          motion_preset: nextMotion,
+        },
+      };
+    });
+  }, []);
+
+  const updateBlueprintStat = useCallback((stat: 'hp' | 'atk' | 'def', value: number) => {
+    setBlueprint((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        pet: {
+          ...prev.pet,
+          base_stats: {
+            ...prev.pet.base_stats,
+            [stat]: value,
+          },
+        },
+      };
+    });
+  }, []);
+
+  return {
+    busy,
+    setBusy,
+    overview,
+    registries,
+    localPets,
+    selectedPetKey,
+    selectedPetSummary,
+    blueprint,
+    blueprintCheck,
+    draft,
+    displayedCompiled,
+    compileError,
+    buildLogs,
+    dispatch,
+    updateAxes,
+    applyPreset,
+    toggleCulturalMotif,
+    handleRandomMutation,
+    selectExistingPet,
+    handleCompileViaApi,
+    handleInitIntake,
+    handleSaveIntakeFiles,
+    handleRunLocalBuild,
+    handlePublishPetBundle,
+    updateBlueprintMotionRig,
+    updateBlueprintStat,
+  };
+}

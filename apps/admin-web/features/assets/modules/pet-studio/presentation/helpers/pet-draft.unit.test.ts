@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { compilePetPrompts } from '@aetheria/pet-prompt-compiler';
+import {
+  DEFAULT_PET_DRAFT,
+  buildAutoSyncedSeed,
+  compileDraftSafe,
+  getDraftSignature,
+  hydratePetDraftFromBlueprint,
+} from './pet-draft';
+
+describe('pet-draft helpers (Pet Studio)', () => {
+  it('hydrates draft cleanly from a v3.3 blueprint without raw cast drift', () => {
+    const compiled = compilePetPrompts(
+      {
+        element: 'light',
+        tier: 'galaxy',
+        material: 'mecha',
+        entity_archetype: 'humanoid_avatar',
+        motion_rig: 'floating_hover',
+        cultural_motif: ['royal_celestial', 'cyber_mecha'],
+        composition_geometry: 'asymmetric_dynamic',
+        silhouette_anchor: 'winged_majesty',
+        vibe: 'regal_mystic',
+        seed: 'Cyber-seraph test seed',
+      },
+      {
+        petId: 'light_seraph_test',
+        petName: 'Seraph Test',
+        attackStyle: 'ranged',
+        skillName: 'Solar Flare',
+        skillDescription: 'Sweeping prism beam',
+      },
+    );
+
+    const hydrated = hydratePetDraftFromBlueprint(compiled.blueprintDraft, 'light_seraph_test');
+    expect(hydrated.petId).toBe('light_seraph_test');
+    expect(hydrated.petName).toBe('Seraph Test');
+    expect(hydrated.attackStyle).toBe('ranged');
+    expect(hydrated.skillName).toBe('Solar Flare');
+    expect(hydrated.skillDescription).toBe('Sweeping prism beam');
+    expect(hydrated.axes.element).toBe('light');
+    expect(hydrated.axes.silhouette_anchor).toBe('winged_majesty');
+  });
+
+  it('compiles with a real timestamp and surfaces compiler errors instead of swallowing them', () => {
+    const beforeMs = Date.now();
+    const ok = compileDraftSafe(DEFAULT_PET_DRAFT);
+    const afterMs = Date.now();
+
+    expect(ok.error).toBeNull();
+    expect(ok.bundle).not.toBeNull();
+    const conceptSource = ok.bundle!.blueprintDraft.rendering.concept_source;
+    const updatedAt =
+      typeof conceptSource === 'object' &&
+      conceptSource !== null &&
+      'updated_at' in conceptSource &&
+      typeof (conceptSource as { updated_at?: unknown }).updated_at === 'string'
+        ? (conceptSource as { updated_at: string }).updated_at
+        : '';
+    const stamped = Date.parse(updatedAt);
+    expect(stamped).toBeGreaterThanOrEqual(beforeMs - 1000);
+    expect(stamped).toBeLessThanOrEqual(afterMs + 1000);
+
+    const broken = compileDraftSafe({
+      ...DEFAULT_PET_DRAFT,
+      axes: {
+        ...DEFAULT_PET_DRAFT.axes,
+        cultural_motif: [],
+      },
+    });
+    expect(broken.bundle).toBeNull();
+    expect(broken.error).toContain('cultural_motif');
+  });
+
+  it('changes draft signature whenever prompt inputs change and builds auto-synced seeds', () => {
+    const sigA = getDraftSignature(DEFAULT_PET_DRAFT);
+    const sigB = getDraftSignature({
+      ...DEFAULT_PET_DRAFT,
+      petName: 'Renamed Pet',
+    });
+    expect(sigA).not.toBe(sigB);
+    expect(buildAutoSyncedSeed(DEFAULT_PET_DRAFT.axes)).toContain('Thần Thú / Linh Điểu / Côn Trùng');
+    expect(buildAutoSyncedSeed(DEFAULT_PET_DRAFT.axes)).toContain('Càng lưỡi liềm ngoại cỡ');
+  });
+});
