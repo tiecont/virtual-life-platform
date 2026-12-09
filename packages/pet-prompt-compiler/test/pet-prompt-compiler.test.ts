@@ -224,11 +224,14 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     );
 
     const concept = galaxyBundle.prompts['01_concept.txt'];
+    expect(concept).toContain('6.5-7 head');
     expect(concept).toContain('30%');
-    expect(concept).toContain('70%');
+    expect(concept).toContain('70-75%');
     expect(concept).toContain('cel/vector');
-    expect(concept).toContain('Hand & Pose Direction: strictly unarmed theatrical levitating poise');
-    expect(concept).toContain('no handheld sword, no spear, no halberd, no bulky medieval knight armor');
+    expect(concept).toContain('Hand & Pose Direction: strictly unarmed theatrical 3/4 side-tilted levitating poise');
+    expect(concept).toContain('no symmetrical circular halo ring behind head');
+    expect(concept).toContain('no traditional Xianxia robe');
+    expect(concept).toContain('no busy gold trim clutter');
     expect(concept).not.toContain('oversized weapon');
     expect(concept).not.toContain('halberd/scepter');
     expect(concept).not.toContain('..');

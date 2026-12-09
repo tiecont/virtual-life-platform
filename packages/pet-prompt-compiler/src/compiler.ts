@@ -219,7 +219,7 @@ export function compilePetPrompts(
     attackStyle === 'ranged';
 
   const effectiveNegativePrompt = isUnarmedLevitation
-    ? `${negativePrompt}, no handheld sword, no spear, no halberd, no bulky medieval knight armor`
+    ? `${negativePrompt}, no handheld sword, no spear, no halberd, no bulky medieval knight armor, no symmetrical circular halo ring behind head, no traditional Xianxia robe, no busy gold trim clutter, no big round anime head`
     : negativePrompt;
 
   const needsBackAura = [
@@ -244,7 +244,7 @@ export function compilePetPrompts(
     `Silhouette Focus: ${anchorSpec.prompt}.`,
     ...(isUnarmedLevitation
       ? [
-          'Hand & Pose Direction: strictly unarmed theatrical levitating poise (slender legs gracefully crossed/pointed mid-air, hands delicately gesturing or cradling a floating luminous elemental blossom/orb/starlight prism — zero handheld sword, spear, halberd, or shield).',
+          'Hand & Pose Direction: strictly unarmed theatrical 3/4 side-tilted levitating poise (small head gently tilted looking sideways, slender legs tucked/pointed diagonally in stylized high-contrast stockings/heels, delicate hands cradling a floating luminous elemental blossom/prism with drifting glowing petals — zero handheld weapon, zero upright front-facing stance).',
         ]
       : []),
     `Tier Design Budget (${axes.tier}): ${tierBudgetSummary}.`,

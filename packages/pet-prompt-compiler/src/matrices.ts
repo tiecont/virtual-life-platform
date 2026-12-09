@@ -14,7 +14,7 @@ import type { BodyPlan, DesignMaterial, SilhouetteAnchor, VibeTone } from './typ
  * Camera stance / facing angle is governed by `composition_geometry`.
  */
 export const WORLD_LOCK_V33_DARK =
-  '2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart with delicate interior lines and bold crisp outer contours, graphic 2-to-3-tone hard-edged cel/vector color blocking with vivid contrasting two-tone inner/outer linings (zero muddy airbrushing, strictly no 3D render, no plastic/clay texture, no painterly oil, no realistic metal grit). Entire fantasy macro-silhouette including sweeping ribbons, hair waves, horns, and filigree ornaments completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so bright neon/white-core cel highlights pop vividly.';
+  '2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart with ultra-fine facial lines and bold graphic outer contours, crisp 4-color hyper-saturated cel/vector flat color blocking with hard-edged cel-cut shadows and bold contrasting two-tone inner/outer drapery linings (clean graphic shapes with minimal metal trim clutter, zero muddy airbrushing, strictly no 3D render, no plastic/clay texture, no painterly oil, no realistic metal grit). Entire wide fantasy macro-silhouette including sweeping ribbons, hair waves, horns, and colossal ornamental scrollwork completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so neon/white-core cel highlights pop vividly.';
 
 /**
  * SOP v3.3 streamlined WORLD_LOCK for `common_1` (Light #FFFFFF).
@@ -107,7 +107,7 @@ export const MATERIAL_SPECS: Record<
   mecha: {
     label: 'Cơ khí / Công nghệ',
     sfx: 'hydraulic servo punch, heavy bass mechanical slam, charging laser hum',
-    visual: 'sleek stylized cel-vector cyber-filigree accents, floating articulated energy-trim plates, translucent optical prism fins, and crisp glowing conduits (graphic vector precision, never bulky realistic military robot armor)',
+    visual: 'sleek glossy liquid-vector cyber-prism sculptures, bold clean geometric energy segments, translucent neon light-glass fins, crisp midnight-indigo contrast panels, and minimal glowing solar-gold star accents (never busy intricate gold trim or bulky armor)',
   },
   shadow_cloth: {
     label: 'Vải lụa / Bóng tối / Rối',
@@ -162,7 +162,7 @@ const MATERIAL_BY_ELEMENT_DESCRIPTOR: Record<PetElement, Record<DesignMaterial, 
     organic: 'luminous ivory scales and golden solar crests with razor-clean vector shine',
     armored_metal: 'celestial pearl-white and sacred gold paladin armor with razor halo fins',
     pure_energy: 'pure geometric sun-gold and celestial azure hard-edged astral flame',
-    mecha: 'high-orbital white-gold cyber-filigree exo-trims with floating translucent cyan-gold prism fins and luminous optic sigils',
+    mecha: 'high-orbital luminous cyan-white liquid-vector cyber-prism fins with crisp midnight-indigo contrast planes and minimal glowing gold star accents',
     shadow_cloth: 'long celestial white-gold Xianxia ribbons inscribed with sun-moon sigils',
   },
   dark: {
@@ -189,7 +189,7 @@ export const ENTITY_ARCHETYPE_SPECS: Record<
   },
   humanoid_avatar: {
     label: 'Nhân Hình / Thần Chiến / Tiên Linh',
-    prompt: 'stylized 4-5 head 2D Flash RPG fantasy spirit/deity avatar (never a mundane armored human soldier): slender weightless core figure (~30% of visual footprint) enveloped by an extravagant sweeping fantasy macro-silhouette (~70% of visual mass) of impossibly long billowing hair waves, asymmetrical layered two-tone drapery, curling baroque crystal/energy filigree scrollwork, and unmistakable non-human fantasy signatures (oversized stylized horns, crescent crowns, luminous spirit ears, or floating crystal-star chains) in a graceful theatrical levitating poise',
+    prompt: 'high-fashion 2D Flash/manhua fantasy spirit deity (slender 6.5-7 head tall fragile-elegant proportions, tiny refined head, narrow delicate shoulders, cool aloof almond eyes — never big-headed round-faced generic anime or armored human soldier): delicate core figure (~25-30% of visual footprint) enveloped by a wide horizontal-sweeping surreal fantasy macro-silhouette (~70-75% of visual mass) featuring colossal thick glossy baroque scrollwork/energy structures, impossibly wide billowing hair waves, gravity-defying detached sleeves or impossible fantasy couture, and oversized non-human horns/crests',
   },
   elemental_cosmic: {
     label: 'Thực Thể Nguyên Tố / Hư Không',
@@ -263,7 +263,7 @@ export const CULTURAL_MOTIF_SPECS: Record<
   },
   royal_celestial: {
     label: 'Hoàng Gia / Thánh Kỵ Sĩ',
-    prompt: 'ornate imperial celestial filigree, baroque starlight lace scrollwork, floating luminous crown/halo ornaments, hanging crystal-bead chains, and high-contrast two-tone ceremonial silk trims',
+    prompt: 'surreal high-fashion celestial fantasy couture featuring gravity-defying detached floating sleeves suspended by glowing star ornaments, bold graphic two-tone ribbons, jagged asymmetric layered hems, and sleek luminous crests (clean graphic silhouettes, never busy gold-trimmed Xianxia robes)',
   },
   tribal_primal: {
     label: 'Bộ Lạc / Hoang Dã Nguyên Thủy',
@@ -277,7 +277,7 @@ export const COMPOSITION_GEOMETRY_SPECS: Record<
 > = {
   asymmetric_dynamic: {
     label: 'Góc 3/4 Phải Bất Đối Xứng (Asymmetric Dynamic)',
-    prompt: 'three-quarter dynamic poised stance facing RIGHT with bold diagonal asymmetrical tension',
+    prompt: 'dramatic 3/4 tilted S-curve levitating composition facing RIGHT with wide horizontal asymmetrical sweep (1.3x wider than tall, never stiff front-facing upright symmetry)',
   },
   sacred_symmetry: {
     label: 'Đối Xứng Thần Thánh / Mandala (Sacred Symmetry)',
@@ -382,7 +382,7 @@ export const SILHOUETTE_ANCHOR_SPECS: Record<
   },
   flowing_ribbons_tails: {
     label: 'Dải lụa dài / Đa đuôi uốn chữ S',
-    prompt: 'extravagant wide S-curved macro-silhouette dominated by giant curling baroque filigree scrollwork, sweeping two-tone layered silk ribbons, impossibly long billowing hair/tails, and hanging crystal-star chains weaving both in front of and behind the figure',
+    prompt: 'bold wide horizontal asymmetrical macro-silhouette (1.3x wider than tall) anchored by ONE colossal thick glossy baroque scrollwork/crystal-ribbon sculpture sweeping dramatically huge on one side (3x thicker than the figure torso), balanced by massive horizontal billowing hair waves and jagged wind-swept asymmetrical drapery shooting toward the opposite side, plus sparse bold accent ribbons and minimal star-crystal pendants (strong Big-Medium-Small graphic shape hierarchy, strictly no symmetrical halo ring or busy tiny bead chains everywhere)',
     hasWings: false,
   },
   orbiting_relics: {
@@ -412,7 +412,7 @@ export const VIBE_SPECS: Record<VibeTone, { label: string; prompt: string }> = {
   regal_mystic: { label: 'Thần bí – Cao quý', prompt: 'regal, serene, mystical sovereign presence' },
   ethereal_dreamy: {
     label: 'Mộng ảo – Thanh tao',
-    prompt: 'ethereal, dreamy, graceful noble elegance with serene anime charm, windswept hair and luminous delicate accents',
+    prompt: 'ethereal, dreamy, graceful noble elegance with cool aloof narrow almond eyes, tilted 3/4 sideways glance, and poetic theatrical poise (never big round cute anime eyes)',
   },
   brutal_heavy: { label: 'Cuồng bạo – Nặng nề', prompt: 'overwhelming, immovable juggernaut intensity' },
   mischievous_dark: { label: 'Tinh quái – Hiểm ác', prompt: 'cunning, eerie, grinning abyssal trickster aura' },
@@ -427,8 +427,8 @@ export const TIER_BUDGET_SPECS: Record<PetTier, string> = {
   S: 'crisp S-rank fixed champion silhouette with 1 unmistakable focal motif and sleek dynamic trims; forbid giant galaxy halos',
   legendary: 'mythic sacred beast/champion with ancient rune markings and orbiting elemental motifs',
   mega: 'high-contrast combat-refined armor and sharp biological blades, fierce edge',
-  mega_s: 'extravagant Mega S fantasy silhouette (30% slender core / 70% sweeping hair, layered two-tone silk ribbons, stylized horns/crown, and floating baroque filigree ornaments)',
-  galaxy: 'grand cosmic-fantasy asymmetrical macro-silhouette featuring sweeping extravagant ornamental scrollwork, layered weightless two-tone drapery/energy tails, and celestial star-crystal chains',
+  mega_s: '25-30% slender core / 70-75% wide horizontal surreal fantasy macro-silhouette with colossal thick glossy scrollwork sculpture, massive sweeping hair waves, and gravity-defying asymmetric two-tone drapery',
+  galaxy: '25-30% slender core / 70-75% wide horizontal surreal cosmic-fantasy macro-silhouette with ONE colossal glossy ornamental scrollwork crest (3x torso width), sweeping billowing hair, and gravity-defying asymmetric two-tone couture (no circular back rings or busy gold trim)',
   galaxy_awakened: 'awakened transcendent fantasy silhouette with radiant crystalline energy fractures, expanded sweeping filigree crests, and intensified celestial star-aura',
   titan: 'heavy broad-shouldered colossus silhouette with exposed reactor core and massive geometric plates',
   ancient: 'surreal divine symmetrical/sacred geometry construct with concentric rings or celestial eyes',
