@@ -10,6 +10,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 pokiwar-combat-core = { path = "../pokiwar-combat-core" }
+pokiwar-progression = { path = "../pokiwar-progression" }
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
 wasm-bindgen = "=0.2.130"

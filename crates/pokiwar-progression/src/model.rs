@@ -242,7 +242,9 @@ pub struct EvolutionOutcome {
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum OrbRewardOutcome {
-    Pet(PetGrantOutcome),
+    Pet {
+        grant: PetGrantOutcome,
+    },
     PetShard {
         pet_id: String,
         evolution_line: String,

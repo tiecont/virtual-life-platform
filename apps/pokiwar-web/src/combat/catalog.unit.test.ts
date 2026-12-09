@@ -1,19 +1,33 @@
 import { describe, expect, it } from 'vitest'
 import {
   CARD_PRESENTATION,
+  CATALOG_BUNDLE_JSON,
   CATALOG_CARDS,
   CATALOG_LOADOUTS,
   CATALOG_PETS,
+  CATALOG_PROGRESSION,
+  CATALOG_REGIONS,
+  CATALOG_STAGES,
   buildCatalogMatchConfig,
   getLoadoutCards,
   getPet,
+  getStagesForRegion,
 } from './catalog'
 
 describe('pokiwar-web catalog bridge', () => {
-  it('loads all 15 pets, 9 cards, and 5 loadouts with presentation metadata', () => {
+  it('loads all 15 pets, 9 cards, 5 loadouts, 3 regions/18 stages, and progression rules', () => {
     expect(CATALOG_PETS).toHaveLength(15)
     expect(CATALOG_CARDS).toHaveLength(9)
     expect(CATALOG_LOADOUTS).toHaveLength(5)
+    expect(CATALOG_REGIONS).toHaveLength(3)
+    expect(CATALOG_STAGES).toHaveLength(18)
+    expect(CATALOG_STAGES.filter((s) => s.stage_kind === 'boss')).toHaveLength(3)
+    expect(getStagesForRegion('region_1')).toHaveLength(6)
+    expect(CATALOG_PROGRESSION.levels).toHaveLength(30)
+    expect(CATALOG_PROGRESSION.capture_orbs).toHaveLength(3)
+    const bundle = JSON.parse(CATALOG_BUNDLE_JSON)
+    expect(bundle.campaigns_file.stages).toHaveLength(18)
+    expect(bundle.progression_file.max_level).toBe(30)
     for (const card of CATALOG_CARDS) {
       expect(CARD_PRESENTATION[card.id]).toBeDefined()
     }

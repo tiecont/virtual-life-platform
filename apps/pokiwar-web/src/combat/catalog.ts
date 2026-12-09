@@ -1,6 +1,8 @@
 import petsFile from '../../../../packages/pokiwar-catalog/data/pets.json'
 import cardsFile from '../../../../packages/pokiwar-catalog/data/cards.json'
 import loadoutsFile from '../../../../packages/pokiwar-catalog/data/loadouts.json'
+import campaignsFile from '../../../../packages/pokiwar-catalog/data/campaigns.json'
+import progressionFile from '../../../../packages/pokiwar-catalog/data/progression.json'
 import type { IconName } from '../ui/icons'
 import type { Element, Gem, Status } from './wire'
 
@@ -55,6 +57,91 @@ export interface CatalogLoadout {
   card_ids: readonly string[]
 }
 
+export type StageKind = 'pet' | 'boss'
+
+export interface CatalogRegion {
+  id: string
+  order: number
+  name: string
+  recommended_tier: PetTier
+  description: string
+}
+
+export interface CatalogStage {
+  id: string
+  region_id: string
+  order: number
+  name: string
+  stage_kind: StageKind
+  enemy_pet_id: string
+  enemy_level: number
+  required_wins: number
+  unlock_after_stage_id: string | null
+  milestone_pet_id: string
+  per_win_rewards: {
+    beri: number
+    exp: number
+    element_stones: { element: Element; amount: number }
+    spirit_essence: number
+    guardian_soul: number
+    capture_orbs: { tier1: number; tier2: number; tier3: number }
+  }
+}
+
+export interface CatalogLevelEntry {
+  level: number
+  exp_to_next: number
+  beri_to_next: number
+  hp_bonus_pm: number
+  atk_bonus_pm: number
+  def_bonus_pm: number
+  speed_bonus_pm: number
+}
+
+export interface CatalogEvolutionRecipe {
+  from_tier: PetTier
+  to_tier: PetTier
+  min_pet_level: number
+  element_stones: number
+  spirit_essence: number
+  guardian_soul: number
+  pet_shards: number
+  beri_cost: number
+}
+
+export type OrbRewardKind =
+  | 'pet'
+  | 'pet_shard'
+  | 'element_stone'
+  | 'spirit_essence'
+  | 'guardian_soul'
+  | 'beri'
+
+export interface CatalogOrbDropEntry {
+  reward_kind: OrbRewardKind
+  pet_tier: PetTier | null
+  amount: number
+  weight_pm: number
+  label: string
+}
+
+export interface CatalogOrbConfig {
+  tier: 1 | 2 | 3
+  id: string
+  name: string
+  beri_open_cost: number
+  drop_table: readonly CatalogOrbDropEntry[]
+}
+
+export interface CatalogProgression {
+  schema_version: number
+  max_level: number
+  levels: readonly CatalogLevelEntry[]
+  evolutions: readonly CatalogEvolutionRecipe[]
+  duplicate_shard_conversion: Record<PetTier, number>
+  capture_orbs: readonly CatalogOrbConfig[]
+}
+
 export const SECOND_ACTOR_BONUS_MANA = 20
 export const SECOND_ACTOR_BONUS_SHIELD = 110
 
@@ -92,17 +179,45 @@ export const CARD_PRESENTATION: Record<string, { name: string; summary: string; 
 export const CATALOG_PETS = petsFile.pets as readonly CatalogPet[]
 export const CATALOG_CARDS = cardsFile.cards as readonly CatalogCard[]
 export const CATALOG_LOADOUTS = loadoutsFile.loadouts as readonly CatalogLoadout[]
+export const CATALOG_REGIONS = campaignsFile.regions as readonly CatalogRegion[]
+export const CATALOG_STAGES = campaignsFile.stages as readonly CatalogStage[]
+export const CATALOG_PROGRESSION = progressionFile as unknown as CatalogProgression
+export const CATALOG_BUNDLE_JSON = JSON.stringify({
+  pets_file: petsFile,
+  cards_file: cardsFile,
+  loadouts_file: loadoutsFile,
+  campaigns_file: campaignsFile,
+  progression_file: progressionFile,
+})
 
 export const CATALOG_PETS_BY_ID = new Map(CATALOG_PETS.map((pet) => [pet.id, pet]))
 export const CATALOG_CARDS_BY_ID = new Map(CATALOG_CARDS.map((card) => [card.id, card]))
 export const CATALOG_LOADOUTS_BY_LINE = new Map(
   CATALOG_LOADOUTS.map((loadout) => [loadout.evolution_line, loadout]),
 )
+export const CATALOG_REGIONS_BY_ID = new Map(CATALOG_REGIONS.map((region) => [region.id, region]))
+export const CATALOG_STAGES_BY_ID = new Map(CATALOG_STAGES.map((stage) => [stage.id, stage]))
 
 export function getPet(id: string): CatalogPet {
   const pet = CATALOG_PETS_BY_ID.get(id)
   if (!pet) throw new Error(`Không tìm thấy Pet trong catalog: ${id}`)
   return pet
+}
+
+export function getRegion(id: string): CatalogRegion {
+  const region = CATALOG_REGIONS_BY_ID.get(id)
+  if (!region) throw new Error(`Không tìm thấy khu vực trong catalog: ${id}`)
+  return region
+}
+
+export function getStage(id: string): CatalogStage {
+  const stage = CATALOG_STAGES_BY_ID.get(id)
+  if (!stage) throw new Error(`Không tìm thấy ải trong catalog: ${id}`)
+  return stage
+}
+
+export function getStagesForRegion(regionId: string): CatalogStage[] {
+  return CATALOG_STAGES.filter((stage) => stage.region_id === regionId).sort((a, b) => a.order - b.order)
 }
 
 export function getLoadoutCards(pet: CatalogPet): [CatalogCard, CatalogCard, CatalogCard, CatalogCard] {

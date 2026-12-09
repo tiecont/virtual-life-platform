@@ -5,8 +5,86 @@ use pokiwar_combat_core::{
     BattleEventEnvelope, CardEffect, CombatAction, CombatConfig, Cost, MatchPhase, MatchState,
     Side, TurnResolution, apply_action, choose_ai_action, start_match,
 };
+use pokiwar_progression::{
+    CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome, LoadoutsFile, OrbOpenOutcome,
+    PetsFile, PlayerProfile, ProgressionCatalog, ProgressionFile, StageWinOutcome,
+    build_pve_match_config, evolve_pet, level_up_pet, open_capture_orb, record_stage_victory,
+};
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
+
+#[derive(Deserialize)]
+struct CatalogBundleInput {
+    pets_file: PetsFile,
+    cards_file: CardsFile,
+    loadouts_file: LoadoutsFile,
+    campaigns_file: CampaignsFile,
+    progression_file: ProgressionFile,
+}
+
+#[derive(Serialize)]
+struct ProgressionMutation<T> {
+    profile: PlayerProfile,
+    outcome: T,
+}
+
+#[wasm_bindgen]
+pub fn progression_new_starter_json(
+    catalog_json: &str,
+    starter_pet_id: &str,
+) -> Result<String, JsError> {
+    progression_new_starter(catalog_json, starter_pet_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_build_pve_match_json(
+    catalog_json: &str,
+    profile_json: &str,
+    stage_id: &str,
+    player_pet_id: &str,
+) -> Result<String, JsError> {
+    progression_build_pve_match(catalog_json, profile_json, stage_id, player_pet_id)
+        .map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_record_victory_json(
+    catalog_json: &str,
+    profile_json: &str,
+    stage_id: &str,
+    victor_pet_id: &str,
+) -> Result<String, JsError> {
+    progression_record_victory(catalog_json, profile_json, stage_id, victor_pet_id)
+        .map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_level_up_json(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+) -> Result<String, JsError> {
+    progression_level_up(catalog_json, profile_json, pet_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_evolve_pet_json(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+) -> Result<String, JsError> {
+    progression_evolve_pet(catalog_json, profile_json, pet_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_open_orb_json(
+    catalog_json: &str,
+    profile_json: &str,
+    orb_tier: u8,
+    seed: u64,
+) -> Result<String, JsError> {
+    progression_open_orb(catalog_json, profile_json, orb_tier, seed).map_err(to_js_error)
+}
 
 #[wasm_bindgen]
 pub fn start_match_json(seed: u64, config_json: Option<String>) -> Result<String, JsError> {
@@ -66,6 +144,94 @@ fn ai(state_json: &str, config_json: Option<&str>) -> JsonResult<String> {
         &state,
         &config(config_json)?,
     ))?)
+}
+
+fn decode_catalog(catalog_json: &str) -> JsonResult<ProgressionCatalog> {
+    let bundle: CatalogBundleInput = decode(catalog_json)?;
+    Ok(ProgressionCatalog::from_parts(
+        bundle.pets_file,
+        bundle.cards_file,
+        bundle.loadouts_file,
+        bundle.campaigns_file,
+        bundle.progression_file,
+    )?)
+}
+
+fn progression_new_starter(catalog_json: &str, starter_pet_id: &str) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let profile = PlayerProfile::new_starter(&catalog, starter_pet_id)?;
+    Ok(serde_json::to_string(&profile)?)
+}
+
+fn progression_build_pve_match(
+    catalog_json: &str,
+    profile_json: &str,
+    stage_id: &str,
+    player_pet_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let profile: PlayerProfile = decode(profile_json)?;
+    let config = build_pve_match_config(&catalog, &profile, stage_id, player_pet_id)?;
+    Ok(serde_json::to_string(&config)?)
+}
+
+fn progression_record_victory(
+    catalog_json: &str,
+    profile_json: &str,
+    stage_id: &str,
+    victor_pet_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome: StageWinOutcome =
+        record_stage_victory(&catalog, &mut profile, stage_id, victor_pet_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_level_up(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome: LevelUpOutcome = level_up_pet(&catalog, &mut profile, pet_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_evolve_pet(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome: EvolutionOutcome = evolve_pet(&catalog, &mut profile, pet_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_open_orb(
+    catalog_json: &str,
+    profile_json: &str,
+    orb_tier: u8,
+    seed: u64,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome: OrbOpenOutcome = open_capture_orb(&catalog, &mut profile, orb_tier, seed)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
 }
 
 #[derive(Serialize)]
@@ -242,5 +408,63 @@ mod tests {
         let parsed = decode::<MatchState>(opened["state_json"].as_str().unwrap()).unwrap();
         assert_eq!(parsed.pets[1].mana, 20);
         assert_eq!(parsed.pets[1].shield, 110);
+    }
+
+    #[test]
+    fn progression_bridge_runs_full_pve_loop_and_surfaces_errors() {
+        use std::{fs, path::Path};
+
+        let data_dir =
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packages/pokiwar-catalog/data");
+        let read = |name: &str| fs::read_to_string(data_dir.join(name)).unwrap();
+        let catalog_json = serde_json::json!({
+            "pets_file": serde_json::from_str::<serde_json::Value>(&read("pets.json")).unwrap(),
+            "cards_file": serde_json::from_str::<serde_json::Value>(&read("cards.json")).unwrap(),
+            "loadouts_file": serde_json::from_str::<serde_json::Value>(&read("loadouts.json")).unwrap(),
+            "campaigns_file": serde_json::from_str::<serde_json::Value>(&read("campaigns.json")).unwrap(),
+            "progression_file": serde_json::from_str::<serde_json::Value>(&read("progression.json")).unwrap(),
+        })
+        .to_string();
+
+        let profile_json = progression_new_starter(&catalog_json, "pyreclaw").unwrap();
+        // Locked stage r1_s2 must error cleanly.
+        assert!(
+            progression_build_pve_match(&catalog_json, &profile_json, "r1_s2", "pyreclaw").is_err()
+        );
+
+        let match_config_json =
+            progression_build_pve_match(&catalog_json, &profile_json, "r1_s1", "pyreclaw").unwrap();
+        let opened: serde_json::Value =
+            decode(&start(42, Some(&match_config_json)).unwrap()).unwrap();
+        assert!(opened["state_hash"].as_str().is_some());
+
+        // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock sylvabud.
+        let mut current_profile = profile_json;
+        for _ in 0..3 {
+            let win_raw =
+                progression_record_victory(&catalog_json, &current_profile, "r1_s1", "pyreclaw")
+                    .unwrap();
+            let parsed: serde_json::Value = decode(&win_raw).unwrap();
+            current_profile = serde_json::to_string(&parsed["profile"]).unwrap();
+        }
+        let after_wins: PlayerProfile = decode(&current_profile).unwrap();
+        assert!(after_wins.owned_pets.contains_key("sylvabud"));
+        assert_eq!(after_wins.capture_orbs.tier1, 3);
+
+        // Level up pyreclaw (needs 100 EXP & 120 Beri; 3 wins gave 135 EXP & 360 Beri).
+        let leveled_raw =
+            progression_level_up(&catalog_json, &current_profile, "pyreclaw").unwrap();
+        let leveled_val: serde_json::Value = decode(&leveled_raw).unwrap();
+        assert_eq!(leveled_val["outcome"]["new_level"], 2);
+        current_profile = serde_json::to_string(&leveled_val["profile"]).unwrap();
+
+        // Open a tier-1 Capture Orb deterministically.
+        let orb_raw = progression_open_orb(&catalog_json, &current_profile, 1, 2026).unwrap();
+        let orb_val: serde_json::Value = decode(&orb_raw).unwrap();
+        assert_eq!(orb_val["outcome"]["orb_tier"], 1);
+        assert_eq!(orb_val["profile"]["capture_orbs"]["tier1"], 2);
+
+        // Cannot evolve at Lv 2 (min Lv 10).
+        assert!(progression_evolve_pet(&catalog_json, &current_profile, "pyreclaw").is_err());
     }
 }
