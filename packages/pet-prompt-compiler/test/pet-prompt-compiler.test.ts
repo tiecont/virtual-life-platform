@@ -192,9 +192,71 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     expect(concept).toContain('NO WINGS');
     expect(concept).not.toContain('combat stance');
     expect(concept).not.toContain('blood crimson');
+    expect(bundle.prompts['06_back_aura.txt']).toContain('#000000');
+    expect(bundle.prompts['06_back_aura.txt']).toContain('no character');
     expect(validatePetBlueprintV33(bundle.blueprintDraft)).toEqual({
       valid: true,
       errors: [],
     });
+  });
+
+  it('enforces 30/70 Pokiwar fantasy macro-silhouette without forced weapons/armor for unarmed ranged avatars and adds 06_back_aura.txt + refined mecha SFX', () => {
+    const galaxyBundle = compilePetPrompts(
+      {
+        element: 'light',
+        tier: 'galaxy',
+        material: 'mecha',
+        entity_archetype: 'humanoid_avatar',
+        motion_rig: 'floating_hover',
+        cultural_motif: ['royal_celestial', 'cyber_mecha'],
+        composition_geometry: 'asymmetric_dynamic',
+        silhouette_anchor: 'flowing_ribbons_tails',
+        vibe: 'ethereal_dreamy',
+        seed: 'Cyber-celestial spirit maiden cradling a prism blossom with giant curling ribbons.',
+      },
+      {
+        petId: 'light_lumina_seraph_galaxy',
+        petName: 'Thiên Cơ Lưu Quang',
+        attackStyle: 'ranged',
+        skillName: 'Lưu Quang Thiên Vũ',
+        skillDescription: 'Unleashing sweeping prism ribbons and luminous feather sigils.',
+      },
+    );
+
+    const concept = galaxyBundle.prompts['01_concept.txt'];
+    expect(concept).toContain('30%');
+    expect(concept).toContain('70%');
+    expect(concept).toContain('cel/vector');
+    expect(concept).toContain('Hand & Pose Direction: strictly unarmed theatrical levitating poise');
+    expect(concept).toContain('no handheld sword, no spear, no halberd, no bulky medieval knight armor');
+    expect(concept).not.toContain('oversized weapon');
+    expect(concept).not.toContain('halberd/scepter');
+    expect(concept).not.toContain('..');
+
+    const skillCard = galaxyBundle.prompts['04_skill_card.txt'];
+    expect(skillCard).toContain('royal_celestial + cyber_mecha');
+    expect(skillCard).not.toContain('Hoàng Gia');
+    expect(skillCard).not.toContain('..');
+
+    const audio = galaxyBundle.prompts['05_audio_sfx.txt'];
+    expect(audio).toContain('precision crystalline servo chime');
+    expect(audio).not.toContain('heavy bass mechanical slam');
+
+    const aura = galaxyBundle.prompts['06_back_aura.txt'];
+    expect(aura).toBeTypeOf('string');
+    expect(aura).toContain('#000000');
+    expect(aura).toContain('no character');
+    expect(galaxyBundle.blueprintDraft.rendering.back_aura.enabled).toBe(true);
+
+    const commonBundle = compilePetPrompts({
+      ...BASE_AXES,
+      tier: 'common_1',
+    });
+    expect(commonBundle.prompts['06_back_aura.txt']).toBeNull();
+    const sRankBundle = compilePetPrompts({
+      ...BASE_AXES,
+      tier: 'S',
+    });
+    expect(sRankBundle.prompts['06_back_aura.txt']).toBeNull();
   });
 });

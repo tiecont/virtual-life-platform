@@ -125,6 +125,7 @@ export interface CompiledPromptFiles {
   '03_evolution.txt': string | null;
   '04_skill_card.txt': string;
   '05_audio_sfx.txt': string;
+  '06_back_aura.txt': string | null;
 }
 
 export interface WingQuotaReport {

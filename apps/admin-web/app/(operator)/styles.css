@@ -199,7 +199,12 @@
   border: 1px solid rgba(248, 113, 113, 0.45);
 }
 
-.aetheria-studio-theme .sop-subnav {
+.aetheria-studio-theme .sop-subnav,
+.aetheria-studio-theme nav.sop-subnav {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
   margin-top: 14px;
   gap: 10px;
 }

@@ -65,6 +65,7 @@ const PROMPT_FILES: ReadonlyArray<{
   { key: '03_evolution.txt', shortLabel: '03 Evolution' },
   { key: '04_skill_card.txt', shortLabel: '04 Skill Card' },
   { key: '05_audio_sfx.txt', shortLabel: '05 Audio SFX' },
+  { key: '06_back_aura.txt', shortLabel: '06 Back Aura' },
 ];
 
 const STUDIO_STEPS: ReadonlyArray<{
@@ -101,6 +102,7 @@ interface QuickFantasyPreset {
   skillName: string;
   skillDescription: string;
   axes: PetDesignAxes;
+  seedWithoutWings?: string;
 }
 
 const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
@@ -111,7 +113,7 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     petName: 'Nguyệt Hoa Tinh Linh',
     attackStyle: 'ranged',
     skillName: 'Mộng Hoa Trăng Tàn',
-    skillDescription: 'Triệu hồi hoa ánh sáng trăng khuyết gây sát thương xuyên giáp và rối loạn bàn cờ.',
+    skillDescription: 'Summoning crescent night-blossom shockwaves that shred enemy formations.',
     axes: {
       element: 'dark',
       tier: 'mega_s',
@@ -122,7 +124,7 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
       composition_geometry: 'asymmetric_dynamic',
       silhouette_anchor: 'flowing_ribbons_tails',
       vibe: 'ethereal_dreamy',
-      seed: 'Nữ tinh linh đêm trăng tỷ lệ 5.5 đầu mặc đầm dạ hội lam-tím nhiều tầng, tóc bạc dài bay bồng bềnh, sừng trăng khuyết đính hoa pha lê, nâng đóa hoa ánh sáng hồng neon.',
+      seed: 'Slender 4.5-head midnight fantasy spirit maiden with oversized glossy black crescent horns and glowing magenta crystal blossom headdress, impossibly long billowing silver-ice hair waves, asymmetrical layered deep midnight-indigo gown with electric-cyan inner lining, curling giant neon-magenta baroque filigree scrollwork sweeping hugely to one side, hanging star-and-crystal bead chains, floating crossed-leg poise cradling a luminous glowing blossom with drifting petals, zero weapon.',
     },
   },
   {
@@ -132,7 +134,7 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
     petName: 'Thiên Cơ Lưu Quang',
     attackStyle: 'ranged',
     skillName: 'Lưu Quang Thiên Vũ',
-    skillDescription: 'Phóng loạt lông vũ cơ giới ánh sáng quét ngang đội hình và tăng nộ.',
+    skillDescription: 'Unleashing sweeping prism ribbons and luminous celestial star-shards across the arena.',
     axes: {
       element: 'light',
       tier: 'galaxy',
@@ -143,8 +145,10 @@ const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
       composition_geometry: 'asymmetric_dynamic',
       silhouette_anchor: 'winged_majesty',
       vibe: 'ethereal_dreamy',
-      seed: 'Tiên linh cơ giới hệ Quang tỷ lệ 5 đầu mang mặt nạ bán nguyệt pha lê, áo choàng trắng-lam xếp tầng kết hợp khớp giáp vàng kim thanh mảnh và đôi cánh cơ khí phân đốt phát sáng.',
+      seed: 'Slender 4.5-head cyber-celestial fantasy spirit maiden hovering weightlessly with sleek glossy obsidian-and-gold crescent cyber horns and subtle prism ear-fins, long billowing silver-ice hair waves, asymmetrical pearl-white and deep midnight-indigo layered ceremonial coat-gown with electric-cyan inner lining and delicate gold cyber-filigree trim, serene aloof gaze, legs gracefully crossed mid-air cradling a floating glowing prism blossom, framed by giant curling translucent cyan-gold filigree ribbon blade-wings and hanging star-crystal chains, zero weapon.',
     },
+    seedWithoutWings:
+      'Slender 4.5-head cyber-celestial fantasy spirit maiden hovering weightlessly with sleek glossy obsidian-and-gold crescent cyber horns and subtle prism ear-fins, long billowing silver-ice hair waves, asymmetrical pearl-white and deep midnight-indigo layered ceremonial coat-gown with electric-cyan inner lining and delicate gold cyber-filigree trim, serene aloof gaze, legs gracefully crossed mid-air cradling a floating glowing prism blossom, framed by giant sweeping cyan-gold cyber-filigree light ribbons, holographic starlight scrollwork, and hanging crystal-star chains curving both behind and in front of her figure, zero wings and zero weapon.',
   },
   {
     id: 'solar_astrolabe',
@@ -229,6 +233,7 @@ export default function PetStudio({
   const [copiedPromptKey, setCopiedPromptKey] = useState<string>('');
   const [showNegatives, setShowNegatives] = useState<boolean>(false);
   const [showDeconstructor, setShowDeconstructor] = useState<boolean>(false);
+  const [seedAutoSynced, setSeedAutoSynced] = useState<boolean>(false);
 
   // Tab 1: Reference Deconstructor
   const [refImageDataUrl, setRefImageDataUrl] = useState<string>('');
@@ -340,14 +345,33 @@ export default function PetStudio({
     [localPets, selectedPetKey],
   );
 
+  function buildAutoSyncedSeed(nextAxes: PetDesignAxes): string {
+    const archetypeLabel = ENTITY_ARCHETYPE_SPECS[nextAxes.entity_archetype].label;
+    const motifLabels = nextAxes.cultural_motif
+      .map((m) => CULTURAL_MOTIF_SPECS[m].label)
+      .join(' × ');
+    const anchorLabel = SILHOUETTE_ANCHOR_SPECS[nextAxes.silhouette_anchor].label;
+    const compositionLabel = COMPOSITION_GEOMETRY_SPECS[nextAxes.composition_geometry].label;
+    const elementLabel = ELEMENT_SPECS[nextAxes.element].label;
+    const materialLabel = MATERIAL_SPECS[nextAxes.material].label;
+    return `Thực thể hệ ${elementLabel} thuộc nhóm ${archetypeLabel} (${materialLabel}), phối phong cách ${motifLabels}, bố cục ${compositionLabel} và điểm nhấn ${anchorLabel}.`;
+  }
+
   function updateAxes(patch: Partial<PetDesignAxes>): void {
     setApiCompiled(null);
-    setAxes((prev) => ({ ...prev, ...patch }));
+    setAxes((prev) => {
+      const merged = { ...prev, ...patch };
+      if (patch.seed === undefined && seedAutoSynced) {
+        return { ...merged, seed: buildAutoSyncedSeed(merged) };
+      }
+      return merged;
+    });
   }
 
   function selectExistingPet(key: string): void {
     setSelectedPetKey(key);
     setApiCompiled(null);
+    setSeedAutoSynced(false);
     const match = localPets.find((p) => p.asset_key === key);
     if (match?.blueprint) {
       setPetId(match.asset_key);
@@ -377,12 +401,15 @@ export default function PetStudio({
 
   function applyPreset(preset: QuickFantasyPreset): void {
     const quotaRatio = overview?.wing_quota?.ratioPercent ?? 0;
-    const safeAnchor: SilhouetteAnchor =
-      preset.axes.silhouette_anchor === 'winged_majesty' && quotaRatio >= 25
-        ? 'orbiting_relics'
-        : preset.axes.silhouette_anchor;
+    const wingBlocked = preset.axes.silhouette_anchor === 'winged_majesty' && quotaRatio >= 25;
+    const safeAnchor: SilhouetteAnchor = wingBlocked
+      ? 'flowing_ribbons_tails'
+      : preset.axes.silhouette_anchor;
+    const nextSeed =
+      wingBlocked && preset.seedWithoutWings ? preset.seedWithoutWings : preset.axes.seed;
     setApiCompiled(null);
-    setAxes({ ...preset.axes, silhouette_anchor: safeAnchor });
+    setSeedAutoSynced(false);
+    setAxes({ ...preset.axes, silhouette_anchor: safeAnchor, seed: nextSeed });
     setPetId(preset.petId);
     setPetName(preset.petName);
     setAttackStyle(preset.attackStyle);
@@ -390,8 +417,8 @@ export default function PetStudio({
     setSkillDescription(preset.skillDescription);
     setStatusMessage(
       `Đã nạp mẫu "${preset.label}"${
-        safeAnchor !== preset.axes.silhouette_anchor
-          ? ' (tự đổi sang orbiting_relics do Wing Quota >= 25%)'
+        wingBlocked
+          ? ' (tự chuyển sang dải lụa/hoa văn flowing_ribbons_tails + cập nhật seed sạch NO WINGS do Wing Quota >= 25%)'
           : ''
       }. Prompt đã tự động cập nhật ở cột phải!`,
     );
@@ -424,6 +451,7 @@ export default function PetStudio({
   function handleRandomMutation(): void {
     const mutation = generateRandomMutation(overview?.wing_quota?.ratioPercent ?? 0);
     setApiCompiled(null);
+    setSeedAutoSynced(true);
     setAxes(mutation.axes);
     setPetId(mutation.suggestedPetId);
     setPetName(mutation.suggestedPetName);
@@ -485,6 +513,7 @@ export default function PetStudio({
         return;
       }
       setApiCompiled(null);
+      setSeedAutoSynced(false);
       setAxes(data.axes);
       if (data.suggestedPetId) setPetId(data.suggestedPetId);
       if (data.suggestedPetName) setPetName(data.suggestedPetName);
@@ -1220,7 +1249,10 @@ export default function PetStudio({
                     <textarea
                       className="aetheria-field studio-textarea"
                       value={axes.seed}
-                      onChange={(e) => updateAxes({ seed: e.target.value })}
+                      onChange={(e) => {
+                        setSeedAutoSynced(false);
+                        updateAxes({ seed: e.target.value });
+                      }}
                     />
                   </label>
 
@@ -1329,7 +1361,7 @@ export default function PetStudio({
 
                 <section className="prompt-viewer-card">
                   <div className="prompt-toolbar">
-                    <h3>5 File Prompt Tự Động (Live 0ms)</h3>
+                    <h3>6 File Prompt Tự Động (Live 0ms)</h3>
                     <div className="preset-strip">
                       <button
                         type="button"
@@ -1372,7 +1404,9 @@ export default function PetStudio({
 
                   <pre className="sop-terminal">
                     {activePromptText ??
-                      '(null — Bậc S+ khóa cứng fixed_legendary; không sinh prompt tiến hóa đổi dáng theo SOP Law 3)'}
+                      (activePromptTab === '06_back_aura.txt'
+                        ? '(null — Chỉ các bậc từ legendary / mega_s trở lên mới cần lớp hào quang nền Back Aura #000000)'
+                        : '(null — Bậc S+ khóa cứng fixed_legendary; không sinh prompt tiến hóa đổi dáng theo SOP Law 3)')}
                   </pre>
                 </section>
               </aside>

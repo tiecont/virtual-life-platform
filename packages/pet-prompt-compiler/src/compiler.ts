@@ -167,6 +167,10 @@ export function computeWingQuota(
   };
 }
 
+function trimTrailingDots(value: string): string {
+  return value.trim().replace(/\.+$/, '');
+}
+
 function defaultPetId(axes: PetDesignAxes): string {
   return `${axes.element}_${axes.entity_archetype}_${axes.tier.toLowerCase()}`
     .replace(/[^a-z0-9_]+/g, '_')
@@ -202,14 +206,35 @@ export function compilePetPrompts(
   const attackStyle = options.attackStyle ?? 'melee';
   const skillId = options.skillId?.trim() || `${petId}_signature_skill`;
   const skillName = options.skillName?.trim() || 'Tuyệt Kỹ Nguyên Tố';
-  const skillDescription =
+  const rawSkillDescription =
     options.skillDescription?.trim() ||
     `Unleashing ${skillName} (${elementSpec.label} / ${materialSpec.label})`;
+  const skillDescription = trimTrailingDots(rawSkillDescription);
+  const seedSubject = trimTrailingDots(axes.seed) || petName;
   const nowIso = options.nowIso ?? new Date().toISOString();
 
-  const conceptPrompt = [
+  const isUnarmedLevitation =
+    axes.entity_archetype === 'humanoid_avatar' &&
+    axes.silhouette_anchor !== 'oversized_weapon' &&
+    attackStyle === 'ranged';
+
+  const effectiveNegativePrompt = isUnarmedLevitation
+    ? `${negativePrompt}, no handheld sword, no spear, no halberd, no bulky medieval knight armor`
+    : negativePrompt;
+
+  const needsBackAura = [
+    'legendary',
+    'mega_s',
+    'galaxy',
+    'galaxy_awakened',
+    'titan',
+    'ancient',
+    'special_fantasy',
+  ].includes(axes.tier);
+
+  const conceptParts = [
     worldLock,
-    `Subject: ${axes.seed.trim() || petName}.`,
+    `Subject: ${seedSubject}.`,
     `Element & Palette (${elementSpec.label}): ${elementSpec.palette}; motifs: ${elementSpec.motifs}.`,
     `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
     `Entity Archetype (${axes.entity_archetype}): ${archetypeSpec.prompt}.`,
@@ -217,19 +242,28 @@ export function compilePetPrompts(
     `Cultural Motif Blend (${axes.cultural_motif.join(' + ')}): ${motifSpecs.map((s) => s.prompt).join(' fused with ')}.`,
     `Composition & Camera Geometry (${axes.composition_geometry}): ${compositionSpec.prompt}.`,
     `Silhouette Focus: ${anchorSpec.prompt}.`,
+    ...(isUnarmedLevitation
+      ? [
+          'Hand & Pose Direction: strictly unarmed theatrical levitating poise (slender legs gracefully crossed/pointed mid-air, hands delicately gesturing or cradling a floating luminous elemental blossom/orb/starlight prism — zero handheld sword, spear, halberd, or shield).',
+        ]
+      : []),
     `Tier Design Budget (${axes.tier}): ${tierBudgetSummary}.`,
     `Vibe & Expression: ${vibeSpec.prompt}.`,
-    `Negative constraints: ${negativePrompt}.`,
-  ].join('\n\n');
+    `Negative constraints: ${effectiveNegativePrompt}.`,
+  ];
+
+  const conceptPrompt = conceptParts.join('\n\n');
 
   const cleanPassPrompt = [
     'Clean production sprite pass based strictly on the attached concept art.',
-    "Preserve 100% of the creature's exact design, pose, composition geometry, face/core, armor, relics, dynamic tapered lineart, and glossy Flash vector gradients.",
+    "Preserve 100% of the creature's exact design, pose, composition geometry, face/core, two-tone cel/vector color blocking, colored ink lineart, ribbons, horns, and filigree.",
     axes.tier === 'common_1'
       ? 'Keep clean crisp edges on a flat pure white (#FFFFFF) background with zero cast floor shadow or floating dust.'
-      : 'Remove any cast shadow, floating detached dust, soft foggy outer glow/mist bleeding into the background, and detached floor rings so the character has razor-clean solid outer silhouette edges on a flat solid deep midnight-navy (#0B0A18) background for lossless AI alpha matting.',
+      : needsBackAura
+        ? 'Remove any cast shadow, detached floating dust, soft foggy circular halo/mist behind the character (so an additive back_aura_raw.png layer can be composited cleanly in-engine), and floor rings while keeping all solid attached ribbons, hair, horns, and filigree razor-sharp on a flat solid deep midnight-navy (#0B0A18) background for lossless AI alpha matting.'
+        : 'Remove any cast shadow, floating detached dust, soft foggy outer glow/mist bleeding into the background, and detached floor rings so the character has razor-clean solid outer silhouette edges on a flat solid deep midnight-navy (#0B0A18) background for lossless AI alpha matting.',
     'Do not redesign or alter proportions.',
-    `Negative constraints: ${negativePrompt}.`,
+    `Negative constraints: ${effectiveNegativePrompt}.`,
   ].join('\n');
 
   const evolutionPrompt =
@@ -243,30 +277,37 @@ export function compilePetPrompts(
       : null;
 
   const skillCardPrompt = [
-    `2010s Asian Flash anime RPG skill card illustration (16:9 / 4:3) featuring the attached ${petName}, preserving exact proportions, tapered lineart, and glossy vector gradient shading of the attached sprite.`,
+    `2010s Asian Flash anime RPG skill card illustration (16:9 / 4:3) featuring the attached ${petName}, preserving exact proportions, color-matched tapered ink lineart, and crisp cel/vector shading of the attached sprite.`,
     `Dynamic action close-up shot unleashing: ${skillDescription}.`,
-    `Dramatic angular speed lines and stylized hard-edged ${elementMaterialBlend} energy burst background matching ${motifSpecs.map((m) => m.label).join(' + ')} aesthetics.`,
+    `Dramatic angular speed lines and stylized hard-edged ${elementMaterialBlend} energy burst background matching ${axes.cultural_motif.join(' + ')} aesthetics.`,
     'High contrast focal point centered in frame, readable at small UI scale.',
     'Negative constraints: no text, no numbers, no card frame border, no 3D render.',
   ].join('\n\n');
 
+  const audioTimbre =
+    axes.material === 'mecha' &&
+    ['ethereal_dreamy', 'regal_mystic', 'ancient_divine'].includes(axes.vibe)
+      ? 'precision crystalline servo chime, shimmering harmonic prism hum, luminous ethereal resonance'
+      : materialSpec.sfx;
+
   const audioPrompt = [
     `=== 05_audio_sfx.txt for ${petName} (${petId}) ===`,
-    `Element fallback: ${elementSpec.fallbackAudioVfx} | Material timbre: ${materialSpec.sfx} | Rig: ${axes.motion_rig}`,
-    `4A. attack_normal.wav (0.4s-0.8s): Punchy ${attackStyle} strike with ${materialSpec.sfx} and crisp ${axes.element} impact burst, clean -14 LUFS target.`,
-    `4B. skill_${skillId}.wav (1.0s-1.8s): Dramatic charge-up chime + unleashed ${skillName} burst combining ${materialSpec.sfx} + ${vibeSpec.label} resonance.`,
+    `Element fallback: ${elementSpec.fallbackAudioVfx} | Material timbre: ${audioTimbre} | Rig: ${axes.motion_rig}`,
+    `4A. attack_normal.wav (0.4s-0.8s): Punchy ${attackStyle} strike with ${audioTimbre} and crisp ${axes.element} impact burst, clean -14 LUFS target.`,
+    `4B. skill_${skillId}.wav (1.0s-1.8s): Dramatic charge-up chime + unleashed ${skillName} burst combining ${audioTimbre} + ${vibeSpec.label} resonance.`,
     `4C. hit_voice.wav (0.25s-0.5s): Sharp metallic/crystalline recoil hit reaction matching ${materialSpec.label}.`,
     `4D. faint.wav (0.6s-1.2s): Descending resonant power-down dissipate effect in ${axes.element} tone.`,
     `4E. victory.wav (0.7s-1.3s): Bright triumphant crystalline/fanfare flourish in ${elementSpec.label} timbre.`,
   ].join('\n');
 
-  const needsBackAura = [
-    'galaxy',
-    'galaxy_awakened',
-    'titan',
-    'ancient',
-    'legendary',
-  ].includes(axes.tier);
+  const backAuraPrompt = needsBackAura
+    ? [
+        '2010s Asian Flash webgame RPG additive back-aura VFX sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), 2D graphic cel-vector glow geometry isolated completely on a pure pitch-black background (#000000) for additive screen blending behind the pet.',
+        `Aura Identity (${petName} · ${axes.tier}): concentric geometric sacred rings, curling baroque neon filigree rays, and radiant starlight/rune sigils matching (${elementSpec.palette}; motifs: ${elementSpec.motifs}) and (${axes.cultural_motif.join(' + ')}) motif geometry.`,
+        'Centered symmetrically with at least 15% empty margin on all four sides, crisp luminous white-core arcs fading cleanly to pure #000000 black before frame edges so rotation animation loops cleanly.',
+        'Negative constraints: no character, no person, no creature, no face, no body, no text, no UI border, no 3D render.',
+      ].join('\n\n')
+    : null;
   const vfxImpact = `vfx_${axes.element}_${axes.material}_slash`;
   const vfxCardImpact = `vfx_${axes.element}_${axes.material}_burst`;
   const uiFrame = `card_frame_${axes.element}`;
@@ -457,13 +498,14 @@ export function compilePetPrompts(
     motionPreset: axes.motion_rig,
     tierBudgetSummary,
     elementMaterialBlend,
-    negativePrompt,
+    negativePrompt: effectiveNegativePrompt,
     prompts: {
       '01_concept.txt': conceptPrompt,
       '02_clean_pass.txt': cleanPassPrompt,
       '03_evolution.txt': evolutionPrompt,
       '04_skill_card.txt': skillCardPrompt,
       '05_audio_sfx.txt': audioPrompt,
+      '06_back_aura.txt': backAuraPrompt,
     },
     blueprintDraft,
   };
