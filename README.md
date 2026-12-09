@@ -7,6 +7,16 @@ and existing room authority. New gameplay routes are default-off.
 
 [Production roadmap and complete campaign scope](specs/acceptance/production-roadmap.md)
 
+## Pokiwar 5-Phase Roadmap (Active Direction)
+
+- **Status:** Phase 0, Phase 1 (Golden Vertical Slice), and Phase 2 (15 Pets balanced with 0 balance flags, shared Walker/Flyer rigs, 5-element VFX, WASM bridge, `apps/pokiwar-web`, `crates/pokiwar-balance-sim`) are completed. Now entering **Phase 3 (PvE & Progression)**.
+- **Active modules:** `specs/pokiwar`, `packages/pokiwar-catalog`, `crates/pokiwar-combat-core`, `crates/pokiwar-combat-wasm`, `crates/pokiwar-balance-sim`, `apps/pokiwar-web`, and upcoming `crates/pokiwar-progression`.
+- **Frozen legacy modules:** `packages/*-world`, `apps/portal-web`, `apps/admin-web`, `apps/mobile`, `apps/unity-client`, `arena8-coop-pve` (retained in workspace; outside the active Pokiwar delivery path).
+- **Standard Pokiwar commands:**
+  - `pnpm play:pokiwar` — Launch the desktop browser Pokiwar playable client (`apps/pokiwar-web`)
+  - `pnpm --filter pokiwar-catalog validate` — Validate the 15-Pet catalog, cards, loadouts, and progression/campaign data
+  - `cargo run --release -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026` — Run deterministic AI-vs-AI round-robin balance simulation
+
 ## Development
 
 Use Node 26.9.x, pnpm 11.28.5 and the Rust toolchain pinned in rust-toolchain.toml.

@@ -13356,5 +13356,38 @@
         "VL-213"
       ]
     }
-  ]
+  ],
+  "pokiwarProgram": {
+    "status": "PHASE_3_IN_PROGRESS",
+    "updatedAt": "2026-12-09",
+    "phases": {
+      "phase0": "COMPLETED",
+      "phase1": "COMPLETED",
+      "phase2": "COMPLETED",
+      "phase3": "IN_PROGRESS",
+      "phase4": "PLANNED"
+    },
+    "activeModules": [
+      "specs/pokiwar",
+      "packages/pokiwar-catalog",
+      "crates/pokiwar-combat-core",
+      "crates/pokiwar-combat-wasm",
+      "crates/pokiwar-balance-sim",
+      "apps/pokiwar-web",
+      "crates/pokiwar-progression"
+    ],
+    "frozenModules": [
+      "packages/*-world",
+      "apps/portal-web",
+      "apps/admin-web",
+      "apps/mobile",
+      "apps/unity-client",
+      "arena8-coop-pve"
+    ],
+    "commands": {
+      "play": "pnpm play:pokiwar",
+      "validateCatalog": "pnpm --filter pokiwar-catalog validate",
+      "balanceSim": "cargo run --release -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026"
+    }
+  }
 }
