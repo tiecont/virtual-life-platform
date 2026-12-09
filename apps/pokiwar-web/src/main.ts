@@ -1,4 +1,5 @@
 import './style.css'
+import { AssetManifestResolver } from './assets/manifest-resolver'
 import { WasmCombatAdapter } from './combat/adapter'
 import {
   CARD_PRESENTATION,
@@ -79,6 +80,7 @@ root.innerHTML = `
         <button type="button" data-mode="sandbox" aria-pressed="true">Đấu tự do (15 Pet)</button>
         <button type="button" data-mode="pve" aria-pressed="false">Chiến dịch PvE</button>
       </div>
+      <button type="button" data-reload-assets title="Nạp lại Asset mới từ Pet Studio / Catalog">Tải lại Asset</button>
       <button type="button" data-mute aria-pressed="false">${icon('sound_on')}<span>Âm thanh</span></button>
     </div>
   </header>
@@ -134,12 +136,14 @@ root.innerHTML = `
     </details>
   </main>`
 
+const assetResolver = new AssetManifestResolver()
 const arena = new Arena()
+arena.setAssetResolver(assetResolver)
 const hud = new Hud(root, arena)
 const audio = new CombatAudio()
 const tuner = new Tuner(root.querySelector('.tuner')!)
 const cutIn = new CardCutIn(root.querySelector('.card-cutin')!)
-const cues = new Cues(arena, hud, audio, cutIn)
+const cues = new Cues(arena, hud, audio, cutIn, assetResolver)
 const board = root.querySelector<HTMLElement>('.board-hit')!
 const cards = root.querySelector<HTMLElement>('.cards')!
 const result = root.querySelector<HTMLElement>('.result')!
@@ -147,6 +151,7 @@ const error = root.querySelector<HTMLElement>('.error')!
 const seed = root.querySelector<HTMLInputElement>('#seed')!
 const start = root.querySelector<HTMLButtonElement>('[data-start]')!
 const replay = root.querySelector<HTMLButtonElement>('[data-replay]')!
+const reloadAssetsBtn = root.querySelector<HTMLButtonElement>('[data-reload-assets]')!
 const mute = root.querySelector<HTMLButtonElement>('[data-mute]')!
 const rosterBar = root.querySelector<HTMLElement>('.roster-bar')!
 const pveHub = root.querySelector<HTMLElement>('.pve-hub')!
@@ -385,7 +390,7 @@ const pvePanel = new PvePanel(pveHub, {
             recorded: false,
           }
           adapter.setConfig(JSON.stringify(started.config))
-          await arena.setPets(getPet(started.player_pet_id), getPet(stage.enemy_pet_id))
+          await arena.setPets(getPet(started.player_pet_id), getPet(stage.enemy_pet_id), stage.region_id)
           seed.value = started.seed
           await duel.start(serverSeed)
           refreshPvePanel(
@@ -405,7 +410,7 @@ const pvePanel = new PvePanel(pveHub, {
           recorded: false,
         }
         adapter.setConfig(configJson)
-        await arena.setPets(getPet(playerId), getPet(stage.enemy_pet_id))
+        await arena.setPets(getPet(playerId), getPet(stage.enemy_pet_id), stage.region_id)
         seed.value = String(nextSeed + 1n)
         await duel.start(nextSeed)
         refreshPvePanel(`Đang khiêu chiến ${stage.name} (${getPet(stage.enemy_pet_id).name} Lv ${stage.enemy_level})`)
@@ -528,6 +533,7 @@ const pvePanel = new PvePanel(pveHub, {
       })
       .catch(showError)
   },
+  resolvePetAssets: (petId) => assetResolver.resolvePet(petId),
 })
 
 const APP_MODE_STORAGE_KEY = 'pokiwar.app_mode.v1'
@@ -586,7 +592,20 @@ function updateCards(current: Card[]) {
     // All interpolated labels are from the local presentation dictionary or numeric Rust fields.
     button.innerHTML =
       '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
-    button.querySelector('.card-icon')!.innerHTML = icon(iconName)
+    const iconBox = button.querySelector('.card-icon')!
+    const cardAsset = assetResolver.resolveCard(card.id)
+    if (cardAsset.iconUrl) {
+      const img = document.createElement('img')
+      img.className = 'card-art'
+      img.src = cardAsset.iconUrl
+      img.alt = ''
+      img.onerror = () => {
+        iconBox.innerHTML = icon(iconName)
+      }
+      iconBox.append(img)
+    } else {
+      iconBox.innerHTML = icon(iconName)
+    }
     button.querySelector('strong')!.textContent = name
     button.querySelector('small')!.textContent = summary
     button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : '']
@@ -675,14 +694,39 @@ mute.onclick = () => {
   mute.innerHTML = audio.muted ? `${icon('sound_off')}<span>Đã tắt âm</span>` : `${icon('sound_on')}<span>Âm thanh</span>`
 }
 
+reloadAssetsBtn.onclick = () => {
+  reloadAssetsBtn.disabled = true
+  void assetResolver
+    .reload()
+    .then(async (summary) => {
+      audio.clearCache()
+      await arena.reloadAssets()
+      if (duel.resolution) updateCards(duel.resolution.cards)
+      if (appMode === 'pve' && pveProfile) {
+        pvePanel.setNotice(`Đã tải lại Asset (${summary.sourceLabel}, ${summary.realPetCount} Pet thật).`)
+      }
+      reloadAssetsBtn.title = `Nguồn Asset: ${summary.sourceLabel}`
+    })
+    .catch(showError)
+    .finally(() => {
+      reloadAssetsBtn.disabled = false
+    })
+}
+
 start.disabled = true
 replay.disabled = true
 void detectServerBackend()
-void arena
-  .open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle, {
-    player: getPet(playerPetId),
-    opponent: getPet(opponentPetId),
+void assetResolver
+  .load()
+  .then((summary) => {
+    reloadAssetsBtn.title = `Nguồn Asset: ${summary.sourceLabel}`
   })
+  .then(() =>
+    arena.open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle, {
+      player: getPet(playerPetId),
+      opponent: getPet(opponentPetId),
+    }),
+  )
   .then(async () => {
     await duel.start(42n)
     let savedMode: string | null = null

@@ -1,0 +1,477 @@
+import {
+  validateAssetManifest,
+  type ActiveAssetRecord,
+  type AssetManifestV32,
+  type AssetType,
+} from '@aetheria/asset-manifest-core'
+
+export type AssetSourceTier = 'manifest' | 'creative' | 'procedural'
+export type AudioSlot = 'attack_normal' | 'hit_voice' | 'faint' | 'victory'
+
+export interface ResolvedPetAssets {
+  source: AssetSourceTier
+  version?: string
+  spriteUrl?: string
+  portraitUrl?: string
+  backAuraUrl?: string
+  backAuraBlendMode: 'add' | 'normal'
+  audio: Partial<Record<AudioSlot, string>>
+}
+
+export interface ResolvedArenaAssets {
+  source: AssetSourceTier
+  version?: string
+  backdropUrl?: string
+}
+
+export interface ResolvedCardAssets {
+  source: AssetSourceTier
+  version?: string
+  iconUrl?: string
+}
+
+export interface CreativeAssetMap {
+  pets?: Record<string, { spriteUrl?: string; portraitUrl?: string }>
+  arenas?: Record<string, string>
+  cards?: Record<string, string>
+}
+
+export interface DevBridgeManifestResponse {
+  catalog_version?: number
+  live_assets?: ActiveAssetRecord[]
+  local_runtime_assets?: ActiveAssetRecord[]
+  creative_assets?: CreativeAssetMap
+}
+
+export interface LiveCatalogManifestResponse {
+  catalog_version?: number
+  unchanged?: boolean
+  assets?: ActiveAssetRecord[]
+}
+
+export interface AssetManifestResolverOptions {
+  catalogManifestUrl?: string | null
+  devManifestUrl?: string | null
+  r2PublicBaseUrl?: string
+  fetchImpl?: typeof fetch
+  initialCreative?: CreativeAssetMap
+}
+
+export interface AssetSummary {
+  catalogVersion: number
+  realPetCount: number
+  realArenaCount: number
+  realCardCount: number
+  sourceLabel: string
+}
+
+const DEFAULT_AUDIO_SLOTS: readonly AudioSlot[] = ['attack_normal', 'hit_voice', 'faint', 'victory']
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function defaultCatalogManifestUrl(): string | null {
+  const env = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
+  if (env?.VITE_CATALOG_MANIFEST_URL && env.VITE_CATALOG_MANIFEST_URL.trim().length > 0) {
+    return env.VITE_CATALOG_MANIFEST_URL.trim()
+  }
+  return null
+}
+
+function defaultR2PublicBaseUrl(): string {
+  const env = (import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env
+  return (env?.VITE_R2_PUBLIC_URL ?? '').trim().replace(/\/+$/, '')
+}
+
+function withRevision(url: string, revision: number): string {
+  if (!url || url.startsWith('data:') || url.startsWith('blob:')) return url
+  const sep = url.includes('?') ? '&' : '?'
+  return `${url}${sep}v=${revision}`
+}
+
+function resolveFileUrl(
+  manifest: AssetManifestV32,
+  filePath: string,
+  r2PublicBaseUrl: string,
+  revision: number,
+): string | undefined {
+  const entry = manifest.files.find((f) => f.path === filePath)
+  if (!entry) return undefined
+
+  const localUrls = isRecord(manifest.payload?.local_urls) ? manifest.payload.local_urls : null
+  const localUrl = localUrls?.[filePath]
+  if (typeof localUrl === 'string' && localUrl.length > 0) {
+    return withRevision(localUrl, revision)
+  }
+
+  if (r2PublicBaseUrl) {
+    return withRevision(`${r2PublicBaseUrl}/${entry.r2_key}`, revision)
+  }
+  return withRevision(`/${entry.r2_key}`, revision)
+}
+
+function pickManifestFile(manifest: AssetManifestV32, candidates: readonly string[]): string | undefined {
+  for (const candidate of candidates) {
+    if (manifest.files.some((f) => f.path === candidate)) {
+      return candidate
+    }
+  }
+  return undefined
+}
+
+function pickFirstImagePath(manifest: AssetManifestV32): string | undefined {
+  return manifest.files.find((f) =>
+    f.mime_type.startsWith('image/') || /\.(webp|png|jpe?g|svg)$/i.test(f.path),
+  )?.path
+}
+
+function extractAliases(record: ActiveAssetRecord): string[] {
+  const aliases = new Set<string>([record.asset_key.toLowerCase()])
+  const payload = record.active_manifest.payload
+  if (isRecord(payload)) {
+    if (typeof payload.pet_id === 'string' && payload.pet_id.trim()) {
+      aliases.add(payload.pet_id.trim().toLowerCase())
+    }
+    if (typeof payload.card_id === 'string' && payload.card_id.trim()) {
+      aliases.add(payload.card_id.trim().toLowerCase())
+    }
+    if (typeof payload.arena_id === 'string' && payload.arena_id.trim()) {
+      aliases.add(payload.arena_id.trim().toLowerCase())
+    }
+    if (isRecord(payload.runtime_meta) && typeof payload.runtime_meta.pet_id === 'string') {
+      aliases.add(payload.runtime_meta.pet_id.trim().toLowerCase())
+    }
+    if (
+      isRecord(payload.blueprint) &&
+      isRecord(payload.blueprint.pet) &&
+      typeof payload.blueprint.pet.id === 'string'
+    ) {
+      aliases.add(payload.blueprint.pet.id.trim().toLowerCase())
+    }
+  }
+  return [...aliases]
+}
+
+function extractBlendMode(manifest: AssetManifestV32): 'add' | 'normal' {
+  const payload = manifest.payload
+  if (isRecord(payload)) {
+    const bpBlend =
+      isRecord(payload.blueprint) &&
+      isRecord(payload.blueprint.rendering) &&
+      isRecord(payload.blueprint.rendering.back_aura)
+        ? payload.blueprint.rendering.back_aura.blend_mode
+        : undefined
+    const metaBlend =
+      isRecord(payload.runtime_meta) && isRecord(payload.runtime_meta.back_aura)
+        ? payload.runtime_meta.back_aura.blend_mode
+        : undefined
+    const mode = bpBlend ?? metaBlend
+    if (mode === 'additive' || mode === 'add') return 'add'
+  }
+  return 'add'
+}
+
+export class AssetManifestResolver {
+  private readonly catalogManifestUrl: string | null
+  private readonly devManifestUrl: string | null
+  private readonly r2PublicBaseUrl: string
+  private readonly fetchImpl: typeof fetch
+
+  private revision = 1
+  private catalogVersion = 0
+  private readonly records = new Map<string, ActiveAssetRecord>()
+  private readonly aliases = new Map<string, string>()
+  private creative: CreativeAssetMap = {}
+
+  constructor(options: AssetManifestResolverOptions = {}) {
+    this.catalogManifestUrl =
+      options.catalogManifestUrl !== undefined
+        ? options.catalogManifestUrl
+        : defaultCatalogManifestUrl()
+    this.devManifestUrl =
+      options.devManifestUrl !== undefined
+        ? options.devManifestUrl
+        : '/__pokiwar_assets/manifest.json'
+    this.r2PublicBaseUrl =
+      options.r2PublicBaseUrl !== undefined
+        ? options.r2PublicBaseUrl.replace(/\/+$/, '')
+        : defaultR2PublicBaseUrl()
+    this.fetchImpl = options.fetchImpl ?? ((input, init) => fetch(input, init))
+    if (options.initialCreative) {
+      this.creative = options.initialCreative
+    }
+  }
+
+  async load(): Promise<AssetSummary> {
+    this.records.clear()
+    this.aliases.clear()
+
+    // Tier 1B + 2 (Dev Bridge): Pet Studio runtime exports + server-side /api/catalog/manifest + assets/creative
+    if (this.devManifestUrl) {
+      try {
+        const res = await this.fetchImpl(withRevision(this.devManifestUrl, this.revision), {
+          method: 'GET',
+          cache: 'no-store',
+        })
+        if (res.ok) {
+          const payload = (await res.json()) as DevBridgeManifestResponse
+          if (typeof payload.catalog_version === 'number') {
+            this.catalogVersion = Math.max(this.catalogVersion, payload.catalog_version)
+          }
+          if (payload.creative_assets) {
+            this.creative = payload.creative_assets
+          }
+          for (const rec of payload.local_runtime_assets ?? []) {
+            this.registerManifestRecord(rec)
+          }
+          for (const rec of payload.live_assets ?? []) {
+            this.registerManifestRecord(rec)
+          }
+        }
+      } catch {
+        // Offline or preview build without dev bridge: gracefully fall back.
+      }
+    }
+
+    // Tier 1A: Explicit live catalog manifest (GET /api/catalog/manifest) overrides local drafts
+    if (this.catalogManifestUrl) {
+      try {
+        const res = await this.fetchImpl(withRevision(this.catalogManifestUrl, this.revision), {
+          method: 'GET',
+          cache: 'no-store',
+        })
+        if (res.ok) {
+          const snapshot = (await res.json()) as LiveCatalogManifestResponse
+          if (typeof snapshot.catalog_version === 'number') {
+            this.catalogVersion = Math.max(this.catalogVersion, snapshot.catalog_version)
+          }
+          for (const rec of snapshot.assets ?? []) {
+            this.registerManifestRecord(rec)
+          }
+        }
+      } catch {
+        // Fallback to Tier 2 (creative) or Tier 3 (procedural) with zero uncaught errors.
+      }
+    }
+
+    return this.getSummary()
+  }
+
+  async reload(): Promise<AssetSummary> {
+    this.revision += 1
+    return this.load()
+  }
+
+  private registerManifestRecord(record: unknown): void {
+    if (!isRecord(record)) return
+    if (record.status !== 'released') return
+    if (typeof record.asset_type !== 'string' || typeof record.asset_key !== 'string') return
+
+    const manifestCheck = validateAssetManifest(record.active_manifest)
+    if (!manifestCheck.valid) return
+
+    const active = record as unknown as ActiveAssetRecord
+    const canonical = `${active.asset_type}:${active.asset_key.toLowerCase()}`
+    this.records.set(canonical, active)
+    for (const alias of extractAliases(active)) {
+      this.aliases.set(`${active.asset_type}:${alias}`, canonical)
+    }
+  }
+
+  private lookupRecord(type: AssetType, key: string): ActiveAssetRecord | undefined {
+    const normalized = key.trim().toLowerCase()
+    const direct = this.records.get(`${type}:${normalized}`)
+    if (direct) return direct
+    const mapped = this.aliases.get(`${type}:${normalized}`)
+    return mapped ? this.records.get(mapped) : undefined
+  }
+
+  resolvePet(petId: string): ResolvedPetAssets {
+    const record = this.lookupRecord('pet', petId)
+    if (record) {
+      const m = record.active_manifest
+      const spritePath =
+        pickManifestFile(m, [
+          'sprite.webp',
+          'sprite.png',
+          'standby.webp',
+          'standby.png',
+          'core_body.webp',
+          'core_body.png',
+        ]) ??
+        m.files.find(
+          (f) =>
+            (f.mime_type.startsWith('image/') || /\.(webp|png|jpe?g)$/i.test(f.path)) &&
+            !f.path.includes('silhouette') &&
+            !f.path.includes('back_aura') &&
+            !f.path.includes('portrait'),
+        )?.path
+      const portraitPath = pickManifestFile(m, [
+        'portrait_128.webp',
+        'portrait_128.png',
+        'portrait.webp',
+        'portrait.png',
+      ])
+      const backAuraPath = pickManifestFile(m, ['back_aura.webp', 'back_aura.png'])
+
+      const audio: Partial<Record<AudioSlot, string>> = {}
+      for (const slot of DEFAULT_AUDIO_SLOTS) {
+        const audioPath = pickManifestFile(m, [
+          `audio/${slot}.ogg`,
+          `audio/${slot}.wav`,
+          `audio/${slot}.mp3`,
+        ])
+        if (audioPath) {
+          const url = resolveFileUrl(m, audioPath, this.r2PublicBaseUrl, this.revision)
+          if (url) audio[slot] = url
+        }
+      }
+
+      const spriteUrl = spritePath
+        ? resolveFileUrl(m, spritePath, this.r2PublicBaseUrl, this.revision)
+        : undefined
+      const portraitUrl = portraitPath
+        ? resolveFileUrl(m, portraitPath, this.r2PublicBaseUrl, this.revision)
+        : spriteUrl
+      const backAuraUrl = backAuraPath
+        ? resolveFileUrl(m, backAuraPath, this.r2PublicBaseUrl, this.revision)
+        : undefined
+
+      if (spriteUrl || portraitUrl) {
+        return {
+          source: 'manifest',
+          version: record.active_version,
+          spriteUrl,
+          portraitUrl,
+          backAuraUrl,
+          backAuraBlendMode: extractBlendMode(m),
+          audio,
+        }
+      }
+    }
+
+    const creative = this.creative.pets?.[petId.toLowerCase()]
+    if (creative && (creative.spriteUrl || creative.portraitUrl)) {
+      const spriteUrl = creative.spriteUrl
+        ? withRevision(creative.spriteUrl, this.revision)
+        : undefined
+      const portraitUrl = creative.portraitUrl
+        ? withRevision(creative.portraitUrl, this.revision)
+        : spriteUrl
+      return {
+        source: 'creative',
+        spriteUrl,
+        portraitUrl,
+        backAuraBlendMode: 'add',
+        audio: {},
+      }
+    }
+
+    return {
+      source: 'procedural',
+      backAuraBlendMode: 'add',
+      audio: {},
+    }
+  }
+
+  resolveArena(arenaKey = 'default'): ResolvedArenaAssets {
+    const normalized = arenaKey.trim().toLowerCase()
+    const record =
+      this.lookupRecord('arena', normalized) ??
+      (normalized !== 'default' ? this.lookupRecord('arena', 'default') : undefined)
+    if (record) {
+      const m = record.active_manifest
+      const imgPath =
+        pickManifestFile(m, ['backdrop.webp', 'backdrop.png', 'image.webp', 'image.png']) ??
+        pickFirstImagePath(m)
+      if (imgPath) {
+        const backdropUrl = resolveFileUrl(m, imgPath, this.r2PublicBaseUrl, this.revision)
+        if (backdropUrl) {
+          return {
+            source: 'manifest',
+            version: record.active_version,
+            backdropUrl,
+          }
+        }
+      }
+    }
+
+    const creativeUrl =
+      this.creative.arenas?.[normalized] ?? this.creative.arenas?.default
+    if (creativeUrl) {
+      return {
+        source: 'creative',
+        backdropUrl: withRevision(creativeUrl, this.revision),
+      }
+    }
+
+    return { source: 'procedural' }
+  }
+
+  resolveCard(cardId: string): ResolvedCardAssets {
+    const normalized = cardId.trim().toLowerCase()
+    const record =
+      this.lookupRecord('ui', normalized) ?? this.lookupRecord('item', normalized)
+    if (record) {
+      const m = record.active_manifest
+      const imgPath =
+        pickManifestFile(m, ['card.webp', 'card.png', 'icon.webp', 'icon.png', 'image.png']) ??
+        pickFirstImagePath(m)
+      if (imgPath) {
+        const iconUrl = resolveFileUrl(m, imgPath, this.r2PublicBaseUrl, this.revision)
+        if (iconUrl) {
+          return {
+            source: 'manifest',
+            version: record.active_version,
+            iconUrl,
+          }
+        }
+      }
+    }
+
+    const creativeUrl = this.creative.cards?.[normalized]
+    if (creativeUrl) {
+      return {
+        source: 'creative',
+        iconUrl: withRevision(creativeUrl, this.revision),
+      }
+    }
+
+    return { source: 'procedural' }
+  }
+
+  getSummary(): AssetSummary {
+    let manifestPets = 0
+    let manifestArenas = 0
+    let manifestCards = 0
+    for (const key of this.records.keys()) {
+      if (key.startsWith('pet:')) manifestPets += 1
+      else if (key.startsWith('arena:')) manifestArenas += 1
+      else if (key.startsWith('ui:') || key.startsWith('item:')) manifestCards += 1
+    }
+
+    const creativePets = Object.keys(this.creative.pets ?? {}).length
+    const creativeArenas = Object.keys(this.creative.arenas ?? {}).length
+    const creativeCards = Object.keys(this.creative.cards ?? {}).length
+
+    const realPetCount = Math.max(manifestPets, creativePets)
+    const realArenaCount = Math.max(manifestArenas, creativeArenas)
+    const realCardCount = Math.max(manifestCards, creativeCards)
+
+    const sourceLabel =
+      manifestPets + manifestArenas + manifestCards > 0
+        ? `Manifest (${manifestPets} Pet)`
+        : realPetCount + realArenaCount + realCardCount > 0
+          ? `Creative Local (${realPetCount} Pet)`
+          : 'Procedural'
+
+    return {
+      catalogVersion: this.catalogVersion,
+      realPetCount,
+      realArenaCount,
+      realCardCount,
+      sourceLabel,
+    }
+  }
+}

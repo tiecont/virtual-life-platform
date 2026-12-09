@@ -12,6 +12,12 @@ export interface PetVisualSpec {
   rig_archetype: RigArchetype
 }
 
+export interface PetRigTextures {
+  sprite?: Texture
+  backAura?: Texture
+  backAuraBlendMode?: 'add' | 'normal'
+}
+
 interface ElementPalette {
   bright: number
   mid: number
@@ -39,6 +45,7 @@ export class PetRig {
   readonly pivot = new Container()
   readonly shadow = new Graphics()
   readonly aura = new Graphics()
+  readonly backAuraHolder = new Container()
   readonly wingBack = new Graphics()
   readonly tail = new Graphics()
   readonly legs = new Graphics()
@@ -53,12 +60,13 @@ export class PetRig {
   constructor(
     public readonly side: Side,
     public spec: PetVisualSpec,
-    texture?: Texture,
+    textures?: Texture | PetRigTextures,
   ) {
     this.dir = side === 'player' ? 1 : -1
     this.root.addChild(this.shadow, this.pivot)
     this.pivot.addChild(
       this.aura,
+      this.backAuraHolder,
       this.wingBack,
       this.tail,
       this.legs,
@@ -67,10 +75,10 @@ export class PetRig {
       this.wingFront,
       this.spriteHolder,
     )
-    this.rebuild(spec, texture)
+    this.rebuild(spec, textures)
   }
 
-  rebuild(spec: PetVisualSpec, texture?: Texture) {
+  rebuild(spec: PetVisualSpec, textureInput?: Texture | PetRigTextures) {
     this.spec = spec
     this.state = 'idle'
     this.root.alpha = 1
@@ -88,16 +96,36 @@ export class PetRig {
     this.body.clear()
     this.head.clear()
     this.wingFront.clear()
+    for (const child of this.backAuraHolder.removeChildren()) child.destroy()
     for (const child of this.spriteHolder.removeChildren()) child.destroy()
 
-    if (texture) {
+    const textures: PetRigTextures | undefined =
+      textureInput && typeof textureInput === 'object' && ('sprite' in textureInput || 'backAura' in textureInput)
+        ? textureInput
+        : textureInput
+          ? { sprite: textureInput as Texture }
+          : undefined
+
+    if (textures?.sprite) {
       this.shadow
         .ellipse(0, 44, spec.rig_archetype === 'flyer' ? 48 : 62, 11)
         .fill({ color: 0x050914, alpha: 0.45 })
       this.drawTierAura(palette, spec.tier)
-      const art = new Sprite(texture)
+
+      if (textures.backAura) {
+        const auraSprite = new Sprite(textures.backAura)
+        auraSprite.anchor.set(0.5, 0.64)
+        const auraFit = Math.min(246 / Math.max(1, auraSprite.width), 192 / Math.max(1, auraSprite.height))
+        auraSprite.scale.set(auraFit, auraFit)
+        auraSprite.alpha = 0.85
+        auraSprite.blendMode = textures.backAuraBlendMode === 'normal' ? 'normal' : 'add'
+        this.backAuraHolder.addChild(auraSprite)
+      }
+
+      const art = new Sprite(textures.sprite)
       art.anchor.set(0.5, 0.64)
-      art.scale.set(Math.min(220 / art.width, 168 / art.height) * this.dir, Math.min(220 / art.width, 168 / art.height))
+      const fitScale = Math.min(220 / Math.max(1, art.width), 168 / Math.max(1, art.height))
+      art.scale.set(fitScale, fitScale)
       this.spriteHolder.addChild(art)
       return
     }
@@ -340,6 +368,7 @@ export class PetRig {
       this.tail.angle = floatWave * 8
       this.head.angle = breathWave * 2.5
       this.aura.angle = ((nowMs / 40) % 360) * this.dir
+      this.backAuraHolder.scale.set(1 + breathWave * 0.04)
       this.shadow.scale.set(1 - (hover + 10) * 0.008)
     } else {
       this.pivot.y = Math.abs(breathWave) * -2.2
@@ -350,6 +379,7 @@ export class PetRig {
       this.tail.angle = Math.sin((nowMs * Math.PI * 2) / 1400 + phaseOffset) * 10
       this.head.angle = breathWave * 2
       this.aura.angle = ((nowMs / 75) % 360) * this.dir
+      this.backAuraHolder.scale.set(1 + breathWave * 0.03)
       this.shadow.scale.set(1)
     }
   }
@@ -386,10 +416,12 @@ export class PetRig {
           this.wingFront.angle = -30 * Math.sin(q * Math.PI)
           this.wingBack.angle = 26 * Math.sin(q * Math.PI)
           this.aura.scale.set(1 + 0.25 * q)
+          this.backAuraHolder.scale.set(1 + 0.28 * q)
         } else {
           this.pivot.scale.set(this.dir * baseScale, baseScale * (0.9 + 0.22 * q))
           this.head.angle = -10 * Math.sin(q * Math.PI)
           this.aura.scale.set(1 + 0.22 * q)
+          this.backAuraHolder.scale.set(1 + 0.24 * q)
         }
         break
       case 'hit': {
@@ -422,6 +454,7 @@ export class PetRig {
     if (this.state === 'faint') return
     this.state = 'idle'
     this.aura.scale.set(1)
+    this.backAuraHolder.scale.set(1)
     this.root.alpha = 1
     this.root.angle = 0
     this.applyPose('idle', 0)
