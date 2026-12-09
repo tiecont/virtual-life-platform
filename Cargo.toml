@@ -1,5 +1,5 @@
 [workspace]
-members = ["apps/game-runtime", "crates/aetheria-protocol", "crates/aetheria-security", "crates/aetheria-game-core", "crates/aetheria-world", "crates/aetheria-gateway", "crates/aetheria-persistence", "crates/aetheria-pet-arena", "crates/pokiwar-combat-core", "crates/pokiwar-combat-wasm", "crates/pokiwar-balance-sim", "crates/pokiwar-progression"]
+members = ["apps/game-runtime", "crates/aetheria-protocol", "crates/aetheria-security", "crates/aetheria-game-core", "crates/aetheria-world", "crates/aetheria-gateway", "crates/aetheria-persistence", "crates/aetheria-pet-arena", "crates/pokiwar-combat-core", "crates/pokiwar-combat-wasm", "crates/pokiwar-balance-sim", "crates/pokiwar-progression", "crates/pokiwar-server"]
 resolver = "3"
 
 [workspace.package]

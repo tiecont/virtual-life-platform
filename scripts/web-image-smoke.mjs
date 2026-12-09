@@ -7,7 +7,7 @@ import net from 'node:net';
 import {chromium, expect} from '@playwright/test';
 import {io} from 'socket.io-client';
 import {imageTestTools, sha256} from './image-test-tools.mjs';
-import {navigateImagePage,observeImageBrowser} from './image-browser-navigation.mjs';
+import {navigateImagePage,observeImageBrowser,submitIdempotentGuest} from './image-browser-navigation.mjs';
 
 const args = process.argv.slice(2);
 assert(args.length === 8 && args[0] === '--web' && args[2] === '--api' && args[4] === '--context' && args[6] === '--output');
@@ -17,7 +17,7 @@ assert(directory.startsWith(resolve('artifacts') + sep + 'image-web-') && direct
 const {run: execute, save, commands, signal, dispose} = await imageTestTools(directory);
 const project = 'aetheria-soulbound-web-image-' + randomUUID().slice(0, 8), sockets = new Set();
 let stage = 'prepare', browser, started = false, cert, probe;
-const facts = {taskId: 'N03-03', apiImage: api, webImage: web, publicRelease: false, scenarios: [], browserNavigations: [], browserDiagnostics: []};
+const facts = {taskId: 'N03-03', apiImage: api, webImage: web, publicRelease: false, scenarios: [], browserNavigations: [], guestSubmissions: [], browserDiagnostics: []};
 const run = (command, values, options = {}) => execute(stage, command, values, options);
 const cancelled = () => {for (const socket of sockets) socket.close(); void browser?.close().catch(() => {});};
 signal.addEventListener('abort', cancelled, {once: true});
@@ -83,11 +83,14 @@ try {
     if (!cookies) {
       await page.getByLabel('Display name').fill('Web image visitor');
       facts.guestForm = await page.getByLabel('Display name').evaluate(input => ({length: input.value.length, valid: input.validity.valid, disabled: input.disabled}));
-      const created = page.waitForResponse(response => response.url().endsWith('/v1/session/guest') && response.request().method() === 'POST');
-      await page.getByRole('button', {name: 'Create guest identity', exact: true}).click(); assert.equal((await created).status(), 201);
+      const createButton = page.getByRole('button', {name: 'Create guest identity', exact: true});
+      await submitIdempotentGuest(page, async () => {
+        await expect(createButton).toBeEnabled();
+        await createButton.click();
+      }, facts.guestSubmissions, origin);
       await expect(page.getByRole('status')).toContainText('Guest identity created');
     }
-    await page.reload(); await expect(page.getByRole('status')).toHaveText('Welcome, Web image visitor.');
+    ({page} = await navigateImagePage(page, '/identity', facts.browserNavigations, origin)); await expect(page.getByRole('status')).toHaveText('Welcome, Web image visitor.');
     cookies = await context.cookies(origin); const session = cookies.find(cookie => cookie.name === '__Host-city_session'); assert(session?.secure && session.httpOnly && session.sameSite === 'Lax' && session.path === '/');
     assert(!(await page.evaluate(() => document.cookie)).includes('__Host-city_session'));
     const me = await page.evaluate(async () => (await fetch('/v1/me', {cache: 'no-store'})).json()); if (identity) assert.equal(me.profile.id, identity); identity = me.profile.id; csrf = me.csrfToken;
