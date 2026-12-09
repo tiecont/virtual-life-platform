@@ -5,7 +5,27 @@
 - **Current Phase:** Phase 0, Phase 1, and Phase 2 are complete (15 Pets balanced at 0 balance flags, `pokiwar-combat-core`, `pokiwar-combat-wasm`, `pokiwar-balance-sim`, and `apps/pokiwar-web`). Active implementation is now in **Phase 3 (PvE & Progression)**.
 - **Active Pokiwar modules:** `specs/pokiwar`, `packages/pokiwar-catalog`, `crates/pokiwar-combat-core`, `crates/pokiwar-combat-wasm`, `crates/pokiwar-balance-sim`, `apps/pokiwar-web`, and upcoming `crates/pokiwar-progression`.
 - **Frozen legacy modules (do not expand):** `packages/*-world`, `apps/portal-web`, `apps/admin-web`, `apps/mobile`, `apps/unity-client`, `arena8-coop-pve`.
+- **Active Game Assets & Pet Studio modules (SOP v3.2):** `docs/workflows/ADD_PET_SOP.md`, `packages/asset-manifest-core`, `packages/pet-prompt-compiler`, `tools/asset-pipeline`, `tools/pet-pipeline`, `apps/admin-web` (`/admin/assets`, `/admin/pet-studio`), and the Universal Asset Release Control Tower in `apps/platform-api` (`/api/admin/releases/*`, `/api/catalog/manifest`).
 - **Standard commands:** `pnpm play:pokiwar`, `pnpm --filter pokiwar-catalog validate`, `cargo run --release -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026`.
+
+## SOP v3.2: 14 Điều Luật Cứng cho Game Assets & Pet Studio (2026-12-09)
+
+Mọi thay đổi liên quan đến Pet, VFX, Audio, Arena, Board, UI, Item và Admin Portal phải tuân thủ tuyệt đối [ADD_PET_SOP.md](docs/workflows/ADD_PET_SOP.md) và 14 điều luật bất di bất dịch sau:
+
+1. **Cấm tự bịa cơ chế chiến đấu:** Không tự thêm Board Mutation Operation hay hiệu ứng thẻ bài ngoài định nghĩa của `blueprint.json` và Registry.
+2. **Cấm khởi tạo trạng thái Spawn:** Hai Pet luôn vào thẳng trạng thái `simultaneous_idle` cùng lúc; cấm tạo animation, audio hoặc nút test `spawn`.
+3. **Cấm gán tiến hóa đổi dáng cho Pet bậc S+:** Mọi tier từ `S`, `legendary`, `mega`, `mega_s`, `galaxy`, `galaxy_awakened`, `titan`, `ancient` đến `special_fantasy` bắt buộc là `fixed_legendary` với `evolution: null`.
+4. **Bảo vệ Luật Đa dạng & Chống Spam Cánh:** Trình biên dịch bắt buộc bơm `NO WINGS` vào Negative khi `silhouette_anchor !== "winged_majesty"`, và Admin Portal phải cảnh báo nếu tỷ lệ Pet có cánh trong Catalog vượt `25%`.
+5. **Giữ đúng DNA Flash Vector & Tách nền AI Alpha Matting:** Không dùng khóa màu chroma-key thô làm hỏng giáp sáng/tinh thể; luôn dùng BiRefNet/RMBG-2.0 + edge defringe, tuyệt đối không vẽ lại hay áp bộ lọc làm mờ lên `core_body_raw.png`.
+6. **Phân lớp Độc lập `core_body` và `back_aura`:** Hào quang nền tách riêng phải được cấu hình hòa trộn `additive` phía sau nhân vật, không gộp bết vào silhouette cắt nền của thân chính.
+7. **100% Data-Driven — Cấm Hardcode theo Pet ID:** Không bao giờ viết rẽ nhánh `if (pet.id === '...')` trong combat-core hay battle-director.
+8. **Nguyên tắc Dừng Sớm (Fail-Fast):** Thiếu file, sai schema v3.2, hoặc thiếu tham chiếu Registry phải ngắt pipeline ngay và xuất danh sách lỗi cụ thể.
+9. **Chỉ thực thi CLI Script Định Danh:** Mọi bước xử lý từ Agent hoặc Admin Portal đều gọi cùng một bộ script chuẩn tại `tools/pet-pipeline/` và `tools/asset-pipeline/`; không viết script ad-hoc riêng lẻ.
+10. **Chuẩn hóa Âm thanh Đồng nhất (`-14 LUFS`):** Cắt khoảng lặng, chuẩn hóa độ lớn `-14 LUFS`, cảnh báo thời lượng vượt ngưỡng và hỗ trợ fallback theo cả `(element, material)`.
+11. **Bắt buộc Mô phỏng Headless trước khi Nghiệm thu:** Chưa vượt qua kiểm định schema và tối thiểu 20 trận `balance-sim` đạt 0 crash thì tuyệt đối không đánh dấu Pet hoàn thành.
+12. **Bảo tồn Dữ liệu Gốc & Bất Biến Phiên Bản trên R2:** Tuyệt đối không commit file ảnh/âm thanh nhị phân vào Git repo (chỉ lưu `r2_key` + `sha256` trong JSON); không xóa dữ liệu raw trên R2 `intake/`; tuyệt đối không ghi đè thư mục `bundles/<type>/<key>/<version>/` đã publish — mọi sửa đổi bắt buộc tạo version mới.
+13. **Cô Lập Môi Trường Local và Production (2-Stage Promotion):** Môi trường Local chỉ được phép Publish Bundle lên R2 `bundles/` kèm `manifest.json`, tuyệt đối không kết nối hay ghi trực tiếp vào PostgreSQL Production. Mọi hành động Release / Rollback vào Production DB chỉ thực thi qua Production Admin Portal.
+14. **Bắt Buộc Vượt Qua Compatibility Gate & Transaction Nguyên Tử Trước Khi Serve:** Production Admin Portal phải chặn cứng (khóa nút Release) nếu bản code Production hiện tại thiếu bất kỳ năng lực nào trong `required_capabilities` hoặc thiếu `asset_dependencies` chưa được release (trừ khi nằm chung Batch Release). Mọi lệnh Release/Rollback phải chạy trong 1 PostgreSQL transaction nguyên tử và tăng `catalog_version` + làm mới Redis cache ngay sau commit.
 
 Use the [Universal Execution contract](specs/engineering/execution.md) to
 select a route, discover required skills and gates, and resume substantial work.

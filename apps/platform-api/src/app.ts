@@ -129,6 +129,10 @@ import {LocalNativeArena8Runtime} from './features/pets/modules/wave-a-arena8/in
 import {registerNativeArena8} from './features/pets/modules/wave-a-arena8/presentation/native-http';
 import {RuntimeAdmissionStore} from './features/identity/modules/runtime-access/application/runtime-admission';
 import {RuntimeTicketIssuer} from './features/identity/modules/runtime-access/application/runtime-tickets';
+import type {EngineCapabilities} from '@aetheria/asset-manifest-core';
+import {PostgresAssetReleaseStore} from './features/gameplay/modules/asset-releases/infrastructure/store';
+import {UniversalAssetReleaseService, type CatalogCachePort, type R2BundleInventoryPort} from './features/gameplay/modules/asset-releases/application/service';
+import {registerUniversalAssetReleases} from './features/gameplay/modules/asset-releases/presentation/http';
 class SafeHttpErrors implements ExceptionFilter {
   catch(error: unknown, host: ArgumentsHost) {
     const context = host.switchToHttp();
@@ -143,7 +147,7 @@ class SafeHttpErrors implements ExceptionFilter {
 Catch()(SafeHttpErrors);
 class AppModule {}
 Module({})(AppModule);
-export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connect'>, logging = false, options: { now?: () => number; logStream?: {write(message:string):void}; socialPresence?: SocialPresencePort; worlds?: WorldRuntimeOptions; safety?: SafetyRuntimeOptions; hospitality?: { staff?: HospitalityStaffPort; completionSinks?: readonly HospitalityCompletionSink[] }; events?: { organizers?: EventOrganizerPort }; progression?: { policy: unknown;correctionOperators?:readonly string[] };dating?:{eligibility?:SyntheticDatingEligibility};deadlineIdentity?:DeadlineIdentityPort;games?:{engine:GameRulesEngine;factories:readonly GameInitialFactory[]};petArenaWave1?:{enabled:boolean;entropy?:Wave1Entropy};petArtifacts?:{enabled:boolean};petArena8?:{enabled:boolean;supervisorUrl:string;supervisorToken:string};petArena8Native?:{enabled:boolean;privateDuel?:boolean;binary:string;databaseUrl:string;role:string;caFile:string;storageKey:string;storageKeyId:string;httpsOrigin:string;certFile:string;keyFile:string};gameplayConfig?:{validator?:GameplayBundleValidator;simulator?:GameplaySimulator};coopProvisioner?:CoopMatchProvisioner } = {}) {
+export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connect'>, logging = false, options: { now?: () => number; logStream?: {write(message:string):void}; socialPresence?: SocialPresencePort; worlds?: WorldRuntimeOptions; safety?: SafetyRuntimeOptions; hospitality?: { staff?: HospitalityStaffPort; completionSinks?: readonly HospitalityCompletionSink[] }; events?: { organizers?: EventOrganizerPort }; progression?: { policy: unknown;correctionOperators?:readonly string[] };dating?:{eligibility?:SyntheticDatingEligibility};deadlineIdentity?:DeadlineIdentityPort;games?:{engine:GameRulesEngine;factories:readonly GameInitialFactory[]};petArenaWave1?:{enabled:boolean;entropy?:Wave1Entropy};petArtifacts?:{enabled:boolean};petArena8?:{enabled:boolean;supervisorUrl:string;supervisorToken:string};petArena8Native?:{enabled:boolean;privateDuel?:boolean;binary:string;databaseUrl:string;role:string;caFile:string;storageKey:string;storageKeyId:string;httpsOrigin:string;certFile:string;keyFile:string};gameplayConfig?:{validator?:GameplayBundleValidator;simulator?:GameplaySimulator};universalAssets?:{capabilities?:EngineCapabilities;bundles?:R2BundleInventoryPort;redis?:CatalogCachePort};coopProvisioner?:CoopMatchProvisioner } = {}) {
   if(options.petArenaWave1?.enabled&&config.NODE_ENV==='production')throw Error('Wave 1 Pet Arena preview is local/test only');
   if(options.petArtifacts?.enabled&&config.NODE_ENV==='production')throw Error('Wave A Artifacts preview is local/test only');
   if(options.petArena8?.enabled&&config.NODE_ENV==='production')throw Error('Arena8 local integration is local/test only');
@@ -178,7 +182,8 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
   http.addHook('onRequest', async (req, reply) => {
     reply.header('x-request-id', req.id).header('x-content-type-options', 'nosniff').header('cache-control', 'no-store').header('referrer-policy', 'same-origin');
     if(draining&&!['/health/live','/health/ready'].includes(req.routeOptions.url??''))return reply.code(503).send({error:{code:'WORLD_UNAVAILABLE',message:'Server is stopping',requestId:req.id}});
-    const allowedOrigin=(req.routeOptions.url??'').startsWith('/v1/operator/')?config.ADMIN_ORIGIN:config.WEB_ORIGIN;
+    const routeUrl = req.routeOptions.url ?? '';
+    const allowedOrigin=(routeUrl.startsWith('/v1/operator/') || routeUrl.startsWith('/api/admin/releases/'))?config.ADMIN_ORIGIN:config.WEB_ORIGIN;
     let nativeRequest=false;
     try{if(nativeIdentity&&(req.routeOptions.url??'').startsWith('/v1/native/')){assertNativeTransport(req);nativeRequest=true;}else nativeRequest=await prepareNativeApiRequest(req,nativeIdentity);}catch(error){return apiErrorHandler(error,req,reply);}
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && req.headers.origin !== allowedOrigin && !nativeRequest) {
@@ -220,6 +225,9 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
   const gameplaySimulator=options.gameplayConfig?.simulator??(config.GAMEPLAY_CONFIG_VALIDATOR_BINARY?new EngineGameplaySimulator(config.GAMEPLAY_CONFIG_VALIDATOR_BINARY):undefined);
   const gameplayConfig=new OperatorGameplayConfig(new GameplayConfigStore(),operator,gameplayValidator,gameplaySimulator);
   registerGameplayConfig(http,config,gameplayConfig,options.now);
+  const universalCapabilities:EngineCapabilities=options.universalAssets?.capabilities??{schema_version:'3.2.0',engine_schema_version:'3.2.0',board_ops:['CONVERT_GEMS','CLEAR_ROW','CLEAR_COL','SPAWN_BOMB','LOCK_GEMS','PURIFY_BOARD'],motion_presets:['motion_critter_hop','motion_quadruped_prowl','motion_insect_dart','motion_hover_warrior','motion_avatar_stance','motion_mystic_float','motion_titan_heavy','motion_serpent_coil','motion_entity_orbit','motion_duo_sync'],statuses:['burn','poison','shield_regen','atk_up','def_up','damage_reduction','freeze','stun']};
+  const universalAssetService=new UniversalAssetReleaseService(new PostgresAssetReleaseStore(db),universalCapabilities,options.universalAssets?.bundles,options.universalAssets?.redis);
+  registerUniversalAssetReleases(http,config,universalAssetService,operator);
   const roomAuthority = new RoomAuthority(db);
   // No allocator timer, room hook or production activation in this UI slice.
   const admission=config.NODE_ENV!=='production'&&config.LOCAL_ADMISSION_UX==='1'?new AdmissionStore(db,identity,{epoch:randomUUID(),assert:()=>roomAuthority.assert()}):undefined;

@@ -27,9 +27,11 @@ infra/botkeep-ca.pem
 *.mp4
 *.zip
 .cache/assets/
+.asset-cache/
 assets/cache/
 assets/downloads/
 assets/local/
+assets/runtime/
 assets/synced/
 !assets/manifests/
 !assets/manifests/*.json

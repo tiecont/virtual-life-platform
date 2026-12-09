@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@aetheria/asset-manifest-core": "workspace:*",
     "@aetheria/contracts": "workspace:*",
+    "@aetheria/pet-prompt-compiler": "workspace:*",
     "@aetheria/ui": "workspace:*",
     "next": "16.4.6",
     "react": "19.3.1",

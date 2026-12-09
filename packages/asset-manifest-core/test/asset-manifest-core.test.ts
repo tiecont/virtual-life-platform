@@ -1,0 +1,243 @@
+import { describe, expect, it } from 'vitest';
+import {
+  evaluateBatchCompatibilityGate,
+  evaluateCompatibilityGate,
+  formatAssetVersion,
+  parseAssetVersion,
+  satisfiesMinVersion,
+  validateAssetManifest,
+  validatePetBlueprintV32,
+  type ActiveAssetRecord,
+  type AssetManifestV32,
+  type EngineCapabilities,
+  type PetBlueprintV32,
+} from '../src/index';
+
+const SHA_A = '9c4f21a87e2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d';
+const SHA_B = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+
+const CAPABILITIES: EngineCapabilities = {
+  schema_version: '3.2.0',
+  engine_schema_version: '3.2.0',
+  board_ops: ['CONVERT_GEMS', 'CLEAR_ROW'],
+  motion_presets: ['motion_insect_dart', 'motion_quadruped_prowl'],
+  statuses: ['burn', 'poison'],
+};
+
+function makePetManifest(overrides: Partial<AssetManifestV32> = {}): AssetManifestV32 {
+  const version = formatAssetVersion(1, 0, 0, SHA_A);
+  return {
+    manifest_version: '3.2.0',
+    asset_type: 'pet',
+    asset_key: 'wood_jade_mantis_s',
+    display_name: 'Bọ Ngựa Ngọc Bích',
+    version,
+    content_sha256: SHA_A,
+    r2_prefix: `bundles/pet/wood_jade_mantis_s/${version}/`,
+    files: [
+      {
+        path: 'sprite.webp',
+        r2_key: `bundles/pet/wood_jade_mantis_s/${version}/sprite.webp`,
+        sha256: SHA_B,
+        size_bytes: 68420,
+        mime_type: 'image/webp',
+      },
+    ],
+    required_capabilities: {
+      min_engine_schema: '3.2.0',
+      board_ops: ['CONVERT_GEMS'],
+      motion_presets: ['motion_insect_dart'],
+      statuses: [],
+    },
+    asset_dependencies: [
+      { asset_type: 'vfx', asset_key: 'vfx_wood_emerald_cross_slash', min_version: 'v1.0.0' },
+    ],
+    qa_report: {
+      validated: true,
+      sim_matches: 20,
+      sim_crashes: 0,
+      checked_at: '2026-12-09T05:00:00Z',
+    },
+    payload: {},
+    published_at: '2026-12-09T05:05:00Z',
+    published_by: 'local-studio',
+    ...overrides,
+  };
+}
+
+function makeVfxManifest(overrides: Partial<AssetManifestV32> = {}): AssetManifestV32 {
+  const version = formatAssetVersion(1, 0, 0, SHA_B);
+  return {
+    manifest_version: '3.2.0',
+    asset_type: 'vfx',
+    asset_key: 'vfx_wood_emerald_cross_slash',
+    display_name: 'Ngọc Liềm Trảm VFX',
+    version,
+    content_sha256: SHA_B,
+    r2_prefix: `bundles/vfx/vfx_wood_emerald_cross_slash/${version}/`,
+    files: [
+      {
+        path: 'vfx.json',
+        r2_key: `bundles/vfx/vfx_wood_emerald_cross_slash/${version}/vfx.json`,
+        sha256: SHA_A,
+        size_bytes: 1200,
+        mime_type: 'application/json',
+      },
+    ],
+    required_capabilities: {
+      min_engine_schema: '3.2.0',
+      board_ops: [],
+      motion_presets: [],
+      statuses: [],
+    },
+    asset_dependencies: [],
+    qa_report: {
+      validated: true,
+      checked_at: '2026-12-09T05:00:00Z',
+    },
+    payload: {},
+    published_at: '2026-12-09T05:04:00Z',
+    published_by: 'local-studio',
+    ...overrides,
+  };
+}
+
+describe('asset-manifest-core', () => {
+  it('parses and compares immutable bundle versions strictly', () => {
+    const formatted = formatAssetVersion(1, 2, 3, SHA_A);
+    expect(formatted).toBe('v1.2.3-9c4f21a8');
+
+    const parsed = parseAssetVersion(formatted);
+    expect(parsed).toEqual({
+      raw: 'v1.2.3-9c4f21a8',
+      major: 1,
+      minor: 2,
+      patch: 3,
+      sha8: '9c4f21a8',
+    });
+    expect(parseAssetVersion('1.2.3')).toBeNull();
+    expect(parseAssetVersion('v1.2.3-ZZZZZZZZ')).toBeNull();
+    expect(satisfiesMinVersion('v1.2.3-9c4f21a8', 'v1.2.0')).toBe(true);
+    expect(satisfiesMinVersion('v1.1.9-9c4f21a8', 'v1.2.0')).toBe(false);
+  });
+
+  it('validates manifest v3.2 and rejects tampered r2 prefixes or sha mismatches', () => {
+    const valid = makePetManifest();
+    expect(validateAssetManifest(valid)).toEqual({ valid: true, errors: [] });
+
+    const invalid = makePetManifest({
+      r2_prefix: 'bundles/pet/wrong/v1.0.0-9c4f21a8/',
+      version: 'v1.0.0-deadbeef',
+    });
+    const res = validateAssetManifest(invalid);
+    expect(res.valid).toBe(false);
+    expect(res.errors.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('enforces SOP Law 2 & 3 on Pet blueprint v3.2 (fixed_legendary S+, no spawn)', () => {
+    const validBp: PetBlueprintV32 = {
+      schema_version: '3.2.0',
+      pet: {
+        id: 'wood_jade_mantis_s',
+        name: 'Bọ Ngựa Ngọc Bích',
+        element: 'wood',
+        tier: 'S',
+        progression_type: 'fixed_legendary',
+        design_axes: {
+          element: 'wood',
+          tier: 'S',
+          material: 'crystal',
+          body_plan: 'insectoid_armored',
+          silhouette_anchor: 'asymmetric_limb',
+          vibe: 'fierce_agile',
+          has_wings: false,
+          seed: 'test seed',
+        },
+        attack_style: 'melee',
+        scale_ratio: 0.9,
+        acquisition: { methods: ['stage_boss_drop'], album_hint: 'Boss drop' },
+        evolution: null,
+        fixed_upgrade: { max_stars: 5, breakthrough_levels: [25], aura_vfx_by_star: {} },
+        base_stats: { hp: 1580, atk: 195, def: 110 },
+      },
+      rendering: {},
+      choreography: {
+        battle_entry: 'simultaneous_idle',
+        motion_preset: 'motion_insect_dart',
+      },
+      audio: {},
+      skill_cards: [{ id: 'ngoc_liem_doat_menh' }],
+    };
+    expect(validatePetBlueprintV32(validBp)).toEqual({ valid: true, errors: [] });
+
+    const brokenBp = structuredClone(validBp);
+    brokenBp.pet.progression_type = 'evolvable';
+    brokenBp.pet.evolution = { next_pet_id: 'other' };
+    brokenBp.choreography.battle_entry = 'spawn';
+    const check = validatePetBlueprintV32(brokenBp);
+    expect(check.valid).toBe(false);
+    expect(check.errors.some((e) => e.includes('SOP Law 3'))).toBe(true);
+    expect(check.errors.some((e) => e.includes('SOP Law 2'))).toBe(true);
+  });
+
+  it('blocks missing code capability, missing dependency, failed QA, and allows atomic Batch Release', () => {
+    const pet = makePetManifest();
+    const vfx = makeVfxManifest();
+
+    // Missing VFX dependency blocks single Pet release
+    const blockedDep = evaluateCompatibilityGate(pet, {
+      engineCapabilities: CAPABILITIES,
+      releasedAssets: [],
+    });
+    expect(blockedDep.status).toBe('BLOCKED');
+    expect(blockedDep.checks.asset_dependency.passed).toBe(false);
+
+    // Atomic Batch Release containing VFX + Pet passes READY
+    const batch = evaluateBatchCompatibilityGate([vfx, pet], {
+      engineCapabilities: CAPABILITIES,
+      releasedAssets: [],
+    });
+    expect(batch.status).toBe('READY');
+    expect(batch.blocking_reasons).toEqual([]);
+
+    // Missing code capability blocks release
+    const missingCapPet = makePetManifest({
+      required_capabilities: {
+        min_engine_schema: '3.3.0',
+        board_ops: ['UNKNOWN_OP'],
+        motion_presets: ['motion_missing'],
+        statuses: [],
+      },
+    });
+    const releasedVfx: ActiveAssetRecord = {
+      asset_type: 'vfx',
+      asset_key: vfx.asset_key,
+      status: 'released',
+      active_version: vfx.version,
+      active_r2_prefix: vfx.r2_prefix,
+      active_manifest: vfx,
+    };
+    const blockedCap = evaluateCompatibilityGate(missingCapPet, {
+      engineCapabilities: CAPABILITIES,
+      releasedAssets: [releasedVfx],
+    });
+    expect(blockedCap.status).toBe('BLOCKED');
+    expect(blockedCap.checks.code_capability.passed).toBe(false);
+    expect(blockedCap.checks.asset_dependency.passed).toBe(true);
+
+    // Sim matches < 20 or sim_crashes > 0 blocks Pet release
+    const badQa = evaluateCompatibilityGate(
+      makePetManifest({
+        qa_report: {
+          validated: true,
+          sim_matches: 10,
+          sim_crashes: 1,
+          checked_at: '2026-12-09T05:00:00Z',
+        },
+      }),
+      { engineCapabilities: CAPABILITIES, releasedAssets: [releasedVfx] },
+    );
+    expect(badQa.status).toBe('BLOCKED');
+    expect(badQa.checks.integrity_qa.passed).toBe(false);
+  });
+});
