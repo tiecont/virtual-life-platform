@@ -1,3 +1,4 @@
+import { requireOperatorAuth } from './admin-auth';
 import { adminConfig } from './proxy';
 
 export type AdminAssetMode = 'local' | 'production';
@@ -64,6 +65,11 @@ export async function proxyProductionRelease(
   const denied = assertProductionAssetMode(env);
   if (denied) return denied;
 
+  const method = request.method.toUpperCase();
+  const hasBody = method !== 'GET' && method !== 'HEAD';
+  const auth = await requireOperatorAuth(request, { env, requireCsrf: hasBody });
+  if (!auth.ok) return auth.response;
+
   const cfg = adminConfig(env);
   const rawApi = cfg?.api ?? env.ADMIN_API_ORIGIN;
   if (!rawApi) {
@@ -79,7 +85,8 @@ export async function proxyProductionRelease(
   const normalizedSubpath = subpath.replace(/^\/+/, '');
   const url = `${rawApi.replace(/\/+$/, '')}/api/admin/releases/${normalizedSubpath}`;
   const headers = new Headers();
-  for (const name of ['cookie', 'x-csrf-token', 'authorization', 'content-type', 'accept']) {
+  headers.set('cookie', auth.cookie);
+  for (const name of ['x-csrf-token', 'content-type', 'accept']) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
@@ -87,8 +94,6 @@ export async function proxyProductionRelease(
     headers.set('origin', cfg.origin);
   }
 
-  const method = request.method.toUpperCase();
-  const hasBody = method !== 'GET' && method !== 'HEAD';
   const body = hasBody ? await request.text() : undefined;
 
   try {

@@ -1,3 +1,4 @@
+import { requireOperatorAuth } from '../../../../../../../server/admin-auth';
 import { assertLocalAssetMode, jsonNoStore } from '../../../../../../../server/asset-mode';
 import {
   assertValidAssetCoords,
@@ -21,6 +22,8 @@ export async function POST(
 ): Promise<Response> {
   const denied = assertLocalAssetMode();
   if (denied) return denied;
+  const auth = await requireOperatorAuth(request, { requireCsrf: true });
+  if (!auth.ok) return auth.response;
 
   try {
     const { assetType: rawType, assetKey } = await params;

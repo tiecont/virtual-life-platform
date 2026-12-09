@@ -48,6 +48,7 @@ import {
   type SilhouetteAnchor,
   type VibeTone,
 } from '@aetheria/pet-prompt-compiler';
+import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
 import type {
   LocalAssetSummary,
@@ -231,8 +232,8 @@ export default function PetStudio({
   mode: AdminAssetMode;
   initialPetKey?: string;
 }) {
+  const { session, setNotice } = useAdminSession();
   const [activeTab, setActiveTab] = useState<StudioTab>('concept');
-  const [statusMessage, setStatusMessage] = useState<string>('');
   const [busy, setBusy] = useState<boolean>(false);
 
   const [overview, setOverview] = useState<LocalOverviewResult | null>(null);
@@ -304,13 +305,15 @@ export default function PetStudio({
 
   const displayedCompiled = apiCompiled ?? liveCompiled;
 
+  const setStatusMessage = setNotice;
+
   const loadWorkspace = useCallback(async () => {
-    if (mode !== 'local') return;
+    if (mode !== 'local' || !session) return;
     setBusy(true);
     try {
       const [ovRes, regRes] = await Promise.all([
-        fetch('/api/admin/assets/local-overview', { cache: 'no-store' }),
-        fetch('/api/admin/assets/registries', { cache: 'no-store' }),
+        fetch('/api/admin/assets/local-overview', { cache: 'no-store', credentials: 'same-origin' }),
+        fetch('/api/admin/assets/registries', { cache: 'no-store', credentials: 'same-origin' }),
       ]);
       const ovJson = (await ovRes.json()) as LocalOverviewResult & { message?: string };
       if (!ovRes.ok) throw new Error(ovJson.message ?? 'Không tải được dữ liệu workspace');
@@ -351,7 +354,7 @@ export default function PetStudio({
     } finally {
       setBusy(false);
     }
-  }, [mode, initialPetKey, selectedPetKey]);
+  }, [mode, session, initialPetKey, selectedPetKey, setStatusMessage]);
 
   useEffect(() => {
     void loadWorkspace();
@@ -543,7 +546,11 @@ export default function PetStudio({
     try {
       const res = await fetch('/api/admin/pet-studio/deconstruct-reference', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+        },
         body: JSON.stringify({
           imageBase64: refImageDataUrl,
           mimeType: refMimeType,
@@ -593,7 +600,11 @@ export default function PetStudio({
     try {
       const res = await fetch('/api/admin/pet-studio/compile', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+        },
         body: JSON.stringify({
           axes,
           options: {
@@ -629,7 +640,11 @@ export default function PetStudio({
     try {
       const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(bundle.petId)}/intake`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+        },
         body: JSON.stringify({
           blueprint:
             blueprint && blueprint.pet.id === bundle.petId ? blueprint : bundle.blueprintDraft,
@@ -732,7 +747,11 @@ export default function PetStudio({
         : [];
       const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(targetId)}/intake`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+        },
         body: JSON.stringify({ blueprint: targetBlueprint, rawFiles }),
       });
       const data = (await res.json()) as {
@@ -761,7 +780,11 @@ export default function PetStudio({
     try {
       const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/build`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+        },
         body: JSON.stringify({ allowMissingRaw, simMatches }),
       });
       if (!res.ok || !res.body) {
@@ -806,7 +829,11 @@ export default function PetStudio({
     try {
       const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/publish`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        credentials: 'same-origin',
+        headers: {
+          'content-type': 'application/json',
+          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+        },
         body: JSON.stringify({ semver: semverInput, dryRun: dryRunPublish }),
       });
       const data = (await res.json()) as { version?: string; r2Prefix?: string; message?: string };
@@ -843,37 +870,15 @@ export default function PetStudio({
   const activePromptText = displayedCompiled?.prompts[activePromptTab] ?? null;
 
   return (
-    <main className="console aetheria-studio-theme" data-element={axes.element}>
-      <header className="brand">
-        <span className="brand-mark" aria-hidden="true">
-          ✦
-        </span>
-        <span>
-          AETHERIA: SOULBOUND{' '}
-          <span className="brand-subtitle">
-            Xưởng Chế Tác Pet · SOP v3.3 (Open Combinatorial Fantasy)
-          </span>
-        </span>
-        <span className={`sop-mode-badge ${mode === 'production' ? 'prod' : 'local'}`}>
-          {mode === 'production' ? 'PRODUCTION LOCKED' : 'LOCAL STUDIO MODE'}
-        </span>
-      </header>
-
-      <nav className="sop-subnav" aria-label="Điều hướng Admin">
-        <Link href="/admin" className="sop-nav-link">
-          Operations Console
-        </Link>
-        <Link href="/admin/assets" className="sop-nav-link">
-          Kho Tài Nguyên (Universal Assets)
-        </Link>
-        <Link href="/admin/pet-studio" className="sop-nav-link active">
-          Xưởng Chế Tác Pet (SOP v3.3)
-        </Link>
-      </nav>
-
-      <div className="notice" role="status" aria-live="polite">
-        <strong>{busy ? '⏳ Đang xử lý:' : '✦ Trạng thái:'}</strong>
-        <span>{statusMessage || 'Chọn trực tiếp các thẻ bên dưới — prompt tự động biên dịch tức thì.'}</span>
+    <section className="studio-light-surface" data-element={axes.element}>
+      <div className="page-heading">
+        <div>
+          <p className="eyebrow">SOP v3.3 · Open Combinatorial Fantasy</p>
+          <h1 tabIndex={-1}>Xưởng Chế Tác Pet</h1>
+          <p className="muted">
+            Chọn trực tiếp các trục thiết kế, tư thế, biểu cảm và hình thái điểm neo — biên dịch 6 file prompt tức thì.
+          </p>
+        </div>
       </div>
 
       {mode === 'production' ? (
@@ -1946,6 +1951,6 @@ export default function PetStudio({
           ) : null}
         </>
       )}
-    </main>
+    </section>
   );
 }

@@ -12,6 +12,7 @@ import {
   type EngineCapabilities,
 } from '@aetheria/asset-manifest-core';
 import type { WingQuotaReport } from '@aetheria/pet-prompt-compiler';
+import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
 import type { LocalAssetSummary, LocalOverviewResult } from '../../../../../server/local-studio';
 
@@ -43,12 +44,6 @@ interface ReleaseCatalogResponse {
   assets: ActiveAssetRecord[];
 }
 
-function readCsrfHeader(): string {
-  if (typeof document === 'undefined') return 'admin-ui';
-  const match = document.cookie.match(/(?:^|;\s*)(?:__Host-)?[a-z0-9_]*csrf[a-z0-9_]*=([^;]+)/i);
-  return match?.[1] ? decodeURIComponent(match[1]) : 'admin-ui';
-}
-
 function fileToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -63,8 +58,8 @@ function fileToBase64(file: File): Promise<string> {
 }
 
 export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }) {
+  const { session, setNotice } = useAdminSession();
   const [filterType, setFilterType] = useState<'all' | AssetType>('all');
-  const [statusMessage, setStatusMessage] = useState<string>('');
   const [busy, setBusy] = useState<boolean>(false);
 
   // Local Studio state
@@ -95,11 +90,12 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   } | null>(null);
 
   const loadLocal = useCallback(async () => {
+    if (!session) return;
     setBusy(true);
     try {
       const [ovRes, regRes] = await Promise.all([
-        fetch('/api/admin/assets/local-overview', { cache: 'no-store' }),
-        fetch('/api/admin/assets/registries', { cache: 'no-store' }),
+        fetch('/api/admin/assets/local-overview', { cache: 'no-store', credentials: 'same-origin' }),
+        fetch('/api/admin/assets/registries', { cache: 'no-store', credentials: 'same-origin' }),
       ]);
       const ovJson = (await ovRes.json()) as LocalOverviewResult & { message?: string };
       if (!ovRes.ok) throw new Error(ovJson.message ?? 'Failed to load local overview');
@@ -107,22 +103,23 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
       if (regRes.ok) {
         setRegistries((await regRes.json()) as EngineCapabilities);
       }
-      setStatusMessage(
+      setNotice(
         `Local workspace scanned: ${ovJson.assets.length} asset(s), wing ratio ${ovJson.wing_quota.ratioPercent}%`,
       );
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Unable to load local studio overview');
+      setNotice(err instanceof Error ? err.message : 'Unable to load local studio overview');
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [session, setNotice]);
 
   const loadProduction = useCallback(async () => {
+    if (!session) return;
     setBusy(true);
     try {
       const [qRes, cRes] = await Promise.all([
-        fetch('/api/admin/releases/queue', { cache: 'no-store', credentials: 'include' }),
-        fetch('/api/admin/releases/catalog', { cache: 'no-store', credentials: 'include' }),
+        fetch('/api/admin/releases/queue', { cache: 'no-store', credentials: 'same-origin' }),
+        fetch('/api/admin/releases/catalog', { cache: 'no-store', credentials: 'same-origin' }),
       ]);
       const qJson = (await qRes.json()) as ReleaseQueueResponse & { message?: string };
       const cJson = (await cRes.json()) as ReleaseCatalogResponse & { message?: string };
@@ -130,19 +127,17 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
       if (!cRes.ok) throw new Error(cJson.message ?? `Catalog request failed (${cRes.status})`);
       setQueueData(qJson);
       setCatalogData(cJson);
-      setStatusMessage(
+      setNotice(
         `Production Control Tower synced at catalog_version=${cJson.catalog_version} (${qJson.queue.length} queued bundle(s)).`,
       );
     } catch (err) {
-      setStatusMessage(
-        err instanceof Error
-          ? `${err.message} (Sign in at /admin first if unauthenticated.)`
-          : 'Unable to load Production Control Tower',
+      setNotice(
+        err instanceof Error ? err.message : 'Unable to load Production Control Tower',
       );
     } finally {
       setBusy(false);
     }
-  }, []);
+  }, [session, setNotice]);
 
   useEffect(() => {
     if (mode === 'local') {
@@ -193,7 +188,11 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
         `/api/admin/assets/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/build`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          credentials: 'same-origin',
+          headers: {
+            'content-type': 'application/json',
+            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+          },
           body: JSON.stringify({ allowMissingRaw: true }),
         },
       );
@@ -234,24 +233,28 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
 
   async function handleLocalPublish(asset: LocalAssetSummary): Promise<void> {
     setBusy(true);
-    setStatusMessage(`Publishing ${asset.asset_type}:${asset.asset_key} v${semverInput}...`);
+    setNotice(`Publishing ${asset.asset_type}:${asset.asset_key} v${semverInput}...`);
     try {
       const res = await fetch(
         `/api/admin/assets/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/publish`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          credentials: 'same-origin',
+          headers: {
+            'content-type': 'application/json',
+            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+          },
           body: JSON.stringify({ semver: semverInput, dryRun: dryRunPublish }),
         },
       );
       const data = (await res.json()) as { version?: string; r2Prefix?: string; message?: string };
       if (!res.ok) throw new Error(data.message ?? `Publish failed (${res.status})`);
-      setStatusMessage(
+      setNotice(
         `Published ${data.version ?? semverInput} -> ${data.r2Prefix ?? 'local manifest'}${dryRunPublish ? ' (dry-run)' : ''}`,
       );
       await loadLocal();
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Publish failed');
+      setNotice(err instanceof Error ? err.message : 'Publish failed');
     } finally {
       setBusy(false);
     }
@@ -260,7 +263,7 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   async function handleSaveNonPetIntake(event: React.FormEvent): Promise<void> {
     event.preventDefault();
     if (!newKey.trim()) {
-      setStatusMessage('Provide a valid lowercase asset_key (e.g. fire_slash_vfx).');
+      setNotice('Provide a valid lowercase asset_key (e.g. fire_slash_vfx).');
       return;
     }
     setBusy(true);
@@ -279,7 +282,11 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
         `/api/admin/assets/${encodeURIComponent(newType)}/${encodeURIComponent(newKey.trim())}/intake`,
         {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          credentials: 'same-origin',
+          headers: {
+            'content-type': 'application/json',
+            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+          },
           body: JSON.stringify({
             assetConfig: {
               schema_version: '3.2.0',
@@ -302,13 +309,13 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
       );
       const data = (await res.json()) as { saved_files?: string[]; message?: string };
       if (!res.ok) throw new Error(data.message ?? 'Intake save failed');
-      setStatusMessage(`Saved intake (${data.saved_files?.join(', ') ?? 'ok'})`);
+      setNotice(`Saved intake (${data.saved_files?.join(', ') ?? 'ok'})`);
       setNewKey('');
       setNewDisplayName('');
       setNewFile(null);
       await loadLocal();
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Intake save failed');
+      setNotice(err instanceof Error ? err.message : 'Intake save failed');
     } finally {
       setBusy(false);
     }
@@ -319,10 +326,10 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     try {
       const res = await fetch('/api/admin/releases/execute', {
         method: 'POST',
-        credentials: 'include',
+        credentials: 'same-origin',
         headers: {
           'content-type': 'application/json',
-          'x-csrf-token': readCsrfHeader(),
+          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
         },
         body: JSON.stringify({ items, release_notes: releaseNotes.trim() || undefined }),
       });
@@ -330,10 +337,10 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
       if (!res.ok) throw new Error(data.message ?? `Release blocked (${res.status})`);
       setSelectedBatch({});
       setReleaseNotes('');
-      setStatusMessage(`Atomic release committed -> catalog_version=${data.catalog_version ?? '?'}`);
+      setNotice(`Atomic release committed -> catalog_version=${data.catalog_version ?? '?'}`);
       await loadProduction();
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Release failed');
+      setNotice(err instanceof Error ? err.message : 'Release failed');
     } finally {
       setBusy(false);
     }
@@ -344,7 +351,7 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     try {
       const res = await fetch(
         `/api/admin/releases/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/versions`,
-        { cache: 'no-store', credentials: 'include' },
+        { cache: 'no-store', credentials: 'same-origin' },
       );
       const data = (await res.json()) as { versions?: VersionRecord[]; message?: string };
       if (!res.ok) throw new Error(data.message ?? 'Failed to fetch version timeline');
@@ -355,7 +362,7 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
         versions: data.versions ?? [],
       });
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Timeline lookup failed');
+      setNotice(err instanceof Error ? err.message : 'Timeline lookup failed');
     } finally {
       setBusy(false);
     }
@@ -368,10 +375,10 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
         `/api/admin/releases/${encodeURIComponent(assetType)}/${encodeURIComponent(assetKey)}/rollback`,
         {
           method: 'POST',
-          credentials: 'include',
+          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            'x-csrf-token': readCsrfHeader(),
+            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
           },
           body: JSON.stringify({ target_version: targetVersion, reason: 'Operator Control Tower rollback' }),
         },
@@ -379,10 +386,10 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
       const data = (await res.json()) as { catalog_version?: number; message?: string };
       if (!res.ok) throw new Error(data.message ?? 'Rollback blocked');
       setTimelineTarget(null);
-      setStatusMessage(`Rolled back ${assetType}:${assetKey} -> ${targetVersion} (catalog v${data.catalog_version ?? '?'})`);
+      setNotice(`Rolled back ${assetType}:${assetKey} -> ${targetVersion} (catalog v${data.catalog_version ?? '?'})`);
       await loadProduction();
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Rollback failed');
+      setNotice(err instanceof Error ? err.message : 'Rollback failed');
     } finally {
       setBusy(false);
     }
@@ -396,20 +403,20 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
         `/api/admin/releases/${encodeURIComponent(asset.asset_type)}/${encodeURIComponent(asset.asset_key)}/status`,
         {
           method: 'POST',
-          credentials: 'include',
+          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            'x-csrf-token': readCsrfHeader(),
+            ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
           },
           body: JSON.stringify({ status: nextStatus, reason: `Operator toggled to ${nextStatus}` }),
         },
       );
       const data = (await res.json()) as { catalog_version?: number; message?: string };
       if (!res.ok) throw new Error(data.message ?? 'Status update failed');
-      setStatusMessage(`Updated ${asset.asset_type}:${asset.asset_key} -> ${nextStatus} (catalog v${data.catalog_version ?? '?'})`);
+      setNotice(`Updated ${asset.asset_type}:${asset.asset_key} -> ${nextStatus} (catalog v${data.catalog_version ?? '?'})`);
       await loadProduction();
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Status toggle failed');
+      setNotice(err instanceof Error ? err.message : 'Status toggle failed');
     } finally {
       setBusy(false);
     }
@@ -418,34 +425,18 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   const wingQuota: WingQuotaReport | undefined = localOverview?.wing_quota;
 
   return (
-    <main className="console aetheria-studio-theme">
-      <header className="brand">
-        <span className="brand-mark" aria-hidden="true">
-          A
-        </span>
-        <span>
-          AETHERIA: SOULBOUND <span className="brand-subtitle">SOP v3.3 Universal Asset Control</span>
-        </span>
-        <span className={`sop-mode-badge ${mode === 'production' ? 'prod' : 'local'}`}>
-          {mode === 'production' ? 'PRODUCTION CONTROL TOWER' : 'LOCAL STUDIO MODE'}
-        </span>
-      </header>
-
-      <div className="sop-subnav">
-        <Link href="/admin" className="sop-nav-link">
-          Operations Console
-        </Link>
-        <Link href="/admin/assets" className="sop-nav-link active">
-          Universal Asset Manager
-        </Link>
-        <Link href="/admin/pet-studio" className="sop-nav-link">
-          Pet Production Studio (4-Tab)
-        </Link>
-      </div>
-
-      <div className="notice" role="status" aria-live="polite">
-        {busy ? 'Working… ' : ''}
-        {statusMessage}
+    <section className="studio-light-surface sop-grid">
+      <div className="page-heading">
+        <div>
+          <p className="eyebrow">Universal Game Assets</p>
+          <h1 tabIndex={-1}>
+            {mode === 'production' ? 'Production Release Control Tower' : 'Kho Tài Nguyên Hợp Nhất (SOP v3.3)'}
+          </h1>
+          <p className="muted">
+            Quản lý tập trung đủ 7 loại tài nguyên (<code>pet</code>, <code>vfx</code>, <code>audio</code>,{' '}
+            <code>arena</code>, <code>board</code>, <code>ui</code>, <code>item</code>) theo quy trình 2-Stage Promotion.
+          </p>
+        </div>
       </div>
 
       <div className="sop-filter-bar" role="group" aria-label="Filter by asset type">
@@ -929,6 +920,6 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
           ) : null}
         </section>
       )}
-    </main>
+    </section>
   );
 }

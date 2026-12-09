@@ -1,3 +1,4 @@
+import { requireOperatorAuth } from '../../../../../server/admin-auth';
 import { assertLocalAssetMode, jsonNoStore } from '../../../../../server/asset-mode';
 import {
   deconstructReferenceImage,
@@ -10,6 +11,8 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: Request): Promise<Response> {
   const denied = assertLocalAssetMode();
   if (denied) return denied;
+  const auth = await requireOperatorAuth(request, { requireCsrf: true });
+  if (!auth.ok) return auth.response;
 
   let body: DeconstructReferenceInput;
   try {

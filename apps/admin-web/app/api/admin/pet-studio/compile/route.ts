@@ -3,6 +3,7 @@ import {
   type CompilePetOptions,
   type PetDesignAxesInput,
 } from '@aetheria/pet-prompt-compiler';
+import { requireOperatorAuth } from '../../../../../server/admin-auth';
 import { assertLocalAssetMode, jsonNoStore } from '../../../../../server/asset-mode';
 
 export const runtime = 'nodejs';
@@ -16,6 +17,8 @@ interface CompileBody {
 export async function POST(request: Request): Promise<Response> {
   const denied = assertLocalAssetMode();
   if (denied) return denied;
+  const auth = await requireOperatorAuth(request, { requireCsrf: true });
+  if (!auth.ok) return auth.response;
   try {
     const body = (await request.json()) as CompileBody;
     if (!body?.axes) {
