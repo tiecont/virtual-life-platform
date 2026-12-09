@@ -1,0 +1,6 @@
+FROM node:26.9.0-bookworm-slim@sha256:582460f614631b59b824ac6020533b9bf339c7fdf3a6d7db31abb6b4065f0212
+ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=development pnpm_config_verify_deps_before_run=false npm_config_verify_deps_before_run=false
+RUN npm install --global pnpm@11.28.5
+WORKDIR /app
+RUN chown node:node /app
+USER node
