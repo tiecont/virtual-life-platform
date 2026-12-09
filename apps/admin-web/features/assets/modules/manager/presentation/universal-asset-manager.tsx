@@ -418,13 +418,13 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   const wingQuota: WingQuotaReport | undefined = localOverview?.wing_quota;
 
   return (
-    <main className="console">
+    <main className="console aetheria-studio-theme">
       <header className="brand">
         <span className="brand-mark" aria-hidden="true">
           A
         </span>
         <span>
-          AETHERIA: SOULBOUND <span className="brand-subtitle">SOP v3.2 Universal Asset Control</span>
+          AETHERIA: SOULBOUND <span className="brand-subtitle">SOP v3.3 Universal Asset Control</span>
         </span>
         <span className={`sop-mode-badge ${mode === 'production' ? 'prod' : 'local'}`}>
           {mode === 'production' ? 'PRODUCTION CONTROL TOWER' : 'LOCAL STUDIO MODE'}

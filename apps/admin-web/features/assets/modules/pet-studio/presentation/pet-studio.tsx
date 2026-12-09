@@ -3,31 +3,32 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ALL_PET_TIERS,
   COMPOSITION_GEOMETRIES,
   CULTURAL_MOTIFS,
   ENTITY_ARCHETYPES,
+  EVOLVABLE_TIERS,
+  FIXED_LEGENDARY_TIERS,
   isFixedLegendaryTier,
   MOTION_RIGS,
   PET_ELEMENTS,
   validatePetBlueprintV33,
-  type CompositionGeometry,
   type CulturalMotif,
   type EngineCapabilities,
-  type EntityArchetype,
   type MotionRig,
   type PetBlueprintV33,
-  type PetElement,
-  type PetTier,
 } from '@aetheria/asset-manifest-core';
 import {
+  compilePetPrompts,
   COMPOSITION_GEOMETRY_SPECS,
   CULTURAL_MOTIF_SPECS,
   DESIGN_MATERIALS,
+  ELEMENT_SPECS,
   ENTITY_ARCHETYPE_SPECS,
   generateRandomMutation,
+  MATERIAL_SPECS,
   MOTION_RIG_SPECS,
   normalizePetDesignAxes,
+  SILHOUETTE_ANCHOR_SPECS,
   SILHOUETTE_ANCHORS,
   VIBE_SPECS,
   VIBE_TONES,
@@ -39,7 +40,11 @@ import {
   type VibeTone,
 } from '@aetheria/pet-prompt-compiler';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
-import type { LocalAssetSummary, LocalOverviewResult, RawUploadEntry } from '../../../../../server/local-studio';
+import type {
+  LocalAssetSummary,
+  LocalOverviewResult,
+  RawUploadEntry,
+} from '../../../../../server/local-studio';
 
 type StudioTab = 'concept' | 'intake' | 'blueprint' | 'publish';
 type SandboxState =
@@ -51,26 +56,139 @@ type SandboxState =
   | 'faint'
   | 'victory';
 
-const PROMPT_FILES: Array<keyof CompiledPromptBundle['prompts']> = [
-  '01_concept.txt',
-  '02_clean_pass.txt',
-  '03_evolution.txt',
-  '04_skill_card.txt',
-  '05_audio_sfx.txt',
+const PROMPT_FILES: ReadonlyArray<{
+  key: keyof CompiledPromptBundle['prompts'];
+  shortLabel: string;
+}> = [
+  { key: '01_concept.txt', shortLabel: '01 Concept' },
+  { key: '02_clean_pass.txt', shortLabel: '02 Clean Pass' },
+  { key: '03_evolution.txt', shortLabel: '03 Evolution' },
+  { key: '04_skill_card.txt', shortLabel: '04 Skill Card' },
+  { key: '05_audio_sfx.txt', shortLabel: '05 Audio SFX' },
+];
+
+const STUDIO_STEPS: ReadonlyArray<{
+  id: StudioTab;
+  num: number;
+  title: string;
+  sub: string;
+}> = [
+  { id: 'concept', num: 1, title: 'Ý tưởng & Prompt', sub: 'Trục SOP v3.3 + Live Prompt' },
+  { id: 'intake', num: 2, title: 'Ảnh & Âm thanh Raw', sub: 'Upload R2 + Arena 128/200px' },
+  { id: 'blueprint', num: 3, title: 'Blueprint v3.3', sub: 'Rig Registry + Chỉ số' },
+  { id: 'publish', num: 4, title: 'Build & Publish', sub: 'Sim 20 trận + Sandbox + R2' },
 ];
 
 const SANDBOX_BUTTONS: ReadonlyArray<{ id: SandboxState; label: string }> = [
-  { id: 'idle', label: '1. Idle' },
-  { id: 'attack', label: '2. Normal Attack' },
-  { id: 'absorb', label: '3. Resource Absorb' },
-  { id: 'cutin', label: '4. Skill Card Cut-in' },
-  { id: 'hit', label: '5. Hit' },
-  { id: 'faint', label: '6. Faint' },
-  { id: 'victory', label: '7. Victory' },
+  { id: 'idle', label: '1. Chờ lượt (Idle)' },
+  { id: 'attack', label: '2. Đánh thường' },
+  { id: 'absorb', label: '3. Hút ngọc' },
+  { id: 'cutin', label: '4. Bật Thẻ Bài' },
+  { id: 'hit', label: '5. Trúng đòn' },
+  { id: 'faint', label: '6. Ngã gục' },
+  { id: 'victory', label: '7. Chiến thắng' },
 ];
 
 const AUDIO_SLOTS = ['attack_normal', 'hit_voice', 'faint', 'victory', 'skill_sfx'] as const;
 const IMAGE_SLOTS = ['core_body_raw', 'back_aura_raw', 'card_art_raw', 'concept_raw'] as const;
+
+interface QuickFantasyPreset {
+  id: string;
+  label: string;
+  petId: string;
+  petName: string;
+  attackStyle: 'melee' | 'ranged';
+  skillName: string;
+  skillDescription: string;
+  axes: PetDesignAxes;
+}
+
+const FANTASY_PRESETS: readonly QuickFantasyPreset[] = [
+  {
+    id: 'moon_maiden',
+    label: 'Tiên Linh Dạ Hội',
+    petId: 'dark_moon_maiden_mega_s',
+    petName: 'Nguyệt Hoa Tinh Linh',
+    attackStyle: 'ranged',
+    skillName: 'Mộng Hoa Trăng Tàn',
+    skillDescription: 'Triệu hồi hoa ánh sáng trăng khuyết gây sát thương xuyên giáp và rối loạn bàn cờ.',
+    axes: {
+      element: 'dark',
+      tier: 'mega_s',
+      material: 'shadow_cloth',
+      entity_archetype: 'humanoid_avatar',
+      motion_rig: 'floating_hover',
+      cultural_motif: ['gothic_abyss', 'royal_celestial'],
+      composition_geometry: 'asymmetric_dynamic',
+      silhouette_anchor: 'flowing_ribbons_tails',
+      vibe: 'ethereal_dreamy',
+      seed: 'Nữ tinh linh đêm trăng tỷ lệ 5.5 đầu mặc đầm dạ hội lam-tím nhiều tầng, tóc bạc dài bay bồng bềnh, sừng trăng khuyết đính hoa pha lê, nâng đóa hoa ánh sáng hồng neon.',
+    },
+  },
+  {
+    id: 'lumiflux_seraph',
+    label: 'Quang Cơ Thánh Dực',
+    petId: 'light_lumina_seraph_galaxy',
+    petName: 'Thiên Cơ Lưu Quang',
+    attackStyle: 'ranged',
+    skillName: 'Lưu Quang Thiên Vũ',
+    skillDescription: 'Phóng loạt lông vũ cơ giới ánh sáng quét ngang đội hình và tăng nộ.',
+    axes: {
+      element: 'light',
+      tier: 'galaxy',
+      material: 'mecha',
+      entity_archetype: 'humanoid_avatar',
+      motion_rig: 'floating_hover',
+      cultural_motif: ['royal_celestial', 'cyber_mecha'],
+      composition_geometry: 'asymmetric_dynamic',
+      silhouette_anchor: 'winged_majesty',
+      vibe: 'ethereal_dreamy',
+      seed: 'Tiên linh cơ giới hệ Quang tỷ lệ 5 đầu mang mặt nạ bán nguyệt pha lê, áo choàng trắng-lam xếp tầng kết hợp khớp giáp vàng kim thanh mảnh và đôi cánh cơ khí phân đốt phát sáng.',
+    },
+  },
+  {
+    id: 'solar_astrolabe',
+    label: 'Nhật Luân Cổ Đại',
+    petId: 'light_solar_astrolabe_ancient',
+    petName: 'Thái Dương Tinh Bàn',
+    attackStyle: 'ranged',
+    skillName: 'Ấn Nhật Nguyệt Đồng Tâm',
+    skillDescription: 'Xoay vòng Mandala thái cực chuyển hóa ngọc và giáng thiên ấn xuống đối thủ.',
+    axes: {
+      element: 'light',
+      tier: 'ancient',
+      material: 'armored_metal',
+      entity_archetype: 'living_relic',
+      motion_rig: 'radiant_emblem',
+      cultural_motif: ['mythic_ancient', 'royal_celestial'],
+      composition_geometry: 'sacred_symmetry',
+      silhouette_anchor: 'orbiting_relics',
+      vibe: 'ancient_divine',
+      seed: 'Thánh vật nhật luân cổ đại xoay đồng tâm với con mắt thiên cầu phát sáng ở lõi trung tâm và 6 mảnh ấn vàng kim lơ lửng đối xứng.',
+    },
+  },
+  {
+    id: 'jade_mantis',
+    label: 'Bọ Ngựa Pha Lê',
+    petId: 'wood_jade_mantis_s',
+    petName: 'Bọ Ngựa Ngọc Bích',
+    attackStyle: 'melee',
+    skillName: 'Ngọc Liềm Đoạt Mệnh',
+    skillDescription: 'Chuyển 3 ngọc Thổ sang Kiếm và chém xuyên giáp theo số ngọc Kiếm.',
+    axes: {
+      element: 'wood',
+      tier: 'S',
+      material: 'crystal',
+      entity_archetype: 'beast_mythic',
+      motion_rig: 'grounded_agile',
+      cultural_motif: ['xuanhuan', 'tribal_primal'],
+      composition_geometry: 'asymmetric_dynamic',
+      silhouette_anchor: 'asymmetric_limb',
+      vibe: 'fierce_agile',
+      seed: 'Bọ ngựa tinh thể ngọc bích rừng cổ với 1 càng lưỡi liềm khổng lồ bất đối xứng',
+    },
+  },
+];
 
 function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -96,19 +214,8 @@ export default function PetStudio({
   const [registries, setRegistries] = useState<EngineCapabilities | null>(null);
   const [selectedPetKey, setSelectedPetKey] = useState<string>(initialPetKey ?? '');
 
-  // Tab 1: SOP v3.3 Open Combinatorial Fantasy Axes & Prompt Compiler
-  const [axes, setAxes] = useState<PetDesignAxes>({
-    element: 'wood',
-    tier: 'S',
-    material: 'crystal',
-    entity_archetype: 'beast_mythic',
-    motion_rig: 'grounded_agile',
-    cultural_motif: ['xuanhuan', 'tribal_primal'],
-    composition_geometry: 'asymmetric_dynamic',
-    silhouette_anchor: 'asymmetric_limb',
-    vibe: 'fierce_agile',
-    seed: 'Crystal forest mantis with emerald scythe limbs',
-  });
+  // Tab 1: SOP v3.3 Open Combinatorial Axes
+  const [axes, setAxes] = useState<PetDesignAxes>(FANTASY_PRESETS[3].axes);
   const [petId, setPetId] = useState<string>(initialPetKey ?? 'wood_jade_mantis_s');
   const [petName, setPetName] = useState<string>('Bọ Ngựa Ngọc Bích');
   const [attackStyle, setAttackStyle] = useState<'melee' | 'ranged'>('melee');
@@ -116,10 +223,14 @@ export default function PetStudio({
   const [skillDescription, setSkillDescription] = useState<string>(
     'Chuyển 3 ngọc Thổ sang Kiếm và chém xuyên giáp theo số ngọc Kiếm.',
   );
-  const [compiled, setCompiled] = useState<CompiledPromptBundle | null>(null);
-  const [activePromptTab, setActivePromptTab] = useState<keyof CompiledPromptBundle['prompts']>('01_concept.txt');
+  const [apiCompiled, setApiCompiled] = useState<CompiledPromptBundle | null>(null);
+  const [activePromptTab, setActivePromptTab] =
+    useState<keyof CompiledPromptBundle['prompts']>('01_concept.txt');
+  const [copiedPromptKey, setCopiedPromptKey] = useState<string>('');
+  const [showNegatives, setShowNegatives] = useState<boolean>(false);
+  const [showDeconstructor, setShowDeconstructor] = useState<boolean>(false);
 
-  // Tab 1: Reference Deconstructor (local-only Vision LLM DNA extractor)
+  // Tab 1: Reference Deconstructor
   const [refImageDataUrl, setRefImageDataUrl] = useState<string>('');
   const [refMimeType, setRefMimeType] = useState<string>('image/png');
   const [refFileName, setRefFileName] = useState<string>('');
@@ -128,8 +239,10 @@ export default function PetStudio({
   const [refAnalysisMessage, setRefAnalysisMessage] = useState<string>('');
   const [refErrorMessage, setRefErrorMessage] = useState<string>('');
 
-  // Tab 2: Raw image/audio previews (in-memory only until uploaded to R2 + .asset-cache)
-  const [pendingRaw, setPendingRaw] = useState<Record<string, RawUploadEntry & { dataUrl: string }>>({});
+  // Tab 2: Raw Intake Previews
+  const [pendingRaw, setPendingRaw] = useState<
+    Record<string, RawUploadEntry & { dataUrl: string }>
+  >({});
   const [audioMetrics, setAudioMetrics] = useState<Record<string, { durationSec: number }>>({});
   const audioCtxRef = useRef<AudioContext | null>(null);
   const audioBuffersRef = useRef<Record<string, AudioBuffer>>({});
@@ -146,6 +259,24 @@ export default function PetStudio({
   const [semverInput, setSemverInput] = useState<string>('1.0.0');
   const [dryRunPublish, setDryRunPublish] = useState<boolean>(false);
 
+  // 0ms Instant Live Compilation whenever any axis or text changes
+  const liveCompiled = useMemo<CompiledPromptBundle | null>(() => {
+    try {
+      return compilePetPrompts(axes, {
+        petId: petId.trim() || undefined,
+        petName: petName.trim() || undefined,
+        attackStyle,
+        skillName: skillName.trim() || undefined,
+        skillDescription: skillDescription.trim() || undefined,
+        nowIso: '2026-12-09T00:00:00.000Z',
+      });
+    } catch {
+      return null;
+    }
+  }, [axes, petId, petName, attackStyle, skillName, skillDescription]);
+
+  const displayedCompiled = apiCompiled ?? liveCompiled;
+
   const loadWorkspace = useCallback(async () => {
     if (mode !== 'local') return;
     setBusy(true);
@@ -155,7 +286,7 @@ export default function PetStudio({
         fetch('/api/admin/assets/registries', { cache: 'no-store' }),
       ]);
       const ovJson = (await ovRes.json()) as LocalOverviewResult & { message?: string };
-      if (!ovRes.ok) throw new Error(ovJson.message ?? 'Failed to load overview');
+      if (!ovRes.ok) throw new Error(ovJson.message ?? 'Không tải được dữ liệu workspace');
       setOverview(ovJson);
       if (regRes.ok) {
         setRegistries((await regRes.json()) as EngineCapabilities);
@@ -187,9 +318,9 @@ export default function PetStudio({
         setAttackStyle(target.blueprint.pet.attack_style);
         setBlueprint(target.blueprint);
       }
-      setStatusMessage(`Loaded ${pets.length} local Pet intake(s).`);
+      setStatusMessage(`Sẵn sàng — Đã nạp ${pets.length} hồ sơ Pet từ assets/intake/pet/.`);
     } catch (err) {
-      setStatusMessage(err instanceof Error ? err.message : 'Unable to load Pet Studio');
+      setStatusMessage(err instanceof Error ? err.message : 'Không thể tải Pet Studio');
     } finally {
       setBusy(false);
     }
@@ -209,8 +340,14 @@ export default function PetStudio({
     [localPets, selectedPetKey],
   );
 
+  function updateAxes(patch: Partial<PetDesignAxes>): void {
+    setApiCompiled(null);
+    setAxes((prev) => ({ ...prev, ...patch }));
+  }
+
   function selectExistingPet(key: string): void {
     setSelectedPetKey(key);
+    setApiCompiled(null);
     const match = localPets.find((p) => p.asset_key === key);
     if (match?.blueprint) {
       setPetId(match.asset_key);
@@ -234,43 +371,66 @@ export default function PetStudio({
       setAttackStyle(match.blueprint.pet.attack_style);
       setBlueprint(match.blueprint);
       setPendingRaw({});
-      setStatusMessage(`Selected ${match.asset_key}`);
+      setStatusMessage(`Đã chuyển sang Pet ${match.blueprint.pet.name} (${match.asset_key}).`);
     }
+  }
+
+  function applyPreset(preset: QuickFantasyPreset): void {
+    const quotaRatio = overview?.wing_quota?.ratioPercent ?? 0;
+    const safeAnchor: SilhouetteAnchor =
+      preset.axes.silhouette_anchor === 'winged_majesty' && quotaRatio >= 25
+        ? 'orbiting_relics'
+        : preset.axes.silhouette_anchor;
+    setApiCompiled(null);
+    setAxes({ ...preset.axes, silhouette_anchor: safeAnchor });
+    setPetId(preset.petId);
+    setPetName(preset.petName);
+    setAttackStyle(preset.attackStyle);
+    setSkillName(preset.skillName);
+    setSkillDescription(preset.skillDescription);
+    setStatusMessage(
+      `Đã nạp mẫu "${preset.label}"${
+        safeAnchor !== preset.axes.silhouette_anchor
+          ? ' (tự đổi sang orbiting_relics do Wing Quota >= 25%)'
+          : ''
+      }. Prompt đã tự động cập nhật ở cột phải!`,
+    );
   }
 
   function toggleCulturalMotif(motif: CulturalMotif): void {
     const selected = axes.cultural_motif.includes(motif);
     if (selected) {
       if (axes.cultural_motif.length <= 1) {
-        setStatusMessage('Bắt buộc chọn ít nhất 1 Cultural Motif.');
+        setStatusMessage('Bắt buộc giữ ít nhất 1 Cultural Motif.');
         return;
       }
-      setAxes({
-        ...axes,
+      updateAxes({
         cultural_motif: axes.cultural_motif.filter((m) => m !== motif),
       });
       return;
     }
     if (axes.cultural_motif.length >= 2) {
-      setStatusMessage('Tối đa phối 2 Cultural Motif cùng lúc (bỏ chọn 1 motif trước).');
+      updateAxes({
+        cultural_motif: [axes.cultural_motif[1], motif],
+      });
+      setStatusMessage('Đã xoay sang cặp 2 Cultural Motif mới nhất.');
       return;
     }
-    setAxes({
-      ...axes,
+    updateAxes({
       cultural_motif: [...axes.cultural_motif, motif],
     });
   }
 
   function handleRandomMutation(): void {
     const mutation = generateRandomMutation(overview?.wing_quota?.ratioPercent ?? 0);
+    setApiCompiled(null);
     setAxes(mutation.axes);
     setPetId(mutation.suggestedPetId);
     setPetName(mutation.suggestedPetName);
     setAttackStyle(mutation.attackStyle);
     setSkillName(mutation.skillName);
     setSkillDescription(mutation.skillDescription);
-    setCompiled(null);
-    setStatusMessage(`Random Mutation: ${mutation.mutationRationale}`);
+    setStatusMessage(`Đột biến ngẫu nhiên: ${mutation.mutationRationale}`);
   }
 
   async function handleSelectReferenceFile(file: File | null): Promise<void> {
@@ -308,7 +468,6 @@ export default function PetStudio({
       });
       const data = (await res.json()) as {
         ok?: boolean;
-        error?: string;
         message?: string;
         provider?: string;
         model?: string;
@@ -320,21 +479,21 @@ export default function PetStudio({
         ipSafetyNotice?: string;
       };
       if (!res.ok || !data.ok || !data.axes) {
-        const msg = data.message ?? `Reference Deconstructor failed (${res.status})`;
+        const msg = data.message ?? `Reference Deconstructor báo lỗi (${res.status})`;
         setRefErrorMessage(msg);
         setStatusMessage(msg);
         return;
       }
+      setApiCompiled(null);
       setAxes(data.axes);
       if (data.suggestedPetId) setPetId(data.suggestedPetId);
       if (data.suggestedPetName) setPetName(data.suggestedPetName);
       if (data.attackStyle) setAttackStyle(data.attackStyle);
-      setCompiled(null);
       const summary = `${data.ipSafetyNotice ?? ''} [${data.provider}/${data.model}] ${data.analysisNotes ?? ''}`.trim();
       setRefAnalysisMessage(summary);
       setStatusMessage(summary);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Reference Deconstructor failed';
+      const msg = err instanceof Error ? err.message : 'Reference Deconstructor thất bại';
       setRefErrorMessage(msg);
       setStatusMessage(msg);
     } finally {
@@ -342,7 +501,7 @@ export default function PetStudio({
     }
   }
 
-  async function handleCompilePrompts(): Promise<void> {
+  async function handleCompileViaApi(): Promise<CompiledPromptBundle | null> {
     setBusy(true);
     try {
       const res = await fetch('/api/admin/pet-studio/compile', {
@@ -360,41 +519,60 @@ export default function PetStudio({
         }),
       });
       const data = (await res.json()) as CompiledPromptBundle & { message?: string };
-      if (!res.ok) throw new Error(data.message ?? 'Prompt compile failed');
-      setCompiled(data);
+      if (!res.ok) throw new Error(data.message ?? 'Biên dịch prompt qua API thất bại');
+      setApiCompiled(data);
       setPetId(data.petId);
       setBlueprint(data.blueprintDraft);
       setStatusMessage(
-        `Compiled 5 prompts for ${data.petId} (${data.progressionType}, NO WINGS=${!data.hasWings}).`,
+        `Đã xác thực API thành công cho ${data.petId} (${data.progressionType}, NO WINGS=${!data.hasWings}).`,
       );
+      return data;
     } catch (err) {
       setStatusMessage(err instanceof Error ? err.message : 'Compile failed');
+      return null;
     } finally {
       setBusy(false);
     }
   }
 
   async function handleInitIntake(): Promise<void> {
-    if (!compiled) return;
+    const bundle = displayedCompiled ?? (await handleCompileViaApi());
+    if (!bundle) return;
     setBusy(true);
     try {
-      const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(compiled.petId)}/intake`, {
+      const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(bundle.petId)}/intake`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          blueprint: blueprint ?? compiled.blueprintDraft,
-          prompts: compiled.prompts,
+          blueprint:
+            blueprint && blueprint.pet.id === bundle.petId ? blueprint : bundle.blueprintDraft,
+          prompts: bundle.prompts,
         }),
       });
       const data = (await res.json()) as { saved_files?: string[]; message?: string };
-      if (!res.ok) throw new Error(data.message ?? 'Init intake failed');
-      setSelectedPetKey(compiled.petId);
-      setStatusMessage(`Initialized intake for pet:${compiled.petId} (${data.saved_files?.length ?? 0} files)`);
+      if (!res.ok) throw new Error(data.message ?? 'Khởi tạo Intake thất bại');
+      setSelectedPetKey(bundle.petId);
+      setBlueprint(bundle.blueprintDraft);
+      setStatusMessage(
+        `Đã lưu hồ sơ Intake vào assets/intake/pet/${bundle.petId}/ (${data.saved_files?.length ?? 0} files). Chuyển sang Bước 2 để nạp ảnh & âm thanh!`,
+      );
       await loadWorkspace();
     } catch (err) {
       setStatusMessage(err instanceof Error ? err.message : 'Init intake failed');
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function handleCopyActivePrompt(): Promise<void> {
+    const text = displayedCompiled?.prompts[activePromptTab];
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedPromptKey(activePromptTab);
+      setTimeout(() => setCopiedPromptKey(''), 1800);
+    } catch {
+      setStatusMessage('Trình duyệt chặn clipboard; hãy bôi đen và copy trực tiếp trong khung.');
     }
   }
 
@@ -436,7 +614,7 @@ export default function PetStudio({
     const buffer = audioBuffersRef.current[slot];
     const ctx = audioCtxRef.current;
     if (!buffer || !ctx) {
-      setStatusMessage(`Select an audio file for ${slot} first to preview via Web Audio API.`);
+      setStatusMessage(`Hãy chọn file âm thanh cho "${slot}" trước khi nghe thử qua Web Audio API.`);
       return;
     }
     if (ctx.state === 'suspended') {
@@ -449,11 +627,12 @@ export default function PetStudio({
   }
 
   async function handleSaveIntakeFiles(includeRaw: boolean): Promise<void> {
-    if (!blueprint) {
-      setStatusMessage('Compile or select a Pet blueprint first.');
+    const targetBlueprint = blueprint ?? displayedCompiled?.blueprintDraft;
+    if (!targetBlueprint) {
+      setStatusMessage('Hãy chọn hoặc biên dịch 1 Pet ở Bước 1 trước.');
       return;
     }
-    const targetId = blueprint.pet.id;
+    const targetId = targetBlueprint.pet.id;
     setBusy(true);
     try {
       const rawFiles = includeRaw
@@ -467,17 +646,17 @@ export default function PetStudio({
       const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(targetId)}/intake`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ blueprint, rawFiles }),
+        body: JSON.stringify({ blueprint: targetBlueprint, rawFiles }),
       });
       const data = (await res.json()) as {
         saved_files?: string[];
         uploaded_r2_keys?: string[];
         message?: string;
       };
-      if (!res.ok) throw new Error(data.message ?? 'Save failed');
+      if (!res.ok) throw new Error(data.message ?? 'Lưu file thất bại');
       setPendingRaw({});
       setStatusMessage(
-        `Saved ${targetId} (${data.saved_files?.length ?? 0} file(s), R2 uploads=${data.uploaded_r2_keys?.length ?? 0})`,
+        `Đã lưu ${targetId} (${data.saved_files?.length ?? 0} file local, R2 uploads=${data.uploaded_r2_keys?.length ?? 0})`,
       );
       await loadWorkspace();
     } catch (err) {
@@ -491,7 +670,7 @@ export default function PetStudio({
     const key = blueprint?.pet.id || selectedPetKey;
     if (!key) return;
     setBusy(true);
-    setBuildLogs([`Starting Steps 0-7 build for pet:${key}...`]);
+    setBuildLogs([`Bắt đầu Build Bước 0–7 cho pet:${key}...`]);
     try {
       const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/build`, {
         method: 'POST',
@@ -514,14 +693,20 @@ export default function PetStudio({
         for (const chunk of events) {
           const dataLine = chunk.split('\n').find((l) => l.startsWith('data:'));
           if (!dataLine) continue;
-          const payload = JSON.parse(dataLine.slice(5).trim()) as { line?: string; message?: string };
+          const payload = JSON.parse(dataLine.slice(5).trim()) as {
+            line?: string;
+            message?: string;
+          };
           if (payload.line) setBuildLogs((prev) => [...prev, payload.line as string]);
           else if (payload.message) setBuildLogs((prev) => [...prev, `ERROR: ${payload.message}`]);
         }
       }
       await loadWorkspace();
     } catch (err) {
-      setBuildLogs((prev) => [...prev, `FAILED: ${err instanceof Error ? err.message : String(err)}`]);
+      setBuildLogs((prev) => [
+        ...prev,
+        `FAILED: ${err instanceof Error ? err.message : String(err)}`,
+      ]);
     } finally {
       setBusy(false);
     }
@@ -540,7 +725,7 @@ export default function PetStudio({
       const data = (await res.json()) as { version?: string; r2Prefix?: string; message?: string };
       if (!res.ok) throw new Error(data.message ?? 'Publish failed');
       setStatusMessage(
-        `Published Pet Bundle ${data.version ?? semverInput} -> ${data.r2Prefix ?? 'local'}${dryRunPublish ? ' (dry-run)' : ''}`,
+        `Đã Publish Pet Bundle ${data.version ?? semverInput} -> ${data.r2Prefix ?? 'local'}${dryRunPublish ? ' (dry-run)' : ''}`,
       );
       await loadWorkspace();
     } catch (err) {
@@ -558,65 +743,72 @@ export default function PetStudio({
   const qaValidated = Boolean(selectedPetSummary?.qa_report?.validated);
   const qaSimMatches = Number(selectedPetSummary?.qa_report?.sim_matches ?? 0);
   const qaSimCrashes = Number(selectedPetSummary?.qa_report?.sim_crashes ?? 1);
-  const canPublish = qaValidated && qaSimMatches >= 20 && qaSimCrashes === 0 && qcChecked && Boolean(blueprintCheck?.valid);
+  const canPublish =
+    qaValidated &&
+    qaSimMatches >= 20 &&
+    qaSimCrashes === 0 &&
+    qcChecked &&
+    Boolean(blueprintCheck?.valid);
 
   const corePreviewUrl = pendingRaw.core_body_raw?.dataUrl ?? '';
   const auraPreviewUrl = pendingRaw.back_aura_raw?.dataUrl ?? '';
   const wingQuota = overview?.wing_quota;
+  const activePromptText = displayedCompiled?.prompts[activePromptTab] ?? null;
 
   return (
-    <main className="console">
+    <main className="console aetheria-studio-theme" data-element={axes.element}>
       <header className="brand">
         <span className="brand-mark" aria-hidden="true">
-          A
+          ✦
         </span>
         <span>
           AETHERIA: SOULBOUND{' '}
-          <span className="brand-subtitle">Pet Production Studio (SOP v3.3 · Open Combinatorial)</span>
+          <span className="brand-subtitle">
+            Xưởng Chế Tác Pet · SOP v3.3 (Open Combinatorial Fantasy)
+          </span>
         </span>
         <span className={`sop-mode-badge ${mode === 'production' ? 'prod' : 'local'}`}>
           {mode === 'production' ? 'PRODUCTION LOCKED' : 'LOCAL STUDIO MODE'}
         </span>
       </header>
 
-      <div className="sop-subnav">
+      <nav className="sop-subnav" aria-label="Điều hướng Admin">
         <Link href="/admin" className="sop-nav-link">
           Operations Console
         </Link>
         <Link href="/admin/assets" className="sop-nav-link">
-          Universal Asset Manager
+          Kho Tài Nguyên (Universal Assets)
         </Link>
         <Link href="/admin/pet-studio" className="sop-nav-link active">
-          Pet Production Studio (4-Tab)
+          Xưởng Chế Tác Pet (SOP v3.3)
         </Link>
-      </div>
+      </nav>
 
       <div className="notice" role="status" aria-live="polite">
-        {busy ? 'Working… ' : ''}
-        {statusMessage}
+        <strong>{busy ? '⏳ Đang xử lý:' : '✦ Trạng thái:'}</strong>
+        <span>{statusMessage || 'Chọn trực tiếp các thẻ bên dưới — prompt tự động biên dịch tức thì.'}</span>
       </div>
 
       {mode === 'production' ? (
         <section className="aetheria-card">
-          <h1>Pet Production Studio Unavailable in Production Mode</h1>
-          <p>
-            SOP Law 13 isolates Production Admin from local prompt compilation, raw R2 intake writes, and
-            pipeline builds. Use{' '}
-            <Link href="/admin/assets">Universal Asset Manager (Control Tower)</Link> to evaluate
-            Compatibility Gates, execute atomic Batch Releases, or Rollback versions.
+          <h1>Pet Production Studio Đã Khóa Ở Chế Độ Production</h1>
+          <p className="muted">
+            Theo SOP Law 13, môi trường Production không biên dịch prompt hay ghi file cục bộ. Hãy mở{' '}
+            <Link href="/admin/assets">Universal Asset Manager (Control Tower)</Link> để duyệt
+            Compatibility Gate, chạy Batch Release nguyên tử hoặc Rollback phiên bản.
           </p>
         </section>
       ) : (
         <>
-          <section className="aetheria-card sop-studio-toolbar">
+          <section className="aetheria-card studio-toolbar">
             <label className="sop-inline-label">
-              Active Local Pet
+              <span>Hồ sơ Pet đang làm việc:</span>
               <select
                 className="aetheria-field"
                 value={selectedPetKey}
                 onChange={(e) => selectExistingPet(e.target.value)}
               >
-                <option value="">-- Select or compile new Pet --</option>
+                <option value="">-- Tự thiết kế Pet mới từ Tab 1 --</option>
                 {localPets.map((p) => (
                   <option key={p.asset_key} value={p.asset_key}>
                     {p.display_name} ({p.asset_key})
@@ -624,354 +816,588 @@ export default function PetStudio({
                 ))}
               </select>
             </label>
+
             {wingQuota ? (
-              <div className="sop-wing-meter">
-                <span className={`sample-status ${wingQuota.exceedsLimit ? 'stale' : 'fresh'}`}>
-                  Catalog Wings Quota: {wingQuota.wingedCount}/{wingQuota.totalCount} ({wingQuota.ratioPercent}% /{' '}
-                  {wingQuota.limitPercent}% max)
-                </span>
-                {wingQuota.exceedsLimit ? (
-                  <span className="small sop-blocked-text">
-                    WARNING (SOP Law 4): Wing ratio exceeds 25%! Choose non-winged anchor unless essential.
+              <div className="studio-wing-box">
+                <div className="studio-wing-head">
+                  <span>
+                    <strong>Giới hạn Cánh Catalog (SOP Law 4):</strong> {wingQuota.wingedCount}/
+                    {wingQuota.totalCount} ({wingQuota.ratioPercent}% / {wingQuota.limitPercent}% max)
                   </span>
-                ) : null}
+                  <span className={`sample-status ${wingQuota.exceedsLimit ? 'stale' : 'fresh'}`}>
+                    {wingQuota.exceedsLimit ? 'VƯỢT NGƯỠNG 25%' : 'AN TOÀN'}
+                  </span>
+                </div>
+                <progress
+                  className={`studio-progress ${wingQuota.exceedsLimit ? 'over' : ''}`}
+                  value={wingQuota.ratioPercent}
+                  max={100}
+                />
               </div>
             ) : null}
           </section>
 
-          <div className="sop-tabs" role="tablist" aria-label="Pet Studio 4 Tabs">
-            {(
-              [
-                ['concept', 'Tab 1 · Concept & Prompt Compiler'],
-                ['intake', 'Tab 2 · Raw Intake & Arena Preview'],
-                ['blueprint', 'Tab 3 · Blueprint v3.3 Editor'],
-                ['publish', 'Tab 4 · Local Build, 7-State Sandbox & Publish'],
-              ] as const
-            ).map(([tabId, label]) => (
+          <div className="studio-stepper" role="tablist" aria-label="4 Bước Sản Xuất Pet">
+            {STUDIO_STEPS.map((step) => (
               <button
-                key={tabId}
+                key={step.id}
                 type="button"
                 role="tab"
-                aria-selected={activeTab === tabId}
-                className={`sop-pill ${activeTab === tabId ? 'selected' : ''}`}
-                onClick={() => setActiveTab(tabId)}
+                aria-selected={activeTab === step.id}
+                className={`studio-step-btn ${activeTab === step.id ? 'active' : ''}`}
+                onClick={() => setActiveTab(step.id)}
               >
-                {label}
+                <span className="studio-step-num">{step.num}</span>
+                <span>
+                  <span className="studio-step-title">{step.title}</span>
+                  <span className="studio-step-sub">{step.sub}</span>
+                </span>
               </button>
             ))}
           </div>
 
           {activeTab === 'concept' ? (
-            <section className="aetheria-card">
-              <div className="card-heading">
-                <h2>Tab 1 · SOP v3.3 Open Combinatorial Prompt Compiler</h2>
-                <button
-                  type="button"
-                  className="aetheria-button secondary"
-                  disabled={busy}
-                  onClick={handleRandomMutation}
-                >
-                  Random Mutation
-                </button>
-              </div>
-
-              <div className="sop-deconstructor-card">
-                <div className="card-heading">
-                  <h3>Reference Deconstructor (Bóc tách DNA từ ảnh tham khảo · Local Only)</h3>
-                  <span className="sample-status fresh">Anti-IP Copy Guardrail Active</span>
-                </div>
-                <p className="small muted">
-                  Chỉ phân tích cấu trúc thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif văn hóa) và tái tạo
-                  thành <code>seed</code> nguyên bản — tuyệt đối không sao chép nhân vật hay IP gốc.
-                </p>
-                <div
-                  className={`sop-dropzone ${refDragActive ? 'active' : ''}`}
-                  onDragOver={(e) => {
-                    e.preventDefault();
-                    setRefDragActive(true);
-                  }}
-                  onDragLeave={() => setRefDragActive(false)}
-                  onDrop={(e) => {
-                    e.preventDefault();
-                    setRefDragActive(false);
-                    void handleSelectReferenceFile(e.dataTransfer.files?.[0] ?? null);
-                  }}
-                >
-                  {refImageDataUrl ? (
-                    <img src={refImageDataUrl} alt="Reference preview" className="sop-ref-preview" />
-                  ) : (
-                    <span className="small muted">Kéo-thả ảnh tham khảo (PNG / JPEG / WebP) vào đây</span>
-                  )}
-                  <input
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    className="aetheria-field"
-                    onChange={(e) => void handleSelectReferenceFile(e.target.files?.[0] ?? null)}
-                  />
-                  {refFileName ? <span className="small muted">Đã nạp: {refFileName}</span> : null}
-                </div>
-                <div className="sop-action-row">
-                  <input
-                    className="aetheria-field"
-                    placeholder="Gợi ý hướng dị biến / chất liệu (tùy chọn)..."
-                    value={refHint}
-                    onChange={(e) => setRefHint(e.target.value)}
-                  />
-                  <button
-                    type="button"
-                    className="aetheria-button"
-                    disabled={busy || !refImageDataUrl}
-                    onClick={() => void handleDeconstructReference()}
-                  >
-                    Bóc tách DNA &amp; Auto-Fill Tab 1
-                  </button>
-                </div>
-                {refErrorMessage ? <p className="small sop-blocked-text">{refErrorMessage}</p> : null}
-                {refAnalysisMessage ? <p className="small">{refAnalysisMessage}</p> : null}
-              </div>
-
-              <div className="sop-form-grid">
-                <label>
-                  Pet ID
-                  <input className="aetheria-field" value={petId} onChange={(e) => setPetId(e.target.value)} />
-                </label>
-                <label>
-                  Pet Name
-                  <input className="aetheria-field" value={petName} onChange={(e) => setPetName(e.target.value)} />
-                </label>
-                <label>
-                  Element (Axis 1)
-                  <select
-                    className="aetheria-field"
-                    value={axes.element}
-                    onChange={(e) => setAxes({ ...axes, element: e.target.value as PetElement })}
-                  >
-                    {PET_ELEMENTS.map((el) => (
-                      <option key={el} value={el}>
-                        {el}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Tier (Axis 2 · {isFixedLegendaryTier(axes.tier) ? 'fixed_legendary locked' : 'evolvable'})
-                  <select
-                    className="aetheria-field"
-                    value={axes.tier}
-                    onChange={(e) => setAxes({ ...axes, tier: e.target.value as PetTier })}
-                  >
-                    {ALL_PET_TIERS.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Material (Axis 3)
-                  <select
-                    className="aetheria-field"
-                    value={axes.material}
-                    onChange={(e) => setAxes({ ...axes, material: e.target.value as DesignMaterial })}
-                  >
-                    {DESIGN_MATERIALS.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Entity Archetype (Axis 4A · Hình thể Fantasy)
-                  <select
-                    className="aetheria-field"
-                    value={axes.entity_archetype}
-                    onChange={(e) =>
-                      setAxes({ ...axes, entity_archetype: e.target.value as EntityArchetype })
-                    }
-                  >
-                    {ENTITY_ARCHETYPES.map((arch) => (
-                      <option key={arch} value={arch}>
-                        {arch} — {ENTITY_ARCHETYPE_SPECS[arch].label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Motion Rig (Axis 4B · Khung Vật Lý Registry)
-                  <select
-                    className="aetheria-field"
-                    value={axes.motion_rig}
-                    onChange={(e) => setAxes({ ...axes, motion_rig: e.target.value as MotionRig })}
-                  >
-                    {MOTION_RIGS.map((rig) => (
-                      <option key={rig} value={rig}>
-                        {rig} — {MOTION_RIG_SPECS[rig].label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Composition Geometry (Axis 5 ·{' '}
-                  {axes.composition_geometry === 'sacred_symmetry'
-                    ? 'NO forced facing RIGHT'
-                    : 'Camera & Stance'}
-                  )
-                  <select
-                    className="aetheria-field"
-                    value={axes.composition_geometry}
-                    onChange={(e) =>
-                      setAxes({ ...axes, composition_geometry: e.target.value as CompositionGeometry })
-                    }
-                  >
-                    {COMPOSITION_GEOMETRIES.map((geom) => (
-                      <option key={geom} value={geom}>
-                        {geom} — {COMPOSITION_GEOMETRY_SPECS[geom].label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Silhouette Anchor (Axis 6 ·{' '}
-                  {axes.silhouette_anchor === 'winged_majesty' ? 'WINGS ALLOWED' : 'NO WINGS INJECTED'})
-                  <select
-                    className="aetheria-field"
-                    value={axes.silhouette_anchor}
-                    onChange={(e) =>
-                      setAxes({ ...axes, silhouette_anchor: e.target.value as SilhouetteAnchor })
-                    }
-                  >
-                    {SILHOUETTE_ANCHORS.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Vibe Tone (Axis 7)
-                  <select
-                    className="aetheria-field"
-                    value={axes.vibe}
-                    onChange={(e) => setAxes({ ...axes, vibe: e.target.value as VibeTone })}
-                  >
-                    {VIBE_TONES.map((v) => (
-                      <option key={v} value={v}>
-                        {v} — {VIBE_SPECS[v].label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Attack Style
-                  <select
-                    className="aetheria-field"
-                    value={attackStyle}
-                    onChange={(e) => setAttackStyle(e.target.value as 'melee' | 'ranged')}
-                  >
-                    <option value="melee">melee</option>
-                    <option value="ranged">ranged</option>
-                  </select>
-                </label>
-                <label>
-                  Signature Skill Card Name
-                  <input className="aetheria-field" value={skillName} onChange={(e) => setSkillName(e.target.value)} />
-                </label>
-              </div>
-
-              <div>
-                <span className="small">
-                  <strong>Cultural Motif (Chọn 1 hoặc phối tối đa 2 tag):</strong>{' '}
-                  <code>{axes.cultural_motif.join(' + ')}</code>
-                </span>
-                <div className="sop-filter-bar" role="group" aria-label="Cultural Motif Tags">
-                  {CULTURAL_MOTIFS.map((motif) => {
-                    const selected = axes.cultural_motif.includes(motif);
-                    return (
+            <div className="studio-workbench">
+              {/* LEFT COLUMN: VISUAL FANTASY BUILDER */}
+              <div className="studio-builder-col">
+                <section className="studio-section">
+                  <div className="studio-section-header">
+                    <h3>Khởi Tạo Nhanh &amp; Công Cụ Sáng Tạo</h3>
+                    <span className="studio-section-badge">Quick Start</span>
+                  </div>
+                  <div className="preset-strip">
+                    {FANTASY_PRESETS.map((preset) => (
                       <button
-                        key={motif}
+                        key={preset.id}
                         type="button"
-                        aria-pressed={selected}
-                        className={`sop-pill ${selected ? 'selected' : ''}`}
-                        onClick={() => toggleCulturalMotif(motif)}
+                        className="preset-chip"
+                        onClick={() => applyPreset(preset)}
                       >
-                        {motif} · {CULTURAL_MOTIF_SPECS[motif].label}
+                        ✦ {preset.label}
                       </button>
-                    );
-                  })}
-                </div>
-              </div>
+                    ))}
+                    <button
+                      type="button"
+                      className="aetheria-button"
+                      disabled={busy}
+                      onClick={handleRandomMutation}
+                    >
+                      🎲 Đột Biến Ngẫu Nhiên
+                    </button>
+                    <button
+                      type="button"
+                      className="aetheria-button secondary"
+                      onClick={() => setShowDeconstructor((v) => !v)}
+                    >
+                      {showDeconstructor
+                        ? 'Ẩn Bóc Tách Ảnh Mẫu'
+                        : '🔍 Bóc Tách DNA Từ Ảnh Mẫu (AI)'}
+                    </button>
+                  </div>
 
-              <label>
-                Creative Seed (Ý tưởng hạt nhân nguyên bản)
-                <input className="aetheria-field" value={axes.seed} onChange={(e) => setAxes({ ...axes, seed: e.target.value })} />
-              </label>
-              <label>
-                Skill Card Effect Description
-                <input
-                  className="aetheria-field"
-                  value={skillDescription}
-                  onChange={(e) => setSkillDescription(e.target.value)}
-                />
-              </label>
-
-              <div className="sop-action-row">
-                <button type="button" className="aetheria-button" disabled={busy} onClick={() => void handleCompilePrompts()}>
-                  Compile 5 Prompts &amp; Draft Blueprint v3.3
-                </button>
-                {compiled ? (
-                  <button
-                    type="button"
-                    className="aetheria-button secondary"
-                    disabled={busy}
-                    onClick={() => void handleInitIntake()}
-                  >
-                    Init Pet Intake (Write JSON & 5 Prompts)
-                  </button>
-                ) : null}
-              </div>
-
-              {compiled ? (
-                <div className="sop-compiler-output">
-                  <p className="small">
-                    <strong>Tier Budget:</strong> {compiled.tierBudgetSummary} ·{' '}
-                    <strong>Dynamic Negative:</strong> <code>{compiled.negativePrompt}</code>
-                  </p>
-                  <div className="sop-filter-bar">
-                    {PROMPT_FILES.map((fileKey) => (
-                      <button
-                        key={fileKey}
-                        type="button"
-                        className={`sop-pill ${activePromptTab === fileKey ? 'selected' : ''}`}
-                        onClick={() => setActivePromptTab(fileKey)}
+                  {showDeconstructor ? (
+                    <div className="sop-deconstructor-card">
+                      <div className="card-heading">
+                        <h3>Reference Deconstructor (Local Only · Anti-IP Copy)</h3>
+                        <span className="sample-status fresh">Chống sao chép IP gốc</span>
+                      </div>
+                      <p className="small muted">
+                        Kéo-thả ảnh tham khảo để Vision LLM bóc tách cấu trúc thiết kế trừu tượng
+                        (tỷ lệ, bố cục, chất liệu, motif) và viết lại thành <code>seed</code> nguyên bản.
+                      </p>
+                      <div
+                        className={`sop-dropzone ${refDragActive ? 'active' : ''}`}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setRefDragActive(true);
+                        }}
+                        onDragLeave={() => setRefDragActive(false)}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          setRefDragActive(false);
+                          void handleSelectReferenceFile(e.dataTransfer.files?.[0] ?? null);
+                        }}
                       >
-                        {fileKey}
+                        {refImageDataUrl ? (
+                          <img
+                            src={refImageDataUrl}
+                            alt="Reference preview"
+                            className="sop-ref-preview"
+                          />
+                        ) : (
+                          <span className="small muted">
+                            Kéo-thả ảnh tham khảo (PNG / JPEG / WebP) vào khung này
+                          </span>
+                        )}
+                        <input
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp"
+                          className="aetheria-field"
+                          onChange={(e) =>
+                            void handleSelectReferenceFile(e.target.files?.[0] ?? null)
+                          }
+                        />
+                        {refFileName ? <span className="small muted">Đã nạp: {refFileName}</span> : null}
+                      </div>
+                      <div className="sop-action-row">
+                        <input
+                          className="aetheria-field"
+                          placeholder="Gợi ý thêm (vd: đầm dạ hội, không cánh, thiên hướng thần bí...)"
+                          value={refHint}
+                          onChange={(e) => setRefHint(e.target.value)}
+                        />
+                        <button
+                          type="button"
+                          className="aetheria-button"
+                          disabled={busy || !refImageDataUrl}
+                          onClick={() => void handleDeconstructReference()}
+                        >
+                          Bóc Tách &amp; Điền Tự Động
+                        </button>
+                      </div>
+                      {refErrorMessage ? (
+                        <p className="small sop-blocked-text">{refErrorMessage}</p>
+                      ) : null}
+                      {refAnalysisMessage ? <p className="small">{refAnalysisMessage}</p> : null}
+                    </div>
+                  ) : null}
+                </section>
+
+                {/* SECTION 1: IDENTITY, ELEMENT & TIER */}
+                <section className="studio-section">
+                  <div className="studio-section-header">
+                    <h3>1. Danh Tính, Hệ Ngũ Hành &amp; Phân Bậc</h3>
+                    <span className="studio-section-badge">
+                      {isFixedLegendaryTier(axes.tier) ? 'S+ Fixed Legendary' : 'Evolvable 1→3'}
+                    </span>
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Hệ Ngũ Hành (Element)</span>
+                    <span className="small muted">{ELEMENT_SPECS[axes.element].label}</span>
+                  </div>
+                  <div className="element-orb-grid" role="group" aria-label="Chọn Hệ Ngũ Hành">
+                    {PET_ELEMENTS.map((el) => (
+                      <button
+                        key={el}
+                        type="button"
+                        aria-pressed={axes.element === el}
+                        className={`element-orb ${axes.element === el ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ element: el })}
+                      >
+                        <span className="orb-dot" data-el={el} aria-hidden="true" />
+                        <span>{ELEMENT_SPECS[el].label}</span>
                       </button>
                     ))}
                   </div>
+
+                  <div className="chip-group-label">
+                    <span>Nhóm Tiến Hóa Căn Bản (Common 1 → 3)</span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Bậc Căn Bản">
+                    {EVOLVABLE_TIERS.map((tier) => (
+                      <button
+                        key={tier}
+                        type="button"
+                        aria-pressed={axes.tier === tier}
+                        className={`choice-chip ${axes.tier === tier ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ tier })}
+                      >
+                        {tier}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Nhóm Bậc S+ Cố Định Ngoại Hình (SOP Law 3 · Khóa evolution = null)</span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Bậc S+ Cố Định">
+                    {FIXED_LEGENDARY_TIERS.map((tier) => (
+                      <button
+                        key={tier}
+                        type="button"
+                        aria-pressed={axes.tier === tier}
+                        className={`choice-chip ${axes.tier === tier ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ tier })}
+                      >
+                        {tier}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="sop-form-grid">
+                    <label>
+                      Tên Pet Hiển Thị
+                      <input
+                        className="aetheria-field"
+                        value={petName}
+                        onChange={(e) => {
+                          setApiCompiled(null);
+                          setPetName(e.target.value);
+                        }}
+                      />
+                    </label>
+                    <label>
+                      Pet ID (slug định danh)
+                      <input
+                        className="aetheria-field"
+                        value={petId}
+                        onChange={(e) => {
+                          setApiCompiled(null);
+                          setPetId(e.target.value);
+                        }}
+                      />
+                    </label>
+                  </div>
+                </section>
+
+                {/* SECTION 2: ENTITY ARCHETYPE, MOTION RIG, MATERIAL */}
+                <section className="studio-section">
+                  <div className="studio-section-header">
+                    <h3>2. Hình Thể Fantasy, Khung Chuyển Động &amp; Chất Liệu</h3>
+                    <span className="studio-section-badge">SOP v3.3 Decoupled</span>
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Đại Nhóm Hình Thể (Entity Archetype · 5 Nhóm)</span>
+                  </div>
+                  <div className="archetype-grid" role="group" aria-label="Entity Archetype">
+                    {ENTITY_ARCHETYPES.map((arch) => (
+                      <button
+                        key={arch}
+                        type="button"
+                        aria-pressed={axes.entity_archetype === arch}
+                        className={`archetype-card ${axes.entity_archetype === arch ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ entity_archetype: arch })}
+                      >
+                        <span className="archetype-title">{ENTITY_ARCHETYPE_SPECS[arch].label}</span>
+                        <span className="archetype-sub">{arch}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Khung Vật Lý (Motion Rig · Khóa cứng 6 Rig trong Registry)</span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Motion Rig">
+                    {MOTION_RIGS.map((rig) => (
+                      <button
+                        key={rig}
+                        type="button"
+                        aria-pressed={axes.motion_rig === rig}
+                        className={`choice-chip ${axes.motion_rig === rig ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ motion_rig: rig })}
+                      >
+                        {MOTION_RIG_SPECS[rig].label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Chất Liệu Chủ Đạo (Material · Ảnh hưởng cả Hình &amp; Âm Thanh SFX)</span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Material">
+                    {DESIGN_MATERIALS.map((mat) => (
+                      <button
+                        key={mat}
+                        type="button"
+                        aria-pressed={axes.material === mat}
+                        className={`choice-chip ${axes.material === mat ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ material: mat })}
+                      >
+                        {MATERIAL_SPECS[mat].label}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                {/* SECTION 3: CULTURAL MOTIF, COMPOSITION, SILHOUETTE ANCHOR, VIBE */}
+                <section className="studio-section">
+                  <div className="studio-section-header">
+                    <h3>3. Phong Cách Văn Hóa, Bố Cục, Điểm Neo &amp; Khí Chất</h3>
+                    <span className="studio-section-badge">
+                      {axes.cultural_motif.length}/2 Motif
+                    </span>
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Phong Cách Văn Hóa (Cultural Motif · Chọn 1 hoặc phối 2)</span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Cultural Motif Tags">
+                    {CULTURAL_MOTIFS.map((motif) => {
+                      const selected = axes.cultural_motif.includes(motif);
+                      return (
+                        <button
+                          key={motif}
+                          type="button"
+                          aria-pressed={selected}
+                          className={`choice-chip ${selected ? 'selected' : ''}`}
+                          onClick={() => toggleCulturalMotif(motif)}
+                        >
+                          {selected ? '✦ ' : ''}
+                          {CULTURAL_MOTIF_SPECS[motif].label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Bố Cục &amp; Góc Máy (Composition Geometry)</span>
+                    {axes.composition_geometry === 'sacred_symmetry' ? (
+                      <span className="sample-status fresh">Gỡ ép facing RIGHT (Mandala)</span>
+                    ) : null}
+                  </div>
+                  <div className="archetype-grid" role="group" aria-label="Composition Geometry">
+                    {COMPOSITION_GEOMETRIES.map((geom) => (
+                      <button
+                        key={geom}
+                        type="button"
+                        aria-pressed={axes.composition_geometry === geom}
+                        className={`archetype-card ${axes.composition_geometry === geom ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ composition_geometry: geom })}
+                      >
+                        <span className="archetype-title">
+                          {COMPOSITION_GEOMETRY_SPECS[geom].label}
+                        </span>
+                        <span className="archetype-sub">{geom}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Điểm Neo Bóng Dáng (Silhouette Anchor · Luật Chống Spam Cánh)</span>
+                    <span
+                      className={`sample-status ${axes.silhouette_anchor === 'winged_majesty' ? 'stale' : 'fresh'}`}
+                    >
+                      {axes.silhouette_anchor === 'winged_majesty'
+                        ? 'Cho phép Cánh (<= 25%)'
+                        : 'Tự động bơm NO WINGS'}
+                    </span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Silhouette Anchor">
+                    {SILHOUETTE_ANCHORS.map((anchor) => (
+                      <button
+                        key={anchor}
+                        type="button"
+                        aria-pressed={axes.silhouette_anchor === anchor}
+                        className={`choice-chip ${anchor === 'winged_majesty' ? 'wing-warn' : ''} ${
+                          axes.silhouette_anchor === anchor ? 'selected' : ''
+                        }`}
+                        onClick={() => updateAxes({ silhouette_anchor: anchor })}
+                      >
+                        {SILHOUETTE_ANCHOR_SPECS[anchor].label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="chip-group-label">
+                    <span>Khí Chất &amp; Thần Thái (Vibe Tone)</span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Vibe Tone">
+                    {VIBE_TONES.map((vibe) => (
+                      <button
+                        key={vibe}
+                        type="button"
+                        aria-pressed={axes.vibe === vibe}
+                        className={`choice-chip ${axes.vibe === vibe ? 'selected' : ''}`}
+                        onClick={() => updateAxes({ vibe })}
+                      >
+                        {VIBE_SPECS[vibe].label}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+
+                {/* SECTION 4: CREATIVE SEED & SKILL CARD */}
+                <section className="studio-section">
+                  <div className="studio-section-header">
+                    <h3>4. Ý Tưởng Hạt Nhân &amp; Tuyệt Kỹ Thẻ Bài</h3>
+                    <span className="studio-section-badge">Skill Cut-in</span>
+                  </div>
+
+                  <label>
+                    Creative Seed (Mô tả tự do ngoại hình, trang phục, vũ khí độc bản)
+                    <textarea
+                      className="aetheria-field studio-textarea"
+                      value={axes.seed}
+                      onChange={(e) => updateAxes({ seed: e.target.value })}
+                    />
+                  </label>
+
+                  <div className="chip-group-label">
+                    <span>Kiểu Đánh Thường (Normal Attack)</span>
+                  </div>
+                  <div className="chip-grid" role="group" aria-label="Attack Style">
+                    <button
+                      type="button"
+                      aria-pressed={attackStyle === 'melee'}
+                      className={`choice-chip ${attackStyle === 'melee' ? 'selected' : ''}`}
+                      onClick={() => {
+                        setApiCompiled(null);
+                        setAttackStyle('melee');
+                      }}
+                    >
+                      ⚔️ Cận chiến (Melee Dash)
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={attackStyle === 'ranged'}
+                      className={`choice-chip ${attackStyle === 'ranged' ? 'selected' : ''}`}
+                      onClick={() => {
+                        setApiCompiled(null);
+                        setAttackStyle('ranged');
+                      }}
+                    >
+                      ✨ Tầm xa / Pháp thuật (Ranged Bolt)
+                    </button>
+                  </div>
+
+                  <div className="sop-form-grid">
+                    <label>
+                      Tên Thẻ Bài Tuyệt Kỹ
+                      <input
+                        className="aetheria-field"
+                        value={skillName}
+                        onChange={(e) => {
+                          setApiCompiled(null);
+                          setSkillName(e.target.value);
+                        }}
+                      />
+                    </label>
+                    <label>
+                      Mô Tả Hiệu Ứng Chiêu Thức
+                      <input
+                        className="aetheria-field"
+                        value={skillDescription}
+                        onChange={(e) => {
+                          setApiCompiled(null);
+                          setSkillDescription(e.target.value);
+                        }}
+                      />
+                    </label>
+                  </div>
+                </section>
+              </div>
+
+              {/* RIGHT COLUMN: STICKY LIVE PREVIEW & 5-PROMPT TERMINAL */}
+              <aside className="studio-preview-col" aria-label="Xem trước Prompt trực tiếp">
+                <section className="live-pet-card">
+                  <div className="live-pet-title-row">
+                    <div>
+                      <p className="live-pet-name">{petName || petId || 'Pet Chưa Đặt Tên'}</p>
+                      <span className="live-pet-id">{displayedCompiled?.petId ?? petId}</span>
+                    </div>
+                    <span className="sample-status fresh">
+                      {displayedCompiled?.progressionType ?? 'fixed_legendary'}
+                    </span>
+                  </div>
+
+                  <div className="live-axes-summary">
+                    <span className="live-tag">{ELEMENT_SPECS[axes.element].label}</span>
+                    <span className="live-tag">Tier: {axes.tier}</span>
+                    <span className="live-tag">{MATERIAL_SPECS[axes.material].label}</span>
+                    <span className="live-tag">{MOTION_RIG_SPECS[axes.motion_rig].label}</span>
+                    <span className="live-tag">{axes.cultural_motif.join(' + ')}</span>
+                    <span className="live-tag">{VIBE_SPECS[axes.vibe].label}</span>
+                  </div>
+
+                  {displayedCompiled ? (
+                    <p className="small muted">
+                      <strong>Tier Budget:</strong> {displayedCompiled.tierBudgetSummary}
+                    </p>
+                  ) : null}
+
+                  <div className="sop-action-row">
+                    <button
+                      type="button"
+                      className="aetheria-button"
+                      disabled={busy || !displayedCompiled}
+                      onClick={() => void handleInitIntake()}
+                    >
+                      ✦ Khởi Tạo &amp; Lưu Intake Vào Repo
+                    </button>
+                    <button
+                      type="button"
+                      className="aetheria-button secondary"
+                      disabled={busy}
+                      onClick={() => void handleCompileViaApi()}
+                    >
+                      Xác Thực API
+                    </button>
+                  </div>
+                </section>
+
+                <section className="prompt-viewer-card">
+                  <div className="prompt-toolbar">
+                    <h3>5 File Prompt Tự Động (Live 0ms)</h3>
+                    <div className="preset-strip">
+                      <button
+                        type="button"
+                        className="preset-chip"
+                        onClick={() => setShowNegatives((v) => !v)}
+                      >
+                        {showNegatives ? 'Ẩn Negative' : 'Xem Negative'}
+                      </button>
+                      <button
+                        type="button"
+                        className="aetheria-button secondary"
+                        disabled={!activePromptText}
+                        onClick={() => void handleCopyActivePrompt()}
+                      >
+                        {copiedPromptKey === activePromptTab ? '✓ Đã Copy!' : '📋 Copy Prompt'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {showNegatives && displayedCompiled ? (
+                    <p className="small muted">
+                      <strong>Dynamic Negative:</strong> <code>{displayedCompiled.negativePrompt}</code>
+                    </p>
+                  ) : null}
+
+                  <div className="sop-filter-bar" role="tablist" aria-label="Chọn File Prompt">
+                    {PROMPT_FILES.map((pf) => (
+                      <button
+                        key={pf.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={activePromptTab === pf.key}
+                        className={`sop-pill ${activePromptTab === pf.key ? 'selected' : ''}`}
+                        onClick={() => setActivePromptTab(pf.key)}
+                      >
+                        {pf.shortLabel}
+                      </button>
+                    ))}
+                  </div>
+
                   <pre className="sop-terminal">
-                    {compiled.prompts[activePromptTab] ??
-                      '(null — Tier S+ locked to fixed_legendary; evolution prompt omitted per SOP Law 3)'}
+                    {activePromptText ??
+                      '(null — Bậc S+ khóa cứng fixed_legendary; không sinh prompt tiến hóa đổi dáng theo SOP Law 3)'}
                   </pre>
-                </div>
-              ) : null}
-            </section>
+                </section>
+              </aside>
+            </div>
           ) : null}
 
           {activeTab === 'intake' ? (
             <section className="aetheria-card">
-              <h2>Tab 2 · 2-Pass Raw Intake & Visual/Web-Audio QC</h2>
+              <div className="studio-section-header">
+                <h2>Bước 2 · Nạp Ảnh 2-Pass, Âm Thanh &amp; Soi Đấu Trường Tối (#0B0A18)</h2>
+                <span className="studio-section-badge">SOP Laws 2, 5, 6 &amp; 10</span>
+              </div>
               <p className="small muted">
-                SOP Laws 2, 5, 6 & 10: Raw binaries upload to R2 <code>intake/pet/&lt;id&gt;/</code> and cache locally
-                under <code>.asset-cache/</code> (never committed). No <code>spawn</code> audio slot exists.
+                Ảnh gốc và âm thanh upload lên R2 <code>intake/pet/&lt;id&gt;/</code> và cache cục bộ
+                tại <code>.asset-cache/</code> (không commit nhị phân vào Git). Không có slot âm thanh{' '}
+                <code>spawn</code>.
               </p>
 
               <div className="sop-two-col">
                 <div>
-                  <h3>Visual Intake Slots</h3>
+                  <h3>Các Slot Ảnh Đầu Vào</h3>
                   {IMAGE_SLOTS.map((slot) => (
                     <label key={slot}>
-                      {slot} {pendingRaw[slot] ? `(ready: ${pendingRaw[slot].fileName})` : ''}
+                      {slot}{' '}
+                      {pendingRaw[slot] ? `(đã nạp: ${pendingRaw[slot].fileName})` : ''}
                       <input
                         type="file"
                         accept="image/*"
@@ -981,16 +1407,18 @@ export default function PetStudio({
                     </label>
                   ))}
 
-                  <h3>Audio Intake Slots (4 Battle States + Skill SFX · NO Spawn)</h3>
+                  <h3>Các Slot Âm Thanh (4 State + Skill SFX · Cấm Spawn)</h3>
                   {AUDIO_SLOTS.map((slot) => (
                     <div key={slot} className="sop-audio-row">
                       <label>
-                        {slot} (-14 LUFS target)
+                        {slot} (mục tiêu -14 LUFS)
                         <input
                           type="file"
                           accept="audio/*"
                           className="aetheria-field"
-                          onChange={(e) => void handleSelectRawFile(slot, e.target.files?.[0] ?? null)}
+                          onChange={(e) =>
+                            void handleSelectRawFile(slot, e.target.files?.[0] ?? null)
+                          }
                         />
                       </label>
                       <button
@@ -998,20 +1426,20 @@ export default function PetStudio({
                         className="aetheria-button secondary"
                         onClick={() => playWebAudioSlot(slot)}
                       >
-                        Play Web Audio QC
+                        ▶ Nghe thử
                       </button>
                       <span className="small muted">
-                        {audioMetrics[slot] ? `${audioMetrics[slot].durationSec}s` : 'no audio loaded'}
+                        {audioMetrics[slot] ? `${audioMetrics[slot].durationSec}s` : 'chưa nạp'}
                       </span>
                     </div>
                   ))}
                 </div>
 
                 <div>
-                  <h3>Live Dark Arena Preview (#0B0A18 · Additive Back Aura)</h3>
+                  <h3>Xem Trước Trên Nền Tối Đấu Trường (#0B0A18 · Additive Back Aura)</h3>
                   <div className="sop-arena-pair">
                     <div>
-                      <p className="small muted">Board Portrait (128px)</p>
+                      <p className="small muted">Chân dung bàn cờ (128px)</p>
                       <div className="sop-arena-box size-128">
                         {auraPreviewUrl ? (
                           <img src={auraPreviewUrl} alt="Back Aura 128px" className="sop-aura-layer" />
@@ -1019,12 +1447,14 @@ export default function PetStudio({
                         {corePreviewUrl ? (
                           <img src={corePreviewUrl} alt="Core Body 128px" className="sop-core-layer" />
                         ) : (
-                          <div className="sop-silhouette-fallback">{blueprint?.pet.name ?? 'Pet'}</div>
+                          <div className="sop-silhouette-fallback">
+                            {blueprint?.pet.name ?? petName}
+                          </div>
                         )}
                       </div>
                     </div>
                     <div>
-                      <p className="small muted">Combat Scale (200px)</p>
+                      <p className="small muted">Tỷ lệ trong trận (200px)</p>
                       <div className="sop-arena-box size-200">
                         {auraPreviewUrl ? (
                           <img src={auraPreviewUrl} alt="Back Aura 200px" className="sop-aura-layer" />
@@ -1032,7 +1462,9 @@ export default function PetStudio({
                         {corePreviewUrl ? (
                           <img src={corePreviewUrl} alt="Core Body 200px" className="sop-core-layer" />
                         ) : (
-                          <div className="sop-silhouette-fallback">{blueprint?.pet.name ?? 'Pet'}</div>
+                          <div className="sop-silhouette-fallback">
+                            {blueprint?.pet.name ?? petName}
+                          </div>
                         )}
                       </div>
                     </div>
@@ -1041,10 +1473,10 @@ export default function PetStudio({
                     <button
                       type="button"
                       className="aetheria-button"
-                      disabled={busy || !blueprint}
+                      disabled={busy || (!blueprint && !displayedCompiled)}
                       onClick={() => void handleSaveIntakeFiles(true)}
                     >
-                      Save Raw Files to R2 & Repo (.asset-cache + blueprint.json)
+                      Lưu Raw Lên R2 &amp; Cập Nhật Repo
                     </button>
                   </div>
                 </div>
@@ -1054,20 +1486,29 @@ export default function PetStudio({
 
           {activeTab === 'blueprint' ? (
             <section className="aetheria-card">
-              <h2>Tab 3 · Blueprint v3.3 Editor (Registry-Locked)</h2>
+              <div className="studio-section-header">
+                <h2>Bước 3 · Biên Tập Blueprint (Khóa Registry Engine)</h2>
+                <span className="studio-section-badge">
+                  Schema {blueprint?.schema_version ?? '3.3.0'}
+                </span>
+              </div>
               {!blueprint ? (
-                <p className="muted">Select an existing Pet or compile one in Tab 1 first.</p>
+                <p className="muted">
+                  Chọn 1 Pet có sẵn ở thanh trên hoặc bấm <strong>Khởi Tạo &amp; Lưu Intake</strong> ở Bước 1 trước.
+                </p>
               ) : (
                 <>
                   <div className="sop-metrics-row">
                     <span className={`sample-status ${blueprintCheck?.valid ? 'fresh' : 'stale'}`}>
-                      {blueprintCheck?.valid ? `Blueprint ${blueprint.schema_version} Valid` : 'Schema Error'}
+                      {blueprintCheck?.valid
+                        ? `Blueprint ${blueprint.schema_version} Hợp Lệ`
+                        : 'Lỗi Schema'}
                     </span>
                     <span className="sample-status fresh">
-                      progression_type: {blueprint.pet.progression_type} (SOP Law 3 locked)
+                      progression_type: {blueprint.pet.progression_type} (SOP Law 3)
                     </span>
                     <span className="sample-status fresh">
-                      battle_entry: {blueprint.choreography.battle_entry} (SOP Law 2 locked)
+                      battle_entry: {blueprint.choreography.battle_entry} (SOP Law 2)
                     </span>
                   </div>
                   {blueprintCheck && !blueprintCheck.valid ? (
@@ -1076,7 +1517,7 @@ export default function PetStudio({
 
                   <div className="sop-form-grid">
                     <label>
-                      Motion Rig (Registry)
+                      Motion Rig (Khóa theo Registry)
                       <select
                         className="aetheria-field"
                         value={blueprint.choreography.motion_rig ?? blueprint.choreography.motion_preset}
@@ -1116,7 +1557,7 @@ export default function PetStudio({
                       </select>
                     </label>
                     <label>
-                      Base HP
+                      HP Cơ Bản
                       <input
                         type="number"
                         className="aetheria-field"
@@ -1126,14 +1567,17 @@ export default function PetStudio({
                             ...blueprint,
                             pet: {
                               ...blueprint.pet,
-                              base_stats: { ...blueprint.pet.base_stats, hp: Number(e.target.value) || 0 },
+                              base_stats: {
+                                ...blueprint.pet.base_stats,
+                                hp: Number(e.target.value) || 0,
+                              },
                             },
                           })
                         }
                       />
                     </label>
                     <label>
-                      Base ATK
+                      ATK Cơ Bản
                       <input
                         type="number"
                         className="aetheria-field"
@@ -1143,14 +1587,17 @@ export default function PetStudio({
                             ...blueprint,
                             pet: {
                               ...blueprint.pet,
-                              base_stats: { ...blueprint.pet.base_stats, atk: Number(e.target.value) || 0 },
+                              base_stats: {
+                                ...blueprint.pet.base_stats,
+                                atk: Number(e.target.value) || 0,
+                              },
                             },
                           })
                         }
                       />
                     </label>
                     <label>
-                      Base DEF
+                      DEF Cơ Bản
                       <input
                         type="number"
                         className="aetheria-field"
@@ -1160,7 +1607,10 @@ export default function PetStudio({
                             ...blueprint,
                             pet: {
                               ...blueprint.pet,
-                              base_stats: { ...blueprint.pet.base_stats, def: Number(e.target.value) || 0 },
+                              base_stats: {
+                                ...blueprint.pet.base_stats,
+                                def: Number(e.target.value) || 0,
+                              },
                             },
                           })
                         }
@@ -1168,7 +1618,7 @@ export default function PetStudio({
                     </label>
                   </div>
 
-                  <h3>Extracted Asset Dependencies</h3>
+                  <h3>Tài Nguyên Phụ Thuộc (Tự Động Trích Xuất Cho Compatibility Gate)</h3>
                   <ul className="small">
                     {(blueprint.asset_dependencies ?? []).map((dep) => (
                       <li key={`${dep.asset_type}:${dep.asset_key}`}>
@@ -1180,14 +1630,16 @@ export default function PetStudio({
                     ))}
                   </ul>
 
-                  <button
-                    type="button"
-                    className="aetheria-button"
-                    disabled={busy || !blueprintCheck?.valid}
-                    onClick={() => void handleSaveIntakeFiles(false)}
-                  >
-                    Save Blueprint {blueprint.schema_version}
-                  </button>
+                  <div className="sop-action-row">
+                    <button
+                      type="button"
+                      className="aetheria-button"
+                      disabled={busy || !blueprintCheck?.valid}
+                      onClick={() => void handleSaveIntakeFiles(false)}
+                    >
+                      Lưu Blueprint {blueprint.schema_version}
+                    </button>
+                  </div>
                 </>
               )}
             </section>
@@ -1195,13 +1647,16 @@ export default function PetStudio({
 
           {activeTab === 'publish' ? (
             <section className="aetheria-card">
-              <h2>Tab 4 · Local Build (Steps 0–7), 7-State Sandbox & Publish to R2</h2>
+              <div className="studio-section-header">
+                <h2>Bước 4 · Build Local (Bước 0–7), Pet Sandbox &amp; Publish R2</h2>
+                <span className="studio-section-badge">SOP Law 11 &amp; 12</span>
+              </div>
               <div className="sop-two-col">
                 <div>
-                  <h3>Local Pipeline Build & Headless Balance Sim</h3>
+                  <h3>Chạy Pipeline Đóng Gói &amp; Balance Sim</h3>
                   <div className="sop-form-grid">
                     <label>
-                      Headless Sim Matches (&ge; 20 required)
+                      Số Trận Headless Balance Sim (&ge; 20 bắt buộc)
                       <input
                         type="number"
                         min={20}
@@ -1216,7 +1671,7 @@ export default function PetStudio({
                         checked={allowMissingRaw}
                         onChange={(e) => setAllowMissingRaw(e.target.checked)}
                       />
-                      Allow placeholder runtime sprite when raw PNG not uploaded yet
+                      Cho phép sprite placeholder khi chưa nạp ảnh PNG thô
                     </label>
                   </div>
                   <button
@@ -1225,17 +1680,21 @@ export default function PetStudio({
                     disabled={busy || !blueprint}
                     onClick={() => void handleRunLocalBuild()}
                   >
-                    Run Local Build (Steps 0–7)
+                    ▶ Chạy Build Local (Bước 0–7)
                   </button>
-                  {buildLogs.length > 0 ? <pre className="sop-terminal">{buildLogs.join('\n')}</pre> : null}
+                  {buildLogs.length > 0 ? (
+                    <pre className="sop-terminal">{buildLogs.join('\n')}</pre>
+                  ) : null}
 
-                  <h3>Publish Pet Bundle to R2 (Immutable)</h3>
+                  <h3>Publish Pet Bundle Lên R2 (Bất Biến)</h3>
                   <div className="sop-metrics-row">
                     <span className={`sample-status ${qaValidated ? 'fresh' : 'stale'}`}>
-                      Schema & Runtime QA: {qaValidated ? 'PASS' : 'PENDING'}
+                      Schema &amp; Runtime QA: {qaValidated ? 'PASS' : 'PENDING'}
                     </span>
-                    <span className={`sample-status ${qaSimMatches >= 20 && qaSimCrashes === 0 ? 'fresh' : 'stale'}`}>
-                      Balance Sim: {qaSimMatches} matches / {qaSimCrashes} crash
+                    <span
+                      className={`sample-status ${qaSimMatches >= 20 && qaSimCrashes === 0 ? 'fresh' : 'stale'}`}
+                    >
+                      Balance Sim: {qaSimMatches} trận / {qaSimCrashes} crash
                     </span>
                   </div>
                   <label className="sop-inline-label">
@@ -1244,7 +1703,7 @@ export default function PetStudio({
                       checked={qcChecked}
                       onChange={(e) => setQcChecked(e.target.checked)}
                     />
-                    Operator QC Sign-off: visual 128px/200px clean, audio -14 LUFS clean, 7-state sandbox verified
+                    Xác nhận QC: ảnh 128px/200px sạch viền, âm thanh -14 LUFS, đã kiểm tra 7 state
                   </label>
                   <div className="sop-action-row">
                     <input
@@ -1259,7 +1718,7 @@ export default function PetStudio({
                         checked={dryRunPublish}
                         onChange={(e) => setDryRunPublish(e.target.checked)}
                       />
-                      Dry-run (local manifest)
+                      Dry-run (chỉ xuất manifest cục bộ)
                     </label>
                     <button
                       type="button"
@@ -1267,13 +1726,13 @@ export default function PetStudio({
                       disabled={busy || !canPublish}
                       onClick={() => void handlePublishPetBundle()}
                     >
-                      Publish Pet Bundle to R2
+                      Publish Pet Bundle Lên R2
                     </button>
                   </div>
                 </div>
 
                 <div>
-                  <h3>Pet Sandbox (7 States · Strictly NO Spawn per SOP Law 2)</h3>
+                  <h3>Pet Sandbox (7 Trạng Thái · Không Có Spawn theo SOP Law 2)</h3>
                   <div className={`sop-arena-box size-200 sandbox-state-${sandboxState}`}>
                     {auraPreviewUrl ? (
                       <img src={auraPreviewUrl} alt="Sandbox Aura" className="sop-aura-layer" />
@@ -1282,7 +1741,7 @@ export default function PetStudio({
                       <img src={corePreviewUrl} alt="Sandbox Sprite" className="sop-core-layer" />
                     ) : (
                       <div className="sop-silhouette-fallback">
-                        {blueprint?.pet.name ?? 'Pet'} [{sandboxState}]
+                        {blueprint?.pet.name ?? petName} [{sandboxState}]
                       </div>
                     )}
                   </div>
