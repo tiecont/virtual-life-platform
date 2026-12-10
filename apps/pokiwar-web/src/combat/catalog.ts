@@ -1,5 +1,6 @@
 import petsFile from '../../../../packages/pokiwar-catalog/data/pets.json'
 import cardsFile from '../../../../packages/pokiwar-catalog/data/cards.json'
+import skillsFile from '../../../../packages/pokiwar-catalog/data/skills.json'
 import loadoutsFile from '../../../../packages/pokiwar-catalog/data/loadouts.json'
 import campaignsFile from '../../../../packages/pokiwar-catalog/data/campaigns.json'
 import progressionFile from '../../../../packages/pokiwar-catalog/data/progression.json'
@@ -45,16 +46,46 @@ export interface CatalogCard {
   id: string
   name: string
   element: Element | null
+  pet_tier: 's' | 'mega'
+  description: string
   cost: { mana: number; rage: number; elemental_charge: number }
   cooldown: number
   ends_turn: boolean
   effect: CatalogCardEffect
 }
 
-export interface CatalogLoadout {
-  evolution_line: string
+export type CatalogPassiveEffect =
+  | { type: 'turn_start_shield'; amount: number }
+  | { type: 'turn_start_resource'; mana: number; rage: number; elemental_charge: number }
+  | { type: 'elemental_mastery'; bonus_pm: number }
+  | { type: 'damage_mitigation'; reduction_pm: number }
+  | { type: 'low_hp_fury'; threshold_pm: number; bonus_pm: number }
+  | { type: 'on_elemental_hit_status'; status: CatalogStatus }
+
+export interface CatalogPassive {
+  id: string
+  name: string
   element: Element
-  card_ids: readonly string[]
+  description: string
+  effect: CatalogPassiveEffect
+}
+
+export interface CatalogRageSkill {
+  id: string
+  name: string
+  element: Element
+  description: string
+  rage_cost: number
+  ends_turn: boolean
+  effect: CatalogCardEffect
+}
+
+export interface CatalogLoadout {
+  pet_id: string
+  element: Element
+  passive_id: string
+  rage_skill_id: string
+  ultimate_card_id: string | null
 }
 
 export type StageKind = 'pet' | 'boss'
@@ -144,6 +175,7 @@ export interface CatalogProgression {
 
 export const SECOND_ACTOR_BONUS_MANA = 20
 export const SECOND_ACTOR_BONUS_SHIELD = 110
+export const SECOND_ACTOR_BONUS_RAGE = 20
 
 export const ELEMENT_LABELS: Record<Element, string> = {
   metal: 'Kim',
@@ -166,18 +198,21 @@ export const RIG_LABELS: Record<RigArchetype, string> = {
 
 export const CARD_PRESENTATION: Record<string, { name: string; summary: string; icon: IconName }> = {
   crimson_nova: { name: 'Bộc Phá Nguyên Tố', summary: 'Nổ theo ngọc Hệ & thiêu đốt', icon: 'burn' },
-  aegis_ward: { name: 'Hộ Thuẫn Linh Giáp', summary: 'Khiên & giảm 40% sát thương', icon: 'shield' },
+  aegis_ward: { name: 'Thánh Kim Hộ Vực', summary: 'Chém thánh kiếm & giảm 35% sát thương', icon: 'shield' },
   siphon_fang: { name: 'Hấp Tinh Đoạt Nộ', summary: 'Hút Mana và Nộ đối thủ', icon: 'siphon' },
-  prism_shift: { name: 'Chuyển Hóa Ngũ Hành', summary: 'Đổi Khiên thành ngọc Hệ', icon: 'elemental' },
-  iron_edge: { name: 'Kim Phong Sắc Kiếm', summary: 'Chém mạnh & tăng công', icon: 'atk_up' },
+  prism_shift: { name: 'Thâm Uyên Hoán Hải', summary: 'Đổi Khiên thành ngọc Hệ', icon: 'elemental' },
+  iron_edge: { name: 'Kim Phong Sắc Kiếm', summary: 'Chém mạnh & tăng 30% công', icon: 'atk_up' },
   venom_bloom: { name: 'Độc Đằng Nở Hoa', summary: 'Nổ theo ngọc Hệ & trúng độc', icon: 'poison' },
   tide_sanctuary: { name: 'Thủy Linh Hộ Giới', summary: 'Khiên & hồi khiên mỗi lượt', icon: 'shield_regen' },
   ember_lance: { name: 'Hỏa Thương Xuyên Giáp', summary: 'Đâm xuyên & thiêu đốt', icon: 'burn' },
-  bastion_fortify: { name: 'Thổ Bích Kiên Thành', summary: 'Khiên & tăng thủ vững chắc', icon: 'def_up' },
+  bastion_fortify: { name: 'Thổ Bích Kiên Thành', summary: 'Khiên & tăng 26% thủ', icon: 'def_up' },
+  terra_cataclysm: { name: 'Bát Phương Địa Chấn', summary: 'Đánh mạnh & tăng 28% thủ', icon: 'def_up' },
 }
 
 export const CATALOG_PETS = petsFile.pets as readonly CatalogPet[]
 export const CATALOG_CARDS = cardsFile.cards as readonly CatalogCard[]
+export const CATALOG_PASSIVES = skillsFile.passives as readonly CatalogPassive[]
+export const CATALOG_RAGE_SKILLS = skillsFile.rage_skills as readonly CatalogRageSkill[]
 export const CATALOG_LOADOUTS = loadoutsFile.loadouts as readonly CatalogLoadout[]
 export const CATALOG_REGIONS = campaignsFile.regions as readonly CatalogRegion[]
 export const CATALOG_STAGES = campaignsFile.stages as readonly CatalogStage[]
@@ -185,6 +220,7 @@ export const CATALOG_PROGRESSION = progressionFile as unknown as CatalogProgress
 export const CATALOG_BUNDLE_JSON = JSON.stringify({
   pets_file: petsFile,
   cards_file: cardsFile,
+  skills_file: skillsFile,
   loadouts_file: loadoutsFile,
   campaigns_file: campaignsFile,
   progression_file: progressionFile,
@@ -192,8 +228,10 @@ export const CATALOG_BUNDLE_JSON = JSON.stringify({
 
 export const CATALOG_PETS_BY_ID = new Map(CATALOG_PETS.map((pet) => [pet.id, pet]))
 export const CATALOG_CARDS_BY_ID = new Map(CATALOG_CARDS.map((card) => [card.id, card]))
-export const CATALOG_LOADOUTS_BY_LINE = new Map(
-  CATALOG_LOADOUTS.map((loadout) => [loadout.evolution_line, loadout]),
+export const CATALOG_PASSIVES_BY_ID = new Map(CATALOG_PASSIVES.map((passive) => [passive.id, passive]))
+export const CATALOG_RAGE_SKILLS_BY_ID = new Map(CATALOG_RAGE_SKILLS.map((skill) => [skill.id, skill]))
+export const CATALOG_LOADOUTS_BY_PET_ID = new Map(
+  CATALOG_LOADOUTS.map((loadout) => [loadout.pet_id, loadout]),
 )
 export const CATALOG_REGIONS_BY_ID = new Map(CATALOG_REGIONS.map((region) => [region.id, region]))
 export const CATALOG_STAGES_BY_ID = new Map(CATALOG_STAGES.map((stage) => [stage.id, stage]))
@@ -220,14 +258,37 @@ export function getStagesForRegion(regionId: string): CatalogStage[] {
   return CATALOG_STAGES.filter((stage) => stage.region_id === regionId).sort((a, b) => a.order - b.order)
 }
 
-export function getLoadoutCards(pet: CatalogPet): [CatalogCard, CatalogCard, CatalogCard, CatalogCard] {
-  const loadout = CATALOG_LOADOUTS_BY_LINE.get(pet.evolution_line)
-  if (!loadout) throw new Error(`Thiếu loadout cho dòng tiến hóa: ${pet.evolution_line}`)
-  return loadout.card_ids.map((cardId) => {
-    const card = CATALOG_CARDS_BY_ID.get(cardId)
-    if (!card) throw new Error(`Thiếu thẻ bài trong catalog: ${cardId}`)
-    return card
-  }) as [CatalogCard, CatalogCard, CatalogCard, CatalogCard]
+export function getPetLoadout(petId: string): CatalogLoadout {
+  const loadout = CATALOG_LOADOUTS_BY_PET_ID.get(petId)
+  if (!loadout) throw new Error(`Thiếu loadout cho Pet: ${petId}`)
+  return loadout
+}
+
+export function getPetPassive(petId: string): CatalogPassive {
+  const loadout = getPetLoadout(petId)
+  const passive = CATALOG_PASSIVES_BY_ID.get(loadout.passive_id)
+  if (!passive) throw new Error(`Thiếu kỹ năng bị động: ${loadout.passive_id}`)
+  return passive
+}
+
+export function getPetRageSkill(petId: string): CatalogRageSkill {
+  const loadout = getPetLoadout(petId)
+  const skill = CATALOG_RAGE_SKILLS_BY_ID.get(loadout.rage_skill_id)
+  if (!skill) throw new Error(`Thiếu kỹ năng Nộ: ${loadout.rage_skill_id}`)
+  return skill
+}
+
+export function getPetUltimateCard(petId: string): CatalogCard | null {
+  const loadout = getPetLoadout(petId)
+  if (loadout.ultimate_card_id === null) return null
+  const card = CATALOG_CARDS_BY_ID.get(loadout.ultimate_card_id)
+  if (!card) throw new Error(`Thiếu thẻ Ultimate trong catalog: ${loadout.ultimate_card_id}`)
+  return card
+}
+
+export function getLoadoutCards(pet: CatalogPet): CatalogCard[] {
+  const ultimate = getPetUltimateCard(pet.id)
+  return ultimate ? [ultimate] : []
 }
 
 function toRustPetConfig(pet: CatalogPet) {
@@ -296,16 +357,57 @@ const PHASE1_CARDS_FALLBACK = [
 export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: string): string {
   const player = getPet(playerPetId)
   const opponent = getPet(opponentPetId)
-  const playerCards = getLoadoutCards(player).map(toRustLoadoutCard)
-  const opponentCards = getLoadoutCards(opponent).map(toRustLoadoutCard)
+  const playerUltimate = getPetUltimateCard(playerPetId)
+  const opponentUltimate = getPetUltimateCard(opponentPetId)
+  const playerRage = getPetRageSkill(playerPetId)
+  const opponentRage = getPetRageSkill(opponentPetId)
+  const playerPassive = getPetPassive(playerPetId)
+  const opponentPassive = getPetPassive(opponentPetId)
 
   return JSON.stringify({
     pets: [toRustPetConfig(player), toRustPetConfig(opponent)],
     cards: PHASE1_CARDS_FALLBACK,
-    side_loadouts: [playerCards, opponentCards],
+    side_loadouts: null,
+    side_ultimate_cards: [
+      playerUltimate ? toRustLoadoutCard(playerUltimate) : null,
+      opponentUltimate ? toRustLoadoutCard(opponentUltimate) : null,
+    ],
+    side_rage_skills: [
+      {
+        id: playerRage.id,
+        name: playerRage.name,
+        description: playerRage.description,
+        rage_cost: playerRage.rage_cost,
+        ends_turn: playerRage.ends_turn,
+        effect: playerRage.effect,
+      },
+      {
+        id: opponentRage.id,
+        name: opponentRage.name,
+        description: opponentRage.description,
+        rage_cost: opponentRage.rage_cost,
+        ends_turn: opponentRage.ends_turn,
+        effect: opponentRage.effect,
+      },
+    ],
+    side_passives: [
+      {
+        id: playerPassive.id,
+        name: playerPassive.name,
+        description: playerPassive.description,
+        effect: playerPassive.effect,
+      },
+      {
+        id: opponentPassive.id,
+        name: opponentPassive.name,
+        description: opponentPassive.description,
+        effect: opponentPassive.effect,
+      },
+    ],
     first_actor_override: null,
     second_actor_bonus_mana: SECOND_ACTOR_BONUS_MANA,
     second_actor_bonus_shield: SECOND_ACTOR_BONUS_SHIELD,
+    second_actor_bonus_rage: SECOND_ACTOR_BONUS_RAGE,
     max_turns_per_match: 60,
     max_extra_turns_per_turn: 2,
     advantage_mult_pm: 1250,

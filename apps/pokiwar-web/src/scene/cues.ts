@@ -61,6 +61,12 @@ export class Cues {
       case 'card_cut_in_triggered':
         this.audio.cue('card', p.settings)
         return this.cardCutIn.show(event, p)
+      case 'rage_skill_triggered':
+        this.audio.cue('card', p.settings)
+        return this.banner(`Nộ: ${event.skill_name}`, p.ms(t.card_cutin.enter_ms + t.card_cutin.hold_ms))
+      case 'passive_triggered':
+        this.hud.update(event)
+        return
       case 'board_gems_transformed':
         return this.transform(event, p)
       case 'resource_drained':

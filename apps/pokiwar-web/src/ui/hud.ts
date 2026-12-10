@@ -1,7 +1,17 @@
 import type { Arena } from '../scene/arena'
 import { elementHue, gems } from '../scene/paint'
 import { icon } from './icons'
-import type { BattleEvent, EventOf, Gem, Pet, Resource, Side, Status, ViewState } from '../combat/wire'
+import type {
+  BattleEvent,
+  EventOf,
+  Gem,
+  PassiveView,
+  Pet,
+  Resource,
+  Side,
+  Status,
+  ViewState,
+} from '../combat/wire'
 
 export const resources: Record<Resource, string> = {
   shield: 'Khiên', mana: 'Mana', rage: 'Nộ', elemental_charge: 'Điện tích hệ',
@@ -26,6 +36,7 @@ export class Hud {
     for (const side of sides) {
       this.root.querySelector<HTMLElement>(`[data-pet="${side}"]`)!.innerHTML =
         `<div class="pet-heading"><span data-element></span><h2 data-name></h2></div>
+          <div class="pet-passive" data-passive hidden></div>
           <div class="pet-bars">${bars.map((kind) => {
             const name = kind === 'hp' ? 'HP' : resources[kind]
             const graphic = icon(kind === 'elemental_charge' ? 'elemental' : kind)
@@ -88,6 +99,32 @@ export class Hud {
     delete this.stage.dataset.boardFrozen
   }
 
+  setPassives(passives: [PassiveView | null, PassiveView | null]) {
+    for (const [idx, side] of sides.entries()) {
+      const box = this.panel(side).querySelector<HTMLElement>('[data-passive]')
+      if (!box) continue
+      const passive = passives[idx]
+      if (!passive) {
+        box.hidden = true
+        box.textContent = ''
+        box.removeAttribute('title')
+      } else {
+        box.hidden = false
+        box.textContent = `Bị động: ${passive.name}`
+        box.title = passive.description
+      }
+    }
+  }
+
+  private flashPassive(side: Side) {
+    const box = this.panel(side).querySelector<HTMLElement>('[data-passive]')
+    if (!box || box.hidden) return
+    this.flashes.get(box)?.cancel()
+    const anim = box.animate([{ filter: 'brightness(2)' }, { filter: 'brightness(1)' }], { duration: 420 })
+    this.flashes.set(box, anim)
+    void anim.finished.catch(() => {})
+  }
+
   showResource(side: Side, resource: Resource, value: number): boolean {
     const pet = this.pet(side)
     if (!pet || pet[resource] === value) return false
@@ -113,6 +150,9 @@ export class Hud {
     switch (event.type) {
       case 'turn_started':
         this.showTurn(event.side, event.turn_number)
+        break
+      case 'passive_triggered':
+        this.flashPassive(event.owner)
         break
       case 'resource_updated': {
         const pet = this.pet(event.side)

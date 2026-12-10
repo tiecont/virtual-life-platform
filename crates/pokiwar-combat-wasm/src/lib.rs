@@ -7,7 +7,7 @@ use pokiwar_combat_core::{
 };
 use pokiwar_progression::{
     CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome, LoadoutsFile, OrbOpenOutcome,
-    PetsFile, PlayerProfile, ProgressionCatalog, ProgressionFile, StageWinOutcome,
+    PetsFile, PlayerProfile, ProgressionCatalog, ProgressionFile, SkillsFile, StageWinOutcome,
     build_pve_match_config, evolve_pet, level_up_pet, open_capture_orb, record_stage_victory,
 };
 use serde::{Deserialize, Serialize};
@@ -17,6 +17,7 @@ use wasm_bindgen::prelude::*;
 struct CatalogBundleInput {
     pets_file: PetsFile,
     cards_file: CardsFile,
+    skills_file: SkillsFile,
     loadouts_file: LoadoutsFile,
     campaigns_file: CampaignsFile,
     progression_file: ProgressionFile,
@@ -151,6 +152,7 @@ fn decode_catalog(catalog_json: &str) -> JsonResult<ProgressionCatalog> {
     Ok(ProgressionCatalog::from_parts(
         bundle.pets_file,
         bundle.cards_file,
+        bundle.skills_file,
         bundle.loadouts_file,
         bundle.campaigns_file,
         bundle.progression_file,
@@ -241,7 +243,9 @@ struct BrowserResolution {
     state_json: String,
     state_hash: String,
     events: Vec<BattleEventEnvelope>,
-    cards: [CardView; 4],
+    cards: Vec<CardView>,
+    rage_skill: Option<RageSkillView>,
+    passives: [Option<PassiveView>; 2],
 }
 
 #[derive(Serialize)]
@@ -253,24 +257,71 @@ struct CardView {
     available: bool,
 }
 
+#[derive(Serialize)]
+struct RageSkillView {
+    id: String,
+    name: String,
+    description: String,
+    rage_cost: u16,
+    available: bool,
+}
+
+#[derive(Serialize)]
+struct PassiveView {
+    id: String,
+    name: String,
+    description: String,
+}
+
 fn encode(resolution: TurnResolution, config: &CombatConfig) -> JsonResult<String> {
     let state = &resolution.next_state;
-    let cards = std::array::from_fn(|slot| card_view(state, config, slot));
+    let cards = (0..config.card_slot_count(Side::Player))
+        .filter_map(|slot| card_view(state, config, slot))
+        .collect();
+    let rage_skill = config.rage_skill_for(Side::Player).map(|skill| {
+        let action = CombatAction::UseRageSkill {
+            actor: Side::Player,
+        };
+        RageSkillView {
+            id: skill.id.clone(),
+            name: skill.name.clone(),
+            description: skill.description.clone(),
+            rage_cost: skill.rage_cost,
+            available: state.phase == MatchPhase::Playing
+                && state.active_side == Side::Player
+                && apply_action(state, config, action).is_ok(),
+        }
+    });
+    let passives = [Side::Player, Side::Opponent].map(|side| {
+        config.passive_for(side).map(|passive| PassiveView {
+            id: passive.id.clone(),
+            name: passive.name.clone(),
+            description: passive.description.clone(),
+        })
+    });
     Ok(serde_json::to_string(&BrowserResolution {
         state_json: serde_json::to_string(state)?,
         state_hash: resolution.state_hash.to_string(),
         events: resolution.events,
         cards,
+        rage_skill,
+        passives,
     })?)
 }
 
-fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> CardView {
+fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> Option<CardView> {
     let actor = state.active_side;
-    let (id, name, cost) = if let Some(loadouts) = &config.side_loadouts {
-        let card = &loadouts[Side::Player as usize][slot];
+    let (id, name, cost) = if let Some(ultimates) = &config.side_ultimate_cards {
+        if slot != 0 {
+            return None;
+        }
+        let card = ultimates[Side::Player as usize].as_ref()?;
+        (card.id.clone(), card.name.clone(), card.cost)
+    } else if let Some(loadouts) = &config.side_loadouts {
+        let card = loadouts[Side::Player as usize].get(slot)?;
         (card.id.clone(), card.name.clone(), card.cost)
     } else {
-        let card = config.cards[slot];
+        let card = config.cards.get(slot)?;
         let (id, name) = match card.effect {
             CardEffect::CrimsonNova { .. } => ("crimson_nova", "Bộc Phá Nguyên Tố"),
             CardEffect::AegisWard { .. } => ("aegis_ward", "Hộ Thuẫn Linh Giáp"),
@@ -283,7 +334,7 @@ fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> CardView
         actor: Side::Player,
         slot_index: slot as u8,
     };
-    CardView {
+    Some(CardView {
         id,
         name,
         cost,
@@ -293,7 +344,7 @@ fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> CardView
         available: state.phase == MatchPhase::Playing
             && actor == Side::Player
             && apply_action(state, config, action).is_ok(),
-    }
+    })
 }
 
 #[cfg(test)]
@@ -420,6 +471,7 @@ mod tests {
         let catalog_json = serde_json::json!({
             "pets_file": serde_json::from_str::<serde_json::Value>(&read("pets.json")).unwrap(),
             "cards_file": serde_json::from_str::<serde_json::Value>(&read("cards.json")).unwrap(),
+            "skills_file": serde_json::from_str::<serde_json::Value>(&read("skills.json")).unwrap(),
             "loadouts_file": serde_json::from_str::<serde_json::Value>(&read("loadouts.json")).unwrap(),
             "campaigns_file": serde_json::from_str::<serde_json::Value>(&read("campaigns.json")).unwrap(),
             "progression_file": serde_json::from_str::<serde_json::Value>(&read("progression.json")).unwrap(),
@@ -437,6 +489,33 @@ mod tests {
         let opened: serde_json::Value =
             decode(&start(42, Some(&match_config_json)).unwrap()).unwrap();
         assert!(opened["state_hash"].as_str().is_some());
+        // Basic Pet pyreclaw has 0 Ultimate Cards, 1 Rage Skill, and 2 Passives on board.
+        assert_eq!(opened["cards"].as_array().unwrap().len(), 0);
+        assert_eq!(opened["rage_skill"]["id"], "fire_rage_basic");
+        assert_eq!(opened["passives"][0]["id"], "fire_fury_basic");
+        assert_eq!(opened["passives"][1]["id"], "wood_spore_basic");
+
+        // Verify an S-tier Pet exposes exactly 1 Ultimate Card + Rage Skill + Passive.
+        let mut s_profile: PlayerProfile = decode(&profile_json).unwrap();
+        s_profile.owned_pets.insert(
+            "pyremane".into(),
+            pokiwar_progression::OwnedPet {
+                pet_id: "pyremane".into(),
+                level: 10,
+                exp: 0,
+            },
+        );
+        let s_match_json = progression_build_pve_match(
+            &catalog_json,
+            &serde_json::to_string(&s_profile).unwrap(),
+            "r1_s1",
+            "pyremane",
+        )
+        .unwrap();
+        let s_opened: serde_json::Value = decode(&start(42, Some(&s_match_json)).unwrap()).unwrap();
+        assert_eq!(s_opened["cards"].as_array().unwrap().len(), 1);
+        assert_eq!(s_opened["cards"][0]["id"], "ember_lance");
+        assert_eq!(s_opened["rage_skill"]["id"], "fire_rage_s");
 
         // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock sylvabud.
         let mut current_profile = profile_json;

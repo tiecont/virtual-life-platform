@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { initSync, start_match_json, apply_action_json } from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
 import { describe, expect, it, vi } from 'vitest'
+import { buildCatalogMatchConfig } from './catalog'
 import { BattleDirector } from './director'
 import { Duel } from './duel'
 import { freshTiming, playback } from './timing'
@@ -202,4 +203,22 @@ it('plays the committed knockout without inventing a refill or a subsequent payo
     'gems_swapped', 'match_cleared', 'freeze', 'energy_orbs_launched', 'resource_updated',
     'pet_action_started', 'damage_impact', 'paid', 'pet_fainted', 'match_ended',
   ])
+})
+
+it('exposes 0 cards for Basic pet, 1 Ultimate card for S+ pet, plus Rage Skill and Passives via WASM', () => {
+  const wasm = new URL('../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar_bg.wasm', import.meta.url)
+  initSync({ module: readFileSync(wasm) })
+
+  const basicConfig = buildCatalogMatchConfig('pyreclaw', 'tidelume')
+  const basicOpened: Resolution = JSON.parse(start_match_json(42n, basicConfig))
+  expect(basicOpened.cards).toHaveLength(0)
+  expect(basicOpened.rage_skill?.id).toBe('fire_rage_basic')
+  expect(basicOpened.passives?.[0]?.id).toBe('fire_fury_basic')
+  expect(basicOpened.passives?.[1]?.id).toBe('water_shell_basic')
+
+  const sConfig = buildCatalogMatchConfig('ferroblade', 'tidecrest')
+  const sOpened: Resolution = JSON.parse(start_match_json(42n, sConfig))
+  expect(sOpened.cards).toHaveLength(1)
+  expect(sOpened.cards[0].id).toBe('iron_edge')
+  expect(sOpened.rage_skill?.id).toBe('ferro_rage_s')
 })
