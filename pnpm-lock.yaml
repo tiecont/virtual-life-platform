@@ -250,6 +250,9 @@ importers:
       '@aetheria/asset-manifest-core':
         specifier: workspace:*
         version: link:../../packages/asset-manifest-core
+      '@pixi/sound':
+        specifier: 6.1.0
+        version: 6.1.0(pixi.js@8.22.0)
       pixi-filters:
         specifier: 6.1.5
         version: 6.1.5(pixi.js@8.22.0)
@@ -1342,6 +1345,11 @@ packages:
 
   '@pixi/colord@2.9.6':
     resolution: {integrity: sha512-nezytU2pw587fQstUu1AsJZDVEynjskwOL+kibwcdxsMBFqPsFFNA7xl0ii/gXuDi6M0xj3mfRJj8pBSc2jCfA==}
+
+  '@pixi/sound@6.1.0':
+    resolution: {integrity: sha512-O1zgrlKNxOJZsjFftl+TNWQKvzVvqvDCHJHnko3ccWj3jMIK7GVm24uhkQvhXfU6Psxls6mNH5CvL3xgvUvoCA==}
+    peerDependencies:
+      pixi.js: ^8.0.0
 
   '@playwright/test@1.64.1':
     resolution: {integrity: sha512-IaYGml/nSOiZWROfPtuIL7neuu9qDOZ3TNvNljUIrhDMxiGTgPjzj/g9p9RxpS2tSepPDRY+UwAaEeiKtUvIAg==}
@@ -3955,6 +3963,10 @@ snapshots:
   '@pinojs/redact@0.4.0': {}
 
   '@pixi/colord@2.9.6': {}
+
+  '@pixi/sound@6.1.0(pixi.js@8.22.0)':
+    dependencies:
+      pixi.js: 8.22.0
 
   '@playwright/test@1.64.1':
     dependencies:

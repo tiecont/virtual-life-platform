@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "2854139dcf60c660a07f60685dbc4e4401999e867a529201da342875d42bd65f",
+  "lockSha256": "4e1e35a56898de7146d36878854796b52e3bc5478644c8a9d791a5abbfb3cafd",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -962,6 +962,7 @@
       ],
       "externalPins": {
         "dependencies": {
+          "@pixi/sound": "6.1.0",
           "pixi-filters": "6.1.5",
           "pixi.js": "8.22.0"
         },

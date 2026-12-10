@@ -1,86 +1,129 @@
+import { Sound, sound, type SoundChannel } from '@pixi/sound'
 import type { Timing } from '../combat/timing'
 
+export type AudioCue = 'swap' | 'match' | 'card' | 'hit'
+export type AudioChannel = 'music' | 'effects'
+
+function cuePitch(kind: AudioCue, timing: Timing, comboIndex: number) {
+  if (kind !== 'match') return 1
+  const { combo_pitch_max_semitones, combo_pitch_step_semitones } = timing.audio
+  return 2 ** (Math.min(combo_pitch_max_semitones, (comboIndex - 1) * combo_pitch_step_semitones) / 12)
+}
+
 export class CombatAudio {
-  muted = false
+  readonly channels: Record<AudioChannel, SoundChannel> = {
+    music: sound.channel('music'),
+    effects: sound.channel('effects'),
+  }
+
   private context?: AudioContext
   private output?: GainNode
-  private readonly clipCache = new Map<string, Promise<AudioBuffer | null>>()
+  private readonly clipCache = new Map<string, Promise<Sound | undefined>>()
+  private music?: { url: string; started: boolean }
 
   clearCache() {
+    this.setMusic(undefined)
+    for (const clip of this.clipCache.values()) void clip.then((loaded) => loaded?.destroy())
     this.clipCache.clear()
   }
 
-  private loadBuffer(url: string): Promise<AudioBuffer | null> {
-    const existing = this.clipCache.get(url)
+  private loadClip(url: string, channel: AudioChannel, context: AudioContext) {
+    const key = channel + ':' + url
+    const existing = this.clipCache.get(key)
     if (existing) return existing
     const pending = (async () => {
-      if (!this.context) return null
       try {
-        const res = await fetch(url)
-        if (!res.ok) return null
-        const buf = await res.arrayBuffer()
-        return await this.context.decodeAudioData(buf)
+        const response = await fetch(url)
+        if (!response.ok) return
+        const source = await context.decodeAudioData(await response.arrayBuffer())
+        return Sound.from({ source, channel, preload: true })
       } catch {
-        return null
+        // A missing or undecodable clip leaves the procedural SFX available.
+        return undefined
       }
     })()
-    this.clipCache.set(url, pending)
+    this.clipCache.set(key, pending)
     return pending
   }
 
-  async playClipOrCue(
-    url: string | undefined,
-    kind: 'swap' | 'match' | 'card' | 'hit',
-    timing: Timing,
-    wave = 1,
-  ) {
+  async playClipOrCue(url: string | undefined, kind: AudioCue, timing: Timing, comboIndex = 1) {
     const context = this.context
-    if (this.muted || context?.state !== 'running' || !this.output) return
+    if (this.channels.effects.muted || context?.state !== 'running') return
     if (url) {
-      const decoded = await this.loadBuffer(url)
-      if (decoded && !this.muted && context.state === 'running' && this.output) {
+      const pending = this.loadClip(url, 'effects', context)
+      const clip = await pending
+      if (this.clipCache.get('effects:' + url) !== pending) return
+      if (clip && !this.channels.effects.muted && context.state === 'running') {
         try {
-          const src = context.createBufferSource()
-          src.buffer = decoded
-          const gain = context.createGain()
-          gain.gain.value = 0.42
-          src.connect(gain).connect(this.output)
-          src.onended = () => {
-            src.disconnect()
-            gain.disconnect()
-          }
-          src.start()
+          await clip.play({ volume: 0.42, speed: cuePitch(kind, timing, comboIndex) })
           return
         } catch {
-          // Fall back silently to WebAudio synthesizer cue.
+          // Keep the cue audible if the file cannot be played.
         }
       }
     }
-    this.cue(kind, timing, wave)
+    this.cue(kind, timing, comboIndex)
+  }
+
+  setMusic(url: string | undefined) {
+    if (url === this.music?.url) return
+    this.channels.music.stop()
+    this.music = url ? { url, started: false } : undefined
+    void this.startMusic()
+  }
+
+  private async startMusic() {
+    const { context, music } = this
+    if (!music || music.started || this.channels.music.muted || context?.state !== 'running') return
+    music.started = true
+    const clip = await this.loadClip(music.url, 'music', context)
+    if (!clip || music !== this.music) return
+    if (context.state !== 'running' || this.channels.music.muted) {
+      music.started = false
+      return
+    }
+    try {
+      await clip.play({ loop: true })
+    } catch {
+      // The battle can play without optional background music.
+    }
   }
 
   async unlock() {
+    if (!sound.supported || sound.useLegacy) return
     try {
       if (!this.context) {
-        this.context = new AudioContext()
+        this.context = sound.context.audioContext
         this.output = this.context.createGain()
-        this.output.gain.value = this.muted ? 0 : 1
-        this.output.connect(this.context.destination)
+        this.output.connect(this.channels.effects.destination ?? this.context.destination)
+        this.updateEffectsGain()
       }
       if (this.context.state === 'suspended') await this.context.resume()
+      void this.startMusic()
     } catch {
       // Playback remains available when the browser blocks audio.
     }
   }
 
-  setMuted(muted: boolean) {
-    this.muted = muted
-    if (this.output) this.output.gain.value = muted ? 0 : 1
+  setMuted(channel: AudioChannel, muted: boolean) {
+    this.channels[channel].muted = muted
+    this.updateEffectsGain()
+    if (channel === 'music' && !muted) void this.startMusic()
   }
 
-  cue(kind: 'swap' | 'match' | 'card' | 'hit', timing: Timing, wave = 1) {
+  setVolume(channel: AudioChannel, volume: number) {
+    this.channels[channel].volume = volume
+    this.updateEffectsGain()
+  }
+
+  private updateEffectsGain() {
+    const { muted, volume } = this.channels.effects
+    if (this.output) this.output.gain.value = muted ? 0 : volume
+  }
+
+  private cue(kind: AudioCue, timing: Timing, comboIndex: number) {
     const context = this.context
-    if (this.muted || context?.state !== 'running' || !this.output) return
+    if (this.channels.effects.muted || context?.state !== 'running' || !this.output) return
     const note = context.createOscillator()
     const gain = context.createGain()
     const [from, to, length, level, voice] = {
@@ -89,9 +132,7 @@ export class CombatAudio {
       card: [240, 620, 0.25, 0.063, 'sine'],
       hit: [125, 52, 0.19, 0.13 * timing.audio.impact_sfx_gain, 'triangle'],
     }[kind] as [number, number, number, number, OscillatorType]
-    const semitones = kind === 'match' ? Math.min(timing.audio.combo_pitch_max_semitones,
-      (wave - 1) * timing.audio.combo_pitch_step_semitones) : 0
-    const pitch = 2 ** (semitones / 12)
+    const pitch = cuePitch(kind, timing, comboIndex)
     const start = context.currentTime
     note.type = voice
     note.frequency.setValueAtTime(from * pitch, start)

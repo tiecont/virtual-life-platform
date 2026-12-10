@@ -59,9 +59,12 @@ export class Cues {
         await Promise.all([...resources].map((kind) => this.hud.flash(event.side, kind, p.ms(t.energy_orb.bar_flash_ms))))
         return
       }
-      case 'card_cut_in_triggered':
-        this.audio.cue('card', p.settings)
+      case 'card_cut_in_triggered': {
+        const petId = this.arena.rigs[event.actor].spec.id
+        const clip = this.assetResolver?.resolveSkillAudio(petId, event.card_id) ?? this.assetResolver?.resolveEffect('card')
+        void this.audio.playClipOrCue(clip, 'card', t)
         return this.cardCutIn.show(event, p)
+      }
       case 'board_gems_transformed':
         return this.transform(event, p)
       case 'resource_drained':
@@ -92,7 +95,7 @@ export class Cues {
       case 'pet_fainted': {
         const rig = this.arena.rigs[event.side]
         const faintClip = this.assetResolver?.resolvePet(rig.spec.id).audio.faint
-        if (faintClip) void this.audio.playClipOrCue(faintClip, 'hit', p.settings)
+        void this.audio.playClipOrCue(faintClip, 'hit', t)
         await animate(p.ms(t.pet_action.recover_ms + t.impact.vfx_linger_ms), (q) => {
           rig.applyPose('faint', q)
         })
@@ -121,9 +124,14 @@ export class Cues {
         }
         return
       }
+      case 'match_ended': {
+        const victoryClip = event.winner && this.assetResolver?.resolvePet(this.arena.rigs[event.winner].spec.id).audio.victory
+        if (victoryClip) void this.audio.playClipOrCue(victoryClip, 'card', t)
+        this.hud.update(event)
+        return
+      }
       case 'turn_started':
       case 'status_expired':
-      case 'match_ended':
         this.hud.update(event)
         return
     }
@@ -137,7 +145,7 @@ export class Cues {
     if (!first || !second || first === second) return
     const a = coords(event.from), b = coords(event.to)
     const bounce = event.type === 'swap_rejected'
-    this.audio.cue('swap', p.settings)
+    void this.audio.playClipOrCue(this.assetResolver?.resolveEffect('swap'), 'swap', p.settings)
     const easing = p.settings.swap.easing === 'easeOutCubic' ? easeOut : (q: number) => q
     await animate(p.ms(bounce ? p.settings.swap.reject_bounce_ms : p.settings.swap.duration_ms), (q) => {
       const distance = bounce ? 0.23 * Math.sin(Math.PI * q) : easing(q)
@@ -152,7 +160,7 @@ export class Cues {
   private async clear(event: EventOf<'match_cleared'>, p: Playback) {
     const { match_clear: beat, cascade } = p.settings
     const preview = Math.max(beat.anticipate_pulse_ms, event.wave > 1 ? cascade.pause_between_waves_ms : 0)
-    this.audio.cue('match', p.settings, event.combo_index)
+    void this.audio.playClipOrCue(this.assetResolver?.resolveEffect('match'), 'match', p.settings, event.combo_index)
     await Promise.all(event.clusters.map(async (cluster, index) => {
       if (index && beat.stagger_per_cluster_ms) await wait(p.ms(index * beat.stagger_per_cluster_ms))
       const pieces = cluster.cells.flatMap((cell) => this.arena.cells.get(cell) ?? [])
@@ -293,8 +301,10 @@ export class Cues {
     const beat = p.settings.pet_action
     const pet = this.arena.pets[event.actor]
     const rig = this.arena.rigs[event.actor]
-    const attackClip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal
-    if (attackClip) void this.audio.playClipOrCue(attackClip, 'card', p.settings)
+    if (event.action_kind === 'sword_strike') {
+      const clip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ?? this.assetResolver?.resolveEffect('attack_normal')
+      void this.audio.playClipOrCue(clip, 'card', p.settings)
+    }
     const home = PET_X[event.actor]
     const direction = event.actor === 'player' ? 1 : -1
     this.attackElement = event.element
@@ -346,7 +356,7 @@ export class Cues {
     this.arena.effects.addChild(flash)
     try {
       this.arena.frozen = true
-      const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice
+      const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice ?? this.assetResolver?.resolveEffect('hit')
       void this.audio.playClipOrCue(hitClip, 'hit', p.settings)
       this.hud.update(event)
       await wait(p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`]))
