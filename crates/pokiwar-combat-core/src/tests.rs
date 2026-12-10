@@ -861,3 +861,105 @@ fn second_actor_receives_clamped_starting_compensation() {
     assert_eq!(overridden.pets[1].mana, 0);
     assert_eq!(overridden.pets[1].shield, 0);
 }
+
+mod replay_properties {
+    use super::*;
+    use crate::reducer::check_card;
+    use proptest::{prelude::*, test_runner::TestCaseResult};
+
+    fn action_for(
+        state: &MatchState,
+        config: &CombatConfig,
+        prefer_card: bool,
+        choice: usize,
+    ) -> CombatAction {
+        let actor = state.active_side;
+        if prefer_card {
+            let slots: Vec<u8> = (0..state.pet(actor).cards.len())
+                .filter(|&slot| {
+                    config
+                        .card_for(actor, slot)
+                        .is_some_and(|card| check_card(state, slot, &card).is_ok())
+                })
+                .map(|slot| slot as u8)
+                .collect();
+            if !slots.is_empty() {
+                return CombatAction::UseCard {
+                    actor,
+                    slot_index: slots[choice % slots.len()],
+                };
+            }
+        }
+
+        let moves = state.board.legal_moves();
+        let (from, to) = moves[choice % moves.len()];
+        CombatAction::Swap { actor, from, to }
+    }
+
+    fn assert_invariants(result: &TurnResolution) -> TestCaseResult {
+        for pet in &result.next_state.pets {
+            let stats = &pet.stats;
+            prop_assert!(pet.hp <= stats.max_hp);
+            prop_assert!(pet.shield <= stats.max_shield);
+            prop_assert!(pet.mana <= stats.max_mana);
+            prop_assert!(pet.rage <= stats.max_rage);
+            prop_assert!(pet.elemental_charge <= stats.max_elemental_charge);
+        }
+
+        let mut group = 1;
+        for (index, event) in result.events.iter().enumerate() {
+            prop_assert_eq!(event.seq as usize, index);
+            prop_assert_eq!(event.group, group);
+            group += u16::from(event.blocking);
+        }
+        prop_assert!(result.events.last().is_some_and(|event| event.blocking));
+
+        if result.next_state.phase == MatchPhase::Playing {
+            let board = &result.next_state.board;
+            prop_assert!(board.find_matches().is_empty());
+            prop_assert!(!board.legal_moves().is_empty());
+        }
+        Ok(())
+    }
+
+    fn event_bytes(result: &TurnResolution) -> Vec<u8> {
+        serde_json::to_vec(&result.events).expect("battle events serialize")
+    }
+
+    proptest! {
+        #![proptest_config(ProptestConfig::with_cases(384))]
+
+        #[test]
+        fn random_legal_duels_preserve_invariants_and_replay_byte_for_byte(
+            seed in any::<u64>(),
+            choices in prop::collection::vec((any::<bool>(), any::<usize>()), 24..96),
+        ) {
+            let config = fixture();
+            let initial = start_match(seed, &config).expect("valid seed and fixture");
+            assert_invariants(&initial)?;
+            let mut records = Vec::with_capacity(choices.len());
+            let mut state = initial.next_state.clone();
+            for (prefer_card, choice) in choices {
+                if state.phase != MatchPhase::Playing {
+                    break;
+                }
+                let action = action_for(&state, &config, prefer_card, choice);
+                let resolved = apply_action(&state, &config, action)
+                    .unwrap_or_else(|error| panic!("seed {seed}, action {action:?}: {error}"));
+                assert_invariants(&resolved)?;
+                records.push((action, resolved.state_hash, event_bytes(&resolved)));
+                state = resolved.next_state;
+            }
+
+            let mut replay = start_match(seed, &config).expect("restart from the same seed");
+            prop_assert_eq!(replay.state_hash, initial.state_hash);
+            prop_assert_eq!(event_bytes(&replay), event_bytes(&initial));
+            for (action, hash, bytes) in records {
+                replay = apply_action(&replay.next_state, &config, action).expect("replay recorded action");
+                prop_assert_eq!(replay.state_hash, hash);
+                prop_assert_eq!(event_bytes(&replay), bytes);
+            }
+            prop_assert_eq!(replay.next_state, state);
+        }
+    }
+}
