@@ -240,3 +240,34 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
     expect(ferro.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/ferrokit/sprite.webp?v=2')
   })
 })
+
+it('resolves declared music and effects without requesting paths for undeclared or unconfigured clips', async () => {
+  const arena = makeValidRecord('arena', 'region_1', ['audio/bgm.ogg'], {
+    payload: { local_urls: { 'audio/bgm.ogg': '/media/region.ogg' } },
+  })
+  const pet = makeValidRecord('pet', 'ferrokit', ['audio/hit_voice.ogg', 'audio/skill_iron_edge.ogg'], {
+    payload: { local_urls: { 'audio/skill_iron_edge.ogg': 'https://assets.example/nova.ogg' } },
+  })
+  const effect = makeValidRecord('audio', 'match', ['match.ogg'], {
+    payload: { local_urls: { 'match.ogg': '/media/match.ogg' } },
+  })
+  const defaultMusic = makeValidRecord('audio', 'bgm', ['bgm.ogg'], {
+    payload: { local_urls: { 'bgm.ogg': '/media/default.ogg' } },
+  })
+  const rejected = makeValidRecord('audio', 'hit', ['hit.ogg'], {
+    payload: { local_urls: { 'hit.ogg': 'data:audio/ogg,invalid' } },
+  })
+  const resolver = new AssetManifestResolver({
+    catalogManifestUrl: '/manifest',
+    devManifestUrl: null,
+    fetchImpl: async () => jsonResponse({ assets: [arena, pet, effect, defaultMusic, rejected] }),
+  })
+  await resolver.load()
+  expect(resolver.resolveMusic('region_1')).toBe('/media/region.ogg?v=1')
+  expect(resolver.resolveMusic('region_2')).toBe('/media/default.ogg?v=1')
+  expect(resolver.resolveEffect('match')).toBe('/media/match.ogg?v=1')
+  expect(resolver.resolveEffect('hit')).toBeUndefined()
+  expect(resolver.resolveEffect('swap')).toBeUndefined()
+  expect(resolver.resolvePet('ferrokit').audio.hit_voice).toBeUndefined()
+  expect(resolver.resolveSkillAudio('ferrokit', 'iron_edge')).toBe('https://assets.example/nova.ogg?v=1')
+})

@@ -64,7 +64,8 @@
     "test:governance": "node --test tests/governance/*.test.mjs",
     "test:harness": "node --test tests/harness/*.test.mjs",
     "test:unit": "pnpm build:packages && vitest run --project unit",
-    "test": "pnpm test:governance && pnpm test:harness && pnpm test:unit",
+    "test:asset-pipeline": "pnpm --filter @aetheria/asset-manifest-core build && node --test tools/asset-pipeline/*.unit.test.mjs",
+    "test": "pnpm test:governance && pnpm test:harness && pnpm test:unit && pnpm --filter pokiwar-web test && pnpm test:asset-pipeline",
     "test:integration": "pnpm build:packages && pnpm --filter @aetheria/platform-api build && pnpm legacy:prepare && node scripts/with-test-db.mjs pnpm exec vitest run --project integration",
     "test:security": "pnpm build:packages && node scripts/with-test-db.mjs pnpm exec vitest run --project security",
     "test:e2e": "pnpm build && node scripts/run-browser-tests.mjs",
@@ -149,6 +150,8 @@
     "@aetheria/restaurant-world": "workspace:*",
     "@aetheria/lounge-world": "workspace:*",
     "@aetheria/world-sdk": "workspace:*",
-    "socket.io-client": "4.8.4"
+    "socket.io-client": "4.8.4",
+    "free-tex-packer-core": "0.5.0",
+    "sharp": "0.35.5"
   }
 }

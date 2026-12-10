@@ -27,7 +27,7 @@ import {
 } from './progression/adapter'
 import { ServerProgressionClient } from './progression/server-client'
 import { Arena } from './scene/arena'
-import { CombatAudio } from './scene/audio'
+import { CombatAudio, type AudioChannel } from './scene/audio'
 import { Cues } from './scene/cues'
 import { BOARD_X, BOARD_Y, H, TILE, W, gems } from './scene/paint'
 import { selectBoardCell } from './ui/board-selection'
@@ -83,7 +83,6 @@ root.innerHTML = `
         <button type="button" data-mode="pve" aria-pressed="false">Chiến dịch PvE</button>
       </div>
       <button type="button" data-reload-assets title="Nạp lại Asset mới từ Pet Studio / Catalog">Tải lại Asset</button>
-      <button type="button" data-mute aria-pressed="false">${icon('sound_on')}<span>Âm thanh</span></button>
     </div>
   </header>
   <main class="layout">
@@ -128,6 +127,14 @@ root.innerHTML = `
           <div class="controls"><button type="button" data-start>Trận mới</button><button type="submit" data-replay>Đấu lại đúng Seed</button></div>
         </form>
         <div class="speed-line"><span>Tốc độ</span><div data-speeds class="segmented"></div></div>
+        <label><input type="checkbox" data-shader-vfx checked> Shader VFX</label>
+        <fieldset class="tuner-audio">
+          <legend>Âm thanh</legend>
+          <label>BGM <input type="range" min="0" max="100" value="100" data-volume="music" aria-label="Âm lượng BGM"></label>
+          <button type="button" data-mute="music" aria-label="Tắt tiếng BGM" aria-pressed="false">Tắt tiếng</button>
+          <label>SFX <input type="range" min="0" max="100" value="100" data-volume="effects" aria-label="Âm lượng SFX"></label>
+          <button type="button" data-mute="effects" aria-label="Tắt tiếng SFX" aria-pressed="false">Tắt tiếng</button>
+        </fieldset>
         <div class="knobs" data-knobs></div>
         <div class="controls io"><button type="button" data-reset>Reset mặc định</button><button type="button" data-copy>Copy JSON</button><button type="button" data-export>Xuất JSON</button></div>
         <output data-io aria-live="polite"></output>
@@ -146,6 +153,8 @@ const audio = new CombatAudio()
 const tuner = new Tuner(root.querySelector('.tuner')!)
 const cutIn = new CardCutIn(root.querySelector('.card-cutin')!)
 const cues = new Cues(arena, hud, audio, cutIn, assetResolver)
+const shaderToggle = root.querySelector<HTMLInputElement>('[data-shader-vfx]')!
+shaderToggle.onchange = () => cues.shaders.setEnabled(shaderToggle.checked)
 const board = root.querySelector<HTMLElement>('.board-hit')!
 const cards = root.querySelector<HTMLElement>('.cards')!
 const result = root.querySelector<HTMLElement>('.result')!
@@ -154,7 +163,6 @@ const seed = root.querySelector<HTMLInputElement>('#seed')!
 const start = root.querySelector<HTMLButtonElement>('[data-start]')!
 const replay = root.querySelector<HTMLButtonElement>('[data-replay]')!
 const reloadAssetsBtn = root.querySelector<HTMLButtonElement>('[data-reload-assets]')!
-const mute = root.querySelector<HTMLButtonElement>('[data-mute]')!
 const rosterBar = root.querySelector<HTMLElement>('.roster-bar')!
 const pveHub = root.querySelector<HTMLElement>('.pve-hub')!
 const modeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mode]'))
@@ -389,6 +397,7 @@ const pvePanel = new PvePanel(pveHub, {
           }
           adapter.setConfig(JSON.stringify(started.config))
           await arena.setPets(getPet(started.player_pet_id), getPet(stage.enemy_pet_id), stage.region_id)
+          updateMusic()
           seed.value = started.seed
           await duel.start(serverSeed)
           refreshPvePanel(
@@ -409,6 +418,7 @@ const pvePanel = new PvePanel(pveHub, {
         }
         adapter.setConfig(configJson)
         await arena.setPets(getPet(playerId), getPet(stage.enemy_pet_id), stage.region_id)
+        updateMusic()
         seed.value = String(nextSeed + 1n)
         await duel.start(nextSeed)
         refreshPvePanel(`Đang khiêu chiến ${stage.name} (${getPet(stage.enemy_pet_id).name} Lv ${stage.enemy_level})`)
@@ -673,7 +683,8 @@ async function applySelectedPets() {
   const playerPet = getPet(playerPetId)
   const opponentPet = getPet(opponentPetId)
   adapter.setConfig(buildCatalogMatchConfig(playerPetId, opponentPetId))
-  await arena.setPets(playerPet, opponentPet)
+  await arena.setPets(playerPet, opponentPet, 'default')
+  updateMusic()
   const nextSeed = /^\d+$/.test(seed.value.trim()) ? BigInt(seed.value.trim()) : 42n
   await duel.start(nextSeed)
 }
@@ -737,11 +748,24 @@ bindSeedControls(
   },
   showError,
 )
-mute.onclick = () => {
-  audio.setMuted(!audio.muted)
-  if (!audio.muted) void audio.unlock()
-  mute.setAttribute('aria-pressed', String(audio.muted))
-  mute.innerHTML = audio.muted ? `${icon('sound_off')}<span>Đã tắt âm</span>` : `${icon('sound_on')}<span>Âm thanh</span>`
+for (const channel of ['music', 'effects'] satisfies AudioChannel[]) {
+  const mute = root.querySelector<HTMLButtonElement>('[data-mute="' + channel + '"]')!
+  const volume = root.querySelector<HTMLInputElement>('[data-volume="' + channel + '"]')!
+  mute.onclick = () => {
+    const muted = !audio.channels[channel].muted
+    audio.setMuted(channel, muted)
+    mute.setAttribute('aria-pressed', String(muted))
+    if (!muted) void audio.unlock()
+  }
+  volume.oninput = () => {
+    audio.setVolume(channel, volume.valueAsNumber / 100)
+    void audio.unlock()
+  }
+}
+
+function updateMusic() {
+  const region = activePveMatch ? getStage(activePveMatch.stageId).region_id : undefined
+  audio.setMusic(assetResolver.resolveMusic(region))
 }
 
 reloadAssetsBtn.onclick = () => {
@@ -751,6 +775,7 @@ reloadAssetsBtn.onclick = () => {
     .then(async (summary) => {
       audio.clearCache()
       await arena.reloadAssets()
+      updateMusic()
       if (duel.resolution) updateCards(duel.resolution)
       if (appMode === 'pve' && pveProfile) {
         pvePanel.setNotice(`Đã tải lại Asset (${summary.sourceLabel}, ${summary.realPetCount} Pet thật).`)
@@ -770,6 +795,7 @@ void assetResolver
   .load()
   .then((summary) => {
     reloadAssetsBtn.title = `Nguồn Asset: ${summary.sourceLabel}`
+    updateMusic()
   })
   .then(() =>
     arena.open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle, {

@@ -180,6 +180,10 @@ button:disabled { cursor: default; opacity: .56; }
 summary { cursor: pointer; }
 .tuner > summary { padding: 15px; color: #f5dfc4; font: 700 20px Georgia, serif; }
 .tuner-body { display: grid; gap: 12px; padding: 0 14px 14px; }
+.tuner-audio { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; margin: 0; padding: 6px; border: 1px solid var(--line); font-size: 12px; }
+.tuner-audio label { display: grid; grid-template-columns: 2.5em minmax(0, 1fr); align-items: center; gap: 5px; }
+.tuner-audio input { width: 100%; margin: 0; }
+.tuner-audio button { padding: 3px 6px; }
 .seed-tools, .speed-line { display: grid; gap: 7px; font-size: 12px; }
 .seed-tools label, .speed-line > span { color: #c4cfe1; }
 input, select {
