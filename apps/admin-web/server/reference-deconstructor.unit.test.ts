@@ -156,4 +156,72 @@ describe('Reference Deconstructor (SOP v3.3)', () => {
       expect(openaiRes.axes.cultural_motif).toEqual(['gothic_abyss']);
     }
   });
+
+  it('extracts orthogonal traits & suggestedNewTraits while enforcing wing quota on back_structure', async () => {
+    const traitFetch = (async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  {
+                    text: JSON.stringify({
+                      element: 'fire',
+                      tier: 'mega_s',
+                      material: 'mecha',
+                      entity_archetype: 'humanoid_avatar',
+                      motion_rig: 'floating_hover',
+                      cultural_motif: ['cyber_mecha'],
+                      composition_geometry: 'asymmetric_dynamic',
+                      silhouette_anchor: 'oversized_weapon',
+                      vibe: 'fierce_agile',
+                      traits: {
+                        body_proportion: 'compact_sd_warrior',
+                        weapon_system: 'quad_x_cannon_arsenal',
+                        back_structure: 'wings_mecha_prism_shards',
+                        palette_mode: 'dual_hot_cold_contrast',
+                      },
+                      suggested_new_traits: [
+                        {
+                          category: 'weapon_system',
+                          id: 'hover_rail_turrets',
+                          label: 'Ụ Pháo Ray Nổi',
+                          group: 'Đa vũ khí & Giàn pháo',
+                          prompt: 'autonomous twin-barrel railgun turrets hovering behind the shoulders',
+                        },
+                      ],
+                      attack_style: 'ranged',
+                      suggested_pet_id: 'fire_x_cannon_sd',
+                      suggested_pet_name: 'Chiến Binh Tứ Pháo X',
+                      seed: 'Chiến binh SD giáp bạc điều khiển giàn 4 trọng pháo xếp chữ X song cực nóng lạnh.',
+                      analysis_notes: 'Tỷ lệ SD 3 đầu + 4 pháo chữ X.',
+                    }),
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'content-type': 'application/json' } },
+      )) as typeof fetch;
+
+    const res = await deconstructReferenceImage(
+      {
+        imageBase64: ONE_BY_ONE_PNG_BASE64,
+        mimeType: 'image/png',
+        currentWingRatio: 26,
+      },
+      { GEMINI_API_KEY: 'test-gemini-key' },
+      traitFetch,
+    );
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.axes.traits?.body_proportion).toBe('compact_sd_warrior');
+      expect(res.axes.traits?.weapon_system).toBe('quad_x_cannon_arsenal');
+      expect(res.axes.traits?.back_structure).toBe('none_clean_silhouette');
+      expect(res.suggestedNewTraits).toHaveLength(1);
+      expect(res.suggestedNewTraits?.[0]?.id).toBe('hover_rail_turrets');
+    }
+  });
 });

@@ -1,5 +1,6 @@
 import { requireOperatorAuth } from '../../../../../server/admin-auth';
 import { assertLocalAssetMode, jsonNoStore } from '../../../../../server/asset-mode';
+import { findRepoRoot, readPetTraitRegistry } from '../../../../../server/local-studio';
 import {
   deconstructReferenceImage,
   type DeconstructReferenceInput,
@@ -24,6 +25,12 @@ export async function POST(request: Request): Promise<Response> {
     );
   }
 
-  const result = await deconstructReferenceImage(body ?? {});
+  const traitRegistry = await readPetTraitRegistry(findRepoRoot()).catch(() => undefined);
+  const result = await deconstructReferenceImage(
+    body ?? {},
+    process.env,
+    fetch,
+    traitRegistry,
+  );
   return jsonNoStore(result, result.ok ? 200 : result.status);
 }

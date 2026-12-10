@@ -82,4 +82,39 @@ describe('pet-draft helpers (Pet Studio)', () => {
     expect(buildAutoSyncedSeed(DEFAULT_PET_DRAFT.axes)).toContain('Thần Thú / Linh Điểu / Côn Trùng');
     expect(buildAutoSyncedSeed(DEFAULT_PET_DRAFT.axes)).toContain('Càng lưỡi liềm ngoại cỡ');
   });
+
+  it('hydrates and compiles orthogonal traits including SD Quad-Cannon X-Arsenal cleanly', () => {
+    const compiled = compilePetPrompts(
+      {
+        element: 'fire',
+        tier: 'mega_s',
+        material: 'mecha',
+        entity_archetype: 'humanoid_avatar',
+        motion_rig: 'floating_hover',
+        cultural_motif: ['cyber_mecha'],
+        composition_geometry: 'asymmetric_dynamic',
+        silhouette_anchor: 'oversized_weapon',
+        vibe: 'fierce_agile',
+        traits: {
+          body_proportion: 'compact_sd_warrior',
+          weapon_system: 'quad_x_cannon_arsenal',
+          back_structure: 'mecha_thruster_backpack',
+          palette_mode: 'dual_hot_cold_contrast',
+        },
+        seed: 'Chiến binh SD 4 trọng pháo chữ X',
+      },
+      { petId: 'fire_x_arsenal_mega_s', petName: 'Chiến Binh Tứ Pháo X', attackStyle: 'ranged' },
+    );
+
+    const hydrated = hydratePetDraftFromBlueprint(compiled.blueprintDraft, 'fire_x_arsenal_mega_s');
+    expect(hydrated.axes.traits?.body_proportion).toBe('compact_sd_warrior');
+    expect(hydrated.axes.traits?.weapon_system).toBe('quad_x_cannon_arsenal');
+
+    const recompiled = compileDraftSafe(hydrated);
+    expect(recompiled.error).toBeNull();
+    expect(recompiled.bundle?.hasWings).toBe(false);
+    expect(recompiled.bundle?.prompts['01_concept.txt']).toContain('2.5-3.5 head');
+    expect(recompiled.bundle?.prompts['01_concept.txt']).toContain('NO WINGS');
+    expect(recompiled.bundle?.prompts['01_concept.txt']).not.toContain('no chibi');
+  });
 });

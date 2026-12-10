@@ -34,20 +34,29 @@ import {
   type CompiledPromptBundle,
   type ExpressionStyle,
   type PetDesignAxes,
+  type PetTraitRegistry,
   type PoseArchetype,
+  type TraitCategory,
+  type TraitEntry,
 } from '@aetheria/pet-prompt-compiler';
 import { FANTASY_PRESETS, PROMPT_FILES, type QuickFantasyPreset } from '../constants';
 import type { PetDraftState } from '../helpers/pet-draft';
 import { useReferenceDeconstructor } from '../hooks/use-reference-deconstructor';
 import ReferenceDeconstructorPanel from './reference-deconstructor-panel';
+import TraitLibrarySection from './trait-library-section';
 
 export interface ConceptTabProps {
   busy: boolean;
   wingRatioPercent: number;
+  traitRegistry: PetTraitRegistry;
   draft: PetDraftState;
   displayedCompiled: CompiledPromptBundle | null;
   compileError: string | null;
   onUpdateAxes: (patch: Partial<PetDesignAxes>) => void;
+  onSelectTrait: (category: TraitCategory, traitId: string | undefined) => void;
+  onRandomizeTraits: () => void;
+  onClearTraits: () => void;
+  onSaveCustomTrait: (category: TraitCategory, entry: TraitEntry) => Promise<boolean>;
   onUpdateMeta: (
     patch: Partial<
       Pick<PetDraftState, 'petId' | 'petName' | 'attackStyle' | 'skillName' | 'skillDescription'>
@@ -70,10 +79,15 @@ export interface ConceptTabProps {
 export default function ConceptTab({
   busy,
   wingRatioPercent,
+  traitRegistry,
   draft,
   displayedCompiled,
   compileError,
   onUpdateAxes,
+  onSelectTrait,
+  onRandomizeTraits,
+  onClearTraits,
+  onSaveCustomTrait,
   onUpdateMeta,
   onToggleMotif,
   onApplyPreset,
@@ -156,6 +170,9 @@ export default function ConceptTab({
               onDragActiveChange={deconstructor.setRefDragActive}
               refErrorMessage={deconstructor.refErrorMessage}
               refAnalysisMessage={deconstructor.refAnalysisMessage}
+              suggestedNewTraits={deconstructor.suggestedNewTraits}
+              onAcceptSuggestedTrait={onSaveCustomTrait}
+              onDismissSuggestedTrait={deconstructor.dismissSuggestedTrait}
               onSelectFile={deconstructor.handleSelectReferenceFile}
               onDeconstruct={deconstructor.handleDeconstructReference}
             />
@@ -485,6 +502,16 @@ export default function ConceptTab({
           </div>
         </section>
 
+        <TraitLibrarySection
+          busy={busy}
+          traitRegistry={traitRegistry}
+          selectedTraits={axes.traits}
+          onSelectTrait={onSelectTrait}
+          onRandomizeTraits={onRandomizeTraits}
+          onClearTraits={onClearTraits}
+          onSaveCustomTrait={onSaveCustomTrait}
+        />
+
         {/* SECTION 4: CREATIVE SEED & SKILL CARD */}
         <section className="studio-section">
           <div className="studio-section-header">
@@ -564,6 +591,12 @@ export default function ConceptTab({
             <span className="live-tag">{MOTION_RIG_SPECS[axes.motion_rig].label}</span>
             <span className="live-tag">{axes.cultural_motif.join(' + ')}</span>
             <span className="live-tag">{VIBE_SPECS[axes.vibe].label}</span>
+            {axes.traits?.body_proportion ? (
+              <span className="live-tag">{axes.traits.body_proportion}</span>
+            ) : null}
+            {axes.traits?.weapon_system ? (
+              <span className="live-tag">{axes.traits.weapon_system}</span>
+            ) : null}
           </div>
 
           {compileError ? (

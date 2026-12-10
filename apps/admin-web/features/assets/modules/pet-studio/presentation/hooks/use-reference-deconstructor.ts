@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import type { PetDesignAxes } from '@aetheria/pet-prompt-compiler';
+import type { PetDesignAxes, SuggestedNewTrait } from '@aetheria/pet-prompt-compiler';
 import { useAdminSession } from '../../../../../operations/modules/shell/presentation/admin-session-context';
 import { readFileAsDataUrl } from '../helpers/pet-draft';
 
@@ -28,6 +28,7 @@ export function useReferenceDeconstructor({
   const [refDragActive, setRefDragActive] = useState(false);
   const [refAnalysisMessage, setRefAnalysisMessage] = useState('');
   const [refErrorMessage, setRefErrorMessage] = useState('');
+  const [suggestedNewTraits, setSuggestedNewTraits] = useState<SuggestedNewTrait[]>([]);
 
   const handleSelectReferenceFile = useCallback(async (file: File | null) => {
     if (!file) return;
@@ -41,6 +42,7 @@ export function useReferenceDeconstructor({
     setRefFileName(file.name);
     setRefErrorMessage('');
     setRefAnalysisMessage('');
+    setSuggestedNewTraits([]);
   }, []);
 
   const handleDeconstructReference = useCallback(async () => {
@@ -52,6 +54,7 @@ export function useReferenceDeconstructor({
     setDeconstructing(true);
     setRefErrorMessage('');
     setRefAnalysisMessage('');
+    setSuggestedNewTraits([]);
     try {
       const res = await fetch('/api/admin/pet-studio/deconstruct-reference', {
         method: 'POST',
@@ -78,6 +81,7 @@ export function useReferenceDeconstructor({
         suggestedPetName?: string;
         analysisNotes?: string;
         ipSafetyNotice?: string;
+        suggestedNewTraits?: SuggestedNewTrait[];
       };
       if (!res.ok || !data.ok || !data.axes) {
         const msg = data.message ?? `Reference Deconstructor báo lỗi (${res.status})`;
@@ -91,6 +95,7 @@ export function useReferenceDeconstructor({
         petName: data.suggestedPetName,
         attackStyle: data.attackStyle,
       });
+      setSuggestedNewTraits(Array.isArray(data.suggestedNewTraits) ? data.suggestedNewTraits : []);
       const summary = `${data.ipSafetyNotice ?? ''} [${data.provider}/${data.model}] ${data.analysisNotes ?? ''}`.trim();
       setRefAnalysisMessage(summary);
       setNotice(summary);
@@ -111,6 +116,12 @@ export function useReferenceDeconstructor({
     wingRatioPercent,
   ]);
 
+  const dismissSuggestedTrait = useCallback((category: string, id: string) => {
+    setSuggestedNewTraits((prev) =>
+      prev.filter((item) => !(item.category === category && item.id === id)),
+    );
+  }, []);
+
   return {
     showDeconstructor,
     setShowDeconstructor,
@@ -123,6 +134,8 @@ export function useReferenceDeconstructor({
     setRefDragActive,
     refAnalysisMessage,
     refErrorMessage,
+    suggestedNewTraits,
+    dismissSuggestedTrait,
     handleSelectReferenceFile,
     handleDeconstructReference,
   };

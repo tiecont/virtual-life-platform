@@ -203,6 +203,7 @@ export interface PetBlueprintV32 {
       vibe: string;
       has_wings: boolean;
       seed: string;
+      traits?: Record<string, string>;
     };
     attack_style: 'melee' | 'ranged';
     scale_ratio: number;

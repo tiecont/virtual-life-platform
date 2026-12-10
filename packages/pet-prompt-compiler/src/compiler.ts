@@ -32,6 +32,15 @@ import {
   lookupElementMaterialBlend,
 } from './matrices';
 import {
+  DEFAULT_TRAIT_REGISTRY,
+  TRAIT_CATEGORIES,
+  findTrait,
+  randomizeTraitBundle,
+  traitHasWings,
+  type PetDesignTraitsSelection,
+  type PetTraitRegistry,
+} from './traits';
+import {
   ANCHOR_FORMS,
   EXPRESSION_STYLES,
   POSE_ARCHETYPES,
@@ -151,6 +160,20 @@ export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes
     anchor_form = input.anchor_form;
   }
 
+  let traits: PetDesignTraitsSelection | undefined;
+  if (input.traits && typeof input.traits === 'object') {
+    const cleaned: PetDesignTraitsSelection = {};
+    for (const category of TRAIT_CATEGORIES) {
+      const val = input.traits[category];
+      if (typeof val === 'string' && val.trim().length > 0) {
+        cleaned[category] = val.trim().toLowerCase();
+      }
+    }
+    if (Object.keys(cleaned).length > 0) {
+      traits = cleaned;
+    }
+  }
+
   return {
     element: input.element,
     tier: input.tier,
@@ -164,6 +187,7 @@ export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes
     vibe: input.vibe,
     ...(pose_archetype ? { pose_archetype } : {}),
     ...(expression ? { expression } : {}),
+    ...(traits ? { traits } : {}),
     seed: input.seed,
     ...(input.body_plan ? { body_plan: input.body_plan } : {}),
   };
@@ -245,17 +269,36 @@ export function resolvePoseArchetype(axes: PetDesignAxes): PoseArchetype {
  * - Injects `no chibi` when `tier !== 'common_1'`
  * - Restricts giant galaxy halo rings for `common_1..3` and `S`
  */
-export function buildDynamicNegative(input: PetDesignAxesInput): string {
+export function buildDynamicNegative(
+  input: PetDesignAxesInput,
+  traitRegistry: PetTraitRegistry = DEFAULT_TRAIT_REGISTRY,
+): string {
   const axes = normalizePetDesignAxes(input);
   const parts = [...BASE_NEGATIVE];
-  if (axes.silhouette_anchor !== 'winged_majesty') {
+  const hasWings = traitHasWings(traitRegistry, axes.traits, axes.silhouette_anchor);
+  const bodyPropTrait = findTrait(traitRegistry, 'body_proportion', axes.traits?.body_proportion);
+  const isCompactScale = bodyPropTrait?.compactScale === true;
+
+  if (!hasWings) {
     parts.push('NO WINGS', 'no feathered wings', 'no insect wings', 'no energy wings');
   }
-  if (axes.tier !== 'common_1') {
+  if (axes.tier !== 'common_1' && !isCompactScale) {
     parts.push('no chibi', 'no baby proportions', 'no oversized cute head', 'no cute round cartoon eyes');
   }
   if (['common_1', 'common_2', 'common_3', 'S'].includes(axes.tier)) {
     parts.push('no giant galaxy halo ring behind back', 'no excessive visual clutter');
+  }
+  if (axes.traits) {
+    for (const category of TRAIT_CATEGORIES) {
+      const trait = findTrait(traitRegistry, category, axes.traits[category]);
+      if (trait?.negative) {
+        for (const neg of trait.negative) {
+          if (!parts.includes(neg)) {
+            parts.push(neg);
+          }
+        }
+      }
+    }
   }
   return parts.join(', ');
 }
@@ -310,12 +353,28 @@ export function compilePetPrompts(
   const anchorSpec = SILHOUETTE_ANCHOR_SPECS[axes.silhouette_anchor];
   const vibeSpec = VIBE_SPECS[axes.vibe];
 
+  const registry = options.traitRegistry ?? DEFAULT_TRAIT_REGISTRY;
+  const traitSel = axes.traits;
+  const bodyPropTrait = findTrait(registry, 'body_proportion', traitSel?.body_proportion);
+  const speciesTrait = findTrait(registry, 'species_motif', traitSel?.species_motif);
+  const weaponTrait = findTrait(registry, 'weapon_system', traitSel?.weapon_system);
+  const backTrait = findTrait(registry, 'back_structure', traitSel?.back_structure);
+  const summonTrait = findTrait(registry, 'companion_summon', traitSel?.companion_summon);
+  const headgearTrait = findTrait(registry, 'headgear_crest', traitSel?.headgear_crest);
+  const outfitTrait = findTrait(registry, 'outfit_armor', traitSel?.outfit_armor);
+  const fxTrait = findTrait(registry, 'elemental_fx_motif', traitSel?.elemental_fx_motif);
+  const paletteTrait = findTrait(registry, 'palette_mode', traitSel?.palette_mode);
+  const poseTrait = findTrait(registry, 'pose_trait', traitSel?.pose_trait);
+  const exprTrait = findTrait(registry, 'expression_trait', traitSel?.expression_trait);
+  const subthemeTrait = findTrait(registry, 'style_subtheme', traitSel?.style_subtheme);
+  const hasWings = traitHasWings(registry, traitSel, axes.silhouette_anchor);
+
   const progressionType = isFixedLegendaryTier(axes.tier) ? 'fixed_legendary' : 'evolvable';
   const worldLock =
     axes.tier === 'common_1' ? WORLD_LOCK_V33_COMMON_1_LIGHT : WORLD_LOCK_V33_DARK;
   const tierBudgetSummary = TIER_BUDGET_SPECS[axes.tier];
   const elementMaterialBlend = lookupElementMaterialBlend(axes.element, axes.material);
-  const negativePrompt = buildDynamicNegative(axes);
+  const negativePrompt = buildDynamicNegative(axes, registry);
   const petName = options.petName?.trim() || `${petId}`;
   const attackStyle = options.attackStyle ?? 'melee';
   const skillId = options.skillId?.trim() || `${petId}_signature_skill`;
@@ -333,11 +392,20 @@ export function compilePetPrompts(
   const anchorFormSpec = axes.anchor_form ? ANCHOR_FORM_SPECS[axes.anchor_form] : null;
   const isCompactWrap = anchorFormSpec?.compactWrap === true;
 
+  const isSlenderHumanoidProportion =
+    !bodyPropTrait ||
+    bodyPropTrait.id === 'slender_epic_humanoid' ||
+    bodyPropTrait.id === 'mystic_doll_caster';
   const isZoomedHumanoid =
-    axes.entity_archetype === 'humanoid_avatar' && axes.tier !== 'common_1';
+    axes.entity_archetype === 'humanoid_avatar' &&
+    axes.tier !== 'common_1' &&
+    bodyPropTrait?.compactScale !== true &&
+    isSlenderHumanoidProportion;
+  const isExplicitlyArmed = Boolean(weaponTrait && weaponTrait.id !== 'unarmed_arcane');
   const isUnarmedRangedHumanoid =
     isZoomedHumanoid &&
     axes.silhouette_anchor !== 'oversized_weapon' &&
+    !isExplicitlyArmed &&
     attackStyle === 'ranged';
 
   const effectiveNegativePrompt = isUnarmedRangedHumanoid
@@ -356,32 +424,72 @@ export function compilePetPrompts(
     'special_fantasy',
   ].includes(axes.tier);
 
-  const silhouetteFocusLine = anchorFormSpec
-    ? `Silhouette Focus (${axes.silhouette_anchor} · ${axes.anchor_form}): ${anchorFormSpec.prompt} (bold graphic cel-vector shapes, crisp Big-Medium-Small contrast, strictly no symmetrical circular halo ring and no close-up portrait framing).`
-    : `Silhouette Focus: ${anchorSpec.prompt}.`;
+  const silhouetteFocusLine = backTrait
+    ? `Silhouette Focus (${backTrait.id}): ${backTrait.prompt} (crisp Big-Medium-Small contrast, balanced readable outer shape).`
+    : anchorFormSpec
+      ? `Silhouette Focus (${axes.silhouette_anchor} · ${axes.anchor_form}): ${anchorFormSpec.prompt} (bold graphic cel-vector shapes, crisp Big-Medium-Small contrast, strictly no symmetrical circular halo ring and no close-up portrait framing).`
+      : `Silhouette Focus: ${anchorSpec.prompt}.`;
 
-  const expressionLine =
-    axes.tier === 'common_1' && !axes.expression
+  const expressionLine = exprTrait
+    ? `Face & Expression (${exprTrait.id}): ${exprTrait.prompt}.`
+    : axes.tier === 'common_1' && !axes.expression
       ? `Face & Expression: expressive bright starter creature charm (${vibeSpec.prompt}).`
       : `Face & Expression (${resolvedExpression}): ${expressionSpec.prompt}.`;
+
+  const poseLine = poseTrait
+    ? `Pose & Body Language (${poseTrait.id}): ${poseTrait.prompt}.`
+    : `Pose & Body Language (${resolvedPose}): ${poseSpec.prompt}.`;
 
   const cameraScaleLine = isCompactWrap
     ? `Camera Scale Law: wide zoomed-out distant full-stage shot — render the slender humanoid figure SMALL in the center-lower middle (tiny head < 1/12 image height, full humanoid body only ~45-50% of canvas height, never filling 70%+ of canvas height) framed dramatically by colossal wrapping fantasy structures towering high above and enveloping cleanly around the figure${isUnarmedRangedHumanoid ? ' — strictly zero handheld weapon' : ''}.`
     : `Camera Scale Law: wide zoomed-out distant full-stage shot — render the slender humanoid figure SMALL in the center-lower middle (tiny head < 1/12 image height, full humanoid body only ~45-50% of canvas height, never filling 70%+ of canvas height) while colossal surrounding fantasy structures tower high above the head and explode 3.5-4x wider to both sides${isUnarmedRangedHumanoid ? ' — strictly zero handheld weapon' : ''}.`;
 
+  const compactFighterFramingLine = bodyPropTrait?.compactScale
+    ? 'Scale & Framing Law: full-body compact fantasy fighter framed completely inside the canvas with clean 15% breathing margin around both the armored core figure and surrounding weapon/prop silhouettes.'
+    : null;
+
+  const archetypeOrProportionLines = bodyPropTrait
+    ? [`Body Proportion & Anatomy (${bodyPropTrait.id}): ${bodyPropTrait.prompt}.`]
+    : [`Entity Archetype (${axes.entity_archetype}): ${archetypeSpec.prompt}.`];
+
   const conceptParts = [
     worldLock,
     `Subject: ${seedSubject}.`,
     `Element & Palette (${elementSpec.label}): ${elementSpec.palette}; motifs: ${elementSpec.motifs}.`,
+    ...(paletteTrait && paletteTrait.id !== 'element_signature'
+      ? [`Color Contrast Mode (${paletteTrait.id}): ${paletteTrait.prompt}.`]
+      : []),
     `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
-    `Entity Archetype (${axes.entity_archetype}): ${archetypeSpec.prompt}.`,
+    ...archetypeOrProportionLines,
+    ...(speciesTrait ? [`Species & Lineage Motif (${speciesTrait.id}): ${speciesTrait.prompt}.`] : []),
     `Motion Rig Posture (${axes.motion_rig}): ${rigSpec.prompt}.`,
-    `Pose & Body Language (${resolvedPose}): ${poseSpec.prompt}.`,
+    poseLine,
     expressionLine,
+    ...(headgearTrait && headgearTrait.id !== 'none_natural_hair'
+      ? [`Headgear & Crest (${headgearTrait.id}): ${headgearTrait.prompt}.`]
+      : []),
+    ...(outfitTrait ? [`Armor & Outfit (${outfitTrait.id}): ${outfitTrait.prompt}.`] : []),
+    ...(weaponTrait
+      ? [`Weapon & Equipment System (${weaponTrait.id}): ${weaponTrait.prompt}.`]
+      : []),
+    ...(backTrait ? [`Back Structure & Frame (${backTrait.id}): ${backTrait.prompt}.`] : []),
+    ...(summonTrait && summonTrait.id !== 'none_solo_entity'
+      ? [`Companion / Spectral Summon (${summonTrait.id}): ${summonTrait.prompt}.`]
+      : []),
+    ...(fxTrait && fxTrait.id !== 'none_clean_surface'
+      ? [`Elemental Surface & FX Motif (${fxTrait.id}): ${fxTrait.prompt}.`]
+      : []),
     `Cultural Motif Blend (${axes.cultural_motif.join(' + ')}): ${motifSpecs.map((s) => s.prompt).join(' fused with ')}.`,
+    ...(subthemeTrait && subthemeTrait.id !== 'none'
+      ? [`Aesthetic Sub-theme (${subthemeTrait.id}): ${subthemeTrait.prompt}.`]
+      : []),
     `Composition & Camera Geometry (${axes.composition_geometry}): ${compositionSpec.prompt}.`,
     silhouetteFocusLine,
-    ...(isZoomedHumanoid ? [cameraScaleLine] : []),
+    ...(isZoomedHumanoid
+      ? [cameraScaleLine]
+      : compactFighterFramingLine
+        ? [compactFighterFramingLine]
+        : []),
     `Tier Design Budget (${axes.tier}): ${tierBudgetSummary}.`,
     `Vibe & Atmosphere: ${vibeSpec.prompt}.`,
     `Negative constraints: ${effectiveNegativePrompt}.`,
@@ -465,8 +573,9 @@ export function compilePetPrompts(
         composition_geometry: axes.composition_geometry,
         silhouette_anchor: axes.silhouette_anchor,
         vibe: axes.vibe,
-        has_wings: anchorSpec.hasWings,
+        has_wings: hasWings,
         seed: axes.seed.trim() || petName,
+        ...(axes.traits ? { traits: axes.traits } : {}),
       },
       attack_style: attackStyle,
       scale_ratio: axes.tier === 'common_1' ? 0.78 : axes.tier === 'titan' ? 1.05 : 0.9,
@@ -625,7 +734,7 @@ export function compilePetPrompts(
   return {
     petId,
     progressionType,
-    hasWings: anchorSpec.hasWings,
+    hasWings,
     entityArchetype: axes.entity_archetype,
     motionRig: axes.motion_rig,
     culturalMotifs: [...axes.cultural_motif],
@@ -633,6 +742,7 @@ export function compilePetPrompts(
     poseArchetype: resolvedPose,
     expressionStyle: resolvedExpression,
     anchorForm: axes.anchor_form ?? null,
+    ...(axes.traits ? { appliedTraits: axes.traits } : {}),
     motionPreset: axes.motion_rig,
     tierBudgetSummary,
     elementMaterialBlend,
@@ -693,6 +803,7 @@ function pick<T>(items: readonly T[], rng: () => number): T {
 export function generateRandomMutation(
   currentWingRatio = 0,
   rng: () => number = Math.random,
+  traitRegistry: PetTraitRegistry = DEFAULT_TRAIT_REGISTRY,
 ): RandomMutationSuggestion {
   const effectiveRatioPercent =
     currentWingRatio > 0 && currentWingRatio < 1 ? currentWingRatio * 100 : currentWingRatio;
@@ -750,12 +861,65 @@ export function generateRandomMutation(
       : EXPRESSION_STYLES;
   const expression = pick(expressionPool, rng);
 
-  const archetypeLabel = ENTITY_ARCHETYPE_SPECS[entity_archetype].label;
+  const propPoolByArchetype: Record<EntityArchetype, readonly string[]> = {
+    humanoid_avatar: [
+      'slender_epic_humanoid',
+      'compact_sd_warrior',
+      'heroic_martial_avatar',
+      'colossal_armored_titan',
+      'mystic_doll_caster',
+      'chibi_mecha_frame',
+      'winged_centaur_hybrid',
+    ],
+    beast_mythic: [
+      'sleek_quadruped_beast',
+      'eastern_serpent_dragon',
+      'western_wyvern_drake',
+      'avian_mythic_phoenix',
+      'armored_insectoid',
+      'abyssal_leviathan',
+      'colossal_behemoth',
+      'arachnid_multi_limbed',
+    ],
+    elemental_cosmic: [
+      'legless_elemental_spirit',
+      'geometric_core_golem',
+      'amorphous_slime_wisp',
+      'floating_bust_colossus',
+    ],
+    living_relic: ['sentient_sacred_relic', 'geometric_core_golem'],
+    duo_swarm: ['commander_and_guardian', 'compact_sd_warrior'],
+  };
+
+  const traits = randomizeTraitBundle(
+    traitRegistry,
+    allowWings,
+    rng,
+    propPoolByArchetype[entity_archetype],
+    silhouette_anchor === 'winged_majesty',
+  );
+  const selectedBack =
+    findTrait(traitRegistry, 'back_structure', traits.back_structure) ??
+    traitRegistry.categories.back_structure[0];
+  const weaponTrait =
+    findTrait(traitRegistry, 'weapon_system', traits.weapon_system) ??
+    traitRegistry.categories.weapon_system[0];
+  const poseTrait =
+    findTrait(traitRegistry, 'pose_trait', traits.pose_trait) ??
+    traitRegistry.categories.pose_trait[0];
+  const exprTrait =
+    findTrait(traitRegistry, 'expression_trait', traits.expression_trait) ??
+    traitRegistry.categories.expression_trait[0];
+  const speciesTrait =
+    findTrait(traitRegistry, 'species_motif', traits.species_motif) ??
+    traitRegistry.categories.species_motif[0];
+  const bodyPropId = traits.body_proportion ?? 'compact_sd_warrior';
+
   const motifLabels = motifPair.map((m) => CULTURAL_MOTIF_SPECS[m].label).join(' × ');
-  const anchorLabel = ANCHOR_FORM_SPECS[anchor_form].label;
+  const anchorLabel = selectedBack.label;
   const compositionLabel = COMPOSITION_GEOMETRY_SPECS[composition_geometry].label;
-  const poseLabel = POSE_ARCHETYPE_SPECS[pose_archetype].label;
-  const expressionLabel = EXPRESSION_SPECS[expression].label;
+  const poseLabel = poseTrait.label;
+  const expressionLabel = exprTrait.label;
   const elementLabel = ELEMENT_SPECS[pair.element].label;
   const materialLabel = MATERIAL_SPECS[pair.material].label;
 
@@ -769,13 +933,14 @@ export function generateRandomMutation(
   const attackStyle: 'melee' | 'ranged' =
     entity_archetype === 'living_relic' ||
     entity_archetype === 'elemental_cosmic' ||
-    motion_rig === 'radiant_emblem'
+    motion_rig === 'radiant_emblem' ||
+    ['quad_x_cannon_arsenal', 'dual_heavy_cannons', 'astral_bow_greatbow', 'railgun_sniper_lance', 'grimoire_orbs_lantern', 'orbital_funnel_bits', 'guzheng_zither_strings', 'celestial_pipa_lute', 'floating_tarot_deck', 'orbital_laser_ring'].includes(weaponTrait.id)
       ? 'ranged'
       : 'melee';
 
-  const seed = `Dị biến ${pair.noun}: thực thể thuộc nhóm ${archetypeLabel} (${materialLabel} hệ ${elementLabel}), dáng ${poseLabel}, thần thái ${expressionLabel}, phối đối lập giữa ${motifLabels}, bố cục ${compositionLabel} và hình thái ${anchorLabel}.`;
+  const seed = `Dị biến ${pair.noun}: chủng loài ${speciesTrait.label}, hệ ${elementLabel} (${materialLabel}), vũ khí ${weaponTrait.label}, dáng ${poseLabel}, thần thái ${expressionLabel}, phối đối lập giữa ${motifLabels}, bố cục ${compositionLabel} và khung ${anchorLabel}.`;
   const skillName = `Dị Biến ${elementLabel} Ấn`;
-  const skillDescription = `Kích hoạt ${skillName} với ${anchorLabel}, bùng nổ ${elementLabel} theo phong cách ${motifLabels}.`;
+  const skillDescription = `Kích hoạt ${skillName} với ${weaponTrait.label} & ${anchorLabel}, bùng nổ ${elementLabel} theo phong cách ${motifLabels}.`;
 
   const axes: PetDesignAxes = {
     element: pair.element,
@@ -790,6 +955,7 @@ export function generateRandomMutation(
     vibe,
     pose_archetype,
     expression,
+    traits,
     seed,
   };
 
@@ -800,6 +966,6 @@ export function generateRandomMutation(
     attackStyle,
     skillName,
     skillDescription,
-    mutationRationale: `Phối đối lập [${motifLabels}] + [${archetypeLabel}/${motion_rig}/${poseLabel}/${expressionLabel}] (${allowWings ? 'Wing Quota an toàn' : 'Đã khóa không cánh do Wing Quota >= 25%'})`,
+    mutationRationale: `Phối đối lập [${motifLabels}] + [${bodyPropId} / ${speciesTrait.id} / ${weaponTrait.id} / ${selectedBack.id}] (${allowWings ? 'Wing Quota an toàn' : 'Đã khóa không cánh do Wing Quota >= 25%'})`,
   };
 }
