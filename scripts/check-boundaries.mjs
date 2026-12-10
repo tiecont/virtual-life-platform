@@ -24,8 +24,13 @@ export function assertImportAllowed(from, specifier, root) {
     const targetPackage = specifier.split('/')[1];
     const publicGameStyles=specifier==='@aetheria/game-client/styles.css'&&(path.startsWith('apps/portal-web/')||path.startsWith('apps/mobile/'));
     const publicUi = path.startsWith('apps/admin-web/') && ['@aetheria/ui/tokens.css','@aetheria/ui/components.css'].includes(specifier);
+    const publicPetRig = specifier === '@aetheria/pet-layer-rig' && (
+      path.startsWith('apps/pokiwar-web/src/') ||
+      path.startsWith('apps/admin-web/features/assets/modules/pet-studio/') ||
+      /^apps\/admin-web\/server\/pet-rig-intake(?:\.unit\.test)?\.ts$/.test(path)
+    );
     if (layer === 'packages' && worldPackages.includes(targetPackage) && !path.startsWith('packages/'+targetPackage+'/')) throw new Error(`Shared package imports world implementation: ${path}`);
-    if (['apps', 'packages', 'worlds'].includes(layer) && !['contracts', 'boardgame-core', 'world-sdk', 'pixi-scene', 'scene3d', 'focus-ui', 'game-client', 'client-sdk', 'config', 'asset-manifest-core', 'pet-prompt-compiler', ...worldPackages].includes(targetPackage) && !publicUi) {
+    if (['apps', 'packages', 'worlds'].includes(layer) && !['contracts', 'boardgame-core', 'world-sdk', 'pixi-scene', 'scene3d', 'focus-ui', 'game-client', 'client-sdk', 'config', 'asset-manifest-core', 'pet-prompt-compiler', ...worldPackages].includes(targetPackage) && !publicUi && !publicPetRig) {
       throw new Error(`Forbidden workspace package: ${path} → ${specifier}`);
     }
     if (path.startsWith('packages/contracts/') && targetPackage !== 'config') throw new Error(`Contracts must not import SDK/apps: ${specifier}`);

@@ -7,6 +7,7 @@ import type { AdminAssetMode } from '../../../../../server/asset-mode';
 import BlueprintTab from './components/blueprint-tab';
 import ConceptTab from './components/concept-tab';
 import IntakeTab from './components/intake-tab';
+import LayerRigTools from './components/layer-rig-tools';
 import PublishTab from './components/publish-tab';
 import { STUDIO_STEPS, type StudioTab } from './constants';
 import { useAudioIntakePreview } from './hooks/use-audio-intake-preview';
@@ -204,6 +205,19 @@ export default function PetStudio({
               onSaveBlueprint={() => workspace.handleSaveIntakeFiles(false)}
             />
           ) : null}
+
+          <LayerRigTools
+            key={selectedPetKey || blueprint?.pet.id || draft.petId}
+            tab={activeTab}
+            petKey={blueprint?.pet.id || selectedPetKey}
+            pet={{ name: petDisplayName, element: draft.axes.element, description: draft.axes.seed ?? '' }}
+            sourceUrl={corePreviewUrl}
+            busy={busy}
+            allowWings={draft.axes.silhouette_anchor === 'winged_majesty'}
+            hasSaved={Boolean(blueprint?.rendering.layer_rig)}
+            canSave={Boolean(blueprintCheck?.valid || displayedCompiled)}
+            onSave={(bundle) => workspace.handleSaveIntakeFiles(false, bundle)}
+          />
 
           {activeTab === 'publish' ? (
             <PublishTab

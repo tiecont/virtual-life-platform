@@ -86,7 +86,8 @@ export function hydratePetDraftFromBlueprint(
   blueprint: PetBlueprintV33,
   assetKey: string,
 ): PetDraftState {
-  const rawAxes = blueprint.pet.design_axes as unknown as Record<string, unknown>;
+  const designAxes = blueprint.pet.design_axes;
+  const rawAxes = (designAxes ?? {}) as Record<string, unknown>;
   const silhouetteAnchor: SilhouetteAnchor = narrowEnum(
     rawAxes.silhouette_anchor,
     SILHOUETTE_ANCHORS,
@@ -111,14 +112,14 @@ export function hydratePetDraftFromBlueprint(
   }
 
   const normalizedAxes = normalizePetDesignAxes({
-    element: blueprint.pet.design_axes.element,
-    tier: blueprint.pet.design_axes.tier,
+    element: designAxes?.element ?? blueprint.pet.element,
+    tier: designAxes?.tier ?? blueprint.pet.tier,
     material: narrowEnum<DesignMaterial>(rawAxes.material, DESIGN_MATERIALS, 'crystal'),
-    entity_archetype: blueprint.pet.design_axes.entity_archetype,
+    entity_archetype: designAxes?.entity_archetype,
     motion_rig:
-      blueprint.pet.design_axes.motion_rig ?? blueprint.choreography.motion_rig,
-    cultural_motif: blueprint.pet.design_axes.cultural_motif,
-    composition_geometry: blueprint.pet.design_axes.composition_geometry,
+      designAxes?.motion_rig ?? blueprint.choreography.motion_rig,
+    cultural_motif: designAxes?.cultural_motif,
+    composition_geometry: designAxes?.composition_geometry,
     body_plan: narrowOptionalEnum<BodyPlan>(rawAxes.body_plan, BODY_PLANS),
     silhouette_anchor: silhouetteAnchor,
     anchor_form: validAnchorForm,
@@ -126,7 +127,7 @@ export function hydratePetDraftFromBlueprint(
     pose_archetype: narrowOptionalEnum<PoseArchetype>(rawAxes.pose_archetype, POSE_ARCHETYPES),
     expression: narrowOptionalEnum<ExpressionStyle>(rawAxes.expression, EXPRESSION_STYLES),
     ...(Object.keys(parsedTraits).length > 0 ? { traits: parsedTraits } : {}),
-    seed: blueprint.pet.design_axes.seed,
+    seed: designAxes?.seed,
   });
 
   const firstSkill = blueprint.skill_cards?.[0];
@@ -142,7 +143,7 @@ export function hydratePetDraftFromBlueprint(
     axes: normalizedAxes,
     petId: assetKey,
     petName: blueprint.pet.name,
-    attackStyle: blueprint.pet.attack_style,
+    attackStyle: blueprint.pet.attack_style === 'ranged' ? 'ranged' : 'melee',
     skillName,
     skillDescription,
     seedAutoSynced: false,

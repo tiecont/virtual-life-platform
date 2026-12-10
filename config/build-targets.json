@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "174289c460eb5a934365ff0003bf70295671b77325cbdf04941dc5ab78306447",
+  "lockSha256": "233de5f2587d968f85a629f8fab50fe253b58e960fa31fccfcf077be816a59f8",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -43,6 +43,7 @@
   "buildOrder": [
     "@aetheria/asset-manifest-core",
     "@aetheria/contracts",
+    "@aetheria/pet-layer-rig",
     "@aetheria/pet-prompt-compiler",
     "@aetheria/admin-web",
     "@aetheria/boardgame-core",
@@ -60,7 +61,6 @@
     "@aetheria/mobile",
     "@aetheria/native-protocol",
     "@aetheria/park-world",
-    "@aetheria/pet-layer-rig",
     "@aetheria/restaurant-world",
     "@aetheria/platform-api",
     "@aetheria/portal-web",
@@ -77,6 +77,7 @@
       "dependencies": [
         "@aetheria/asset-manifest-core",
         "@aetheria/contracts",
+        "@aetheria/pet-layer-rig",
         "@aetheria/pet-prompt-compiler",
         "@aetheria/ui"
       ],
@@ -89,6 +90,7 @@
       ],
       "externalPins": {
         "dependencies": {
+          "fflate": "0.8.3",
           "next": "16.4.6",
           "react": "19.3.1",
           "react-dom": "19.3.1",
@@ -655,7 +657,9 @@
         "peerDependencies": {},
         "optionalDependencies": {}
       },
-      "applicationConsumers": []
+      "applicationConsumers": [
+        "@aetheria/admin-web"
+      ]
     },
     {
       "name": "@aetheria/pet-prompt-compiler",
