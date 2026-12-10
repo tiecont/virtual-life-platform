@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "478cd914ef49edcc79c3ccbcebc6394575c791c2cd7949621446381c8daed8c3",
+  "lockSha256": "2854139dcf60c660a07f60685dbc4e4401999e867a529201da342875d42bd65f",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -962,6 +962,7 @@
       ],
       "externalPins": {
         "dependencies": {
+          "pixi-filters": "6.1.5",
           "pixi.js": "8.22.0"
         },
         "devDependencies": {

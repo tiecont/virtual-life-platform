@@ -1,7 +1,7 @@
 import { Graphics } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
 import { coords, elementHue, gems, label, PET_X, PET_Y, TILE, W } from './paint'
-import { drawElementActionChannel, drawElementImpact, drawStatusAura } from './vfx'
+import { drawElementActionChannel, drawElementImpact, drawStatusAura, elementGlow, impactShader, ShaderVfx } from './vfx'
 import { wait, type Playback } from '../combat/timing'
 import { resourceFlights } from '../combat/resource-flight'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
@@ -20,6 +20,7 @@ interface CueHud {
 }
 export class Cues {
   private attackElement: Element | null = null
+  readonly shaders = new ShaderVfx()
   constructor(
     private readonly arena: Arena,
     private readonly hud: CueHud,
@@ -110,8 +111,14 @@ export class Cues {
         const aura = new Graphics()
         aura.position.set(PET_X[event.target], PET_Y - 6)
         this.arena.effects.addChild(aura)
-        await animate(p.ms(t.energy_orb.bar_flash_ms * 2), (q) => drawStatusAura(aura, event.kind, q))
-        aura.destroy()
+        const hue = elementHue[this.arena.rigs[event.target].spec.element]
+        try {
+          await this.shaders.during(aura, () => elementGlow(hue), () =>
+            animate(p.ms(t.energy_orb.bar_flash_ms * 2), (q) => drawStatusAura(aura, event.kind, q)),
+          )
+        } finally {
+          aura.destroy()
+        }
         return
       }
       case 'turn_started':
@@ -294,36 +301,39 @@ export class Cues {
     const hue = event.element ? elementHue[event.element] : 0xffe0b0
     const motion = new Graphics()
     this.arena.effects.addChild(motion)
-    await animate(p.ms(beat.windup_ms), (q) => {
-      pet.x = home - direction * 12 * q
-      pet.scale.set(1 + q * 0.1, 1 - q * 0.12)
-      rig.applyPose(event.action_kind === 'sword_strike' ? 'attack' : 'cast', q * 0.25)
-      this.arena.pieces.alpha = 1 - 0.65 * q
-      motion.clear().ellipse(pet.x, PET_Y + 43, 22 + q * 19, 7 + q * 4)
-        .stroke({ color: hue, width: 2, alpha: q * 0.8 })
-    })
-    if (event.action_kind === 'sword_strike') {
-      await animate(p.ms(beat.lunge_ms), (q) => {
-        pet.x = home - direction * 12 + direction * (beat.lunge_distance_px + 12) * easeOut(q)
-        pet.y = PET_Y - Math.sin(q * Math.PI) * 19
-        pet.scale.set(1.1 - q * 0.1, 0.88 + q * 0.12)
-        rig.applyPose('attack', 0.25 + q * 0.75)
-        motion.clear().moveTo(home - direction * 33, PET_Y + 21)
-          .quadraticCurveTo(pet.x - direction * 43, pet.y - 12, pet.x + direction * 43, pet.y - 8)
-          .stroke({ color: hue, width: 6, alpha: Math.sin(q * Math.PI) * 0.75 })
+    try {
+      await animate(p.ms(beat.windup_ms), (q) => {
+        pet.x = home - direction * 12 * q
+        pet.scale.set(1 + q * 0.1, 1 - q * 0.12)
+        rig.applyPose(event.action_kind === 'sword_strike' ? 'attack' : 'cast', q * 0.25)
+        this.arena.pieces.alpha = 1 - 0.65 * q
+        motion.clear().ellipse(pet.x, PET_Y + 43, 22 + q * 19, 7 + q * 4)
+          .stroke({ color: hue, width: 2, alpha: q * 0.8 })
       })
-    } else {
-      await animate(p.ms(beat.cast_pose_ms), (q) => {
-        pet.x = home - direction * 12 * (1 - q)
-        pet.y = PET_Y - 22 * easeOut(q)
-        pet.scale.set(1, 0.88 + q * 0.25)
-        rig.applyPose('cast', 0.25 + q * 0.75)
-        const handX = pet.x + direction * 45
-        const handY = pet.y - 10
-        drawElementActionChannel(motion, event.element, handX, handY, PET_X[event.target], PET_Y - 8, q, hue)
-      })
+      if (event.action_kind === 'sword_strike') {
+        await animate(p.ms(beat.lunge_ms), (q) => {
+          pet.x = home - direction * 12 + direction * (beat.lunge_distance_px + 12) * easeOut(q)
+          pet.y = PET_Y - Math.sin(q * Math.PI) * 19
+          pet.scale.set(1.1 - q * 0.1, 0.88 + q * 0.12)
+          rig.applyPose('attack', 0.25 + q * 0.75)
+          motion.clear().moveTo(home - direction * 33, PET_Y + 21)
+            .quadraticCurveTo(pet.x - direction * 43, pet.y - 12, pet.x + direction * 43, pet.y - 8)
+            .stroke({ color: hue, width: 6, alpha: Math.sin(q * Math.PI) * 0.75 })
+        })
+      } else {
+        await this.shaders.during(motion, () => elementGlow(hue), () => animate(p.ms(beat.cast_pose_ms), (q) => {
+          pet.x = home - direction * 12 * (1 - q)
+          pet.y = PET_Y - 22 * easeOut(q)
+          pet.scale.set(1, 0.88 + q * 0.25)
+          rig.applyPose('cast', 0.25 + q * 0.75)
+          const handX = pet.x + direction * 45
+          const handY = pet.y - 10
+          drawElementActionChannel(motion, event.element, handX, handY, PET_X[event.target], PET_Y - 8, q, hue)
+        }))
+      }
+    } finally {
+      motion.destroy()
     }
-    motion.destroy()
   }
 
   private async impact(event: EventOf<'damage_impact'>, p: Playback) {
@@ -334,53 +344,53 @@ export class Cues {
     flash.position.copyFrom(point)
     flash.circle(0, 0, 19).fill({ color: 0xffffff, alpha: 0.9 })
     this.arena.effects.addChild(flash)
-    this.arena.frozen = true
-    const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice
-    void this.audio.playClipOrCue(hitClip, 'hit', p.settings)
-    this.hud.update(event)
-    await wait(p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`]))
-    this.arena.frozen = false
-    const source = this.arena.pets[event.actor]
-    const sourceRig = this.arena.rigs[event.actor]
-    const origin = { x: source.x, y: source.y }
-    const target = this.arena.pets[event.target]
-    const targetRig = this.arena.rigs[event.target]
-    const targetHome = PET_X[event.target]
-    const recoil = event.target === 'player' ? -1 : 1
-    const amplitude = impact[`shake_px_${event.hit_stop_tier}`]
-    const vfx = Math.max(impact.hit_flash_ms, impact.vfx_linger_ms)
-    await Promise.all([
-      animate(p.ms(vfx), (q) => {
-        const flare = Math.max(0, 1 - (q * vfx) / Math.max(1, impact.hit_flash_ms))
-        drawElementImpact(
-          flash,
-          this.attackElement,
-          q,
-          flare,
-          hue,
-          origin.x - point.x,
-          origin.y - point.y + 6,
-        )
-      }),
-      animate(p.ms(impact.screen_shake_ms), (q) => {
-        this.arena.world.x = Math.sin(q * 33) * amplitude * (1 - q)
-        target.x = targetHome + recoil * Math.sin(q * Math.PI) * (5 + amplitude * 0.6)
-        targetRig.applyPose('hit', q)
-      }),
-      animate(p.ms(pet_action.recover_ms), (q) => {
-        source.position.set(
-          origin.x + (PET_X[event.actor] - origin.x) * easeOut(q),
-          origin.y + (PET_Y - origin.y) * easeOut(q),
-        )
-        source.scale.y += (1 - source.scale.y) * q
-        this.arena.pieces.alpha = 0.35 + 0.65 * q
-      }),
-      ...(event.hp_damage ? [this.floatNumber(point.x, point.y - 16, `-${event.hp_damage}`, 0xff8e82, p.ms(impact.damage_number_pop_ms))] : []),
-      ...(event.shield_absorbed ? [this.floatNumber(point.x + 38, point.y + 14, `Khiên ${event.shield_absorbed}`, 0xffdf9e, p.ms(impact.damage_number_pop_ms))] : []),
-    ])
-    sourceRig.resetAfterTurn()
-    targetRig.resetAfterTurn()
-    flash.destroy()
+    try {
+      this.arena.frozen = true
+      const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice
+      void this.audio.playClipOrCue(hitClip, 'hit', p.settings)
+      this.hud.update(event)
+      await wait(p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`]))
+      this.arena.frozen = false
+      const source = this.arena.pets[event.actor]
+      const sourceRig = this.arena.rigs[event.actor]
+      const origin = { x: source.x, y: source.y }
+      const target = this.arena.pets[event.target]
+      const targetRig = this.arena.rigs[event.target]
+      const targetHome = PET_X[event.target]
+      const recoil = event.target === 'player' ? -1 : 1
+      const amplitude = impact[`shake_px_${event.hit_stop_tier}`]
+      const vfx = Math.max(impact.hit_flash_ms, impact.vfx_linger_ms)
+      const shaderDuration = Math.min(impact.hit_flash_ms, 130)
+      await Promise.all([
+        this.shaders.during(flash, () => shaderDuration > 0 ? impactShader(event) : undefined,
+          (release) => animate(p.ms(vfx), (q) => {
+            const elapsed = q * vfx
+            if (elapsed >= shaderDuration) release()
+            const flare = Math.max(0, 1 - elapsed / Math.max(1, impact.hit_flash_ms))
+            drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
+          })),
+        animate(p.ms(impact.screen_shake_ms), (q) => {
+          this.arena.world.x = Math.sin(q * 33) * amplitude * (1 - q)
+          target.x = targetHome + recoil * Math.sin(q * Math.PI) * (5 + amplitude * 0.6)
+          targetRig.applyPose('hit', q)
+        }),
+        animate(p.ms(pet_action.recover_ms), (q) => {
+          source.position.set(
+            origin.x + (PET_X[event.actor] - origin.x) * easeOut(q),
+            origin.y + (PET_Y - origin.y) * easeOut(q),
+          )
+          source.scale.y += (1 - source.scale.y) * q
+          this.arena.pieces.alpha = 0.35 + 0.65 * q
+        }),
+        ...(event.hp_damage ? [this.floatNumber(point.x, point.y - 16, `-${event.hp_damage}`, 0xff8e82, p.ms(impact.damage_number_pop_ms))] : []),
+        ...(event.shield_absorbed ? [this.floatNumber(point.x + 38, point.y + 14, `Khiên ${event.shield_absorbed}`, 0xffdf9e, p.ms(impact.damage_number_pop_ms))] : []),
+      ])
+      sourceRig.resetAfterTurn()
+      targetRig.resetAfterTurn()
+    } finally {
+      this.arena.frozen = false
+      flash.destroy()
+    }
   }
 
   private async refill(entries: { cell: number; piece: Graphics; rows: number }[], p: Playback) {

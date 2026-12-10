@@ -126,6 +126,7 @@ root.innerHTML = `
           <div class="controls"><button type="button" data-start>Trận mới</button><button type="submit" data-replay>Đấu lại đúng Seed</button></div>
         </form>
         <div class="speed-line"><span>Tốc độ</span><div data-speeds class="segmented"></div></div>
+        <label><input type="checkbox" data-shader-vfx checked> Shader VFX</label>
         <div class="knobs" data-knobs></div>
         <div class="controls io"><button type="button" data-reset>Reset mặc định</button><button type="button" data-copy>Copy JSON</button><button type="button" data-export>Xuất JSON</button></div>
         <output data-io aria-live="polite"></output>
@@ -144,6 +145,8 @@ const audio = new CombatAudio()
 const tuner = new Tuner(root.querySelector('.tuner')!)
 const cutIn = new CardCutIn(root.querySelector('.card-cutin')!)
 const cues = new Cues(arena, hud, audio, cutIn, assetResolver)
+const shaderToggle = root.querySelector<HTMLInputElement>('[data-shader-vfx]')!
+shaderToggle.onchange = () => cues.shaders.setEnabled(shaderToggle.checked)
 const board = root.querySelector<HTMLElement>('.board-hit')!
 const cards = root.querySelector<HTMLElement>('.cards')!
 const result = root.querySelector<HTMLElement>('.result')!
