@@ -1,4 +1,5 @@
-import { Application, Container, Graphics } from 'pixi.js'
+import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js'
+import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { BOARD_X, BOARD_Y, coords, elementHue, H, jewel, PET_X, PET_Y, TILE, W } from './paint'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
@@ -31,6 +32,7 @@ const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
 export class Arena {
   readonly app = new Application()
   readonly world = new Container()
+  readonly backdropHolder = new Container()
   readonly floor = new Graphics()
   readonly effects = new Container()
   readonly pieces = new Container()
@@ -43,10 +45,20 @@ export class Arena {
   readonly cursor = new Graphics()
   frozen = false
 
+  private assetResolver?: AssetManifestResolver
+  private lastSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS
+  private activeArenaKey = 'default'
+  private readonly textureCache = new Map<string, Texture>()
+
+  setAssetResolver(resolver: AssetManifestResolver) {
+    this.assetResolver = resolver
+  }
+
   async open(
     host: HTMLElement,
     idle: () => Timing['pet_idle'],
     initialSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS,
+    arenaKey = 'default',
   ) {
     await this.app.init({
       width: W,
@@ -59,16 +71,16 @@ export class Arena {
     })
     host.append(this.app.canvas)
     this.app.stage.addChild(this.world)
-    this.world.addChild(this.floor, this.pieces, this.cursor, this.effects)
+    this.world.addChild(this.backdropHolder, this.floor, this.pieces, this.cursor, this.effects)
 
     for (const side of ['player', 'opponent'] as const) {
       const pet = this.pets[side]
       pet.position.set(PET_X[side], PET_Y)
       pet.addChild(this.rigs[side].root)
-      this.world.addChildAt(pet, 1)
+      this.world.addChildAt(pet, 2)
     }
 
-    await this.setPets(initialSpecs.player, initialSpecs.opponent)
+    await this.setPets(initialSpecs.player, initialSpecs.opponent, arenaKey)
 
     this.app.ticker.add(() => {
       if (this.frozen) return
@@ -79,13 +91,59 @@ export class Arena {
     })
   }
 
-  async setPets(playerSpec: PetVisualSpec, opponentSpec: PetVisualSpec) {
+  async reloadAssets() {
+    this.textureCache.clear()
+    await this.setPets(this.lastSpecs.player, this.lastSpecs.opponent, this.activeArenaKey)
+  }
+
+  async setPets(playerSpec: PetVisualSpec, opponentSpec: PetVisualSpec, arenaKey = this.activeArenaKey) {
     const specs: Record<Side, PetVisualSpec> = { player: playerSpec, opponent: opponentSpec }
+    this.lastSpecs = specs
+    this.activeArenaKey = arenaKey
     this.drawFloor(specs)
     await Promise.all([
+      this.applyArenaBackdrop(arenaKey),
       this.loadSideRig('player', playerSpec),
       this.loadSideRig('opponent', opponentSpec),
     ])
+  }
+
+  private async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
+    if (!url || typeof Image === 'undefined') return undefined
+    const cached = this.textureCache.get(url)
+    if (cached) return cached
+    return new Promise((resolve) => {
+      const img = new Image()
+      img.crossOrigin = 'anonymous'
+      img.onload = () => {
+        try {
+          const tex = Texture.from(img)
+          this.textureCache.set(url, tex)
+          resolve(tex)
+        } catch {
+          resolve(undefined)
+        }
+      }
+      img.onerror = () => resolve(undefined)
+      img.src = url
+    })
+  }
+
+  private async applyArenaBackdrop(arenaKey: string) {
+    for (const child of this.backdropHolder.removeChildren()) child.destroy()
+    const resolved = this.assetResolver?.resolveArena(arenaKey)
+    const tex = await this.loadTextureSafe(resolved?.backdropUrl)
+    if (!tex) return
+
+    const sprite = new Sprite(tex)
+    sprite.anchor.set(0.5)
+    sprite.position.set(W / 2, H / 2)
+    const coverScale = Math.max(W / Math.max(1, sprite.width), H / Math.max(1, sprite.height))
+    sprite.scale.set(coverScale)
+    sprite.alpha = 0.45
+
+    const shade = new Graphics().rect(0, 0, W, H).fill({ color: 0x090f1d, alpha: 0.42 })
+    this.backdropHolder.addChild(sprite, shade)
   }
 
   private async loadSideRig(side: Side, spec: PetVisualSpec) {
@@ -93,7 +151,19 @@ export class Arena {
     this.pets[side].angle = 0
     this.pets[side].alpha = 1
     this.pets[side].scale.set(1)
-    this.rigs[side].rebuild(spec)
+
+    const resolved = this.assetResolver?.resolvePet(spec.id)
+    const [sprite, backAura] = resolved
+      ? await Promise.all([
+          this.loadTextureSafe(resolved.spriteUrl),
+          this.loadTextureSafe(resolved.backAuraUrl),
+        ])
+      : [undefined, undefined]
+
+    this.rigs[side].rebuild(
+      spec,
+      sprite ? { sprite, backAura, backAuraBlendMode: resolved?.backAuraBlendMode } : undefined,
+    )
   }
 
   private drawFloor(specs: Record<Side, PetVisualSpec>) {

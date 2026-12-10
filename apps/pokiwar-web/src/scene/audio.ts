@@ -4,6 +4,60 @@ export class CombatAudio {
   muted = false
   private context?: AudioContext
   private output?: GainNode
+  private readonly clipCache = new Map<string, Promise<AudioBuffer | null>>()
+
+  clearCache() {
+    this.clipCache.clear()
+  }
+
+  private loadBuffer(url: string): Promise<AudioBuffer | null> {
+    const existing = this.clipCache.get(url)
+    if (existing) return existing
+    const pending = (async () => {
+      if (!this.context) return null
+      try {
+        const res = await fetch(url)
+        if (!res.ok) return null
+        const buf = await res.arrayBuffer()
+        return await this.context.decodeAudioData(buf)
+      } catch {
+        return null
+      }
+    })()
+    this.clipCache.set(url, pending)
+    return pending
+  }
+
+  async playClipOrCue(
+    url: string | undefined,
+    kind: 'swap' | 'match' | 'card' | 'hit',
+    timing: Timing,
+    wave = 1,
+  ) {
+    const context = this.context
+    if (this.muted || context?.state !== 'running' || !this.output) return
+    if (url) {
+      const decoded = await this.loadBuffer(url)
+      if (decoded && !this.muted && context.state === 'running' && this.output) {
+        try {
+          const src = context.createBufferSource()
+          src.buffer = decoded
+          const gain = context.createGain()
+          gain.gain.value = 0.42
+          src.connect(gain).connect(this.output)
+          src.onended = () => {
+            src.disconnect()
+            gain.disconnect()
+          }
+          src.start()
+          return
+        } catch {
+          // Fall back silently to WebAudio synthesizer cue.
+        }
+      }
+    }
+    this.cue(kind, timing, wave)
+  }
 
   async unlock() {
     try {

@@ -1,4 +1,5 @@
 import './style.css'
+import { AssetManifestResolver } from './assets/manifest-resolver'
 import { WasmCombatAdapter } from './combat/adapter'
 import {
   CARD_PRESENTATION,
@@ -22,6 +23,7 @@ import {
   formatStageWinSummary,
   type PlayerProfile,
 } from './progression/adapter'
+import { ServerProgressionClient } from './progression/server-client'
 import { Arena } from './scene/arena'
 import { CombatAudio } from './scene/audio'
 import { Cues } from './scene/cues'
@@ -35,12 +37,22 @@ import { bindSeedControls } from './ui/seed-controls'
 import { Tuner } from './ui/tuner'
 
 type AppMode = 'sandbox' | 'pve'
+type BackendMode = 'server' | 'local'
 
 let appMode: AppMode = 'sandbox'
+let backendMode: BackendMode = 'local'
+let serverPlayerId: string | null = null
 let playerPetId = 'pyreclaw'
 let opponentPetId = 'tidelume'
 let pveProfile: PlayerProfile | null = null
-let activePveMatch: { stageId: string; playerPetId: string; recorded: boolean } | null = null
+let activePveMatch: {
+  stageId: string
+  playerPetId: string
+  matchId: string | null
+  seed: bigint
+  backend: BackendMode
+  recorded: boolean
+} | null = null
 
 function renderPetOptions(selectedId: string): string {
   const tiers: PetTier[] = ['basic', 's', 'mega']
@@ -63,10 +75,12 @@ root.innerHTML = `
   <header class="top"><div class="brand">${icon('brand')} Pokiwar</div>
     <p data-turn aria-live="polite">Đang tải trận đấu...</p>
     <div class="top-right">
+      <span class="backend-badge" data-backend-status="local" title="Chế độ lưu tiến trình PvE">Local</span>
       <div class="mode-switch" role="group" aria-label="Chế độ chơi">
         <button type="button" data-mode="sandbox" aria-pressed="true">Đấu tự do (15 Pet)</button>
         <button type="button" data-mode="pve" aria-pressed="false">Chiến dịch PvE</button>
       </div>
+      <button type="button" data-reload-assets title="Nạp lại Asset mới từ Pet Studio / Catalog">Tải lại Asset</button>
       <button type="button" data-mute aria-pressed="false">${icon('sound_on')}<span>Âm thanh</span></button>
     </div>
   </header>
@@ -122,12 +136,14 @@ root.innerHTML = `
     </details>
   </main>`
 
+const assetResolver = new AssetManifestResolver()
 const arena = new Arena()
+arena.setAssetResolver(assetResolver)
 const hud = new Hud(root, arena)
 const audio = new CombatAudio()
 const tuner = new Tuner(root.querySelector('.tuner')!)
 const cutIn = new CardCutIn(root.querySelector('.card-cutin')!)
-const cues = new Cues(arena, hud, audio, cutIn)
+const cues = new Cues(arena, hud, audio, cutIn, assetResolver)
 const board = root.querySelector<HTMLElement>('.board-hit')!
 const cards = root.querySelector<HTMLElement>('.cards')!
 const result = root.querySelector<HTMLElement>('.result')!
@@ -135,6 +151,7 @@ const error = root.querySelector<HTMLElement>('.error')!
 const seed = root.querySelector<HTMLInputElement>('#seed')!
 const start = root.querySelector<HTMLButtonElement>('[data-start]')!
 const replay = root.querySelector<HTMLButtonElement>('[data-replay]')!
+const reloadAssetsBtn = root.querySelector<HTMLButtonElement>('[data-reload-assets]')!
 const mute = root.querySelector<HTMLButtonElement>('[data-mute]')!
 const rosterBar = root.querySelector<HTMLElement>('.roster-bar')!
 const pveHub = root.querySelector<HTMLElement>('.pve-hub')!
@@ -143,6 +160,8 @@ const playerSelect = root.querySelector<HTMLSelectElement>('[data-select-pet="pl
 const opponentSelect = root.querySelector<HTMLSelectElement>('[data-select-pet="opponent"]')!
 const progression = new WasmProgressionAdapter()
 const profileStore = new ProfileStore()
+const serverClient = new ServerProgressionClient()
+const backendBadge = root.querySelector<HTMLElement>('[data-backend-status]')!
 const hitZone = { left: BOARD_X / W, top: BOARD_Y / H, width: (TILE * 8) / W, height: (TILE * 8) / H }
 for (const [key, fraction] of Object.entries(hitZone)) board.style.setProperty(key, `${fraction * 100}%`)
 
@@ -231,7 +250,24 @@ const duel = new Duel(adapter, director, {
       if (appMode === 'pve' && activePveMatch && !activePveMatch.recorded) {
         const finishedMatch = activePveMatch
         finishedMatch.recorded = true
-        if (view.phase.winner === 'player' && pveProfile) {
+        if (finishedMatch.backend === 'server' && finishedMatch.matchId) {
+          const actions = [...duel.playerActions]
+          void serverClient
+            .completePveSession(finishedMatch.matchId, actions)
+            .then((completed) => {
+              pveProfile = completed.profile
+              profileStore.save(completed.profile)
+              if (completed.won && completed.outcome) {
+                const summary = formatStageWinSummary(completed.outcome)
+                resultDetail.textContent = `Server đã xác thực · ${summary}`
+                pvePanel.setNotice(`Vượt ải thành công (Server xác thực Replay): ${summary}`)
+              } else {
+                resultDetail.textContent = `Server đã xác thực (${completed.reason === 'turn_limit' ? 'Hết lượt' : 'Thất bại'})`
+                pvePanel.render(completed.profile, duel.busy, null)
+              }
+            })
+            .catch(showError)
+        } else if (view.phase.winner === 'player' && pveProfile) {
           void progression
             .recordVictory(pveProfile, finishedMatch.stageId, finishedMatch.playerPetId)
             .then(({ profile, outcome }) => {
@@ -284,7 +320,35 @@ function readSeedInput(): bigint {
   return /^\d+$/.test(seed.value.trim()) ? BigInt(seed.value.trim()) : 42n
 }
 
-async function ensureProfile(): Promise<PlayerProfile> {
+function setBackendStatus(next: BackendMode) {
+  backendMode = next
+  backendBadge.dataset.backendStatus = next
+  backendBadge.textContent = next === 'server' ? 'Server' : 'Local'
+  backendBadge.title =
+    next === 'server'
+      ? 'Đang kết nối máy chủ Pokiwar Server (xác thực replay & lưu tiến trình)'
+      : 'Chế độ cục bộ ngoại tuyến (WASM + localStorage)'
+}
+
+async function detectServerBackend(): Promise<BackendMode> {
+  const health = await serverClient.checkHealth()
+  const next: BackendMode = health ? 'server' : 'local'
+  setBackendStatus(next)
+  return next
+}
+
+async function ensureProfile(forceServerCheck = false): Promise<PlayerProfile> {
+  const activeBackend = forceServerCheck || backendMode === 'local' ? await detectServerBackend() : backendMode
+  if (activeBackend === 'server') {
+    if (pveProfile && serverPlayerId && !forceServerCheck) return pveProfile
+    const res = await serverClient.ensureProfile('pyreclaw')
+    serverPlayerId = res.player_id
+    pveProfile = res.profile
+    profileStore.save(res.profile)
+    return res.profile
+  }
+
+  serverPlayerId = null
   if (pveProfile) return pveProfile
   const saved = profileStore.load()
   if (saved) {
@@ -314,11 +378,39 @@ const pvePanel = new PvePanel(pveHub, {
       .then(async (profile) => {
         const playerId = profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? 'pyreclaw'
         const stage = getStage(stageId)
+        if (backendMode === 'server' && serverPlayerId) {
+          const started = await serverClient.startPveSession(serverPlayerId, stageId, playerId)
+          const serverSeed = BigInt(started.seed)
+          activePveMatch = {
+            stageId,
+            playerPetId: started.player_pet_id,
+            matchId: started.match_id,
+            seed: serverSeed,
+            backend: 'server',
+            recorded: false,
+          }
+          adapter.setConfig(JSON.stringify(started.config))
+          await arena.setPets(getPet(started.player_pet_id), getPet(stage.enemy_pet_id), stage.region_id)
+          seed.value = started.seed
+          await duel.start(serverSeed)
+          refreshPvePanel(
+            `Đang khiêu chiến ${stage.name} (${getPet(stage.enemy_pet_id).name} Lv ${stage.enemy_level}) · Server Seed #${started.seed}`,
+          )
+          return
+        }
+
         const configJson = await progression.buildPveMatchConfig(profile, stageId, playerId)
-        activePveMatch = { stageId, playerPetId: playerId, recorded: false }
-        adapter.setConfig(configJson)
-        await arena.setPets(getPet(playerId), getPet(stage.enemy_pet_id))
         const nextSeed = readSeedInput()
+        activePveMatch = {
+          stageId,
+          playerPetId: playerId,
+          matchId: null,
+          seed: nextSeed,
+          backend: 'local',
+          recorded: false,
+        }
+        adapter.setConfig(configJson)
+        await arena.setPets(getPet(playerId), getPet(stage.enemy_pet_id), stage.region_id)
         seed.value = String(nextSeed + 1n)
         await duel.start(nextSeed)
         refreshPvePanel(`Đang khiêu chiến ${stage.name} (${getPet(stage.enemy_pet_id).name} Lv ${stage.enemy_level})`)
@@ -327,12 +419,34 @@ const pvePanel = new PvePanel(pveHub, {
   },
   onSelectActivePet(petId) {
     if (duel.busy || !pveProfile || !pveProfile.owned_pets[petId]) return
+    if (backendMode === 'server' && serverPlayerId) {
+      void serverClient
+        .setActivePet(serverPlayerId, petId)
+        .then(({ profile }) => {
+          pveProfile = profile
+          profileStore.save(profile)
+          refreshPvePanel(`Đã chọn ${getPet(petId).name} làm Pet xuất trận.`)
+        })
+        .catch(showError)
+      return
+    }
     pveProfile = { ...pveProfile, active_pet_id: petId }
     profileStore.save(pveProfile)
     refreshPvePanel(`Đã chọn ${getPet(petId).name} làm Pet xuất trận.`)
   },
   onLevelUpPet(petId) {
     if (duel.busy || !pveProfile) return
+    if (backendMode === 'server' && serverPlayerId) {
+      void serverClient
+        .levelUpPet(serverPlayerId, petId)
+        .then(({ profile, outcome }) => {
+          pveProfile = profile
+          profileStore.save(profile)
+          refreshPvePanel(`${getPet(petId).name} đã lên Lv ${outcome.new_level}!`)
+        })
+        .catch(showError)
+      return
+    }
     void progression
       .levelUpPet(pveProfile, petId)
       .then(({ profile, outcome }) => {
@@ -344,6 +458,19 @@ const pvePanel = new PvePanel(pveHub, {
   },
   onEvolvePet(petId) {
     if (duel.busy || !pveProfile) return
+    if (backendMode === 'server' && serverPlayerId) {
+      void serverClient
+        .evolvePet(serverPlayerId, petId)
+        .then(({ profile, outcome }) => {
+          pveProfile = profile
+          profileStore.save(profile)
+          refreshPvePanel(
+            `Tiến hóa thành công: ${getPet(outcome.from_pet_id).name} → ${getPet(outcome.to_pet_id).name} (giữ Lv ${outcome.level_preserved})!`,
+          )
+        })
+        .catch(showError)
+      return
+    }
     void progression
       .evolvePet(pveProfile, petId)
       .then(({ profile, outcome }) => {
@@ -357,6 +484,19 @@ const pvePanel = new PvePanel(pveHub, {
   },
   onOpenOrb(tier) {
     if (duel.busy || !pveProfile) return
+    if (backendMode === 'server' && serverPlayerId) {
+      void serverClient
+        .openOrb(serverPlayerId, tier)
+        .then(({ profile, outcome }) => {
+          pveProfile = profile
+          profileStore.save(profile)
+          const text = formatOrbOutcome(outcome)
+          pvePanel.pushOrbLog(`Tinh cầu C${tier}: ${text}`)
+          refreshPvePanel(`Mở Tinh cầu C${tier}: ${text}`)
+        })
+        .catch(showError)
+      return
+    }
     void progression
       .openOrb(pveProfile, tier, readSeedInput())
       .then(({ profile, outcome }) => {
@@ -370,6 +510,19 @@ const pvePanel = new PvePanel(pveHub, {
   },
   onResetStarter(starterPetId) {
     if (duel.busy) return
+    if (backendMode === 'server') {
+      void serverClient
+        .createProfile(starterPetId)
+        .then(({ player_id, profile }) => {
+          serverPlayerId = player_id
+          pveProfile = profile
+          activePveMatch = null
+          profileStore.save(profile)
+          refreshPvePanel(`Đã tạo hồ sơ Server mới với ${getPet(starterPetId).name}.`)
+        })
+        .catch(showError)
+      return
+    }
     void progression
       .newStarter(starterPetId)
       .then((profile) => {
@@ -380,18 +533,26 @@ const pvePanel = new PvePanel(pveHub, {
       })
       .catch(showError)
   },
+  resolvePetAssets: (petId) => assetResolver.resolvePet(petId),
 })
+
+const APP_MODE_STORAGE_KEY = 'pokiwar.app_mode.v1'
 
 async function setMode(mode: AppMode) {
   if (duel.busy || appMode === mode) return
   appMode = mode
+  try {
+    window.localStorage.setItem(APP_MODE_STORAGE_KEY, mode)
+  } catch {
+    // Ignore storage quota errors in private browsing.
+  }
   for (const btn of modeButtons) {
     btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode))
   }
   if (mode === 'pve') {
     rosterBar.hidden = true
     pveHub.hidden = false
-    const profile = await ensureProfile()
+    const profile = await ensureProfile(true)
     pveProfile = profile
     pvePanel.render(profile, duel.busy, activePveMatch?.stageId ?? null)
   } else {
@@ -431,7 +592,20 @@ function updateCards(current: Card[]) {
     // All interpolated labels are from the local presentation dictionary or numeric Rust fields.
     button.innerHTML =
       '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
-    button.querySelector('.card-icon')!.innerHTML = icon(iconName)
+    const iconBox = button.querySelector('.card-icon')!
+    const cardAsset = assetResolver.resolveCard(card.id)
+    if (cardAsset.iconUrl) {
+      const img = document.createElement('img')
+      img.className = 'card-art'
+      img.src = cardAsset.iconUrl
+      img.alt = ''
+      img.onerror = () => {
+        iconBox.innerHTML = icon(iconName)
+      }
+      iconBox.append(img)
+    } else {
+      iconBox.innerHTML = icon(iconName)
+    }
     button.querySelector('strong')!.textContent = name
     button.querySelector('small')!.textContent = summary
     button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : '']
@@ -520,12 +694,49 @@ mute.onclick = () => {
   mute.innerHTML = audio.muted ? `${icon('sound_off')}<span>Đã tắt âm</span>` : `${icon('sound_on')}<span>Âm thanh</span>`
 }
 
+reloadAssetsBtn.onclick = () => {
+  reloadAssetsBtn.disabled = true
+  void assetResolver
+    .reload()
+    .then(async (summary) => {
+      audio.clearCache()
+      await arena.reloadAssets()
+      if (duel.resolution) updateCards(duel.resolution.cards)
+      if (appMode === 'pve' && pveProfile) {
+        pvePanel.setNotice(`Đã tải lại Asset (${summary.sourceLabel}, ${summary.realPetCount} Pet thật).`)
+      }
+      reloadAssetsBtn.title = `Nguồn Asset: ${summary.sourceLabel}`
+    })
+    .catch(showError)
+    .finally(() => {
+      reloadAssetsBtn.disabled = false
+    })
+}
+
 start.disabled = true
 replay.disabled = true
-void arena
-  .open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle, {
-    player: getPet(playerPetId),
-    opponent: getPet(opponentPetId),
+void detectServerBackend()
+void assetResolver
+  .load()
+  .then((summary) => {
+    reloadAssetsBtn.title = `Nguồn Asset: ${summary.sourceLabel}`
   })
-  .then(() => duel.start(42n))
+  .then(() =>
+    arena.open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle, {
+      player: getPet(playerPetId),
+      opponent: getPet(opponentPetId),
+    }),
+  )
+  .then(async () => {
+    await duel.start(42n)
+    let savedMode: string | null = null
+    try {
+      savedMode = window.localStorage.getItem(APP_MODE_STORAGE_KEY)
+    } catch {
+      savedMode = null
+    }
+    if (savedMode === 'pve') {
+      await setMode('pve')
+    }
+  })
   .catch(showError)

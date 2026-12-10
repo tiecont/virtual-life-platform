@@ -1,0 +1,242 @@
+import { createHash } from 'node:crypto'
+import { describe, expect, it } from 'vitest'
+import type { ActiveAssetRecord, AssetManifestV32, AssetType } from '@aetheria/asset-manifest-core'
+import { AssetManifestResolver } from './manifest-resolver'
+
+function sha256Hex(text: string): string {
+  return createHash('sha256').update(text).digest('hex')
+}
+
+function makeValidRecord(
+  assetType: AssetType,
+  assetKey: string,
+  filePaths: string[],
+  options: {
+    status?: 'released' | 'disabled'
+    payload?: Record<string, unknown>
+    versionPatch?: number
+  } = {},
+): ActiveAssetRecord {
+  const digest = sha256Hex(`${assetType}:${assetKey}:${options.versionPatch ?? 0}`)
+  const version = `v1.0.${options.versionPatch ?? 0}-${digest.slice(0, 8)}`
+  const r2Prefix = `bundles/${assetType}/${assetKey}/${version}/`
+  const nowIso = '2026-12-09T10:00:00.000Z'
+
+  const manifest: AssetManifestV32 = {
+    manifest_version: '3.3.0',
+    asset_type: assetType,
+    asset_key: assetKey,
+    display_name: assetKey,
+    version,
+    content_sha256: digest,
+    r2_prefix: r2Prefix,
+    files: filePaths.map((p) => ({
+      path: p,
+      r2_key: `${r2Prefix}${p}`,
+      sha256: sha256Hex(p),
+      size_bytes: 1024,
+      mime_type: p.endsWith('.ogg')
+        ? 'audio/ogg'
+        : p.endsWith('.webp')
+          ? 'image/webp'
+          : 'image/png',
+    })),
+    required_capabilities: {
+      min_engine_schema: '3.2.0',
+      board_ops: [],
+      motion_presets: ['grounded_agile'],
+      statuses: [],
+    },
+    asset_dependencies: [],
+    qa_report: {
+      validated: true,
+      ...(assetType === 'pet' ? { sim_matches: 20, sim_crashes: 0 } : {}),
+      checked_at: nowIso,
+    },
+    payload: options.payload ?? {},
+    published_at: nowIso,
+    published_by: 'unit-test',
+  }
+
+  return {
+    asset_type: assetType,
+    asset_key: assetKey,
+    status: options.status ?? 'released',
+    active_version: version,
+    active_r2_prefix: r2Prefix,
+    active_manifest: manifest,
+  }
+}
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json' },
+  })
+}
+
+describe('AssetManifestResolver 3-tier priority & fallback', () => {
+  it('prioritizes valid SOP v3.2/v3.3 manifests over creative local and procedural fallback', async () => {
+    const pyreRecord = makeValidRecord(
+      'pet',
+      'pyreclaw_custom_key',
+      ['sprite.webp', 'portrait_128.webp', 'back_aura.webp', 'audio/attack_normal.ogg'],
+      {
+        payload: {
+          blueprint: {
+            pet: { id: 'pyreclaw' },
+            rendering: { back_aura: { blend_mode: 'additive' } },
+          },
+          local_urls: {
+            'sprite.webp': '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/sprite.webp',
+            'portrait_128.webp':
+              '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/portrait_128.webp',
+            'back_aura.webp': '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/back_aura.webp',
+            'audio/attack_normal.ogg':
+              '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/audio/attack_normal.ogg',
+          },
+        },
+      },
+    )
+
+    const disabledRecord = makeValidRecord('pet', 'tidelume', ['sprite.webp'], {
+      status: 'disabled',
+    })
+
+    const arenaRecord = makeValidRecord('arena', 'region_1', ['backdrop.webp'])
+    const cardRecord = makeValidRecord('ui', 'iron_edge', ['card.png'])
+
+    const resolver = new AssetManifestResolver({
+      catalogManifestUrl: '/api/catalog/manifest',
+      devManifestUrl: '/__pokiwar_assets/manifest.json',
+      r2PublicBaseUrl: 'https://cdn.example.r2.dev',
+      fetchImpl: async (input) => {
+        const url = String(input)
+        if (url.startsWith('/__pokiwar_assets/manifest.json')) {
+          return jsonResponse({
+            catalog_version: 2,
+            creative_assets: {
+              pets: {
+                pyreclaw: { spriteUrl: '/creative/pyreclaw.png' },
+                tidelume: { spriteUrl: '/creative/tidelume.png' },
+              },
+              arenas: {
+                default: '/creative/arena-default.png',
+              },
+              cards: {
+                ember_lance: '/creative/ember_lance.png',
+              },
+            },
+          })
+        }
+        if (url.startsWith('/api/catalog/manifest')) {
+          return jsonResponse({
+            catalog_version: 9,
+            unchanged: false,
+            assets: [pyreRecord, disabledRecord, arenaRecord, cardRecord],
+          })
+        }
+        throw new Error(`Unexpected URL ${url}`)
+      },
+    })
+
+    const summary = await resolver.load()
+    expect(summary.catalogVersion).toBe(9)
+
+    // Tier 1 (manifest) beats creative for pyreclaw & resolves sprite + backAura + audio
+    const pyre = resolver.resolvePet('pyreclaw')
+    expect(pyre.source).toBe('manifest')
+    expect(pyre.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/sprite.webp?v=1')
+    expect(pyre.portraitUrl).toBe(
+      '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/portrait_128.webp?v=1',
+    )
+    expect(pyre.backAuraUrl).toBe(
+      '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/back_aura.webp?v=1',
+    )
+    expect(pyre.backAuraBlendMode).toBe('add')
+    expect(pyre.audio.attack_normal).toBe(
+      '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/audio/attack_normal.ogg?v=1',
+    )
+
+    // Disabled manifest for tidelume falls back cleanly to Tier 2 (creative local)
+    const tide = resolver.resolvePet('tidelume')
+    expect(tide.source).toBe('creative')
+    expect(tide.spriteUrl).toBe('/creative/tidelume.png?v=1')
+
+    // Unmapped pet falls back cleanly to Tier 3 (procedural PixiJS)
+    const ferro = resolver.resolvePet('ferrokit')
+    expect(ferro.source).toBe('procedural')
+    expect(ferro.spriteUrl).toBeUndefined()
+
+    // Arena & card resolve R2 URLs when local_urls not present, else creative/procedural
+    const r1Arena = resolver.resolveArena('region_1')
+    expect(r1Arena.source).toBe('manifest')
+    expect(r1Arena.backdropUrl).toBe(
+      `https://cdn.example.r2.dev/${arenaRecord.active_r2_prefix}backdrop.webp?v=1`,
+    )
+    const fallbackArena = resolver.resolveArena('region_3')
+    expect(fallbackArena.source).toBe('creative')
+    expect(fallbackArena.backdropUrl).toBe('/creative/arena-default.png?v=1')
+
+    expect(resolver.resolveCard('iron_edge')).toEqual({
+      source: 'manifest',
+      version: cardRecord.active_version,
+      iconUrl: `https://cdn.example.r2.dev/${cardRecord.active_r2_prefix}card.png?v=1`,
+    })
+    expect(resolver.resolveCard('ember_lance')).toEqual({
+      source: 'creative',
+      iconUrl: '/creative/ember_lance.png?v=1',
+    })
+    expect(resolver.resolveCard('prism_shift')).toEqual({ source: 'procedural' })
+  })
+
+  it('ignores corrupt manifests, falls back cleanly when endpoints fail, and bumps revision on reload', async () => {
+    let publishCount = 0
+    const resolver = new AssetManifestResolver({
+      catalogManifestUrl: '/api/catalog/manifest',
+      devManifestUrl: '/__pokiwar_assets/manifest.json',
+      fetchImpl: async (input) => {
+        const url = String(input)
+        if (url.startsWith('/__pokiwar_assets/manifest.json')) {
+          if (publishCount === 0) return new Response('unavailable', { status: 500 })
+          return jsonResponse({
+            catalog_version: 1,
+            local_runtime_assets: [
+              makeValidRecord('pet', 'ferrokit', ['sprite.webp'], {
+                payload: {
+                  local_urls: { 'sprite.webp': '/__pokiwar_assets/runtime/pet/ferrokit/sprite.webp' },
+                },
+              }),
+            ],
+          })
+        }
+        return jsonResponse({
+          catalog_version: 1,
+          assets: [
+            {
+              asset_type: 'pet',
+              asset_key: 'bad_pet',
+              status: 'released',
+              active_version: 'v0.0.1-bad',
+              active_r2_prefix: 'bad/',
+              active_manifest: { manifest_version: '1.0.0' }, // invalid SOP v3.2 manifest
+            },
+          ],
+        })
+      },
+    })
+
+    const initial = await resolver.load()
+    expect(initial.sourceLabel).toBe('Procedural')
+    expect(resolver.resolvePet('bad_pet').source).toBe('procedural')
+    expect(resolver.resolvePet('ferrokit').source).toBe('procedural')
+
+    // Simulate publishing ferrokit in Pet Studio and clicking "Tải lại Asset"
+    publishCount = 1
+    const refreshed = await resolver.reload()
+    expect(refreshed.realPetCount).toBe(1)
+    const ferro = resolver.resolvePet('ferrokit')
+    expect(ferro.source).toBe('manifest')
+    expect(ferro.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/ferrokit/sprite.webp?v=2')
+  })
+})

@@ -247,6 +247,9 @@ importers:
 
   apps/pokiwar-web:
     dependencies:
+      '@aetheria/asset-manifest-core':
+        specifier: workspace:*
+        version: link:../../packages/asset-manifest-core
       pixi.js:
         specifier: 8.22.0
         version: 8.22.0

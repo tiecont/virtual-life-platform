@@ -5,6 +5,7 @@ import { drawElementActionChannel, drawElementImpact, drawStatusAura } from './v
 import { wait, type Playback } from '../combat/timing'
 import { resourceFlights } from '../combat/resource-flight'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
+import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import type { CombatAudio } from './audio'
 import type { CardCutIn } from '../ui/card-cutin'
 
@@ -24,6 +25,7 @@ export class Cues {
     private readonly hud: CueHud,
     private readonly audio: CombatAudio,
     private readonly cardCutIn: CardCutIn,
+    private readonly assetResolver?: AssetManifestResolver,
   ) {}
 
   async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback, wave?: EventOf<'match_cleared'>) {
@@ -88,6 +90,8 @@ export class Cues {
         return this.banner('Thêm lượt!', p.ms(t.turn.extra_turn_banner_ms))
       case 'pet_fainted': {
         const rig = this.arena.rigs[event.side]
+        const faintClip = this.assetResolver?.resolvePet(rig.spec.id).audio.faint
+        if (faintClip) void this.audio.playClipOrCue(faintClip, 'hit', p.settings)
         await animate(p.ms(t.pet_action.recover_ms + t.impact.vfx_linger_ms), (q) => {
           rig.applyPose('faint', q)
         })
@@ -282,6 +286,8 @@ export class Cues {
     const beat = p.settings.pet_action
     const pet = this.arena.pets[event.actor]
     const rig = this.arena.rigs[event.actor]
+    const attackClip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal
+    if (attackClip) void this.audio.playClipOrCue(attackClip, 'card', p.settings)
     const home = PET_X[event.actor]
     const direction = event.actor === 'player' ? 1 : -1
     this.attackElement = event.element
@@ -329,7 +335,8 @@ export class Cues {
     flash.circle(0, 0, 19).fill({ color: 0xffffff, alpha: 0.9 })
     this.arena.effects.addChild(flash)
     this.arena.frozen = true
-    this.audio.cue('hit', p.settings)
+    const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice
+    void this.audio.playClipOrCue(hitClip, 'hit', p.settings)
     this.hud.update(event)
     await wait(p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`]))
     this.arena.frozen = false

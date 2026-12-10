@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "3d3ce72aad96d1f2648a375b573ec2d7e72b7c0a0bb5f1332bb00a94a8c27dc3",
+  "lockSha256": "478cd914ef49edcc79c3ccbcebc6394575c791c2cd7949621446381c8daed8c3",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -106,20 +106,12 @@
       "kind": "compiled-package",
       "build": "tsc -p tsconfig.json",
       "typecheck": "tsc -p tsconfig.json --noEmit",
-      "dependencies": [
-        "@aetheria/config"
-      ],
-      "configurationDependencies": [
-        "@aetheria/config"
-      ],
+      "dependencies": [],
+      "configurationDependencies": [],
       "compilerInputs": [
         {
           "path": "packages/asset-manifest-core/tsconfig.json",
-          "sha256": "25d2284942fcc973651445e7af4de072d0993497ff01a1aed3799f56dcf3dcd0"
-        },
-        {
-          "path": "packages/config/tsconfig.json",
-          "sha256": "59d7f6d19d9dea8134d5b9804652a4ec2c6ae44265e3d9cfd331262f59267b40"
+          "sha256": "06ebd8cf4f08a32c2909fcad8c3c1af8061e80e672889c3bd3e58d2a7a67a5e7"
         }
       ],
       "externalPins": {
@@ -130,7 +122,8 @@
       },
       "applicationConsumers": [
         "@aetheria/admin-web",
-        "@aetheria/platform-api"
+        "@aetheria/platform-api",
+        "pokiwar-web"
       ]
     },
     {
@@ -957,7 +950,9 @@
       "kind": "application",
       "build": "tsc --noEmit && vite build",
       "typecheck": "tsc --noEmit",
-      "dependencies": [],
+      "dependencies": [
+        "@aetheria/asset-manifest-core"
+      ],
       "configurationDependencies": [],
       "compilerInputs": [
         {

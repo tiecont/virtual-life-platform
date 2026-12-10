@@ -1,0 +1,354 @@
+import { describe, expect, it } from 'vitest'
+import { Duel } from '../combat/duel'
+import type { CombatEngineAdapter } from '../combat/adapter'
+import type { BattleDirector } from '../combat/director'
+import { freshTiming, playback } from '../combat/timing'
+import type { Action, Resolution, ViewState } from '../combat/wire'
+import type { PlayerProfile, StorageLike } from './adapter'
+import {
+  SERVER_PROFILE_ID_KEY,
+  ServerClientError,
+  ServerProgressionClient,
+  generatePlayerId,
+} from './server-client'
+
+function makeMemoryStorage(): StorageLike {
+  const map = new Map<string, string>()
+  return {
+    getItem: (key) => map.get(key) ?? null,
+    setItem: (key, value) => {
+      map.set(key, value)
+    },
+    removeItem: (key) => {
+      map.delete(key)
+    },
+  }
+}
+
+function makeProfile(overrides: Partial<PlayerProfile> = {}): PlayerProfile {
+  return {
+    beri: 120,
+    spirit_essence: 1,
+    guardian_soul: 0,
+    element_stones: { metal: 0, wood: 2, water: 0, fire: 1, earth: 0 },
+    capture_orbs: { tier1: 1, tier2: 0, tier3: 0 },
+    pet_shards: {},
+    owned_pets: {
+      pyreclaw: { pet_id: 'pyreclaw', level: 1, exp: 45 },
+    },
+    stage_progress: {
+      r1_s1: { wins: 1, milestone_claimed: false },
+    },
+    active_pet_id: 'pyreclaw',
+    orb_rolls_count: 0,
+    ...overrides,
+  }
+}
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json' },
+  })
+}
+
+describe('ServerProgressionClient', () => {
+  it('generates valid ASCII player_id values', () => {
+    const id = generatePlayerId()
+    expect(id).toMatch(/^[A-Za-z0-9_-]{1,64}$/)
+  })
+
+  it('persists player_id and restores full profile state after reload', async () => {
+    const storage = makeMemoryStorage()
+    const createdProfile = makeProfile({ beri: 0, stage_progress: {} })
+    const progressedProfile = makeProfile({
+      beri: 320,
+      owned_pets: {
+        pyreclaw: { pet_id: 'pyreclaw', level: 2, exp: 10 },
+        mosskit: { pet_id: 'mosskit', level: 1, exp: 0 },
+      },
+      stage_progress: {
+        r1_s1: { wins: 3, milestone_claimed: true },
+      },
+    })
+
+    const calls: string[] = []
+    const fetchMock: typeof fetch = async (input, init) => {
+      const url = String(input)
+      calls.push(`${init?.method ?? 'GET'} ${url}`)
+      if (url.endsWith('/api/pokiwar/v1/profiles') && init?.method === 'POST') {
+        const body = JSON.parse(String(init.body)) as { player_id: string }
+        return jsonResponse({ player_id: body.player_id, profile: createdProfile }, 201)
+      }
+      if (url.includes('/api/pokiwar/v1/profiles/') && (!init?.method || init.method === 'GET')) {
+        const playerId = decodeURIComponent(url.split('/').pop() ?? '')
+        return jsonResponse({ player_id: playerId, profile: progressedProfile }, 200)
+      }
+      throw new Error(`Unexpected fetch: ${url}`)
+    }
+
+    const firstSession = new ServerProgressionClient({
+      baseUrl: '/api/pokiwar',
+      storage,
+      fetchImpl: fetchMock,
+    })
+    const created = await firstSession.ensureProfile('pyreclaw')
+    expect(created.profile).toEqual(createdProfile)
+    expect(storage.getItem(SERVER_PROFILE_ID_KEY)).toBe(created.player_id)
+
+    // Simulate browser F5 reload with new client instance backed by the same storage.
+    const reloadedSession = new ServerProgressionClient({
+      baseUrl: '/api/pokiwar',
+      storage,
+      fetchImpl: fetchMock,
+    })
+    const restored = await reloadedSession.ensureProfile('pyreclaw')
+    expect(restored.player_id).toBe(created.player_id)
+    expect(restored.profile.beri).toBe(320)
+    expect(restored.profile.stage_progress.r1_s1).toEqual({ wins: 3, milestone_claimed: true })
+    expect(Object.keys(restored.profile.owned_pets)).toEqual(['pyreclaw', 'mosskit'])
+    expect(calls[1]).toBe(`GET /api/pokiwar/v1/profiles/${created.player_id}`)
+  })
+
+  it('creates a new profile automatically when stored player_id returns 404 on server', async () => {
+    const storage = makeMemoryStorage()
+    storage.setItem(SERVER_PROFILE_ID_KEY, 'pkw_stale_id')
+    const freshProfile = makeProfile({ beri: 0, stage_progress: {} })
+
+    const client = new ServerProgressionClient({
+      baseUrl: 'http://127.0.0.1:4410',
+      storage,
+      fetchImpl: async (input, init) => {
+        const url = String(input)
+        if (init?.method === 'GET' && url.endsWith('/pkw_stale_id')) {
+          return jsonResponse({ error: 'profile not found' }, 404)
+        }
+        if (init?.method === 'POST' && url.endsWith('/api/pokiwar/v1/profiles')) {
+          const parsed = JSON.parse(String(init.body)) as { player_id: string }
+          return jsonResponse({ player_id: parsed.player_id, profile: freshProfile }, 201)
+        }
+        throw new Error(`Unexpected URL ${url}`)
+      },
+    })
+
+    const ensured = await client.ensureProfile('pyreclaw')
+    expect(ensured.player_id).not.toBe('pkw_stale_id')
+    expect(storage.getItem(SERVER_PROFILE_ID_KEY)).toBe(ensured.player_id)
+  })
+
+  it('executes full PvE replay lifecycle (pve/start -> pve/complete) and progression mutations', async () => {
+    const storage = makeMemoryStorage()
+    const updatedProfile = makeProfile({ beri: 250 })
+    const sentPayloads: Record<string, unknown> = {}
+
+    const client = new ServerProgressionClient({
+      baseUrl: '/api/pokiwar',
+      storage,
+      fetchImpl: async (input, init) => {
+        const url = String(input)
+        const body = init?.body ? JSON.parse(String(init.body)) : null
+        if (url.endsWith('/health')) {
+          return jsonResponse({ status: 'ok', service: 'pokiwar-server', pets: 15, stages: 18 })
+        }
+        if (url.endsWith('/pve/start')) {
+          sentPayloads.start = body
+          return jsonResponse({
+            match_id: '11111111-1111-4111-8111-111111111111',
+            stage_id: 'r1_s1',
+            player_pet_id: 'pyreclaw',
+            seed: '9007199254740993123',
+            config: { player: { id: 'pyreclaw' } },
+          })
+        }
+        if (url.endsWith('/pve/complete')) {
+          sentPayloads.complete = body
+          return jsonResponse({
+            match_id: '11111111-1111-4111-8111-111111111111',
+            verified: true,
+            won: true,
+            reason: 'knockout',
+            final_state_hash: '9999999',
+            profile: updatedProfile,
+            outcome: {
+              stage_id: 'r1_s1',
+              total_wins: 1,
+              beri_gained: 120,
+              exp_gained: 45,
+              element_stone_element: 'wood',
+              element_stones_gained: 2,
+              spirit_essence_gained: 1,
+              guardian_soul_gained: 0,
+              capture_orbs_gained: { tier1: 1, tier2: 0, tier3: 0 },
+              milestone_pet: null,
+              unlocked_stage_ids: ['r1_s2'],
+            },
+          })
+        }
+        if (url.endsWith('/active-pet')) {
+          return jsonResponse({ player_id: 'p1', profile: updatedProfile })
+        }
+        if (url.endsWith('/level-up')) {
+          return jsonResponse({
+            player_id: 'p1',
+            profile: updatedProfile,
+            outcome: { pet_id: 'pyreclaw', previous_level: 1, new_level: 2, exp_spent: 40, beri_spent: 50, remaining_exp: 5 },
+          })
+        }
+        if (url.endsWith('/open-orb')) {
+          return jsonResponse({
+            player_id: 'p1',
+            profile: updatedProfile,
+            outcome: { orb_tier: 1, roll_index: 1, roll_pm: 500, beri_spent: 50, reward: { kind: 'beri', amount: 150 } },
+          })
+        }
+        return jsonResponse({ error: 'nope' }, 400)
+      },
+    })
+
+    const health = await client.checkHealth()
+    expect(health?.service).toBe('pokiwar-server')
+
+    const started = await client.startPveSession('p1', 'r1_s1', 'pyreclaw')
+    expect(started.seed).toBe('9007199254740993123')
+    expect(BigInt(started.seed)).toBe(9007199254740993123n)
+    expect(sentPayloads.start).toEqual({ player_id: 'p1', stage_id: 'r1_s1', pet_id: 'pyreclaw' })
+
+    const actions: Action[] = [
+      { type: 'swap', actor: 'player', from: 0, to: 1 },
+      { type: 'use_card', actor: 'player', slot_index: 0 },
+    ]
+    const completed = await client.completePveSession(started.match_id, actions)
+    expect(completed.verified).toBe(true)
+    expect(completed.won).toBe(true)
+    expect(completed.profile).toEqual(updatedProfile)
+    expect(sentPayloads.complete).toEqual({
+      match_id: '11111111-1111-4111-8111-111111111111',
+      actions,
+    })
+
+    const active = await client.setActivePet('p1', 'pyreclaw')
+    expect(active.profile).toEqual(updatedProfile)
+    const lv = await client.levelUpPet('p1', 'pyreclaw')
+    expect(lv.outcome.new_level).toBe(2)
+    const orb = await client.openOrb('p1', 1)
+    expect(orb.outcome.orb_tier).toBe(1)
+  })
+
+  it('throws ServerClientError on error HTTP responses and returns null on offline health check', async () => {
+    const client = new ServerProgressionClient({
+      baseUrl: '/api/pokiwar',
+      storage: makeMemoryStorage(),
+      fetchImpl: async () => jsonResponse({ error: 'replay rejected' }, 422),
+    })
+
+    await expect(client.completePveSession('bad', [])).rejects.toMatchObject({
+      name: 'ServerClientError',
+      status: 422,
+      message: 'replay rejected',
+    } satisfies Partial<ServerClientError>)
+
+    const offlineClient = new ServerProgressionClient({
+      baseUrl: '/api/pokiwar',
+      storage: makeMemoryStorage(),
+      fetchImpl: async () => {
+        throw new Error('ECONNREFUSED')
+      },
+    })
+    expect(await offlineClient.checkHealth()).toBeNull()
+  })
+})
+
+describe('Duel action recording for replay verification', () => {
+  it('records only accepted player actions and skips swap_rejected events', async () => {
+    const playingState: ViewState = {
+      board: Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => 'sword')),
+      pets: [
+        {
+          hp: 100,
+          mana: 10,
+          rage: 10,
+          elemental_charge: 10,
+          shield: 0,
+          stats: {
+            id: 'pyreclaw',
+            name: 'Pyreclaw',
+            element: 'fire',
+            max_hp: 100,
+            max_shield: 50,
+            max_mana: 30,
+            max_rage: 30,
+            max_elemental_charge: 30,
+          },
+          statuses: [],
+        },
+        {
+          hp: 100,
+          mana: 10,
+          rage: 10,
+          elemental_charge: 10,
+          shield: 0,
+          stats: {
+            id: 'tidelume',
+            name: 'Tidelume',
+            element: 'water',
+            max_hp: 100,
+            max_shield: 50,
+            max_mana: 30,
+            max_rage: 30,
+            max_elemental_charge: 30,
+          },
+          statuses: [],
+        },
+      ],
+      active_side: 'player',
+      turn_number: 1,
+      phase: { type: 'playing' },
+    }
+
+    const res: (rejected: boolean) => Resolution = (rejected) => ({
+      state_json: JSON.stringify(playingState),
+      state_hash: '1',
+      events: rejected
+        ? [
+            {
+              seq: 0,
+              group: 1,
+              blocking: true,
+              event: { type: 'swap_rejected', actor: 'player', from: 0, to: 1, reason: 'no_match' },
+            },
+          ]
+        : [{ seq: 0, group: 1, blocking: true, event: { type: 'gems_swapped', actor: 'player', from: 1, to: 2 } }],
+      cards: [],
+    })
+
+    let callIndex = 0
+    const engine: CombatEngineAdapter = {
+      start: async () => res(false),
+      apply: async () => res(callIndex++ === 0),
+      chooseAi: async () => ({ type: 'swap', actor: 'opponent', from: 0, to: 1 }),
+    }
+    const director = {
+      running: false,
+      played: [],
+      play: async () => undefined,
+    } as unknown as BattleDirector
+
+    const duel = new Duel(engine, director, {
+      timing: () => playback(freshTiming(), 1),
+      changed: () => undefined,
+      present: () => undefined,
+      started: () => undefined,
+      error: () => undefined,
+    })
+
+    await duel.start(42n)
+    await duel.play({ type: 'swap', actor: 'player', from: 0, to: 1 }) // rejected
+    await duel.play({ type: 'swap', actor: 'player', from: 1, to: 2 }) // accepted
+    await duel.play({ type: 'use_card', actor: 'player', slot_index: 0 }) // accepted
+
+    expect(duel.playerActions).toEqual([
+      { type: 'swap', actor: 'player', from: 1, to: 2 },
+      { type: 'use_card', actor: 'player', slot_index: 0 },
+    ])
+  })
+})

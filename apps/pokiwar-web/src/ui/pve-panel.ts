@@ -7,6 +7,7 @@ import {
   getPet,
   getStagesForRegion,
 } from '../combat/catalog'
+import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   isStageUnlocked,
   nextEvolutionTarget,
@@ -22,6 +23,18 @@ export interface PvePanelHandlers {
   onEvolvePet(petId: string): void
   onOpenOrb(tier: 1 | 2 | 3): void
   onResetStarter(starterPetId: string): void
+  resolvePetAssets?(petId: string): ResolvedPetAssets
+}
+
+function buildPetThumb(url: string | undefined, alt: string): HTMLImageElement | null {
+  if (!url) return null
+  const img = document.createElement('img')
+  img.className = 'pve-thumb'
+  img.src = url
+  img.alt = alt
+  img.loading = 'lazy'
+  img.onerror = () => img.remove()
+  return img
 }
 
 export class PvePanel {
@@ -202,12 +215,18 @@ export class PvePanel {
 
       const head = document.createElement('div')
       head.className = 'pve-card-head'
+      const titleWrap = document.createElement('div')
+      titleWrap.className = 'pve-card-title-row'
+      const enemyArt = this.handlers.resolvePetAssets?.(enemy.id)
+      const thumb = buildPetThumb(enemyArt?.portraitUrl ?? enemyArt?.spriteUrl, enemy.name)
+      if (thumb) titleWrap.append(thumb)
       const title = document.createElement('strong')
       title.textContent = `${stage.order}. ${stage.name}`
+      titleWrap.append(title)
       const badge = document.createElement('span')
       badge.className = 'pve-badge'
       badge.textContent = stage.stage_kind === 'boss' ? 'BOSS' : ELEMENT_LABELS[enemy.element]
-      head.append(title, badge)
+      head.append(titleWrap, badge)
 
       const enemyLine = document.createElement('small')
       enemyLine.textContent = `Đối thủ: ${enemy.name} (Lv ${stage.enemy_level})`
@@ -258,12 +277,18 @@ export class PvePanel {
 
       const head = document.createElement('div')
       head.className = 'pve-card-head'
+      const titleWrap = document.createElement('div')
+      titleWrap.className = 'pve-card-title-row'
+      const petArt = this.handlers.resolvePetAssets?.(pet.id)
+      const thumb = buildPetThumb(petArt?.portraitUrl ?? petArt?.spriteUrl, pet.name)
+      if (thumb) titleWrap.append(thumb)
       const title = document.createElement('strong')
       title.textContent = pet.name
+      titleWrap.append(title)
       const tier = document.createElement('span')
       tier.className = 'pve-badge'
       tier.textContent = `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]}`
-      head.append(title, tier)
+      head.append(titleWrap, tier)
 
       const lvLine = document.createElement('small')
       const isMax = owned.level >= CATALOG_PROGRESSION.max_level
