@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "28b79d4948cf3debbc40adc9f9055ce24ec75d410dcddc7ae2175125425b032d",
+  "lockSha256": "174289c460eb5a934365ff0003bf70295671b77325cbdf04941dc5ab78306447",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -60,6 +60,7 @@
     "@aetheria/mobile",
     "@aetheria/native-protocol",
     "@aetheria/park-world",
+    "@aetheria/pet-layer-rig",
     "@aetheria/restaurant-world",
     "@aetheria/platform-api",
     "@aetheria/portal-web",
@@ -625,6 +626,36 @@
         "@aetheria/platform-api",
         "@aetheria/portal-web"
       ]
+    },
+    {
+      "name": "@aetheria/pet-layer-rig",
+      "path": "packages/pet-layer-rig",
+      "kind": "compiled-package",
+      "build": "tsc -p tsconfig.json",
+      "typecheck": "tsc -p tsconfig.json --noEmit",
+      "dependencies": [
+        "@aetheria/config"
+      ],
+      "configurationDependencies": [
+        "@aetheria/config"
+      ],
+      "compilerInputs": [
+        {
+          "path": "packages/pet-layer-rig/tsconfig.json",
+          "sha256": "1963394f3c867e995dd93aecb8f2d1cb91fa19a2ba6e29009f590a3e1b0a86d0"
+        },
+        {
+          "path": "packages/config/tsconfig.json",
+          "sha256": "59d7f6d19d9dea8134d5b9804652a4ec2c6ae44265e3d9cfd331262f59267b40"
+        }
+      ],
+      "externalPins": {
+        "dependencies": {},
+        "devDependencies": {},
+        "peerDependencies": {},
+        "optionalDependencies": {}
+      },
+      "applicationConsumers": []
     },
     {
       "name": "@aetheria/pet-prompt-compiler",

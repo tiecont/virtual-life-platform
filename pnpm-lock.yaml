@@ -449,6 +449,8 @@ importers:
         specifier: workspace:*
         version: link:../world-sdk
 
+  packages/pet-layer-rig: {}
+
   packages/pet-prompt-compiler:
     dependencies:
       '@aetheria/asset-manifest-core':
