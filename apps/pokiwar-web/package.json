@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@aetheria/asset-manifest-core": "workspace:*",
+    "@aetheria/pet-layer-rig": "workspace:*",
     "@pixi/sound": "6.1.0",
     "pixi-filters": "6.1.5",
     "pixi.js": "8.22.0"

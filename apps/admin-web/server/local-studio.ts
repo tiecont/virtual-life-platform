@@ -1,7 +1,7 @@
 import { createHash, createHmac } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
   ASSET_TYPES,
@@ -23,6 +23,8 @@ import {
   type TraitEntry,
   type WingQuotaReport,
 } from '@aetheria/pet-prompt-compiler';
+
+import { stagePetRig } from './pet-rig-intake';
 
 // SOP Law 13: Local Studio operates exclusively on local repo workspace files,
 // gitignored .asset-cache/ & assets/runtime/, and Cloudflare R2 intake/bundles.
@@ -67,6 +69,7 @@ export interface SaveIntakePayload {
   assetConfig?: Record<string, unknown>;
   prompts?: Record<string, string | null>;
   rawFiles?: RawUploadEntry[];
+  rigBundle?: unknown;
 }
 
 interface R2Target {
@@ -337,14 +340,18 @@ export async function saveAssetIntake(
 
   let blueprintDoc: PetBlueprintV32 | null = null;
   if (assetType === 'pet') {
+    const existing = await readJsonOptional<PetBlueprintV32>(path.join(intakeDir, 'blueprint.json'));
     if (payload.blueprint !== undefined) {
       const check = validatePetBlueprintV33(payload.blueprint);
       if (!check.valid) {
         throw new Error(`Invalid blueprint.json v3.2/v3.3: ${check.errors.join('; ')}`);
       }
       blueprintDoc = structuredClone(payload.blueprint) as PetBlueprintV32;
+      // The published rig intake binding is written only by the validated rig upload.
+      delete blueprintDoc.rendering.layer_rig;
+      if (existing?.rendering.layer_rig) blueprintDoc.rendering.layer_rig = existing.rendering.layer_rig;
     } else {
-      blueprintDoc = await readJsonOptional<PetBlueprintV32>(path.join(intakeDir, 'blueprint.json'));
+      blueprintDoc = existing;
     }
   }
 
@@ -355,6 +362,26 @@ export async function saveAssetIntake(
 
   const r2 = resolveR2Target(env);
   const nowIso = new Date().toISOString();
+
+  if (payload.rigBundle !== undefined) {
+    if (assetType !== 'pet' || !blueprintDoc || blueprintDoc.pet.id !== rawKey) {
+      throw new Error('Hãy khởi tạo Blueprint Pet trước khi lưu rig.');
+    }
+    const oldRig = blueprintDoc.rendering.layer_rig;
+    const rig = await stagePetRig(
+      repoRoot, rawKey, payload.rigBundle,
+      blueprintDoc.pet.design_axes?.silhouette_anchor === 'winged_majesty',
+      r2 ? async (key, bytes, type) => {
+        await putR2IntakeObject(r2, key, bytes, type);
+        uploadedR2Keys.push(key);
+      } : undefined,
+    );
+    blueprintDoc.rendering.layer_rig = rig;
+    if (JSON.stringify(rig) !== JSON.stringify(oldRig)) {
+      await rm(path.join(repoRoot, 'assets', 'runtime', 'pet', rawKey, 'qa_report.json'), { force: true });
+    }
+    savedFiles.push('.asset-cache/' + rig.config.r2_key);
+  }
 
   for (const rawFile of payload.rawFiles ?? []) {
     if (!SLOT_NAME_PATTERN.test(rawFile.slot)) {
@@ -514,7 +541,7 @@ export async function canSkipSyncForAsset(
     );
   const rendering = bp?.rendering as Record<string, { r2_key?: string } | undefined> | undefined;
     const key = rendering?.core_body_source?.r2_key;
-    if (!key) return false;
+    if (!key || bp?.rendering.layer_rig) return false;
     return stat(path.join(repoRoot, '.asset-cache', key))
       .then(() => true)
       .catch(() => false);

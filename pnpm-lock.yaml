@@ -98,12 +98,18 @@ importers:
       '@aetheria/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@aetheria/pet-layer-rig':
+        specifier: workspace:*
+        version: link:../../packages/pet-layer-rig
       '@aetheria/pet-prompt-compiler':
         specifier: workspace:*
         version: link:../../packages/pet-prompt-compiler
       '@aetheria/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      fflate:
+        specifier: 0.8.3
+        version: 0.8.3
       next:
         specifier: 16.4.6
         version: 16.4.6(@opentelemetry/api@1.10.0)(@playwright/test@1.64.1)(@types/node@26.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -256,6 +262,9 @@ importers:
       '@aetheria/asset-manifest-core':
         specifier: workspace:*
         version: link:../../packages/asset-manifest-core
+      '@aetheria/pet-layer-rig':
+        specifier: workspace:*
+        version: link:../../packages/pet-layer-rig
       '@pixi/sound':
         specifier: 6.1.0
         version: 6.1.0(pixi.js@8.22.0)
@@ -448,6 +457,8 @@ importers:
       '@aetheria/world-sdk':
         specifier: workspace:*
         version: link:../world-sdk
+
+  packages/pet-layer-rig: {}
 
   packages/pet-prompt-compiler:
     dependencies:

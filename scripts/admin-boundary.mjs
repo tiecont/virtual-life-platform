@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readdir,readFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import ts from 'typescript';
-export function adminClientImports(code,publicPresentation=false){
+export function adminClientImports(code,publicPresentation=false,petRigPresentation=false){
  const source=ts.createSourceFile('client.tsx',code,ts.ScriptTarget.Latest,true),imports=[];
  function visit(node){
   if(ts.isIdentifier(node)&&node.text==='process')throw Error('Admin client cannot read process environment');
@@ -13,7 +13,7 @@ export function adminClientImports(code,publicPresentation=false){
   }
   ts.forEachChild(node,visit);
  }visit(source);
- for(const specifier of imports){assert(!specifier.endsWith('.json'),'Draft data must remain server-only');assert(specifier.startsWith('.')||['react','next/link','next/navigation','@aetheria/contracts','@aetheria/asset-manifest-core','@aetheria/pet-prompt-compiler',...(publicPresentation?['three']:[])].includes(specifier),'Admin client dependency not allowlisted');}return imports;
+ for(const specifier of imports){assert(!specifier.endsWith('.json'),'Draft data must remain server-only');assert(specifier.startsWith('.')||['react','next/link','next/navigation','@aetheria/contracts','@aetheria/asset-manifest-core','@aetheria/pet-prompt-compiler',...(publicPresentation?['three']:[]),...(petRigPresentation?['@aetheria/pet-layer-rig','fflate']:[])].includes(specifier),'Admin client dependency not allowlisted');}return imports;
 }
 export async function checkAdminBoundary(root=process.cwd()){
  const base=resolve(root,'apps/admin-web'),files=new Map();
@@ -21,6 +21,7 @@ export async function checkAdminBoundary(root=process.cwd()){
  await walk(base);const roots=[...files].filter(([,code])=>/^\s*['"]use client['"]/.test(code)).map(([path])=>path),visited=new Set();assert(roots.length>0);
  function visit(path){if(visited.has(path))return;const publicPresentation=path.startsWith(base+'/features/prelaunch/modules/product/');assert((path.startsWith(base+'/app/')&&!path.startsWith(base+'/app/api/'))||path.startsWith(base+'/features/')&&(path.includes('/presentation/')||publicPresentation&&path.includes('/domain/')),'Admin client reached server implementation');visited.add(path);
   if(path.endsWith('/catalog.json')){assert(publicPresentation);JSON.parse(files.get(path));return;}
-  for(const specifier of adminClientImports(files.get(path),publicPresentation)){if(!specifier.startsWith('.'))continue;const target=resolve(dirname(path),specifier);if(target.endsWith('.css'))continue;const found=[target,...['.ts','.tsx','.js','/index.ts','/index.tsx'].map(ext=>target+ext)].find(value=>files.has(value));assert(found,'Admin client import unresolved');visit(found);}
+  const petRigPresentation=path.startsWith(base+'/features/assets/modules/pet-studio/presentation/');
+  for(const specifier of adminClientImports(files.get(path),publicPresentation,petRigPresentation)){if(!specifier.startsWith('.'))continue;const target=resolve(dirname(path),specifier);if(target.endsWith('.css'))continue;const found=[target,...['.ts','.tsx','.js','/index.ts','/index.tsx'].map(ext=>target+ext)].find(value=>files.has(value));assert(found,'Admin client import unresolved');visit(found);}
  }roots.forEach(visit);return {clientRoots:roots.length,clientFiles:visited.size,scope:'Static first-party client graph, not a sandbox or substitute for actual bundle inspection'};
 }

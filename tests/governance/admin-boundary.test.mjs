@@ -11,3 +11,10 @@ test('public product permits only the named lazy scene and Three while retaining
  for(const code of ["import(process.env.PATH)","import('./other')","import('three')","require('./pet-scene')","import x from 'node:fs'","import x from 'pg'","const x=process.env.ADMIN_API_ORIGIN","import catalog from '../domain/catalog.json'"]){assert.throws(()=>adminClientImports(code,true));}
  assert.throws(()=>adminClientImports("import * as T from 'three'"));
 });
+
+test('Pet rig and ZIP dependencies are scoped to Pet Studio presentation', () => {
+ const imports="import { layerMotion } from '@aetheria/pet-layer-rig'; import { zipSync } from 'fflate';";
+ assert.throws(() => adminClientImports(imports), /not allowlisted/);
+ assert.throws(() => adminClientImports(imports, true), /not allowlisted/);
+ assert.deepEqual(adminClientImports(imports, false, true), ['@aetheria/pet-layer-rig','fflate']);
+});

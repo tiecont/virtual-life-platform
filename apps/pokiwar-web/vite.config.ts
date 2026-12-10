@@ -324,6 +324,7 @@ export default defineConfig({
   plugins: [pokiwarLocalAssetsPlugin()],
   resolve: {
     alias: {
+      '@aetheria/pet-layer-rig': path.resolve(repoRoot, 'packages', 'pet-layer-rig', 'src', 'index.ts'),
       '@aetheria/asset-manifest-core': path.resolve(
         repoRoot,
         'packages',

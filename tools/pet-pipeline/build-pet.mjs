@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validatePetBlueprintV33 } from '../../packages/asset-manifest-core/dist/index.js';
 import { withImageSource, writeImageVariants } from '../asset-pipeline/images.mjs';
+import { buildLayerRig } from './layer-rig.mjs';
 import { syncIntake } from '../asset-pipeline/sync-intake.mjs';
 
 function hasBinary(cmd) {
@@ -105,6 +106,12 @@ export async function buildPetLocal({
       runtimeFiles.push(file);
     }
   }
+
+  runtimeFiles.push(...await buildLayerRig({
+    rootDir, runtimeDir, petKey,
+    refs: blueprint.rendering?.layer_rig,
+    allowsWings: blueprint.pet.design_axes?.silhouette_anchor === 'winged_majesty',
+  }));
 
   // Step 4: process-audio (-14 LUFS check/normalize + fallback)
   log(`[Step 4/7] Processing audio (-14 LUFS & element/material fallback)`);

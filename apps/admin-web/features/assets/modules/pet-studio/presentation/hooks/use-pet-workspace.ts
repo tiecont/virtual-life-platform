@@ -21,6 +21,7 @@ import {
   type TraitCategory,
   type TraitEntry,
 } from '@aetheria/pet-prompt-compiler';
+import type { RigDraftBundle } from '@aetheria/pet-layer-rig';
 import { useAdminSession } from '../../../../../operations/modules/shell/presentation/admin-session-context';
 import type { AdminAssetMode } from '../../../../../../server/asset-mode';
 import type {
@@ -527,7 +528,7 @@ export function usePetWorkspace({
   ]);
 
   const handleSaveIntakeFiles = useCallback(
-    async (includeRaw: boolean) => {
+    async (includeRaw: boolean, rigBundle?: RigDraftBundle) => {
       if (!session) return;
       const targetBlueprint = blueprint ?? displayedCompiled?.blueprintDraft;
       if (!targetBlueprint) {
@@ -552,7 +553,7 @@ export function usePetWorkspace({
             'content-type': 'application/json',
             'x-csrf-token': session.csrfToken,
           },
-          body: JSON.stringify({ blueprint: targetBlueprint, rawFiles }),
+          body: JSON.stringify({ blueprint: targetBlueprint, rawFiles, rigBundle }),
         });
         const data = (await res.json()) as {
           saved_files?: string[];

@@ -11,8 +11,10 @@
   "dependencies": {
     "@aetheria/asset-manifest-core": "workspace:*",
     "@aetheria/contracts": "workspace:*",
+    "@aetheria/pet-layer-rig": "workspace:*",
     "@aetheria/pet-prompt-compiler": "workspace:*",
     "@aetheria/ui": "workspace:*",
+    "fflate": "0.8.3",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

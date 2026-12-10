@@ -42,6 +42,19 @@ describe('pet-draft helpers (Pet Studio)', () => {
     expect(hydrated.axes.silhouette_anchor).toBe('winged_majesty');
   });
 
+  it('opens a legacy v3.2 Pet whose optional design axes were never authored', () => {
+    const baseline = compileDraftSafe(DEFAULT_PET_DRAFT).bundle!.blueprintDraft;
+    const legacy = structuredClone(baseline);
+    delete (legacy.pet as Partial<typeof legacy.pet>).design_axes;
+    delete (legacy.pet as Partial<typeof legacy.pet>).attack_style;
+    legacy.schema_version = '3.2.0';
+    const hydrated = hydratePetDraftFromBlueprint(legacy, 'legacy_pet');
+    expect(hydrated.petId).toBe('legacy_pet');
+    expect(hydrated.axes.element).toBe(legacy.pet.element);
+    expect(hydrated.axes.tier).toBe(legacy.pet.tier);
+    expect(hydrated.attackStyle).toBe('melee');
+  });
+
   it('compiles with a real timestamp and surfaces compiler errors instead of swallowing them', () => {
     const beforeMs = Date.now();
     const ok = compileDraftSafe(DEFAULT_PET_DRAFT);
