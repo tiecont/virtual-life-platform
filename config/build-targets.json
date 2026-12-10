@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "4e1e35a56898de7146d36878854796b52e3bc5478644c8a9d791a5abbfb3cafd",
+  "lockSha256": "28b79d4948cf3debbc40adc9f9055ce24ec75d410dcddc7ae2175125425b032d",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -33,7 +33,9 @@
       "@aetheria/restaurant-world": "workspace:*",
       "@aetheria/lounge-world": "workspace:*",
       "@aetheria/world-sdk": "workspace:*",
-      "socket.io-client": "4.8.4"
+      "socket.io-client": "4.8.4",
+      "free-tex-packer-core": "0.5.0",
+      "sharp": "0.35.5"
     },
     "peerDependencies": {},
     "optionalDependencies": {}
