@@ -12,6 +12,7 @@ import {
   DEFAULT_TRAIT_REGISTRY,
   generateRandomMutation,
   getAnchorFormsForSilhouette,
+  randomizeTraitBundle,
   type CompiledPromptBundle,
   type PetDesignAxes,
   type PetDesignTraitsSelection,
@@ -40,6 +41,7 @@ import {
 type DraftAction =
   | { type: 'SET_AXES'; patch: Partial<PetDesignAxes>; traitRegistry?: PetTraitRegistry }
   | { type: 'SET_TRAIT'; category: TraitCategory; traitId: string | undefined; traitRegistry?: PetTraitRegistry }
+  | { type: 'SET_TRAITS_BATCH'; traits: PetDesignTraitsSelection | undefined; traitRegistry?: PetTraitRegistry }
   | { type: 'SET_META'; patch: Partial<Pick<PetDraftState, 'petId' | 'petName' | 'attackStyle' | 'skillName' | 'skillDescription'>> }
   | { type: 'APPLY_PRESET'; preset: QuickFantasyPreset; wingBlocked: boolean }
   | { type: 'APPLY_MUTATION'; mutation: ReturnType<typeof generateRandomMutation> }
@@ -108,6 +110,20 @@ function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftSta
         axes: { ...nextAxes, seed: nextSeed },
       };
     }
+    case 'SET_TRAITS_BATCH': {
+      const nextAxes: PetDesignAxes = {
+        ...state.axes,
+        traits:
+          action.traits && Object.keys(action.traits).length > 0 ? action.traits : undefined,
+      };
+      const nextSeed = state.seedAutoSynced
+        ? buildAutoSyncedSeed(nextAxes, action.traitRegistry)
+        : nextAxes.seed;
+      return {
+        ...state,
+        axes: { ...nextAxes, seed: nextSeed },
+      };
+    }
     case 'SET_META':
       return { ...state, ...action.patch };
     case 'APPLY_PRESET': {
@@ -116,6 +132,15 @@ function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftSta
         ? 'flowing_ribbons_tails'
         : preset.axes.silhouette_anchor;
       const safeAnchorForm = wingBlocked ? 'ribbons_s_curve' : preset.axes.anchor_form;
+      const safeTraits =
+        wingBlocked && preset.axes.traits
+          ? {
+              ...preset.axes.traits,
+              ...(preset.axes.traits.back_structure?.startsWith('wings_')
+                ? { back_structure: 'giant_crescent_moon_arch' }
+                : {}),
+            }
+          : preset.axes.traits;
       const nextSeed =
         wingBlocked && preset.seedWithoutWings ? preset.seedWithoutWings : preset.axes.seed;
       return {
@@ -123,6 +148,7 @@ function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftSta
           ...preset.axes,
           silhouette_anchor: safeAnchor,
           anchor_form: safeAnchorForm,
+          ...(safeTraits ? { traits: safeTraits } : {}),
           seed: nextSeed,
         },
         petId: preset.petId,
@@ -289,6 +315,20 @@ export function usePetWorkspace({
     },
     [traitRegistry],
   );
+
+  const randomizeTraits = useCallback(() => {
+    const ratio = overview?.wing_quota?.ratioPercent ?? 0;
+    const bundle = randomizeTraitBundle(traitRegistry, ratio < 25);
+    dispatch({ type: 'SET_TRAITS_BATCH', traits: bundle, traitRegistry });
+    setNotice(
+      `Đã phối ngẫu nhiên 12 nhóm Trait mới (${ratio >= 25 ? 'tự khóa không cánh do Wing Quota >= 25%' : 'bao gồm cả cánh nếu quay trúng'}).`,
+    );
+  }, [overview?.wing_quota?.ratioPercent, setNotice, traitRegistry]);
+
+  const clearAllTraits = useCallback(() => {
+    dispatch({ type: 'SET_TRAITS_BATCH', traits: undefined, traitRegistry });
+    setNotice('Đã đặt toàn bộ 12 nhóm Trait về chế độ Tự động theo trục chính.');
+  }, [setNotice, traitRegistry]);
 
   const saveCustomTrait = useCallback(
     async (category: TraitCategory, entry: TraitEntry): Promise<boolean> => {
@@ -694,6 +734,8 @@ export function usePetWorkspace({
     dispatch,
     updateAxes,
     updateTrait,
+    randomizeTraits,
+    clearAllTraits,
     saveCustomTrait,
     applyPreset,
     toggleCulturalMotif,

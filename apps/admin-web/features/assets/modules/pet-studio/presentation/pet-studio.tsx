@@ -162,6 +162,8 @@ export default function PetStudio({
               compileError={compileError}
               onUpdateAxes={workspace.updateAxes}
               onSelectTrait={workspace.updateTrait}
+              onRandomizeTraits={workspace.randomizeTraits}
+              onClearTraits={workspace.clearAllTraits}
               onSaveCustomTrait={workspace.saveCustomTrait}
               onUpdateMeta={(patch) => workspace.dispatch({ type: 'SET_META', patch })}
               onToggleMotif={workspace.toggleCulturalMotif}

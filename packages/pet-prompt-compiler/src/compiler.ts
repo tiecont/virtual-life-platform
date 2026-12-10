@@ -35,6 +35,7 @@ import {
   DEFAULT_TRAIT_REGISTRY,
   TRAIT_CATEGORIES,
   findTrait,
+  randomizeTraitBundle,
   traitHasWings,
   type PetDesignTraitsSelection,
   type PetTraitRegistry,
@@ -355,10 +356,13 @@ export function compilePetPrompts(
   const registry = options.traitRegistry ?? DEFAULT_TRAIT_REGISTRY;
   const traitSel = axes.traits;
   const bodyPropTrait = findTrait(registry, 'body_proportion', traitSel?.body_proportion);
+  const speciesTrait = findTrait(registry, 'species_motif', traitSel?.species_motif);
   const weaponTrait = findTrait(registry, 'weapon_system', traitSel?.weapon_system);
   const backTrait = findTrait(registry, 'back_structure', traitSel?.back_structure);
+  const summonTrait = findTrait(registry, 'companion_summon', traitSel?.companion_summon);
   const headgearTrait = findTrait(registry, 'headgear_crest', traitSel?.headgear_crest);
   const outfitTrait = findTrait(registry, 'outfit_armor', traitSel?.outfit_armor);
+  const fxTrait = findTrait(registry, 'elemental_fx_motif', traitSel?.elemental_fx_motif);
   const paletteTrait = findTrait(registry, 'palette_mode', traitSel?.palette_mode);
   const poseTrait = findTrait(registry, 'pose_trait', traitSel?.pose_trait);
   const exprTrait = findTrait(registry, 'expression_trait', traitSel?.expression_trait);
@@ -457,6 +461,7 @@ export function compilePetPrompts(
       : []),
     `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
     ...archetypeOrProportionLines,
+    ...(speciesTrait ? [`Species & Lineage Motif (${speciesTrait.id}): ${speciesTrait.prompt}.`] : []),
     `Motion Rig Posture (${axes.motion_rig}): ${rigSpec.prompt}.`,
     poseLine,
     expressionLine,
@@ -468,6 +473,12 @@ export function compilePetPrompts(
       ? [`Weapon & Equipment System (${weaponTrait.id}): ${weaponTrait.prompt}.`]
       : []),
     ...(backTrait ? [`Back Structure & Frame (${backTrait.id}): ${backTrait.prompt}.`] : []),
+    ...(summonTrait && summonTrait.id !== 'none_solo_entity'
+      ? [`Companion / Spectral Summon (${summonTrait.id}): ${summonTrait.prompt}.`]
+      : []),
+    ...(fxTrait && fxTrait.id !== 'none_clean_surface'
+      ? [`Elemental Surface & FX Motif (${fxTrait.id}): ${fxTrait.prompt}.`]
+      : []),
     `Cultural Motif Blend (${axes.cultural_motif.join(' + ')}): ${motifSpecs.map((s) => s.prompt).join(' fused with ')}.`,
     ...(subthemeTrait && subthemeTrait.id !== 'none'
       ? [`Aesthetic Sub-theme (${subthemeTrait.id}): ${subthemeTrait.prompt}.`]
@@ -850,17 +861,6 @@ export function generateRandomMutation(
       : EXPRESSION_STYLES;
   const expression = pick(expressionPool, rng);
 
-  const backPool = allowWings
-    ? traitRegistry.categories.back_structure
-    : traitRegistry.categories.back_structure.filter((t) => t.hasWings !== true);
-  const selectedBack =
-    silhouette_anchor === 'winged_majesty' && allowWings
-      ? pick(
-          traitRegistry.categories.back_structure.filter((t) => t.hasWings === true),
-          rng,
-        )
-      : pick(backPool.filter((t) => t.hasWings !== true), rng);
-
   const propPoolByArchetype: Record<EntityArchetype, readonly string[]> = {
     humanoid_avatar: [
       'slender_epic_humanoid',
@@ -868,6 +868,8 @@ export function generateRandomMutation(
       'heroic_martial_avatar',
       'colossal_armored_titan',
       'mystic_doll_caster',
+      'chibi_mecha_frame',
+      'winged_centaur_hybrid',
     ],
     beast_mythic: [
       'sleek_quadruped_beast',
@@ -877,42 +879,41 @@ export function generateRandomMutation(
       'armored_insectoid',
       'abyssal_leviathan',
       'colossal_behemoth',
+      'arachnid_multi_limbed',
     ],
     elemental_cosmic: [
       'legless_elemental_spirit',
       'geometric_core_golem',
       'amorphous_slime_wisp',
+      'floating_bust_colossus',
     ],
     living_relic: ['sentient_sacred_relic', 'geometric_core_golem'],
     duo_swarm: ['commander_and_guardian', 'compact_sd_warrior'],
   };
-  const availablePropIds = new Set(traitRegistry.categories.body_proportion.map((t) => t.id));
-  const matchingProps = propPoolByArchetype[entity_archetype].filter((id) =>
-    availablePropIds.has(id),
-  );
-  const bodyPropId =
-    matchingProps.length > 0
-      ? pick(matchingProps, rng)
-      : pick(traitRegistry.categories.body_proportion, rng).id;
-  const weaponTrait = pick(traitRegistry.categories.weapon_system, rng);
-  const headgearTrait = pick(traitRegistry.categories.headgear_crest, rng);
-  const outfitTrait = pick(traitRegistry.categories.outfit_armor, rng);
-  const paletteTrait = pick(traitRegistry.categories.palette_mode, rng);
-  const poseTrait = pick(traitRegistry.categories.pose_trait, rng);
-  const exprTrait = pick(traitRegistry.categories.expression_trait, rng);
-  const subthemeTrait = pick(traitRegistry.categories.style_subtheme, rng);
 
-  const traits: PetDesignTraitsSelection = {
-    body_proportion: bodyPropId,
-    weapon_system: weaponTrait.id,
-    back_structure: selectedBack.id,
-    headgear_crest: headgearTrait.id,
-    outfit_armor: outfitTrait.id,
-    palette_mode: paletteTrait.id,
-    pose_trait: poseTrait.id,
-    expression_trait: exprTrait.id,
-    style_subtheme: subthemeTrait.id,
-  };
+  const traits = randomizeTraitBundle(
+    traitRegistry,
+    allowWings,
+    rng,
+    propPoolByArchetype[entity_archetype],
+    silhouette_anchor === 'winged_majesty',
+  );
+  const selectedBack =
+    findTrait(traitRegistry, 'back_structure', traits.back_structure) ??
+    traitRegistry.categories.back_structure[0];
+  const weaponTrait =
+    findTrait(traitRegistry, 'weapon_system', traits.weapon_system) ??
+    traitRegistry.categories.weapon_system[0];
+  const poseTrait =
+    findTrait(traitRegistry, 'pose_trait', traits.pose_trait) ??
+    traitRegistry.categories.pose_trait[0];
+  const exprTrait =
+    findTrait(traitRegistry, 'expression_trait', traits.expression_trait) ??
+    traitRegistry.categories.expression_trait[0];
+  const speciesTrait =
+    findTrait(traitRegistry, 'species_motif', traits.species_motif) ??
+    traitRegistry.categories.species_motif[0];
+  const bodyPropId = traits.body_proportion ?? 'compact_sd_warrior';
 
   const motifLabels = motifPair.map((m) => CULTURAL_MOTIF_SPECS[m].label).join(' × ');
   const anchorLabel = selectedBack.label;
@@ -933,11 +934,11 @@ export function generateRandomMutation(
     entity_archetype === 'living_relic' ||
     entity_archetype === 'elemental_cosmic' ||
     motion_rig === 'radiant_emblem' ||
-    ['quad_x_cannon_arsenal', 'dual_heavy_cannons', 'astral_bow_greatbow', 'railgun_sniper_lance', 'grimoire_orbs_lantern', 'orbital_funnel_bits'].includes(weaponTrait.id)
+    ['quad_x_cannon_arsenal', 'dual_heavy_cannons', 'astral_bow_greatbow', 'railgun_sniper_lance', 'grimoire_orbs_lantern', 'orbital_funnel_bits', 'guzheng_zither_strings', 'celestial_pipa_lute', 'floating_tarot_deck', 'orbital_laser_ring'].includes(weaponTrait.id)
       ? 'ranged'
       : 'melee';
 
-  const seed = `Dị biến ${pair.noun}: thực thể hệ ${elementLabel} (${materialLabel}), vũ khí ${weaponTrait.label}, dáng ${poseLabel}, thần thái ${expressionLabel}, phối đối lập giữa ${motifLabels}, bố cục ${compositionLabel} và khung ${anchorLabel}.`;
+  const seed = `Dị biến ${pair.noun}: chủng loài ${speciesTrait.label}, hệ ${elementLabel} (${materialLabel}), vũ khí ${weaponTrait.label}, dáng ${poseLabel}, thần thái ${expressionLabel}, phối đối lập giữa ${motifLabels}, bố cục ${compositionLabel} và khung ${anchorLabel}.`;
   const skillName = `Dị Biến ${elementLabel} Ấn`;
   const skillDescription = `Kích hoạt ${skillName} với ${weaponTrait.label} & ${anchorLabel}, bùng nổ ${elementLabel} theo phong cách ${motifLabels}.`;
 
@@ -965,6 +966,6 @@ export function generateRandomMutation(
     attackStyle,
     skillName,
     skillDescription,
-    mutationRationale: `Phối đối lập [${motifLabels}] + [${bodyPropId} / ${weaponTrait.id} / ${selectedBack.id}] (${allowWings ? 'Wing Quota an toàn' : 'Đã khóa không cánh do Wing Quota >= 25%'})`,
+    mutationRationale: `Phối đối lập [${motifLabels}] + [${bodyPropId} / ${speciesTrait.id} / ${weaponTrait.id} / ${selectedBack.id}] (${allowWings ? 'Wing Quota an toàn' : 'Đã khóa không cánh do Wing Quota >= 25%'})`,
   };
 }

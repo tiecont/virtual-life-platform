@@ -54,6 +54,8 @@ export interface ConceptTabProps {
   compileError: string | null;
   onUpdateAxes: (patch: Partial<PetDesignAxes>) => void;
   onSelectTrait: (category: TraitCategory, traitId: string | undefined) => void;
+  onRandomizeTraits: () => void;
+  onClearTraits: () => void;
   onSaveCustomTrait: (category: TraitCategory, entry: TraitEntry) => Promise<boolean>;
   onUpdateMeta: (
     patch: Partial<
@@ -83,6 +85,8 @@ export default function ConceptTab({
   compileError,
   onUpdateAxes,
   onSelectTrait,
+  onRandomizeTraits,
+  onClearTraits,
   onSaveCustomTrait,
   onUpdateMeta,
   onToggleMotif,
@@ -503,6 +507,8 @@ export default function ConceptTab({
           traitRegistry={traitRegistry}
           selectedTraits={axes.traits}
           onSelectTrait={onSelectTrait}
+          onRandomizeTraits={onRandomizeTraits}
+          onClearTraits={onClearTraits}
           onSaveCustomTrait={onSaveCustomTrait}
         />
 

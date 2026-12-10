@@ -476,12 +476,12 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     );
   });
 
-  it('validates all 120 built-in traits across 9 categories and matches pet-design-traits.json', () => {
-    expect(TRAIT_CATEGORIES).toHaveLength(9);
+  it('validates all 392 built-in traits across 12 categories and matches pet-design-traits.json', () => {
+    expect(TRAIT_CATEGORIES).toHaveLength(12);
     let totalCount = 0;
     for (const category of TRAIT_CATEGORIES) {
       const list = DEFAULT_TRAIT_REGISTRY.categories[category];
-      expect(list.length).toBeGreaterThanOrEqual(8);
+      expect(list.length).toBeGreaterThanOrEqual(20);
       const seenIds = new Set<string>();
       for (const entry of list) {
         const res = validateTraitEntry(entry);
@@ -491,7 +491,7 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
         totalCount += 1;
       }
     }
-    expect(totalCount).toBe(120);
+    expect(totalCount).toBe(392);
 
     const jsonPath = path.resolve(
       __dirname,
@@ -500,6 +500,50 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     expect(existsSync(jsonPath)).toBe(true);
     const diskRegistry = JSON.parse(readFileSync(jsonPath, 'utf8'));
     expect(diskRegistry).toEqual(DEFAULT_TRAIT_REGISTRY);
+  });
+
+  it('compiles Lục Dực Thần Hộ Vệ (12-category Stand + 6-tiered wings) cleanly', () => {
+    const seraphStand = compilePetPrompts(
+      {
+        element: 'water',
+        tier: 'galaxy',
+        material: 'armored_metal',
+        entity_archetype: 'duo_swarm',
+        motion_rig: 'floating_hover',
+        cultural_motif: ['royal_celestial'],
+        composition_geometry: 'asymmetric_dynamic',
+        silhouette_anchor: 'winged_majesty',
+        vibe: 'regal_mystic',
+        traits: {
+          body_proportion: 'commander_and_guardian',
+          species_motif: 'valkyrie_seraph_angel',
+          weapon_system: 'unarmed_arcane',
+          back_structure: 'wings_six_tiered_seraph',
+          companion_summon: 'spectral_guardian_stand',
+          headgear_crest: 'dragon_antler_crown',
+          outfit_armor: 'royal_paladin_mantle',
+          elemental_fx_motif: 'solar_white_gold_flare',
+          palette_mode: 'sapphire_white_navy_seraph',
+          pose_trait: 'unleashing_stand_command',
+          expression_trait: 'aloof_regal',
+          style_subtheme: 'valkyrie_cathedral_holy',
+        },
+        seed: 'Thánh kỵ sĩ giáp bạc-xanh triệu hồi Thần Hộ Vệ bán trong suốt với lục dực 3 tầng.',
+      },
+      { petId: 'water_seraph_stand_galaxy', petName: 'Lục Dực Thần Hộ Vệ', attackStyle: 'ranged' },
+    );
+
+    const concept = seraphStand.prompts['01_concept.txt'];
+    expect(concept).toContain('Species & Lineage Motif (valkyrie_seraph_angel):');
+    expect(concept).toContain('Companion / Spectral Summon (spectral_guardian_stand):');
+    expect(concept).toContain('Elemental Surface & FX Motif (solar_white_gold_flare):');
+    expect(concept).toContain('six-winged multi-tiered seraphic plumes');
+    expect(concept).not.toContain('NO WINGS');
+    expect(seraphStand.hasWings).toBe(true);
+    expect(validatePetBlueprintV33(seraphStand.blueprintDraft)).toEqual({
+      valid: true,
+      errors: [],
+    });
   });
 
   it('compiles compact SD Quad-Cannon X-Arsenal warrior orthogonally without slender 7-head or wing/sword contradictions', () => {

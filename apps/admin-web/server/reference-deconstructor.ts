@@ -61,7 +61,7 @@ export function buildDeconstructorSystemPrompt(
     '  "traits": {',
     ...traitSchemaLines,
     '  },',
-    '  "suggested_new_traits": optional array (max 3) of ONLY genuinely novel abstract archetypes/weapon/back traits NOT already covered above, each object: { "category": one of 9 categories, "id": "snake_case_slug", "label": "Short Vietnamese label", "group": "Vietnamese group", "prompt": "concise orthogonal English visual phrase", "hasWings": boolean (optional), "compactScale": boolean (optional) },',
+    `  "suggested_new_traits": optional array (max 3) of ONLY genuinely novel abstract archetypes/species/weapon/back/summon/fx traits NOT already covered above, each object: { "category": one of ${TRAIT_CATEGORIES.length} categories, "id": "snake_case_slug", "label": "Short Vietnamese label", "group": "Vietnamese group", "prompt": "concise orthogonal English visual phrase", "hasWings": boolean (optional), "compactScale": boolean (optional) },`,
     '  "attack_style": "melee" | "ranged",',
     '  "suggested_pet_id": lowercase snake_case slug matching ^[a-z0-9][a-z0-9_-]{1,48}$,',
     '  "suggested_pet_name": concise original Vietnamese creature/relic title,',

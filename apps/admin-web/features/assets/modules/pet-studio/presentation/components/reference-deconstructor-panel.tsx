@@ -39,7 +39,7 @@ export default function ReferenceDeconstructorPanel({
   return (
     <div className="sop-deconstructor-card">
       <p className="small muted">
-        Bóc tách ngữ pháp thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif &amp; 9 nhóm Trait)
+        Bóc tách ngữ pháp thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif &amp; 12 nhóm Trait)
         và viết lại thành <code>seed</code> nguyên bản — tuyệt đối không sao chép IP gốc.
       </p>
       <div

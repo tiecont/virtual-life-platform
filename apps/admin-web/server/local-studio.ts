@@ -685,7 +685,7 @@ export async function upsertPetTrait(
     : [...current.categories[category], saved];
 
   const nextRegistry: PetTraitRegistry = {
-    schema_version: '1.0.0',
+    schema_version: '2.0.0',
     categories: {
       ...current.categories,
       [category]: nextList,

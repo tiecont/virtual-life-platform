@@ -1652,6 +1652,28 @@ footer {
   background: #fffcf4;
 }
 
+.trait-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0 4px;
+}
+
+.trait-search-input {
+  flex: 1 1 280px;
+}
+
+.trait-search-results {
+  margin-top: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--lf-border);
+  background: #faf6ee;
+}
+
 /* Responsive Breakpoints (Zero Overflow down to 320px) */
 @media (max-width: 1180px) {
   .studio-workbench {

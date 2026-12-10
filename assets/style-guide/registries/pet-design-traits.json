@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "categories": {
     "body_proportion": [
       {
@@ -48,6 +48,24 @@
         "group": "Nhân hình",
         "compactScale": true,
         "prompt": "compact charming 1.5-2.0 head starter creature proportions with clean readable silhouette, lively limbs, and crisp elemental charm",
+        "builtin": true
+      },
+      {
+        "id": "chibi_mecha_frame",
+        "label": "Robot Mini SD Đen-Sắc (SD Gundam 2.5 đầu)",
+        "group": "Nhân hình",
+        "compactScale": true,
+        "prompt": "blocky-yet-sleek 2.5 head SD super-robot mecha frame with oversized angular V-fin head, articulated pistons, and broad gauntlet forearms",
+        "negative": [
+          "no soft organic baby flesh"
+        ],
+        "builtin": true
+      },
+      {
+        "id": "winged_centaur_hybrid",
+        "label": "Nhân Mã / Bán Thú Chiến Tướng (Centaur)",
+        "group": "Nhân hình",
+        "prompt": "majestic armored centaur hybrid pairing an upright warrior upper torso cleanly fused onto a powerful four-legged charger lower body",
         "builtin": true
       },
       {
@@ -100,6 +118,13 @@
         "builtin": true
       },
       {
+        "id": "arachnid_multi_limbed",
+        "label": "Quái Vật Đa Chi (6–8 Chân Nhện / Rết)",
+        "group": "Thú & Rồng",
+        "prompt": "imposing multi-limbed arachnid or armored centipede-horror anatomy with six to eight razor-pointed articulated legs framing a central carapace",
+        "builtin": true
+      },
+      {
         "id": "legless_elemental_spirit",
         "label": "Tinh Linh Nguyên Tố Không Chân",
         "group": "Nguyên tố & Hư không",
@@ -121,6 +146,13 @@
         "builtin": true
       },
       {
+        "id": "floating_bust_colossus",
+        "label": "Bán Thân Khổng Lồ Lơ Lửng Không Chân Dưới",
+        "group": "Nguyên tố & Hư không",
+        "prompt": "monumental floating upper-body deity/boss bust with massive armored shoulders and gauntlets hovering above an astral vortex core without lower legs",
+        "builtin": true
+      },
+      {
         "id": "sentient_sacred_relic",
         "label": "Pháp Bảo / Thánh Vật Thành Tinh",
         "group": "Pháp bảo & Hợp thể",
@@ -131,7 +163,499 @@
         "id": "commander_and_guardian",
         "label": "Song Thể · Kỵ Sĩ & Thần Hộ Vệ",
         "group": "Pháp bảo & Hợp thể",
-        "prompt": "unified dual-entity composition pairing a crisp miniature herald/tamer in front with a towering spectral guardian construct looming directly behind",
+        "prompt": "unified dual-entity composition pairing a sharp foreground champion or herald in front with a towering spectral guardian construct looming cleanly behind",
+        "builtin": true
+      }
+    ],
+    "species_motif": [
+      {
+        "id": "nine_tail_kitsune",
+        "label": "Hồ Ly Chín Đuôi (Kitsune)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "cunning mystic kitsune fox lineage featuring sleek fox ears, sharp snout, and lush sweeping spirit tails",
+        "builtin": true
+      },
+      {
+        "id": "celestial_qilin",
+        "label": "Kỳ Lân Thần Thú (Qilin)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "sacred dragon-scaled qilin unicorn lineage with single swept horn, cloven hooves, and cloud-flame fetlocks",
+        "builtin": true
+      },
+      {
+        "id": "flame_lion_sovereign",
+        "label": "Sư Tử Bờm Lửa Vương Giả",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "proud solar lion sovereign lineage with blazing geometric mane ruff and regal fanged roar",
+        "builtin": true
+      },
+      {
+        "id": "frost_dire_wolf",
+        "label": "Thiên Lang Bão Tuyết (Fenrir)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "ferocious frost dire-wolf lineage with jagged icy fur crests, razor fangs, and storm-charged paws",
+        "builtin": true
+      },
+      {
+        "id": "white_tiger_byakko",
+        "label": "Bạch Hổ Sát Thần (Byakko)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "razor-striped white war-tiger lineage accented with sharp metallic whiskers and lightning-carved stripes",
+        "builtin": true
+      },
+      {
+        "id": "shadow_panther_lynx",
+        "label": "Báo Đen / Linh Miêu Bóng Đêm",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "lithe phantom panther/lynx lineage with tufted lynx ears, sleek stealth fur, and neon slit eyes",
+        "builtin": true
+      },
+      {
+        "id": "sacred_stag_deer",
+        "label": "Thần Lộc Sừng Ngọc (Celestial Stag)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "noble forest spirit stag lineage crowned with branching luminous crystal-branch antlers",
+        "builtin": true
+      },
+      {
+        "id": "crimson_monkey_king",
+        "label": "Linh Hầu / Tề Thiên Chiến Hầu",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "agile mythic war-ape/monkey king lineage with golden fillet circlet, fiery eyes, and acrobatic tail",
+        "builtin": true
+      },
+      {
+        "id": "iron_ram_taurus",
+        "label": "Thiết Ngưu / Thần Cừu Giáp Sừng",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "battering-ram or armored minotaur bull lineage featuring massive spiral siege-horns and tectonic hooves",
+        "builtin": true
+      },
+      {
+        "id": "jade_moon_rabbit",
+        "label": "Thỏ Ngọc Cung Trăng (Lunar Rabbit)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "swift crescent-moon hare spirit lineage with long sweeping ribbon-like ears and glowing lunar runes",
+        "builtin": true
+      },
+      {
+        "id": "thunder_bear_ursus",
+        "label": "Chiến Hùng Lôi Đình (Armored Bear)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "hulking tempest bear guardian lineage with armored shoulders and lightning-crackled forepaws",
+        "builtin": true
+      },
+      {
+        "id": "venom_chimera_manticore",
+        "label": "Quái Thú Lai Tam Hợp (Manticore)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "ferocious winged-lion-scorpion manticore chimera combining fanged mane, razor claws, and barbed venomous tail",
+        "builtin": true
+      },
+      {
+        "id": "pegasus_star_steed",
+        "label": "Thiên Mã Tinh Tú (Star Pegasus)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "celestial armored war-charger/unicorn steed with flowing astral comet mane and hooves",
+        "builtin": true
+      },
+      {
+        "id": "cerberus_triple_hound",
+        "label": "Địa Ngục Khuyển Ba Đầu (Cerberus)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "menacing three-headed underworld guardian hound lineage with glowing triple snarls and spiked collar chains",
+        "builtin": true
+      },
+      {
+        "id": "anubis_jackal_guardian",
+        "label": "Thần Chó Rừng Cổ Ai Cập (Anubis)",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "tall-eared obsidian jackal-deity lineage adorned with golden desert neckpiece and sacred underworld runes",
+        "builtin": true
+      },
+      {
+        "id": "void_pangolin_armadillo",
+        "label": "Tê Tê Thiết Giáp Tinh Thể",
+        "group": "Thú Linh & Thần Thú",
+        "prompt": "overlapping razor-plated pangolin/armadillo beast lineage rolled with crystal-edge dorsal scales",
+        "builtin": true
+      },
+      {
+        "id": "azure_eastern_dragon",
+        "label": "Thanh Long Đông Á (Eastern Dragon)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "imperial Eastern cloud-dragon lineage with stag antlers, flowing whiskers, five-clawed limbs, and pearl motif",
+        "builtin": true
+      },
+      {
+        "id": "inferno_western_dragon",
+        "label": "Hỏa Long Tây Phương (Western Dragon)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "apex armored Western dragon lineage with horned brow ridge, heavy breastplates, and magma-lit throat",
+        "builtin": true
+      },
+      {
+        "id": "abyssal_bone_dragon",
+        "label": "Hài Cốt Tử Long (Bone Dragon)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "chilling skeletal undead dragon lineage built from interlocking ivory/obsidian vertebrae and glowing soul-fire ribs",
+        "builtin": true
+      },
+      {
+        "id": "black_tortoise_genbu",
+        "label": "Huyền Vũ Quy Xà (Black Tortoise)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "legendary armored tortoise-and-serpent dual beast lineage with a rune-fortress dorsal shell",
+        "builtin": true
+      },
+      {
+        "id": "crystal_hydra_multihead",
+        "label": "Cửu Đầu Xà / Rồng Nhiều Đầu (Hydra)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "terrifying multi-headed crystal hydra serpent rearing three to five snarling dragon necks from one armored core",
+        "builtin": true
+      },
+      {
+        "id": "armored_trex_rex",
+        "label": "Bạo Chúa Khủng Long Giáp Sắt (T-Rex)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "predatory cyber-armored Tyrannosaur beast lineage with crushing jaws, crested snout, and heavy counter-balance tail",
+        "builtin": true
+      },
+      {
+        "id": "thunder_triceratops_tank",
+        "label": "Giáp Long Ba Sừng (Triceratops)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "charging fortified triceratops behemoth lineage with monumental armored frill shield and triple lance horns",
+        "builtin": true
+      },
+      {
+        "id": "sky_pterodactyl_razer",
+        "label": "Dực Long Bão Tố (Pteranodon)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "aerodynamic razor-crested sky pterosaur lineage built for supersonic swooping strikes",
+        "builtin": true
+      },
+      {
+        "id": "mechagodzilla_kaiju",
+        "label": "Siêu Quái Vật Kaiju Cơ Khí",
+        "group": "Rồng & Khủng Long",
+        "prompt": "towering mechanical kaiju-saurian boss lineage with glowing jagged dorsal reactor fins and heavy tail",
+        "builtin": true
+      },
+      {
+        "id": "world_ouroboros_serpent",
+        "label": "Thần Xà Hỗn Mang (Ouroboros)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "ancient cosmic hooded cobra/world-serpent lineage adorned with sun-moon collar scales and hypnotic hood glyphs",
+        "builtin": true
+      },
+      {
+        "id": "gargoyle_stone_drake",
+        "label": "Thạch Quỷ Cổ Tháp (Gargoyle)",
+        "group": "Rồng & Khủng Long",
+        "prompt": "chiseled obsidian cathedral gargoyle fiend lineage with cracked rune stone skin and horned brow",
+        "builtin": true
+      },
+      {
+        "id": "vermilion_phoenix",
+        "label": "Chu Tước / Phượng Hoàng Bất Tử",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "immortal celestial phoenix lineage with sweeping triple crest plumes and cascading ember-ribbon tail feathers",
+        "builtin": true
+      },
+      {
+        "id": "storm_griffin_warden",
+        "label": "Điểu Sư Thần Phong (Griffin)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "noble eagle-lion griffin champion lineage uniting a sharp hooked raptor beak/crest with muscular lion paws",
+        "builtin": true
+      },
+      {
+        "id": "frost_owl_sage",
+        "label": "Thần Cú Hiền Triết (Arcane Owl)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "mystic starry owl sage lineage with piercing concentric eyes, feathered ear-tufts, and scholar talismans",
+        "builtin": true
+      },
+      {
+        "id": "midnight_raven_crow",
+        "label": "Quạ Đêm Đoạt Hồn (Shadow Raven)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "ominous midnight raven harbinger lineage with sharp obsidian beak, ruffled feather collar, and spectral plumage",
+        "builtin": true
+      },
+      {
+        "id": "emerald_swan_valkyrie",
+        "label": "Thiên Nga Tinh Linh (Celestial Swan)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "graceful high-elegance celestial swan lineage featuring arched pearl neck-crests and sweeping ballet tail plumes",
+        "builtin": true
+      },
+      {
+        "id": "thunder_garuda_eagle",
+        "label": "Kim Sí Đại Bàng (Garuda)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "golden sun-eagle Garuda warrior deity lineage crowned with fiery crest plumes and armored talons",
+        "builtin": true
+      },
+      {
+        "id": "jade_mantis_blade",
+        "label": "Bọ Ngựa Lưỡi Liềm (Jade Mantis)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "razor-edged praying mantis assassin lineage with triangular compound-eyed head and serrated scythe forelimbs",
+        "builtin": true
+      },
+      {
+        "id": "scarab_horned_beetle",
+        "label": "Bọ Hung Thần Giáp (Hercules Beetle)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "armored rhinoceros/Hercules beetle champion lineage sporting a colossal bifurcated horn and iridescent shell",
+        "builtin": true
+      },
+      {
+        "id": "venom_emperor_scorpion",
+        "label": "Bọ Cạp Đế Vương (Emperor Scorpion)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "menacing segmented scorpion overlord lineage with twin crushing pincers and towering arched venom stinger",
+        "builtin": true
+      },
+      {
+        "id": "astral_moth_butterfly",
+        "label": "Bướm Đêm / Ngài Tinh Tú (Astral Moth)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "mystic lunar moth / swallowtail butterfly spirit lineage with feathered antennae and glowing eye-spot patterns",
+        "builtin": true
+      },
+      {
+        "id": "cyber_wasp_hornet",
+        "label": "Ong Bắp Cày Cơ Khí (Mecha Hornet)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "sleek high-speed yellowjacket wasp hunter lineage with striped armor abdomen and needle-lance stinger",
+        "builtin": true
+      },
+      {
+        "id": "arachne_widow_spider",
+        "label": "Yêu Nhện Đêm Trăng (Arachne)",
+        "group": "Điểu Thần & Côn Trùng",
+        "prompt": "chilling widow-spider mystic lineage with gleaming jewel eye-clusters and sharp articulated spider legs",
+        "builtin": true
+      },
+      {
+        "id": "cosmic_star_whale",
+        "label": "Cá Voi Vũ Trụ (Starlight Whale)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "majestic sky/astral whale leviathan lineage etched with glowing constellation markings and flowing cosmic fins",
+        "builtin": true
+      },
+      {
+        "id": "abyssal_megalodon_shark",
+        "label": "Cá Mập Thiết Giáp (Armored Shark)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "apex armored shark/sawfish predator lineage with jagged dorsal blade-fin and terrifying razor teeth",
+        "builtin": true
+      },
+      {
+        "id": "bioluminescent_jellyfish",
+        "label": "Sứa Biển Phát Quang (Astral Jellyfish)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "translucent celestial jellyfish spirit lineage crowned by a glowing bell dome and trailing bioluminescent tentacles",
+        "builtin": true
+      },
+      {
+        "id": "kraken_octopus_lord",
+        "label": "Bạch Tuộc Kraken Hắc Ám",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "menacing deep-sea kraken overlord lineage with sweeping suction-cupped tentacles and cold abyssal eyes",
+        "builtin": true
+      },
+      {
+        "id": "emerald_mermaid_siren",
+        "label": "Mỹ Nhân Ngư / Hải Thần (Siren)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "ethereal oceanic siren spirit lineage transitioning cleanly into iridescent scaled mermaid fins and pearl ornaments",
+        "builtin": true
+      },
+      {
+        "id": "armored_lobster_hermit",
+        "label": "Cua / Tôm Hùm Hoàng Gia Giáp Pháo",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "heavy crustacean lobster/king-crab bastion lineage armed with asymmetrical cannon-claws and spiked shell plates",
+        "builtin": true
+      },
+      {
+        "id": "coral_seahorse_dragon",
+        "label": "Hải Mã San Hô (Sea Dragon)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "ornate leafy sea-dragon / seahorse spirit lineage adorned with razor coral crests and curled prehensile tail",
+        "builtin": true
+      },
+      {
+        "id": "volcanic_eel_moray",
+        "label": "Lươn Điện Thâm Hải (Volt Eel)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "sleek high-voltage abyssal moray eel lineage crackling with continuous neon dorsal fins",
+        "builtin": true
+      },
+      {
+        "id": "iceberg_narwhal_lance",
+        "label": "Kỳ Lân Biển Băng Giá (Narwhal)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "regal arctic narwhal guardian lineage sporting a spiraling crystal-ice unicorn tusk",
+        "builtin": true
+      },
+      {
+        "id": "pearl_nautilus_shell",
+        "label": "Ốc Anh Vũ Thời Gian (Nautilus)",
+        "group": "Hải Vực & Thâm Uyên",
+        "prompt": "geometric golden-ratio nautilus shell guardian lineage housing glowing starry tentacles and ancient clockwork chambers",
+        "builtin": true
+      },
+      {
+        "id": "sacred_lotus_spirit",
+        "label": "Liên Hoa Tiên Tử / Hoa Sen Thần",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "pure luminous lotus-blossom spirit lineage framed by layered crystal-jade lotus petals and golden stamen halos",
+        "builtin": true
+      },
+      {
+        "id": "crimson_rose_thorn",
+        "label": "Hồng Gai Huyết Nguyệt (Blood Rose)",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "seductive dark crimson rose-queen lineage coiled with razor-sharp emerald thorns and drifting velvet petals",
+        "builtin": true
+      },
+      {
+        "id": "ancient_world_treant",
+        "label": "Cổ Thụ Thần Rừng (World Treant)",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "ancient rune-barked treant guardian lineage with mossy crystal canopy shoulders and grasping root limbs",
+        "builtin": true
+      },
+      {
+        "id": "luminous_spore_mushroom",
+        "label": "Nấm Phát Quang Huyền Ảo (Myconid)",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "whimsical yet eerie bioluminescent mushroom sage lineage sporting a wide spotted starry cap and drifting spores",
+        "builtin": true
+      },
+      {
+        "id": "carnivorous_orchid_maw",
+        "label": "Thực Vật Ăn Thịt / Hoa Bắt Ruồi",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "ferocious fanged pitcher-plant / flytrap monster lineage dripping glowing emerald nectar from jagged petal jaws",
+        "builtin": true
+      },
+      {
+        "id": "sakura_blossom_spirit",
+        "label": "Tinh Linh Anh Đào (Sakura Dryad)",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "graceful cherry-blossom dryad spirit lineage woven from knotted dark branches and cascades of crisp pink sakura blooms",
+        "builtin": true
+      },
+      {
+        "id": "jade_bamboo_panda",
+        "label": "Trúc Lâm Hiệp Khách / Gấu Trúc Võ Sư",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "fierce-yet-charismatic bamboo forest martial panda/bamboo spirit lineage accented with crisp emerald bamboo shoots",
+        "builtin": true
+      },
+      {
+        "id": "solar_sunflower_paladin",
+        "label": "Hướng Dương Thái Dương (Sun Flora)",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "radiant sun-blossom guardian lineage encircled by sharp golden-petal ray blades around a blazing core face",
+        "builtin": true
+      },
+      {
+        "id": "frost_pine_evergreen",
+        "label": "Tùng Bách Băng Sương (Frost Conifer)",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "resilient snow-laden crystal evergreen spirit lineage bristling with needle-sharp frost fronds",
+        "builtin": true
+      },
+      {
+        "id": "venom_ivy_wraith",
+        "label": "Dây Leo Độc Dược (Thorn Wraith)",
+        "group": "Thực Vật & Nấm Linh",
+        "prompt": "sinuous creeping nightshade-vine phantom lineage striking with spiked violet-tipped tendrils",
+        "builtin": true
+      },
+      {
+        "id": "chess_king_queen_construct",
+        "label": "Quân Cờ Vua / Hậu Hoàng Gia",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "aristocratic living chess-piece construct (ivory & obsidian royal crown/bishop fin) floating with razor precision",
+        "builtin": true
+      },
+      {
+        "id": "astral_clockwork_automaton",
+        "label": "Cỗ Máy Đồng Hồ Thời Gian (Chrono)",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "intricate celestial timepiece automaton built from concentric spinning clock-hands, Roman numeral dials, and brass gears",
+        "builtin": true
+      },
+      {
+        "id": "cursed_marionette_doll",
+        "label": "Búp Bê Rối Dây Ma Mị (Marionette)",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "eerie porcelain ball-jointed doll spirit lineage with articulated limb joints and glowing arcane thread bindings",
+        "builtin": true
+      },
+      {
+        "id": "soul_lantern_phantom",
+        "label": "Đèn Lồng Dẫn Hồn / Lò Luyện Đan",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "floating ornate Eastern soul-lantern or alchemical furnace spirit housing blazing ghostly core fire behind lattice windows",
+        "builtin": true
+      },
+      {
+        "id": "sacred_mirror_astrolabe",
+        "label": "Kính Chiếu Yêu / Nhật Luân Cổ",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "mystic floating bronze sun-mirror and rotating zodiac astrolabe artifact pulsing with divine third-eye radiance",
+        "builtin": true
+      },
+      {
+        "id": "origami_talisman_shikigami",
+        "label": "Thức Thần Giấy Bùa (Shikigami)",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "sharp-folded enchanted origami paper-spirit shikigami lineage fluttering cleanly with vermilion seal calligraphy",
+        "builtin": true
+      },
+      {
+        "id": "prism_geode_monolith",
+        "label": "Tinh Thể Đá Quý Nguyên Khối (Geode)",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "raw jagged prism-crystal mineral entity bursting out of dark basalt rock with blinding internal light facets",
+        "builtin": true
+      },
+      {
+        "id": "valkyrie_seraph_angel",
+        "label": "Thiên Sứ Chiến Thần (Valkyrie / Seraph)",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "transcendent winged celestial valkyrie/archangel lineage radiating pure sacred authority and crisp feather crests",
+        "builtin": true
+      },
+      {
+        "id": "abyssal_demon_archfiend",
+        "label": "Ma Vương Thâm Uyên (Archfiend)",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "commanding abyssal demon overlord lineage with swept obsidian horns, clawed gauntlets, and dark nobility",
+        "builtin": true
+      },
+      {
+        "id": "shinigami_grim_reaper",
+        "label": "Tử Thần Dẫn Hồn (Grim Wraith)",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "chilling spectral reaper wraith lineage veiled in jagged midnight shrouds and floating soul wisps",
+        "builtin": true
+      },
+      {
+        "id": "onmyoji_spirit_fox_mage",
+        "label": "Âm Dương Sư / Pháp Sư Huyền Môn",
+        "group": "Vật Thể Thành Tinh & Cổ",
+        "prompt": "aristocratic Eastern mystic conjurer lineage bearing sacred bells, ceremonial charms, and serene spiritual grace",
         "builtin": true
       }
     ],
@@ -203,6 +727,41 @@
         "builtin": true
       },
       {
+        "id": "naginata_crescent_glaive",
+        "label": "Thanh Long Đao / Trường Đao Bán Nguyệt",
+        "group": "Cận chiến đơn ngoại cỡ",
+        "prompt": "long sweeping crescent-tipped Eastern dragon glaive / naginata balanced across both hands",
+        "builtin": true
+      },
+      {
+        "id": "katana_iaido_sheath",
+        "label": "Thái Đao Katana & Vỏ Kiếm Khí (Iaido)",
+        "group": "Cận chiến đơn ngoại cỡ",
+        "prompt": "sleek razor katana half-drawn from an ornate glowing scabbard crackling with swift wind/lightning energy",
+        "builtin": true
+      },
+      {
+        "id": "war_banner_standard",
+        "label": "Chiến Kỳ / Cờ Lệnh Hầu Tướng Khổng Lồ",
+        "group": "Cận chiến đơn ngoại cỡ",
+        "prompt": "tall emblazoned battle standard banner-pole wielded like a conquering lance with fluttering emblem streamers",
+        "builtin": true
+      },
+      {
+        "id": "crystal_trident_harpoon",
+        "label": "Đinh Ba Hải Thần Khổng Lồ (Trident)",
+        "group": "Cận chiến đơn ngoại cỡ",
+        "prompt": "majestic three-pronged oceanic/astral trident forged from gleaming crystal and gold filigree",
+        "builtin": true
+      },
+      {
+        "id": "colossal_ship_anchor",
+        "label": "Mỏ Neo Chiến Hạm Khổng Lồ",
+        "group": "Cận chiến đơn ngoại cỡ",
+        "prompt": "enormous chained abyssal battleship anchor swung effortlessly over one shoulder like a brutal great-axe",
+        "builtin": true
+      },
+      {
         "id": "dual_blades_daggers",
         "label": "Song Kiếm / Song Đao Sắc Lẹm",
         "group": "Song vũ khí & Bất đối xứng",
@@ -238,6 +797,55 @@
         "builtin": true
       },
       {
+        "id": "twin_flame_chakrams",
+        "label": "Song Luân / Vòng Nguyệt Đao (Chakram)",
+        "group": "Song vũ khí & Bất đối xứng",
+        "prompt": "twin large bladed elemental ring-chakrams hovering or gripped like spinning sun-moon discs",
+        "builtin": true
+      },
+      {
+        "id": "twin_tonfa_breakers",
+        "label": "Song Quải / Găng Phản Lực Đấm Xung Kích",
+        "group": "Song vũ khí & Bất đối xứng",
+        "prompt": "paired sleek armored jet-tonfas or thruster-knuckles built for blistering close-quarters combos",
+        "builtin": true
+      },
+      {
+        "id": "twin_dragon_gauntlets",
+        "label": "Song Quyền Đầu Rồng Thiết Giáp",
+        "group": "Song vũ khí & Bất đối xứng",
+        "prompt": "two colossal fanged dragon-head siege gauntlets encasing both forearms with glowing maw cores",
+        "builtin": true
+      },
+      {
+        "id": "dual_energy_pistols",
+        "label": "Song Súng Lục Ma Pháp / Gunfighter",
+        "group": "Song vũ khí & Bất đối xứng",
+        "prompt": "twin ornate rune-engraved energy pistols leveled in crisp acrobatic gun-fu angles",
+        "builtin": true
+      },
+      {
+        "id": "twin_crescent_moonblades",
+        "label": "Song Đao Trăng Khuyết Bắt Chéo",
+        "group": "Song vũ khí & Bất đối xứng",
+        "prompt": "paired razor crescent moon-blades curving cleanly outward from the wrists in high-velocity arcs",
+        "builtin": true
+      },
+      {
+        "id": "meteor_flail_chain",
+        "label": "Lưu Tinh Chùy Xích Sắt Khổng Lồ",
+        "group": "Song vũ khí & Bất đối xứng",
+        "prompt": "massive spiked glowing meteor-ball swung outward on a taut heavy chain arc",
+        "builtin": true
+      },
+      {
+        "id": "bone_whip_spine",
+        "label": "Roi Xương Sống Ma Thú (Bone Whip)",
+        "group": "Song vũ khí & Bất đối xứng",
+        "prompt": "segmented skeletal vertebra blade-whip coiling wickedly through mid-air",
+        "builtin": true
+      },
+      {
         "id": "quad_x_cannon_arsenal",
         "label": "Giàn 4 Trọng Pháo Xếp Chữ X (Đa Vũ Khí)",
         "group": "Đa vũ khí & Giàn pháo",
@@ -266,24 +874,178 @@
         "builtin": true
       },
       {
+        "id": "shoulder_missile_pods",
+        "label": "Giàn Tên Lửa & Pháo Hạng Nặng Vai Lưng",
+        "group": "Đa vũ khí & Giàn pháo",
+        "prompt": "opened armored shoulder missile-pod arrays and dorsal artillery batteries bristling with glowing warheads",
+        "builtin": true
+      },
+      {
+        "id": "rotary_gatling_cannon",
+        "label": "Đại Bác Xoay 6 Nòng (Gatling / Minigun)",
+        "group": "Đa vũ khí & Giàn pháo",
+        "prompt": "colossal multi-barrel rotary energy gatling cannon strapped cleanly to the arm with glowing ammo belts",
+        "builtin": true
+      },
+      {
+        "id": "pile_bunker_drill_arm",
+        "label": "Mũi Khoan Xoắn Cơ Khí Khổng Lồ (Spiral Drill)",
+        "group": "Đa vũ khí & Giàn pháo",
+        "prompt": "giant conical spiral-grooved armored drill-lance encasing the primary arm ready to pierce",
+        "builtin": true
+      },
+      {
+        "id": "transforming_gunblade",
+        "label": "Kiếm Súng Biến Hình Đa Năng (Gunblade)",
+        "group": "Đa vũ khí & Giàn pháo",
+        "prompt": "sleek oversized hybrid mechanical gun-blade combining a broad cleavage edge with an illuminated muzzle",
+        "builtin": true
+      },
+      {
+        "id": "orbital_laser_ring",
+        "label": "Vòng Vệ Tinh Bắn Tia Laser Đa Điểm",
+        "group": "Đa vũ khí & Giàn pháo",
+        "prompt": "six to eight floating prism-emitter pylons arranged in an aiming ring converging laser energy forward",
+        "builtin": true
+      },
+      {
+        "id": "guzheng_zither_strings",
+        "label": "Cổ Cầm Lơ Lửng Gảy Sóng Âm (Guzheng)",
+        "group": "Nhạc cụ & Nghệ thuật",
+        "prompt": "ornate floating Eastern guzheng zither stretched with luminous spirit strings plucking sharp sonic wave blades",
+        "builtin": true
+      },
+      {
+        "id": "celestial_pipa_lute",
+        "label": "Đàn Tỳ Bà Ngọc Bích Chiến Đấu (Pipa)",
+        "group": "Nhạc cụ & Nghệ thuật",
+        "prompt": "graceful carved jade-and-gold celestial pipa lute held sideways as glowing musical sigil waves ripple outward",
+        "builtin": true
+      },
+      {
+        "id": "jade_spirit_flute",
+        "label": "Ngọc Tiêu / Sáo Trúc Triệu Hồn",
+        "group": "Nhạc cụ & Nghệ thuật",
+        "prompt": "slender luminous jade transverse flute held lightly to the lips sending out curling sonic/spirit ribbons",
+        "builtin": true
+      },
+      {
+        "id": "crimson_phantom_violin",
+        "label": "Đàn Vĩ Cầm Ma Mị (Arcane Violin)",
+        "group": "Nhạc cụ & Nghệ thuật",
+        "prompt": "sharp gothic-lacquered violin played with a razor crystal bow trailing glowing crimson musical arcs",
+        "builtin": true
+      },
+      {
+        "id": "giant_calligraphy_brush",
+        "label": "Đại Bút Lông Vẽ Rồng Thủy Mặc",
+        "group": "Nhạc cụ & Nghệ thuật",
+        "prompt": "oversized carved wood-and-jade master calligraphy brush dripping bold luminous ink arcs into reality",
+        "builtin": true
+      },
+      {
+        "id": "floating_temple_bell",
+        "label": "Đại Hồng Chung / Chuông Trấn Hồn Bay",
+        "group": "Nhạc cụ & Nghệ thuật",
+        "prompt": "enormous rune-carved ancient bronze temple bell suspended mid-air radiating visible shockwave rings",
+        "builtin": true
+      },
+      {
+        "id": "war_drum_mallet",
+        "label": "Trống Trận Lôi Đình & Dùi Chiến",
+        "group": "Nhạc cụ & Nghệ thuật",
+        "prompt": "massive emblazoned war-drum framed beside the fighter with twin glowing energy mallets",
+        "builtin": true
+      },
+      {
         "id": "astral_bow_greatbow",
         "label": "Cự Cung Tinh Tú / Nỏ Năng Lượng",
-        "group": "Tầm xa & Pháp khí",
+        "group": "Tầm xa, Pháp khí & Dị bản",
         "prompt": "sweeping ornate crescent greatbow with taut glowing light-string and faceted elemental energy arrow poised to loose",
         "builtin": true
       },
       {
         "id": "railgun_sniper_lance",
         "label": "Siêu Pháo Trường Bắn Tỉa (Rail-Cannon)",
-        "group": "Tầm xa & Pháp khí",
+        "group": "Tầm xa, Pháp khí & Dị bản",
         "prompt": "extra-long high-tech split-barrel magitech railgun/launcher braced forward with glowing accelerator coils",
         "builtin": true
       },
       {
         "id": "grimoire_orbs_lantern",
         "label": "Thánh Thư / Đèn Lồng / Châu Ngọc Bay",
-        "group": "Tầm xa & Pháp khí",
+        "group": "Tầm xa, Pháp khí & Dị bản",
         "prompt": "levitating arcane grimoire, glowing spirit lantern, or orbiting crystal pearls channeled gracefully beside the figure",
+        "builtin": true
+      },
+      {
+        "id": "giant_battle_fan",
+        "label": "Đại Thiết Phiến / Quạt Lông Thần (Battle Fan)",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "huge unfolded ornate metal/feather war fan emblazoned with sun-moon or tornado glyphs",
+        "builtin": true
+      },
+      {
+        "id": "crimson_wagasa_parasol",
+        "label": "Ô Giấy Dầu / Dù Chiến Ma Mị (Wagasa)",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "ornate bladed traditional oil-paper parasol twirled gracefully overhead with hanging bell charms",
+        "builtin": true
+      },
+      {
+        "id": "floating_tarot_deck",
+        "label": "Bộ Bài Phép Tarot / Lá Bùa Bay Quỹ Đạo",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "arc of crisp glowing arcane tarot cards or sealed talismans fanning deftly around the conjurer’s fingertips",
+        "builtin": true
+      },
+      {
+        "id": "giant_relic_scissors",
+        "label": "Đại Kéo Cắt Định Mệnh (Giant Scissors)",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "oversized twin-bladed ornate metallic destiny shears held menacingly open",
+        "builtin": true
+      },
+      {
+        "id": "oversized_celestial_key",
+        "label": "Chìa Khóa Thiên Đường Khổng Lồ (Keyblade)",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "monumental intricately toothed celestial key-weapon decorated with star-ward wings and chains",
+        "builtin": true
+      },
+      {
+        "id": "chrono_hourglass_staff",
+        "label": "Trượng Đồng Hồ Cát Thời Gian (Hourglass)",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "tall ornate mage scepter crowned with a glowing rotating crystal hourglass filled with starlight sand",
+        "builtin": true
+      },
+      {
+        "id": "mirror_prism_shield",
+        "label": "Thần Kính Phản Quang Lơ Lửng (Prism Mirror)",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "floating faceted octagonal sacred mirror arrays reflecting dazzling laser beams",
+        "builtin": true
+      },
+      {
+        "id": "plasma_beam_halberd",
+        "label": "Kích Quang Năng Lượng Siêu Thanh",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "sleek techno-fantasy polearm projecting a blinding curved laser-plasma crescent blade",
+        "builtin": true
+      },
+      {
+        "id": "floating_rune_dice",
+        "label": "Xúc Xắc Định Mệnh / Khối Lập Phương Lơ Lửng",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "hovering glowing geometric polyhedron dice and Rubik-cube rune relics rotating cleanly beside the hands",
+        "builtin": true
+      },
+      {
+        "id": "giant_alchemist_flask",
+        "label": "Bình Luyện Kim / Hồ Lô Phong Ấn Khổng Lồ",
+        "group": "Tầm xa, Pháp khí & Dị bản",
+        "prompt": "ornate oversized glowing gourd-calabash or crystal alchemist phial swirling with volatile elemental brew",
         "builtin": true
       }
     ],
@@ -302,6 +1064,14 @@
         "group": "Cánh (<= 25%)",
         "hasWings": true,
         "prompt": "colossal stylized cel-vector feathered wings sweeping wide 3x torso width above and outward with crisp layered plumage silhouettes",
+        "builtin": true
+      },
+      {
+        "id": "wings_six_tiered_seraph",
+        "label": "Lục Dực 3 Tầng Phân Màu (6 Cánh Hoàng Gia)",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "six-winged multi-tiered seraphic plumes: crisp luminous white upper crown wings arching behind the head, colossal wide-sweeping sapphire-to-navy main wings spanning 3.5x torso width, and sharp dark lower hip wings",
         "builtin": true
       },
       {
@@ -345,6 +1115,78 @@
         "builtin": true
       },
       {
+        "id": "wings_petal_crystal_flora",
+        "label": "Cánh Cánh Hoa / Lá Pha Lê Xếp Tầng",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "luminous botanical wings crafted from oversized translucent crystal-flower petals and veined emerald leaf blades",
+        "builtin": true
+      },
+      {
+        "id": "wings_talisman_card_fan",
+        "label": "Cánh Bùa Chú / Lá Bài Phép Xếp Quạt",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "expansive wing arrays composed cleanly of overlapping glowing arcane cards and sealed scripture ribbons",
+        "builtin": true
+      },
+      {
+        "id": "wings_skeletal_bone_dragon",
+        "label": "Cánh Xương Rồng / Khung Cánh Hài Cốt",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "chilling gaunt bone-ribbed dragon wings hung with tattered spectral energy webs",
+        "builtin": true
+      },
+      {
+        "id": "wings_pure_flame_plasma",
+        "label": "Cánh Thuần Năng Lượng Lửa / Sét Sắc Cạnh",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "colossal hard-edged cel-vector wings sculpted completely from flaring plasma fire or jagged lightning crests",
+        "builtin": true
+      },
+      {
+        "id": "wings_cosmic_galaxy_nebula",
+        "label": "Cánh Ngân Hà Chứa Tinh Vân & Chòm Sao",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "celestial silhouette wings textured inside cleanly with midnight starfields, gold constellations, and glowing moons",
+        "builtin": true
+      },
+      {
+        "id": "wings_gundam_vernier_binders",
+        "label": "Cánh Phản Lực Gundam / Vernier Binders",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "sharp articulated high-mobility mecha wing binders tipped with glowing cyan beam-plume thrusters",
+        "builtin": true
+      },
+      {
+        "id": "wings_twin_thunder_arcs",
+        "label": "Cánh Lôi Điện / Sóng Âm Lưỡi Liềm",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "twin swept razor-arc wings radiating crisp concentric lightning fins from shoulder pylons",
+        "builtin": true
+      },
+      {
+        "id": "wings_stained_glass_cathedral",
+        "label": "Cánh Kính Màu Thánh Đường (Stained Glass)",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "regal gothic wings crafted like leaded cathedral stained-glass mosaic frames gleaming in crisp jewel tones",
+        "builtin": true
+      },
+      {
+        "id": "wings_jade_bamboo_blades",
+        "label": "Cánh Phi Kiếm / Lá Trúc Xanh Ngọc",
+        "group": "Cánh (<= 25%)",
+        "hasWings": true,
+        "prompt": "aerodynamic layered emerald jade-blade wings resembling swift wind-sheared bamboo fronds",
+        "builtin": true
+      },
+      {
         "id": "ribbons_baroque_scroll",
         "label": "Dải Lụa Uốn Sóng & Hoa Văn Baroque Lớn",
         "group": "Lụa, Đuôi & Choàng",
@@ -369,9 +1211,17 @@
         "builtin": true
       },
       {
+        "id": "crossed_war_banners_back",
+        "label": "Song Cờ Lệnh Tướng Quân Vắt Chéo Sau Lưng",
+        "group": "Lụa, Đuôi & Choàng",
+        "hasWings": false,
+        "prompt": "twin tall battle-flag poles crossed heroically behind the armor flying sharp emblem pennants (no wings)",
+        "builtin": true
+      },
+      {
         "id": "concentric_mandala_rings",
         "label": "Ấn Trận / Vòng Thiên Cầu Đồng Tâm",
-        "group": "Ấn trận, Vòng & Dây xích",
+        "group": "Ấn trận, Vòng & Kiến trúc",
         "hasWings": false,
         "prompt": "crisp levitating geometric rune-rings and celestial astrolabe arcs revolving cleanly behind the back without bird/bat wings",
         "builtin": true
@@ -379,7 +1229,7 @@
       {
         "id": "hanging_crystal_chains",
         "label": "Dây Xích Tinh Thể & Chuông Sao Treo",
-        "group": "Ấn trận, Vòng & Dây xích",
+        "group": "Ấn trận, Vòng & Kiến trúc",
         "hasWings": false,
         "prompt": "ornate floating arches suspending dangling faceted crystal pendants, star-chains, and glowing talisman bells behind the figure",
         "builtin": true
@@ -387,9 +1237,73 @@
       {
         "id": "floating_monolith_pillars",
         "label": "Cột Đá Cổ / Thánh Bia Lơ Lửng Sau Lưng",
-        "group": "Ấn trận, Vòng & Dây xích",
+        "group": "Ấn trận, Vòng & Kiến trúc",
         "hasWings": false,
         "prompt": "heavy rune-carved floating monolith slabs or obsidian obelisk shards arranged in an imposing arch behind the shoulders",
+        "builtin": true
+      },
+      {
+        "id": "raijin_thunder_drums",
+        "label": "Vòng Trống Lôi Công Sau Lưng (Raijin)",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "iconic floating circular ring of six to eight emblazoned thunder drums arching heroically behind the shoulders (no wings)",
+        "builtin": true
+      },
+      {
+        "id": "floating_torii_gate",
+        "label": "Cổng Đền Torii / Cổng Không Gian Sau Lưng",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "monumental stylized lacquered spirit-torii shrine arch or portal frame hovering majestically behind the figure",
+        "builtin": true
+      },
+      {
+        "id": "giant_crescent_moon_arch",
+        "label": "Vầng Trăng Khuyết Khổng Lồ Sau Lưng",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "enormous luminous carved crystal crescent-moon arc framing the character cleanly from behind without wings",
+        "builtin": true
+      },
+      {
+        "id": "blooming_sacred_lotus_back",
+        "label": "Đài Hoa Sen Thánh Nở Rộ Sau Lưng",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "grand symmetrical backdrop of crisp layered lotus petals blooming behind the shoulders like a celestial mandorla",
+        "builtin": true
+      },
+      {
+        "id": "astral_spider_web_halo",
+        "label": "Mạng Nhện Ánh Sáng / Tơ Tinh Tú",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "sharp geometric golden/violet spider-web mandala lattice suspended intricately behind the silhouette",
+        "builtin": true
+      },
+      {
+        "id": "bagua_compass_array",
+        "label": "Bát Quái / La Bàn Phong Thủy Xoay Tròn",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "large glowing Eastern Bagua octagon compass and Yin-Yang celestial dial floating vertically behind the master",
+        "builtin": true
+      },
+      {
+        "id": "dimensional_shattered_mirrors",
+        "label": "Mảnh Gương Không Gian Vỡ Bay Vòng Cung",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "floating jagged portal mirror shards arranged in a crescent behind the character reflecting glowing astral lines",
+        "builtin": true
+      },
+      {
+        "id": "clockwork_giant_gear_halo",
+        "label": "Bánh Răng Đồng Hồ Khổng Lồ Sau Lưng",
+        "group": "Ấn trận, Vòng & Kiến trúc",
+        "hasWings": false,
+        "prompt": "colossal interlocking brass & obsidian clockwork cogwheels revolving behind the shoulders like a halo",
         "builtin": true
       },
       {
@@ -415,6 +1329,172 @@
         "hasWings": false,
         "prompt": "armored dorsal mecha-mount rig with angular booster vents and weapon-arm articulated pylons extending behind the shoulders (no feathered or bird wings)",
         "builtin": true
+      },
+      {
+        "id": "fortress_turtle_shell",
+        "label": "Mai Rùa Pháo Đài Đính Pha Lê & Pháo",
+        "group": "Xoáy năng lượng & Cơ khí",
+        "hasWings": false,
+        "prompt": "colossal fortified armored carapace shell etched with tectonic runes or crystal spires across the back",
+        "builtin": true
+      },
+      {
+        "id": "twin_orbital_astrolabe_arches",
+        "label": "Song Cung Thiên Bàn Giao Nhau Quỹ Đạo",
+        "group": "Xoáy năng lượng & Cơ khí",
+        "hasWings": false,
+        "prompt": "intersecting tilted celestial gyroscope orbital rings encircling the figure in dynamic diagonal orbits",
+        "builtin": true
+      },
+      {
+        "id": "floating_crystalline_crown_ring",
+        "label": "Vòng Mảnh Tinh Thể Dựng Quạt Sau Lưng",
+        "group": "Xoáy năng lượng & Cơ khí",
+        "hasWings": false,
+        "prompt": "fan of sharp floating faceted crystal spires rising behind the shoulders without organic wing structure",
+        "builtin": true
+      }
+    ],
+    "companion_summon": [
+      {
+        "id": "none_solo_entity",
+        "label": "Độc Lập Một Mình (Không Hộ Vệ / Thú Cưỡi)",
+        "group": "Mặc định",
+        "prompt": "single standalone creature/character without secondary companion, mount, or throne behind it",
+        "builtin": true
+      },
+      {
+        "id": "spectral_guardian_stand",
+        "label": "Bóng Thần Hộ Vệ Bán Trong Suốt Sau Lưng (Stand)",
+        "group": "Thần Hộ Vệ / Stand",
+        "prompt": "towering semi-translucent crystalline spectral armored knight/deity spirit manifesting crisply behind the wielder (rendered with razor-clean vector linework so background segmentation remains spotless)",
+        "builtin": true
+      },
+      {
+        "id": "spectral_dragon_coil_behind",
+        "label": "Hồn Long Khổng Lồ Cuộn Sau Lưng",
+        "group": "Thần Hộ Vệ / Stand",
+        "prompt": "colossal translucent glowing elemental dragon spirit coiling protectively directly behind the foreground summoner",
+        "builtin": true
+      },
+      {
+        "id": "mecha_exo_titan_behind",
+        "label": "Cự Giáp Mecha Khổng Lồ Đứng Hậu Thuẫn",
+        "group": "Thần Hộ Vệ / Stand",
+        "prompt": "looming heavy mechanical titan frame rising behind the compact foreground commander with glowing shoulder cannons",
+        "builtin": true
+      },
+      {
+        "id": "phantom_oni_mask_spirit",
+        "label": "Ác Thần / Quỷ Mặt Nạ Lơ Lửng Phía Sau",
+        "group": "Thần Hộ Vệ / Stand",
+        "prompt": "towering fierce demonic phantom bust with glowing eyes and horned mask manifesting behind the character",
+        "builtin": true
+      },
+      {
+        "id": "riding_mythic_dragon",
+        "label": "Cưỡi Rồng Thần / Phi Long",
+        "group": "Thú Cưỡi & Ngai Bay",
+        "prompt": "commanding rider balanced effortlessly atop or hovering beside a fierce coiled armored dragon mount",
+        "builtin": true
+      },
+      {
+        "id": "riding_armored_beast",
+        "label": "Cưỡi Mãnh Thú Thiết Giáp (Hổ / Sói)",
+        "group": "Thú Cưỡi & Ngai Bay",
+        "prompt": "knightly herald mounted upon a prowling armored war-wolf or sacred tiger companion",
+        "builtin": true
+      },
+      {
+        "id": "riding_flying_greatblade",
+        "label": "Ngự Kiếm Phi Hành (Đứng Trên Cự Kiếm Bay)",
+        "group": "Thú Cưỡi & Ngai Bay",
+        "prompt": "immortal swordsman standing poised atop an enormous glowing sky-forged flying greatsword",
+        "builtin": true
+      },
+      {
+        "id": "seated_floating_throne",
+        "label": "Ngồi Ngai Vàng / Vương Tọa Lơ Lửng",
+        "group": "Thú Cưỡi & Ngai Bay",
+        "prompt": "sovereign monarch lounging effortlessly upon an ornate hovering crystal-and-obsidian flying throne",
+        "builtin": true
+      },
+      {
+        "id": "seated_crescent_moon",
+        "label": "Ngồi Trên Vầng Trăng Khuyết Lơ Lửng",
+        "group": "Thú Cưỡi & Ngai Bay",
+        "prompt": "ethereal spirit perched gracefully inside a giant glowing crystalline crescent-moon cradle floating mid-air",
+        "builtin": true
+      },
+      {
+        "id": "seated_sacred_lotus",
+        "label": "Tọa Đài Sen Pha Lê Khổng Lồ",
+        "group": "Thú Cưỡi & Ngai Bay",
+        "prompt": "transcendent figure seated or hovering gracefully upon a monumental blooming crystal lotus pedestal",
+        "builtin": true
+      },
+      {
+        "id": "flock_phantom_ravens",
+        "label": "Đàn Quạ Đêm / Chim Tinh Linh Bay Quanh",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "swirling flock of stylized sharp-silhouetted phantom ravens or spirit songbirds orbiting dynamically around the caster",
+        "builtin": true
+      },
+      {
+        "id": "swarm_luminous_butterflies",
+        "label": "Đàn Bướm Pha Lê Phát Sáng Vây Quanh",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "cluster of crisp luminous crystal butterflies fluttering in sweeping arcs framing the character",
+        "builtin": true
+      },
+      {
+        "id": "twin_elemental_sprites",
+        "label": "Cặp Tiểu Tinh Linh Hộ Vệ Song Hành",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "two cute expressive floating miniature elemental familiars hovering left and right beside the main figure",
+        "builtin": true
+      },
+      {
+        "id": "floating_spirit_foxes",
+        "label": "Tiểu Hồ Ly / Tiểu Quỷ Bùa Chú Hộ Tống",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "nimble masked shikigami fox-spirits leaping along floating talisman ribbons beside their master",
+        "builtin": true
+      },
+      {
+        "id": "marionette_puppet_strings",
+        "label": "Điều Khiển Rối Chiến Bằng Dây Tơ Ma Thuật",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "puppeteer fingers suspending luminous energy threads attached down to an articulated armed combat puppet construct",
+        "builtin": true
+      },
+      {
+        "id": "mini_drone_escort_squad",
+        "label": "Tiểu Đội Drone Hộ Tống Bay Quỹ Đạo",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "two to four sleek hovering cybernetic mascot drones accompanying the mecha champion in formation",
+        "builtin": true
+      },
+      {
+        "id": "spectral_wolf_pack_aura",
+        "label": "Song Lang Bóng Đêm Săn Mồi Hai Bên",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "twin ferocious spectral elemental wolves lunging symmetrically at the caster’s flanks",
+        "builtin": true
+      },
+      {
+        "id": "shadow_clone_afterimages",
+        "label": "Ảo Ảnh Phân Thân Sắc Cạnh Phía Sau",
+        "group": "Đàn Triệu Hồi & Rối",
+        "prompt": "crisp layered cel-vector shadow afterimage echoes fanning sharply behind a high-speed dash silhouette",
+        "builtin": true
+      },
+      {
+        "id": "giant_spirit_hand_cradle",
+        "label": "Bàn Tay Khổng Lồ Đỡ / Bảo Hộ Từ Phía Sau",
+        "group": "Thần Hộ Vệ / Stand",
+        "prompt": "one monumental translucent armored deity hand reaching up gracefully to cradle or shield the core character",
+        "builtin": true
       }
     ],
     "headgear_crest": [
@@ -430,6 +1510,20 @@
         "label": "Bờm Tóc Gai Sắc / Ngọn Lửa Bùng",
         "group": "Tự nhiên",
         "prompt": "dramatic wild spiky crimson/elemental hair-mane flaring sharply upward like stylized vector flames",
+        "builtin": true
+      },
+      {
+        "id": "flowing_twin_tails_ribbon",
+        "label": "Tóc Hai Chùm Dài Cài Nơ / Chuông",
+        "group": "Tự nhiên",
+        "prompt": "extravagant sweeping gravity-defying twin-tails bound with ornate ribbons or spirit bells",
+        "builtin": true
+      },
+      {
+        "id": "hime_ponytail_crest",
+        "label": "Tóc Đuôi Ngựa Cao Uyển Chuyển",
+        "group": "Tự nhiên",
+        "prompt": "dynamic high-tied martial ponytail cascading asymmetrically with crisp gold hairpin",
         "builtin": true
       },
       {
@@ -454,6 +1548,34 @@
         "builtin": true
       },
       {
+        "id": "kitsune_fox_mask_side",
+        "label": "Mặt Nạ Hồ Ly Cài Nghiêng Bên Đầu",
+        "group": "Sừng & Thú",
+        "prompt": "ornate painted spirit fox mask worn jauntily on one temple with dangling red tassels",
+        "builtin": true
+      },
+      {
+        "id": "feathered_valkyrie_wings_ear",
+        "label": "Cánh Tai Thiên Sứ / Mũ Cánh Valkyrie",
+        "group": "Sừng & Thú",
+        "prompt": "sleek sculpted silver-gold wing earpieces flaring cleanly upward past both temples",
+        "builtin": true
+      },
+      {
+        "id": "cat_wolf_animal_ears",
+        "label": "Tai Mèo / Tai Sói Tinh Linh Nhạy Bén",
+        "group": "Sừng & Thú",
+        "prompt": "alert tufted predator animal ears adorned cleanly with glowing ear-rings or rune clips",
+        "builtin": true
+      },
+      {
+        "id": "ram_spiral_horns",
+        "label": "Sừng Cừu Xoắn Ốc Cổ Đại",
+        "group": "Sừng & Thú",
+        "prompt": "heavy sculpted spiral ram/archfiend horns curling framing the cheeks in gold bands",
+        "builtin": true
+      },
+      {
         "id": "cyber_visor_helm",
         "label": "Mũ Giáp Cyber Có Kính Visor Phát Sáng",
         "group": "Cơ khí & Chiến giáp",
@@ -465,6 +1587,34 @@
         "label": "Mũ Chiến Tướng Quân (Kabuto Sừng Vàng)",
         "group": "Cơ khí & Chiến giáp",
         "prompt": "ornate armored shogun kabuto helmet crowned with wide sweeping crescent metal crest horns",
+        "builtin": true
+      },
+      {
+        "id": "gundam_v_fin_crest",
+        "label": "Sừng V-Fin Giáp Sắt Siêu Robot",
+        "group": "Cơ khí & Chiến giáp",
+        "prompt": "iconic sharp twin metallic V-crest antennae mounted atop a sleek segmented mecha head unit",
+        "builtin": true
+      },
+      {
+        "id": "spartan_plume_helm",
+        "label": "Mũ Chiến Binh Cổ Đại Có Mào Lông",
+        "group": "Cơ khí & Chiến giáp",
+        "prompt": "forged fluted steel knight/centurion helm topped by a towering blazing energy crest plume",
+        "builtin": true
+      },
+      {
+        "id": "plague_doctor_mask_hat",
+        "label": "Mặt Nạ Mỏ Quạ Giả Kim & Mũ Vành",
+        "group": "Cơ khí & Chiến giáp",
+        "prompt": "menacing brass-rimmed plague alchemist beak mask paired with a sharp brimmed scholar hat",
+        "builtin": true
+      },
+      {
+        "id": "diver_submarine_dome",
+        "label": "Mũ Kính Thám Hiểm Thâm Hải / Phi Hành Gia",
+        "group": "Cơ khí & Chiến giáp",
+        "prompt": "faceted high-tech abyssal/astral visor helmet glowing with inner starry HUD reflections",
         "builtin": true
       },
       {
@@ -501,6 +1651,76 @@
         "group": "Hoàng gia & Thần bí",
         "prompt": "ornate rune-embroidered mystic blindfold or translucent star-veil framing serene diviner features",
         "builtin": true
+      },
+      {
+        "id": "imperial_tassel_mianguan",
+        "label": "Mũ Miện Đế Vương Đông Á Có Chuỗi Ngọc Rủ",
+        "group": "Hoàng gia & Thần bí",
+        "prompt": "regal Eastern imperial mortarboard crown draped cleanly with crystal jade bead curtains",
+        "builtin": true
+      },
+      {
+        "id": "bamboo_ronin_kasa",
+        "label": "Nón Lá Kiếm Khách / Đấu Lạp Che Nửa Mặt",
+        "group": "Hoàng gia & Thần bí",
+        "prompt": "wide sculpted cyber-woven ronin hat casting sharp dramatic shadow across the upper eyes",
+        "builtin": true
+      },
+      {
+        "id": "pharaoh_nemes_cobra",
+        "label": "Vương Miện Pharaoh Rắn Hổ Mang Vàng",
+        "group": "Hoàng gia & Thần bí",
+        "prompt": "royal stepped lapis-and-gold pharaoh headdress crowned with a reared glowing uraeus cobra",
+        "builtin": true
+      },
+      {
+        "id": "burning_ghost_crown",
+        "label": "Vương Miện Hỏa Diễm Cháy Bùng Đỉnh Đầu",
+        "group": "Hoàng gia & Thần bí",
+        "prompt": "living hard-edged crown forged from crackling blue/crimson spirit flames above the brow",
+        "builtin": true
+      },
+      {
+        "id": "monocle_tophat_phantom",
+        "label": "Mũ Ảo Thuật Gia / Kính Một Mắt Quý Tộc",
+        "group": "Hoàng gia & Thần bí",
+        "prompt": "sleek asymmetric phantom magician top hat accented with starlight monocle and floating cards",
+        "builtin": true
+      },
+      {
+        "id": "nun_wimple_cathedral_veil",
+        "label": "Khăn Trùm Nữ Tu Thánh Đường Hoa Văn Vàng",
+        "group": "Hoàng gia & Thần bí",
+        "prompt": "flowing midnight-and-gold embroidered cathedral veil framing serene noble features",
+        "builtin": true
+      },
+      {
+        "id": "lotus_bud_headdress",
+        "label": "Đài Hoa Sen / Nụ Hoa Nở Trên Đỉnh Đầu",
+        "group": "Thiên nhiên & Khác",
+        "prompt": "delicate blooming crystal lotus blossom resting atop braided spirit hair",
+        "builtin": true
+      },
+      {
+        "id": "mushroom_spotted_cap",
+        "label": "Mũ Nấm Phát Quang Chấm Sao Lớn",
+        "group": "Thiên nhiên & Khác",
+        "prompt": "wide dramatic umbrella mushroom cap patterned with glowing constellation spots",
+        "builtin": true
+      },
+      {
+        "id": "pirate_tricorn_commander",
+        "label": "Mũ Thuyền Trưởng Hải Tặc Cổ Đính Lông Vũ",
+        "group": "Thiên nhiên & Khác",
+        "prompt": "rakish wide-brimmed abyssal corsair captain hat trimmed with gold compass crests and long plume",
+        "builtin": true
+      },
+      {
+        "id": "oni_twin_horns_scroll",
+        "label": "Mũ Bùa Ngũ Lôi & Sừng Quỷ Oni Đỏ",
+        "group": "Thiên nhiên & Khác",
+        "prompt": "sharp crimson oni demon horns flanked by fluttering vermilion sealing-paper charms",
+        "builtin": true
       }
     ],
     "outfit_armor": [
@@ -516,6 +1736,27 @@
         "label": "Vỏ Giáp Tinh Thể Phản Chiếu",
         "group": "Sinh vật",
         "prompt": "faceted translucent gem-crystal carapace plates interlocked cleanly across shoulders, chest, and limbs",
+        "builtin": true
+      },
+      {
+        "id": "elemental_living_flame_body",
+        "label": "Thân Thuần Năng Lượng Khắc Dấu Ấn",
+        "group": "Sinh vật",
+        "prompt": "hard-edged sculpted plasma/water/shadow body segmented by glowing dark-ink rune bands",
+        "builtin": true
+      },
+      {
+        "id": "bark_leaf_botanical_coat",
+        "label": "Giáp Vỏ Cổ Thụ & Áo Choàng Lá Xanh",
+        "group": "Sinh vật",
+        "prompt": "carved living ironwood bark plates draped neatly with layered emerald blossom-leaf mantles",
+        "builtin": true
+      },
+      {
+        "id": "bone_ribcage_exoskeleton",
+        "label": "Khung Xương Sống & Giáp Hài Cốt",
+        "group": "Sinh vật",
+        "prompt": "stylized ivory bone-plate ribcage armor housing a glowing phantom core inside the chest",
         "builtin": true
       },
       {
@@ -544,6 +1785,41 @@
         "label": "Chiến Giáp Võ Sĩ Đạo (Lamellar)",
         "group": "Chiến giáp & Cyber",
         "prompt": "layered Eastern warrior lamellar plates, spiked tassets, and bold knotted battle cord accents",
+        "builtin": true
+      },
+      {
+        "id": "seraph_silver_chestplate",
+        "label": "Giáp Ngực Thiên Sứ Bạc-Vàng Tà Xẻ",
+        "group": "Chiến giáp & Cyber",
+        "prompt": "ornate sculpted silver-and-sapphire paladin cuirass cascading into split long ceremonial battle-skirts",
+        "builtin": true
+      },
+      {
+        "id": "steampunk_brass_trenchcoat",
+        "label": "Áo Măng Tô Da Đồng & Van Hơi Nước",
+        "group": "Chiến giáp & Cyber",
+        "prompt": "tailored flared Victorian-fantasy trenchcoat reinforced with brass gear pauldrons and glowing gauge tubes",
+        "builtin": true
+      },
+      {
+        "id": "shinobi_assassin_garb",
+        "label": "Trang Phục Sát Thủ / Ninja Khăn Quàng Đỏ",
+        "group": "Chiến giáp & Cyber",
+        "prompt": "sleek form-fitting midnight ninja stealth armor anchored by a billowing razor-tailed crimson scarf",
+        "builtin": true
+      },
+      {
+        "id": "valkyrie_bodysuit_greaves",
+        "label": "Đồ Chiến Valkyrie Ôm Sát & Giáp Đùi Nhọn",
+        "group": "Chiến giáp & Cyber",
+        "prompt": "aerodynamic high-tech valkyrie bodysuit accented with winged hip-plates and sharp knee-high mecha greaves",
+        "builtin": true
+      },
+      {
+        "id": "gladiator_pauldrons_cloak",
+        "label": "Giáp Đấu Sĩ Một Vai & Đai Chiến",
+        "group": "Chiến giáp & Cyber",
+        "prompt": "asymmetrical single-shoulder spiked champion pauldron with armored gauntlets and strapped war kilt",
         "builtin": true
       },
       {
@@ -582,10 +1858,292 @@
         "builtin": true
       },
       {
+        "id": "kimono_furisode_battle",
+        "label": "Kimono Tay Rộng Cách Tân (Furisode Chiến)",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "dramatic off-shoulder embroidered silk kimono with long fluttering sleeves and huge obi back bow",
+        "builtin": true
+      },
+      {
+        "id": "shrine_miko_hakama",
+        "label": "Trang Phục Vu Nữ Đền Thần (Miko)",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "crisp ivory-and-vermilion shrine priestess blouse and pleated hakama trimmed with golden bell cords",
+        "builtin": true
+      },
+      {
+        "id": "imperial_emperor_dragon_coat",
+        "label": "Long Bào Hoàng Đế Đính Kim Long",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "commanding dark-and-gold imperial dragon coat draped royally over armored shoulders",
+        "builtin": true
+      },
+      {
+        "id": "jester_harlequin_suit",
+        "label": "Đồ Chú Hề / Ảo Thuật Gia Chia Ô Thoi",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "playfully menacing asymmetrical harlequin diamond-patterned coat with ruffled collar and long pointed tails",
+        "builtin": true
+      },
+      {
+        "id": "desert_oracle_drape",
+        "label": "Y Phục Tiên Tri Sa Mạc Vàng-Ngọc Lam",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "sculpted lapis-and-gold ceremonial desert mantle with sun-collar and flowing translucent silk sashes",
+        "builtin": true
+      },
+      {
+        "id": "corsair_admiral_coat",
+        "label": "Áo Khoác Đô Đốc Hải Tặc Khuy Vàng",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "draped abyssal sea-admiral coat hung over the shoulders with glowing anchor epaulets and sashes",
+        "builtin": true
+      },
+      {
+        "id": "ballet_swan_tutu",
+        "label": "Váy Khiêu Vũ Thiên Nga Cánh Xòe",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "layered crisp feather-shaped crystal ballet tutu skirt flaring cleanly above sleek pointed greaves",
+        "builtin": true
+      },
+      {
+        "id": "cathedral_archbishop_vestment",
+        "label": "Áo Choàng Đại Giáo Chủ Kính Màu",
+        "group": "Lễ phục & Huyền huyễn",
+        "prompt": "majestic liturgical mantle patterned with luminous gold geometric sigils and heavy ruby clasps",
+        "builtin": true
+      },
+      {
         "id": "tribal_bone_totem",
         "label": "Trang Phục Bộ Lạc · Xương & Lông Thú",
         "group": "Hoang dã",
         "prompt": "primal hunter wraps adorned with carved fangs, war-paint chevrons, and braided totem cords",
+        "builtin": true
+      },
+      {
+        "id": "fur_trimmed_winter_pelts",
+        "label": "Áo Choàng Lông Bạch Lang Phương Bắc",
+        "group": "Hoang dã",
+        "prompt": "heavy frost-wolf fur mantle draped proudly over jagged ice-steel shoulder plates",
+        "builtin": true
+      },
+      {
+        "id": "magma_obsidian_shackles",
+        "label": "Xiềng Xích Phong Ấn & Vòng Cổ Đá Nham",
+        "group": "Hoang dã",
+        "prompt": "broken glowing iron seal-shackles and heavy obsidian chains wrapping wrists and shoulders",
+        "builtin": true
+      },
+      {
+        "id": "paper_talisman_bandages",
+        "label": "Băng Vải Ấn Chú & Dây Thừng Thiêng",
+        "group": "Hoang dã",
+        "prompt": "criss-crossed enchanted mummy wraps and thick sacred hemp shimenawa rope knotted across torso",
+        "builtin": true
+      },
+      {
+        "id": "coral_pearl_sea_vestment",
+        "label": "Y Phục San Hô & Ngọc Trai Đại Dương",
+        "group": "Hoang dã",
+        "prompt": "translucent ruffled jellyfish-fin sashes woven with iridescent sea-pearls and carved coral armor",
+        "builtin": true
+      }
+    ],
+    "elemental_fx_motif": [
+      {
+        "id": "none_clean_surface",
+        "label": "Bề Mặt Sạch (Không FX Bám Thân)",
+        "group": "Mặc định",
+        "prompt": "clean solid cel-vector materials with zero extra floating surface particles or ambient smoke",
+        "builtin": true
+      },
+      {
+        "id": "ink_wash_calligraphy_smoke",
+        "label": "Thủy Mặc & Nét Bút Mực Tàu Sắc Cạnh",
+        "group": "Á Đông & Tâm linh",
+        "prompt": "stylized solid-edge black-and-gold calligraphy ink-brush splashes and sweeping sumi-e ribbons",
+        "builtin": true
+      },
+      {
+        "id": "floating_paper_talismans",
+        "label": "Bùa Chú Giấy Bay Vòng Quanh",
+        "group": "Á Đông & Tâm linh",
+        "prompt": "crisp rectangular vermilion-and-ivory spirit talisman slips fluttering dynamically along curved motion arcs",
+        "builtin": true
+      },
+      {
+        "id": "blue_spirit_willow_flames",
+        "label": "Ma Trơi / Hồn Lửa Xanh Lơ Sắc Cạnh",
+        "group": "Lửa & Năng lượng",
+        "prompt": "stylized vector will-o-the-wisp ghost-flame droplets curling cleanly around shoulders and tail tips",
+        "builtin": true
+      },
+      {
+        "id": "solar_white_gold_flare",
+        "label": "Hào Quang Thái Dương Trắng-Vàng Sáng Chói",
+        "group": "Ánh sáng & Tinh tú",
+        "prompt": "razor-crisp radiant solar flare spikes and four-pointed golden sparkle nodes framing key armor edges",
+        "builtin": true
+      },
+      {
+        "id": "cosmic_nebula_stardust",
+        "label": "Tinh Vân Vũ Trụ & Chòm Sao Nối Điểm",
+        "group": "Ánh sáng & Tinh tú",
+        "prompt": "clean constellation geometry lines and crisp four-point vector stars embedded cleanly inside capes/wings",
+        "builtin": true
+      },
+      {
+        "id": "celestial_constellation_lines",
+        "label": "Đường Kẻ Hoàng Đạo & Vòng Chữ Thiên Văn",
+        "group": "Ánh sáng & Tinh tú",
+        "prompt": "thin glowing celestial astrolabe calibration arcs and zodiac tick-marks curving crisply around limbs",
+        "builtin": true
+      },
+      {
+        "id": "shimmering_prism_refraction",
+        "label": "Khúc Xạ Lăng Kính Cầu Vồng (Prism)",
+        "group": "Ánh sáng & Tinh tú",
+        "prompt": "hard-edged iridescent diamond refraction facets splitting crisp cyan, pink, and gold light bands",
+        "builtin": true
+      },
+      {
+        "id": "golden_feather_ember_drift",
+        "label": "Lông Vũ Vàng & Tàn Lửa Rơi Sắc Nét",
+        "group": "Ánh sáng & Tinh tú",
+        "prompt": "crisp hard-edged falling luminous feathers and sharp vector ember diamonds arranged asymmetrically",
+        "builtin": true
+      },
+      {
+        "id": "cracked_glacial_ice_shards",
+        "label": "Mảnh Băng Vỡ & Rạn Nứt Hàn Băng",
+        "group": "Băng, Thủy & Tự nhiên",
+        "prompt": "sharp floating hexagonal snowflake geometry and jagged ice-prism splinters jutting cleanly off armor",
+        "builtin": true
+      },
+      {
+        "id": "surging_ocean_foam_droplets",
+        "label": "Sóng Nước Sắc Cạnh & Giọt Thủy Tinh",
+        "group": "Băng, Thủy & Tự nhiên",
+        "prompt": "stylized vector ocean wave crests curling with crisp white-foam hooks and jewel water droplets",
+        "builtin": true
+      },
+      {
+        "id": "bioluminescent_abyss_spores",
+        "label": "Bào Tử Phát Quang Thâm Hải",
+        "group": "Băng, Thủy & Tự nhiên",
+        "prompt": "crisp glowing cyan/magenta deep-sea bioluminescent beads strung neatly along fins and tendrils",
+        "builtin": true
+      },
+      {
+        "id": "falling_sakura_rose_petals",
+        "label": "Cánh Hoa Anh Đào / Hoa Hồng Bay Sắc Nét",
+        "group": "Băng, Thủy & Tự nhiên",
+        "prompt": "hard-edged stylized vector rose or cherry blossom petals swept cleanly along curved wind trails",
+        "builtin": true
+      },
+      {
+        "id": "thorn_vine_blossom_coils",
+        "label": "Dây Gai Hoa Hồng / Dây Leo Quấn Giáp",
+        "group": "Băng, Thủy & Tự nhiên",
+        "prompt": "wicked sharp thorny emerald-and-indigo vines creeping cleanly around boots, hilt, or horns",
+        "builtin": true
+      },
+      {
+        "id": "swirling_autumn_maple_leaves",
+        "label": "Lá Phong Đỏ Vàng Xoáy Theo Chiều Gió",
+        "group": "Băng, Thủy & Tự nhiên",
+        "prompt": "crisp scarlet-and-amber maple leaves cutting through sweeping vector wind ribbons",
+        "builtin": true
+      },
+      {
+        "id": "toxic_emerald_miasma_beads",
+        "label": "Giọt Độc Ngọc Bích & Bong Bóng Axit Sắc",
+        "group": "Băng, Thủy & Tự nhiên",
+        "prompt": "glossy cel-shaded toxic emerald droplets and sharp-contoured glowing venom beads clinging to blades",
+        "builtin": true
+      },
+      {
+        "id": "jagged_violet_lightning_arcs",
+        "label": "Tia Sét Tím/Vàng Gãy Khúc (Lightning)",
+        "group": "Lửa & Năng lượng",
+        "prompt": "crisp angular vector lightning bolts crackling sharply across shoulders and weapons (no blurry glow haze)",
+        "builtin": true
+      },
+      {
+        "id": "molten_obsidian_lava_veins",
+        "label": "Rãnh Nham Thạch Đỏ Chảy Trong Đá Đen",
+        "group": "Lửa & Năng lượng",
+        "prompt": "blinding orange-gold molten magma cracks branching crisply across charcoal-obsidian armor plates",
+        "builtin": true
+      },
+      {
+        "id": "electric_plasma_halo_sparks",
+        "label": "Tia Lửa Điện Plasma & Sóng Xung Kích",
+        "group": "Lửa & Năng lượng",
+        "prompt": "sharp geometric kinetic spark chevrons and plasma arc ribs bursting off thruster vents",
+        "builtin": true
+      },
+      {
+        "id": "crisp_wind_blade_ribbons",
+        "label": "Dải Phong Đao / Lốc Gió Xanh Ngọc",
+        "group": "Lửa & Năng lượng",
+        "prompt": "sweeping translucent mint-and-white hard-edged gale ribbons wrapping dynamically around limbs",
+        "builtin": true
+      },
+      {
+        "id": "golden_sandstorm_runes",
+        "label": "Cát Vàng Cổ Ngữ & Bụi Sa Mạc Xoáy",
+        "group": "Đất, Cổ đại & Huyền bí",
+        "prompt": "sculpted swirling sand-gold ribbon streams etched cleanly with glowing turquoise hieroglyph squares",
+        "builtin": true
+      },
+      {
+        "id": "shattered_space_glass_shards",
+        "label": "Mảnh Gương Không Gian & Vết Nứt Thứ Nguyên",
+        "group": "Đất, Cổ đại & Huyền bí",
+        "prompt": "floating sharp polygonal dimensional fracture triangles glinting with cosmic reflections",
+        "builtin": true
+      },
+      {
+        "id": "crimson_blood_moon_mist",
+        "label": "Huyết Khí Đỏ Thẫm Sắc Cạnh (Blood Moon)",
+        "group": "Đất, Cổ đại & Huyền bí",
+        "prompt": "razor-contoured crimson-and-black abyssal energy tendrils curling symmetrically off weapons and hem edges",
+        "builtin": true
+      },
+      {
+        "id": "abyssal_void_crack_lines",
+        "label": "Vết Nứt Hư Không Đen-Tím",
+        "group": "Đất, Cổ đại & Huyền bí",
+        "prompt": "jagged violet-bordered void rift cracks branching behind silhouettes with solid clean outer vectors",
+        "builtin": true
+      },
+      {
+        "id": "cyber_glitch_hologram_grid",
+        "label": "Lưới Hologram & Khối Vuông Dữ Liệu Cyber",
+        "group": "Công nghệ & Âm nhạc",
+        "prompt": "crisp floating neon cyber-pixel squares, wireframe hexagon panels, and clean HUD scan-lines",
+        "builtin": true
+      },
+      {
+        "id": "floating_musical_notes_arcs",
+        "label": "Nốt Nhạc & Khuông Nhạc Phát Sáng",
+        "group": "Công nghệ & Âm nhạc",
+        "prompt": "curving luminous musical staff ribbons studded with sharp glowing vector treble clefs and note glyphs",
+        "builtin": true
+      },
+      {
+        "id": "spinning_clockwork_numerals",
+        "label": "Số La Mã Thời Gian & Kim Đồng Hồ Bay",
+        "group": "Công nghệ & Âm nhạc",
+        "prompt": "floating golden Roman numerals and sharp clock-hand ticks orbiting inside crisp circular tracks",
+        "builtin": true
+      },
+      {
+        "id": "floating_crystal_prism_dust",
+        "label": "Tinh Thể Kim Cương Nhỏ Bay Quỹ Đạo",
+        "group": "Công nghệ & Âm nhạc",
+        "prompt": "scattered clean multi-faceted diamond shards suspended cleanly near the center (never crossing 15% frame border)",
         "builtin": true
       }
     ],
@@ -605,10 +2163,24 @@
         "builtin": true
       },
       {
+        "id": "sapphire_white_navy_seraph",
+        "label": "Trắng Sáng × Lam Ngọc × Xanh Đêm (Lục Dực)",
+        "group": "Tương phản kép",
+        "prompt": "hierarchical sapphire-blue, pure snow-white, deep midnight-navy, and crisp scarlet/gold royal accents creating vivid upper-to-lower wing contrast",
+        "builtin": true
+      },
+      {
         "id": "obsidian_neon_pop",
         "label": "Đen Tuyền Hắc Diện × Neon Rực",
         "group": "Tương phản kép",
         "prompt": "deep midnight-obsidian base armor sliced by razor-bright electric neon energy seams for intense figure-ground pop",
+        "builtin": true
+      },
+      {
+        "id": "black_gold_imperial",
+        "label": "Hắc Kim Đế Vương (Đen Tuyền × Vàng Ròng)",
+        "group": "Thần thánh / Cao cấp",
+        "prompt": "commanding obsidian-black primary surfaces trimmed richly with mirror-bright imperial sun gold",
         "builtin": true
       },
       {
@@ -626,10 +2198,38 @@
         "builtin": true
       },
       {
+        "id": "prismatic_iridescent",
+        "label": "Lăng Kính Cầu Vồng (Galaxy Prism)",
+        "group": "Thần thánh / Cao cấp",
+        "prompt": "crisp holographic cel-blocked pastel cyan, violet, and pearl-pink prism facets anchored by dark indigo ink contours",
+        "builtin": true
+      },
+      {
+        "id": "alabaster_crimson_angel",
+        "label": "Bạch Ngọc × Đỏ Máu Tươi (Seraph Đỏ)",
+        "group": "Tương phản kép",
+        "prompt": "clean ivory-white marble armor dramatically slashed by saturated vermilion crimson inner capes and glowing ruby nodes",
+        "builtin": true
+      },
+      {
+        "id": "monochrome_ink_vermilion",
+        "label": "Thủy Mặc Đen-Trắng × Ấn Triện Đỏ Son",
+        "group": "Nghệ thuật / Á Đông",
+        "prompt": "stark ink-black and pure parchment-white monochrome blocking punctuated solely by vivid vermilion seal accents",
+        "builtin": true
+      },
+      {
         "id": "crimson_charcoal_ember",
         "label": "Than Chì × Đỏ Thẫm × Vàng Than Hồng",
         "group": "Chiến đấu rực cháy",
         "prompt": "forged charcoal-steel shadows lit by deep scarlet plating and incandescent amber-gold glowing cracks",
+        "builtin": true
+      },
+      {
+        "id": "solar_flare_orange_gold",
+        "label": "Cam Rực × Vàng Nắng × Trắng Lõi Thái Dương",
+        "group": "Chiến đấu rực cháy",
+        "prompt": "blazing tangerine and golden-yellow vector blocking anchored by deep maroon shadows",
         "builtin": true
       },
       {
@@ -640,10 +2240,66 @@
         "builtin": true
       },
       {
-        "id": "prismatic_iridescent",
-        "label": "Lăng Kính Cầu Vồng (Galaxy Prism)",
-        "group": "Thần thánh / Cao cấp",
-        "prompt": "crisp holographic cel-blocked pastel cyan, violet, and pearl-pink prism facets anchored by dark indigo ink contours",
+        "id": "sakura_blush_midnight",
+        "label": "Hồng Phấn Anh Đào × Tím Than Đêm",
+        "group": "Tự nhiên / Tiên hiệp",
+        "prompt": "delicate cherry-blossom pink and pearl ivory set off sharply against deep twilight-plum darks",
+        "builtin": true
+      },
+      {
+        "id": "frost_silver_glacier",
+        "label": "Bạc Băng Giá × Lam Nhạt × Xanh Cobal",
+        "group": "Băng / Thủy / Cơ khí",
+        "prompt": "razor-clean glacial ice cyan, frosted pearl silver, and deep cobalt shadow planes",
+        "builtin": true
+      },
+      {
+        "id": "bioluminescent_teal_lime",
+        "label": "Xanh Thẫm Đại Dương × Xanh Chuối Phát Quang",
+        "group": "Băng / Thủy / Cơ khí",
+        "prompt": "inky abyssal teal shadows illuminated by neon aqua and toxic lime bioluminescence",
+        "builtin": true
+      },
+      {
+        "id": "bronze_turquoise_desert",
+        "label": "Đồng Cổ × Xanh Ngọc Lam Ai Cập",
+        "group": "Đất / Cổ đại",
+        "prompt": "burnished bronze and desert-ochre stone paired with vivid glowing turquoise-lapis inlays",
+        "builtin": true
+      },
+      {
+        "id": "cyber_acid_magenta_cyan",
+        "label": "Cyan Cyberpunk × Hồng Tím Neon × Xám Titan",
+        "group": "Sci-Fantasy",
+        "prompt": "gunmetal titanium plating energized by blistering electric cyan and acid-magenta neon strips",
+        "builtin": true
+      },
+      {
+        "id": "steampunk_copper_cobalt",
+        "label": "Đồng Đỏ Brass × Nâu Da × Lam Hơi Nước",
+        "group": "Sci-Fantasy",
+        "prompt": "warm burnished copper/brass clockwork tones lit by pressurized sky-blue aether vents",
+        "builtin": true
+      },
+      {
+        "id": "blood_plum_gold_vampire",
+        "label": "Rượu Vang Đỏ Thẫm × Đen Nhung × Bạc Cổ",
+        "group": "Huyền bí / Gothic",
+        "prompt": "sumptuous burgundy-wine reds, velvety midnight black, and cold tarnished silver trim",
+        "builtin": true
+      },
+      {
+        "id": "toxic_amethyst_venom",
+        "label": "Tím Độc Dược × Xanh Lục Huỳnh Quang",
+        "group": "Huyền bí / Gothic",
+        "prompt": "deep poisonous nightshade violet contrasted sharply against radioactive neon-emerald highlights",
+        "builtin": true
+      },
+      {
+        "id": "porcelain_cobalt_ceramic",
+        "label": "Sứ Trắng Men Lam (Gốm Thanh Hoa)",
+        "group": "Nghệ thuật / Á Đông",
+        "prompt": "glossy pure porcelain-white armor intricately scrolled in crisp royal cobalt-blue glaze patterns",
         "builtin": true
       }
     ],
@@ -653,6 +2309,20 @@
         "label": "Lơ Lửng Khai Hỏa Đa Hướng (X-Arsenal)",
         "group": "Tác chiến & Bùng nổ",
         "prompt": "mid-air battle hover bracing forward at a sharp dynamic tilt as dorsal cannons or floating weapons fan out ready to unleash a full salvo",
+        "builtin": true
+      },
+      {
+        "id": "unleashing_stand_command",
+        "label": "Vung Tay Triệu Hồi Thần Hộ Vệ (Stand Pose)",
+        "group": "Tác chiến & Bùng nổ",
+        "prompt": "commanding heroic stance pointing forward or raising one armored fist as a colossal guardian spirit surges behind the shoulders",
+        "builtin": true
+      },
+      {
+        "id": "soaring_wings_wide_ascent",
+        "label": "Bay Vút Lên Cao Tung Cánh Toàn Phần",
+        "group": "Tác chiến & Bùng nổ",
+        "prompt": "sweeping ascending mid-air flight with head angled upward, chest open, and full wings/mantle flaring skyward",
         "builtin": true
       },
       {
@@ -677,6 +2347,27 @@
         "builtin": true
       },
       {
+        "id": "iaido_crouch_draw",
+        "label": "Hạ Trọng Tâm Rút Kiếm Sẵn Sàng Chém (Iaido)",
+        "group": "Tác chiến & Bùng nổ",
+        "prompt": "coiled samurai low draw stance gripping the hilt right before a blinding slash burst",
+        "builtin": true
+      },
+      {
+        "id": "drawing_bow_full_tension",
+        "label": "Kéo Căng Cự Cung Sẵn Sàng Bắn Xuyên Phá",
+        "group": "Tác chiến & Bùng nổ",
+        "prompt": "twisted archer stance drawing a glowing bowstring to full tension aimed sharply at the enemy",
+        "builtin": true
+      },
+      {
+        "id": "dual_gun_cross_fire",
+        "label": "Bắn Chéo Hai Tay Lơ Lửng Xoay Người",
+        "group": "Tác chiến & Bùng nổ",
+        "prompt": "stylish mid-air gun-fu twist aiming twin firearms along opposing diagonal sightlines",
+        "builtin": true
+      },
+      {
         "id": "colossus_guard",
         "label": "Thế Trụ Vững Bất Khả Xâm Phạm",
         "group": "Phòng thủ & Thú săn",
@@ -695,6 +2386,27 @@
         "label": "Cuộn Xoắn Thân Vươn Cao Chữ S",
         "group": "Phòng thủ & Thú săn",
         "prompt": "powerful S-curved body coiling upward around a vertical axis before rearing the head and claws toward the opponent",
+        "builtin": true
+      },
+      {
+        "id": "pouncing_sky_leap",
+        "label": "Bật Nhảy Vồ Trên Không Tung Vuốt",
+        "group": "Phòng thủ & Thú săn",
+        "prompt": "explosive mid-leap beast pounce stretching fore-claws forward with tail acting as aerodynamic rudder",
+        "builtin": true
+      },
+      {
+        "id": "roaring_titan_slam",
+        "label": "Giơ Hai Tay Đập Đất Chấn Động",
+        "group": "Phòng thủ & Thú săn",
+        "prompt": "monumental heavyweight titan raising massive fists overhead roaring before a tectonic smash",
+        "builtin": true
+      },
+      {
+        "id": "shield_bastion_brace",
+        "label": "Chống Thuẫn Tháp Nghiêng Thân Đỡ Đòn",
+        "group": "Phòng thủ & Thú săn",
+        "prompt": "stalwart knight braced cleanly behind a planted fortress shield with lance angled over top edge",
         "builtin": true
       },
       {
@@ -726,6 +2438,27 @@
         "builtin": true
       },
       {
+        "id": "playing_instrument_midair",
+        "label": "Gảy Đàn / Thổi Sáo Nhàn Nhã Giữa Không Trung",
+        "group": "Thư thái & Thanh tao",
+        "prompt": "serene musician poise hovering gracefully mid-air while plucking strings or holding a flute lightly",
+        "builtin": true
+      },
+      {
+        "id": "dancing_ballet_pirouette",
+        "label": "Múa Xoay Người Thanh Thoát (Ballet)",
+        "group": "Thư thái & Thanh tao",
+        "prompt": "delicate mid-air ballet spin extending one slender leg and arm in rhythmic sweeping ribbon balance",
+        "builtin": true
+      },
+      {
+        "id": "back_turned_glance",
+        "label": "Quay Nửa Lưng Ngoái Nhìn Kiêu Kỳ",
+        "group": "Thư thái & Thanh tao",
+        "prompt": "mysterious three-quarter rear-shoulder turn looking coolly back over the shoulder",
+        "builtin": true
+      },
+      {
         "id": "sovereign_command",
         "label": "Đứng Thẳng Uy Nghi Hạ Lệnh",
         "group": "Uy nghi & Huyền bí",
@@ -744,6 +2477,27 @@
         "label": "Thiền Định / Xoay Đồng Tâm Thần Thánh",
         "group": "Uy nghi & Huyền bí",
         "prompt": "centered transcendent lotus/mandala stillness radiating serene geometric balance",
+        "builtin": true
+      },
+      {
+        "id": "arms_crossed_hover",
+        "label": "Khoanh Tay Lơ Lửng Ngạo Nghễ",
+        "group": "Uy nghi & Huyền bí",
+        "prompt": "immovable confident hover with arms folded tightly across chest while surrounding weapons strike autonomously",
+        "builtin": true
+      },
+      {
+        "id": "puppeteer_finger_pull",
+        "label": "Giơ Ngón Tay Điều Khiển Tơ Ma Thuật",
+        "group": "Uy nghi & Huyền bí",
+        "prompt": "sinister aristocratic puppeteer stance spreading gloved fingertips downward in subtle command",
+        "builtin": true
+      },
+      {
+        "id": "summoning_palms_skyward",
+        "label": "Nâng Hai Tay Triệu Hồi Thiên Ấn",
+        "group": "Uy nghi & Huyền bí",
+        "prompt": "majestic conjurer stance raising open palms or clasped prayer hands summoning celestial arcs",
         "builtin": true
       }
     ],
@@ -767,6 +2521,27 @@
         "label": "Gầm Thét Nanh Sắc Hung Hãn",
         "group": "Chiến đấu",
         "prompt": "snarling open-jaw roar baring crystalline fangs and blazing elemental fury inside the maw",
+        "builtin": true
+      },
+      {
+        "id": "berserk_crimson_glare",
+        "label": "Cuồng Chiến · Mắt Đỏ Sát Khí",
+        "group": "Chiến đấu",
+        "prompt": "unblinking blazing crimson hunter glare with fierce dark eye-liner markings",
+        "builtin": true
+      },
+      {
+        "id": "fanged_battle_grin",
+        "label": "Cười Khẩy Tự Tin Nhe Nanh Chiến",
+        "group": "Chiến đấu",
+        "prompt": "thrilled battle-hungry grin exposing a sharp canine fang beneath fearless eyes",
+        "builtin": true
+      },
+      {
+        "id": "dual_heterochromia_eyes",
+        "label": "Mắt Hai Màu Đối Lập (Heterochromia)",
+        "group": "Chiến đấu",
+        "prompt": "striking heterochromatic glowing irises contrasting fiery gold on one eye with icy cyan on the other",
         "builtin": true
       },
       {
@@ -805,6 +2580,34 @@
         "builtin": true
       },
       {
+        "id": "third_eye_awakened",
+        "label": "Thiên Nhãn Thứ Ba Giữa Trán Phát Sáng",
+        "group": "Cao quý / Thần bí",
+        "prompt": "serene noble eyes complemented by a blazing golden celestial third eye opened on the forehead",
+        "builtin": true
+      },
+      {
+        "id": "blindfolded_oracle_smile",
+        "label": "Che Mắt Tiên Tri & Nụ Cười Bí Ẩn",
+        "group": "Cao quý / Thần bí",
+        "prompt": "mystic covered upper face over a subtle knowing serene smile",
+        "builtin": true
+      },
+      {
+        "id": "blank_porcelain_doll",
+        "label": "Vô Hồn Búp Bê Sứ Lạnh Lẽo",
+        "group": "Cao quý / Thần bí",
+        "prompt": "glassy wide crystalline doll eyes staring eerily without blinking",
+        "builtin": true
+      },
+      {
+        "id": "teardrop_melancholy",
+        "label": "Ánh Nhìn U Sầu Đính Giọt Lệ Pha Lê",
+        "group": "Cao quý / Thần bí",
+        "prompt": "poetic bittersweet noble gaze accented with tiny glowing crystal teardrop marks below the eyes",
+        "builtin": true
+      },
+      {
         "id": "mischievous_smirk",
         "label": "Tinh Quái · Cười Nhếch Mép",
         "group": "Biểu cảm động",
@@ -816,6 +2619,27 @@
         "label": "Nhí Nhảnh · Tươi Vui Sảng Khoái",
         "group": "Biểu cảm động",
         "prompt": "bright energetic grin with expressive lively eyes brimming with heroic enthusiasm",
+        "builtin": true
+      },
+      {
+        "id": "wink_idol_charm",
+        "label": "Nháy Mắt Tinh Nghịch Quyến Rũ",
+        "group": "Biểu cảm động",
+        "prompt": "playful confident wink with one sparkling starlight eye and cheerful smile",
+        "builtin": true
+      },
+      {
+        "id": "sleepy_drowsy_sloth",
+        "label": "Mơ Màng Ngái Ngủ Nhưng Cực Nguy Hiểm",
+        "group": "Biểu cảm động",
+        "prompt": "unbothered half-asleep heavy-lidded eyes concealing overwhelming sleepy dominance",
+        "builtin": true
+      },
+      {
+        "id": "maniacal_jester_laugh",
+        "label": "Cười Điên Cuồng Bí Ẩn (Trickster)",
+        "group": "Biểu cảm động",
+        "prompt": "wicked unhinged trickster grin beneath sharp slit-pupil eyes",
         "builtin": true
       }
     ],
@@ -835,10 +2659,52 @@
         "builtin": true
       },
       {
+        "id": "steampunk_clockwork",
+        "label": "Bánh Răng Đồng Hồ · Hơi Nước Cổ Điển",
+        "group": "Sci-Fantasy",
+        "prompt": "accented with crisp brass escapement gears, luminous cyan clock hands, and stylized pressurized valves",
+        "builtin": true
+      },
+      {
+        "id": "bio_cyber_chitin",
+        "label": "Sinh Cơ Giáp · Công Nghệ Lai Sinh Vật",
+        "group": "Sci-Fantasy",
+        "prompt": "accented with sleek bio-engineered carapace plating fused seamlessly with glowing neural plasma vents",
+        "builtin": true
+      },
+      {
+        "id": "hologram_arcade_pixel",
+        "label": "Đấu Sĩ Kỹ Thuật Số / Game Arcade Neon",
+        "group": "Sci-Fantasy",
+        "prompt": "accented with crisp geometric arcade diamond glyphs, neon visor grids, and virtual-world trim",
+        "builtin": true
+      },
+      {
         "id": "astral_star_seer",
         "label": "Tinh Tượng · Chiêm Tinh Vũ Trụ",
-        "group": "Huyền huyễn",
+        "group": "Vũ trụ & Thần thánh",
         "prompt": "accented with celestial zodiac constellations, crescent moon dial motifs, and crisp starlight sparkles",
+        "builtin": true
+      },
+      {
+        "id": "valkyrie_cathedral_holy",
+        "label": "Thánh Đường Hoàng Kim & Kính Màu",
+        "group": "Vũ trụ & Thần thánh",
+        "prompt": "accented with luminous cathedral rose-window latticework, gilded halo arches, and pure ivory filigree",
+        "builtin": true
+      },
+      {
+        "id": "olympian_mythic_sun",
+        "label": "Thần Thoại Hy Lạp / Đế Chế Thái Dương",
+        "group": "Vũ trụ & Thần thánh",
+        "prompt": "accented with sculpted golden laurel wreaths, marble fluted plates, and solar chariot motifs",
+        "builtin": true
+      },
+      {
+        "id": "norse_frost_valhalla",
+        "label": "Bắc Âu Valhalla · Cổ Ngữ Băng Giá",
+        "group": "Vũ trụ & Thần thánh",
+        "prompt": "accented with knotwork Norse dragon-rune carvings, frost steel, and wolf-crest medallions",
         "builtin": true
       },
       {
@@ -856,10 +2722,59 @@
         "builtin": true
       },
       {
+        "id": "yokai_shrine_folklore",
+        "label": "Bách Quỷ Dạ Hành · Đền Thần Nhật Bản",
+        "group": "Á Đông",
+        "prompt": "accented with shimenawa rope knots, omikuji tags, fox-bell tassels, and swirling spirit mist",
+        "builtin": true
+      },
+      {
+        "id": "wuxia_ink_calligraphy",
+        "label": "Giang Hồ Thủy Mặc · Kiếm Ý Cổ Phong",
+        "group": "Á Đông",
+        "prompt": "accented with crisp sumi-e ink strokes, red chop-seal stamps, and windswept mountain-cloud scrolls",
+        "builtin": true
+      },
+      {
+        "id": "opera_imperial_mask",
+        "label": "Kinh Kịch / Hoàng Cung Hoa Lệ",
+        "group": "Á Đông",
+        "prompt": "accented with intricate theatrical pheasant-plume crests, painted mask motifs, and silk tassels",
+        "builtin": true
+      },
+      {
         "id": "baroque_dark_fantasy",
         "label": "Gothic Baroque · Dạ Hội Bóng Đêm",
-        "group": "Huyền bí",
+        "group": "Huyền bí / Gothic",
         "prompt": "accented with curling thorn-rose filigree, shattered stained-glass shards, and dramatic midnight ribbons",
+        "builtin": true
+      },
+      {
+        "id": "crimson_vampire_aristocrat",
+        "label": "Quý Tộc Huyết Tộc · Dạ Khúc Đỏ Thẫm",
+        "group": "Huyền bí / Gothic",
+        "prompt": "accented with bat-wing filigree collars, blood-ruby brooches, and razor-edged velvet drapery",
+        "builtin": true
+      },
+      {
+        "id": "phantom_jester_carnival",
+        "label": "Rạp Xiếc Ma Mị · Ảo Thuật Bóng Tối",
+        "group": "Huyền bí / Gothic",
+        "prompt": "accented with asymmetric diamond motifs, golden jester bells, and trickster playing-card charms",
+        "builtin": true
+      },
+      {
+        "id": "eldritch_void_abyss",
+        "label": "Hư Không Thâm Uyên · Thực Thể Cổ Xưa",
+        "group": "Huyền bí / Gothic",
+        "prompt": "accented with uncanny glowing many-eyed glyphs, obsidian tentacle crests, and fractured void rings",
+        "builtin": true
+      },
+      {
+        "id": "alchemy_hermetic_magic",
+        "label": "Giả Kim Thuật & Ma Pháp Trận Hermetic",
+        "group": "Huyền bí / Gothic",
+        "prompt": "accented with nested geometric transmutation circles, glowing vials, and esoteric planetary seals",
         "builtin": true
       },
       {
@@ -870,6 +2785,13 @@
         "builtin": true
       },
       {
+        "id": "corsair_pirate_armada",
+        "label": "Hạm Đội Hải Tặc Bão Tố",
+        "group": "Thiên nhiên & Cổ đại",
+        "prompt": "accented with brass compass wheels, torn rigging ropes, and glowing abyssal anchor insignias",
+        "builtin": true
+      },
+      {
         "id": "ancient_desert_pharaoh",
         "label": "Cổ Ai Cập · Sa Mạc Thái Dương",
         "group": "Thiên nhiên & Cổ đại",
@@ -877,10 +2799,10 @@
         "builtin": true
       },
       {
-        "id": "steampunk_clockwork",
-        "label": "Bánh Răng Đồng Hồ · Hơi Nước Cổ Điển",
-        "group": "Sci-Fantasy",
-        "prompt": "accented with crisp brass escapement gears, luminous cyan clock hands, and stylized pressurized valves",
+        "id": "aztec_mayan_totem",
+        "label": "Đền Cổ Maya / Aztec · Ngọc Lục & Vàng",
+        "group": "Thiên nhiên & Cổ đại",
+        "prompt": "accented with stepped feathered-serpent stone carvings, obsidian blades, and jade calendar discs",
         "builtin": true
       },
       {
@@ -888,6 +2810,20 @@
         "label": "Nham Thạch Nguyên Thủy · Man Hoang",
         "group": "Thiên nhiên & Cổ đại",
         "prompt": "accented with jagged magma-fissure rock plating, tribal bone charms, and untamed primal fury",
+        "builtin": true
+      },
+      {
+        "id": "fey_botanical_fairyland",
+        "label": "Vườn Tiên Hoa Lá Pha Lê (Feywild)",
+        "group": "Thiên nhiên & Cổ đại",
+        "prompt": "accented with delicate iridescent butterfly veins, dew-drop crystals, and blooming vines",
+        "builtin": true
+      },
+      {
+        "id": "frozen_arctic_citadel",
+        "label": "Băng Thành Bắc Cực · Tinh Thạch Tuyết",
+        "group": "Thiên nhiên & Cổ đại",
+        "prompt": "accented with carved frost-cathedral spires, icicle fringes, and crisp aurora-borealis ribbons",
         "builtin": true
       }
     ]
