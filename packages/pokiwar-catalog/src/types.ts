@@ -90,6 +90,8 @@ export interface CardCatalogEntry {
   id: string;
   name: string;
   element: Element | null;
+  pet_tier: PetTier;
+  description: string;
   cost: CardCost;
   cooldown: number;
   ends_turn: boolean;
@@ -101,10 +103,65 @@ export interface CardsFile {
   cards: CardCatalogEntry[];
 }
 
-export interface LoadoutCatalogEntry {
-  evolution_line: string;
+export type PassiveEffectSpec =
+  | {
+      type: 'turn_start_shield';
+      amount: number;
+    }
+  | {
+      type: 'turn_start_resource';
+      mana: number;
+      rage: number;
+      elemental_charge: number;
+    }
+  | {
+      type: 'elemental_mastery';
+      bonus_pm: number;
+    }
+  | {
+      type: 'damage_mitigation';
+      reduction_pm: number;
+    }
+  | {
+      type: 'low_hp_fury';
+      threshold_pm: number;
+      bonus_pm: number;
+    }
+  | {
+      type: 'on_elemental_hit_status';
+      status: StatusInstance;
+    };
+
+export interface PassiveCatalogEntry {
+  id: string;
+  name: string;
   element: Element;
-  card_ids: string[];
+  description: string;
+  effect: PassiveEffectSpec;
+}
+
+export interface RageSkillCatalogEntry {
+  id: string;
+  name: string;
+  element: Element;
+  description: string;
+  rage_cost: number;
+  ends_turn: boolean;
+  effect: CardEffectSpec;
+}
+
+export interface SkillsFile {
+  schema_version: number;
+  passives: PassiveCatalogEntry[];
+  rage_skills: RageSkillCatalogEntry[];
+}
+
+export interface LoadoutCatalogEntry {
+  pet_id: string;
+  element: Element;
+  passive_id: string;
+  rage_skill_id: string;
+  ultimate_card_id: string | null;
 }
 
 export interface LoadoutsFile {
@@ -224,6 +281,7 @@ export interface ProgressionFile {
 export interface CatalogBundle {
   petsFile: PetsFile;
   cardsFile: CardsFile;
+  skillsFile: SkillsFile;
   loadoutsFile: LoadoutsFile;
   campaignsFile: CampaignsFile;
   progressionFile: ProgressionFile;

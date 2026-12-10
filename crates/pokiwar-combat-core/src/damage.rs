@@ -1,6 +1,8 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{CombatConfig, Element, GemKind, MatchCluster, PetState, StatusKind};
+use crate::{
+    CombatConfig, Element, GemKind, MatchCluster, PassiveEffect, PetState, Side, StatusKind,
+};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -53,7 +55,43 @@ pub(crate) fn raw_damage(base: u64, shape_pm: u16, combo_pm: u16, element_pm: u1
     permille(combo, u64::from(element_pm))
 }
 
-pub(crate) fn mitigated_damage(raw: u32, target: &PetState, config: &CombatConfig) -> u32 {
+pub(crate) fn apply_attack_passives(
+    raw: u32,
+    actor_side: Side,
+    actor: &PetState,
+    attack_element: Option<Element>,
+    config: &CombatConfig,
+) -> u32 {
+    if raw == 0 {
+        return 0;
+    }
+    let Some(passive) = config.passive_for(actor_side) else {
+        return raw;
+    };
+    let bonus_pm = match passive.effect {
+        PassiveEffect::ElementalMastery { bonus_pm } if attack_element.is_some() => bonus_pm,
+        PassiveEffect::LowHpFury {
+            threshold_pm,
+            bonus_pm,
+        } if u64::from(actor.hp) * 1000
+            <= u64::from(actor.stats.max_hp) * u64::from(threshold_pm) =>
+        {
+            bonus_pm
+        }
+        _ => 0,
+    };
+    if bonus_pm == 0 {
+        return raw;
+    }
+    to_u32(permille(u64::from(raw), 1000 + u64::from(bonus_pm)))
+}
+
+pub(crate) fn mitigated_damage(
+    raw: u32,
+    target_side: Side,
+    target: &PetState,
+    config: &CombatConfig,
+) -> u32 {
     if raw == 0 {
         return 0;
     }
@@ -61,7 +99,15 @@ pub(crate) fn mitigated_damage(raw: u32, target: &PetState, config: &CombatConfi
         u64::from(target.stats.def),
         1000 + u64::from(target.status_pm(StatusKind::DefUp)),
     );
-    let reduction = u64::from(target.status_pm(StatusKind::DamageReduction).min(750));
+    let passive_reduction =
+        config
+            .passive_for(target_side)
+            .map_or(0, |passive| match passive.effect {
+                PassiveEffect::DamageMitigation { reduction_pm } => reduction_pm,
+                _ => 0,
+            });
+    let reduction =
+        u64::from((target.status_pm(StatusKind::DamageReduction) + passive_reduction).min(750));
     let after_def =
         (u64::from(raw) * 1000 / (1000 + effective_def * u64::from(config.def_scale))).max(1);
     to_u32(permille(after_def, 1000 - reduction).max(1))

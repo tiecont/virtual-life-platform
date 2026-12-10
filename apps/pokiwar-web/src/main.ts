@@ -8,14 +8,16 @@ import {
   RIG_LABELS,
   TIER_LABELS,
   buildCatalogMatchConfig,
-  getLoadoutCards,
   getPet,
+  getPetPassive,
+  getPetRageSkill,
+  getPetUltimateCard,
   getStage,
   type PetTier,
 } from './combat/catalog'
 import { BattleDirector } from './combat/director'
 import { Duel } from './combat/duel'
-import type { Card, Side, ViewState } from './combat/wire'
+import type { Card, Resolution, Side, ViewState } from './combat/wire'
 import {
   ProfileStore,
   WasmProgressionAdapter,
@@ -115,7 +117,7 @@ root.innerHTML = `
           <div class="cutin-panel" role="status"></div>
         </div>
       </div>
-      <div class="cards" aria-label="Thẻ kỹ năng"></div>
+      <div class="cards" aria-label="Kỹ năng Nộ và Thẻ bài Ultimate"></div>
       <p class="error" role="alert" hidden></p>
     </section>
     <details class="tuner" open>
@@ -175,11 +177,14 @@ for (const [key, fraction] of Object.entries(hitZone)) board.style.setProperty(k
 
 function updateRosterMeta(side: Side, petId: string) {
   const pet = getPet(petId)
-  const cardNames = getLoadoutCards(pet)
-    .map((card) => CARD_PRESENTATION[card.id]?.name ?? card.name)
-    .join(' · ')
+  const passive = getPetPassive(petId)
+  const rage = getPetRageSkill(petId)
+  const ultimate = getPetUltimateCard(petId)
+  const ultText = ultimate
+    ? `Thẻ Ultimate: ${CARD_PRESENTATION[ultimate.id]?.name ?? ultimate.name}`
+    : 'Chưa mở Thẻ Ultimate (Cần bậc S+)'
   const meta = root.querySelector<HTMLElement>(`[data-roster-meta="${side}"]`)!
-  meta.textContent = `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]} · ${RIG_LABELS[pet.rig_archetype]} — ${cardNames}`
+  meta.textContent = `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]} · ${RIG_LABELS[pet.rig_archetype]} — Bị động: ${passive.name} · Nộ: ${rage.name} · ${ultText}`
 }
 
 updateRosterMeta('player', playerPetId)
@@ -195,19 +200,8 @@ const cells = Array.from({ length: 64 }, (_, index) => {
 })
 board.append(...cells)
 
-const buttons = Array.from({ length: 4 }, (_, index) => {
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = 'card'
-  button.disabled = true
-  button.dataset.slot = String(index)
-  button.onclick = () => {
-    void audio.unlock()
-    void duel.play({ type: 'use_card', actor: 'player', slot_index: index })
-  }
-  return button
-})
-cards.append(...buttons)
+let rageButton: HTMLButtonElement | null = null
+let cardButtons: HTMLButtonElement[] = []
 
 const adapter = new WasmCombatAdapter(buildCatalogMatchConfig(playerPetId, opponentPetId))
 const director = new BattleDirector(
@@ -240,10 +234,11 @@ const duel = new Duel(adapter, director, {
   },
   present(view, resolution) {
     hud.sync(view)
+    if (resolution.passives) hud.setPassives(resolution.passives)
     arena.pieces.alpha = 1
     arena.replace(view.board.flat())
     updateLabels(view)
-    updateCards(resolution.cards)
+    updateCards(resolution)
     root.querySelector('[data-event-log]')!.textContent = director.played
       .map(({ seq, group, blocking, event }) => `${String(seq).padStart(2, '0')}  ${String(group).padStart(2, '0')}  ${blocking ? 'B' : '-'}  ${event.type}`)
       .join('\n')
@@ -311,7 +306,10 @@ function changed() {
     pressed = undefined
   }
   for (const button of cells) button.disabled = !canInput
-  for (const [index, button] of buttons.entries()) {
+  if (rageButton) {
+    rageButton.disabled = !canInput || !duel.resolution?.rage_skill?.available
+  }
+  for (const [index, button] of cardButtons.entries()) {
     button.disabled = !canInput || !duel.resolution?.cards[index]?.available
   }
   start.disabled = duel.busy
@@ -587,41 +585,93 @@ function updateLabels(view: ViewState) {
   }
 }
 
-function updateCards(current: Card[]) {
-  current.forEach((card, index) => {
-    const entry = CARD_PRESENTATION[card.id]
-    const name = entry?.name ?? card.name ?? card.id
-    const summary = entry?.summary ?? ''
-    const iconName: IconName = entry?.icon ?? 'brand'
-    const button = buttons[index]
-    button.dataset.card = card.id
-    const cost = Object.entries(card.cost)
-      .filter(([, amount]) => amount > 0)
-      .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`)
-      .join(' - ')
-    // All interpolated labels are from the local presentation dictionary or numeric Rust fields.
+function updateCards(resolution: Resolution) {
+  const current = resolution.cards
+  const rageSkill = resolution.rage_skill ?? null
+  cards.dataset.layout = rageSkill || current.length <= 1 ? 'four-layer' : 'legacy'
+
+  const nodes: HTMLElement[] = []
+  cardButtons = []
+  rageButton = null
+
+  if (rageSkill) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'card rage-skill-btn'
+    button.dataset.rageSkill = rageSkill.id
+    button.disabled = !duel.canInput || !rageSkill.available
+    button.onclick = () => {
+      void audio.unlock()
+      void duel.play({ type: 'use_rage_skill', actor: 'player' })
+    }
     button.innerHTML =
       '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
-    const iconBox = button.querySelector('.card-icon')!
-    const cardAsset = assetResolver.resolveCard(card.id)
-    if (cardAsset.iconUrl) {
-      const img = document.createElement('img')
-      img.className = 'card-art'
-      img.src = cardAsset.iconUrl
-      img.alt = ''
-      img.onerror = () => {
+    button.querySelector('.card-icon')!.innerHTML = icon('rage')
+    button.querySelector('strong')!.textContent = `Đánh Nộ · ${rageSkill.name}`
+    button.querySelector('small')!.textContent = rageSkill.description
+    button.querySelector('.cost')!.textContent = `${rageSkill.rage_cost} Nộ`
+    rageButton = button
+    nodes.push(button)
+  }
+
+  if (current.length > 0) {
+    current.forEach((card, index) => {
+      const entry = CARD_PRESENTATION[card.id]
+      const baseName = entry?.name ?? card.name ?? card.id
+      const name = current.length === 1 && rageSkill ? `Thẻ Ultimate · ${baseName}` : baseName
+      const summary = entry?.summary ?? ''
+      const iconName: IconName = entry?.icon ?? 'brand'
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'card ultimate-card-btn'
+      button.dataset.card = card.id
+      button.dataset.slot = String(index)
+      button.disabled = !duel.canInput || !card.available
+      button.onclick = () => {
+        void audio.unlock()
+        void duel.play({ type: 'use_card', actor: 'player', slot_index: index })
+      }
+      const cost = Object.entries(card.cost)
+        .filter(([, amount]) => amount > 0)
+        .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`)
+        .join(' - ')
+      // All interpolated labels are from the local presentation dictionary or numeric Rust fields.
+      button.innerHTML =
+        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
+      const iconBox = button.querySelector('.card-icon')!
+      const cardAsset = assetResolver.resolveCard(card.id)
+      if (cardAsset.iconUrl) {
+        const img = document.createElement('img')
+        img.className = 'card-art'
+        img.src = cardAsset.iconUrl
+        img.alt = ''
+        img.onerror = () => {
+          iconBox.innerHTML = icon(iconName)
+        }
+        iconBox.append(img)
+      } else {
         iconBox.innerHTML = icon(iconName)
       }
-      iconBox.append(img)
-    } else {
-      iconBox.innerHTML = icon(iconName)
-    }
-    button.querySelector('strong')!.textContent = name
-    button.querySelector('small')!.textContent = summary
-    button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : '']
-      .filter(Boolean)
-      .join(' - ')
-  })
+      button.querySelector('strong')!.textContent = name
+      button.querySelector('small')!.textContent = summary
+      button.querySelector('.cost')!.textContent = [cost, card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : '']
+        .filter(Boolean)
+        .join(' - ')
+      cardButtons.push(button)
+      nodes.push(button)
+    })
+  } else {
+    const locked = document.createElement('div')
+    locked.className = 'card ultimate-locked'
+    locked.dataset.ultimateLocked = 'true'
+    locked.setAttribute('aria-disabled', 'true')
+    locked.innerHTML =
+      '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong>Thẻ Bài Ultimate</strong><small>Mở khóa khi Pet tiến hóa lên bậc S trở lên</small><span class="cost">Chỉ có từ bậc S / Mega</span></span>'
+    locked.querySelector('.card-icon')!.innerHTML = icon('shield')
+    nodes.push(locked)
+  }
+
+  cards.replaceChildren(...nodes)
 }
 
 async function applySelectedPets() {
@@ -726,7 +776,7 @@ reloadAssetsBtn.onclick = () => {
       audio.clearCache()
       await arena.reloadAssets()
       updateMusic()
-      if (duel.resolution) updateCards(duel.resolution.cards)
+      if (duel.resolution) updateCards(duel.resolution)
       if (appMode === 'pve' && pveProfile) {
         pvePanel.setNotice(`Đã tải lại Asset (${summary.sourceLabel}, ${summary.realPetCount} Pet thật).`)
       }

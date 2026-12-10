@@ -101,6 +101,52 @@ pub struct LoadoutCard {
     pub effect: LoadoutCardEffect,
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum PassiveEffect {
+    TurnStartShield {
+        amount: u32,
+    },
+    TurnStartResource {
+        mana: u16,
+        rage: u16,
+        elemental_charge: u16,
+    },
+    ElementalMastery {
+        bonus_pm: u16,
+    },
+    DamageMitigation {
+        reduction_pm: u16,
+    },
+    LowHpFury {
+        threshold_pm: u16,
+        bonus_pm: u16,
+    },
+    OnElementalHitStatus {
+        status: StatusInstance,
+    },
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct PassiveSkillConfig {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub description: String,
+    pub effect: PassiveEffect,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RageSkillConfig {
+    pub id: String,
+    pub name: String,
+    #[serde(default)]
+    pub description: String,
+    pub rage_cost: u16,
+    pub ends_turn: bool,
+    pub effect: LoadoutCardEffect,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct ResolvedCard<'a> {
     pub id: &'a str,
@@ -113,6 +159,7 @@ pub(crate) struct ResolvedCard<'a> {
 
 pub const DEFAULT_SECOND_ACTOR_BONUS_MANA: u16 = 20;
 pub const DEFAULT_SECOND_ACTOR_BONUS_SHIELD: u32 = 110;
+pub const DEFAULT_SECOND_ACTOR_BONUS_RAGE: u16 = 20;
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct CombatConfig {
@@ -121,11 +168,19 @@ pub struct CombatConfig {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub side_loadouts: Option<[[LoadoutCard; 4]; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side_ultimate_cards: Option<[Option<LoadoutCard>; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side_rage_skills: Option<[Option<RageSkillConfig>; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side_passives: Option<[Option<PassiveSkillConfig>; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub first_actor_override: Option<Side>,
     #[serde(default)]
     pub second_actor_bonus_mana: u16,
     #[serde(default)]
     pub second_actor_bonus_shield: u32,
+    #[serde(default)]
+    pub second_actor_bonus_rage: u16,
     pub max_turns_per_match: u16,
     pub max_extra_turns_per_turn: u8,
     pub advantage_mult_pm: u16,
@@ -142,6 +197,20 @@ pub struct CombatConfig {
 
 impl CombatConfig {
     pub(crate) fn card_for(&self, side: Side, slot: usize) -> Option<ResolvedCard<'_>> {
+        if let Some(ultimates) = &self.side_ultimate_cards {
+            if slot != 0 {
+                return None;
+            }
+            let card = ultimates[side.index()].as_ref()?;
+            return Some(ResolvedCard {
+                id: &card.id,
+                name: &card.name,
+                cost: card.cost,
+                cooldown: card.cooldown,
+                ends_turn: card.ends_turn,
+                effect: card.effect,
+            });
+        }
         if let Some(loadouts) = &self.side_loadouts {
             let card = loadouts[side.index()].get(slot)?;
             return Some(ResolvedCard {
@@ -191,6 +260,22 @@ impl CombatConfig {
             ends_turn: card.ends_turn,
             effect,
         })
+    }
+
+    pub fn card_slot_count(&self, side: Side) -> usize {
+        if let Some(ultimates) = &self.side_ultimate_cards {
+            usize::from(ultimates[side.index()].is_some())
+        } else {
+            4
+        }
+    }
+
+    pub fn rage_skill_for(&self, side: Side) -> Option<&RageSkillConfig> {
+        self.side_rage_skills.as_ref()?[side.index()].as_ref()
+    }
+
+    pub fn passive_for(&self, side: Side) -> Option<&PassiveSkillConfig> {
+        self.side_passives.as_ref()?[side.index()].as_ref()
     }
 
     /// Source fixture for the standalone Phase 1 duel.
@@ -283,9 +368,13 @@ impl CombatConfig {
                 },
             ],
             side_loadouts: None,
+            side_ultimate_cards: None,
+            side_rage_skills: None,
+            side_passives: None,
             first_actor_override: None,
             second_actor_bonus_mana: 0,
             second_actor_bonus_shield: 0,
+            second_actor_bonus_rage: 0,
             max_turns_per_match: 60,
             max_extra_turns_per_turn: 2,
             advantage_mult_pm: 1250,
@@ -304,27 +393,48 @@ impl CombatConfig {
     pub(crate) fn validate(&self) -> Result<(), CombatError> {
         let valid_status =
             |status: StatusInstance| status.remaining_turns > 0 && status.magnitude_pm > 0;
+        let valid_effect_def = |effect: LoadoutCardEffect| match effect {
+            LoadoutCardEffect::BoardSurge { target_status, .. } => {
+                target_status.is_none_or(valid_status)
+            }
+            LoadoutCardEffect::GuardBuff { self_status, .. } => valid_status(self_status),
+            LoadoutCardEffect::ResourceDrain { transfer_pm, .. } => transfer_pm <= 1000,
+            LoadoutCardEffect::GemTransform { from_gem, to_gem } => from_gem != to_gem,
+            LoadoutCardEffect::PowerStrike {
+                self_status,
+                target_status,
+                ..
+            } => self_status.is_none_or(valid_status) && target_status.is_none_or(valid_status),
+        };
         let valid_loadout_card = |card: &LoadoutCard| {
-            let valid_effect = match card.effect {
-                LoadoutCardEffect::BoardSurge { target_status, .. } => {
-                    target_status.is_none_or(valid_status)
-                }
-                LoadoutCardEffect::GuardBuff { self_status, .. } => valid_status(self_status),
-                LoadoutCardEffect::ResourceDrain { transfer_pm, .. } => transfer_pm <= 1000,
-                LoadoutCardEffect::GemTransform { from_gem, to_gem } => from_gem != to_gem,
-                LoadoutCardEffect::PowerStrike {
-                    self_status,
-                    target_status,
-                    ..
-                } => self_status.is_none_or(valid_status) && target_status.is_none_or(valid_status),
-            };
             !card.id.trim().is_empty()
                 && !card.name.trim().is_empty()
                 && card.cooldown > 0
-                && valid_effect
+                && valid_effect_def(card.effect)
+        };
+        let valid_rage_skill = |skill: &RageSkillConfig| {
+            !skill.id.trim().is_empty()
+                && !skill.name.trim().is_empty()
+                && skill.rage_cost > 0
+                && valid_effect_def(skill.effect)
+        };
+        let valid_passive = |passive: &PassiveSkillConfig| {
+            let valid_passive_effect = match passive.effect {
+                PassiveEffect::TurnStartShield { amount } => amount <= i32::MAX as u32,
+                PassiveEffect::TurnStartResource { .. } => true,
+                PassiveEffect::ElementalMastery { bonus_pm } => bonus_pm <= 1000,
+                PassiveEffect::DamageMitigation { reduction_pm } => reduction_pm <= 500,
+                PassiveEffect::LowHpFury {
+                    threshold_pm,
+                    bonus_pm,
+                } => threshold_pm > 0 && threshold_pm <= 1000 && bonus_pm <= 1000,
+                PassiveEffect::OnElementalHitStatus { status } => valid_status(status),
+            };
+            !passive.id.trim().is_empty() && !passive.name.trim().is_empty() && valid_passive_effect
         };
 
-        if self.max_turns_per_match == 0
+        if (self.side_loadouts.is_some() && self.side_ultimate_cards.is_some())
+            || self.max_turns_per_match == 0
             || self.max_extra_turns_per_turn > 2
             || self.second_actor_bonus_shield > i32::MAX as u32
             || self
@@ -350,6 +460,24 @@ impl CombatConfig {
                     .iter()
                     .flatten()
                     .any(|card| !valid_loadout_card(card))
+            })
+            || self.side_ultimate_cards.as_ref().is_some_and(|ultimates| {
+                ultimates
+                    .iter()
+                    .flatten()
+                    .any(|card| !valid_loadout_card(card))
+            })
+            || self.side_rage_skills.as_ref().is_some_and(|skills| {
+                skills
+                    .iter()
+                    .flatten()
+                    .any(|skill| !valid_rage_skill(skill))
+            })
+            || self.side_passives.as_ref().is_some_and(|passives| {
+                passives
+                    .iter()
+                    .flatten()
+                    .any(|passive| !valid_passive(passive))
             })
         {
             return Err(CombatError::InvalidConfig);

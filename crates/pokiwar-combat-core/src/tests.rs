@@ -862,19 +862,346 @@ fn second_actor_receives_clamped_starting_compensation() {
     assert_eq!(overridden.pets[1].shield, 0);
 }
 
+fn four_layer_fixture() -> CombatConfig {
+    let mut config = fixture();
+    config.second_actor_bonus_rage = 15;
+    config.side_ultimate_cards = Some([
+        None,
+        Some(LoadoutCard {
+            id: "tide_ult".into(),
+            name: "Thủy Linh Hộ Giới".into(),
+            cost: Cost {
+                mana: 30,
+                rage: 0,
+                elemental_charge: 0,
+            },
+            cooldown: 3,
+            ends_turn: true,
+            effect: LoadoutCardEffect::GuardBuff {
+                shield: 90,
+                self_status: StatusInstance {
+                    kind: StatusKind::ShieldRegen,
+                    magnitude_pm: 120,
+                    remaining_turns: 2,
+                },
+            },
+        }),
+    ]);
+    config.side_rage_skills = Some([
+        Some(RageSkillConfig {
+            id: "fire_rage".into(),
+            name: "Hỏa Trảo Xung Kích".into(),
+            description: "Đòn Nộ cơ bản".into(),
+            rage_cost: 100,
+            ends_turn: true,
+            effect: LoadoutCardEffect::PowerStrike {
+                base: 110,
+                self_status: None,
+                target_status: Some(StatusInstance {
+                    kind: StatusKind::Burn,
+                    magnitude_pm: 30,
+                    remaining_turns: 2,
+                }),
+            },
+        }),
+        Some(RageSkillConfig {
+            id: "water_rage".into(),
+            name: "Thương Hải Cuộn Sóng".into(),
+            description: "Đòn Nộ hệ Thủy".into(),
+            rage_cost: 100,
+            ends_turn: true,
+            effect: LoadoutCardEffect::PowerStrike {
+                base: 120,
+                self_status: None,
+                target_status: None,
+            },
+        }),
+    ]);
+
+    config
+}
+
+#[test]
+fn four_layer_combat_restricts_ultimate_cards_to_slot_zero_and_supports_rage_skills() {
+    let config = four_layer_fixture();
+    assert_eq!(config.card_slot_count(Side::Player), 0);
+    assert_eq!(config.card_slot_count(Side::Opponent), 1);
+
+    let mut state = start(15, &config);
+    assert_eq!(state.active_side, Side::Player);
+    assert_eq!(state.pets[1].rage, 15);
+    assert_eq!(
+        apply_action(
+            &state,
+            &config,
+            CombatAction::UseCard {
+                actor: Side::Player,
+                slot_index: 0,
+            },
+        ),
+        Err(CombatError::UnknownCard)
+    );
+    assert_eq!(
+        apply_action(
+            &state,
+            &config,
+            CombatAction::UseRageSkill {
+                actor: Side::Player,
+            },
+        ),
+        Err(CombatError::InsufficientResources)
+    );
+
+    state.pets[0].rage = 100;
+    assert_eq!(
+        choose_ai_action(&state, &config),
+        CombatAction::UseRageSkill {
+            actor: Side::Player
+        }
+    );
+    let rage_turn = apply_action(
+        &state,
+        &config,
+        CombatAction::UseRageSkill {
+            actor: Side::Player,
+        },
+    )
+    .unwrap();
+    assert!(rage_turn.events.iter().any(|envelope| matches!(
+        &envelope.event,
+        BattleEvent::RageSkillTriggered {
+            actor: Side::Player,
+            skill_id,
+            rage_spent: 100,
+            ..
+        } if skill_id == "fire_rage"
+    )));
+    assert_eq!(rage_turn.next_state.pets[0].rage, 0);
+    assert_eq!(rage_turn.next_state.active_side, Side::Opponent);
+
+    // Opponent (tier S+) has exactly 1 Ultimate Card at slot 0 and rejects slot 1.
+    let mut opponent_state = rage_turn.next_state;
+    assert_eq!(
+        apply_action(
+            &opponent_state,
+            &config,
+            CombatAction::UseCard {
+                actor: Side::Opponent,
+                slot_index: 1,
+            },
+        ),
+        Err(CombatError::UnknownCard)
+    );
+    opponent_state.pets[1].mana = 40;
+    let ult_turn = apply_action(
+        &opponent_state,
+        &config,
+        CombatAction::UseCard {
+            actor: Side::Opponent,
+            slot_index: 0,
+        },
+    )
+    .unwrap();
+    assert!(ult_turn.next_state.pets[1].shield >= 90);
+    assert_eq!(ult_turn.next_state.active_side, Side::Player);
+}
+
+#[test]
+fn passives_apply_at_turn_start_and_during_attacks() {
+    let mut config = fixture();
+    config.side_ultimate_cards = Some([None, None]);
+    config.side_passives = Some([
+        Some(PassiveSkillConfig {
+            id: "wood_toxic".into(),
+            name: "Độc Phấn".into(),
+            description: "Gây Độc khi đánh hệ".into(),
+            effect: PassiveEffect::OnElementalHitStatus {
+                status: StatusInstance {
+                    kind: StatusKind::Poison,
+                    magnitude_pm: 30,
+                    remaining_turns: 2,
+                },
+            },
+        }),
+        Some(PassiveSkillConfig {
+            id: "water_ward".into(),
+            name: "Thủy Giáp".into(),
+            description: "Nhận Khiên mỗi đầu lượt".into(),
+            effect: PassiveEffect::TurnStartShield { amount: 25 },
+        }),
+    ]);
+    config.side_rage_skills = Some([
+        Some(RageSkillConfig {
+            id: "burn_test".into(),
+            name: "Test Strike".into(),
+            description: "Hits with element".into(),
+            rage_cost: 50,
+            ends_turn: true,
+            effect: LoadoutCardEffect::PowerStrike {
+                base: 80,
+                self_status: None,
+                target_status: None,
+            },
+        }),
+        None,
+    ]);
+
+    let mut state = start(19, &config);
+    state.pets[0].rage = 60;
+    let res = apply_action(
+        &state,
+        &config,
+        CombatAction::UseRageSkill {
+            actor: Side::Player,
+        },
+    )
+    .unwrap();
+    assert_eq!(res.next_state.pets[1].status_pm(StatusKind::Poison), 30);
+    // Opponent start_turn already ran when Player ended turn, triggering TurnStartShield(25).
+    assert_eq!(res.next_state.pets[1].shield, 25);
+    assert!(res.events.iter().any(|envelope| matches!(
+        &envelope.event,
+        BattleEvent::PassiveTriggered { owner: Side::Player, passive_id, .. }
+            if passive_id == "wood_toxic"
+    )));
+    assert!(res.events.iter().any(|envelope| matches!(
+        &envelope.event,
+        BattleEvent::PassiveTriggered { owner: Side::Opponent, passive_id, .. }
+            if passive_id == "water_ward"
+    )));
+
+    // Verify ElementalMastery, LowHpFury, DamageMitigation, and TurnStartResource passives.
+    let mut combat_config = fixture();
+    combat_config.side_ultimate_cards = Some([None, None]);
+    combat_config.side_passives = Some([
+        Some(PassiveSkillConfig {
+            id: "fire_fury".into(),
+            name: "Cuồng Chiến".into(),
+            description: "+25% damage at <=50% HP".into(),
+            effect: PassiveEffect::LowHpFury {
+                threshold_pm: 500,
+                bonus_pm: 250,
+            },
+        }),
+        Some(PassiveSkillConfig {
+            id: "earth_armor".into(),
+            name: "Thạch Giáp".into(),
+            description: "-20% dmg".into(),
+            effect: PassiveEffect::DamageMitigation { reduction_pm: 200 },
+        }),
+    ]);
+    combat_config.side_rage_skills = Some([
+        Some(RageSkillConfig {
+            id: "fire_rage".into(),
+            name: "Hỏa Kích".into(),
+            description: "Strike".into(),
+            rage_cost: 50,
+            ends_turn: false,
+            effect: LoadoutCardEffect::PowerStrike {
+                base: 100,
+                self_status: None,
+                target_status: None,
+            },
+        }),
+        None,
+    ]);
+    let mut s2 = start(21, &combat_config);
+    s2.pets[0].rage = 50;
+    s2.pets[0].hp = s2.pets[0].stats.max_hp / 2;
+    let boosted = apply_action(
+        &s2,
+        &combat_config,
+        CombatAction::UseRageSkill {
+            actor: Side::Player,
+        },
+    )
+    .unwrap();
+    let dmg_event = boosted
+        .events
+        .iter()
+        .find_map(|envelope| match envelope.event {
+            BattleEvent::DamageImpact {
+                raw_damage,
+                mitigated_damage,
+                ..
+            } => Some((raw_damage, mitigated_damage)),
+            _ => None,
+        })
+        .unwrap();
+    // Base (100 + 64) * 800/1000 = 131; with LowHpFury +250pm => 163 raw; Earth -20% + def 40 => mitigated < raw.
+    assert_eq!(dmg_event.0, 163);
+    assert!(dmg_event.1 < dmg_event.0);
+
+    // TurnStartResource triggers on start_match turn_start.
+    combat_config.side_passives = Some([
+        Some(PassiveSkillConfig {
+            id: "wood_regen".into(),
+            name: "Tụ Linh".into(),
+            description: "+5 mana/rage".into(),
+            effect: PassiveEffect::TurnStartResource {
+                mana: 5,
+                rage: 7,
+                elemental_charge: 3,
+            },
+        }),
+        None,
+    ]);
+    let s3 = start(22, &combat_config);
+    assert_eq!(s3.pets[0].mana, 5);
+    assert_eq!(s3.pets[0].rage, 7);
+    assert_eq!(s3.pets[0].elemental_charge, 3);
+
+    // Mutual exclusion of side_loadouts & side_ultimate_cards fails validation.
+    combat_config.side_loadouts = Some([
+        std::array::from_fn(|_| LoadoutCard {
+            id: "x".into(),
+            name: "x".into(),
+            cost: Cost::default(),
+            cooldown: 1,
+            ends_turn: true,
+            effect: LoadoutCardEffect::GemTransform {
+                from_gem: GemKind::Shield,
+                to_gem: GemKind::Mana,
+            },
+        }),
+        std::array::from_fn(|_| LoadoutCard {
+            id: "x".into(),
+            name: "x".into(),
+            cost: Cost::default(),
+            cooldown: 1,
+            ends_turn: true,
+            effect: LoadoutCardEffect::GemTransform {
+                from_gem: GemKind::Shield,
+                to_gem: GemKind::Mana,
+            },
+        }),
+    ]);
+    assert_eq!(
+        start_match(1, &combat_config),
+        Err(CombatError::InvalidConfig)
+    );
+}
+
 mod replay_properties {
     use super::*;
-    use crate::reducer::check_card;
+    use crate::reducer::{check_card, check_rage_skill};
     use proptest::{prelude::*, test_runner::TestCaseResult};
 
     fn action_for(
         state: &MatchState,
         config: &CombatConfig,
-        prefer_card: bool,
+        choice_kind: u8,
         choice: usize,
     ) -> CombatAction {
         let actor = state.active_side;
-        if prefer_card {
+        if choice_kind == 2
+            && config
+                .rage_skill_for(actor)
+                .is_some_and(|skill| check_rage_skill(state, skill).is_ok())
+        {
+            return CombatAction::UseRageSkill { actor };
+        }
+        if choice_kind != 0 {
             let slots: Vec<u8> = (0..state.pet(actor).cards.len())
                 .filter(|&slot| {
                     config
@@ -932,18 +1259,19 @@ mod replay_properties {
         #[test]
         fn random_legal_duels_preserve_invariants_and_replay_byte_for_byte(
             seed in any::<u64>(),
-            choices in prop::collection::vec((any::<bool>(), any::<usize>()), 24..96),
+            four_layer in any::<bool>(),
+            choices in prop::collection::vec((0..3u8, any::<usize>()), 24..96),
         ) {
-            let config = fixture();
+            let config = if four_layer { four_layer_fixture() } else { fixture() };
             let initial = start_match(seed, &config).expect("valid seed and fixture");
             assert_invariants(&initial)?;
             let mut records = Vec::with_capacity(choices.len());
             let mut state = initial.next_state.clone();
-            for (prefer_card, choice) in choices {
+            for (choice_kind, choice) in choices {
                 if state.phase != MatchPhase::Playing {
                     break;
                 }
-                let action = action_for(&state, &config, prefer_card, choice);
+                let action = action_for(&state, &config, choice_kind, choice);
                 let resolved = apply_action(&state, &config, action)
                     .unwrap_or_else(|error| panic!("seed {seed}, action {action:?}: {error}"));
                 assert_invariants(&resolved)?;

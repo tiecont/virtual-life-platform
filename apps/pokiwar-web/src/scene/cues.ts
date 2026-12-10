@@ -65,6 +65,15 @@ export class Cues {
         void this.audio.playClipOrCue(clip, 'card', t)
         return this.cardCutIn.show(event, p)
       }
+      case 'rage_skill_triggered': {
+        const petId = this.arena.rigs[event.actor].spec.id
+        const clip = this.assetResolver?.resolveSkillAudio(petId, event.skill_id) ?? this.assetResolver?.resolveEffect('card')
+        void this.audio.playClipOrCue(clip, 'card', t)
+        return this.banner(`Nộ: ${event.skill_name}`, p.ms(t.card_cutin.enter_ms + t.card_cutin.hold_ms))
+      }
+      case 'passive_triggered':
+        this.hud.update(event)
+        return
       case 'board_gems_transformed':
         return this.transform(event, p)
       case 'resource_drained':

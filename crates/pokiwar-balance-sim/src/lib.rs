@@ -7,13 +7,15 @@ pub mod sim;
 
 pub use catalog::{
     CardCatalogEntry, CardsFile, Catalog, CatalogError, LoadoutCatalogEntry, LoadoutsFile,
-    PetCatalogEntry, PetTier, PetsFile, RigArchetype, default_catalog_dir,
+    PassiveCatalogEntry, PetCatalogEntry, PetTier, PetsFile, RageSkillCatalogEntry, RigArchetype,
+    SkillsFile, default_catalog_dir,
 };
 pub use report::{format_json, format_markdown};
 pub use sim::{
     BalanceFlag, BalanceFlagKind, CardStatsReport, ELEMENTS_ORDER, ElementCellStats,
-    ElementMatrixReport, ElementSummaryStats, MatchSummaryReport, PetStatsReport, SimOptions,
-    SimulationReport, TierFilter, TierStatsReport, compute_balance_flags, run_simulation,
+    ElementMatrixReport, ElementSummaryStats, MatchSummaryReport, PetStatsReport,
+    RageSkillStatsReport, SimOptions, SimulationReport, TierFilter, TierStatsReport,
+    compute_balance_flags, run_simulation,
 };
 
 #[cfg(test)]
@@ -21,15 +23,17 @@ mod tests {
     use super::*;
 
     fn load_live_catalog() -> Catalog {
-        Catalog::load_from_dir(&default_catalog_dir()).expect("live catalog must be valid")
+        Catalog::load_from_dir(&default_catalog_dir()).expect("live catalog must load")
     }
 
     #[test]
     fn loads_and_validates_live_15_pet_catalog() {
         let catalog = load_live_catalog();
         assert_eq!(catalog.pets.len(), 15);
-        assert!(catalog.cards.len() >= 4);
-        assert_eq!(catalog.loadouts.len(), 5);
+        assert_eq!(catalog.cards.len(), 10);
+        assert_eq!(catalog.passives.len(), 15);
+        assert_eq!(catalog.rage_skills.len(), 15);
+        assert_eq!(catalog.loadouts.len(), 15);
         for tier in PetTier::ALL {
             assert_eq!(catalog.pets_in_tier(tier).len(), 5);
         }
@@ -43,6 +47,9 @@ mod tests {
         let cards_raw: CardsFile =
             serde_json::from_str(&std::fs::read_to_string(dir.join("cards.json")).unwrap())
                 .unwrap();
+        let skills_raw: SkillsFile =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("skills.json")).unwrap())
+                .unwrap();
         let loadouts_raw: LoadoutsFile =
             serde_json::from_str(&std::fs::read_to_string(dir.join("loadouts.json")).unwrap())
                 .unwrap();
@@ -50,22 +57,46 @@ mod tests {
         // Case 1: evolution cycle
         let mut cyclic_pets = pets_raw.clone();
         cyclic_pets.pets[0].evolves_from = Some(cyclic_pets.pets[2].id.clone());
-        assert!(Catalog::from_parts(cyclic_pets, cards_raw.clone(), loadouts_raw.clone()).is_err());
+        assert!(
+            Catalog::from_parts(
+                cyclic_pets,
+                cards_raw.clone(),
+                skills_raw.clone(),
+                loadouts_raw.clone()
+            )
+            .is_err()
+        );
 
-        // Case 2: missing card reference in loadout
+        // Case 2: Basic pet assigned an Ultimate Card
         let mut bad_loadouts = loadouts_raw.clone();
-        bad_loadouts.loadouts[0].card_ids[0] = "missing_card".to_string();
-        assert!(Catalog::from_parts(pets_raw.clone(), cards_raw.clone(), bad_loadouts).is_err());
+        bad_loadouts.loadouts[0].ultimate_card_id = Some("iron_edge".to_string());
+        assert!(
+            Catalog::from_parts(
+                pets_raw.clone(),
+                cards_raw.clone(),
+                skills_raw.clone(),
+                bad_loadouts
+            )
+            .is_err()
+        );
 
         // Case 3: duplicate pet ID
         let mut dup_pets = pets_raw.clone();
         dup_pets.pets[1].id = dup_pets.pets[0].id.clone();
-        assert!(Catalog::from_parts(dup_pets, cards_raw.clone(), loadouts_raw.clone()).is_err());
+        assert!(
+            Catalog::from_parts(
+                dup_pets,
+                cards_raw.clone(),
+                skills_raw.clone(),
+                loadouts_raw.clone()
+            )
+            .is_err()
+        );
 
         // Case 4: stat regression across tiers
         let mut regressed_pets = pets_raw;
         regressed_pets.pets[1].atk = regressed_pets.pets[0].atk;
-        assert!(Catalog::from_parts(regressed_pets, cards_raw, loadouts_raw).is_err());
+        assert!(Catalog::from_parts(regressed_pets, cards_raw, skills_raw, loadouts_raw).is_err());
     }
 
     #[test]
@@ -87,12 +118,12 @@ mod tests {
     }
 
     #[test]
-    fn balance_flags_trigger_on_extremes_and_unused_cards() {
+    fn balance_flags_trigger_on_extremes_and_unused_cards_or_rage_skills() {
         let catalog = load_live_catalog();
         let mut report = run_simulation(
             &catalog,
             SimOptions {
-                tier: TierFilter::Basic,
+                tier: TierFilter::S,
                 games_per_pair: 2,
                 seed: 7,
             },
@@ -102,6 +133,12 @@ mod tests {
         report.tiers[0].pets[1].winrate_pct = 25.0;
         report.summary.turn_limit_pct = 15.0;
         report.cards[0].activations = 0;
+        let s_skill = report
+            .rage_skills
+            .iter_mut()
+            .find(|s| s.pet_tier == PetTier::S)
+            .unwrap();
+        s_skill.activations = 0;
 
         let flags = compute_balance_flags(&report);
         assert!(
@@ -120,5 +157,10 @@ mod tests {
                 .any(|f| f.kind == BalanceFlagKind::HighTurnLimitRate)
         );
         assert!(flags.iter().any(|f| f.kind == BalanceFlagKind::UnusedCard));
+        assert!(
+            flags
+                .iter()
+                .any(|f| f.kind == BalanceFlagKind::UnusedRageSkill)
+        );
     }
 }

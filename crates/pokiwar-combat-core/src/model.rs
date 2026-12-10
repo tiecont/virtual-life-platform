@@ -172,6 +172,7 @@ impl MatchState {
 pub enum CombatAction {
     Swap { actor: Side, from: u8, to: u8 },
     UseCard { actor: Side, slot_index: u8 },
+    UseRageSkill { actor: Side },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -188,6 +189,7 @@ pub enum CombatError {
     MatchFinished,
     WrongActor,
     UnknownCard,
+    NoRageSkill,
     CardOnCooldown,
     InsufficientResources,
     CardHasNoEffect,
@@ -201,6 +203,7 @@ impl std::fmt::Display for CombatError {
             Self::MatchFinished => "match has ended",
             Self::WrongActor => "actor does not own the current turn",
             Self::UnknownCard => "card slot does not exist",
+            Self::NoRageSkill => "pet has no rage skill",
             Self::CardOnCooldown => "card is on cooldown",
             Self::InsufficientResources => "insufficient resources to play the card",
             Self::CardHasNoEffect => "card has no effect on this board",

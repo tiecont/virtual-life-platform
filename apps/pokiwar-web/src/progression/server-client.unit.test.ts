@@ -344,10 +344,12 @@ describe('Duel action recording for replay verification', () => {
     await duel.start(42n)
     await duel.play({ type: 'swap', actor: 'player', from: 0, to: 1 }) // rejected
     await duel.play({ type: 'swap', actor: 'player', from: 1, to: 2 }) // accepted
+    await duel.play({ type: 'use_rage_skill', actor: 'player' }) // accepted
     await duel.play({ type: 'use_card', actor: 'player', slot_index: 0 }) // accepted
 
     expect(duel.playerActions).toEqual([
       { type: 'swap', actor: 'player', from: 1, to: 2 },
+      { type: 'use_rage_skill', actor: 'player' },
       { type: 'use_card', actor: 'player', slot_index: 0 },
     ])
   })

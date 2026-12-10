@@ -94,6 +94,19 @@ pub struct CardStatsReport {
     pub card_id: String,
     pub name: String,
     pub element: Option<Element>,
+    pub pet_tier: PetTier,
+    pub activations: u32,
+    pub matches_used: u32,
+    pub wins_when_used: u32,
+    pub winrate_when_used_pct: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RageSkillStatsReport {
+    pub skill_id: String,
+    pub name: String,
+    pub element: Element,
+    pub pet_tier: PetTier,
     pub activations: u32,
     pub matches_used: u32,
     pub wins_when_used: u32,
@@ -123,6 +136,7 @@ pub enum BalanceFlagKind {
     PetWinrateLow,
     HighTurnLimitRate,
     UnusedCard,
+    UnusedRageSkill,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -140,6 +154,7 @@ pub struct SimulationReport {
     pub tiers: Vec<TierStatsReport>,
     pub element_matrix: ElementMatrixReport,
     pub cards: Vec<CardStatsReport>,
+    pub rage_skills: Vec<RageSkillStatsReport>,
     pub summary: MatchSummaryReport,
     pub balance_flags: Vec<BalanceFlag>,
 }
@@ -207,6 +222,11 @@ pub fn run_simulation(
         .iter()
         .map(|card| (card.id.clone(), CardCounter::default()))
         .collect();
+    let mut rage_counters: HashMap<String, CardCounter> = catalog
+        .rage_skills
+        .iter()
+        .map(|skill| (skill.id.clone(), CardCounter::default()))
+        .collect();
     let mut matrix = std::array::from_fn::<_, 5, _>(|_| {
         std::array::from_fn::<_, 5, _>(|_| PairCounter::default())
     });
@@ -253,6 +273,8 @@ pub fn run_simulation(
                     let mut state = opened.next_state;
                     let mut player_used = HashSet::<String>::new();
                     let mut opponent_used = HashSet::<String>::new();
+                    let mut player_rage_used = HashSet::<String>::new();
+                    let mut opponent_rage_used = HashSet::<String>::new();
                     let mut ended: Option<(Option<Side>, MatchEndReason, u16)> = None;
 
                     let action_limit = usize::from(config.max_turns_per_match) * 6;
@@ -271,6 +293,21 @@ pub fn run_simulation(
                                         }
                                         Side::Opponent => {
                                             opponent_used.insert(card_id.clone());
+                                        }
+                                    }
+                                }
+                                BattleEvent::RageSkillTriggered {
+                                    actor, skill_id, ..
+                                } => {
+                                    if let Some(counter) = rage_counters.get_mut(skill_id) {
+                                        counter.activations += 1;
+                                    }
+                                    match actor {
+                                        Side::Player => {
+                                            player_rage_used.insert(skill_id.clone());
+                                        }
+                                        Side::Opponent => {
+                                            opponent_rage_used.insert(skill_id.clone());
                                         }
                                     }
                                 }
@@ -350,6 +387,22 @@ pub fn run_simulation(
                             }
                         }
                     }
+                    for skill_id in player_rage_used {
+                        if let Some(counter) = rage_counters.get_mut(&skill_id) {
+                            counter.matches_used += 1;
+                            if winner == Some(Side::Player) {
+                                counter.wins_when_used += 1;
+                            }
+                        }
+                    }
+                    for skill_id in opponent_rage_used {
+                        if let Some(counter) = rage_counters.get_mut(&skill_id) {
+                            counter.matches_used += 1;
+                            if winner == Some(Side::Opponent) {
+                                counter.wins_when_used += 1;
+                            }
+                        }
+                    }
                 }
                 pair_ord += 1;
             }
@@ -419,6 +472,28 @@ pub fn run_simulation(
                 card_id: card.id.clone(),
                 name: card.name.clone(),
                 element: card.element,
+                pet_tier: card.pet_tier,
+                activations: c.activations,
+                matches_used: c.matches_used,
+                wins_when_used: c.wins_when_used,
+                winrate_when_used_pct: pct(u64::from(c.wins_when_used), u64::from(c.matches_used)),
+            }
+        })
+        .collect();
+
+    let rage_skills: Vec<RageSkillStatsReport> = catalog
+        .rage_skills
+        .iter()
+        .map(|skill| {
+            let c = &rage_counters[&skill.id];
+            let pet_tier = catalog
+                .tier_for_rage_skill(&skill.id)
+                .unwrap_or(PetTier::Basic);
+            RageSkillStatsReport {
+                skill_id: skill.id.clone(),
+                name: skill.name.clone(),
+                element: skill.element,
+                pet_tier,
                 activations: c.activations,
                 matches_used: c.matches_used,
                 wins_when_used: c.wins_when_used,
@@ -454,6 +529,7 @@ pub fn run_simulation(
         tiers: tier_reports,
         element_matrix: ElementMatrixReport { cells, totals },
         cards,
+        rage_skills,
         summary,
         balance_flags: Vec::new(),
     };
@@ -463,6 +539,7 @@ pub fn run_simulation(
 
 pub fn compute_balance_flags(report: &SimulationReport) -> Vec<BalanceFlag> {
     let mut flags = Vec::new();
+    let active_tiers = report.tier_filter.tiers();
     for tier in &report.tiers {
         for pet in &tier.pets {
             if pet.games == 0 {
@@ -508,13 +585,25 @@ pub fn compute_balance_flags(report: &SimulationReport) -> Vec<BalanceFlag> {
         });
     }
     for card in &report.cards {
-        if card.activations == 0 {
+        if active_tiers.contains(&card.pet_tier) && card.activations == 0 {
             flags.push(BalanceFlag {
                 kind: BalanceFlagKind::UnusedCard,
                 subject: card.card_id.clone(),
                 message: format!(
-                    "Card {} ({}) had 0 activations across {} matches",
+                    "Ultimate Card {} ({}) had 0 activations across {} matches",
                     card.card_id, card.name, report.summary.total_matches
+                ),
+            });
+        }
+    }
+    for skill in &report.rage_skills {
+        if active_tiers.contains(&skill.pet_tier) && skill.activations == 0 {
+            flags.push(BalanceFlag {
+                kind: BalanceFlagKind::UnusedRageSkill,
+                subject: skill.skill_id.clone(),
+                message: format!(
+                    "Rage Skill {} ({}) had 0 activations across {} matches",
+                    skill.skill_id, skill.name, report.summary.total_matches
                 ),
             });
         }

@@ -11,8 +11,10 @@ import {
   type CatalogBundle,
   type Element,
   type OrbRewardKind,
+  type PassiveCatalogEntry,
   type PetCatalogEntry,
   type PetTier,
+  type RageSkillCatalogEntry,
   type StageKind,
   type StatusInstance,
   type ValidationResult,
@@ -20,7 +22,7 @@ import {
 
 const EXPECTED_PET_COUNT = 15;
 const EXPECTED_PETS_PER_ELEMENT = 3;
-const EXPECTED_CARDS_PER_LOADOUT = 4;
+const EXPECTED_ULTIMATE_CARD_COUNT = 10;
 const EXPECTED_REGION_COUNT = 3;
 const EXPECTED_STAGES_PER_REGION = 6;
 const EXPECTED_STAGE_COUNT = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
@@ -28,7 +30,6 @@ const EXPECTED_BOSS_COUNT = 3;
 const EXPECTED_MAX_LEVEL = 30;
 const PERMILLE_TOTAL = 1000;
 const PHASE1_PET_IDS = ['pyreclaw', 'tidelume'] as const;
-const PHASE1_CARD_IDS = ['crimson_nova', 'aegis_ward', 'siphon_fang', 'prism_shift'] as const;
 
 const U8_MAX = 255;
 const U16_MAX = 65_535;
@@ -142,6 +143,12 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
     return cardsById;
   }
 
+  if (cardsFile.cards.length !== EXPECTED_ULTIMATE_CARD_COUNT) {
+    errors.push(
+      `cards.json must contain exactly ${EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards (for S and Mega pets), got ${cardsFile.cards.length}`,
+    );
+  }
+
   for (const [index, raw] of cardsFile.cards.entries()) {
     const label = `cards[${index}]`;
     if (!isRecord(raw)) {
@@ -159,6 +166,12 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
     if (raw.element !== null && !ELEMENTS.includes(raw.element as Element)) {
       errors.push(`${label}.element must be null or a valid element: ${String(raw.element)}`);
     }
+    if (raw.pet_tier !== 's' && raw.pet_tier !== 'mega') {
+      errors.push(`${label}.pet_tier must be "s" or "mega" for ultimate cards, got ${String(raw.pet_tier)}`);
+    }
+    if (!isNonEmptyString(raw.description)) {
+      errors.push(`${label}.description must be a non-empty string`);
+    }
     if (!isRecord(raw.cost)) {
       errors.push(`${label}.cost must be an object`);
     } else {
@@ -166,6 +179,12 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
         if (!isIntInRange(raw.cost[field], 0, U16_MAX)) {
           errors.push(`${label}.cost.${field} must be an integer in 0..=${U16_MAX}`);
         }
+      }
+      if (raw.cost.rage !== 0) {
+        errors.push(`${label}.cost.rage must be 0 (rage is reserved for Rage Skills)`);
+      }
+      if (typeof raw.cost.mana === 'number' && raw.cost.mana <= 0) {
+        errors.push(`${label}.cost.mana must be > 0 for ultimate cards`);
       }
     }
     if (!isIntInRange(raw.cooldown, 1, U8_MAX)) {
@@ -181,13 +200,131 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
     }
   }
 
-  for (const requiredId of PHASE1_CARD_IDS) {
-    if (!cardsById.has(requiredId)) {
-      errors.push(`Missing required Phase 1 card: ${requiredId}`);
+  return cardsById;
+}
+
+function validateSkills(
+  skillsFile: unknown,
+  errors: string[],
+): {
+  passivesById: Map<string, PassiveCatalogEntry>;
+  rageSkillsById: Map<string, RageSkillCatalogEntry>;
+} {
+  const passivesById = new Map<string, PassiveCatalogEntry>();
+  const rageSkillsById = new Map<string, RageSkillCatalogEntry>();
+
+  if (
+    !isRecord(skillsFile) ||
+    skillsFile.schema_version !== 1 ||
+    !Array.isArray(skillsFile.passives) ||
+    !Array.isArray(skillsFile.rage_skills)
+  ) {
+    errors.push('skills.json must have schema_version === 1, passives array, and rage_skills array');
+    return { passivesById, rageSkillsById };
+  }
+
+  for (const [index, raw] of skillsFile.passives.entries()) {
+    const label = `passives[${index}]`;
+    if (!isRecord(raw)) {
+      errors.push(`${label} must be an object`);
+      continue;
+    }
+    if (!isNonEmptyString(raw.id)) {
+      errors.push(`${label}.id must be a non-empty string`);
+    } else if (passivesById.has(raw.id)) {
+      errors.push(`Duplicate passive id: ${raw.id}`);
+    }
+    if (!isNonEmptyString(raw.name)) {
+      errors.push(`${label}.name must be a non-empty string`);
+    }
+    if (!ELEMENTS.includes(raw.element as Element)) {
+      errors.push(`${label}.element is invalid: ${String(raw.element)}`);
+    }
+    if (!isNonEmptyString(raw.description)) {
+      errors.push(`${label}.description must be a non-empty string`);
+    }
+    if (!isRecord(raw.effect) || typeof raw.effect.type !== 'string') {
+      errors.push(`${label}.effect must be an object with a string type`);
+    } else {
+      switch (raw.effect.type) {
+        case 'turn_start_shield':
+          if (!isIntInRange(raw.effect.amount, 1, I32_MAX)) {
+            errors.push(`${label}.effect.amount must be an integer in 1..=${I32_MAX}`);
+          }
+          break;
+        case 'turn_start_resource':
+          for (const field of ['mana', 'rage', 'elemental_charge'] as const) {
+            if (!isIntInRange(raw.effect[field], 0, U16_MAX)) {
+              errors.push(`${label}.effect.${field} must be an integer in 0..=${U16_MAX}`);
+            }
+          }
+          break;
+        case 'elemental_mastery':
+          if (!isIntInRange(raw.effect.bonus_pm, 1, 1000)) {
+            errors.push(`${label}.effect.bonus_pm must be an integer in 1..=1000`);
+          }
+          break;
+        case 'damage_mitigation':
+          if (!isIntInRange(raw.effect.reduction_pm, 1, 500)) {
+            errors.push(`${label}.effect.reduction_pm must be an integer in 1..=500`);
+          }
+          break;
+        case 'low_hp_fury':
+          if (!isIntInRange(raw.effect.threshold_pm, 1, 1000)) {
+            errors.push(`${label}.effect.threshold_pm must be an integer in 1..=1000`);
+          }
+          if (!isIntInRange(raw.effect.bonus_pm, 1, 1000)) {
+            errors.push(`${label}.effect.bonus_pm must be an integer in 1..=1000`);
+          }
+          break;
+        case 'on_elemental_hit_status':
+          validateStatusInstance(raw.effect.status, `${label}.effect.status`, errors);
+          break;
+        default:
+          errors.push(`${label}.effect.type is unsupported: ${raw.effect.type}`);
+          break;
+      }
+    }
+
+    if (isNonEmptyString(raw.id) && !passivesById.has(raw.id)) {
+      passivesById.set(raw.id, raw as unknown as PassiveCatalogEntry);
     }
   }
 
-  return cardsById;
+  for (const [index, raw] of skillsFile.rage_skills.entries()) {
+    const label = `rage_skills[${index}]`;
+    if (!isRecord(raw)) {
+      errors.push(`${label} must be an object`);
+      continue;
+    }
+    if (!isNonEmptyString(raw.id)) {
+      errors.push(`${label}.id must be a non-empty string`);
+    } else if (rageSkillsById.has(raw.id)) {
+      errors.push(`Duplicate rage_skill id: ${raw.id}`);
+    }
+    if (!isNonEmptyString(raw.name)) {
+      errors.push(`${label}.name must be a non-empty string`);
+    }
+    if (!ELEMENTS.includes(raw.element as Element)) {
+      errors.push(`${label}.element is invalid: ${String(raw.element)}`);
+    }
+    if (!isNonEmptyString(raw.description)) {
+      errors.push(`${label}.description must be a non-empty string`);
+    }
+    if (!isIntInRange(raw.rage_cost, 1, U16_MAX)) {
+      errors.push(`${label}.rage_cost must be an integer in 1..=${U16_MAX}`);
+    }
+    if (typeof raw.ends_turn !== 'boolean') {
+      errors.push(`${label}.ends_turn must be a boolean`);
+    }
+    validateCardEffect(raw.effect, `${label}.effect`, errors);
+
+    if (isNonEmptyString(raw.id) && !rageSkillsById.has(raw.id)) {
+      rageSkillsById.set(raw.id, raw as unknown as RageSkillCatalogEntry);
+    }
+  }
+
+  return { passivesById, rageSkillsById };
 }
 
 function validatePets(
@@ -346,21 +483,23 @@ function validatePets(
 
 function validateLoadouts(
   loadoutsFile: unknown,
+  petsById: Map<string, PetCatalogEntry>,
   cardsById: Map<string, CardCatalogEntry>,
-  lineToElement: Map<string, Element>,
+  passivesById: Map<string, PassiveCatalogEntry>,
+  rageSkillsById: Map<string, RageSkillCatalogEntry>,
   errors: string[],
 ): void {
   if (
     !isRecord(loadoutsFile) ||
-    loadoutsFile.schema_version !== 1 ||
+    loadoutsFile.schema_version !== 2 ||
     !Array.isArray(loadoutsFile.loadouts)
   ) {
-    errors.push('loadouts.json must have schema_version === 1 and a loadouts array');
+    errors.push('loadouts.json must have schema_version === 2 and a loadouts array');
     return;
   }
 
-  const seenLines = new Set<string>();
-  const seenElements = new Set<Element>();
+  const seenPets = new Set<string>();
+  const seenUltimates = new Set<string>();
 
   for (const [index, raw] of loadoutsFile.loadouts.entries()) {
     const label = `loadouts[${index}]`;
@@ -368,55 +507,93 @@ function validateLoadouts(
       errors.push(`${label} must be an object`);
       continue;
     }
-    if (!isNonEmptyString(raw.evolution_line)) {
-      errors.push(`${label}.evolution_line must be a non-empty string`);
-    } else if (seenLines.has(raw.evolution_line)) {
-      errors.push(`Duplicate loadout for evolution_line "${raw.evolution_line}"`);
+
+    let pet: PetCatalogEntry | undefined;
+    if (!isNonEmptyString(raw.pet_id)) {
+      errors.push(`${label}.pet_id must be a non-empty string`);
+    } else if (seenPets.has(raw.pet_id)) {
+      errors.push(`Duplicate loadout for pet_id "${raw.pet_id}"`);
     } else {
-      seenLines.add(raw.evolution_line);
+      seenPets.add(raw.pet_id);
+      pet = petsById.get(raw.pet_id);
+      if (!pet) {
+        errors.push(`${label}.pet_id references unknown pet "${raw.pet_id}"`);
+      }
     }
 
     if (!ELEMENTS.includes(raw.element as Element)) {
       errors.push(`${label}.element is invalid: ${String(raw.element)}`);
-    } else if (seenElements.has(raw.element as Element)) {
-      errors.push(`Duplicate loadout for element "${raw.element}"`);
-    } else {
-      seenElements.add(raw.element as Element);
+    } else if (pet && pet.element !== raw.element) {
+      errors.push(
+        `${label}.element ("${String(raw.element)}") does not match pet "${pet.id}" ("${pet.element}")`,
+      );
     }
 
-    if (isNonEmptyString(raw.evolution_line) && lineToElement.has(raw.evolution_line)) {
-      const expectedElement = lineToElement.get(raw.evolution_line);
-      if (expectedElement !== raw.element) {
+    if (!isNonEmptyString(raw.passive_id)) {
+      errors.push(`${label}.passive_id must be a non-empty string`);
+    } else {
+      const passive = passivesById.get(raw.passive_id);
+      if (!passive) {
+        errors.push(`${label}.passive_id references unknown passive "${raw.passive_id}"`);
+      } else if (pet && passive.element !== pet.element) {
         errors.push(
-          `${label}.element ("${String(raw.element)}") does not match evolution_line "${raw.evolution_line}" ("${expectedElement}")`,
+          `${label}.passive_id ("${passive.id}") element "${passive.element}" does not match pet "${pet.id}" ("${pet.element}")`,
         );
       }
     }
 
-    if (!Array.isArray(raw.card_ids) || raw.card_ids.length !== EXPECTED_CARDS_PER_LOADOUT) {
-      errors.push(`${label}.card_ids must contain exactly ${EXPECTED_CARDS_PER_LOADOUT} card IDs`);
-      continue;
+    if (!isNonEmptyString(raw.rage_skill_id)) {
+      errors.push(`${label}.rage_skill_id must be a non-empty string`);
+    } else {
+      const rageSkill = rageSkillsById.get(raw.rage_skill_id);
+      if (!rageSkill) {
+        errors.push(`${label}.rage_skill_id references unknown rage_skill "${raw.rage_skill_id}"`);
+      } else if (pet && rageSkill.element !== pet.element) {
+        errors.push(
+          `${label}.rage_skill_id ("${rageSkill.id}") element "${rageSkill.element}" does not match pet "${pet.id}" ("${pet.element}")`,
+        );
+      }
     }
 
-    const uniqueCards = new Set<string>();
-    for (const cardId of raw.card_ids) {
-      if (!isNonEmptyString(cardId)) {
-        errors.push(`${label}.card_ids contains a non-string/empty id`);
-        continue;
+    if (pet?.tier === 'basic') {
+      if (raw.ultimate_card_id !== null) {
+        errors.push(
+          `${label}.ultimate_card_id must be null for basic pet "${pet.id}", got "${String(raw.ultimate_card_id)}"`,
+        );
       }
-      if (uniqueCards.has(cardId)) {
-        errors.push(`${label}.card_ids contains duplicate card "${cardId}"`);
+    } else if (raw.ultimate_card_id !== null) {
+      if (!isNonEmptyString(raw.ultimate_card_id)) {
+        errors.push(`${label}.ultimate_card_id must be a non-empty string for S/Mega pets`);
+      } else {
+        if (seenUltimates.has(raw.ultimate_card_id)) {
+          errors.push(`Duplicate ultimate_card_id assignment: "${raw.ultimate_card_id}"`);
+        } else {
+          seenUltimates.add(raw.ultimate_card_id);
+        }
+        const card = cardsById.get(raw.ultimate_card_id);
+        if (!card) {
+          errors.push(`${label}.ultimate_card_id references unknown card "${raw.ultimate_card_id}"`);
+        } else if (pet) {
+          if (card.element !== null && card.element !== pet.element) {
+            errors.push(
+              `${label}.ultimate_card_id ("${card.id}") element "${card.element}" does not match pet "${pet.id}" ("${pet.element}")`,
+            );
+          }
+          if (card.pet_tier !== pet.tier) {
+            errors.push(
+              `${label}.ultimate_card_id ("${card.id}") pet_tier "${card.pet_tier}" does not match pet "${pet.id}" ("${pet.tier}")`,
+            );
+          }
+        }
       }
-      uniqueCards.add(cardId);
-      if (!cardsById.has(cardId)) {
-        errors.push(`${label}.card_ids references unknown card "${cardId}"`);
-      }
+    } else if (pet) {
+      errors.push(`${label}.ultimate_card_id is required for non-basic pet "${pet.id}" (tier "${pet.tier}")`);
     }
   }
 
-  for (const [line, element] of lineToElement.entries()) {
-    if (!seenLines.has(line)) {
-      errors.push(`Missing loadout for evolution_line "${line}" (${element})`);
+  for (const pet of petsById.values()) {
+    if (!seenPets.has(pet.id)) {
+      errors.push(`Missing loadout for pet "${pet.id}"`);
     }
   }
 }
@@ -858,8 +1035,9 @@ export function validateCatalog(bundle: CatalogBundle | unknown): ValidationResu
   }
 
   const cardsById = validateCards(bundle.cardsFile, errors);
-  const { petsById, lineToElement } = validatePets(bundle.petsFile, errors);
-  validateLoadouts(bundle.loadoutsFile, cardsById, lineToElement, errors);
+  const { passivesById, rageSkillsById } = validateSkills(bundle.skillsFile, errors);
+  const { petsById } = validatePets(bundle.petsFile, errors);
+  validateLoadouts(bundle.loadoutsFile, petsById, cardsById, passivesById, rageSkillsById, errors);
   const maxLevel = validateProgression(bundle.progressionFile, errors);
   validateCampaigns(bundle.campaignsFile, petsById, maxLevel, errors);
 

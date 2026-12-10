@@ -28,6 +28,7 @@ export interface ViewState {
 export type Action =
   | { type: 'swap'; actor: Side; from: number; to: number }
   | { type: 'use_card'; actor: Side; slot_index: number }
+  | { type: 'use_rage_skill'; actor: Side }
 
 interface EventMap {
   match_started: { first_actor: Side; cells: Gem[] }
@@ -40,12 +41,14 @@ interface EventMap {
   energy_orbs_launched: { actor: Side; source_cells: number[]; target_resource: Resource; orb_count: number; amount: number }
   resource_updated: Values & { side: Side; delta_mana: number; delta_rage: number; delta_shield: number; delta_elemental: number }
   card_cut_in_triggered: { actor: Side; slot: number; card_id: string; card_name: string; element: Element }
+  rage_skill_triggered: { actor: Side; skill_id: string; skill_name: string; element: Element; rage_spent: number }
+  passive_triggered: { owner: Side; passive_id: string; passive_name: string }
   board_gems_transformed: { actor: Side; changes: { cell: number; from_gem: Gem; to_gem: Gem }[] }
   resource_drained: { actor: Side; target: Side; mana_drained: number; rage_drained: number; mana_gained: number; rage_gained: number }
   status_applied: { target: Side; kind: Status; magnitude_pm: number; remaining_turns: number }
   status_ticked: { target: Side; kind: Status; damage: number; target_hp_after: number }
   status_expired: { target: Side; kind: Status }
-  pet_action_started: { actor: Side; target: Side; action_kind: 'sword_strike' | 'elemental_cast' | 'card_cast' | 'guard_buff'; element: Element | null; vfx_key: string }
+  pet_action_started: { actor: Side; target: Side; action_kind: 'sword_strike' | 'elemental_cast' | 'rage_skill' | 'card_cast' | 'guard_buff'; element: Element | null; vfx_key: string }
   damage_impact: { actor: Side; target: Side; raw_damage: number; mitigated_damage: number; shield_absorbed: number; hp_damage: number;
     target_hp_after: number; target_shield_after: number; element_relation: 'advantage' | 'neutral' | 'disadvantage'; vfx_key: string;
     hit_stop_tier: Tier; combo_index: number }
@@ -68,9 +71,23 @@ export interface Card {
   cooldown_remaining: number
   available: boolean
 }
+export interface RageSkillView {
+  id: string
+  name: string
+  description: string
+  rage_cost: number
+  available: boolean
+}
+export interface PassiveView {
+  id: string
+  name: string
+  description: string
+}
 export interface Resolution {
   state_json: string
   state_hash: string
   events: Envelope[]
   cards: Card[]
+  rage_skill?: RageSkillView | null
+  passives?: [PassiveView | null, PassiveView | null]
 }

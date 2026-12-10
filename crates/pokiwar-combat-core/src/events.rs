@@ -35,6 +35,7 @@ pub enum HitStopTier {
 pub enum PetActionKind {
     SwordStrike,
     ElementalCast,
+    RageSkill,
     CardCast,
     GuardBuff,
 }
@@ -102,6 +103,18 @@ pub enum BattleEvent {
         mana_spent: u16,
         rage_spent: u16,
         elemental_spent: u16,
+    },
+    RageSkillTriggered {
+        actor: Side,
+        skill_id: String,
+        skill_name: String,
+        element: Element,
+        rage_spent: u16,
+    },
+    PassiveTriggered {
+        owner: Side,
+        passive_id: String,
+        passive_name: String,
     },
     BoardGemsTransformed {
         actor: Side,
