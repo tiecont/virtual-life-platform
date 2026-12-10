@@ -1,4 +1,5 @@
 import { Container, Graphics, Sprite, type Texture } from 'pixi.js'
+import { LayeredPetArt, type LoadedLayerRig } from './layered-pet-art'
 import type { Timing } from '../combat/timing'
 import type { Element, Side } from '../combat/wire'
 import type { PetTier, RigArchetype } from '../combat/catalog'
@@ -16,6 +17,7 @@ export interface PetRigTextures {
   sprite?: Texture
   backAura?: Texture
   backAuraBlendMode?: 'add' | 'normal'
+  layered?: LoadedLayerRig
 }
 
 interface ElementPalette {
@@ -56,6 +58,7 @@ export class PetRig {
 
   state: RigState = 'idle'
   private readonly dir: 1 | -1
+  private layered?: LayeredPetArt
 
   constructor(
     public readonly side: Side,
@@ -97,20 +100,26 @@ export class PetRig {
     this.head.clear()
     this.wingFront.clear()
     for (const child of this.backAuraHolder.removeChildren()) child.destroy()
-    for (const child of this.spriteHolder.removeChildren()) child.destroy()
+    for (const child of this.spriteHolder.removeChildren()) child.destroy({ children: true })
+    this.layered = undefined
 
     const textures: PetRigTextures | undefined =
-      textureInput && typeof textureInput === 'object' && ('sprite' in textureInput || 'backAura' in textureInput)
+      textureInput && typeof textureInput === 'object' && ('sprite' in textureInput || 'backAura' in textureInput || 'layered' in textureInput)
         ? textureInput
         : textureInput
           ? { sprite: textureInput as Texture }
           : undefined
 
-    if (textures?.sprite) {
+    if (textures?.layered || textures?.sprite) {
       this.shadow
         .ellipse(0, 44, spec.rig_archetype === 'flyer' ? 48 : 62, 11)
         .fill({ color: 0x050914, alpha: 0.45 })
       this.drawTierAura(palette, spec.tier)
+      if (textures.layered) {
+        this.layered = new LayeredPetArt(textures.layered.rig, textures.layered.textures)
+        this.spriteHolder.addChild(this.layered.root)
+        return
+      }
 
       if (textures.backAura) {
         const auraSprite = new Sprite(textures.backAura)
@@ -353,6 +362,7 @@ export class PetRig {
   }
 
   updateIdle(nowMs: number, idle: Timing['pet_idle']) {
+    this.layered?.update(nowMs)
     if (this.state !== 'idle') return
     const phaseOffset = this.side === 'player' ? 0 : 1.35
     const breathWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.breath_cycle_ms) + phaseOffset)
@@ -386,6 +396,7 @@ export class PetRig {
 
   applyPose(state: RigState, q: number) {
     this.state = state
+    this.layered?.setPose(state)
     const baseScale = TIER_SCALE[this.spec.tier]
     const flyer = this.spec.rig_archetype === 'flyer'
 

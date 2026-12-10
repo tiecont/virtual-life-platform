@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import type { ActiveAssetRecord, AssetManifestV32, AssetType } from '@aetheria/asset-manifest-core'
+import { createPetLayerRig } from '@aetheria/pet-layer-rig'
 import { AssetManifestResolver } from './manifest-resolver'
 
 function sha256Hex(text: string): string {
@@ -270,4 +271,36 @@ it('resolves declared music and effects without requesting paths for undeclared 
   expect(resolver.resolveEffect('swap')).toBeUndefined()
   expect(resolver.resolvePet('ferrokit').audio.hit_voice).toBeUndefined()
   expect(resolver.resolveSkillAudio('ferrokit', 'iron_edge')).toBe('https://assets.example/nova.ogg?v=1')
+})
+
+it('loads a declared layered rig once per revision and treats missing parts or descriptor as fallback', async () => {
+  const preset = createPetLayerRig('walker')
+  const rig = { ...preset, layers: preset.layers.filter(({ role }) => role === 'body' || role === 'head') }
+  const complete = makeValidRecord('pet', 'pyreclaw', ['pet-rig.json', 'parts/body.png', 'parts/head.png'])
+  const incomplete = makeValidRecord('pet', 'tidelume', ['pet-rig.json', 'parts/body.png', 'sprite.webp'])
+  const legacy = makeValidRecord('pet', 'terrapup', ['sprite.webp'])
+  const fetched: string[] = []
+  const resolver = new AssetManifestResolver({
+    devManifestUrl: null,
+    catalogManifestUrl: '/catalog',
+    r2PublicBaseUrl: 'https://cdn.example.test',
+    fetchImpl: async (input) => {
+      const url = String(input)
+      fetched.push(url)
+      return jsonResponse(url.startsWith('/catalog') ? { assets: [complete, incomplete, legacy] } : rig)
+    },
+  })
+  await resolver.load()
+  const [first, second] = await Promise.all([resolver.resolveLayerRig('pyreclaw'), resolver.resolveLayerRig('pyreclaw')])
+  expect(first?.rig).toEqual(rig)
+  expect(first).toBe(second)
+  expect(first?.urls.head).toBe('https://cdn.example.test/' + complete.active_r2_prefix + 'parts/head.png?v=1')
+  expect(fetched.filter((url) => url.includes(complete.active_r2_prefix))).toHaveLength(1)
+  expect(await resolver.resolveLayerRig('tidelume')).toBeUndefined()
+  expect(resolver.resolvePet('tidelume').spriteUrl).toContain('sprite.webp')
+  expect(await resolver.resolveLayerRig('terrapup')).toBeUndefined()
+  expect(fetched.some((url) => url.includes(legacy.active_r2_prefix))).toBe(false)
+  expect(resolver.resolvePet('pyreclaw').spriteUrl).toBeUndefined()
+  await resolver.reload()
+  expect((await resolver.resolveLayerRig('pyreclaw'))?.urls.head).toMatch(/v=2$/)
 })

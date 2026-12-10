@@ -262,6 +262,9 @@ importers:
       '@aetheria/asset-manifest-core':
         specifier: workspace:*
         version: link:../../packages/asset-manifest-core
+      '@aetheria/pet-layer-rig':
+        specifier: workspace:*
+        version: link:../../packages/pet-layer-rig
       '@pixi/sound':
         specifier: 6.1.0
         version: 6.1.0(pixi.js@8.22.0)

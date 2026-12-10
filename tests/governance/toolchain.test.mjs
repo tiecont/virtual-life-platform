@@ -5,11 +5,12 @@ import {assertBuildAll, assertQualityToolchain, describeToolchain, workspaceGrap
 
 const project = (name, dependencies = {}) => ({path: 'packages/' + name, manifest: {name: '@aetheria/' + name, scripts: {build: 'tsc', typecheck: 'tsc --noEmit'}, dependencies}});
 
-test('shared contracts reach all four real apps and every compiled workspace participates in the build-all map', async () => {
+test('shared contracts, compiler configuration and the Pet rig reach their applications in the build-all map', async () => {
   const {map} = await describeToolchain();
   const contracts = map.projects.find(project => project.name === '@aetheria/contracts');
   assert.deepEqual(contracts.applicationConsumers, ['@aetheria/admin-web', '@aetheria/mobile', '@aetheria/platform-api', '@aetheria/portal-web']);
-  assert.deepEqual(map.projects.find(project => project.name === '@aetheria/config').applicationConsumers, contracts.applicationConsumers);
+  assert.deepEqual(map.projects.find(project => project.name === '@aetheria/config').applicationConsumers, [...contracts.applicationConsumers, 'pokiwar-web']);
+  assert.deepEqual(map.projects.find(project => project.name === '@aetheria/pet-layer-rig').applicationConsumers, ['@aetheria/admin-web', 'pokiwar-web']);
   assert(map.projects.find(project => project.name === '@aetheria/platform-api').compilerInputs.some(input => input.path === 'packages/config/tsconfig.json'));
   assert(map.projects.filter(project => project.kind === 'application').every(project => map.buildOrder.includes(project.name)));
   assert.equal(map.projects.filter(project => project.kind === 'source-only').length, 2);

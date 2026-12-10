@@ -1,6 +1,7 @@
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { BOARD_X, BOARD_Y, coords, elementHue, H, jewel, PET_X, PET_Y, TILE, W } from './paint'
+import { loadLayerRigTextures } from './layered-pet-art'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
 import type { Timing } from '../combat/timing'
@@ -54,6 +55,7 @@ export class Arena {
   private lastSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS
   private activeArenaKey = 'default'
   private readonly textureCache = new Map<string, Texture>()
+  private readonly rigRequests: Record<Side, number> = { player: 0, opponent: 0 }
 
   setAssetResolver(resolver: AssetManifestResolver) {
     this.assetResolver = resolver
@@ -119,17 +121,24 @@ export class Arena {
     if (cached) return cached
     return new Promise((resolve) => {
       const img = new Image()
+      const finish = (texture?: Texture) => {
+        clearTimeout(timeout)
+        img.onload = null
+        img.onerror = null
+        resolve(texture)
+      }
+      const timeout = setTimeout(() => finish(), 5000)
       img.crossOrigin = 'anonymous'
       img.onload = () => {
         try {
           const tex = Texture.from(img)
           this.textureCache.set(url, tex)
-          resolve(tex)
+          finish(tex)
         } catch {
-          resolve(undefined)
+          finish()
         }
       }
-      img.onerror = () => resolve(undefined)
+      img.onerror = () => finish()
       img.src = url
     })
   }
@@ -157,14 +166,22 @@ export class Arena {
     this.pets[side].alpha = 1
     this.pets[side].scale.set(1)
 
-    const resolved = this.assetResolver?.resolvePet(spec.id)
-    const [sprite, backAura] = resolved
-      ? await Promise.all([
-          this.loadTextureSafe(resolved.spriteUrl),
-          this.loadTextureSafe(resolved.backAuraUrl),
-        ])
-      : [undefined, undefined]
+    const request = ++this.rigRequests[side]
+    const candidate = await this.assetResolver?.resolveLayerRig(spec.id)
+    if (request !== this.rigRequests[side]) return
+    const layered = candidate ? await loadLayerRigTextures(candidate, (url) => this.loadTextureSafe(url)) : undefined
+    if (request !== this.rigRequests[side]) return
+    if (layered) {
+      this.rigs[side].rebuild(spec, { layered })
+      return
+    }
 
+    const resolved = this.assetResolver?.resolvePet(spec.id)
+    const [sprite, backAura] = await Promise.all([
+      this.loadTextureSafe(resolved?.spriteUrl),
+      this.loadTextureSafe(resolved?.backAuraUrl),
+    ])
+    if (request !== this.rigRequests[side]) return
     this.rigs[side].rebuild(
       spec,
       sprite ? { sprite, backAura, backAuraBlendMode: resolved?.backAuraBlendMode } : undefined,

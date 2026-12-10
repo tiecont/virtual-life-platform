@@ -5,6 +5,13 @@ import {
   type AssetType,
 } from '@aetheria/asset-manifest-core'
 
+import { RIG_JSON_PATH, validatePetLayerRig, type PetLayerRig, type RigRole } from '@aetheria/pet-layer-rig'
+
+export interface ResolvedLayerRig {
+  rig: PetLayerRig
+  urls: Partial<Record<RigRole, string>>
+}
+
 export type AssetSourceTier = 'manifest' | 'creative' | 'procedural'
 export type AudioSlot = 'attack_normal' | 'hit_voice' | 'faint' | 'victory'
 
@@ -126,7 +133,7 @@ function audioPath(manifest: AssetManifestV32, names: readonly string[]): string
   return pickManifestFile(manifest, names.flatMap((name) => AUDIO_EXTENSIONS.map((ext) => name + '.' + ext)))
 }
 
-function usableAudioUrl(url: string | undefined): url is string {
+function usableManifestMediaUrl(url: string | undefined): url is string {
   if (!url) return false
   if (url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/\\')) return true
   try {
@@ -134,6 +141,14 @@ function usableAudioUrl(url: string | undefined): url is string {
   } catch {
     return false
   }
+}
+
+function resolveConfiguredMediaUrl(manifest: AssetManifestV32, file: string, base: string, revision: number) {
+  const localUrls = isRecord(manifest.payload?.local_urls) ? manifest.payload.local_urls : {}
+  const local = localUrls[file]
+  if (!base && !(typeof local === 'string' && local.trim())) return
+  const url = resolveFileUrl(manifest, file, base, revision)
+  return usableManifestMediaUrl(url) ? url : undefined
 }
 
 function pickFirstImagePath(manifest: AssetManifestV32): string | undefined {
@@ -197,6 +212,7 @@ export class AssetManifestResolver {
   private revision = 1
   private catalogVersion = 0
   private readonly records = new Map<string, ActiveAssetRecord>()
+  private readonly layerRigs = new Map<string, Promise<ResolvedLayerRig | undefined>>()
   private readonly aliases = new Map<string, string>()
   private creative: CreativeAssetMap = {}
 
@@ -221,6 +237,7 @@ export class AssetManifestResolver {
 
   async load(): Promise<AssetSummary> {
     this.records.clear()
+    this.layerRigs.clear()
     this.aliases.clear()
 
     // Tier 1B + 2 (Dev Bridge): Pet Studio runtime exports + server-side /api/catalog/manifest + assets/creative
@@ -308,10 +325,7 @@ export class AssetManifestResolver {
     const manifest = record.active_manifest
     const file = audioPath(manifest, names)
     if (!file) return
-    const localUrls = isRecord(manifest.payload?.local_urls) ? manifest.payload.local_urls : {}
-    if (!this.r2PublicBaseUrl && typeof localUrls[file] !== 'string') return
-    const url = resolveFileUrl(manifest, file, this.r2PublicBaseUrl, this.revision)
-    return usableAudioUrl(url) ? url : undefined
+    return resolveConfiguredMediaUrl(manifest, file, this.r2PublicBaseUrl, this.revision)
   }
 
   resolveMusic(arenaKey = 'default'): string | undefined {
@@ -327,6 +341,41 @@ export class AssetManifestResolver {
 
   resolveSkillAudio(petId: string, cardId: string): string | undefined {
     return this.resolveAudioFile(this.lookupRecord('pet', petId), ['audio/skill_' + cardId])
+  }
+
+  resolveLayerRig(petId: string): Promise<ResolvedLayerRig | undefined> {
+    const record = this.lookupRecord('pet', petId)
+    if (!record) return Promise.resolve(undefined)
+    const key = record.asset_key
+    const existing = this.layerRigs.get(key)
+    if (existing) return existing
+    const pending = this.readLayerRig(record.active_manifest, this.revision)
+    this.layerRigs.set(key, pending)
+    return pending
+  }
+
+  private async readLayerRig(manifest: AssetManifestV32, revision: number): Promise<ResolvedLayerRig | undefined> {
+    const declaredUrl = (file: string) => resolveConfiguredMediaUrl(manifest, file, this.r2PublicBaseUrl, revision)
+    const configUrl = declaredUrl(RIG_JSON_PATH)
+    if (!configUrl) return
+    try {
+      const response = await this.fetchImpl(configUrl, { signal: AbortSignal.timeout(5000) })
+      if (!response.ok) return
+      const bytes = await response.text()
+      if (bytes.length > 16 * 1024) return
+      const checked = validatePetLayerRig(JSON.parse(bytes))
+      if (!checked.valid) return
+      const urls: ResolvedLayerRig['urls'] = {}
+      for (const { file, role } of checked.rig.layers) {
+        const url = declaredUrl(file)
+        if (!url) return
+        urls[role] = url
+      }
+      return { rig: checked.rig, urls }
+    } catch {
+      // The standalone sprite and procedural rig can still start the match.
+      return undefined
+    }
   }
 
   resolvePet(petId: string): ResolvedPetAssets {
@@ -350,6 +399,8 @@ export class AssetManifestResolver {
         m.files.find(
           (f) =>
             (f.mime_type.startsWith('image/') || /\.(webp|png|jpe?g)$/i.test(f.path)) &&
+            !f.path.startsWith('parts/') &&
+            f.path !== RIG_JSON_PATH &&
             !f.path.includes('silhouette') &&
             !f.path.includes('back_aura') &&
             !f.path.includes('portrait'),

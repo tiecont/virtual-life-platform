@@ -5,7 +5,7 @@
   "packageManager": "pnpm@11.28.5",
   "rootBuild": "pnpm -r build",
   "packagesBuild": "pnpm --filter './packages/*' -r build",
-  "lockSha256": "233de5f2587d968f85a629f8fab50fe253b58e960fa31fccfcf077be816a59f8",
+  "lockSha256": "a6e917f6bd5c83a4370c39f9451d722e46ae9e9ff0fc6e615c8f3d044d607a13",
   "workspaceConfigSha256": "c0e424a1de2e7dd4ad0dfc879ccf23afc07589f3d57ccd171c343473e03c9b2b",
   "rootDependencies": {
     "dependencies": {},
@@ -222,7 +222,8 @@
         "@aetheria/admin-web",
         "@aetheria/mobile",
         "@aetheria/platform-api",
-        "@aetheria/portal-web"
+        "@aetheria/portal-web",
+        "pokiwar-web"
       ]
     },
     {
@@ -658,7 +659,8 @@
         "optionalDependencies": {}
       },
       "applicationConsumers": [
-        "@aetheria/admin-web"
+        "@aetheria/admin-web",
+        "pokiwar-web"
       ]
     },
     {
@@ -988,7 +990,8 @@
       "build": "tsc --noEmit && vite build",
       "typecheck": "tsc --noEmit",
       "dependencies": [
-        "@aetheria/asset-manifest-core"
+        "@aetheria/asset-manifest-core",
+        "@aetheria/pet-layer-rig"
       ],
       "configurationDependencies": [],
       "compilerInputs": [
