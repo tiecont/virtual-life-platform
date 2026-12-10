@@ -1,30 +1,110 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "loadouts": [
     {
-      "evolution_line": "ferro_line",
+      "pet_id": "ferrokit",
       "element": "metal",
-      "card_ids": ["iron_edge", "aegis_ward", "siphon_fang", "prism_shift"]
+      "passive_id": "metal_precision_basic",
+      "rage_skill_id": "ferro_rage_basic",
+      "ultimate_card_id": null
     },
     {
-      "evolution_line": "sylva_line",
+      "pet_id": "ferroblade",
+      "element": "metal",
+      "passive_id": "metal_precision_s",
+      "rage_skill_id": "ferro_rage_s",
+      "ultimate_card_id": "iron_edge"
+    },
+    {
+      "pet_id": "aegisking",
+      "element": "metal",
+      "passive_id": "metal_precision_mega",
+      "rage_skill_id": "ferro_rage_mega",
+      "ultimate_card_id": "aegis_ward"
+    },
+    {
+      "pet_id": "sylvabud",
       "element": "wood",
-      "card_ids": ["venom_bloom", "aegis_ward", "siphon_fang", "prism_shift"]
+      "passive_id": "wood_spore_basic",
+      "rage_skill_id": "wood_rage_basic",
+      "ultimate_card_id": null
     },
     {
-      "evolution_line": "tide_line",
+      "pet_id": "sylvathorn",
+      "element": "wood",
+      "passive_id": "wood_thorn_s",
+      "rage_skill_id": "wood_rage_s",
+      "ultimate_card_id": "venom_bloom"
+    },
+    {
+      "pet_id": "verdantix",
+      "element": "wood",
+      "passive_id": "wood_canopy_mega",
+      "rage_skill_id": "wood_rage_mega",
+      "ultimate_card_id": "siphon_fang"
+    },
+    {
+      "pet_id": "tidelume",
       "element": "water",
-      "card_ids": ["crimson_nova", "tide_sanctuary", "siphon_fang", "prism_shift"]
+      "passive_id": "water_shell_basic",
+      "rage_skill_id": "water_rage_basic",
+      "ultimate_card_id": null
     },
     {
-      "evolution_line": "pyre_line",
+      "pet_id": "tidecrest",
+      "element": "water",
+      "passive_id": "water_shell_s",
+      "rage_skill_id": "water_rage_s",
+      "ultimate_card_id": "tide_sanctuary"
+    },
+    {
+      "pet_id": "abysslume",
+      "element": "water",
+      "passive_id": "water_shell_mega",
+      "rage_skill_id": "water_rage_mega",
+      "ultimate_card_id": "prism_shift"
+    },
+    {
+      "pet_id": "pyreclaw",
       "element": "fire",
-      "card_ids": ["crimson_nova", "aegis_ward", "ember_lance", "prism_shift"]
+      "passive_id": "fire_fury_basic",
+      "rage_skill_id": "fire_rage_basic",
+      "ultimate_card_id": null
     },
     {
-      "evolution_line": "terra_line",
+      "pet_id": "pyremane",
+      "element": "fire",
+      "passive_id": "fire_fury_s",
+      "rage_skill_id": "fire_rage_s",
+      "ultimate_card_id": "ember_lance"
+    },
+    {
+      "pet_id": "solpyreon",
+      "element": "fire",
+      "passive_id": "fire_fury_mega",
+      "rage_skill_id": "fire_rage_mega",
+      "ultimate_card_id": "crimson_nova"
+    },
+    {
+      "pet_id": "terrapup",
       "element": "earth",
-      "card_ids": ["crimson_nova", "bastion_fortify", "siphon_fang", "prism_shift"]
+      "passive_id": "earth_plate_basic",
+      "rage_skill_id": "earth_rage_basic",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "terraguard",
+      "element": "earth",
+      "passive_id": "earth_plate_s",
+      "rage_skill_id": "earth_rage_s",
+      "ultimate_card_id": "bastion_fortify"
+    },
+    {
+      "pet_id": "titancrag",
+      "element": "earth",
+      "passive_id": "earth_plate_mega",
+      "rage_skill_id": "earth_rage_mega",
+      "ultimate_card_id": "terra_cataclysm"
     }
   ]
 }

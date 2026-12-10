@@ -175,18 +175,24 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
 | `statuses` | `Vec<StatusInstance>` | Danh sách Buff/Debuff đang hiệu lực |
 | `cards` | `[CardSlotState; 4]` | 4 Thẻ Bài mang vào trận + cooldown còn lại |
 
-### 6.2. Thứ tự lượt & Luật hành động trong lượt
+### 6.2. Thứ tự lượt & Luật hành động 4 lớp Pokiwar trong lượt
 - **Lượt đầu tiên**: Pet có `speed` cao hơn đi trước; nếu bằng nhau, `Side::Player` đi trước (trừ khi cấu hình chỉ định `first_actor_override`).
-- **Bù tài nguyên cho người đi sau (Second-Actor Compensation)**: Trong `CombatConfig`, hai trường `second_actor_bonus_mana` và `second_actor_bonus_shield` (mặc định `0` ở fixture GĐ1; mặc định **`20 Mana` và `110 Khiên`** ở catalog cân bằng GĐ2+) được cộng trực tiếp cho `first_actor.other()` ngay khi khởi tạo trận (chặn trần theo `max_mana` / `max_shield`) để giảm lợi thế người đi đầu xuống $\le 58\%$.
-- **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của các thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); sau đó tick các trạng thái đầu lượt. Người đi trước bắt đầu với tài nguyên bằng 0; người đi sau nhận thêm phần bù nếu cấu hình khác 0; HP khởi đầu của cả 2 bên bằng `max_hp`, mọi cooldown bằng 0.
+- **Bù tài nguyên cho người đi sau (Second-Actor Compensation)**: Trong `CombatConfig`, các trường `second_actor_bonus_mana`, `second_actor_bonus_shield`, `second_actor_bonus_rage` (mặc định `0` ở fixture GĐ1; mặc định **`20 Mana`, `110 Khiên`, `20 Nộ`** ở catalog chuẩn 4 lớp) được cộng trực tiếp cho `first_actor.other()` ngay khi khởi tạo trận (chặn trần theo `max_*`).
+- **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); áp dụng **Kỹ năng Bị động đầu lượt** (`TurnStartShield` / `TurnStartResource` kèm sự kiện `PassiveTriggered`); sau đó tick các trạng thái đầu lượt.
+- **Chuẩn 4 lớp kỹ năng Pokiwar (`side_ultimate_cards` + `side_rage_skills` + `side_passives`):**
+  1. **Đánh thường (`Swap`):** Ăn ngọc `Sword` / `Elemental` trên bàn 8×8.
+  2. **Đánh Nộ (`UseRageSkill { actor }`):** Mọi Pet (kể cả bậc `Basic`) tích đủ `rage >= rage_cost` (`100`) kích hoạt chiêu Nộ riêng; trừ `rage`, phát `RageSkillTriggered`, và thực thi hiệu ứng.
+  3. **Bị động (`PassiveEffect`):** Nội tại gắn theo Pet (`TurnStartShield`, `TurnStartResource`, `ElementalMastery`, `DamageMitigation`, `LowHpFury`, `OnElementalHitStatus`), phát `PassiveTriggered` khi kích hoạt sự kiện/hiệu ứng rõ rệt.
+  4. **Thẻ Bài Ultimate (`UseCard { actor, slot_index }`):** Chỉ Pet bậc **`S` trở lên** mới có **đúng 1 Thẻ Bài Ultimate** tại `slot_index = 0` (`cost.rage = 0`, tiêu `Mana` / `ElementalCharge`), phát `CardCutInTriggered`. Pet bậc `Basic` có `0` thẻ (`UnknownCard` nếu gọi `UseCard`). *(Cấu hình cũ `side_loadouts` 4 thẻ và `phase1_fixture()` vẫn được giữ tương thích ngược cho fixture GĐ1, nhưng không được phép cấu hình đồng thời với `side_ultimate_cards`.)*
 - **Trong lượt, người chơi có thể chọn**:
   1. `UseCard { actor, slot_index }`:
      - Kiểm tra thẻ tồn tại, `cooldown_remaining == 0`, đủ `mana` / `rage` / `elemental_charge`. Lệnh không hợp lệ trả lỗi và giữ nguyên trạng thái.
-     - Trừ tài nguyên, đặt `cooldown_remaining = card.cooldown`.
-     - Phát `CardCutInTriggered` và thực thi hiệu ứng thẻ.
-     - Nếu `card.ends_turn == true`: kết thúc lượt và chuyển sang đối thủ.
-     - Nếu `card.ends_turn == false` (thẻ phòng thủ, hút tài nguyên, biến đổi ngọc): **chưa mất lượt**, người chơi vẫn tiếp tục thao tác (có thể dùng thẻ khác hoặc `Swap` ngay trong lượt đó).
-  2. `Swap { from, to }`:
+     - Trừ tài nguyên, đặt `cooldown_remaining = card.cooldown`, phát `CardCutInTriggered` và thực thi hiệu ứng thẻ.
+     - Nếu `card.ends_turn == true`: kết thúc lượt và chuyển sang đối thủ; ngược lại giữ lượt để tiếp tục thao tác.
+  2. `UseRageSkill { actor }`:
+     - Kiểm tra Pet có `rage_skill` (`NoRageSkill`), đủ `rage >= rage_cost` (`InsufficientResources`), và bàn cờ đáp ứng điều kiện hiệu ứng (`CardHasNoEffect`).
+     - Trừ `rage`, phát `RageSkillTriggered` và thực thi hiệu ứng; kết thúc lượt nếu `ends_turn == true`.
+  3. `Swap { from, to }`:
      - Thực hiện hoán đổi và toàn bộ chuỗi cascade.
      - Mỗi lượt tiêu hao chạy bước cuối lượt để giảm thời hạn buff. Nếu có cụm đủ điều kiện và streak chưa đạt `max_extra_turns_per_turn = 2`, tăng streak, phát `ExtraTurnGranted` và giữ phe cho lượt kế tiếp. Nếu không, đặt streak về 0 và chọn phe đối thủ. Phát `TurnEnded` trước khi mở lượt tiếp theo. Lượt thưởng cũng giảm cooldown, tick trạng thái và tính vào giới hạn tổng. Lượt cuối phát `TurnEnded` rồi `MatchEnded` mà không cấp lượt thưởng.
 
@@ -265,7 +271,7 @@ Cả 2 Pet trong GĐ1 dùng chung bộ 4 Thẻ Bài chuẩn này:
 
 *Ghi chú về `prism_shift` nếu trên bàn không có viên `Shield` nào*: Lệnh trả lỗi và giữ nguyên tài nguyên, cooldown và bàn cờ.
 
-*Ghi chú cân bằng GĐ2 (`packages/pokiwar-catalog`)*: Trong catalog 15 Pet & 9 Thẻ bài từ GĐ2 trở đi, `prism_shift` được chỉnh sang `ends_turn = true`, `cooldown = 3` để tránh chuỗi biến ngọc + cascade miễn phí không mất lượt, đồng thời bật phần bù người đi sau (`second_actor_bonus_mana = 20`, `second_actor_bonus_shield = 110`) để giữ tỉ lệ thắng `first_actor` $\le 58\%$. Fixture GĐ1 (`CombatConfig::phase1_fixture()`) vẫn giữ nguyên cấu hình cũ để bảo toàn tương thích ngược.
+*Ghi chú chuẩn hóa 4 lớp Pokiwar (`packages/pokiwar-catalog`)*: Catalog chuẩn tách rạch ròi 4 lớp kỹ năng: **15 Bị động (`skills.json`) + 15 Kỹ năng Nộ (`skills.json`) + 10 Thẻ Bài Ultimate duy nhất cho 10 Pet bậc `S`/`Mega` (`cards.json`, `cost.rage = 0`) + 5 Pet `Basic` có `ultimate_card_id = null` (`loadouts.json` `schema_version = 2`)**. Cùng phần bù người đi sau (`second_actor_bonus_mana = 20`, `second_actor_bonus_shield = 110`, `second_actor_bonus_rage = 20`), cấu hình đạt **0 Balance Flags** trên 600 trận mô phỏng. Fixture GĐ1 (`CombatConfig::phase1_fixture()`) vẫn giữ nguyên cấu hình cũ để bảo toàn tương thích ngược.
 
 ---
 

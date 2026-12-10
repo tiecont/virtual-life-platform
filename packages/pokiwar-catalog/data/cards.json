@@ -2,44 +2,73 @@
   "schema_version": 1,
   "cards": [
     {
-      "id": "crimson_nova",
-      "name": "Bộc Phá Nguyên Tố",
-      "element": "fire",
+      "id": "iron_edge",
+      "name": "Kim Phong Sắc Kiếm",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Bạch Kim Kiếm Sĩ: tung kiếm khí mạnh và tăng 30% Công trong 2 lượt.",
       "cost": {
-        "mana": 30,
-        "rage": 20,
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 185,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 300,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "aegis_ward",
+      "name": "Thánh Kim Hộ Vực",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Thánh Kim Chiến Hoàng: chém thánh kiếm và giảm 35% sát thương nhận trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 195,
+        "self_status": {
+          "kind": "damage_reduction",
+          "magnitude_pm": 350,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "venom_bloom",
+      "name": "Độc Đằng Nở Hoa",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Thanh Mộc Yêu Cơ: kích nổ ngọc Ngũ Hành và gây Độc 35‰.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
         "elemental_charge": 0
       },
       "cooldown": 2,
       "ends_turn": true,
       "effect": {
         "type": "board_surge",
-        "base": 90,
-        "per_elemental": 18,
+        "base": 80,
+        "per_elemental": 15,
         "target_status": {
-          "kind": "burn",
-          "magnitude_pm": 30,
-          "remaining_turns": 2
-        }
-      }
-    },
-    {
-      "id": "aegis_ward",
-      "name": "Hộ Thuẫn Linh Giáp",
-      "element": null,
-      "cost": {
-        "mana": 25,
-        "rage": 0,
-        "elemental_charge": 0
-      },
-      "cooldown": 3,
-      "ends_turn": false,
-      "effect": {
-        "type": "guard_buff",
-        "shield": 120,
-        "self_status": {
-          "kind": "damage_reduction",
-          "magnitude_pm": 400,
+          "kind": "poison",
+          "magnitude_pm": 35,
           "remaining_turns": 2
         }
       }
@@ -47,9 +76,11 @@
     {
       "id": "siphon_fang",
       "name": "Hấp Tinh Đoạt Nộ",
-      "element": null,
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Cổ Mộc Thánh Thú: rút tối đa 35 Mana & 45 Nộ đối thủ, không mất lượt.",
       "cost": {
-        "mana": 20,
+        "mana": 15,
         "rage": 0,
         "elemental_charge": 0
       },
@@ -57,15 +88,40 @@
       "ends_turn": false,
       "effect": {
         "type": "resource_drain",
-        "mana_limit": 25,
-        "rage_limit": 25,
-        "transfer_pm": 500
+        "mana_limit": 35,
+        "rage_limit": 45,
+        "transfer_pm": 900
+      }
+    },
+    {
+      "id": "tide_sanctuary",
+      "name": "Thủy Linh Hộ Giới",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Thương Hải Giao: cộng +55 Khiên và tái tạo Khiên mỗi lượt, không mất lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 15
+      },
+      "cooldown": 4,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 55,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 95,
+          "remaining_turns": 2
+        }
       }
     },
     {
       "id": "prism_shift",
-      "name": "Chuyển Hóa Ngũ Hành",
-      "element": null,
+      "name": "Thâm Uyên Hoán Hải",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Huyền Hải Long Thần: chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành và kích hoạt cascade.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -80,84 +136,21 @@
       }
     },
     {
-      "id": "iron_edge",
-      "name": "Kim Phong Sắc Kiếm",
-      "element": "metal",
-      "cost": {
-        "mana": 25,
-        "rage": 15,
-        "elemental_charge": 0
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "power_strike",
-        "base": 195,
-        "self_status": {
-          "kind": "atk_up",
-          "magnitude_pm": 300,
-          "remaining_turns": 2
-        },
-        "target_status": null
-      }
-    },
-    {
-      "id": "venom_bloom",
-      "name": "Độc Đằng Nở Hoa",
-      "element": "wood",
-      "cost": {
-        "mana": 30,
-        "rage": 15,
-        "elemental_charge": 0
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "board_surge",
-        "base": 75,
-        "per_elemental": 15,
-        "target_status": {
-          "kind": "poison",
-          "magnitude_pm": 35,
-          "remaining_turns": 2
-        }
-      }
-    },
-    {
-      "id": "tide_sanctuary",
-      "name": "Thủy Linh Hộ Giới",
-      "element": "water",
-      "cost": {
-        "mana": 25,
-        "rage": 0,
-        "elemental_charge": 10
-      },
-      "cooldown": 3,
-      "ends_turn": false,
-      "effect": {
-        "type": "guard_buff",
-        "shield": 80,
-        "self_status": {
-          "kind": "shield_regen",
-          "magnitude_pm": 135,
-          "remaining_turns": 3
-        }
-      }
-    },
-    {
       "id": "ember_lance",
       "name": "Hỏa Thương Xuyên Giáp",
       "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Viêm Vương Sư: phóng thương lửa và gây Thiêu Đốt 35‰.",
       "cost": {
-        "mana": 20,
-        "rage": 15,
+        "mana": 30,
+        "rage": 0,
         "elemental_charge": 10
       },
       "cooldown": 2,
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
-        "base": 140,
+        "base": 150,
         "self_status": null,
         "target_status": {
           "kind": "burn",
@@ -167,11 +160,37 @@
       }
     },
     {
+      "id": "crimson_nova",
+      "name": "Bộc Phá Nguyên Tố",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Thái Dương Hỏa Đế: kích nổ toàn bộ ngọc Ngũ Hành và Thiêu Đốt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 95,
+        "per_elemental": 18,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
       "id": "bastion_fortify",
       "name": "Thổ Bích Kiên Thành",
       "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Nham Thạch Cự Thú: cộng +100 Khiên và tăng 26% Thủ trong 2 lượt.",
       "cost": {
-        "mana": 25,
+        "mana": 30,
         "rage": 0,
         "elemental_charge": 10
       },
@@ -182,9 +201,33 @@
         "shield": 100,
         "self_status": {
           "kind": "def_up",
-          "magnitude_pm": 280,
+          "magnitude_pm": 260,
           "remaining_turns": 2
         }
+      }
+    },
+    {
+      "id": "terra_cataclysm",
+      "name": "Bát Phương Địa Chấn",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Đại Địa Thần Tượng: nện chấn động Thổ hệ mạnh và tăng 28% Thủ.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 225,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 280,
+          "remaining_turns": 2
+        },
+        "target_status": null
       }
     }
   ]

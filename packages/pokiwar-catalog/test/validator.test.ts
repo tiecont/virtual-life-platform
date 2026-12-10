@@ -12,11 +12,19 @@ function cloneBundle(bundle: CatalogBundle): CatalogBundle {
 }
 
 describe('pokiwar-catalog validator', () => {
-  it('validates the live 15-pet catalog bundle cleanly', async () => {
+  it('validates the live 15-pet 4-layer catalog bundle cleanly', async () => {
     const bundle = await loadAndValidateCatalog(DEFAULT_DATA_DIR);
     expect(bundle.petsFile.pets).toHaveLength(15);
-    expect(bundle.cardsFile.cards.length).toBeGreaterThanOrEqual(4);
-    expect(bundle.loadoutsFile.loadouts).toHaveLength(5);
+    expect(bundle.skillsFile.passives).toHaveLength(15);
+    expect(bundle.skillsFile.rage_skills).toHaveLength(15);
+    expect(bundle.cardsFile.cards).toHaveLength(10);
+    expect(bundle.loadoutsFile.schema_version).toBe(2);
+    expect(bundle.loadoutsFile.loadouts).toHaveLength(15);
+    const basicLoadouts = bundle.loadoutsFile.loadouts.filter((entry) => {
+      const pet = bundle.petsFile.pets.find((p) => p.id === entry.pet_id);
+      return pet?.tier === 'basic';
+    });
+    expect(basicLoadouts.every((entry) => entry.ultimate_card_id === null)).toBe(true);
     expect(bundle.campaignsFile.regions).toHaveLength(3);
     expect(bundle.campaignsFile.stages).toHaveLength(18);
     expect(
@@ -79,16 +87,27 @@ describe('pokiwar-catalog validator', () => {
     expect(result.errors.some((err) => err.includes('def'))).toBe(true);
   });
 
-  it('rejects unknown card references in loadouts and missing Phase 1 anchors', async () => {
+  it('enforces Basic=null ultimate card, unique S/Mega ultimate card, and valid skill references', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
-    bundle.loadoutsFile.loadouts[0].card_ids[0] = 'non_existent_card';
-    bundle.cardsFile.cards = bundle.cardsFile.cards.filter((card) => card.id !== 'prism_shift');
+    const basicEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'ferrokit')!;
+    const sEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'ferroblade')!;
+    const megaEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'aegisking')!;
+    basicEntry.ultimate_card_id = 'iron_edge';
+    sEntry.ultimate_card_id = null;
+    megaEntry.passive_id = 'missing_passive';
+    megaEntry.rage_skill_id = 'missing_rage';
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
-    expect(result.errors.some((err) => err.includes('unknown card "non_existent_card"'))).toBe(
+    expect(result.errors.some((err) => err.includes('must be null for basic pet "ferrokit"'))).toBe(
       true,
     );
-    expect(result.errors.some((err) => err.includes('Missing required Phase 1 card: prism_shift'))).toBe(
+    expect(
+      result.errors.some((err) => err.includes('ultimate_card_id is required for non-basic pet "ferroblade"')),
+    ).toBe(true);
+    expect(result.errors.some((err) => err.includes('unknown passive "missing_passive"'))).toBe(
+      true,
+    );
+    expect(result.errors.some((err) => err.includes('unknown rage_skill "missing_rage"'))).toBe(
       true,
     );
   });

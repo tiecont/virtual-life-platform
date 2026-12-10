@@ -126,6 +126,9 @@ fn replay_verifier_matches_exact_match_and_rejects_tampered_transcripts() {
             actor: Side::Opponent,
             slot_index,
         },
+        CombatAction::UseRageSkill { .. } => CombatAction::UseRageSkill {
+            actor: Side::Opponent,
+        },
     };
     assert!(matches!(
         verify_pve_replay(seed, &config, &wrong_actor),

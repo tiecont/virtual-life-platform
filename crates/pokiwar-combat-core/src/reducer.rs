@@ -3,12 +3,13 @@ use std::cmp::Ordering;
 use crate::{
     BattleEvent, Board, CombatAction, CombatConfig, CombatError, Cost, Element, ElementRelation,
     GemKind, HitStopTier, LoadoutCardEffect, MatchCluster, MatchEndReason, MatchPhase, MatchState,
-    PetActionKind, PetState, ResourceKind, Side, StatusInstance, StatusKind, TurnResolution,
+    PassiveEffect, PetActionKind, PetState, RageSkillConfig, ResourceKind, Side, StatusInstance,
+    StatusKind, TurnResolution,
     board::SplitMix64,
     config::ResolvedCard,
     damage::{
-        absorb_damage, cluster_damage, mitigated_damage, nova_damage, permille,
-        power_strike_damage, to_u32,
+        absorb_damage, apply_attack_passives, cluster_damage, mitigated_damage, nova_damage,
+        permille, power_strike_damage, to_u32,
     },
     element_relation,
     events::EventStream,
@@ -33,6 +34,7 @@ pub fn start_match(seed: u64, config: &CombatConfig) -> Result<TurnResolution, C
     second.shield = config
         .second_actor_bonus_shield
         .min(second.stats.max_shield);
+    second.rage = config.second_actor_bonus_rage.min(second.stats.max_rage);
     let state = MatchState {
         board,
         pets,
@@ -88,6 +90,16 @@ pub fn apply_action(
             }
             validate_playing_state(state, config)?;
             turn.use_card(actor, slot_index)?;
+        }
+        CombatAction::UseRageSkill { actor } => {
+            if !turn.playing() {
+                return Err(CombatError::MatchFinished);
+            }
+            if actor != state.active_side {
+                return Err(CombatError::WrongActor);
+            }
+            validate_playing_state(state, config)?;
+            turn.use_rage_skill(actor)?;
         }
     }
     Ok(turn.resolution())
@@ -312,11 +324,18 @@ impl<'a> Turn<'a> {
             return;
         }
         let target = actor.other();
+        let raw_damage = apply_attack_passives(
+            attack.raw,
+            actor,
+            self.state.pet(actor),
+            attack.element,
+            self.config,
+        );
         let defender = self.state.pet_mut(target);
         let relation = attack.element.map_or(ElementRelation::Neutral, |element| {
             element_relation(element, defender.stats.element)
         });
-        let mitigated = mitigated_damage(attack.raw, defender, self.config);
+        let mitigated = mitigated_damage(raw_damage, target, defender, self.config);
         let (shield_absorbed, hp_damage) = absorb_damage(defender, mitigated, false);
         self.events.barrier(BattleEvent::PetActionStarted {
             actor,
@@ -328,7 +347,7 @@ impl<'a> Turn<'a> {
         self.events.barrier(BattleEvent::DamageImpact {
             actor,
             target,
-            raw_damage: attack.raw,
+            raw_damage,
             mitigated_damage: mitigated,
             shield_absorbed,
             hp_damage,
@@ -340,6 +359,22 @@ impl<'a> Turn<'a> {
             combo_index: attack.combo_index,
         });
         self.check_knockout(target);
+        if raw_damage != 0
+            && self.playing()
+            && attack.element.is_some()
+            && let Some(passive) = self.config.passive_for(actor).cloned()
+            && let PassiveEffect::OnElementalHitStatus { status } = passive.effect
+        {
+            self.events.push(
+                BattleEvent::PassiveTriggered {
+                    owner: actor,
+                    passive_id: passive.id,
+                    passive_name: passive.name,
+                },
+                false,
+            );
+            self.apply_status(target, status, true);
+        }
     }
 
     fn use_card(&mut self, actor: Side, slot: u8) -> Result<(), CombatError> {
@@ -362,6 +397,8 @@ impl<'a> Turn<'a> {
         pet.cards[index].cooldown_remaining = card.cooldown;
         let card_id = card.id.to_owned();
         let card_name = card.name.to_owned();
+        let card_effect = card.effect;
+        let card_ends_turn = card.ends_turn;
         self.events.barrier(BattleEvent::CardCutInTriggered {
             actor,
             slot,
@@ -373,8 +410,47 @@ impl<'a> Turn<'a> {
             elemental_spent: elemental_charge,
         });
         self.events.barrier(Resources::delta(actor, before, pet));
+        self.execute_skill_effect(actor, PetActionKind::CardCast, &card_id, card_effect);
+        if self.playing() && card_ends_turn {
+            self.end_turn(false);
+        }
+        Ok(())
+    }
 
-        match card.effect {
+    fn use_rage_skill(&mut self, actor: Side) -> Result<(), CombatError> {
+        let skill = self
+            .config
+            .rage_skill_for(actor)
+            .ok_or(CombatError::NoRageSkill)?
+            .clone();
+        check_rage_skill(&self.state, &skill)?;
+        let pet = self.state.pet_mut(actor);
+        let before = Resources::read(pet);
+        pet.rage -= skill.rage_cost;
+        let element = pet.stats.element;
+        self.events.barrier(BattleEvent::RageSkillTriggered {
+            actor,
+            skill_id: skill.id.clone(),
+            skill_name: skill.name,
+            element,
+            rage_spent: skill.rage_cost,
+        });
+        self.events.barrier(Resources::delta(actor, before, pet));
+        self.execute_skill_effect(actor, PetActionKind::RageSkill, &skill.id, skill.effect);
+        if self.playing() && skill.ends_turn {
+            self.end_turn(false);
+        }
+        Ok(())
+    }
+
+    fn execute_skill_effect(
+        &mut self,
+        actor: Side,
+        action_kind: PetActionKind,
+        vfx_key: &str,
+        effect: LoadoutCardEffect,
+    ) {
+        match effect {
             LoadoutCardEffect::BoardSurge {
                 base,
                 per_elemental,
@@ -393,10 +469,10 @@ impl<'a> Turn<'a> {
                 self.attack(
                     actor,
                     Attack {
-                        kind: PetActionKind::CardCast,
+                        kind: action_kind,
                         element: Some(caster.stats.element),
                         raw,
-                        vfx_key: &card_id,
+                        vfx_key,
                         hit_stop_tier: HitStopTier::Heavy,
                         combo_index: 1,
                     },
@@ -448,10 +524,10 @@ impl<'a> Turn<'a> {
                 self.attack(
                     actor,
                     Attack {
-                        kind: PetActionKind::CardCast,
+                        kind: action_kind,
                         element: Some(caster.stats.element),
                         raw,
-                        vfx_key: &card_id,
+                        vfx_key,
                         hit_stop_tier: HitStopTier::Heavy,
                         combo_index: 1,
                     },
@@ -464,10 +540,6 @@ impl<'a> Turn<'a> {
                 }
             }
         }
-        if self.playing() && card.ends_turn {
-            self.end_turn(false);
-        }
-        Ok(())
     }
 
     fn apply_status(&mut self, target: Side, status: StatusInstance, blocking: bool) {
@@ -514,7 +586,56 @@ impl<'a> Turn<'a> {
             side,
             turn_number: self.state.turn_number,
         });
+        self.apply_turn_start_passive(side);
         self.advance_statuses(side, true);
+    }
+
+    fn apply_turn_start_passive(&mut self, side: Side) {
+        let Some(passive) = self.config.passive_for(side).cloned() else {
+            return;
+        };
+        match passive.effect {
+            PassiveEffect::TurnStartShield { amount } if amount > 0 => {
+                let pet = self.state.pet_mut(side);
+                let before = Resources::read(pet);
+                let mut after = before;
+                after.add(ResourceKind::Shield, u64::from(amount));
+                after.write(pet);
+                if pet.shield != before.shield as u32 {
+                    self.events.barrier(BattleEvent::PassiveTriggered {
+                        owner: side,
+                        passive_id: passive.id,
+                        passive_name: passive.name,
+                    });
+                    self.events.barrier(Resources::delta(side, before, pet));
+                }
+            }
+            PassiveEffect::TurnStartResource {
+                mana,
+                rage,
+                elemental_charge,
+            } => {
+                let pet = self.state.pet_mut(side);
+                let before = Resources::read(pet);
+                let mut after = before;
+                after.add(ResourceKind::Mana, u64::from(mana));
+                after.add(ResourceKind::Rage, u64::from(rage));
+                after.add(ResourceKind::ElementalCharge, u64::from(elemental_charge));
+                after.write(pet);
+                if pet.mana != before.mana as u16
+                    || pet.rage != before.rage as u16
+                    || pet.elemental_charge != before.elemental as u16
+                {
+                    self.events.barrier(BattleEvent::PassiveTriggered {
+                        owner: side,
+                        passive_id: passive.id,
+                        passive_name: passive.name,
+                    });
+                    self.events.barrier(Resources::delta(side, before, pet));
+                }
+            }
+            _ => {}
+        }
     }
 
     fn end_turn(&mut self, earns_extra_turn: bool) {
@@ -635,6 +756,18 @@ impl<'a> Turn<'a> {
     }
 }
 
+fn check_effect_applicable(
+    state: &MatchState,
+    effect: LoadoutCardEffect,
+) -> Result<(), CombatError> {
+    if let LoadoutCardEffect::GemTransform { from_gem, .. } = effect
+        && gem_count(&state.board, from_gem) == 0
+    {
+        return Err(CombatError::CardHasNoEffect);
+    }
+    Ok(())
+}
+
 pub(crate) fn check_card(
     state: &MatchState,
     index: usize,
@@ -650,12 +783,18 @@ pub(crate) fn check_card(
     {
         return Err(CombatError::InsufficientResources);
     }
-    if let LoadoutCardEffect::GemTransform { from_gem, .. } = card.effect
-        && gem_count(&state.board, from_gem) == 0
-    {
-        return Err(CombatError::CardHasNoEffect);
+    check_effect_applicable(state, card.effect)
+}
+
+pub(crate) fn check_rage_skill(
+    state: &MatchState,
+    skill: &RageSkillConfig,
+) -> Result<(), CombatError> {
+    let pet = state.pet(state.active_side);
+    if pet.rage < skill.rage_cost {
+        return Err(CombatError::InsufficientResources);
     }
-    Ok(())
+    check_effect_applicable(state, skill.effect)
 }
 
 pub(crate) fn gem_count(board: &Board, kind: GemKind) -> usize {

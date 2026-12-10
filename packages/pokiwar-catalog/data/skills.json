@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "passives": [
+    {
+      "id": "metal_precision_basic",
+      "name": "Kim Phong Sơ Khai",
+      "element": "metal",
+      "description": "Tăng 10% sát thương đòn đánh hệ Kim.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 100
+      }
+    },
+    {
+      "id": "metal_precision_s",
+      "name": "Kiếm Ý Sắc Bén",
+      "element": "metal",
+      "description": "Tăng 15% sát thương đòn đánh hệ Kim.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 150
+      }
+    },
+    {
+      "id": "metal_precision_mega",
+      "name": "Thánh Kim Bất Bại",
+      "element": "metal",
+      "description": "Tăng 20% sát thương đòn đánh hệ Kim.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "wood_spore_basic",
+      "name": "Độc Phấn Sơ Khai",
+      "element": "wood",
+      "description": "Đòn đánh hệ Mộc gây thêm Độc 20‰ mỗi lượt trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 20,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "wood_thorn_s",
+      "name": "Gai Độc Thấm Máu",
+      "element": "wood",
+      "description": "Đòn đánh hệ Mộc gây thêm Độc 28‰ mỗi lượt trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "wood_canopy_mega",
+      "name": "Hấp Thụ Cổ Thụ",
+      "element": "wood",
+      "description": "Mỗi đầu lượt tự hồi +9 Mana và +8 Nộ.",
+      "effect": {
+        "type": "turn_start_resource",
+        "mana": 9,
+        "rage": 8,
+        "elemental_charge": 0
+      }
+    },
+    {
+      "id": "water_shell_basic",
+      "name": "Thủy Giáp Đầu Lượt",
+      "element": "water",
+      "description": "Mỗi đầu lượt tự nhận thêm +14 Khiên.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 14
+      }
+    },
+    {
+      "id": "water_shell_s",
+      "name": "Giao Long Hộ Thủy",
+      "element": "water",
+      "description": "Mỗi đầu lượt tự nhận thêm +12 Khiên.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 12
+      }
+    },
+    {
+      "id": "water_shell_mega",
+      "name": "Long Lân Thủy Thần",
+      "element": "water",
+      "description": "Mỗi đầu lượt tự nhận thêm +30 Khiên.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 30
+      }
+    },
+    {
+      "id": "fire_fury_basic",
+      "name": "Huyết Hỏa Cuồng Nộ",
+      "element": "fire",
+      "description": "Khi HP từ 55% trở xuống, tăng 15% sát thương gây ra.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 550,
+        "bonus_pm": 150
+      }
+    },
+    {
+      "id": "fire_fury_s",
+      "name": "Sư Tử Lửa Cuồng Chiến",
+      "element": "fire",
+      "description": "Khi HP từ 55% trở xuống, tăng 20% sát thương gây ra.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 550,
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "fire_fury_mega",
+      "name": "Thái Dương Cuồng Viêm",
+      "element": "fire",
+      "description": "Khi HP từ 60% trở xuống, tăng 25% sát thương gây ra.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 600,
+        "bonus_pm": 250
+      }
+    },
+    {
+      "id": "earth_plate_basic",
+      "name": "Thạch Giáp Hộ Thân",
+      "element": "earth",
+      "description": "Giảm trực tiếp 6% sát thương phải nhận.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 60
+      }
+    },
+    {
+      "id": "earth_plate_s",
+      "name": "Sơn Nhạc Bất Động",
+      "element": "earth",
+      "description": "Giảm trực tiếp 9% sát thương phải nhận.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "earth_plate_mega",
+      "name": "Đại Địa Vĩnh Cố",
+      "element": "earth",
+      "description": "Giảm trực tiếp 13% sát thương phải nhận.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 130
+      }
+    }
+  ],
+  "rage_skills": [
+    {
+      "id": "ferro_rage_basic",
+      "name": "Kim Trảo Bộc Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ tung đòn Kim Trảo bộc phát.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 110,
+        "self_status": null,
+        "target_status": null
+      }
+    },
+    {
+      "id": "ferro_rage_s",
+      "name": "Bạch Kim Loạn Vũ",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chém liên hoàn và tăng 15% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 140,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "ferro_rage_mega",
+      "name": "Hoàng Kim Thánh Kiếm",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ trảm kích uy lực và tăng 20% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 175,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 200,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_rage_basic",
+      "name": "Dây Leo Quấn Siết",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ quất dây leo gây Độc nhẹ.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 95,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "wood_rage_s",
+      "name": "Kinh Cức Liên Kích",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ phóng gai độc xuyên giáp.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 125,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "wood_rage_mega",
+      "name": "Thánh Lâm Bộc Phá",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ bùng nổ cổ mộc kèm Độc nặng.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 185,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 42,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "water_rage_basic",
+      "name": "Thủy Triều Phún Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phun luồng thủy áp công kích.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 100,
+        "self_status": null,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_rage_s",
+      "name": "Thương Hải Cuộn Sóng",
+      "element": "water",
+      "description": "Tiêu 100 Nộ dâng sóng và tăng 15% Thủ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 125,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_rage_mega",
+      "name": "Huyền Hải Vô Tận",
+      "element": "water",
+      "description": "Tiêu 100 Nộ dẫn nộ triều theo số ngọc Ngũ Hành trên bàn.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 95,
+        "per_elemental": 15,
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_rage_basic",
+      "name": "Hỏa Trảo Xung Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ vồ trảo lửa kèm Thiêu Đốt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 105,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 25,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "fire_rage_s",
+      "name": "Liệt Diễm Gầm Thét",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ gầm lửa thiêu rụi đối thủ.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 135,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 30,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "fire_rage_mega",
+      "name": "Nhật Viêm Thiêu Thiên",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ kích nổ bão lửa theo ngọc Ngũ Hành.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 105,
+        "per_elemental": 16,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "earth_rage_basic",
+      "name": "Nham Thạch Đột Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ húc nham thạch và tăng 15% Thủ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 95,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_rage_s",
+      "name": "Địa Chấn Trọng Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ đập đất và tăng 20% Thủ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 125,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 200,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_rage_mega",
+      "name": "Thần Tượng Liệt Địa",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ giáng đòn chấn động kèm 24% Thủ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 155,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 240,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    }
+  ]
+}

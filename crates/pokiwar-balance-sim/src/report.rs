@@ -93,20 +93,24 @@ pub fn format_markdown(report: &SimulationReport) -> String {
         );
     }
 
-    let _ = writeln!(out, "\n## 3. Thống kê kích hoạt & tỉ lệ thắng Thẻ Bài");
     let _ = writeln!(
         out,
-        "| Card ID | Tên | Hệ | Lần bật | Số lần xuất hiện trận | Thắng khi dùng | Winrate khi dùng |"
+        "\n## 3. Thống kê kích hoạt & tỉ lệ thắng Thẻ Bài Ultimate (S+)"
     );
-    let _ = writeln!(out, "|---|---|---|---:|---:|---:|---:|");
+    let _ = writeln!(
+        out,
+        "| Card ID | Tên | Hệ | Bậc | Lần bật | Trận dùng | Thắng khi dùng | Winrate khi dùng |"
+    );
+    let _ = writeln!(out, "|---|---|---|---|---:|---:|---:|---:|");
     for card in &report.cards {
         let el = card.element.map_or("Chung", element_label);
         let _ = writeln!(
             out,
-            "| `{}` | {} | {} | {} | {} | {} | {:.1}% |",
+            "| `{}` | {} | {} | `{}` | {} | {} | {} | {:.1}% |",
             card.card_id,
             card.name,
             el,
+            card.pet_tier.as_str(),
             card.activations,
             card.matches_used,
             card.wins_when_used,
@@ -114,8 +118,29 @@ pub fn format_markdown(report: &SimulationReport) -> String {
         );
     }
 
+    let _ = writeln!(out, "\n## 4. Thống kê kích hoạt Kỹ năng Nộ (Tất cả bậc)");
+    let _ = writeln!(
+        out,
+        "| Skill ID | Tên | Hệ | Bậc | Lần bật | Trận dùng | Thắng khi dùng | Winrate khi dùng |"
+    );
+    let _ = writeln!(out, "|---|---|---|---|---:|---:|---:|---:|");
+    for skill in &report.rage_skills {
+        let _ = writeln!(
+            out,
+            "| `{}` | {} | {} | `{}` | {} | {} | {} | {:.1}% |",
+            skill.skill_id,
+            skill.name,
+            element_label(skill.element),
+            skill.pet_tier.as_str(),
+            skill.activations,
+            skill.matches_used,
+            skill.wins_when_used,
+            skill.winrate_when_used_pct
+        );
+    }
+
     let s = &report.summary;
-    let _ = writeln!(out, "\n## 4. Tổng quan nhịp trận & lượt đi đầu");
+    let _ = writeln!(out, "\n## 5. Tổng quan nhịp trận & lượt đi đầu");
     let _ = writeln!(out, "- Tổng số trận: **{}**", s.total_matches);
     let _ = writeln!(out, "- Độ dài trung bình: **{:.2} lượt**", s.avg_turns);
     let _ = writeln!(
@@ -129,7 +154,7 @@ pub fn format_markdown(report: &SimulationReport) -> String {
         s.knockout_matches, s.knockout_pct, s.turn_limit_matches, s.turn_limit_pct, s.draw_matches
     );
 
-    let _ = writeln!(out, "\n## 5. Cảnh báo cân bằng tự động (Balance Flags)");
+    let _ = writeln!(out, "\n## 6. Cảnh báo cân bằng tự động (Balance Flags)");
     if report.balance_flags.is_empty() {
         let _ = writeln!(
             out,

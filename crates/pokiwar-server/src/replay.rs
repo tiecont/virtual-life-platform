@@ -55,7 +55,9 @@ pub fn verify_pve_replay(
                     )));
                 };
                 let actor = match action {
-                    CombatAction::Swap { actor, .. } | CombatAction::UseCard { actor, .. } => actor,
+                    CombatAction::Swap { actor, .. }
+                    | CombatAction::UseCard { actor, .. }
+                    | CombatAction::UseRageSkill { actor } => actor,
                 };
                 if actor != Side::Player {
                     return Err(ServerError::ReplayRejected(format!(

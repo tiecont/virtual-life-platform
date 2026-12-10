@@ -43,6 +43,7 @@ fn corrupted_catalogs_fail_closed() {
     let dir = default_catalog_dir();
     let pets_raw = fs::read_to_string(dir.join("pets.json")).unwrap();
     let cards_raw = fs::read_to_string(dir.join("cards.json")).unwrap();
+    let skills_raw = fs::read_to_string(dir.join("skills.json")).unwrap();
     let loadouts_raw = fs::read_to_string(dir.join("loadouts.json")).unwrap();
     let campaigns_raw = fs::read_to_string(dir.join("campaigns.json")).unwrap();
     let progression_raw = fs::read_to_string(dir.join("progression.json")).unwrap();
@@ -53,6 +54,7 @@ fn corrupted_catalogs_fail_closed() {
     let err = ProgressionCatalog::load_from_json_strs(
         &pets_raw,
         &cards_raw,
+        &skills_raw,
         &loadouts_raw,
         &campaigns_raw,
         &bad_prog.to_string(),
@@ -67,6 +69,7 @@ fn corrupted_catalogs_fail_closed() {
     let err = ProgressionCatalog::load_from_json_strs(
         &pets_raw,
         &cards_raw,
+        &skills_raw,
         &loadouts_raw,
         &bad_camp.to_string(),
         &progression_raw,
@@ -86,9 +89,24 @@ fn corrupted_catalogs_fail_closed() {
     let err = ProgressionCatalog::load_from_json_strs(
         &pets_raw,
         &cards_raw,
+        &skills_raw,
         &loadouts_raw,
         &campaigns_raw,
         &missing_recipe.to_string(),
+    )
+    .unwrap_err();
+    assert!(matches!(err, ProgressionError::CatalogInvalid(_)));
+
+    // 4. Basic pet cannot carry an ultimate card.
+    let mut bad_loadouts: serde_json::Value = serde_json::from_str(&loadouts_raw).unwrap();
+    bad_loadouts["loadouts"][0]["ultimate_card_id"] = serde_json::json!("iron_edge");
+    let err = ProgressionCatalog::load_from_json_strs(
+        &pets_raw,
+        &cards_raw,
+        &skills_raw,
+        &bad_loadouts.to_string(),
+        &campaigns_raw,
+        &progression_raw,
     )
     .unwrap_err();
     assert!(matches!(err, ProgressionError::CatalogInvalid(_)));
@@ -154,8 +172,24 @@ fn pve_stage_unlocking_milestone_grant_and_duplicate_shards_work() {
 #[test]
 fn pve_match_config_runs_combat_core_deterministically_to_completion() {
     let catalog = load_live_catalog();
-    let profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
+    let mut profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
     let config = build_pve_match_config(&catalog, &profile, "r1_s1", "pyreclaw").unwrap();
+    assert_eq!(config.card_slot_count(Side::Player), 0);
+    assert_eq!(config.card_slot_count(Side::Opponent), 0);
+    assert!(config.rage_skill_for(Side::Player).is_some());
+    assert!(config.passive_for(Side::Player).is_some());
+
+    // Verify S+ pet receives exactly 1 Ultimate Card at slot 0.
+    profile.owned_pets.insert(
+        "pyremane".to_string(),
+        crate::OwnedPet {
+            pet_id: "pyremane".to_string(),
+            level: 10,
+            exp: 0,
+        },
+    );
+    let s_config = build_pve_match_config(&catalog, &profile, "r1_s1", "pyremane").unwrap();
+    assert_eq!(s_config.card_slot_count(Side::Player), 1);
 
     let run_to_end = || {
         let mut turn = start_match(2026, &config).unwrap();

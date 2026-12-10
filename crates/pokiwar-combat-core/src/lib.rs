@@ -13,7 +13,8 @@ pub use ai::choose_ai_action;
 pub use board::{BOARD_CELLS, BOARD_SIDE, Board, MatchCluster, MatchShape};
 pub use config::{
     CardConfig, CardEffect, CombatConfig, Cost, DEFAULT_SECOND_ACTOR_BONUS_MANA,
-    DEFAULT_SECOND_ACTOR_BONUS_SHIELD, LoadoutCard, LoadoutCardEffect, PetConfig,
+    DEFAULT_SECOND_ACTOR_BONUS_RAGE, DEFAULT_SECOND_ACTOR_BONUS_SHIELD, LoadoutCard,
+    LoadoutCardEffect, PassiveEffect, PassiveSkillConfig, PetConfig, RageSkillConfig,
 };
 pub use damage::{ElementRelation, element_multiplier_pm, element_relation};
 pub use events::*;

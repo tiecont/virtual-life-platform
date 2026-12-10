@@ -5,7 +5,8 @@ use std::{
 };
 
 use pokiwar_combat_core::{
-    Cost, Element, GemKind, LoadoutCard, LoadoutCardEffect, PetConfig, StatusInstance,
+    Cost, Element, GemKind, LoadoutCard, LoadoutCardEffect, PassiveEffect, PassiveSkillConfig,
+    PetConfig, RageSkillConfig, StatusInstance,
 };
 use serde::{Deserialize, Serialize};
 
@@ -13,6 +14,7 @@ use crate::error::ProgressionError;
 
 const EXPECTED_PET_COUNT: usize = 15;
 const EXPECTED_PETS_PER_ELEMENT: usize = 3;
+const EXPECTED_ULTIMATE_CARD_COUNT: usize = 10;
 const EXPECTED_REGION_COUNT: usize = 3;
 const EXPECTED_STAGES_PER_REGION: usize = 6;
 const EXPECTED_STAGE_COUNT: usize = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
@@ -20,7 +22,6 @@ const EXPECTED_BOSS_COUNT: usize = 3;
 const EXPECTED_MAX_LEVEL: u8 = 30;
 const PERMILLE_TOTAL: u32 = 1000;
 const PHASE1_PET_IDS: [&str; 2] = ["pyreclaw", "tidelume"];
-const PHASE1_CARD_IDS: [&str; 4] = ["crimson_nova", "aegis_ward", "siphon_fang", "prism_shift"];
 pub const ALL_ELEMENTS: [Element; 5] = [
     Element::Metal,
     Element::Wood,
@@ -36,16 +37,6 @@ pub const fn element_name(element: Element) -> &'static str {
         Element::Water => "water",
         Element::Fire => "fire",
         Element::Earth => "earth",
-    }
-}
-
-const fn element_index(element: Element) -> usize {
-    match element {
-        Element::Metal => 0,
-        Element::Wood => 1,
-        Element::Water => 2,
-        Element::Fire => 3,
-        Element::Earth => 4,
     }
 }
 
@@ -108,6 +99,8 @@ pub struct CardCatalogEntry {
     pub id: String,
     pub name: String,
     pub element: Option<Element>,
+    pub pet_tier: PetTier,
+    pub description: String,
     pub cost: Cost,
     pub cooldown: u8,
     pub ends_turn: bool,
@@ -135,10 +128,65 @@ pub struct CardsFile {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
-pub struct LoadoutCatalogEntry {
-    pub evolution_line: String,
+pub struct PassiveCatalogEntry {
+    pub id: String,
+    pub name: String,
     pub element: Element,
-    pub card_ids: Vec<String>,
+    pub description: String,
+    pub effect: PassiveEffect,
+}
+
+impl PassiveCatalogEntry {
+    #[must_use]
+    pub fn to_passive_config(&self) -> PassiveSkillConfig {
+        PassiveSkillConfig {
+            id: self.id.clone(),
+            name: self.name.clone(),
+            description: self.description.clone(),
+            effect: self.effect,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RageSkillCatalogEntry {
+    pub id: String,
+    pub name: String,
+    pub element: Element,
+    pub description: String,
+    pub rage_cost: u16,
+    pub ends_turn: bool,
+    pub effect: LoadoutCardEffect,
+}
+
+impl RageSkillCatalogEntry {
+    #[must_use]
+    pub fn to_rage_skill_config(&self) -> RageSkillConfig {
+        RageSkillConfig {
+            id: self.id.clone(),
+            name: self.name.clone(),
+            description: self.description.clone(),
+            rage_cost: self.rage_cost,
+            ends_turn: self.ends_turn,
+            effect: self.effect,
+        }
+    }
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct SkillsFile {
+    pub schema_version: u32,
+    pub passives: Vec<PassiveCatalogEntry>,
+    pub rage_skills: Vec<RageSkillCatalogEntry>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct LoadoutCatalogEntry {
+    pub pet_id: String,
+    pub element: Element,
+    pub passive_id: String,
+    pub rage_skill_id: String,
+    pub ultimate_card_id: Option<String>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -293,13 +341,17 @@ pub struct ProgressionFile {
 pub struct ProgressionCatalog {
     pub pets: Vec<PetCatalogEntry>,
     pub cards: Vec<CardCatalogEntry>,
+    pub passives: Vec<PassiveCatalogEntry>,
+    pub rage_skills: Vec<RageSkillCatalogEntry>,
     pub loadouts: Vec<LoadoutCatalogEntry>,
     pub regions: Vec<CampaignRegion>,
     pub stages: Vec<CampaignStage>,
     pub progression: ProgressionFile,
     pets_by_id: HashMap<String, usize>,
     cards_by_id: HashMap<String, usize>,
-    loadouts_by_line: HashMap<String, usize>,
+    passives_by_id: HashMap<String, usize>,
+    rage_skills_by_id: HashMap<String, usize>,
+    loadouts_by_pet: HashMap<String, usize>,
     regions_by_id: HashMap<String, usize>,
     stages_by_id: HashMap<String, usize>,
     next_evolution_by_id: HashMap<String, String>,
@@ -313,7 +365,7 @@ pub fn default_catalog_dir() -> PathBuf {
 }
 
 impl ProgressionCatalog {
-    /// Reads and validates all 5 catalog JSON files from `dir`, failing closed on any defect.
+    /// Reads and validates all 6 catalog JSON files from `dir`, failing closed on any defect.
     pub fn load_from_dir(dir: &Path) -> Result<Self, ProgressionError> {
         let read_json = |file: &str| {
             let path = dir.join(file);
@@ -324,16 +376,18 @@ impl ProgressionCatalog {
         Self::load_from_json_strs(
             &read_json("pets.json")?,
             &read_json("cards.json")?,
+            &read_json("skills.json")?,
             &read_json("loadouts.json")?,
             &read_json("campaigns.json")?,
             &read_json("progression.json")?,
         )
     }
 
-    /// Parses and validates all 5 catalog JSON payloads from raw strings.
+    /// Parses and validates all 6 catalog JSON payloads from raw strings.
     pub fn load_from_json_strs(
         pets_json: &str,
         cards_json: &str,
+        skills_json: &str,
         loadouts_json: &str,
         campaigns_json: &str,
         progression_json: &str,
@@ -342,6 +396,8 @@ impl ProgressionCatalog {
             .map_err(|err| ProgressionError::Json(format!("pets.json: {err}")))?;
         let cards_file: CardsFile = serde_json::from_str(cards_json)
             .map_err(|err| ProgressionError::Json(format!("cards.json: {err}")))?;
+        let skills_file: SkillsFile = serde_json::from_str(skills_json)
+            .map_err(|err| ProgressionError::Json(format!("skills.json: {err}")))?;
         let loadouts_file: LoadoutsFile = serde_json::from_str(loadouts_json)
             .map_err(|err| ProgressionError::Json(format!("loadouts.json: {err}")))?;
         let campaigns_file: CampaignsFile = serde_json::from_str(campaigns_json)
@@ -352,6 +408,7 @@ impl ProgressionCatalog {
         Self::from_parts(
             pets_file,
             cards_file,
+            skills_file,
             loadouts_file,
             campaigns_file,
             progression_file,
@@ -362,6 +419,7 @@ impl ProgressionCatalog {
     pub fn from_parts(
         pets_file: PetsFile,
         cards_file: CardsFile,
+        skills_file: SkillsFile,
         loadouts_file: LoadoutsFile,
         campaigns_file: CampaignsFile,
         progression_file: ProgressionFile,
@@ -369,10 +427,19 @@ impl ProgressionCatalog {
         let mut errors = Vec::new();
 
         let cards_by_id = validate_cards(&cards_file, &mut errors);
-        let (pets_by_id, line_to_element, next_evolution_by_id) =
-            validate_pets(&pets_file, &mut errors);
-        let loadouts_by_line =
-            validate_loadouts(&loadouts_file, &cards_by_id, &line_to_element, &mut errors);
+        let (passives_by_id, rage_skills_by_id) = validate_skills(&skills_file, &mut errors);
+        let (pets_by_id, next_evolution_by_id) = validate_pets(&pets_file, &mut errors);
+        let loadouts_by_pet = validate_loadouts(
+            &loadouts_file,
+            &pets_file,
+            &pets_by_id,
+            &cards_file,
+            &cards_by_id,
+            &skills_file,
+            &passives_by_id,
+            &rage_skills_by_id,
+            &mut errors,
+        );
         let orbs_by_tier = validate_progression(&progression_file, &mut errors);
         let (regions_by_id, stages_by_id) = validate_campaigns(
             &campaigns_file,
@@ -396,13 +463,17 @@ impl ProgressionCatalog {
         Ok(Self {
             pets: pets_file.pets,
             cards: cards_file.cards,
+            passives: skills_file.passives,
+            rage_skills: skills_file.rage_skills,
             loadouts: loadouts_file.loadouts,
             regions: campaigns_file.regions,
             stages: campaigns_file.stages,
             progression: progression_file,
             pets_by_id,
             cards_by_id,
-            loadouts_by_line,
+            passives_by_id,
+            rage_skills_by_id,
+            loadouts_by_pet,
             regions_by_id,
             stages_by_id,
             next_evolution_by_id,
@@ -467,26 +538,34 @@ impl ProgressionCatalog {
             .map(|&idx| &self.progression.capture_orbs[idx])
     }
 
-    pub fn loadout_cards_for_line(&self, line: &str) -> Result<[LoadoutCard; 4], ProgressionError> {
-        let loadout_idx = self.loadouts_by_line.get(line).copied().ok_or_else(|| {
-            ProgressionError::CatalogInvalid(vec![format!(
-                "missing loadout for evolution_line '{line}'"
-            )])
+    pub fn loadout_for_pet(&self, pet_id: &str) -> Result<&LoadoutCatalogEntry, ProgressionError> {
+        let idx = self.loadouts_by_pet.get(pet_id).copied().ok_or_else(|| {
+            ProgressionError::CatalogInvalid(vec![format!("missing loadout for pet '{pet_id}'")])
         })?;
-        let loadout = &self.loadouts[loadout_idx];
-        let cards: Vec<LoadoutCard> = loadout
-            .card_ids
-            .iter()
-            .map(|card_id| {
-                let card_idx = self.cards_by_id[card_id];
-                self.cards[card_idx].to_loadout_card()
-            })
-            .collect();
-        cards.try_into().map_err(|_| {
-            ProgressionError::CatalogInvalid(vec![format!(
-                "loadout for '{line}' does not have 4 cards"
-            )])
-        })
+        Ok(&self.loadouts[idx])
+    }
+
+    pub fn ultimate_card_for_pet(
+        &self,
+        pet_id: &str,
+    ) -> Result<Option<LoadoutCard>, ProgressionError> {
+        let loadout = self.loadout_for_pet(pet_id)?;
+        Ok(loadout
+            .ultimate_card_id
+            .as_ref()
+            .map(|card_id| self.cards[self.cards_by_id[card_id]].to_loadout_card()))
+    }
+
+    pub fn rage_skill_for_pet(&self, pet_id: &str) -> Result<RageSkillConfig, ProgressionError> {
+        let loadout = self.loadout_for_pet(pet_id)?;
+        let idx = self.rage_skills_by_id[&loadout.rage_skill_id];
+        Ok(self.rage_skills[idx].to_rage_skill_config())
+    }
+
+    pub fn passive_for_pet(&self, pet_id: &str) -> Result<PassiveSkillConfig, ProgressionError> {
+        let loadout = self.loadout_for_pet(pet_id)?;
+        let idx = self.passives_by_id[&loadout.passive_id];
+        Ok(self.passives[idx].to_passive_config())
     }
 
     /// Computes a level-scaled [`PetConfig`] using pure integer permille arithmetic.
@@ -531,6 +610,12 @@ fn validate_cards(cards_file: &CardsFile, errors: &mut Vec<String>) -> HashMap<S
     if cards_file.schema_version != 1 {
         errors.push("cards.json must have schema_version === 1".to_string());
     }
+    if cards_file.cards.len() != EXPECTED_ULTIMATE_CARD_COUNT {
+        errors.push(format!(
+            "cards.json must contain exactly {EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards, got {}",
+            cards_file.cards.len()
+        ));
+    }
 
     let mut cards_by_id = HashMap::new();
     for (idx, card) in cards_file.cards.iter().enumerate() {
@@ -542,65 +627,137 @@ fn validate_cards(cards_file: &CardsFile, errors: &mut Vec<String>) -> HashMap<S
         if card.name.trim().is_empty() {
             errors.push(format!("cards[{idx}].name must be non-empty"));
         }
+        if card.pet_tier == PetTier::Basic {
+            errors.push(format!("cards[{idx}].pet_tier must be s or mega"));
+        }
+        if card.description.trim().is_empty() {
+            errors.push(format!("cards[{idx}].description must be non-empty"));
+        }
+        if card.cost.rage != 0 {
+            errors.push(format!("cards[{idx}].cost.rage must be 0"));
+        }
+        if card.cost.mana == 0 {
+            errors.push(format!("cards[{idx}].cost.mana must be >= 1"));
+        }
         if card.cooldown == 0 {
             errors.push(format!("cards[{idx}].cooldown must be >= 1"));
         }
-        match card.effect {
-            LoadoutCardEffect::BoardSurge { target_status, .. } => {
-                if let Some(status) = target_status {
-                    validate_status(
-                        &format!("cards[{idx}].effect.target_status"),
-                        status,
-                        errors,
-                    );
-                }
-            }
-            LoadoutCardEffect::GuardBuff { self_status, .. } => {
-                validate_status(
-                    &format!("cards[{idx}].effect.self_status"),
-                    self_status,
-                    errors,
-                );
-            }
-            LoadoutCardEffect::ResourceDrain { transfer_pm, .. } => {
-                if transfer_pm > 1000 {
-                    errors.push(format!("cards[{idx}].effect.transfer_pm must be <= 1000"));
-                }
-            }
-            LoadoutCardEffect::GemTransform { from_gem, to_gem } => {
-                if from_gem == to_gem {
-                    let _: (GemKind, GemKind) = (from_gem, to_gem);
-                    errors.push(format!(
-                        "cards[{idx}].effect.from_gem and to_gem must differ"
-                    ));
-                }
-            }
-            LoadoutCardEffect::PowerStrike {
-                self_status,
-                target_status,
-                ..
-            } => {
-                if let Some(status) = self_status {
-                    validate_status(&format!("cards[{idx}].effect.self_status"), status, errors);
-                }
-                if let Some(status) = target_status {
-                    validate_status(
-                        &format!("cards[{idx}].effect.target_status"),
-                        status,
-                        errors,
-                    );
-                }
-            }
-        }
-    }
-
-    for anchor in PHASE1_CARD_IDS {
-        if !cards_by_id.contains_key(anchor) {
-            errors.push(format!("missing required Phase 1 card: {anchor}"));
-        }
+        validate_card_effect(&format!("cards[{idx}].effect"), card.effect, errors);
     }
 
     cards_by_id
+}
+
+fn validate_card_effect(label: &str, effect: LoadoutCardEffect, errors: &mut Vec<String>) {
+    match effect {
+        LoadoutCardEffect::BoardSurge { target_status, .. } => {
+            if let Some(status) = target_status {
+                validate_status(&format!("{label}.target_status"), status, errors);
+            }
+        }
+        LoadoutCardEffect::GuardBuff { self_status, .. } => {
+            validate_status(&format!("{label}.self_status"), self_status, errors);
+        }
+        LoadoutCardEffect::ResourceDrain { transfer_pm, .. } => {
+            if transfer_pm > 1000 {
+                errors.push(format!("{label}.transfer_pm must be <= 1000"));
+            }
+        }
+        LoadoutCardEffect::GemTransform { from_gem, to_gem } => {
+            if from_gem == to_gem {
+                let _: (GemKind, GemKind) = (from_gem, to_gem);
+                errors.push(format!("{label}.from_gem and to_gem must differ"));
+            }
+        }
+        LoadoutCardEffect::PowerStrike {
+            self_status,
+            target_status,
+            ..
+        } => {
+            if let Some(status) = self_status {
+                validate_status(&format!("{label}.self_status"), status, errors);
+            }
+            if let Some(status) = target_status {
+                validate_status(&format!("{label}.target_status"), status, errors);
+            }
+        }
+    }
+}
+
+fn validate_skills(
+    skills_file: &SkillsFile,
+    errors: &mut Vec<String>,
+) -> (HashMap<String, usize>, HashMap<String, usize>) {
+    if skills_file.schema_version != 1 {
+        errors.push("skills.json must have schema_version === 1".to_string());
+    }
+
+    let mut passives_by_id = HashMap::new();
+    for (idx, passive) in skills_file.passives.iter().enumerate() {
+        if passive.id.trim().is_empty() {
+            errors.push(format!("passives[{idx}].id must be non-empty"));
+        } else if passives_by_id.insert(passive.id.clone(), idx).is_some() {
+            errors.push(format!("duplicate passive id: {}", passive.id));
+        }
+        if passive.name.trim().is_empty() {
+            errors.push(format!("passives[{idx}].name must be non-empty"));
+        }
+        if passive.description.trim().is_empty() {
+            errors.push(format!("passives[{idx}].description must be non-empty"));
+        }
+        match passive.effect {
+            PassiveEffect::TurnStartShield { amount } => {
+                if amount == 0 || amount > i32::MAX as u32 {
+                    errors.push(format!("passives[{idx}].effect.amount out of range"));
+                }
+            }
+            PassiveEffect::TurnStartResource { .. } => {}
+            PassiveEffect::ElementalMastery { bonus_pm } => {
+                if bonus_pm == 0 || bonus_pm > 1000 {
+                    errors.push(format!("passives[{idx}].effect.bonus_pm must be 1..=1000"));
+                }
+            }
+            PassiveEffect::DamageMitigation { reduction_pm } => {
+                if reduction_pm == 0 || reduction_pm > 500 {
+                    errors.push(format!(
+                        "passives[{idx}].effect.reduction_pm must be 1..=500"
+                    ));
+                }
+            }
+            PassiveEffect::LowHpFury {
+                threshold_pm,
+                bonus_pm,
+            } => {
+                if threshold_pm == 0 || threshold_pm > 1000 || bonus_pm == 0 || bonus_pm > 1000 {
+                    errors.push(format!("passives[{idx}].effect invalid LowHpFury params"));
+                }
+            }
+            PassiveEffect::OnElementalHitStatus { status } => {
+                validate_status(&format!("passives[{idx}].effect.status"), status, errors);
+            }
+        }
+    }
+
+    let mut rage_skills_by_id = HashMap::new();
+    for (idx, skill) in skills_file.rage_skills.iter().enumerate() {
+        if skill.id.trim().is_empty() {
+            errors.push(format!("rage_skills[{idx}].id must be non-empty"));
+        } else if rage_skills_by_id.insert(skill.id.clone(), idx).is_some() {
+            errors.push(format!("duplicate rage_skill id: {}", skill.id));
+        }
+        if skill.name.trim().is_empty() {
+            errors.push(format!("rage_skills[{idx}].name must be non-empty"));
+        }
+        if skill.description.trim().is_empty() {
+            errors.push(format!("rage_skills[{idx}].description must be non-empty"));
+        }
+        if skill.rage_cost == 0 {
+            errors.push(format!("rage_skills[{idx}].rage_cost must be >= 1"));
+        }
+        validate_card_effect(&format!("rage_skills[{idx}].effect"), skill.effect, errors);
+    }
+
+    (passives_by_id, rage_skills_by_id)
 }
 
 fn validate_status(label: &str, status: StatusInstance, errors: &mut Vec<String>) {
@@ -615,11 +772,7 @@ fn validate_status(label: &str, status: StatusInstance, errors: &mut Vec<String>
 fn validate_pets(
     pets_file: &PetsFile,
     errors: &mut Vec<String>,
-) -> (
-    HashMap<String, usize>,
-    HashMap<String, Element>,
-    HashMap<String, String>,
-) {
+) -> (HashMap<String, usize>, HashMap<String, String>) {
     if pets_file.schema_version != 1 {
         errors.push("pets.json must have schema_version === 1".to_string());
     }
@@ -806,83 +959,149 @@ fn validate_pets(
         }
     }
 
-    (pets_by_id, line_to_element, next_evolution_by_id)
+    (pets_by_id, next_evolution_by_id)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn validate_loadouts(
     loadouts_file: &LoadoutsFile,
+    pets_file: &PetsFile,
+    pets_by_id: &HashMap<String, usize>,
+    cards_file: &CardsFile,
     cards_by_id: &HashMap<String, usize>,
-    line_to_element: &HashMap<String, Element>,
+    skills_file: &SkillsFile,
+    passives_by_id: &HashMap<String, usize>,
+    rage_skills_by_id: &HashMap<String, usize>,
     errors: &mut Vec<String>,
 ) -> HashMap<String, usize> {
-    if loadouts_file.schema_version != 1 {
-        errors.push("loadouts.json must have schema_version === 1".to_string());
+    if loadouts_file.schema_version != 2 {
+        errors.push("loadouts.json must have schema_version === 2".to_string());
     }
 
-    let mut loadouts_by_line = HashMap::new();
-    let mut seen_elements = [false; 5];
+    let mut loadouts_by_pet = HashMap::new();
+    let mut seen_ultimates = HashSet::new();
+
     for (idx, loadout) in loadouts_file.loadouts.iter().enumerate() {
-        if loadout.evolution_line.trim().is_empty() {
-            errors.push(format!("loadouts[{idx}].evolution_line must be non-empty"));
-        } else if loadouts_by_line
-            .insert(loadout.evolution_line.clone(), idx)
-            .is_some()
-        {
-            errors.push(format!(
-                "duplicate loadout for evolution_line '{}'",
-                loadout.evolution_line
-            ));
-        }
-
-        let elem_idx = element_index(loadout.element);
-        if seen_elements[elem_idx] {
-            errors.push(format!(
-                "duplicate loadout for element '{}'",
-                element_name(loadout.element)
-            ));
+        let pet = if loadout.pet_id.trim().is_empty() {
+            errors.push(format!("loadouts[{idx}].pet_id must be non-empty"));
+            None
         } else {
-            seen_elements[elem_idx] = true;
-        }
-
-        if let Some(&expected_element) = line_to_element.get(&loadout.evolution_line)
-            && expected_element != loadout.element
-        {
-            errors.push(format!(
-                "loadouts[{idx}].element '{}' does not match evolution_line '{}'",
-                element_name(loadout.element),
-                loadout.evolution_line
-            ));
-        }
-
-        if loadout.card_ids.len() != 4 {
-            errors.push(format!(
-                "loadouts[{idx}].card_ids must contain 4 cards, got {}",
-                loadout.card_ids.len()
-            ));
-        }
-
-        let mut unique_cards = HashSet::new();
-        for card_id in &loadout.card_ids {
-            if !unique_cards.insert(card_id.as_str()) {
-                errors.push(format!(
-                    "loadouts[{idx}] contains duplicate card '{card_id}'"
-                ));
+            if loadouts_by_pet
+                .insert(loadout.pet_id.clone(), idx)
+                .is_some()
+            {
+                errors.push(format!("duplicate loadout for pet_id '{}'", loadout.pet_id));
             }
-            if !cards_by_id.contains_key(card_id) {
-                errors.push(format!(
-                    "loadouts[{idx}] references unknown card '{card_id}'"
-                ));
+            match pets_by_id.get(&loadout.pet_id) {
+                Some(&pet_idx) => {
+                    let pet = &pets_file.pets[pet_idx];
+                    if pet.element != loadout.element {
+                        errors.push(format!(
+                            "loadouts[{idx}].element '{}' does not match pet '{}'",
+                            element_name(loadout.element),
+                            pet.id
+                        ));
+                    }
+                    Some(pet)
+                }
+                None => {
+                    errors.push(format!(
+                        "loadouts[{idx}].pet_id references unknown pet '{}'",
+                        loadout.pet_id
+                    ));
+                    None
+                }
+            }
+        };
+
+        match passives_by_id.get(&loadout.passive_id) {
+            Some(&p_idx) => {
+                let passive = &skills_file.passives[p_idx];
+                if let Some(pet) = pet
+                    && passive.element != pet.element
+                {
+                    errors.push(format!(
+                        "loadouts[{idx}].passive_id '{}' element mismatch",
+                        passive.id
+                    ));
+                }
+            }
+            None => errors.push(format!(
+                "loadouts[{idx}] references unknown passive '{}'",
+                loadout.passive_id
+            )),
+        }
+
+        match rage_skills_by_id.get(&loadout.rage_skill_id) {
+            Some(&r_idx) => {
+                let skill = &skills_file.rage_skills[r_idx];
+                if let Some(pet) = pet
+                    && skill.element != pet.element
+                {
+                    errors.push(format!(
+                        "loadouts[{idx}].rage_skill_id '{}' element mismatch",
+                        skill.id
+                    ));
+                }
+            }
+            None => errors.push(format!(
+                "loadouts[{idx}] references unknown rage_skill '{}'",
+                loadout.rage_skill_id
+            )),
+        }
+
+        if let Some(pet) = pet {
+            match (pet.tier, &loadout.ultimate_card_id) {
+                (PetTier::Basic, Some(card_id)) => {
+                    errors.push(format!(
+                        "basic pet '{}' must have ultimate_card_id = null, got '{card_id}'",
+                        pet.id
+                    ));
+                }
+                (PetTier::Basic, None) => {}
+                (tier, None) => {
+                    errors.push(format!(
+                        "tier '{}' pet '{}' requires an ultimate_card_id",
+                        tier.as_str(),
+                        pet.id
+                    ));
+                }
+                (tier, Some(card_id)) => {
+                    if !seen_ultimates.insert(card_id.as_str()) {
+                        errors.push(format!("duplicate ultimate_card_id assignment '{card_id}'"));
+                    }
+                    match cards_by_id.get(card_id) {
+                        Some(&c_idx) => {
+                            let card = &cards_file.cards[c_idx];
+                            if card.element.is_some_and(|el| el != pet.element) {
+                                errors.push(format!(
+                                    "ultimate card '{card_id}' element mismatch with pet '{}'",
+                                    pet.id
+                                ));
+                            }
+                            if card.pet_tier != tier {
+                                errors.push(format!(
+                                    "ultimate card '{card_id}' pet_tier mismatch with pet '{}'",
+                                    pet.id
+                                ));
+                            }
+                        }
+                        None => errors.push(format!(
+                            "loadouts[{idx}] references unknown ultimate_card_id '{card_id}'"
+                        )),
+                    }
+                }
             }
         }
     }
 
-    for line in line_to_element.keys() {
-        if !loadouts_by_line.contains_key(line) {
-            errors.push(format!("missing loadout for evolution_line '{line}'"));
+    for pet in &pets_file.pets {
+        if !loadouts_by_pet.contains_key(&pet.id) {
+            errors.push(format!("missing loadout for pet '{}'", pet.id));
         }
     }
 
-    loadouts_by_line
+    loadouts_by_pet
 }
 
 fn validate_progression(

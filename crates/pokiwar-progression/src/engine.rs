@@ -54,24 +54,26 @@ pub fn build_pve_match_config(
         .owned_pets
         .get(player_pet_id)
         .ok_or_else(|| ProgressionError::PetNotOwned(player_pet_id.to_string()))?;
-    let player_entry = catalog
-        .pet(player_pet_id)
-        .ok_or_else(|| ProgressionError::PetNotFound(player_pet_id.to_string()))?;
-    let enemy_entry = catalog
-        .pet(&stage.enemy_pet_id)
-        .ok_or_else(|| ProgressionError::PetNotFound(stage.enemy_pet_id.clone()))?;
 
     let player_config = catalog.effective_pet_config(player_pet_id, owned_pet.level)?;
     let enemy_config = catalog.effective_pet_config(&stage.enemy_pet_id, stage.enemy_level)?;
-    let player_cards = catalog.loadout_cards_for_line(&player_entry.evolution_line)?;
-    let enemy_cards = catalog.loadout_cards_for_line(&enemy_entry.evolution_line)?;
+    let player_ultimate = catalog.ultimate_card_for_pet(player_pet_id)?;
+    let enemy_ultimate = catalog.ultimate_card_for_pet(&stage.enemy_pet_id)?;
+    let player_rage = catalog.rage_skill_for_pet(player_pet_id)?;
+    let enemy_rage = catalog.rage_skill_for_pet(&stage.enemy_pet_id)?;
+    let player_passive = catalog.passive_for_pet(player_pet_id)?;
+    let enemy_passive = catalog.passive_for_pet(&stage.enemy_pet_id)?;
 
     let mut config = CombatConfig::phase1_fixture();
     config.pets = [player_config, enemy_config];
-    config.side_loadouts = Some([player_cards, enemy_cards]);
+    config.side_loadouts = None;
+    config.side_ultimate_cards = Some([player_ultimate, enemy_ultimate]);
+    config.side_rage_skills = Some([Some(player_rage), Some(enemy_rage)]);
+    config.side_passives = Some([Some(player_passive), Some(enemy_passive)]);
     config.first_actor_override = None;
     config.second_actor_bonus_mana = DEFAULT_SECOND_ACTOR_BONUS_MANA;
     config.second_actor_bonus_shield = DEFAULT_SECOND_ACTOR_BONUS_SHIELD;
+    config.second_actor_bonus_rage = pokiwar_combat_core::DEFAULT_SECOND_ACTOR_BONUS_RAGE;
     Ok(config)
 }
 

@@ -10,9 +10,10 @@ pub mod rng;
 pub use catalog::{
     CampaignRegion, CampaignStage, CampaignsFile, CaptureOrbConfig, CaptureOrbDropEntry,
     CaptureOrbRewards, CardCatalogEntry, CardsFile, DuplicateShardConversion, ElementStoneReward,
-    EvolutionRecipe, LoadoutCatalogEntry, LoadoutsFile, OrbRewardKind, PetCatalogEntry,
-    PetLevelEntry, PetTier, PetsFile, ProgressionCatalog, ProgressionFile, RigArchetype, StageKind,
-    StageRewards, default_catalog_dir, element_name,
+    EvolutionRecipe, LoadoutCatalogEntry, LoadoutsFile, OrbRewardKind, PassiveCatalogEntry,
+    PetCatalogEntry, PetLevelEntry, PetTier, PetsFile, ProgressionCatalog, ProgressionFile,
+    RageSkillCatalogEntry, RigArchetype, SkillsFile, StageKind, StageRewards, default_catalog_dir,
+    element_name,
 };
 pub use engine::{
     build_pve_match_config, evolve_pet, is_stage_unlocked, level_up_pet, open_capture_orb,
