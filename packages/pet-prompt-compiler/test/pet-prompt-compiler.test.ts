@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   FIXED_LEGENDARY_TIERS,
@@ -8,17 +10,21 @@ import {
   ANCHOR_FORMS_BY_SILHOUETTE,
   ANCHOR_FORM_SPECS,
   BODY_PLANS,
+  DEFAULT_TRAIT_REGISTRY,
   EXPRESSION_STYLES,
   POSE_ARCHETYPES,
   SILHOUETTE_ANCHORS,
+  TRAIT_CATEGORIES,
   buildDynamicNegative,
   compilePetPrompts,
   computeWingQuota,
   generateRandomMutation,
   getAnchorFormsForSilhouette,
   mapLegacyBodyPlanToV33,
+  mergeTraitRegistry,
   resolveExpressionStyle,
   resolvePoseArchetype,
+  validateTraitEntry,
   type PetDesignAxes,
   type PetDesignAxesInput,
 } from '../src/index';
@@ -468,5 +474,115 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
     expect(resolveExpressionStyle({ ...BASE_AXES, vibe: 'mischievous_dark' })).toBe(
       'mischievous_smirk',
     );
+  });
+
+  it('validates all 120 built-in traits across 9 categories and matches pet-design-traits.json', () => {
+    expect(TRAIT_CATEGORIES).toHaveLength(9);
+    let totalCount = 0;
+    for (const category of TRAIT_CATEGORIES) {
+      const list = DEFAULT_TRAIT_REGISTRY.categories[category];
+      expect(list.length).toBeGreaterThanOrEqual(8);
+      const seenIds = new Set<string>();
+      for (const entry of list) {
+        const res = validateTraitEntry(entry);
+        expect(res.valid).toBe(true);
+        expect(seenIds.has(entry.id)).toBe(false);
+        seenIds.add(entry.id);
+        totalCount += 1;
+      }
+    }
+    expect(totalCount).toBe(120);
+
+    const jsonPath = path.resolve(
+      __dirname,
+      '../../../assets/style-guide/registries/pet-design-traits.json',
+    );
+    expect(existsSync(jsonPath)).toBe(true);
+    const diskRegistry = JSON.parse(readFileSync(jsonPath, 'utf8'));
+    expect(diskRegistry).toEqual(DEFAULT_TRAIT_REGISTRY);
+  });
+
+  it('compiles compact SD Quad-Cannon X-Arsenal warrior orthogonally without slender 7-head or wing/sword contradictions', () => {
+    const bundle = compilePetPrompts(
+      {
+        element: 'fire',
+        tier: 'mega_s',
+        material: 'mecha',
+        entity_archetype: 'humanoid_avatar',
+        motion_rig: 'floating_hover',
+        cultural_motif: ['cyber_mecha'],
+        composition_geometry: 'asymmetric_dynamic',
+        silhouette_anchor: 'oversized_weapon',
+        vibe: 'fierce_agile',
+        traits: {
+          body_proportion: 'compact_sd_warrior',
+          weapon_system: 'quad_x_cannon_arsenal',
+          back_structure: 'mecha_thruster_backpack',
+          headgear_crest: 'spiky_flame_mane',
+          outfit_armor: 'sleek_mecha_exosuit',
+          palette_mode: 'dual_hot_cold_contrast',
+          pose_trait: 'hover_gunner_salvo',
+          expression_trait: 'masked_glowing_visor',
+          style_subtheme: 'cyber_neon_mecha',
+        },
+        seed: 'Chiến binh SD mecha giáp bạc tóc lửa đỏ điều khiển 4 trọng pháo xếp chữ X cam magma và xanh điện tử.',
+      },
+      {
+        petId: 'fire_x_arsenal_mega_s',
+        petName: 'Chiến Binh Tứ Pháo X',
+        attackStyle: 'ranged',
+      },
+    );
+
+    const concept = bundle.prompts['01_concept.txt'];
+    expect(concept).toContain('2.5-3.5 head sharp-edged anime SD');
+    expect(concept).toContain('four colossal oversized articulated heavy energy cannons/rail-pods');
+    expect(concept).toContain('high-impact dual-polarity color contrast');
+    expect(concept).toContain('NO WINGS');
+    expect(concept).not.toContain('no chibi');
+    expect(concept).not.toContain('6.5-7 head');
+    expect(concept).not.toContain('no handheld sword');
+    expect(bundle.hasWings).toBe(false);
+    expect(bundle.blueprintDraft.pet.design_axes.has_wings).toBe(false);
+    expect(bundle.blueprintDraft.pet.design_axes.traits?.weapon_system).toBe('quad_x_cannon_arsenal');
+    expect(validatePetBlueprintV33(bundle.blueprintDraft)).toEqual({
+      valid: true,
+      errors: [],
+    });
+  });
+
+  it('merges custom AI-learned traits cleanly via traitRegistry without code updates', () => {
+    const customRegistry = mergeTraitRegistry(DEFAULT_TRAIT_REGISTRY, {
+      categories: {
+        weapon_system: [
+          {
+            id: 'tail_mounted_rail_rifle',
+            label: 'Súng Trường Gắn Đuôi Cơ Khí',
+            group: 'Đa vũ khí & Giàn pháo',
+            prompt: 'articulated precision plasma rifle mounted seamlessly onto an armored cybernetic tail',
+          },
+        ],
+      },
+    });
+    const mergedEntry = customRegistry.categories.weapon_system.find(
+      (t) => t.id === 'tail_mounted_rail_rifle',
+    );
+    expect(mergedEntry?.builtin).toBe(false);
+
+    const compiled = compilePetPrompts(
+      {
+        ...BASE_AXES,
+        traits: {
+          body_proportion: 'sleek_quadruped_beast',
+          weapon_system: 'tail_mounted_rail_rifle',
+          back_structure: 'none_clean_silhouette',
+        },
+      },
+      { traitRegistry: customRegistry },
+    );
+    expect(compiled.prompts['01_concept.txt']).toContain(
+      'Weapon & Equipment System (tail_mounted_rail_rifle):',
+    );
+    expect(compiled.hasWings).toBe(false);
   });
 });

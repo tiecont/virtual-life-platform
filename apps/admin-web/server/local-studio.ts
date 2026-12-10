@@ -12,7 +12,17 @@ import {
   type EngineCapabilities,
   type PetBlueprintV32,
 } from '@aetheria/asset-manifest-core';
-import { computeWingQuota, type WingQuotaReport } from '@aetheria/pet-prompt-compiler';
+import {
+  DEFAULT_TRAIT_REGISTRY,
+  TRAIT_CATEGORIES,
+  computeWingQuota,
+  mergeTraitRegistry,
+  validateTraitEntry,
+  type PetTraitRegistry,
+  type TraitCategory,
+  type TraitEntry,
+  type WingQuotaReport,
+} from '@aetheria/pet-prompt-compiler';
 
 // SOP Law 13: Local Studio operates exclusively on local repo workspace files,
 // gitignored .asset-cache/ & assets/runtime/, and Cloudflare R2 intake/bundles.
@@ -629,4 +639,61 @@ export async function runPublishCli(
       }
     });
   });
+}
+
+function traitRegistryPath(repoRoot: string): string {
+  return path.join(repoRoot, 'assets', 'style-guide', 'registries', 'pet-design-traits.json');
+}
+
+export async function readPetTraitRegistry(
+  repoRoot = findRepoRoot(),
+): Promise<PetTraitRegistry> {
+  try {
+    const raw = await readFile(traitRegistryPath(repoRoot), 'utf8');
+    const parsed = JSON.parse(raw) as Partial<{
+      schema_version: string;
+      categories: Partial<Record<TraitCategory, unknown[]>>;
+    }>;
+    return mergeTraitRegistry(DEFAULT_TRAIT_REGISTRY, parsed);
+  } catch {
+    return DEFAULT_TRAIT_REGISTRY;
+  }
+}
+
+export async function upsertPetTrait(
+  category: TraitCategory,
+  rawEntry: unknown,
+  repoRoot = findRepoRoot(),
+): Promise<{ registry: PetTraitRegistry; saved: TraitEntry }> {
+  if (!(TRAIT_CATEGORIES as readonly string[]).includes(category)) {
+    throw new Error(`Invalid trait category "${String(category)}"`);
+  }
+  const validated = validateTraitEntry(rawEntry);
+  if (!validated.valid) {
+    throw new Error(validated.errors.join('; '));
+  }
+
+  const current = await readPetTraitRegistry(repoRoot);
+  const existing = current.categories[category].find((item) => item.id === validated.entry.id);
+  const saved: TraitEntry = {
+    ...validated.entry,
+    builtin: existing?.builtin ?? false,
+  };
+
+  const nextList = existing
+    ? current.categories[category].map((item) => (item.id === saved.id ? saved : item))
+    : [...current.categories[category], saved];
+
+  const nextRegistry: PetTraitRegistry = {
+    schema_version: '1.0.0',
+    categories: {
+      ...current.categories,
+      [category]: nextList,
+    },
+  };
+
+  const filePath = traitRegistryPath(repoRoot);
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await writeFile(filePath, `${JSON.stringify(nextRegistry, null, 2)}\n`, 'utf8');
+  return { registry: nextRegistry, saved };
 }

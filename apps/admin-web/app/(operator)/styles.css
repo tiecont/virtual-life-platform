@@ -1490,6 +1490,168 @@ footer {
   margin-bottom: 10px;
 }
 
+/* ============================================================================
+   Orthogonal Trait Library & Self-Learning Reference Deconstructor (Light Fantasy)
+   ============================================================================ */
+.trait-category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.trait-cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--lf-border-strong);
+  background: var(--lf-surface);
+  color: var(--lf-ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trait-cat-tab:hover {
+  border-color: var(--lf-gold);
+  color: var(--lf-ink);
+}
+
+.trait-cat-tab.has-value {
+  border-color: var(--el-border);
+  background: var(--el-soft);
+  color: var(--el-color);
+}
+
+.trait-cat-tab.selected {
+  border-color: var(--lf-jade);
+  background: var(--lf-jade);
+  color: #ffffff;
+}
+
+.trait-cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(35, 29, 23, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.trait-cat-tab.selected .trait-cat-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.trait-category-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lf-border);
+  background: #faf6ee;
+  margin-bottom: 10px;
+}
+
+.trait-groups-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trait-group-block {
+  padding-top: 2px;
+}
+
+.trait-badge-wing,
+.trait-badge-custom {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.trait-badge-wing {
+  background: #fcebd2;
+  color: #8f4e0e;
+}
+
+.trait-badge-custom {
+  background: #e6f4f1;
+  color: #155c52;
+  border: 1px solid rgba(30, 122, 109, 0.35);
+}
+
+.trait-add-form {
+  margin: 10px 0 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--lf-gold);
+  background: #fffdf7;
+}
+
+.trait-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 0.84rem;
+  color: var(--lf-ink);
+  cursor: pointer;
+}
+
+.trait-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--lf-border);
+}
+
+.trait-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--el-border);
+  background: var(--el-soft);
+  color: var(--lf-ink);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.trait-active-pill:hover {
+  border-color: var(--lf-gold);
+}
+
+.trait-suggested-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trait-suggested-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--lf-gold);
+  background: #fffcf4;
+}
+
 /* Responsive Breakpoints (Zero Overflow down to 320px) */
 @media (max-width: 1180px) {
   .studio-workbench {

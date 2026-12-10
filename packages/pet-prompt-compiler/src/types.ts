@@ -11,6 +11,7 @@ import {
   type PetElement,
   type PetTier,
 } from '@aetheria/asset-manifest-core';
+import type { PetDesignTraitsSelection, PetTraitRegistry } from './traits';
 
 export {
   COMPOSITION_GEOMETRIES,
@@ -141,6 +142,7 @@ export interface PetDesignAxes {
   vibe: VibeTone;
   pose_archetype?: PoseArchetype;
   expression?: ExpressionStyle;
+  traits?: PetDesignTraitsSelection;
   seed: string;
   body_plan?: BodyPlan;
 }
@@ -159,6 +161,7 @@ export interface PetDesignAxesInput {
   vibe: VibeTone;
   pose_archetype?: PoseArchetype;
   expression?: ExpressionStyle;
+  traits?: PetDesignTraitsSelection;
   seed: string;
 }
 
@@ -180,6 +183,7 @@ export interface CompilePetOptions {
   skillName?: string;
   skillDescription?: string;
   nowIso?: string;
+  traitRegistry?: PetTraitRegistry;
 }
 
 export interface CompiledPromptFiles {
@@ -210,6 +214,7 @@ export interface CompiledPromptBundle {
   poseArchetype: PoseArchetype;
   expressionStyle: ExpressionStyle;
   anchorForm: AnchorForm | null;
+  appliedTraits?: PetDesignTraitsSelection;
   motionPreset: string;
   tierBudgetSummary: string;
   elementMaterialBlend: string;

@@ -9,11 +9,16 @@ import {
   type PetBlueprintV33,
 } from '@aetheria/asset-manifest-core';
 import {
+  DEFAULT_TRAIT_REGISTRY,
   generateRandomMutation,
   getAnchorFormsForSilhouette,
   type CompiledPromptBundle,
   type PetDesignAxes,
+  type PetDesignTraitsSelection,
+  type PetTraitRegistry,
   type SilhouetteAnchor,
+  type TraitCategory,
+  type TraitEntry,
 } from '@aetheria/pet-prompt-compiler';
 import { useAdminSession } from '../../../../../operations/modules/shell/presentation/admin-session-context';
 import type { AdminAssetMode } from '../../../../../../server/asset-mode';
@@ -33,7 +38,8 @@ import {
 } from '../helpers/pet-draft';
 
 type DraftAction =
-  | { type: 'SET_AXES'; patch: Partial<PetDesignAxes> }
+  | { type: 'SET_AXES'; patch: Partial<PetDesignAxes>; traitRegistry?: PetTraitRegistry }
+  | { type: 'SET_TRAIT'; category: TraitCategory; traitId: string | undefined; traitRegistry?: PetTraitRegistry }
   | { type: 'SET_META'; patch: Partial<Pick<PetDraftState, 'petId' | 'petName' | 'attackStyle' | 'skillName' | 'skillDescription'>> }
   | { type: 'APPLY_PRESET'; preset: QuickFantasyPreset; wingBlocked: boolean }
   | { type: 'APPLY_MUTATION'; mutation: ReturnType<typeof generateRandomMutation> }
@@ -65,7 +71,7 @@ function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftSta
         nextSeedAutoSynced = false;
         nextActivePresetId = null;
       } else if (state.seedAutoSynced) {
-        nextSeed = buildAutoSyncedSeed(merged);
+        nextSeed = buildAutoSyncedSeed(merged, action.traitRegistry);
       } else if (action.patch.silhouette_anchor !== undefined && state.activePresetId) {
         const preset = FANTASY_PRESETS.find((p) => p.id === state.activePresetId);
         if (preset) {
@@ -81,6 +87,25 @@ function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftSta
         axes: { ...merged, seed: nextSeed },
         seedAutoSynced: nextSeedAutoSynced,
         activePresetId: nextActivePresetId,
+      };
+    }
+    case 'SET_TRAIT': {
+      const nextTraits: PetDesignTraitsSelection = { ...(state.axes.traits ?? {}) };
+      if (action.traitId) {
+        nextTraits[action.category] = action.traitId;
+      } else {
+        delete nextTraits[action.category];
+      }
+      const nextAxes: PetDesignAxes = {
+        ...state.axes,
+        traits: Object.keys(nextTraits).length > 0 ? nextTraits : undefined,
+      };
+      const nextSeed = state.seedAutoSynced
+        ? buildAutoSyncedSeed(nextAxes, action.traitRegistry)
+        : nextAxes.seed;
+      return {
+        ...state,
+        axes: { ...nextAxes, seed: nextSeed },
       };
     }
     case 'SET_META':
@@ -153,6 +178,7 @@ export function usePetWorkspace({
   const [busy, setBusy] = useState(false);
   const [overview, setOverview] = useState<LocalOverviewResult | null>(null);
   const [registries, setRegistries] = useState<EngineCapabilities | null>(null);
+  const [traitRegistry, setTraitRegistry] = useState<PetTraitRegistry>(DEFAULT_TRAIT_REGISTRY);
   const [selectedPetKey, setSelectedPetKey] = useState<string>(initialPetKey ?? '');
   const [blueprint, setBlueprint] = useState<PetBlueprintV33 | null>(null);
   const [draft, dispatch] = useReducer(petDraftReducer, DEFAULT_PET_DRAFT);
@@ -176,12 +202,16 @@ export function usePetWorkspace({
       if (mode !== 'local' || !session) return;
       setBusy(true);
       try {
-        const [ovRes, regRes] = await Promise.all([
+        const [ovRes, regRes, traitRes] = await Promise.all([
           fetch('/api/admin/assets/local-overview', {
             cache: 'no-store',
             credentials: 'same-origin',
           }),
           fetch('/api/admin/assets/registries', {
+            cache: 'no-store',
+            credentials: 'same-origin',
+          }),
+          fetch('/api/admin/pet-studio/traits', {
             cache: 'no-store',
             credentials: 'same-origin',
           }),
@@ -191,6 +221,9 @@ export function usePetWorkspace({
         setOverview(ovJson);
         if (regRes.ok) {
           setRegistries((await regRes.json()) as EngineCapabilities);
+        }
+        if (traitRes.ok) {
+          setTraitRegistry((await traitRes.json()) as PetTraitRegistry);
         }
 
         const pets = ovJson.assets.filter((a) => a.asset_type === 'pet');
@@ -235,14 +268,64 @@ export function usePetWorkspace({
 
   // Bug 2 Fix: Single compilation source with surfaced errors, real timestamps, and exact signature validation.
   const draftSignature = useMemo(() => getDraftSignature(draft), [draft]);
-  const compileResult = useMemo(() => compileDraftSafe(draft), [draft]);
+  const compileResult = useMemo(
+    () => compileDraftSafe(draft, undefined, traitRegistry),
+    [draft, traitRegistry],
+  );
   const displayedCompiled =
     apiVerification?.signature === draftSignature ? apiVerification.bundle : compileResult.bundle;
   const compileError = compileResult.error;
 
-  const updateAxes = useCallback((patch: Partial<PetDesignAxes>) => {
-    dispatch({ type: 'SET_AXES', patch });
-  }, []);
+  const updateAxes = useCallback(
+    (patch: Partial<PetDesignAxes>) => {
+      dispatch({ type: 'SET_AXES', patch, traitRegistry });
+    },
+    [traitRegistry],
+  );
+
+  const updateTrait = useCallback(
+    (category: TraitCategory, traitId: string | undefined) => {
+      dispatch({ type: 'SET_TRAIT', category, traitId, traitRegistry });
+    },
+    [traitRegistry],
+  );
+
+  const saveCustomTrait = useCallback(
+    async (category: TraitCategory, entry: TraitEntry): Promise<boolean> => {
+      if (!session) return false;
+      setBusy(true);
+      try {
+        const res = await fetch('/api/admin/pet-studio/traits', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'content-type': 'application/json',
+            'x-csrf-token': session.csrfToken,
+          },
+          body: JSON.stringify({ category, trait: entry }),
+        });
+        const data = (await res.json()) as {
+          ok?: boolean;
+          saved?: TraitEntry;
+          registry?: PetTraitRegistry;
+          message?: string;
+        };
+        if (!res.ok || !data.registry || !data.saved) {
+          throw new Error(data.message ?? 'Không thể lưu Trait mới vào Registry');
+        }
+        setTraitRegistry(data.registry);
+        dispatch({ type: 'SET_TRAIT', category, traitId: data.saved.id, traitRegistry: data.registry });
+        setNotice(`Đã lưu & áp dụng Trait "${data.saved.label}" (${data.saved.id}) vào pet-design-traits.json.`);
+        return true;
+      } catch (err) {
+        setNotice(err instanceof Error ? err.message : 'Lưu Trait mới thất bại');
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    },
+    [session, setNotice],
+  );
 
   const applyPreset = useCallback(
     (preset: QuickFantasyPreset) => {
@@ -293,10 +376,10 @@ export function usePetWorkspace({
 
   const handleRandomMutation = useCallback(() => {
     const ratio = overview?.wing_quota?.ratioPercent ?? 0;
-    const mutation = generateRandomMutation(ratio);
+    const mutation = generateRandomMutation(ratio, Math.random, traitRegistry);
     dispatch({ type: 'APPLY_MUTATION', mutation });
     setNotice(`Đột biến ngẫu nhiên: ${mutation.mutationRationale}`);
-  }, [overview?.wing_quota?.ratioPercent, setNotice]);
+  }, [overview?.wing_quota?.ratioPercent, setNotice, traitRegistry]);
 
   // Switching pets uses in-memory `localPets` directly — zero extra network fetches.
   const selectExistingPet = useCallback(
@@ -598,6 +681,7 @@ export function usePetWorkspace({
     setBusy,
     overview,
     registries,
+    traitRegistry,
     localPets,
     selectedPetKey,
     selectedPetSummary,
@@ -609,6 +693,8 @@ export function usePetWorkspace({
     buildLogs,
     dispatch,
     updateAxes,
+    updateTrait,
+    saveCustomTrait,
     applyPreset,
     toggleCulturalMotif,
     handleRandomMutation,

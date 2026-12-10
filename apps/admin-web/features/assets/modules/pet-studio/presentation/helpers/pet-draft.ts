@@ -5,6 +5,7 @@ import {
   BODY_PLANS,
   COMPOSITION_GEOMETRY_SPECS,
   CULTURAL_MOTIF_SPECS,
+  DEFAULT_TRAIT_REGISTRY,
   DESIGN_MATERIALS,
   ELEMENT_SPECS,
   ENTITY_ARCHETYPE_SPECS,
@@ -15,8 +16,10 @@ import {
   POSE_ARCHETYPE_SPECS,
   SILHOUETTE_ANCHOR_SPECS,
   SILHOUETTE_ANCHORS,
+  TRAIT_CATEGORIES,
   VIBE_TONES,
   compilePetPrompts,
+  findTrait,
   getAnchorFormsForSilhouette,
   normalizePetDesignAxes,
   type BodyPlan,
@@ -24,6 +27,8 @@ import {
   type DesignMaterial,
   type ExpressionStyle,
   type PetDesignAxes,
+  type PetDesignTraitsSelection,
+  type PetTraitRegistry,
   type PoseArchetype,
   type SilhouetteAnchor,
   type VibeTone,
@@ -93,6 +98,18 @@ export function hydratePetDraftFromBlueprint(
       ? rawAnchorForm
       : undefined;
 
+  const rawTraits = rawAxes.traits;
+  const parsedTraits: PetDesignTraitsSelection = {};
+  if (rawTraits && typeof rawTraits === 'object' && !Array.isArray(rawTraits)) {
+    const traitObj = rawTraits as Record<string, unknown>;
+    for (const category of TRAIT_CATEGORIES) {
+      const candidate = traitObj[category];
+      if (typeof candidate === 'string' && candidate.trim()) {
+        parsedTraits[category] = candidate.trim().toLowerCase();
+      }
+    }
+  }
+
   const normalizedAxes = normalizePetDesignAxes({
     element: blueprint.pet.design_axes.element,
     tier: blueprint.pet.design_axes.tier,
@@ -108,6 +125,7 @@ export function hydratePetDraftFromBlueprint(
     vibe: narrowEnum<VibeTone>(rawAxes.vibe, VIBE_TONES, 'fierce_agile'),
     pose_archetype: narrowOptionalEnum<PoseArchetype>(rawAxes.pose_archetype, POSE_ARCHETYPES),
     expression: narrowOptionalEnum<ExpressionStyle>(rawAxes.expression, EXPRESSION_STYLES),
+    ...(Object.keys(parsedTraits).length > 0 ? { traits: parsedTraits } : {}),
     seed: blueprint.pet.design_axes.seed,
   });
 
@@ -132,14 +150,22 @@ export function hydratePetDraftFromBlueprint(
   };
 }
 
-export function buildAutoSyncedSeed(nextAxes: PetDesignAxes): string {
+export function buildAutoSyncedSeed(
+  nextAxes: PetDesignAxes,
+  traitRegistry: PetTraitRegistry = DEFAULT_TRAIT_REGISTRY,
+): string {
   const archetypeLabel = ENTITY_ARCHETYPE_SPECS[nextAxes.entity_archetype].label;
   const motifLabels = nextAxes.cultural_motif
     .map((m) => CULTURAL_MOTIF_SPECS[m].label)
     .join(' × ');
-  const anchorLabel = nextAxes.anchor_form
-    ? ANCHOR_FORM_SPECS[nextAxes.anchor_form].label
-    : SILHOUETTE_ANCHOR_SPECS[nextAxes.silhouette_anchor].label;
+  const backTrait = findTrait(traitRegistry, 'back_structure', nextAxes.traits?.back_structure);
+  const weaponTrait = findTrait(traitRegistry, 'weapon_system', nextAxes.traits?.weapon_system);
+  const propTrait = findTrait(traitRegistry, 'body_proportion', nextAxes.traits?.body_proportion);
+  const anchorLabel =
+    backTrait?.label ??
+    (nextAxes.anchor_form
+      ? ANCHOR_FORM_SPECS[nextAxes.anchor_form].label
+      : SILHOUETTE_ANCHOR_SPECS[nextAxes.silhouette_anchor].label);
   const compositionLabel = COMPOSITION_GEOMETRY_SPECS[nextAxes.composition_geometry].label;
   const poseText = nextAxes.pose_archetype
     ? `, dáng ${POSE_ARCHETYPE_SPECS[nextAxes.pose_archetype].label}`
@@ -147,9 +173,10 @@ export function buildAutoSyncedSeed(nextAxes: PetDesignAxes): string {
   const expressionText = nextAxes.expression
     ? `, biểu cảm ${EXPRESSION_SPECS[nextAxes.expression].label}`
     : '';
+  const weaponText = weaponTrait ? `, trang bị ${weaponTrait.label}` : '';
   const elementLabel = ELEMENT_SPECS[nextAxes.element].label;
   const materialLabel = MATERIAL_SPECS[nextAxes.material].label;
-  return `Thực thể hệ ${elementLabel} thuộc nhóm ${archetypeLabel} (${materialLabel})${poseText}${expressionText}, phối phong cách ${motifLabels}, bố cục ${compositionLabel} và hình thái ${anchorLabel}.`;
+  return `Thực thể hệ ${elementLabel} thuộc nhóm ${propTrait?.label ?? archetypeLabel} (${materialLabel})${weaponText}${poseText}${expressionText}, phối phong cách ${motifLabels}, bố cục ${compositionLabel} và hình thái ${anchorLabel}.`;
 }
 
 export function getDraftSignature(draft: PetDraftState): string {
@@ -170,6 +197,7 @@ export function getDraftSignature(draft: PetDraftState): string {
 export function compileDraftSafe(
   draft: PetDraftState,
   nowIso?: string,
+  traitRegistry?: PetTraitRegistry,
 ): { bundle: CompiledPromptBundle | null; error: string | null } {
   try {
     const bundle = compilePetPrompts(draft.axes, {
@@ -179,6 +207,7 @@ export function compileDraftSafe(
       skillName: draft.skillName.trim() || undefined,
       skillDescription: draft.skillDescription.trim() || undefined,
       nowIso: nowIso ?? new Date().toISOString(),
+      ...(traitRegistry ? { traitRegistry } : {}),
     });
     return { bundle, error: null };
   } catch (err) {

@@ -643,3 +643,16 @@ Yêu cầu bắt buộc:
 12. **Bảo tồn Dữ liệu Gốc & Bất Biến Phiên Bản trên R2:** Tuyệt đối không commit file ảnh/âm thanh nhị phân vào Git repo (chỉ lưu r2\_key \+ sha256 trong JSON); không xóa dữ liệu raw trên R2 intake/; tuyệt đối không ghi đè thư mục bundles/\<type\>/\<key\>/\<version\>/ đã publish — mọi sửa đổi bắt buộc tạo version mới.  
 13. **Cô Lập Môi Trường Local và Production (2-Stage Promotion):** Môi trường Local chỉ được phép Publish Bundle lên R2 bundles/ kèm manifest.json, tuyệt đối không kết nối hay ghi trực tiếp vào PostgreSQL Production. Mọi hành động Release / Rollback vào Production DB chỉ thực thi qua Production Admin Portal.  
 14. **Bắt Buộc Vượt Qua Compatibility Gate & Transaction Nguyên Tử Trước Khi Serve:** Production Admin Portal phải chặn cứng (khóa nút Release) nếu bản code Production hiện tại thiếu bất kỳ năng lực nào trong required\_capabilities hoặc thiếu asset\_dependencies chưa được release (trừ khi nằm chung Batch Release). Mọi lệnh Release/Rollback phải chạy trong 1 PostgreSQL transaction nguyên tử và tăng catalog\_version \+ làm mới Redis cache ngay sau commit.
+
+## **6.4. Data-Driven Pet Trait Registry v1.0 & Cơ Chế Tự Học Từ Ảnh Mẫu (SOP v3.3+)**
+
+Để mở rộng đa dạng ngoại hình, tỷ lệ thân (ví dụ: chiến binh SD 2.5–3.5 đầu so với tiên linh 6.5–7 đầu) và hệ thống đa vũ khí (giàn 4 trọng pháo chữ X, trận vạn kiếm, kho binh khí...) **mà không phải sửa code TypeScript mỗi lần có dạng mới**:
+
+- **Registry Dữ Liệu Rạch Ròi (`assets/style-guide/registries/pet-design-traits.json`):** Khai báo **120 Trait tích hợp sẵn chia thành 9 nhóm độc lập** (`body_proportion`, `weapon_system`, `back_structure`, `headgear_crest`, `outfit_armor`, `palette_mode`, `pose_trait`, `expression_trait`, `style_subtheme`).
+- **Biên Dịch Độc Lập Trục (`@aetheria/pet-prompt-compiler`):**
+  - Mỗi Trait chỉ mô tả đúng phần của mình (1–2 câu chuẩn), không rò rỉ chi tiết chéo giữa các trục.
+  - Cờ `hasWings` trên `back_structure` điều khiển trực tiếp SOP Law 4 (`NO WINGS` và `Wing Quota <= 25%`), tách biệt hoàn toàn vũ khí sau lưng (`mecha_thruster_backpack` + `quad_x_cannon_arsenal`) khỏi cánh.
+  - Cờ `compactScale: true` (trên `compact_sd_warrior` / `starter_critter_chibi`) cho phép chiến binh SD giữ tỷ lệ nhỏ gọn sắc cạnh mà không bị ép dáng 6.5–7 đầu hay bị cấm nhầm bởi `no chibi`.
+- **API & UI Mở Rộng Tự Học Trên Pet Studio (Local Mode Only):**
+  - `GET/POST /api/admin/pet-studio/traits` (guarded by `assertLocalAssetMode` + `requireOperatorAuth` + CSRF) đọc và lưu Trait mới thẳng vào `pet-design-traits.json`.
+  - Widget **Bóc Tách Từ Ảnh Mẫu (`/api/admin/pet-studio/deconstruct-reference`)** tự map ảnh tham khảo vào cả 9 nhóm Trait hiện có và đề xuất thêm `suggestedNewTraits` (kèm nút **Lưu & Áp Dụng Trait** một chạm) nếu gặp hình thái/vũ khí chưa từng có trong từ điển.

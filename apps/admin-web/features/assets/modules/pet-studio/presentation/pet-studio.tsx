@@ -34,6 +34,7 @@ export default function PetStudio({
     busy,
     overview,
     registries,
+    traitRegistry,
     localPets,
     selectedPetKey,
     selectedPetSummary,
@@ -155,10 +156,13 @@ export default function PetStudio({
             <ConceptTab
               busy={busy}
               wingRatioPercent={wingRatioPercent}
+              traitRegistry={traitRegistry}
               draft={draft}
               displayedCompiled={displayedCompiled}
               compileError={compileError}
               onUpdateAxes={workspace.updateAxes}
+              onSelectTrait={workspace.updateTrait}
+              onSaveCustomTrait={workspace.saveCustomTrait}
               onUpdateMeta={(patch) => workspace.dispatch({ type: 'SET_META', patch })}
               onToggleMotif={workspace.toggleCulturalMotif}
               onApplyPreset={workspace.applyPreset}

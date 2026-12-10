@@ -13,42 +13,65 @@ import {
   type PetTier,
 } from '@aetheria/asset-manifest-core';
 import {
+  DEFAULT_TRAIT_REGISTRY,
   DESIGN_MATERIALS,
   SILHOUETTE_ANCHORS,
+  TRAIT_CATEGORIES,
   VIBE_TONES,
+  findTrait,
+  validateTraitEntry,
   type DesignMaterial,
   type PetDesignAxes,
+  type PetDesignTraitsSelection,
+  type PetTraitRegistry,
   type SilhouetteAnchor,
+  type SuggestedNewTrait,
+  type TraitCategory,
   type VibeTone,
 } from '@aetheria/pet-prompt-compiler';
 
 const ALLOWED_IMAGE_MIME = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
-export const DECONSTRUCTOR_SYSTEM_PROMPT = [
-  'You are a Senior Fantasy Creature Art Director extracting ABSTRACT DESIGN GRAMMAR for Aetheria: Soulbound (Pokiwar 2D Flash Vector style).',
-  'STRICT INTELLECTUAL PROPERTY & ANTI-COPY RULE:',
-  '- Analyze ONLY abstract visual architecture: silhouette balance, structural proportions, composition geometry, surface material contrast, color/element temperature, cultural motif grammar, and motion physics.',
-  '- NEVER name, reference, imitate, or reproduce any copyrighted character, franchise, IP, exact costume, signature face, or recognizable trademarked weapon from the uploaded image.',
-  '- Reimagine and synthesize the extracted grammar into a 100% ORIGINAL Pokiwar monster/spirit concept `seed` compatible with 2D Flash Vector Gradient DNA.',
-  'Return strictly a valid JSON object matching this exact schema:',
-  '{',
-  `  "element": one of [${PET_ELEMENTS.join(', ')}],`,
-  `  "tier": one of [${ALL_PET_TIERS.join(', ')}],`,
-  `  "material": one of [${DESIGN_MATERIALS.join(', ')}],`,
-  `  "entity_archetype": one of [${ENTITY_ARCHETYPES.join(', ')}],`,
-  `  "motion_rig": one of [${MOTION_RIGS.join(', ')}],`,
-  `  "cultural_motif": array of 1 to 2 unique items from [${CULTURAL_MOTIFS.join(', ')}],`,
-  `  "composition_geometry": one of [${COMPOSITION_GEOMETRIES.join(', ')}],`,
-  `  "silhouette_anchor": one of [${SILHOUETTE_ANCHORS.join(', ')}],`,
-  `  "vibe": one of [${VIBE_TONES.join(', ')}],`,
-  '  "attack_style": "melee" | "ranged",',
-  '  "suggested_pet_id": lowercase snake_case slug matching ^[a-z0-9][a-z0-9_-]{1,48}$,',
-  '  "suggested_pet_name": concise original Vietnamese creature/relic title,',
-  '  "seed": concise 1-2 sentence original concept description emphasizing geometry, surface contrast, and asymmetry without mentioning any existing IP,',
-  '  "analysis_notes": short bullet summary of extracted proportions, lighting, and motif structure',
-  '}',
-].join('\n');
+export function buildDeconstructorSystemPrompt(
+  registry: PetTraitRegistry = DEFAULT_TRAIT_REGISTRY,
+): string {
+  const traitSchemaLines = TRAIT_CATEGORIES.map((category) => {
+    const ids = registry.categories[category].map((t) => t.id);
+    return `    "${category}": one of [${ids.join(', ')}]`;
+  });
+
+  return [
+    'You are a Senior Fantasy Creature Art Director extracting ABSTRACT DESIGN GRAMMAR for Aetheria: Soulbound (Pokiwar 2D Flash Vector style).',
+    'STRICT INTELLECTUAL PROPERTY & ANTI-COPY RULE:',
+    '- Analyze ONLY abstract visual architecture: silhouette balance, structural proportions (including compact SD 2.5-3.5 head vs slender 6.5-7 head), weapon rigs (single greatblade, dual cannons, quad X-arsenal, etc.), composition geometry, surface material contrast, color/element temperature, cultural motif grammar, and motion physics.',
+    '- NEVER name, reference, imitate, or reproduce any copyrighted character, franchise, IP, exact costume, signature face, or recognizable trademarked weapon from the uploaded image.',
+    '- Reimagine and synthesize the extracted grammar into a 100% ORIGINAL Pokiwar monster/spirit concept `seed` compatible with 2D Flash Vector Gradient DNA.',
+    'Return strictly a valid JSON object matching this exact schema:',
+    '{',
+    `  "element": one of [${PET_ELEMENTS.join(', ')}],`,
+    `  "tier": one of [${ALL_PET_TIERS.join(', ')}],`,
+    `  "material": one of [${DESIGN_MATERIALS.join(', ')}],`,
+    `  "entity_archetype": one of [${ENTITY_ARCHETYPES.join(', ')}],`,
+    `  "motion_rig": one of [${MOTION_RIGS.join(', ')}],`,
+    `  "cultural_motif": array of 1 to 2 unique items from [${CULTURAL_MOTIFS.join(', ')}],`,
+    `  "composition_geometry": one of [${COMPOSITION_GEOMETRIES.join(', ')}],`,
+    `  "silhouette_anchor": one of [${SILHOUETTE_ANCHORS.join(', ')}],`,
+    `  "vibe": one of [${VIBE_TONES.join(', ')}],`,
+    '  "traits": {',
+    ...traitSchemaLines,
+    '  },',
+    '  "suggested_new_traits": optional array (max 3) of ONLY genuinely novel abstract archetypes/weapon/back traits NOT already covered above, each object: { "category": one of 9 categories, "id": "snake_case_slug", "label": "Short Vietnamese label", "group": "Vietnamese group", "prompt": "concise orthogonal English visual phrase", "hasWings": boolean (optional), "compactScale": boolean (optional) },',
+    '  "attack_style": "melee" | "ranged",',
+    '  "suggested_pet_id": lowercase snake_case slug matching ^[a-z0-9][a-z0-9_-]{1,48}$,',
+    '  "suggested_pet_name": concise original Vietnamese creature/relic title,',
+    '  "seed": concise 1-2 sentence original concept description emphasizing geometry, surface contrast, and asymmetry without mentioning any existing IP,',
+    '  "analysis_notes": short bullet summary of extracted proportions, lighting, and motif structure',
+    '}',
+  ].join('\n');
+}
+
+export const DECONSTRUCTOR_SYSTEM_PROMPT = buildDeconstructorSystemPrompt(DEFAULT_TRAIT_REGISTRY);
 
 export interface DeconstructReferenceInput {
   imageBase64?: unknown;
@@ -68,6 +91,7 @@ export type DeconstructReferenceResult =
       suggestedPetName: string;
       analysisNotes: string;
       ipSafetyNotice: string;
+      suggestedNewTraits?: SuggestedNewTrait[];
     }
   | {
       ok: false;
@@ -125,12 +149,14 @@ function extractJsonPayload(rawText: string): Record<string, unknown> {
 function sanitizeParsedOutput(
   parsed: Record<string, unknown>,
   currentWingRatioRaw: unknown,
+  registry: PetTraitRegistry = DEFAULT_TRAIT_REGISTRY,
 ): {
   axes: PetDesignAxes;
   attackStyle: 'melee' | 'ranged';
   suggestedPetId: string;
   suggestedPetName: string;
   analysisNotes: string;
+  suggestedNewTraits: SuggestedNewTrait[];
 } {
   const element = pickEnum<PetElement>(parsed.element, PET_ELEMENTS, 'light');
   const tier = pickEnum<PetTier>(parsed.tier, ALL_PET_TIERS, 'S');
@@ -187,6 +213,47 @@ function sanitizeParsedOutput(
     wingNote = ' [Wing Quota >= 25%: tự động chuyển winged_majesty -> orbiting_relics]';
   }
 
+  const traits: PetDesignTraitsSelection = {};
+  if (parsed.traits && typeof parsed.traits === 'object' && !Array.isArray(parsed.traits)) {
+    const rawTraits = parsed.traits as Record<string, unknown>;
+    for (const category of TRAIT_CATEGORIES) {
+      const candidate = rawTraits[category];
+      if (typeof candidate === 'string') {
+        const found = findTrait(registry, category, candidate.trim().toLowerCase());
+        if (found) {
+          traits[category] = found.id;
+        }
+      }
+    }
+  }
+  const backTrait = findTrait(registry, 'back_structure', traits.back_structure);
+  if (backTrait?.hasWings && effectiveRatioPercent >= 25) {
+    traits.back_structure = 'none_clean_silhouette';
+    if (!wingNote) {
+      wingNote = ' [Wing Quota >= 25%: tự động bỏ cánh trên back_structure]';
+    }
+  }
+
+  const suggestedNewTraits: SuggestedNewTrait[] = [];
+  if (Array.isArray(parsed.suggested_new_traits)) {
+    for (const item of parsed.suggested_new_traits.slice(0, 3)) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      const rawItem = item as Record<string, unknown>;
+      const cat = typeof rawItem.category === 'string' ? rawItem.category : '';
+      if (!(TRAIT_CATEGORIES as readonly string[]).includes(cat)) continue;
+      const category = cat as TraitCategory;
+      const validated = validateTraitEntry(rawItem);
+      if (!validated.valid) continue;
+      if (findTrait(registry, category, validated.entry.id)) continue;
+      if (validated.entry.hasWings && effectiveRatioPercent >= 25) continue;
+      suggestedNewTraits.push({
+        ...validated.entry,
+        builtin: false,
+        category,
+      });
+    }
+  }
+
   const seed =
     typeof parsed.seed === 'string' && parsed.seed.trim().length > 0
       ? parsed.seed.trim()
@@ -225,12 +292,14 @@ function sanitizeParsedOutput(
       composition_geometry,
       silhouette_anchor,
       vibe,
+      ...(Object.keys(traits).length > 0 ? { traits } : {}),
       seed,
     },
     attackStyle,
     suggestedPetId,
     suggestedPetName,
     analysisNotes,
+    suggestedNewTraits,
   };
 }
 
@@ -238,6 +307,7 @@ export async function deconstructReferenceImage(
   input: DeconstructReferenceInput,
   env: Readonly<Record<string, string | undefined>> = process.env,
   fetchImpl: typeof fetch = fetch,
+  traitRegistry: PetTraitRegistry = DEFAULT_TRAIT_REGISTRY,
 ): Promise<DeconstructReferenceResult> {
   if (typeof input.imageBase64 !== 'string' || input.imageBase64.trim().length === 0) {
     return {
@@ -289,6 +359,8 @@ export async function deconstructReferenceImage(
       ? `Additional Creative Director constraint: ${input.hint.trim()}`
       : 'Synthesize an original Pokiwar creature/relic blueprint honoring abstract structural balance without copying any original IP.';
 
+  const systemPrompt = buildDeconstructorSystemPrompt(traitRegistry);
+
   try {
     let rawResponseText = '';
     let provider: 'gemini' | 'openai';
@@ -304,7 +376,7 @@ export async function deconstructReferenceImage(
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: DECONSTRUCTOR_SYSTEM_PROMPT }] },
+          systemInstruction: { parts: [{ text: systemPrompt }] },
           contents: [
             {
               role: 'user',
@@ -348,7 +420,7 @@ export async function deconstructReferenceImage(
           temperature: 0.7,
           response_format: { type: 'json_object' },
           messages: [
-            { role: 'system', content: DECONSTRUCTOR_SYSTEM_PROMPT },
+            { role: 'system', content: systemPrompt },
             {
               role: 'user',
               content: [
@@ -380,7 +452,7 @@ export async function deconstructReferenceImage(
     }
 
     const parsed = extractJsonPayload(rawResponseText);
-    const sanitized = sanitizeParsedOutput(parsed, input.currentWingRatio);
+    const sanitized = sanitizeParsedOutput(parsed, input.currentWingRatio, traitRegistry);
 
     return {
       ok: true,
