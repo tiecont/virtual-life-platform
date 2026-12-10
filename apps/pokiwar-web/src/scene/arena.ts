@@ -11,10 +11,15 @@ export function animate(duration: number, draw: (progress: number) => void): Pro
     return Promise.resolve()
   }
   const started = performance.now()
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const tick = (now: number) => {
       const progress = Math.max(0, Math.min(1, (now - started) / duration))
-      draw(progress)
+      try {
+        draw(progress)
+      } catch (error) {
+        reject(error)
+        return
+      }
       if (progress === 1) resolve()
       else requestAnimationFrame(tick)
     }

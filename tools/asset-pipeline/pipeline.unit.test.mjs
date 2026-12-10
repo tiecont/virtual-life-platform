@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import sharp from 'sharp';
 import { validateAssetManifest } from '../../packages/asset-manifest-core/dist/index.js';
 import { buildNonPetAsset } from './build-asset.mjs';
 import { publishBundle } from './publish-bundle.mjs';
@@ -13,7 +14,7 @@ import { buildPetLocal } from '../pet-pipeline/build-pet.mjs';
 test('asset-pipeline & pet-pipeline enforce SHA-256 sync, Fail-Fast QA, and immutable manifest generation', async () => {
   const tempRoot = await mkdtemp(path.join(tmpdir(), 'pokiwar-pipeline-test-'));
   try {
-    const sampleRaw = Buffer.from('FAKE_PNG_CONTENT_V32');
+    const sampleRaw = await sharp({ create: { width: 16, height: 8, channels: 4, background: '#E4653840' } }).png().toBuffer();
     const sampleSha = createHash('sha256').update(sampleRaw).digest('hex');
 
     await mkdir(path.join(tempRoot, 'assets', 'style-guide', 'registries'), { recursive: true });
@@ -77,7 +78,7 @@ test('asset-pipeline & pet-pipeline enforce SHA-256 sync, Fail-Fast QA, and immu
     assert.equal(fetches, 1);
 
     // 2. build-asset + publish-bundle (--dry-run) produce valid immutable manifest v3.2
-    await buildNonPetAsset({ assetType: 'vfx', assetKey: 'vfx_test_slash', rootDir: tempRoot });
+    await buildNonPetAsset({ assetType: 'vfx', assetKey: 'vfx_test_slash', rootDir: tempRoot, atlas: true });
     const pubVfx = await publishBundle({
       assetType: 'vfx',
       assetKey: 'vfx_test_slash',
@@ -86,6 +87,8 @@ test('asset-pipeline & pet-pipeline enforce SHA-256 sync, Fail-Fast QA, and immu
     });
     assert.match(pubVfx.version, /^v1\.0\.0-[a-f0-9]{8}$/);
     assert.deepEqual(validateAssetManifest(pubVfx.manifest), { valid: true, errors: [] });
+    assert.deepEqual(pubVfx.manifest.files.map(({ path }) => path),
+      ['atlas.json', 'atlas.png', 'atlas.webp', 'atlas.webp.json', 'runtime_meta.json', 'slash.png', 'slash.webp']);
 
     // 3. Pet pipeline fails fast on invalid blueprint (spawn / evolvable S+)
     await mkdir(path.join(tempRoot, 'assets', 'intake', 'pet', 'mantis_test'), { recursive: true });
@@ -188,15 +191,26 @@ test('asset-pipeline & pet-pipeline enforce SHA-256 sync, Fail-Fast QA, and immu
       }),
     );
 
+    const cachedCore = path.join(tempRoot, '.asset-cache', 'intake', 'pet', 'solar_relic_v33');
+    await mkdir(cachedCore, { recursive: true });
+    await writeFile(path.join(cachedCore, 'core.png'), sampleRaw);
     const buildV33 = await buildPetLocal({
       petKey: 'solar_relic_v33',
       rootDir: tempRoot,
       skipSync: true,
-      allowMissingRaw: true,
       runSim: async () => {},
       log: () => {},
     });
     assert.equal(buildV33.runtimeMeta.motion_rig, 'radiant_emblem');
+    for (const [stem, size] of [['sprite', 512], ['portrait_128', 128], ['silhouette', 200]]) {
+      for (const ext of ['png', 'webp']) {
+        const image = await sharp(path.join(buildV33.runtimeDir, stem + '.' + ext)).metadata();
+        assert.equal(image.width, size);
+        assert.equal(image.height, size / 2);
+        assert.equal(image.hasAlpha, true);
+      }
+    }
+    assert.deepEqual(await readFile(path.join(cachedCore, 'core.png')), sampleRaw);
     const pubV33 = await publishBundle({
       assetType: 'pet',
       assetKey: 'solar_relic_v33',

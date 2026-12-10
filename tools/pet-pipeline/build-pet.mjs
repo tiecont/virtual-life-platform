@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validatePetBlueprintV33 } from '../../packages/asset-manifest-core/dist/index.js';
+import { withImageSource, writeImageVariants } from '../asset-pipeline/images.mjs';
 import { syncIntake } from '../asset-pipeline/sync-intake.mjs';
 
 function hasBinary(cmd) {
@@ -25,6 +26,7 @@ export async function buildPetLocal({
   rootDir = process.cwd(),
   skipSync = false,
   allowMissingRaw = false,
+  removeBg = false,
   simMatches = 20,
   runSim,
   log = (line) => console.log(line),
@@ -34,6 +36,8 @@ export async function buildPetLocal({
   const registryPath = path.join(rootDir, 'assets', 'style-guide', 'registries', 'capabilities.json');
   const runtimeDir = path.join(rootDir, 'assets', 'runtime', 'pet', petKey);
   await mkdir(runtimeDir, { recursive: true });
+  const qaPath = path.join(runtimeDir, 'qa_report.json');
+  await rm(qaPath, { force: true });
 
   // Step 0: sync-intake
   if (!skipSync) {
@@ -85,14 +89,21 @@ export async function buildPetLocal({
     );
   }
 
-  for (const spriteName of ['sprite.webp', 'portrait_128.webp', 'silhouette.webp']) {
-    const outPath = path.join(runtimeDir, spriteName);
-    if (hasCachedCore) {
-      await copyFile(cachedCore, outPath);
-    } else {
-      await writeFile(outPath, Buffer.from(`POKIWAR_RUNTIME_PLACEHOLDER:${petKey}:${spriteName}`));
+  const sprites = [['sprite', 512], ['portrait_128', 128], ['silhouette', 200]];
+  if (hasCachedCore) {
+    await withImageSource(cachedCore, removeBg, async (source) => {
+      for (const [stem, size] of sprites) {
+        const files = await writeImageVariants(source, path.join(runtimeDir, stem), size);
+        runtimeFiles.push(...files.map((file) => path.basename(file)));
+      }
+    }, log);
+  } else {
+    // Preserve the explicit local preview placeholder path.
+    for (const [stem] of sprites) {
+      const file = stem + '.webp';
+      await writeFile(path.join(runtimeDir, file), 'POKIWAR_RUNTIME_PLACEHOLDER:' + petKey + ':' + file);
+      runtimeFiles.push(file);
     }
-    runtimeFiles.push(spriteName);
   }
 
   // Step 4: process-audio (-14 LUFS check/normalize + fallback)
@@ -180,7 +191,7 @@ export async function buildPetLocal({
     metadata_sha256: digest,
     checked_at: new Date().toISOString(),
   };
-  await writeFile(path.join(runtimeDir, 'qa_report.json'), `${JSON.stringify(qaReport, null, 2)}\n`);
+  await writeFile(qaPath, `${JSON.stringify(qaReport, null, 2)}\n`);
 
   log(`[DONE] Built assets/runtime/pet/${petKey} cleanly (${qaReport.runtime_files.length} files, 0 crashes).`);
   return { runtimeDir, runtimeMeta, qaReport };
@@ -198,9 +209,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const simMatches = Number(arg('sim-matches') ?? '20');
   if (!petKey) {
     console.error(
-      'Usage: node tools/pet-pipeline/build-pet.mjs --key <pet_id> [--skip-sync] [--sim-matches 20]',
+      'Usage: node tools/pet-pipeline/build-pet.mjs --key <pet_id> [--skip-sync] [--sim-matches 20] [--remove-bg]',
     );
     process.exit(2);
   }
-  await buildPetLocal({ petKey, skipSync, allowMissingRaw, simMatches });
+  await buildPetLocal({ petKey, skipSync, allowMissingRaw, simMatches, removeBg: process.argv.includes('--remove-bg') });
 }

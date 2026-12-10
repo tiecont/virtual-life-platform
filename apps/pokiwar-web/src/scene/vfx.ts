@@ -1,5 +1,50 @@
-import { Graphics } from 'pixi.js'
-import type { Element, Status } from '../combat/wire'
+import type { Container, Filter, Graphics } from 'pixi.js'
+import { BulgePinchFilter, GlowFilter, RGBSplitFilter, ZoomBlurFilter } from 'pixi-filters'
+import type { Element, EventOf, Status } from '../combat/wire'
+
+// Card impacts already carry the card ID in the engine's VFX key.
+const largeCardImpacts = new Set(['crimson_nova', 'ember_lance'])
+
+export function impactShader({ hit_stop_tier: tier, vfx_key: key }: EventOf<'damage_impact'>) {
+  if (tier === 'heavy') return new RGBSplitFilter({ red: [-5, 1], green: [0, 0], blue: [5, -1] })
+  if (largeCardImpacts.has(key)) return new BulgePinchFilter({ radius: 72, strength: 0.45 })
+  if (tier === 'medium') return new ZoomBlurFilter({ strength: 0.14, innerRadius: 0, maxKernelSize: 9 })
+}
+
+export const elementGlow = (color: number) => new GlowFilter({
+  color, distance: 8, outerStrength: 1, innerStrength: 0, quality: 0.1,
+})
+
+export class ShaderVfx {
+  private enabled = true
+  private readonly active = new Set<() => void>()
+
+  setEnabled(enabled: boolean) {
+    this.enabled = enabled
+    if (!enabled) for (const release of this.active) release()
+  }
+
+  async during(target: Container, create: () => Filter | undefined, play: (release: () => void) => Promise<void>) {
+    const filter = this.enabled ? create() : undefined
+    if (!filter) return play(() => {})
+
+    target.filters = [...(target.filters ?? []), filter]
+    const release = () => {
+      if (!this.active.delete(release)) return
+      if (!target.destroyed) {
+        const remaining = target.filters?.filter((item) => item !== filter)
+        target.filters = remaining?.length ? remaining : null
+      }
+      filter.destroy()
+    }
+    this.active.add(release)
+    try {
+      await play(release)
+    } finally {
+      release()
+    }
+  }
+}
 
 export function drawElementActionChannel(
   g: Graphics,

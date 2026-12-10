@@ -8,6 +8,8 @@ import {
 export type AssetSourceTier = 'manifest' | 'creative' | 'procedural'
 export type AudioSlot = 'attack_normal' | 'hit_voice' | 'faint' | 'victory'
 
+const AUDIO_EXTENSIONS = ['ogg', 'wav', 'mp3']
+
 export interface ResolvedPetAssets {
   source: AssetSourceTier
   version?: string
@@ -118,6 +120,20 @@ function pickManifestFile(manifest: AssetManifestV32, candidates: readonly strin
     }
   }
   return undefined
+}
+
+function audioPath(manifest: AssetManifestV32, names: readonly string[]): string | undefined {
+  return pickManifestFile(manifest, names.flatMap((name) => AUDIO_EXTENSIONS.map((ext) => name + '.' + ext)))
+}
+
+function usableAudioUrl(url: string | undefined): url is string {
+  if (!url) return false
+  if (url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/\\')) return true
+  try {
+    return ['http:', 'https:'].includes(new URL(url).protocol)
+  } catch {
+    return false
+  }
 }
 
 function pickFirstImagePath(manifest: AssetManifestV32): string | undefined {
@@ -287,8 +303,39 @@ export class AssetManifestResolver {
     return mapped ? this.records.get(mapped) : undefined
   }
 
+  private resolveAudioFile(record: ActiveAssetRecord | undefined, names: readonly string[]) {
+    if (!record) return
+    const manifest = record.active_manifest
+    const file = audioPath(manifest, names)
+    if (!file) return
+    const localUrls = isRecord(manifest.payload?.local_urls) ? manifest.payload.local_urls : {}
+    if (!this.r2PublicBaseUrl && typeof localUrls[file] !== 'string') return
+    const url = resolveFileUrl(manifest, file, this.r2PublicBaseUrl, this.revision)
+    return usableAudioUrl(url) ? url : undefined
+  }
+
+  resolveMusic(arenaKey = 'default'): string | undefined {
+    return this.resolveAudioFile(this.lookupRecord('arena', arenaKey), ['audio/bgm', 'bgm']) ??
+      this.resolveAudioFile(this.lookupRecord('audio', arenaKey + '_bgm'), ['bgm', 'audio/bgm']) ??
+      this.resolveAudioFile(this.lookupRecord('arena', 'default'), ['audio/bgm', 'bgm']) ??
+      this.resolveAudioFile(this.lookupRecord('audio', 'bgm'), ['bgm', 'audio/bgm'])
+  }
+
+  resolveEffect(key: string): string | undefined {
+    return this.resolveAudioFile(this.lookupRecord('audio', key), [key, 'audio/' + key])
+  }
+
+  resolveSkillAudio(petId: string, cardId: string): string | undefined {
+    return this.resolveAudioFile(this.lookupRecord('pet', petId), ['audio/skill_' + cardId])
+  }
+
   resolvePet(petId: string): ResolvedPetAssets {
     const record = this.lookupRecord('pet', petId)
+    const audio: ResolvedPetAssets['audio'] = {}
+    for (const slot of DEFAULT_AUDIO_SLOTS) {
+      const url = this.resolveAudioFile(record, ['audio/' + slot])
+      if (url) audio[slot] = url
+    }
     if (record) {
       const m = record.active_manifest
       const spritePath =
@@ -314,19 +361,6 @@ export class AssetManifestResolver {
         'portrait.png',
       ])
       const backAuraPath = pickManifestFile(m, ['back_aura.webp', 'back_aura.png'])
-
-      const audio: Partial<Record<AudioSlot, string>> = {}
-      for (const slot of DEFAULT_AUDIO_SLOTS) {
-        const audioPath = pickManifestFile(m, [
-          `audio/${slot}.ogg`,
-          `audio/${slot}.wav`,
-          `audio/${slot}.mp3`,
-        ])
-        if (audioPath) {
-          const url = resolveFileUrl(m, audioPath, this.r2PublicBaseUrl, this.revision)
-          if (url) audio[slot] = url
-        }
-      }
 
       const spriteUrl = spritePath
         ? resolveFileUrl(m, spritePath, this.r2PublicBaseUrl, this.revision)
@@ -364,14 +398,14 @@ export class AssetManifestResolver {
         spriteUrl,
         portraitUrl,
         backAuraBlendMode: 'add',
-        audio: {},
+        audio,
       }
     }
 
     return {
       source: 'procedural',
       backAuraBlendMode: 'add',
-      audio: {},
+      audio,
     }
   }
 

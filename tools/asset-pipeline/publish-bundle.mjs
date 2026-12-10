@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { formatAssetVersion, validateAssetManifest } from '../../packages/asset-manifest-core/dist/index.js';
+import { runtimeMimeType } from './runtime-files.mjs';
 import { r2TargetFromEnv, uploadImmutableBundleObject } from './r2-client.mjs';
 
 /**
@@ -53,15 +54,7 @@ export async function publishBundle({
       path: relPath,
       sha256,
       size_bytes: bytes.byteLength,
-      mime_type: relPath.endsWith('.webp')
-        ? 'image/webp'
-        : relPath.endsWith('.png')
-          ? 'image/png'
-          : relPath.endsWith('.ogg')
-            ? 'audio/ogg'
-            : relPath.endsWith('.mp3')
-              ? 'audio/mpeg'
-              : 'application/json',
+      mime_type: runtimeMimeType(relPath),
       bytes,
     });
   }
