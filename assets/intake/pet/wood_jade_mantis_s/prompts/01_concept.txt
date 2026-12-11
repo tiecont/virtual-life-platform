@@ -1,0 +1,23 @@
+2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp dynamic black/colored ink lineart with crisp tapered tips, sleek glossy hard-edged vector gradients, vibrant high-contrast lighting (strictly no 3D render, no plastic/clay texture, no painterly oil). Full body and all weapons/ribbons completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so bright white-core highlights pop vividly.
+
+Subject: Tiên linh cơ giới hệ Quang tỷ lệ 5 đầu mang mặt nạ bán nguyệt pha lê, mặc áo choàng lụa trắng-lam xếp tầng có khung giáp vàng kim mảnh, không cầm vũ khí tay mà điều khiển đôi cánh cơ khí phân đốt bằng hợp kim trắng-xanh phát quang lõi năng lượng và các dải ruy-băng ánh sáng..
+
+Element & Palette (Quang): pearl white, sacred gold, pale celestial azure; motifs: geometric light beams, sun-moon sacred seals, radiant prism.
+
+Material Surface Blending: high-orbital white-gold seraphic exo-frame with glowing solar lens (thick interlocking geometric mecha plates, visible precision joints, glowing reactor cores and visor optics).
+
+Entity Archetype (humanoid_avatar): stylized 3.5-5.5 head Flash RPG war deity, ethereal spirit maiden, celestial enchantress, mystic sage, or arcane puppeteer silhouette with expressive poise, windswept flowing hair/garments, and ornate silhouette accents.
+
+Motion Rig Posture (floating_hover): weightless levitating posture hovering cleanly above the ground anchor with drifting ribbons or thrusters.
+
+Cultural Motif Blend (royal_celestial + cyber_mecha): imperial royal crest filigree, regal pauldrons, ceremonial halberd/scepter flourishes, and luminous heraldic trims fused with sleek high-tech cybernetic panels, glowing optical visors, hard-surface energy conduits, and precision thruster vents.
+
+Composition & Camera Geometry (asymmetric_dynamic): three-quarter dynamic poised stance facing RIGHT with bold diagonal asymmetrical tension.
+
+Silhouette Focus: dramatic silhouette anchored by razor-tipped crystalline/energy blade-wings or luminous ornate filigree butterfly-crystal wings spread cleanly behind the shoulders.
+
+Tier Design Budget (galaxy_awakened): awakened radiant core cracking through armor with intensified cosmic seal behind back.
+
+Vibe & Expression: ethereal, dreamy, graceful noble elegance with serene anime charm, windswept hair and luminous delicate accents.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, no chibi, no baby proportions, no oversized cute head, no cute round cartoon eyes.

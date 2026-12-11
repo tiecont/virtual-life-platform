@@ -1,0 +1,5 @@
+Clean production sprite pass based strictly on the attached concept art.
+Preserve 100% of the creature's exact design, pose, composition geometry, face/core, armor, relics, dynamic tapered lineart, and glossy Flash vector gradients.
+Remove any cast shadow, floating detached dust, soft foggy outer glow/mist bleeding into the background, and detached floor rings so the character has razor-clean solid outer silhouette edges on a flat solid deep midnight-navy (#0B0A18) background for lossless AI alpha matting.
+Do not redesign or alter proportions.
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, no chibi, no baby proportions, no oversized cute head, no cute round cartoon eyes.

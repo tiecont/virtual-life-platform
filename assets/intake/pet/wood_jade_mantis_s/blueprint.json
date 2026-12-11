@@ -1,130 +1,172 @@
 {
-  "schema_version": "3.2.0",
+  "schema_version": "3.3.0",
   "pet": {
     "id": "wood_jade_mantis_s",
     "name": "Bọ Ngựa Ngọc Bích",
-    "element": "wood",
-    "tier": "S",
+    "element": "light",
+    "tier": "galaxy_awakened",
     "progression_type": "fixed_legendary",
     "design_axes": {
-      "element": "wood",
-      "tier": "S",
-      "material": "crystal",
-      "body_plan": "insectoid_armored",
-      "silhouette_anchor": "asymmetric_limb",
-      "vibe": "fierce_agile",
-      "has_wings": false,
-      "seed": "Bọ ngựa tinh thể ngọc bích rừng cổ với 1 càng lưỡi liềm khổng lồ bất đối xứng"
+      "element": "light",
+      "tier": "galaxy_awakened",
+      "material": "mecha",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial",
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "ethereal_dreamy",
+      "has_wings": true,
+      "seed": "Tiên linh cơ giới hệ Quang tỷ lệ 5 đầu mang mặt nạ bán nguyệt pha lê, mặc áo choàng lụa trắng-lam xếp tầng có khung giáp vàng kim mảnh, không cầm vũ khí tay mà điều khiển đôi cánh cơ khí phân đốt bằng hợp kim trắng-xanh phát quang lõi năng lượng và các dải ruy-băng ánh sáng."
     },
-    "attack_style": "melee",
+    "attack_style": "ranged",
     "scale_ratio": 0.9,
     "acquisition": {
-      "methods": ["stage_boss_drop", "shard_exchange"],
-      "album_hint": "Thu thập mảnh tại Tinh Cầu Rừng Pha Lê hoặc Đấu Trường Thảo."
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Bọ Ngựa Ngọc Bích qua ải Chiến Dịch hoặc ghép Mảnh."
     },
     "evolution": null,
     "fixed_upgrade": {
       "max_stars": 5,
-      "breakthrough_levels": [25, 45, 65],
+      "breakthrough_levels": [
+        25,
+        45,
+        65
+      ],
       "aura_vfx_by_star": {
-        "3": "vfx_aura_wood_crystal_t1",
-        "5": "vfx_aura_wood_crystal_t2"
+        "3": "vfx_aura_light_t1",
+        "5": "vfx_aura_light_t2"
       }
     },
-    "base_stats": { "hp": 1580, "atk": 195, "def": 110, "crit_rate": 0.18 }
+    "base_stats": {
+      "hp": 1580,
+      "atk": 195,
+      "def": 110,
+      "crit_rate": 0.15
+    }
   },
   "rendering": {
-    "animation_mode": "procedural_single",
+    "animation_mode": "layered_parts",
     "segmentation_engine": "birefnet",
     "concept_source": {
       "r2_key": "intake/pet/wood_jade_mantis_s/concept_raw.png",
-      "sha256": "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069",
-      "updated_at": "2026-12-09T04:30:00Z"
+      "sha256": "",
+      "updated_at": "2026-12-09T07:58:22.432Z"
     },
     "core_body_source": {
       "r2_key": "intake/pet/wood_jade_mantis_s/core_body_raw.png",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "updated_at": "2026-12-09T04:30:00Z"
+      "sha256": "",
+      "updated_at": "2026-12-09T07:58:22.432Z"
     },
     "back_aura": {
-      "enabled": false,
-      "source": null,
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/wood_jade_mantis_s/back_aura_raw.png",
+        "sha256": "",
+        "updated_at": "2026-12-09T07:58:22.432Z"
+      },
       "blend_mode": "additive",
-      "rotation_deg_per_sec": 0
+      "rotation_deg_per_sec": 18
     }
   },
   "choreography": {
     "battle_entry": "simultaneous_idle",
-    "motion_preset": "motion_insect_dart",
-    "idle": { "motion": "insect_poised_breathe", "ambient_vfx": "vfx_wood_crystal_glint" },
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_light_mecha_slash"
+    },
     "normal_attack": {
       "trigger": "sword_match",
-      "motion": "melee_scythe_dash",
-      "impact_vfx": "vfx_wood_crystal_slash",
+      "motion": "ranged_cast_bolt",
+      "impact_vfx": "vfx_light_mecha_slash",
       "hit_stop_ms": 70,
       "camera_shake": "medium"
     },
-    "resource_absorb": { "flash_color": "#50FFB0", "vfx": "vfx_absorb_spark" },
-    "hit_reaction": { "motion": "recoil_flash_white" },
-    "faint": { "motion": "fade_collapse" },
-    "victory": { "motion": "victory_blade_salute" }
+    "resource_absorb": {
+      "flash_color": "#FFF5B8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
   },
   "audio": {
     "attack_normal": {
       "r2_key": "intake/pet/wood_jade_mantis_s/audio/attack_normal.wav",
-      "sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
-      "updated_at": "2026-12-09T04:30:00Z"
+      "sha256": "",
+      "updated_at": "2026-12-09T07:58:22.432Z"
     },
     "hit_voice": {
       "r2_key": "intake/pet/wood_jade_mantis_s/audio/hit_voice.wav",
-      "sha256": "589152346b4c96570530b213f5b14f832b86b18c6da585a47b4452a500095931",
-      "updated_at": "2026-12-09T04:30:00Z"
+      "sha256": "",
+      "updated_at": "2026-12-09T07:58:22.432Z"
     },
     "faint": {
       "r2_key": "intake/pet/wood_jade_mantis_s/audio/faint.wav",
-      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
-      "updated_at": "2026-12-09T04:30:00Z"
+      "sha256": "",
+      "updated_at": "2026-12-09T07:58:22.432Z"
     },
     "victory": {
       "r2_key": "intake/pet/wood_jade_mantis_s/audio/victory.wav",
-      "sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
-      "updated_at": "2026-12-09T04:30:00Z"
+      "sha256": "",
+      "updated_at": "2026-12-09T07:58:22.432Z"
     },
-    "fallback_element": "wood",
-    "fallback_material": "crystal"
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
   },
   "skill_cards": [
     {
-      "id": "ngoc_liem_doat_menh",
-      "name": "Ngọc Liềm Đoạt Mệnh",
+      "id": "wood_jade_mantis_s_signature_skill",
+      "name": "Remielle",
       "type": "active_card",
-      "rarity": "S",
+      "rarity": "galaxy_awakened",
       "card_art": {
-        "r2_key": "intake/pet/wood_jade_mantis_s/cards/ngoc_liem_doat_menh_art.png",
-        "sha256": "bc54f4d60f1cec0f9a6cb70e13f2107a4f34fb63faecb3a7fd08014dd2b3fa02",
-        "updated_at": "2026-12-09T04:30:00Z"
+        "r2_key": "intake/pet/wood_jade_mantis_s/cards/wood_jade_mantis_s_signature_skill_art.png",
+        "sha256": "",
+        "updated_at": "2026-12-09T07:58:22.432Z"
       },
       "sfx": {
-        "r2_key": "intake/pet/wood_jade_mantis_s/audio/skill_ngoc_liem_doat_menh.wav",
-        "sha256": "1b4f0e9851971998e732078544c96b36c3d01cedf7caa332359d6f1d61557a4d",
-        "updated_at": "2026-12-09T04:30:00Z"
+        "r2_key": "intake/pet/wood_jade_mantis_s/audio/skill_wood_jade_mantis_s_signature_skill.wav",
+        "sha256": "",
+        "updated_at": "2026-12-09T07:58:22.432Z"
       },
-      "cost": { "mana": 120, "rage": 80 },
+      "cost": {
+        "mana": 100,
+        "rage": 60
+      },
       "cooldown_turns": 2,
-      "description": "Chuyển 3 viên ngọc Thổ thành ngọc Kiếm và chém xuyên giáp gây sát thương nhân theo số viên Kiếm trên bàn cờ.",
+      "description": "Chuyển 3 ngọc Thổ sang Kiếm và chém xuyên giáp theo số ngọc Kiếm.",
       "execution_sequence": [
         {
           "step": 1,
           "action": "PLAY_CARD_CUTIN",
           "dim_backdrop": 0.65,
-          "pet_motion": "skill_cast_scythe_raise",
+          "pet_motion": "skill_cast_raise",
           "duration_ms": 650
         },
         {
           "step": 2,
           "action": "BOARD_MUTATE",
           "operation": "CONVERT_GEMS",
-          "params": { "from": "earth", "to": "sword", "max_count": 3 },
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 3
+          },
           "board_vfx": "vfx_board_wood_crystal_bloom",
           "duration_ms": 380
         },
@@ -132,7 +174,7 @@
           "step": 3,
           "action": "DEAL_DAMAGE",
           "formula": "atk * 1.45 + COUNT_GEMS('sword') * 55",
-          "vfx": "vfx_wood_emerald_cross_slash",
+          "vfx": "vfx_light_mecha_burst",
           "hit_stop_ms": 110,
           "camera_shake": "heavy"
         }
@@ -140,14 +182,26 @@
     }
   ],
   "asset_dependencies": [
-    { "asset_type": "vfx", "asset_key": "vfx_wood_emerald_cross_slash", "min_version": "v1.0.0" },
-    { "asset_type": "vfx", "asset_key": "vfx_board_wood_crystal_bloom", "min_version": "v1.0.0" },
-    { "asset_type": "ui", "asset_key": "card_frame_wood", "min_version": "v1.0.0" }
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_light_mecha_burst",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_board_wood_crystal_bloom",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_light",
+      "min_version": "v1.0.0"
+    }
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-9c4f21a8",
-    "last_published_r2_prefix": "bundles/pet/wood_jade_mantis_s/v1.0.0-9c4f21a8/",
-    "last_published_at": "2026-12-09T05:05:00Z"
+    "current_bundle_version": null,
+    "last_published_r2_prefix": null,
+    "last_published_at": null
   }
 }
