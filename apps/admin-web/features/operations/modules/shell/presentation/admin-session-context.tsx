@@ -1,6 +1,5 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
 import {
   createContext,
   useCallback,
@@ -40,22 +39,37 @@ export interface AdminSessionContextValue {
 }
 
 const AdminSessionContext = createContext<AdminSessionContextValue | null>(null);
-const STUDIO_REFRESH_WINDOW_MS = 5 * 60_000;
-const STUDIO_REFRESH_INTERVAL_MS = 60_000;
+const REFRESH_WINDOW_MS = 5 * 60_000;
 
-function isLoopback() {
-  return ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
-}
-
-async function readOperatorSession(signal: AbortSignal): Promise<OperatorSession | null> {
-  const response = await fetch('/api/admin/session', {
+async function readOperatorSession(rotate = false): Promise<OperatorSession | null> {
+  const response = await fetch(rotate ? '/api/admin/refresh' : '/api/admin/session', {
     cache: 'no-store',
     credentials: 'same-origin',
-    signal,
+    ...(rotate ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' } : {}),
   });
   if (response.status === 401) return null;
   if (!response.ok) throw Error('Operator session unavailable.');
   return OperatorSessionSchema.parse(await response.json());
+}
+
+function isDue(current: OperatorSession, now: number) {
+  return current.refreshExpiresAt !== undefined && Date.parse(current.expiresAt) - now <= REFRESH_WINDOW_MS;
+}
+
+let pendingRefresh: Promise<OperatorSession | null> | undefined;
+
+function renewOperatorSession(): Promise<OperatorSession | null> {
+  pendingRefresh ??= (async () => {
+    async function renew() {
+      // Recheck after acquiring the same-origin lock. Another tab may have
+      // already installed new cookies while this tab was waiting.
+      const current = await readOperatorSession();
+      return current && !isDue(current, Date.now()) ? current : readOperatorSession(true);
+    }
+    if (navigator.locks) return navigator.locks.request('aetheria-operator-refresh', renew);
+    return renew();
+  })().finally(() => { pendingRefresh = undefined; });
+  return pendingRefresh;
 }
 
 export function useAdminSession(): AdminSessionContextValue {
@@ -73,8 +87,6 @@ export function AdminSessionProvider({
   assetMode: AdminAssetMode;
   children: ReactNode;
 }) {
-  const pathname = usePathname();
-  const isLocalStudio = assetMode === 'local' && pathname === '/admin/pet-studio';
   const [session, setSession] = useState<OperatorSession | null>(null);
   const [checking, setChecking] = useState<boolean>(true);
   const [busy, setBusy] = useState<boolean>(false);
@@ -89,84 +101,75 @@ export function AdminSessionProvider({
   }, []);
 
   useEffect(() => {
-    const keepAlive = isLocalStudio && isLoopback();
-    if (
-      session &&
-      clock &&
-      (clock >= Date.parse(session.expiresAt) || (!keepAlive && clock >= Date.parse(session.idleExpiresAt)))
-    ) {
+    if (session && !session.refreshExpiresAt && clock >= Date.parse(session.idleExpiresAt)) {
       setSession(null);
       setNotice('Your session expired. Sign in again.');
     }
-  }, [clock, isLocalStudio, session]);
+  }, [clock, session]);
 
   useEffect(() => {
-    const controller = new AbortController();
-    readOperatorSession(controller.signal)
-      .then((value) => {
-        if (!controller.signal.aborted) setSession(value);
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setNotice('Sign-in is temporarily unavailable. Please try again.');
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setChecking(false);
-      });
-    return () => controller.abort();
+    let active = true;
+    renewOperatorSession()
+      .then((current) => { if (active) setSession(current); })
+      .catch(() => { if (active) setNotice('Sign-in is temporarily unavailable. Please try again.'); })
+      .finally(() => { if (active) setChecking(false); });
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
-    if (!session || !isLocalStudio || !isLoopback()) return;
-    const idleExpiry = Date.parse(session.idleExpiresAt);
-    // The idle window cannot extend beyond the absolute lifetime.
-    if (idleExpiry >= Date.parse(session.expiresAt)) return;
+    if (!session?.refreshExpiresAt) return;
+    const current = session;
+    let active = true;
 
-    // The operator can be working in Flow while this local tab is in the background.
-    // The server still enforces absolute expiry, revocation, and fresh MFA for protected writes.
-    const controller = new AbortController();
-    let nextAttempt = idleExpiry - STUDIO_REFRESH_WINDOW_MS;
-    let pending = false;
-
-    async function renew() {
-      const now = Date.now();
-      if (pending || now < nextAttempt) return;
-      pending = true;
-      nextAttempt = now + STUDIO_REFRESH_INTERVAL_MS;
+    async function refreshIfDue() {
+      if (!isDue(current, Date.now())) return;
       try {
-        const current = await readOperatorSession(controller.signal);
-        if (controller.signal.aborted) return;
-        setSession((previous) => (previous === session ? current : previous));
-        if (!current) setNotice('Your session expired. Sign in again.');
+        const renewed = await renewOperatorSession();
+        if (!active) return;
+        setSession((previous) => (previous === current ? renewed : previous));
+        if (!renewed) setNotice('Your session expired. Sign in again.');
       } catch {
-        // Preserve the draft during a transient failure. Retrying never replays a write.
-      } finally {
-        pending = false;
+        // Keep any unsaved work visible and retry after a temporary outage.
       }
     }
 
-    const timer = setInterval(renew, STUDIO_REFRESH_INTERVAL_MS);
-    document.addEventListener('visibilitychange', renew);
-    void renew();
+    const timer = setInterval(refreshIfDue, 60_000);
+    document.addEventListener('visibilitychange', refreshIfDue);
     return () => {
-      controller.abort();
+      active = false;
       clearInterval(timer);
-      document.removeEventListener('visibilitychange', renew);
+      document.removeEventListener('visibilitychange', refreshIfDue);
     };
-  }, [isLocalStudio, session]);
+  }, [session]);
 
   const request = useCallback(
     async <T = unknown,>(action: string, body?: unknown, signal?: AbortSignal): Promise<T> => {
-      const response = await fetch(`/api/admin/${action}`, {
+      let current = session;
+      if (current && isDue(current, Date.now())) {
+        current = await renewOperatorSession();
+        setSession(current);
+        if (!current) throw Error('Your session expired. Sign in again.');
+      }
+
+      const send = (operator: OperatorSession | null) => fetch(`/api/admin/${action}`, {
         signal,
         method: body === undefined ? 'GET' : 'POST',
         credentials: 'same-origin',
         cache: 'no-store',
         headers: {
           ...(body !== undefined ? { 'content-type': 'application/json' } : {}),
-          ...(session ? { 'x-csrf-token': session.csrfToken } : {}),
+          ...(operator ? { 'x-csrf-token': operator.csrfToken } : {}),
         },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       });
+      let response = await send(current);
+      if (response.status === 401 && current?.refreshExpiresAt && body === undefined && !signal?.aborted) {
+        await response.body?.cancel();
+        current = await renewOperatorSession();
+        setSession(current);
+        if (!current) throw Error('Your session expired. Sign in again.');
+        response = await send(current);
+      }
       const value = (await response.json()) as { error?: { message?: unknown } };
       if (!response.ok && action.startsWith('gameplay-config')) {
         throw Error(
