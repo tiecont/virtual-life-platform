@@ -11,7 +11,7 @@ const ENDPOINT = '/api/admin/assets/flow-library';
 const kinds = { pet: 'Pet', vfx: 'VFX', arena: 'Sân đấu', board: 'Bàn ngọc', ui: 'Giao diện', item: 'Vật phẩm' } as const;
 const tiers = { basic: 'Basic', s: 'S', mega: 'Mega' } as const;
 const stages = { concept: 'Concept', 'clean-pass': 'Clean Pass', master: 'Master' } as const;
-const forms = { '1': 'Dạng 1 · Chibi', '2': 'Dạng 2', '3': 'Dạng 3' } as const;
+const forms = { '1': 'Dạng 1 · Chibi nhỏ', '2': 'Dạng 2 · Thiếu niên', '3': 'Dạng 3 · Trưởng thành' } as const;
 const defaultClassification: FlowAssetClassification = { title: '', kind: 'pet', petKey: null, stage: 'concept' };
 
 async function json<T>(res: Response): Promise<T> {
@@ -61,6 +61,7 @@ function Fields({
           <option value="">Chưa gán dạng</option>
           {Object.entries(forms).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
         </select>
+        <small>Chọn giai đoạn trưởng thành thể hiện trong ảnh.</small>
       </label>}
       <label>Công đoạn
         <select className="aetheria-field" value={value.stage} onChange={(e) =>

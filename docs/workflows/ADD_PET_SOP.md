@@ -552,7 +552,7 @@ Trong Admin local, nạp từng ảnh gốc cùng model, liên kết Google Flow
 
 Nút **Sync với storage** sao lưu một chiều ảnh gốc và từng phiên bản metadata vào `intake/flow-library/` của bucket riêng. Admin đọc `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` và `S3_FORCE_PATH_STYLE` từ env phía server. Ảnh đã sync vẫn cần đi qua các bước duyệt, đóng gói và phát hành của SOP trước khi xuất hiện trong game.
 
-Mỗi ID Pet thuộc bất kỳ bậc nào đều có ba ô dạng hình ảnh. Dạng 1 dùng tỷ lệ chibi. Bộ đếm đánh dấu ô có ảnh ứng viên và giúp lọc các dạng, kể cả khi một ô có nhiều bản concept. Dạng hình ảnh là thuộc tính của thư viện và không thay đổi cấu hình tiến hóa của game.
+Mỗi ID Pet thuộc bất kỳ bậc nào đều có ba ô dạng hình ảnh. Dạng 1 là Pet non bé xíu, thân gọn và tỷ lệ mặt tự nhiên. Dạng 2 thể hiện Pet thiếu niên qua tư thế, phụ kiện hoặc kỹ năng đã học. Dạng 3 thể hiện Pet trưởng thành qua dáng riêng và vai trò đã định hình. Giữ một dấu nhận diện xuyên cả ba dạng và dùng thay đổi tạo hình để kể từng chặng. Bộ đếm đánh dấu ô có ảnh ứng viên và giúp lọc các dạng, kể cả khi một ô có nhiều bản concept. Dạng hình ảnh là thuộc tính của thư viện và không thay đổi cấu hình tiến hóa của game.
 
 ## **5.3. Đặc tả Pet Production Studio (/admin/pet-studio) — Gắn trực tiếp vào Universal Asset Manager**
 
