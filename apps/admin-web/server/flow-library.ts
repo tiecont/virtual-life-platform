@@ -2,7 +2,6 @@ import { createHash, randomUUID } from 'node:crypto';
 import { link, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
-import catalog from '../../../packages/pokiwar-catalog/data/pets.json';
 import { putImmutableFlowIntakeObject, resolveR2Target } from './local-studio';
 
 export const FLOW_IMAGE_LIMIT = 16 * 1024 * 1024;
@@ -10,23 +9,31 @@ const PREFIX = 'intake/flow-library';
 const digest = z.string().regex(/^[a-f0-9]{64}$/);
 const kinds = z.enum(['pet', 'vfx', 'arena', 'board', 'ui', 'item']);
 const stages = z.enum(['concept', 'clean-pass', 'master']);
-const petByKey = new Map(catalog.pets.map((pet) => [pet.id, pet]));
+const petName = z.string().trim().normalize().min(1).max(96).nullable();
 
-const classification = z.object({
+const classificationFields = {
   title: z.string().trim().min(1).max(120),
   kind: kinds,
-  petKey: z.string().trim().max(96).nullable(),
   stage: stages,
   theme: z.string().trim().normalize().max(48).optional(),
+  rank: z.string().trim().normalize().min(1).max(24).optional(),
   form: z.enum(['1', '2', '3']).optional(),
-}).superRefine((value, ctx) => {
-  if (value.petKey !== null && (value.kind !== 'pet' || !petByKey.has(value.petKey))) {
-    ctx.addIssue({ code: 'custom', path: ['petKey'], message: 'Chọn một Pet hợp lệ từ catalog.' });
+};
+
+const classification = z.object({ ...classificationFields, petName }).superRefine((value, ctx) => {
+  if (value.petName !== null && value.kind !== 'pet') {
+    ctx.addIssue({ code: 'custom', path: ['petName'], message: 'Tên Pet chỉ áp dụng cho ảnh Pet.' });
   }
-  if (value.form && value.petKey === null) {
-    ctx.addIssue({ code: 'custom', path: ['form'], message: 'Gán Pet từ catalog trước khi chọn dạng.' });
+  if (value.rank && value.kind !== 'pet') {
+    ctx.addIssue({ code: 'custom', path: ['rank'], message: 'Bậc thư viện chỉ áp dụng cho ảnh Pet.' });
+  }
+  if (value.form && value.petName === null) {
+    ctx.addIssue({ code: 'custom', path: ['form'], message: 'Nhập tên Pet trước khi chọn dạng.' });
   }
 });
+const legacyClassification = z.object({ ...classificationFields, petKey: petName })
+  .transform(({ petKey, ...fields }) => ({ ...fields, petName: petKey }))
+  .pipe(classification);
 
 const source = z.object({
   provider: z.literal('Google Flow'),
@@ -38,6 +45,7 @@ const source = z.object({
        (url.hostname === 'labs.google' && url.pathname.includes('/tools/flow/project/')));
   }, 'Nhập liên kết project hoặc ảnh Google Flow.'),
   prompt: z.string().trim().max(12_000),
+  referenceUrl: z.url({ protocol: /^https$/ }).max(400).optional(),
 });
 
 const record = z.object({
@@ -46,7 +54,7 @@ const record = z.object({
   byteLength: z.number().int().min(1).max(FLOW_IMAGE_LIMIT),
   originalName: z.string().min(1).max(255),
   createdAt: z.iso.datetime(),
-  classification,
+  classification: z.union([classification, legacyClassification]),
   source,
 });
 
@@ -127,6 +135,7 @@ export async function addFlowAsset(
 ) {
   const asset = record.parse({
     ...input,
+    classification: classification.parse(input.classification),
     sha256: sha(bytes),
     extension: imageExtension(bytes),
     byteLength: bytes.length,
@@ -176,17 +185,18 @@ export async function listFlowAssets(root: string, env = process.env) {
     if (asset) {
       const receipt = target && await optional(readFile(receiptPath(root, asset, target)));
       assets.push({ ...asset, storageSynced: Boolean(receipt) });
-      const { petKey, form } = asset.classification;
-      if (petKey && form) {
-        const forms = petForms.get(petKey) ?? new Set();
-        forms.add(form);
-        petForms.set(petKey, forms);
+      const { petName, form } = asset.classification;
+      if (petName) {
+        const forms = petForms.get(petName) ?? new Set<string>();
+        if (form) forms.add(form);
+        petForms.set(petName, forms);
       }
     }
   }
   return {
     assets: assets.sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-    pets: catalog.pets.map(({ id, name, tier }) => ({ id, name, tier, forms: [...(petForms.get(id) ?? [])].sort() })),
+    pets: [...petForms].sort(([a], [b]) => a.localeCompare(b, 'vi'))
+      .map(([name, forms]) => ({ name, forms: [...forms].sort() })),
     storage: { configured: Boolean(target), bucket: target?.bucket ?? null },
   };
 }

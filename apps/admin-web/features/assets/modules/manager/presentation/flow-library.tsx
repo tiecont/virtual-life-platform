@@ -9,10 +9,10 @@ import styles from './flow-library.module.css';
 
 const ENDPOINT = '/api/admin/assets/flow-library';
 const kinds = { pet: 'Pet', vfx: 'VFX', arena: 'Sân đấu', board: 'Bàn ngọc', ui: 'Giao diện', item: 'Vật phẩm' } as const;
-const tiers = { basic: 'Basic', s: 'S', mega: 'Mega' } as const;
 const stages = { concept: 'Concept', 'clean-pass': 'Clean Pass', master: 'Master' } as const;
-const forms = { '1': 'Dạng 1 · Chibi nhỏ', '2': 'Dạng 2 · Thiếu niên', '3': 'Dạng 3 · Trưởng thành' } as const;
-const defaultClassification: FlowAssetClassification = { title: '', kind: 'pet', petKey: null, stage: 'concept' };
+const forms = { '1': 'Dạng 1 · Baby chibi', '2': 'Dạng 2 · Cỡ vừa, chiến đấu', '3': 'Dạng 3 · Trưởng thành, có aura' } as const;
+const suggestedRanks = ['B', 'A', 'S', 'Huyền thoại'];
+const defaultClassification: FlowAssetClassification = { title: '', kind: 'pet', petName: null, stage: 'concept' };
 
 async function json<T>(res: Response): Promise<T> {
   const data = (await res.json()) as T & { message?: string };
@@ -21,11 +21,10 @@ async function json<T>(res: Response): Promise<T> {
 }
 
 function Fields({
-  value, onChange, pets,
+  value, onChange,
 }: {
   value: FlowAssetClassification;
   onChange: (value: FlowAssetClassification) => void;
-  pets: FlowLibraryListing['pets'];
 }) {
   return (
     <div className={styles.fields}>
@@ -36,24 +35,21 @@ function Fields({
       <label>Loại asset
         <select className="aetheria-field" value={value.kind} onChange={(e) => {
           const kind = e.target.value as FlowAssetClassification['kind'];
-          onChange({ ...value, kind, petKey: kind === 'pet' ? value.petKey : null, form: kind === 'pet' ? value.form : undefined });
+          onChange({ ...value, kind, petName: kind === 'pet' ? value.petName : null,
+            rank: kind === 'pet' ? value.rank : undefined, form: kind === 'pet' ? value.form : undefined });
         }}>
           {Object.entries(kinds).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
         </select>
       </label>
-      {value.kind === 'pet' && <label>Pet và tier
-        <select className="aetheria-field" value={value.petKey ?? ''} onChange={(e) =>
-          onChange({ ...value, petKey: e.target.value || null, form: e.target.value ? value.form : undefined })}>
-          <option value="">Chưa gán Pet</option>
-          {Object.entries(tiers).map(([key, tier]) => (
-            <optgroup key={key} label={tier}>
-              {pets.filter((pet) => pet.tier === key).map((pet) =>
-                <option key={pet.id} value={pet.id}>{pet.name} ({pet.id})</option>)}
-            </optgroup>
-          ))}
-        </select>
+      {value.kind === 'pet' && <label>Tên Pet trong thư viện
+        <input className="aetheria-field" list="flow-pet-names" maxLength={96} value={value.petName ?? ''}
+          onChange={(e) => onChange({ ...value, petName: e.target.value, form: e.target.value.trim() ? value.form : undefined })} />
       </label>}
-      {value.petKey && <label>Dạng hình ảnh
+      {value.kind === 'pet' && <label>Bậc thư viện
+        <input className="aetheria-field" list="flow-pet-ranks" maxLength={24} value={value.rank ?? ''}
+          onChange={(e) => onChange({ ...value, rank: e.target.value })} />
+      </label>}
+      {value.petName?.trim() && <label>Dạng hình ảnh
         <select className="aetheria-field" value={value.form ?? ''} onChange={(e) => {
           const form = e.target.value as FlowAssetClassification['form'] | '';
           onChange({ ...value, form: form || undefined });
@@ -61,7 +57,6 @@ function Fields({
           <option value="">Chưa gán dạng</option>
           {Object.entries(forms).map(([key, name]) => <option key={key} value={key}>{name}</option>)}
         </select>
-        <small>Chọn giai đoạn trưởng thành thể hiện trong ảnh.</small>
       </label>}
       <label>Công đoạn
         <select className="aetheria-field" value={value.stage} onChange={(e) =>
@@ -88,6 +83,7 @@ export default function FlowLibrary() {
   const [filter, setFilter] = useState('all');
   const [themeFilter, setThemeFilter] = useState('');
   const [petFilter, setPetFilter] = useState('');
+  const [rankFilter, setRankFilter] = useState('');
   const [formFilter, setFormFilter] = useState('');
   const [search, setSearch] = useState('');
   const [visible, setVisible] = useState(24);
@@ -123,7 +119,7 @@ export default function FlowLibrary() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    for (const [key, value] of Object.entries(input)) data.set(key, value ?? '');
+    for (const [key, value] of Object.entries(input)) data.set(key, value?.trim() ?? '');
     void mutate(async () => {
       const result = await json<{ created: boolean }>(await fetch(ENDPOINT, {
         method: 'POST', headers: { 'x-csrf-token': csrf ?? '' }, body: data,
@@ -141,7 +137,7 @@ export default function FlowLibrary() {
       await json(await fetch(`${ENDPOINT}/${editing.id}`, {
         method: 'PATCH',
         headers: { 'x-csrf-token': csrf ?? '', 'content-type': 'application/json' },
-        body: JSON.stringify(editing.value),
+        body: JSON.stringify({ ...editing.value, petName: editing.value.petName?.trim() || null, rank: editing.value.rank?.trim() || undefined }),
       }));
       setEditing(null);
       return 'Đã lưu phân loại.';
@@ -172,18 +168,18 @@ export default function FlowLibrary() {
   const pending = assets.filter((asset) => !asset.storageSynced);
   const themes = [...new Set(assets.flatMap(({ classification }) => classification.theme ? [classification.theme] : []))]
     .sort((a, b) => a.localeCompare(b, 'vi'));
-  const petTier = (key: string | null) => pets.find((pet) => pet.id === key)?.tier;
-  const selectedPet = pets.find((pet) => pet.id === petFilter);
+  const ranks = [...new Set([...suggestedRanks, ...assets.flatMap(({ classification }) => classification.rank ? [classification.rank] : [])])];
+  const selectedPet = pets.find((pet) => pet.name === petFilter);
   const filledSlots = pets.reduce((total, pet) => total + pet.forms.length, 0);
   const query = search.trim().toLocaleLowerCase('vi');
-  const shown = assets.filter(({ classification: { title, petKey, kind, theme, form }, originalName }) => {
-    const tier = petTier(petKey);
-    if (filter === 'unassigned' && (kind !== 'pet' || tier)) return false;
-    if (filter !== 'all' && filter !== 'unassigned' && filter !== tier && filter !== kind) return false;
+  const shown = assets.filter(({ classification: { title, petName, kind, theme, form, rank }, originalName }) => {
+    if (filter === 'unassigned' && (kind !== 'pet' || petName)) return false;
+    if (filter !== 'all' && filter !== 'unassigned' && filter !== kind) return false;
     if (themeFilter && themeFilter !== theme) return false;
-    if (petFilter && petFilter !== petKey) return false;
+    if (petFilter && petFilter !== petName) return false;
+    if (rankFilter && rankFilter !== rank) return false;
     if (formFilter && formFilter !== form) return false;
-    return `${title} ${petKey ?? ''} ${theme ?? ''} ${originalName}`.toLocaleLowerCase('vi').includes(query);
+    return `${title} ${petName ?? ''} ${theme ?? ''} ${rank ?? ''} ${originalName}`.toLocaleLowerCase('vi').includes(query);
   });
 
   return (
@@ -191,15 +187,21 @@ export default function FlowLibrary() {
       <header>
         <Link href="/admin/assets">← Quản lý asset</Link>
         <h1>Thư viện ảnh Google Flow</h1>
-        <p>Ảnh gốc được giữ local. Tier Basic, S hoặc Mega được lấy từ Pet bạn gán trong catalog.</p>
+        <p>Dùng cùng tên Pet để gom ảnh của cả ba dạng.</p>
       </header>
+      <datalist id="flow-pet-names">
+        {pets.map(({ name }) => <option key={name} value={name} />)}
+      </datalist>
+      <datalist id="flow-pet-ranks">
+        {ranks.map((rank) => <option key={rank} value={rank} />)}
+      </datalist>
       <datalist id="flow-art-themes">
         {themes.map((theme) => <option key={theme} value={theme} />)}
       </datalist>
       <form className="aetheria-card" onSubmit={upload}>
         <h2>Nhập ảnh Flow</h2>
         <fieldset disabled={!csrf || busy} className={styles.formFields}>
-          <Fields value={input} onChange={setInput} pets={pets} />
+          <Fields value={input} onChange={setInput} />
           <div className={styles.fields}>
             <label>Ảnh PNG, JPEG hoặc WebP
               <input className="aetheria-field" name="image" type="file" accept="image/png,image/jpeg,image/webp" required
@@ -210,6 +212,9 @@ export default function FlowLibrary() {
             </label>
             <label>Link ảnh hoặc project Flow
               <input className="aetheria-field" name="sourceUrl" type="url" required maxLength={400} />
+            </label>
+            <label>Link ảnh tham khảo
+              <input className="aetheria-field" name="referenceUrl" type="url" maxLength={400} />
             </label>
             <label>Model
               <input className="aetheria-field" name="model" defaultValue="Nano Banana 3" required maxLength={80} />
@@ -225,11 +230,10 @@ export default function FlowLibrary() {
         <label>Tìm ảnh
           <input className="aetheria-field" type="search" value={search} onChange={(e) => { setSearch(e.target.value); setVisible(24); }} />
         </label>
-        <label>Loại hoặc tier
+        <label>Loại asset
           <select className="aetheria-field" value={filter} onChange={(e) => { setFilter(e.target.value); setVisible(24); }}>
             <option value="all">Tất cả</option>
-            <option value="unassigned">Pet chưa gán tier</option>
-            {Object.entries(tiers).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+            <option value="unassigned">Pet chưa đặt tên</option>
             {Object.entries(kinds).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
           </select>
         </label>
@@ -242,13 +246,19 @@ export default function FlowLibrary() {
         <label>Lọc theo Pet
           <select className="aetheria-field" value={petFilter} onChange={(e) => { setPetFilter(e.target.value); setVisible(24); }}>
             <option value="">Tất cả Pet và asset</option>
-            {pets.map((pet) => <option key={pet.id} value={pet.id}>{pet.name} · {pet.forms.length}/3</option>)}
+            {pets.map((pet) => <option key={pet.name} value={pet.name}>{pet.name} · {pet.forms.length}/3</option>)}
           </select>
         </label>
         <label>Lọc theo dạng
           <select className="aetheria-field" value={formFilter} onChange={(e) => { setFormFilter(e.target.value); setVisible(24); }}>
             <option value="">Tất cả dạng</option>
             {Object.entries(forms).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </label>
+        <label>Lọc theo bậc
+          <select className="aetheria-field" value={rankFilter} onChange={(e) => { setRankFilter(e.target.value); setVisible(24); }}>
+            <option value="">Tất cả bậc</option>
+            {ranks.map((rank) => <option key={rank} value={rank}>{rank}</option>)}
           </select>
         </label>
         <div>
@@ -266,7 +276,7 @@ export default function FlowLibrary() {
       {editing && (
         <form className="aetheria-card" onSubmit={classify}>
           <h2>Chỉnh phân loại</h2>
-          <Fields value={editing.value} pets={pets} onChange={(value) => setEditing({ ...editing, value })} />
+          <Fields value={editing.value} onChange={(value) => setEditing({ ...editing, value })} />
           <button className="aetheria-button" type="submit" disabled={busy}>Lưu phân loại</button>{' '}
           <button className="aetheria-button secondary" type="button" onClick={() => setEditing(null)}>Hủy</button>
         </form>
@@ -274,7 +284,6 @@ export default function FlowLibrary() {
       <div className={styles.grid}>
         {shown.slice(0, visible).map((asset) => {
           const info = asset.classification;
-          const tier = petTier(info.petKey);
           const url = `${ENDPOINT}/${asset.sha256}`;
           return (
             <article className="aetheria-card" key={asset.sha256}>
@@ -282,10 +291,12 @@ export default function FlowLibrary() {
                 <Image src={url} width={260} height={196} className={styles.preview} alt={info.title} unoptimized />
               </a>
               <h3>{info.title}</h3>
-              <p>{kinds[info.kind]}{info.kind === 'pet' && ` · ${tier ? tiers[tier as keyof typeof tiers] : 'Chưa gán tier'}`} · {stages[info.stage]}</p>
+              <p>{kinds[info.kind]}{info.petName && ` · ${info.petName}`} · {stages[info.stage]}</p>
+              {info.rank && <p>Bậc {info.rank}</p>}
               {info.form && <p>{forms[info.form]}</p>}
               {info.theme && <p>{info.theme}</p>}
               <p>{asset.source.model} · {asset.storageSynced ? 'Đã sync' : 'Local'} · <a href={asset.source.url} target="_blank" rel="noreferrer">Nguồn Flow ↗</a></p>
+              {asset.source.referenceUrl && <p><a href={asset.source.referenceUrl} target="_blank" rel="noreferrer">Ảnh tham khảo ↗</a></p>}
               {asset.source.prompt && <details><summary>Xem prompt</summary><p>{asset.source.prompt}</p></details>}
               <div className={styles.actions}>
                 <button className="aetheria-button secondary" type="button" disabled={busy}

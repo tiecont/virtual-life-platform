@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -10,13 +10,14 @@ const sample = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jpT8AAAAASUVORK5CYII=',
   'base64',
 );
-const config = { title: 'Sylvabud concept', kind: 'pet', petKey: 'sylvabud', stage: 'concept', form: '1' };
+const config = { title: 'Mầm Đèn concept', kind: 'pet', petName: 'Mầm Đèn', stage: 'concept', form: '1', rank: 'B' };
 const intake = {
-  originalName: 'sylvabud.png',
+  originalName: 'mam-den.png',
   classification: config,
   source: {
     provider: 'Google Flow', model: 'Nano Banana 3',
-    url: 'https://flow.google.com/project/demo/edit/qualified-image', prompt: 'Original wood spirit.',
+    url: 'https://flow.google.com/project/demo/edit/qualified-image', prompt: 'Original lantern spirit.',
+    referenceUrl: 'https://www.pinterest.com/pin/798544577726922552/',
   },
 };
 const localEnv = { NODE_ENV: 'test' } as const;
@@ -41,7 +42,7 @@ afterEach(async () => {
 });
 
 describe('local Google Flow library', () => {
-  it('persists the original, skips duplicate bytes and uses the catalog tiers', async () => {
+  it('persists the original, reference and custom Pet names, and skips duplicate bytes', async () => {
     const root = await temporaryRoot();
     const requests = await Promise.all([
       addFlowAsset(root, sample, intake),
@@ -52,41 +53,56 @@ describe('local Google Flow library', () => {
     const listing = await listFlowAssets(root, localEnv);
     expect(listing.assets).toHaveLength(1);
     expect(listing.assets[0]).toMatchObject({ sha256, classification: config, storageSynced: false });
-    expect(listing.pets.find((pet) => pet.id === 'sylvabud')).toMatchObject({ tier: 'basic', forms: ['1'] });
+    expect(listing.assets[0]?.source.referenceUrl).toBe(intake.source.referenceUrl);
+    expect(listing.pets).toEqual([{ name: 'Mầm Đèn', forms: ['1'] }]);
     expect(await readFlowImage(root, sha256)).toMatchObject({ bytes: sample, contentType: 'image/png' });
-    await updateFlowAsset(root, sha256, { ...config, petKey: 'ferroblade', stage: 'clean-pass', theme: '  Tinh Thể  ' });
+    await updateFlowAsset(root, sha256, { ...config, petName: ' Đèn Sương ', rank: ' A ', stage: 'clean-pass', theme: '  Tinh Thể  ' });
     expect((await listFlowAssets(root, localEnv)).assets[0]?.classification).toMatchObject({
-      petKey: 'ferroblade', stage: 'clean-pass', theme: 'Tinh Thể',
+      petName: 'Đèn Sương', rank: 'A', stage: 'clean-pass', theme: 'Tinh Thể',
     });
     expect((await readFlowImage(root, sha256))?.bytes).toEqual(sample);
   });
 
-  it('tracks each visual form on S and Mega Pets independently of tier and duplicate candidates', async () => {
+  it('tracks all three forms at the same rank and counts each form once', async () => {
     const root = await temporaryRoot();
-    await addFlowAsset(root, sample, { ...intake, classification: { ...config, petKey: 'ferroblade', form: '3' } });
-    await addFlowAsset(root, Buffer.concat([sample, Buffer.from([1])]), {
-      ...intake, classification: { ...config, petKey: 'ferroblade', form: '3' },
-    });
-    await addFlowAsset(root, Buffer.concat([sample, Buffer.from([2])]), {
-      ...intake, classification: { ...config, petKey: 'titancrag', form: '1' },
-    });
-    const { pets } = await listFlowAssets(root, localEnv);
-    expect(pets.find((pet) => pet.id === 'ferroblade')).toMatchObject({ tier: 's', forms: ['3'] });
-    expect(pets.find((pet) => pet.id === 'titancrag')).toMatchObject({ tier: 'mega', forms: ['1'] });
+    for (const [index, form] of ['1', '2', '3', '3'].entries()) {
+      await addFlowAsset(root, Buffer.concat([sample, Buffer.from([index])]), {
+        ...intake, classification: { ...config, form, rank: 'Huyền thoại' },
+      });
+    }
+    const { assets, pets } = await listFlowAssets(root, localEnv);
+    expect(pets).toEqual([{ name: 'Mầm Đèn', forms: ['1', '2', '3'] }]);
+    expect(assets.map((asset) => asset.classification.rank)).toEqual(Array(4).fill('Huyền thoại'));
   });
 
-  it('rejects spoofed image formats, off-origin provenance and invalid catalog assignments', async () => {
+  it('reads existing assignments without a catalog lookup or rewriting the original', async () => {
+    const root = await temporaryRoot();
+    const { sha256 } = await addFlowAsset(root, sample, intake);
+    const file = path.join(root, '.asset-cache', 'intake', 'flow-library', sha256, 'asset.json');
+    const raw = JSON.parse(await readFile(file, 'utf8'));
+    delete raw.classification.petName;
+    raw.classification.petKey = 'old-free-key';
+    const legacy = JSON.stringify(raw);
+    await writeFile(file, legacy);
+    expect((await listFlowAssets(root, localEnv)).pets).toEqual([{ name: 'old-free-key', forms: ['1'] }]);
+    expect(await readFile(file, 'utf8')).toBe(legacy);
+    expect((await readFlowImage(root, sha256))?.bytes).toEqual(sample);
+    await updateFlowAsset(root, sha256, { ...config, petName: 'Pet do tôi đặt' });
+    expect(JSON.parse(await readFile(file, 'utf8')).classification).not.toHaveProperty('petKey');
+  });
+
+  it('rejects spoofed images and provenance, and requires a name for an assigned form', async () => {
     const root = await temporaryRoot();
     await expect(addFlowAsset(root, Buffer.from('<svg onload=alert(1)>'), intake)).rejects.toThrow('PNG');
     await expect(addFlowAsset(root, sample, {
       ...intake, source: { ...intake.source, url: 'https://flow.google.com.evil.test/project/a' },
     })).rejects.toThrow('Google Flow');
     await expect(addFlowAsset(root, sample, {
-      ...intake, classification: { ...config, petKey: 'unknown' },
-    })).rejects.toThrow('catalog');
+      ...intake, source: { ...intake.source, referenceUrl: 'javascript:alert(1)' },
+    })).rejects.toThrow();
     await expect(addFlowAsset(root, sample, {
-      ...intake, classification: { ...config, petKey: null },
-    })).rejects.toThrow('Gán Pet');
+      ...intake, classification: { ...config, petName: null },
+    })).rejects.toThrow('Nhập tên Pet');
     await expect(readFlowImage(root, '../other-file')).rejects.toThrow();
     expect((await listFlowAssets(root, localEnv)).assets).toEqual([]);
   });
@@ -126,7 +142,7 @@ describe('local Google Flow library', () => {
     await expect(syncFlowAsset(root, sha256, env)).resolves.toEqual({ alreadySynced: true });
     expect(send).toHaveBeenCalledTimes(calls);
 
-    await updateFlowAsset(root, sha256, { ...config, title: 'Sylvabud revised label' });
+    await updateFlowAsset(root, sha256, { ...config, rank: 'S' });
     expect((await listFlowAssets(root, env)).assets[0]?.storageSynced).toBe(false);
     await syncFlowAsset(root, sha256, env);
     expect(stored.size).toBe(3);

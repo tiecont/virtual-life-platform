@@ -41,9 +41,10 @@ export async function POST(request: Request): Promise<Response> {
       classification: {
         title: data.get('title'),
         kind: data.get('kind'),
-        petKey: data.get('petKey') || null,
+        petName: data.get('petName') || null,
         stage: data.get('stage'),
         theme: data.get('theme') || undefined,
+        rank: data.get('rank') || undefined,
         form: data.get('form') || undefined,
       },
       source: {
@@ -51,6 +52,7 @@ export async function POST(request: Request): Promise<Response> {
         url: data.get('sourceUrl'),
         model: data.get('model'),
         prompt: data.get('prompt') ?? '',
+        referenceUrl: data.get('referenceUrl') || undefined,
       },
     });
     return jsonNoStore(result, result.created ? 201 : 200);

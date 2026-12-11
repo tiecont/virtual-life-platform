@@ -548,11 +548,11 @@ Một mã nguồn Admin Portal duy nhất nhưng phân tách quyền hạn tuy�
 
 ### Thư viện ảnh Google Flow (`/admin/assets/flow-library`)
 
-Trong Admin local, nạp từng ảnh gốc cùng model, liên kết Google Flow và prompt. Thư viện giữ nguyên tệp trong `.asset-cache/intake/flow-library/`, bỏ qua ảnh trùng SHA-256 và cho phép sửa phân loại. Với ảnh Pet, chọn ID trong catalog để thư viện hiện đúng bậc Basic, S hoặc Mega. Có thể đặt và lọc chủ đề mỹ thuật tùy ý cho mọi asset.
+Chọn một ảnh trong thư viện tham khảo, soạn prompt riêng rồi tạo ảnh trên Google Flow. Tải ảnh gốc về và nhập vào Admin local cùng model, liên kết kết quả Flow, prompt và liên kết ảnh tham khảo nếu có. Thư viện giữ nguyên tệp trong `.asset-cache/intake/flow-library/`, bỏ qua ảnh trùng SHA-256 và cho phép sửa phân loại. Dùng cùng tên Pet khi nhập các dạng của một nhân vật. Admin cho phép chọn bậc B, A, S, Huyền thoại hoặc tự đặt bậc và chủ đề mỹ thuật.
 
 Nút **Sync với storage** sao lưu một chiều ảnh gốc và từng phiên bản metadata vào `intake/flow-library/` của bucket riêng. Admin đọc `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` và `S3_FORCE_PATH_STYLE` từ env phía server. Ảnh đã sync vẫn cần đi qua các bước duyệt, đóng gói và phát hành của SOP trước khi xuất hiện trong game.
 
-Mỗi ID Pet thuộc bất kỳ bậc nào đều có ba ô dạng hình ảnh. Dạng 1 là Pet non bé xíu, thân gọn và tỷ lệ mặt tự nhiên. Dạng 2 thể hiện Pet thiếu niên qua tư thế, phụ kiện hoặc kỹ năng đã học. Dạng 3 thể hiện Pet trưởng thành qua dáng riêng và vai trò đã định hình. Giữ một dấu nhận diện xuyên cả ba dạng và dùng thay đổi tạo hình để kể từng chặng. Bộ đếm đánh dấu ô có ảnh ứng viên và giúp lọc các dạng, kể cả khi một ô có nhiều bản concept. Dạng hình ảnh là thuộc tính của thư viện và không thay đổi cấu hình tiến hóa của game.
+Mỗi Pet trong thư viện có ba ô dạng hình ảnh. Dạng 1 là baby chibi bé xíu với tỷ lệ mặt tự nhiên. Dạng 2 có kích thước vừa và dáng sẵn sàng giao chiến. Dạng 3 đã trưởng thành, có khí chất và aura mang dấu ấn riêng. Giữ một dấu nhận diện xuyên cả ba dạng. Kể từng chặng bằng tư thế, hành động và cách thể hiện năng lực. Bộ lọc bậc và bộ lọc dạng hoạt động độc lập.
 
 ## **5.3. Đặc tả Pet Production Studio (/admin/pet-studio) — Gắn trực tiếp vào Universal Asset Manager**
 
