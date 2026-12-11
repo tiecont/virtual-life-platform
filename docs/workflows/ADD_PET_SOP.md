@@ -550,15 +550,19 @@ Một mã nguồn Admin Portal duy nhất nhưng phân tách quyền hạn tuy�
 
 **Quy tắc sản xuất từ thư viện ảnh**
 
-1. Trước khi viết prompt, ghi tên Pet, đường dẫn ảnh được chọn và trạng thái của từng dạng. Với thiết kế của dự án có ảnh gốc được phép dùng lại, giữ nguyên master của các dạng đã có và ưu tiên làm dạng còn thiếu. Với nhân vật bên thứ ba, dùng ảnh để nghiên cứu tỷ lệ, dáng và ngôn ngữ tạo hình. Báo rõ trước khi chuyển sang thiết kế nguyên bản. Khi chủ dự án đã chỉ định một nhân vật cụ thể, cần họ đồng ý trước khi đổi nhân vật hoặc ảnh nguồn.
-2. Làm từng Pet, từng dạng và từng prompt. Dùng cùng một dấu nhận diện xuyên cả ba dạng. Dạng 1 là baby chibi bé xíu, đầu và mắt cân đối. Dạng 2 cỡ vừa, thể hiện khả năng giao chiến qua tư thế hoặc hành động. Dạng 3 trưởng thành, có khí chất và aura riêng. Thể hiện hành trình bằng vai trò, cách đứng và cách sử dụng năng lực.
-3. Tải ảnh gốc từ Google Flow về local. Lưu model, liên kết kết quả Flow, prompt và liên kết tham khảo. Nhập ảnh vào Admin dưới cùng tên Pet, chọn Dạng 1–3 rồi xếp bậc B, A, S, Huyền thoại hoặc bậc tự đặt trong thư viện. Trình cả ba dạng cùng lúc để chủ dự án duyệt concept trước Clean Pass.
+1. Chủ dự án đã phê duyệt toàn bộ ảnh và thư mục con trong `artifacts/pokiwar-production/local-gallery/` làm tư liệu concept nội bộ để tham khảo thiết kế Pet cho Aetheria. Ghi tên Pet, đường dẫn ảnh trong gallery và trạng thái từng dạng trước khi viết prompt. Quy trình dùng đường dẫn local làm căn cứ chọn ảnh và bỏ bước xác minh nguồn bên ngoài bằng tìm kiếm web, tra cứu tên nhân vật hoặc đối chiếu SHA-256.
+2. Khi người dùng chỉ định một Pet khớp duy nhất trong `local-gallery`, tiến hành ngay quy trình ba dạng trên Google Flow và nhập Admin. Chỉ hỏi người dùng chọn mục khi nhiều mục trong gallery trùng tên và yêu cầu chưa chỉ rõ mục nào. Dùng tỷ lệ, dáng, chất liệu và motif từ concept để phát triển thiết kế riêng cho Aetheria. Giữ nguyên các master Aetheria đã có và ưu tiên tạo dạng còn thiếu.
+3. Kiểm tra các dạng đã có trong Flow và Admin trước khi tạo. Khi chủ dự án đã chọn ảnh cho hai dạng của cùng Pet, dùng cả hai làm mẫu trực quan và chỉ tạo dạng còn thiếu. Nếu đã có Dạng 1 và Dạng 3, yêu cầu Dạng 2 có tỷ lệ ở giữa, đủ khả năng chiến đấu và giữ Dạng 3 là mốc uy lực cao nhất. Với thiết kế Aetheria đã có, giữ nhận diện qua hình thể, bảng màu và chi tiết đặc trưng. Với ảnh tham khảo từ trò chơi khác, dùng bố cục, tỷ lệ, bảng màu và nhịp tạo hình để phát triển thiết kế riêng cho Aetheria.
+4. Chạy từng lượt trên Google Flow với **Nano Banana 3 · Image · 2K · x1**. Dùng một prompt ngắn cho mỗi dạng. Chỉ rõ chủ thể trong ảnh đính kèm, giữ dấu nhận diện chung và nêu một thay đổi chính về tư thế, hành động hoặc cách dùng năng lực. Dạng 1 là baby chibi bé xíu, đầu và mắt cân với thân. Dạng 2 cỡ vừa, thể hiện khả năng chiến đấu qua một hành động rõ ràng, ví dụ dựng cấu kiện để đỡ đòn. Dạng 3 trưởng thành, có khí chất và aura riêng thể hiện khả năng điều khiển sức mạnh. Kiểm tra ảnh và tải bản gốc 2K trước khi chạy dạng tiếp theo.
+5. Lưu ba ảnh gốc 2K, prompt đã dùng và link kết quả Flow trong thư mục riêng của Pet dưới `artifacts/pokiwar-production/library/`. Ghi model và đường dẫn ảnh concept local cùng thông tin của bộ. Nhập ảnh vào Admin ở công đoạn Concept, cùng tên Pet và cùng bậc đề xuất, rồi mở lại thư viện để xác nhận đủ **3/3 dạng**. Trình ba ảnh cạnh nhau theo thứ tự Dạng 1–3 để chủ dự án duyệt concept. Chờ duyệt trước khi chạy Clean Pass, sync storage hoặc publish.
 
 Thư viện lưu ảnh gốc trong `.asset-cache/intake/flow-library/`, bỏ qua ảnh trùng SHA-256 và cho phép sửa phân loại. Bộ lọc bậc, dạng và chủ đề mỹ thuật hoạt động độc lập.
 
 Nút **Sync với storage** sao lưu một chiều ảnh gốc và từng phiên bản metadata vào `intake/flow-library/` của bucket riêng. Admin đọc `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` và `S3_FORCE_PATH_STYLE` từ env phía server. Ảnh đã sync vẫn cần đi qua các bước duyệt, đóng gói và phát hành của SOP trước khi xuất hiện trong game.
 
 ## **5.3. Đặc tả Pet Production Studio (/admin/pet-studio) — Gắn trực tiếp vào Universal Asset Manager**
+
+Ở bước duyệt concept, dùng [Thư viện ảnh Google Flow](#thư-viện-ảnh-google-flow-adminassetsflow-library) để xem đủ ba dạng và đối chiếu prompt gốc. Sau khi chủ dự án duyệt, dùng ảnh gốc đã duyệt cho Google Flow Layer Intake trong Tab 2.
 
 Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trước, điều chỉnh Tab 4 khớp mô hình 2 chặng:
 
