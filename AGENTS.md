@@ -30,7 +30,7 @@ Mọi thay đổi liên quan đến Pet, VFX, Audio, Arena, Board, UI, Item và 
 ### Quy chuẩn bổ sung SOP v3.3 (Open Combinatorial Fantasy System)
 - **Tách `entity_archetype` (5 đại nhóm hình thể) khỏi `motion_rig` (6 khung vật lý khóa cứng trong `assets/style-guide/registries/capabilities.json`):** `grounded_small`, `grounded_agile`, `grounded_heavy`, `floating_hover`, `serpentine_coil`, `radiant_emblem`. Chỉ bổ sung hoặc thay đổi `motion_rig` qua cập nhật engine & Registry; mọi `blueprint.json` v3.2 dùng `body_plan` vẫn được hỗ trợ tương thích ngược qua ánh xạ tự động.
 - **Khóa góc nhìn có điều kiện:** `WORLD_LOCK` chỉ khóa DNA Flash Vector Gradient và lề an toàn 15%; chỉ ép `three-quarter facing RIGHT` ở `asymmetric_dynamic`, còn `sacred_symmetry` không ép `facing RIGHT`.
-- **Reference Deconstructor (`/api/admin/pet-studio/deconstruct-reference`):** Chỉ chạy khi `ADMIN_ASSET_MODE=local`. System prompt chỉ được phép bóc tách ngữ pháp thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif) và tái tạo `seed` nguyên bản + tự kiểm tra giới hạn cánh <= 25%; **tuyệt đối cấm sao chép nhân vật, trang phục hoặc IP gốc** từ ảnh tham khảo.
+- **Reference Deconstructor (`/api/admin/pet-studio/deconstruct-reference`):** Chỉ chạy khi `ADMIN_ASSET_MODE=local`. System prompt chỉ được phép bóc tách ngữ pháp thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif) và tái tạo `seed` nguyên bản + tự kiểm tra giới hạn cánh <= 25%.
 
 Use the [Universal Execution contract](specs/engineering/execution.md) to
 select a route, discover required skills and gates, and resume substantial work.

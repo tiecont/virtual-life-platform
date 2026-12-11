@@ -239,7 +239,7 @@ Phối ngẫu nhiên các cặp trục **đối lập về văn hóa và vật l
 
 ### **Tầng 2 & Reference Deconstructor (Vision LLM — Chỉ chạy tại Local)**
 
-Widget **Reference Deconstructor** gọi `POST /api/admin/pet-studio/deconstruct-reference` (chặn cứng ở `production` mode) với system prompt chỉ cho phép AI **bóc tách cấu trúc thiết kế trừu tượng** (tỷ lệ, bố cục, tương phản sáng tối, motif văn hóa, điểm neo) và viết lại thành **`seed` nguyên bản 100%** + tự điền toàn bộ trục Tab 1; **tuyệt đối cấm sao chép nhân vật, trang phục hay IP gốc**.
+Widget **Reference Deconstructor** gọi `POST /api/admin/pet-studio/deconstruct-reference` (chặn cứng ở `production` mode) với system prompt chỉ cho phép AI **bóc tách cấu trúc thiết kế trừu tượng** (tỷ lệ, bố cục, tương phản sáng tối, motif văn hóa, điểm neo) và viết lại thành **`seed` nguyên bản 100%** + tự điền toàn bộ trục Tab 1.
 
 # **PHẦN 4: KIẾN TRÚC QUẢN LÝ & VERSIONING TOÀN BỘ GAME ASSETS (SOP v3.3)**
 
@@ -562,7 +562,7 @@ Nút **Sync với storage** sao lưu một chiều ảnh gốc và từng phiên
 
 Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trước, điều chỉnh Tab 4 khớp mô hình 2 chặng:
 
-* **Tab 1 — Dynamic Prompt Studio (SOP v3.3 Open Combinatorial):** Thanh Wing Quota Meter \<= 25%, bộ chọn `entity_archetype` (5) \+ `motion_rig` (6) \+ `cultural_motif` (chọn 1 hoặc phối tối đa 2) \+ `composition_geometry` (4, bỏ ép `facing RIGHT` với `sacred_symmetry`), nút **`Random Mutation`** phối dị biến tránh cánh khi `>= 25%`, và widget **`Reference Deconstructor`** (chỉ bật ở `ADMIN_ASSET_MODE=local`, kéo-thả ảnh tham khảo để Vision LLM bóc tách ngữ pháp thiết kế trừu tượng thành `seed` nguyên bản và auto-fill Tab 1, tuyệt đối không sao chép IP gốc). Xem trước 5 prompt tức thì và bấm Khởi tạo Intake trong Git (`assets/intake/pet/<pet_id>/`).  
+* **Tab 1 — Dynamic Prompt Studio (SOP v3.3 Open Combinatorial):** Thanh Wing Quota Meter \<= 25%, bộ chọn `entity_archetype` (5) \+ `motion_rig` (6) \+ `cultural_motif` (chọn 1 hoặc phối tối đa 2) \+ `composition_geometry` (4, bỏ ép `facing RIGHT` với `sacred_symmetry`), nút **`Random Mutation`** phối dị biến tránh cánh khi `>= 25%`, và widget **`Reference Deconstructor`** (chỉ bật ở `ADMIN_ASSET_MODE=local`, kéo-thả ảnh tham khảo để Vision LLM bóc tách ngữ pháp thiết kế trừu tượng thành `seed` nguyên bản và auto-fill Tab 1). Xem trước 5 prompt tức thì và bấm Khởi tạo Intake trong Git (`assets/intake/pet/<pet_id>/`).
 * **Tab 2 — Asset Intake, Live Arena QC & Lưu R2:** Kéo-thả ảnh 2-Pass \+ âm thanh, Live Arena Mockup 128px / 200px \+ Audio QC Bar \+ nút Lưu Assets lên R2 & Cập nhật Repo (upload lên R2 intake/pet/\<pet\_id\>/... qua module R2 có sẵn, tính sha256 và ghi blueprint.json).  
 * **Tab 3 — Blueprint & Skill Sequence Editor:** Khóa fixed\_legendary cho bậc S+, khóa simultaneous\_idle (không Spawn), dropdown execution\_sequence khóa theo Registry và tự động trích xuất danh sách asset\_dependencies (vfx, ui, audio).  
 * **Tab 4 — Local Pipeline Runner, Pet Sandbox & Publish Bundle (local mode):** Chạy Bước 0 (sync-intake từ R2 về .asset-cache/) \-\> Bước 1–7 local ra assets/runtime/pet/\<pet\_id\>/. Test trên Pet Sandbox 7 nút (không có nút Spawn). Nút Publish Pet Bundle to R2 (chỉ mở khi pass Validate \+ 20 trận sim 0 crash \+ tick QC Sandbox): tự động đóng gói manifest.json, đẩy immutable lên R2 bundles/pet/\<pet\_id\>/\<version\>/ và cập nhật khối publishing trong blueprint.json. Sau đó hiển thị thông báo mở Production Release Control Tower để kiểm tra Compatibility Gate và bấm Go Live.
@@ -573,7 +573,7 @@ Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trư
   * `GET /api/admin/assets/local-overview` — Danh sách intake/runtime local, thống kê theo asset\_type và wing\_ratio.  
   * `GET /api/admin/assets/registries` — Trả về toàn bộ Code Registries (`board_ops`, `motion_rigs`, `motion_presets`, `statuses`) và danh sách Asset Keys hiện có.  
   * `POST /api/admin/pet-studio/compile` — Biên dịch bộ trục SOP v3.3 (hoặc tương thích ngược `body_plan`) \-\> 5 prompt \+ nháp `blueprint.json` v3.3.  
-  * `POST /api/admin/pet-studio/deconstruct-reference` — Chỉ bật ở `local` mode (`assertLocalAssetMode`): nhận ảnh tham khảo, gọi Vision LLM (Gemini/OpenAI theo biến môi trường) chỉ bóc tách DNA thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif) và tái tạo `seed` nguyên bản \+ auto-fill các trục Tab 1 (tuyệt đối không sao chép IP gốc; báo lỗi cấu hình rõ ràng nếu chưa có API key).  
+  * `POST /api/admin/pet-studio/deconstruct-reference` — Chỉ bật ở `local` mode (`assertLocalAssetMode`): nhận ảnh tham khảo, gọi Vision LLM (Gemini/OpenAI theo biến môi trường) chỉ bóc tách DNA thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif) và tái tạo `seed` nguyên bản \+ auto-fill các trục Tab 1 (báo lỗi cấu hình rõ ràng nếu chưa có API key).
   * `POST /api/admin/assets/:assetType/:assetKey/intake` — Khởi tạo hoặc upload raw assets lên R2 intake/\<type\>/\<key\>/, tính sha256, ghi JSON vào Git repo.  
   * `POST /api/admin/assets/:assetType/:assetKey/build` — Chạy CLI pipeline local (SSE streaming log; với pet chạy Bước 0–7).  
   * `POST /api/admin/assets/:assetType/:assetKey/publish` — Đóng gói manifest.json và đẩy immutable bundle lên R2 bundles/\<type\>/\<key\>/\<version\>/.  
