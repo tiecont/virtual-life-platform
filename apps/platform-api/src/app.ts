@@ -227,6 +227,7 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
   registerGameplayConfig(http,config,gameplayConfig,options.now);
   const universalCapabilities:EngineCapabilities=options.universalAssets?.capabilities??{schema_version:'3.3.0',engine_schema_version:'3.3.0',board_ops:['CONVERT_GEMS','CLEAR_ROW','CLEAR_COL','SPAWN_BOMB','LOCK_GEMS','PURIFY_BOARD'],motion_rigs:['grounded_small','grounded_agile','grounded_heavy','floating_hover','serpentine_coil','radiant_emblem'],motion_presets:['grounded_small','grounded_agile','grounded_heavy','floating_hover','serpentine_coil','radiant_emblem','motion_critter_hop','motion_quadruped_prowl','motion_insect_dart','motion_hover_warrior','motion_avatar_stance','motion_mystic_float','motion_titan_heavy','motion_serpent_coil','motion_entity_orbit','motion_duo_sync'],statuses:['burn','poison','shield_regen','atk_up','def_up','damage_reduction','freeze','stun']};
   const universalAssetService=new UniversalAssetReleaseService(new PostgresAssetReleaseStore(db),universalCapabilities,options.universalAssets?.bundles,options.universalAssets?.redis);
+  http.addHook('onClose', async () => { await options.universalAssets?.redis?.close?.(); });
   registerUniversalAssetReleases(http,config,universalAssetService,operator);
   const roomAuthority = new RoomAuthority(db);
   // No allocator timer, room hook or production activation in this UI slice.

@@ -122,6 +122,8 @@ services:
     command: ['pnpm', '--filter', 'pokiwar-web', 'exec', 'vite', '--host', '0.0.0.0', '--port', '5178']
     ports:
       - '127.0.0.1:${POKIWAR_PORT:-5178}:5178'
+    environment:
+      PLATFORM_API_URL: http://api:4300
     depends_on:
       migrate:
         condition: service_completed_successfully

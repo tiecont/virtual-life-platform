@@ -242,6 +242,27 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
   })
 })
 
+it('reuses the server snapshot only when its catalog version still matches', async () => {
+  const ferrokit = makeValidRecord('pet', 'ferrokit', ['sprite.webp'])
+  let version = 11
+  const resolver = new AssetManifestResolver({
+    catalogManifestUrl: '/catalog',
+    devManifestUrl: null,
+    fetchImpl: async (input) => {
+      const since = new URL(String(input), 'http://local.test').searchParams.get('since')
+      if (version === 11 && since === '11') return jsonResponse({ catalog_version: 11, unchanged: true, assets: [] })
+      return jsonResponse({ catalog_version: version, assets: version === 11 ? [ferrokit] : [] })
+    },
+  })
+  await resolver.load()
+  expect(resolver.resolvePet('ferrokit').source).toBe('manifest')
+  await resolver.reload()
+  expect(resolver.resolvePet('ferrokit').source).toBe('manifest')
+  version = 12
+  await resolver.reload()
+  expect(resolver.resolvePet('ferrokit').source).toBe('procedural')
+})
+
 it('resolves declared music and effects without requesting paths for undeclared or unconfigured clips', async () => {
   const arena = makeValidRecord('arena', 'region_1', ['audio/bgm.ogg'], {
     payload: { local_urls: { 'audio/bgm.ogg': '/media/region.ogg' } },

@@ -6,7 +6,6 @@ import {
   type EngineCapabilities,
 } from '@aetheria/asset-manifest-core';
 import {
-  CATALOG_VERSION_KEY,
   catalogManifestCacheKey,
   invalidateCatalogCache,
   type CatalogCachePort,
@@ -131,7 +130,7 @@ export class UniversalAssetReleaseService {
       engineCapabilities: this.capabilities,
       existingR2Keys,
     });
-    await invalidateCatalogCache(this.redis, result.catalog_version);
+    await this.refreshCatalogCache(result.catalog_version);
     return result;
   }
 
@@ -149,7 +148,7 @@ export class UniversalAssetReleaseService {
       actor: input.actor,
       reason: input.reason ?? '',
     });
-    await invalidateCatalogCache(this.redis, result.catalog_version);
+    await this.refreshCatalogCache(result.catalog_version);
     return result;
   }
 
@@ -167,38 +166,45 @@ export class UniversalAssetReleaseService {
       actor: input.actor,
       reason: input.reason ?? '',
     });
-    await invalidateCatalogCache(this.redis, result.catalog_version);
+    await this.refreshCatalogCache(result.catalog_version);
     return result;
   }
 
+  private async refreshCatalogCache(version: number): Promise<void> {
+    try {
+      await invalidateCatalogCache(this.redis, version);
+    } catch {
+      // PostgreSQL has committed. A cache outage cannot undo the release or mark it failed.
+    }
+  }
+
   async getRuntimeManifest(sinceVersion?: number): Promise<CatalogSnapshotResponse> {
-    if (this.redis) {
-      const cachedVersionRaw = await this.redis.get(CATALOG_VERSION_KEY);
-      if (cachedVersionRaw && /^\d+$/.test(cachedVersionRaw)) {
-        const cachedVersion = Number(cachedVersionRaw);
-        if (typeof sinceVersion === 'number' && sinceVersion >= cachedVersion) {
-          return {
-            catalog_version: cachedVersion,
-            unchanged: true,
-            assets: [],
-            updated_at: new Date().toISOString(),
-          };
-        }
-        const cachedPayload = await this.redis.get(catalogManifestCacheKey(cachedVersion));
-        if (cachedPayload) {
-          return JSON.parse(cachedPayload) as CatalogSnapshotResponse;
+    if (!this.redis) return this.store.getCatalogManifest(sinceVersion);
+
+    // Read the committed version before consulting Redis. An old cache pointer
+    // cannot hide a release or a rollback even across concurrent API instances.
+    const state = await this.store.getCatalogState();
+    if (sinceVersion === state.catalog_version) return { ...state, unchanged: true, assets: [] };
+
+    try {
+      const cached = await this.redis.get(catalogManifestCacheKey(state.catalog_version));
+      if (cached) {
+        const snapshot = JSON.parse(cached) as CatalogSnapshotResponse | null;
+        if (snapshot?.catalog_version === state.catalog_version && snapshot.unchanged === false && Array.isArray(snapshot.assets)) {
+          return snapshot;
         }
       }
+    } catch {
+      // A missing, damaged or unreachable cache is equivalent to a miss.
     }
 
     const fresh = await this.store.getCatalogManifest(sinceVersion);
-    if (this.redis && !fresh.unchanged) {
-      await this.redis.set(CATALOG_VERSION_KEY, String(fresh.catalog_version), { ttlSeconds: 3600 });
-      await this.redis.set(
-        catalogManifestCacheKey(fresh.catalog_version),
-        JSON.stringify(fresh),
-        { ttlSeconds: 3600 },
-      );
+    if (!fresh.unchanged) {
+      try {
+        await this.redis.set(catalogManifestCacheKey(fresh.catalog_version), JSON.stringify(fresh), { ttlSeconds: 3600 });
+      } catch {
+        // Serve the authoritative snapshot even if cache population fails.
+      }
     }
     return fresh;
   }

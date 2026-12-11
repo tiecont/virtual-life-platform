@@ -227,24 +227,38 @@ async function scanCreativeAssets() {
   return { pets, arenas, cards }
 }
 
-async function fetchLiveCatalogSafely() {
+interface LiveCatalogSnapshot {
+  catalog_version: number
+  assets: unknown[]
+}
+
+let latestLiveCatalog: LiveCatalogSnapshot | undefined
+let liveCatalogRequest: Promise<LiveCatalogSnapshot> | undefined
+
+async function readLiveCatalog(): Promise<LiveCatalogSnapshot> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 700)
   try {
-    const res = await fetch(`${platformApiTarget}/api/catalog/manifest`, {
+    const since = latestLiveCatalog ? `?since=${latestLiveCatalog.catalog_version}` : ''
+    const res = await fetch(`${platformApiTarget}/api/catalog/manifest${since}`, {
       signal: controller.signal,
     })
     if (!res.ok) return { catalog_version: 0, assets: [] }
-    const data = (await res.json()) as { catalog_version?: number; assets?: unknown[] }
-    return {
-      catalog_version: typeof data.catalog_version === 'number' ? data.catalog_version : 0,
-      assets: Array.isArray(data.assets) ? data.assets : [],
-    }
+    const data = (await res.json()) as Partial<LiveCatalogSnapshot> & { unchanged?: boolean }
+    if (data.unchanged && latestLiveCatalog && latestLiveCatalog.catalog_version === data.catalog_version) return latestLiveCatalog
+    if (typeof data.catalog_version !== 'number' || !Array.isArray(data.assets)) return { catalog_version: 0, assets: [] }
+    latestLiveCatalog = { catalog_version: data.catalog_version, assets: data.assets }
+    return latestLiveCatalog
   } catch {
     return { catalog_version: 0, assets: [] }
   } finally {
     clearTimeout(timer)
   }
+}
+
+function fetchLiveCatalogSafely(): Promise<LiveCatalogSnapshot> {
+  liveCatalogRequest ??= readLiveCatalog().finally(() => { liveCatalogRequest = undefined })
+  return liveCatalogRequest
 }
 
 function pokiwarLocalAssetsPlugin(): Plugin {

@@ -216,6 +216,7 @@ export class AssetManifestResolver {
 
   private revision = 1
   private catalogVersion = 0
+  private liveSnapshot: { version: number; assets: ActiveAssetRecord[] } | undefined
   private readonly records = new Map<string, ActiveAssetRecord>()
   private readonly layerRigs = new Map<string, Promise<ResolvedLayerRig | undefined>>()
   private readonly aliases = new Map<string, string>()
@@ -275,7 +276,8 @@ export class AssetManifestResolver {
     // Tier 1A: Explicit live catalog manifest (GET /api/catalog/manifest) overrides local drafts
     if (this.catalogManifestUrl) {
       try {
-        const res = await this.fetchImpl(withRevision(this.catalogManifestUrl, this.revision), {
+        const url = withRevision(this.catalogManifestUrl, this.revision)
+        const res = await this.fetchImpl(this.liveSnapshot ? `${url}&since=${this.liveSnapshot.version}` : url, {
           method: 'GET',
           cache: 'no-store',
         })
@@ -284,7 +286,13 @@ export class AssetManifestResolver {
           if (typeof snapshot.catalog_version === 'number') {
             this.catalogVersion = Math.max(this.catalogVersion, snapshot.catalog_version)
           }
-          for (const rec of snapshot.assets ?? []) {
+          const assets = snapshot.unchanged && this.liveSnapshot?.version === snapshot.catalog_version
+            ? this.liveSnapshot?.assets ?? []
+            : snapshot.assets ?? []
+          if (!snapshot.unchanged && typeof snapshot.catalog_version === 'number') {
+            this.liveSnapshot = { version: snapshot.catalog_version, assets }
+          }
+          for (const rec of assets) {
             this.registerManifestRecord(rec)
           }
         }
