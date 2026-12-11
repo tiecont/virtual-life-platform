@@ -115,7 +115,9 @@ describe('pet-prompt-compiler (SOP v3.3)', () => {
       expect(bundle.motionRig).toBe(mapped.motion_rig);
       expect(bundle.culturalMotifs).toEqual(['xuanhuan']);
       expect(bundle.compositionGeometry).toBe('asymmetric_dynamic');
-      expect(bundle.prompts['01_concept.txt']).toContain('#FFFFFF');
+      expect(bundle.prompts['01_concept.txt']).toContain('#0B0A18');
+      expect(bundle.prompts['01_concept.txt']).toContain('one recognizable elemental form');
+      expect(bundle.prompts['02_clean_pass.txt']).toContain('#FFFFFF');
       expect(bundle.prompts['03_evolution.txt']).toBeTypeOf('string');
       expect(validatePetBlueprintV33(bundle.blueprintDraft)).toEqual({
         valid: true,

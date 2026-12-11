@@ -126,6 +126,23 @@ export default function ConceptTab({
     <div className="studio-workbench">
       {/* LEFT COLUMN: VISUAL FANTASY BUILDER */}
       <div className="studio-builder-col">
+        <section className="studio-section pokiwar-brief">
+          <h3>Hình dáng linh thú</h3>
+          <p id="pokiwar-creative-seed-guide" className="muted">
+            Mô tả nguồn gốc fantasy và một hình khối Ngũ Hành còn nhận ra ở 128 px.
+            Chọn dáng đứng, lơ lửng hoặc uốn thân trước khi thêm giáp và hiệu ứng.
+          </p>
+          <label>
+            Creative Seed
+            <textarea
+              className="aetheria-field studio-textarea"
+              aria-describedby="pokiwar-creative-seed-guide"
+              value={axes.seed}
+              onChange={(e) => onUpdateAxes({ seed: e.target.value })}
+            />
+          </label>
+
+        </section>
         <section className="studio-section">
           <div className="studio-section-header">
             <h3>Khởi Tạo Nhanh &amp; Công Cụ Sáng Tạo</h3>
@@ -515,18 +532,9 @@ export default function ConceptTab({
         {/* SECTION 4: CREATIVE SEED & SKILL CARD */}
         <section className="studio-section">
           <div className="studio-section-header">
-            <h3>4. Ý Tưởng Hạt Nhân &amp; Tuyệt Kỹ Thẻ Bài</h3>
+            <h3>Tuyệt Kỹ Thẻ Bài</h3>
             <span className="studio-section-badge">Skill Cut-in</span>
           </div>
-
-          <label>
-            Creative Seed (Mô tả tự do ngoại hình, trang phục, vũ khí độc bản)
-            <textarea
-              className="aetheria-field studio-textarea"
-              value={axes.seed}
-              onChange={(e) => onUpdateAxes({ seed: e.target.value })}
-            />
-          </label>
 
           <div className="chip-group-label">
             <span>Kiểu Đánh Thường (Normal Attack)</span>

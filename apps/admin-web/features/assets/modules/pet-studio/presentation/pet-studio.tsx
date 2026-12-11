@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { ELEMENT_SPECS } from '@aetheria/pet-prompt-compiler';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
 import BlueprintTab from './components/blueprint-tab';
@@ -74,16 +75,19 @@ export default function PetStudio({
   }
 
   return (
-    <section className="studio-light-surface" data-element={draft.axes.element}>
-      <div className="page-heading">
+    <section className="studio-light-surface pokiwar-studio" data-element={draft.axes.element}>
+      <div className="pokiwar-studio-hero">
         <div>
-          <p className="eyebrow">SOP v3.3 · Open Combinatorial Fantasy</p>
+          <p className="eyebrow">Pokiwar · Pet Studio</p>
           <h1 tabIndex={-1}>Xưởng Chế Tác Pet</h1>
-          <p className="muted">
-            Chọn trực tiếp các trục thiết kế, tư thế, biểu cảm và hình thái điểm neo — biên dịch 6
-            file prompt tức thì.
-          </p>
+          <p>Dựng silhouette Ngũ Hành, duyệt ảnh gốc rồi đưa Pet vào rig.</p>
         </div>
+        {mode === 'local' && (
+          <div className="pokiwar-studio-active">
+            <span>{ELEMENT_SPECS[draft.axes.element].label} · {draft.axes.tier}</span>
+            <strong>{petDisplayName}</strong>
+          </div>
+        )}
       </div>
 
       {mode === 'production' ? (
@@ -97,7 +101,7 @@ export default function PetStudio({
         </section>
       ) : (
         <>
-          <section className="aetheria-card studio-toolbar">
+          <section className="aetheria-card studio-toolbar" aria-label="Chọn hồ sơ Pet">
             <PokiwarCatalogSelect pets={catalogPets} selected={catalogPet} disabled={busy}
               onSelect={workspace.selectCatalogPet} />
             <label className="sop-inline-label" htmlFor="pet-studio-selector">

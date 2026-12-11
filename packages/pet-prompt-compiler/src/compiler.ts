@@ -27,7 +27,7 @@ import {
   SILHOUETTE_ANCHOR_SPECS,
   TIER_BUDGET_SPECS,
   VIBE_SPECS,
-  WORLD_LOCK_V33_COMMON_1_LIGHT,
+  WORLD_LOCK_V33_COMMON_1_DARK,
   WORLD_LOCK_V33_DARK,
   lookupElementMaterialBlend,
 } from './matrices';
@@ -370,8 +370,7 @@ export function compilePetPrompts(
   const hasWings = traitHasWings(registry, traitSel, axes.silhouette_anchor);
 
   const progressionType = isFixedLegendaryTier(axes.tier) ? 'fixed_legendary' : 'evolvable';
-  const worldLock =
-    axes.tier === 'common_1' ? WORLD_LOCK_V33_COMMON_1_LIGHT : WORLD_LOCK_V33_DARK;
+  const worldLock = axes.tier === 'common_1' ? WORLD_LOCK_V33_COMMON_1_DARK : WORLD_LOCK_V33_DARK;
   const tierBudgetSummary = TIER_BUDGET_SPECS[axes.tier];
   const elementMaterialBlend = lookupElementMaterialBlend(axes.element, axes.material);
   const negativePrompt = buildDynamicNegative(axes, registry);
@@ -455,11 +454,16 @@ export function compilePetPrompts(
   const conceptParts = [
     worldLock,
     `Subject: ${seedSubject}.`,
+    ...(axes.tier === 'common_1'
+      ? ['Fantasy silhouette: integrate one recognizable elemental form into the body and read it at 128 pixels before adding surface detail. Avoid a real-world animal in costume or armor.']
+      : []),
     `Element & Palette (${elementSpec.label}): ${elementSpec.palette}; motifs: ${elementSpec.motifs}.`,
     ...(paletteTrait && paletteTrait.id !== 'element_signature'
       ? [`Color Contrast Mode (${paletteTrait.id}): ${paletteTrait.prompt}.`]
       : []),
-    `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
+    axes.tier === 'common_1'
+      ? `Material Finish: ${materialSpec.label}. Use only enough texture to describe the signature shape and two or three large tonal planes. Keep the starter surface free of dense ornament.`
+      : `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
     ...archetypeOrProportionLines,
     ...(speciesTrait ? [`Species & Lineage Motif (${speciesTrait.id}): ${speciesTrait.prompt}.`] : []),
     `Motion Rig Posture (${axes.motion_rig}): ${rigSpec.prompt}.`,

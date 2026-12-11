@@ -1793,3 +1793,87 @@ footer {
     padding-bottom: max(24px, env(safe-area-inset-bottom));
   }
 }
+
+/* Local Pokiwar workshop */
+.pokiwar-studio-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  margin-bottom: 1rem;
+  border: 1px solid var(--el-border);
+  border-radius: 1.25rem;
+  color: #faf4e8;
+  background: radial-gradient(ellipse at 85% 90%, color-mix(in srgb, var(--el-color) 52%, #131224), #111124 68%);
+}
+
+.pokiwar-studio-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 50% auto auto 78%;
+  width: clamp(12rem, 35vw, 27rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid #fbe1ac40;
+  box-shadow: inset 0 0 0 1rem #11112445, inset 0 0 0 calc(1rem + 1px) #fae4b473;
+  background: repeating-radial-gradient(circle at center, transparent 0 1.85rem, #fff1cd24 1.85rem 1.9rem);
+}
+
+.pokiwar-studio-hero .eyebrow {
+  color: #f6d596;
+}
+
+.pokiwar-studio-hero h1 {
+  margin: .2rem 0 .4rem;
+  color: #fff1d7;
+  font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1.05;
+}
+
+.pokiwar-studio-hero p:last-child {
+  margin-bottom: 0;
+  color: #e6dfeb;
+}
+
+.pokiwar-studio-active {
+  display: grid;
+  gap: .3rem;
+  min-width: min(100%, 12rem);
+  padding: .8rem 1rem;
+  border-left: 2px solid #f6d596;
+  background: #111124c9;
+}
+
+.pokiwar-studio-active span {
+  color: #f6d596;
+  font-size: .8rem;
+}
+
+.pokiwar-studio-active strong {
+  font-size: 1.15rem;
+}
+
+.pokiwar-studio .studio-toolbar {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.pokiwar-studio .studio-step-btn.active {
+  border-color: var(--el-color);
+  background: linear-gradient(120deg, var(--el-soft), #fffdf8);
+}
+
+.pokiwar-brief {
+  border-top: 3px solid var(--el-color);
+}
+
+.operator-shell .pokiwar-brief .studio-textarea {
+  min-height: 9.5rem;
+}
