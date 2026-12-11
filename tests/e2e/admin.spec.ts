@@ -47,6 +47,51 @@ test('actual browser fresh verification rotates the session and revoke-all clear
  const current=(await page.context().cookies()).find(value=>value.name==='city_operator')!;expect(current.value!==old.value).toBe(true);expect((await request.get('/api/admin/session',{headers:{cookie:'city_operator='+old.value}})).status()).toBe(401);
  await page.getByRole('button',{name:'Revoke all sessions',exact:true}).click();await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeVisible();await page.screenshot({path:test.info().outputPath('operator-revoked.png'),fullPage:true});
 });
+test('local Pet Studio renews its idle window and signs out when the server denies it', async ({ page }) => {
+  const now = Date.now();
+  const minute = 60_000;
+  const session = {
+    subject: '11111111-1111-4111-8111-111111111111',
+    audience: 'operator',
+    expiresAt: new Date(now + 8 * 60 * minute).toISOString(),
+    stepUpUntil: new Date(now + 5 * minute).toISOString(),
+    csrfToken: 'b'.repeat(64),
+  };
+  let reads = 0;
+  let mode: 'initial' | 'unavailable' | 'renewed' | 'denied' = 'initial';
+  await page.clock.install({ time: now });
+  await page.route('**/api/admin/session', async (route) => {
+    if (mode !== 'initial') reads++;
+    if (mode === 'unavailable' || mode === 'denied') {
+      await route.fulfill({ status: mode === 'unavailable' ? 503 : 401, json: {} });
+      return;
+    }
+    const idleMinutes = mode === 'initial' ? 15 : 27;
+    await route.fulfill({ json: { ...session, idleExpiresAt: new Date(now + idleMinutes * minute).toISOString() } });
+  });
+
+  await page.goto('/admin/pet-studio');
+  const studio = page.getByRole('heading', { name: 'Xưởng Chế Tác Pet' });
+  await expect(studio).toBeVisible();
+  mode = 'unavailable';
+  await page.clock.fastForward(11 * minute);
+  await expect.poll(() => reads).toBe(1);
+  await expect(studio).toBeVisible();
+
+  mode = 'renewed';
+  const renewed = page.waitForResponse((response) => response.url().endsWith('/api/admin/session') && response.ok());
+  await page.clock.fastForward(2 * minute);
+  await renewed;
+  await page.clock.fastForward(3 * minute);
+  await expect(studio).toBeVisible();
+  expect(reads).toBe(2);
+
+  mode = 'denied';
+  await page.clock.fastForward(7 * minute);
+  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+  await expect(page.getByRole('status')).toContainText('Your session expired. Sign in again.');
+  expect(reads).toBe(3);
+});
 test('synthetic observation fixtures show loading, true zero, stale, missing and error states with responsive keyboard controls',async({page})=>{
  await page.clock.install({time:new Date()});await page.emulateMedia({reducedMotion:'reduce'});await signIn(page);let mode='loading',release:undefined|(()=>void);const values={requests:0,errors:0,connections:0,memberships:0,eventLoopP95Ms:null};
  await page.route('**/api/admin/metrics?*',async route=>{
