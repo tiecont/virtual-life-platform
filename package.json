@@ -71,6 +71,7 @@
     "test:e2e": "pnpm build && node scripts/run-browser-tests.mjs",
     "build": "pnpm -r build",
     "db:migrate": "node --env-file-if-exists=.env --import tsx apps/platform-api/src/shared/database/migrate.ts",
+    "db:seed:operator:local": "docker compose -f docker-compose.yml exec -T api pnpm --filter @aetheria/platform-api exec tsx src/operator-bootstrap.ts --seed-local",
     "creative:check": "node scripts/creative-catalog.mjs --check",
     "plan:status": "node scripts/task-plan.mjs",
     "governance:check": "node scripts/verify-governance.mjs",

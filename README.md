@@ -29,6 +29,13 @@ pnpm db:migrate
 pnpm dev
 ```
 
+For Pet Studio on the root Docker Compose stack, run `pnpm db:seed:operator:local`
+once after the `migrate` service finishes and the API starts. Open the printed
+folder under `artifacts/local-operator-*`. Its private `login.json` contains the
+operator password and the time-based setup key for your authenticator. Sign in
+with that password and the current six-digit code. Store `recovery.json`
+privately. Re-running the seed preserves the existing operator.
+
 `pnpm check` runs policy, architecture, lint, types, unit/integration tests and
 builds. `pnpm ci:browser` runs the CI browser groups. PostgreSQL tests use owned,
 disposable databases through scripts/with-test-db.mjs. Git history must be
