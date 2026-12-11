@@ -548,11 +548,15 @@ Một mã nguồn Admin Portal duy nhất nhưng phân tách quyền hạn tuy�
 
 ### Thư viện ảnh Google Flow (`/admin/assets/flow-library`)
 
-Chọn một ảnh trong thư viện tham khảo, soạn prompt riêng rồi tạo ảnh trên Google Flow. Tải ảnh gốc về và nhập vào Admin local cùng model, liên kết kết quả Flow, prompt và liên kết ảnh tham khảo nếu có. Thư viện giữ nguyên tệp trong `.asset-cache/intake/flow-library/`, bỏ qua ảnh trùng SHA-256 và cho phép sửa phân loại. Dùng cùng tên Pet khi nhập các dạng của một nhân vật. Admin cho phép chọn bậc B, A, S, Huyền thoại hoặc tự đặt bậc và chủ đề mỹ thuật.
+**Quy tắc sản xuất từ thư viện ảnh**
+
+1. Trước khi viết prompt, ghi tên Pet, đường dẫn ảnh được chọn và trạng thái của từng dạng. Với thiết kế của dự án có ảnh gốc được phép dùng lại, giữ nguyên master của các dạng đã có và ưu tiên làm dạng còn thiếu. Với nhân vật bên thứ ba, dùng ảnh để nghiên cứu tỷ lệ, dáng và ngôn ngữ tạo hình. Báo rõ trước khi chuyển sang thiết kế nguyên bản. Khi chủ dự án đã chỉ định một nhân vật cụ thể, cần họ đồng ý trước khi đổi nhân vật hoặc ảnh nguồn.
+2. Làm từng Pet, từng dạng và từng prompt. Dùng cùng một dấu nhận diện xuyên cả ba dạng. Dạng 1 là baby chibi bé xíu, đầu và mắt cân đối. Dạng 2 cỡ vừa, thể hiện khả năng giao chiến qua tư thế hoặc hành động. Dạng 3 trưởng thành, có khí chất và aura riêng. Thể hiện hành trình bằng vai trò, cách đứng và cách sử dụng năng lực.
+3. Tải ảnh gốc từ Google Flow về local. Lưu model, liên kết kết quả Flow, prompt và liên kết tham khảo. Nhập ảnh vào Admin dưới cùng tên Pet, chọn Dạng 1–3 rồi xếp bậc B, A, S, Huyền thoại hoặc bậc tự đặt trong thư viện. Trình cả ba dạng cùng lúc để chủ dự án duyệt concept trước Clean Pass.
+
+Thư viện lưu ảnh gốc trong `.asset-cache/intake/flow-library/`, bỏ qua ảnh trùng SHA-256 và cho phép sửa phân loại. Bộ lọc bậc, dạng và chủ đề mỹ thuật hoạt động độc lập.
 
 Nút **Sync với storage** sao lưu một chiều ảnh gốc và từng phiên bản metadata vào `intake/flow-library/` của bucket riêng. Admin đọc `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` và `S3_FORCE_PATH_STYLE` từ env phía server. Ảnh đã sync vẫn cần đi qua các bước duyệt, đóng gói và phát hành của SOP trước khi xuất hiện trong game.
-
-Mỗi Pet trong thư viện có ba ô dạng hình ảnh. Dạng 1 là baby chibi bé xíu với tỷ lệ mặt tự nhiên. Dạng 2 có kích thước vừa và dáng sẵn sàng giao chiến. Dạng 3 đã trưởng thành, có khí chất và aura mang dấu ấn riêng. Giữ một dấu nhận diện xuyên cả ba dạng. Kể từng chặng bằng tư thế, hành động và cách thể hiện năng lực. Bộ lọc bậc và bộ lọc dạng hoạt động độc lập.
 
 ## **5.3. Đặc tả Pet Production Studio (/admin/pet-studio) — Gắn trực tiếp vào Universal Asset Manager**
 
