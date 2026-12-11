@@ -13,12 +13,13 @@ export const roleNames: Record<RigRole, string> = {
   body: 'Thân', head: 'Đầu', eyes_closed: 'Mắt nhắm', front_fx: 'Hiệu ứng trước',
 };
 
-export function FlowLayerIntake({ pet, bundle, sourceUrl, busy, allowWings, onArchetype, onParts }: {
+export function FlowLayerIntake({ pet, bundle, sourceUrl, busy, allowWings, catalogBound, onArchetype, onParts }: {
   pet: FlowPet;
   bundle: RigDraftBundle;
   sourceUrl: string;
   busy: boolean;
   allowWings: boolean;
+  catalogBound: boolean;
   onArchetype: (archetype: FlowPet['archetype']) => void;
   onParts: (parts: RigDraftBundle['parts']) => void;
 }) {
@@ -29,7 +30,7 @@ export function FlowLayerIntake({ pet, bundle, sourceUrl, busy, allowWings, onAr
   const [tolerance, setTolerance] = useState(36);
   const [working, setWorking] = useState(false);
   const [status, setStatus] = useState('');
-  const prompts = flowLayerPrompts(pet, background, grid);
+  const prompts = flowLayerPrompts(pet, background, grid, allowWings);
   const selected = Math.min(sheetIndex, prompts.length - 1);
   const sheet = prompts[selected];
   const matte = autoMatte ? { background, tolerance, feather: true } : undefined;
@@ -61,13 +62,13 @@ export function FlowLayerIntake({ pet, bundle, sourceUrl, busy, allowWings, onAr
   return (
     <section className="aetheria-card" aria-label="Google Flow Layer Intake">
       <div className="studio-section-header"><h2>Google Flow Layer Intake</h2></div>
-      <p className="muted">Chọn Nano Banana 3 trong chế độ Image của Google Flow, thêm ảnh Pet đã duyệt, dán prompt và tải kết quả về các slot bên dưới.</p>
+      <p className="muted">Single-Hop · Mỗi lượt Nano Banana 3 đính kèm lại cùng ảnh Pet gốc đã duyệt. Các ảnh lớp và lưới dùng để nạp vào các slot bên dưới.</p>
       <div className={styles.toolbar}>
         <label>Dáng rig
-          <select className="aetheria-field" value={pet.archetype} disabled={disabled}
+          <select className="aetheria-field" value={pet.archetype} disabled={disabled || catalogBound}
             onChange={(event) => { onArchetype(event.target.value as FlowPet['archetype']); setSheetIndex(0); }}>
             <option value="walker">Walker</option>
-            <option value="flyer" disabled={!allowWings}>Flyer</option>
+            <option value="flyer">Flyer</option>
           </select>
         </label>
         <label>Kiểu prompt
@@ -108,7 +109,7 @@ export function FlowLayerIntake({ pet, bundle, sourceUrl, busy, allowWings, onAr
         </RigFileDrop>
       )}
       <div className={styles.slots}>
-        {bundle.rig.layers.map(({ role }) => (
+        {bundle.rig.layers.filter(({ role }) => allowWings || (role !== 'wing_l' && role !== 'wing_r')).map(({ role }) => (
           <RigFileDrop key={role} label={roleNames[role]} disabled={disabled}
             onFile={(file) => void importParts(async () => ({ [role]: await importRigPart(file, matte) }))}>
             {bundle.parts[role] && <img src={bundle.parts[role]} alt="" width={56} height={56} />}

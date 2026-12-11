@@ -338,7 +338,7 @@ impl ProfileStore for PostgresStore {
                 .execute(
                     "INSERT INTO pokiwar_pve_sessions \
                      (match_id, player_id, stage_id, player_pet_id, seed, config_json, status) \
-                     VALUES ($1::uuid, $2, $3, $4, $5, $6::text::jsonb, $7)",
+                     VALUES ($1::text::uuid, $2, $3, $4, $5, $6::text::jsonb, $7)",
                     &[
                         &match_id,
                         &session.player_id,
@@ -364,7 +364,7 @@ impl ProfileStore for PostgresStore {
             let row = client
                 .query_opt(
                     "SELECT player_id, stage_id, player_pet_id, seed, config_json::text, status, final_state_hash \
-                     FROM pokiwar_pve_sessions WHERE match_id = $1::uuid",
+                     FROM pokiwar_pve_sessions WHERE match_id = $1::text::uuid",
                     &[&match_id_str],
                 )
                 .await
@@ -424,7 +424,7 @@ impl ProfileStore for PostgresStore {
 
             let row = tx
                 .query_opt(
-                    "SELECT player_id, status FROM pokiwar_pve_sessions WHERE match_id = $1::uuid FOR UPDATE",
+                    "SELECT player_id, status FROM pokiwar_pve_sessions WHERE match_id = $1::text::uuid FOR UPDATE",
                     &[&match_id_str],
                 )
                 .await
@@ -465,7 +465,7 @@ impl ProfileStore for PostgresStore {
             tx.execute(
                 "UPDATE pokiwar_pve_sessions \
                  SET status = $2, final_state_hash = $3, completed_at = NOW() \
-                 WHERE match_id = $1::uuid",
+                 WHERE match_id = $1::text::uuid",
                 &[&match_id_str, &new_status.as_str(), &hash_i64],
             )
             .await

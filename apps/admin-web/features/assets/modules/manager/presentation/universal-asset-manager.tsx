@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ASSET_TYPES,
+  POKIWAR_AUDIO_SLOTS,
   evaluateBatchCompatibilityGate,
   evaluateCompatibilityGate,
   type ActiveAssetRecord,
@@ -76,6 +77,8 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   const [newDisplayName, setNewDisplayName] = useState<string>('');
   const [newSlot, setNewSlot] = useState<string>('primary');
   const [newFile, setNewFile] = useState<File | null>(null);
+  const standardAudio = newType === 'audio' && newKey === newSlot &&
+    POKIWAR_AUDIO_SLOTS.some((slot) => slot === newKey);
 
   // Production Control Tower state
   const [queueData, setQueueData] = useState<ReleaseQueueResponse | null>(null);
@@ -264,6 +267,10 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     event.preventDefault();
     if (!newKey.trim()) {
       setNotice('Provide a valid lowercase asset_key (e.g. fire_slash_vfx).');
+      return;
+    }
+    if (standardAudio && (!newFile || !/\.(ogg|mp3)$/i.test(newFile.name))) {
+      setNotice('Hãy nạp một file OGG hoặc MP3 cho slot âm thanh Pokiwar.');
       return;
     }
     setBusy(true);
@@ -598,6 +605,28 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
             <h2>Non-Pet Asset Intake (VFX / Audio / Arena / Board / UI / Item)</h2>
             <form onSubmit={(e) => void handleSaveNonPetIntake(e)} className="sop-form-grid">
               <label>
+                Audio Pack Pokiwar
+                <select className="aetheria-field" value={standardAudio ? newKey : ''}
+                  onChange={(event) => {
+                    const slot = event.target.value;
+                    setNewType(slot ? 'audio' : 'vfx');
+                    setNewKey(slot);
+                    setNewDisplayName(slot);
+                    setNewSlot(slot || 'primary');
+                    setNewFile(null);
+                  }}>
+                  <option value="">Chọn slot BGM / SFX</option>
+                  <optgroup label="BGM · Music">
+                    {POKIWAR_AUDIO_SLOTS.filter((slot) => slot.startsWith('bgm_')).map((slot) =>
+                      <option key={slot}>{slot}</option>)}
+                  </optgroup>
+                  <optgroup label="SFX · Effects">
+                    {POKIWAR_AUDIO_SLOTS.filter((slot) => slot.startsWith('sfx_')).map((slot) =>
+                      <option key={slot}>{slot}</option>)}
+                  </optgroup>
+                </select>
+              </label>
+              <label>
                 Asset Type
                 <select
                   className="aetheria-field"
@@ -638,13 +667,21 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
                   placeholder="primary"
                 />
               </label>
-              <label>
-                Raw Asset Binary (stored in R2 intake/ + .asset-cache/)
+              <label onDragOver={(event) => { if (standardAudio) event.preventDefault(); }}
+                onDrop={(event) => {
+                  if (!standardAudio) return;
+                  event.preventDefault();
+                  setNewFile(event.dataTransfer.files[0] ?? null);
+                }}>
+                {standardAudio ? 'Thả hoặc chọn file OGG / MP3' : 'Raw Asset Binary (stored in R2 intake/ + .asset-cache/)'}
                 <input
+                  key={newType + ':' + newKey}
                   type="file"
                   className="aetheria-field"
+                  accept={standardAudio ? '.ogg,.mp3' : undefined}
                   onChange={(e) => setNewFile(e.target.files?.[0] ?? null)}
                 />
+                {standardAudio && newFile && <span className="small">{newFile.name}</span>}
               </label>
               <div>
                 <button type="submit" className="aetheria-button" disabled={busy}>

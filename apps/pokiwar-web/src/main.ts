@@ -253,6 +253,7 @@ const duel = new Duel(adapter, director, {
       if (appMode === 'pve' && activePveMatch && !activePveMatch.recorded) {
         const finishedMatch = activePveMatch
         finishedMatch.recorded = true
+        updateMusic()
         if (finishedMatch.backend === 'server' && finishedMatch.matchId) {
           const actions = [...duel.playerActions]
           void serverClient
@@ -466,12 +467,18 @@ const pvePanel = new PvePanel(pveHub, {
   },
   onEvolvePet(petId) {
     if (duel.busy || !pveProfile) return
+    void audio.unlock()
+    const playEvolution = () => {
+      const clip = assetResolver.resolveSharedAudio('sfx_evolve_win')
+      if (clip) void audio.playClipOrCue(clip, 'card', tuner.settings)
+    }
     if (backendMode === 'server' && serverPlayerId) {
       void serverClient
         .evolvePet(serverPlayerId, petId)
         .then(({ profile, outcome }) => {
           pveProfile = profile
           profileStore.save(profile)
+          playEvolution()
           refreshPvePanel(
             `Tiến hóa thành công: ${getPet(outcome.from_pet_id).name} → ${getPet(outcome.to_pet_id).name} (giữ Lv ${outcome.level_preserved})!`,
           )
@@ -484,6 +491,7 @@ const pvePanel = new PvePanel(pveHub, {
       .then(({ profile, outcome }) => {
         pveProfile = profile
         profileStore.save(profile)
+        playEvolution()
         refreshPvePanel(
           `Tiến hóa thành công: ${getPet(outcome.from_pet_id).name} → ${getPet(outcome.to_pet_id).name} (giữ Lv ${outcome.level_preserved})!`,
         )
@@ -569,6 +577,7 @@ async function setMode(mode: AppMode) {
     rosterBar.hidden = false
     await applySelectedPets()
   }
+  updateMusic()
 }
 
 for (const btn of modeButtons) {
@@ -764,8 +773,9 @@ for (const channel of ['music', 'effects'] satisfies AudioChannel[]) {
 }
 
 function updateMusic() {
-  const region = activePveMatch ? getStage(activePveMatch.stageId).region_id : undefined
-  audio.setMusic(assetResolver.resolveMusic(region))
+  const battle = appMode === 'sandbox' || (activePveMatch && !activePveMatch.recorded)
+  const region = battle && activePveMatch ? getStage(activePveMatch.stageId).region_id : undefined
+  audio.setMusic(assetResolver.resolveMusic(region, battle ? 'battle' : 'map'))
 }
 
 reloadAssetsBtn.onclick = () => {

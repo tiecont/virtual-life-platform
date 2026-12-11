@@ -38,6 +38,7 @@ import {
   hydratePetDraftFromBlueprint,
   type PetDraftState,
 } from '../helpers/pet-draft';
+import { catalogPetDraft, studioTier, type PokiwarStudioPet } from '../helpers/pokiwar-catalog';
 
 type DraftAction =
   | { type: 'SET_AXES'; patch: Partial<PetDesignAxes>; traitRegistry?: PetTraitRegistry }
@@ -47,6 +48,7 @@ type DraftAction =
   | { type: 'APPLY_PRESET'; preset: QuickFantasyPreset; wingBlocked: boolean }
   | { type: 'APPLY_MUTATION'; mutation: ReturnType<typeof generateRandomMutation> }
   | { type: 'HYDRATE_PET'; blueprint: PetBlueprintV33; assetKey: string }
+  | { type: 'LOAD_CATALOG'; pet: PokiwarStudioPet; blueprint?: PetBlueprintV33 }
   | {
       type: 'APPLY_DECONSTRUCTED';
       axes: PetDesignAxes;
@@ -176,6 +178,8 @@ function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftSta
     }
     case 'HYDRATE_PET':
       return hydratePetDraftFromBlueprint(action.blueprint, action.assetKey);
+    case 'LOAD_CATALOG':
+      return catalogPetDraft(action.pet, action.blueprint && hydratePetDraftFromBlueprint(action.blueprint, action.pet.id));
     case 'APPLY_DECONSTRUCTED':
       return {
         ...state,
@@ -208,6 +212,7 @@ export function usePetWorkspace({
   const [traitRegistry, setTraitRegistry] = useState<PetTraitRegistry>(DEFAULT_TRAIT_REGISTRY);
   const [selectedPetKey, setSelectedPetKey] = useState<string>(initialPetKey ?? '');
   const [blueprint, setBlueprint] = useState<PetBlueprintV33 | null>(null);
+  const [catalogPet, setCatalogPet] = useState<PokiwarStudioPet | null>(null);
   const [draft, dispatch] = useReducer(petDraftReducer, DEFAULT_PET_DRAFT);
   const [apiVerification, setApiVerification] = useState<{
     signature: string;
@@ -425,8 +430,10 @@ export function usePetWorkspace({
   // Switching pets uses in-memory `localPets` directly — zero extra network fetches.
   const selectExistingPet = useCallback(
     (key: string) => {
+      setCatalogPet(null);
       updateSelectedPetKey(key);
       if (!key) {
+        setBlueprint(null);
         onClearPendingRaw();
         setNotice('Chế độ thiết kế Pet mới từ Tab 1.');
         return;
@@ -445,6 +452,33 @@ export function usePetWorkspace({
     },
     [localPets, onClearPendingRaw, setNotice, updateSelectedPetKey],
   );
+
+  function selectCatalogPet(pet: PokiwarStudioPet) {
+    const existing = localPets.find(({ asset_key }) => asset_key === pet.id)?.blueprint;
+    const tier = studioTier[pet.tier];
+    const fixed = tier !== 'common_1';
+    const canonical = existing ? {
+      ...existing,
+      pet: {
+        ...existing.pet,
+        id: pet.id,
+        name: pet.name,
+        element: pet.element,
+        tier,
+        progression_type: fixed ? 'fixed_legendary' as const : 'evolvable' as const,
+        evolution: fixed ? null : existing.pet.evolution,
+        ...(existing.pet.design_axes ? { design_axes: { ...existing.pet.design_axes, tier, element: pet.element } } : {}),
+      },
+    } : undefined;
+    setCatalogPet(pet);
+    updateSelectedPetKey(pet.id);
+    setBlueprint(canonical ?? null);
+    dispatch({ type: 'LOAD_CATALOG', pet, blueprint: canonical });
+    setApiVerification(null);
+    setBuildLogs([]);
+    onClearPendingRaw();
+    setNotice(`Đã nạp ${pet.name} (${pet.id}) từ Catalog Pokiwar.`);
+  }
 
   const handleCompileViaApi = useCallback(async (): Promise<CompiledPromptBundle | null> => {
     if (!session) return null;
@@ -724,6 +758,7 @@ export function usePetWorkspace({
     registries,
     traitRegistry,
     localPets,
+    catalogPet,
     selectedPetKey,
     selectedPetSummary,
     blueprint,
@@ -742,6 +777,7 @@ export function usePetWorkspace({
     toggleCulturalMotif,
     handleRandomMutation,
     selectExistingPet,
+    selectCatalogPet,
     handleCompileViaApi,
     handleInitIntake,
     handleSaveIntakeFiles,

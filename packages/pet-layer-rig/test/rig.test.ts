@@ -48,11 +48,16 @@ describe('Pet layer rig', () => {
     const grids = flowLayerPrompts(pet, 'white', '2x3');
     expect(singles).toHaveLength(8);
     expect(singles[0].prompt).toMatch(/Nano Banana 3[\s\S]+#00FF00/);
+    expect(singles[0].prompt).toContain('Single-Hop');
     expect(singles[2].prompt).toContain('anatomical left wing');
     expect(grids).toHaveLength(2);
     expect(grids[0].prompt).toMatch(/#FFFFFF[\s\S]+2×3[\s\S]+Tile 1:[\s\S]+Tile 6:/);
     expect(grids.flatMap(({ roles }) => roles)).toEqual(RIG_ROLES);
     expect(grids[1].prompt).toContain('Tile 3: background only');
+    const wingless = flowLayerPrompts(pet, 'white', '2x3', false);
+    expect(wingless.flatMap(({ roles }) => roles)).toEqual(createPetLayerRig('walker').layers.map(({ role }) => role));
+    expect(wingless[0].prompt).toContain('Silhouette: flyer.');
+    expect(wingless[0].prompt).toContain('NO WINGS');
   });
 
   it('keys only edge-connected white and keeps enclosed highlights', () => {
