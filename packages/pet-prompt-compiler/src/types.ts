@@ -8,6 +8,7 @@ import {
   type EntityArchetype,
   type MotionRig,
   type PetBlueprintV33,
+  type PetConceptBrief,
   type PetElement,
   type PetTier,
 } from '@aetheria/asset-manifest-core';
@@ -144,6 +145,7 @@ export interface PetDesignAxes {
   expression?: ExpressionStyle;
   traits?: PetDesignTraitsSelection;
   seed: string;
+  concept_brief?: PetConceptBrief;
   body_plan?: BodyPlan;
 }
 
@@ -163,6 +165,7 @@ export interface PetDesignAxesInput {
   expression?: ExpressionStyle;
   traits?: PetDesignTraitsSelection;
   seed: string;
+  concept_brief?: PetConceptBrief;
 }
 
 export interface RandomMutationSuggestion {

@@ -170,6 +170,14 @@ export default function PetStudio({
               wingRatioPercent={wingRatioPercent}
               traitRegistry={traitRegistry}
               draft={draft}
+              catalogPet={catalogPet}
+              usedConceptDirections={localPets.reduce<Record<string, string[]>>((used, pet) => {
+                const direction = pet.blueprint?.pet.design_axes?.concept_brief?.direction;
+                if (direction && pet.asset_key !== catalogPet?.id) {
+                  (used[direction] ??= []).push(pet.display_name);
+                }
+                return used;
+              }, Object.create(null))}
               displayedCompiled={displayedCompiled}
               compileError={compileError}
               onUpdateAxes={workspace.updateAxes}

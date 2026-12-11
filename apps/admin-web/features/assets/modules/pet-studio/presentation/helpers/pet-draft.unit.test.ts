@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { compilePetPrompts } from '@aetheria/pet-prompt-compiler';
 import { catalogPetDraft } from './pokiwar-catalog';
+import { applyConceptDirection, getConceptDirections } from './concept-directions';
 import catalog from '../../../../../../../../packages/pokiwar-catalog/data/pets.json';
 import {
   DEFAULT_PET_DRAFT,
+  applyDraftConceptToBlueprint,
   buildAutoSyncedSeed,
   compileDraftSafe,
   getDraftSignature,
@@ -11,6 +13,38 @@ import {
 } from './pet-draft';
 
 describe('pet-draft helpers (Pet Studio)', () => {
+  it('compiles three distinct, rig-matched directions per Catalog Pet and round-trips each brief', () => {
+    for (const pet of catalog.pets as Parameters<typeof catalogPetDraft>[0][]) {
+      const directions = getConceptDirections(pet.element);
+      expect(new Set(directions.map((direction) => direction.signature)).size, pet.id).toBe(3);
+      for (const direction of directions) {
+        const draft = catalogPetDraft(pet);
+        draft.axes = { ...draft.axes, ...applyConceptDirection(pet, direction) };
+        const { bundle, error } = compileDraftSafe(draft);
+        expect(error, pet.id).toBeNull();
+        const prompt = bundle!.prompts['01_concept.txt'];
+        expect(prompt).toContain(direction.signature);
+        expect(prompt).toContain(pet.rig_archetype === 'flyer' ? direction.airborne : direction.grounded);
+        expect(prompt.includes('lovable collectible creature')).toBe(pet.tier === 'basic');
+        expect(prompt).toContain('NO WINGS');
+        expect(prompt).not.toContain('Pose & Body Language');
+        expect(prompt).not.toContain('Cultural Motif Blend');
+        expect(bundle!.blueprintDraft.pet.id).toBe(pet.id);
+        expect(bundle!.blueprintDraft.pet.progression_type).toBe(pet.tier === 'basic' ? 'evolvable' : 'fixed_legendary');
+        const saved = compileDraftSafe(catalogPetDraft(pet)).bundle!.blueprintDraft;
+        saved.pet.base_stats.hp = 999;
+        const intake = applyDraftConceptToBlueprint(saved, bundle!.blueprintDraft);
+        expect(intake.pet.base_stats.hp).toBe(999);
+        expect(hydratePetDraftFromBlueprint(intake, pet.id).axes.concept_brief)
+          .toEqual(draft.axes.concept_brief);
+        expect(compileDraftSafe({
+          ...draft,
+          axes: { ...draft.axes, motion_rig: pet.rig_archetype === 'flyer' ? 'grounded_agile' : 'floating_hover' },
+        }).error).toContain('different motion rig');
+      }
+    }
+  });
+
   it('compiles all catalog identities while keeping the v3.3 tier and wing rules', () => {
     expect(catalog.pets).toHaveLength(15);
     for (const pet of catalog.pets as Parameters<typeof catalogPetDraft>[0][]) {

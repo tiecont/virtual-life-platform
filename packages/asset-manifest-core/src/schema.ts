@@ -10,6 +10,7 @@ import {
   type AssetManifestV32,
   type AssetType,
   type PetBlueprintV32,
+  type PetConceptBrief,
   type PetElement,
   type PetTier,
 } from './types';
@@ -25,6 +26,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
+}
+
+export function isPetConceptBrief(value: unknown): value is PetConceptBrief {
+  return isRecord(value) &&
+    (MOTION_RIGS as readonly unknown[]).includes(value.motion_rig) &&
+    ['direction', 'signature', 'pose', 'expression', 'palette'].every((key) =>
+      isNonEmptyString(value[key]),
+    );
 }
 
 function isSafeRelativePath(value: unknown): value is string {
@@ -312,6 +321,10 @@ export function validatePetBlueprintV33(input: unknown): SchemaValidationResult 
         errors.push('pet.design_axes must be an object in schema_version 3.3.0');
       } else {
         const axes = pet.design_axes;
+        if (axes.concept_brief !== undefined &&
+          (!isPetConceptBrief(axes.concept_brief) || axes.concept_brief.motion_rig !== axes.motion_rig)) {
+          errors.push('pet.design_axes.concept_brief must be complete and match pet.design_axes.motion_rig');
+        }
         if (
           typeof axes.entity_archetype !== 'string' ||
           !(ENTITY_ARCHETYPES as readonly string[]).includes(axes.entity_archetype)

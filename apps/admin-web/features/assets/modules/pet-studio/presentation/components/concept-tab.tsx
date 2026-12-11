@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import {
   COMPOSITION_GEOMETRIES,
   CULTURAL_MOTIFS,
@@ -41,6 +41,8 @@ import {
 } from '@aetheria/pet-prompt-compiler';
 import { FANTASY_PRESETS, PROMPT_FILES, type QuickFantasyPreset } from '../constants';
 import type { PetDraftState } from '../helpers/pet-draft';
+import type { PokiwarStudioPet } from '../helpers/pokiwar-catalog';
+import ConceptDirections from './concept-directions';
 import { useReferenceDeconstructor } from '../hooks/use-reference-deconstructor';
 import ReferenceDeconstructorPanel from './reference-deconstructor-panel';
 import TraitLibrarySection from './trait-library-section';
@@ -50,6 +52,8 @@ export interface ConceptTabProps {
   wingRatioPercent: number;
   traitRegistry: PetTraitRegistry;
   draft: PetDraftState;
+  catalogPet: PokiwarStudioPet | null;
+  usedConceptDirections: Readonly<Record<string, readonly string[]>>;
   displayedCompiled: CompiledPromptBundle | null;
   compileError: string | null;
   onUpdateAxes: (patch: Partial<PetDesignAxes>) => void;
@@ -81,6 +85,8 @@ export default function ConceptTab({
   wingRatioPercent,
   traitRegistry,
   draft,
+  catalogPet,
+  usedConceptDirections,
   displayedCompiled,
   compileError,
   onUpdateAxes,
@@ -98,6 +104,8 @@ export default function ConceptTab({
   onCopyError,
 }: ConceptTabProps) {
   const { axes, petId, petName, attackStyle, skillName, skillDescription } = draft;
+  const conceptBrief = axes.concept_brief;
+  const briefFieldsId = useId();
 
   const [activePromptTab, setActivePromptTab] =
     useState<keyof CompiledPromptBundle['prompts']>('01_concept.txt');
@@ -126,6 +134,16 @@ export default function ConceptTab({
     <div className="studio-workbench">
       {/* LEFT COLUMN: VISUAL FANTASY BUILDER */}
       <div className="studio-builder-col">
+        {catalogPet ? (
+          <ConceptDirections
+            key={catalogPet.id}
+            pet={catalogPet}
+            activeDirection={axes.concept_brief?.direction}
+            motionRig={axes.motion_rig}
+            usedDirections={usedConceptDirections}
+            onApply={onUpdateAxes}
+          />
+        ) : null}
         <section className="studio-section pokiwar-brief">
           <h3>Hình dáng linh thú</h3>
           <p id="pokiwar-creative-seed-guide" className="muted">
@@ -143,6 +161,35 @@ export default function ConceptTab({
           </label>
 
         </section>
+        {conceptBrief ? (
+          <section className="studio-section">
+            <h3>Brief tạo hình</h3>
+            <details>
+              <summary>Chỉnh riêng hình bóng, dáng, mặt và màu</summary>
+              {([
+                ['signature', 'Hình bóng nhận diện'],
+                ['pose', 'Dáng và trọng tâm'],
+                ['expression', 'Biểu cảm'],
+                ['palette', 'Màu và chất liệu'],
+              ] as const).map(([field, label]) => (
+                <div key={field}>
+                  <label htmlFor={`${briefFieldsId}-${field}`}>{label}</label>
+                  <textarea
+                    id={`${briefFieldsId}-${field}`}
+                    className="aetheria-field"
+                    rows={3}
+                    value={conceptBrief[field]}
+                    onChange={(event) => onUpdateAxes({ concept_brief: { ...conceptBrief, [field]: event.target.value } })}
+                  />
+                </div>
+              ))}
+            </details>
+            <button type="button" className="aetheria-button secondary" onClick={() => onUpdateAxes({ concept_brief: undefined })}>
+              Dùng bộ chỉnh thủ công
+            </button>
+          </section>
+        ) : (
+        <>
         <section className="studio-section">
           <div className="studio-section-header">
             <h3>Khởi Tạo Nhanh &amp; Công Cụ Sáng Tạo</h3>
@@ -528,6 +575,8 @@ export default function ConceptTab({
           onClearTraits={onClearTraits}
           onSaveCustomTrait={onSaveCustomTrait}
         />
+        </>
+        )}
 
         {/* SECTION 4: CREATIVE SEED & SKILL CARD */}
         <section className="studio-section">

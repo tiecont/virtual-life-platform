@@ -32,6 +32,7 @@ import type {
 import { FANTASY_PRESETS, type QuickFantasyPreset } from '../constants';
 import {
   DEFAULT_PET_DRAFT,
+  applyDraftConceptToBlueprint,
   buildAutoSyncedSeed,
   compileDraftSafe,
   getDraftSignature,
@@ -506,7 +507,11 @@ export function usePetWorkspace({
       if (!res.ok) throw new Error(data.message ?? 'Biên dịch prompt qua API thất bại');
       setApiVerification({ signature: draftSignature, bundle: data });
       dispatch({ type: 'SET_META', patch: { petId: data.petId } });
-      setBlueprint(data.blueprintDraft);
+      setBlueprint((current) =>
+        draft.axes.concept_brief || current?.pet.design_axes?.concept_brief
+          ? applyDraftConceptToBlueprint(current, data.blueprintDraft)
+          : data.blueprintDraft,
+      );
       setNotice(
         `Đã xác thực API thành công cho ${data.petId} (${data.progressionType}, NO WINGS=${!data.hasWings}).`,
       );
@@ -523,6 +528,7 @@ export function usePetWorkspace({
     if (!session) return;
     const bundle = displayedCompiled ?? (await handleCompileViaApi());
     if (!bundle) return;
+    const targetBlueprint = applyDraftConceptToBlueprint(blueprint, bundle.blueprintDraft);
     setBusy(true);
     try {
       const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(bundle.petId)}/intake`, {
@@ -533,15 +539,14 @@ export function usePetWorkspace({
           'x-csrf-token': session.csrfToken,
         },
         body: JSON.stringify({
-          blueprint:
-            blueprint && blueprint.pet.id === bundle.petId ? blueprint : bundle.blueprintDraft,
+          blueprint: targetBlueprint,
           prompts: bundle.prompts,
         }),
       });
       const data = (await res.json()) as { saved_files?: string[]; message?: string };
       if (!res.ok) throw new Error(data.message ?? 'Khởi tạo Intake thất bại');
       updateSelectedPetKey(bundle.petId);
-      setBlueprint(bundle.blueprintDraft);
+      setBlueprint(targetBlueprint);
       setNotice(
         `Đã lưu hồ sơ Intake vào assets/intake/pet/${bundle.petId}/ (${data.saved_files?.length ?? 0} files). Chuyển sang Bước 2 để nạp ảnh & âm thanh!`,
       );
@@ -564,7 +569,9 @@ export function usePetWorkspace({
   const handleSaveIntakeFiles = useCallback(
     async (includeRaw: boolean, rigBundle?: RigDraftBundle) => {
       if (!session) return;
-      const targetBlueprint = blueprint ?? displayedCompiled?.blueprintDraft;
+      const targetBlueprint = displayedCompiled && (!blueprint || blueprint.pet.id === displayedCompiled.petId)
+        ? applyDraftConceptToBlueprint(blueprint, displayedCompiled.blueprintDraft)
+        : blueprint;
       if (!targetBlueprint) {
         setNotice('Hãy chọn hoặc biên dịch 1 Pet ở Bước 1 trước.');
         return;
