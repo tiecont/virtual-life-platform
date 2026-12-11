@@ -102,7 +102,7 @@ export async function readRegistries(repoRoot = findRepoRoot()): Promise<EngineC
   return JSON.parse(raw) as EngineCapabilities;
 }
 
-function resolveR2Target(
+export function resolveR2Target(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): R2Target | null {
   const endpoint = env.S3_ENDPOINT;
@@ -142,12 +142,14 @@ function encodeRfc3986Path(objectKey: string): string {
     .join('/');
 }
 
-async function putR2IntakeObject(
+async function requestR2IntakeObject(
   target: R2Target,
+  method: 'PUT' | 'HEAD',
   objectKey: string,
   bytes: Buffer,
   contentType: string,
-): Promise<void> {
+  extraHeaders: Record<string, string> = {},
+): Promise<Response> {
   const baseUrl = new URL(target.endpoint);
   const pathPrefix = baseUrl.pathname.replace(/\/+$/, '');
   const encodedKey = encodeRfc3986Path(objectKey.replace(/^\/+/, ''));
@@ -162,16 +164,19 @@ async function putR2IntakeObject(
   const dateStamp = amzDate.slice(0, 8);
   const payloadHash = sha256Hex(bytes);
 
-  const signedHeaders = 'cache-control;content-type;host;x-amz-content-sha256;x-amz-date';
-  const cacheControl = 'no-store';
-  const canonicalHeaders =
-    `cache-control:${cacheControl}\n` +
-    `content-type:${contentType}\n` +
-    `host:${host}\n` +
-    `x-amz-content-sha256:${payloadHash}\n` +
-    `x-amz-date:${amzDate}\n`;
+  const headers: Record<string, string> = {
+    'cache-control': 'no-store',
+    'content-type': contentType,
+    host,
+    'x-amz-content-sha256': payloadHash,
+    'x-amz-date': amzDate,
+    ...extraHeaders,
+  };
+  const names = Object.keys(headers).sort();
+  const signedHeaders = names.join(';');
+  const canonicalHeaders = names.map((name) => `${name}:${headers[name]}\n`).join('');
 
-  const canonicalRequest = ['PUT', canonicalUri, '', canonicalHeaders, signedHeaders, payloadHash].join('\n');
+  const canonicalRequest = [method, canonicalUri, '', canonicalHeaders, signedHeaders, payloadHash].join('\n');
   const credentialScope = `${dateStamp}/${target.region}/s3/aws4_request`;
   const stringToSign = ['AWS4-HMAC-SHA256', amzDate, credentialScope, sha256Hex(canonicalRequest)].join('\n');
 
@@ -185,20 +190,46 @@ async function putR2IntakeObject(
     `AWS4-HMAC-SHA256 Credential=${target.accessKeyId}/${credentialScope}, ` +
     `SignedHeaders=${signedHeaders}, Signature=${signature}`;
 
-  const res = await fetch(url, {
-    method: 'PUT',
-    headers: {
-      'cache-control': cacheControl,
-      'content-type': contentType,
-      'x-amz-content-sha256': payloadHash,
-      'x-amz-date': amzDate,
-      authorization,
-    },
-    body: new Uint8Array(bytes),
+  // The Fetch runtime derives the Host header from the signed URL.
+  delete headers.host;
+  return fetch(url, {
+    method,
+    headers: { ...headers, authorization },
+    body: method === 'PUT' ? new Uint8Array(bytes) : undefined,
+    redirect: 'error',
+    signal: AbortSignal.timeout(30_000),
   });
+}
+
+async function putR2IntakeObject(
+  target: R2Target,
+  objectKey: string,
+  bytes: Buffer,
+  contentType: string,
+): Promise<void> {
+  const res = await requestR2IntakeObject(target, 'PUT', objectKey, bytes, contentType);
   if (!res.ok) {
     throw new Error(`R2 intake PUT ${objectKey} failed (${res.status}): ${await res.text()}`);
   }
+}
+
+export async function putImmutableFlowIntakeObject(
+  target: R2Target,
+  objectKey: string,
+  bytes: Buffer,
+  contentType: string,
+): Promise<void> {
+  const sha = sha256Hex(bytes);
+  const headers = { 'if-none-match': '*', 'x-amz-meta-sha256': sha };
+  const res = await requestR2IntakeObject(target, 'PUT', objectKey, bytes, contentType, headers);
+  if (res.ok) return;
+  await res.body?.cancel();
+  if (res.status === 412 || res.status === 409) {
+    const stored = await requestR2IntakeObject(target, 'HEAD', objectKey, Buffer.alloc(0), contentType);
+    if (stored.ok && stored.headers.get('x-amz-meta-sha256') === sha) return;
+    throw new Error('Storage đã có object khác nội dung hoặc đang ghi. Hãy kiểm tra rồi sync lại.');
+  }
+  throw new Error(`Storage từ chối lưu intake (HTTP ${res.status}).`);
 }
 
 async function readJsonOptional<T>(filePath: string): Promise<T | null> {

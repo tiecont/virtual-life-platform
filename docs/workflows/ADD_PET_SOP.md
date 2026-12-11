@@ -546,6 +546,14 @@ Một mã nguồn Admin Portal duy nhất nhưng phân tách quyền hạn tuy�
     * **4\. Diff & Preview:** So sánh trực quan phiên bản mới với phiên bản đang chạy (ảnh trước/sau, chỉ số thay đổi, danh sách file thay đổi).  
   * **Hành động phát hành:** Nút Release đơn lẻ (chỉ mở khi đèn Compatibility Gate báo Xanh); Nút Batch Release nguyên tử (Tick chọn nhiều assets: cho phép chọn cùng lúc 1 VFX \+ 1 Audio \+ 1 Pet phụ thuộc và ghi tất cả vào PostgreSQL trong 1 transaction duy nhất, tăng catalog\_version và làm mới cache Redis).
 
+### Thư viện ảnh Google Flow (`/admin/assets/flow-library`)
+
+Trong Admin local, nạp từng ảnh gốc cùng model, liên kết Google Flow và prompt. Thư viện giữ nguyên tệp trong `.asset-cache/intake/flow-library/`, bỏ qua ảnh trùng SHA-256 và cho phép sửa phân loại. Với ảnh Pet, chọn ID trong catalog để thư viện hiện đúng bậc Basic, S hoặc Mega. Có thể đặt và lọc chủ đề mỹ thuật tùy ý cho mọi asset.
+
+Nút **Sync với storage** sao lưu một chiều ảnh gốc và từng phiên bản metadata vào `intake/flow-library/` của bucket riêng. Admin đọc `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` và `S3_FORCE_PATH_STYLE` từ env phía server. Ảnh đã sync vẫn cần đi qua các bước duyệt, đóng gói và phát hành của SOP trước khi xuất hiện trong game.
+
+Mỗi ID Pet thuộc bất kỳ bậc nào đều có ba ô dạng hình ảnh. Dạng 1 dùng tỷ lệ chibi. Bộ đếm đánh dấu ô có ảnh ứng viên và giúp lọc các dạng, kể cả khi một ô có nhiều bản concept. Dạng hình ảnh là thuộc tính của thư viện và không thay đổi cấu hình tiến hóa của game.
+
 ## **5.3. Đặc tả Pet Production Studio (/admin/pet-studio) — Gắn trực tiếp vào Universal Asset Manager**
 
 Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trước, điều chỉnh Tab 4 khớp mô hình 2 chặng:

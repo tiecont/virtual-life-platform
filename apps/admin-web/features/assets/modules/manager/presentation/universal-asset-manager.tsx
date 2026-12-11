@@ -471,6 +471,9 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
           <div className="aetheria-card">
             <div className="card-heading">
               <h2>Local Studio Overview (R2 Intake & Immutable Bundles)</h2>
+              <Link className="aetheria-button secondary" href="/admin/assets/flow-library">
+                Thư viện ảnh Flow
+              </Link>
               <button type="button" className="aetheria-button secondary" onClick={() => void loadLocal()} disabled={busy}>
                 Refresh Workspace
               </button>
