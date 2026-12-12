@@ -81,9 +81,6 @@ pub async fn get_5v5_targets(
         .ok()
         .flatten()
         .map(|c| c.sub);
-    let targets = state
-        .store
-        .list_5v5_targets(exclude.as_deref(), 20)
-        .await?;
+    let targets = state.store.list_5v5_targets(exclude.as_deref(), 20).await?;
     Ok(Json(Targets5v5Response { targets }))
 }

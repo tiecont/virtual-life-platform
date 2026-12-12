@@ -160,8 +160,8 @@ impl PvpManager {
     fn next_deadline(&self) -> (tokio::time::Instant, u64) {
         let now_inst = tokio::time::Instant::now();
         let deadline_inst = now_inst + self.config.turn_timeout;
-        let deadline_ms =
-            Self::now_epoch_ms().saturating_add(u64::try_from(self.config.turn_timeout.as_millis()).unwrap_or(30_000));
+        let deadline_ms = Self::now_epoch_ms()
+            .saturating_add(u64::try_from(self.config.turn_timeout.as_millis()).unwrap_or(30_000));
         (deadline_inst, deadline_ms)
     }
 
@@ -277,7 +277,8 @@ impl PvpManager {
     pub async fn handle_reconnect(&self, player_id: &str, requested_match: Option<Uuid>) {
         let msg = {
             let guard = self.inner.lock().await;
-            let target_id = requested_match.or_else(|| guard.player_active_match.get(player_id).copied());
+            let target_id =
+                requested_match.or_else(|| guard.player_active_match.get(player_id).copied());
             match target_id.and_then(|id| guard.rooms.get(&id)) {
                 Some(room) => match room.side_for_player(player_id) {
                     Some(side) => ServerWsMessage::MatchResumed {
@@ -318,28 +319,32 @@ impl PvpManager {
         let account = match self.store.get_account_by_id(player_id).await {
             Ok(a) => a,
             Err(err) => {
-                self.send_error(player_id, "not_found", &err.to_string()).await;
+                self.send_error(player_id, "not_found", &err.to_string())
+                    .await;
                 return;
             }
         };
         let profile = match self.store.get_profile(player_id).await {
             Ok(p) => p,
             Err(err) => {
-                self.send_error(player_id, "not_found", &err.to_string()).await;
+                self.send_error(player_id, "not_found", &err.to_string())
+                    .await;
                 return;
             }
         };
         let rating_rec = match self.store.get_or_init_rating(player_id).await {
             Ok(r) => r,
             Err(err) => {
-                self.send_error(player_id, "internal_error", &err.to_string()).await;
+                self.send_error(player_id, "internal_error", &err.to_string())
+                    .await;
                 return;
             }
         };
         let roster = match resolve_player_roster(&self.catalog, &profile, mode, false) {
             Ok(r) => r,
             Err(err) => {
-                self.send_error(player_id, "invalid_roster", &err.to_string()).await;
+                self.send_error(player_id, "invalid_roster", &err.to_string())
+                    .await;
                 return;
             }
         };
@@ -351,21 +356,27 @@ impl PvpManager {
             && let Some(defender_id) = target_defender_id
         {
             if defender_id == player_id {
-                self.send_error(player_id, "bad_request", "cannot challenge your own defense squad")
-                    .await;
+                self.send_error(
+                    player_id,
+                    "bad_request",
+                    "cannot challenge your own defense squad",
+                )
+                .await;
                 return;
             }
             let def_acc = match self.store.get_account_by_id(&defender_id).await {
                 Ok(a) => a,
                 Err(err) => {
-                    self.send_error(player_id, "not_found", &err.to_string()).await;
+                    self.send_error(player_id, "not_found", &err.to_string())
+                        .await;
                     return;
                 }
             };
             let def_profile = match self.store.get_profile(&defender_id).await {
                 Ok(p) => p,
                 Err(err) => {
-                    self.send_error(player_id, "not_found", &err.to_string()).await;
+                    self.send_error(player_id, "not_found", &err.to_string())
+                        .await;
                     return;
                 }
             };
@@ -376,7 +387,8 @@ impl PvpManager {
             let def_roster = match resolve_player_roster(&self.catalog, &def_profile, mode, true) {
                 Ok(r) => r,
                 Err(err) => {
-                    self.send_error(player_id, "invalid_roster", &err.to_string()).await;
+                    self.send_error(player_id, "invalid_roster", &err.to_string())
+                        .await;
                     return;
                 }
             };
@@ -443,15 +455,20 @@ impl PvpManager {
             let mut guard = self.inner.lock().await;
             if guard.player_active_match.contains_key(player_id) {
                 drop(guard);
-                self.send_error(player_id, "conflict", "player is already in an active match")
-                    .await;
+                self.send_error(
+                    player_id,
+                    "conflict",
+                    "player is already in an active match",
+                )
+                .await;
                 return;
             }
             guard.queue.retain(|q| q.player_id != player_id);
 
-            let partner_idx = guard.queue.iter().position(|other| {
-                other.mode == ticket.mode && other.room_code == ticket.room_code
-            });
+            let partner_idx = guard
+                .queue
+                .iter()
+                .position(|other| other.mode == ticket.mode && other.room_code == ticket.room_code);
 
             if let Some(idx) = partner_idx {
                 let opponent = guard.queue.remove(idx);
@@ -503,7 +520,8 @@ impl PvpManager {
             let mut guard = self.inner.lock().await;
             guard.queue.retain(|q| q.player_id != player_id);
         }
-        self.send_to_player(player_id, ServerWsMessage::QueueLeft).await;
+        self.send_to_player(player_id, ServerWsMessage::QueueLeft)
+            .await;
     }
 
     async fn start_room(
@@ -632,7 +650,10 @@ impl PvpManager {
                     let disc = room
                         .participants
                         .iter()
-                        .filter_map(|p| p.disconnected_at.map(|t| t + manager.config.reconnect_grace))
+                        .filter_map(|p| {
+                            p.disconnected_at
+                                .map(|t| t + manager.config.reconnect_grace)
+                        })
                         .min();
                     (room.turn_deadline, disc, room.is_bot_turn())
                 };
@@ -821,8 +842,9 @@ impl PvpManager {
             if room.participants[idx].is_bot {
                 return;
             }
-            room.participants[idx].consecutive_timeouts =
-                room.participants[idx].consecutive_timeouts.saturating_add(1);
+            room.participants[idx].consecutive_timeouts = room.participants[idx]
+                .consecutive_timeouts
+                .saturating_add(1);
 
             if room.participants[idx].consecutive_timeouts >= 2 {
                 room.session
@@ -918,7 +940,12 @@ impl PvpManager {
             Some(Side::Opponent) => EloOutcome::PlayerBWins,
             None => EloOutcome::Draw,
         };
-        let elo = calculate_elo(p0.rating_before, p1.rating_before, outcome, DEFAULT_K_FACTOR);
+        let elo = calculate_elo(
+            p0.rating_before,
+            p1.rating_before,
+            outcome,
+            DEFAULT_K_FACTOR,
+        );
         let rewards = pvp_rewards(extracted.mode);
         let (beri_a, beri_b) = match finished.winner {
             Some(Side::Player) => (rewards.winner_beri, rewards.loser_beri),
@@ -1005,7 +1032,10 @@ impl PvpManager {
     async fn send_to_player(&self, player_id: &str, msg: ServerWsMessage) {
         let tx = {
             let guard = self.inner.lock().await;
-            guard.connections.get(player_id).map(|entry| entry.tx.clone())
+            guard
+                .connections
+                .get(player_id)
+                .map(|entry| entry.tx.clone())
         };
         if let Some(tx) = tx {
             let _ = tx.send(msg);
@@ -1021,6 +1051,16 @@ impl PvpManager {
             },
         )
         .await;
+    }
+
+    pub async fn shutdown(&self) {
+        let mut guard = self.inner.lock().await;
+        guard.queue.clear();
+        guard.connections.clear();
+        for room in guard.rooms.values_mut() {
+            room.finalizing = true;
+            room.notify.notify_waiters();
+        }
     }
 }
 
@@ -1110,7 +1150,10 @@ fn build_bot_roster(
     mode: PvpMode,
     seed: u64,
 ) -> Vec<TeamMemberSpec> {
-    let avg_level = (player_roster.iter().map(|m| u32::from(m.level)).sum::<u32>()
+    let avg_level = (player_roster
+        .iter()
+        .map(|m| u32::from(m.level))
+        .sum::<u32>()
         / u32::try_from(player_roster.len().max(1)).unwrap_or(1))
     .clamp(1, 30) as u8;
     let target_len = player_roster.len().max(1).min(mode.max_team_size());

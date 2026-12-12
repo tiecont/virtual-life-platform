@@ -11,6 +11,7 @@ pub const PLAYER_TOKEN_ISSUER: &str = "aetheria-game-runtime";
 pub const PLAYER_TOKEN_AUDIENCE: &str = "pokiwar-client";
 pub const DEFAULT_PBKDF2_ITERATIONS: u32 = 50_000;
 pub const DEFAULT_TOKEN_TTL_SECS: u64 = 60 * 60 * 24 * 7;
+pub const MIN_JWT_SECRET_BYTES: usize = 32;
 
 type HmacSha256 = Hmac<Sha256>;
 
@@ -19,6 +20,7 @@ pub enum PlayerAuthError {
     InvalidToken,
     Expired,
     TokenCreationFailed,
+    WeakSecret,
 }
 
 impl std::fmt::Display for PlayerAuthError {
@@ -27,6 +29,7 @@ impl std::fmt::Display for PlayerAuthError {
             Self::InvalidToken => "invalid player session token",
             Self::Expired => "player session token expired",
             Self::TokenCreationFailed => "failed to issue player session token",
+            Self::WeakSecret => "JWT_SECRET must be at least 32 bytes",
         })
     }
 }
@@ -117,6 +120,14 @@ pub fn verify_password(password: &str, encoded: &str) -> bool {
     computed.ct_eq(expected.as_slice()).into()
 }
 
+/// Validates that a production JWT signing secret meets the minimum entropy length.
+pub fn validate_jwt_secret(secret: &str) -> Result<(), PlayerAuthError> {
+    if secret.trim().len() < MIN_JWT_SECRET_BYTES {
+        return Err(PlayerAuthError::WeakSecret);
+    }
+    Ok(())
+}
+
 /// Signs and verifies player session JWTs using HS256 over a SHA-256-derived 32-byte key.
 #[derive(Clone)]
 pub struct PlayerTokenService {
@@ -125,6 +136,11 @@ pub struct PlayerTokenService {
 }
 
 impl PlayerTokenService {
+    pub fn from_validated_secret(secret: &str) -> Result<Self, PlayerAuthError> {
+        validate_jwt_secret(secret)?;
+        Ok(Self::from_secret(secret.trim()))
+    }
+
     #[must_use]
     pub fn from_secret(secret: &str) -> Self {
         let mut hasher = Sha256::new();
@@ -250,5 +266,20 @@ mod tests {
             svc.verify_at(&tampered, 1_030),
             Err(PlayerAuthError::InvalidToken)
         );
+    }
+
+    #[test]
+    fn jwt_secret_validation_rejects_short_secrets() {
+        assert_eq!(validate_jwt_secret(""), Err(PlayerAuthError::WeakSecret));
+        assert_eq!(
+            validate_jwt_secret("short-secret-under-32-bytes"),
+            Err(PlayerAuthError::WeakSecret)
+        );
+        assert_eq!(validate_jwt_secret(&"a".repeat(32)), Ok(()));
+        assert!(PlayerTokenService::from_validated_secret(&"b".repeat(32)).is_ok());
+        assert!(matches!(
+            PlayerTokenService::from_validated_secret("too_short"),
+            Err(PlayerAuthError::WeakSecret)
+        ));
     }
 }

@@ -1,4 +1,4 @@
-use std::sync::Arc;
+use std::{sync::Arc, time::Duration};
 
 use axum::{
     extract::{
@@ -42,12 +42,7 @@ pub async fn ws_pvp_handler(
 
     let account = state.store.get_account_by_id(&claims.sub).await?;
     Ok(ws.on_upgrade(move |socket| {
-        handle_socket(
-            socket,
-            state,
-            account.player_id,
-            account.display_name,
-        )
+        handle_socket(socket, state, account.player_id, account.display_name)
     }))
 }
 
@@ -64,19 +59,44 @@ async fn handle_socket(
         .register_connection(&player_id, &display_name, tx.clone())
         .await;
 
+    let mut shutdown_rx = state.subscribe_shutdown();
+    let mut write_shutdown_rx = shutdown_rx.clone();
     let write_task = tokio::spawn(async move {
-        while let Some(msg) = rx.recv().await {
-            let Ok(text) = serde_json::to_string(&msg) else {
-                continue;
-            };
-            if sink.send(Message::Text(text.into())).await.is_err() {
-                break;
+        loop {
+            tokio::select! {
+                maybe_msg = rx.recv() => {
+                    let Some(msg) = maybe_msg else {
+                        break;
+                    };
+                    let Ok(text) = serde_json::to_string(&msg) else {
+                        continue;
+                    };
+                    if sink.send(Message::Text(text.into())).await.is_err() {
+                        break;
+                    }
+                }
+                changed = write_shutdown_rx.changed() => {
+                    if changed.is_ok() && *write_shutdown_rx.borrow() {
+                        let _ = sink.send(Message::Close(None)).await;
+                        let _ = sink.close().await;
+                    }
+                    break;
+                }
             }
         }
     });
 
-    while let Some(next) = stream.next().await {
-        let Ok(frame) = next else {
+    loop {
+        let next = tokio::select! {
+            frame = stream.next() => frame,
+            changed = shutdown_rx.changed() => {
+                if changed.is_ok() && *shutdown_rx.borrow() {
+                    break;
+                }
+                continue;
+            }
+        };
+        let Some(Ok(frame)) = next else {
             break;
         };
         match frame {
@@ -87,6 +107,20 @@ async fn handle_socket(
                     vs_bot,
                     target_defender_id,
                 }) => {
+                    if let Err(retry_secs) = state.rate_limiter.check(
+                        "ws_matchmaking",
+                        &player_id,
+                        state.rate_limits.ws_matchmaking_max_requests,
+                        Duration::from_secs(state.rate_limits.ws_matchmaking_window_secs),
+                    ) {
+                        let _ = tx.send(ServerWsMessage::Error {
+                            code: "rate_limited".to_string(),
+                            message: format!(
+                                "matchmaking rate limit exceeded; retry in {retry_secs}s"
+                            ),
+                        });
+                        continue;
+                    }
                     state
                         .pvp
                         .join_queue(
@@ -126,5 +160,5 @@ async fn handle_socket(
     }
 
     state.pvp.unregister_connection(&player_id, conn_id).await;
-    write_task.abort();
+    let _ = tokio::time::timeout(Duration::from_millis(200), write_task).await;
 }

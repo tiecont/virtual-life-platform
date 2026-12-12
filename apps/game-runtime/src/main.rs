@@ -1,10 +1,10 @@
 #![forbid(unsafe_code)]
 
-use std::{net::SocketAddr, path::PathBuf, sync::Arc};
+use std::{net::SocketAddr, path::PathBuf, sync::Arc, time::Duration};
 
 use aetheria_game_runtime::{
-    InMemoryStore, PokiwarStore, PostgresStore, PvpConfig, RuntimeAppState, build_router, probe,
-    seed_dev_accounts,
+    AppEnv, CorsConfig, InMemoryStore, PokiwarStore, PostgresStore, PvpConfig, RateLimitConfig,
+    RuntimeAppState, build_router, probe, resolve_dev_seed, resolve_jwt_secret, seed_dev_accounts,
 };
 use pokiwar_progression::{ProgressionCatalog, default_catalog_dir};
 
@@ -23,6 +23,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if !args.is_empty() {
         return Err(format!("unknown runtime arguments: {args:?}").into());
     }
+
+    let app_env = AppEnv::from_env().map_err(std::io::Error::other)?;
+    let jwt_var = std::env::var("JWT_SECRET").ok();
+    let legacy_auth_var = std::env::var("POKIWAR_AUTH_SECRET").ok();
+    let session_var = std::env::var("SESSION_SECRET").ok();
+    let jwt_secret = resolve_jwt_secret(
+        app_env,
+        jwt_var.as_deref(),
+        legacy_auth_var.as_deref(),
+        session_var.as_deref(),
+    )
+    .map_err(std::io::Error::other)?;
+
+    let allowed_origins_var = std::env::var("ALLOWED_ORIGINS").ok();
+    let cors = CorsConfig::from_env(app_env, allowed_origins_var.as_deref())
+        .map_err(std::io::Error::other)?;
 
     let catalog_dir = std::env::var("POKIWAR_CATALOG_DIR")
         .map(PathBuf::from)
@@ -45,40 +61,52 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
 
-    if std::env::var("POKIWAR_DEV_SEED").as_deref() == Ok("1") {
+    let dev_seed_var = std::env::var("POKIWAR_DEV_SEED").ok();
+    let (should_seed, blocked_by_prod) = resolve_dev_seed(app_env, dev_seed_var.as_deref());
+    if blocked_by_prod {
+        eprintln!("aetheria-game-runtime: ignoring POKIWAR_DEV_SEED in production mode");
+    } else if should_seed {
         seed_dev_accounts(store.as_ref(), &catalog).await?;
         println!("aetheria-game-runtime seeded dev accounts (dev_trainer, dev_rival)");
     }
 
-    let auth_secret = std::env::var("POKIWAR_AUTH_SECRET")
-        .or_else(|_| std::env::var("SESSION_SECRET"))
-        .unwrap_or_else(|_| "aetheria_pokiwar_local_dev_auth_secret_2026".to_string());
-
-    let state = Arc::new(RuntimeAppState::new(
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0x517c_c1b7_2722_0a95, |d| d.as_nanos() as u64);
+    let state = Arc::new(RuntimeAppState::with_security_config(
         Arc::clone(&catalog),
         store,
-        &auth_secret,
+        &jwt_secret,
         PvpConfig::default(),
+        cors,
+        RateLimitConfig::default(),
+        nanos,
     ));
+    let shutdown_state = Arc::clone(&state);
     let app = build_router(state);
 
     let listener = tokio::net::TcpListener::bind(bind).await?;
     let local_addr = listener.local_addr()?;
     println!("LISTEN {}", local_addr.port());
     println!(
-        "aetheria-game-runtime listening on http://{local_addr} ({} pets, {} cards, {} stages)",
+        "aetheria-game-runtime ({app_env:?}) listening on http://{local_addr} ({} pets, {} cards, {} stages)",
         catalog.pets.len(),
         catalog.cards.len(),
         catalog.stages.len()
     );
 
-    axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown())
-        .await?;
+    axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown(shutdown_state.clone()))
+    .await?;
+
+    let _ = tokio::time::timeout(Duration::from_secs(5), shutdown_state.pvp.shutdown()).await;
     Ok(())
 }
 
-async fn shutdown() {
+async fn shutdown(state: Arc<RuntimeAppState>) {
     #[cfg(unix)]
     {
         let mut terminate =
@@ -93,4 +121,6 @@ async fn shutdown() {
     {
         let _ = tokio::signal::ctrl_c().await;
     }
+    println!("aetheria-game-runtime shutting down gracefully...");
+    state.trigger_shutdown();
 }

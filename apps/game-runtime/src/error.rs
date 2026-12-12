@@ -2,7 +2,7 @@ use aetheria_pet_arena::{ReplayError, TeamBattleError};
 use aetheria_security::player_auth::PlayerAuthError;
 use axum::{
     Json,
-    http::StatusCode,
+    http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
 use pokiwar_progression::ProgressionError;
@@ -16,6 +16,10 @@ pub enum RuntimeError {
     NotFound(String),
     Conflict(String),
     ReplayRejected(String),
+    TooManyRequests {
+        message: String,
+        retry_after_secs: u64,
+    },
     Progression(ProgressionError),
     TeamBattle(String),
     Internal(String),
@@ -53,7 +57,9 @@ impl From<PlayerAuthError> for RuntimeError {
             PlayerAuthError::InvalidToken | PlayerAuthError::Expired => {
                 Self::Unauthorized(value.to_string())
             }
-            PlayerAuthError::TokenCreationFailed => Self::Internal(value.to_string()),
+            PlayerAuthError::TokenCreationFailed | PlayerAuthError::WeakSecret => {
+                Self::Internal(value.to_string())
+            }
         }
     }
 }
@@ -74,6 +80,7 @@ impl RuntimeError {
             Self::NotFound(_) => (StatusCode::NOT_FOUND, "not_found"),
             Self::Conflict(_) => (StatusCode::CONFLICT, "conflict"),
             Self::ReplayRejected(_) => (StatusCode::BAD_REQUEST, "replay_rejected"),
+            Self::TooManyRequests { .. } => (StatusCode::TOO_MANY_REQUESTS, "rate_limited"),
             Self::TeamBattle(_) => (StatusCode::BAD_REQUEST, "pvp_rejected"),
             Self::Progression(err) => match err {
                 ProgressionError::StageNotFound(_)
@@ -117,6 +124,7 @@ impl std::fmt::Display for RuntimeError {
             | Self::NotFound(msg)
             | Self::Conflict(msg)
             | Self::ReplayRejected(msg)
+            | Self::TooManyRequests { message: msg, .. }
             | Self::TeamBattle(msg)
             | Self::Internal(msg) => f.write_str(msg),
             Self::Progression(err) => err.fmt(f),
@@ -128,11 +136,23 @@ impl std::error::Error for RuntimeError {}
 
 impl IntoResponse for RuntimeError {
     fn into_response(self) -> Response {
+        let retry_after = match &self {
+            Self::TooManyRequests {
+                retry_after_secs, ..
+            } => Some(*retry_after_secs),
+            _ => None,
+        };
         let (status, code) = self.status_and_code();
         let body = ErrorBody {
             error: code,
             message: self.to_string(),
         };
-        (status, Json(body)).into_response()
+        let mut response = (status, Json(body)).into_response();
+        if let Some(secs) = retry_after
+            && let Ok(val) = HeaderValue::from_str(&secs.max(1).to_string())
+        {
+            response.headers_mut().insert(header::RETRY_AFTER, val);
+        }
+        response
     }
 }

@@ -196,8 +196,10 @@ pub trait PokiwarStore: Send + Sync {
         profile: PlayerProfile,
     ) -> BoxFuture<'_, Result<(PlayerAccount, PlayerProfile), RuntimeError>>;
 
-    fn get_account_by_id(&self, player_id: &str)
-    -> BoxFuture<'_, Result<PlayerAccount, RuntimeError>>;
+    fn get_account_by_id(
+        &self,
+        player_id: &str,
+    ) -> BoxFuture<'_, Result<PlayerAccount, RuntimeError>>;
 
     fn get_account_by_username(
         &self,
@@ -316,12 +318,12 @@ impl PokiwarStore for InMemoryStore {
                         "username '{username}' is already taken"
                     )));
                 }
-                guard.usernames.insert(normalized, account.player_id.clone());
+                guard
+                    .usernames
+                    .insert(normalized, account.player_id.clone());
             }
             let rating = PvpRatingRecord::default_for(&account.player_id, &account.display_name);
-            guard
-                .ratings
-                .insert(account.player_id.clone(), rating);
+            guard.ratings.insert(account.player_id.clone(), rating);
             guard
                 .profiles
                 .insert(account.player_id.clone(), profile.clone());
@@ -575,14 +577,8 @@ impl PokiwarStore for InMemoryStore {
     ) -> BoxFuture<'_, Result<(PvpRatingRecord, Option<PvpRatingRecord>), RuntimeError>> {
         Box::pin(async move {
             let mut guard = self.inner.write().await;
-            let won_a = record
-                .winner_id
-                .as_ref()
-                .map(|w| w == &record.player_a_id);
-            let won_b = record
-                .winner_id
-                .as_ref()
-                .map(|w| w == &record.player_b_id);
+            let won_a = record.winner_id.as_ref().map(|w| w == &record.player_a_id);
+            let won_b = record.winner_id.as_ref().map(|w| w == &record.player_b_id);
 
             let display_a = guard
                 .accounts
@@ -596,7 +592,9 @@ impl PokiwarStore for InMemoryStore {
             if let Some(new_rating) = rating_a_after {
                 rec_a.apply_outcome(record.mode, new_rating, won_a);
             }
-            guard.ratings.insert(record.player_a_id.clone(), rec_a.clone());
+            guard
+                .ratings
+                .insert(record.player_a_id.clone(), rec_a.clone());
 
             if beri_a_bonus > 0
                 && let Some(profile_a) = guard.profiles.get_mut(&record.player_a_id)
@@ -613,7 +611,9 @@ impl PokiwarStore for InMemoryStore {
                     .ratings
                     .get(&record.player_b_id)
                     .cloned()
-                    .unwrap_or_else(|| PvpRatingRecord::default_for(&record.player_b_id, display_b));
+                    .unwrap_or_else(|| {
+                        PvpRatingRecord::default_for(&record.player_b_id, display_b)
+                    });
                 rec_b.apply_outcome(record.mode, new_rating_b, won_b);
                 guard
                     .ratings
@@ -771,17 +771,14 @@ impl PokiwarStore for PostgresStore {
         profile: PlayerProfile,
     ) -> BoxFuture<'_, Result<(PlayerAccount, PlayerProfile), RuntimeError>> {
         Box::pin(async move {
-            let profile_json = serde_json::to_string(&profile)
-                .map_err(|err| RuntimeError::Internal(format!("serialize profile failed: {err}")))?;
-            let normalized_username = account
-                .username
-                .as_ref()
-                .map(|u| u.to_ascii_lowercase());
+            let profile_json = serde_json::to_string(&profile).map_err(|err| {
+                RuntimeError::Internal(format!("serialize profile failed: {err}"))
+            })?;
+            let normalized_username = account.username.as_ref().map(|u| u.to_ascii_lowercase());
             let mut client = self.client.lock().await;
-            let tx = client
-                .transaction()
-                .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres begin tx failed: {err}")))?;
+            let tx = client.transaction().await.map_err(|err| {
+                RuntimeError::Internal(format!("postgres begin tx failed: {err}"))
+            })?;
 
             if let Some(ref uname) = normalized_username {
                 let exists = tx
@@ -790,7 +787,9 @@ impl PokiwarStore for PostgresStore {
                         &[uname],
                     )
                     .await
-                    .map_err(|err| RuntimeError::Internal(format!("postgres query failed: {err}")))?;
+                    .map_err(|err| {
+                        RuntimeError::Internal(format!("postgres query failed: {err}"))
+                    })?;
                 if exists.is_some() {
                     return Err(RuntimeError::Conflict(format!(
                         "username '{}' is already taken",
@@ -855,7 +854,9 @@ impl PokiwarStore for PostgresStore {
                     &[&player_id],
                 )
                 .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres query account failed: {err}")))?;
+                .map_err(|err| {
+                    RuntimeError::Internal(format!("postgres query account failed: {err}"))
+                })?;
             let Some(row) = row else {
                 return Err(RuntimeError::NotFound(format!(
                     "account not found: '{player_id}'"
@@ -886,7 +887,9 @@ impl PokiwarStore for PostgresStore {
                     &[&normalized],
                 )
                 .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres query username failed: {err}")))?;
+                .map_err(|err| {
+                    RuntimeError::Internal(format!("postgres query username failed: {err}"))
+                })?;
             let Some(row) = row else {
                 return Err(RuntimeError::NotFound(format!(
                     "account not found for username '{raw}'"
@@ -916,10 +919,9 @@ impl PokiwarStore for PostgresStore {
         let password_hash = password_hash.to_string();
         Box::pin(async move {
             let mut client = self.client.lock().await;
-            let tx = client
-                .transaction()
-                .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres begin tx failed: {err}")))?;
+            let tx = client.transaction().await.map_err(|err| {
+                RuntimeError::Internal(format!("postgres begin tx failed: {err}"))
+            })?;
 
             let conflict = tx
                 .query_opt(
@@ -940,7 +942,9 @@ impl PokiwarStore for PostgresStore {
                     &[&player_id],
                 )
                 .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres lock account failed: {err}")))?;
+                .map_err(|err| {
+                    RuntimeError::Internal(format!("postgres lock account failed: {err}"))
+                })?;
             let Some(row) = row else {
                 return Err(RuntimeError::NotFound(format!(
                     "account not found: '{player_id}'"
@@ -990,13 +994,13 @@ impl PokiwarStore for PostgresStore {
     ) -> BoxFuture<'_, Result<PlayerProfile, RuntimeError>> {
         let player_id = player_id.to_string();
         Box::pin(async move {
-            let profile_json = serde_json::to_string(&profile)
-                .map_err(|err| RuntimeError::Internal(format!("serialize profile failed: {err}")))?;
+            let profile_json = serde_json::to_string(&profile).map_err(|err| {
+                RuntimeError::Internal(format!("serialize profile failed: {err}"))
+            })?;
             let mut client = self.client.lock().await;
-            let tx = client
-                .transaction()
-                .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres begin tx failed: {err}")))?;
+            let tx = client.transaction().await.map_err(|err| {
+                RuntimeError::Internal(format!("postgres begin tx failed: {err}"))
+            })?;
 
             let display_name = format!("Trainer {}", &player_id[..player_id.len().min(8)]);
             tx.execute(
@@ -1005,7 +1009,9 @@ impl PokiwarStore for PostgresStore {
                 &[&player_id, &display_name],
             )
             .await
-            .map_err(|err| RuntimeError::Internal(format!("postgres ensure account failed: {err}")))?;
+            .map_err(|err| {
+                RuntimeError::Internal(format!("postgres ensure account failed: {err}"))
+            })?;
 
             let affected = tx
                 .execute(
@@ -1065,8 +1071,9 @@ impl PokiwarStore for PostgresStore {
     ) -> BoxFuture<'_, Result<PlayerProfile, RuntimeError>> {
         let player_id = player_id.to_string();
         Box::pin(async move {
-            let profile_json = serde_json::to_string(&profile)
-                .map_err(|err| RuntimeError::Internal(format!("serialize profile failed: {err}")))?;
+            let profile_json = serde_json::to_string(&profile).map_err(|err| {
+                RuntimeError::Internal(format!("serialize profile failed: {err}"))
+            })?;
             let client = self.client.lock().await;
             let affected = client
                 .execute(
@@ -1173,13 +1180,14 @@ impl PokiwarStore for PostgresStore {
                 .as_ref()
                 .map(serde_json::to_string)
                 .transpose()
-                .map_err(|err| RuntimeError::Internal(format!("serialize profile failed: {err}")))?;
+                .map_err(|err| {
+                    RuntimeError::Internal(format!("serialize profile failed: {err}"))
+                })?;
 
             let mut client = self.client.lock().await;
-            let tx = client
-                .transaction()
-                .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres begin tx failed: {err}")))?;
+            let tx = client.transaction().await.map_err(|err| {
+                RuntimeError::Internal(format!("postgres begin tx failed: {err}"))
+            })?;
 
             let row = tx
                 .query_opt(
@@ -1254,7 +1262,9 @@ impl PokiwarStore for PostgresStore {
                     &[&player_id],
                 )
                 .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres query rating failed: {err}")))?;
+                .map_err(|err| {
+                    RuntimeError::Internal(format!("postgres query rating failed: {err}"))
+                })?;
             if let Some(row) = row {
                 return Ok(row_to_rating(&row));
             }
@@ -1264,7 +1274,9 @@ impl PokiwarStore for PostgresStore {
                     &[&player_id],
                 )
                 .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres query account failed: {err}")))?;
+                .map_err(|err| {
+                    RuntimeError::Internal(format!("postgres query account failed: {err}"))
+                })?;
             let display_name = acc_row.map_or_else(|| player_id.clone(), |r| r.get(0));
             client
                 .execute(
@@ -1287,10 +1299,9 @@ impl PokiwarStore for PostgresStore {
     ) -> BoxFuture<'_, Result<(PvpRatingRecord, Option<PvpRatingRecord>), RuntimeError>> {
         Box::pin(async move {
             let mut client = self.client.lock().await;
-            let tx = client
-                .transaction()
-                .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres begin tx failed: {err}")))?;
+            let tx = client.transaction().await.map_err(|err| {
+                RuntimeError::Internal(format!("postgres begin tx failed: {err}"))
+            })?;
 
             let match_id_str = record.match_id.to_string();
             let turns_i32 = record.turns_played as i32;
@@ -1315,14 +1326,8 @@ impl PokiwarStore for PostgresStore {
             .await
             .map_err(|err| RuntimeError::Internal(format!("postgres insert pvp match failed: {err}")))?;
 
-            let won_a = record
-                .winner_id
-                .as_ref()
-                .map(|w| w == &record.player_a_id);
-            let won_b = record
-                .winner_id
-                .as_ref()
-                .map(|w| w == &record.player_b_id);
+            let won_a = record.winner_id.as_ref().map(|w| w == &record.player_a_id);
+            let won_b = record.winner_id.as_ref().map(|w| w == &record.player_b_id);
 
             let rec_a = update_pg_rating_and_beri(
                 &tx,
@@ -1379,10 +1384,9 @@ impl PokiwarStore for PostgresStore {
                 }
             };
             let client = self.client.lock().await;
-            let rows = client
-                .query(query, &[&lim])
-                .await
-                .map_err(|err| RuntimeError::Internal(format!("postgres leaderboard failed: {err}")))?;
+            let rows = client.query(query, &[&lim]).await.map_err(|err| {
+                RuntimeError::Internal(format!("postgres leaderboard failed: {err}"))
+            })?;
             Ok(rows
                 .into_iter()
                 .enumerate()
