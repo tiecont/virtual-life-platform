@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const bindAddr = process.env.POKIWAR_SERVER_BIND?.trim() || '127.0.0.1:4410';
+const bindAddr = process.env.AETHERIA_RUNTIME_BIND?.trim() || process.env.POKIWAR_SERVER_BIND?.trim() || '127.0.0.1:4400';
 const serverUrl = process.env.POKIWAR_SERVER_URL?.trim() || `http://${bindAddr}`;
 const webPort = process.env.POKIWAR_WEB_PORT?.trim() || '5178';
 
@@ -26,7 +26,7 @@ async function waitForServer(url, timeoutMs = 180_000) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
     if (stopping || serverProc?.exitCode !== null) {
-      throw new Error(`pokiwar-server exited early with code ${serverProc?.exitCode ?? 'unknown'}`);
+      throw new Error(`aetheria-game-runtime exited early with code ${serverProc?.exitCode ?? 'unknown'}`);
     }
     try {
       const res = await fetch(`${url}/health`);
@@ -36,25 +36,28 @@ async function waitForServer(url, timeoutMs = 180_000) {
     }
     await new Promise((ok) => setTimeout(ok, 400));
   }
-  throw new Error(`Timed out waiting for pokiwar-server at ${url}/health`);
+  throw new Error(`Timed out waiting for aetheria-game-runtime at ${url}/health`);
 }
 
 async function main() {
-  const storeKind = process.env.DATABASE_URL?.trim() ? 'PostgreSQL' : 'InMemoryStore';
-  console.log(`[play:pokiwar:full] Starting pokiwar-server on ${bindAddr} (${storeKind})...`);
+  const storeKind = (process.env.DATABASE_URL || process.env.AETHERIA_GAME_DATABASE_URL)?.trim()
+    ? 'PostgreSQL'
+    : 'InMemoryStore';
+  console.log(`[play:pokiwar:full] Starting aetheria-game-runtime on ${bindAddr} (${storeKind})...`);
 
-  serverProc = spawn('cargo', ['run', '-p', 'pokiwar-server'], {
+  serverProc = spawn('cargo', ['run', '-p', 'aetheria-game-runtime'], {
     cwd: rootDir,
     env: {
       ...process.env,
-      POKIWAR_SERVER_BIND: bindAddr,
+      AETHERIA_RUNTIME_BIND: bindAddr,
+      POKIWAR_DEV_SEED: process.env.POKIWAR_DEV_SEED ?? '1',
     },
     stdio: 'inherit',
   });
 
   serverProc.once('exit', (code) => {
     if (!stopping) {
-      console.error(`[play:pokiwar:full] pokiwar-server exited unexpectedly (${code ?? 1}).`);
+      console.error(`[play:pokiwar:full] aetheria-game-runtime exited unexpectedly (${code ?? 1}).`);
       shutdown('SIGTERM');
       process.exitCode = code ?? 1;
     }
@@ -62,7 +65,7 @@ async function main() {
 
   const health = await waitForServer(serverUrl);
   console.log(
-    `[play:pokiwar:full] pokiwar-server ready (${health.pets} pets, ${health.stages} stages). Starting pokiwar-web on http://127.0.0.1:${webPort}...`,
+    `[play:pokiwar:full] aetheria-game-runtime ready (${health.pets} pets, ${health.cards} cards, ${health.stages} stages). Starting pokiwar-web on http://127.0.0.1:${webPort}...`,
   );
 
   webProc = spawn('pnpm', ['--filter', 'pokiwar-web', 'exec', 'vite', '--host', '127.0.0.1', '--port', webPort], {

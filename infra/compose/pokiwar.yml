@@ -1,0 +1,59 @@
+name: pokiwar-arena
+
+services:
+  db:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aetheria_soulbound}
+      POSTGRES_DB: ${POSTGRES_DB:-pokiwar_dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aetheria_dev_local_pw_2026}
+    ports:
+      - '127.0.0.1:${AETHERIA_POSTGRES_PORT:-55452}:5432'
+    volumes:
+      - pokiwar_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  game-runtime:
+    build:
+      context: ../..
+      dockerfile: apps/game-runtime/Dockerfile
+    ports:
+      - '127.0.0.1:${GAME_RUNTIME_PORT:-4400}:4400'
+    environment:
+      AETHERIA_RUNTIME_BIND: 0.0.0.0:4400
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aetheria_soulbound}:${POSTGRES_PASSWORD:-aetheria_dev_local_pw_2026}@db:5432/${POSTGRES_DB:-pokiwar_dev}
+      POKIWAR_AUTH_SECRET: ${POKIWAR_AUTH_SECRET:-aetheria_pokiwar_local_dev_auth_secret_2026}
+      POKIWAR_DEV_SEED: ${POKIWAR_DEV_SEED:-1}
+      POKIWAR_CATALOG_DIR: /app/packages/pokiwar-catalog/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', '/usr/local/bin/aetheria-game-runtime', '--healthcheck']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  pokiwar:
+    image: aetheria-dev-node:local
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.dev
+    working_dir: /app
+    volumes:
+      - ../..:/app
+    command: ['pnpm', '--filter', 'pokiwar-web', 'exec', 'vite', '--host', '0.0.0.0', '--port', '5178']
+    ports:
+      - '127.0.0.1:${POKIWAR_PORT:-5178}:5178'
+    environment:
+      POKIWAR_SERVER_URL: http://game-runtime:4400
+    depends_on:
+      game-runtime:
+        condition: service_healthy
+
+volumes:
+  pokiwar_pg_data:
