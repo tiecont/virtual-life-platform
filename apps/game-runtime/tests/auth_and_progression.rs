@@ -1,0 +1,300 @@
+use std::sync::Arc;
+
+use aetheria_game_runtime::{
+    InMemoryStore, PokiwarStore, PvpConfig, RuntimeAppState, build_router, seed_dev_accounts,
+};
+use axum::{
+    body::Body,
+    http::{Method, Request, StatusCode, header},
+};
+use pokiwar_combat_core::{CombatAction, CombatConfig, MatchPhase, Side, apply_action, choose_ai_action, start_match};
+use pokiwar_progression::{ProgressionCatalog, default_catalog_dir};
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+fn test_app() -> (axum::Router, Arc<RuntimeAppState>) {
+    let catalog = Arc::new(ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap());
+    let store: Arc<dyn PokiwarStore> = Arc::new(InMemoryStore::new());
+    let state = Arc::new(RuntimeAppState::with_salt(
+        catalog,
+        store,
+        "test-auth-secret-key",
+        PvpConfig::default(),
+        12345,
+    ));
+    (build_router(Arc::clone(&state)), state)
+}
+
+async fn send_json(
+    app: &axum::Router,
+    method: Method,
+    uri: &str,
+    token: Option<&str>,
+    body: Option<Value>,
+) -> (StatusCode, Value) {
+    let mut builder = Request::builder().method(method).uri(uri);
+    if let Some(tok) = token {
+        builder = builder.header(header::AUTHORIZATION, format!("Bearer {tok}"));
+    }
+    let req_body = if let Some(json_val) = body {
+        builder = builder.header(header::CONTENT_TYPE, "application/json");
+        Body::from(json_val.to_string())
+    } else {
+        Body::empty()
+    };
+    let res = app.clone().oneshot(builder.body(req_body).unwrap()).await.unwrap();
+    let status = res.status();
+    let bytes = axum::body::to_bytes(res.into_body(), 1024 * 1024).await.unwrap();
+    let val = if bytes.is_empty() {
+        Value::Null
+    } else {
+        serde_json::from_slice(&bytes).unwrap_or_else(|_| Value::String(String::from_utf8_lossy(&bytes).into_owned()))
+    };
+    (status, val)
+}
+
+#[tokio::test]
+async fn auth_register_login_guest_upgrade_and_ownership_guards() {
+    let (app, state) = test_app();
+    seed_dev_accounts(state.store.as_ref(), &state.catalog).await.unwrap();
+
+    // 1. Register a new account.
+    let (status, reg) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/register",
+        None,
+        Some(json!({
+            "username": "trainer_one",
+            "password": "secret_password",
+            "display_name": "Trainer One",
+            "starter_pet_id": "pyreclaw"
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let _token = reg["token"].as_str().unwrap().to_string();
+    let player_id = reg["account"]["player_id"].as_str().unwrap().to_string();
+    assert_eq!(reg["profile"]["beri"], 500);
+    assert_eq!(reg["profile"]["capture_orbs"]["tier1"], 2);
+
+    // 2. Wrong password rejected.
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/login",
+        None,
+        Some(json!({ "username": "trainer_one", "password": "wrong" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+
+    // 3. Valid login succeeds.
+    let (status, login) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/login",
+        None,
+        Some(json!({ "username": "trainer_one", "password": "secret_password" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(login["account"]["player_id"], player_id);
+
+    // 4. Guest creation + upgrade preserves profile.
+    let (status, guest) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/guest",
+        None,
+        Some(json!({ "starter_pet_id": "tidelume" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let guest_token = guest["token"].as_str().unwrap().to_string();
+    let guest_id = guest["account"]["player_id"].as_str().unwrap().to_string();
+    assert_eq!(guest["account"]["is_guest"], true);
+
+    // Cross-player mutation with wrong token is Forbidden.
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/active-pet"),
+        Some(&guest_token),
+        Some(json!({ "pet_id": "pyreclaw" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+
+    // Upgrade guest -> registered account.
+    let (status, upgraded) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/upgrade-guest",
+        Some(&guest_token),
+        Some(json!({
+            "username": "upgraded_hero",
+            "password": "hero_password",
+            "display_name": "Hero"
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(upgraded["account"]["player_id"], guest_id);
+    assert_eq!(upgraded["account"]["is_guest"], false);
+    assert_eq!(upgraded["account"]["username"], "upgraded_hero");
+
+    // 5. /auth/me works with upgraded token.
+    let up_tok = upgraded["token"].as_str().unwrap();
+    let (status, me) = send_json(&app, Method::GET, "/api/pokiwar/v1/auth/me", Some(up_tok), None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(me["account"]["display_name"], "Hero");
+}
+
+#[tokio::test]
+async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
+    let (app, _) = test_app();
+
+    let (status, reg) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/register",
+        None,
+        Some(json!({
+            "username": "pve_runner",
+            "password": "password123",
+            "starter_pet_id": "pyreclaw"
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let token = reg["token"].as_str().unwrap().to_string();
+    let player_id = reg["account"]["player_id"].as_str().unwrap().to_string();
+
+    // Equip starter card ember_lance onto pyreclaw and upgrade it to Lv 2.
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/cards/equip"),
+        Some(&token),
+        Some(json!({ "pet_id": "pyreclaw", "card_id": "ember_lance" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+
+    let (status, up) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/cards/upgrade"),
+        Some(&token),
+        Some(json!({ "card_id": "ember_lance" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(up["outcome"]["new_level"], 2);
+
+    // Open 2 starter tier-1 orbs in a batch.
+    let (status, batch) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/open-orbs"),
+        Some(&token),
+        Some(json!({ "orb_tier": 1, "count": 2 })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(batch["outcome"]["results"].as_array().unwrap().len(), 2);
+
+    // Update squads cleanly.
+    let (status, sq) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/squads"),
+        Some(&token),
+        Some(json!({
+            "squads": {
+                "pve_pet_id": "pyreclaw",
+                "pvp_1v1": ["pyreclaw"],
+                "pvp_3v3": ["pyreclaw"],
+                "pvp_5v5_attack": ["pyreclaw"],
+                "pvp_5v5_defense": ["pyreclaw"]
+            }
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(sq["outcome"]["squads"]["pvp_1v1"][0], "pyreclaw");
+
+    // Start PvE match r1_s1.
+    let (status, started) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/pve/start",
+        Some(&token),
+        Some(json!({
+            "player_id": player_id,
+            "stage_id": "r1_s1",
+            "pet_id": "pyreclaw"
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let match_id = started["match_id"].as_str().unwrap().to_string();
+    let seed: u64 = started["seed"].as_str().unwrap().parse().unwrap();
+    let config: CombatConfig = serde_json::from_value(started["config"].clone()).unwrap();
+
+    // Simulate deterministic match to completion.
+    let initial = start_match(seed, &config).unwrap();
+    let mut state = initial.next_state;
+    let mut player_actions: Vec<CombatAction> = Vec::new();
+    while state.phase == MatchPhase::Playing {
+        let action = choose_ai_action(&state, &config);
+        if state.active_side == Side::Player {
+            player_actions.push(action);
+        }
+        state = apply_action(&state, &config, action).unwrap().next_state;
+    }
+
+    // Tampered incomplete replay must fail with 400.
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/pve/complete",
+        Some(&token),
+        Some(json!({
+            "match_id": match_id,
+            "actions": &player_actions[..player_actions.len() - 1]
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    // Valid complete replay must succeed with 200 and verify.
+    let (status, completed) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/pve/complete",
+        Some(&token),
+        Some(json!({
+            "match_id": match_id,
+            "actions": player_actions
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(completed["verified"], true);
+
+    // Double completion must fail with 409 Conflict.
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/pve/complete",
+        Some(&token),
+        Some(json!({
+            "match_id": match_id,
+            "actions": []
+        })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+}

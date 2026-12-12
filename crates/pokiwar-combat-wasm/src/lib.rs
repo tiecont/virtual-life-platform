@@ -7,8 +7,9 @@ use pokiwar_combat_core::{
 };
 use pokiwar_progression::{
     CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome, LoadoutsFile, OrbOpenOutcome,
-    PetsFile, PlayerProfile, ProgressionCatalog, ProgressionFile, SkillsFile, StageWinOutcome,
-    build_pve_match_config, evolve_pet, level_up_pet, open_capture_orb, record_stage_victory,
+    PetsFile, PlayerProfile, PlayerSquads, ProgressionCatalog, ProgressionFile, SkillsFile,
+    StageWinOutcome, build_pve_match_config, craft_card, equip_card, evolve_pet, level_up_pet,
+    open_capture_orb, record_stage_victory, unequip_card, update_squads, upgrade_card,
 };
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
@@ -85,6 +86,50 @@ pub fn progression_open_orb_json(
     seed: u64,
 ) -> Result<String, JsError> {
     progression_open_orb(catalog_json, profile_json, orb_tier, seed).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_equip_card_json(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+    card_id: &str,
+) -> Result<String, JsError> {
+    progression_equip_card(catalog_json, profile_json, pet_id, card_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_unequip_card_json(
+    profile_json: &str,
+    pet_id: &str,
+) -> Result<String, JsError> {
+    progression_unequip_card(profile_json, pet_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_upgrade_card_json(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> Result<String, JsError> {
+    progression_upgrade_card(catalog_json, profile_json, card_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_craft_card_json(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> Result<String, JsError> {
+    progression_craft_card(catalog_json, profile_json, card_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_update_squads_json(
+    profile_json: &str,
+    squads_json: &str,
+) -> Result<String, JsError> {
+    progression_update_squads(profile_json, squads_json).map_err(to_js_error)
 }
 
 #[wasm_bindgen]
@@ -230,6 +275,68 @@ fn progression_open_orb(
     let catalog = decode_catalog(catalog_json)?;
     let mut profile: PlayerProfile = decode(profile_json)?;
     let outcome: OrbOpenOutcome = open_capture_orb(&catalog, &mut profile, orb_tier, seed)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_equip_card(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+    card_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = equip_card(&catalog, &mut profile, pet_id, card_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_unequip_card(profile_json: &str, pet_id: &str) -> JsonResult<String> {
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = unequip_card(&mut profile, pet_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_upgrade_card(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = upgrade_card(&catalog, &mut profile, card_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_craft_card(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = craft_card(&catalog, &mut profile, card_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_update_squads(profile_json: &str, squads_json: &str) -> JsonResult<String> {
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let squads: PlayerSquads = decode(squads_json)?;
+    let outcome = update_squads(&mut profile, squads)?;
     Ok(serde_json::to_string(&ProgressionMutation {
         profile,
         outcome,
@@ -503,6 +610,7 @@ mod tests {
                 pet_id: "pyremane".into(),
                 level: 10,
                 exp: 0,
+                equipped_card_id: None,
             },
         );
         let s_match_json = progression_build_pve_match(

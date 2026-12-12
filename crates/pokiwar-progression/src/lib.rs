@@ -16,13 +16,16 @@ pub use catalog::{
     element_name,
 };
 pub use engine::{
-    build_pve_match_config, evolve_pet, is_stage_unlocked, level_up_pet, open_capture_orb,
-    record_stage_victory,
+    MAX_CARD_LEVEL, build_pve_match_config, craft_card, equip_card, evolve_pet, is_stage_unlocked,
+    level_up_pet, open_capture_orb, open_capture_orbs_batch, record_stage_victory,
+    resolve_pet_combat_unit, scale_card_for_level, unequip_card, update_squads, upgrade_card,
 };
 pub use error::ProgressionError;
 pub use model::{
-    CaptureOrbInventory, ElementStoneInventory, EvolutionOutcome, LevelUpOutcome, OrbOpenOutcome,
-    OrbRewardOutcome, OwnedPet, PetGrantOutcome, PlayerProfile, StageProgress, StageWinOutcome,
+    BatchOrbOpenOutcome, CaptureOrbInventory, CardCraftOutcome, CardEquipOutcome,
+    CardUpgradeOutcome, ElementStoneInventory, EvolutionOutcome, LevelUpOutcome, OrbOpenOutcome,
+    OrbRewardOutcome, OwnedCard, OwnedPet, PetGrantOutcome, PlayerProfile, PlayerSquads,
+    SquadUpdateOutcome, StageProgress, StageWinOutcome,
 };
 pub use rng::SplitMix64;
 
