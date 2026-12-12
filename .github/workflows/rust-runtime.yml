@@ -98,20 +98,25 @@ jobs:
           pnpm build:packages
           "$CARGO_HOME/bin/cargo" build --locked --package aetheria-gateway --example interop
           node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs
-      - name: Check actual runtime gameplay and crash recovery
+      - name: Check Pet Arena (Pokiwar) catalog and balance simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm --filter pokiwar-catalog validate
+          "$CARGO_HOME/bin/cargo" run --release --locked --package pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026
+      - name: Check unified Pet Arena runtime and PostgreSQL persistence
         shell: bash
         run: |
           set -euo pipefail
           "$CARGO_HOME/bin/cargo" build --locked --package aetheria-game-runtime
-          node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --runtime-gameplay
-          node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --runtime-gameplay --movement
-      - name: Check Pet Arena PvE matches, recovery and platform settlement
+          node scripts/with-test-db.mjs "$CARGO_HOME/bin/cargo" test --locked --package aetheria-game-runtime --test postgres_persistence -- --nocapture
+      - name: Check Pokiwar web client tests and production bundle
         shell: bash
         run: |
           set -euo pipefail
-          node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --pet-arena
-          node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --pet-arena-loss
-          node scripts/with-test-db.mjs node --import tsx scripts/native-coop-process.mjs
+          pnpm --filter @aetheria/asset-manifest-core --filter @aetheria/pet-layer-rig build
+          pnpm --filter pokiwar-web test
+          pnpm --filter pokiwar-web build
       - name: Check standalone Unity protocol adapter and real C# to Rust interoperability
         shell: bash
         run: |
@@ -125,7 +130,6 @@ jobs:
           export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
           node scripts/native-csharp.mjs
           node scripts/unity-native-prepare.mjs
-          node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --runtime-gameplay --csharp-client
       - name: Measure bounded twenty-actor zone prototype
         run: '"$CARGO_HOME/bin/cargo" run --locked --package aetheria-world --example zone-probe'
       - name: Check identity-issued runtime ticket trust across Node and Rust

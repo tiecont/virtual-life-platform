@@ -148,7 +148,7 @@ describe('ServerProgressionClient', () => {
         const url = String(input)
         const body = init?.body ? JSON.parse(String(init.body)) : null
         if (url.endsWith('/health')) {
-          return jsonResponse({ status: 'ok', service: 'pokiwar-server', pets: 15, stages: 18 })
+          return jsonResponse({ status: 'ok', service: 'aetheria-game-runtime', pets: 15, stages: 18 })
         }
         if (url.endsWith('/pve/start')) {
           sentPayloads.start = body
@@ -206,7 +206,7 @@ describe('ServerProgressionClient', () => {
     })
 
     const health = await client.checkHealth()
-    expect(health?.service).toBe('pokiwar-server')
+    expect(health?.service).toBe('aetheria-game-runtime')
 
     const started = await client.startPveSession('p1', 'r1_s1', 'pyreclaw')
     expect(started.seed).toBe('9007199254740993123')

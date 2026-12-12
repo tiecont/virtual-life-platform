@@ -49,7 +49,11 @@ async function main() {
     cwd: rootDir,
     env: {
       ...process.env,
+      APP_ENV: process.env.APP_ENV ?? 'development',
       AETHERIA_RUNTIME_BIND: bindAddr,
+      ALLOWED_ORIGINS:
+        process.env.ALLOWED_ORIGINS ??
+        `http://127.0.0.1:${webPort},http://localhost:${webPort}`,
       POKIWAR_DEV_SEED: process.env.POKIWAR_DEV_SEED ?? '1',
     },
     stdio: 'inherit',
