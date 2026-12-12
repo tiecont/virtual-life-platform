@@ -50,7 +50,9 @@ async fn create_player(state: &RuntimeAppState, username: &str, starter: &str) -
         .unwrap();
     let res = tower::ServiceExt::oneshot(app, req).await.unwrap();
     assert_eq!(res.status(), axum::http::StatusCode::CREATED);
-    let bytes = axum::body::to_bytes(res.into_body(), 1024 * 1024).await.unwrap();
+    let bytes = axum::body::to_bytes(res.into_body(), 1024 * 1024)
+        .await
+        .unwrap();
     let val: Value = serde_json::from_slice(&bytes).unwrap();
     (
         val["account"]["player_id"].as_str().unwrap().to_string(),
@@ -67,7 +69,9 @@ async fn ws_connect(addr: SocketAddr, token: &str) -> WsStream {
 }
 
 async fn ws_send(ws: &mut WsStream, msg: Value) {
-    ws.send(Message::Text(msg.to_string().into())).await.unwrap();
+    ws.send(Message::Text(msg.to_string().into()))
+        .await
+        .unwrap();
 }
 
 async fn ws_recv_json(ws: &mut WsStream) -> Value {
@@ -129,8 +133,16 @@ fn pick_legal_action(battle: &Value, state: &RuntimeAppState, your_side: Side) -
         .unwrap();
 
     let mut cfg = CombatConfig::phase1_fixture();
-    let left_id = if your_side == Side::Player { my_pet_id } else { opp_pet_id };
-    let right_id = if your_side == Side::Opponent { my_pet_id } else { opp_pet_id };
+    let left_id = if your_side == Side::Player {
+        my_pet_id
+    } else {
+        opp_pet_id
+    };
+    let right_id = if your_side == Side::Opponent {
+        my_pet_id
+    } else {
+        opp_pet_id
+    };
     cfg.pets = [
         state.catalog.effective_pet_config(left_id, 1).unwrap(),
         state.catalog.effective_pet_config(right_id, 1).unwrap(),
@@ -179,7 +191,8 @@ async fn pvp_1v1_private_room_anticheat_forfeit_and_elo_leaderboard() {
     assert_eq!(found_b["match_id"], match_id);
 
     let side_a: Side = serde_json::from_value(found_a["your_side"].clone()).unwrap();
-    let active_side: Side = serde_json::from_value(found_a["battle"]["state"]["active_side"].clone()).unwrap();
+    let active_side: Side =
+        serde_json::from_value(found_a["battle"]["state"]["active_side"].clone()).unwrap();
 
     // Inactive player attempting a move must be rejected (anti-cheat).
     if active_side == side_a {
@@ -226,7 +239,11 @@ async fn pvp_1v1_private_room_anticheat_forfeit_and_elo_leaderboard() {
     assert_eq!(turn_b["battle"]["total_turns"], 1);
 
     // Player B forfeits; both receive match_ended with updated ELO & Beri.
-    ws_send(&mut ws_b, json!({ "type": "forfeit", "match_id": match_id })).await;
+    ws_send(
+        &mut ws_b,
+        json!({ "type": "forfeit", "match_id": match_id }),
+    )
+    .await;
     let end_a = ws_recv_type(&mut ws_a, "match_ended").await;
     let end_b = ws_recv_type(&mut ws_b, "match_ended").await;
     assert_eq!(end_a["winner_id"], id_a);
@@ -267,11 +284,7 @@ async fn pvp_3v3_vs_bot_and_5v5_defense_challenge_and_reconnect_and_timeout() {
             },
         );
     }
-    prof.squads.pvp_3v3 = vec![
-        "solpyreon".into(),
-        "abysslume".into(),
-        "titancrag".into(),
-    ];
+    prof.squads.pvp_3v3 = vec!["solpyreon".into(), "abysslume".into(), "titancrag".into()];
     state.store.save_profile(&p_id, prof).await.unwrap();
 
     // 1. 3v3 vs bot with AFK timeout auto-play until completion!
@@ -304,7 +317,10 @@ async fn pvp_3v3_vs_bot_and_5v5_defense_challenge_and_reconnect_and_timeout() {
 
     // 2. 5v5 async challenge against seeded dev_rival!
     let targets = state.store.list_5v5_targets(Some(&p_id), 10).await.unwrap();
-    let rival = targets.iter().find(|t| t.player_id == "dev_rival_01").unwrap();
+    let rival = targets
+        .iter()
+        .find(|t| t.player_id == "dev_rival_01")
+        .unwrap();
     assert_eq!(rival.squad_pet_ids.len(), 5);
 
     ws_send(
@@ -318,7 +334,10 @@ async fn pvp_3v3_vs_bot_and_5v5_defense_challenge_and_reconnect_and_timeout() {
     .await;
     let found_5v5 = ws_recv_type(&mut ws, "match_found").await;
     assert_eq!(found_5v5["mode"], "5v5");
-    assert_eq!(found_5v5["battle"]["rosters"][1].as_array().unwrap().len(), 5);
+    assert_eq!(
+        found_5v5["battle"]["rosters"][1].as_array().unwrap().len(),
+        5
+    );
     ws_send(
         &mut ws,
         json!({ "type": "forfeit", "match_id": found_5v5["match_id"] }),

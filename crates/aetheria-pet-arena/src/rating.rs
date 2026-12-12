@@ -37,11 +37,7 @@ fn expected_score_pm(self_rating: i32, other_rating: i32) -> i32 {
     } else {
         409 + ((abs_diff - 400) * 61) / 200
     };
-    if diff <= 0 {
-        500 + shift
-    } else {
-        500 - shift
-    }
+    if diff <= 0 { 500 + shift } else { 500 - shift }
 }
 
 /// Computes deterministic integer ELO updates for both participants.

@@ -7,7 +7,9 @@ use axum::{
     body::Body,
     http::{Method, Request, StatusCode, header},
 };
-use pokiwar_combat_core::{CombatAction, CombatConfig, MatchPhase, Side, apply_action, choose_ai_action, start_match};
+use pokiwar_combat_core::{
+    CombatAction, CombatConfig, MatchPhase, Side, apply_action, choose_ai_action, start_match,
+};
 use pokiwar_progression::{ProgressionCatalog, default_catalog_dir};
 use serde_json::{Value, json};
 use tower::ServiceExt;
@@ -42,13 +44,20 @@ async fn send_json(
     } else {
         Body::empty()
     };
-    let res = app.clone().oneshot(builder.body(req_body).unwrap()).await.unwrap();
+    let res = app
+        .clone()
+        .oneshot(builder.body(req_body).unwrap())
+        .await
+        .unwrap();
     let status = res.status();
-    let bytes = axum::body::to_bytes(res.into_body(), 1024 * 1024).await.unwrap();
+    let bytes = axum::body::to_bytes(res.into_body(), 1024 * 1024)
+        .await
+        .unwrap();
     let val = if bytes.is_empty() {
         Value::Null
     } else {
-        serde_json::from_slice(&bytes).unwrap_or_else(|_| Value::String(String::from_utf8_lossy(&bytes).into_owned()))
+        serde_json::from_slice(&bytes)
+            .unwrap_or_else(|_| Value::String(String::from_utf8_lossy(&bytes).into_owned()))
     };
     (status, val)
 }
@@ -56,7 +65,9 @@ async fn send_json(
 #[tokio::test]
 async fn auth_register_login_guest_upgrade_and_ownership_guards() {
     let (app, state) = test_app();
-    seed_dev_accounts(state.store.as_ref(), &state.catalog).await.unwrap();
+    seed_dev_accounts(state.store.as_ref(), &state.catalog)
+        .await
+        .unwrap();
 
     // 1. Register a new account.
     let (status, reg) = send_json(
@@ -146,7 +157,14 @@ async fn auth_register_login_guest_upgrade_and_ownership_guards() {
 
     // 5. /auth/me works with upgraded token.
     let up_tok = upgraded["token"].as_str().unwrap();
-    let (status, me) = send_json(&app, Method::GET, "/api/pokiwar/v1/auth/me", Some(up_tok), None).await;
+    let (status, me) = send_json(
+        &app,
+        Method::GET,
+        "/api/pokiwar/v1/auth/me",
+        Some(up_tok),
+        None,
+    )
+    .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(me["account"]["display_name"], "Hero");
 }

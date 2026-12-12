@@ -393,20 +393,14 @@ impl TeamBattleSession {
                             switches.push(PetSwitchNotice {
                                 side: Side::Player,
                                 defeated_pet_id: p_def,
-                                next_pet_id: self.rosters[0][self.active_indices[0]]
-                                    .pet
-                                    .id
-                                    .clone(),
+                                next_pet_id: self.rosters[0][self.active_indices[0]].pet.id.clone(),
                                 next_index: self.active_indices[0],
                                 round_number: self.round_number,
                             });
                             switches.push(PetSwitchNotice {
                                 side: Side::Opponent,
                                 defeated_pet_id: o_def,
-                                next_pet_id: self.rosters[1][self.active_indices[1]]
-                                    .pet
-                                    .id
-                                    .clone(),
+                                next_pet_id: self.rosters[1][self.active_indices[1]].pet.id.clone(),
                                 next_index: self.active_indices[1],
                                 round_number: self.round_number,
                             });
@@ -476,8 +470,7 @@ impl TeamBattleSession {
                 id: card.id.clone(),
                 name: card.name.clone(),
                 cost: card.cost,
-                cooldown_remaining: self.current_state.pet(viewer_side).cards[0]
-                    .cooldown_remaining,
+                cooldown_remaining: self.current_state.pet(viewer_side).cards[0].cooldown_remaining,
                 available: self.finished.is_none()
                     && self.current_state.phase == MatchPhase::Playing
                     && self.current_state.active_side == viewer_side

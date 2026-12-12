@@ -20,7 +20,8 @@ fn team_battle_1v1_rejects_wrong_actor_and_supports_forfeit() {
     let left = vec![make_member(&catalog, "pyreclaw", 5)];
     let right = vec![make_member(&catalog, "tidelume", 5)];
 
-    let (mut session, initial) = TeamBattleSession::start(PvpMode::Solo1v1, 99, [left, right]).unwrap();
+    let (mut session, initial) =
+        TeamBattleSession::start(PvpMode::Solo1v1, 99, [left, right]).unwrap();
     assert_eq!(initial.round_number, 1);
 
     let active = session.active_side();
@@ -39,7 +40,12 @@ fn team_battle_1v1_rejects_wrong_actor_and_supports_forfeit() {
     assert_eq!(ended.winner, Some(other));
     assert_eq!(ended.reason, TeamEndReason::Forfeit);
     assert!(matches!(
-        session.apply_action(session.active_side(), CombatAction::UseRageSkill { actor: session.active_side() }),
+        session.apply_action(
+            session.active_side(),
+            CombatAction::UseRageSkill {
+                actor: session.active_side()
+            }
+        ),
         Err(TeamBattleError::MatchFinished)
     ));
 }
@@ -99,7 +105,8 @@ fn team_battle_5v5_completes_full_roster_battle() {
         make_member(&catalog, "terrapup", 1),
     ];
 
-    let (mut session, _) = TeamBattleSession::start(PvpMode::Domain5v5, 777, [left, right]).unwrap();
+    let (mut session, _) =
+        TeamBattleSession::start(PvpMode::Domain5v5, 777, [left, right]).unwrap();
     let mut total_switches = 0usize;
     let mut steps = 0usize;
     while session.finished().is_none() && steps < 1200 {

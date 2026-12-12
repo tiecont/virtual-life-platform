@@ -26,7 +26,12 @@ fn elo_is_zero_sum_for_equal_ratings_and_respects_floor() {
     assert!(upset.delta_a > expected.delta_a);
 
     // Rating never drops below MIN_ELO_RATING.
-    let floored = calculate_elo(MIN_ELO_RATING, 1500, EloOutcome::PlayerBWins, DEFAULT_K_FACTOR);
+    let floored = calculate_elo(
+        MIN_ELO_RATING,
+        1500,
+        EloOutcome::PlayerBWins,
+        DEFAULT_K_FACTOR,
+    );
     assert_eq!(floored.rating_a_after, MIN_ELO_RATING);
 }
 

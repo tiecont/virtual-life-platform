@@ -99,10 +99,7 @@ pub fn progression_equip_card_json(
 }
 
 #[wasm_bindgen]
-pub fn progression_unequip_card_json(
-    profile_json: &str,
-    pet_id: &str,
-) -> Result<String, JsError> {
+pub fn progression_unequip_card_json(profile_json: &str, pet_id: &str) -> Result<String, JsError> {
     progression_unequip_card(profile_json, pet_id).map_err(to_js_error)
 }
 

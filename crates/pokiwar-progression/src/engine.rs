@@ -283,7 +283,10 @@ pub fn record_stage_victory(
 
     let unlocked_stage_ids = if total_wins == 1 {
         if stage.stage_kind == StageKind::Boss
-            && let Some(card_id) = catalog.loadout_for_pet(&stage.enemy_pet_id)?.ultimate_card_id.as_ref()
+            && let Some(card_id) = catalog
+                .loadout_for_pet(&stage.enemy_pet_id)?
+                .ultimate_card_id
+                .as_ref()
         {
             profile
                 .owned_cards
@@ -685,7 +688,12 @@ pub fn open_capture_orbs_batch(
     let mut results = Vec::with_capacity(usize::from(count));
     for idx in 0..count {
         let roll_seed = seed.wrapping_add(u64::from(idx));
-        results.push(open_capture_orb(catalog, &mut working, orb_tier, roll_seed)?);
+        results.push(open_capture_orb(
+            catalog,
+            &mut working,
+            orb_tier,
+            roll_seed,
+        )?);
     }
     *profile = working;
     Ok(BatchOrbOpenOutcome {

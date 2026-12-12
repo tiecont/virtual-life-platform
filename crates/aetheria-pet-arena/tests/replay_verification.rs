@@ -6,7 +6,10 @@ use pokiwar_progression::{
     PlayerProfile, ProgressionCatalog, build_pve_match_config, default_catalog_dir,
 };
 
-fn simulate_player_actions(seed: u64, config: &CombatConfig) -> (Vec<CombatAction>, Option<Side>, u64) {
+fn simulate_player_actions(
+    seed: u64,
+    config: &CombatConfig,
+) -> (Vec<CombatAction>, Option<Side>, u64) {
     let initial = start_match(seed, config).unwrap();
     let mut state = initial.next_state;
     let mut hash = initial.state_hash;

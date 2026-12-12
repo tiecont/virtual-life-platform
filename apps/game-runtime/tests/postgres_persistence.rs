@@ -1,7 +1,9 @@
 use aetheria_game_runtime::{PokiwarStore, PostgresStore, seed_dev_accounts};
 use aetheria_pet_arena::{PvpMode, verify_pve_replay};
 use aetheria_security::player_auth::hash_password;
-use pokiwar_combat_core::{CombatAction, MatchPhase, Side, apply_action, choose_ai_action, start_match};
+use pokiwar_combat_core::{
+    CombatAction, MatchPhase, Side, apply_action, choose_ai_action, start_match,
+};
 use pokiwar_progression::{
     PlayerProfile, ProgressionCatalog, build_pve_match_config, default_catalog_dir,
     record_stage_victory,
@@ -35,7 +37,10 @@ async fn postgres_store_persists_accounts_pve_replays_and_pvp_matches() {
         password_hash: Some(hash_password("pw123456", &[7u8; 16])),
         is_guest: false,
     };
-    let (acc, prof) = store.create_account_with_profile(account, profile).await.unwrap();
+    let (acc, prof) = store
+        .create_account_with_profile(account, profile)
+        .await
+        .unwrap();
     assert_eq!(acc.player_id, player_id);
 
     // Run PvE session + deterministic replay + atomic finalize.
