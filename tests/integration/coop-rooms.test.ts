@@ -172,7 +172,7 @@ describe('cooperative rooms and achievement eligibility',()=>{
  });
  it('requires the published campaign clear to host and preserves an existing room after publication',async()=>{
   const candidate=readJson('../../config/gameplay/arena8-coop-v2.seed.json') as {bosses:TestBoss[]};
-  const {mapId,requiredMapClear}=readJson('../../crates/aetheria-pet-arena/tests/fixtures/arena8-coop-map-prerequisite.json') as {mapId:string;requiredMapClear:string};
+  const {mapId,requiredMapClear}={mapId:'tideglass-lagoon',requiredMapClear:'cinder-terraces'};
   const boss=candidate.bosses.find(entry=>entry.mapId===mapId)!;
   boss.requiredMapClear=requiredMapClear;
   const version=await publish(candidate);

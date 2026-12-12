@@ -83,10 +83,12 @@ export function assertRustWorkflow(workflow,pins) {
     '--package aetheria-world --example zone-probe','node scripts/prepare-ci-browser.mjs',
     'build --locked --package aetheria-gateway --example interop',
     'node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs\n',
-    'node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --runtime-gameplay\n',
-    'node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --pet-arena\n',
-    'node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --pet-arena-loss\n',
+    'pnpm --filter pokiwar-catalog validate',
+    'run --release --locked --package pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026',
     'build --locked --package aetheria-game-runtime',
+    'test --locked --package aetheria-game-runtime --test postgres_persistence',
+    'pnpm --filter pokiwar-web test',
+    'pnpm --filter pokiwar-web build',
     'build --locked --package aetheria-persistence --example orchestration','scripts/native-game-orchestration.mjs'])assert(workflow.includes(gate),'Missing Rust gate '+gate);
 }
 export function assertPromotionWorkflow(workflow, pins) {

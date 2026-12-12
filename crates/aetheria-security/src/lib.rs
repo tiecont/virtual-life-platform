@@ -8,6 +8,7 @@ use jsonwebtoken::{Algorithm, DecodingKey, Validation, decode, decode_header};
 use serde::Deserialize;
 
 pub mod durable;
+pub mod player_auth;
 pub mod transport;
 
 pub const ISSUER: &str = "aetheria-platform-v1";

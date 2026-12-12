@@ -148,7 +148,7 @@ describe('ServerProgressionClient', () => {
         const url = String(input)
         const body = init?.body ? JSON.parse(String(init.body)) : null
         if (url.endsWith('/health')) {
-          return jsonResponse({ status: 'ok', service: 'pokiwar-server', pets: 15, stages: 18 })
+          return jsonResponse({ status: 'ok', service: 'aetheria-game-runtime', pets: 15, stages: 18 })
         }
         if (url.endsWith('/pve/start')) {
           sentPayloads.start = body
@@ -206,7 +206,7 @@ describe('ServerProgressionClient', () => {
     })
 
     const health = await client.checkHealth()
-    expect(health?.service).toBe('pokiwar-server')
+    expect(health?.service).toBe('aetheria-game-runtime')
 
     const started = await client.startPveSession('p1', 'r1_s1', 'pyreclaw')
     expect(started.seed).toBe('9007199254740993123')
@@ -352,5 +352,72 @@ describe('Duel action recording for replay verification', () => {
       { type: 'use_rage_skill', actor: 'player' },
       { type: 'use_card', actor: 'player', slot_index: 0 },
     ])
+  })
+
+  it('persists JWT token, attaches Bearer header, and supports auth, cards, squads, and PvP queries', async () => {
+    const storage = makeMemoryStorage()
+    const seenHeaders: Record<string, string>[] = []
+    const fetchMock: typeof fetch = async (input, init) => {
+      const url = String(input)
+      seenHeaders.push((init?.headers ?? {}) as Record<string, string>)
+      if (url.endsWith('/auth/register')) {
+        return jsonResponse(
+          {
+            token: 'jwt_tok_123',
+            account: { player_id: 'pkw_1', username: 'alice', display_name: 'Alice', is_guest: false },
+            profile: makeProfile({ beri: 500 }),
+            rating: {
+              player_id: 'pkw_1',
+              display_name: 'Alice',
+              rating_1v1: 1000,
+              wins_1v1: 0,
+              losses_1v1: 0,
+              rating_3v3: 1000,
+              wins_3v3: 0,
+              losses_3v3: 0,
+              rating_5v5: 1000,
+              wins_5v5: 0,
+              losses_5v5: 0,
+            },
+          },
+          201,
+        )
+      }
+      if (url.endsWith('/cards/upgrade')) {
+        return jsonResponse({
+          player_id: 'pkw_1',
+          profile: makeProfile({ beri: 300 }),
+          outcome: { card_id: 'ember_lance', new_level: 2 },
+        })
+      }
+      if (url.includes('/pvp/leaderboard')) {
+        return jsonResponse({ mode: '1v1', entries: [] })
+      }
+      if (url.endsWith('/pvp/5v5/targets')) {
+        return jsonResponse({ targets: [] })
+      }
+      return jsonResponse({ error: 'not_found', message: 'missing' }, 404)
+    }
+
+    const client = new ServerProgressionClient({
+      baseUrl: 'http://127.0.0.1:4400',
+      storage,
+      fetchImpl: fetchMock,
+    })
+    const reg = await client.register('alice', 'secret123', 'pyreclaw', 'Alice')
+    expect(reg.token).toBe('jwt_tok_123')
+    expect(client.getWebSocketUrl()).toBe('ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?token=jwt_tok_123')
+
+    await client.upgradeCard('pkw_1', 'ember_lance')
+    expect(seenHeaders[1].authorization).toBe('Bearer jwt_tok_123')
+
+    const lb = await client.getLeaderboard('1v1')
+    expect(lb.mode).toBe('1v1')
+    const targets = await client.get5v5Targets()
+    expect(targets.targets).toEqual([])
+
+    client.logout()
+    expect(client.getAuthToken()).toBeNull()
+    expect(client.getWebSocketUrl()).toBeNull()
   })
 })

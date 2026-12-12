@@ -52,19 +52,17 @@ dependencies = [
 name = "aetheria-game-runtime"
 version = "0.1.0"
 dependencies = [
- "aetheria-game-core",
- "aetheria-gateway",
- "aetheria-persistence",
  "aetheria-pet-arena",
- "aetheria-protocol",
  "aetheria-security",
- "aetheria-world",
  "axum",
- "jsonwebtoken",
+ "futures-util",
+ "pokiwar-combat-core",
+ "pokiwar-progression",
  "serde",
  "serde_json",
  "tokio",
  "tokio-postgres",
+ "tokio-tungstenite",
  "tower",
  "uuid",
 ]
@@ -111,10 +109,10 @@ dependencies = [
 name = "aetheria-pet-arena"
 version = "0.1.0"
 dependencies = [
- "aetheria-game-core",
+ "pokiwar-combat-core",
+ "pokiwar-progression",
  "serde",
  "serde_json",
- "sha2 0.10.9",
 ]
 
 [[package]]
@@ -137,11 +135,14 @@ version = "0.1.0"
 dependencies = [
  "base64",
  "ed25519-dalek",
+ "hmac 0.12.1",
  "jsonwebtoken",
  "native-tls",
  "postgres-native-tls",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
+ "subtle",
  "tokio",
  "tokio-postgres",
 ]
@@ -1438,21 +1439,6 @@ dependencies = [
  "pokiwar-combat-core",
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "pokiwar-server"
-version = "0.1.0"
-dependencies = [
- "axum",
- "pokiwar-combat-core",
- "pokiwar-progression",
- "serde",
- "serde_json",
- "tokio",
- "tokio-postgres",
- "tower",
- "uuid",
 ]
 
 [[package]]

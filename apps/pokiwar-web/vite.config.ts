@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 
-const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4410'
+const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4400'
 const platformApiTarget = process.env.PLATFORM_API_URL ?? 'http://127.0.0.1:4300'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -349,6 +349,11 @@ export default defineConfig({
       },
       '/api/pokiwar': {
         target: pokiwarServerTarget,
+        changeOrigin: true,
+      },
+      '/ws/pokiwar': {
+        target: pokiwarServerTarget,
+        ws: true,
         changeOrigin: true,
       },
     },

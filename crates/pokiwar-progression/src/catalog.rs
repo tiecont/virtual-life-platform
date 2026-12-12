@@ -488,6 +488,11 @@ impl ProgressionCatalog {
     }
 
     #[must_use]
+    pub fn card(&self, id: &str) -> Option<&CardCatalogEntry> {
+        self.cards_by_id.get(id).map(|&idx| &self.cards[idx])
+    }
+
+    #[must_use]
     pub fn region(&self, id: &str) -> Option<&CampaignRegion> {
         self.regions_by_id.get(id).map(|&idx| &self.regions[idx])
     }

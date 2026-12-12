@@ -4,8 +4,9 @@ use pokiwar_combat_core::{Element, MatchPhase, Side, apply_action, choose_ai_act
 
 use crate::{
     PetGrantOutcome, PetTier, PlayerProfile, ProgressionCatalog, ProgressionError,
-    build_pve_match_config, default_catalog_dir, evolve_pet, is_stage_unlocked, level_up_pet,
-    model::OrbRewardOutcome, open_capture_orb, record_stage_victory,
+    build_pve_match_config, craft_card, default_catalog_dir, equip_card, evolve_pet,
+    is_stage_unlocked, level_up_pet, model::OrbRewardOutcome, open_capture_orb,
+    open_capture_orbs_batch, record_stage_victory, unequip_card, update_squads, upgrade_card,
 };
 
 fn load_live_catalog() -> ProgressionCatalog {
@@ -186,6 +187,7 @@ fn pve_match_config_runs_combat_core_deterministically_to_completion() {
             pet_id: "pyremane".to_string(),
             level: 10,
             exp: 0,
+            equipped_card_id: None,
         },
     );
     let s_config = build_pve_match_config(&catalog, &profile, "r1_s1", "pyremane").unwrap();
@@ -410,4 +412,100 @@ fn orb_reward_pet_round_trips_through_json_without_duplicate_kind_tag() {
         let decoded: OrbRewardOutcome = serde_json::from_str(&json).unwrap();
         assert_eq!(decoded, reward);
     }
+}
+
+#[test]
+fn card_crafting_upgrading_equipping_and_squad_management_work() {
+    use pokiwar_combat_core::LoadoutCardEffect;
+
+    let catalog = load_live_catalog();
+    let mut profile = PlayerProfile::new_account_starter(&catalog, "pyreclaw").unwrap();
+    assert_eq!(profile.beri, 500);
+    assert_eq!(profile.capture_orbs.tier1, 2);
+    assert!(profile.owned_cards.contains_key("ember_lance"));
+    assert!(profile.owned_cards.contains_key("aegis_ward"));
+    assert_eq!(profile.squads.pvp_1v1, vec!["pyreclaw".to_string()]);
+
+    // Equip ember_lance onto pyreclaw and verify combat config carries it into battle.
+    let eq = equip_card(&catalog, &mut profile, "pyreclaw", "ember_lance").unwrap();
+    assert_eq!(eq.card_id.as_deref(), Some("ember_lance"));
+    let cfg_lv1 = build_pve_match_config(&catalog, &profile, "r1_s1", "pyreclaw").unwrap();
+    assert_eq!(cfg_lv1.card_slot_count(Side::Player), 1);
+    let base_val = match cfg_lv1.side_ultimate_cards.as_ref().unwrap()[0]
+        .as_ref()
+        .unwrap()
+        .effect
+    {
+        LoadoutCardEffect::PowerStrike { base, .. } => base,
+        other => panic!("unexpected effect: {other:?}"),
+    };
+
+    // Upgrade ember_lance to Lv 2 (200 Beri, 2 essence, 3 fire stones) and confirm scaled damage.
+    let up = upgrade_card(&catalog, &mut profile, "ember_lance").unwrap();
+    assert_eq!(up.previous_level, 1);
+    assert_eq!(up.new_level, 2);
+    let cfg_lv2 = build_pve_match_config(&catalog, &profile, "r1_s1", "pyreclaw").unwrap();
+    let lv2_val = match cfg_lv2.side_ultimate_cards.as_ref().unwrap()[0]
+        .as_ref()
+        .unwrap()
+        .effect
+    {
+        LoadoutCardEffect::PowerStrike { base, .. } => base,
+        other => panic!("unexpected effect: {other:?}"),
+    };
+    assert_eq!(lv2_val, (base_val * 1100) / 1000);
+
+    // Unequip reverts basic pet to 0 cards.
+    unequip_card(&mut profile, "pyreclaw").unwrap();
+    let cfg_unequipped = build_pve_match_config(&catalog, &profile, "r1_s1", "pyreclaw").unwrap();
+    assert_eq!(cfg_unequipped.card_slot_count(Side::Player), 0);
+
+    // Craft an unowned card (iron_edge requires metal stones, beri, spirit_essence).
+    profile.beri = 2000;
+    profile.element_stones.add(Element::Metal, 10);
+    profile.spirit_essence = 10;
+    let crafted = craft_card(&catalog, &mut profile, "iron_edge").unwrap();
+    assert!(crafted.unlocked_new);
+    assert_eq!(crafted.copies, 1);
+
+    // Squad validation rejects unowned or duplicate pets, accepts valid squads, and evolution updates squads.
+    profile.owned_pets.insert(
+        "tidelume".to_string(),
+        crate::OwnedPet {
+            pet_id: "tidelume".to_string(),
+            level: 1,
+            exp: 0,
+            equipped_card_id: None,
+        },
+    );
+    let mut bad_squad = profile.squads.clone();
+    bad_squad.pvp_3v3 = vec!["pyreclaw".into(), "pyreclaw".into()];
+    assert!(matches!(
+        update_squads(&mut profile, bad_squad),
+        Err(ProgressionError::InvalidSquad { .. })
+    ));
+
+    let mut good_squad = profile.squads.clone();
+    good_squad.pvp_3v3 = vec!["pyreclaw".into(), "tidelume".into()];
+    update_squads(&mut profile, good_squad).unwrap();
+
+    // Evolve pyreclaw -> pyremane and verify squads migrate automatically.
+    profile.owned_pets.get_mut("pyreclaw").unwrap().level = 10;
+    profile.element_stones.add(Element::Fire, 25);
+    profile.spirit_essence = 10;
+    profile.guardian_soul = 3;
+    profile.pet_shards.insert("pyre_line".into(), 15);
+    profile.beri = 2500;
+    evolve_pet(&catalog, &mut profile, "pyreclaw").unwrap();
+    assert_eq!(profile.squads.pvp_1v1, vec!["pyremane".to_string()]);
+    assert_eq!(
+        profile.squads.pvp_3v3,
+        vec!["pyremane".to_string(), "tidelume".to_string()]
+    );
+
+    // Batch open 2 tier-1 orbs atomically.
+    profile.beri = 200;
+    let batch = open_capture_orbs_batch(&catalog, &mut profile, 1, 2, 777).unwrap();
+    assert_eq!(batch.results.len(), 2);
+    assert_eq!(profile.capture_orbs.tier1, 0);
 }

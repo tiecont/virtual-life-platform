@@ -1,10 +1,15 @@
 import init, {
   progression_build_pve_match_json,
+  progression_craft_card_json,
+  progression_equip_card_json,
   progression_evolve_pet_json,
   progression_level_up_json,
   progression_new_starter_json,
   progression_open_orb_json,
   progression_record_victory_json,
+  progression_unequip_card_json,
+  progression_update_squads_json,
+  progression_upgrade_card_json,
 } from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
 import {
   CATALOG_BUNDLE_JSON,
@@ -36,6 +41,21 @@ export interface OwnedPet {
   pet_id: string
   level: number
   exp: number
+  equipped_card_id?: string | null
+}
+
+export interface OwnedCard {
+  card_id: string
+  level: number
+  copies: number
+}
+
+export interface PlayerSquads {
+  pve_pet_id: string | null
+  pvp_1v1: string[]
+  pvp_3v3: string[]
+  pvp_5v5_attack: string[]
+  pvp_5v5_defense: string[]
 }
 
 export interface StageProgress {
@@ -51,6 +71,8 @@ export interface PlayerProfile {
   capture_orbs: CaptureOrbInventory
   pet_shards: Record<string, number>
   owned_pets: Record<string, OwnedPet>
+  owned_cards?: Record<string, OwnedCard>
+  squads?: PlayerSquads
   stage_progress: Record<string, StageProgress>
   active_pet_id: string | null
   orb_rolls_count: number
@@ -115,6 +137,43 @@ export interface OrbOpenOutcome {
   roll_pm: number
   beri_spent: number
   reward: OrbRewardOutcome
+}
+
+export interface BatchOrbOpenOutcome {
+  orb_tier: 1 | 2 | 3
+  count: number
+  total_beri_spent: number
+  results: OrbOpenOutcome[]
+}
+
+export interface CardEquipOutcome {
+  pet_id: string
+  card_id: string | null
+}
+
+export interface CardUpgradeOutcome {
+  card_id: string
+  previous_level: number
+  new_level: number
+  element: Element
+  element_stones_spent: number
+  spirit_essence_spent: number
+  beri_spent: number
+}
+
+export interface CardCraftOutcome {
+  card_id: string
+  unlocked_new: boolean
+  copies: number
+  element: Element
+  element_stones_spent: number
+  spirit_essence_spent: number
+  guardian_soul_spent: number
+  beri_spent: number
+}
+
+export interface SquadUpdateOutcome {
+  squads: PlayerSquads
 }
 
 export interface ProgressionMutation<T> {
@@ -248,6 +307,57 @@ export class WasmProgressionAdapter {
     return JSON.parse(
       progression_open_orb_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), orbTier, seed),
     ) as ProgressionMutation<OrbOpenOutcome>
+  }
+
+  async equipCard(
+    profile: PlayerProfile,
+    petId: string,
+    cardId: string,
+  ): Promise<ProgressionMutation<CardEquipOutcome>> {
+    await this.#ready
+    return JSON.parse(
+      progression_equip_card_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), petId, cardId),
+    ) as ProgressionMutation<CardEquipOutcome>
+  }
+
+  async unequipCard(
+    profile: PlayerProfile,
+    petId: string,
+  ): Promise<ProgressionMutation<CardEquipOutcome>> {
+    await this.#ready
+    return JSON.parse(
+      progression_unequip_card_json(JSON.stringify(profile), petId),
+    ) as ProgressionMutation<CardEquipOutcome>
+  }
+
+  async upgradeCard(
+    profile: PlayerProfile,
+    cardId: string,
+  ): Promise<ProgressionMutation<CardUpgradeOutcome>> {
+    await this.#ready
+    return JSON.parse(
+      progression_upgrade_card_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), cardId),
+    ) as ProgressionMutation<CardUpgradeOutcome>
+  }
+
+  async craftCard(
+    profile: PlayerProfile,
+    cardId: string,
+  ): Promise<ProgressionMutation<CardCraftOutcome>> {
+    await this.#ready
+    return JSON.parse(
+      progression_craft_card_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), cardId),
+    ) as ProgressionMutation<CardCraftOutcome>
+  }
+
+  async updateSquads(
+    profile: PlayerProfile,
+    squads: PlayerSquads,
+  ): Promise<ProgressionMutation<SquadUpdateOutcome>> {
+    await this.#ready
+    return JSON.parse(
+      progression_update_squads_json(JSON.stringify(profile), JSON.stringify(squads)),
+    ) as ProgressionMutation<SquadUpdateOutcome>
   }
 }
 

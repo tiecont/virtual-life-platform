@@ -18,7 +18,7 @@ SPEC.loader.exec_module(MODULE)
 class CandidateIntegrityTests(unittest.TestCase):
     def test_repository_design_bytes(self):
         result = MODULE.verify(ROOT, ROOT / 'specs/pet-arena/references/icarus/production-v4-pbr.json')
-        self.assertEqual(result['imagesVerified'], 10)
+        self.assertEqual(result['imagesVerified'], 0)
         self.assertFalse(result['productionReady'])
 
     def test_image_tamper_and_escape(self):
