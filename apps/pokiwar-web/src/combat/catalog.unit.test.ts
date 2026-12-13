@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import {
-  CARD_PRESENTATION,
   CATALOG_BUNDLE_JSON,
   CATALOG_CARDS,
   CATALOG_LOADOUTS,
@@ -11,6 +10,8 @@ import {
   CATALOG_REGIONS,
   CATALOG_STAGES,
   buildCatalogMatchConfig,
+  getCardPresentation,
+  getEvolutionLineTrios,
   getLoadoutCards,
   getPet,
   getPetPassive,
@@ -20,12 +21,15 @@ import {
 } from './catalog'
 
 describe('pokiwar-web catalog bridge', () => {
-  it('loads 15 pets, 15 passives/rage skills, 10 ultimate cards (S+), and progression rules', () => {
-    expect(CATALOG_PETS).toHaveLength(15)
-    expect(CATALOG_PASSIVES).toHaveLength(15)
-    expect(CATALOG_RAGE_SKILLS).toHaveLength(15)
-    expect(CATALOG_CARDS).toHaveLength(10)
-    expect(CATALOG_LOADOUTS).toHaveLength(15)
+  it('loads multi-line pets, passives/rage skills, S+ ultimate cards, and progression rules dynamically', () => {
+    expect(CATALOG_PETS.length).toBeGreaterThanOrEqual(15)
+    expect(CATALOG_PETS.length % 3).toBe(0)
+    expect(CATALOG_PASSIVES).toHaveLength(CATALOG_PETS.length)
+    expect(CATALOG_RAGE_SKILLS).toHaveLength(CATALOG_PETS.length)
+    const nonBasicCount = CATALOG_PETS.filter((p) => p.tier !== 'basic').length
+    expect(CATALOG_CARDS).toHaveLength(nonBasicCount)
+    expect(CATALOG_LOADOUTS).toHaveLength(CATALOG_PETS.length)
+    expect(getEvolutionLineTrios()).toHaveLength(CATALOG_PETS.length / 3)
     expect(CATALOG_REGIONS).toHaveLength(3)
     expect(CATALOG_STAGES).toHaveLength(18)
     expect(CATALOG_STAGES.filter((s) => s.stage_kind === 'boss')).toHaveLength(3)
@@ -33,13 +37,28 @@ describe('pokiwar-web catalog bridge', () => {
     expect(CATALOG_PROGRESSION.levels).toHaveLength(30)
     expect(CATALOG_PROGRESSION.capture_orbs).toHaveLength(3)
     const bundle = JSON.parse(CATALOG_BUNDLE_JSON)
-    expect(bundle.skills_file.passives).toHaveLength(15)
-    expect(bundle.skills_file.rage_skills).toHaveLength(15)
+    expect(bundle.skills_file.passives).toHaveLength(CATALOG_PETS.length)
+    expect(bundle.skills_file.rage_skills).toHaveLength(CATALOG_PETS.length)
     expect(bundle.campaigns_file.stages).toHaveLength(18)
     expect(bundle.progression_file.max_level).toBe(30)
     for (const card of CATALOG_CARDS) {
-      expect(CARD_PRESENTATION[card.id]).toBeDefined()
+      const pres = getCardPresentation(card)
+      expect(pres.name.length).toBeGreaterThan(0)
+      expect(pres.icon.length).toBeGreaterThan(0)
     }
+    expect(
+      getCardPresentation({
+        id: 'custom_unknown_card',
+        name: 'Kỹ năng thử nghiệm',
+        description: 'Mô tả',
+        element: 'earth',
+        effect: { type: 'board_surge', base: 100, per_elemental: 18, target_status: null },
+      }),
+    ).toEqual({
+      name: 'Kỹ năng thử nghiệm',
+      summary: 'Mô tả',
+      icon: 'elemental',
+    })
   })
 
   it('builds valid 4-layer duel config: Basic=0 cards, S+=1 Ultimate Card + Rage Skill + Passive', () => {

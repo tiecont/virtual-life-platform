@@ -4,13 +4,15 @@ import type { Timing } from '../combat/timing'
 import type { Element, Side } from '../combat/wire'
 import type { PetTier, RigArchetype } from '../combat/catalog'
 
-export type RigState = 'idle' | 'attack' | 'cast' | 'hit' | 'faint'
+export type RigState = 'idle' | 'attack' | 'cast' | 'hit' | 'faint' | 'victory'
 
 export interface PetVisualSpec {
   id: string
   element: Element
   tier: PetTier
   rig_archetype: RigArchetype
+  nativeFacing?: 'left' | 'right'
+  motionRig?: string
 }
 
 export interface PetRigTextures {
@@ -60,6 +62,26 @@ export class PetRig {
   private readonly dir: 1 | -1
   private layered?: LayeredPetArt
 
+  private get facingSign(): 1 | -1 {
+    return (this.dir * (this.spec.nativeFacing === 'left' ? -1 : 1)) as 1 | -1
+  }
+
+  private resolveMotionRig(): 'grounded_small' | 'grounded_agile' | 'grounded_heavy' | 'floating_hover' {
+    const raw = this.spec.motionRig
+    if (
+      raw === 'grounded_small' ||
+      raw === 'grounded_agile' ||
+      raw === 'grounded_heavy' ||
+      raw === 'floating_hover'
+    ) {
+      return raw
+    }
+    if (raw === 'serpentine_coil' || raw === 'radiant_emblem' || this.spec.rig_archetype === 'flyer') {
+      return 'floating_hover'
+    }
+    return 'grounded_agile'
+  }
+
   constructor(
     public readonly side: Side,
     public spec: PetVisualSpec,
@@ -88,7 +110,7 @@ export class PetRig {
     this.root.angle = 0
     this.pivot.position.set(0, 0)
     this.pivot.angle = 0
-    this.pivot.scale.set(this.dir * TIER_SCALE[spec.tier], TIER_SCALE[spec.tier])
+    this.pivot.scale.set(this.facingSign * TIER_SCALE[spec.tier], TIER_SCALE[spec.tier])
 
     const palette = PALETTES[spec.element]
     this.shadow.clear()
@@ -368,77 +390,150 @@ export class PetRig {
     const breathWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.breath_cycle_ms) + phaseOffset)
     const floatWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.float_cycle_ms) + phaseOffset)
     const baseScale = TIER_SCALE[this.spec.tier]
+    const facing = this.facingSign
+    const motion = this.resolveMotionRig()
 
-    if (this.spec.rig_archetype === 'flyer') {
-      const hover = floatWave * Math.max(5, idle.float_amplitude_px * 1.45) - 10
-      this.pivot.y = hover
-      this.pivot.scale.set(this.dir * baseScale, baseScale * (1 + breathWave * idle.breath_scale_y * 0.65))
-      this.wingFront.angle = -10 + Math.sin((nowMs * Math.PI * 2) / 680 + phaseOffset) * 18
-      this.wingBack.angle = 8 - Math.sin((nowMs * Math.PI * 2) / 680 + phaseOffset) * 14
-      this.tail.angle = floatWave * 8
-      this.head.angle = breathWave * 2.5
-      this.aura.angle = ((nowMs / 40) % 360) * this.dir
-      this.backAuraHolder.scale.set(1 + breathWave * 0.04)
-      this.shadow.scale.set(1 - (hover + 10) * 0.008)
-    } else {
-      this.pivot.y = Math.abs(breathWave) * -2.2
-      this.pivot.scale.set(
-        this.dir * baseScale * (1 - breathWave * idle.breath_scale_y * 0.35),
-        baseScale * (1 + breathWave * idle.breath_scale_y),
-      )
-      this.tail.angle = Math.sin((nowMs * Math.PI * 2) / 1400 + phaseOffset) * 10
-      this.head.angle = breathWave * 2
-      this.aura.angle = ((nowMs / 75) % 360) * this.dir
-      this.backAuraHolder.scale.set(1 + breathWave * 0.03)
-      this.shadow.scale.set(1)
+    this.backAuraHolder.angle = ((nowMs / 55) % 360) * this.dir
+    this.backAuraHolder.scale.set(1 + breathWave * 0.04)
+
+    switch (motion) {
+      case 'floating_hover': {
+        const hover = floatWave * Math.max(5, idle.float_amplitude_px * 1.45) - 10
+        this.pivot.y = hover
+        this.pivot.angle = 0
+        this.pivot.scale.set(facing * baseScale, baseScale * (1 + breathWave * idle.breath_scale_y * 0.65))
+        this.wingFront.angle = -10 + Math.sin((nowMs * Math.PI * 2) / 680 + phaseOffset) * 18
+        this.wingBack.angle = 8 - Math.sin((nowMs * Math.PI * 2) / 680 + phaseOffset) * 14
+        this.tail.angle = floatWave * 8
+        this.head.angle = breathWave * 2.5
+        this.aura.angle = ((nowMs / 40) % 360) * this.dir
+        this.shadow.scale.set(1 - (hover + 10) * 0.008)
+        break
+      }
+      case 'grounded_small': {
+        const hop = Math.abs(Math.sin((nowMs * Math.PI * 2) / 960 + phaseOffset))
+        this.pivot.y = -hop * 6.5
+        this.pivot.angle = Math.sin((nowMs * Math.PI * 2) / 960 + phaseOffset) * 2.2 * this.dir
+        this.pivot.scale.set(
+          facing * baseScale * (1 + (0.5 - hop) * 0.05),
+          baseScale * (1 - (0.5 - hop) * 0.055),
+        )
+        this.tail.angle = Math.sin((nowMs * Math.PI * 2) / 720 + phaseOffset) * 16
+        this.head.angle = breathWave * 3.5
+        this.aura.angle = ((nowMs / 65) % 360) * this.dir
+        this.shadow.scale.set(1 - hop * 0.08)
+        break
+      }
+      case 'grounded_heavy': {
+        const heavyWave = Math.sin((nowMs * Math.PI * 2) / (Math.max(1, idle.breath_cycle_ms) * 1.3) + phaseOffset)
+        this.pivot.y = Math.max(0, -heavyWave) * -1.4
+        this.pivot.angle = 0
+        this.pivot.scale.set(
+          facing * baseScale * (1 - heavyWave * idle.breath_scale_y * 0.5),
+          baseScale * (1 + heavyWave * idle.breath_scale_y * 1.15),
+        )
+        this.tail.angle = heavyWave * 5
+        this.head.angle = heavyWave * 1.4
+        this.aura.angle = ((nowMs / 95) % 360) * this.dir
+        this.shadow.scale.set(1.06 + heavyWave * 0.02)
+        break
+      }
+      case 'grounded_agile':
+      default: {
+        this.pivot.y = Math.abs(breathWave) * -2.6
+        this.pivot.angle = (1.6 + breathWave * 1.5) * this.dir
+        this.pivot.scale.set(
+          facing * baseScale * (1 + breathWave * idle.breath_scale_y * 0.45),
+          baseScale * (1 - breathWave * idle.breath_scale_y * 0.65),
+        )
+        this.tail.angle = Math.sin((nowMs * Math.PI * 2) / 1100 + phaseOffset) * 14
+        this.head.angle = breathWave * 2
+        this.aura.angle = ((nowMs / 68) % 360) * this.dir
+        this.shadow.scale.set(1)
+        break
+      }
     }
   }
 
   applyPose(state: RigState, q: number) {
     this.state = state
-    this.layered?.setPose(state)
+    this.layered?.setPose(state === 'victory' ? 'cast' : state)
     const baseScale = TIER_SCALE[this.spec.tier]
-    const flyer = this.spec.rig_archetype === 'flyer'
+    const facing = this.facingSign
+    const motion = this.resolveMotionRig()
+    const flyer = motion === 'floating_hover'
 
     switch (state) {
       case 'idle':
         this.pivot.position.set(0, 0)
         this.pivot.angle = 0
-        this.pivot.scale.set(this.dir * baseScale, baseScale)
+        this.pivot.scale.set(facing * baseScale, baseScale)
         this.wingFront.angle = 0
         this.wingBack.angle = 0
         this.head.angle = 0
+        this.tail.angle = 0
         break
       case 'attack':
         if (flyer) {
-          this.pivot.angle = Math.sin(q * Math.PI) * 14
+          this.pivot.angle = this.dir * Math.sin(q * Math.PI) * 14
+          this.pivot.scale.set(facing * baseScale, baseScale)
           this.wingFront.angle = -26 + q * 48
           this.wingBack.angle = 20 - q * 36
           this.head.angle = 8 * Math.sin(q * Math.PI)
+        } else if (motion === 'grounded_small') {
+          const arc = Math.sin(q * Math.PI)
+          this.pivot.y = -16 * arc
+          this.pivot.angle = this.dir * arc * 10
+          this.pivot.scale.set(facing * baseScale * (1 + 0.1 * arc), baseScale * (1 - 0.1 * arc))
+          this.tail.angle = -16 * arc
+        } else if (motion === 'grounded_heavy') {
+          if (q < 0.45) {
+            const lift = q / 0.45
+            this.pivot.y = -14 * lift
+            this.pivot.angle = -this.dir * 6 * lift
+            this.pivot.scale.set(facing * baseScale * (1 - 0.06 * lift), baseScale * (1 + 0.1 * lift))
+          } else {
+            const slam = (q - 0.45) / 0.55
+            const impactCurve = Math.sin(slam * Math.PI)
+            this.pivot.y = -14 * (1 - slam) + 5 * impactCurve
+            this.pivot.angle = this.dir * 8 * impactCurve
+            this.pivot.scale.set(facing * baseScale * (1 + 0.13 * impactCurve), baseScale * (1 - 0.14 * impactCurve))
+          }
+          this.tail.angle = -10 * Math.sin(q * Math.PI)
         } else {
-          this.pivot.angle = Math.sin(q * Math.PI) * 7
-          this.pivot.scale.set(this.dir * baseScale * (1 + 0.08 * Math.sin(q * Math.PI)), baseScale * (1 - 0.08 * Math.sin(q * Math.PI)))
-          this.tail.angle = -14 * Math.sin(q * Math.PI)
+          // grounded_agile predator dash
+          const arc = Math.sin(q * Math.PI)
+          this.pivot.angle = this.dir * arc * 15
+          this.pivot.scale.set(facing * baseScale * (1 + 0.14 * arc), baseScale * (1 - 0.1 * arc))
+          this.tail.angle = -18 * arc
         }
         break
       case 'cast':
         if (flyer) {
-          this.pivot.angle = -8 * Math.sin(q * Math.PI)
+          this.pivot.angle = -this.dir * 8 * Math.sin(q * Math.PI)
           this.wingFront.angle = -30 * Math.sin(q * Math.PI)
           this.wingBack.angle = 26 * Math.sin(q * Math.PI)
           this.aura.scale.set(1 + 0.25 * q)
           this.backAuraHolder.scale.set(1 + 0.28 * q)
+        } else if (motion === 'grounded_heavy') {
+          const brace = Math.sin(q * Math.PI)
+          this.pivot.y = -4 * brace
+          this.pivot.scale.set(facing * baseScale * (1 + 0.08 * brace), baseScale * (0.94 + 0.18 * q))
+          this.head.angle = -8 * brace
+          this.aura.scale.set(1 + 0.26 * q)
+          this.backAuraHolder.scale.set(1 + 0.3 * q)
         } else {
-          this.pivot.scale.set(this.dir * baseScale, baseScale * (0.9 + 0.22 * q))
+          this.pivot.y = -10 * Math.sin(q * Math.PI)
+          this.pivot.scale.set(facing * baseScale, baseScale * (0.9 + 0.22 * q))
           this.head.angle = -10 * Math.sin(q * Math.PI)
           this.aura.scale.set(1 + 0.22 * q)
-          this.backAuraHolder.scale.set(1 + 0.24 * q)
+          this.backAuraHolder.scale.set(1 + 0.26 * q)
         }
         break
       case 'hit': {
         const jolt = Math.sin(q * Math.PI)
-        this.pivot.angle = -10 * jolt
-        this.pivot.y = flyer ? -8 * jolt : 3 * jolt
+        this.pivot.angle = -this.dir * 10 * jolt
+        this.pivot.y = flyer ? -8 * jolt : motion === 'grounded_heavy' ? 2 * jolt : 4 * jolt
         if (flyer) {
           this.wingFront.angle = 24 * jolt
           this.wingBack.angle = -20 * jolt
@@ -447,17 +542,31 @@ export class PetRig {
       }
       case 'faint':
         if (flyer) {
-          this.pivot.angle = -24 * q
+          this.pivot.angle = -this.dir * 24 * q
           this.pivot.y = 42 * q
           this.wingFront.angle = 36 * q
           this.wingBack.angle = 28 * q
         } else {
-          this.pivot.angle = -16 * q
+          this.pivot.angle = -this.dir * 16 * q
           this.pivot.y = 18 * q
-          this.pivot.scale.set(this.dir * baseScale, baseScale * (1 - 0.18 * q))
+          this.pivot.scale.set(facing * baseScale, baseScale * (1 - 0.18 * q))
         }
         this.root.alpha = 1 - 0.68 * q
         break
+      case 'victory': {
+        const jump = Math.abs(Math.sin(q * Math.PI * 2))
+        const liftPx = flyer ? 18 : motion === 'grounded_heavy' ? 10 : 15
+        this.pivot.y = -liftPx * jump
+        this.pivot.angle = this.dir * Math.sin(q * Math.PI * 2) * 5
+        this.pivot.scale.set(facing * baseScale * (1 + 0.06 * jump), baseScale * (1 + 0.08 * jump))
+        this.aura.scale.set(1 + 0.18 * jump)
+        this.backAuraHolder.scale.set(1 + 0.22 * jump)
+        if (flyer) {
+          this.wingFront.angle = -18 * jump
+          this.wingBack.angle = 16 * jump
+        }
+        break
+      }
     }
   }
 

@@ -1,6 +1,7 @@
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   CATALOG_CARDS_BY_ID,
+  CATALOG_PETS,
   CATALOG_PROGRESSION,
   ELEMENT_LABELS,
   TIER_LABELS,
@@ -152,7 +153,7 @@ export class PetsSquadPanel {
     // Section 2: Owned Pets Roster
     const rosterTitle = document.createElement('h3')
     rosterTitle.className = 'section-title'
-    rosterTitle.textContent = `Kho Pet Sở Hữu (${Object.keys(profile.owned_pets).length}/15)`
+    rosterTitle.textContent = `Kho Pet Sở Hữu (${Object.keys(profile.owned_pets).length}/${CATALOG_PETS.length})`
     wrap.append(rosterTitle)
 
     const grid = document.createElement('div')

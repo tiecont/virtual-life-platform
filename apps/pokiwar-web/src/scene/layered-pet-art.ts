@@ -66,7 +66,7 @@ export class LayeredPetArt {
       const sprite = this.sprites.get(layer.role)!
       const frame = layerMotion(this.physics, layer)
       sprite.position.set((layer.pivot.x - 0.5) * width + frame.x, (layer.pivot.y - 0.64) * height + frame.y)
-      sprite.rotation = frame.rotation
+      sprite.rotation = frame.rotation + (layer.role === 'back_aura' ? this.physics.time * 0.35 : 0)
       sprite.scale.set(frame.scaleX, frame.scaleY)
       sprite.alpha = frame.alpha
       sprite.visible = frame.visible

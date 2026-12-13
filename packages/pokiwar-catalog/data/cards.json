@@ -229,6 +229,98 @@
         },
         "target_status": null
       }
+    },
+    {
+      "id": "prism_geode_quake",
+      "name": "Khúc Xạ Địa Chấn",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Địa Tinh Chiến Long: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 120,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 180,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "geode_cataclysm",
+      "name": "Vạn Tinh Thiên Thạch Trận",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Bá Vương Tinh Thạch Long: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 102,
+        "per_elemental": 18,
+        "target_status": null
+      }
+    },
+    {
+      "id": "obsidian_crescent_rend",
+      "name": "Huyết Viêm Đoạt Nhận",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Hắc Viêm Trảm Khách: trảm hắc đao và gây Thiêu Đốt 35‰ trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 132,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 35,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "dragon_inferno_cross",
+      "name": "Hắc Long Liệt Thiên Trảm",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Hắc Viêm Long Đao Vương: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 32‰ trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 82,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      }
     }
   ]
 }

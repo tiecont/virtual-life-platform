@@ -12,9 +12,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::ProgressionError;
 
-const EXPECTED_PET_COUNT: usize = 15;
-const EXPECTED_PETS_PER_ELEMENT: usize = 3;
-const EXPECTED_ULTIMATE_CARD_COUNT: usize = 10;
+const MIN_PET_COUNT: usize = 15;
+const PETS_PER_LINE: usize = 3;
 const EXPECTED_REGION_COUNT: usize = 3;
 const EXPECTED_STAGES_PER_REGION: usize = 6;
 const EXPECTED_STAGE_COUNT: usize = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
@@ -426,7 +425,12 @@ impl ProgressionCatalog {
     ) -> Result<Self, ProgressionError> {
         let mut errors = Vec::new();
 
-        let cards_by_id = validate_cards(&cards_file, &mut errors);
+        let expected_cards = pets_file
+            .pets
+            .iter()
+            .filter(|pet| pet.tier != PetTier::Basic)
+            .count();
+        let cards_by_id = validate_cards(&cards_file, expected_cards, &mut errors);
         let (passives_by_id, rage_skills_by_id) = validate_skills(&skills_file, &mut errors);
         let (pets_by_id, next_evolution_by_id) = validate_pets(&pets_file, &mut errors);
         let loadouts_by_pet = validate_loadouts(
@@ -611,13 +615,17 @@ pub const fn scale_stat_pm(base: u32, bonus_pm: u16) -> u32 {
     base + ((base as u64 * bonus_pm as u64) / 1000) as u32
 }
 
-fn validate_cards(cards_file: &CardsFile, errors: &mut Vec<String>) -> HashMap<String, usize> {
+fn validate_cards(
+    cards_file: &CardsFile,
+    expected_ultimate_cards: usize,
+    errors: &mut Vec<String>,
+) -> HashMap<String, usize> {
     if cards_file.schema_version != 1 {
         errors.push("cards.json must have schema_version === 1".to_string());
     }
-    if cards_file.cards.len() != EXPECTED_ULTIMATE_CARD_COUNT {
+    if cards_file.cards.len() != expected_ultimate_cards {
         errors.push(format!(
-            "cards.json must contain exactly {EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards, got {}",
+            "cards.json must contain exactly {expected_ultimate_cards} ultimate cards, got {}",
             cards_file.cards.len()
         ));
     }
@@ -781,9 +789,9 @@ fn validate_pets(
     if pets_file.schema_version != 1 {
         errors.push("pets.json must have schema_version === 1".to_string());
     }
-    if pets_file.pets.len() != EXPECTED_PET_COUNT {
+    if pets_file.pets.len() < MIN_PET_COUNT || pets_file.pets.len() % PETS_PER_LINE != 0 {
         errors.push(format!(
-            "pets.json must contain exactly {EXPECTED_PET_COUNT} pets, got {}",
+            "pets.json must contain at least {MIN_PET_COUNT} pets and a multiple of {PETS_PER_LINE}, got {}",
             pets_file.pets.len()
         ));
     }
@@ -859,54 +867,60 @@ fn validate_pets(
         }
     }
 
-    let mut line_to_element = HashMap::new();
     let mut next_evolution_by_id = HashMap::new();
 
     for element in ALL_ELEMENTS {
-        let group: Vec<&PetCatalogEntry> = pets_file
+        let lines: HashSet<&str> = pets_file
             .pets
             .iter()
             .filter(|pet| pet.element == element)
+            .map(|pet| pet.evolution_line.as_str())
             .collect();
-        if group.len() != EXPECTED_PETS_PER_ELEMENT {
+        if lines.is_empty() {
             errors.push(format!(
-                "element '{}' must have {EXPECTED_PETS_PER_ELEMENT} pets, got {}",
-                element_name(element),
+                "element '{}' must have at least 1 evolution_line",
+                element_name(element)
+            ));
+        }
+    }
+
+    let mut pets_by_line: BTreeMap<&str, Vec<&PetCatalogEntry>> = BTreeMap::new();
+    for pet in &pets_file.pets {
+        pets_by_line
+            .entry(pet.evolution_line.as_str())
+            .or_default()
+            .push(pet);
+    }
+
+    for (line, group) in pets_by_line {
+        let first_element = group[0].element;
+        if group.iter().any(|pet| pet.element != first_element) {
+            errors.push(format!(
+                "evolution_line '{line}' is shared across multiple elements"
+            ));
+            continue;
+        }
+        if group.len() != PETS_PER_LINE {
+            errors.push(format!(
+                "evolution_line '{line}' must have {PETS_PER_LINE} pets, got {}",
                 group.len()
             ));
             continue;
         }
 
-        let lines: HashSet<&str> = group
-            .iter()
-            .map(|pet| pet.evolution_line.as_str())
-            .collect();
-        if lines.len() != 1 {
-            errors.push(format!(
-                "element '{}' must share 1 evolution_line, got {}",
-                element_name(element),
-                lines.len()
-            ));
-            continue;
-        }
-        let line = lines
-            .into_iter()
-            .next()
-            .expect("lines len is 1")
-            .to_string();
-        if line_to_element.insert(line.clone(), element).is_some() {
-            errors.push(format!("duplicate evolution_line '{line}'"));
-        }
-
         let mut by_tier = HashMap::new();
+        let mut dup_tier = false;
         for pet in group {
             if by_tier.insert(pet.tier, pet).is_some() {
                 errors.push(format!(
-                    "element '{}' has duplicate tier '{}'",
-                    element_name(element),
+                    "evolution_line '{line}' has duplicate tier '{}'",
                     pet.tier.as_str()
                 ));
+                dup_tier = true;
             }
+        }
+        if dup_tier {
+            continue;
         }
 
         let (Some(basic), Some(stage_s), Some(mega)) = (
@@ -915,8 +929,7 @@ fn validate_pets(
             by_tier.get(&PetTier::Mega),
         ) else {
             errors.push(format!(
-                "element '{}' must contain tiers basic, s, and mega",
-                element_name(element)
+                "evolution_line '{line}' must contain tiers basic, s, and mega"
             ));
             continue;
         };

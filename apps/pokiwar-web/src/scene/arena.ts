@@ -39,6 +39,7 @@ export class Arena {
   readonly app = new Application()
   readonly world = new Container()
   readonly backdropHolder = new Container()
+  readonly dramaticOverlay = new Graphics()
   readonly floor = new Graphics()
   readonly effects = new Container()
   readonly pieces = new Container()
@@ -78,13 +79,13 @@ export class Arena {
     })
     host.append(this.app.canvas)
     this.app.stage.addChild(this.world)
-    this.world.addChild(this.backdropHolder, this.floor, this.pieces, this.cursor, this.effects)
+    this.world.addChild(this.backdropHolder, this.floor, this.dramaticOverlay, this.pieces, this.cursor, this.effects)
 
     for (const side of ['player', 'opponent'] as const) {
       const pet = this.pets[side]
       pet.position.set(PET_X[side], PET_Y)
       pet.addChild(this.rigs[side].root)
-      this.world.addChildAt(pet, 2)
+      this.world.addChildAt(pet, 3)
     }
 
     await this.setPets(initialSpecs.player, initialSpecs.opponent, arenaKey)
@@ -115,7 +116,17 @@ export class Arena {
     ])
   }
 
-  private async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
+  setDramaticBackdrop(tintColor: number | null, alpha: number) {
+    this.dramaticOverlay.clear()
+    if (tintColor === null || alpha <= 0.005) return
+    this.dramaticOverlay
+      .rect(0, 0, W, H)
+      .fill({ color: 0x050812, alpha: Math.min(0.82, alpha * 0.72) })
+      .rect(0, 0, W, H)
+      .fill({ color: tintColor, alpha: Math.min(0.6, alpha * 0.48) })
+  }
+
+  async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
     if (!url || typeof Image === 'undefined') return undefined
     const cached = this.textureCache.get(url)
     if (cached) return cached
@@ -167,23 +178,29 @@ export class Arena {
     this.pets[side].scale.set(1)
 
     const request = ++this.rigRequests[side]
+    const resolved = this.assetResolver?.resolvePet(spec.id)
+    const enrichedSpec: PetVisualSpec = {
+      ...spec,
+      nativeFacing: spec.nativeFacing ?? resolved?.nativeFacing ?? 'right',
+      motionRig: spec.motionRig ?? resolved?.motionRig,
+    }
+
     const candidate = await this.assetResolver?.resolveLayerRig(spec.id)
     if (request !== this.rigRequests[side]) return
     const layered = candidate ? await loadLayerRigTextures(candidate, (url) => this.loadTextureSafe(url)) : undefined
     if (request !== this.rigRequests[side]) return
     if (layered) {
-      this.rigs[side].rebuild(spec, { layered })
+      this.rigs[side].rebuild(enrichedSpec, { layered })
       return
     }
 
-    const resolved = this.assetResolver?.resolvePet(spec.id)
     const [sprite, backAura] = await Promise.all([
       this.loadTextureSafe(resolved?.spriteUrl),
       this.loadTextureSafe(resolved?.backAuraUrl),
     ])
     if (request !== this.rigRequests[side]) return
     this.rigs[side].rebuild(
-      spec,
+      enrichedSpec,
       sprite ? { sprite, backAura, backAuraBlendMode: resolved?.backAuraBlendMode } : undefined,
     )
   }

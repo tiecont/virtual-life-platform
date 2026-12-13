@@ -133,15 +133,25 @@ async function scanLocalRuntimeAssets() {
       const digest = createHash('sha256')
         .update(JSON.stringify(mediaFiles.map((f) => `${f.path}:${f.sha256}`)))
         .digest('hex')
-      const version =
-        typeof existingManifest?.version === 'string'
-          ? existingManifest.version
-          : `v0.1.0-${digest.slice(0, 8)}`
+      const hasPublishedManifest =
+        typeof existingManifest?.version === 'string' &&
+        typeof existingManifest?.content_sha256 === 'string' &&
+        /^[0-9a-f]{64}$/.test(existingManifest.content_sha256)
+      const version = hasPublishedManifest
+        ? (existingManifest.version as string)
+        : `v0.1.0-${digest.slice(0, 8)}`
+      const contentSha256 = hasPublishedManifest
+        ? (existingManifest.content_sha256 as string)
+        : digest
+      const manifestVersion =
+        existingManifest?.manifest_version === '3.2.0' || existingManifest?.manifest_version === '3.3.0'
+          ? existingManifest.manifest_version
+          : '3.3.0'
       const r2Prefix = `bundles/${assetType}/${assetKey}/${version}/`
       const nowIso = new Date().toISOString()
 
       const manifest = {
-        manifest_version: '3.3.0',
+        manifest_version: manifestVersion,
         asset_type: assetType,
         asset_key: assetKey,
         display_name:
@@ -149,7 +159,7 @@ async function scanLocalRuntimeAssets() {
           (typeof existingManifest?.display_name === 'string' && existingManifest.display_name) ||
           assetKey,
         version,
-        content_sha256: digest,
+        content_sha256: contentSha256,
         r2_prefix: r2Prefix,
         files: mediaFiles.map((f) => ({
           ...f,

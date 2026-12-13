@@ -17,6 +17,24 @@ export type AudioSlot = 'attack_normal' | 'hit_voice' | 'faint' | 'victory'
 
 const AUDIO_EXTENSIONS = ['ogg', 'wav', 'mp3']
 
+export interface VfxMetadata {
+  delivery?: string
+  board_style?: string
+  primary_color?: string
+  secondary_color?: string
+  backdrop_tint?: string
+}
+
+export interface ResolvedVfxAssets {
+  source: 'manifest' | 'procedural'
+  version?: string
+  vfxKey: string
+  primaryUrl?: string
+  impactUrl?: string
+  boardRuneUrl?: string
+  metadata: VfxMetadata
+}
+
 export interface ResolvedPetAssets {
   source: AssetSourceTier
   version?: string
@@ -24,6 +42,10 @@ export interface ResolvedPetAssets {
   portraitUrl?: string
   backAuraUrl?: string
   backAuraBlendMode: 'add' | 'normal'
+  nativeFacing: 'left' | 'right'
+  motionRig?: string
+  vfxProfile?: string
+  skillVfx?: Record<string, string>
   audio: Partial<Record<AudioSlot, string>>
 }
 
@@ -203,6 +225,108 @@ function extractBlendMode(manifest: AssetManifestV32): 'add' | 'normal' {
   return 'add'
 }
 
+function nonEmptyString(value: unknown): string | undefined {
+  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : undefined
+}
+
+function extractPetMetadata(manifest?: AssetManifestV32): {
+  nativeFacing: 'left' | 'right'
+  motionRig?: string
+  vfxProfile?: string
+  skillVfx?: Record<string, string>
+} {
+  const payload = manifest?.payload
+  if (!isRecord(payload)) {
+    return { nativeFacing: 'right' }
+  }
+  const runtimeMeta = isRecord(payload.runtime_meta) ? payload.runtime_meta : undefined
+  const blueprint = isRecord(payload.blueprint) ? payload.blueprint : undefined
+  const bpRendering = isRecord(blueprint?.rendering) ? blueprint.rendering : undefined
+  const bpChoreo = isRecord(blueprint?.choreography) ? blueprint.choreography : undefined
+  const bpDesignAxes =
+    isRecord(blueprint?.pet) && isRecord(blueprint.pet.design_axes)
+      ? blueprint.pet.design_axes
+      : undefined
+
+  const facingRaw = runtimeMeta?.native_facing ?? bpRendering?.native_facing
+  const nativeFacing: 'left' | 'right' = facingRaw === 'left' ? 'left' : 'right'
+
+  const motionRig =
+    nonEmptyString(runtimeMeta?.motion_rig) ??
+    nonEmptyString(bpChoreo?.motion_rig) ??
+    nonEmptyString(bpDesignAxes?.motion_rig) ??
+    nonEmptyString(runtimeMeta?.motion_preset) ??
+    nonEmptyString(bpChoreo?.motion_preset)
+
+  const normalAttack = isRecord(bpChoreo?.normal_attack) ? bpChoreo.normal_attack : undefined
+  const vfxProfile =
+    nonEmptyString(runtimeMeta?.vfx_profile) ??
+    nonEmptyString(normalAttack?.impact_vfx) ??
+    nonEmptyString(normalAttack?.vfx_key)
+
+  const skillVfxMap: Record<string, string> = {}
+  if (isRecord(runtimeMeta?.skill_vfx)) {
+    for (const [key, val] of Object.entries(runtimeMeta.skill_vfx)) {
+      const cleaned = nonEmptyString(val)
+      if (cleaned) skillVfxMap[key] = cleaned
+    }
+  }
+  if (Array.isArray(blueprint?.skill_cards)) {
+    for (const card of blueprint.skill_cards) {
+      if (!isRecord(card)) continue
+      const cardId = nonEmptyString(card.id)
+      if (!cardId) continue
+      const cardChoreo = isRecord(card.choreography) ? card.choreography : undefined
+      const vfxKey =
+        nonEmptyString(card.vfx_key) ??
+        nonEmptyString(card.impact_vfx) ??
+        nonEmptyString(card.vfx) ??
+        nonEmptyString(cardChoreo?.vfx_key) ??
+        nonEmptyString(cardChoreo?.impact_vfx)
+      if (vfxKey && !skillVfxMap[cardId]) {
+        skillVfxMap[cardId] = vfxKey
+      }
+    }
+  }
+
+  return {
+    nativeFacing,
+    motionRig,
+    vfxProfile,
+    skillVfx: Object.keys(skillVfxMap).length > 0 ? skillVfxMap : undefined,
+  }
+}
+
+function extractVfxMetadata(manifest: AssetManifestV32): VfxMetadata {
+  const payload = manifest.payload
+  if (!isRecord(payload)) return {}
+  const runtimeMeta = isRecord(payload.runtime_meta) ? payload.runtime_meta : undefined
+  const assetObj = isRecord(payload.asset) ? payload.asset : undefined
+  const sources = [
+    isRecord(runtimeMeta?.metadata) ? runtimeMeta.metadata : undefined,
+    isRecord(payload.metadata) ? payload.metadata : undefined,
+    isRecord(assetObj?.metadata) ? assetObj.metadata : undefined,
+    runtimeMeta,
+    payload,
+  ].filter((src): src is Record<string, unknown> => Boolean(src))
+
+  const pick = (field: keyof VfxMetadata): string | undefined => {
+    for (const src of sources) {
+      const val = nonEmptyString(src[field])
+      if (val) return val
+    }
+    return undefined
+  }
+
+  return {
+    delivery: pick('delivery'),
+    board_style: pick('board_style'),
+    primary_color: pick('primary_color'),
+    secondary_color: pick('secondary_color'),
+    backdrop_tint: pick('backdrop_tint'),
+  }
+}
+
 export class AssetManifestResolver {
   private readonly catalogManifestUrl: string | null
   private readonly devManifestUrl: string | null
@@ -380,6 +504,7 @@ export class AssetManifestResolver {
 
   resolvePet(petId: string): ResolvedPetAssets {
     const record = this.lookupRecord('pet', petId)
+    const meta = extractPetMetadata(record?.active_manifest)
     const audio: ResolvedPetAssets['audio'] = {}
     for (const slot of DEFAULT_AUDIO_SLOTS) {
       const url = this.resolveAudioFile(record, ['audio/' + slot])
@@ -400,6 +525,7 @@ export class AssetManifestResolver {
           (f) =>
             (f.mime_type.startsWith('image/') || /\.(webp|png|jpe?g)$/i.test(f.path)) &&
             !f.path.startsWith('parts/') &&
+            !f.path.startsWith('cards/') &&
             f.path !== RIG_JSON_PATH &&
             !f.path.includes('silhouette') &&
             !f.path.includes('back_aura') &&
@@ -431,6 +557,7 @@ export class AssetManifestResolver {
           portraitUrl,
           backAuraUrl,
           backAuraBlendMode: extractBlendMode(m),
+          ...meta,
           audio,
         }
       }
@@ -449,6 +576,7 @@ export class AssetManifestResolver {
         spriteUrl,
         portraitUrl,
         backAuraBlendMode: 'add',
+        ...meta,
         audio,
       }
     }
@@ -456,7 +584,39 @@ export class AssetManifestResolver {
     return {
       source: 'procedural',
       backAuraBlendMode: 'add',
+      ...meta,
       audio,
+    }
+  }
+
+  resolveVfx(vfxKey: string): ResolvedVfxAssets {
+    const trimmed = vfxKey.trim()
+    const record = trimmed ? this.lookupRecord('vfx', trimmed) : undefined
+    if (record) {
+      const m = record.active_manifest
+      const primaryPath = pickManifestFile(m, ['primary.webp', 'primary.png'])
+      const impactPath = pickManifestFile(m, ['impact.webp', 'impact.png'])
+      const boardRunePath = pickManifestFile(m, ['board_rune.webp', 'board_rune.png'])
+      return {
+        source: 'manifest',
+        version: record.active_version,
+        vfxKey: record.asset_key,
+        primaryUrl: primaryPath
+          ? resolveFileUrl(m, primaryPath, this.r2PublicBaseUrl, this.revision)
+          : undefined,
+        impactUrl: impactPath
+          ? resolveFileUrl(m, impactPath, this.r2PublicBaseUrl, this.revision)
+          : undefined,
+        boardRuneUrl: boardRunePath
+          ? resolveFileUrl(m, boardRunePath, this.r2PublicBaseUrl, this.revision)
+          : undefined,
+        metadata: extractVfxMetadata(m),
+      }
+    }
+    return {
+      source: 'procedural',
+      vfxKey: trimmed,
+      metadata: {},
     }
   }
 
@@ -494,8 +654,9 @@ export class AssetManifestResolver {
     return { source: 'procedural' }
   }
 
-  resolveCard(cardId: string): ResolvedCardAssets {
-    const normalized = cardId.trim().toLowerCase()
+  resolveCard(cardId: string, petId?: string): ResolvedCardAssets {
+    const rawId = cardId.trim()
+    const normalized = rawId.toLowerCase()
     const record =
       this.lookupRecord('ui', normalized) ?? this.lookupRecord('item', normalized)
     if (record) {
@@ -510,6 +671,31 @@ export class AssetManifestResolver {
             source: 'manifest',
             version: record.active_version,
             iconUrl,
+          }
+        }
+      }
+    }
+
+    if (petId) {
+      const petRecord = this.lookupRecord('pet', petId)
+      if (petRecord) {
+        const m = petRecord.active_manifest
+        const petCardPath = pickManifestFile(m, [
+          `cards/${normalized}_art.webp`,
+          `cards/${normalized}_art.png`,
+          `cards/${rawId}_art.webp`,
+          `cards/${rawId}_art.png`,
+          `cards/${normalized}.webp`,
+          `cards/${normalized}.png`,
+        ])
+        if (petCardPath) {
+          const iconUrl = resolveFileUrl(m, petCardPath, this.r2PublicBaseUrl, this.revision)
+          if (iconUrl) {
+            return {
+              source: 'manifest',
+              version: petRecord.active_version,
+              iconUrl,
+            }
           }
         }
       }

@@ -84,7 +84,7 @@ button:disabled { cursor: default; opacity: .56; }
 .auth-hint { margin: 0; font-size: 12px; color: var(--muted); }
 .starter-picker { display: grid; gap: 7px; }
 .starter-label { font-size: 12px; color: #c7d2e4; }
-.starter-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.starter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 6px; }
 .starter-option {
   display: grid; gap: 4px; place-items: center; text-align: center; padding: 8px 5px;
   background: #0c1424; border: 1px solid #2b3b55; border-radius: 10px;
@@ -278,12 +278,62 @@ button:disabled { cursor: default; opacity: .56; }
 .card-cutin { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; }
 .cutin-backdrop { position: absolute; inset: 0; background: #030713; }
 .cutin-panel {
-  position: absolute; top: 26%; inset-inline: 0; width: min(90%, 33rem); margin-inline: auto;
-  padding: clamp(6px, 1.4vw, 16px) clamp(8px, 2vw, 24px);
-  border: 2px solid var(--cutin-accent); border-radius: 8px;
-  background: #121b30; color: #fff1df; box-shadow: 0 8px 30px #080d1c95;
-  font-size: clamp(14px, 2.3vw, 27px); font-weight: 800; line-height: 1.2;
-  text-align: center; overflow-wrap: anywhere;
+  position: absolute; top: 21%; inset-inline: 0; width: min(92%, 38rem); margin-inline: auto;
+  display: flex; align-items: center; gap: 14px; overflow: hidden;
+  padding: clamp(8px, 1.5vw, 16px) clamp(12px, 2.2vw, 24px);
+  border: 2px solid var(--cutin-accent); border-radius: 10px;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--cutin-accent) 26%, #0d1428) 0%, #101932 58%, color-mix(in srgb, var(--cutin-accent) 18%, #0c1222) 100%);
+  color: #fff6e8;
+  box-shadow: 0 0 36px color-mix(in srgb, var(--cutin-accent) 55%, transparent), 0 12px 32px #050914cc;
+}
+.cutin-speedlines {
+  position: absolute; inset: -16px; pointer-events: none; opacity: 0.34;
+  background: repeating-linear-gradient(
+    -18deg,
+    transparent 0 14px,
+    color-mix(in srgb, var(--cutin-accent) 42%, #ffffff) 14px 16px,
+    transparent 16px 34px
+  );
+}
+.cutin-art-frame {
+  position: relative; z-index: 1; flex: none;
+  width: clamp(92px, 16vw, 156px); aspect-ratio: 16 / 9;
+  border-radius: 7px; overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--cutin-accent) 75%, #ffffff);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--cutin-accent) 45%, transparent);
+  background: #080e1c;
+}
+.cutin-art { width: 100%; height: 100%; object-fit: cover; display: block; transform: skewX(8deg) scale(1.12); }
+.cutin-meta {
+  position: relative; z-index: 1; flex: 1; min-width: 0;
+  display: grid; gap: 4px; text-align: left; transform: skewX(8deg);
+}
+.cutin-tag {
+  width: fit-content; padding: 2px 8px; border-radius: 999px;
+  font-size: clamp(8px, .9vw, 11px); font-weight: 800; letter-spacing: .08em;
+  background: color-mix(in srgb, var(--cutin-accent) 28%, #101728);
+  border: 1px solid color-mix(in srgb, var(--cutin-accent) 70%, #ffffff);
+  color: #fff6e4;
+}
+.cutin-meta strong {
+  font-size: clamp(14px, 2.3vw, 26px); font-weight: 850; line-height: 1.15;
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--cutin-accent) 65%, #000000);
+  overflow-wrap: anywhere;
+}
+.studio-duel-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; border-radius: 10px;
+  background: linear-gradient(135deg, #16213a, #11192c);
+  border: 1px solid #3c5480;
+}
+.studio-duel-title { display: grid; gap: 2px; }
+.studio-duel-title strong { font-size: 13px; color: #ffe4be; }
+.studio-duel-title small { font-size: 11px; color: var(--muted); }
+.studio-duel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sandbox-btn-accent {
+  background: linear-gradient(135deg, #4b2d7a, #2c3f84);
+  border-color: #b993ff; color: #f6ecff;
 }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
 .cards[data-layout="four-layer"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

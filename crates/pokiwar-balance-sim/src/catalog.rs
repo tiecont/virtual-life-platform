@@ -1,5 +1,5 @@
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{BTreeMap, HashMap, HashSet},
     fmt, fs,
     path::{Path, PathBuf},
 };
@@ -11,9 +11,8 @@ use pokiwar_combat_core::{
 };
 use serde::{Deserialize, Serialize};
 
-const EXPECTED_PET_COUNT: usize = 15;
-const EXPECTED_PETS_PER_ELEMENT: usize = 3;
-const EXPECTED_ULTIMATE_CARD_COUNT: usize = 10;
+const MIN_PET_COUNT: usize = 15;
+const PETS_PER_LINE: usize = 3;
 const PHASE1_PET_IDS: [&str; 2] = ["pyreclaw", "tidelume"];
 const ALL_ELEMENTS: [Element; 5] = [
     Element::Metal,
@@ -252,9 +251,14 @@ impl Catalog {
         if cards_file.schema_version != 1 {
             errors.push("cards.json must have schema_version === 1".to_string());
         }
-        if cards_file.cards.len() != EXPECTED_ULTIMATE_CARD_COUNT {
+        let expected_ultimate_cards = pets_file
+            .pets
+            .iter()
+            .filter(|pet| pet.tier != PetTier::Basic)
+            .count();
+        if cards_file.cards.len() != expected_ultimate_cards {
             errors.push(format!(
-                "cards.json must contain exactly {EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards, got {}",
+                "cards.json must contain exactly {expected_ultimate_cards} ultimate cards, got {}",
                 cards_file.cards.len()
             ));
         }
@@ -283,9 +287,9 @@ impl Catalog {
             validate_rage_skill(idx, skill, &mut rage_skills_by_id, &mut errors);
         }
 
-        if pets_file.pets.len() != EXPECTED_PET_COUNT {
+        if pets_file.pets.len() < MIN_PET_COUNT || pets_file.pets.len() % PETS_PER_LINE != 0 {
             errors.push(format!(
-                "pets.json must contain exactly {EXPECTED_PET_COUNT} pets, got {}",
+                "pets.json must contain at least {MIN_PET_COUNT} pets and a multiple of {PETS_PER_LINE}, got {}",
                 pets_file.pets.len()
             ));
         }
@@ -322,40 +326,46 @@ impl Catalog {
             }
         }
 
-        let mut line_to_element = HashMap::new();
         for element in ALL_ELEMENTS {
-            let in_element: Vec<&PetCatalogEntry> = pets_file
+            let lines: HashSet<&str> = pets_file
                 .pets
                 .iter()
                 .filter(|pet| pet.element == element)
-                .collect();
-            if in_element.len() != EXPECTED_PETS_PER_ELEMENT {
-                errors.push(format!(
-                    "element {element:?} must have {EXPECTED_PETS_PER_ELEMENT} pets, got {}",
-                    in_element.len()
-                ));
-                continue;
-            }
-            let lines: HashSet<&str> = in_element
-                .iter()
                 .map(|pet| pet.evolution_line.as_str())
                 .collect();
-            if lines.len() != 1 {
+            if lines.is_empty() {
                 errors.push(format!(
-                    "element {element:?} must share 1 evolution_line, got {}",
-                    lines.len()
+                    "element {element:?} must have at least 1 evolution_line"
                 ));
-                continue;
             }
-            let line = *lines.iter().next().expect("checked len == 1");
-            if line_to_element.insert(line.to_string(), element).is_some() {
+        }
+
+        let mut pets_by_line: BTreeMap<&str, Vec<&PetCatalogEntry>> = BTreeMap::new();
+        for pet in &pets_file.pets {
+            pets_by_line
+                .entry(pet.evolution_line.as_str())
+                .or_default()
+                .push(pet);
+        }
+
+        for (line, in_line) in pets_by_line {
+            let first_element = in_line[0].element;
+            if in_line.iter().any(|pet| pet.element != first_element) {
                 errors.push(format!(
                     "evolution line \"{line}\" is shared across multiple elements"
                 ));
+                continue;
+            }
+            if in_line.len() != PETS_PER_LINE {
+                errors.push(format!(
+                    "evolution line \"{line}\" must have {PETS_PER_LINE} pets, got {}",
+                    in_line.len()
+                ));
+                continue;
             }
 
             let by_tier = |tier: PetTier| -> Option<&PetCatalogEntry> {
-                let matches: Vec<&PetCatalogEntry> = in_element
+                let matches: Vec<&PetCatalogEntry> = in_line
                     .iter()
                     .copied()
                     .filter(|pet| pet.tier == tier)
@@ -369,7 +379,7 @@ impl Catalog {
                 by_tier(PetTier::Mega),
             ) else {
                 errors.push(format!(
-                    "element {element:?} must contain one pet each of basic, s, and mega"
+                    "evolution line \"{line}\" must contain one pet each of basic, s, and mega"
                 ));
                 continue;
             };

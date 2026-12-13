@@ -51,6 +51,42 @@ export class Duel {
     })
   }
 
+  refillSandboxResources(): boolean {
+    if (!this.canInput || !this.resolution || !this.view) return false
+    const rawState = JSON.parse(this.resolution.state_json) as {
+      pets?: Array<{
+        mana: number
+        rage: number
+        elemental_charge: number
+        cards?: Array<{ cooldown_remaining: number }>
+        stats: { max_mana: number; max_rage: number; max_elemental_charge: number }
+      }>
+    }
+    const playerState = rawState.pets?.[0]
+    if (!playerState) return false
+    playerState.mana = playerState.stats.max_mana
+    playerState.rage = playerState.stats.max_rage
+    playerState.elemental_charge = playerState.stats.max_elemental_charge
+    for (const slot of playerState.cards ?? []) {
+      slot.cooldown_remaining = 0
+    }
+    const nextStateJson = JSON.stringify(rawState)
+    const nextView = JSON.parse(nextStateJson) as ViewState
+    const nextResolution: Resolution = {
+      ...this.resolution,
+      state_json: nextStateJson,
+      cards: this.resolution.cards.map((c) => ({ ...c, cooldown_remaining: 0, available: true })),
+      rage_skill: this.resolution.rage_skill
+        ? { ...this.resolution.rage_skill, available: true }
+        : this.resolution.rage_skill,
+    }
+    this.view = nextView
+    this.resolution = nextResolution
+    this.ui.present(nextView, nextResolution)
+    this.ui.changed()
+    return true
+  }
+
   async #run(action: () => Promise<void>) {
     this.busy = true
     this.ui.changed()

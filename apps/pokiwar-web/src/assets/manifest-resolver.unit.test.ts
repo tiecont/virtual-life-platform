@@ -304,3 +304,136 @@ it('loads a declared layered rig once per revision and treats missing parts or d
   await resolver.reload()
   expect((await resolver.resolveLayerRig('pyreclaw'))?.urls.head).toMatch(/v=2$/)
 })
+
+it('resolves vfx bundles, pet runtime metadata (facing/rig/vfx/skillVfx), and pet-bundled card art', async () => {
+  const vfxRecord = makeValidRecord(
+    'vfx',
+    'vfx_hac_viem_02_crescent_rend',
+    ['primary.webp', 'impact.png', 'board_rune.webp'],
+    {
+      payload: {
+        runtime_meta: {
+          metadata: {
+            delivery: 'crescent_rend',
+            board_style: 'crescent_brand',
+            primary_color: '#FF2A4B',
+            secondary_color: '#FF7730',
+            backdrop_tint: '#330710',
+          },
+        },
+        local_urls: {
+          'primary.webp': '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/primary.webp',
+          'impact.png': '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/impact.png',
+          'board_rune.webp': '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/board_rune.webp',
+        },
+      },
+    },
+  )
+
+  const leftFacingPet = makeValidRecord(
+    'pet',
+    'fire_hac_viem_dao_02',
+    ['sprite.webp', 'cards/obsidian_crescent_rend_art.webp'],
+    {
+      payload: {
+        runtime_meta: {
+          pet_id: 'fire_hac_viem_dao_02',
+          native_facing: 'left',
+          motion_rig: 'grounded_agile',
+          vfx_profile: 'vfx_hac_viem_02_crescent_rend',
+          skill_vfx: {
+            hac_viem_rage_02: 'vfx_hac_viem_02_crescent_rend',
+            obsidian_crescent_rend: 'vfx_hac_viem_02_crescent_rend',
+          },
+        },
+        local_urls: {
+          'sprite.webp': '/__pokiwar_assets/runtime/pet/fire_hac_viem_dao_02/sprite.webp',
+          'cards/obsidian_crescent_rend_art.webp':
+            '/__pokiwar_assets/runtime/pet/fire_hac_viem_dao_02/cards/obsidian_crescent_rend_art.webp',
+        },
+      },
+    },
+  )
+
+  const blueprintPet = makeValidRecord(
+    'pet',
+    'earth_thach_long_03',
+    ['sprite.png', 'cards/geode_cataclysm_art.png'],
+    {
+      payload: {
+        blueprint: {
+          pet: { id: 'earth_thach_long_03', design_axes: { motion_rig: 'grounded_heavy' } },
+          rendering: { native_facing: 'right' },
+          choreography: { normal_attack: { impact_vfx: 'vfx_thach_long_03_geode_cataclysm' } },
+          skill_cards: [{ id: 'geode_cataclysm', vfx_key: 'vfx_thach_long_03_geode_cataclysm' }],
+        },
+      },
+    },
+  )
+
+  const standaloneCard = makeValidRecord('ui', 'obsidian_crescent_rend', ['card.webp'])
+
+  const resolver = new AssetManifestResolver({
+    devManifestUrl: null,
+    catalogManifestUrl: '/catalog',
+    r2PublicBaseUrl: 'https://cdn.example.test',
+    fetchImpl: async () =>
+      jsonResponse({
+        catalog_version: 12,
+        assets: [vfxRecord, leftFacingPet, blueprintPet, standaloneCard],
+      }),
+  })
+  await resolver.load()
+
+  const vfx = resolver.resolveVfx('vfx_hac_viem_02_crescent_rend')
+  expect(vfx.source).toBe('manifest')
+  expect(vfx.primaryUrl).toBe(
+    '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/primary.webp?v=1',
+  )
+  expect(vfx.impactUrl).toBe(
+    '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/impact.png?v=1',
+  )
+  expect(vfx.boardRuneUrl).toBe(
+    '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/board_rune.webp?v=1',
+  )
+  expect(vfx.metadata).toEqual({
+    delivery: 'crescent_rend',
+    board_style: 'crescent_brand',
+    primary_color: '#FF2A4B',
+    secondary_color: '#FF7730',
+    backdrop_tint: '#330710',
+  })
+  expect(resolver.resolveVfx('unknown_vfx')).toEqual({
+    source: 'procedural',
+    vfxKey: 'unknown_vfx',
+    metadata: {},
+  })
+
+  const firePet = resolver.resolvePet('fire_hac_viem_dao_02')
+  expect(firePet.nativeFacing).toBe('left')
+  expect(firePet.motionRig).toBe('grounded_agile')
+  expect(firePet.vfxProfile).toBe('vfx_hac_viem_02_crescent_rend')
+  expect(firePet.skillVfx).toEqual({
+    hac_viem_rage_02: 'vfx_hac_viem_02_crescent_rend',
+    obsidian_crescent_rend: 'vfx_hac_viem_02_crescent_rend',
+  })
+
+  const earthPet = resolver.resolvePet('earth_thach_long_03')
+  expect(earthPet.nativeFacing).toBe('right')
+  expect(earthPet.motionRig).toBe('grounded_heavy')
+  expect(earthPet.vfxProfile).toBe('vfx_thach_long_03_geode_cataclysm')
+  expect(earthPet.skillVfx).toEqual({ geode_cataclysm: 'vfx_thach_long_03_geode_cataclysm' })
+
+  // Default nativeFacing is 'right' for unknown pets
+  expect(resolver.resolvePet('unknown_pet').nativeFacing).toBe('right')
+
+  // Standalone UI card wins over pet-bundled art; pet-bundled cards/*_art.(webp|png) resolves when no UI bundle exists
+  expect(resolver.resolveCard('obsidian_crescent_rend', 'fire_hac_viem_dao_02').iconUrl).toBe(
+    `https://cdn.example.test/${standaloneCard.active_r2_prefix}card.webp?v=1`,
+  )
+  expect(resolver.resolveCard('geode_cataclysm', 'earth_thach_long_03')).toEqual({
+    source: 'manifest',
+    version: blueprintPet.active_version,
+    iconUrl: `https://cdn.example.test/${blueprintPet.active_r2_prefix}cards/geode_cataclysm_art.png?v=1`,
+  })
+})

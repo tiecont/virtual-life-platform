@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Địa Tinh Chiến Long (earth_thach_long_02) ===
+Element fallback: earth | Material timbre: resonant crystal chime, sharp glass-blade slice, sparkling gem shatter | Rig: grounded_heavy
+4A. attack_normal.wav (0.4s-0.8s): Punchy melee strike with resonant crystal chime, sharp glass-blade slice, sparkling gem shatter and crisp earth impact burst, clean -14 LUFS target.
+4B. skill_prism_geode_quake.wav (1.0s-1.8s): Dramatic charge-up chime + unleashed Khúc Xạ Địa Chấn burst combining resonant crystal chime, sharp glass-blade slice, sparkling gem shatter + Cuồng bạo – Nặng nề resonance.
+4C. hit_voice.wav (0.25s-0.5s): Sharp metallic/crystalline recoil hit reaction matching Tinh thể / Pha lê.
+4D. faint.wav (0.6s-1.2s): Descending resonant power-down dissipate effect in earth tone.
+4E. victory.wav (0.7s-1.3s): Bright triumphant crystalline/fanfare flourish in Thổ timbre.

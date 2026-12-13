@@ -1,5 +1,5 @@
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
-import { CATALOG_PETS, ELEMENT_LABELS, type CatalogPet } from '../combat/catalog'
+import { CATALOG_PETS, CATALOG_STAGES, ELEMENT_LABELS, type CatalogPet } from '../combat/catalog'
 
 export interface AuthScreenHandlers {
   onLogin(username: string, password: string): Promise<void>
@@ -51,7 +51,7 @@ export class AuthScreen {
     hero.innerHTML = `
       <span class="auth-pill">POKIWAR · PET ARENA NGŨ HÀNH</span>
       <h1>Đấu Trường Giải Đố Đối Kháng Ngũ Hành</h1>
-      <p>Thu phục 15 Pet qua 18 ải PvE, tiến hóa Cơ Bản → S → Mega, lắp Thẻ Bài Ultimate và tranh hạng PvP 1v1 / 3v3 / 5v5 thời gian thực.</p>
+      <p>Thu phục ${CATALOG_PETS.length} Pet qua ${CATALOG_STAGES.length} ải PvE, tiến hóa Cơ Bản → S → Mega, lắp Thẻ Bài Ultimate và tranh hạng PvP 1v1 / 3v3 / 5v5 thời gian thực.</p>
     `
     if (!this.serverReachable) {
       const offlineWarn = document.createElement('div')

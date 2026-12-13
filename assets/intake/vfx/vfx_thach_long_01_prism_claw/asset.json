@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Lăng Kính Trảo — Prism Claw VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "crystal",
+    "delivery": "crystal_claw",
+    "board_style": "geode_spark",
+    "primary_color": "#9E6BFF",
+    "secondary_color": "#57E8FF",
+    "backdrop_tint": "#1b1433",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_01_prism_claw/primary.png",
+      "sha256": "523927561861d4034340a03e66d5d601443226d8943534b2247b0dd5c5629470",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_01_prism_claw/impact.png",
+      "sha256": "607c8a7174720e06ca922cb4df9573b273f2daf918ee09532c6e5ac677678512",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_01_prism_claw/board_rune.png",
+      "sha256": "9964c19aaf59d59dd9b2956dbf2180411d58606be620509ba16173aae29d4769",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-85497bf0",
+    "last_published_r2_prefix": "bundles/vfx/vfx_thach_long_01_prism_claw/v1.0.0-85497bf0/",
+    "last_published_at": "2026-12-13T16:10:27.763Z"
+  }
+}

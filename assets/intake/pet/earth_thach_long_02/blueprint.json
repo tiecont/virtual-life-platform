@@ -1,0 +1,206 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_thach_long_02",
+    "name": "Địa Tinh Chiến Long",
+    "element": "earth",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_2",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "mythic_ancient",
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Địa long giáp đá nâu hạt dẻ thân nặng chắc, hai tay trước gọn, chân sau trụ vững, đuôi gấp khúc bọc tinh thể và cụm gai pha lê amethyst tím lam khổng lồ khúc xạ ánh sáng trên lưng."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập mảnh Tinh Thể Thạch Long tại Địa Mạch Pha Lê hoặc Chiến Dịch Thổ."
+    },
+    "evolution": {
+      "next_pet_id": "earth_thach_long_03",
+      "min_level": 35,
+      "stone_cost": 50
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1460,
+      "atk": 67,
+      "def": 47,
+      "speed": 100,
+      "max_shield": 495,
+      "crit_rate": 0.14
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_thach_long_02/concept_raw.jpg",
+      "sha256": "d998153cc7c317cf645c39496226bd2dd652bef88370795654dbd73f1a88d26b",
+      "updated_at": "2026-12-13T16:08:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_thach_long_02/core_body_raw.png",
+      "sha256": "1bb597828bd2a7b747e014584d8d294e6586dd2660c40b31353b36d84be23a40",
+      "updated_at": "2026-12-13T16:08:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/earth_thach_long_02/back_aura_raw.png",
+        "sha256": "b3aa229f368cccad077ce5dbdfc26e3de26ee016d673e5d543fddae57addcbaf",
+        "updated_at": "2026-12-13T16:08:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 14
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_thach_long_02/rig/4357acdb23b0c156067cf4bc241dfece0016cc4ac11b692d48ed368981a5206b/pet-rig.json",
+        "sha256": "4357acdb23b0c156067cf4bc241dfece0016cc4ac11b692d48ed368981a5206b"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_thach_long_02/rig/c12e900387d17a7816743a056858bd97e662689c2b76d8358f44883f0c792dea/parts/back_aura.png",
+          "sha256": "c12e900387d17a7816743a056858bd97e662689c2b76d8358f44883f0c792dea"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_thach_long_02/rig/e28b0464a88547b59aeacf93dd76c8e71aef1a3de836e9ba898e2cced91ef47f/parts/tail.png",
+          "sha256": "e28b0464a88547b59aeacf93dd76c8e71aef1a3de836e9ba898e2cced91ef47f"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_thach_long_02/rig/9d61ac46cb79629d05ef986f35384e3948507054a8480a7594f3587710168063/parts/body.png",
+          "sha256": "9d61ac46cb79629d05ef986f35384e3948507054a8480a7594f3587710168063"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_thach_long_02/rig/9ab30839e0ce1fc0845d1e6ed257c2730be37a3faf235d90204149298d1b3655/parts/head.png",
+          "sha256": "9ab30839e0ce1fc0845d1e6ed257c2730be37a3faf235d90204149298d1b3655"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_thach_long_02/rig/1acedefab7e4da21698b6df3f5a3abd38df205686768eb7be99401b1419e5fb6/parts/eyes_closed.png",
+          "sha256": "1acedefab7e4da21698b6df3f5a3abd38df205686768eb7be99401b1419e5fb6"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_thach_long_02/rig/c94c1f1775ae030e2a9e234ab320c28b2f68e01a1352a3abad3402ac73540d01/parts/front_fx.png",
+          "sha256": "c94c1f1775ae030e2a9e234ab320c28b2f68e01a1352a3abad3402ac73540d01"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_thach_long_02_crystal_quake"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_crystal_ram",
+      "impact_vfx": "vfx_thach_long_02_crystal_quake",
+      "hit_stop_ms": 75,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#9E6BFF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_roar_crystal"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "prism_geode_quake",
+      "name": "Khúc Xạ Địa Chấn",
+      "type": "active_card",
+      "rarity": "S",
+      "card_art": {
+        "r2_key": "intake/pet/earth_thach_long_02/cards/prism_geode_quake_art.png",
+        "sha256": "70d37a127e70f96a60d6dfd9569278dfc62261f0ee93dfb9bfbf9f452561192b",
+        "updated_at": "2026-12-13T16:08:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Địa Tinh Chiến Long: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "mana",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_thach_long_02_crystal_quake",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.2 + def * 0.45",
+          "vfx": "vfx_thach_long_02_crystal_quake",
+          "hit_stop_ms": 105,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_thach_long_02_crystal_quake",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b793e05b",
+    "last_published_r2_prefix": "bundles/pet/earth_thach_long_02/v1.0.0-b793e05b/",
+    "last_published_at": "2026-12-13T16:11:21.097Z"
+  }
+}

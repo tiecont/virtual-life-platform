@@ -1,13 +1,59 @@
 import type { Container, Filter, Graphics } from 'pixi.js'
 import { BulgePinchFilter, GlowFilter, RGBSplitFilter, ZoomBlurFilter } from 'pixi-filters'
+import type { ResolvedVfxAssets } from '../assets/manifest-resolver'
 import type { Element, EventOf, Status } from '../combat/wire'
 
-// Card impacts already carry the card ID in the engine's VFX key.
-const largeCardImpacts = new Set(['crimson_nova', 'ember_lance'])
+export interface VfxStyleContext {
+  delivery?: string
+  primaryColor: number
+  secondaryColor: number
+  backdropTint?: number
+}
 
-export function impactShader({ hit_stop_tier: tier, vfx_key: key }: EventOf<'damage_impact'>) {
+export function parseHexColor(hex: string | undefined, fallback: number): number {
+  if (!hex) return fallback
+  const cleaned = hex.trim().replace(/^#/, '')
+  if (!/^[0-9a-fA-F]{6}$/.test(cleaned)) return fallback
+  return Number.parseInt(cleaned, 16)
+}
+
+export function resolveVfxStyle(
+  vfx: ResolvedVfxAssets | undefined,
+  defaultHue: number,
+): VfxStyleContext {
+  const meta = vfx?.metadata
+  return {
+    delivery: meta?.delivery,
+    primaryColor: parseHexColor(meta?.primary_color, defaultHue),
+    secondaryColor: parseHexColor(meta?.secondary_color, 0xffffff),
+    backdropTint: meta?.backdrop_tint ? parseHexColor(meta.backdrop_tint, defaultHue) : undefined,
+  }
+}
+
+// Card impacts already carry the card ID in the engine's VFX key.
+const largeCardImpacts = new Set([
+  'crimson_nova',
+  'ember_lance',
+  'prism_geode_quake',
+  'geode_cataclysm',
+  'obsidian_crescent_rend',
+  'dragon_inferno_cross',
+])
+const heavyDeliveries = new Set([
+  'crystal_quake',
+  'geode_cataclysm',
+  'crescent_rend',
+  'dragon_inferno',
+])
+
+export function impactShader(
+  { hit_stop_tier: tier, vfx_key: key }: EventOf<'damage_impact'>,
+  delivery?: string,
+) {
   if (tier === 'heavy') return new RGBSplitFilter({ red: [-5, 1], green: [0, 0], blue: [5, -1] })
-  if (largeCardImpacts.has(key)) return new BulgePinchFilter({ radius: 72, strength: 0.45 })
+  if (largeCardImpacts.has(key) || (delivery && heavyDeliveries.has(delivery))) {
+    return new BulgePinchFilter({ radius: 72, strength: 0.45 })
+  }
   if (tier === 'medium') return new ZoomBlurFilter({ strength: 0.14, innerRadius: 0, maxKernelSize: 9 })
 }
 
@@ -55,11 +101,96 @@ export function drawElementActionChannel(
   targetY: number,
   q: number,
   hue: number,
+  style?: VfxStyleContext,
 ) {
   g.clear()
-  const firing = Math.max(0, (q - 0.48) / 0.52)
+  const firing = Math.max(0, (q - 0.42) / 0.58)
   const bx = originX + (targetX - originX) * firing
   const by = originY + (targetY - originY) * firing
+  const primary = style?.primaryColor ?? hue
+  const secondary = style?.secondaryColor ?? 0xffffff
+
+  switch (style?.delivery) {
+    case 'crystal_claw': {
+      for (let i = -1; i <= 1; i++) {
+        const arcY = by + i * 11 - Math.sin(firing * Math.PI) * 18
+        g.poly([bx - 12, arcY, bx, arcY - 8, bx + 14, arcY, bx, arcY + 8])
+          .fill({ color: i === 0 ? secondary : primary, alpha: 0.85 })
+        if (firing > 0) {
+          g.moveTo(originX, originY + i * 7)
+            .quadraticCurveTo((originX + bx) / 2, originY - 22 + i * 9, bx, arcY)
+            .stroke({ color: i === 0 ? secondary : primary, width: 3.5, alpha: 0.72 })
+        }
+      }
+      return
+    }
+    case 'crystal_quake': {
+      g.circle(originX, originY, 10 + q * 16).stroke({ color: secondary, width: 2.5, alpha: 0.85 })
+      if (firing > 0) {
+        g.moveTo(originX, originY).lineTo(bx, by).stroke({ color: primary, width: 9, alpha: 0.65 })
+        g.moveTo(originX, originY).lineTo(bx, by).stroke({ color: secondary, width: 3.5, alpha: 0.95 })
+      }
+      g.poly([bx, by - 16, bx + 12, by, bx, by + 16, bx - 12, by]).fill({ color: secondary, alpha: 0.9 })
+      return
+    }
+    case 'geode_cataclysm': {
+      const skyY = targetY - 110 * (1 - firing)
+      g.circle(targetX, targetY - 96, 16 + q * 28).stroke({ color: primary, width: 3, alpha: 0.65 * (1 - firing * 0.4) })
+      for (let i = 0; i < 6; i++) {
+        const a = q * 4 + (i * Math.PI) / 3
+        const rx = targetX + Math.cos(a) * (36 * (1 - firing * 0.5))
+        const ry = skyY + Math.sin(a) * 14
+        g.poly([rx, ry - 8, rx + 6, ry, rx, ry + 8, rx - 6, ry]).fill({ color: i % 2 === 0 ? primary : secondary, alpha: 0.88 })
+      }
+      if (firing > 0) {
+        g.moveTo(targetX, targetY - 120).lineTo(targetX, skyY).stroke({ color: primary, width: 16, alpha: 0.65 })
+        g.moveTo(targetX, targetY - 120).lineTo(targetX, skyY).stroke({ color: secondary, width: 6, alpha: 0.95 })
+      }
+      return
+    }
+    case 'ember_cut': {
+      const arcY = by - Math.sin(firing * Math.PI) * 20
+      g.circle(bx, arcY, 8 + q * 12).fill({ color: primary, alpha: 0.52 })
+        .circle(bx, arcY, 4 + q * 4).fill(secondary)
+      if (firing > 0) {
+        g.moveTo(originX, originY)
+          .quadraticCurveTo((originX + bx) / 2, originY - 26, bx, arcY)
+          .stroke({ color: primary, width: 5, alpha: 0.82 })
+      }
+      return
+    }
+    case 'crescent_rend': {
+      const dir = targetX >= originX ? 1 : -1
+      const cX = bx
+      const cY = by
+      g.moveTo(cX - dir * 18, cY - 34)
+        .quadraticCurveTo(cX + dir * 28, cY, cX - dir * 18, cY + 34)
+        .quadraticCurveTo(cX + dir * 10, cY, cX - dir * 18, cY - 34)
+        .fill({ color: primary, alpha: 0.88 })
+        .stroke({ color: secondary, width: 2.2, alpha: 0.9 })
+      if (firing > 0) {
+        g.moveTo(originX, originY).lineTo(cX, cY).stroke({ color: secondary, width: 4, alpha: 0.68 })
+      }
+      return
+    }
+    case 'dragon_inferno': {
+      const spin = q * Math.PI * 2.5
+      for (let i = 0; i < 4; i++) {
+        const a = spin + (i * Math.PI) / 2
+        g.moveTo(originX, originY)
+          .quadraticCurveTo(
+            (originX + bx) / 2 + Math.cos(a) * 26,
+            (originY + by) / 2 + Math.sin(a) * 24,
+            bx,
+            by,
+          )
+          .stroke({ color: i % 2 === 0 ? primary : secondary, width: 4.5, alpha: 0.78 })
+      }
+      g.circle(bx, by, 10 + q * 16).fill({ color: primary, alpha: 0.55 })
+        .circle(bx, by, 6 + q * 6).fill({ color: secondary, alpha: 0.92 })
+      return
+    }
+  }
 
   switch (element) {
     case 'metal': {
@@ -137,102 +268,202 @@ export function drawElementImpact(
   hue: number,
   originOffsetX: number,
   originOffsetY: number,
+  style?: VfxStyleContext,
 ) {
   g.clear()
+  const primary = style?.primaryColor ?? hue
+  const secondary = style?.secondaryColor ?? 0xffffff
+  const alpha = Math.max(0, 1 - q)
 
-  switch (element) {
-    case 'metal': {
-      // Crisp silver/gold cross slashes + sharp angular sparks
-      const slash = 72 * Math.min(1, q * 1.45)
-      const alpha = Math.max(0, 1 - q)
-      g.moveTo(-slash, -slash * 0.65).lineTo(slash, slash * 0.65)
-        .stroke({ color: 0xfff8df, width: 6 * alpha + 1, alpha })
-        .moveTo(-slash * 0.75, slash * 0.75).lineTo(slash * 0.75, -slash * 0.75)
-        .stroke({ color: hue, width: 5 * alpha + 1, alpha })
+  switch (style?.delivery) {
+    case 'crystal_claw': {
+      const span = 68 * Math.min(1, q * 1.5)
+      for (const offset of [-16, 0, 16]) {
+        g.moveTo(-span, -span * 0.55 + offset).lineTo(span, span * 0.55 + offset)
+          .stroke({ color: offset === 0 ? secondary : primary, width: 5.5 * alpha + 1, alpha })
+      }
       for (let i = 0; i < 8; i++) {
-        const a = i * (Math.PI / 4) + 0.2
-        const dist = 20 + q * 64
-        g.poly([
-          Math.cos(a) * dist, Math.sin(a) * dist,
-          Math.cos(a + 0.14) * (dist - 12), Math.sin(a + 0.14) * (dist - 12),
-          Math.cos(a - 0.14) * (dist - 12), Math.sin(a - 0.14) * (dist - 12),
-        ]).fill({ color: i % 2 === 0 ? 0xffffff : hue, alpha })
+        const a = (i * Math.PI) / 4 + 0.2
+        const d = 18 + q * 62
+        const sx = Math.cos(a) * d
+        const sy = Math.sin(a) * d * 0.78
+        g.poly([sx, sy - 7, sx + 5, sy, sx, sy + 7, sx - 5, sy])
+          .fill({ color: i % 2 === 0 ? secondary : primary, alpha })
       }
+      g.circle(0, 0, 16 + q * 48).stroke({ color: secondary, width: 3 * alpha + 1, alpha })
       break
     }
-    case 'wood': {
-      // Emerald/jade curling vines + swirling leaf blades
-      const alpha = Math.max(0, 1 - q)
-      g.circle(0, 0, 16 + q * 54).stroke({ color: hue, width: 3.5 * alpha + 1, alpha })
-      for (let i = 0; i < 6; i++) {
-        const a = i * (Math.PI / 3) + q * 1.6
-        const r = 16 + q * 52
-        const lx = Math.cos(a) * r
-        const ly = Math.sin(a) * r * 0.78
-        g.ellipse(lx, ly, 10 * (1 - q * 0.5), 4.5 * (1 - q * 0.5))
-          .fill({ color: i % 2 === 0 ? 0xaaf596 : hue, alpha })
-      }
-      g.moveTo(-36 * q, 22).quadraticCurveTo(0, -34 * q, 38 * q, 18)
-        .stroke({ color: 0x45c47b, width: 4 * alpha + 1, alpha })
-      break
-    }
-    case 'water': {
-      // Cerulean concentric water ripples + splash droplets
-      const alpha = Math.max(0, 1 - q)
-      g.circle(0, 0, 14 + q * 64).stroke({ color: 0x8ef5ff, width: 4 * alpha + 1, alpha })
-        .circle(0, 0, 8 + q * 42).stroke({ color: hue, width: 3 * alpha + 1, alpha: alpha * 0.8 })
-      for (let i = 0; i < 10; i++) {
-        const a = i * (Math.PI / 5) - 0.25
-        const r = 18 + q * 58
-        g.circle(Math.cos(a) * r, Math.sin(a) * r * 0.72 - q * 12, 4 * (1 - q))
-          .fill({ color: i % 2 === 0 ? 0xe0fcff : hue, alpha })
-      }
-      break
-    }
-    case 'fire': {
-      // Crimson/orange heat shockwave + flame tongues + rising embers
-      const alpha = Math.max(0, 1 - q)
-      g.circle(0, 0, 18 + q * 66).stroke({ color: 0xff7040, width: 5 * alpha + 1, alpha })
-        .circle(0, 0, 10 + q * 44).fill({ color: 0xffb36b, alpha: alpha * 0.36 })
-      for (let i = 0; i < 8; i++) {
-        const a = i * (Math.PI / 4)
-        const tip = 28 + q * 54
-        g.poly([
-          Math.cos(a - 0.18) * 14, Math.sin(a - 0.18) * 14,
-          Math.cos(a) * tip, Math.sin(a) * tip - q * 14,
-          Math.cos(a + 0.18) * 14, Math.sin(a + 0.18) * 14,
-        ]).fill({ color: i % 2 === 0 ? 0xffe49e : 0xff5b37, alpha })
-      }
-      break
-    }
-    case 'earth': {
-      // Ochre ground tremor hexagon + flying rock shards
-      const alpha = Math.max(0, 1 - q)
-      const hexR = 20 + q * 56
-      const pts: number[] = []
+    case 'crystal_quake': {
+      const hexR = 24 + q * 68
+      const hexPts: number[] = []
       for (let i = 0; i < 6; i++) {
         const a = (i * Math.PI) / 3
-        pts.push(Math.cos(a) * hexR, Math.sin(a) * hexR * 0.68)
+        hexPts.push(Math.cos(a) * hexR, Math.sin(a) * hexR * 0.62)
       }
-      g.poly(pts).stroke({ color: 0xf4c578, width: 4.5 * alpha + 1, alpha })
-      for (let i = 0; i < 7; i++) {
-        const a = i * ((Math.PI * 2) / 7) + 0.3
-        const d = 14 + q * 50
-        const rx = Math.cos(a) * d
-        const ry = Math.sin(a) * d * 0.72 - Math.sin(q * Math.PI) * 16
-        g.poly([rx - 6, ry - 4, rx + 5, ry - 6, rx + 7, ry + 4, rx - 4, ry + 6])
-          .fill({ color: 0xb07c45, alpha })
-          .stroke({ color: 0xffe29c, width: 1, alpha })
+      g.poly(hexPts).stroke({ color: secondary, width: 4.5 * alpha + 1, alpha })
+      for (let i = -2; i <= 2; i++) {
+        const x = i * 20
+        const h = (58 - Math.abs(i) * 10) * Math.min(1, q * 1.7)
+        g.poly([x - 10, 22, x, 22 - h, x + 10, 22])
+          .fill({ color: i % 2 === 0 ? primary : secondary, alpha: alpha * 0.85 })
+          .stroke({ color: 0xffffff, width: 1.2, alpha })
       }
+      break
+    }
+    case 'geode_cataclysm': {
+      const spireH = 148 * Math.min(1, q * 1.4)
+      g.poly([-26, 26, 0, 26 - spireH, 26, 26])
+        .fill({ color: primary, alpha: alpha * 0.72 })
+        .stroke({ color: secondary, width: 3, alpha })
+      g.poly([-12, 26, 0, 26 - spireH * 0.88, 12, 26])
+        .fill({ color: secondary, alpha: alpha * 0.88 })
+      g.circle(0, 8, 24 + q * 82).stroke({ color: primary, width: 5 * alpha + 1, alpha })
+        .circle(0, 8, 14 + q * 54).stroke({ color: secondary, width: 3.5 * alpha + 1, alpha })
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 5 + q * 1.2
+        const r = 24 + q * 74
+        const sx = Math.cos(a) * r
+        const sy = Math.sin(a) * r * 0.72
+        g.poly([sx, sy - 8, sx + 6, sy, sx, sy + 8, sx - 6, sy]).fill({ color: i % 2 === 0 ? secondary : 0xffffff, alpha })
+      }
+      break
+    }
+    case 'ember_cut': {
+      const slash = 66 * Math.min(1, q * 1.55)
+      g.moveTo(-slash, -slash * 0.7).lineTo(slash, slash * 0.7)
+        .stroke({ color: secondary, width: 6 * alpha + 1, alpha })
+        .moveTo(-slash * 0.8, slash * 0.55).lineTo(slash * 0.8, -slash * 0.55)
+        .stroke({ color: primary, width: 4.5 * alpha + 1, alpha })
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4
+        const dist = 16 + q * 56
+        g.circle(Math.cos(a) * dist, Math.sin(a) * dist * 0.8 - q * 12, 3.5 * (1 - q * 0.6))
+          .fill({ color: i % 2 === 0 ? secondary : primary, alpha })
+      }
+      break
+    }
+    case 'crescent_rend': {
+      const r = 34 + q * 62
+      g.arc(0, 0, r, -Math.PI * 0.72, Math.PI * 0.42)
+        .stroke({ color: primary, width: 10 * alpha + 2, alpha })
+        .arc(0, 0, r * 0.86, -Math.PI * 0.65, Math.PI * 0.35)
+        .stroke({ color: secondary, width: 4 * alpha + 1, alpha })
+      g.circle(0, 0, 18 + q * 56).stroke({ color: primary, width: 4 * alpha + 1, alpha: alpha * 0.85 })
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI) / 4 + 0.25
+        const tip = 26 + q * 58
+        g.poly([
+          Math.cos(a - 0.14) * 12, Math.sin(a - 0.14) * 12,
+          Math.cos(a) * tip, Math.sin(a) * tip,
+          Math.cos(a + 0.14) * 12, Math.sin(a + 0.14) * 12,
+        ]).fill({ color: i % 2 === 0 ? primary : secondary, alpha })
+      }
+      break
+    }
+    case 'dragon_inferno': {
+      const span = 84 * Math.min(1, q * 1.45)
+      g.moveTo(-span, -span * 0.68).lineTo(span, span * 0.68)
+        .stroke({ color: secondary, width: 8 * alpha + 2, alpha })
+        .moveTo(-span, span * 0.68).lineTo(span, -span * 0.68)
+        .stroke({ color: primary, width: 8 * alpha + 2, alpha })
+      const colW = 30 * (1 - q * 0.35)
+      g.rect(-colW, -135 * Math.min(1, q * 1.5), colW * 2, 160 * Math.min(1, q * 1.5))
+        .fill({ color: primary, alpha: alpha * 0.45 })
+      g.circle(0, 0, 24 + q * 80).stroke({ color: primary, width: 5 * alpha + 1, alpha })
+        .circle(0, 0, 14 + q * 52).stroke({ color: secondary, width: 3.5 * alpha + 1, alpha })
       break
     }
     default: {
-      const alpha = Math.max(0, 1 - q)
-      g.circle(0, 0, 14 + q * 65).stroke({ color: hue, width: 4 * alpha + 1, alpha })
-      for (let i = 0; i < 10; i++) {
-        const angle = (i * Math.PI) / 5 + 0.3
-        g.circle(Math.cos(angle) * 57 * q, Math.sin(angle) * 44 * q, 3 * alpha).fill({ color: hue, alpha })
+      switch (element) {
+        case 'metal': {
+          // Crisp silver/gold cross slashes + sharp angular sparks
+          const slash = 72 * Math.min(1, q * 1.45)
+          g.moveTo(-slash, -slash * 0.65).lineTo(slash, slash * 0.65)
+            .stroke({ color: 0xfff8df, width: 6 * alpha + 1, alpha })
+            .moveTo(-slash * 0.75, slash * 0.75).lineTo(slash * 0.75, -slash * 0.75)
+            .stroke({ color: hue, width: 5 * alpha + 1, alpha })
+          for (let i = 0; i < 8; i++) {
+            const a = i * (Math.PI / 4) + 0.2
+            const dist = 20 + q * 64
+            g.poly([
+              Math.cos(a) * dist, Math.sin(a) * dist,
+              Math.cos(a + 0.14) * (dist - 12), Math.sin(a + 0.14) * (dist - 12),
+              Math.cos(a - 0.14) * (dist - 12), Math.sin(a - 0.14) * (dist - 12),
+            ]).fill({ color: i % 2 === 0 ? 0xffffff : hue, alpha })
+          }
+          break
+        }
+        case 'wood': {
+          // Emerald/jade curling vines + swirling leaf blades
+          g.circle(0, 0, 16 + q * 54).stroke({ color: hue, width: 3.5 * alpha + 1, alpha })
+          for (let i = 0; i < 6; i++) {
+            const a = i * (Math.PI / 3) + q * 1.6
+            const r = 16 + q * 52
+            const lx = Math.cos(a) * r
+            const ly = Math.sin(a) * r * 0.78
+            g.ellipse(lx, ly, 10 * (1 - q * 0.5), 4.5 * (1 - q * 0.5))
+              .fill({ color: i % 2 === 0 ? 0xaaf596 : hue, alpha })
+          }
+          g.moveTo(-36 * q, 22).quadraticCurveTo(0, -34 * q, 38 * q, 18)
+            .stroke({ color: 0x45c47b, width: 4 * alpha + 1, alpha })
+          break
+        }
+        case 'water': {
+          // Cerulean concentric water ripples + splash droplets
+          g.circle(0, 0, 14 + q * 64).stroke({ color: 0x8ef5ff, width: 4 * alpha + 1, alpha })
+            .circle(0, 0, 8 + q * 42).stroke({ color: hue, width: 3 * alpha + 1, alpha: alpha * 0.8 })
+          for (let i = 0; i < 10; i++) {
+            const a = i * (Math.PI / 5) - 0.25
+            const r = 18 + q * 58
+            g.circle(Math.cos(a) * r, Math.sin(a) * r * 0.72 - q * 12, 4 * (1 - q))
+              .fill({ color: i % 2 === 0 ? 0xe0fcff : hue, alpha })
+          }
+          break
+        }
+        case 'fire': {
+          // Crimson/orange heat shockwave + flame tongues + rising embers
+          g.circle(0, 0, 18 + q * 66).stroke({ color: 0xff7040, width: 5 * alpha + 1, alpha })
+            .circle(0, 0, 10 + q * 44).fill({ color: 0xffb36b, alpha: alpha * 0.36 })
+          for (let i = 0; i < 8; i++) {
+            const a = i * (Math.PI / 4)
+            const tip = 28 + q * 54
+            g.poly([
+              Math.cos(a - 0.18) * 14, Math.sin(a - 0.18) * 14,
+              Math.cos(a) * tip, Math.sin(a) * tip - q * 14,
+              Math.cos(a + 0.18) * 14, Math.sin(a + 0.18) * 14,
+            ]).fill({ color: i % 2 === 0 ? 0xffe49e : 0xff5b37, alpha })
+          }
+          break
+        }
+        case 'earth': {
+          // Ochre ground tremor hexagon + flying rock shards
+          const hexR = 20 + q * 56
+          const pts: number[] = []
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3
+            pts.push(Math.cos(a) * hexR, Math.sin(a) * hexR * 0.68)
+          }
+          g.poly(pts).stroke({ color: 0xf4c578, width: 4.5 * alpha + 1, alpha })
+          for (let i = 0; i < 7; i++) {
+            const a = i * ((Math.PI * 2) / 7) + 0.3
+            const d = 14 + q * 50
+            const rx = Math.cos(a) * d
+            const ry = Math.sin(a) * d * 0.72 - Math.sin(q * Math.PI) * 16
+            g.poly([rx - 6, ry - 4, rx + 5, ry - 6, rx + 7, ry + 4, rx - 4, ry + 6])
+              .fill({ color: 0xb07c45, alpha })
+              .stroke({ color: 0xffe29c, width: 1, alpha })
+          }
+          break
+        }
+        default: {
+          g.circle(0, 0, 14 + q * 65).stroke({ color: hue, width: 4 * alpha + 1, alpha })
+          for (let i = 0; i < 10; i++) {
+            const angle = (i * Math.PI) / 5 + 0.3
+            g.circle(Math.cos(angle) * 57 * q, Math.sin(angle) * 44 * q, 3 * alpha).fill({ color: hue, alpha })
+          }
+        }
       }
+      break
     }
   }
 
@@ -240,7 +471,25 @@ export function drawElementImpact(
   if (q < 0.58) {
     g.moveTo(originOffsetX, originOffsetY)
       .quadraticCurveTo(originOffsetX / 2, -49, 0, 0)
-      .stroke({ color: hue, width: 4, alpha: 0.78 * (1 - q / 0.58) })
+      .stroke({ color: primary, width: 4, alpha: 0.78 * (1 - q / 0.58) })
+  }
+}
+
+export function drawBoardTransformWave(
+  g: Graphics,
+  q: number,
+  primaryColor: number,
+  secondaryColor: number,
+) {
+  g.clear()
+  const alpha = Math.max(0, 1 - q)
+  const r = 10 + q * 28
+  g.circle(0, 0, r).stroke({ color: primaryColor, width: 3 * alpha + 0.8, alpha })
+    .circle(0, 0, r * 0.65).stroke({ color: secondaryColor, width: 2 * alpha + 0.5, alpha: alpha * 0.9 })
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2 + q * 1.4
+    const d = 12 + q * 22
+    g.circle(Math.cos(a) * d, Math.sin(a) * d, 2.6 * (1 - q * 0.5)).fill({ color: secondaryColor, alpha })
   }
 }
 

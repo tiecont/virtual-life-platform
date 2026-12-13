@@ -1,4 +1,4 @@
-//! Headless AI-vs-AI balance simulator for the Pokiwar 15-pet catalog.
+//! Headless AI-vs-AI balance simulator for the Pokiwar pet catalog.
 #![forbid(unsafe_code)]
 
 pub mod catalog;
@@ -27,15 +27,15 @@ mod tests {
     }
 
     #[test]
-    fn loads_and_validates_live_15_pet_catalog() {
+    fn loads_and_validates_live_21_pet_catalog() {
         let catalog = load_live_catalog();
-        assert_eq!(catalog.pets.len(), 15);
-        assert_eq!(catalog.cards.len(), 10);
-        assert_eq!(catalog.passives.len(), 15);
-        assert_eq!(catalog.rage_skills.len(), 15);
-        assert_eq!(catalog.loadouts.len(), 15);
+        assert_eq!(catalog.pets.len(), 21);
+        assert_eq!(catalog.cards.len(), 14);
+        assert_eq!(catalog.passives.len(), 21);
+        assert_eq!(catalog.rage_skills.len(), 21);
+        assert_eq!(catalog.loadouts.len(), 21);
         for tier in PetTier::ALL {
-            assert_eq!(catalog.pets_in_tier(tier).len(), 5);
+            assert_eq!(catalog.pets_in_tier(tier).len(), 7);
         }
     }
 
@@ -110,10 +110,10 @@ mod tests {
         let first = run_simulation(&catalog, opts).unwrap();
         let second = run_simulation(&catalog, opts).unwrap();
         assert_eq!(first, second);
-        assert_eq!(first.summary.total_matches, 40);
-        // 50/50 alternating starts -> each pet has 16 games (4 opponents * 4 games).
+        assert_eq!(first.summary.total_matches, 84);
+        // 50/50 alternating starts -> each pet has 24 games (6 opponents * 4 games).
         for pet in &first.tiers[0].pets {
-            assert_eq!(pet.games, 16);
+            assert_eq!(pet.games, 24);
         }
     }
 

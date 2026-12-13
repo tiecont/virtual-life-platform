@@ -2,13 +2,14 @@ import './style.css'
 import { AssetManifestResolver } from './assets/manifest-resolver'
 import { WasmCombatAdapter } from './combat/adapter'
 import {
-  CARD_PRESENTATION,
   CATALOG_PETS,
   ELEMENT_LABELS,
   TIER_LABELS,
   buildCatalogMatchConfig,
+  getCardPresentation,
   getPet,
   getStage,
+  toPetVisualSpec,
   type PetTier,
 } from './combat/catalog'
 import { BattleDirector } from './combat/director'
@@ -139,6 +140,8 @@ root.innerHTML = `
       <section class="sandbox-roster-bar" data-sandbox-bar hidden>
         <label>Pet trái <select data-select-pet="player">${renderPetOptions(sandboxPlayerPetId)}</select></label>
         <label>Pet phải <select data-select-pet="opponent">${renderPetOptions(sandboxOpponentPetId)}</select></label>
+        <button type="button" data-swap-sides="true">Đổi bên (Trái ↔ Phải)</button>
+        <button type="button" class="sandbox-btn-accent" data-refill-resources="true" hidden>Nạp đầy Nộ/Mana</button>
       </section>
       <div class="stage">
         <h1>Đấu trường Ngũ Hành</h1>
@@ -172,7 +175,7 @@ root.innerHTML = `
       <details class="tuner" open>
         <summary>Dev Tools &amp; Timing Tuner</summary>
         <div class="tuner-body">
-          <button type="button" data-open-sandbox="true">Mở Sandbox Đấu Tự Do (15 Pet)</button>
+          <button type="button" data-open-sandbox="true">Mở Sandbox Đấu Tự Do (${CATALOG_PETS.length} Pet)</button>
           <form class="seed-tools"><label for="seed">Seed</label><input id="seed" inputmode="numeric" value="42">
             <div class="controls"><button type="button" data-start>Trận mới</button><button type="submit" data-replay>Đấu lại đúng Seed</button></div>
           </form>
@@ -214,6 +217,8 @@ const resultHubBtn = root.querySelector<HTMLButtonElement>('[data-result-hub]')!
 const sandboxBar = root.querySelector<HTMLElement>('[data-sandbox-bar]')!
 const sandboxPlayerSelect = root.querySelector<HTMLSelectElement>('[data-select-pet="player"]')!
 const sandboxOpponentSelect = root.querySelector<HTMLSelectElement>('[data-select-pet="opponent"]')!
+const swapSidesBtn = root.querySelector<HTMLButtonElement>('[data-swap-sides]')!
+const refillResourcesBtn = root.querySelector<HTMLButtonElement>('[data-refill-resources]')!
 const devDrawer = root.querySelector<HTMLElement>('.dev-drawer')!
 const openSandboxBtn = root.querySelector<HTMLButtonElement>('[data-open-sandbox]')!
 
@@ -223,7 +228,9 @@ arena.setAssetResolver(assetResolver)
 const hud = new Hud(root, arena)
 const audio = new CombatAudio()
 const tuner = new Tuner(root.querySelector('.tuner')!)
-const cutIn = new CardCutIn(root.querySelector('.card-cutin')!)
+const cutIn = new CardCutIn(root.querySelector('.card-cutin')!, (id, petId) =>
+  assetResolver.resolveCard(id, petId),
+)
 const cues = new Cues(arena, hud, audio, cutIn, assetResolver)
 const shaderToggle = root.querySelector<HTMLInputElement>('[data-shader-vfx]')!
 shaderToggle.onchange = () => cues.shaders.setEnabled(shaderToggle.checked)
@@ -442,8 +449,14 @@ function changed() {
   for (const [index, button] of cardButtons.entries()) {
     button.disabled = !canInput || !res?.cards[index]?.available
   }
+  refillResourcesBtn.hidden = battleKind !== 'sandbox'
+  refillResourcesBtn.disabled = battleKind !== 'sandbox' || !canInput
+  swapSidesBtn.disabled = battleKind !== 'sandbox' || duel.busy
   start.disabled = duel.busy || battleKind === 'pvp'
   replay.disabled = duel.busy || duel.seed === undefined || battleKind === 'pvp'
+  if (screenMode === 'hub') {
+    renderHub()
+  }
 }
 
 function updateLabels(view: ViewState) {
@@ -483,12 +496,16 @@ function updateCards(resolution: { cards: Card[]; rage_skill?: RageSkillView | n
   }
 
   if (current.length > 0) {
+    const actorPetId =
+      battleKind === 'pvp' && activePvpMatch
+        ? activePvpMatch.localBattle.rosters[0][activePvpMatch.localBattle.active_indices[0]]?.pet_id
+        : duel.view?.pets[0]?.stats.id
     current.forEach((card, index) => {
-      const entry = CARD_PRESENTATION[card.id]
-      const baseName = entry?.name ?? card.name ?? card.id
+      const entry = getCardPresentation(card)
+      const baseName = entry.name
       const name = current.length === 1 && rageSkill ? `Thẻ Ultimate · ${baseName}` : baseName
-      const summary = entry?.summary ?? ''
-      const iconName: IconName = entry?.icon ?? 'brand'
+      const summary = entry.summary
+      const iconName: IconName = entry.icon
       const button = document.createElement('button')
       button.type = 'button'
       button.className = 'card ultimate-card-btn'
@@ -506,7 +523,7 @@ function updateCards(resolution: { cards: Card[]; rage_skill?: RageSkillView | n
       button.innerHTML =
         '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
       const iconBox = button.querySelector('.card-icon')!
-      const cardAsset = assetResolver.resolveCard(card.id)
+      const cardAsset = assetResolver.resolveCard(card.id, actorPetId)
       if (cardAsset.iconUrl) {
         const img = document.createElement('img')
         img.className = 'card-art'
@@ -660,6 +677,10 @@ const authScreen = new AuthScreen(authMount, {
 })
 
 const hubShell = new HubShell(hubHeaderMount, {
+  resolvePetAssets: (id) => assetResolver.resolvePet(id),
+  onQuickStudioDuel(playerPetId, opponentPetId) {
+    void startSandboxDuel(playerPetId, opponentPetId).catch(showError)
+  },
   onSelectTab(tab: HubTab) {
     setHubNotice('')
     if (tab === 'pvp' && backendMode === 'server') {
@@ -788,7 +809,7 @@ const cardsPanel = new CardsPanel(hubPanelMount, {
         backendMode === 'server' && currentPlayerId()
           ? serverClient.craftCard(currentPlayerId()!, cardId)
           : progression.craftCard(pveProfile!, cardId),
-      () => `Đã chế tạo thẻ ${CARD_PRESENTATION[cardId]?.name ?? cardId}!`,
+      () => `Đã chế tạo thẻ ${getCardPresentation(cardId).name}!`,
     )
   },
 })
@@ -919,7 +940,7 @@ function handlePvpServerMessage(msg: ServerWsMessage) {
         if (localSwitches.length > 0) {
           const leftId = localBattle.rosters[0][localBattle.active_indices[0]].pet_id
           const rightId = localBattle.rosters[1][localBattle.active_indices[1]].pet_id
-          await arena.setPets(getPet(leftId), getPet(rightId), 'default')
+          await arena.setPets(toPetVisualSpec(getPet(leftId)), toPetVisualSpec(getPet(rightId)), 'default')
           resetPetContainers()
           battleBanner.textContent = `Vòng ${localBattle.round_number}: Pet kế tiếp ra sân!`
           battleBanner.hidden = false
@@ -1012,7 +1033,7 @@ async function enterPvpBattle(
 
   const leftId = localBattle.rosters[0][localBattle.active_indices[0]].pet_id
   const rightId = localBattle.rosters[1][localBattle.active_indices[1]].pet_id
-  await arena.setPets(getPet(leftId), getPet(rightId), 'default')
+  await arena.setPets(toPetVisualSpec(getPet(leftId)), toPetVisualSpec(getPet(rightId)), 'default')
   resetPetContainers()
   updateMusic()
   renderTeamRosterStrip(localBattle)
@@ -1102,7 +1123,7 @@ async function startPveBattle(stageId: string) {
     }
     adapter.setConfig(JSON.stringify(started.config))
     showScreen('battle')
-    await arena.setPets(getPet(started.player_pet_id), getPet(stage.enemy_pet_id), stage.region_id)
+    await arena.setPets(toPetVisualSpec(getPet(started.player_pet_id)), toPetVisualSpec(getPet(stage.enemy_pet_id)), stage.region_id)
     updateMusic()
     seed.value = started.seed
     await duel.start(serverSeed)
@@ -1121,7 +1142,7 @@ async function startPveBattle(stageId: string) {
   }
   adapter.setConfig(configJson)
   showScreen('battle')
-  await arena.setPets(getPet(playerPetId), getPet(stage.enemy_pet_id), stage.region_id)
+  await arena.setPets(toPetVisualSpec(getPet(playerPetId)), toPetVisualSpec(getPet(stage.enemy_pet_id)), stage.region_id)
   updateMusic()
   seed.value = String(nextSeed + 1n)
   await duel.start(nextSeed)
@@ -1215,8 +1236,16 @@ pvpForfeitBtn.onclick = () => {
   }
 }
 
-openSandboxBtn.onclick = async () => {
+async function startSandboxDuel(
+  playerPetId = sandboxPlayerSelect.value,
+  opponentPetId = sandboxOpponentSelect.value,
+) {
   await arenaReady
+  void audio.unlock()
+  sandboxPlayerPetId = playerPetId
+  sandboxOpponentPetId = opponentPetId
+  sandboxPlayerSelect.value = playerPetId
+  sandboxOpponentSelect.value = opponentPetId
   battleKind = 'sandbox'
   activePveMatch = null
   activePvpMatch = null
@@ -1225,9 +1254,13 @@ openSandboxBtn.onclick = async () => {
   teamStrip.hidden = true
   battleBanner.hidden = true
   sandboxBar.hidden = false
-  battleBadge.textContent = 'Sandbox (15 Pet)'
+  battleBadge.textContent = `Sandbox (${CATALOG_PETS.length} Pet)`
   showScreen('battle')
   await applySandboxPets()
+}
+
+openSandboxBtn.onclick = () => {
+  void startSandboxDuel().catch(showError)
 }
 
 async function applySandboxPets() {
@@ -1235,9 +1268,27 @@ async function applySandboxPets() {
   sandboxPlayerPetId = sandboxPlayerSelect.value
   sandboxOpponentPetId = sandboxOpponentSelect.value
   adapter.setConfig(buildCatalogMatchConfig(sandboxPlayerPetId, sandboxOpponentPetId))
-  await arena.setPets(getPet(sandboxPlayerPetId), getPet(sandboxOpponentPetId), 'default')
+  await arena.setPets(
+    toPetVisualSpec(getPet(sandboxPlayerPetId)),
+    toPetVisualSpec(getPet(sandboxOpponentPetId)),
+    'default',
+  )
   updateMusic()
   await duel.start(readSeedInput())
+}
+
+swapSidesBtn.onclick = () => {
+  if (duel.busy) return
+  const prevLeft = sandboxPlayerSelect.value
+  sandboxPlayerSelect.value = sandboxOpponentSelect.value
+  sandboxOpponentSelect.value = prevLeft
+  void audio.unlock()
+  void applySandboxPets().catch(showError)
+}
+
+refillResourcesBtn.onclick = () => {
+  void audio.unlock()
+  duel.refillSandboxResources()
 }
 
 sandboxPlayerSelect.onchange = () => {
@@ -1320,8 +1371,8 @@ const arenaReady = assetResolver
   })
   .then(() =>
     arena.open(root.querySelector('.canvas')!, () => tuner.settings.pet_idle, {
-      player: getPet(sandboxPlayerPetId),
-      opponent: getPet(sandboxOpponentPetId),
+      player: toPetVisualSpec(getPet(sandboxPlayerPetId)),
+      opponent: toPetVisualSpec(getPet(sandboxOpponentPetId)),
     }),
   )
 

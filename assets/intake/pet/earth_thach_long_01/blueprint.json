@@ -1,0 +1,200 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_thach_long_01",
+    "name": "Tiểu Thạch Tinh",
+    "element": "earth",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_1",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tiểu rồng thạch anh tròn thấp chân ngắn, mõm nâu hơi hếch, bụng kem phồng, mầm tinh thể tím lam mọc dọc sống lưng và đuôi nhỏ, mắt xanh ngọc rạng rỡ."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập mảnh Tinh Thể Thạch Long tại Địa Mạch Pha Lê hoặc Chiến Dịch Thổ."
+    },
+    "evolution": {
+      "next_pet_id": "earth_thach_long_02",
+      "min_level": 15,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1270,
+      "atk": 60,
+      "def": 42,
+      "speed": 97,
+      "max_shield": 445,
+      "crit_rate": 0.12
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_thach_long_01/concept_raw.png",
+      "sha256": "a3570733247db97b2a072e1fdfa9f510e1878d277320d496d18e37df048dfdb8",
+      "updated_at": "2026-12-13T16:08:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_thach_long_01/core_body_raw.png",
+      "sha256": "a959264603af11e33ac028d836c06be76185aea71a85ee3bce555c8f022dd1ed",
+      "updated_at": "2026-12-13T16:08:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_thach_long_01/rig/fea5d3c57843aea515d5cc796ab5f0eaa6550458367b9af2e00a2ea79ba84ea2/pet-rig.json",
+        "sha256": "fea5d3c57843aea515d5cc796ab5f0eaa6550458367b9af2e00a2ea79ba84ea2"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_thach_long_01/rig/b8de3ab80b096c1b66779eaf2e026459e5bf0c8eff69eed1403021121124ba92/parts/back_aura.png",
+          "sha256": "b8de3ab80b096c1b66779eaf2e026459e5bf0c8eff69eed1403021121124ba92"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_thach_long_01/rig/7e3752ab935bdad972270928995bc987b32aeea7e96584675537d2f8e60a3e0f/parts/tail.png",
+          "sha256": "7e3752ab935bdad972270928995bc987b32aeea7e96584675537d2f8e60a3e0f"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_thach_long_01/rig/f859b98abf68496e2404545cff87d2f702d90e7ec30be90ea443c57140d7ba29/parts/body.png",
+          "sha256": "f859b98abf68496e2404545cff87d2f702d90e7ec30be90ea443c57140d7ba29"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_thach_long_01/rig/0bec2b134f44c50bb337873230ef8726b46d8ffcf9c9df4b5852c0cd697b0560/parts/head.png",
+          "sha256": "0bec2b134f44c50bb337873230ef8726b46d8ffcf9c9df4b5852c0cd697b0560"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_thach_long_01/rig/a884ab4e0227f9706c051f9f66b01e3edded27eab8c9e46250c5a5341f095a17/parts/eyes_closed.png",
+          "sha256": "a884ab4e0227f9706c051f9f66b01e3edded27eab8c9e46250c5a5341f095a17"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_thach_long_01/rig/4ce90a5dc3a766f5bb05dcdc844c1c08f5abcbf4027a433b394872957c8350f5/parts/front_fx.png",
+          "sha256": "4ce90a5dc3a766f5bb05dcdc844c1c08f5abcbf4027a433b394872957c8350f5"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_thach_long_01_prism_claw"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_pounce_claw",
+      "impact_vfx": "vfx_thach_long_01_prism_claw",
+      "hit_stop_ms": 75,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#9E6BFF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_roar_crystal"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "thach_long_rage_01",
+      "name": "Thạch Tinh Phá Giáp",
+      "type": "active_card",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/earth_thach_long_01/cards/thach_long_rage_01_art.png",
+        "sha256": "588500d9051680158bfc2edbda772c5d2006941256b1594d92e772557f7f2bbc",
+        "updated_at": "2026-12-13T16:08:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung trảo tinh thạch và tăng 16% Thủ trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "mana",
+            "to": "earth",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_thach_long_01_prism_claw",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.08 + def * 0.25",
+          "vfx": "vfx_thach_long_01_prism_claw",
+          "hit_stop_ms": 85,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_thach_long_01_prism_claw",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-a43c9ce9",
+    "last_published_r2_prefix": "bundles/pet/earth_thach_long_01/v1.0.0-a43c9ce9/",
+    "last_published_at": "2026-12-13T16:11:08.738Z"
+  }
+}

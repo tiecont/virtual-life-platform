@@ -163,6 +163,69 @@
         "type": "damage_mitigation",
         "reduction_pm": 130
       }
+    },
+    {
+      "id": "thach_long_passive_01",
+      "name": "Mầm Tinh Giáp",
+      "element": "earth",
+      "description": "Mỗi đầu lượt tự nhận thêm +14 Khiên tinh thể.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 14
+      }
+    },
+    {
+      "id": "thach_long_passive_02",
+      "name": "Lăng Kính Thạch Giáp",
+      "element": "earth",
+      "description": "Giảm trực tiếp 9% sát thương phải nhận.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "thach_long_passive_03",
+      "name": "Bất Hoại Tinh Vương",
+      "element": "earth",
+      "description": "Giảm trực tiếp 12.5% sát thương phải nhận.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 125
+      }
+    },
+    {
+      "id": "hac_viem_passive_01",
+      "name": "Xích Đao Nóng Chảy",
+      "element": "fire",
+      "description": "Khi HP từ 55% trở xuống, tăng 15% sát thương gây ra.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 550,
+        "bonus_pm": 150
+      }
+    },
+    {
+      "id": "hac_viem_passive_02",
+      "name": "Huyết Hỏa Đao Thế",
+      "element": "fire",
+      "description": "Khi HP từ 55% trở xuống, tăng 20% sát thương gây ra.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 550,
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "hac_viem_passive_03",
+      "name": "Hắc Long Huyết Diễm",
+      "element": "fire",
+      "description": "Khi HP từ 60% trở xuống, tăng 25% sát thương gây ra.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 600,
+        "bonus_pm": 250
+      }
     }
   ],
   "rage_skills": [
@@ -422,6 +485,98 @@
           "remaining_turns": 2
         },
         "target_status": null
+      }
+    },
+    {
+      "id": "thach_long_rage_01",
+      "name": "Thạch Tinh Phá Giáp",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ tung trảo tinh thạch và tăng 16% Thủ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 108,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "thach_long_rage_02",
+      "name": "Tinh Mạch Kết Tinh",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "thach_long_rage_03",
+      "name": "Đại Địa Tinh Bích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ cộng +95 Khiên và tăng 25% Thủ trong 2 lượt, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 95,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 250,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "hac_viem_rage_01",
+      "name": "Xích Viêm Đoản Trảm",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chém đoản đao lửa gây Thiêu Đốt 25‰ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 108,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 25,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "hac_viem_rage_02",
+      "name": "Viêm Nhận Hoán Kiếm",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "hac_viem_rage_03",
+      "name": "Long Đao Phá Thuẫn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
       }
     }
   ]

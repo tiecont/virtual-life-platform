@@ -1,3 +1,11 @@
+import type { ResolvedPetAssets } from '../assets/manifest-resolver'
+import {
+  CATALOG_CARDS,
+  CATALOG_PETS,
+  CATALOG_STAGES,
+  getEvolutionLineTrios,
+  type EvolutionLineTrio,
+} from '../combat/catalog'
 import type { PlayerProfile } from '../progression/adapter'
 import type { PlayerAccount, PvpRatingRecord } from '../progression/server-client'
 
@@ -9,22 +17,27 @@ export interface HubShellHandlers {
   onLogout(): void
   onReloadAssets(): void
   onToggleDevTools(): void
+  onQuickStudioDuel?(playerPetId: string, opponentPetId: string): void
+  resolvePetAssets?(petId: string): ResolvedPetAssets
 }
 
-const NAV_ITEMS: { id: HubTab; label: string }[] = [
-  { id: 'campaign', label: 'Chiến Dịch PvE (18 ải)' },
-  { id: 'pets', label: 'Kho Pet & Đội Hình' },
-  { id: 'cards', label: 'Thẻ Bài Ultimate' },
-  { id: 'orbs', label: 'Mở Tinh Cầu' },
-  { id: 'pvp', label: 'Đấu Trường PvP' },
-  { id: 'leaderboard', label: 'Bảng Xếp Hạng' },
-]
+function getNavItems(): { id: HubTab; label: string }[] {
+  return [
+    { id: 'campaign', label: `Chiến Dịch PvE (${CATALOG_STAGES.length} ải)` },
+    { id: 'pets', label: 'Kho Pet & Đội Hình' },
+    { id: 'cards', label: 'Thẻ Bài Ultimate' },
+    { id: 'orbs', label: 'Mở Tinh Cầu' },
+    { id: 'pvp', label: 'Đấu Trường PvP' },
+    { id: 'leaderboard', label: 'Bảng Xếp Hạng' },
+  ]
+}
 
 export class HubShell {
   private activeTab: HubTab = 'campaign'
   private showUpgradeModal = false
   private upgradeError = ''
   private upgrading = false
+  private studioSwapped = false
 
   constructor(
     private readonly host: HTMLElement,
@@ -126,7 +139,7 @@ export class HubShell {
       ['Hồn Hộ Vệ', String(profile.guardian_soul)],
       ['Đá Kim/Mộc/Thủy/Hỏa/Thổ', `${stones.metal}/${stones.wood}/${stones.water}/${stones.fire}/${stones.earth}`],
       ['Tinh cầu C1/C2/C3', `${orbs.tier1}/${orbs.tier2}/${orbs.tier3}`],
-      ['Pet / Thẻ', `${Object.keys(profile.owned_pets).length}/15 · ${Object.keys(profile.owned_cards ?? {}).length}/10`],
+      ['Pet / Thẻ', `${Object.keys(profile.owned_pets).length}/${CATALOG_PETS.length} · ${Object.keys(profile.owned_cards ?? {}).length}/${CATALOG_CARDS.length}`],
     ]
     for (const [label, value] of metrics) {
       const chip = document.createElement('div')
@@ -185,11 +198,62 @@ export class HubShell {
       wrap.append(form)
     }
 
+    // Quick-duel Pet Studio (3 Forms)
+    const studioPair = this.pickStudioLinePair()
+    if (studioPair && this.handlers.onQuickStudioDuel) {
+      const [first, second] = studioPair
+      const left = this.studioSwapped ? second : first
+      const right = this.studioSwapped ? first : second
+
+      const studioBar = document.createElement('div')
+      studioBar.className = 'studio-duel-bar'
+
+      const titleBox = document.createElement('div')
+      titleBox.className = 'studio-duel-title'
+      const title = document.createElement('strong')
+      title.textContent = 'Đấu Thử Pet Studio (3 Dạng)'
+      const subtitle = document.createElement('small')
+      subtitle.textContent = `${left.basic.name} (${left.lineId}) vs ${right.basic.name} (${right.lineId})`
+      titleBox.append(title, subtitle)
+
+      const btns = document.createElement('div')
+      btns.className = 'studio-duel-actions'
+      const tiers: { key: 'basic' | 's' | 'mega'; label: string }[] = [
+        { key: 'basic', label: `Dạng 1: ${left.basic.name} vs ${right.basic.name}` },
+        { key: 's', label: `Dạng 2: ${left.s.name} vs ${right.s.name}` },
+        { key: 'mega', label: `Dạng 3: ${left.mega.name} vs ${right.mega.name}` },
+      ]
+      for (const tierSpec of tiers) {
+        const btn = document.createElement('button')
+        btn.type = 'button'
+        btn.className = 'btn-primary'
+        btn.dataset.studioTier = tierSpec.key
+        btn.disabled = busy
+        btn.textContent = tierSpec.label
+        btn.onclick = () => this.handlers.onQuickStudioDuel!(left[tierSpec.key].id, right[tierSpec.key].id)
+        btns.append(btn)
+      }
+
+      const swapBtn = document.createElement('button')
+      swapBtn.type = 'button'
+      swapBtn.dataset.studioSwap = 'true'
+      swapBtn.disabled = busy
+      swapBtn.textContent = 'Đổi bên (Trái ↔ Phải)'
+      swapBtn.onclick = () => {
+        this.studioSwapped = !this.studioSwapped
+        this.render(options)
+      }
+      btns.append(swapBtn)
+
+      studioBar.append(titleBox, btns)
+      wrap.append(studioBar)
+    }
+
     // Navigation Tabs
     const nav = document.createElement('nav')
     nav.className = 'hub-nav'
     nav.setAttribute('aria-label', 'Điều hướng Sảnh chính')
-    for (const item of NAV_ITEMS) {
+    for (const item of getNavItems()) {
       const btn = document.createElement('button')
       btn.type = 'button'
       btn.dataset.hubTab = item.id
@@ -205,5 +269,15 @@ export class HubShell {
     wrap.append(nav)
 
     this.host.append(wrap)
+  }
+
+  private pickStudioLinePair(): [EvolutionLineTrio, EvolutionLineTrio] | null {
+    const trios = getEvolutionLineTrios()
+    if (trios.length < 2) return null
+    const manifestTrios = this.handlers.resolvePetAssets
+      ? trios.filter((trio) => this.handlers.resolvePetAssets!(trio.basic.id).source === 'manifest')
+      : []
+    const pool = manifestTrios.length >= 2 ? manifestTrios : trios
+    return [pool[pool.length - 2], pool[pool.length - 1]]
   }
 }

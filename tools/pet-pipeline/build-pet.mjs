@@ -113,6 +113,39 @@ export async function buildPetLocal({
     allowsWings: blueprint.pet.design_axes?.silhouette_anchor === 'winged_majesty',
   }));
 
+  // Optional additive back_aura (alpha-preserving raw, no rembg)
+  const auraKey = blueprint.rendering?.back_aura?.enabled
+    ? blueprint.rendering?.back_aura?.source?.r2_key
+    : null;
+  if (auraKey) {
+    const cachedAura = path.join(rootDir, '.asset-cache', auraKey);
+    const hasAura = await stat(cachedAura).then(() => true).catch(() => false);
+    if (hasAura) {
+      await withImageSource(cachedAura, false, async (source) => {
+        const files = await writeImageVariants(source, path.join(runtimeDir, 'back_aura'), 512);
+        runtimeFiles.push(...files.map((file) => path.basename(file)));
+      }, log);
+    }
+  }
+
+  // Optional skill card artwork (512px PNG & WebP)
+  for (const card of blueprint.skill_cards ?? []) {
+    const cardArtKey = card?.card_art?.r2_key;
+    if (!card?.id || !cardArtKey) continue;
+    const cachedCardArt = path.join(rootDir, '.asset-cache', cardArtKey);
+    const hasCardArt = await stat(cachedCardArt).then(() => true).catch(() => false);
+    if (hasCardArt) {
+      await withImageSource(cachedCardArt, false, async (source) => {
+        const files = await writeImageVariants(
+          source,
+          path.join(runtimeDir, 'cards', `${card.id}_art`),
+          512,
+        );
+        runtimeFiles.push(...files.map((file) => `cards/${path.basename(file)}`));
+      }, log);
+    }
+  }
+
   // Step 4: process-audio (-14 LUFS check/normalize + fallback)
   log(`[Step 4/7] Processing audio (-14 LUFS & element/material fallback)`);
   const ffmpegAvailable = hasBinary('ffmpeg');
@@ -138,6 +171,20 @@ export async function buildPetLocal({
 
   // Step 5: bind-choreography -> runtime_meta.json
   log(`[Step 5/7] Binding simultaneous_idle choreography -> runtime_meta.json`);
+  const skillVfx = {};
+  for (const card of blueprint.skill_cards ?? []) {
+    if (!card?.id) continue;
+    const seq = Array.isArray(card.execution_sequence) ? card.execution_sequence : [];
+    const vfxKey =
+      (typeof card.vfx === 'string' && card.vfx.trim()) ||
+      seq.map((step) => step?.vfx).find((v) => typeof v === 'string' && v.trim()) ||
+      seq.map((step) => step?.board_vfx).find((v) => typeof v === 'string' && v.trim()) ||
+      null;
+    if (vfxKey) {
+      skillVfx[card.id] = vfxKey;
+    }
+  }
+
   const runtimeMeta = {
     schema_version: blueprint.schema_version ?? '3.3.0',
     pet_id: blueprint.pet.id,
@@ -146,8 +193,11 @@ export async function buildPetLocal({
     tier: blueprint.pet.tier,
     progression_type: blueprint.pet.progression_type,
     battle_entry: 'simultaneous_idle',
+    native_facing: blueprint.rendering?.native_facing ?? 'right',
     motion_rig: blueprint.choreography.motion_rig ?? null,
     motion_preset: blueprint.choreography.motion_preset,
+    vfx_profile: blueprint.choreography?.normal_attack?.impact_vfx ?? null,
+    skill_vfx: skillVfx,
     back_aura: blueprint.rendering?.back_aura ?? { enabled: false, blend_mode: 'additive' },
     audio_fallback: {
       element: blueprint.audio?.fallback_element ?? blueprint.pet.element,

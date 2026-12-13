@@ -18,6 +18,7 @@ export interface CatalogPet {
   evolution_line: string
   evolves_from: string | null
   rig_archetype: RigArchetype
+  native_facing?: 'left' | 'right'
   vfx_profile: string
   max_hp: number
   atk: number
@@ -207,6 +208,91 @@ export const CARD_PRESENTATION: Record<string, { name: string; summary: string; 
   ember_lance: { name: 'Hỏa Thương Xuyên Giáp', summary: 'Đâm xuyên & thiêu đốt', icon: 'burn' },
   bastion_fortify: { name: 'Thổ Bích Kiên Thành', summary: 'Khiên & tăng 26% thủ', icon: 'def_up' },
   terra_cataclysm: { name: 'Bát Phương Địa Chấn', summary: 'Đánh mạnh & tăng 28% thủ', icon: 'def_up' },
+}
+
+function inferCardIcon(effect?: CatalogCardEffect, element?: Element | null): IconName {
+  if (effect) {
+    switch (effect.type) {
+      case 'guard_buff':
+        return effect.self_status.kind === 'shield_regen' || effect.self_status.kind === 'def_up'
+          ? effect.self_status.kind
+          : 'shield'
+      case 'resource_drain':
+        return 'siphon'
+      case 'gem_transform':
+        return 'elemental'
+      case 'board_surge':
+      case 'power_strike':
+        if (effect.target_status?.kind === 'burn' || effect.target_status?.kind === 'poison') {
+          return effect.target_status.kind
+        }
+        if ('self_status' in effect && effect.self_status) {
+          return effect.self_status.kind
+        }
+        return effect.type === 'board_surge' ? 'elemental' : 'sword'
+    }
+  }
+  if (element === 'fire') return 'burn'
+  if (element === 'earth') return 'def_up'
+  if (element === 'water') return 'mana'
+  if (element === 'wood') return 'poison'
+  if (element === 'metal') return 'sword'
+  return 'brand'
+}
+
+export function getCardPresentation(
+  cardOrId: string | { id: string; name?: string; description?: string; element?: Element | null; effect?: CatalogCardEffect },
+): { name: string; summary: string; icon: IconName } {
+  const id = typeof cardOrId === 'string' ? cardOrId : cardOrId.id
+  const known = CARD_PRESENTATION[id]
+  if (known) return known
+  const catalogCard = CATALOG_CARDS_BY_ID.get(id)
+  const inputObj = typeof cardOrId === 'string' ? undefined : cardOrId
+  const name = inputObj?.name ?? catalogCard?.name ?? id
+  const summary = inputObj?.description ?? catalogCard?.description ?? ''
+  const effect = inputObj?.effect ?? catalogCard?.effect
+  const element = inputObj?.element ?? catalogCard?.element ?? null
+  return { name, summary, icon: inferCardIcon(effect, element) }
+}
+
+export interface EvolutionLineTrio {
+  lineId: string
+  element: Element
+  basic: CatalogPet
+  s: CatalogPet
+  mega: CatalogPet
+}
+
+export function getEvolutionLineTrios(): EvolutionLineTrio[] {
+  const grouped = new Map<string, Partial<Record<PetTier, CatalogPet>>>()
+  for (const pet of CATALOG_PETS) {
+    const entry = grouped.get(pet.evolution_line) ?? {}
+    entry[pet.tier] = pet
+    grouped.set(pet.evolution_line, entry)
+  }
+  const trios: EvolutionLineTrio[] = []
+  for (const [lineId, entry] of grouped) {
+    if (entry.basic && entry.s && entry.mega) {
+      trios.push({
+        lineId,
+        element: entry.basic.element,
+        basic: entry.basic,
+        s: entry.s,
+        mega: entry.mega,
+      })
+    }
+  }
+  return trios
+}
+
+export function toPetVisualSpec(pet: CatalogPet) {
+  return {
+    id: pet.id,
+    element: pet.element,
+    tier: pet.tier,
+    rig_archetype: pet.rig_archetype,
+    nativeFacing: pet.native_facing,
+  }
 }
 
 export const CATALOG_PETS = petsFile.pets as readonly CatalogPet[]
