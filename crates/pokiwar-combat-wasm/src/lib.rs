@@ -6,10 +6,11 @@ use pokiwar_combat_core::{
     TurnResolution, apply_action, choose_ai_action, start_match,
 };
 use pokiwar_progression::{
-    CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome, LoadoutsFile, OrbOpenOutcome,
-    PetsFile, PlayerProfile, PlayerSquads, ProgressionCatalog, ProgressionFile, SkillsFile,
-    StageWinOutcome, build_pve_match_config, craft_card, equip_card, evolve_pet, level_up_pet,
-    open_capture_orb, record_stage_victory, unequip_card, update_squads, upgrade_card,
+    BlueprintCatalogOverlay, CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome,
+    LoadoutsFile, OrbOpenOutcome, PetsFile, PlayerProfile, PlayerSquads, ProgressionCatalog,
+    ProgressionFile, SkillsFile, StageWinOutcome, build_pve_match_config, craft_card, equip_card,
+    evolve_pet, level_up_pet, merge_blueprints_into_catalog, open_capture_orb,
+    record_stage_victory, unequip_card, update_squads, upgrade_card,
 };
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
@@ -130,6 +131,16 @@ pub fn progression_update_squads_json(
 }
 
 #[wasm_bindgen]
+pub fn progression_merge_blueprints_json(
+    catalog_json: &str,
+    blueprints_json: &str,
+    disabled_ids_json: &str,
+) -> Result<String, JsError> {
+    progression_merge_blueprints(catalog_json, blueprints_json, disabled_ids_json)
+        .map_err(to_js_error)
+}
+
+#[wasm_bindgen]
 pub fn start_match_json(seed: u64, config_json: Option<String>) -> Result<String, JsError> {
     start(seed, config_json.as_deref()).map_err(to_js_error)
 }
@@ -205,6 +216,30 @@ fn progression_new_starter(catalog_json: &str, starter_pet_id: &str) -> JsonResu
     let catalog = decode_catalog(catalog_json)?;
     let profile = PlayerProfile::new_starter(&catalog, starter_pet_id)?;
     Ok(serde_json::to_string(&profile)?)
+}
+
+fn progression_merge_blueprints(
+    catalog_json: &str,
+    blueprints_json: &str,
+    disabled_ids_json: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let released_blueprints: Vec<serde_json::Value> = if blueprints_json.trim().is_empty() {
+        Vec::new()
+    } else {
+        decode(blueprints_json)?
+    };
+    let disabled_pet_ids: Vec<String> = if disabled_ids_json.trim().is_empty() {
+        Vec::new()
+    } else {
+        decode(disabled_ids_json)?
+    };
+    let overlay = BlueprintCatalogOverlay {
+        released_blueprints,
+        disabled_pet_ids,
+    };
+    let merged = merge_blueprints_into_catalog(&catalog, &overlay)?;
+    Ok(serde_json::to_string(&merged.to_live_bundle(0))?)
 }
 
 fn progression_build_pve_match(
@@ -580,11 +615,22 @@ mod tests {
         let profile_json = progression_new_starter(&catalog_json, "fire_hac_viem_dao_01").unwrap();
         // Locked stage r1_s2 must error cleanly.
         assert!(
-            progression_build_pve_match(&catalog_json, &profile_json, "r1_s2", "fire_hac_viem_dao_01").is_err()
+            progression_build_pve_match(
+                &catalog_json,
+                &profile_json,
+                "r1_s2",
+                "fire_hac_viem_dao_01"
+            )
+            .is_err()
         );
 
-        let match_config_json =
-            progression_build_pve_match(&catalog_json, &profile_json, "r1_s1", "fire_hac_viem_dao_01").unwrap();
+        let match_config_json = progression_build_pve_match(
+            &catalog_json,
+            &profile_json,
+            "r1_s1",
+            "fire_hac_viem_dao_01",
+        )
+        .unwrap();
         let opened: serde_json::Value =
             decode(&start(42, Some(&match_config_json)).unwrap()).unwrap();
         assert!(opened["state_hash"].as_str().is_some());
@@ -620,9 +666,13 @@ mod tests {
         // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock earth_thach_long_01.
         let mut current_profile = profile_json;
         for _ in 0..3 {
-            let win_raw =
-                progression_record_victory(&catalog_json, &current_profile, "r1_s1", "fire_hac_viem_dao_01")
-                    .unwrap();
+            let win_raw = progression_record_victory(
+                &catalog_json,
+                &current_profile,
+                "r1_s1",
+                "fire_hac_viem_dao_01",
+            )
+            .unwrap();
             let parsed: serde_json::Value = decode(&win_raw).unwrap();
             current_profile = serde_json::to_string(&parsed["profile"]).unwrap();
         }
@@ -644,6 +694,80 @@ mod tests {
         assert_eq!(orb_val["profile"]["capture_orbs"]["tier1"], 2);
 
         // Cannot evolve at Lv 2 (min Lv 10).
-        assert!(progression_evolve_pet(&catalog_json, &current_profile, "fire_hac_viem_dao_01").is_err());
+        assert!(
+            progression_evolve_pet(&catalog_json, &current_profile, "fire_hac_viem_dao_01")
+                .is_err()
+        );
+
+        // Single-source blueprint synthesis inside WASM cleanly expands 6 -> 9 pets and skips 1-form drafts.
+        let blueprints_json = serde_json::json!([
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "metal_aegis_01",
+                    "name": "Ferron",
+                    "element": "metal",
+                    "tier": "common_1",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_agile" },
+                    "evolution": { "next_pet_id": "metal_aegis_02", "min_level": 10 },
+                    "base_stats": { "hp": 1210, "atk": 60, "def": 36, "speed": 100, "max_shield": 430 }
+                },
+                "choreography": { "motion_rig": "grounded_agile", "normal_attack": { "impact_vfx": "vfx_metal_01" } },
+                "skill_cards": [{ "id": "ferron_rage_01", "name": "Ferron Rage", "cost": { "mana": 0, "rage": 90 }, "cooldown_turns": 1, "description": "Rage" }]
+            },
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "metal_aegis_02",
+                    "name": "Aegiron",
+                    "element": "metal",
+                    "tier": "common_2",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_agile" },
+                    "evolution": { "next_pet_id": "metal_aegis_03", "min_level": 20 },
+                    "base_stats": { "hp": 1580, "atk": 75, "def": 46, "speed": 106, "max_shield": 520 }
+                },
+                "choreography": { "motion_rig": "grounded_agile", "normal_attack": { "impact_vfx": "vfx_metal_02" } },
+                "skill_cards": [{ "id": "aegis_steel_flash", "name": "Steel Flash", "cost": { "mana": 34, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "Ultimate" }]
+            },
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "metal_aegis_03",
+                    "name": "Chronometal",
+                    "element": "metal",
+                    "tier": "common_3",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_heavy" },
+                    "evolution": null,
+                    "base_stats": { "hp": 1990, "atk": 94, "def": 58, "speed": 114, "max_shield": 620 }
+                },
+                "choreography": { "motion_rig": "grounded_heavy", "normal_attack": { "impact_vfx": "vfx_metal_03" } },
+                "skill_cards": [{ "id": "chrono_blade_storm", "name": "Chrono Storm", "cost": { "mana": 38, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "Mega" }]
+            },
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "water_draft_01",
+                    "name": "Drafty",
+                    "element": "water",
+                    "tier": "common_1",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_small" },
+                    "evolution": null,
+                    "base_stats": { "hp": 1200, "atk": 55, "def": 35 }
+                }
+            }
+        ])
+        .to_string();
+        let merged_json =
+            progression_merge_blueprints(&catalog_json, &blueprints_json, "[]").unwrap();
+        let merged_val: serde_json::Value = decode(&merged_json).unwrap();
+        assert_eq!(merged_val["pets_file"]["pets"].as_array().unwrap().len(), 9);
+        assert_eq!(
+            merged_val["cards_file"]["cards"].as_array().unwrap().len(),
+            6
+        );
     }
 }

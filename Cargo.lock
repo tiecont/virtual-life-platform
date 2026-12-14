@@ -1408,6 +1408,7 @@ name = "pokiwar-balance-sim"
 version = "0.1.0"
 dependencies = [
  "pokiwar-combat-core",
+ "pokiwar-progression",
  "serde",
  "serde_json",
 ]

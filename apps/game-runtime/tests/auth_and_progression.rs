@@ -242,7 +242,10 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(sq["outcome"]["squads"]["pvp_1v1"][0], "fire_hac_viem_dao_01");
+    assert_eq!(
+        sq["outcome"]["squads"]["pvp_1v1"][0],
+        "fire_hac_viem_dao_01"
+    );
 
     // Start PvE match r1_s1.
     let (status, started) = send_json(
@@ -362,7 +365,13 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             "metal_aegis_01",
             "Ferron",
             "v1.0.0",
-            make_bp("metal_aegis_01", "Ferron", Some("metal_aegis_02"), (1210, 60, 36), ("ferron_rage_01", 0, 90)),
+            make_bp(
+                "metal_aegis_01",
+                "Ferron",
+                Some("metal_aegis_02"),
+                (1210, 60, 36),
+                ("ferron_rage_01", 0, 90),
+            ),
             "released",
         )
         .await
@@ -373,7 +382,13 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             "metal_aegis_02",
             "Aegiron",
             "v1.0.0",
-            make_bp("metal_aegis_02", "Aegiron", Some("metal_aegis_03"), (1580, 75, 46), ("aegis_steel_flash", 34, 0)),
+            make_bp(
+                "metal_aegis_02",
+                "Aegiron",
+                Some("metal_aegis_03"),
+                (1580, 75, 46),
+                ("aegis_steel_flash", 34, 0),
+            ),
             "released",
         )
         .await
@@ -384,7 +399,13 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             "metal_aegis_03",
             "Chronometal",
             "v1.0.0",
-            make_bp("metal_aegis_03", "Chronometal", None, (1990, 94, 58), ("chrono_blade_storm", 38, 0)),
+            make_bp(
+                "metal_aegis_03",
+                "Chronometal",
+                None,
+                (1990, 94, 58),
+                ("chrono_blade_storm", 38, 0),
+            ),
             "released",
         )
         .await
@@ -396,18 +417,37 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             "water_draft_01",
             "Drafty",
             "v0.1.0",
-            make_bp("water_draft_01", "Drafty", None, (1200, 55, 35), ("draft_rage", 0, 90)),
+            make_bp(
+                "water_draft_01",
+                "Drafty",
+                None,
+                (1200, 55, 35),
+                ("draft_rage", 0, 90),
+            ),
             "released",
         )
         .await
         .unwrap();
 
-    let (status, cat_res) = send_json(&app, Method::GET, "/api/pokiwar/v1/catalog", None, None).await;
+    let (status, cat_res) =
+        send_json(&app, Method::GET, "/api/pokiwar/v1/catalog", None, None).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(cat_res["unchanged"], false);
     assert_eq!(cat_res["catalog_version"], 4);
-    assert_eq!(cat_res["bundle"]["pets_file"]["pets"].as_array().unwrap().len(), 9);
-    assert_eq!(cat_res["bundle"]["cards_file"]["cards"].as_array().unwrap().len(), 6);
+    assert_eq!(
+        cat_res["bundle"]["pets_file"]["pets"]
+            .as_array()
+            .unwrap()
+            .len(),
+        9
+    );
+    assert_eq!(
+        cat_res["bundle"]["cards_file"]["cards"]
+            .as_array()
+            .unwrap()
+            .len(),
+        6
+    );
 
     let (status_same, same_res) = send_json(
         &app,

@@ -1,0 +1,446 @@
+import type { AssetManifestResolver } from '../assets/manifest-resolver'
+import {
+  CATALOG_PETS,
+  CATALOG_PETS_BY_ID,
+  getCardPresentation,
+  getDefaultStarterPetId,
+  getPet,
+} from '../combat/catalog'
+import {
+  formatOrbOutcome,
+  type PlayerProfile,
+  type ProfileStore,
+  type WasmProgressionAdapter,
+} from '../progression/adapter'
+import type {
+  PlayerAccount,
+  PvpRatingRecord,
+  ServerProgressionClient,
+} from '../progression/server-client'
+import type { PvpWebSocketClient } from '../pvp/pvp-client'
+import { AuthScreen } from '../ui/auth-screen'
+import { CardsPanel } from '../ui/cards-panel'
+import { HubShell, type HubTab } from '../ui/hub-shell'
+import { LeaderboardPanel } from '../ui/leaderboard-panel'
+import { OrbsPanel } from '../ui/orbs-panel'
+import { PetsSquadPanel } from '../ui/pets-squad-panel'
+import { PvePanel } from '../ui/pve-panel'
+import { PvpPanel } from '../ui/pvp-panel'
+import type { BattleRuntime } from './battle-runtime'
+import { readSeedInput, type AppState, type ScreenMode } from './state'
+import type { AppDomRefs } from './template'
+
+export interface HubControllerDeps {
+  refs: AppDomRefs
+  state: AppState
+  assetResolver: AssetManifestResolver
+  progression: WasmProgressionAdapter
+  profileStore: ProfileStore
+  serverClient: ServerProgressionClient
+  getPvpWsClient: () => PvpWebSocketClient
+  ensureBattleRuntime: () => Promise<BattleRuntime>
+  getBattleRuntimeIfLoaded: () => BattleRuntime | null
+  syncLiveCatalog: () => Promise<boolean>
+  onShowScreen: (mode: ScreenMode) => void
+  onShowError: (reason: unknown) => void
+  onSetHubNotice: (message: string) => void
+}
+
+export function createHubController(deps: HubControllerDeps) {
+  const { refs, state, assetResolver, progression, profileStore, serverClient } = deps
+
+  function currentPlayerId(): string | null {
+    return state.account?.player_id ?? serverClient.getSavedPlayerId()
+  }
+
+  async function ensureLocalProfile(): Promise<PlayerProfile> {
+    if (state.pveProfile) return state.pveProfile
+    const saved = profileStore.load()
+    const ownedIds = saved ? Object.keys(saved.owned_pets) : []
+    if (saved && ownedIds.length > 0 && ownedIds.every((id) => CATALOG_PETS_BY_ID.has(id))) {
+      return saved
+    }
+    const starter = await progression.newStarter(getDefaultStarterPetId())
+    profileStore.save(starter)
+    return starter
+  }
+
+  async function mutateProfile<T>(
+    fn: () => Promise<{ profile: PlayerProfile; outcome: T }>,
+    formatNotice: (res: { profile: PlayerProfile; outcome: T }) => string,
+  ): Promise<void> {
+    try {
+      const res = await fn()
+      state.pveProfile = res.profile
+      profileStore.save(res.profile)
+      deps.onSetHubNotice(formatNotice(res))
+      renderHub()
+    } catch (err) {
+      deps.onShowError(err)
+    }
+  }
+
+  async function selectActivePet(petId: string): Promise<void> {
+    if (!state.pveProfile || !state.pveProfile.owned_pets[petId]) return
+    const playerId = currentPlayerId()
+    if (state.backendMode === 'server' && playerId) {
+      const res = await serverClient.setActivePet(playerId, petId)
+      state.pveProfile = res.profile
+    } else {
+      state.pveProfile = { ...state.pveProfile, active_pet_id: petId }
+    }
+    profileStore.save(state.pveProfile)
+    deps.onSetHubNotice(`Đã chọn ${getPet(petId).name} làm Pet xuất trận PvE.`)
+    renderHub()
+  }
+
+  async function handleAuthenticated(
+    nextAccount: PlayerAccount,
+    nextProfile: PlayerProfile,
+    nextRating: PvpRatingRecord,
+  ): Promise<void> {
+    state.backendMode = 'server'
+    state.account = nextAccount
+    state.pveProfile = nextProfile
+    state.pvpRating = nextRating
+    profileStore.save(nextProfile)
+    const wsUrl = serverClient.getWebSocketUrl()
+    if (wsUrl) deps.getPvpWsClient().connect(wsUrl)
+    deps.onShowScreen('hub')
+  }
+
+  async function refresh5v5Targets(): Promise<void> {
+    if (state.backendMode !== 'server') return
+    try {
+      const res = await serverClient.get5v5Targets()
+      pvpPanel.set5v5Targets(res.targets)
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'pvp') {
+        renderHub()
+      }
+    } catch (err) {
+      deps.onShowError(err)
+    }
+  }
+
+  async function refreshLeaderboard(): Promise<void> {
+    if (state.backendMode !== 'server') return
+    leaderboardPanel.setLoading(true)
+    if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'leaderboard') {
+      renderHub()
+    }
+    try {
+      const mode = leaderboardPanel.getMode()
+      const playerId = currentPlayerId()
+      const [lb, hist] = await Promise.all([
+        serverClient.getLeaderboard(mode),
+        playerId ? serverClient.getPvpHistory(playerId) : Promise.resolve({ player_id: '', matches: [] }),
+      ])
+      leaderboardPanel.setData(lb.entries, hist.matches)
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'leaderboard') {
+        renderHub()
+      }
+    } catch (err) {
+      leaderboardPanel.setLoading(false)
+      deps.onShowError(err)
+    }
+  }
+
+  const authScreen = new AuthScreen(refs.authMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    async onLogin(username, password) {
+      authScreen.setBusy(true)
+      try {
+        const res = await serverClient.login(username, password)
+        await handleAuthenticated(res.account, res.profile, res.rating)
+      } catch (err) {
+        authScreen.setError(err instanceof Error ? err.message : String(err))
+      }
+    },
+    async onRegister(username, password, displayName, starterPetId) {
+      authScreen.setBusy(true)
+      try {
+        const res = await serverClient.register(username, password, starterPetId, displayName)
+        await handleAuthenticated(res.account, res.profile, res.rating)
+      } catch (err) {
+        authScreen.setError(err instanceof Error ? err.message : String(err))
+      }
+    },
+    async onGuest(starterPetId, displayName) {
+      authScreen.setBusy(true)
+      try {
+        const res = await serverClient.guestLogin(starterPetId, displayName || undefined)
+        await handleAuthenticated(res.account, res.profile, res.rating)
+      } catch (err) {
+        authScreen.setError(err instanceof Error ? err.message : String(err))
+      }
+    },
+    onPlayOffline() {
+      state.backendMode = 'local'
+      state.account = null
+      state.pvpRating = null
+      void ensureLocalProfile()
+        .then((prof) => {
+          state.pveProfile = prof
+          deps.onShowScreen('hub')
+        })
+        .catch(deps.onShowError)
+    },
+  })
+
+  const hubShell = new HubShell(refs.hubHeaderMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    onQuickStudioDuel(playerPetId, opponentPetId) {
+      void deps
+        .ensureBattleRuntime()
+        .then((runtime) => runtime.startSandbox(playerPetId, opponentPetId))
+        .catch(deps.onShowError)
+    },
+    onSelectTab(tab: HubTab) {
+      deps.onSetHubNotice('')
+      if (tab === 'pvp' && state.backendMode === 'server') {
+        void refresh5v5Targets()
+      }
+      if (tab === 'leaderboard' && state.backendMode === 'server') {
+        void refreshLeaderboard()
+      }
+      renderHub()
+    },
+    async onUpgradeGuest(username, password, displayName) {
+      const res = await serverClient.upgradeGuest(username, password, displayName)
+      state.account = res.account
+      state.pveProfile = res.profile
+      state.pvpRating = res.rating
+      profileStore.save(res.profile)
+      deps.onSetHubNotice(`Đã liên kết tài khoản @${res.account.username}!`)
+      renderHub()
+    },
+    onLogout() {
+      deps.getPvpWsClient().disconnect()
+      serverClient.logout()
+      state.account = null
+      state.pveProfile = null
+      state.pvpRating = null
+      state.activePvpMatch = null
+      state.activePveMatch = null
+      deps.onSetHubNotice('')
+      deps.onShowScreen('auth')
+      void serverClient.checkHealth().then((h) => authScreen.setServerReachable(Boolean(h)))
+    },
+    onReloadAssets() {
+      void assetResolver
+        .reload()
+        .then(async (summary) => {
+          await deps.syncLiveCatalog()
+          const runtime = deps.getBattleRuntimeIfLoaded()
+          if (runtime) {
+            await runtime.reloadAssets()
+          }
+          deps.onSetHubNotice(
+            `Đã tải lại Asset (${summary.sourceLabel}, ${summary.realPetCount} Pet thật, Catalog ${CATALOG_PETS.length} Pet).`,
+          )
+          renderHub()
+        })
+        .catch(deps.onShowError)
+    },
+    onToggleDevTools() {
+      state.devToolsOpen = !state.devToolsOpen
+      if (state.devToolsOpen) {
+        void deps.ensureBattleRuntime().catch(deps.onShowError)
+      }
+      deps.onShowScreen(state.screenMode)
+    },
+  })
+
+  const pvePanel = new PvePanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    onStartStage(stageId) {
+      void deps
+        .ensureBattleRuntime()
+        .then((runtime) => runtime.startPve(stageId))
+        .catch(deps.onShowError)
+    },
+    onSelectActivePet(petId) {
+      void selectActivePet(petId).catch(deps.onShowError)
+    },
+  })
+
+  const petsSquadPanel = new PetsSquadPanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    onSelectActivePet(petId) {
+      void selectActivePet(petId).catch(deps.onShowError)
+    },
+    onLevelUpPet(petId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.levelUpPet(playerId, petId)
+            : progression.levelUpPet(state.pveProfile!, petId),
+        ({ outcome }) => `${getPet(petId).name} đã lên Lv ${outcome.new_level}!`,
+      )
+    },
+    onEvolvePet(petId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.evolvePet(playerId, petId)
+            : progression.evolvePet(state.pveProfile!, petId),
+        ({ outcome }) =>
+          `Tiến hóa thành công: ${getPet(outcome.from_pet_id).name} → ${getPet(outcome.to_pet_id).name} (giữ Lv ${outcome.level_preserved})!`,
+      )
+    },
+    onSaveSquads(squads) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.updateSquads(playerId, squads)
+            : progression.updateSquads(state.pveProfile!, squads),
+        () => 'Đã lưu đội hình PvE / PvP!',
+      )
+    },
+  })
+
+  const cardsPanel = new CardsPanel(refs.hubPanelMount, {
+    onEquipCard(petId, cardId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.equipCard(playerId, petId, cardId)
+            : progression.equipCard(state.pveProfile!, petId, cardId),
+        () => `Đã lắp thẻ cho ${getPet(petId).name}.`,
+      )
+    },
+    onUnequipCard(petId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.unequipCard(playerId, petId)
+            : progression.unequipCard(state.pveProfile!, petId),
+        () => `Đã tháo thẻ khỏi ${getPet(petId).name}.`,
+      )
+    },
+    onUpgradeCard(cardId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.upgradeCard(playerId, cardId)
+            : progression.upgradeCard(state.pveProfile!, cardId),
+        ({ outcome }) => `Đã nâng cấp thẻ lên Lv ${outcome.new_level}!`,
+      )
+    },
+    onCraftCard(cardId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.craftCard(playerId, cardId)
+            : progression.craftCard(state.pveProfile!, cardId),
+        () => `Đã chế tạo thẻ ${getCardPresentation(cardId).name}!`,
+      )
+    },
+  })
+
+  const orbsPanel = new OrbsPanel(refs.hubPanelMount, {
+    onOpenOrb(tier, count) {
+      if (!state.pveProfile) return
+      const playerId = currentPlayerId()
+      if (count > 1 && state.backendMode === 'server' && playerId) {
+        void mutateProfile(
+          () => serverClient.openOrbsBatch(playerId, tier, count),
+          ({ outcome }) => {
+            for (const item of outcome.results) {
+              orbsPanel.pushLog(`Tinh cầu C${tier}: ${formatOrbOutcome(item)}`)
+            }
+            return `Đã mở ${outcome.count} Tinh cầu C${tier}!`
+          },
+        )
+        return
+      }
+      void mutateProfile(
+        async () => {
+          if (state.backendMode === 'server' && playerId) {
+            return serverClient.openOrb(playerId, tier)
+          }
+          return progression.openOrb(state.pveProfile!, tier, readSeedInput(refs.seed))
+        },
+        ({ outcome }) => {
+          const text = formatOrbOutcome(outcome)
+          orbsPanel.pushLog(`Tinh cầu C${tier}: ${text}`)
+          return `Mở Tinh cầu C${tier}: ${text}`
+        },
+      )
+    },
+  })
+
+  const pvpPanel = new PvpPanel(refs.hubPanelMount, {
+    onJoinQueue(opts) {
+      deps.onSetHubNotice('')
+      deps.getPvpWsClient().joinQueue(opts)
+    },
+    onLeaveQueue() {
+      deps.getPvpWsClient().leaveQueue()
+    },
+    onRefreshTargets() {
+      void refresh5v5Targets()
+    },
+    onOpenSquadTab() {
+      hubShell.setActiveTab('pets')
+      renderHub()
+    },
+  })
+
+  const leaderboardPanel = new LeaderboardPanel(refs.hubPanelMount, {
+    onSelectMode() {
+      void refreshLeaderboard()
+    },
+    onRefresh() {
+      void refreshLeaderboard()
+    },
+  })
+
+  function renderHub(): void {
+    if (!state.pveProfile) return
+    const busy = deps.getBattleRuntimeIfLoaded()?.isBusy() ?? false
+    hubShell.render({
+      account: state.account,
+      profile: state.pveProfile,
+      rating: state.pvpRating,
+      backendMode: state.backendMode,
+      devToolsOpen: state.devToolsOpen,
+      busy,
+    })
+    const tab = hubShell.getActiveTab()
+    if (tab === 'campaign') {
+      pvePanel.render(state.pveProfile, busy, state.activePveMatch?.stageId ?? null)
+    } else if (tab === 'pets') {
+      petsSquadPanel.render(state.pveProfile, busy)
+    } else if (tab === 'cards') {
+      cardsPanel.render(state.pveProfile, busy)
+    } else if (tab === 'orbs') {
+      orbsPanel.render(state.pveProfile, busy)
+    } else if (tab === 'pvp') {
+      pvpPanel.render(state.pveProfile, state.pvpRating, busy, state.backendMode === 'server')
+    } else {
+      leaderboardPanel.render(currentPlayerId(), state.backendMode === 'server')
+    }
+  }
+
+  function refreshCatalogBoundViews(): void {
+    if (state.screenMode === 'auth') authScreen.render()
+    if (state.screenMode === 'hub') renderHub()
+  }
+
+  return {
+    authScreen,
+    hubShell,
+    pvpPanel,
+    renderHub,
+    handleAuthenticated,
+    refreshCatalogBoundViews,
+  }
+}

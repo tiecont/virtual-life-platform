@@ -1,122 +1,26 @@
 use std::{
-    collections::HashMap,
     sync::{
         Arc,
         atomic::{AtomicU64, Ordering},
     },
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    time::{SystemTime, UNIX_EPOCH},
 };
 
 use aetheria_pet_arena::{
-    DEFAULT_ELO_RATING, DEFAULT_K_FACTOR, EloOutcome, PvpMode, TeamBattleSession, TeamEndReason,
-    TeamMemberSpec, TeamTurnOutput, calculate_elo, pvp_rewards,
+    DEFAULT_ELO_RATING, PvpMode, TeamBattleSession, TeamEndReason, TeamMemberSpec,
 };
 use pokiwar_combat_core::{CombatAction, Side};
-use pokiwar_progression::{PlayerProfile, ProgressionCatalog, SplitMix64, resolve_pet_combat_unit};
+use pokiwar_progression::SplitMix64;
+
+pub use super::room::PvpConfig;
+use super::room::{ConnectionEntry, Participant, PvpInner, PvpRoom, QueueTicket};
+use super::roster::{build_bot_roster, resolve_player_roster, side_index};
 use tokio::sync::{Mutex, Notify, mpsc};
 use uuid::Uuid;
 
-use crate::{
-    error::RuntimeError,
-    features::{
-        persistence::{PokiwarStore, PvpMatchRecord},
-        pvp::protocol::{OpponentMeta, ServerWsMessage},
-        runtime::LiveCatalogHandle,
-    },
+use crate::features::{
+    persistence::PokiwarStore, pvp::protocol::ServerWsMessage, runtime::LiveCatalogHandle,
 };
-
-#[derive(Clone, Copy, Debug)]
-pub struct PvpConfig {
-    pub turn_timeout: Duration,
-    pub reconnect_grace: Duration,
-    pub bot_think_delay: Duration,
-}
-
-impl Default for PvpConfig {
-    fn default() -> Self {
-        Self {
-            turn_timeout: Duration::from_secs(30),
-            reconnect_grace: Duration::from_secs(45),
-            bot_think_delay: Duration::from_millis(350),
-        }
-    }
-}
-
-#[derive(Clone)]
-struct ConnectionEntry {
-    conn_id: Uuid,
-    tx: mpsc::UnboundedSender<ServerWsMessage>,
-}
-
-#[derive(Clone)]
-struct QueueTicket {
-    player_id: String,
-    display_name: String,
-    rating: i32,
-    mode: PvpMode,
-    room_code: Option<String>,
-    roster: Vec<TeamMemberSpec>,
-}
-
-#[derive(Clone)]
-struct Participant {
-    player_id: String,
-    display_name: String,
-    rating_before: i32,
-    is_bot: bool,
-    connected: bool,
-    disconnected_at: Option<tokio::time::Instant>,
-    consecutive_timeouts: u8,
-}
-
-struct PvpRoom {
-    match_id: Uuid,
-    mode: PvpMode,
-    session: TeamBattleSession,
-    participants: [Participant; 2],
-    turn_deadline: tokio::time::Instant,
-    turn_deadline_ms: u64,
-    notify: Arc<Notify>,
-    finalizing: bool,
-}
-
-impl PvpRoom {
-    fn side_for_player(&self, player_id: &str) -> Option<Side> {
-        if !self.participants[0].is_bot && self.participants[0].player_id == player_id {
-            Some(Side::Player)
-        } else if !self.participants[1].is_bot && self.participants[1].player_id == player_id {
-            Some(Side::Opponent)
-        } else {
-            None
-        }
-    }
-
-    fn opponent_meta_for(&self, viewer: Side) -> OpponentMeta {
-        let other = &self.participants[side_index(viewer.other())];
-        OpponentMeta {
-            player_id: other.player_id.clone(),
-            display_name: other.display_name.clone(),
-            rating: other.rating_before,
-            is_bot: other.is_bot,
-        }
-    }
-
-    fn is_bot_turn(&self) -> bool {
-        if self.finalizing || self.session.finished().is_some() {
-            return false;
-        }
-        let active_idx = side_index(self.session.active_side());
-        self.participants[active_idx].is_bot
-    }
-}
-
-#[derive(Default)]
-struct PvpInner {
-    connections: HashMap<String, ConnectionEntry>,
-    queue: Vec<QueueTicket>,
-    rooms: HashMap<Uuid, PvpRoom>,
-    player_active_match: HashMap<String, Uuid>,
-}
 
 #[derive(Clone)]
 pub struct PvpManager {
@@ -553,50 +457,49 @@ impl PvpManager {
 
         let (turn_deadline, turn_deadline_ms) = self.next_deadline();
         let notify = Arc::new(Notify::new());
+        let turn_timeout_secs = self.config.turn_timeout.as_secs().max(1);
 
-        let left_msg = if !left.is_bot {
-            Some((
+        let left_meta = super::roster::BroadcastParticipant {
+            player_id: &left.player_id,
+            display_name: &left.display_name,
+            rating_before: left.rating_before,
+            is_bot: left.is_bot,
+        };
+        let right_meta = super::roster::BroadcastParticipant {
+            player_id: &right.player_id,
+            display_name: &right.display_name,
+            rating_before: right.rating_before,
+            is_bot: right.is_bot,
+        };
+
+        let left_msg = (!left.is_bot).then(|| {
+            (
                 left.player_id.clone(),
-                ServerWsMessage::MatchFound {
+                super::roster::build_match_found_message(
                     match_id,
                     mode,
-                    your_side: Side::Player,
-                    opponent: OpponentMeta {
-                        player_id: right.player_id.clone(),
-                        display_name: right.display_name.clone(),
-                        rating: right.rating_before,
-                        is_bot: right.is_bot,
-                    },
-                    turn_timeout_secs: self.config.turn_timeout.as_secs().max(1),
+                    Side::Player,
+                    &right_meta,
+                    turn_timeout_secs,
                     turn_deadline_ms,
-                    battle: session.build_view(Side::Player),
-                },
-            ))
-        } else {
-            None
-        };
-
-        let right_msg = if !right.is_bot {
-            Some((
+                    &session,
+                ),
+            )
+        });
+        let right_msg = (!right.is_bot).then(|| {
+            (
                 right.player_id.clone(),
-                ServerWsMessage::MatchFound {
+                super::roster::build_match_found_message(
                     match_id,
                     mode,
-                    your_side: Side::Opponent,
-                    opponent: OpponentMeta {
-                        player_id: left.player_id.clone(),
-                        display_name: left.display_name.clone(),
-                        rating: left.rating_before,
-                        is_bot: left.is_bot,
-                    },
-                    turn_timeout_secs: self.config.turn_timeout.as_secs().max(1),
+                    Side::Opponent,
+                    &left_meta,
+                    turn_timeout_secs,
                     turn_deadline_ms,
-                    battle: session.build_view(Side::Opponent),
-                },
-            ))
-        } else {
-            None
-        };
+                    &session,
+                ),
+            )
+        });
 
         {
             let mut guard = self.inner.lock().await;
@@ -731,16 +634,8 @@ impl PvpManager {
             };
             match room.session.apply_action(actor, action) {
                 Ok(out) => {
-                    room.participants[side_index(actor)].consecutive_timeouts = 0;
-                    let (deadline, deadline_ms) = self.next_deadline();
-                    room.turn_deadline = deadline;
-                    room.turn_deadline_ms = deadline_ms;
-                    let finished = out.finished.is_some();
-                    if finished {
-                        room.finalizing = true;
-                    }
-                    room.notify.notify_one();
-                    result = Ok((build_turn_broadcasts(room, out, deadline_ms), finished));
+                    room.participants[super::roster::side_index(actor)].consecutive_timeouts = 0;
+                    result = Ok(self.commit_room_turn(room, out));
                 }
                 Err(err) => {
                     result = Err(err.to_string());
@@ -802,17 +697,7 @@ impl PvpManager {
             let active = room.session.active_side();
             let action = room.session.choose_timeout_action();
             match room.session.apply_action(active, action) {
-                Ok(out) => {
-                    let (deadline, deadline_ms) = self.next_deadline();
-                    room.turn_deadline = deadline;
-                    room.turn_deadline_ms = deadline_ms;
-                    let finished = out.finished.is_some();
-                    if finished {
-                        room.finalizing = true;
-                    }
-                    room.notify.notify_one();
-                    Some((build_turn_broadcasts(room, out, deadline_ms), finished))
-                }
+                Ok(out) => Some(self.commit_room_turn(room, out)),
                 Err(_) => None,
             }
         };
@@ -857,15 +742,9 @@ impl PvpManager {
             } else {
                 let action = room.session.choose_timeout_action();
                 if let Ok(out) = room.session.apply_action(active, action) {
-                    let (deadline, deadline_ms) = self.next_deadline();
-                    room.turn_deadline = deadline;
-                    room.turn_deadline_ms = deadline_ms;
-                    should_finalize = out.finished.is_some();
-                    if should_finalize {
-                        room.finalizing = true;
-                    }
-                    room.notify.notify_one();
-                    broadcasts = build_turn_broadcasts(room, out, deadline_ms);
+                    let (turn_msgs, finished) = self.commit_room_turn(room, out);
+                    should_finalize = finished;
+                    broadcasts = turn_msgs;
                 }
             }
         }
@@ -914,6 +793,41 @@ impl PvpManager {
         }
     }
 
+    fn commit_room_turn(
+        &self,
+        room: &mut PvpRoom,
+        out: aetheria_pet_arena::TeamTurnOutput,
+    ) -> (Vec<(String, ServerWsMessage)>, bool) {
+        let (deadline, deadline_ms) = self.next_deadline();
+        room.turn_deadline = deadline;
+        room.turn_deadline_ms = deadline_ms;
+        let finished = out.finished.is_some();
+        if finished {
+            room.finalizing = true;
+        }
+        room.notify.notify_one();
+        let slots = [
+            (
+                room.participants[0].player_id.as_str(),
+                room.participants[0].is_bot,
+            ),
+            (
+                room.participants[1].player_id.as_str(),
+                room.participants[1].is_bot,
+            ),
+        ];
+        (
+            super::roster::build_turn_broadcasts(
+                room.match_id,
+                slots,
+                &room.session,
+                out,
+                deadline_ms,
+            ),
+            finished,
+        )
+    }
+
     async fn finalize_room(&self, match_id: Uuid) {
         let extracted = {
             let mut guard = self.inner.lock().await;
@@ -928,106 +842,29 @@ impl PvpManager {
             room
         };
 
-        let Some(finished) = extracted.session.finished() else {
-            return;
-        };
-        let p0 = &extracted.participants[0];
-        let p1 = &extracted.participants[1];
-        let winner_id = finished
-            .winner
-            .map(|side| extracted.participants[side_index(side)].player_id.clone());
-
-        let outcome = match finished.winner {
-            Some(Side::Player) => EloOutcome::PlayerAWins,
-            Some(Side::Opponent) => EloOutcome::PlayerBWins,
-            None => EloOutcome::Draw,
-        };
-        let elo = calculate_elo(
-            p0.rating_before,
-            p1.rating_before,
-            outcome,
-            DEFAULT_K_FACTOR,
-        );
-        let rewards = pvp_rewards(extracted.mode);
-        let (beri_a, beri_b) = match finished.winner {
-            Some(Side::Player) => (rewards.winner_beri, rewards.loser_beri),
-            Some(Side::Opponent) => (rewards.loser_beri, rewards.winner_beri),
-            None => (rewards.draw_beri, rewards.draw_beri),
-        };
-
-        let is_pvp_human_a = !p0.is_bot;
-        // In 5v5 async defense challenge (mode == 5v5 && p1.is_bot && p1 is a real account id, not "bot_*"),
-        // also update defender's 5v5 ELO!
-        let p1_is_real_account = !p1.player_id.starts_with("bot_");
-
-        let record = PvpMatchRecord {
-            match_id,
-            mode: extracted.mode,
-            player_a_id: p0.player_id.clone(),
-            player_b_id: p1.player_id.clone(),
-            winner_id: winner_id.clone(),
-            end_reason: serde_json::to_value(finished.reason)
-                .ok()
-                .and_then(|v| v.as_str().map(ToOwned::to_owned))
-                .unwrap_or_else(|| "team_knockout".to_string()),
-            rating_delta_a: elo.delta_a,
-            rating_delta_b: if p1_is_real_account { elo.delta_b } else { 0 },
-            turns_played: extracted.session.total_turns(),
-            final_state_hash: extracted.session.state_hash(),
-        };
-
-        let _ = self
-            .store
-            .record_pvp_match_result(
-                record,
-                is_pvp_human_a.then_some(elo.rating_a_after),
-                p1_is_real_account.then_some(elo.rating_b_after),
-                if is_pvp_human_a { beri_a } else { 0 },
-                if !p1.is_bot { beri_b } else { 0 },
-            )
-            .await;
-
-        if !p0.is_bot
-            && let Ok(profile) = self.store.get_profile(&p0.player_id).await
-        {
-            self.send_to_player(
-                &p0.player_id,
-                ServerWsMessage::MatchEnded {
-                    match_id,
-                    mode: extracted.mode,
-                    winner_side: finished.winner,
-                    winner_id: winner_id.clone(),
-                    reason: finished.reason,
-                    rating_before: p0.rating_before,
-                    rating_after: elo.rating_a_after,
-                    rating_delta: elo.delta_a,
-                    beri_reward: beri_a,
-                    profile,
-                    battle: extracted.session.build_view(Side::Player),
-                },
-            )
-            .await;
-        }
-        if !p1.is_bot
-            && let Ok(profile) = self.store.get_profile(&p1.player_id).await
-        {
-            self.send_to_player(
-                &p1.player_id,
-                ServerWsMessage::MatchEnded {
-                    match_id,
-                    mode: extracted.mode,
-                    winner_side: finished.winner,
-                    winner_id,
-                    reason: finished.reason,
-                    rating_before: p1.rating_before,
-                    rating_after: elo.rating_b_after,
-                    rating_delta: elo.delta_b,
-                    beri_reward: beri_b,
-                    profile,
-                    battle: extracted.session.build_view(Side::Opponent),
-                },
-            )
-            .await;
+        let [p0, p1] = extracted.participants;
+        let summaries = [
+            super::settlement::SettlementParticipant {
+                player_id: p0.player_id,
+                rating_before: p0.rating_before,
+                is_bot: p0.is_bot,
+            },
+            super::settlement::SettlementParticipant {
+                player_id: p1.player_id,
+                rating_before: p1.rating_before,
+                is_bot: p1.is_bot,
+            },
+        ];
+        let messages = super::settlement::settle_pvp_match(
+            self.store.as_ref(),
+            extracted.match_id,
+            extracted.mode,
+            &extracted.session,
+            summaries,
+        )
+        .await;
+        for (pid, msg) in messages {
+            self.send_to_player(&pid, msg).await;
         }
     }
 
@@ -1063,133 +900,5 @@ impl PvpManager {
             room.finalizing = true;
             room.notify.notify_waiters();
         }
-    }
-}
-
-fn build_turn_broadcasts(
-    room: &PvpRoom,
-    out: TeamTurnOutput,
-    turn_deadline_ms: u64,
-) -> Vec<(String, ServerWsMessage)> {
-    let mut messages = Vec::with_capacity(2);
-    for (idx, side) in [(0usize, Side::Player), (1usize, Side::Opponent)] {
-        let p = &room.participants[idx];
-        if !p.is_bot {
-            messages.push((
-                p.player_id.clone(),
-                ServerWsMessage::TurnResolved {
-                    match_id: room.match_id,
-                    events: out.events.clone(),
-                    switches: out.switches.clone(),
-                    turn_deadline_ms,
-                    battle: room.session.build_view(side),
-                },
-            ));
-        }
-    }
-    messages
-}
-
-fn resolve_player_roster(
-    catalog: &ProgressionCatalog,
-    profile: &PlayerProfile,
-    mode: PvpMode,
-    is_defense: bool,
-) -> Result<Vec<TeamMemberSpec>, RuntimeError> {
-    let configured = match (mode, is_defense) {
-        (PvpMode::Solo1v1, _) => &profile.squads.pvp_1v1,
-        (PvpMode::Free3v3, _) => &profile.squads.pvp_3v3,
-        (PvpMode::Domain5v5, false) => &profile.squads.pvp_5v5_attack,
-        (PvpMode::Domain5v5, true) => &profile.squads.pvp_5v5_defense,
-    };
-    let mut pet_ids: Vec<String> = configured
-        .iter()
-        .filter(|id| profile.owned_pets.contains_key(*id))
-        .take(mode.max_team_size())
-        .cloned()
-        .collect();
-
-    if pet_ids.is_empty() {
-        if let Some(active) = &profile.active_pet_id
-            && profile.owned_pets.contains_key(active)
-        {
-            pet_ids.push(active.clone());
-        }
-        for key in profile.owned_pets.keys() {
-            if pet_ids.len() >= mode.max_team_size() {
-                break;
-            }
-            if !pet_ids.contains(key) {
-                pet_ids.push(key.clone());
-            }
-        }
-    }
-    if pet_ids.is_empty() {
-        return Err(RuntimeError::BadRequest(
-            "player owns no pets for PvP battle".to_string(),
-        ));
-    }
-
-    let mut roster = Vec::with_capacity(pet_ids.len());
-    for pet_id in pet_ids {
-        let owned = &profile.owned_pets[&pet_id];
-        let (pet, ultimate_card, rage_skill, passive) =
-            resolve_pet_combat_unit(catalog, profile, &pet_id)?;
-        roster.push(TeamMemberSpec {
-            pet,
-            level: owned.level,
-            ultimate_card,
-            rage_skill: Some(rage_skill),
-            passive: Some(passive),
-        });
-    }
-    Ok(roster)
-}
-
-fn build_bot_roster(
-    catalog: &ProgressionCatalog,
-    player_roster: &[TeamMemberSpec],
-    mode: PvpMode,
-    seed: u64,
-) -> Vec<TeamMemberSpec> {
-    let avg_level = (player_roster
-        .iter()
-        .map(|m| u32::from(m.level))
-        .sum::<u32>()
-        / u32::try_from(player_roster.len().max(1)).unwrap_or(1))
-    .clamp(1, 30) as u8;
-    let target_len = player_roster.len().max(1).min(mode.max_team_size());
-    let mut rng = SplitMix64::from_seed_and_roll(seed, 1);
-    let mut pool = catalog.pets.clone();
-    // Deterministic Fisher-Yates shuffle of catalog pets for varied bot teams.
-    for i in (1..pool.len()).rev() {
-        let j = rng.next_range((i + 1) as u64) as usize;
-        pool.swap(i, j);
-    }
-
-    pool.into_iter()
-        .take(target_len)
-        .map(|entry| {
-            let pet = catalog
-                .effective_pet_config(&entry.id, avg_level)
-                .expect("catalog pet level valid");
-            let ultimate_card = catalog.ultimate_card_for_pet(&entry.id).ok().flatten();
-            let rage_skill = catalog.rage_skill_for_pet(&entry.id).ok();
-            let passive = catalog.passive_for_pet(&entry.id).ok();
-            TeamMemberSpec {
-                pet,
-                level: avg_level,
-                ultimate_card,
-                rage_skill,
-                passive,
-            }
-        })
-        .collect()
-}
-
-const fn side_index(side: Side) -> usize {
-    match side {
-        Side::Player => 0,
-        Side::Opponent => 1,
     }
 }

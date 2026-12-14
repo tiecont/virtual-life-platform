@@ -5,7 +5,6 @@ import loadoutsFile from '../../../../packages/pokiwar-catalog/data/loadouts.jso
 import campaignsFile from '../../../../packages/pokiwar-catalog/data/campaigns.json'
 import progressionFile from '../../../../packages/pokiwar-catalog/data/progression.json'
 import type { IconName } from '../ui/icons'
-import { mergeBlueprintsIntoCatalogFiles, type LiveCatalogBundleWire } from './blueprint-compiler'
 import type { Element, Gem, Status } from './wire'
 
 export type PetTier = 'basic' | 's' | 'mega'
@@ -285,6 +284,24 @@ export function toPetVisualSpec(pet: CatalogPet) {
   }
 }
 
+export interface LiveCatalogBundleWire {
+  catalog_version?: number
+  pets_file: { schema_version: number; pets: CatalogPet[] }
+  cards_file: { schema_version: number; cards: CatalogCard[] }
+  skills_file: {
+    schema_version: number
+    passives: CatalogPassive[]
+    rage_skills: CatalogRageSkill[]
+  }
+  loadouts_file: { schema_version: number; loadouts: CatalogLoadout[] }
+  campaigns_file: {
+    schema_version: number
+    regions: CatalogRegion[]
+    stages: CatalogStage[]
+  }
+  progression_file: CatalogProgression
+}
+
 const BASELINE_BUNDLE: LiveCatalogBundleWire = {
   pets_file: petsFile as unknown as LiveCatalogBundleWire['pets_file'],
   cards_file: cardsFile as unknown as LiveCatalogBundleWire['cards_file'],
@@ -297,6 +314,26 @@ const BASELINE_BUNDLE: LiveCatalogBundleWire = {
 let activeBundle: LiveCatalogBundleWire = structuredClone(BASELINE_BUNDLE)
 let activeCatalogVersion = 0
 let activeBundleJson = JSON.stringify(activeBundle)
+let activeContentJson = normalizeBundleContentJson(activeBundle)
+const catalogListeners = new Set<() => void>()
+
+function normalizeBundleContentJson(bundle: LiveCatalogBundleWire): string {
+  return JSON.stringify({
+    pets_file: bundle.pets_file,
+    cards_file: bundle.cards_file,
+    skills_file: bundle.skills_file,
+    loadouts_file: bundle.loadouts_file,
+    campaigns_file: bundle.campaigns_file,
+    progression_file: bundle.progression_file,
+  })
+}
+
+export function subscribeCatalog(listener: () => void): () => void {
+  catalogListeners.add(listener)
+  return () => {
+    catalogListeners.delete(listener)
+  }
+}
 
 export const CATALOG_PETS: CatalogPet[] = [...activeBundle.pets_file.pets]
 export const CATALOG_CARDS: CatalogCard[] = [...activeBundle.cards_file.cards]
@@ -321,6 +358,7 @@ function syncExportedCatalogState(bundle: LiveCatalogBundleWire, version: number
   activeBundle = bundle
   activeCatalogVersion = version
   activeBundleJson = JSON.stringify(bundle)
+  activeContentJson = normalizeBundleContentJson(bundle)
 
   CATALOG_PETS.splice(0, CATALOG_PETS.length, ...bundle.pets_file.pets)
   CATALOG_CARDS.splice(0, CATALOG_CARDS.length, ...bundle.cards_file.cards)
@@ -345,6 +383,10 @@ function syncExportedCatalogState(bundle: LiveCatalogBundleWire, version: number
   for (const region of CATALOG_REGIONS) CATALOG_REGIONS_BY_ID.set(region.id, region)
   CATALOG_STAGES_BY_ID.clear()
   for (const stage of CATALOG_STAGES) CATALOG_STAGES_BY_ID.set(stage.id, stage)
+
+  for (const listener of catalogListeners) {
+    listener()
+  }
 }
 
 export function getCatalogBundleJson(): string {
@@ -373,20 +415,22 @@ export function getDefaultRivalPetId(excludePetId?: string): string {
 export function applyLiveCatalogBundle(bundle: LiveCatalogBundleWire, version?: number): boolean {
   if (!bundle?.pets_file?.pets?.length) return false
   const nextVersion = version ?? bundle.catalog_version ?? activeCatalogVersion
+  if (
+    nextVersion === activeCatalogVersion &&
+    normalizeBundleContentJson(bundle) === activeContentJson
+  ) {
+    return false
+  }
   syncExportedCatalogState(bundle, nextVersion)
   return true
 }
 
-export function mergeBlueprintsIntoLiveCatalog(
-  releasedBlueprints: readonly Record<string, unknown>[],
-  disabledPetIds: readonly string[] = [],
-): boolean {
-  const prevCount = CATALOG_PETS.length
-  const next = mergeBlueprintsIntoCatalogFiles(activeBundle, releasedBlueprints, disabledPetIds)
-  const nextJson = JSON.stringify(next)
-  if (nextJson === activeBundleJson) return false
+export function applyMergedBlueprintJson(mergedBundleJson: string): boolean {
+  const next = JSON.parse(mergedBundleJson) as LiveCatalogBundleWire
+  if (!next?.pets_file?.pets?.length) return false
+  if (normalizeBundleContentJson(next) === activeContentJson) return false
   syncExportedCatalogState(next, activeCatalogVersion)
-  return next.pets_file.pets.length !== prevCount || nextJson !== activeBundleJson
+  return true
 }
 
 export function resetCatalogToBaseline(): void {

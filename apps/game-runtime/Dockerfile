@@ -4,6 +4,7 @@ COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY apps/game-runtime/Cargo.toml apps/game-runtime/Cargo.toml
 COPY apps/game-runtime/src apps/game-runtime/src
 COPY apps/game-runtime/migrations apps/game-runtime/migrations
+COPY apps/platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql apps/platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql
 COPY crates/aetheria-protocol crates/aetheria-protocol
 COPY crates/aetheria-security crates/aetheria-security
 COPY crates/aetheria-game-core crates/aetheria-game-core

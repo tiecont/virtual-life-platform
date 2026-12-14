@@ -229,7 +229,12 @@ impl PlayerProfile {
             .cards
             .iter()
             .find(|card| card.pet_tier == PetTier::S && card.element == Some(pet.element))
-            .or_else(|| catalog.cards.iter().find(|card| card.pet_tier == PetTier::S))
+            .or_else(|| {
+                catalog
+                    .cards
+                    .iter()
+                    .find(|card| card.pet_tier == PetTier::S)
+            })
             .map(|card| card.id.as_str());
         let secondary_card_id = catalog
             .cards

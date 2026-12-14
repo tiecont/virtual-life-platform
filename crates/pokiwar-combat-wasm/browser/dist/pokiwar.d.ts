@@ -15,6 +15,8 @@ export function progression_evolve_pet_json(catalog_json: string, profile_json: 
 
 export function progression_level_up_json(catalog_json: string, profile_json: string, pet_id: string): string;
 
+export function progression_merge_blueprints_json(catalog_json: string, blueprints_json: string, disabled_ids_json: string): string;
+
 export function progression_new_starter_json(catalog_json: string, starter_pet_id: string): string;
 
 export function progression_open_orb_json(catalog_json: string, profile_json: string, orb_tier: number, seed: bigint): string;
@@ -40,6 +42,7 @@ export interface InitOutput {
     readonly progression_equip_card_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];
     readonly progression_evolve_pet_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly progression_level_up_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
+    readonly progression_merge_blueprints_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
     readonly progression_new_starter_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly progression_open_orb_json: (a: number, b: number, c: number, d: number, e: number, f: bigint) => [number, number, number, number];
     readonly progression_record_victory_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => [number, number, number, number];

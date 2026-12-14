@@ -332,6 +332,20 @@ function pokiwarLocalAssetsPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [pokiwarLocalAssetsPlugin()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'pixi-core', test: /node_modules[\\/]pixi\.js/, priority: 40, maxSize: 320_000 },
+            { name: 'pixi-sound', test: /node_modules[\\/]@pixi[\\/]sound/, priority: 30, maxSize: 320_000 },
+            { name: 'pixi-filters', test: /node_modules[\\/]pixi-filters/, priority: 25, maxSize: 320_000 },
+            { name: 'vendor', test: /node_modules/, priority: 10, maxSize: 320_000 },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@aetheria/pet-layer-rig': path.resolve(repoRoot, 'packages', 'pet-layer-rig', 'src', 'index.ts'),

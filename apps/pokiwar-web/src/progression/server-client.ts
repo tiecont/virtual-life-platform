@@ -1,5 +1,5 @@
 import { getDefaultStarterPetId } from '../combat/catalog'
-import type { LiveCatalogBundleWire } from '../combat/blueprint-compiler'
+import type { LiveCatalogBundleWire } from '../combat/catalog'
 import type { Action, EndReason } from '../combat/wire'
 import type { PvpMode, TeamEndReason } from '../pvp/perspective'
 import type {

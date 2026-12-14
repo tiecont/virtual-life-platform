@@ -1,5 +1,8 @@
 pub mod manager;
 pub mod protocol;
+pub mod room;
+pub mod roster;
+pub mod settlement;
 pub mod ws;
 
 use std::sync::Arc;

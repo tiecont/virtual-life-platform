@@ -83,21 +83,12 @@ impl LiveCatalogHandle {
 
     #[must_use]
     pub fn version(&self) -> u64 {
-        self.active
-            .read()
-            .unwrap_or_else(|e| e.into_inner())
-            .0
+        self.active.read().unwrap_or_else(|e| e.into_inner()).0
     }
 
     #[must_use]
     pub fn current(&self) -> Arc<ProgressionCatalog> {
-        Arc::clone(
-            &self
-                .active
-                .read()
-                .unwrap_or_else(|e| e.into_inner())
-                .1,
-        )
+        Arc::clone(&self.active.read().unwrap_or_else(|e| e.into_inner()).1)
     }
 
     pub fn refresh_from_snapshot(
@@ -230,12 +221,16 @@ impl RuntimeAppState {
         self.catalog.version()
     }
 
-    pub async fn sync_catalog_from_store(&self) -> Result<(u64, Arc<ProgressionCatalog>), RuntimeError> {
+    pub async fn sync_catalog_from_store(
+        &self,
+    ) -> Result<(u64, Arc<ProgressionCatalog>), RuntimeError> {
         let snapshot = self.store.load_released_pet_catalog().await?;
         self.catalog.refresh_from_snapshot(&snapshot)
     }
 
-    pub async fn sync_catalog_if_changed(&self) -> Result<(u64, Arc<ProgressionCatalog>), RuntimeError> {
+    pub async fn sync_catalog_if_changed(
+        &self,
+    ) -> Result<(u64, Arc<ProgressionCatalog>), RuntimeError> {
         let store_version = self.store.get_catalog_version().await?;
         let current_version = self.catalog.version();
         if store_version == current_version {

@@ -190,9 +190,8 @@ fn parse_skill_cards(value: &Value) -> (Option<ParsedSkillCard>, Option<ParsedSk
             .get("execution_sequence")
             .and_then(Value::as_array)
             .is_some_and(|seq| {
-                seq.iter().any(|step| {
-                    step.get("action").and_then(Value::as_str) == Some("BOARD_MUTATE")
-                })
+                seq.iter()
+                    .any(|step| step.get("action").and_then(Value::as_str) == Some("BOARD_MUTATE"))
             });
 
         let parsed = ParsedSkillCard {
@@ -230,8 +229,14 @@ fn parse_blueprint(raw: &Value) -> Option<ParsedBlueprint> {
         .and_then(|s| s.get("hp").or_else(|| s.get("max_hp")))
         .and_then(Value::as_u64)
         .unwrap_or(1220) as u32;
-    let raw_atk = stats.and_then(|s| s.get("atk")).and_then(Value::as_u64).unwrap_or(58) as u32;
-    let raw_def = stats.and_then(|s| s.get("def")).and_then(Value::as_u64).unwrap_or(36) as u32;
+    let raw_atk = stats
+        .and_then(|s| s.get("atk"))
+        .and_then(Value::as_u64)
+        .unwrap_or(58) as u32;
+    let raw_def = stats
+        .and_then(|s| s.get("def"))
+        .and_then(Value::as_u64)
+        .unwrap_or(36) as u32;
     let raw_speed = stats
         .and_then(|s| s.get("speed"))
         .and_then(Value::as_u64)
@@ -321,9 +326,7 @@ const fn tier_bands(tier: PetTier) -> TierStatBands {
     }
 }
 
-fn normalize_trio_stats(
-    forms: [&ParsedBlueprint; 3],
-) -> [(u32, u32, u32, u32, u32); 3] {
+fn normalize_trio_stats(forms: [&ParsedBlueprint; 3]) -> [(u32, u32, u32, u32, u32); 3] {
     // Some legacy Pet Studio blueprints store ATK on ~140 scale; normalize to Pokiwar combat scale.
     let scale_down = forms[0].raw_atk > 95;
     let mut resolved = [(0u32, 0u32, 0u32, 0u32, 0u32); 3];
@@ -342,7 +345,10 @@ fn normalize_trio_stats(
         let hp = bp.raw_hp.clamp(bands.hp.0, bands.hp.2);
         let atk = raw_atk.clamp(bands.atk.0, bands.atk.2);
         let def = raw_def.clamp(bands.def.0, bands.def.2);
-        let speed = bp.raw_speed.unwrap_or(bands.speed.1).clamp(bands.speed.0, bands.speed.2);
+        let speed = bp
+            .raw_speed
+            .unwrap_or(bands.speed.1)
+            .clamp(bands.speed.0, bands.speed.2);
         let shield = bp
             .raw_max_shield
             .unwrap_or(bands.shield.1)
@@ -460,7 +466,13 @@ fn synthesize_rage_skill(
         .rage_card
         .as_ref()
         .map(|c| c.description.clone())
-        .unwrap_or_else(|| format!("{} bộc phát nộ khí hệ {}.", bp.name, element_name(bp.element)));
+        .unwrap_or_else(|| {
+            format!(
+                "{} bộc phát nộ khí hệ {}.",
+                bp.name,
+                element_name(bp.element)
+            )
+        });
     let rage_cost = bp
         .rage_card
         .as_ref()
@@ -520,9 +532,13 @@ fn synthesize_ultimate_card(
     let name = card_meta
         .map(|c| c.name.clone())
         .unwrap_or_else(|| format!("Tuyệt Kỹ {}", bp.name));
-    let description = card_meta
-        .map(|c| c.description.clone())
-        .unwrap_or_else(|| format!("Thẻ Ultimate của {}: giải phóng sức mạnh {}.", bp.name, element_name(bp.element)));
+    let description = card_meta.map(|c| c.description.clone()).unwrap_or_else(|| {
+        format!(
+            "Thẻ Ultimate của {}: giải phóng sức mạnh {}.",
+            bp.name,
+            element_name(bp.element)
+        )
+    });
     let mana = card_meta.map(|c| c.mana.clamp(28, 45)).unwrap_or(35);
     let elemental_charge = card_meta.map(|c| c.elemental_charge.min(20)).unwrap_or(10);
     let cooldown = card_meta.map(|c| c.cooldown.clamp(2, 4)).unwrap_or(3);
@@ -532,13 +548,12 @@ fn synthesize_ultimate_card(
         LoadoutCardEffect::BoardSurge {
             base: tpl.ult_base_mega,
             per_elemental: tpl.ult_per_el_mega,
-            target_status: matches!(tpl.status_kind, StatusKind::Burn | StatusKind::Poison).then_some(
-                StatusInstance {
+            target_status: matches!(tpl.status_kind, StatusKind::Burn | StatusKind::Poison)
+                .then_some(StatusInstance {
                     kind: tpl.status_kind,
                     magnitude_pm: tpl.status_pm,
                     remaining_turns: 2,
-                },
-            ),
+                }),
         }
     } else if matches!(bp.element, Element::Water) && tier == PetTier::S {
         LoadoutCardEffect::GemTransform {
@@ -561,13 +576,12 @@ fn synthesize_ultimate_card(
                 magnitude_pm: tpl.status_pm,
                 remaining_turns: 2,
             }),
-            target_status: matches!(tpl.status_kind, StatusKind::Burn | StatusKind::Poison).then_some(
-                StatusInstance {
+            target_status: matches!(tpl.status_kind, StatusKind::Burn | StatusKind::Poison)
+                .then_some(StatusInstance {
                     kind: tpl.status_kind,
                     magnitude_pm: tpl.status_pm,
                     remaining_turns: 2,
-                },
-            ),
+                }),
         }
     };
 
@@ -687,8 +701,12 @@ pub fn merge_blueprints_into_catalog(
         .iter()
         .map(|r| r.id.clone())
         .collect();
-    let mut used_card_ids: HashSet<String> =
-        bundle.cards_file.cards.iter().map(|c| c.id.clone()).collect();
+    let mut used_card_ids: HashSet<String> = bundle
+        .cards_file
+        .cards
+        .iter()
+        .map(|c| c.id.clone())
+        .collect();
 
     // 3. Reconstruct complete 3-form chains (root -> mid -> apex with apex.next_pet_id == None).
     for (root_id, root_bp) in &bp_by_id {

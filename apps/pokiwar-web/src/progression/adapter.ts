@@ -4,6 +4,7 @@ import init, {
   progression_equip_card_json,
   progression_evolve_pet_json,
   progression_level_up_json,
+  progression_merge_blueprints_json,
   progression_new_starter_json,
   progression_open_orb_json,
   progression_record_victory_json,
@@ -11,6 +12,7 @@ import init, {
   progression_update_squads_json,
   progression_upgrade_card_json,
 } from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
+import { applyMergedBlueprintJson } from '../combat/catalog'
 import {
   CATALOG_PETS,
   CATALOG_PROGRESSION,
@@ -358,6 +360,19 @@ export class WasmProgressionAdapter {
     return JSON.parse(
       progression_update_squads_json(JSON.stringify(profile), JSON.stringify(squads)),
     ) as ProgressionMutation<SquadUpdateOutcome>
+  }
+
+  async mergeBlueprintsIntoCatalog(
+    releasedBlueprints: readonly Record<string, unknown>[],
+    disabledPetIds: readonly string[] = [],
+  ): Promise<boolean> {
+    await this.#ready
+    const mergedJson = progression_merge_blueprints_json(
+      getCatalogBundleJson(),
+      JSON.stringify(releasedBlueprints),
+      JSON.stringify(disabledPetIds),
+    )
+    return applyMergedBlueprintJson(mergedJson)
   }
 }
 

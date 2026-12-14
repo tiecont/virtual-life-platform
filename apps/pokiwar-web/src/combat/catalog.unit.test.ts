@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   initSync,
   progression_build_pve_match_json,
+  progression_merge_blueprints_json,
   progression_new_starter_json,
 } from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
 import {
@@ -14,6 +15,7 @@ import {
   CATALOG_RAGE_SKILLS,
   CATALOG_REGIONS,
   CATALOG_STAGES,
+  applyMergedBlueprintJson,
   buildCatalogMatchConfig,
   getCardPresentation,
   getCatalogBundleJson,
@@ -24,8 +26,8 @@ import {
   getPetRageSkill,
   getPetUltimateCard,
   getStagesForRegion,
-  mergeBlueprintsIntoLiveCatalog,
   resetCatalogToBaseline,
+  subscribeCatalog,
 } from './catalog'
 
 afterEach(() => {
@@ -144,22 +146,42 @@ describe('pokiwar-web catalog bridge', () => {
       ],
     })
 
-    const changed = mergeBlueprintsIntoLiveCatalog([
+    const wasm = new URL('../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar_bg.wasm', import.meta.url)
+    initSync({ module: readFileSync(wasm) })
+
+    let notifications = 0
+    const unsubscribe = subscribeCatalog(() => {
+      notifications += 1
+    })
+
+    const blueprints = [
       mkBlueprint('metal_aegis_01', 'Ferron', 'metal_aegis_02', 1210, 60, 36, 'ferron_rage_01', 0, 90),
       mkBlueprint('metal_aegis_02', 'Aegiron', 'metal_aegis_03', 1580, 75, 46, 'aegis_steel_flash', 34, 0),
       mkBlueprint('metal_aegis_03', 'Chronometal', null, 1990, 94, 58, 'chrono_blade_storm', 38, 0),
       // 1-form incomplete draft must be ignored cleanly.
       mkBlueprint('water_draft_01', 'Drafty', null, 1200, 55, 35, 'draft_rage', 0, 90),
-    ])
+    ]
 
+    const mergedJson = progression_merge_blueprints_json(
+      getCatalogBundleJson(),
+      JSON.stringify(blueprints),
+      '[]',
+    )
+    const changed = applyMergedBlueprintJson(mergedJson)
     expect(changed).toBe(true)
+    expect(notifications).toBe(1)
+
+    // Repeat identical merge must be a no-op and avoid redundant subscriber work.
+    const unchanged = applyMergedBlueprintJson(mergedJson)
+    expect(unchanged).toBe(false)
+    expect(notifications).toBe(1)
+    unsubscribe()
+
     expect(CATALOG_PETS).toHaveLength(9)
     expect(CATALOG_CARDS).toHaveLength(6)
     expect(() => getPet('metal_aegis_01')).not.toThrow()
     expect(() => getPet('water_draft_01')).toThrow()
 
-    const wasm = new URL('../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar_bg.wasm', import.meta.url)
-    initSync({ module: readFileSync(wasm) })
     const liveBundleJson = getCatalogBundleJson()
     const starterProfileJson = progression_new_starter_json(liveBundleJson, 'metal_aegis_01')
     const starterProfile = JSON.parse(starterProfileJson)

@@ -527,20 +527,14 @@ fn card_crafting_upgrading_equipping_and_squad_management_work() {
         },
     );
     let mut bad_squad = profile.squads.clone();
-    bad_squad.pvp_3v3 = vec![
-        "fire_hac_viem_dao_01".into(),
-        "fire_hac_viem_dao_01".into(),
-    ];
+    bad_squad.pvp_3v3 = vec!["fire_hac_viem_dao_01".into(), "fire_hac_viem_dao_01".into()];
     assert!(matches!(
         update_squads(&mut profile, bad_squad),
         Err(ProgressionError::InvalidSquad { .. })
     ));
 
     let mut good_squad = profile.squads.clone();
-    good_squad.pvp_3v3 = vec![
-        "fire_hac_viem_dao_01".into(),
-        "earth_thach_long_01".into(),
-    ];
+    good_squad.pvp_3v3 = vec!["fire_hac_viem_dao_01".into(), "earth_thach_long_01".into()];
     update_squads(&mut profile, good_squad).unwrap();
 
     // Evolve fire_hac_viem_dao_01 -> fire_hac_viem_dao_02 and verify squads migrate automatically.
