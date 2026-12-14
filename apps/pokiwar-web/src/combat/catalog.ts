@@ -174,6 +174,9 @@ export interface CatalogProgression {
   capture_orbs: readonly CatalogOrbConfig[]
 }
 
+export const DEFAULT_STARTER_PET_ID = 'fire_hac_viem_dao_01'
+export const DEFAULT_RIVAL_PET_ID = 'earth_thach_long_01'
+
 export const SECOND_ACTOR_BONUS_MANA = 20
 export const SECOND_ACTOR_BONUS_SHIELD = 110
 export const SECOND_ACTOR_BONUS_RAGE = 20
@@ -198,16 +201,26 @@ export const RIG_LABELS: Record<RigArchetype, string> = {
 }
 
 export const CARD_PRESENTATION: Record<string, { name: string; summary: string; icon: IconName }> = {
-  crimson_nova: { name: 'Bộc Phá Nguyên Tố', summary: 'Nổ theo ngọc Hệ & thiêu đốt', icon: 'burn' },
-  aegis_ward: { name: 'Thánh Kim Hộ Vực', summary: 'Chém thánh kiếm & giảm 35% sát thương', icon: 'shield' },
-  siphon_fang: { name: 'Hấp Tinh Đoạt Nộ', summary: 'Hút Mana và Nộ đối thủ', icon: 'siphon' },
-  prism_shift: { name: 'Thâm Uyên Hoán Hải', summary: 'Đổi Khiên thành ngọc Hệ', icon: 'elemental' },
-  iron_edge: { name: 'Kim Phong Sắc Kiếm', summary: 'Chém mạnh & tăng 30% công', icon: 'atk_up' },
-  venom_bloom: { name: 'Độc Đằng Nở Hoa', summary: 'Nổ theo ngọc Hệ & trúng độc', icon: 'poison' },
-  tide_sanctuary: { name: 'Thủy Linh Hộ Giới', summary: 'Khiên & hồi khiên mỗi lượt', icon: 'shield_regen' },
-  ember_lance: { name: 'Hỏa Thương Xuyên Giáp', summary: 'Đâm xuyên & thiêu đốt', icon: 'burn' },
-  bastion_fortify: { name: 'Thổ Bích Kiên Thành', summary: 'Khiên & tăng 26% thủ', icon: 'def_up' },
-  terra_cataclysm: { name: 'Bát Phương Địa Chấn', summary: 'Đánh mạnh & tăng 28% thủ', icon: 'def_up' },
+  prism_geode_quake: {
+    name: 'Khúc Xạ Địa Chấn',
+    summary: 'Giáng chấn động tinh thể & tăng 18% thủ',
+    icon: 'def_up',
+  },
+  geode_cataclysm: {
+    name: 'Vạn Tinh Thiên Thạch Trận',
+    summary: 'Nổ theo ngọc Hệ & giáng thiên thạch tinh thể',
+    icon: 'elemental',
+  },
+  obsidian_crescent_rend: {
+    name: 'Huyết Viêm Đoạt Nhận',
+    summary: 'Trảm hắc đao & gây thiêu đốt 35‰',
+    icon: 'burn',
+  },
+  dragon_inferno_cross: {
+    name: 'Hắc Long Liệt Thiên Trảm',
+    summary: 'Nổ theo ngọc Hệ & thiêu đốt 32‰',
+    icon: 'burn',
+  },
 }
 
 function inferCardIcon(effect?: CatalogCardEffect, element?: Element | null): IconName {

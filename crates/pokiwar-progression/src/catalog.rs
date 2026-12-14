@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::ProgressionError;
 
-const MIN_PET_COUNT: usize = 15;
+const MIN_PET_COUNT: usize = 3;
 const PETS_PER_LINE: usize = 3;
 const EXPECTED_REGION_COUNT: usize = 3;
 const EXPECTED_STAGES_PER_REGION: usize = 6;
@@ -20,7 +20,6 @@ const EXPECTED_STAGE_COUNT: usize = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_
 const EXPECTED_BOSS_COUNT: usize = 3;
 const EXPECTED_MAX_LEVEL: u8 = 30;
 const PERMILLE_TOTAL: u32 = 1000;
-const PHASE1_PET_IDS: [&str; 2] = ["pyreclaw", "tidelume"];
 pub const ALL_ELEMENTS: [Element; 5] = [
     Element::Metal,
     Element::Wood,
@@ -824,12 +823,6 @@ fn validate_pets(
         }
     }
 
-    for anchor in PHASE1_PET_IDS {
-        if !pets_by_id.contains_key(anchor) {
-            errors.push(format!("missing required Phase 1 pet: {anchor}"));
-        }
-    }
-
     for pet in &pets_file.pets {
         let mut seen = HashSet::new();
         let mut cursor = Some(pet.id.as_str());
@@ -868,21 +861,6 @@ fn validate_pets(
     }
 
     let mut next_evolution_by_id = HashMap::new();
-
-    for element in ALL_ELEMENTS {
-        let lines: HashSet<&str> = pets_file
-            .pets
-            .iter()
-            .filter(|pet| pet.element == element)
-            .map(|pet| pet.evolution_line.as_str())
-            .collect();
-        if lines.is_empty() {
-            errors.push(format!(
-                "element '{}' must have at least 1 evolution_line",
-                element_name(element)
-            ));
-        }
-    }
 
     let mut pets_by_line: BTreeMap<&str, Vec<&PetCatalogEntry>> = BTreeMap::new();
     for pet in &pets_file.pets {

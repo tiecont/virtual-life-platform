@@ -20,7 +20,7 @@ import {
   type ValidationResult,
 } from './types.js';
 
-const MIN_PET_COUNT = 15;
+const MIN_PET_COUNT = 3;
 const PETS_PER_LINE = 3;
 const EXPECTED_REGION_COUNT = 3;
 const EXPECTED_STAGES_PER_REGION = 6;
@@ -28,7 +28,6 @@ const EXPECTED_STAGE_COUNT = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
 const EXPECTED_BOSS_COUNT = 3;
 const EXPECTED_MAX_LEVEL = 30;
 const PERMILLE_TOTAL = 1000;
-const PHASE1_PET_IDS = ['pyreclaw', 'tidelume'] as const;
 
 const U8_MAX = 255;
 const U16_MAX = 65_535;
@@ -397,12 +396,6 @@ function validatePets(
     }
   }
 
-  for (const requiredPet of PHASE1_PET_IDS) {
-    if (!petsById.has(requiredPet)) {
-      errors.push(`Missing required Phase 1 pet: ${requiredPet}`);
-    }
-  }
-
   // Detect any cycles in evolves_from regardless of tier/element
   for (const pet of petsById.values()) {
     const visited = new Set<string>([pet.id]);
@@ -422,17 +415,7 @@ function validatePets(
     }
   }
 
-  // Verify each element has >= 1 evolution line, and each evolution line has basic -> s -> mega in 1 element
-  for (const element of ELEMENTS) {
-    const inElement = [...petsById.values()].filter((pet) => pet.element === element);
-    const lines = new Set(inElement.map((pet) => pet.evolution_line));
-    if (lines.size < 1) {
-      errors.push(
-        `Element "${element}" must have at least 1 evolution_line, got ${lines.size}`,
-      );
-    }
-  }
-
+  // Verify each evolution line has basic -> s -> mega in 1 element
   const petsByLine = new Map<string, PetCatalogEntry[]>();
   for (const pet of petsById.values()) {
     const group = petsByLine.get(pet.evolution_line) ?? [];

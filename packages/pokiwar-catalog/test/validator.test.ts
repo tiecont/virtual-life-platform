@@ -12,14 +12,14 @@ function cloneBundle(bundle: CatalogBundle): CatalogBundle {
 }
 
 describe('pokiwar-catalog validator', () => {
-  it('validates the live 21-pet 4-layer catalog bundle cleanly', async () => {
+  it('validates the live approved 3-form pet catalog bundle cleanly', async () => {
     const bundle = await loadAndValidateCatalog(DEFAULT_DATA_DIR);
-    expect(bundle.petsFile.pets).toHaveLength(21);
-    expect(bundle.skillsFile.passives).toHaveLength(21);
-    expect(bundle.skillsFile.rage_skills).toHaveLength(21);
-    expect(bundle.cardsFile.cards).toHaveLength(14);
+    expect(bundle.petsFile.pets).toHaveLength(6);
+    expect(bundle.skillsFile.passives).toHaveLength(6);
+    expect(bundle.skillsFile.rage_skills).toHaveLength(6);
+    expect(bundle.cardsFile.cards).toHaveLength(4);
     expect(bundle.loadoutsFile.schema_version).toBe(2);
-    expect(bundle.loadoutsFile.loadouts).toHaveLength(21);
+    expect(bundle.loadoutsFile.loadouts).toHaveLength(6);
     const basicLoadouts = bundle.loadoutsFile.loadouts.filter((entry) => {
       const pet = bundle.petsFile.pets.find((p) => p.id === entry.pet_id);
       return pet?.tier === 'basic';
@@ -34,12 +34,12 @@ describe('pokiwar-catalog validator', () => {
     expect(bundle.progressionFile.capture_orbs).toHaveLength(3);
   });
 
-  it('rejects missing element / wrong pet count', async () => {
+  it('rejects too few pets / wrong pet count multiple', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
-    bundle.petsFile.pets = bundle.petsFile.pets.filter((pet) => pet.element !== 'metal');
-    const missingElement = validateCatalog(bundle);
-    expect(missingElement.valid).toBe(false);
-    expect(missingElement.errors.some((err) => err.includes('Element "metal"'))).toBe(true);
+    bundle.petsFile.pets = [];
+    const emptyPets = validateCatalog(bundle);
+    expect(emptyPets.valid).toBe(false);
+    expect(emptyPets.errors.some((err) => err.includes('at least 3 pets'))).toBe(true);
 
     const badCountBundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
     badCountBundle.petsFile.pets.pop();
@@ -60,8 +60,8 @@ describe('pokiwar-catalog validator', () => {
 
   it('rejects evolution cycles in evolves_from', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
-    const basic = bundle.petsFile.pets.find((pet) => pet.id === 'pyreclaw')!;
-    const mega = bundle.petsFile.pets.find((pet) => pet.id === 'solpyreon')!;
+    const basic = bundle.petsFile.pets.find((pet) => pet.id === 'fire_hac_viem_dao_01')!;
+    const mega = bundle.petsFile.pets.find((pet) => pet.id === 'fire_hac_viem_dao_03')!;
     basic.evolves_from = mega.id;
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
@@ -70,8 +70,8 @@ describe('pokiwar-catalog validator', () => {
 
   it('rejects stat regression across evolution tiers', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
-    const basic = bundle.petsFile.pets.find((pet) => pet.id === 'pyreclaw')!;
-    const stageS = bundle.petsFile.pets.find((pet) => pet.id === 'pyremane')!;
+    const basic = bundle.petsFile.pets.find((pet) => pet.id === 'fire_hac_viem_dao_01')!;
+    const stageS = bundle.petsFile.pets.find((pet) => pet.id === 'fire_hac_viem_dao_02')!;
     stageS.atk = basic.atk;
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
@@ -94,20 +94,20 @@ describe('pokiwar-catalog validator', () => {
 
   it('enforces Basic=null ultimate card, unique S/Mega ultimate card, and valid skill references', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
-    const basicEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'ferrokit')!;
-    const sEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'ferroblade')!;
-    const megaEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'aegisking')!;
-    basicEntry.ultimate_card_id = 'iron_edge';
+    const basicEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'earth_thach_long_01')!;
+    const sEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'earth_thach_long_02')!;
+    const megaEntry = bundle.loadoutsFile.loadouts.find((entry) => entry.pet_id === 'earth_thach_long_03')!;
+    basicEntry.ultimate_card_id = 'prism_geode_quake';
     sEntry.ultimate_card_id = null;
     megaEntry.passive_id = 'missing_passive';
     megaEntry.rage_skill_id = 'missing_rage';
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
-    expect(result.errors.some((err) => err.includes('must be null for basic pet "ferrokit"'))).toBe(
+    expect(result.errors.some((err) => err.includes('must be null for basic pet "earth_thach_long_01"'))).toBe(
       true,
     );
     expect(
-      result.errors.some((err) => err.includes('ultimate_card_id is required for non-basic pet "ferroblade"')),
+      result.errors.some((err) => err.includes('ultimate_card_id is required for non-basic pet "earth_thach_long_02"')),
     ).toBe(true);
     expect(result.errors.some((err) => err.includes('unknown passive "missing_passive"'))).toBe(
       true,

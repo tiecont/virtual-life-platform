@@ -32,12 +32,12 @@ function makeSampleProfile(): PlayerProfile {
     capture_orbs: { tier1: 1, tier2: 0, tier3: 0 },
     pet_shards: {},
     owned_pets: {
-      pyreclaw: { pet_id: 'pyreclaw', level: 1, exp: 45 },
+      fire_hac_viem_dao_01: { pet_id: 'fire_hac_viem_dao_01', level: 1, exp: 45 },
     },
     stage_progress: {
       r1_s1: { wins: 1, milestone_claimed: false },
     },
-    active_pet_id: 'pyreclaw',
+    active_pet_id: 'fire_hac_viem_dao_01',
     orb_rolls_count: 0,
   }
 }
@@ -66,15 +66,15 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
     expect(isStageUnlocked(profile, getStage('r1_s2'))).toBe(true)
     expect(isStageUnlocked(profile, getStage('r1_s3'))).toBe(false)
 
-    const step1 = nextEvolutionTarget('pyreclaw')
-    expect(step1?.target.id).toBe('pyremane')
+    const step1 = nextEvolutionTarget('fire_hac_viem_dao_01')
+    expect(step1?.target.id).toBe('fire_hac_viem_dao_02')
     expect(step1?.recipe.min_pet_level).toBe(10)
 
-    const step2 = nextEvolutionTarget('pyremane')
-    expect(step2?.target.id).toBe('solpyreon')
+    const step2 = nextEvolutionTarget('fire_hac_viem_dao_02')
+    expect(step2?.target.id).toBe('fire_hac_viem_dao_03')
     expect(step2?.recipe.min_pet_level).toBe(20)
 
-    expect(nextEvolutionTarget('solpyreon')).toBeNull()
+    expect(nextEvolutionTarget('fire_hac_viem_dao_03')).toBeNull()
   })
 
   it('formats stage victory summaries and capture orb outcomes cleanly', () => {
@@ -88,23 +88,23 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
       spirit_essence_gained: 1,
       guardian_soul_gained: 0,
       capture_orbs_gained: { tier1: 1, tier2: 0, tier3: 0 },
-      milestone_pet: { kind: 'unlocked_new', pet_id: 'sylvabud' },
+      milestone_pet: { kind: 'unlocked_new', pet_id: 'earth_thach_long_01' },
       unlocked_stage_ids: ['r1_s2'],
     })
     expect(summary).toContain('+120 Beri')
     expect(summary).toContain('+45 EXP')
     expect(summary).toContain('Mộc')
     expect(summary).toContain('+1 Tinh cầu C1')
-    expect(summary).toContain('Sylvabud')
+    expect(summary).toContain('Ameton')
 
     const orbPetText = formatOrbOutcome({
       orb_tier: 1,
       roll_index: 1,
       roll_pm: 15,
       beri_spent: 100,
-      reward: { kind: 'pet', grant: { kind: 'unlocked_new', pet_id: 'ferrokit' } },
+      reward: { kind: 'pet', grant: { kind: 'unlocked_new', pet_id: 'fire_hac_viem_dao_01' } },
     })
-    expect(orbPetText).toContain('Ferrokit')
+    expect(orbPetText).toContain('Kuroba')
 
     const orbDupText = formatOrbOutcome({
       orb_tier: 2,
@@ -115,8 +115,8 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
         kind: 'pet',
         grant: {
           kind: 'converted_duplicate_to_shards',
-          pet_id: 'pyreclaw',
-          evolution_line: 'pyre_line',
+          pet_id: 'fire_hac_viem_dao_01',
+          evolution_line: 'hac_viem_line',
           shards_awarded: 10,
         },
       },

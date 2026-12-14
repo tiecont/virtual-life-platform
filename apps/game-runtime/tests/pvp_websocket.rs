@@ -165,8 +165,8 @@ fn pick_legal_action(battle: &Value, state: &RuntimeAppState, your_side: Side) -
 #[tokio::test]
 async fn pvp_1v1_private_room_anticheat_forfeit_and_elo_leaderboard() {
     let (addr, state) = spawn_server(PvpConfig::default()).await;
-    let (id_a, tok_a) = create_player(&state, "pvp_alice", "pyreclaw").await;
-    let (id_b, tok_b) = create_player(&state, "pvp_bob", "tidelume").await;
+    let (id_a, tok_a) = create_player(&state, "pvp_alice", "fire_hac_viem_dao_01").await;
+    let (id_b, tok_b) = create_player(&state, "pvp_bob", "earth_thach_long_01").await;
 
     let mut ws_a = ws_connect(addr, &tok_a).await;
     let mut ws_b = ws_connect(addr, &tok_b).await;
@@ -270,10 +270,14 @@ async fn pvp_3v3_vs_bot_and_5v5_defense_challenge_and_reconnect_and_timeout() {
     };
     let (addr, state) = spawn_server(fast_cfg).await;
 
-    // Give a player 3 mega Lv 20 pets for a fast 3v3 vs_bot win.
-    let (p_id, p_tok) = create_player(&state, "mega_3v3", "pyreclaw").await;
+    // Give a player 3 mega/S Lv 20 pets for a fast 3v3 vs_bot win.
+    let (p_id, p_tok) = create_player(&state, "mega_3v3", "fire_hac_viem_dao_01").await;
     let mut prof = state.store.get_profile(&p_id).await.unwrap();
-    for pet in ["solpyreon", "abysslume", "titancrag"] {
+    for pet in [
+        "fire_hac_viem_dao_03",
+        "earth_thach_long_03",
+        "fire_hac_viem_dao_02",
+    ] {
         prof.owned_pets.insert(
             pet.to_string(),
             OwnedPet {
@@ -284,7 +288,11 @@ async fn pvp_3v3_vs_bot_and_5v5_defense_challenge_and_reconnect_and_timeout() {
             },
         );
     }
-    prof.squads.pvp_3v3 = vec!["solpyreon".into(), "abysslume".into(), "titancrag".into()];
+    prof.squads.pvp_3v3 = vec![
+        "fire_hac_viem_dao_03".into(),
+        "earth_thach_long_03".into(),
+        "fire_hac_viem_dao_02".into(),
+    ];
     state.store.save_profile(&p_id, prof).await.unwrap();
 
     // 1. 3v3 vs bot with AFK timeout auto-play until completion!
@@ -347,8 +355,8 @@ async fn pvp_3v3_vs_bot_and_5v5_defense_challenge_and_reconnect_and_timeout() {
     drop(ws);
 
     // 3. Disconnect & Reconnect recovery in 1v1 between two human players.
-    let (_, tok_1) = create_player(&state, "reconn_1", "ferrokit").await;
-    let (_, tok_2) = create_player(&state, "reconn_2", "sylvabud").await;
+    let (_, tok_1) = create_player(&state, "reconn_1", "fire_hac_viem_dao_01").await;
+    let (_, tok_2) = create_player(&state, "reconn_2", "earth_thach_long_01").await;
     let mut ws1 = ws_connect(addr, &tok_1).await;
     let mut ws2 = ws_connect(addr, &tok_2).await;
 

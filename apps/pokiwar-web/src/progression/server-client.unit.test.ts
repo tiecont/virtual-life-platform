@@ -34,12 +34,12 @@ function makeProfile(overrides: Partial<PlayerProfile> = {}): PlayerProfile {
     capture_orbs: { tier1: 1, tier2: 0, tier3: 0 },
     pet_shards: {},
     owned_pets: {
-      pyreclaw: { pet_id: 'pyreclaw', level: 1, exp: 45 },
+      fire_hac_viem_dao_01: { pet_id: 'fire_hac_viem_dao_01', level: 1, exp: 45 },
     },
     stage_progress: {
       r1_s1: { wins: 1, milestone_claimed: false },
     },
-    active_pet_id: 'pyreclaw',
+    active_pet_id: 'fire_hac_viem_dao_01',
     orb_rolls_count: 0,
     ...overrides,
   }
@@ -64,8 +64,8 @@ describe('ServerProgressionClient', () => {
     const progressedProfile = makeProfile({
       beri: 320,
       owned_pets: {
-        pyreclaw: { pet_id: 'pyreclaw', level: 2, exp: 10 },
-        mosskit: { pet_id: 'mosskit', level: 1, exp: 0 },
+        fire_hac_viem_dao_01: { pet_id: 'fire_hac_viem_dao_01', level: 2, exp: 10 },
+        earth_thach_long_01: { pet_id: 'earth_thach_long_01', level: 1, exp: 0 },
       },
       stage_progress: {
         r1_s1: { wins: 3, milestone_claimed: true },
@@ -92,7 +92,7 @@ describe('ServerProgressionClient', () => {
       storage,
       fetchImpl: fetchMock,
     })
-    const created = await firstSession.ensureProfile('pyreclaw')
+    const created = await firstSession.ensureProfile('fire_hac_viem_dao_01')
     expect(created.profile).toEqual(createdProfile)
     expect(storage.getItem(SERVER_PROFILE_ID_KEY)).toBe(created.player_id)
 
@@ -102,11 +102,14 @@ describe('ServerProgressionClient', () => {
       storage,
       fetchImpl: fetchMock,
     })
-    const restored = await reloadedSession.ensureProfile('pyreclaw')
+    const restored = await reloadedSession.ensureProfile('fire_hac_viem_dao_01')
     expect(restored.player_id).toBe(created.player_id)
     expect(restored.profile.beri).toBe(320)
     expect(restored.profile.stage_progress.r1_s1).toEqual({ wins: 3, milestone_claimed: true })
-    expect(Object.keys(restored.profile.owned_pets)).toEqual(['pyreclaw', 'mosskit'])
+    expect(Object.keys(restored.profile.owned_pets)).toEqual([
+      'fire_hac_viem_dao_01',
+      'earth_thach_long_01',
+    ])
     expect(calls[1]).toBe(`GET /api/pokiwar/v1/profiles/${created.player_id}`)
   })
 
@@ -131,7 +134,7 @@ describe('ServerProgressionClient', () => {
       },
     })
 
-    const ensured = await client.ensureProfile('pyreclaw')
+    const ensured = await client.ensureProfile('fire_hac_viem_dao_01')
     expect(ensured.player_id).not.toBe('pkw_stale_id')
     expect(storage.getItem(SERVER_PROFILE_ID_KEY)).toBe(ensured.player_id)
   })
@@ -148,16 +151,16 @@ describe('ServerProgressionClient', () => {
         const url = String(input)
         const body = init?.body ? JSON.parse(String(init.body)) : null
         if (url.endsWith('/health')) {
-          return jsonResponse({ status: 'ok', service: 'aetheria-game-runtime', pets: 15, stages: 18 })
+          return jsonResponse({ status: 'ok', service: 'aetheria-game-runtime', pets: 6, stages: 18 })
         }
         if (url.endsWith('/pve/start')) {
           sentPayloads.start = body
           return jsonResponse({
             match_id: '11111111-1111-4111-8111-111111111111',
             stage_id: 'r1_s1',
-            player_pet_id: 'pyreclaw',
+            player_pet_id: 'fire_hac_viem_dao_01',
             seed: '9007199254740993123',
-            config: { player: { id: 'pyreclaw' } },
+            config: { player: { id: 'fire_hac_viem_dao_01' } },
           })
         }
         if (url.endsWith('/pve/complete')) {
@@ -191,7 +194,7 @@ describe('ServerProgressionClient', () => {
           return jsonResponse({
             player_id: 'p1',
             profile: updatedProfile,
-            outcome: { pet_id: 'pyreclaw', previous_level: 1, new_level: 2, exp_spent: 40, beri_spent: 50, remaining_exp: 5 },
+            outcome: { pet_id: 'fire_hac_viem_dao_01', previous_level: 1, new_level: 2, exp_spent: 40, beri_spent: 50, remaining_exp: 5 },
           })
         }
         if (url.endsWith('/open-orb')) {
@@ -208,10 +211,14 @@ describe('ServerProgressionClient', () => {
     const health = await client.checkHealth()
     expect(health?.service).toBe('aetheria-game-runtime')
 
-    const started = await client.startPveSession('p1', 'r1_s1', 'pyreclaw')
+    const started = await client.startPveSession('p1', 'r1_s1', 'fire_hac_viem_dao_01')
     expect(started.seed).toBe('9007199254740993123')
     expect(BigInt(started.seed)).toBe(9007199254740993123n)
-    expect(sentPayloads.start).toEqual({ player_id: 'p1', stage_id: 'r1_s1', pet_id: 'pyreclaw' })
+    expect(sentPayloads.start).toEqual({
+      player_id: 'p1',
+      stage_id: 'r1_s1',
+      pet_id: 'fire_hac_viem_dao_01',
+    })
 
     const actions: Action[] = [
       { type: 'swap', actor: 'player', from: 0, to: 1 },
@@ -226,9 +233,9 @@ describe('ServerProgressionClient', () => {
       actions,
     })
 
-    const active = await client.setActivePet('p1', 'pyreclaw')
+    const active = await client.setActivePet('p1', 'fire_hac_viem_dao_01')
     expect(active.profile).toEqual(updatedProfile)
-    const lv = await client.levelUpPet('p1', 'pyreclaw')
+    const lv = await client.levelUpPet('p1', 'fire_hac_viem_dao_01')
     expect(lv.outcome.new_level).toBe(2)
     const orb = await client.openOrb('p1', 1)
     expect(orb.outcome.orb_tier).toBe(1)
@@ -270,8 +277,8 @@ describe('Duel action recording for replay verification', () => {
           elemental_charge: 10,
           shield: 0,
           stats: {
-            id: 'pyreclaw',
-            name: 'Pyreclaw',
+            id: 'fire_hac_viem_dao_01',
+            name: 'Kuroba',
             element: 'fire',
             max_hp: 100,
             max_shield: 50,
@@ -288,9 +295,9 @@ describe('Duel action recording for replay verification', () => {
           elemental_charge: 10,
           shield: 0,
           stats: {
-            id: 'tidelume',
-            name: 'Tidelume',
-            element: 'water',
+            id: 'earth_thach_long_01',
+            name: 'Ameton',
+            element: 'earth',
             max_hp: 100,
             max_shield: 50,
             max_mana: 30,
@@ -387,7 +394,7 @@ describe('Duel action recording for replay verification', () => {
         return jsonResponse({
           player_id: 'pkw_1',
           profile: makeProfile({ beri: 300 }),
-          outcome: { card_id: 'ember_lance', new_level: 2 },
+          outcome: { card_id: 'obsidian_crescent_rend', new_level: 2 },
         })
       }
       if (url.includes('/pvp/leaderboard')) {
@@ -404,11 +411,11 @@ describe('Duel action recording for replay verification', () => {
       storage,
       fetchImpl: fetchMock,
     })
-    const reg = await client.register('alice', 'secret123', 'pyreclaw', 'Alice')
+    const reg = await client.register('alice', 'secret123', 'fire_hac_viem_dao_01', 'Alice')
     expect(reg.token).toBe('jwt_tok_123')
     expect(client.getWebSocketUrl()).toBe('ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?token=jwt_tok_123')
 
-    await client.upgradeCard('pkw_1', 'ember_lance')
+    await client.upgradeCard('pkw_1', 'obsidian_crescent_rend')
     expect(seenHeaders[1].authorization).toBe('Bearer jwt_tok_123')
 
     const lb = await client.getLeaderboard('1v1')

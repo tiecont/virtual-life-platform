@@ -33,8 +33,9 @@ fn simulate_player_actions(
 #[test]
 fn replay_verifies_valid_match_and_rejects_tampering() {
     let catalog = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
-    let profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
-    let config = build_pve_match_config(&catalog, &profile, "r1_s1", "pyreclaw").unwrap();
+    let profile = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
+    let config =
+        build_pve_match_config(&catalog, &profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
 
     let seed = 4242u64;
     let (actions, expected_winner, expected_hash) = simulate_player_actions(seed, &config);

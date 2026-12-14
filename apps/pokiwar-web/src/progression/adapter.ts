@@ -187,7 +187,7 @@ export interface StorageLike {
   removeItem(key: string): void
 }
 
-export const PROFILE_STORAGE_KEY = 'pokiwar.pve.profile.v1'
+export const PROFILE_STORAGE_KEY = 'pokiwar.pve.profile.v2'
 
 export class ProfileStore {
   constructor(

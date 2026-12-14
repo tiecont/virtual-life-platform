@@ -79,7 +79,7 @@ async fn auth_register_login_guest_upgrade_and_ownership_guards() {
             "username": "trainer_one",
             "password": "secret_password",
             "display_name": "Trainer One",
-            "starter_pet_id": "pyreclaw"
+            "starter_pet_id": "fire_hac_viem_dao_01"
         })),
     )
     .await;
@@ -118,7 +118,7 @@ async fn auth_register_login_guest_upgrade_and_ownership_guards() {
         Method::POST,
         "/api/pokiwar/v1/auth/guest",
         None,
-        Some(json!({ "starter_pet_id": "tidelume" })),
+        Some(json!({ "starter_pet_id": "earth_thach_long_01" })),
     )
     .await;
     assert_eq!(status, StatusCode::CREATED);
@@ -132,7 +132,7 @@ async fn auth_register_login_guest_upgrade_and_ownership_guards() {
         Method::POST,
         &format!("/api/pokiwar/v1/profiles/{player_id}/active-pet"),
         Some(&guest_token),
-        Some(json!({ "pet_id": "pyreclaw" })),
+        Some(json!({ "pet_id": "fire_hac_viem_dao_01" })),
     )
     .await;
     assert_eq!(status, StatusCode::FORBIDDEN);
@@ -181,7 +181,7 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
         Some(json!({
             "username": "pve_runner",
             "password": "password123",
-            "starter_pet_id": "pyreclaw"
+            "starter_pet_id": "fire_hac_viem_dao_01"
         })),
     )
     .await;
@@ -189,13 +189,13 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
     let token = reg["token"].as_str().unwrap().to_string();
     let player_id = reg["account"]["player_id"].as_str().unwrap().to_string();
 
-    // Equip starter card ember_lance onto pyreclaw and upgrade it to Lv 2.
+    // Equip starter card obsidian_crescent_rend onto fire_hac_viem_dao_01 and upgrade it to Lv 2.
     let (status, _) = send_json(
         &app,
         Method::POST,
         &format!("/api/pokiwar/v1/profiles/{player_id}/cards/equip"),
         Some(&token),
-        Some(json!({ "pet_id": "pyreclaw", "card_id": "ember_lance" })),
+        Some(json!({ "pet_id": "fire_hac_viem_dao_01", "card_id": "obsidian_crescent_rend" })),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -205,7 +205,7 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
         Method::POST,
         &format!("/api/pokiwar/v1/profiles/{player_id}/cards/upgrade"),
         Some(&token),
-        Some(json!({ "card_id": "ember_lance" })),
+        Some(json!({ "card_id": "obsidian_crescent_rend" })),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -231,17 +231,17 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
         Some(&token),
         Some(json!({
             "squads": {
-                "pve_pet_id": "pyreclaw",
-                "pvp_1v1": ["pyreclaw"],
-                "pvp_3v3": ["pyreclaw"],
-                "pvp_5v5_attack": ["pyreclaw"],
-                "pvp_5v5_defense": ["pyreclaw"]
+                "pve_pet_id": "fire_hac_viem_dao_01",
+                "pvp_1v1": ["fire_hac_viem_dao_01"],
+                "pvp_3v3": ["fire_hac_viem_dao_01"],
+                "pvp_5v5_attack": ["fire_hac_viem_dao_01"],
+                "pvp_5v5_defense": ["fire_hac_viem_dao_01"]
             }
         })),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(sq["outcome"]["squads"]["pvp_1v1"][0], "pyreclaw");
+    assert_eq!(sq["outcome"]["squads"]["pvp_1v1"][0], "fire_hac_viem_dao_01");
 
     // Start PvE match r1_s1.
     let (status, started) = send_json(
@@ -252,7 +252,7 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
         Some(json!({
             "player_id": player_id,
             "stage_id": "r1_s1",
-            "pet_id": "pyreclaw"
+            "pet_id": "fire_hac_viem_dao_01"
         })),
     )
     .await;

@@ -69,7 +69,8 @@ export class PetsSquadPanel {
   render(profile: PlayerProfile, busy: boolean): void {
     this.syncProfile(profile)
     const squads = this.draftSquads!
-    const activePetId = profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? 'pyreclaw'
+    const activePetId =
+      profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? 'fire_hac_viem_dao_01'
 
     this.host.innerHTML = ''
     const wrap = document.createElement('div')

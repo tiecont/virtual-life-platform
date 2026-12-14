@@ -29,7 +29,7 @@ async fn postgres_store_persists_accounts_pve_replays_and_pvp_matches() {
     let suffix = Uuid::new_v4().simple().to_string();
     let player_id = format!("pg_test_{}", &suffix[..12]);
     let username = format!("pguser_{}", &suffix[..10]);
-    let profile = PlayerProfile::new_account_starter(&catalog, "pyreclaw").unwrap();
+    let profile = PlayerProfile::new_account_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
     let account = aetheria_game_runtime::features::persistence::PlayerAccount {
         player_id: player_id.clone(),
         username: Some(username.clone()),
@@ -45,14 +45,14 @@ async fn postgres_store_persists_accounts_pve_replays_and_pvp_matches() {
 
     // Run PvE session + deterministic replay + atomic finalize.
     let match_id = Uuid::new_v4();
-    let config = build_pve_match_config(&catalog, &prof, "r1_s1", "pyreclaw").unwrap();
+    let config = build_pve_match_config(&catalog, &prof, "r1_s1", "fire_hac_viem_dao_01").unwrap();
     let seed = 2026u64;
     store
         .create_session(aetheria_game_runtime::features::persistence::PveSession {
             match_id,
             player_id: player_id.clone(),
             stage_id: "r1_s1".to_string(),
-            player_pet_id: "pyreclaw".to_string(),
+            player_pet_id: "fire_hac_viem_dao_01".to_string(),
             seed,
             config: config.clone(),
             status: aetheria_game_runtime::features::persistence::SessionStatus::Pending,
@@ -74,7 +74,7 @@ async fn postgres_store_persists_accounts_pve_replays_and_pvp_matches() {
     let verified = verify_pve_replay(seed, &config, &actions).unwrap();
     let mut updated_prof = store.get_profile(&player_id).await.unwrap();
     if verified.winner == Some(Side::Player) {
-        record_stage_victory(&catalog, &mut updated_prof, "r1_s1", "pyreclaw").unwrap();
+        record_stage_victory(&catalog, &mut updated_prof, "r1_s1", "fire_hac_viem_dao_01").unwrap();
     }
     store
         .finalize_session(

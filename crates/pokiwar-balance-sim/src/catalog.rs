@@ -11,16 +11,8 @@ use pokiwar_combat_core::{
 };
 use serde::{Deserialize, Serialize};
 
-const MIN_PET_COUNT: usize = 15;
+const MIN_PET_COUNT: usize = 3;
 const PETS_PER_LINE: usize = 3;
-const PHASE1_PET_IDS: [&str; 2] = ["pyreclaw", "tidelume"];
-const ALL_ELEMENTS: [Element; 5] = [
-    Element::Metal,
-    Element::Wood,
-    Element::Water,
-    Element::Fire,
-    Element::Earth,
-];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -298,12 +290,6 @@ impl Catalog {
         for (idx, pet) in pets_file.pets.iter().enumerate() {
             validate_pet(idx, pet, &mut pets_by_id, &mut errors);
         }
-        for required in PHASE1_PET_IDS {
-            if !pets_by_id.contains_key(required) {
-                errors.push(format!("missing required Phase 1 pet: {required}"));
-            }
-        }
-
         for pet in &pets_file.pets {
             let mut visited = HashSet::from([pet.id.as_str()]);
             let mut cursor = pet.evolves_from.as_deref();
@@ -323,20 +309,6 @@ impl Catalog {
                     break;
                 };
                 cursor = pets_file.pets[parent_idx].evolves_from.as_deref();
-            }
-        }
-
-        for element in ALL_ELEMENTS {
-            let lines: HashSet<&str> = pets_file
-                .pets
-                .iter()
-                .filter(|pet| pet.element == element)
-                .map(|pet| pet.evolution_line.as_str())
-                .collect();
-            if lines.is_empty() {
-                errors.push(format!(
-                    "element {element:?} must have at least 1 evolution_line"
-                ));
             }
         }
 

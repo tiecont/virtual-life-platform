@@ -225,29 +225,33 @@ impl PlayerProfile {
             pvp_5v5_defense: vec![pet.id.clone()],
         };
 
-        let primary_card_id = match pet.element {
-            Element::Metal => "iron_edge",
-            Element::Wood => "venom_bloom",
-            Element::Water => "tide_sanctuary",
-            Element::Fire => "ember_lance",
-            Element::Earth => "bastion_fortify",
-        };
-        let secondary_card_id = if primary_card_id == "aegis_ward" {
-            "siphon_fang"
-        } else {
-            "aegis_ward"
-        };
-        for card_id in [primary_card_id, secondary_card_id] {
-            if catalog.card(card_id).is_some() {
-                profile.owned_cards.insert(
-                    card_id.to_string(),
-                    OwnedCard {
-                        card_id: card_id.to_string(),
-                        level: 1,
-                        copies: 1,
-                    },
-                );
-            }
+        let primary_card_id = catalog
+            .cards
+            .iter()
+            .find(|card| card.pet_tier == PetTier::S && card.element == Some(pet.element))
+            .or_else(|| catalog.cards.iter().find(|card| card.pet_tier == PetTier::S))
+            .map(|card| card.id.as_str());
+        let secondary_card_id = catalog
+            .cards
+            .iter()
+            .find(|card| card.pet_tier == PetTier::Mega && card.element != Some(pet.element))
+            .or_else(|| {
+                catalog
+                    .cards
+                    .iter()
+                    .find(|card| Some(card.id.as_str()) != primary_card_id)
+            })
+            .map(|card| card.id.as_str());
+
+        for card_id in [primary_card_id, secondary_card_id].into_iter().flatten() {
+            profile
+                .owned_cards
+                .entry(card_id.to_string())
+                .or_insert(OwnedCard {
+                    card_id: card_id.to_string(),
+                    level: 1,
+                    copies: 1,
+                });
         }
         Ok(profile)
     }

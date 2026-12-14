@@ -17,8 +17,8 @@ fn make_member(catalog: &ProgressionCatalog, pet_id: &str, level: u8) -> TeamMem
 #[test]
 fn team_battle_1v1_rejects_wrong_actor_and_supports_forfeit() {
     let catalog = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
-    let left = vec![make_member(&catalog, "pyreclaw", 5)];
-    let right = vec![make_member(&catalog, "tidelume", 5)];
+    let left = vec![make_member(&catalog, "fire_hac_viem_dao_01", 5)];
+    let right = vec![make_member(&catalog, "earth_thach_long_01", 5)];
 
     let (mut session, initial) =
         TeamBattleSession::start(PvpMode::Solo1v1, 99, [left, right]).unwrap();
@@ -53,16 +53,16 @@ fn team_battle_1v1_rejects_wrong_actor_and_supports_forfeit() {
 #[test]
 fn team_battle_3v3_switches_pets_and_preserves_survivor_hp() {
     let catalog = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
-    // Give left side 3 strong mega pets vs right side 3 basic pets so switches occur deterministically.
+    // Give left side 3 strong mega/S pets vs right side 3 lower-level pets so switches occur deterministically.
     let left = vec![
-        make_member(&catalog, "solpyreon", 20),
-        make_member(&catalog, "abysslume", 20),
-        make_member(&catalog, "titancrag", 20),
+        make_member(&catalog, "fire_hac_viem_dao_03", 25),
+        make_member(&catalog, "earth_thach_long_03", 25),
+        make_member(&catalog, "fire_hac_viem_dao_02", 25),
     ];
     let right = vec![
-        make_member(&catalog, "pyreclaw", 1),
-        make_member(&catalog, "tidelume", 1),
-        make_member(&catalog, "sylvabud", 1),
+        make_member(&catalog, "earth_thach_long_01", 1),
+        make_member(&catalog, "fire_hac_viem_dao_01", 1),
+        make_member(&catalog, "earth_thach_long_02", 1),
     ];
 
     let (mut session, _) = TeamBattleSession::start(PvpMode::Free3v3, 2026, [left, right]).unwrap();
@@ -91,18 +91,18 @@ fn team_battle_3v3_switches_pets_and_preserves_survivor_hp() {
 fn team_battle_5v5_completes_full_roster_battle() {
     let catalog = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
     let left = vec![
-        make_member(&catalog, "ferrokit", 15),
-        make_member(&catalog, "sylvabud", 15),
-        make_member(&catalog, "tidelume", 15),
-        make_member(&catalog, "pyreclaw", 15),
-        make_member(&catalog, "terrapup", 15),
+        make_member(&catalog, "earth_thach_long_01", 15),
+        make_member(&catalog, "earth_thach_long_02", 15),
+        make_member(&catalog, "earth_thach_long_03", 15),
+        make_member(&catalog, "fire_hac_viem_dao_01", 15),
+        make_member(&catalog, "fire_hac_viem_dao_02", 15),
     ];
     let right = vec![
-        make_member(&catalog, "pyreclaw", 1),
-        make_member(&catalog, "tidelume", 1),
-        make_member(&catalog, "sylvabud", 1),
-        make_member(&catalog, "ferrokit", 1),
-        make_member(&catalog, "terrapup", 1),
+        make_member(&catalog, "fire_hac_viem_dao_01", 1),
+        make_member(&catalog, "earth_thach_long_01", 1),
+        make_member(&catalog, "fire_hac_viem_dao_02", 1),
+        make_member(&catalog, "earth_thach_long_02", 1),
+        make_member(&catalog, "fire_hac_viem_dao_03", 1),
     ];
 
     let (mut session, _) =

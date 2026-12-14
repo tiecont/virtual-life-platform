@@ -168,7 +168,7 @@ pub async fn register(
     validate_username(username)?;
     validate_password(&req.password)?;
 
-    let starter_id = req.starter_pet_id.as_deref().unwrap_or("pyreclaw");
+    let starter_id = req.starter_pet_id.as_deref().unwrap_or("fire_hac_viem_dao_01");
     let profile = PlayerProfile::new_account_starter(&state.catalog, starter_id)?;
     let display_name = sanitize_display_name(req.display_name.as_deref(), username);
     let player_id = format!("pkw_{}", Uuid::new_v4().simple());
@@ -254,7 +254,7 @@ pub async fn guest(
     State(state): State<Arc<RuntimeAppState>>,
     Json(req): Json<GuestRequest>,
 ) -> Result<(StatusCode, Json<AuthResponse>), RuntimeError> {
-    let starter_id = req.starter_pet_id.as_deref().unwrap_or("pyreclaw");
+    let starter_id = req.starter_pet_id.as_deref().unwrap_or("fire_hac_viem_dao_01");
     let profile = PlayerProfile::new_account_starter(&state.catalog, starter_id)?;
     let uuid_short = Uuid::new_v4().simple().to_string();
     let player_id = format!("pkw_{}", &uuid_short[..16]);
@@ -357,11 +357,11 @@ pub async fn seed_dev_accounts(
             "dev_trainer",
             "Đấu Sĩ Pokiwar",
             vec![
-                ("pyremane", 12, Some("ember_lance")),
-                ("tidecrest", 10, Some("tide_sanctuary")),
-                ("sylvathorn", 10, Some("venom_bloom")),
-                ("ferroblade", 10, Some("iron_edge")),
-                ("terraguard", 10, Some("bastion_fortify")),
+                ("fire_hac_viem_dao_03", 12, Some("dragon_inferno_cross")),
+                ("earth_thach_long_03", 10, Some("geode_cataclysm")),
+                ("fire_hac_viem_dao_02", 10, Some("obsidian_crescent_rend")),
+                ("earth_thach_long_02", 10, Some("prism_geode_quake")),
+                ("fire_hac_viem_dao_01", 10, Some("obsidian_crescent_rend")),
             ],
         ),
         (
@@ -369,11 +369,11 @@ pub async fn seed_dev_accounts(
             "dev_rival",
             "Thần Vực Hộ Vệ",
             vec![
-                ("ferroblade", 11, Some("iron_edge")),
-                ("tidecrest", 11, Some("tide_sanctuary")),
-                ("pyremane", 11, Some("ember_lance")),
-                ("sylvathorn", 11, Some("venom_bloom")),
-                ("terraguard", 11, Some("bastion_fortify")),
+                ("earth_thach_long_03", 11, Some("geode_cataclysm")),
+                ("fire_hac_viem_dao_03", 11, Some("dragon_inferno_cross")),
+                ("earth_thach_long_02", 11, Some("prism_geode_quake")),
+                ("fire_hac_viem_dao_02", 11, Some("obsidian_crescent_rend")),
+                ("earth_thach_long_01", 11, Some("prism_geode_quake")),
             ],
         ),
     ];
@@ -382,7 +382,7 @@ pub async fn seed_dev_accounts(
         if store.get_account_by_username(username).await.is_ok() {
             continue;
         }
-        let mut profile = PlayerProfile::new_account_starter(catalog, "pyreclaw")?;
+        let mut profile = PlayerProfile::new_account_starter(catalog, "fire_hac_viem_dao_01")?;
         profile.owned_pets.clear();
         profile.beri = 8_000;
         profile.spirit_essence = 35;
@@ -399,8 +399,8 @@ pub async fn seed_dev_accounts(
         ] {
             profile.element_stones.add(el, 30);
         }
-        profile.pet_shards.insert("pyre_line".to_string(), 20);
-        profile.pet_shards.insert("tide_line".to_string(), 20);
+        profile.pet_shards.insert("hac_viem_line".to_string(), 20);
+        profile.pet_shards.insert("thach_long_line".to_string(), 20);
 
         let mut team_ids = Vec::with_capacity(team.len());
         for (pet_id, level, card) in team {

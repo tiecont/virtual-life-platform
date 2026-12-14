@@ -500,8 +500,8 @@ mod tests {
     fn bridge_supports_side_loadouts_and_second_actor_bonus() {
         use pokiwar_combat_core::{Element, LoadoutCard, LoadoutCardEffect};
         let mut custom = CombatConfig::phase1_fixture();
-        custom.pets[0].id = "ferrokit".into();
-        custom.pets[0].name = "Ferrokit".into();
+        custom.pets[0].id = "fire_hac_viem_dao_01".into();
+        custom.pets[0].name = "Kuroba".into();
         custom.pets[0].element = Element::Metal;
         custom.second_actor_bonus_mana = 20;
         custom.second_actor_bonus_shield = 110;
@@ -582,29 +582,29 @@ mod tests {
         })
         .to_string();
 
-        let profile_json = progression_new_starter(&catalog_json, "pyreclaw").unwrap();
+        let profile_json = progression_new_starter(&catalog_json, "fire_hac_viem_dao_01").unwrap();
         // Locked stage r1_s2 must error cleanly.
         assert!(
-            progression_build_pve_match(&catalog_json, &profile_json, "r1_s2", "pyreclaw").is_err()
+            progression_build_pve_match(&catalog_json, &profile_json, "r1_s2", "fire_hac_viem_dao_01").is_err()
         );
 
         let match_config_json =
-            progression_build_pve_match(&catalog_json, &profile_json, "r1_s1", "pyreclaw").unwrap();
+            progression_build_pve_match(&catalog_json, &profile_json, "r1_s1", "fire_hac_viem_dao_01").unwrap();
         let opened: serde_json::Value =
             decode(&start(42, Some(&match_config_json)).unwrap()).unwrap();
         assert!(opened["state_hash"].as_str().is_some());
-        // Basic Pet pyreclaw has 0 Ultimate Cards, 1 Rage Skill, and 2 Passives on board.
+        // Basic Pet Kuroba has 0 Ultimate Cards, 1 Rage Skill, and 2 Passives on board.
         assert_eq!(opened["cards"].as_array().unwrap().len(), 0);
-        assert_eq!(opened["rage_skill"]["id"], "fire_rage_basic");
-        assert_eq!(opened["passives"][0]["id"], "fire_fury_basic");
-        assert_eq!(opened["passives"][1]["id"], "wood_spore_basic");
+        assert_eq!(opened["rage_skill"]["id"], "hac_viem_rage_01");
+        assert_eq!(opened["passives"][0]["id"], "hac_viem_passive_01");
+        assert_eq!(opened["passives"][1]["id"], "thach_long_passive_01");
 
         // Verify an S-tier Pet exposes exactly 1 Ultimate Card + Rage Skill + Passive.
         let mut s_profile: PlayerProfile = decode(&profile_json).unwrap();
         s_profile.owned_pets.insert(
-            "pyremane".into(),
+            "fire_hac_viem_dao_02".into(),
             pokiwar_progression::OwnedPet {
-                pet_id: "pyremane".into(),
+                pet_id: "fire_hac_viem_dao_02".into(),
                 level: 10,
                 exp: 0,
                 equipped_card_id: None,
@@ -614,30 +614,30 @@ mod tests {
             &catalog_json,
             &serde_json::to_string(&s_profile).unwrap(),
             "r1_s1",
-            "pyremane",
+            "fire_hac_viem_dao_02",
         )
         .unwrap();
         let s_opened: serde_json::Value = decode(&start(42, Some(&s_match_json)).unwrap()).unwrap();
         assert_eq!(s_opened["cards"].as_array().unwrap().len(), 1);
-        assert_eq!(s_opened["cards"][0]["id"], "ember_lance");
-        assert_eq!(s_opened["rage_skill"]["id"], "fire_rage_s");
+        assert_eq!(s_opened["cards"][0]["id"], "obsidian_crescent_rend");
+        assert_eq!(s_opened["rage_skill"]["id"], "hac_viem_rage_02");
 
-        // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock sylvabud.
+        // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock earth_thach_long_01.
         let mut current_profile = profile_json;
         for _ in 0..3 {
             let win_raw =
-                progression_record_victory(&catalog_json, &current_profile, "r1_s1", "pyreclaw")
+                progression_record_victory(&catalog_json, &current_profile, "r1_s1", "fire_hac_viem_dao_01")
                     .unwrap();
             let parsed: serde_json::Value = decode(&win_raw).unwrap();
             current_profile = serde_json::to_string(&parsed["profile"]).unwrap();
         }
         let after_wins: PlayerProfile = decode(&current_profile).unwrap();
-        assert!(after_wins.owned_pets.contains_key("sylvabud"));
+        assert!(after_wins.owned_pets.contains_key("earth_thach_long_01"));
         assert_eq!(after_wins.capture_orbs.tier1, 3);
 
-        // Level up pyreclaw (needs 100 EXP & 120 Beri; 3 wins gave 135 EXP & 360 Beri).
+        // Level up fire_hac_viem_dao_01 (needs 100 EXP & 120 Beri; 3 wins gave 135 EXP & 360 Beri).
         let leveled_raw =
-            progression_level_up(&catalog_json, &current_profile, "pyreclaw").unwrap();
+            progression_level_up(&catalog_json, &current_profile, "fire_hac_viem_dao_01").unwrap();
         let leveled_val: serde_json::Value = decode(&leveled_raw).unwrap();
         assert_eq!(leveled_val["outcome"]["new_level"], 2);
         current_profile = serde_json::to_string(&leveled_val["profile"]).unwrap();
@@ -649,6 +649,6 @@ mod tests {
         assert_eq!(orb_val["profile"]["capture_orbs"]["tier1"], 2);
 
         // Cannot evolve at Lv 2 (min Lv 10).
-        assert!(progression_evolve_pet(&catalog_json, &current_profile, "pyreclaw").is_err());
+        assert!(progression_evolve_pet(&catalog_json, &current_profile, "fire_hac_viem_dao_01").is_err());
     }
 }

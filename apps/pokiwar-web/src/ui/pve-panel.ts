@@ -42,7 +42,7 @@ export class PvePanel {
     this.activeStageId = activeStageId
 
     const ownedList = Object.values(profile.owned_pets)
-    const activePetId = profile.active_pet_id ?? ownedList[0]?.pet_id ?? 'pyreclaw'
+    const activePetId = profile.active_pet_id ?? ownedList[0]?.pet_id ?? 'fire_hac_viem_dao_01'
 
     this.host.innerHTML = ''
     const wrap = document.createElement('div')

@@ -3,6 +3,9 @@ import { AssetManifestResolver } from './assets/manifest-resolver'
 import { WasmCombatAdapter } from './combat/adapter'
 import {
   CATALOG_PETS,
+  CATALOG_PETS_BY_ID,
+  DEFAULT_RIVAL_PET_ID,
+  DEFAULT_STARTER_PET_ID,
   ELEMENT_LABELS,
   TIER_LABELS,
   buildCatalogMatchConfig,
@@ -92,8 +95,8 @@ let activePvpMatch: {
 
 let pvpAnimChain: Promise<void> = Promise.resolve()
 let pvpCountdownTimer: ReturnType<typeof setInterval> | null = null
-let sandboxPlayerPetId = 'pyreclaw'
-let sandboxOpponentPetId = 'tidelume'
+let sandboxPlayerPetId = DEFAULT_STARTER_PET_ID
+let sandboxOpponentPetId = DEFAULT_RIVAL_PET_ID
 
 function renderPetOptions(selectedId: string): string {
   const tiers: PetTier[] = ['basic', 's', 'mega']
@@ -1060,8 +1063,11 @@ async function handleAuthenticated(
 async function ensureLocalProfile(): Promise<PlayerProfile> {
   if (pveProfile) return pveProfile
   const saved = profileStore.load()
-  if (saved) return saved
-  const starter = await progression.newStarter('pyreclaw')
+  const ownedIds = saved ? Object.keys(saved.owned_pets) : []
+  if (saved && ownedIds.length > 0 && ownedIds.every((id) => CATALOG_PETS_BY_ID.has(id))) {
+    return saved
+  }
+  const starter = await progression.newStarter(DEFAULT_STARTER_PET_ID)
   profileStore.save(starter)
   return starter
 }
@@ -1098,7 +1104,8 @@ async function startPveBattle(stageId: string) {
   if (!pveProfile) return
   await arenaReady
   void audio.unlock()
-  const playerPetId = pveProfile.active_pet_id ?? Object.keys(pveProfile.owned_pets)[0] ?? 'pyreclaw'
+  const playerPetId =
+    pveProfile.active_pet_id ?? Object.keys(pveProfile.owned_pets)[0] ?? DEFAULT_STARTER_PET_ID
   const stage = getStage(stageId)
 
   battleKind = 'pve'

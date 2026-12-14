@@ -167,7 +167,7 @@ async fn rate_limiting_enforces_auth_orb_and_ws_matchmaking_quotas() {
                     json!({
                         "username": "rate_limit_user",
                         "password": "password123",
-                        "starter_pet_id": "pyreclaw"
+                        "starter_pet_id": "fire_hac_viem_dao_01"
                     })
                     .to_string(),
                 ))

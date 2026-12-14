@@ -37,17 +37,20 @@ describe('PvP canonical-to-local perspective mirroring', () => {
       active_indices: [1, 0],
       rosters: [
         [
-          { pet_id: 'pyreclaw', name: 'Pyreclaw', element: 'fire', level: 5, hp: 0, max_hp: 1200, alive: false },
-          { pet_id: 'sylvabud', name: 'Sylvabud', element: 'wood', level: 5, hp: 900, max_hp: 1240, alive: true },
+          { pet_id: 'fire_hac_viem_dao_01', name: 'Kuroba', element: 'fire', level: 5, hp: 0, max_hp: 1245, alive: false },
+          { pet_id: 'fire_hac_viem_dao_02', name: 'Enjinmaru', element: 'fire', level: 5, hp: 900, max_hp: 1370, alive: true },
         ],
         [
-          { pet_id: 'tidelume', name: 'Tidelume', element: 'water', level: 6, hp: 1100, max_hp: 1300, alive: true },
-          { pet_id: 'ferrokit', name: 'Ferrokit', element: 'metal', level: 6, hp: 1220, max_hp: 1220, alive: true },
+          { pet_id: 'earth_thach_long_01', name: 'Ameton', element: 'earth', level: 6, hp: 1100, max_hp: 1235, alive: true },
+          { pet_id: 'earth_thach_long_02', name: 'Krystagon', element: 'earth', level: 6, hp: 1525, max_hp: 1525, alive: true },
         ],
       ],
       state: {
         board: Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => 'sword')),
-        pets: [mockPet('sylvabud', 'Sylvabud', 900), mockPet('tidelume', 'Tidelume', 1100)],
+        pets: [
+          mockPet('fire_hac_viem_dao_02', 'Enjinmaru', 900),
+          mockPet('earth_thach_long_01', 'Ameton', 1100),
+        ],
         active_side: 'opponent',
         turn_number: 3,
         phase: { type: 'ended', winner: 'opponent', reason: 'knockout' },
@@ -95,10 +98,10 @@ describe('PvP canonical-to-local perspective mirroring', () => {
 
     const { view, resolution, localBattle } = toLocalResolution(serverBattle, serverEvents, 'opponent')
     expect(view.active_side).toBe('player')
-    expect(view.pets[0].stats.id).toBe('tidelume')
-    expect(view.pets[1].stats.id).toBe('sylvabud')
+    expect(view.pets[0].stats.id).toBe('earth_thach_long_01')
+    expect(view.pets[1].stats.id).toBe('fire_hac_viem_dao_02')
     expect(view.phase).toEqual({ type: 'ended', winner: 'player', reason: 'knockout' })
-    expect(localBattle.rosters[0][0].pet_id).toBe('tidelume')
+    expect(localBattle.rosters[0][0].pet_id).toBe('earth_thach_long_01')
     expect(localBattle.active_indices).toEqual([0, 1])
     expect(localBattle.action_views.passives[0]?.id).toBe('p_right')
 
@@ -117,7 +120,15 @@ describe('PvP canonical-to-local perspective mirroring', () => {
     expect(serverAction.actor).toBe('opponent')
 
     const switches = toLocalSwitches(
-      [{ side: 'player', defeated_pet_id: 'pyreclaw', next_pet_id: 'sylvabud', next_index: 1, round_number: 2 }],
+      [
+        {
+          side: 'player',
+          defeated_pet_id: 'fire_hac_viem_dao_01',
+          next_pet_id: 'fire_hac_viem_dao_02',
+          next_index: 1,
+          round_number: 2,
+        },
+      ],
       'opponent',
     )
     expect(switches[0].side).toBe('opponent')

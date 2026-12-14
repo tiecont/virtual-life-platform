@@ -32,8 +32,6 @@ export function resolveVfxStyle(
 
 // Card impacts already carry the card ID in the engine's VFX key.
 const largeCardImpacts = new Set([
-  'crimson_nova',
-  'ember_lance',
   'prism_geode_quake',
   'geode_cataclysm',
   'obsidian_crescent_rend',

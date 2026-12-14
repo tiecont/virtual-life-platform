@@ -1,5 +1,11 @@
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
-import { CATALOG_PETS, CATALOG_STAGES, ELEMENT_LABELS, type CatalogPet } from '../combat/catalog'
+import {
+  CATALOG_PETS,
+  CATALOG_STAGES,
+  DEFAULT_STARTER_PET_ID,
+  ELEMENT_LABELS,
+  type CatalogPet,
+} from '../combat/catalog'
 
 export interface AuthScreenHandlers {
   onLogin(username: string, password: string): Promise<void>
@@ -13,7 +19,7 @@ type AuthTab = 'login' | 'register' | 'guest'
 
 export class AuthScreen {
   private activeTab: AuthTab = 'login'
-  private starterPetId = 'pyreclaw'
+  private starterPetId = DEFAULT_STARTER_PET_ID
   private busy = false
   private errorMessage = ''
   private serverReachable = true

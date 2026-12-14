@@ -31,8 +31,8 @@ export function animate(duration: number, draw: (progress: number) => void): Pro
 export const easeOut = (p: number) => 1 - (1 - p) ** 3
 
 const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
-  player: { id: 'pyreclaw', element: 'fire', tier: 'basic', rig_archetype: 'walker' },
-  opponent: { id: 'tidelume', element: 'water', tier: 'basic', rig_archetype: 'flyer' },
+  player: { id: 'fire_hac_viem_dao_01', element: 'fire', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'left' },
+  opponent: { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right' },
 }
 
 export class Arena {

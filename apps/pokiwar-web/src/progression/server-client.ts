@@ -289,7 +289,7 @@ export class ServerProgressionClient {
   async register(
     username: string,
     password: string,
-    starterPetId = 'pyreclaw',
+    starterPetId = 'fire_hac_viem_dao_01',
     displayName?: string,
   ): Promise<AuthResponse> {
     const res = await this.requestJson<AuthResponse>('/auth/register', {
@@ -316,7 +316,7 @@ export class ServerProgressionClient {
     return res
   }
 
-  async guestLogin(starterPetId = 'pyreclaw', displayName?: string): Promise<AuthResponse> {
+  async guestLogin(starterPetId = 'fire_hac_viem_dao_01', displayName?: string): Promise<AuthResponse> {
     const res = await this.requestJson<AuthResponse>('/auth/guest', {
       method: 'POST',
       body: JSON.stringify({
@@ -374,7 +374,7 @@ export class ServerProgressionClient {
     return fetched
   }
 
-  async ensureProfile(starterPetId = 'pyreclaw'): Promise<ServerProfileResponse> {
+  async ensureProfile(starterPetId = 'fire_hac_viem_dao_01'): Promise<ServerProfileResponse> {
     const existingId = this.getSavedPlayerId()
     if (existingId) {
       try {
