@@ -2,7 +2,7 @@
   "schema_version": "3.3.0",
   "pet": {
     "id": "fire_hac_viem_dao_03",
-    "name": "Hắc Viêm Long Đao Vương",
+    "name": "Kuroenryu",
     "element": "fire",
     "tier": "common_3",
     "progression_type": "evolvable",
@@ -29,7 +29,7 @@
         "evolution",
         "shard_exchange"
       ],
-      "album_hint": "Tiến hóa tối thượng từ Hắc Viêm Trảm Khách tại Đấu Trường Hỏa."
+      "album_hint": "Tiến hóa tối thượng từ Enjinmaru tại Đấu Trường Hỏa."
     },
     "evolution": null,
     "fixed_upgrade": null,
@@ -176,8 +176,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-07c6e625",
-    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_03/v1.0.0-07c6e625/",
-    "last_published_at": "2026-12-13T16:12:23.154Z"
+    "current_bundle_version": "v1.0.1-51a0faa7",
+    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_03/v1.0.1-51a0faa7/",
+    "last_published_at": "2026-12-14T03:40:49.880Z"
   }
 }

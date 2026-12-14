@@ -2,7 +2,7 @@
   "schema_version": "3.3.0",
   "pet": {
     "id": "earth_thach_long_03",
-    "name": "Bá Vương Tinh Thạch Long",
+    "name": "Geodraxx",
     "element": "earth",
     "tier": "common_3",
     "progression_type": "evolvable",
@@ -29,7 +29,7 @@
         "stage_boss_drop",
         "shard_exchange"
       ],
-      "album_hint": "Thu thập mảnh Tinh Thể Thạch Long tại Địa Mạch Pha Lê hoặc Chiến Dịch Thổ."
+      "album_hint": "Thu thập mảnh Geodraxx tại Địa Mạch Pha Lê hoặc Chiến Dịch Thổ."
     },
     "evolution": null,
     "fixed_upgrade": null,
@@ -149,7 +149,7 @@
         "elemental_charge": 10
       },
       "cooldown_turns": 3,
-      "description": "Thẻ Ultimate của Bá Vương Tinh Thạch Long: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
+      "description": "Thẻ Ultimate của Geodraxx: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
       "execution_sequence": [
         {
           "step": 1,
@@ -195,8 +195,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-65af07bc",
-    "last_published_r2_prefix": "bundles/pet/earth_thach_long_03/v1.0.0-65af07bc/",
-    "last_published_at": "2026-12-13T16:11:36.807Z"
+    "current_bundle_version": "v1.0.1-2df05d5d",
+    "last_published_r2_prefix": "bundles/pet/earth_thach_long_03/v1.0.1-2df05d5d/",
+    "last_published_at": "2026-12-14T03:40:04.687Z"
   }
 }

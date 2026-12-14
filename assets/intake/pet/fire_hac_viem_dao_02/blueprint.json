@@ -2,7 +2,7 @@
   "schema_version": "3.3.0",
   "pet": {
     "id": "fire_hac_viem_dao_02",
-    "name": "Hắc Viêm Trảm Khách",
+    "name": "Enjinmaru",
     "element": "fire",
     "tier": "common_2",
     "progression_type": "evolvable",
@@ -29,7 +29,7 @@
         "evolution",
         "shard_exchange"
       ],
-      "album_hint": "Tiến hóa từ Tiểu Hắc Viêm Đao hoặc thu thập mảnh tại Đấu Trường Hỏa."
+      "album_hint": "Tiến hóa từ Kuroba hoặc thu thập mảnh tại Đấu Trường Hỏa."
     },
     "evolution": {
       "next_pet_id": "fire_hac_viem_dao_03",
@@ -180,8 +180,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-a5300450",
-    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_02/v1.0.0-a5300450/",
-    "last_published_at": "2026-12-13T16:12:07.457Z"
+    "current_bundle_version": "v1.0.1-d606598d",
+    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_02/v1.0.1-d606598d/",
+    "last_published_at": "2026-12-14T03:40:34.269Z"
   }
 }

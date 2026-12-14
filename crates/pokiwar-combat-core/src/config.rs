@@ -284,7 +284,7 @@ impl CombatConfig {
             pets: [
                 PetConfig {
                     id: "pyreclaw".into(),
-                    name: "Hỏa Sư".into(),
+                    name: "Pyreclaw".into(),
                     element: Element::Fire,
                     max_hp: 1200,
                     atk: 64,
@@ -297,7 +297,7 @@ impl CombatConfig {
                 },
                 PetConfig {
                     id: "tidelume".into(),
-                    name: "Thủy Long".into(),
+                    name: "Tidelume".into(),
                     element: Element::Water,
                     max_hp: 1300,
                     atk: 58,

@@ -2,7 +2,7 @@
   "schema_version": "3.3.0",
   "pet": {
     "id": "earth_thach_long_01",
-    "name": "Tiểu Thạch Tinh",
+    "name": "Ameton",
     "element": "earth",
     "tier": "common_1",
     "progression_type": "evolvable",
@@ -28,7 +28,7 @@
         "stage_boss_drop",
         "shard_exchange"
       ],
-      "album_hint": "Thu thập mảnh Tinh Thể Thạch Long tại Địa Mạch Pha Lê hoặc Chiến Dịch Thổ."
+      "album_hint": "Thu thập mảnh Ameton tại Địa Mạch Pha Lê hoặc Chiến Dịch Thổ."
     },
     "evolution": {
       "next_pet_id": "earth_thach_long_02",
@@ -193,8 +193,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-a43c9ce9",
-    "last_published_r2_prefix": "bundles/pet/earth_thach_long_01/v1.0.0-a43c9ce9/",
-    "last_published_at": "2026-12-13T16:11:08.738Z"
+    "current_bundle_version": "v1.0.1-0a45644f",
+    "last_published_r2_prefix": "bundles/pet/earth_thach_long_01/v1.0.1-0a45644f/",
+    "last_published_at": "2026-12-14T03:39:34.535Z"
   }
 }

@@ -6,7 +6,7 @@
       "name": "Kim Phong Sắc Kiếm",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Bạch Kim Kiếm Sĩ: tung kiếm khí mạnh và tăng 30% Công trong 2 lượt.",
+      "description": "Thẻ Ultimate của Ferroblade: tung kiếm khí mạnh và tăng 30% Công trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -30,7 +30,7 @@
       "name": "Thánh Kim Hộ Vực",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Thánh Kim Chiến Hoàng: chém thánh kiếm và giảm 35% sát thương nhận trong 2 lượt.",
+      "description": "Thẻ Ultimate của Aegisking: chém thánh kiếm và giảm 35% sát thương nhận trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -54,7 +54,7 @@
       "name": "Độc Đằng Nở Hoa",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Thanh Mộc Yêu Cơ: kích nổ ngọc Ngũ Hành và gây Độc 35‰.",
+      "description": "Thẻ Ultimate của Sylvathorn: kích nổ ngọc Ngũ Hành và gây Độc 35‰.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -78,7 +78,7 @@
       "name": "Hấp Tinh Đoạt Nộ",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Cổ Mộc Thánh Thú: rút tối đa 35 Mana & 45 Nộ đối thủ, không mất lượt.",
+      "description": "Thẻ Ultimate của Verdantix: rút tối đa 35 Mana & 45 Nộ đối thủ, không mất lượt.",
       "cost": {
         "mana": 15,
         "rage": 0,
@@ -98,7 +98,7 @@
       "name": "Thủy Linh Hộ Giới",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Thương Hải Giao: cộng +55 Khiên và tái tạo Khiên mỗi lượt, không mất lượt.",
+      "description": "Thẻ Ultimate của Tidecrest: cộng +55 Khiên và tái tạo Khiên mỗi lượt, không mất lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -121,7 +121,7 @@
       "name": "Thâm Uyên Hoán Hải",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Huyền Hải Long Thần: chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành và kích hoạt cascade.",
+      "description": "Thẻ Ultimate của Abysslume: chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành và kích hoạt cascade.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -140,7 +140,7 @@
       "name": "Hỏa Thương Xuyên Giáp",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Viêm Vương Sư: phóng thương lửa và gây Thiêu Đốt 35‰.",
+      "description": "Thẻ Ultimate của Pyremane: phóng thương lửa và gây Thiêu Đốt 35‰.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -164,7 +164,7 @@
       "name": "Bộc Phá Nguyên Tố",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Thái Dương Hỏa Đế: kích nổ toàn bộ ngọc Ngũ Hành và Thiêu Đốt.",
+      "description": "Thẻ Ultimate của Solpyreon: kích nổ toàn bộ ngọc Ngũ Hành và Thiêu Đốt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -188,7 +188,7 @@
       "name": "Thổ Bích Kiên Thành",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Nham Thạch Cự Thú: cộng +100 Khiên và tăng 26% Thủ trong 2 lượt.",
+      "description": "Thẻ Ultimate của Terraguard: cộng +100 Khiên và tăng 26% Thủ trong 2 lượt.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -211,7 +211,7 @@
       "name": "Bát Phương Địa Chấn",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Đại Địa Thần Tượng: nện chấn động Thổ hệ mạnh và tăng 28% Thủ.",
+      "description": "Thẻ Ultimate của Titancrag: nện chấn động Thổ hệ mạnh và tăng 28% Thủ.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -235,7 +235,7 @@
       "name": "Khúc Xạ Địa Chấn",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Địa Tinh Chiến Long: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
+      "description": "Thẻ Ultimate của Krystagon: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -259,7 +259,7 @@
       "name": "Vạn Tinh Thiên Thạch Trận",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Bá Vương Tinh Thạch Long: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
+      "description": "Thẻ Ultimate của Geodraxx: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -279,7 +279,7 @@
       "name": "Huyết Viêm Đoạt Nhận",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Hắc Viêm Trảm Khách: trảm hắc đao và gây Thiêu Đốt 35‰ trong 2 lượt.",
+      "description": "Thẻ Ultimate của Enjinmaru: trảm hắc đao và gây Thiêu Đốt 35‰ trong 2 lượt.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -303,7 +303,7 @@
       "name": "Hắc Long Liệt Thiên Trảm",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Hắc Viêm Long Đao Vương: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 32‰ trong 2 lượt.",
+      "description": "Thẻ Ultimate của Kuroenryu: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 32‰ trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,

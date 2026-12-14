@@ -1,4 +1,4 @@
-=== 05_audio_sfx.txt for Địa Tinh Chiến Long (earth_thach_long_02) ===
+=== 05_audio_sfx.txt for Krystagon (earth_thach_long_02) ===
 Element fallback: earth | Material timbre: resonant crystal chime, sharp glass-blade slice, sparkling gem shatter | Rig: grounded_heavy
 4A. attack_normal.wav (0.4s-0.8s): Punchy melee strike with resonant crystal chime, sharp glass-blade slice, sparkling gem shatter and crisp earth impact burst, clean -14 LUFS target.
 4B. skill_prism_geode_quake.wav (1.0s-1.8s): Dramatic charge-up chime + unleashed Khúc Xạ Địa Chấn burst combining resonant crystal chime, sharp glass-blade slice, sparkling gem shatter + Cuồng bạo – Nặng nề resonance.

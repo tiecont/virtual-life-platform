@@ -501,7 +501,7 @@ mod tests {
         use pokiwar_combat_core::{Element, LoadoutCard, LoadoutCardEffect};
         let mut custom = CombatConfig::phase1_fixture();
         custom.pets[0].id = "ferrokit".into();
-        custom.pets[0].name = "Kim Linh Miêu".into();
+        custom.pets[0].name = "Ferrokit".into();
         custom.pets[0].element = Element::Metal;
         custom.second_actor_bonus_mana = 20;
         custom.second_actor_bonus_shield = 110;

@@ -3,7 +3,7 @@
   "pets": [
     {
       "id": "ferrokit",
-      "name": "Kim Linh Miêu",
+      "name": "Ferrokit",
       "element": "metal",
       "tier": "basic",
       "evolution_line": "ferro_line",
@@ -21,7 +21,7 @@
     },
     {
       "id": "ferroblade",
-      "name": "Bạch Kim Kiếm Sĩ",
+      "name": "Ferroblade",
       "element": "metal",
       "tier": "s",
       "evolution_line": "ferro_line",
@@ -39,7 +39,7 @@
     },
     {
       "id": "aegisking",
-      "name": "Thánh Kim Chiến Hoàng",
+      "name": "Aegisking",
       "element": "metal",
       "tier": "mega",
       "evolution_line": "ferro_line",
@@ -57,7 +57,7 @@
     },
     {
       "id": "sylvabud",
-      "name": "Mộc Linh Nha",
+      "name": "Sylvabud",
       "element": "wood",
       "tier": "basic",
       "evolution_line": "sylva_line",
@@ -75,7 +75,7 @@
     },
     {
       "id": "sylvathorn",
-      "name": "Thanh Mộc Yêu Cơ",
+      "name": "Sylvathorn",
       "element": "wood",
       "tier": "s",
       "evolution_line": "sylva_line",
@@ -93,7 +93,7 @@
     },
     {
       "id": "verdantix",
-      "name": "Cổ Mộc Thánh Thú",
+      "name": "Verdantix",
       "element": "wood",
       "tier": "mega",
       "evolution_line": "sylva_line",
@@ -111,7 +111,7 @@
     },
     {
       "id": "tidelume",
-      "name": "Thủy Long",
+      "name": "Tidelume",
       "element": "water",
       "tier": "basic",
       "evolution_line": "tide_line",
@@ -129,7 +129,7 @@
     },
     {
       "id": "tidecrest",
-      "name": "Thương Hải Giao",
+      "name": "Tidecrest",
       "element": "water",
       "tier": "s",
       "evolution_line": "tide_line",
@@ -147,7 +147,7 @@
     },
     {
       "id": "abysslume",
-      "name": "Huyền Hải Long Thần",
+      "name": "Abysslume",
       "element": "water",
       "tier": "mega",
       "evolution_line": "tide_line",
@@ -165,7 +165,7 @@
     },
     {
       "id": "pyreclaw",
-      "name": "Hỏa Sư",
+      "name": "Pyreclaw",
       "element": "fire",
       "tier": "basic",
       "evolution_line": "pyre_line",
@@ -183,7 +183,7 @@
     },
     {
       "id": "pyremane",
-      "name": "Viêm Vương Sư",
+      "name": "Pyremane",
       "element": "fire",
       "tier": "s",
       "evolution_line": "pyre_line",
@@ -201,7 +201,7 @@
     },
     {
       "id": "solpyreon",
-      "name": "Thái Dương Hỏa Đế",
+      "name": "Solpyreon",
       "element": "fire",
       "tier": "mega",
       "evolution_line": "pyre_line",
@@ -219,7 +219,7 @@
     },
     {
       "id": "terrapup",
-      "name": "Thổ Giáp Khuyển",
+      "name": "Terrapup",
       "element": "earth",
       "tier": "basic",
       "evolution_line": "terra_line",
@@ -237,7 +237,7 @@
     },
     {
       "id": "terraguard",
-      "name": "Nham Thạch Cự Thú",
+      "name": "Terraguard",
       "element": "earth",
       "tier": "s",
       "evolution_line": "terra_line",
@@ -255,7 +255,7 @@
     },
     {
       "id": "titancrag",
-      "name": "Đại Địa Thần Tượng",
+      "name": "Titancrag",
       "element": "earth",
       "tier": "mega",
       "evolution_line": "terra_line",
@@ -273,7 +273,7 @@
     },
     {
       "id": "earth_thach_long_01",
-      "name": "Tiểu Thạch Tinh",
+      "name": "Ameton",
       "element": "earth",
       "tier": "basic",
       "evolution_line": "thach_long_line",
@@ -292,7 +292,7 @@
     },
     {
       "id": "earth_thach_long_02",
-      "name": "Địa Tinh Chiến Long",
+      "name": "Krystagon",
       "element": "earth",
       "tier": "s",
       "evolution_line": "thach_long_line",
@@ -311,7 +311,7 @@
     },
     {
       "id": "earth_thach_long_03",
-      "name": "Bá Vương Tinh Thạch Long",
+      "name": "Geodraxx",
       "element": "earth",
       "tier": "mega",
       "evolution_line": "thach_long_line",
@@ -330,7 +330,7 @@
     },
     {
       "id": "fire_hac_viem_dao_01",
-      "name": "Tiểu Hắc Viêm Đao",
+      "name": "Kuroba",
       "element": "fire",
       "tier": "basic",
       "evolution_line": "hac_viem_line",
@@ -349,7 +349,7 @@
     },
     {
       "id": "fire_hac_viem_dao_02",
-      "name": "Hắc Viêm Trảm Khách",
+      "name": "Enjinmaru",
       "element": "fire",
       "tier": "s",
       "evolution_line": "hac_viem_line",
@@ -368,7 +368,7 @@
     },
     {
       "id": "fire_hac_viem_dao_03",
-      "name": "Hắc Viêm Long Đao Vương",
+      "name": "Kuroenryu",
       "element": "fire",
       "tier": "mega",
       "evolution_line": "hac_viem_line",

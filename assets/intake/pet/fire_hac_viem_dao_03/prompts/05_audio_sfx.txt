@@ -1,4 +1,4 @@
-=== 05_audio_sfx.txt for Hắc Viêm Long Đao Vương (fire_hac_viem_dao_03) ===
+=== 05_audio_sfx.txt for Kuroenryu (fire_hac_viem_dao_03) ===
 Element fallback: fire | Material timbre: sharp metallic blade clang, heavy armored impact, resonant steel ring | Rig: grounded_agile
 4A. attack_normal.wav (0.4s-0.8s): Punchy melee strike with sharp metallic blade clang, heavy armored impact, resonant steel ring and crisp fire impact burst, clean -14 LUFS target.
 4B. skill_dragon_inferno_cross.wav (1.0s-1.8s): Dramatic charge-up chime + unleashed Hắc Long Liệt Thiên Trảm burst combining sharp metallic blade clang, heavy armored impact, resonant steel ring + Cuồng bạo – Nặng nề resonance.

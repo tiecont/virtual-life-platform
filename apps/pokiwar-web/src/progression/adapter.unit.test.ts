@@ -95,7 +95,7 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
     expect(summary).toContain('+45 EXP')
     expect(summary).toContain('Mộc')
     expect(summary).toContain('+1 Tinh cầu C1')
-    expect(summary).toContain('Mộc Linh Nha')
+    expect(summary).toContain('Sylvabud')
 
     const orbPetText = formatOrbOutcome({
       orb_tier: 1,
@@ -104,7 +104,7 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
       beri_spent: 100,
       reward: { kind: 'pet', grant: { kind: 'unlocked_new', pet_id: 'ferrokit' } },
     })
-    expect(orbPetText).toContain('Kim Linh Miêu')
+    expect(orbPetText).toContain('Ferrokit')
 
     const orbDupText = formatOrbOutcome({
       orb_tier: 2,

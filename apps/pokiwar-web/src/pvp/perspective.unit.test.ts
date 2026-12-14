@@ -37,17 +37,17 @@ describe('PvP canonical-to-local perspective mirroring', () => {
       active_indices: [1, 0],
       rosters: [
         [
-          { pet_id: 'pyreclaw', name: 'Hỏa Sư', element: 'fire', level: 5, hp: 0, max_hp: 1200, alive: false },
-          { pet_id: 'sylvabud', name: 'Mộc Linh Nha', element: 'wood', level: 5, hp: 900, max_hp: 1240, alive: true },
+          { pet_id: 'pyreclaw', name: 'Pyreclaw', element: 'fire', level: 5, hp: 0, max_hp: 1200, alive: false },
+          { pet_id: 'sylvabud', name: 'Sylvabud', element: 'wood', level: 5, hp: 900, max_hp: 1240, alive: true },
         ],
         [
-          { pet_id: 'tidelume', name: 'Thủy Long', element: 'water', level: 6, hp: 1100, max_hp: 1300, alive: true },
-          { pet_id: 'ferrokit', name: 'Kim Linh Miêu', element: 'metal', level: 6, hp: 1220, max_hp: 1220, alive: true },
+          { pet_id: 'tidelume', name: 'Tidelume', element: 'water', level: 6, hp: 1100, max_hp: 1300, alive: true },
+          { pet_id: 'ferrokit', name: 'Ferrokit', element: 'metal', level: 6, hp: 1220, max_hp: 1220, alive: true },
         ],
       ],
       state: {
         board: Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => 'sword')),
-        pets: [mockPet('sylvabud', 'Mộc Linh Nha', 900), mockPet('tidelume', 'Thủy Long', 1100)],
+        pets: [mockPet('sylvabud', 'Sylvabud', 900), mockPet('tidelume', 'Tidelume', 1100)],
         active_side: 'opponent',
         turn_number: 3,
         phase: { type: 'ended', winner: 'opponent', reason: 'knockout' },
