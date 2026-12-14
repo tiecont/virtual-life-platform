@@ -65,7 +65,8 @@ async fn send_json(
 #[tokio::test]
 async fn auth_register_login_guest_upgrade_and_ownership_guards() {
     let (app, state) = test_app();
-    seed_dev_accounts(state.store.as_ref(), &state.catalog)
+    let initial_catalog = state.current_catalog();
+    seed_dev_accounts(state.store.as_ref(), &initial_catalog)
         .await
         .unwrap();
 
@@ -315,4 +316,141 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT);
+}
+
+#[tokio::test]
+async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
+    let (app, state) = test_app();
+
+    let make_bp = |id: &str,
+                   name: &str,
+                   next: Option<&str>,
+                   stats: (u64, u64, u64),
+                   card: (&str, u64, u64)| {
+        let (hp, atk, def) = stats;
+        let (card_id, mana, rage) = card;
+        json!({
+            "schema_version": "3.3.0",
+            "pet": {
+                "id": id,
+                "name": name,
+                "element": "metal",
+                "tier": "common_1",
+                "progression_type": "evolvable",
+                "design_axes": { "motion_rig": "grounded_agile" },
+                "evolution": next.map(|n| json!({ "next_pet_id": n, "min_level": 10 })),
+                "base_stats": { "hp": hp, "atk": atk, "def": def, "speed": 100, "max_shield": 430 }
+            },
+            "choreography": {
+                "motion_rig": "grounded_agile",
+                "normal_attack": { "impact_vfx": format!("vfx_{id}") }
+            },
+            "skill_cards": [{
+                "id": card_id,
+                "name": format!("{name} Art"),
+                "cost": { "mana": mana, "rage": rage, "elemental_charge": 10 },
+                "cooldown_turns": 3,
+                "description": format!("Skill of {name}"),
+                "execution_sequence": []
+            }]
+        })
+    };
+
+    state
+        .store
+        .upsert_released_pet_asset(
+            "metal_aegis_01",
+            "Ferron",
+            "v1.0.0",
+            make_bp("metal_aegis_01", "Ferron", Some("metal_aegis_02"), (1210, 60, 36), ("ferron_rage_01", 0, 90)),
+            "released",
+        )
+        .await
+        .unwrap();
+    state
+        .store
+        .upsert_released_pet_asset(
+            "metal_aegis_02",
+            "Aegiron",
+            "v1.0.0",
+            make_bp("metal_aegis_02", "Aegiron", Some("metal_aegis_03"), (1580, 75, 46), ("aegis_steel_flash", 34, 0)),
+            "released",
+        )
+        .await
+        .unwrap();
+    state
+        .store
+        .upsert_released_pet_asset(
+            "metal_aegis_03",
+            "Chronometal",
+            "v1.0.0",
+            make_bp("metal_aegis_03", "Chronometal", None, (1990, 94, 58), ("chrono_blade_storm", 38, 0)),
+            "released",
+        )
+        .await
+        .unwrap();
+    // 1-form incomplete draft should not leak into playable roster.
+    state
+        .store
+        .upsert_released_pet_asset(
+            "water_draft_01",
+            "Drafty",
+            "v0.1.0",
+            make_bp("water_draft_01", "Drafty", None, (1200, 55, 35), ("draft_rage", 0, 90)),
+            "released",
+        )
+        .await
+        .unwrap();
+
+    let (status, cat_res) = send_json(&app, Method::GET, "/api/pokiwar/v1/catalog", None, None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(cat_res["unchanged"], false);
+    assert_eq!(cat_res["catalog_version"], 4);
+    assert_eq!(cat_res["bundle"]["pets_file"]["pets"].as_array().unwrap().len(), 9);
+    assert_eq!(cat_res["bundle"]["cards_file"]["cards"].as_array().unwrap().len(), 6);
+
+    let (status_same, same_res) = send_json(
+        &app,
+        Method::GET,
+        "/api/pokiwar/v1/catalog?since=4",
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(status_same, StatusCode::OK);
+    assert_eq!(same_res["unchanged"], true);
+    assert!(same_res.get("bundle").is_none());
+
+    let (reg_status, reg) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/register",
+        None,
+        Some(json!({
+            "username": "dynamic_trainer",
+            "password": "secret_password",
+            "display_name": "Dynamic Trainer",
+            "starter_pet_id": "metal_aegis_01"
+        })),
+    )
+    .await;
+    assert_eq!(reg_status, StatusCode::CREATED);
+    assert_eq!(reg["profile"]["active_pet_id"], "metal_aegis_01");
+    let token = reg["token"].as_str().unwrap();
+    let player_id = reg["account"]["player_id"].as_str().unwrap();
+
+    let (pve_status, pve_start) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/pve/start",
+        Some(token),
+        Some(json!({
+            "player_id": player_id,
+            "stage_id": "r1_s1",
+            "pet_id": "metal_aegis_01"
+        })),
+    )
+    .await;
+    assert_eq!(pve_status, StatusCode::OK);
+    assert_eq!(pve_start["config"]["pets"][0]["id"], "metal_aegis_01");
 }

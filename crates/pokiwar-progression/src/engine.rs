@@ -159,13 +159,15 @@ pub fn build_pve_match_config(
     let enemy_rage = catalog.rage_skill_for_pet(&stage.enemy_pet_id)?;
     let enemy_passive = catalog.passive_for_pet(&stage.enemy_pet_id)?;
 
-    let mut config = CombatConfig::phase1_fixture();
-    config.pets = [player_config, enemy_config];
-    config.side_loadouts = None;
-    config.side_ultimate_cards = Some([player_ultimate, enemy_ultimate]);
-    config.side_rage_skills = Some([Some(player_rage), Some(enemy_rage)]);
-    config.side_passives = Some([Some(player_passive), Some(enemy_passive)]);
-    config.first_actor_override = None;
+    let mut config = CombatConfig::from_four_layer(
+        60,
+        player_config,
+        enemy_config,
+        [Some(player_passive), Some(enemy_passive)],
+        [Some(player_rage), Some(enemy_rage)],
+        [player_ultimate, enemy_ultimate],
+        None,
+    );
     config.second_actor_bonus_mana = DEFAULT_SECOND_ACTOR_BONUS_MANA;
     config.second_actor_bonus_shield = DEFAULT_SECOND_ACTOR_BONUS_SHIELD;
     config.second_actor_bonus_rage = pokiwar_combat_core::DEFAULT_SECOND_ACTOR_BONUS_RAGE;

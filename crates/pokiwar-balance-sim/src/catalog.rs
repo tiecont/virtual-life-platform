@@ -5,9 +5,8 @@ use std::{
 };
 
 use pokiwar_combat_core::{
-    CombatConfig, Cost, DEFAULT_SECOND_ACTOR_BONUS_MANA, DEFAULT_SECOND_ACTOR_BONUS_RAGE,
-    DEFAULT_SECOND_ACTOR_BONUS_SHIELD, Element, GemKind, LoadoutCard, LoadoutCardEffect,
-    PassiveEffect, PassiveSkillConfig, PetConfig, RageSkillConfig, Side, StatusInstance,
+    CombatConfig, Cost, Element, GemKind, LoadoutCard, LoadoutCardEffect, PassiveEffect,
+    PassiveSkillConfig, PetConfig, RageSkillConfig, Side, StatusInstance,
 };
 use serde::{Deserialize, Serialize};
 
@@ -279,7 +278,9 @@ impl Catalog {
             validate_rage_skill(idx, skill, &mut rage_skills_by_id, &mut errors);
         }
 
-        if pets_file.pets.len() < MIN_PET_COUNT || pets_file.pets.len() % PETS_PER_LINE != 0 {
+        if pets_file.pets.len() < MIN_PET_COUNT
+            || !pets_file.pets.len().is_multiple_of(PETS_PER_LINE)
+        {
             errors.push(format!(
                 "pets.json must contain at least {MIN_PET_COUNT} pets and a multiple of {PETS_PER_LINE}, got {}",
                 pets_file.pets.len()
@@ -583,25 +584,24 @@ impl Catalog {
             .map(|&idx| &self.pets[idx])
             .ok_or_else(|| CatalogError(format!("unknown pet \"{opponent_pet_id}\"")))?;
 
-        let mut config = CombatConfig::phase1_fixture();
-        config.pets = [player.to_pet_config(), opponent.to_pet_config()];
-        config.side_loadouts = None;
-        config.side_ultimate_cards = Some([
-            self.ultimate_card_for_pet(player_pet_id)?,
-            self.ultimate_card_for_pet(opponent_pet_id)?,
-        ]);
-        config.side_rage_skills = Some([
-            Some(self.rage_skill_for_pet(player_pet_id)?),
-            Some(self.rage_skill_for_pet(opponent_pet_id)?),
-        ]);
-        config.side_passives = Some([
-            Some(self.passive_for_pet(player_pet_id)?),
-            Some(self.passive_for_pet(opponent_pet_id)?),
-        ]);
-        config.first_actor_override = Some(first_actor);
-        config.second_actor_bonus_mana = DEFAULT_SECOND_ACTOR_BONUS_MANA;
-        config.second_actor_bonus_shield = DEFAULT_SECOND_ACTOR_BONUS_SHIELD;
-        config.second_actor_bonus_rage = DEFAULT_SECOND_ACTOR_BONUS_RAGE;
+        let config = CombatConfig::from_four_layer(
+            60,
+            player.to_pet_config(),
+            opponent.to_pet_config(),
+            [
+                Some(self.passive_for_pet(player_pet_id)?),
+                Some(self.passive_for_pet(opponent_pet_id)?),
+            ],
+            [
+                Some(self.rage_skill_for_pet(player_pet_id)?),
+                Some(self.rage_skill_for_pet(opponent_pet_id)?),
+            ],
+            [
+                self.ultimate_card_for_pet(player_pet_id)?,
+                self.ultimate_card_for_pet(opponent_pet_id)?,
+            ],
+            Some(first_actor),
+        );
         Ok(config)
     }
 }

@@ -712,6 +712,25 @@ export class AssetManifestResolver {
     return { source: 'procedural' }
   }
 
+  listActivePetBlueprints(): { released: Record<string, unknown>[]; disabledPetIds: string[] } {
+    const released: Record<string, unknown>[] = []
+    const disabledPetIds: string[] = []
+    for (const record of this.records.values()) {
+      if (record.asset_type !== 'pet') continue
+      if (record.status === 'disabled') {
+        disabledPetIds.push(record.asset_key)
+        continue
+      }
+      if (record.status === 'released') {
+        const bp = record.active_manifest.payload?.blueprint
+        if (isRecord(bp)) {
+          released.push(bp)
+        }
+      }
+    }
+    return { released, disabledPetIds }
+  }
+
   getSummary(): AssetSummary {
     let manifestPets = 0
     let manifestArenas = 0

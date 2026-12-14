@@ -334,6 +334,18 @@ pub struct ProgressionFile {
     pub capture_orbs: Vec<CaptureOrbConfig>,
 }
 
+/// Complete 6-file JSON-compatible catalog snapshot served to WASM and web clients.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct LiveCatalogBundle {
+    pub catalog_version: u64,
+    pub pets_file: PetsFile,
+    pub cards_file: CardsFile,
+    pub skills_file: SkillsFile,
+    pub loadouts_file: LoadoutsFile,
+    pub campaigns_file: CampaignsFile,
+    pub progression_file: ProgressionFile,
+}
+
 /// Validated, fail-closed Pokiwar Phase 3 catalog bundle.
 #[derive(Clone, Debug)]
 pub struct ProgressionCatalog {
@@ -544,6 +556,84 @@ impl ProgressionCatalog {
         self.orbs_by_tier
             .get(&tier)
             .map(|&idx| &self.progression.capture_orbs[idx])
+    }
+
+    /// Returns the first `Basic` tier Pet ID in catalog order for new accounts.
+    pub fn default_starter_pet_id(&self) -> Result<&str, ProgressionError> {
+        self.pets
+            .iter()
+            .find(|pet| pet.tier == PetTier::Basic)
+            .map(|pet| pet.id.as_str())
+            .ok_or_else(|| {
+                ProgressionError::CatalogInvalid(vec![
+                    "catalog has no basic-tier starter pet".to_string()
+                ])
+            })
+    }
+
+    /// Returns all `Basic` tier Pet IDs in catalog order.
+    #[must_use]
+    pub fn starter_pet_ids(&self) -> Vec<&str> {
+        self.pets
+            .iter()
+            .filter(|pet| pet.tier == PetTier::Basic)
+            .map(|pet| pet.id.as_str())
+            .collect()
+    }
+
+    /// Returns a `Basic` tier rival Pet ID preferring a different line from `exclude_pet_id`.
+    pub fn default_rival_pet_id<'a>(
+        &'a self,
+        exclude_pet_id: &str,
+    ) -> Result<&'a str, ProgressionError> {
+        self.pets
+            .iter()
+            .find(|pet| pet.tier == PetTier::Basic && pet.id != exclude_pet_id)
+            .map(|pet| pet.id.as_str())
+            .map_or_else(|| self.default_starter_pet_id(), Ok)
+    }
+
+    /// Exports this validated catalog as a serializable 6-file bundle.
+    #[must_use]
+    pub fn to_live_bundle(&self, catalog_version: u64) -> LiveCatalogBundle {
+        LiveCatalogBundle {
+            catalog_version,
+            pets_file: PetsFile {
+                schema_version: 1,
+                pets: self.pets.clone(),
+            },
+            cards_file: CardsFile {
+                schema_version: 1,
+                cards: self.cards.clone(),
+            },
+            skills_file: SkillsFile {
+                schema_version: 1,
+                passives: self.passives.clone(),
+                rage_skills: self.rage_skills.clone(),
+            },
+            loadouts_file: LoadoutsFile {
+                schema_version: 2,
+                loadouts: self.loadouts.clone(),
+            },
+            campaigns_file: CampaignsFile {
+                schema_version: 1,
+                regions: self.regions.clone(),
+                stages: self.stages.clone(),
+            },
+            progression_file: self.progression.clone(),
+        }
+    }
+
+    /// Reconstructs and validates a [`ProgressionCatalog`] from a [`LiveCatalogBundle`].
+    pub fn from_live_bundle(bundle: LiveCatalogBundle) -> Result<Self, ProgressionError> {
+        Self::from_parts(
+            bundle.pets_file,
+            bundle.cards_file,
+            bundle.skills_file,
+            bundle.loadouts_file,
+            bundle.campaigns_file,
+            bundle.progression_file,
+        )
     }
 
     pub fn loadout_for_pet(&self, pet_id: &str) -> Result<&LoadoutCatalogEntry, ProgressionError> {
@@ -788,7 +878,9 @@ fn validate_pets(
     if pets_file.schema_version != 1 {
         errors.push("pets.json must have schema_version === 1".to_string());
     }
-    if pets_file.pets.len() < MIN_PET_COUNT || pets_file.pets.len() % PETS_PER_LINE != 0 {
+    if pets_file.pets.len() < MIN_PET_COUNT
+        || !pets_file.pets.len().is_multiple_of(PETS_PER_LINE)
+    {
         errors.push(format!(
             "pets.json must contain at least {MIN_PET_COUNT} pets and a multiple of {PETS_PER_LINE}, got {}",
             pets_file.pets.len()

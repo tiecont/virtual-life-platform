@@ -1,6 +1,12 @@
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { BOARD_X, BOARD_Y, coords, elementHue, H, jewel, PET_X, PET_Y, TILE, W } from './paint'
+import {
+  getDefaultRivalPetId,
+  getDefaultStarterPetId,
+  getPet,
+  toPetVisualSpec,
+} from '../combat/catalog'
 import { loadLayerRigTextures } from './layered-pet-art'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
@@ -30,9 +36,11 @@ export function animate(duration: number, draw: (progress: number) => void): Pro
 }
 export const easeOut = (p: number) => 1 - (1 - p) ** 3
 
+const initialStarter = getDefaultStarterPetId()
+const initialRival = getDefaultRivalPetId(initialStarter)
 const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
-  player: { id: 'fire_hac_viem_dao_01', element: 'fire', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'left' },
-  opponent: { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right' },
+  player: { ...toPetVisualSpec(getPet(initialStarter)), nativeFacing: 'left' },
+  opponent: { ...toPetVisualSpec(getPet(initialRival)), nativeFacing: 'right' },
 }
 
 export class Arena {

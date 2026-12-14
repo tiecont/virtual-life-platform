@@ -1,12 +1,20 @@
 #![forbid(unsafe_code)]
 
-use std::{net::SocketAddr, path::PathBuf, sync::Arc, time::Duration};
+use std::{
+    net::SocketAddr,
+    path::{Path, PathBuf},
+    sync::Arc,
+    time::Duration,
+};
 
 use aetheria_game_runtime::{
-    AppEnv, CorsConfig, InMemoryStore, PokiwarStore, PostgresStore, PvpConfig, RateLimitConfig,
-    RuntimeAppState, build_router, probe, resolve_dev_seed, resolve_jwt_secret, seed_dev_accounts,
+    AppEnv, CorsConfig, InMemoryStore, LiveCatalogHandle, PokiwarStore, PostgresStore, PvpConfig,
+    RateLimitConfig, RuntimeAppState, build_router, probe, resolve_dev_seed, resolve_jwt_secret,
+    seed_dev_accounts,
 };
-use pokiwar_progression::{ProgressionCatalog, default_catalog_dir};
+use pokiwar_progression::{
+    ProgressionCatalog, default_catalog_dir, load_validated_local_pet_blueprints,
+};
 
 #[tokio::main(worker_threads = 2)]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -61,27 +69,37 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
 
-    let dev_seed_var = std::env::var("POKIWAR_DEV_SEED").ok();
-    let (should_seed, blocked_by_prod) = resolve_dev_seed(app_env, dev_seed_var.as_deref());
-    if blocked_by_prod {
-        eprintln!("aetheria-game-runtime: ignoring POKIWAR_DEV_SEED in production mode");
-    } else if should_seed {
-        seed_dev_accounts(store.as_ref(), &catalog).await?;
-        println!("aetheria-game-runtime seeded dev accounts (dev_trainer, dev_rival)");
-    }
+    let local_blueprints = if matches!(app_env, AppEnv::Development) {
+        let repo_root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        load_validated_local_pet_blueprints(&repo_root)
+    } else {
+        Vec::new()
+    };
 
     let nanos = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0x517c_c1b7_2722_0a95, |d| d.as_nanos() as u64);
-    let state = Arc::new(RuntimeAppState::with_security_config(
-        Arc::clone(&catalog),
-        store,
+    let catalog_handle = LiveCatalogHandle::with_local_blueprints(catalog, local_blueprints);
+    let state = Arc::new(RuntimeAppState::with_live_catalog(
+        catalog_handle,
+        Arc::clone(&store),
         &jwt_secret,
         PvpConfig::default(),
         cors,
         RateLimitConfig::default(),
         nanos,
     ));
+    let (_, synced_catalog) = state.sync_catalog_from_store().await?;
+
+    let dev_seed_var = std::env::var("POKIWAR_DEV_SEED").ok();
+    let (should_seed, blocked_by_prod) = resolve_dev_seed(app_env, dev_seed_var.as_deref());
+    if blocked_by_prod {
+        eprintln!("aetheria-game-runtime: ignoring POKIWAR_DEV_SEED in production mode");
+    } else if should_seed {
+        seed_dev_accounts(store.as_ref(), &synced_catalog).await?;
+        println!("aetheria-game-runtime seeded dev accounts (dev_trainer, dev_rival)");
+    }
+
     let shutdown_state = Arc::clone(&state);
     let app = build_router(state);
 
@@ -90,9 +108,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("LISTEN {}", local_addr.port());
     println!(
         "aetheria-game-runtime ({app_env:?}) listening on http://{local_addr} ({} pets, {} cards, {} stages)",
-        catalog.pets.len(),
-        catalog.cards.len(),
-        catalog.stages.len()
+        synced_catalog.pets.len(),
+        synced_catalog.cards.len(),
+        synced_catalog.stages.len()
     );
 
     axum::serve(

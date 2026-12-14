@@ -2,8 +2,8 @@ import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   CATALOG_PETS,
   CATALOG_STAGES,
-  DEFAULT_STARTER_PET_ID,
   ELEMENT_LABELS,
+  getDefaultStarterPetId,
   type CatalogPet,
 } from '../combat/catalog'
 
@@ -19,7 +19,7 @@ type AuthTab = 'login' | 'register' | 'guest'
 
 export class AuthScreen {
   private activeTab: AuthTab = 'login'
-  private starterPetId = DEFAULT_STARTER_PET_ID
+  private starterPetId = getDefaultStarterPetId()
   private busy = false
   private errorMessage = ''
   private serverReachable = true
@@ -47,6 +47,9 @@ export class AuthScreen {
 
   render(): void {
     const starters = CATALOG_PETS.filter((p) => p.tier === 'basic')
+    if (starters.length > 0 && !starters.some((p) => p.id === this.starterPetId)) {
+      this.starterPetId = starters[0].id
+    }
     this.host.innerHTML = ''
 
     const wrap = document.createElement('section')

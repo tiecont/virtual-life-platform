@@ -1,6 +1,7 @@
 import type { Container, Filter, Graphics } from 'pixi.js'
 import { BulgePinchFilter, GlowFilter, RGBSplitFilter, ZoomBlurFilter } from 'pixi-filters'
 import type { ResolvedVfxAssets } from '../assets/manifest-resolver'
+import { isKnownCatalogCard } from '../combat/catalog'
 import type { Element, EventOf, Status } from '../combat/wire'
 
 export interface VfxStyleContext {
@@ -30,26 +31,32 @@ export function resolveVfxStyle(
   }
 }
 
-// Card impacts already carry the card ID in the engine's VFX key.
-const largeCardImpacts = new Set([
-  'prism_geode_quake',
-  'geode_cataclysm',
-  'obsidian_crescent_rend',
-  'dragon_inferno_cross',
-])
-const heavyDeliveries = new Set([
-  'crystal_quake',
-  'geode_cataclysm',
-  'crescent_rend',
-  'dragon_inferno',
-])
+type DeliveryArchetype = 'claw' | 'quake' | 'meteor' | 'slash' | 'crescent' | 'inferno' | 'default'
+
+export function classifyDeliveryArchetype(delivery?: string): DeliveryArchetype {
+  if (!delivery) return 'default'
+  const d = delivery.toLowerCase()
+  if (d.includes('cataclysm') || d.includes('meteor') || d.includes('orbital')) return 'meteor'
+  if (d.includes('inferno') || d.includes('cross') || d.includes('dragon')) return 'inferno'
+  if (d.includes('crescent') || d.includes('rend')) return 'crescent'
+  if (d.includes('quake') || d.includes('tremor') || d.includes('geode')) return 'quake'
+  if (d.includes('claw') || d.includes('fang')) return 'claw'
+  if (d.includes('cut') || d.includes('slash') || d.includes('blade')) return 'slash'
+  return 'default'
+}
 
 export function impactShader(
   { hit_stop_tier: tier, vfx_key: key }: EventOf<'damage_impact'>,
   delivery?: string,
 ) {
   if (tier === 'heavy') return new RGBSplitFilter({ red: [-5, 1], green: [0, 0], blue: [5, -1] })
-  if (largeCardImpacts.has(key) || (delivery && heavyDeliveries.has(delivery))) {
+  const archetype = classifyDeliveryArchetype(delivery)
+  const isHeavyArchetype =
+    archetype === 'quake' ||
+    archetype === 'meteor' ||
+    archetype === 'crescent' ||
+    archetype === 'inferno'
+  if (isKnownCatalogCard(key) || isHeavyArchetype) {
     return new BulgePinchFilter({ radius: 72, strength: 0.45 })
   }
   if (tier === 'medium') return new ZoomBlurFilter({ strength: 0.14, innerRadius: 0, maxKernelSize: 9 })
@@ -108,8 +115,9 @@ export function drawElementActionChannel(
   const primary = style?.primaryColor ?? hue
   const secondary = style?.secondaryColor ?? 0xffffff
 
-  switch (style?.delivery) {
-    case 'crystal_claw': {
+  const archetype = classifyDeliveryArchetype(style?.delivery)
+  switch (archetype) {
+    case 'claw': {
       for (let i = -1; i <= 1; i++) {
         const arcY = by + i * 11 - Math.sin(firing * Math.PI) * 18
         g.poly([bx - 12, arcY, bx, arcY - 8, bx + 14, arcY, bx, arcY + 8])
@@ -122,7 +130,7 @@ export function drawElementActionChannel(
       }
       return
     }
-    case 'crystal_quake': {
+    case 'quake': {
       g.circle(originX, originY, 10 + q * 16).stroke({ color: secondary, width: 2.5, alpha: 0.85 })
       if (firing > 0) {
         g.moveTo(originX, originY).lineTo(bx, by).stroke({ color: primary, width: 9, alpha: 0.65 })
@@ -131,7 +139,7 @@ export function drawElementActionChannel(
       g.poly([bx, by - 16, bx + 12, by, bx, by + 16, bx - 12, by]).fill({ color: secondary, alpha: 0.9 })
       return
     }
-    case 'geode_cataclysm': {
+    case 'meteor': {
       const skyY = targetY - 110 * (1 - firing)
       g.circle(targetX, targetY - 96, 16 + q * 28).stroke({ color: primary, width: 3, alpha: 0.65 * (1 - firing * 0.4) })
       for (let i = 0; i < 6; i++) {
@@ -146,7 +154,7 @@ export function drawElementActionChannel(
       }
       return
     }
-    case 'ember_cut': {
+    case 'slash': {
       const arcY = by - Math.sin(firing * Math.PI) * 20
       g.circle(bx, arcY, 8 + q * 12).fill({ color: primary, alpha: 0.52 })
         .circle(bx, arcY, 4 + q * 4).fill(secondary)
@@ -157,7 +165,7 @@ export function drawElementActionChannel(
       }
       return
     }
-    case 'crescent_rend': {
+    case 'crescent': {
       const dir = targetX >= originX ? 1 : -1
       const cX = bx
       const cY = by
@@ -171,7 +179,7 @@ export function drawElementActionChannel(
       }
       return
     }
-    case 'dragon_inferno': {
+    case 'inferno': {
       const spin = q * Math.PI * 2.5
       for (let i = 0; i < 4; i++) {
         const a = spin + (i * Math.PI) / 2
@@ -273,8 +281,9 @@ export function drawElementImpact(
   const secondary = style?.secondaryColor ?? 0xffffff
   const alpha = Math.max(0, 1 - q)
 
-  switch (style?.delivery) {
-    case 'crystal_claw': {
+  const archetype = classifyDeliveryArchetype(style?.delivery)
+  switch (archetype) {
+    case 'claw': {
       const span = 68 * Math.min(1, q * 1.5)
       for (const offset of [-16, 0, 16]) {
         g.moveTo(-span, -span * 0.55 + offset).lineTo(span, span * 0.55 + offset)
@@ -291,7 +300,7 @@ export function drawElementImpact(
       g.circle(0, 0, 16 + q * 48).stroke({ color: secondary, width: 3 * alpha + 1, alpha })
       break
     }
-    case 'crystal_quake': {
+    case 'quake': {
       const hexR = 24 + q * 68
       const hexPts: number[] = []
       for (let i = 0; i < 6; i++) {
@@ -308,7 +317,7 @@ export function drawElementImpact(
       }
       break
     }
-    case 'geode_cataclysm': {
+    case 'meteor': {
       const spireH = 148 * Math.min(1, q * 1.4)
       g.poly([-26, 26, 0, 26 - spireH, 26, 26])
         .fill({ color: primary, alpha: alpha * 0.72 })
@@ -326,7 +335,7 @@ export function drawElementImpact(
       }
       break
     }
-    case 'ember_cut': {
+    case 'slash': {
       const slash = 66 * Math.min(1, q * 1.55)
       g.moveTo(-slash, -slash * 0.7).lineTo(slash, slash * 0.7)
         .stroke({ color: secondary, width: 6 * alpha + 1, alpha })
@@ -340,7 +349,7 @@ export function drawElementImpact(
       }
       break
     }
-    case 'crescent_rend': {
+    case 'crescent': {
       const r = 34 + q * 62
       g.arc(0, 0, r, -Math.PI * 0.72, Math.PI * 0.42)
         .stroke({ color: primary, width: 10 * alpha + 2, alpha })
@@ -358,7 +367,7 @@ export function drawElementImpact(
       }
       break
     }
-    case 'dragon_inferno': {
+    case 'inferno': {
       const span = 84 * Math.min(1, q * 1.45)
       g.moveTo(-span, -span * 0.68).lineTo(span, span * 0.68)
         .stroke({ color: secondary, width: 8 * alpha + 2, alpha })

@@ -4,15 +4,15 @@ use aetheria_pet_arena::verify_pve_replay;
 use axum::{
     Json,
     extract::{Path, State},
-    http::{HeaderMap, StatusCode},
+    http::{HeaderMap, StatusCode, Uri},
 };
 use pokiwar_combat_core::{CombatAction, CombatConfig, MatchEndReason, Side};
 use pokiwar_progression::{
     BatchOrbOpenOutcome, CardCraftOutcome, CardEquipOutcome, CardUpgradeOutcome, EvolutionOutcome,
-    LevelUpOutcome, OrbOpenOutcome, PlayerProfile, PlayerSquads, SquadUpdateOutcome,
-    StageWinOutcome, build_pve_match_config, craft_card, equip_card, evolve_pet, level_up_pet,
-    open_capture_orb, open_capture_orbs_batch, record_stage_victory, unequip_card, update_squads,
-    upgrade_card,
+    LevelUpOutcome, LiveCatalogBundle, OrbOpenOutcome, PlayerProfile, PlayerSquads,
+    SquadUpdateOutcome, StageWinOutcome, build_pve_match_config, craft_card, equip_card,
+    evolve_pet, level_up_pet, open_capture_orb, open_capture_orbs_batch, record_stage_victory,
+    unequip_card, update_squads, upgrade_card,
 };
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -22,6 +22,7 @@ use crate::{
     features::{
         auth::{authorize_player_action, validate_player_id},
         persistence::{PveSession, SessionStatus},
+        pvp::parse_query_param,
         runtime::RuntimeAppState,
     },
 };
@@ -30,6 +31,34 @@ use crate::{
 pub struct CreateProfileRequest {
     pub player_id: String,
     pub starter_pet_id: String,
+}
+
+#[derive(Serialize)]
+pub struct LiveCatalogResponse {
+    pub catalog_version: u64,
+    pub unchanged: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bundle: Option<LiveCatalogBundle>,
+}
+
+pub async fn get_live_catalog(
+    State(state): State<Arc<RuntimeAppState>>,
+    uri: Uri,
+) -> Result<Json<LiveCatalogResponse>, RuntimeError> {
+    let since = parse_query_param(&uri, "since").and_then(|v| v.parse::<u64>().ok());
+    let (catalog_version, catalog) = state.sync_catalog_if_changed().await?;
+    if since == Some(catalog_version) && catalog_version > 0 {
+        return Ok(Json(LiveCatalogResponse {
+            catalog_version,
+            unchanged: true,
+            bundle: None,
+        }));
+    }
+    Ok(Json(LiveCatalogResponse {
+        catalog_version,
+        unchanged: false,
+        bundle: Some(catalog.to_live_bundle(catalog_version)),
+    }))
 }
 
 #[derive(Serialize)]
@@ -117,7 +146,8 @@ pub async fn create_profile(
 ) -> Result<(StatusCode, Json<ProfileResponse>), RuntimeError> {
     validate_player_id(&req.player_id)?;
     authorize_player_action(&headers, &state.tokens, &req.player_id)?;
-    let starter = PlayerProfile::new_starter(&state.catalog, &req.starter_pet_id)?;
+    let (_, catalog) = state.sync_catalog_if_changed().await?;
+    let starter = PlayerProfile::new_starter(&catalog, &req.starter_pet_id)?;
     let created = state.store.create_profile(&req.player_id, starter).await?;
     Ok((
         StatusCode::CREATED,
@@ -187,7 +217,8 @@ pub async fn handle_level_up(
     validate_player_id(&player_id)?;
     authorize_player_action(&headers, &state.tokens, &player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
-    let outcome = level_up_pet(&state.catalog, &mut profile, &req.pet_id)?;
+    let catalog = state.current_catalog();
+    let outcome = level_up_pet(&catalog, &mut profile, &req.pet_id)?;
     let saved = state.store.save_profile(&player_id, profile).await?;
     Ok(Json(MutationResponse {
         player_id,
@@ -205,7 +236,8 @@ pub async fn handle_evolve(
     validate_player_id(&player_id)?;
     authorize_player_action(&headers, &state.tokens, &player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
-    let outcome = evolve_pet(&state.catalog, &mut profile, &req.pet_id)?;
+    let catalog = state.current_catalog();
+    let outcome = evolve_pet(&catalog, &mut profile, &req.pet_id)?;
     let saved = state.store.save_profile(&player_id, profile).await?;
     Ok(Json(MutationResponse {
         player_id,
@@ -224,7 +256,8 @@ pub async fn handle_open_orb(
     authorize_player_action(&headers, &state.tokens, &player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
     let seed = state.next_seed();
-    let outcome = open_capture_orb(&state.catalog, &mut profile, req.orb_tier, seed)?;
+    let catalog = state.current_catalog();
+    let outcome = open_capture_orb(&catalog, &mut profile, req.orb_tier, seed)?;
     let saved = state.store.save_profile(&player_id, profile).await?;
     Ok(Json(MutationResponse {
         player_id,
@@ -244,7 +277,8 @@ pub async fn handle_open_orbs_batch(
     let mut profile = state.store.get_profile(&player_id).await?;
     let seed = state.next_seed();
     let count = req.count.unwrap_or(1);
-    let outcome = open_capture_orbs_batch(&state.catalog, &mut profile, req.orb_tier, count, seed)?;
+    let catalog = state.current_catalog();
+    let outcome = open_capture_orbs_batch(&catalog, &mut profile, req.orb_tier, count, seed)?;
     let saved = state.store.save_profile(&player_id, profile).await?;
     Ok(Json(MutationResponse {
         player_id,
@@ -262,7 +296,8 @@ pub async fn handle_equip_card(
     validate_player_id(&player_id)?;
     authorize_player_action(&headers, &state.tokens, &player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
-    let outcome = equip_card(&state.catalog, &mut profile, &req.pet_id, &req.card_id)?;
+    let catalog = state.current_catalog();
+    let outcome = equip_card(&catalog, &mut profile, &req.pet_id, &req.card_id)?;
     let saved = state.store.save_profile(&player_id, profile).await?;
     Ok(Json(MutationResponse {
         player_id,
@@ -298,7 +333,8 @@ pub async fn handle_upgrade_card(
     validate_player_id(&player_id)?;
     authorize_player_action(&headers, &state.tokens, &player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
-    let outcome = upgrade_card(&state.catalog, &mut profile, &req.card_id)?;
+    let catalog = state.current_catalog();
+    let outcome = upgrade_card(&catalog, &mut profile, &req.card_id)?;
     let saved = state.store.save_profile(&player_id, profile).await?;
     Ok(Json(MutationResponse {
         player_id,
@@ -316,7 +352,8 @@ pub async fn handle_craft_card(
     validate_player_id(&player_id)?;
     authorize_player_action(&headers, &state.tokens, &player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
-    let outcome = craft_card(&state.catalog, &mut profile, &req.card_id)?;
+    let catalog = state.current_catalog();
+    let outcome = craft_card(&catalog, &mut profile, &req.card_id)?;
     let saved = state.store.save_profile(&player_id, profile).await?;
     Ok(Json(MutationResponse {
         player_id,
@@ -333,7 +370,8 @@ pub async fn start_pve_session(
     validate_player_id(&req.player_id)?;
     authorize_player_action(&headers, &state.tokens, &req.player_id)?;
     let profile = state.store.get_profile(&req.player_id).await?;
-    let config = build_pve_match_config(&state.catalog, &profile, &req.stage_id, &req.pet_id)?;
+    let catalog = state.current_catalog();
+    let config = build_pve_match_config(&catalog, &profile, &req.stage_id, &req.pet_id)?;
     let seed = state.next_seed();
     let match_id = Uuid::new_v4();
 
@@ -378,8 +416,9 @@ pub async fn complete_pve_session(
 
     if won {
         let mut profile = state.store.get_profile(&session.player_id).await?;
+        let catalog = state.current_catalog();
         let outcome = record_stage_victory(
-            &state.catalog,
+            &catalog,
             &mut profile,
             &session.stage_id,
             &session.player_pet_id,

@@ -4,14 +4,17 @@ import { WasmCombatAdapter } from './combat/adapter'
 import {
   CATALOG_PETS,
   CATALOG_PETS_BY_ID,
-  DEFAULT_RIVAL_PET_ID,
-  DEFAULT_STARTER_PET_ID,
   ELEMENT_LABELS,
   TIER_LABELS,
+  applyLiveCatalogBundle,
   buildCatalogMatchConfig,
   getCardPresentation,
+  getCatalogVersion,
+  getDefaultRivalPetId,
+  getDefaultStarterPetId,
   getPet,
   getStage,
+  mergeBlueprintsIntoLiveCatalog,
   toPetVisualSpec,
   type PetTier,
 } from './combat/catalog'
@@ -95,8 +98,23 @@ let activePvpMatch: {
 
 let pvpAnimChain: Promise<void> = Promise.resolve()
 let pvpCountdownTimer: ReturnType<typeof setInterval> | null = null
-let sandboxPlayerPetId = DEFAULT_STARTER_PET_ID
-let sandboxOpponentPetId = DEFAULT_RIVAL_PET_ID
+let sandboxPlayerPetId = getDefaultStarterPetId()
+let sandboxOpponentPetId = getDefaultRivalPetId(sandboxPlayerPetId)
+
+function populateSandboxSelectors(): void {
+  if (!sandboxPlayerSelect || !sandboxOpponentSelect) return
+  if (!CATALOG_PETS_BY_ID.has(sandboxPlayerPetId)) {
+    sandboxPlayerPetId = getDefaultStarterPetId()
+  }
+  if (!CATALOG_PETS_BY_ID.has(sandboxOpponentPetId)) {
+    sandboxOpponentPetId = getDefaultRivalPetId(sandboxPlayerPetId)
+  }
+  sandboxPlayerSelect.innerHTML = renderPetOptions(sandboxPlayerPetId)
+  sandboxOpponentSelect.innerHTML = renderPetOptions(sandboxOpponentPetId)
+  if (openSandboxBtn) {
+    openSandboxBtn.textContent = `Mở Sandbox Đấu Tự Do (${CATALOG_PETS.length} Pet)`
+  }
+}
 
 function renderPetOptions(selectedId: string): string {
   const tiers: PetTier[] = ['basic', 's', 'mega']
@@ -513,6 +531,9 @@ function updateCards(resolution: { cards: Card[]; rage_skill?: RageSkillView | n
       button.type = 'button'
       button.className = 'card ultimate-card-btn'
       button.dataset.card = card.id
+      if (entry.element) {
+        button.dataset.element = entry.element
+      }
       button.dataset.slot = String(index)
       button.disabled = !inputAllowed || !card.available
       button.onclick = () => {
@@ -719,10 +740,11 @@ const hubShell = new HubShell(hubHeaderMount, {
     void assetResolver
       .reload()
       .then(async (summary) => {
+        await syncLiveCatalog()
         audio.clearCache()
         await arena.reloadAssets()
         updateMusic()
-        setHubNotice(`Đã tải lại Asset (${summary.sourceLabel}, ${summary.realPetCount} Pet thật).`)
+        setHubNotice(`Đã tải lại Asset (${summary.sourceLabel}, ${summary.realPetCount} Pet thật, Catalog ${CATALOG_PETS.length} Pet).`)
         renderHub()
       })
       .catch(showError)
@@ -1067,7 +1089,7 @@ async function ensureLocalProfile(): Promise<PlayerProfile> {
   if (saved && ownedIds.length > 0 && ownedIds.every((id) => CATALOG_PETS_BY_ID.has(id))) {
     return saved
   }
-  const starter = await progression.newStarter(DEFAULT_STARTER_PET_ID)
+  const starter = await progression.newStarter(getDefaultStarterPetId())
   profileStore.save(starter)
   return starter
 }
@@ -1105,7 +1127,7 @@ async function startPveBattle(stageId: string) {
   await arenaReady
   void audio.unlock()
   const playerPetId =
-    pveProfile.active_pet_id ?? Object.keys(pveProfile.owned_pets)[0] ?? DEFAULT_STARTER_PET_ID
+    pveProfile.active_pet_id ?? Object.keys(pveProfile.owned_pets)[0] ?? getDefaultStarterPetId()
   const stage = getStage(stageId)
 
   battleKind = 'pve'
@@ -1371,8 +1393,26 @@ for (const channel of ['music', 'effects'] satisfies AudioChannel[]) {
   }
 }
 
+async function syncLiveCatalog(): Promise<void> {
+  let changed = false
+  const remote = await serverClient.fetchLiveCatalog(getCatalogVersion())
+  if (remote && !remote.unchanged && remote.bundle) {
+    changed = applyLiveCatalogBundle(remote.bundle, remote.catalog_version) || changed
+  }
+  const { released, disabledPetIds } = assetResolver.listActivePetBlueprints()
+  if (released.length > 0 || disabledPetIds.length > 0) {
+    changed = mergeBlueprintsIntoLiveCatalog(released, disabledPetIds) || changed
+  }
+  if (changed) {
+    populateSandboxSelectors()
+    if (screenMode === 'auth') authScreen.render()
+    if (screenMode === 'hub') renderHub()
+  }
+}
+
 const arenaReady = assetResolver
   .load()
+  .then(() => syncLiveCatalog())
   .then(() => {
     updateMusic()
   })
@@ -1385,7 +1425,7 @@ const arenaReady = assetResolver
 
 async function bootstrap() {
   authScreen.render()
-  const health = await serverClient.checkHealth()
+  const [health] = await Promise.all([serverClient.checkHealth(), syncLiveCatalog()])
   backendMode = health ? 'server' : 'local'
   authScreen.setServerReachable(Boolean(health))
 

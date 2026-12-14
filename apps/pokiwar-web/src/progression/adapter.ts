@@ -12,10 +12,10 @@ import init, {
   progression_upgrade_card_json,
 } from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
 import {
-  CATALOG_BUNDLE_JSON,
   CATALOG_PETS,
   CATALOG_PROGRESSION,
   ELEMENT_LABELS,
+  getCatalogBundleJson,
   getPet,
   type CatalogEvolutionRecipe,
   type CatalogPet,
@@ -244,7 +244,7 @@ export class WasmProgressionAdapter {
   async newStarter(starterPetId: string): Promise<PlayerProfile> {
     await this.#ready
     return JSON.parse(
-      progression_new_starter_json(CATALOG_BUNDLE_JSON, starterPetId),
+      progression_new_starter_json(getCatalogBundleJson(), starterPetId),
     ) as PlayerProfile
   }
 
@@ -255,7 +255,7 @@ export class WasmProgressionAdapter {
   ): Promise<string> {
     await this.#ready
     return progression_build_pve_match_json(
-      CATALOG_BUNDLE_JSON,
+      getCatalogBundleJson(),
       JSON.stringify(profile),
       stageId,
       playerPetId,
@@ -270,7 +270,7 @@ export class WasmProgressionAdapter {
     await this.#ready
     return JSON.parse(
       progression_record_victory_json(
-        CATALOG_BUNDLE_JSON,
+        getCatalogBundleJson(),
         JSON.stringify(profile),
         stageId,
         victorPetId,
@@ -284,7 +284,7 @@ export class WasmProgressionAdapter {
   ): Promise<ProgressionMutation<LevelUpOutcome>> {
     await this.#ready
     return JSON.parse(
-      progression_level_up_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), petId),
+      progression_level_up_json(getCatalogBundleJson(), JSON.stringify(profile), petId),
     ) as ProgressionMutation<LevelUpOutcome>
   }
 
@@ -294,7 +294,7 @@ export class WasmProgressionAdapter {
   ): Promise<ProgressionMutation<EvolutionOutcome>> {
     await this.#ready
     return JSON.parse(
-      progression_evolve_pet_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), petId),
+      progression_evolve_pet_json(getCatalogBundleJson(), JSON.stringify(profile), petId),
     ) as ProgressionMutation<EvolutionOutcome>
   }
 
@@ -305,7 +305,7 @@ export class WasmProgressionAdapter {
   ): Promise<ProgressionMutation<OrbOpenOutcome>> {
     await this.#ready
     return JSON.parse(
-      progression_open_orb_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), orbTier, seed),
+      progression_open_orb_json(getCatalogBundleJson(), JSON.stringify(profile), orbTier, seed),
     ) as ProgressionMutation<OrbOpenOutcome>
   }
 
@@ -316,7 +316,7 @@ export class WasmProgressionAdapter {
   ): Promise<ProgressionMutation<CardEquipOutcome>> {
     await this.#ready
     return JSON.parse(
-      progression_equip_card_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), petId, cardId),
+      progression_equip_card_json(getCatalogBundleJson(), JSON.stringify(profile), petId, cardId),
     ) as ProgressionMutation<CardEquipOutcome>
   }
 
@@ -336,7 +336,7 @@ export class WasmProgressionAdapter {
   ): Promise<ProgressionMutation<CardUpgradeOutcome>> {
     await this.#ready
     return JSON.parse(
-      progression_upgrade_card_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), cardId),
+      progression_upgrade_card_json(getCatalogBundleJson(), JSON.stringify(profile), cardId),
     ) as ProgressionMutation<CardUpgradeOutcome>
   }
 
@@ -346,7 +346,7 @@ export class WasmProgressionAdapter {
   ): Promise<ProgressionMutation<CardCraftOutcome>> {
     await this.#ready
     return JSON.parse(
-      progression_craft_card_json(CATALOG_BUNDLE_JSON, JSON.stringify(profile), cardId),
+      progression_craft_card_json(getCatalogBundleJson(), JSON.stringify(profile), cardId),
     ) as ProgressionMutation<CardCraftOutcome>
   }
 

@@ -11,10 +11,10 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 pub use error::RuntimeError;
 pub use features::{
     auth::seed_dev_accounts,
-    persistence::{InMemoryStore, PokiwarStore, PostgresStore},
+    persistence::{InMemoryStore, PokiwarStore, PostgresStore, ReleasedCatalogSnapshot},
     pvp::manager::PvpConfig,
     runtime::{
-        RuntimeAppState, build_router,
+        LiveCatalogHandle, RuntimeAppState, build_router,
         config::{AppEnv, CorsConfig, resolve_dev_seed, resolve_jwt_secret},
         rate_limit::RateLimitConfig,
         security::sanitize_uri_for_log,

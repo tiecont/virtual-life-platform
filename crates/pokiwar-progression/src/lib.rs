@@ -1,19 +1,23 @@
 //! Pure, deterministic PvE campaign, nurturing, evolution, and Capture Orb engine for Pokiwar.
 #![forbid(unsafe_code)]
 
+pub mod blueprint;
 pub mod catalog;
 pub mod engine;
 pub mod error;
 pub mod model;
 pub mod rng;
 
+pub use blueprint::{
+    BlueprintCatalogOverlay, load_validated_local_pet_blueprints, merge_blueprints_into_catalog,
+};
 pub use catalog::{
     CampaignRegion, CampaignStage, CampaignsFile, CaptureOrbConfig, CaptureOrbDropEntry,
     CaptureOrbRewards, CardCatalogEntry, CardsFile, DuplicateShardConversion, ElementStoneReward,
-    EvolutionRecipe, LoadoutCatalogEntry, LoadoutsFile, OrbRewardKind, PassiveCatalogEntry,
-    PetCatalogEntry, PetLevelEntry, PetTier, PetsFile, ProgressionCatalog, ProgressionFile,
-    RageSkillCatalogEntry, RigArchetype, SkillsFile, StageKind, StageRewards, default_catalog_dir,
-    element_name,
+    EvolutionRecipe, LiveCatalogBundle, LoadoutCatalogEntry, LoadoutsFile, OrbRewardKind,
+    PassiveCatalogEntry, PetCatalogEntry, PetLevelEntry, PetTier, PetsFile, ProgressionCatalog,
+    ProgressionFile, RageSkillCatalogEntry, RigArchetype, SkillsFile, StageKind, StageRewards,
+    default_catalog_dir, element_name,
 };
 pub use engine::{
     MAX_CARD_LEVEL, build_pve_match_config, craft_card, equip_card, evolve_pet, is_stage_unlocked,

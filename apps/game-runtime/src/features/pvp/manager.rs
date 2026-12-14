@@ -21,6 +21,7 @@ use crate::{
     features::{
         persistence::{PokiwarStore, PvpMatchRecord},
         pvp::protocol::{OpponentMeta, ServerWsMessage},
+        runtime::LiveCatalogHandle,
     },
 };
 
@@ -119,7 +120,7 @@ struct PvpInner {
 
 #[derive(Clone)]
 pub struct PvpManager {
-    catalog: Arc<ProgressionCatalog>,
+    catalog: LiveCatalogHandle,
     store: Arc<dyn PokiwarStore>,
     config: PvpConfig,
     salt: u64,
@@ -130,7 +131,7 @@ pub struct PvpManager {
 impl PvpManager {
     #[must_use]
     pub fn new(
-        catalog: Arc<ProgressionCatalog>,
+        catalog: LiveCatalogHandle,
         store: Arc<dyn PokiwarStore>,
         config: PvpConfig,
         salt: u64,
@@ -340,7 +341,8 @@ impl PvpManager {
                 return;
             }
         };
-        let roster = match resolve_player_roster(&self.catalog, &profile, mode, false) {
+        let catalog = self.catalog.current();
+        let roster = match resolve_player_roster(&catalog, &profile, mode, false) {
             Ok(r) => r,
             Err(err) => {
                 self.send_error(player_id, "invalid_roster", &err.to_string())
@@ -384,7 +386,7 @@ impl PvpManager {
                 Ok(r) => r.rating_for(mode),
                 Err(_) => DEFAULT_ELO_RATING,
             };
-            let def_roster = match resolve_player_roster(&self.catalog, &def_profile, mode, true) {
+            let def_roster = match resolve_player_roster(&catalog, &def_profile, mode, true) {
                 Ok(r) => r,
                 Err(err) => {
                     self.send_error(player_id, "invalid_roster", &err.to_string())
@@ -417,7 +419,7 @@ impl PvpManager {
 
         // Immediate Bot PvP fallback
         if vs_bot {
-            let bot_roster = build_bot_roster(&self.catalog, &roster, mode, self.next_seed());
+            let bot_roster = build_bot_roster(&catalog, &roster, mode, self.next_seed());
             let left = Participant {
                 player_id: player_id.to_string(),
                 display_name: account.display_name,

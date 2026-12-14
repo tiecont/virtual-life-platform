@@ -5,7 +5,7 @@ pub mod security;
 use std::{
     net::SocketAddr,
     sync::{
-        Arc,
+        Arc, RwLock,
         atomic::{AtomicU64, Ordering},
     },
     time::{Duration, SystemTime, UNIX_EPOCH},
@@ -20,7 +20,9 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-use pokiwar_progression::{ProgressionCatalog, SplitMix64};
+use pokiwar_progression::{
+    BlueprintCatalogOverlay, ProgressionCatalog, SplitMix64, merge_blueprints_into_catalog,
+};
 use serde::Serialize;
 use tokio::sync::watch;
 
@@ -33,7 +35,7 @@ use crate::{
     error::RuntimeError,
     features::{
         auth,
-        persistence::PokiwarStore,
+        persistence::{PokiwarStore, ReleasedCatalogSnapshot},
         pet_arena,
         pvp::{
             self,
@@ -44,8 +46,81 @@ use crate::{
 };
 
 #[derive(Clone)]
+pub struct LiveCatalogHandle {
+    base_catalog: Arc<ProgressionCatalog>,
+    local_blueprints: Arc<Vec<serde_json::Value>>,
+    active: Arc<RwLock<(u64, Arc<ProgressionCatalog>)>>,
+}
+
+impl LiveCatalogHandle {
+    #[must_use]
+    pub fn new(base_catalog: Arc<ProgressionCatalog>) -> Self {
+        Self::with_local_blueprints(base_catalog, Vec::new())
+    }
+
+    #[must_use]
+    pub fn with_local_blueprints(
+        base_catalog: Arc<ProgressionCatalog>,
+        local_blueprints: Vec<serde_json::Value>,
+    ) -> Self {
+        let initial = if local_blueprints.is_empty() {
+            Arc::clone(&base_catalog)
+        } else {
+            let overlay = BlueprintCatalogOverlay {
+                released_blueprints: local_blueprints.clone(),
+                disabled_pet_ids: Vec::new(),
+            };
+            merge_blueprints_into_catalog(&base_catalog, &overlay)
+                .map(Arc::new)
+                .unwrap_or_else(|_| Arc::clone(&base_catalog))
+        };
+        Self {
+            base_catalog,
+            local_blueprints: Arc::new(local_blueprints),
+            active: Arc::new(RwLock::new((0, initial))),
+        }
+    }
+
+    #[must_use]
+    pub fn version(&self) -> u64 {
+        self.active
+            .read()
+            .unwrap_or_else(|e| e.into_inner())
+            .0
+    }
+
+    #[must_use]
+    pub fn current(&self) -> Arc<ProgressionCatalog> {
+        Arc::clone(
+            &self
+                .active
+                .read()
+                .unwrap_or_else(|e| e.into_inner())
+                .1,
+        )
+    }
+
+    pub fn refresh_from_snapshot(
+        &self,
+        snapshot: &ReleasedCatalogSnapshot,
+    ) -> Result<(u64, Arc<ProgressionCatalog>), RuntimeError> {
+        let mut combined = (*self.local_blueprints).clone();
+        combined.extend(snapshot.released_pet_blueprints.iter().cloned());
+        let overlay = BlueprintCatalogOverlay {
+            released_blueprints: combined,
+            disabled_pet_ids: snapshot.disabled_pet_ids.clone(),
+        };
+        let merged = Arc::new(merge_blueprints_into_catalog(&self.base_catalog, &overlay)?);
+        let mut guard = self.active.write().unwrap_or_else(|e| e.into_inner());
+        guard.0 = snapshot.catalog_version;
+        guard.1 = Arc::clone(&merged);
+        Ok((snapshot.catalog_version, merged))
+    }
+}
+
+#[derive(Clone)]
 pub struct RuntimeAppState {
-    pub catalog: Arc<ProgressionCatalog>,
+    pub catalog: LiveCatalogHandle,
     pub store: Arc<dyn PokiwarStore>,
     pub tokens: Arc<PlayerTokenService>,
     pub pvp: Arc<PvpManager>,
@@ -101,9 +176,30 @@ impl RuntimeAppState {
         rate_limits: RateLimitConfig,
         server_secret_salt: u64,
     ) -> Self {
+        Self::with_live_catalog(
+            LiveCatalogHandle::new(catalog),
+            store,
+            auth_secret,
+            pvp_config,
+            cors,
+            rate_limits,
+            server_secret_salt,
+        )
+    }
+
+    #[must_use]
+    pub fn with_live_catalog(
+        catalog: LiveCatalogHandle,
+        store: Arc<dyn PokiwarStore>,
+        auth_secret: &str,
+        pvp_config: PvpConfig,
+        cors: CorsConfig,
+        rate_limits: RateLimitConfig,
+        server_secret_salt: u64,
+    ) -> Self {
         let tokens = Arc::new(PlayerTokenService::from_secret(auth_secret));
         let pvp = Arc::new(PvpManager::new(
-            Arc::clone(&catalog),
+            catalog.clone(),
             Arc::clone(&store),
             pvp_config,
             server_secret_salt ^ 0x9E37_79B9_7F4A_7C15,
@@ -122,6 +218,30 @@ impl RuntimeAppState {
             seed_counter: Arc::new(AtomicU64::new(0)),
             requests_total: Arc::new(AtomicU64::new(0)),
         }
+    }
+
+    #[must_use]
+    pub fn current_catalog(&self) -> Arc<ProgressionCatalog> {
+        self.catalog.current()
+    }
+
+    #[must_use]
+    pub fn catalog_version(&self) -> u64 {
+        self.catalog.version()
+    }
+
+    pub async fn sync_catalog_from_store(&self) -> Result<(u64, Arc<ProgressionCatalog>), RuntimeError> {
+        let snapshot = self.store.load_released_pet_catalog().await?;
+        self.catalog.refresh_from_snapshot(&snapshot)
+    }
+
+    pub async fn sync_catalog_if_changed(&self) -> Result<(u64, Arc<ProgressionCatalog>), RuntimeError> {
+        let store_version = self.store.get_catalog_version().await?;
+        let current_version = self.catalog.version();
+        if store_version == current_version {
+            return Ok((current_version, self.catalog.current()));
+        }
+        self.sync_catalog_from_store().await
     }
 
     #[must_use]
@@ -249,13 +369,14 @@ struct HealthResponse {
 
 async fn health(State(state): State<Arc<RuntimeAppState>>) -> Json<HealthResponse> {
     state.requests_total.fetch_add(1, Ordering::Relaxed);
+    let catalog = state.current_catalog();
     Json(HealthResponse {
         status: "ok",
         service: "aetheria-game-runtime",
         gameplay_enabled: true,
-        pets: state.catalog.pets.len(),
-        cards: state.catalog.cards.len(),
-        stages: state.catalog.stages.len(),
+        pets: catalog.pets.len(),
+        cards: catalog.cards.len(),
+        stages: catalog.stages.len(),
     })
 }
 
@@ -267,6 +388,7 @@ async fn health_ready(
     State(state): State<Arc<RuntimeAppState>>,
 ) -> (StatusCode, Json<HealthResponse>) {
     let ok = state.store.ping().await.is_ok();
+    let catalog = state.current_catalog();
     let status = if ok {
         StatusCode::OK
     } else {
@@ -278,9 +400,9 @@ async fn health_ready(
             status: if ok { "ok" } else { "not_ready" },
             service: "aetheria-game-runtime",
             gameplay_enabled: true,
-            pets: state.catalog.pets.len(),
-            cards: state.catalog.cards.len(),
-            stages: state.catalog.stages.len(),
+            pets: catalog.pets.len(),
+            cards: catalog.cards.len(),
+            stages: catalog.stages.len(),
         }),
     )
 }
@@ -304,6 +426,8 @@ pub fn build_router(state: Arc<RuntimeAppState>) -> Router {
         .route("/health/ready", get(health_ready))
         .route("/api/pokiwar/health", get(health))
         .route("/metrics", get(metrics))
+        // Live Dynamic Catalog
+        .route("/api/pokiwar/v1/catalog", get(pet_arena::get_live_catalog))
         // Auth & Session
         .route("/api/pokiwar/v1/auth/register", post(auth::register))
         .route("/api/pokiwar/v1/auth/login", post(auth::login))

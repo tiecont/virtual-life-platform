@@ -2,8 +2,8 @@
 #![forbid(unsafe_code)]
 
 use pokiwar_combat_core::{
-    BattleEventEnvelope, CardEffect, CombatAction, CombatConfig, Cost, MatchPhase, MatchState,
-    Side, TurnResolution, apply_action, choose_ai_action, start_match,
+    BattleEventEnvelope, CombatAction, CombatConfig, Cost, MatchPhase, MatchState, Side,
+    TurnResolution, apply_action, choose_ai_action, start_match,
 };
 use pokiwar_progression::{
     CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome, LoadoutsFile, OrbOpenOutcome,
@@ -426,12 +426,7 @@ fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> Option<C
         (card.id.clone(), card.name.clone(), card.cost)
     } else {
         let card = config.cards.get(slot)?;
-        let (id, name) = match card.effect {
-            CardEffect::CrimsonNova { .. } => ("crimson_nova", "Bộc Phá Nguyên Tố"),
-            CardEffect::AegisWard { .. } => ("aegis_ward", "Hộ Thuẫn Linh Giáp"),
-            CardEffect::SiphonFang { .. } => ("siphon_fang", "Hấp Tinh Đoạt Nộ"),
-            CardEffect::PrismShift => ("prism_shift", "Chuyển Hóa Ngũ Hành"),
-        };
+        let (id, name) = card.effect.identity();
         (id.to_owned(), name.to_owned(), card.cost)
     };
     let action = CombatAction::UseCard {

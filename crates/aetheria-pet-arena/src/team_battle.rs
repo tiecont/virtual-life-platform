@@ -560,13 +560,15 @@ fn derive_round_seed(base_seed: u64, round_number: u16) -> u64 {
 }
 
 fn build_round_config(left: &TeamMemberSpec, right: &TeamMemberSpec) -> CombatConfig {
-    let mut config = CombatConfig::phase1_fixture();
-    config.pets = [left.pet.clone(), right.pet.clone()];
-    config.side_loadouts = None;
-    config.side_ultimate_cards = Some([left.ultimate_card.clone(), right.ultimate_card.clone()]);
-    config.side_rage_skills = Some([left.rage_skill.clone(), right.rage_skill.clone()]);
-    config.side_passives = Some([left.passive.clone(), right.passive.clone()]);
-    config.first_actor_override = None;
+    let mut config = CombatConfig::from_four_layer(
+        60,
+        left.pet.clone(),
+        right.pet.clone(),
+        [left.passive.clone(), right.passive.clone()],
+        [left.rage_skill.clone(), right.rage_skill.clone()],
+        [left.ultimate_card.clone(), right.ultimate_card.clone()],
+        None,
+    );
     config.second_actor_bonus_mana = DEFAULT_SECOND_ACTOR_BONUS_MANA;
     config.second_actor_bonus_shield = DEFAULT_SECOND_ACTOR_BONUS_SHIELD;
     config.second_actor_bonus_rage = DEFAULT_SECOND_ACTOR_BONUS_RAGE;

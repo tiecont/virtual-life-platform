@@ -132,7 +132,7 @@ fn pick_legal_action(battle: &Value, state: &RuntimeAppState, your_side: Side) -
         .as_str()
         .unwrap();
 
-    let mut cfg = CombatConfig::phase1_fixture();
+    let catalog = state.current_catalog();
     let left_id = if your_side == Side::Player {
         my_pet_id
     } else {
@@ -143,22 +143,24 @@ fn pick_legal_action(battle: &Value, state: &RuntimeAppState, your_side: Side) -
     } else {
         opp_pet_id
     };
-    cfg.pets = [
-        state.catalog.effective_pet_config(left_id, 1).unwrap(),
-        state.catalog.effective_pet_config(right_id, 1).unwrap(),
-    ];
-    cfg.side_ultimate_cards = Some([
-        state.catalog.ultimate_card_for_pet(left_id).unwrap(),
-        state.catalog.ultimate_card_for_pet(right_id).unwrap(),
-    ]);
-    cfg.side_rage_skills = Some([
-        Some(state.catalog.rage_skill_for_pet(left_id).unwrap()),
-        Some(state.catalog.rage_skill_for_pet(right_id).unwrap()),
-    ]);
-    cfg.side_passives = Some([
-        Some(state.catalog.passive_for_pet(left_id).unwrap()),
-        Some(state.catalog.passive_for_pet(right_id).unwrap()),
-    ]);
+    let cfg = CombatConfig::from_four_layer(
+        60,
+        catalog.effective_pet_config(left_id, 1).unwrap(),
+        catalog.effective_pet_config(right_id, 1).unwrap(),
+        [
+            Some(catalog.passive_for_pet(left_id).unwrap()),
+            Some(catalog.passive_for_pet(right_id).unwrap()),
+        ],
+        [
+            Some(catalog.rage_skill_for_pet(left_id).unwrap()),
+            Some(catalog.rage_skill_for_pet(right_id).unwrap()),
+        ],
+        [
+            catalog.ultimate_card_for_pet(left_id).unwrap(),
+            catalog.ultimate_card_for_pet(right_id).unwrap(),
+        ],
+        None,
+    );
     choose_ai_action(&match_state, &cfg)
 }
 

@@ -3,6 +3,7 @@ import {
   CATALOG_REGIONS,
   ELEMENT_LABELS,
   TIER_LABELS,
+  getDefaultStarterPetId,
   getPet,
   getStagesForRegion,
 } from '../combat/catalog'
@@ -42,7 +43,7 @@ export class PvePanel {
     this.activeStageId = activeStageId
 
     const ownedList = Object.values(profile.owned_pets)
-    const activePetId = profile.active_pet_id ?? ownedList[0]?.pet_id ?? 'fire_hac_viem_dao_01'
+    const activePetId = profile.active_pet_id ?? ownedList[0]?.pet_id ?? getDefaultStarterPetId()
 
     this.host.innerHTML = ''
     const wrap = document.createElement('div')

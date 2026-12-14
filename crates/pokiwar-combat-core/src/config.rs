@@ -53,12 +53,12 @@ pub struct CardConfig {
 }
 
 impl CardEffect {
-    pub(crate) const fn identity(self) -> (&'static str, &'static str) {
+    pub const fn identity(self) -> (&'static str, &'static str) {
         match self {
-            Self::CrimsonNova { .. } => ("crimson_nova", "Bộc Phá Nguyên Tố"),
-            Self::AegisWard { .. } => ("aegis_ward", "Hộ Thuẫn Linh Giáp"),
-            Self::SiphonFang { .. } => ("siphon_fang", "Hấp Tinh Đoạt Nộ"),
-            Self::PrismShift => ("prism_shift", "Chuyển Hóa Ngũ Hành"),
+            Self::CrimsonNova { .. } => ("fixture_burst", "Bộc Phá Nguyên Tố"),
+            Self::AegisWard { .. } => ("fixture_ward", "Hộ Thuẫn Linh Giáp"),
+            Self::SiphonFang { .. } => ("fixture_drain", "Hấp Tinh Đoạt Nộ"),
+            Self::PrismShift => ("fixture_shift", "Chuyển Hóa Ngũ Hành"),
         }
     }
 }
@@ -164,7 +164,8 @@ pub const DEFAULT_SECOND_ACTOR_BONUS_RAGE: u16 = 20;
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct CombatConfig {
     pub pets: [PetConfig; 2],
-    pub cards: [CardConfig; 4],
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cards: Vec<CardConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub side_loadouts: Option<[[LoadoutCard; 4]; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -265,8 +266,10 @@ impl CombatConfig {
     pub fn card_slot_count(&self, side: Side) -> usize {
         if let Some(ultimates) = &self.side_ultimate_cards {
             usize::from(ultimates[side.index()].is_some())
-        } else {
+        } else if self.side_loadouts.is_some() {
             4
+        } else {
+            self.cards.len()
         }
     }
 
@@ -278,13 +281,50 @@ impl CombatConfig {
         self.side_passives.as_ref()?[side.index()].as_ref()
     }
 
-    /// Source fixture for the standalone Phase 1 duel.
+    /// Constructs a production 4-layer Pokiwar combat configuration without fixture cards.
+    #[must_use]
+    pub fn from_four_layer(
+        turn_limit: u16,
+        player: PetConfig,
+        opponent: PetConfig,
+        side_passives: [Option<PassiveSkillConfig>; 2],
+        side_rage_skills: [Option<RageSkillConfig>; 2],
+        side_ultimate_cards: [Option<LoadoutCard>; 2],
+        first_actor_override: Option<Side>,
+    ) -> Self {
+        Self {
+            pets: [player, opponent],
+            cards: Vec::new(),
+            side_loadouts: None,
+            side_ultimate_cards: Some(side_ultimate_cards),
+            side_rage_skills: Some(side_rage_skills),
+            side_passives: Some(side_passives),
+            first_actor_override,
+            second_actor_bonus_mana: DEFAULT_SECOND_ACTOR_BONUS_MANA,
+            second_actor_bonus_shield: DEFAULT_SECOND_ACTOR_BONUS_SHIELD,
+            second_actor_bonus_rage: DEFAULT_SECOND_ACTOR_BONUS_RAGE,
+            max_turns_per_match: turn_limit.max(1),
+            max_extra_turns_per_turn: 2,
+            advantage_mult_pm: 1250,
+            neutral_mult_pm: 1000,
+            disadvantage_mult_pm: 800,
+            def_scale: 10,
+            sword_atk_pm: 400,
+            shield_per_gem: 18,
+            mana_per_gem: 10,
+            rage_per_gem: 10,
+            elemental_charge_per_gem: 10,
+            elemental_atk_pm: 380,
+        }
+    }
+
+    /// Source fixture for internal combat-core and WASM smoke tests.
     pub fn phase1_fixture() -> Self {
         Self {
             pets: [
                 PetConfig {
-                    id: "pyreclaw".into(),
-                    name: "Pyreclaw".into(),
+                    id: "fixture_fire".into(),
+                    name: "Fixture Fire".into(),
                     element: Element::Fire,
                     max_hp: 1200,
                     atk: 64,
@@ -296,8 +336,8 @@ impl CombatConfig {
                     max_elemental_charge: 100,
                 },
                 PetConfig {
-                    id: "tidelume".into(),
-                    name: "Tidelume".into(),
+                    id: "fixture_water".into(),
+                    name: "Fixture Water".into(),
                     element: Element::Water,
                     max_hp: 1300,
                     atk: 58,
@@ -309,7 +349,7 @@ impl CombatConfig {
                     max_elemental_charge: 100,
                 },
             ],
-            cards: [
+            cards: vec![
                 CardConfig {
                     cost: Cost {
                         mana: 30,
@@ -434,6 +474,10 @@ impl CombatConfig {
         };
 
         if (self.side_loadouts.is_some() && self.side_ultimate_cards.is_some())
+            || self.cards.len() > 4
+            || (self.cards.is_empty()
+                && self.side_loadouts.is_none()
+                && self.side_ultimate_cards.is_none())
             || self.max_turns_per_match == 0
             || self.max_extra_turns_per_turn > 2
             || self.second_actor_bonus_shield > i32::MAX as u32

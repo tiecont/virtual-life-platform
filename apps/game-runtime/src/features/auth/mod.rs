@@ -9,7 +9,9 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
 };
 use pokiwar_combat_core::Element;
-use pokiwar_progression::{OwnedCard, OwnedPet, PlayerProfile, PlayerSquads, ProgressionCatalog};
+use pokiwar_progression::{
+    OwnedCard, OwnedPet, PetTier, PlayerProfile, PlayerSquads, ProgressionCatalog,
+};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -168,8 +170,17 @@ pub async fn register(
     validate_username(username)?;
     validate_password(&req.password)?;
 
-    let starter_id = req.starter_pet_id.as_deref().unwrap_or("fire_hac_viem_dao_01");
-    let profile = PlayerProfile::new_account_starter(&state.catalog, starter_id)?;
+    let (_, catalog) = state.sync_catalog_if_changed().await?;
+    let requested_starter = req
+        .starter_pet_id
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    let starter_id = match requested_starter {
+        Some(id) => id,
+        None => catalog.default_starter_pet_id()?,
+    };
+    let profile = PlayerProfile::new_account_starter(&catalog, starter_id)?;
     let display_name = sanitize_display_name(req.display_name.as_deref(), username);
     let player_id = format!("pkw_{}", Uuid::new_v4().simple());
     let password_hash = hash_password(&req.password, &random_salt());
@@ -254,8 +265,17 @@ pub async fn guest(
     State(state): State<Arc<RuntimeAppState>>,
     Json(req): Json<GuestRequest>,
 ) -> Result<(StatusCode, Json<AuthResponse>), RuntimeError> {
-    let starter_id = req.starter_pet_id.as_deref().unwrap_or("fire_hac_viem_dao_01");
-    let profile = PlayerProfile::new_account_starter(&state.catalog, starter_id)?;
+    let (_, catalog) = state.sync_catalog_if_changed().await?;
+    let requested_starter = req
+        .starter_pet_id
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    let starter_id = match requested_starter {
+        Some(id) => id,
+        None => catalog.default_starter_pet_id()?,
+    };
+    let profile = PlayerProfile::new_account_starter(&catalog, starter_id)?;
     let uuid_short = Uuid::new_v4().simple().to_string();
     let player_id = format!("pkw_{}", &uuid_short[..16]);
     let display_name = sanitize_display_name(
@@ -346,43 +366,83 @@ pub async fn me(
 }
 
 /// Seeds two ready-to-play dev accounts (`dev_trainer` / `pokiwar123` and `dev_rival` / `pokiwar123`)
-/// idempotently when `POKIWAR_DEV_SEED=1`.
+/// idempotently when `POKIWAR_DEV_SEED=1`, deriving rosters and shards dynamically from `catalog`.
 pub async fn seed_dev_accounts(
     store: &dyn PokiwarStore,
     catalog: &ProgressionCatalog,
 ) -> Result<(), RuntimeError> {
+    let alpha_starter = catalog.default_starter_pet_id()?.to_string();
+    let bravo_starter = catalog.default_rival_pet_id(&alpha_starter)?.to_string();
+
+    let mut ranked_pets: Vec<_> = catalog.pets.iter().collect();
+    ranked_pets.sort_by(|a, b| {
+        let tier_rank = |t: PetTier| match t {
+            PetTier::Mega => 0u8,
+            PetTier::S => 1,
+            PetTier::Basic => 2,
+        };
+        tier_rank(a.tier)
+            .cmp(&tier_rank(b.tier))
+            .then_with(|| a.id.cmp(&b.id))
+    });
+
+    let build_team = |reverse_lines: bool| -> Vec<(String, u8, Option<String>)> {
+        let mut ordered = ranked_pets.clone();
+        if reverse_lines {
+            ordered.reverse();
+            ordered.sort_by(|a, b| {
+                let tier_rank = |t: PetTier| match t {
+                    PetTier::Mega => 0u8,
+                    PetTier::S => 1,
+                    PetTier::Basic => 2,
+                };
+                tier_rank(a.tier).cmp(&tier_rank(b.tier))
+            });
+        }
+        ordered
+            .into_iter()
+            .take(5)
+            .enumerate()
+            .map(|(idx, pet)| {
+                let level = if idx == 0 { 12 } else { 10 + ((idx as u8) % 2) };
+                let card = catalog
+                    .loadout_for_pet(&pet.id)
+                    .ok()
+                    .and_then(|l| l.ultimate_card_id.clone())
+                    .or_else(|| {
+                        catalog
+                            .cards
+                            .iter()
+                            .find(|c| c.element == Some(pet.element))
+                            .map(|c| c.id.clone())
+                    });
+                (pet.id.clone(), level, card)
+            })
+            .collect()
+    };
+
     let specs = [
         (
             "dev_trainer_01",
             "dev_trainer",
             "Đấu Sĩ Pokiwar",
-            vec![
-                ("fire_hac_viem_dao_03", 12, Some("dragon_inferno_cross")),
-                ("earth_thach_long_03", 10, Some("geode_cataclysm")),
-                ("fire_hac_viem_dao_02", 10, Some("obsidian_crescent_rend")),
-                ("earth_thach_long_02", 10, Some("prism_geode_quake")),
-                ("fire_hac_viem_dao_01", 10, Some("obsidian_crescent_rend")),
-            ],
+            alpha_starter.as_str(),
+            build_team(false),
         ),
         (
             "dev_rival_01",
             "dev_rival",
             "Thần Vực Hộ Vệ",
-            vec![
-                ("earth_thach_long_03", 11, Some("geode_cataclysm")),
-                ("fire_hac_viem_dao_03", 11, Some("dragon_inferno_cross")),
-                ("earth_thach_long_02", 11, Some("prism_geode_quake")),
-                ("fire_hac_viem_dao_02", 11, Some("obsidian_crescent_rend")),
-                ("earth_thach_long_01", 11, Some("prism_geode_quake")),
-            ],
+            bravo_starter.as_str(),
+            build_team(true),
         ),
     ];
 
-    for (player_id, username, display_name, team) in specs {
+    for (player_id, username, display_name, starter_pet_id, team) in specs {
         if store.get_account_by_username(username).await.is_ok() {
             continue;
         }
-        let mut profile = PlayerProfile::new_account_starter(catalog, "fire_hac_viem_dao_01")?;
+        let mut profile = PlayerProfile::new_account_starter(catalog, starter_pet_id)?;
         profile.owned_pets.clear();
         profile.beri = 8_000;
         profile.spirit_essence = 35;
@@ -399,37 +459,42 @@ pub async fn seed_dev_accounts(
         ] {
             profile.element_stones.add(el, 30);
         }
-        profile.pet_shards.insert("hac_viem_line".to_string(), 20);
-        profile.pet_shards.insert("thach_long_line".to_string(), 20);
+        for pet in &catalog.pets {
+            profile
+                .pet_shards
+                .entry(pet.evolution_line.clone())
+                .or_insert(20);
+        }
 
         let mut team_ids = Vec::with_capacity(team.len());
         for (pet_id, level, card) in team {
             profile.owned_pets.insert(
-                pet_id.to_string(),
+                pet_id.clone(),
                 OwnedPet {
-                    pet_id: pet_id.to_string(),
+                    pet_id: pet_id.clone(),
                     level,
                     exp: 300,
-                    equipped_card_id: card.map(ToOwned::to_owned),
+                    equipped_card_id: card.clone(),
                 },
             );
             if let Some(card_id) = card {
                 profile.owned_cards.insert(
-                    card_id.to_string(),
+                    card_id.clone(),
                     OwnedCard {
-                        card_id: card_id.to_string(),
+                        card_id,
                         level: 2,
                         copies: 1,
                     },
                 );
             }
-            team_ids.push(pet_id.to_string());
+            team_ids.push(pet_id);
         }
-        profile.active_pet_id = Some(team_ids[0].clone());
+        let pvp_3v3_count = team_ids.len().min(3);
+        profile.active_pet_id = team_ids.first().cloned();
         profile.squads = PlayerSquads {
-            pve_pet_id: Some(team_ids[0].clone()),
-            pvp_1v1: vec![team_ids[0].clone()],
-            pvp_3v3: team_ids[..3].to_vec(),
+            pve_pet_id: team_ids.first().cloned(),
+            pvp_1v1: team_ids.first().cloned().into_iter().collect(),
+            pvp_3v3: team_ids[..pvp_3v3_count].to_vec(),
             pvp_5v5_attack: team_ids.clone(),
             pvp_5v5_defense: team_ids,
         };

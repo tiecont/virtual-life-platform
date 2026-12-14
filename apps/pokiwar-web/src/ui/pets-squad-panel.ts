@@ -5,6 +5,7 @@ import {
   CATALOG_PROGRESSION,
   ELEMENT_LABELS,
   TIER_LABELS,
+  getDefaultStarterPetId,
   getPet,
   getPetPassive,
   getPetRageSkill,
@@ -70,7 +71,7 @@ export class PetsSquadPanel {
     this.syncProfile(profile)
     const squads = this.draftSquads!
     const activePetId =
-      profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? 'fire_hac_viem_dao_01'
+      profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? getDefaultStarterPetId()
 
     this.host.innerHTML = ''
     const wrap = document.createElement('div')

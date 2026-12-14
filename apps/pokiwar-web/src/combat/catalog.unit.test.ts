@@ -1,6 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { afterEach, describe, expect, it } from 'vitest'
 import {
-  CATALOG_BUNDLE_JSON,
+  initSync,
+  progression_build_pve_match_json,
+  progression_new_starter_json,
+} from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
+import {
   CATALOG_CARDS,
   CATALOG_LOADOUTS,
   CATALOG_PASSIVES,
@@ -11,6 +16,7 @@ import {
   CATALOG_STAGES,
   buildCatalogMatchConfig,
   getCardPresentation,
+  getCatalogBundleJson,
   getEvolutionLineTrios,
   getLoadoutCards,
   getPet,
@@ -18,7 +24,13 @@ import {
   getPetRageSkill,
   getPetUltimateCard,
   getStagesForRegion,
+  mergeBlueprintsIntoLiveCatalog,
+  resetCatalogToBaseline,
 } from './catalog'
+
+afterEach(() => {
+  resetCatalogToBaseline()
+})
 
 describe('pokiwar-web catalog bridge', () => {
   it('loads multi-line pets, passives/rage skills, S+ ultimate cards, and progression rules dynamically', () => {
@@ -36,7 +48,7 @@ describe('pokiwar-web catalog bridge', () => {
     expect(getStagesForRegion('region_1')).toHaveLength(6)
     expect(CATALOG_PROGRESSION.levels).toHaveLength(30)
     expect(CATALOG_PROGRESSION.capture_orbs).toHaveLength(3)
-    const bundle = JSON.parse(CATALOG_BUNDLE_JSON)
+    const bundle = JSON.parse(getCatalogBundleJson())
     expect(bundle.skills_file.passives).toHaveLength(CATALOG_PETS.length)
     expect(bundle.skills_file.rage_skills).toHaveLength(CATALOG_PETS.length)
     expect(bundle.campaigns_file.stages).toHaveLength(18)
@@ -58,6 +70,7 @@ describe('pokiwar-web catalog bridge', () => {
       name: 'Kỹ năng thử nghiệm',
       summary: 'Mô tả',
       icon: 'elemental',
+      element: 'earth',
     })
   })
 
@@ -90,5 +103,75 @@ describe('pokiwar-web catalog bridge', () => {
     expect(parsed.second_actor_bonus_mana).toBe(20)
     expect(parsed.second_actor_bonus_shield).toBe(110)
     expect(parsed.second_actor_bonus_rage).toBe(20)
+  })
+
+  it('hot-reloads a newly released 3-form Pet Studio line into live catalog & compiled WASM without rebuilding WASM', () => {
+    const mkBlueprint = (
+      id: string,
+      name: string,
+      nextPetId: string | null,
+      hp: number,
+      atk: number,
+      def: number,
+      cardId: string,
+      mana: number,
+      rage: number,
+    ) => ({
+      schema_version: '3.3.0',
+      pet: {
+        id,
+        name,
+        element: 'metal',
+        tier: 'common_1',
+        progression_type: 'evolvable',
+        design_axes: { motion_rig: 'grounded_agile' },
+        evolution: nextPetId ? { next_pet_id: nextPetId, min_level: 10 } : null,
+        base_stats: { hp, atk, def, speed: 100, max_shield: 430 },
+      },
+      choreography: {
+        motion_rig: 'grounded_agile',
+        normal_attack: { impact_vfx: `vfx_${id}` },
+      },
+      skill_cards: [
+        {
+          id: cardId,
+          name: `${name} Technique`,
+          cost: { mana, rage, elemental_charge: 10 },
+          cooldown_turns: 3,
+          description: `Kỹ năng của ${name}`,
+          execution_sequence: [],
+        },
+      ],
+    })
+
+    const changed = mergeBlueprintsIntoLiveCatalog([
+      mkBlueprint('metal_aegis_01', 'Ferron', 'metal_aegis_02', 1210, 60, 36, 'ferron_rage_01', 0, 90),
+      mkBlueprint('metal_aegis_02', 'Aegiron', 'metal_aegis_03', 1580, 75, 46, 'aegis_steel_flash', 34, 0),
+      mkBlueprint('metal_aegis_03', 'Chronometal', null, 1990, 94, 58, 'chrono_blade_storm', 38, 0),
+      // 1-form incomplete draft must be ignored cleanly.
+      mkBlueprint('water_draft_01', 'Drafty', null, 1200, 55, 35, 'draft_rage', 0, 90),
+    ])
+
+    expect(changed).toBe(true)
+    expect(CATALOG_PETS).toHaveLength(9)
+    expect(CATALOG_CARDS).toHaveLength(6)
+    expect(() => getPet('metal_aegis_01')).not.toThrow()
+    expect(() => getPet('water_draft_01')).toThrow()
+
+    const wasm = new URL('../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar_bg.wasm', import.meta.url)
+    initSync({ module: readFileSync(wasm) })
+    const liveBundleJson = getCatalogBundleJson()
+    const starterProfileJson = progression_new_starter_json(liveBundleJson, 'metal_aegis_01')
+    const starterProfile = JSON.parse(starterProfileJson)
+    expect(starterProfile.active_pet_id).toBe('metal_aegis_01')
+
+    const matchCfgJson = progression_build_pve_match_json(
+      liveBundleJson,
+      starterProfileJson,
+      'r1_s1',
+      'metal_aegis_01',
+    )
+    const matchCfg = JSON.parse(matchCfgJson)
+    expect(matchCfg.pets[0].id).toBe('metal_aegis_01')
   })
 })
