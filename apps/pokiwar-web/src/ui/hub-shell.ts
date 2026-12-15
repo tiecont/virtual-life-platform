@@ -9,7 +9,7 @@ import {
 import type { PlayerProfile } from '../progression/adapter'
 import type { PlayerAccount, PvpRatingRecord } from '../progression/server-client'
 
-export type HubTab = 'campaign' | 'pets' | 'cards' | 'orbs' | 'pvp' | 'leaderboard'
+export type HubTab = 'campaign' | 'pets' | 'cards' | 'orbs' | 'quests' | 'pvp' | 'leaderboard'
 
 export interface HubShellHandlers {
   onSelectTab(tab: HubTab): void
@@ -27,6 +27,7 @@ function getNavItems(): { id: HubTab; label: string }[] {
     { id: 'pets', label: 'Kho Pet & Đội Hình' },
     { id: 'cards', label: 'Thẻ Bài Ultimate' },
     { id: 'orbs', label: 'Mở Tinh Cầu' },
+    { id: 'quests', label: 'Nhiệm Vụ' },
     { id: 'pvp', label: 'Đấu Trường PvP' },
     { id: 'leaderboard', label: 'Bảng Xếp Hạng' },
   ]

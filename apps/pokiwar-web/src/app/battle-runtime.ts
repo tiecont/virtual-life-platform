@@ -3,6 +3,8 @@ import { WasmCombatAdapter } from '../combat/adapter'
 import {
   buildCatalogMatchConfig,
   getCardPresentation,
+  getDefaultRivalPetId,
+  getDefaultStarterPetId,
   getPet,
   getStage,
   toPetVisualSpec,
@@ -15,7 +17,7 @@ import {
   type ProfileStore,
   type WasmProgressionAdapter,
 } from '../progression/adapter'
-import type { ServerProgressionClient } from '../progression/server-client'
+import type { ReplayRecord, ServerProgressionClient } from '../progression/server-client'
 import type { PetSwitchNotice, TeamBattleView } from '../pvp/perspective'
 import { Arena } from '../scene/arena'
 import { CombatAudio, type AudioChannel } from '../scene/audio'
@@ -27,6 +29,7 @@ import { Hud, resources } from '../ui/hud'
 import { icon } from '../ui/icons'
 import { bindSeedControls } from '../ui/seed-controls'
 import type { Tuner } from '../ui/tuner'
+import { copyReplayShareUrl, ReplayPlayer, type ReplayPlayerState } from './replay-player'
 import { readSeedInput, type AppState, type ScreenMode } from './state'
 import type { AppDomRefs } from './template'
 
@@ -55,6 +58,7 @@ export class BattleRuntime {
   readonly adapter: WasmCombatAdapter
   readonly director: BattleDirector
   readonly duel: Duel
+  readonly replayPlayer: ReplayPlayer
   readonly ready: Promise<void>
 
   private rageButton: HTMLButtonElement | null = null
@@ -112,6 +116,8 @@ export class BattleRuntime {
         if (state.battleKind === 'pve' && state.activePveMatch) {
           state.activePveMatch.recorded = false
         }
+        state.lastCompletedMatchId = null
+        this.syncResultReplayButtons()
         this.resetPetContainers()
         this.hud.sync(view)
       },
@@ -133,6 +139,8 @@ export class BattleRuntime {
         if (state.battleKind === 'pve' && state.activePveMatch && !state.activePveMatch.recorded) {
           const finishedMatch = state.activePveMatch
           finishedMatch.recorded = true
+          state.lastCompletedMatchId = finishedMatch.backend === 'server' ? finishedMatch.matchId : null
+          this.syncResultReplayButtons()
           this.updateMusic()
           if (finishedMatch.backend === 'server' && finishedMatch.matchId) {
             const actions = [...this.duel.playerActions]
@@ -165,6 +173,42 @@ export class BattleRuntime {
         }
       },
       error: deps.onShowError,
+    })
+
+    this.replayPlayer = new ReplayPlayer(this.adapter, this.director, {
+      timing: () => tuner.settings,
+      onRoundStart: async (config, roundIndex, totalRounds) => {
+        const petsArr = Array.isArray(config.pets) ? (config.pets as Array<{ id?: string; stats?: { id?: string } }>) : []
+        const fallbackLeft = getDefaultStarterPetId()
+        const leftId = petsArr[0]?.id ?? petsArr[0]?.stats?.id ?? fallbackLeft
+        const rightId = petsArr[1]?.id ?? petsArr[1]?.stats?.id ?? getDefaultRivalPetId(leftId)
+        await this.arena.setPets(toPetVisualSpec(getPet(leftId)), toPetVisualSpec(getPet(rightId)), 'default')
+        this.resetPetContainers()
+        if (totalRounds > 1) {
+          refs.battleBanner.textContent = `Replay · Hiệp ${roundIndex + 1}/${totalRounds}`
+          refs.battleBanner.hidden = false
+        }
+      },
+      onPresent: (view, resolution) => {
+        this.applyPresentedResolution(view, resolution)
+        if (view.phase.type === 'ended' && this.replayPlayer.getState().finished) {
+          refs.result.hidden = false
+          refs.result.querySelector('strong')!.textContent =
+            view.phase.winner === 'player'
+              ? 'Kết thúc Replay: Bên Trái Thắng'
+              : view.phase.winner === 'opponent'
+                ? 'Kết thúc Replay: Bên Phải Thắng'
+                : 'Kết thúc Replay: Hòa'
+          refs.result.querySelector('small')!.textContent =
+            view.phase.reason === 'turn_limit' ? 'Đã hết lượt' : 'Pet đã gục'
+          this.syncResultReplayButtons()
+        }
+      },
+      onStateChange: (rpState) => {
+        this.syncReplayBar(rpState)
+        this.syncControls()
+      },
+      onError: deps.onShowError,
     })
 
     this.bindControls()
@@ -218,11 +262,14 @@ export class BattleRuntime {
       state.sandboxPlayerPetId
     const stage = getStage(stageId)
 
+    this.replayPlayer.stop()
+    state.activeReplayMatchId = null
     state.battleKind = 'pve'
     state.activePvpMatch = null
     this.deps.onStopPvpCountdown()
     refs.pvpForfeitBtn.hidden = true
     refs.sandboxBar.hidden = true
+    refs.replayBar.hidden = true
     refs.teamStrip.hidden = true
     refs.battleBanner.hidden = true
     refs.battleBadge.textContent = `PvE · ${stage.name}`
@@ -289,6 +336,8 @@ export class BattleRuntime {
     state.sandboxOpponentPetId = opponentPetId
     refs.sandboxPlayerSelect.value = playerPetId
     refs.sandboxOpponentSelect.value = opponentPetId
+    this.replayPlayer.stop()
+    state.activeReplayMatchId = null
     state.battleKind = 'sandbox'
     state.activePveMatch = null
     state.activePvpMatch = null
@@ -296,6 +345,7 @@ export class BattleRuntime {
     refs.pvpForfeitBtn.hidden = true
     refs.teamStrip.hidden = true
     refs.battleBanner.hidden = true
+    refs.replayBar.hidden = true
     refs.sandboxBar.hidden = false
     const totalCount = refs.sandboxPlayerSelect.querySelectorAll('option').length
     refs.battleBadge.textContent = `Sandbox (${totalCount} Pet)`
@@ -328,8 +378,11 @@ export class BattleRuntime {
   ): Promise<void> {
     const { refs, state } = this.deps
     await this.ready
+    this.replayPlayer.stop()
+    state.activeReplayMatchId = null
     this.deps.onShowScreen('battle')
     refs.sandboxBar.hidden = true
+    refs.replayBar.hidden = true
     refs.result.hidden = true
     refs.error.hidden = true
     refs.pvpForfeitBtn.hidden = false
@@ -385,13 +438,65 @@ export class BattleRuntime {
     title: string,
     detail: string,
   ): void {
-    const { refs } = this.deps
+    const { refs, state } = this.deps
+    state.lastCompletedMatchId = state.activePvpMatch?.matchId ?? null
     this.renderTeamRosterStrip(localBattle)
     this.applyPresentedResolution(view, resolution)
     refs.result.hidden = false
     refs.result.querySelector('strong')!.textContent = title
     refs.result.querySelector('small')!.textContent = detail
+    this.syncResultReplayButtons()
     this.syncControls()
+  }
+
+  async startReplay(replay: ReplayRecord): Promise<void> {
+    const { refs, state } = this.deps
+    await this.ready
+    this.replayPlayer.stop()
+    state.battleKind = 'replay'
+    state.activePveMatch = null
+    state.activePvpMatch = null
+    state.activeReplayMatchId = replay.match_id
+    state.lastCompletedMatchId = replay.match_id
+    this.deps.onStopPvpCountdown()
+    refs.pvpForfeitBtn.hidden = true
+    refs.sandboxBar.hidden = true
+    refs.teamStrip.hidden = true
+    refs.battleBanner.hidden = true
+    refs.result.hidden = true
+    refs.error.hidden = true
+    refs.replayBar.hidden = false
+    refs.battleBadge.textContent = `Replay · ${replay.player_a_name} vs ${replay.player_b_name}`
+    this.deps.onShowScreen('battle')
+    this.updateMusic()
+    await this.replayPlayer.start(replay)
+  }
+
+  stopReplay(): void {
+    this.replayPlayer.stop()
+    this.deps.state.activeReplayMatchId = null
+    this.deps.refs.replayBar.hidden = true
+  }
+
+  private syncReplayBar(rp: ReplayPlayerState): void {
+    const { refs, state } = this.deps
+    refs.replayBar.hidden = !rp.active || state.battleKind !== 'replay'
+    if (!rp.active) return
+    refs.replayProgressEl.textContent = rp.finished
+      ? `Hoàn tất · Hiệp ${rp.roundIndex + 1}/${rp.totalRounds} · Bước ${rp.actionIndex}/${rp.totalActions}`
+      : `Hiệp ${rp.roundIndex + 1}/${rp.totalRounds} · Bước ${rp.actionIndex}/${rp.totalActions}`
+    refs.replayToggleBtn.textContent = rp.playing ? 'Tạm dừng' : 'Phát tiếp'
+    refs.replayToggleBtn.disabled = rp.finished
+    refs.replayStepBtn.disabled = rp.finished || rp.busy
+    refs.replaySpeedBtn.textContent = `Tốc độ: ${rp.speed}x`
+  }
+
+  private syncResultReplayButtons(): void {
+    const { refs, state } = this.deps
+    const matchId = state.lastCompletedMatchId
+    const show = Boolean(matchId) && state.backendMode === 'server'
+    refs.resultWatchReplayBtn.hidden = !show || state.battleKind === 'replay'
+    refs.resultCopyReplayBtn.hidden = !show
   }
 
   syncControls(): void {
@@ -430,6 +535,7 @@ export class BattleRuntime {
 
   private canAcceptInput(): boolean {
     const { state } = this.deps
+    if (state.battleKind === 'replay') return false
     if (state.battleKind === 'pvp') {
       return Boolean(
         state.activePvpMatch &&
@@ -668,6 +774,46 @@ export class BattleRuntime {
       refs.sandboxOpponentSelect.value = prevLeft
       this.unlockAudio()
       void this.applySandboxPets().catch(this.deps.onShowError)
+    }
+
+    refs.replayToggleBtn.onclick = () => this.replayPlayer.togglePlay()
+    refs.replayStepBtn.onclick = () => {
+      void this.replayPlayer.stepNext().catch(this.deps.onShowError)
+    }
+    refs.replaySpeedBtn.onclick = () => {
+      this.replayPlayer.toggleSpeed()
+    }
+    refs.replayCopyBtn.onclick = () => {
+      const id = this.deps.state.activeReplayMatchId ?? this.deps.state.lastCompletedMatchId
+      if (!id) return
+      void copyReplayShareUrl(id).then((copied) => {
+        refs.battleBanner.textContent = copied
+          ? 'Đã sao chép liên kết Replay!'
+          : `Link Replay: ?replay=${encodeURIComponent(id)}`
+        refs.battleBanner.hidden = false
+      })
+    }
+    refs.replayExitBtn.onclick = () => {
+      this.stopReplay()
+      this.deps.onShowScreen('hub')
+    }
+    refs.resultWatchReplayBtn.onclick = () => {
+      const id = this.deps.state.lastCompletedMatchId
+      if (!id) return
+      void this.deps.serverClient
+        .getReplay(id)
+        .then((replay) => this.startReplay(replay))
+        .catch(this.deps.onShowError)
+    }
+    refs.resultCopyReplayBtn.onclick = () => {
+      const id = this.deps.state.lastCompletedMatchId
+      if (!id) return
+      void copyReplayShareUrl(id).then((copied) => {
+        const detail = refs.result.querySelector('small')
+        if (detail && copied) {
+          detail.textContent = `${detail.textContent ?? ''} · Đã sao chép link Replay!`
+        }
+      })
     }
 
     refs.refillResourcesBtn.onclick = () => {

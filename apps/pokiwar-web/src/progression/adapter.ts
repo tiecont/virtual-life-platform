@@ -1,4 +1,5 @@
-import init, {
+import init, * as pokiwarWasm from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
+const {
   progression_build_pve_match_json,
   progression_craft_card_json,
   progression_equip_card_json,
@@ -11,7 +12,7 @@ import init, {
   progression_unequip_card_json,
   progression_update_squads_json,
   progression_upgrade_card_json,
-} from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
+} = pokiwarWasm
 import { applyMergedBlueprintJson } from '../combat/catalog'
 import {
   CATALOG_PETS,
@@ -374,6 +375,37 @@ export class WasmProgressionAdapter {
     )
     return applyMergedBlueprintJson(mergedJson)
   }
+
+  async listQuests(profile: PlayerProfile): Promise<unknown[] | null> {
+    await this.#ready
+    const fn = lookupOptionalWasmFn('progression_list_quests_json')
+    if (!fn) return null
+    const raw = fn(JSON.stringify(profile), getCatalogBundleJson())
+    const parsed = JSON.parse(raw) as unknown
+    if (Array.isArray(parsed)) return parsed
+    if (parsed && typeof parsed === 'object' && Array.isArray((parsed as { quests?: unknown[] }).quests)) {
+      return (parsed as { quests: unknown[] }).quests
+    }
+    return null
+  }
+
+  async claimQuest(
+    profile: PlayerProfile,
+    questId: string,
+  ): Promise<{ profile: PlayerProfile; outcome: unknown } | null> {
+    await this.#ready
+    const fn = lookupOptionalWasmFn('progression_claim_quest_json')
+    if (!fn) return null
+    return JSON.parse(fn(JSON.stringify(profile), questId, getCatalogBundleJson())) as {
+      profile: PlayerProfile
+      outcome: unknown
+    }
+  }
+}
+
+function lookupOptionalWasmFn(name: string): ((...args: string[]) => string) | null {
+  const candidate = Reflect.get(pokiwarWasm, name)
+  return typeof candidate === 'function' ? (candidate as (...args: string[]) => string) : null
 }
 
 export function isStageUnlocked(profile: PlayerProfile, stage: CatalogStage): boolean {

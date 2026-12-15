@@ -44,6 +44,9 @@ function showError(reason: unknown): void {
 }
 
 function showScreen(mode: ScreenMode): void {
+  if (mode !== 'battle') {
+    battleRuntime?.stopReplay()
+  }
   state.screenMode = mode
   refs.authMount.hidden = mode !== 'auth'
   refs.hubMount.hidden = mode !== 'hub'
@@ -166,16 +169,37 @@ async function bootstrap(): Promise<void> {
   state.backendMode = health ? 'server' : 'local'
   hub.authScreen.setServerReachable(Boolean(health))
 
+  let authenticated = false
   if (state.backendMode === 'server' && serverClient.getAuthToken()) {
     try {
       const me = await serverClient.getMe()
       await hub.handleAuthenticated(me.account, me.profile, me.rating)
-      return
+      authenticated = true
     } catch {
       serverClient.logout()
     }
   }
-  showScreen('auth')
+
+  const replayMatchId =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('replay')?.trim() || null
+      : null
+  if (replayMatchId && state.backendMode === 'server') {
+    try {
+      const [replay, runtime] = await Promise.all([
+        serverClient.getReplay(replayMatchId),
+        ensureBattleRuntime(),
+      ])
+      await runtime.startReplay(replay)
+      return
+    } catch (err) {
+      showError(err)
+    }
+  }
+
+  if (!authenticated) {
+    showScreen('auth')
+  }
 }
 
 void bootstrap().catch(showError)
