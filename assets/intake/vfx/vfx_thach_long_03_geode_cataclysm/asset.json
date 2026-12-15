@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Vạn Tinh Thiên Thạch Trận — Geode Cataclysm VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "crystal",
+    "delivery": "geode_cataclysm",
+    "board_style": "geode_resonance",
+    "primary_color": "#C48CFF",
+    "secondary_color": "#6FF7FF",
+    "backdrop_tint": "#140f3a",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_03_geode_cataclysm/primary.png",
+      "sha256": "faae790edc0fe290e7ad7388e6f4f4d1880886c739ec90d45d668bcc1af84c9d",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_03_geode_cataclysm/impact.png",
+      "sha256": "cc52b6eec7bc8694d65276867107b6ea988b67dec32b9e53b58ae9d4941e0757",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_03_geode_cataclysm/board_rune.png",
+      "sha256": "5ce98c2faeb70e9e7f0bb0eb3fb0450d6da1c40dce92f53e7baf96372c41876a",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-a61f179c",
+    "last_published_r2_prefix": "bundles/vfx/vfx_thach_long_03_geode_cataclysm/v1.0.0-a61f179c/",
+    "last_published_at": "2026-12-13T16:10:43.324Z"
+  }
+}

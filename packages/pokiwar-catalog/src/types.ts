@@ -29,6 +29,7 @@ export interface PetCatalogEntry {
   evolves_from: string | null;
   rig_archetype: RigArchetype;
   vfx_profile: string;
+  native_facing?: 'left' | 'right';
   max_hp: number;
   atk: number;
   def: number;

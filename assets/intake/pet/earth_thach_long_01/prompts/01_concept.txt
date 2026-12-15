@@ -1,0 +1,27 @@
+2010s Asian Flash webgame RPG starter creature sprite (AoQi Legend / Pokiwar aesthetic), clean bold dark ink outlines, crisp flat-to-soft Flash vector gradient shading, maximum 3 clear main colors, compact cute 1.5-1.8 head ratio (strictly no 3D render or painterly oil). Full body centered inside frame with at least 15% empty margin on all four sides, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid pure white background (#FFFFFF).
+
+Subject: Tiểu rồng thạch anh tròn thấp chân ngắn, mõm nâu hơi hếch, bụng kem phồng, mầm tinh thể tím lam mọc dọc sống lưng và đuôi nhỏ, mắt xanh ngọc rạng rỡ.
+
+Element & Palette (Thổ): obsidian brown, sand gold, amber crystal, basalt gray; motifs: levitating stone shards, earthen monoliths, seismic cracks.
+
+Material Surface Blending: faceted amber-quartz and obsidian-geode armor plates glowing with golden fault lines (sharp angular faceted translucent crystal plates, internal glowing energy veins, crisp prismatic specular highlights).
+
+Entity Archetype (beast_mythic): mythic creature anatomy (ferocious beast, sacred bird, deep-sea leviathan, serpentine dragon, or armored insectoid champion).
+
+Motion Rig Posture (grounded_small): compact low center-of-gravity nimble stance ready to hop cleanly from the ground anchor.
+
+Pose & Body Language (predator_prowl): low-slung coiled predatory crouch or ambush stance hugging the lower plane, head lowered with razor-sharp focus, claws, blades, or horns angled forward ready to strike.
+
+Face & Expression: expressive bright starter creature charm (spirited, bright, energetic starter companion charm).
+
+Cultural Motif Blend (tribal_primal): primal totem war-paint patterns, carved fang/horn ornaments, wild bone charms, and untamed elemental fury.
+
+Composition & Camera Geometry (asymmetric_dynamic): dramatic 3/4 asymmetrical composition facing RIGHT with wide horizontal visual sweep (1.3x wider than tall, never stiff flat front-facing symmetry).
+
+Silhouette Focus: aggressive low-profile coiled predator silhouette ready to strike forward.
+
+Tier Design Budget (common_1): minimalist 3-color biological design, simple dark outlines, zero giant rings or heavy armor.
+
+Vibe & Atmosphere: spirited, bright, energetic starter companion charm.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant galaxy halo ring behind back, no excessive visual clutter.

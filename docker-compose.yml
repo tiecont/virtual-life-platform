@@ -117,14 +117,43 @@ services:
       timeout: 10s
       retries: 30
 
+  game-runtime:
+    build:
+      context: .
+      dockerfile: apps/game-runtime/Dockerfile
+    ports:
+      - '127.0.0.1:${GAME_RUNTIME_PORT:-4400}:4400'
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      AETHERIA_RUNTIME_BIND: 0.0.0.0:4400
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aetheria_soulbound}:${POSTGRES_PASSWORD:-aetheria_dev_local_pw_2026}@db:5432/${POSTGRES_DB:-aetheria_soulbound_dev}
+      JWT_SECRET: ${JWT_SECRET:-aetheria_pokiwar_local_dev_jwt_secret_2026_32b}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://127.0.0.1:5178,http://localhost:5178}
+      POKIWAR_DEV_SEED: ${POKIWAR_DEV_SEED:-0}
+      POKIWAR_CATALOG_DIR: /app/packages/pokiwar-catalog/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', '/usr/local/bin/aetheria-game-runtime', '--healthcheck']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - aetheria
+
   pokiwar:
     <<: *dev-node
     command: ['pnpm', '--filter', 'pokiwar-web', 'exec', 'vite', '--host', '0.0.0.0', '--port', '5178']
     ports:
       - '127.0.0.1:${POKIWAR_PORT:-5178}:5178'
+    environment:
+      POKIWAR_SERVER_URL: http://game-runtime:4400
     depends_on:
       migrate:
         condition: service_completed_successfully
+      game-runtime:
+        condition: service_healthy
     healthcheck:
       test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:5178/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       start_period: 15s

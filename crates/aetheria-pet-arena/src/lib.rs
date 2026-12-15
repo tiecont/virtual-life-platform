@@ -1,22 +1,20 @@
-//! Deterministic Pet Arena PvE domain. No I/O, authentication, rewards or routes.
-pub mod arena8;
-pub mod board;
-pub mod combat;
-mod combat_codec;
-pub mod content;
-pub mod manifest;
-pub mod status;
-pub mod taxonomy_v3;
-pub mod telegraph;
-pub mod wave1_mvp;
+//! Unified Pokiwar Pet Arena authoritative domain: replay validation, multi-pet PvP, and ELO rating.
+#![forbid(unsafe_code)]
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum Error {
-    InvalidContent,
-    InvalidBoard,
-    InvalidSwap,
-    InvalidTelegraph,
-    InvalidStatus,
-    Arithmetic,
-    Entropy,
-}
+pub use pokiwar_combat_core;
+pub use pokiwar_progression;
+
+pub mod rating;
+pub mod replay;
+pub mod team_battle;
+
+pub use rating::{
+    DEFAULT_ELO_RATING, DEFAULT_K_FACTOR, EloOutcome, EloUpdate, MIN_ELO_RATING, PvpRewards,
+    calculate_elo, pvp_rewards,
+};
+pub use replay::{ReplayError, ReplayResult, verify_pve_replay};
+pub use team_battle::{
+    CardSlotView, ClientActionViews, PassiveSlotView, PetSwitchNotice, PvpMode, RageSkillSlotView,
+    TeamBattleError, TeamBattleSession, TeamBattleView, TeamEndReason, TeamMatchFinished,
+    TeamMemberSpec, TeamPetSummary, TeamTurnOutput,
+};

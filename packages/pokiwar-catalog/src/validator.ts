@@ -20,16 +20,14 @@ import {
   type ValidationResult,
 } from './types.js';
 
-const EXPECTED_PET_COUNT = 15;
-const EXPECTED_PETS_PER_ELEMENT = 3;
-const EXPECTED_ULTIMATE_CARD_COUNT = 10;
+const MIN_PET_COUNT = 3;
+const PETS_PER_LINE = 3;
 const EXPECTED_REGION_COUNT = 3;
 const EXPECTED_STAGES_PER_REGION = 6;
 const EXPECTED_STAGE_COUNT = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
 const EXPECTED_BOSS_COUNT = 3;
 const EXPECTED_MAX_LEVEL = 30;
 const PERMILLE_TOTAL = 1000;
-const PHASE1_PET_IDS = ['pyreclaw', 'tidelume'] as const;
 
 const U8_MAX = 255;
 const U16_MAX = 65_535;
@@ -141,12 +139,6 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
   if (!isRecord(cardsFile) || cardsFile.schema_version !== 1 || !Array.isArray(cardsFile.cards)) {
     errors.push('cards.json must have schema_version === 1 and a cards array');
     return cardsById;
-  }
-
-  if (cardsFile.cards.length !== EXPECTED_ULTIMATE_CARD_COUNT) {
-    errors.push(
-      `cards.json must contain exactly ${EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards (for S and Mega pets), got ${cardsFile.cards.length}`,
-    );
   }
 
   for (const [index, raw] of cardsFile.cards.entries()) {
@@ -339,8 +331,10 @@ function validatePets(
     return { petsById, lineToElement };
   }
 
-  if (petsFile.pets.length !== EXPECTED_PET_COUNT) {
-    errors.push(`pets.json must contain exactly ${EXPECTED_PET_COUNT} pets, got ${petsFile.pets.length}`);
+  if (petsFile.pets.length < MIN_PET_COUNT || petsFile.pets.length % PETS_PER_LINE !== 0) {
+    errors.push(
+      `pets.json must contain at least ${MIN_PET_COUNT} pets and a multiple of ${PETS_PER_LINE}, got ${petsFile.pets.length}`,
+    );
   }
 
   for (const [index, raw] of petsFile.pets.entries()) {
@@ -375,6 +369,13 @@ function validatePets(
     if (!isNonEmptyString(raw.vfx_profile)) {
       errors.push(`${label}.vfx_profile must be a non-empty string`);
     }
+    if (
+      raw.native_facing !== undefined &&
+      raw.native_facing !== 'left' &&
+      raw.native_facing !== 'right'
+    ) {
+      errors.push(`${label}.native_facing must be "left" or "right"`);
+    }
 
     for (const stat of ['max_hp', 'atk', 'def', 'speed'] as const) {
       if (!isIntInRange(raw[stat], 1, I32_MAX)) {
@@ -392,12 +393,6 @@ function validatePets(
 
     if (isNonEmptyString(raw.id) && !petsById.has(raw.id)) {
       petsById.set(raw.id, raw as unknown as PetCatalogEntry);
-    }
-  }
-
-  for (const requiredPet of PHASE1_PET_IDS) {
-    if (!petsById.has(requiredPet)) {
-      errors.push(`Missing required Phase 1 pet: ${requiredPet}`);
     }
   }
 
@@ -420,42 +415,48 @@ function validatePets(
     }
   }
 
-  // Verify 3 pets per element, 1 evolution line, 3 tiers basic -> s -> mega with rising stats
-  for (const element of ELEMENTS) {
-    const inElement = [...petsById.values()].filter((pet) => pet.element === element);
-    if (inElement.length !== EXPECTED_PETS_PER_ELEMENT) {
+  // Verify each evolution line has basic -> s -> mega in 1 element
+  const petsByLine = new Map<string, PetCatalogEntry[]>();
+  for (const pet of petsById.values()) {
+    const group = petsByLine.get(pet.evolution_line) ?? [];
+    group.push(pet);
+    petsByLine.set(pet.evolution_line, group);
+  }
+
+  for (const [line, linePets] of petsByLine.entries()) {
+    const lineElements = new Set(linePets.map((pet) => pet.element));
+    if (lineElements.size !== 1) {
+      errors.push(`Evolution line "${line}" is shared across multiple elements`);
+      continue;
+    }
+    lineToElement.set(line, linePets[0].element);
+
+    if (linePets.length !== PETS_PER_LINE) {
       errors.push(
-        `Element "${element}" must have exactly ${EXPECTED_PETS_PER_ELEMENT} pets, got ${inElement.length}`,
+        `Evolution line "${line}" must have exactly ${PETS_PER_LINE} pets, got ${linePets.length}`,
       );
       continue;
     }
 
-    const lines = new Set(inElement.map((pet) => pet.evolution_line));
-    if (lines.size !== 1) {
-      errors.push(`Element "${element}" must share exactly 1 evolution_line, got ${lines.size}`);
-      continue;
-    }
-    const [line] = [...lines];
-    if (lineToElement.has(line)) {
-      errors.push(`Evolution line "${line}" is shared across multiple elements`);
-    } else {
-      lineToElement.set(line, element);
-    }
-
     const byTier = new Map<PetTier, PetCatalogEntry>();
-    for (const pet of inElement) {
+    let hasDupTier = false;
+    for (const pet of linePets) {
       if (byTier.has(pet.tier)) {
-        errors.push(`Element "${element}" has duplicate tier "${pet.tier}"`);
+        errors.push(`Evolution line "${line}" has duplicate tier "${pet.tier}"`);
+        hasDupTier = true;
       } else {
         byTier.set(pet.tier, pet);
       }
+    }
+    if (hasDupTier) {
+      continue;
     }
 
     const basic = byTier.get('basic');
     const stageS = byTier.get('s');
     const mega = byTier.get('mega');
     if (!basic || !stageS || !mega) {
-      errors.push(`Element "${element}" must contain tiers basic, s, and mega`);
+      errors.push(`Evolution line "${line}" must contain tiers basic, s, and mega`);
       continue;
     }
 
@@ -1037,6 +1038,16 @@ export function validateCatalog(bundle: CatalogBundle | unknown): ValidationResu
   const cardsById = validateCards(bundle.cardsFile, errors);
   const { passivesById, rageSkillsById } = validateSkills(bundle.skillsFile, errors);
   const { petsById } = validatePets(bundle.petsFile, errors);
+  if (isRecord(bundle.cardsFile) && Array.isArray(bundle.cardsFile.cards) && isRecord(bundle.petsFile) && Array.isArray(bundle.petsFile.pets)) {
+    const expectedCards = bundle.petsFile.pets.filter(
+      (pet) => isRecord(pet) && (pet.tier === 's' || pet.tier === 'mega'),
+    ).length;
+    if (bundle.cardsFile.cards.length !== expectedCards) {
+      errors.push(
+        `cards.json must contain exactly ${expectedCards} ultimate cards (for S and Mega pets), got ${bundle.cardsFile.cards.length}`,
+      );
+    }
+  }
   validateLoadouts(bundle.loadoutsFile, petsById, cardsById, passivesById, rageSkillsById, errors);
   const maxLevel = validateProgression(bundle.progressionFile, errors);
   validateCampaigns(bundle.campaignsFile, petsById, maxLevel, errors);

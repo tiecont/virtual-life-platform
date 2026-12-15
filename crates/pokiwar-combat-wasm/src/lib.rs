@@ -2,13 +2,15 @@
 #![forbid(unsafe_code)]
 
 use pokiwar_combat_core::{
-    BattleEventEnvelope, CardEffect, CombatAction, CombatConfig, Cost, MatchPhase, MatchState,
-    Side, TurnResolution, apply_action, choose_ai_action, start_match,
+    BattleEventEnvelope, CombatAction, CombatConfig, Cost, MatchPhase, MatchState, Side,
+    TurnResolution, apply_action, choose_ai_action, start_match,
 };
 use pokiwar_progression::{
-    CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome, LoadoutsFile, OrbOpenOutcome,
-    PetsFile, PlayerProfile, ProgressionCatalog, ProgressionFile, SkillsFile, StageWinOutcome,
-    build_pve_match_config, evolve_pet, level_up_pet, open_capture_orb, record_stage_victory,
+    BlueprintCatalogOverlay, CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome,
+    LoadoutsFile, OrbOpenOutcome, PetsFile, PlayerProfile, PlayerSquads, ProgressionCatalog,
+    ProgressionFile, SkillsFile, StageWinOutcome, build_pve_match_config, craft_card, equip_card,
+    evolve_pet, level_up_pet, merge_blueprints_into_catalog, open_capture_orb,
+    record_stage_victory, unequip_card, update_squads, upgrade_card,
 };
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
@@ -85,6 +87,57 @@ pub fn progression_open_orb_json(
     seed: u64,
 ) -> Result<String, JsError> {
     progression_open_orb(catalog_json, profile_json, orb_tier, seed).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_equip_card_json(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+    card_id: &str,
+) -> Result<String, JsError> {
+    progression_equip_card(catalog_json, profile_json, pet_id, card_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_unequip_card_json(profile_json: &str, pet_id: &str) -> Result<String, JsError> {
+    progression_unequip_card(profile_json, pet_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_upgrade_card_json(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> Result<String, JsError> {
+    progression_upgrade_card(catalog_json, profile_json, card_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_craft_card_json(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> Result<String, JsError> {
+    progression_craft_card(catalog_json, profile_json, card_id).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_update_squads_json(
+    profile_json: &str,
+    squads_json: &str,
+) -> Result<String, JsError> {
+    progression_update_squads(profile_json, squads_json).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_merge_blueprints_json(
+    catalog_json: &str,
+    blueprints_json: &str,
+    disabled_ids_json: &str,
+) -> Result<String, JsError> {
+    progression_merge_blueprints(catalog_json, blueprints_json, disabled_ids_json)
+        .map_err(to_js_error)
 }
 
 #[wasm_bindgen]
@@ -165,6 +218,30 @@ fn progression_new_starter(catalog_json: &str, starter_pet_id: &str) -> JsonResu
     Ok(serde_json::to_string(&profile)?)
 }
 
+fn progression_merge_blueprints(
+    catalog_json: &str,
+    blueprints_json: &str,
+    disabled_ids_json: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let released_blueprints: Vec<serde_json::Value> = if blueprints_json.trim().is_empty() {
+        Vec::new()
+    } else {
+        decode(blueprints_json)?
+    };
+    let disabled_pet_ids: Vec<String> = if disabled_ids_json.trim().is_empty() {
+        Vec::new()
+    } else {
+        decode(disabled_ids_json)?
+    };
+    let overlay = BlueprintCatalogOverlay {
+        released_blueprints,
+        disabled_pet_ids,
+    };
+    let merged = merge_blueprints_into_catalog(&catalog, &overlay)?;
+    Ok(serde_json::to_string(&merged.to_live_bundle(0))?)
+}
+
 fn progression_build_pve_match(
     catalog_json: &str,
     profile_json: &str,
@@ -230,6 +307,68 @@ fn progression_open_orb(
     let catalog = decode_catalog(catalog_json)?;
     let mut profile: PlayerProfile = decode(profile_json)?;
     let outcome: OrbOpenOutcome = open_capture_orb(&catalog, &mut profile, orb_tier, seed)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_equip_card(
+    catalog_json: &str,
+    profile_json: &str,
+    pet_id: &str,
+    card_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = equip_card(&catalog, &mut profile, pet_id, card_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_unequip_card(profile_json: &str, pet_id: &str) -> JsonResult<String> {
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = unequip_card(&mut profile, pet_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_upgrade_card(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = upgrade_card(&catalog, &mut profile, card_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_craft_card(
+    catalog_json: &str,
+    profile_json: &str,
+    card_id: &str,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let outcome = craft_card(&catalog, &mut profile, card_id)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+fn progression_update_squads(profile_json: &str, squads_json: &str) -> JsonResult<String> {
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let squads: PlayerSquads = decode(squads_json)?;
+    let outcome = update_squads(&mut profile, squads)?;
     Ok(serde_json::to_string(&ProgressionMutation {
         profile,
         outcome,
@@ -322,12 +461,7 @@ fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> Option<C
         (card.id.clone(), card.name.clone(), card.cost)
     } else {
         let card = config.cards.get(slot)?;
-        let (id, name) = match card.effect {
-            CardEffect::CrimsonNova { .. } => ("crimson_nova", "Bộc Phá Nguyên Tố"),
-            CardEffect::AegisWard { .. } => ("aegis_ward", "Hộ Thuẫn Linh Giáp"),
-            CardEffect::SiphonFang { .. } => ("siphon_fang", "Hấp Tinh Đoạt Nộ"),
-            CardEffect::PrismShift => ("prism_shift", "Chuyển Hóa Ngũ Hành"),
-        };
+        let (id, name) = card.effect.identity();
         (id.to_owned(), name.to_owned(), card.cost)
     };
     let action = CombatAction::UseCard {
@@ -396,8 +530,8 @@ mod tests {
     fn bridge_supports_side_loadouts_and_second_actor_bonus() {
         use pokiwar_combat_core::{Element, LoadoutCard, LoadoutCardEffect};
         let mut custom = CombatConfig::phase1_fixture();
-        custom.pets[0].id = "ferrokit".into();
-        custom.pets[0].name = "Kim Linh Miêu".into();
+        custom.pets[0].id = "fire_hac_viem_dao_01".into();
+        custom.pets[0].name = "Kuroba".into();
         custom.pets[0].element = Element::Metal;
         custom.second_actor_bonus_mana = 20;
         custom.second_actor_bonus_shield = 110;
@@ -478,61 +612,77 @@ mod tests {
         })
         .to_string();
 
-        let profile_json = progression_new_starter(&catalog_json, "pyreclaw").unwrap();
+        let profile_json = progression_new_starter(&catalog_json, "fire_hac_viem_dao_01").unwrap();
         // Locked stage r1_s2 must error cleanly.
         assert!(
-            progression_build_pve_match(&catalog_json, &profile_json, "r1_s2", "pyreclaw").is_err()
+            progression_build_pve_match(
+                &catalog_json,
+                &profile_json,
+                "r1_s2",
+                "fire_hac_viem_dao_01"
+            )
+            .is_err()
         );
 
-        let match_config_json =
-            progression_build_pve_match(&catalog_json, &profile_json, "r1_s1", "pyreclaw").unwrap();
+        let match_config_json = progression_build_pve_match(
+            &catalog_json,
+            &profile_json,
+            "r1_s1",
+            "fire_hac_viem_dao_01",
+        )
+        .unwrap();
         let opened: serde_json::Value =
             decode(&start(42, Some(&match_config_json)).unwrap()).unwrap();
         assert!(opened["state_hash"].as_str().is_some());
-        // Basic Pet pyreclaw has 0 Ultimate Cards, 1 Rage Skill, and 2 Passives on board.
+        // Basic Pet Kuroba has 0 Ultimate Cards, 1 Rage Skill, and 2 Passives on board.
         assert_eq!(opened["cards"].as_array().unwrap().len(), 0);
-        assert_eq!(opened["rage_skill"]["id"], "fire_rage_basic");
-        assert_eq!(opened["passives"][0]["id"], "fire_fury_basic");
-        assert_eq!(opened["passives"][1]["id"], "wood_spore_basic");
+        assert_eq!(opened["rage_skill"]["id"], "hac_viem_rage_01");
+        assert_eq!(opened["passives"][0]["id"], "hac_viem_passive_01");
+        assert_eq!(opened["passives"][1]["id"], "thach_long_passive_01");
 
         // Verify an S-tier Pet exposes exactly 1 Ultimate Card + Rage Skill + Passive.
         let mut s_profile: PlayerProfile = decode(&profile_json).unwrap();
         s_profile.owned_pets.insert(
-            "pyremane".into(),
+            "fire_hac_viem_dao_02".into(),
             pokiwar_progression::OwnedPet {
-                pet_id: "pyremane".into(),
+                pet_id: "fire_hac_viem_dao_02".into(),
                 level: 10,
                 exp: 0,
+                equipped_card_id: None,
             },
         );
         let s_match_json = progression_build_pve_match(
             &catalog_json,
             &serde_json::to_string(&s_profile).unwrap(),
             "r1_s1",
-            "pyremane",
+            "fire_hac_viem_dao_02",
         )
         .unwrap();
         let s_opened: serde_json::Value = decode(&start(42, Some(&s_match_json)).unwrap()).unwrap();
         assert_eq!(s_opened["cards"].as_array().unwrap().len(), 1);
-        assert_eq!(s_opened["cards"][0]["id"], "ember_lance");
-        assert_eq!(s_opened["rage_skill"]["id"], "fire_rage_s");
+        assert_eq!(s_opened["cards"][0]["id"], "obsidian_crescent_rend");
+        assert_eq!(s_opened["rage_skill"]["id"], "hac_viem_rage_02");
 
-        // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock sylvabud.
+        // Clear r1_s1 three times to earn Beri, EXP, tier-1 orbs, and unlock earth_thach_long_01.
         let mut current_profile = profile_json;
         for _ in 0..3 {
-            let win_raw =
-                progression_record_victory(&catalog_json, &current_profile, "r1_s1", "pyreclaw")
-                    .unwrap();
+            let win_raw = progression_record_victory(
+                &catalog_json,
+                &current_profile,
+                "r1_s1",
+                "fire_hac_viem_dao_01",
+            )
+            .unwrap();
             let parsed: serde_json::Value = decode(&win_raw).unwrap();
             current_profile = serde_json::to_string(&parsed["profile"]).unwrap();
         }
         let after_wins: PlayerProfile = decode(&current_profile).unwrap();
-        assert!(after_wins.owned_pets.contains_key("sylvabud"));
+        assert!(after_wins.owned_pets.contains_key("earth_thach_long_01"));
         assert_eq!(after_wins.capture_orbs.tier1, 3);
 
-        // Level up pyreclaw (needs 100 EXP & 120 Beri; 3 wins gave 135 EXP & 360 Beri).
+        // Level up fire_hac_viem_dao_01 (needs 100 EXP & 120 Beri; 3 wins gave 135 EXP & 360 Beri).
         let leveled_raw =
-            progression_level_up(&catalog_json, &current_profile, "pyreclaw").unwrap();
+            progression_level_up(&catalog_json, &current_profile, "fire_hac_viem_dao_01").unwrap();
         let leveled_val: serde_json::Value = decode(&leveled_raw).unwrap();
         assert_eq!(leveled_val["outcome"]["new_level"], 2);
         current_profile = serde_json::to_string(&leveled_val["profile"]).unwrap();
@@ -544,6 +694,80 @@ mod tests {
         assert_eq!(orb_val["profile"]["capture_orbs"]["tier1"], 2);
 
         // Cannot evolve at Lv 2 (min Lv 10).
-        assert!(progression_evolve_pet(&catalog_json, &current_profile, "pyreclaw").is_err());
+        assert!(
+            progression_evolve_pet(&catalog_json, &current_profile, "fire_hac_viem_dao_01")
+                .is_err()
+        );
+
+        // Single-source blueprint synthesis inside WASM cleanly expands 6 -> 9 pets and skips 1-form drafts.
+        let blueprints_json = serde_json::json!([
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "metal_aegis_01",
+                    "name": "Ferron",
+                    "element": "metal",
+                    "tier": "common_1",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_agile" },
+                    "evolution": { "next_pet_id": "metal_aegis_02", "min_level": 10 },
+                    "base_stats": { "hp": 1210, "atk": 60, "def": 36, "speed": 100, "max_shield": 430 }
+                },
+                "choreography": { "motion_rig": "grounded_agile", "normal_attack": { "impact_vfx": "vfx_metal_01" } },
+                "skill_cards": [{ "id": "ferron_rage_01", "name": "Ferron Rage", "cost": { "mana": 0, "rage": 90 }, "cooldown_turns": 1, "description": "Rage" }]
+            },
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "metal_aegis_02",
+                    "name": "Aegiron",
+                    "element": "metal",
+                    "tier": "common_2",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_agile" },
+                    "evolution": { "next_pet_id": "metal_aegis_03", "min_level": 20 },
+                    "base_stats": { "hp": 1580, "atk": 75, "def": 46, "speed": 106, "max_shield": 520 }
+                },
+                "choreography": { "motion_rig": "grounded_agile", "normal_attack": { "impact_vfx": "vfx_metal_02" } },
+                "skill_cards": [{ "id": "aegis_steel_flash", "name": "Steel Flash", "cost": { "mana": 34, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "Ultimate" }]
+            },
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "metal_aegis_03",
+                    "name": "Chronometal",
+                    "element": "metal",
+                    "tier": "common_3",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_heavy" },
+                    "evolution": null,
+                    "base_stats": { "hp": 1990, "atk": 94, "def": 58, "speed": 114, "max_shield": 620 }
+                },
+                "choreography": { "motion_rig": "grounded_heavy", "normal_attack": { "impact_vfx": "vfx_metal_03" } },
+                "skill_cards": [{ "id": "chrono_blade_storm", "name": "Chrono Storm", "cost": { "mana": 38, "rage": 0, "elemental_charge": 10 }, "cooldown_turns": 3, "description": "Mega" }]
+            },
+            {
+                "schema_version": "3.3.0",
+                "pet": {
+                    "id": "water_draft_01",
+                    "name": "Drafty",
+                    "element": "water",
+                    "tier": "common_1",
+                    "progression_type": "evolvable",
+                    "design_axes": { "motion_rig": "grounded_small" },
+                    "evolution": null,
+                    "base_stats": { "hp": 1200, "atk": 55, "def": 35 }
+                }
+            }
+        ])
+        .to_string();
+        let merged_json =
+            progression_merge_blueprints(&catalog_json, &blueprints_json, "[]").unwrap();
+        let merged_val: serde_json::Value = decode(&merged_json).unwrap();
+        assert_eq!(merged_val["pets_file"]["pets"].as_array().unwrap().len(), 9);
+        assert_eq!(
+            merged_val["cards_file"]["cards"].as_array().unwrap().len(),
+            6
+        );
     }
 }

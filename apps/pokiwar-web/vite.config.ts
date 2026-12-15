@@ -6,7 +6,7 @@ import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { localAssetVersion } from './src/assets/local-version.ts'
 
-const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4410'
+const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4400'
 const platformApiTarget = process.env.PLATFORM_API_URL ?? 'http://127.0.0.1:4300'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -132,11 +132,16 @@ async function scanLocalRuntimeAssets() {
       if (mediaFiles.length === 0) continue
 
       const { digest, version } = localAssetVersion(mediaFiles, existingManifest)
+      const contentSha256 = digest
+      const manifestVersion =
+        existingManifest?.manifest_version === '3.2.0' || existingManifest?.manifest_version === '3.3.0'
+          ? existingManifest.manifest_version
+          : '3.3.0'
       const r2Prefix = `bundles/${assetType}/${assetKey}/${version}/`
       const nowIso = new Date().toISOString()
 
       const manifest = {
-        manifest_version: '3.3.0',
+        manifest_version: manifestVersion,
         asset_type: assetType,
         asset_key: assetKey,
         display_name:
@@ -144,7 +149,7 @@ async function scanLocalRuntimeAssets() {
           (typeof existingManifest?.display_name === 'string' && existingManifest.display_name) ||
           assetKey,
         version,
-        content_sha256: digest,
+        content_sha256: contentSha256,
         r2_prefix: r2Prefix,
         files: mediaFiles.map((f) => ({
           ...f,
@@ -317,6 +322,20 @@ function pokiwarLocalAssetsPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [pokiwarLocalAssetsPlugin()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'pixi-core', test: /node_modules[\\/]pixi\.js/, priority: 40, maxSize: 320_000 },
+            { name: 'pixi-sound', test: /node_modules[\\/]@pixi[\\/]sound/, priority: 30, maxSize: 320_000 },
+            { name: 'pixi-filters', test: /node_modules[\\/]pixi-filters/, priority: 25, maxSize: 320_000 },
+            { name: 'vendor', test: /node_modules/, priority: 10, maxSize: 320_000 },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@aetheria/pet-layer-rig': path.resolve(repoRoot, 'packages', 'pet-layer-rig', 'src', 'index.ts'),
@@ -344,6 +363,11 @@ export default defineConfig({
       },
       '/api/pokiwar': {
         target: pokiwarServerTarget,
+        changeOrigin: true,
+      },
+      '/ws/pokiwar': {
+        target: pokiwarServerTarget,
+        ws: true,
         changeOrigin: true,
       },
     },

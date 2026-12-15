@@ -1,0 +1,27 @@
+2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart with ultra-fine facial lines and bold graphic outer contours, crisp 4-color hyper-saturated cel/vector flat color blocking with hard-edged cel-cut shadows and bold contrasting two-tone inner/outer drapery linings (clean graphic shapes with minimal metal trim clutter, zero muddy airbrushing, strictly no 3D render, no plastic/clay texture, no painterly oil, no realistic metal grit). Entire wide fantasy macro-silhouette including sweeping ribbons, hair waves, horns, and colossal ornamental scrollwork completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so neon/white-core cel highlights pop vividly.
+
+Subject: Địa long giáp đá nâu hạt dẻ thân nặng chắc, hai tay trước gọn, chân sau trụ vững, đuôi gấp khúc bọc tinh thể và cụm gai pha lê amethyst tím lam khổng lồ khúc xạ ánh sáng trên lưng.
+
+Element & Palette (Thổ): obsidian brown, sand gold, amber crystal, basalt gray; motifs: levitating stone shards, earthen monoliths, seismic cracks.
+
+Material Surface Blending: faceted amber-quartz and obsidian-geode armor plates glowing with golden fault lines (sharp angular faceted translucent crystal plates, internal glowing energy veins, crisp prismatic specular highlights).
+
+Entity Archetype (beast_mythic): mythic creature anatomy (ferocious beast, sacred bird, deep-sea leviathan, serpentine dragon, or armored insectoid champion).
+
+Motion Rig Posture (grounded_heavy): planted immovable heavyweight stance with wide armored shoulders anchored firmly to the ground plane.
+
+Pose & Body Language (colossus_guard): immovable heavyweight bastion stance anchored firmly to the ground plane with broad towering shoulders, colossal shield/armor plates, and unshakable guardian weight.
+
+Face & Expression (fierce_battle): razor-sharp fierce narrowed eyes, intense commanding battle focus, fearless determined expression.
+
+Cultural Motif Blend (mythic_ancient + tribal_primal): timeless ancient temple reliefs, sacred sun-moon rings, obelisk geometry, and weathered gold rune carvings fused with primal totem war-paint patterns, carved fang/horn ornaments, wild bone charms, and untamed elemental fury.
+
+Composition & Camera Geometry (asymmetric_dynamic): dramatic 3/4 asymmetrical composition facing RIGHT with wide horizontal visual sweep (1.3x wider than tall, never stiff flat front-facing symmetry).
+
+Silhouette Focus: bold asymmetrical silhouette featuring one colossal monster/scythe claw arm 2.5x larger than the off-hand.
+
+Tier Design Budget (common_2): evolved intermediate creature, sharper biological crests/fangs, clean vector gradients, still compact.
+
+Vibe & Atmosphere: overwhelming, immovable juggernaut intensity.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no chibi, no baby proportions, no oversized cute head, no cute round cartoon eyes, no giant galaxy halo ring behind back, no excessive visual clutter.

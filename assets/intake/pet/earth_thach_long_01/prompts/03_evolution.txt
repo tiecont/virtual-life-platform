@@ -1,0 +1,7 @@
+Image-to-Image evolution pass from earth_thach_long_01 (common_1) to next common evolution tier.
+
+Preserve exact facial identity, eyes, and core color palette (obsidian brown, sand gold, amber crystal, basalt gray).
+
+Sharpen armor/crest plates, expand silhouette confidence slightly while maintaining Flash vector gradient DNA.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant galaxy halo ring behind back, no excessive visual clutter.

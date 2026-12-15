@@ -1,0 +1,130 @@
+pub mod memory;
+pub mod models;
+pub mod postgres;
+
+use aetheria_pet_arena::PvpMode;
+use pokiwar_progression::PlayerProfile;
+use uuid::Uuid;
+
+pub use self::{
+    memory::InMemoryStore,
+    models::{
+        BoxFuture, DefenseTargetSummary, LeaderboardEntry, PlayerAccount, PveSession,
+        PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, SessionStatus,
+    },
+    postgres::PostgresStore,
+};
+use crate::error::RuntimeError;
+
+/// Single-source migration composition:
+/// Pokiwar gameplay tables + universal SOP v3.2/v3.3 asset catalog tables from `platform-api`.
+pub const MIGRATION_SQL: &str = concat!(
+    include_str!("../../../migrations/0001_pokiwar_full_schema.sql"),
+    "\n",
+    include_str!(
+        "../../../../platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql"
+    ),
+);
+
+/// Repository port for player accounts, progression profiles, PvE verification, PvP ratings, and
+/// released asset catalog state.
+pub trait PokiwarStore: Send + Sync {
+    fn create_account_with_profile(
+        &self,
+        account: PlayerAccount,
+        profile: PlayerProfile,
+    ) -> BoxFuture<'_, Result<(PlayerAccount, PlayerProfile), RuntimeError>>;
+
+    fn get_account_by_id(
+        &self,
+        player_id: &str,
+    ) -> BoxFuture<'_, Result<PlayerAccount, RuntimeError>>;
+
+    fn get_account_by_username(
+        &self,
+        username: &str,
+    ) -> BoxFuture<'_, Result<PlayerAccount, RuntimeError>>;
+
+    fn upgrade_guest_account(
+        &self,
+        player_id: &str,
+        username: &str,
+        display_name: &str,
+        password_hash: &str,
+    ) -> BoxFuture<'_, Result<PlayerAccount, RuntimeError>>;
+
+    fn create_profile(
+        &self,
+        player_id: &str,
+        profile: PlayerProfile,
+    ) -> BoxFuture<'_, Result<PlayerProfile, RuntimeError>>;
+
+    fn get_profile(&self, player_id: &str) -> BoxFuture<'_, Result<PlayerProfile, RuntimeError>>;
+
+    fn save_profile(
+        &self,
+        player_id: &str,
+        profile: PlayerProfile,
+    ) -> BoxFuture<'_, Result<PlayerProfile, RuntimeError>>;
+
+    fn create_session(&self, session: PveSession) -> BoxFuture<'_, Result<(), RuntimeError>>;
+
+    fn get_session(&self, match_id: Uuid) -> BoxFuture<'_, Result<PveSession, RuntimeError>>;
+
+    fn finalize_session(
+        &self,
+        match_id: Uuid,
+        new_status: SessionStatus,
+        final_state_hash: u64,
+        updated_profile: Option<PlayerProfile>,
+    ) -> BoxFuture<'_, Result<(), RuntimeError>>;
+
+    fn get_or_init_rating(
+        &self,
+        player_id: &str,
+    ) -> BoxFuture<'_, Result<PvpRatingRecord, RuntimeError>>;
+
+    fn record_pvp_match_result(
+        &self,
+        record: PvpMatchRecord,
+        rating_a_after: Option<i32>,
+        rating_b_after: Option<i32>,
+        beri_a_bonus: u64,
+        beri_b_bonus: u64,
+    ) -> BoxFuture<'_, Result<(PvpRatingRecord, Option<PvpRatingRecord>), RuntimeError>>;
+
+    fn get_leaderboard(
+        &self,
+        mode: PvpMode,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<LeaderboardEntry>, RuntimeError>>;
+
+    fn get_pvp_history(
+        &self,
+        player_id: &str,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<PvpMatchRecord>, RuntimeError>>;
+
+    fn list_5v5_targets(
+        &self,
+        exclude_player_id: Option<&str>,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<DefenseTargetSummary>, RuntimeError>>;
+
+    fn get_catalog_version(&self) -> BoxFuture<'_, Result<u64, RuntimeError>>;
+
+    fn load_released_pet_catalog(
+        &self,
+    ) -> BoxFuture<'_, Result<ReleasedCatalogSnapshot, RuntimeError>>;
+
+    fn upsert_released_pet_asset(
+        &self,
+        pet_id: &str,
+        display_name: &str,
+        version: &str,
+        blueprint: serde_json::Value,
+        status: &str,
+    ) -> BoxFuture<'_, Result<u64, RuntimeError>>;
+
+    fn ping(&self) -> BoxFuture<'_, Result<(), RuntimeError>>;
+}

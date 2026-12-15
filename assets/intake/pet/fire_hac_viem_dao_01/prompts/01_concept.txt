@@ -1,0 +1,27 @@
+2010s Asian Flash webgame RPG starter creature sprite (AoQi Legend / Pokiwar aesthetic), clean bold dark ink outlines, crisp flat-to-soft Flash vector gradient shading, maximum 3 clear main colors, compact cute 1.5-1.8 head ratio (strictly no 3D render or painterly oil). Full body centered inside frame with at least 15% empty margin on all four sides, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid pure white background (#FFFFFF).
+
+Subject: Chiến binh giáp hắc diện thạch tí hon, mũ giáp sừng rồng bạc mắt đỏ rực, đuôi giáp nhỏ cong sau lưng, hai tay cầm đoản đao đen viền đỏ rực.
+
+Element & Palette (Hỏa): crimson red, blazing orange, charcoal black, blinding white-yellow core; motifs: razor-tipped flame claws, molten magma veins, glowing embers.
+
+Material Surface Blending: charcoal-blackened forged armor with incandescent crimson-gold bevels (ornate segmented polished alloy armor with crisp metallic filigree trim, sharp beveled edges (no dirty scratches)).
+
+Entity Archetype (humanoid_avatar): wide zoomed-out full-stage Pokiwar/AoQi fantasy spirit sprite: the slender 6.5-7 head humanoid figure is drawn SMALL and delicate in the lower-center of the canvas (tiny refined head occupying less than 1/12 of the image height, narrow waist and full slender limbs intact, entire humanoid body height only ~45-50% of the canvas), dwarfed like a small jewel at the center of colossal surrounding fantasy structures towering high above the head and expanding 3.5-4x wider than the body to the far left and far right (never a large close-up human portrait filling 70%+ of the height).
+
+Motion Rig Posture (grounded_small): compact low center-of-gravity nimble stance ready to hop cleanly from the ground anchor.
+
+Pose & Body Language (dynamic_strike): high-speed diagonal lunge or mid-air sweeping dash, torso twisted sharply in forward momentum with hair, ribbons, blades, or energy wakes streaming violently behind like a comet.
+
+Face & Expression: expressive bright starter creature charm (fierce, sharp-eyed, razor-fast predatory focus).
+
+Cultural Motif Blend (xuanhuan + gothic_abyss): Xianxia/Xuanhuan celestial cultivation ornaments, jade seals, windswept silk sashes, and flying spirit talismans fused with oversized glossy crescent horns, extravagant curling neon-magenta/violet baroque filigree back-scrollwork, asymmetrical layered midnight-indigo drapery with electric-cyan inner lining, hanging star-and-crystal bead chains, and floating glowing petals.
+
+Composition & Camera Geometry (asymmetric_dynamic): dramatic 3/4 asymmetrical composition facing RIGHT with wide horizontal visual sweep (1.3x wider than tall, never stiff flat front-facing symmetry).
+
+Silhouette Focus: bold asymmetrical silhouette anchored by an oversized weapon diagonally across the stance.
+
+Tier Design Budget (common_1): minimalist 3-color biological design, simple dark outlines, zero giant rings or heavy armor.
+
+Vibe & Atmosphere: fierce, sharp-eyed, razor-fast predatory focus.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant galaxy halo ring behind back, no excessive visual clutter.

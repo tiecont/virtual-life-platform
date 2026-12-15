@@ -1,0 +1,735 @@
+import type { AssetManifestResolver } from '../assets/manifest-resolver'
+import { WasmCombatAdapter } from '../combat/adapter'
+import {
+  buildCatalogMatchConfig,
+  getCardPresentation,
+  getPet,
+  getStage,
+  toPetVisualSpec,
+} from '../combat/catalog'
+import { BattleDirector } from '../combat/director'
+import { Duel } from '../combat/duel'
+import type { Action, Card, PassiveView, RageSkillView, Resolution, ViewState } from '../combat/wire'
+import {
+  formatStageWinSummary,
+  type ProfileStore,
+  type WasmProgressionAdapter,
+} from '../progression/adapter'
+import type { ServerProgressionClient } from '../progression/server-client'
+import type { PetSwitchNotice, TeamBattleView } from '../pvp/perspective'
+import { Arena } from '../scene/arena'
+import { CombatAudio, type AudioChannel } from '../scene/audio'
+import { BOARD_X, BOARD_Y, H, TILE, W, gems } from '../scene/constants'
+import { Cues } from '../scene/cues'
+import { selectBoardCell } from '../ui/board-selection'
+import { CardCutIn } from '../ui/card-cutin'
+import { Hud, resources } from '../ui/hud'
+import { icon } from '../ui/icons'
+import { bindSeedControls } from '../ui/seed-controls'
+import type { Tuner } from '../ui/tuner'
+import { readSeedInput, type AppState, type ScreenMode } from './state'
+import type { AppDomRefs } from './template'
+
+export interface BattleRuntimeDeps {
+  refs: AppDomRefs
+  state: AppState
+  tuner: Tuner
+  assetResolver: AssetManifestResolver
+  progression: WasmProgressionAdapter
+  profileStore: ProfileStore
+  serverClient: ServerProgressionClient
+  onShowScreen: (mode: ScreenMode) => void
+  onShowError: (reason: unknown) => void
+  onSetHubNotice: (message: string) => void
+  onRenderHubIfVisible: () => void
+  onSendPvpAction: (matchId: string, action: Action) => void
+  onStopPvpCountdown: () => void
+}
+
+export class BattleRuntime {
+  readonly arena: Arena
+  readonly hud: Hud
+  readonly audio: CombatAudio
+  readonly cutIn: CardCutIn
+  readonly cues: Cues
+  readonly adapter: WasmCombatAdapter
+  readonly director: BattleDirector
+  readonly duel: Duel
+  readonly ready: Promise<void>
+
+  private rageButton: HTMLButtonElement | null = null
+  private cardButtons: HTMLButtonElement[] = []
+  private selected: number | undefined
+  private pressed: number | undefined
+
+  constructor(private readonly deps: BattleRuntimeDeps) {
+    const { refs, state, tuner, assetResolver, progression, profileStore, serverClient } = deps
+
+    this.arena = new Arena()
+    this.arena.setAssetResolver(assetResolver)
+    this.hud = new Hud(refs.root, this.arena)
+    this.audio = new CombatAudio()
+    this.cutIn = new CardCutIn(refs.cutInRoot, (id, petId) =>
+      assetResolver.resolveCard(id, petId),
+    )
+    this.cues = new Cues(this.arena, this.hud, this.audio, this.cutIn, assetResolver)
+
+    refs.shaderToggle.onchange = () => {
+      this.cues.shaders.setEnabled(refs.shaderToggle.checked)
+    }
+
+    const hitZone = {
+      left: BOARD_X / W,
+      top: BOARD_Y / H,
+      width: (TILE * 8) / W,
+      height: (TILE * 8) / H,
+    }
+    for (const [key, fraction] of Object.entries(hitZone)) {
+      refs.board.style.setProperty(key, `${fraction * 100}%`)
+    }
+
+    this.adapter = new WasmCombatAdapter(
+      buildCatalogMatchConfig(state.sandboxPlayerPetId, state.sandboxOpponentPetId),
+    )
+    this.director = new BattleDirector(
+      (event, group, timing, wave) => {
+        refs.root.dataset.cue = event.type
+        return this.cues.play(event, group, timing, wave)
+      },
+      () => this.syncControls(),
+      {
+        settled: (waves) => this.hud.showTally(waves),
+        paid: (wave) => this.hud.payTally(wave),
+      },
+    )
+
+    this.duel = new Duel(this.adapter, this.director, {
+      timing: tuner.current,
+      changed: () => this.syncControls(),
+      started: (view) => {
+        refs.result.hidden = true
+        refs.error.hidden = true
+        if (state.battleKind === 'pve' && state.activePveMatch) {
+          state.activePveMatch.recorded = false
+        }
+        this.resetPetContainers()
+        this.hud.sync(view)
+      },
+      present: (view, resolution) => {
+        this.applyPresentedResolution(view, resolution)
+        if (view.phase.type !== 'ended') return
+
+        refs.result.hidden = false
+        refs.result.querySelector('strong')!.textContent =
+          view.phase.winner === 'player'
+            ? 'Chiến thắng'
+            : view.phase.winner === 'opponent'
+              ? 'Thất bại'
+              : 'Hòa'
+        const resultDetail = refs.result.querySelector('small')!
+        resultDetail.textContent =
+          view.phase.reason === 'turn_limit' ? 'Đã hết lượt' : 'Pet đã gục'
+
+        if (state.battleKind === 'pve' && state.activePveMatch && !state.activePveMatch.recorded) {
+          const finishedMatch = state.activePveMatch
+          finishedMatch.recorded = true
+          this.updateMusic()
+          if (finishedMatch.backend === 'server' && finishedMatch.matchId) {
+            const actions = [...this.duel.playerActions]
+            void serverClient
+              .completePveSession(finishedMatch.matchId, actions)
+              .then((completed) => {
+                state.pveProfile = completed.profile
+                profileStore.save(completed.profile)
+                if (completed.won && completed.outcome) {
+                  const summary = formatStageWinSummary(completed.outcome)
+                  resultDetail.textContent = `Server đã xác thực · ${summary}`
+                  deps.onSetHubNotice(`Vượt ải thành công: ${summary}`)
+                } else {
+                  resultDetail.textContent = `Server đã xác thực (${completed.reason === 'turn_limit' ? 'Hết lượt' : 'Thất bại'})`
+                }
+              })
+              .catch(deps.onShowError)
+          } else if (view.phase.winner === 'player' && state.pveProfile) {
+            void progression
+              .recordVictory(state.pveProfile, finishedMatch.stageId, finishedMatch.playerPetId)
+              .then(({ profile, outcome }) => {
+                state.pveProfile = profile
+                profileStore.save(profile)
+                const summary = formatStageWinSummary(outcome)
+                resultDetail.textContent = summary
+                deps.onSetHubNotice(`Vượt ải thành công: ${summary}`)
+              })
+              .catch(deps.onShowError)
+          }
+        }
+      },
+      error: deps.onShowError,
+    })
+
+    this.bindControls()
+    this.updateMusic()
+    this.ready = this.arena.open(refs.canvasMount, () => tuner.settings.pet_idle, {
+      player: toPetVisualSpec(getPet(state.sandboxPlayerPetId)),
+      opponent: toPetVisualSpec(getPet(state.sandboxOpponentPetId)),
+    })
+  }
+
+  isBusy(): boolean {
+    return this.duel.busy
+  }
+
+  unlockAudio(): void {
+    void this.audio.unlock()
+  }
+
+  updateMusic(): void {
+    const { state, assetResolver } = this.deps
+    const inBattle =
+      state.screenMode === 'battle' &&
+      (state.battleKind !== 'pve' || Boolean(state.activePveMatch && !state.activePveMatch.recorded))
+    const region =
+      inBattle && state.battleKind === 'pve' && state.activePveMatch
+        ? getStage(state.activePveMatch.stageId).region_id
+        : undefined
+    this.audio.setMusic(assetResolver.resolveMusic(region, inBattle ? 'battle' : 'map'))
+  }
+
+  playEvolutionCue(): void {
+    const clip = this.deps.assetResolver.resolveSharedAudio('sfx_evolve_win')
+    if (clip) void this.audio.playClipOrCue(clip, 'card', this.deps.tuner.settings)
+  }
+
+  async reloadAssets(): Promise<void> {
+    this.audio.clearCache()
+    await this.arena.reloadAssets()
+    this.updateMusic()
+  }
+
+  async startPve(stageId: string): Promise<void> {
+    const { refs, state, progression, serverClient } = this.deps
+    if (!state.pveProfile) return
+    await this.ready
+    this.unlockAudio()
+
+    const playerPetId =
+      state.pveProfile.active_pet_id ??
+      Object.keys(state.pveProfile.owned_pets)[0] ??
+      state.sandboxPlayerPetId
+    const stage = getStage(stageId)
+
+    state.battleKind = 'pve'
+    state.activePvpMatch = null
+    this.deps.onStopPvpCountdown()
+    refs.pvpForfeitBtn.hidden = true
+    refs.sandboxBar.hidden = true
+    refs.teamStrip.hidden = true
+    refs.battleBanner.hidden = true
+    refs.battleBadge.textContent = `PvE · ${stage.name}`
+
+    const playerId = state.account?.player_id ?? serverClient.getSavedPlayerId()
+    if (state.backendMode === 'server' && playerId) {
+      const started = await serverClient.startPveSession(playerId, stageId, playerPetId)
+      const serverSeed = BigInt(started.seed)
+      state.activePveMatch = {
+        stageId,
+        playerPetId: started.player_pet_id,
+        matchId: started.match_id,
+        seed: serverSeed,
+        backend: 'server',
+        recorded: false,
+      }
+      this.adapter.setConfig(JSON.stringify(started.config))
+      this.deps.onShowScreen('battle')
+      await this.arena.setPets(
+        toPetVisualSpec(getPet(started.player_pet_id)),
+        toPetVisualSpec(getPet(stage.enemy_pet_id)),
+        stage.region_id,
+      )
+      this.updateMusic()
+      refs.seed.value = started.seed
+      await this.duel.start(serverSeed)
+      return
+    }
+
+    const configJson = await progression.buildPveMatchConfig(
+      state.pveProfile,
+      stageId,
+      playerPetId,
+    )
+    const nextSeed = readSeedInput(refs.seed)
+    state.activePveMatch = {
+      stageId,
+      playerPetId,
+      matchId: null,
+      seed: nextSeed,
+      backend: 'local',
+      recorded: false,
+    }
+    this.adapter.setConfig(configJson)
+    this.deps.onShowScreen('battle')
+    await this.arena.setPets(
+      toPetVisualSpec(getPet(playerPetId)),
+      toPetVisualSpec(getPet(stage.enemy_pet_id)),
+      stage.region_id,
+    )
+    this.updateMusic()
+    refs.seed.value = String(nextSeed + 1n)
+    await this.duel.start(nextSeed)
+  }
+
+  async startSandbox(
+    playerPetId = this.deps.refs.sandboxPlayerSelect.value,
+    opponentPetId = this.deps.refs.sandboxOpponentSelect.value,
+  ): Promise<void> {
+    const { refs, state } = this.deps
+    await this.ready
+    this.unlockAudio()
+    state.sandboxPlayerPetId = playerPetId
+    state.sandboxOpponentPetId = opponentPetId
+    refs.sandboxPlayerSelect.value = playerPetId
+    refs.sandboxOpponentSelect.value = opponentPetId
+    state.battleKind = 'sandbox'
+    state.activePveMatch = null
+    state.activePvpMatch = null
+    this.deps.onStopPvpCountdown()
+    refs.pvpForfeitBtn.hidden = true
+    refs.teamStrip.hidden = true
+    refs.battleBanner.hidden = true
+    refs.sandboxBar.hidden = false
+    const totalCount = refs.sandboxPlayerSelect.querySelectorAll('option').length
+    refs.battleBadge.textContent = `Sandbox (${totalCount} Pet)`
+    this.deps.onShowScreen('battle')
+    await this.applySandboxPets()
+  }
+
+  async applySandboxPets(): Promise<void> {
+    const { refs, state } = this.deps
+    if (this.duel.busy) return
+    state.sandboxPlayerPetId = refs.sandboxPlayerSelect.value
+    state.sandboxOpponentPetId = refs.sandboxOpponentSelect.value
+    this.adapter.setConfig(
+      buildCatalogMatchConfig(state.sandboxPlayerPetId, state.sandboxOpponentPetId),
+    )
+    await this.arena.setPets(
+      toPetVisualSpec(getPet(state.sandboxPlayerPetId)),
+      toPetVisualSpec(getPet(state.sandboxOpponentPetId)),
+      'default',
+    )
+    this.updateMusic()
+    await this.duel.start(readSeedInput(refs.seed))
+  }
+
+  async enterPvp(
+    view: ViewState,
+    resolution: Resolution,
+    localBattle: TeamBattleView,
+    isResumed: boolean,
+  ): Promise<void> {
+    const { refs, state } = this.deps
+    await this.ready
+    this.deps.onShowScreen('battle')
+    refs.sandboxBar.hidden = true
+    refs.result.hidden = true
+    refs.error.hidden = true
+    refs.pvpForfeitBtn.hidden = false
+    refs.battleBanner.hidden = !isResumed
+    if (isResumed) refs.battleBanner.textContent = 'Đã khôi phục trận PvP đang diễn ra!'
+
+    const oppName = state.activePvpMatch?.opponentName ?? 'Đối thủ'
+    refs.battleBadge.textContent = `PvP ${localBattle.mode.toUpperCase()} vs ${oppName} (${state.activePvpMatch?.opponentRating ?? 1000})`
+
+    const leftId = localBattle.rosters[0][localBattle.active_indices[0]].pet_id
+    const rightId = localBattle.rosters[1][localBattle.active_indices[1]].pet_id
+    await this.arena.setPets(
+      toPetVisualSpec(getPet(leftId)),
+      toPetVisualSpec(getPet(rightId)),
+      'default',
+    )
+    this.resetPetContainers()
+    this.updateMusic()
+    this.renderTeamRosterStrip(localBattle)
+    this.applyPresentedResolution(view, resolution)
+    this.syncControls()
+  }
+
+  async playPvpTurn(
+    view: ViewState,
+    resolution: Resolution,
+    localSwitches: PetSwitchNotice[],
+    localBattle: TeamBattleView,
+  ): Promise<void> {
+    const { refs, tuner } = this.deps
+    await this.director.play(resolution.events, tuner.current())
+    if (localSwitches.length > 0) {
+      const leftId = localBattle.rosters[0][localBattle.active_indices[0]].pet_id
+      const rightId = localBattle.rosters[1][localBattle.active_indices[1]].pet_id
+      await this.arena.setPets(
+        toPetVisualSpec(getPet(leftId)),
+        toPetVisualSpec(getPet(rightId)),
+        'default',
+      )
+      this.resetPetContainers()
+      refs.battleBanner.textContent = `Vòng ${localBattle.round_number}: Pet kế tiếp ra sân!`
+      refs.battleBanner.hidden = false
+    }
+    this.renderTeamRosterStrip(localBattle)
+    this.applyPresentedResolution(view, resolution)
+    this.syncControls()
+  }
+
+  presentPvpEnd(
+    view: ViewState,
+    resolution: Resolution,
+    localBattle: TeamBattleView,
+    title: string,
+    detail: string,
+  ): void {
+    const { refs } = this.deps
+    this.renderTeamRosterStrip(localBattle)
+    this.applyPresentedResolution(view, resolution)
+    refs.result.hidden = false
+    refs.result.querySelector('strong')!.textContent = title
+    refs.result.querySelector('small')!.textContent = detail
+    this.syncControls()
+  }
+
+  syncControls(): void {
+    const { refs, state } = this.deps
+    const canInput = this.canAcceptInput()
+    const busy =
+      state.battleKind === 'pvp'
+        ? Boolean(state.activePvpMatch?.pendingAction || this.director.running)
+        : this.duel.busy
+
+    refs.board.dataset.locked = String(!canInput)
+    refs.board.setAttribute('aria-busy', String(!canInput && busy))
+    if (!canInput) {
+      this.selection()
+      this.pressed = undefined
+    }
+    for (const button of refs.cells) button.disabled = !canInput
+
+    const res = this.currentResolutionLike()
+    if (this.rageButton) {
+      this.rageButton.disabled = !canInput || !res?.rage_skill?.available
+    }
+    for (const [index, button] of this.cardButtons.entries()) {
+      button.disabled = !canInput || !res?.cards[index]?.available
+    }
+
+    refs.refillResourcesBtn.hidden = state.battleKind !== 'sandbox'
+    refs.refillResourcesBtn.disabled = state.battleKind !== 'sandbox' || !canInput
+    refs.swapSidesBtn.disabled = state.battleKind !== 'sandbox' || this.duel.busy
+    refs.start.disabled = this.duel.busy || state.battleKind === 'pvp'
+    refs.replay.disabled =
+      this.duel.busy || this.duel.seed === undefined || state.battleKind === 'pvp'
+
+    this.deps.onRenderHubIfVisible()
+  }
+
+  private canAcceptInput(): boolean {
+    const { state } = this.deps
+    if (state.battleKind === 'pvp') {
+      return Boolean(
+        state.activePvpMatch &&
+          !state.activePvpMatch.ended &&
+          !state.activePvpMatch.pendingAction &&
+          !this.director.running &&
+          state.activePvpMatch.localBattle.state.phase.type === 'playing' &&
+          state.activePvpMatch.localBattle.state.active_side === 'player',
+      )
+    }
+    return this.duel.canInput
+  }
+
+  private currentResolutionLike(): { cards: Card[]; rage_skill: RageSkillView | null } | null {
+    const { state } = this.deps
+    if (state.battleKind === 'pvp' && state.activePvpMatch) {
+      return state.activePvpMatch.localBattle.action_views
+    }
+    if (this.duel.resolution) {
+      return {
+        cards: this.duel.resolution.cards,
+        rage_skill: this.duel.resolution.rage_skill ?? null,
+      }
+    }
+    return null
+  }
+
+  private resetPetContainers(): void {
+    for (const pet of Object.values(this.arena.pets)) {
+      pet.angle = 0
+      pet.alpha = 1
+      pet.scale.set(1)
+    }
+  }
+
+  private applyPresentedResolution(view: ViewState, resolution: Resolution): void {
+    const { refs } = this.deps
+    this.hud.sync(view)
+    if (resolution.passives) this.hud.setPassives(resolution.passives)
+    this.arena.pieces.alpha = 1
+    this.arena.replace(view.board.flat())
+    this.updateLabels(view)
+    this.updateCards(resolution)
+    refs.eventLogEl.textContent = this.director.played
+      .map(
+        ({ seq, group, blocking, event }) =>
+          `${String(seq).padStart(2, '0')}  ${String(group).padStart(2, '0')}  ${blocking ? 'B' : '-'}  ${event.type}`,
+      )
+      .join('\n')
+    refs.root.dataset.hash = resolution.state_hash
+  }
+
+  private updateLabels(view: ViewState): void {
+    const { refs } = this.deps
+    for (const [i, gem] of view.board.flat().entries()) {
+      refs.cells[i].setAttribute(
+        'aria-label',
+        `Hàng ${Math.floor(i / 8) + 1}, cột ${(i % 8) + 1}: ${gem ? gems[gem].label : 'trống'}`,
+      )
+    }
+  }
+
+  private updateCards(resolution: {
+    cards: Card[]
+    rage_skill?: RageSkillView | null
+    passives?: [PassiveView | null, PassiveView | null]
+  }): void {
+    const { refs, state, assetResolver } = this.deps
+    const current = resolution.cards
+    const rageSkill = resolution.rage_skill ?? null
+    refs.cards.dataset.layout = rageSkill || current.length <= 1 ? 'four-layer' : 'legacy'
+
+    const nodes: HTMLElement[] = []
+    this.cardButtons = []
+    this.rageButton = null
+    const inputAllowed = this.canAcceptInput()
+
+    if (rageSkill) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'card rage-skill-btn'
+      button.dataset.rageSkill = rageSkill.id
+      button.disabled = !inputAllowed || !rageSkill.available
+      button.onclick = () => {
+        this.unlockAudio()
+        void this.submitBattleAction({ type: 'use_rage_skill', actor: 'player' })
+      }
+      button.innerHTML =
+        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
+      button.querySelector('.card-icon')!.innerHTML = icon('rage')
+      button.querySelector('strong')!.textContent = `Đánh Nộ · ${rageSkill.name}`
+      button.querySelector('small')!.textContent = rageSkill.description
+      button.querySelector('.cost')!.textContent = `${rageSkill.rage_cost} Nộ`
+      this.rageButton = button
+      nodes.push(button)
+    }
+
+    if (current.length > 0) {
+      const actorPetId =
+        state.battleKind === 'pvp' && state.activePvpMatch
+          ? state.activePvpMatch.localBattle.rosters[0][
+              state.activePvpMatch.localBattle.active_indices[0]
+            ]?.pet_id
+          : this.duel.view?.pets[0]?.stats.id
+      current.forEach((card, index) => {
+        const entry = getCardPresentation(card)
+        const baseName = entry.name
+        const name = current.length === 1 && rageSkill ? `Thẻ Ultimate · ${baseName}` : baseName
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.className = 'card ultimate-card-btn'
+        button.dataset.card = card.id
+        if (entry.element) button.dataset.element = entry.element
+        button.dataset.slot = String(index)
+        button.disabled = !inputAllowed || !card.available
+        button.onclick = () => {
+          this.unlockAudio()
+          void this.submitBattleAction({ type: 'use_card', actor: 'player', slot_index: index })
+        }
+        const cost = Object.entries(card.cost)
+          .filter(([, amount]) => amount > 0)
+          .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`)
+          .join(' - ')
+        button.innerHTML =
+          '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong></strong><small></small><span class="cost"></span></span>'
+        const iconBox = button.querySelector('.card-icon')!
+        const cardAsset = assetResolver.resolveCard(card.id, actorPetId)
+        if (cardAsset.iconUrl) {
+          const img = document.createElement('img')
+          img.className = 'card-art'
+          img.src = cardAsset.iconUrl
+          img.alt = ''
+          img.onerror = () => {
+            iconBox.innerHTML = icon(entry.icon)
+          }
+          iconBox.append(img)
+        } else {
+          iconBox.innerHTML = icon(entry.icon)
+        }
+        button.querySelector('strong')!.textContent = name
+        button.querySelector('small')!.textContent = entry.summary
+        button.querySelector('.cost')!.textContent = [
+          cost,
+          card.cooldown_remaining ? `Hồi ${card.cooldown_remaining} lượt` : '',
+        ]
+          .filter(Boolean)
+          .join(' - ')
+        this.cardButtons.push(button)
+        nodes.push(button)
+      })
+    } else {
+      const locked = document.createElement('div')
+      locked.className = 'card ultimate-locked'
+      locked.dataset.ultimateLocked = 'true'
+      locked.setAttribute('aria-disabled', 'true')
+      locked.innerHTML =
+        '<span class="card-icon" aria-hidden="true"></span><span class="card-info"><strong>Thẻ Bài Ultimate</strong><small>Mở khóa khi Pet tiến hóa lên bậc S trở lên hoặc lắp thẻ</small><span class="cost">Chưa có thẻ Ultimate</span></span>'
+      locked.querySelector('.card-icon')!.innerHTML = icon('shield')
+      nodes.push(locked)
+    }
+
+    refs.cards.replaceChildren(...nodes)
+  }
+
+  private async submitBattleAction(action: Action): Promise<void> {
+    const { state } = this.deps
+    if (!this.canAcceptInput()) return
+    if (state.battleKind === 'pvp' && state.activePvpMatch) {
+      state.activePvpMatch.pendingAction = true
+      this.syncControls()
+      this.deps.onSendPvpAction(state.activePvpMatch.matchId, action)
+      return
+    }
+    await this.duel.play(action)
+  }
+
+  private renderTeamRosterStrip(battle: TeamBattleView | null): void {
+    const { refs } = this.deps
+    if (!battle || (battle.rosters[0].length <= 1 && battle.rosters[1].length <= 1)) {
+      refs.teamStrip.hidden = true
+      refs.teamStrip.innerHTML = ''
+      return
+    }
+    refs.teamStrip.hidden = false
+    refs.teamStrip.innerHTML = ''
+    for (const sideIdx of [0, 1] as const) {
+      const group = document.createElement('div')
+      group.className = `team-strip-side side-${sideIdx === 0 ? 'player' : 'opponent'}`
+      const title = document.createElement('span')
+      title.className = 'team-strip-label'
+      title.textContent = sideIdx === 0 ? 'Đội bạn' : 'Đối thủ'
+      group.append(title)
+      battle.rosters[sideIdx].forEach((member, idx) => {
+        const chip = document.createElement('span')
+        chip.className = 'team-slot-chip'
+        if (idx === battle.active_indices[sideIdx]) chip.classList.add('is-active')
+        if (!member.alive) chip.classList.add('is-fainted')
+        chip.textContent = `${member.name} (Lv${member.level})`
+        group.append(chip)
+      })
+      refs.teamStrip.append(group)
+    }
+  }
+
+  private selection = (cell?: number): void => {
+    const { refs } = this.deps
+    if (this.selected !== undefined) refs.cells[this.selected].setAttribute('aria-pressed', 'false')
+    this.selected = cell
+    if (cell !== undefined) refs.cells[cell].setAttribute('aria-pressed', 'true')
+    this.arena.select(cell)
+  }
+
+  private cellAt(target: EventTarget | null): number | undefined {
+    const { refs } = this.deps
+    const button = target instanceof Element ? target.closest<HTMLButtonElement>('button[data-cell]') : null
+    return button && refs.board.contains(button) ? Number(button.dataset.cell) : undefined
+  }
+
+  private swap = (from: number, to: number): void => {
+    this.selection()
+    this.unlockAudio()
+    void this.submitBattleAction({ type: 'swap', actor: 'player', from, to })
+  }
+
+  private clickCell(cell: number): void {
+    selectBoardCell(this.selected, cell, this.selection, this.swap)
+  }
+
+  private bindControls(): void {
+    const { refs } = this.deps
+
+    refs.swapSidesBtn.onclick = () => {
+      if (this.duel.busy) return
+      const prevLeft = refs.sandboxPlayerSelect.value
+      refs.sandboxPlayerSelect.value = refs.sandboxOpponentSelect.value
+      refs.sandboxOpponentSelect.value = prevLeft
+      this.unlockAudio()
+      void this.applySandboxPets().catch(this.deps.onShowError)
+    }
+
+    refs.refillResourcesBtn.onclick = () => {
+      this.unlockAudio()
+      this.duel.refillSandboxResources()
+    }
+
+    refs.sandboxPlayerSelect.onchange = () => {
+      this.unlockAudio()
+      void this.applySandboxPets().catch(this.deps.onShowError)
+    }
+    refs.sandboxOpponentSelect.onchange = () => {
+      this.unlockAudio()
+      void this.applySandboxPets().catch(this.deps.onShowError)
+    }
+
+    refs.board.addEventListener('pointerdown', (event) => {
+      if (this.canAcceptInput() && event.button === 0 && event.isPrimary) {
+        this.pressed = this.cellAt(event.target)
+      }
+    })
+    window.addEventListener('pointerup', (event) => {
+      const from = this.pressed
+      this.pressed = undefined
+      if (!this.canAcceptInput() || from === undefined) return
+      const to = this.cellAt(document.elementFromPoint(event.clientX, event.clientY))
+      if (to === undefined) return
+      if (to === from) this.clickCell(to)
+      else selectBoardCell(from, to, this.selection, this.swap)
+    })
+    window.addEventListener('pointercancel', () => {
+      this.pressed = undefined
+    })
+    refs.board.addEventListener('click', (event) => {
+      const cell = this.cellAt(event.target)
+      if (this.canAcceptInput() && event.detail === 0 && cell !== undefined) this.clickCell(cell)
+    })
+
+    bindSeedControls(
+      refs.seedToolsForm,
+      refs.seed,
+      refs.start,
+      (value) => {
+        this.unlockAudio()
+        void this.duel.start(value)
+      },
+      this.deps.onShowError,
+    )
+
+    for (const channel of ['music', 'effects'] satisfies AudioChannel[]) {
+      const mute = refs.root.querySelector<HTMLButtonElement>(`[data-mute="${channel}"]`)!
+      const volume = refs.root.querySelector<HTMLInputElement>(`[data-volume="${channel}"]`)!
+      mute.onclick = () => {
+        const muted = !this.audio.channels[channel].muted
+        this.audio.setMuted(channel, muted)
+        mute.setAttribute('aria-pressed', String(muted))
+        if (!muted) this.unlockAudio()
+      }
+      volume.oninput = () => {
+        this.audio.setVolume(channel, volume.valueAsNumber / 100)
+        this.unlockAudio()
+      }
+    }
+  }
+}

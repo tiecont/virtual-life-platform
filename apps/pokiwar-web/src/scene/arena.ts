@@ -2,6 +2,12 @@ import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { PET_ARENA_FRAME } from '@aetheria/pet-layer-rig'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { BOARD_X, BOARD_Y, coords, elementHue, H, jewel, PET_X, PET_Y, TILE, W } from './paint'
+import {
+  getDefaultRivalPetId,
+  getDefaultStarterPetId,
+  getPet,
+  toPetVisualSpec,
+} from '../combat/catalog'
 import { loadLayerRigTextures } from './layered-pet-art'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
@@ -31,15 +37,18 @@ export function animate(duration: number, draw: (progress: number) => void): Pro
 }
 export const easeOut = (p: number) => 1 - (1 - p) ** 3
 
+const initialStarter = getDefaultStarterPetId()
+const initialRival = getDefaultRivalPetId(initialStarter)
 const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
-  player: { id: 'pyreclaw', element: 'fire', tier: 'basic', rig_archetype: 'walker' },
-  opponent: { id: 'tidelume', element: 'water', tier: 'basic', rig_archetype: 'flyer' },
+  player: { ...toPetVisualSpec(getPet(initialStarter)), nativeFacing: 'left' },
+  opponent: { ...toPetVisualSpec(getPet(initialRival)), nativeFacing: 'right' },
 }
 
 export class Arena {
   readonly app = new Application()
   readonly world = new Container()
   readonly backdropHolder = new Container()
+  readonly dramaticOverlay = new Graphics()
   readonly floor = new Graphics()
   readonly effects = new Container()
   readonly pieces = new Container()
@@ -79,13 +88,13 @@ export class Arena {
     })
     host.append(this.app.canvas)
     this.app.stage.addChild(this.world)
-    this.world.addChild(this.backdropHolder, this.floor, this.pieces, this.cursor, this.effects)
+    this.world.addChild(this.backdropHolder, this.floor, this.dramaticOverlay, this.pieces, this.cursor, this.effects)
 
     for (const side of ['player', 'opponent'] as const) {
       const pet = this.pets[side]
       pet.position.set(PET_X[side], PET_Y)
       pet.addChild(this.rigs[side].root)
-      this.world.addChildAt(pet, 2)
+      this.world.addChildAt(pet, 3)
     }
 
     await this.setPets(initialSpecs.player, initialSpecs.opponent, arenaKey)
@@ -116,7 +125,17 @@ export class Arena {
     ])
   }
 
-  private async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
+  setDramaticBackdrop(tintColor: number | null, alpha: number) {
+    this.dramaticOverlay.clear()
+    if (tintColor === null || alpha <= 0.005) return
+    this.dramaticOverlay
+      .rect(0, 0, W, H)
+      .fill({ color: 0x050812, alpha: Math.min(0.82, alpha * 0.72) })
+      .rect(0, 0, W, H)
+      .fill({ color: tintColor, alpha: Math.min(0.6, alpha * 0.48) })
+  }
+
+  async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
     if (!url || typeof Image === 'undefined') return undefined
     const cached = this.textureCache.get(url)
     if (cached) return cached
@@ -168,23 +187,29 @@ export class Arena {
     this.pets[side].scale.set(1)
 
     const request = ++this.rigRequests[side]
+    const resolved = this.assetResolver?.resolvePet(spec.id)
+    const enrichedSpec: PetVisualSpec = {
+      ...spec,
+      nativeFacing: spec.nativeFacing ?? resolved?.nativeFacing ?? 'right',
+      motionRig: spec.motionRig ?? resolved?.motionRig,
+    }
+
     const candidate = await this.assetResolver?.resolveLayerRig(spec.id)
     if (request !== this.rigRequests[side]) return
     const layered = candidate ? await loadLayerRigTextures(candidate, (url) => this.loadTextureSafe(url)) : undefined
     if (request !== this.rigRequests[side]) return
     if (layered) {
-      this.rigs[side].rebuild(spec, { layered })
+      this.rigs[side].rebuild(enrichedSpec, { layered })
       return
     }
 
-    const resolved = this.assetResolver?.resolvePet(spec.id)
     const [sprite, backAura] = await Promise.all([
       this.loadTextureSafe(resolved?.spriteUrl),
       this.loadTextureSafe(resolved?.backAuraUrl),
     ])
     if (request !== this.rigRequests[side]) return
     this.rigs[side].rebuild(
-      spec,
+      enrichedSpec,
       sprite ? { sprite, backAura, backAuraBlendMode: resolved?.backAuraBlendMode } : undefined,
     )
   }

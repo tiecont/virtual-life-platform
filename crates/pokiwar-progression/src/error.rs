@@ -41,6 +41,17 @@ pub enum ProgressionError {
         required_level: u8,
     },
     InvalidOrbTier(u8),
+    InvalidBatchCount(u8),
+    CardNotFound(String),
+    CardNotOwned(String),
+    CardAlreadyMaxLevel {
+        card_id: String,
+        max_level: u8,
+    },
+    InvalidSquad {
+        mode: String,
+        reason: String,
+    },
 }
 
 impl fmt::Display for ProgressionError {
@@ -100,6 +111,17 @@ impl fmt::Display for ProgressionError {
                 "pet '{pet_id}' requires level {required_level} to evolve (current {current_level})"
             ),
             Self::InvalidOrbTier(tier) => write!(f, "invalid capture orb tier: {tier}"),
+            Self::InvalidBatchCount(count) => {
+                write!(f, "invalid batch count {count} (expected 1..=10)")
+            }
+            Self::CardNotFound(card_id) => write!(f, "unknown card: {card_id}"),
+            Self::CardNotOwned(card_id) => write!(f, "card is not owned: {card_id}"),
+            Self::CardAlreadyMaxLevel { card_id, max_level } => {
+                write!(f, "card '{card_id}' is already at max level {max_level}")
+            }
+            Self::InvalidSquad { mode, reason } => {
+                write!(f, "invalid {mode} squad: {reason}")
+            }
         }
     }
 }

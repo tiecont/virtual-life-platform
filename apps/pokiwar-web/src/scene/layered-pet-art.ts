@@ -1,5 +1,14 @@
 import { Container, Sprite, type Texture } from 'pixi.js'
-import { createPetRigPhysics, fitPetArenaArt, layerMotion, PET_ARENA_FRAME, stepPetRigPhysics, type PetLayerRig, type PetPose, type RigRole } from '@aetheria/pet-layer-rig'
+import {
+  createPetRigPhysics,
+  fitPetArenaArt,
+  layerMotion,
+  PET_ARENA_FRAME,
+  stepPetRigPhysics,
+  type PetLayerRig,
+  type PetPose,
+  type RigRole,
+} from '@aetheria/pet-layer-rig'
 import type { ResolvedLayerRig } from '../assets/manifest-resolver'
 
 export interface LoadedLayerRig {
@@ -69,7 +78,7 @@ export class LayeredPetArt {
         (layer.pivot.x - PET_ARENA_FRAME.artAnchorX) * width + frame.x,
         (layer.pivot.y - PET_ARENA_FRAME.artAnchorY) * height + frame.y,
       )
-      sprite.rotation = frame.rotation
+      sprite.rotation = frame.rotation + (layer.role === 'back_aura' ? this.physics.time * 0.35 : 0)
       sprite.scale.set(frame.scaleX, frame.scaleY)
       sprite.alpha = frame.alpha
       sprite.visible = frame.visible
