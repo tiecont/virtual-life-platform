@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Lôi Đình Phán Quyết — Raijinken Thunder Cleave VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "mecha",
+    "delivery": "thunder_cleave",
+    "board_style": "thunder_compass",
+    "primary_color": "#FFD166",
+    "secondary_color": "#38BDF8",
+    "backdrop_tint": "#131c38",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_boss_raijinken_thunder_cleave/primary.png",
+      "sha256": "a3b5b67a3f3b6796a58f39720a2b29c4e55e9a826771a8b0c4ab20b401a13d1d",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_raijinken_thunder_cleave/impact.png",
+      "sha256": "c5331549511db443cb7053c0c8591fec1cd8c79e568502a17afaaa5ce6dfe48c",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_raijinken_thunder_cleave/board_rune.png",
+      "sha256": "e96eab4ee9742cf56f8550fc4bf02a5f6ee4e9170ceb8e72858982bd0cb4d511",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-1ed8aeee",
+    "last_published_r2_prefix": "bundles/vfx/vfx_boss_raijinken_thunder_cleave/v1.0.0-1ed8aeee/",
+    "last_published_at": "2026-12-15T16:44:44.563Z"
+  }
+}

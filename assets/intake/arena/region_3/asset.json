@@ -1,0 +1,30 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Đỉnh Thần Vực Ngũ Hành — Celestial Sanctum Arena",
+  "metadata": {
+    "arena_id": "region_3",
+    "region_id": "region_3",
+    "mood": "battle",
+    "backdrop_tint": "#0B0A18"
+  },
+  "files": [
+    {
+      "r2_key": "intake/arena/region_3/backdrop.png",
+      "sha256": "45415965c2e94c7956ba164ba1392a2bdc6e7a37d0a8ade4452ee08be28e4822",
+      "runtime_path": "backdrop.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "arena",
+    "current_bundle_version": "v1.0.0-b36bdc86",
+    "last_published_r2_prefix": "bundles/arena/region_3/v1.0.0-b36bdc86/",
+    "last_published_at": "2026-12-15T16:45:51.789Z"
+  }
+}
