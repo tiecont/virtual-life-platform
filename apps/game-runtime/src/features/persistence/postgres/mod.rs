@@ -3,8 +3,10 @@ mod catalog;
 pub mod pool;
 mod pve;
 mod pvp;
+mod replays;
 
 use aetheria_pet_arena::PvpMode;
+use pokiwar_combat_core::CombatAction;
 use pokiwar_progression::PlayerProfile;
 use uuid::Uuid;
 
@@ -13,7 +15,8 @@ use super::{
     MIGRATION_SQL, PokiwarStore,
     models::{
         BoxFuture, DefenseTargetSummary, LeaderboardEntry, PlayerAccount, PveSession,
-        PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, SessionStatus,
+        PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, ReplayRecord, ReplaySummary,
+        SessionStatus,
     },
 };
 use crate::error::RuntimeError;
@@ -233,6 +236,30 @@ impl PokiwarStore for PostgresStore {
             )
             .await
         })
+    }
+
+    fn save_match_replay(
+        &self,
+        replay: ReplayRecord,
+        pve_actions: Option<Vec<CombatAction>>,
+    ) -> BoxFuture<'_, Result<(), RuntimeError>> {
+        Box::pin(async move { replays::save_match_replay(&self.pool, replay, pve_actions).await })
+    }
+
+    fn get_match_replay(
+        &self,
+        match_id: Uuid,
+    ) -> BoxFuture<'_, Result<ReplayRecord, RuntimeError>> {
+        Box::pin(async move { replays::get_match_replay(&self.pool, match_id).await })
+    }
+
+    fn list_player_replays(
+        &self,
+        player_id: &str,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<ReplaySummary>, RuntimeError>> {
+        let player_id = player_id.to_string();
+        Box::pin(async move { replays::list_player_replays(&self.pool, &player_id, limit).await })
     }
 
     fn ping(&self) -> BoxFuture<'_, Result<(), RuntimeError>> {

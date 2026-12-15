@@ -3,10 +3,12 @@ use std::fs;
 use pokiwar_combat_core::{Element, MatchPhase, Side, apply_action, choose_ai_action, start_match};
 
 use crate::{
-    PetGrantOutcome, PetTier, PlayerProfile, ProgressionCatalog, ProgressionError,
-    build_pve_match_config, craft_card, default_catalog_dir, equip_card, evolve_pet,
-    is_stage_unlocked, level_up_pet, model::OrbRewardOutcome, open_capture_orb,
-    open_capture_orbs_batch, record_stage_victory, unequip_card, update_squads, upgrade_card,
+    PetGrantOutcome, PetTier, PlayerProfile, ProgressionCatalog, ProgressionError, QuestScope,
+    build_pve_match_config, claim_quest, craft_card, default_catalog_dir, equip_card, evolve_pet,
+    is_stage_unlocked, level_up_pet, list_quest_statuses, model::OrbRewardOutcome,
+    open_capture_orb, open_capture_orbs_batch, record_nurture_activity, record_orb_open_activity,
+    record_pve_win_activity, record_pvp_match_activity, record_stage_victory, unequip_card,
+    update_squads, upgrade_card,
 };
 
 fn load_live_catalog() -> ProgressionCatalog {
@@ -566,4 +568,132 @@ fn card_crafting_upgrading_equipping_and_squad_management_work() {
     let batch = open_capture_orbs_batch(&catalog, &mut profile, 1, 2, 777).unwrap();
     assert_eq!(batch.results.len(), 2);
     assert_eq!(profile.capture_orbs.tier1, 0);
+}
+
+#[test]
+fn fixed_legendary_validation_and_quests_backward_compat_work() {
+    let dir = default_catalog_dir();
+    let mut pets_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("pets.json")).unwrap()).unwrap();
+    let mut cards_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("cards.json")).unwrap()).unwrap();
+    let mut skills_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("skills.json")).unwrap()).unwrap();
+    let mut loadouts_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("loadouts.json")).unwrap()).unwrap();
+    let campaigns_raw = fs::read_to_string(dir.join("campaigns.json")).unwrap();
+    let progression_raw = fs::read_to_string(dir.join("progression.json")).unwrap();
+
+    // Invalid fixed_legendary: basic tier + non-null evolves_from
+    pets_val["pets"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "id": "boss_bad",
+            "name": "Bad Boss",
+            "element": "metal",
+            "tier": "basic",
+            "evolution_line": "boss_bad_line",
+            "evolves_from": "earth_thach_long_01",
+            "rig_archetype": "walker",
+            "vfx_profile": "vfx_bad",
+            "fixed_legendary": true,
+            "max_hp": 1500,
+            "atk": 70,
+            "def": 40,
+            "speed": 100,
+            "max_shield": 500,
+            "max_mana": 100,
+            "max_rage": 100,
+            "max_elemental_charge": 100
+        }));
+    skills_val["passives"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "id": "boss_bad_passive",
+            "name": "P",
+            "element": "metal",
+            "description": "P",
+            "effect": { "type": "elemental_mastery", "bonus_pm": 100 }
+        }));
+    skills_val["rage_skills"].as_array_mut().unwrap().push(serde_json::json!({
+        "id": "boss_bad_rage",
+        "name": "R",
+        "element": "metal",
+        "description": "R",
+        "rage_cost": 100,
+        "ends_turn": true,
+        "effect": { "type": "power_strike", "base": 100, "self_status": null, "target_status": null }
+    }));
+    loadouts_val["loadouts"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "pet_id": "boss_bad",
+            "element": "metal",
+            "passive_id": "boss_bad_passive",
+            "rage_skill_id": "boss_bad_rage",
+            "ultimate_card_id": null
+        }));
+    let err = ProgressionCatalog::load_from_json_strs(
+        &pets_val.to_string(),
+        &cards_val.to_string(),
+        &skills_val.to_string(),
+        &loadouts_val.to_string(),
+        &campaigns_raw,
+        &progression_raw,
+    )
+    .unwrap_err();
+    assert!(matches!(err, ProgressionError::CatalogInvalid(_)));
+    let _ = &mut cards_val;
+
+    // Legacy PlayerProfile JSON without `activity` / `claimed_quests` must deserialize cleanly.
+    let catalog = load_live_catalog();
+    let legacy_json = r#"{
+        "beri": 500,
+        "spirit_essence": 4,
+        "guardian_soul": 0,
+        "element_stones": { "metal": 0, "wood": 0, "water": 0, "fire": 6, "earth": 0 },
+        "capture_orbs": { "tier1": 2, "tier2": 0, "tier3": 0 },
+        "pet_shards": {},
+        "owned_pets": {
+            "fire_hac_viem_dao_01": { "pet_id": "fire_hac_viem_dao_01", "level": 1, "exp": 0 }
+        },
+        "stage_progress": {},
+        "active_pet_id": "fire_hac_viem_dao_01",
+        "orb_rolls_count": 0
+    }"#;
+    let mut profile: PlayerProfile = serde_json::from_str(legacy_json).unwrap();
+    let day1 = 1_765_000_000u64;
+    let statuses = list_quest_statuses(&catalog, &profile, day1);
+    assert_eq!(statuses.len(), 10);
+    assert!(statuses.iter().all(|q| !q.completed && !q.claimed));
+
+    // Complete daily_pvp_1 and daily_orb_1 and weekly_nurture_5 and claim daily_pvp_1.
+    record_pvp_match_activity(&mut profile, true, day1);
+    record_orb_open_activity(&mut profile, 1, day1);
+    for _ in 0..5 {
+        record_nurture_activity(&mut profile, day1);
+    }
+    record_pve_win_activity(&mut profile, day1);
+    let outcome = claim_quest(&catalog, &mut profile, "daily_pvp_1", day1).unwrap();
+    assert_eq!(outcome.scope, QuestScope::Daily);
+    assert_eq!(outcome.beri_gained, 300);
+    assert_eq!(profile.beri, 800);
+    assert_eq!(profile.guardian_soul, 1);
+
+    // Double claim same day rejects; advancing to next day resets daily progress and claim!
+    assert!(matches!(
+        claim_quest(&catalog, &mut profile, "daily_pvp_1", day1),
+        Err(ProgressionError::QuestAlreadyClaimed(_))
+    ));
+    let day2 = day1 + 86_400;
+    let day2_statuses = list_quest_statuses(&catalog, &profile, day2);
+    let daily_pvp = day2_statuses
+        .iter()
+        .find(|q| q.id == "daily_pvp_1")
+        .unwrap();
+    assert_eq!(daily_pvp.progress, 0);
+    assert!(!daily_pvp.claimed);
 }

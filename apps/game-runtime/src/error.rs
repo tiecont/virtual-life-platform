@@ -85,12 +85,12 @@ impl RuntimeError {
             Self::Progression(err) => match err {
                 ProgressionError::StageNotFound(_)
                 | ProgressionError::PetNotFound(_)
-                | ProgressionError::CardNotFound(_) => (StatusCode::NOT_FOUND, "not_found"),
+                | ProgressionError::CardNotFound(_)
+                | ProgressionError::QuestNotFound(_) => (StatusCode::NOT_FOUND, "not_found"),
                 ProgressionError::PetAlreadyOwned(_)
                 | ProgressionError::AlreadyMaxLevel { .. }
-                | ProgressionError::CardAlreadyMaxLevel { .. } => {
-                    (StatusCode::CONFLICT, "conflict")
-                }
+                | ProgressionError::CardAlreadyMaxLevel { .. }
+                | ProgressionError::QuestAlreadyClaimed(_) => (StatusCode::CONFLICT, "conflict"),
                 ProgressionError::StageLocked { .. }
                 | ProgressionError::PetNotOwned(_)
                 | ProgressionError::CardNotOwned(_)
@@ -101,7 +101,8 @@ impl RuntimeError {
                 | ProgressionError::LevelTooLowForEvolution { .. }
                 | ProgressionError::InvalidOrbTier(_)
                 | ProgressionError::InvalidBatchCount(_)
-                | ProgressionError::InvalidSquad { .. } => {
+                | ProgressionError::InvalidSquad { .. }
+                | ProgressionError::QuestNotCompleted { .. } => {
                     (StatusCode::BAD_REQUEST, "progression_rejected")
                 }
                 ProgressionError::Io(_)

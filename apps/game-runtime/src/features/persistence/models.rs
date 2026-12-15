@@ -1,7 +1,11 @@
-use std::{future::Future, pin::Pin};
+use std::{
+    future::Future,
+    pin::Pin,
+    time::{SystemTime, UNIX_EPOCH},
+};
 
 use aetheria_pet_arena::{DEFAULT_ELO_RATING, PvpMode};
-use pokiwar_combat_core::CombatConfig;
+use pokiwar_combat_core::{CombatAction, CombatConfig, Side};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -190,4 +194,89 @@ pub struct ReleasedCatalogSnapshot {
     pub catalog_version: u64,
     pub released_pet_blueprints: Vec<serde_json::Value>,
     pub disabled_pet_ids: Vec<String>,
+}
+
+/// Deterministic combat round payload stored inside a shareable [`ReplayRecord`].
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ReplayRound {
+    pub seed: String,
+    pub config: CombatConfig,
+    pub actions: Vec<CombatAction>,
+}
+
+/// Full deterministic match replay record returned by `GET /api/pokiwar/v1/replays/{match_id}`.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ReplayRecord {
+    pub match_id: Uuid,
+    pub match_kind: String,
+    pub player_a_id: String,
+    pub player_b_id: Option<String>,
+    pub player_a_name: String,
+    pub player_b_name: String,
+    pub winner_side: Option<Side>,
+    pub end_reason: String,
+    pub turns_played: u32,
+    pub final_state_hash: String,
+    pub created_at: String,
+    pub rounds: Vec<ReplayRound>,
+}
+
+/// Compact replay listing summary returned by `GET /api/pokiwar/v1/replays/player/{player_id}`.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ReplaySummary {
+    pub match_id: Uuid,
+    pub match_kind: String,
+    pub player_a_id: String,
+    pub player_b_id: Option<String>,
+    pub player_a_name: String,
+    pub player_b_name: String,
+    pub winner_side: Option<Side>,
+    pub end_reason: String,
+    pub turns_played: u32,
+    pub created_at: String,
+}
+
+impl ReplayRecord {
+    #[must_use]
+    pub fn summary(&self) -> ReplaySummary {
+        ReplaySummary {
+            match_id: self.match_id,
+            match_kind: self.match_kind.clone(),
+            player_a_id: self.player_a_id.clone(),
+            player_b_id: self.player_b_id.clone(),
+            player_a_name: self.player_a_name.clone(),
+            player_b_name: self.player_b_name.clone(),
+            winner_side: self.winner_side,
+            end_reason: self.end_reason.clone(),
+            turns_played: self.turns_played,
+            created_at: self.created_at.clone(),
+        }
+    }
+}
+
+#[must_use]
+pub fn now_epoch_secs() -> u64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_or(0, |d| d.as_secs())
+}
+
+#[must_use]
+pub fn format_epoch_iso_utc(epoch_secs: u64) -> String {
+    let days = (epoch_secs / 86_400) as i64;
+    let rem = epoch_secs % 86_400;
+    let hour = rem / 3600;
+    let minute = (rem % 3600) / 60;
+    let second = rem % 60;
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = (yoe as i64) + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = y + i64::from(month <= 2);
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}Z")
 }

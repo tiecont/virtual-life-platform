@@ -150,6 +150,41 @@ pub struct StageProgress {
     pub milestone_claimed: bool,
 }
 
+/// Daily, weekly, and lifetime activity counters for Quests and Achievements.
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ActivityCounters {
+    #[serde(default)]
+    pub daily_bucket: u64,
+    #[serde(default)]
+    pub daily_pve_wins: u32,
+    #[serde(default)]
+    pub daily_orbs_opened: u32,
+    #[serde(default)]
+    pub daily_pvp_matches: u32,
+    #[serde(default)]
+    pub weekly_bucket: u64,
+    #[serde(default)]
+    pub weekly_pve_wins: u32,
+    #[serde(default)]
+    pub weekly_pvp_wins: u32,
+    #[serde(default)]
+    pub weekly_upgrades_and_evolutions: u32,
+    #[serde(default)]
+    pub total_pve_wins: u64,
+    #[serde(default)]
+    pub total_pvp_matches: u64,
+    #[serde(default)]
+    pub total_pvp_wins: u64,
+    #[serde(default)]
+    pub total_orbs_opened: u64,
+    #[serde(default)]
+    pub total_level_ups: u64,
+    #[serde(default)]
+    pub total_evolutions: u64,
+    #[serde(default)]
+    pub total_card_upgrades: u64,
+}
+
 /// Complete serializable PvE & PvP player progression profile.
 #[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
 pub struct PlayerProfile {
@@ -172,6 +207,10 @@ pub struct PlayerProfile {
     pub stage_progress: BTreeMap<String, StageProgress>,
     pub active_pet_id: Option<String>,
     pub orb_rolls_count: u64,
+    #[serde(default)]
+    pub activity: ActivityCounters,
+    #[serde(default)]
+    pub claimed_quests: BTreeMap<String, u64>,
 }
 
 impl PlayerProfile {

@@ -319,6 +319,95 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT);
+
+    // Public shareable PvE replay and player replay summary must be available.
+    let (status, replay_doc) = send_json(
+        &app,
+        Method::GET,
+        &format!("/api/pokiwar/v1/replays/{match_id}"),
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(replay_doc["match_id"], match_id);
+    assert_eq!(replay_doc["match_kind"], "pve");
+    assert_eq!(replay_doc["player_a_id"], player_id);
+    let round_seed: u64 = replay_doc["rounds"][0]["seed"]
+        .as_str()
+        .unwrap()
+        .parse()
+        .unwrap();
+    let round_cfg: CombatConfig =
+        serde_json::from_value(replay_doc["rounds"][0]["config"].clone()).unwrap();
+    let round_actions: Vec<CombatAction> =
+        serde_json::from_value(replay_doc["rounds"][0]["actions"].clone()).unwrap();
+    assert!(!round_actions.is_empty());
+    let mut r_res = start_match(round_seed, &round_cfg).unwrap();
+    for act in round_actions {
+        r_res = apply_action(&r_res.next_state, &round_cfg, act).unwrap();
+    }
+    assert_eq!(
+        r_res.state_hash.to_string(),
+        replay_doc["final_state_hash"].as_str().unwrap()
+    );
+
+    let (status, player_replays) = send_json(
+        &app,
+        Method::GET,
+        &format!("/api/pokiwar/v1/replays/player/{player_id}"),
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(player_replays["replays"][0]["match_id"], match_id);
+
+    // Quests reflect orb opening + card upgrade; claiming daily_orb_1 grants rewards and blocks double-claim.
+    let (status, quests_res) = send_json(
+        &app,
+        Method::GET,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/quests"),
+        Some(&token),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let daily_orb = quests_res["quests"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|q| q["id"] == "daily_orb_1")
+        .unwrap();
+    assert_eq!(daily_orb["completed"], true);
+
+    let (status, claim_res) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/quests/claim"),
+        Some(&token),
+        Some(json!({ "quest_id": "daily_orb_1" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(claim_res["outcome"]["beri_gained"], 180);
+
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/quests/claim"),
+        Some(&token),
+        Some(json!({ "quest_id": "daily_orb_1" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+
+    // Season summary endpoint returns S1-2026 tiers.
+    let (status, season) =
+        send_json(&app, Method::GET, "/api/pokiwar/v1/pvp/season", None, None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(season["season_id"], "S1-2026");
+    assert!(!season["tiers"].as_array().unwrap().is_empty());
 }
 
 #[tokio::test]

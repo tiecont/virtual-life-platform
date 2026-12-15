@@ -52,6 +52,13 @@ pub enum ProgressionError {
         mode: String,
         reason: String,
     },
+    QuestNotFound(String),
+    QuestNotCompleted {
+        quest_id: String,
+        progress: u64,
+        target: u64,
+    },
+    QuestAlreadyClaimed(String),
 }
 
 impl fmt::Display for ProgressionError {
@@ -121,6 +128,18 @@ impl fmt::Display for ProgressionError {
             }
             Self::InvalidSquad { mode, reason } => {
                 write!(f, "invalid {mode} squad: {reason}")
+            }
+            Self::QuestNotFound(quest_id) => write!(f, "unknown quest: {quest_id}"),
+            Self::QuestNotCompleted {
+                quest_id,
+                progress,
+                target,
+            } => write!(
+                f,
+                "quest '{quest_id}' is not completed yet ({progress}/{target})"
+            ),
+            Self::QuestAlreadyClaimed(quest_id) => {
+                write!(f, "quest '{quest_id}' reward has already been claimed")
             }
         }
     }

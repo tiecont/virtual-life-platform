@@ -28,6 +28,8 @@ struct ParsedBlueprint {
     id: String,
     name: String,
     element: Element,
+    tier_raw: String,
+    progression_type: String,
     next_pet_id: Option<String>,
     rig_archetype: RigArchetype,
     vfx_profile: String,
@@ -220,6 +222,8 @@ fn parse_blueprint(raw: &Value) -> Option<ParsedBlueprint> {
     let id = non_empty_str(pet.get("id"))?;
     let name = non_empty_str(pet.get("name"))?;
     let element = parse_element(pet.get("element").and_then(Value::as_str)?)?;
+    let tier_raw = non_empty_str(pet.get("tier")).unwrap_or_default();
+    let progression_type = non_empty_str(pet.get("progression_type")).unwrap_or_default();
     let next_pet_id = non_empty_str(pet.pointer("/evolution/next_pet_id"));
 
     let stats = pet
@@ -256,6 +260,8 @@ fn parse_blueprint(raw: &Value) -> Option<ParsedBlueprint> {
         id,
         name,
         element,
+        tier_raw,
+        progression_type,
         next_pet_id,
         rig_archetype: parse_rig_archetype(raw),
         vfx_profile,
@@ -323,6 +329,41 @@ const fn tier_bands(tier: PetTier) -> TierStatBands {
             speed: (104, 114, 128),
             shield: (560, 620, 700),
         },
+    }
+}
+
+fn normalize_single_stats(bp: &ParsedBlueprint, tier: PetTier) -> (u32, u32, u32, u32, u32) {
+    let scale_down = bp.raw_atk > 108;
+    let bands = tier_bands(tier);
+    let raw_atk = if scale_down {
+        ((bp.raw_atk as f64) * 0.45).round() as u32
+    } else {
+        bp.raw_atk
+    };
+    let raw_def = if scale_down {
+        ((bp.raw_def as f64) * 0.48).round() as u32
+    } else {
+        bp.raw_def
+    };
+    let hp = bp.raw_hp.clamp(bands.hp.0, bands.hp.2);
+    let atk = raw_atk.clamp(bands.atk.0, bands.atk.2);
+    let def = raw_def.clamp(bands.def.0, bands.def.2);
+    let speed = bp
+        .raw_speed
+        .unwrap_or(bands.speed.1)
+        .clamp(bands.speed.0, bands.speed.2);
+    let shield = bp
+        .raw_max_shield
+        .unwrap_or(bands.shield.1)
+        .clamp(bands.shield.0, bands.shield.2);
+    (hp, atk, def, speed, shield)
+}
+
+fn fixed_legendary_tier(tier_raw: &str) -> PetTier {
+    match tier_raw.trim().to_ascii_lowercase().as_str() {
+        "mega" | "mega_s" | "galaxy" | "galaxy_awakened" | "titan" | "ancient"
+        | "special_fantasy" => PetTier::Mega,
+        _ => PetTier::S,
     }
 }
 
@@ -622,26 +663,30 @@ pub fn merge_blueprints_into_catalog(
         .map(String::as_str)
         .collect();
 
-    // 1. Prune disabled lines only if at least one complete 3-form line stays active.
+    // 1. Prune disabled lines only if at least one complete 3-form evolvable line stays active.
     if !disabled.is_empty() {
         let mut lines_by_name: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let mut evolvable_lines: HashSet<String> = HashSet::new();
         for pet in &bundle.pets_file.pets {
             lines_by_name
                 .entry(pet.evolution_line.clone())
                 .or_default()
                 .push(pet.id.clone());
+            if !pet.fixed_legendary {
+                evolvable_lines.insert(pet.evolution_line.clone());
+            }
         }
         let disabled_lines: HashSet<String> = lines_by_name
             .iter()
             .filter(|(_, ids)| ids.iter().any(|id| disabled.contains(id.as_str())))
             .map(|(line, _)| line.clone())
             .collect();
-        let active_lines_remaining = lines_by_name
-            .keys()
+        let active_evolvable_remaining = evolvable_lines
+            .iter()
             .filter(|line| !disabled_lines.contains(*line))
             .count();
 
-        if !disabled_lines.is_empty() && active_lines_remaining >= 1 {
+        if !disabled_lines.is_empty() && active_evolvable_remaining >= 1 {
             let removed_pets: HashSet<String> = bundle
                 .pets_file
                 .pets
@@ -805,6 +850,7 @@ pub fn merge_blueprints_into_catalog(
                 evolves_from,
                 rig_archetype: bp.rig_archetype,
                 vfx_profile: bp.vfx_profile.clone(),
+                fixed_legendary: false,
                 max_hp: hp,
                 atk,
                 def,
@@ -824,6 +870,63 @@ pub fn merge_blueprints_into_catalog(
         }
     }
 
+    // 3b. Discover standalone fixed_legendary Boss blueprints (progression_type == "fixed_legendary", evolution == null).
+    for (boss_id, boss_bp) in &bp_by_id {
+        if boss_bp.progression_type != "fixed_legendary"
+            || boss_bp.next_pet_id.is_some()
+            || pointed_to.contains(boss_id)
+            || disabled.contains(boss_id.as_str())
+        {
+            continue;
+        }
+        if let Some(existing) = bundle.pets_file.pets.iter_mut().find(|p| p.id == *boss_id) {
+            existing.name = boss_bp.name.clone();
+            existing.rig_archetype = boss_bp.rig_archetype;
+            if !boss_bp.vfx_profile.is_empty() {
+                existing.vfx_profile = boss_bp.vfx_profile.clone();
+            }
+            continue;
+        }
+
+        let tier = fixed_legendary_tier(&boss_bp.tier_raw);
+        let line_id = derive_line_slug(boss_id, &mut used_lines);
+        let (hp, atk, def, speed, shield) = normalize_single_stats(boss_bp, tier);
+        let passive = synthesize_passive(boss_bp, tier, &mut used_passive_ids);
+        let rage = synthesize_rage_skill(boss_bp, tier, &mut used_rage_ids);
+        let card = synthesize_ultimate_card(boss_bp, tier, &mut used_card_ids);
+        let card_id = card.id.clone();
+
+        bundle.cards_file.cards.push(card);
+        bundle.skills_file.passives.push(passive.clone());
+        bundle.skills_file.rage_skills.push(rage.clone());
+        bundle.pets_file.pets.push(PetCatalogEntry {
+            id: boss_bp.id.clone(),
+            name: boss_bp.name.clone(),
+            element: boss_bp.element,
+            tier,
+            evolution_line: line_id,
+            evolves_from: None,
+            rig_archetype: boss_bp.rig_archetype,
+            vfx_profile: boss_bp.vfx_profile.clone(),
+            fixed_legendary: true,
+            max_hp: hp,
+            atk,
+            def,
+            speed,
+            max_shield: shield,
+            max_mana: 100,
+            max_rage: 100,
+            max_elemental_charge: 100,
+        });
+        bundle.loadouts_file.loadouts.push(LoadoutCatalogEntry {
+            pet_id: boss_bp.id.clone(),
+            element: boss_bp.element,
+            passive_id: passive.id,
+            rage_skill_id: rage.id,
+            ultimate_card_id: Some(card_id),
+        });
+    }
+
     // 4. Rebalance campaign stage assignments across active lines so all lines appear and no dead IDs remain.
     weave_campaigns_across_active_pets(&mut bundle);
 
@@ -839,7 +942,9 @@ fn weave_campaigns_across_active_pets(bundle: &mut crate::LiveCatalogBundle) {
         .collect();
     let mut by_tier: HashMap<PetTier, Vec<&PetCatalogEntry>> = HashMap::new();
     for pet in &bundle.pets_file.pets {
-        by_tier.entry(pet.tier).or_default().push(pet);
+        if !pet.fixed_legendary {
+            by_tier.entry(pet.tier).or_default().push(pet);
+        }
     }
 
     let mut region_tier: HashMap<&str, PetTier> = HashMap::new();
@@ -1049,5 +1154,67 @@ mod tests {
         assert_eq!(pruned.pets.len(), 3);
         assert!(pruned.pet(&starter_id).is_some());
         assert!(pruned.pet(&rival_id).is_none());
+    }
+
+    #[test]
+    fn discovers_standalone_fixed_legendary_boss_blueprints_and_rejects_evolution() {
+        let base = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
+        let boss_bp = json!({
+            "schema_version": "3.3.0",
+            "pet": {
+                "id": "boss_r1_raijin",
+                "name": "Raijinken",
+                "element": "metal",
+                "tier": "S",
+                "progression_type": "fixed_legendary",
+                "design_axes": { "motion_rig": "grounded_heavy" },
+                "evolution": null,
+                "base_stats": { "hp": 1620, "atk": 78, "def": 46, "speed": 106, "max_shield": 520 }
+            },
+            "choreography": {
+                "motion_rig": "grounded_heavy",
+                "normal_attack": { "impact_vfx": "vfx_boss_raijinken_thunder_cleave" }
+            },
+            "skill_cards": [
+                {
+                    "id": "raijinken_thunder_decree",
+                    "name": "Thiên Lôi Phán Quyết",
+                    "cost": { "mana": 34, "rage": 0, "elemental_charge": 10 },
+                    "cooldown_turns": 3,
+                    "description": "Tuyệt kỹ Boss",
+                    "execution_sequence": []
+                }
+            ]
+        });
+
+        let merged = merge_blueprints_into_catalog(
+            &base,
+            &BlueprintCatalogOverlay {
+                released_blueprints: vec![boss_bp],
+                disabled_pet_ids: vec![],
+            },
+        )
+        .unwrap();
+        assert_eq!(merged.pets.len(), 7);
+        assert_eq!(merged.cards.len(), 5);
+        let boss = merged.pet("boss_r1_raijin").unwrap();
+        assert!(boss.fixed_legendary);
+        assert_eq!(boss.tier, PetTier::S);
+        assert!(merged.next_evolution_pet("boss_r1_raijin").is_none());
+
+        let mut profile = PlayerProfile::new_starter(&merged, "fire_hac_viem_dao_01").unwrap();
+        profile.owned_pets.insert(
+            "boss_r1_raijin".into(),
+            crate::OwnedPet {
+                pet_id: "boss_r1_raijin".into(),
+                level: 25,
+                exp: 0,
+                equipped_card_id: None,
+            },
+        );
+        assert!(matches!(
+            evolve_pet(&merged, &mut profile, "boss_r1_raijin"),
+            Err(ProgressionError::CannotEvolve { .. })
+        ));
     }
 }

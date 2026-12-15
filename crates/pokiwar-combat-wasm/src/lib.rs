@@ -8,9 +8,10 @@ use pokiwar_combat_core::{
 use pokiwar_progression::{
     BlueprintCatalogOverlay, CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome,
     LoadoutsFile, OrbOpenOutcome, PetsFile, PlayerProfile, PlayerSquads, ProgressionCatalog,
-    ProgressionFile, SkillsFile, StageWinOutcome, build_pve_match_config, craft_card, equip_card,
-    evolve_pet, level_up_pet, merge_blueprints_into_catalog, open_capture_orb,
-    record_stage_victory, unequip_card, update_squads, upgrade_card,
+    ProgressionFile, QuestClaimOutcome, QuestStatus, SkillsFile, StageWinOutcome,
+    build_pve_match_config, claim_quest, craft_card, equip_card, evolve_pet, level_up_pet,
+    list_quest_statuses, merge_blueprints_into_catalog, open_capture_orb, record_stage_victory,
+    unequip_card, update_squads, upgrade_card,
 };
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
@@ -137,6 +138,26 @@ pub fn progression_merge_blueprints_json(
     disabled_ids_json: &str,
 ) -> Result<String, JsError> {
     progression_merge_blueprints(catalog_json, blueprints_json, disabled_ids_json)
+        .map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_list_quests_json(
+    catalog_json: &str,
+    profile_json: &str,
+    now_epoch_secs: f64,
+) -> Result<String, JsError> {
+    progression_list_quests(catalog_json, profile_json, now_epoch_secs).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_claim_quest_json(
+    catalog_json: &str,
+    profile_json: &str,
+    quest_id: &str,
+    now_epoch_secs: f64,
+) -> Result<String, JsError> {
+    progression_claim_quest(catalog_json, profile_json, quest_id, now_epoch_secs)
         .map_err(to_js_error)
 }
 
@@ -369,6 +390,51 @@ fn progression_update_squads(profile_json: &str, squads_json: &str) -> JsonResul
     let mut profile: PlayerProfile = decode(profile_json)?;
     let squads: PlayerSquads = decode(squads_json)?;
     let outcome = update_squads(&mut profile, squads)?;
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
+#[derive(Serialize)]
+struct QuestListPayload {
+    server_time_epoch: u64,
+    quests: Vec<QuestStatus>,
+}
+
+fn sanitize_epoch_secs(now_epoch_secs: f64) -> u64 {
+    if now_epoch_secs.is_finite() && now_epoch_secs > 0.0 {
+        now_epoch_secs as u64
+    } else {
+        0
+    }
+}
+
+fn progression_list_quests(
+    catalog_json: &str,
+    profile_json: &str,
+    now_epoch_secs: f64,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let profile: PlayerProfile = decode(profile_json)?;
+    let epoch = sanitize_epoch_secs(now_epoch_secs);
+    let quests = list_quest_statuses(&catalog, &profile, epoch);
+    Ok(serde_json::to_string(&QuestListPayload {
+        server_time_epoch: epoch,
+        quests,
+    })?)
+}
+
+fn progression_claim_quest(
+    catalog_json: &str,
+    profile_json: &str,
+    quest_id: &str,
+    now_epoch_secs: f64,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let epoch = sanitize_epoch_secs(now_epoch_secs);
+    let outcome: QuestClaimOutcome = claim_quest(&catalog, &mut profile, quest_id, epoch)?;
     Ok(serde_json::to_string(&ProgressionMutation {
         profile,
         outcome,
@@ -769,5 +835,48 @@ mod tests {
             merged_val["cards_file"]["cards"].as_array().unwrap().len(),
             6
         );
+
+        // Verify WASM quest listing & claiming on unlocked 3-pet profile.
+        let mut q_profile = PlayerProfile::new_starter(
+            &decode_catalog(&catalog_json).unwrap(),
+            "fire_hac_viem_dao_01",
+        )
+        .unwrap();
+        q_profile.owned_pets.insert(
+            "earth_thach_long_01".into(),
+            pokiwar_progression::OwnedPet {
+                pet_id: "earth_thach_long_01".into(),
+                level: 1,
+                exp: 0,
+                equipped_card_id: None,
+            },
+        );
+        q_profile.owned_pets.insert(
+            "fire_hac_viem_dao_02".into(),
+            pokiwar_progression::OwnedPet {
+                pet_id: "fire_hac_viem_dao_02".into(),
+                level: 10,
+                exp: 0,
+                equipped_card_id: None,
+            },
+        );
+        let q_list_raw = progression_list_quests(
+            &catalog_json,
+            &serde_json::to_string(&q_profile).unwrap(),
+            1_765_000_000.0,
+        )
+        .unwrap();
+        let q_list: serde_json::Value = decode(&q_list_raw).unwrap();
+        assert_eq!(q_list["quests"].as_array().unwrap().len(), 10);
+        let q_claimed_raw = progression_claim_quest(
+            &catalog_json,
+            &serde_json::to_string(&q_profile).unwrap(),
+            "ach_collect_3_pets",
+            1_765_000_000.0,
+        )
+        .unwrap();
+        let q_claimed: serde_json::Value = decode(&q_claimed_raw).unwrap();
+        assert_eq!(q_claimed["outcome"]["beri_gained"], 600);
+        assert_eq!(q_claimed["profile"]["beri"], 600);
     }
 }

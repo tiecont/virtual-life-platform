@@ -153,6 +153,13 @@ pub struct TeamTurnOutput {
     pub finished: Option<TeamMatchFinished>,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct TeamReplayRound {
+    pub seed: u64,
+    pub config: CombatConfig,
+    pub actions: Vec<CombatAction>,
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum TeamBattleError {
     InvalidRoster(String),
@@ -193,6 +200,7 @@ pub struct TeamBattleSession {
     current_config: CombatConfig,
     current_state: MatchState,
     current_hash: u64,
+    replay_rounds: Vec<TeamReplayRound>,
     finished: Option<TeamMatchFinished>,
 }
 
@@ -222,6 +230,11 @@ impl TeamBattleSession {
         let round_seed = derive_round_seed(seed, round_number);
         let initial = start_match(round_seed, &current_config)?;
 
+        let replay_rounds = vec![TeamReplayRound {
+            seed: round_seed,
+            config: current_config.clone(),
+            actions: Vec::new(),
+        }];
         let session = Self {
             mode,
             base_seed: seed,
@@ -233,6 +246,7 @@ impl TeamBattleSession {
             current_config,
             current_state: initial.next_state.clone(),
             current_hash: initial.state_hash,
+            replay_rounds,
             finished: None,
         };
         let output = TeamTurnOutput {
@@ -284,6 +298,11 @@ impl TeamBattleSession {
     }
 
     #[must_use]
+    pub fn replay_rounds(&self) -> &[TeamReplayRound] {
+        &self.replay_rounds
+    }
+
+    #[must_use]
     pub fn choose_timeout_action(&self) -> CombatAction {
         choose_ai_action(&self.current_state, &self.current_config)
     }
@@ -312,6 +331,9 @@ impl TeamBattleSession {
             .any(|env| matches!(env.event, BattleEvent::SwapRejected { .. }));
         if !rejected {
             self.total_turns = self.total_turns.saturating_add(1);
+            if let Some(round) = self.replay_rounds.last_mut() {
+                round.actions.push(action);
+            }
         }
 
         self.current_state = resolution.next_state;
@@ -361,6 +383,11 @@ impl TeamBattleSession {
                         self.current_config = next_cfg;
                         self.current_state = next_initial.next_state;
                         self.current_hash = next_initial.state_hash;
+                        self.replay_rounds.push(TeamReplayRound {
+                            seed: round_seed,
+                            config: self.current_config.clone(),
+                            actions: Vec::new(),
+                        });
                         events.extend(next_initial.events);
                     } else {
                         let mapped_reason = match reason {
@@ -413,6 +440,11 @@ impl TeamBattleSession {
                             self.current_config = next_cfg;
                             self.current_state = next_initial.next_state;
                             self.current_hash = next_initial.state_hash;
+                            self.replay_rounds.push(TeamReplayRound {
+                                seed: round_seed,
+                                config: self.current_config.clone(),
+                                actions: Vec::new(),
+                            });
                             events.extend(next_initial.events);
                         }
                         (true, false) => {

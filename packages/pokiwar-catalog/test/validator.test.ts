@@ -152,4 +152,88 @@ describe('pokiwar-catalog validator', () => {
     expect(result.errors.some((err) => err.includes('weights must sum to 1000'))).toBe(true);
     expect(result.errors.some((err) => err.includes('levels[0].exp_to_next'))).toBe(true);
   });
+
+  it('supports standalone fixed_legendary S/Mega bosses and rejects invalid fixed_legendary shapes', async () => {
+    const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
+    bundle.petsFile.pets.push({
+      id: 'boss_r1_raijin',
+      name: 'Raijinken',
+      element: 'metal',
+      tier: 's',
+      evolution_line: 'boss_r1_raijin_line',
+      evolves_from: null,
+      rig_archetype: 'walker',
+      vfx_profile: 'vfx_boss_raijinken_thunder_cleave',
+      fixed_legendary: true,
+      max_hp: 1620,
+      atk: 78,
+      def: 46,
+      speed: 106,
+      max_shield: 520,
+      max_mana: 100,
+      max_rage: 100,
+      max_elemental_charge: 100,
+    });
+    bundle.skillsFile.passives.push({
+      id: 'boss_raijin_passive',
+      name: 'Lôi Giáp',
+      element: 'metal',
+      description: 'Tăng 15% sát thương Kim.',
+      effect: { type: 'elemental_mastery', bonus_pm: 150 },
+    });
+    bundle.skillsFile.rage_skills.push({
+      id: 'boss_raijin_rage',
+      name: 'Lôi Trảm',
+      element: 'metal',
+      description: 'Đòn nộ hệ Kim.',
+      rage_cost: 100,
+      ends_turn: true,
+      effect: { type: 'power_strike', base: 120, self_status: null, target_status: null },
+    });
+    bundle.cardsFile.cards.push({
+      id: 'raijinken_thunder_decree',
+      name: 'Thiên Lôi Phán Quyết',
+      element: 'metal',
+      pet_tier: 's',
+      description: 'Tuyệt kỹ Boss Raijinken.',
+      cost: { mana: 35, rage: 0, elemental_charge: 10 },
+      cooldown: 3,
+      ends_turn: true,
+      effect: { type: 'power_strike', base: 140, self_status: null, target_status: null },
+    });
+    bundle.loadoutsFile.loadouts.push({
+      pet_id: 'boss_r1_raijin',
+      element: 'metal',
+      passive_id: 'boss_raijin_passive',
+      rage_skill_id: 'boss_raijin_rage',
+      ultimate_card_id: 'raijinken_thunder_decree',
+    });
+
+    const validBoss = validateCatalog(bundle);
+    expect(validBoss).toEqual({ valid: true, errors: [] });
+
+    // Reject basic tier, non-null evolves_from, and shared evolution_line for fixed_legendary
+    const invalid = cloneBundle(bundle);
+    const boss = invalid.petsFile.pets.find((p) => p.id === 'boss_r1_raijin')!;
+    boss.tier = 'basic';
+    boss.evolves_from = 'earth_thach_long_01';
+    const invalidRes = validateCatalog(invalid);
+    expect(invalidRes.valid).toBe(false);
+    expect(
+      invalidRes.errors.some((err) => err.includes('Fixed-legendary pet "boss_r1_raijin" must have tier')),
+    ).toBe(true);
+    expect(
+      invalidRes.errors.some((err) => err.includes('Fixed-legendary pet "boss_r1_raijin" must have evolves_from === null')),
+    ).toBe(true);
+
+    const sharedLine = cloneBundle(bundle);
+    const sharedBoss = sharedLine.petsFile.pets.find((p) => p.id === 'boss_r1_raijin')!;
+    sharedBoss.element = 'earth';
+    sharedBoss.evolution_line = 'thach_long_line';
+    const sharedLineRes = validateCatalog(sharedLine);
+    expect(sharedLineRes.valid).toBe(false);
+    expect(
+      sharedLineRes.errors.some((err) => err.includes('Fixed-legendary line "thach_long_line"')),
+    ).toBe(true);
+  });
 });
