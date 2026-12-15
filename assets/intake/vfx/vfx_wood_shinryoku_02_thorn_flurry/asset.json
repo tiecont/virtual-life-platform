@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Kinh Cức Loạn Quyền — Thorn Flurry VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "plant_flora",
+    "delivery": "thorn_flurry",
+    "board_style": "thorn_bloom",
+    "primary_color": "#3FE87F",
+    "secondary_color": "#FFA940",
+    "backdrop_tint": "#0b2416",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_shinryoku_02_thorn_flurry/primary.png",
+      "sha256": "7f715e0b197db7fb9be13b109b98a12eab75c803646440a533113c5757aa6e5e",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_shinryoku_02_thorn_flurry/impact.png",
+      "sha256": "ff38beed7cb53d5b7771d5e9d824d58e8ec004da56b7dae00e3f7f01e8034392",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_shinryoku_02_thorn_flurry/board_rune.png",
+      "sha256": "744431729136a19b705acd402fb9217887d6519fede8e7d2a936ee6bc184e1ed",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-46675839",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_shinryoku_02_thorn_flurry/v1.0.0-46675839/",
+    "last_published_at": "2026-12-15T16:32:11.770Z"
+  }
+}

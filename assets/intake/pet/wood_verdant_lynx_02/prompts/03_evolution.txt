@@ -1,0 +1,3 @@
+Image-to-Image evolution pass from wood_verdant_lynx_02 (Shinryoku, common_2) to wood_verdant_lynx_03 (Morikami, common_3).
+Preserve exact white fur, sapphire eye hue, amber-gold accents, and emerald leaf-crest motif while elevating to a sovereign forest guardian stance facing RIGHT with twin golden crest horns, ornate golden gauntlets, cloud-scroll shoulder pauldrons, and swirling emerald wind energy around both fists.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings.

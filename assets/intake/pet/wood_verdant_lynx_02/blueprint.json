@@ -1,0 +1,206 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_verdant_lynx_02",
+    "name": "Shinryoku",
+    "element": "wood",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_2",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Võ sĩ linh miêu rừng xanh đứng hai chân thế quyền, lông trắng giáp vai lá xanh xòe lưng, hai cánh tay bọc băng giáp vàng cam, mắt xanh lam sắc bén, đuôi lá xòe dày."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa từ Konoha hoặc thu thập mảnh tại Chiến Dịch Mộc."
+    },
+    "evolution": {
+      "next_pet_id": "wood_verdant_lynx_03",
+      "min_level": 35,
+      "stone_cost": 50
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1440,
+      "atk": 73,
+      "def": 41,
+      "speed": 113,
+      "max_shield": 480,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_verdant_lynx_02/concept_raw.jpg",
+      "sha256": "72b924d0162b3f56ac0653160c48139bc8563065e23bd4815c6c1c2f84dde5ec",
+      "updated_at": "2026-12-15T16:28:19Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_verdant_lynx_02/core_body_raw.png",
+      "sha256": "c9485b6884c7e33e3307428e48045eaadb8507066713556ffeba6f70f6726ebc",
+      "updated_at": "2026-12-15T16:28:19Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/wood_verdant_lynx_02/back_aura_raw.png",
+        "sha256": "f5a272862970d5755e14dcc93fad0e409502db91d5047bd89a381b278e02b113",
+        "updated_at": "2026-12-15T16:28:19Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 14
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_verdant_lynx_02/rig/4e4c1d682e013750d39db82b6bb5db77da35feb8c757450550e258fdb7cfd910/pet-rig.json",
+        "sha256": "4e4c1d682e013750d39db82b6bb5db77da35feb8c757450550e258fdb7cfd910"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_verdant_lynx_02/rig/187c52f4261a54bfce9c7f2b5ab756fd314c636518bf950c62752cf2653c6c8c/parts/back_aura.png",
+          "sha256": "187c52f4261a54bfce9c7f2b5ab756fd314c636518bf950c62752cf2653c6c8c"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_verdant_lynx_02/rig/e1d14ad703e24e132ca78e7409ece9f927193b5751e33ce8f7f249395800fc3f/parts/tail.png",
+          "sha256": "e1d14ad703e24e132ca78e7409ece9f927193b5751e33ce8f7f249395800fc3f"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_verdant_lynx_02/rig/ef90dfbae43505bf56c503882f0d80c981381350c3e6e421145311ec4251c77c/parts/body.png",
+          "sha256": "ef90dfbae43505bf56c503882f0d80c981381350c3e6e421145311ec4251c77c"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_verdant_lynx_02/rig/984ba7ee6f7ac146b4e22866d8d77826ba8bdd4be96a05d6c0a1f77e4205ac42/parts/head.png",
+          "sha256": "984ba7ee6f7ac146b4e22866d8d77826ba8bdd4be96a05d6c0a1f77e4205ac42"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_verdant_lynx_02/rig/b88d1c99ef2070833bd0724ba457b59b51a3a90bc9e59e3e382ddd74388830f9/parts/eyes_closed.png",
+          "sha256": "b88d1c99ef2070833bd0724ba457b59b51a3a90bc9e59e3e382ddd74388830f9"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_verdant_lynx_02/rig/162d66ffb1cd700955c59368a6dfa87ec012cc079fdb3130cd6c931339860783/parts/front_fx.png",
+          "sha256": "162d66ffb1cd700955c59368a6dfa87ec012cc079fdb3130cd6c931339860783"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_shinryoku_02_thorn_flurry"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_pounce_claw",
+      "impact_vfx": "vfx_wood_shinryoku_02_thorn_flurry",
+      "hit_stop_ms": 75,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#5CF28E",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_blade_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "plant_flora"
+  },
+  "skill_cards": [
+    {
+      "id": "shinryoku_thorn_flurry",
+      "name": "Kinh Cức Loạn Quyền",
+      "type": "active_card",
+      "rarity": "S",
+      "card_art": {
+        "r2_key": "intake/pet/wood_verdant_lynx_02/cards/shinryoku_thorn_flurry_art.png",
+        "sha256": "b935f1f6df9dea13306a092667089e51e48a0e4e46c34866175a3edb422f4e81",
+        "updated_at": "2026-12-15T16:28:19Z"
+      },
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Thẻ Ultimate của Shinryoku: tung liên hoàn kinh cức quyền và gây Trúng Độc 32‰ trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "mana",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_wood_shinryoku_02_thorn_flurry",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.26 + speed * 0.2",
+          "vfx": "vfx_wood_shinryoku_02_thorn_flurry",
+          "hit_stop_ms": 95,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_shinryoku_02_thorn_flurry",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-02198708",
+    "last_published_r2_prefix": "bundles/pet/wood_verdant_lynx_02/v1.0.0-02198708/",
+    "last_published_at": "2026-12-15T16:32:35.142Z"
+  }
+}

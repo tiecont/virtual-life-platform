@@ -1,0 +1,10 @@
+2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart with ultra-fine facial lines and bold graphic outer contours, crisp 4-color hyper-saturated cel/vector flat color blocking with hard-edged cel-cut shadows and crisp vector leaf veins (clean graphic shapes, zero muddy airbrushing, strictly no 3D render, no plastic/clay texture, no painterly oil). Entire silhouette completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid background for lossless AI alpha matting.
+
+Subject: Tiểu linh miêu lá xanh lông trắng bốn chân nhỏ (Konoha), tai dài nhọn chóp vàng cam, mào lá xanh lục nhiều tầng trên trán, đôi mắt xanh sapphire to tròn long lanh, đốm vàng cam nhỏ dưới má, đuôi mầm lá kép nhỏ phía sau.
+
+Element & Palette (Mộc): emerald green, lime highlight, crisp ivory white fur, warm amber-orange accents, sapphire blue eyes.
+Entity Archetype (beast_mythic): mythic creature anatomy, compact quadruped lynx-fox spirit.
+Motion Rig Posture (grounded_small): nimble low-slung stance on four paws, head tilted alertly forward.
+Composition & Camera Geometry (asymmetric_dynamic): 3/4 view facing RIGHT.
+Tier Design Budget (common_1): compact starter creature, clean vector gradients, expressive eyes.
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no floor, no cast shadow, no text, no UI border, no cropped limbs, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant halo ring behind back.

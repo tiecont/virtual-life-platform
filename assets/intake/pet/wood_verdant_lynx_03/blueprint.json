@@ -1,0 +1,202 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_verdant_lynx_03",
+    "name": "Morikami",
+    "element": "wood",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_3",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Thú thần rừng cổ đại hai chân uy nghi, bờm lông trắng viền giáp vàng hoa văn mây, sừng vàng đôi kẹp mào lá xanh, hộ uyển vàng hai tay cuộn gió lục bảo, đuôi rậm xanh ngọc bích."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.04,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa tối thượng từ Shinryoku tại Chiến Dịch Mộc."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1650,
+      "atk": 84,
+      "def": 48,
+      "speed": 119,
+      "max_shield": 535,
+      "crit_rate": 0.18
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_verdant_lynx_03/concept_raw.png",
+      "sha256": "829664f9a2f601b454fdf8fb20081fd80a9563964047b84f09d91108d027727e",
+      "updated_at": "2026-12-15T16:28:19Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_verdant_lynx_03/core_body_raw.png",
+      "sha256": "4be17ff16825b1bc8e2ebd449f5c7e6792b1a7313c2b2844758ef2a8273b52f5",
+      "updated_at": "2026-12-15T16:28:19Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/wood_verdant_lynx_03/back_aura_raw.png",
+        "sha256": "fed25e71680bd01dc1a06ac989d30a244271e0caf2494f97eebcd220eb83c066",
+        "updated_at": "2026-12-15T16:28:19Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 18
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_verdant_lynx_03/rig/586c2536414383db9e5577bae7bb83eb35dcfa9b8c66cc3818a26e6658d4012a/pet-rig.json",
+        "sha256": "586c2536414383db9e5577bae7bb83eb35dcfa9b8c66cc3818a26e6658d4012a"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_verdant_lynx_03/rig/fae6b536dd763507fe4253df125a1b459c1ea5b41844cf58b3f9b845b46c1809/parts/back_aura.png",
+          "sha256": "fae6b536dd763507fe4253df125a1b459c1ea5b41844cf58b3f9b845b46c1809"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_verdant_lynx_03/rig/0a5457183d2ed5ed72810cc9a7a9c227a15dd4a9ffafddaf6fa77b0eadb401ff/parts/tail.png",
+          "sha256": "0a5457183d2ed5ed72810cc9a7a9c227a15dd4a9ffafddaf6fa77b0eadb401ff"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_verdant_lynx_03/rig/478b00459741e91904d0821854a9addb5f3d6e4f0303ef5291b4311ab106f221/parts/body.png",
+          "sha256": "478b00459741e91904d0821854a9addb5f3d6e4f0303ef5291b4311ab106f221"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_verdant_lynx_03/rig/0d75afebab65a53cdb8c29fcdc325a6bc22dd89c5bed317a478184b5588d1c5f/parts/head.png",
+          "sha256": "0d75afebab65a53cdb8c29fcdc325a6bc22dd89c5bed317a478184b5588d1c5f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_verdant_lynx_03/rig/9d4b11775e9f7c1dfa799db4a6ff884dbe50aa8c28f5b1c9dff93f572d6b7f7e/parts/eyes_closed.png",
+          "sha256": "9d4b11775e9f7c1dfa799db4a6ff884dbe50aa8c28f5b1c9dff93f572d6b7f7e"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_verdant_lynx_03/rig/6dd78dcf6f0a4b0a2ef7ea2d2292e02cd28ebf69a78dd486e9657e45be479041/parts/front_fx.png",
+          "sha256": "6dd78dcf6f0a4b0a2ef7ea2d2292e02cd28ebf69a78dd486e9657e45be479041"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_morikami_03_worldtree_storm"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_pounce_claw",
+      "impact_vfx": "vfx_wood_morikami_03_worldtree_storm",
+      "hit_stop_ms": 75,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#5CF28E",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_blade_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "plant_flora"
+  },
+  "skill_cards": [
+    {
+      "id": "morikami_worldtree_storm",
+      "name": "Thế Giới Thụ Cuồng Phong",
+      "type": "active_card",
+      "rarity": "mega",
+      "card_art": {
+        "r2_key": "intake/pet/wood_verdant_lynx_03/cards/morikami_worldtree_storm_art.png",
+        "sha256": "2e3a81ba38f2d8ff5ba7817986fb299fdd0d49674c4a21a8de36d5d2c77e7240",
+        "updated_at": "2026-12-15T16:28:19Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Thẻ Ultimate của Morikami: kích nổ ngọc Ngũ Hành triệu hồi cuồng phong Thế Giới Thụ và gây Trúng Độc 30‰ trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 4
+          },
+          "board_vfx": "vfx_wood_morikami_03_worldtree_storm",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 0.84 + COUNT_GEMS('elemental') * 15",
+          "vfx": "vfx_wood_morikami_03_worldtree_storm",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_morikami_03_worldtree_storm",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-51d6a24d",
+    "last_published_r2_prefix": "bundles/pet/wood_verdant_lynx_03/v1.0.0-51d6a24d/",
+    "last_published_at": "2026-12-15T16:32:49.020Z"
+  }
+}
