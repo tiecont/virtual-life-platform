@@ -94,6 +94,8 @@ describe('cue filters', () => {
     expect(arena.pieces.alpha).toBeCloseTo(0.08, 2)
     expect(arena.dramaticOverlay.context.instructions.length).toBeGreaterThan(0)
 
+    const hitFlashSpy = vi.spyOn(arena.rigs.opponent, 'setHitFlash')
+    const shakeSpy = vi.spyOn(arena, 'shake')
     const impactCue = cues.play(
       {
         type: 'damage_impact', actor: 'player', target: 'opponent', raw_damage: 300, mitigated_damage: 300,
@@ -106,6 +108,11 @@ describe('cue filters', () => {
     await vi.runAllTimersAsync()
     await impactCue
     expect(arena.pieces.alpha).toBe(1)
+    expect(shakeSpy).toHaveBeenCalled()
+    expect(arena.world.x).toBe(0)
+    expect(arena.world.y).toBe(0)
+    expect(hitFlashSpy).toHaveBeenCalledWith(expect.any(Number))
+    expect(arena.rigs.opponent.hitFlash.alpha).toBe(0)
 
     const victorySpy = vi.spyOn(arena.rigs.player, 'applyPose')
     const endCue = cues.play({ type: 'match_ended', winner: 'player', reason: 'knockout', turn_number: 5 }, [], p)

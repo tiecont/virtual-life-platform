@@ -514,9 +514,11 @@ export class Cues {
     }
 
     try {
+      const hoverWindup = rig.spec.motionRig === 'floating_hover' || rig.spec.rig_archetype === 'flyer'
       await animate(p.ms(beat.windup_ms), (q) => {
         pet.x = home - direction * 12 * q
-        pet.scale.set(1 + q * 0.1, 1 - q * 0.12)
+        pet.y = hoverWindup ? PET_Y - 10 * q : PET_Y
+        pet.scale.set(1 + (hoverWindup ? -0.04 : 0.1) * q, 1 + (hoverWindup ? 0.08 : -0.12) * q)
         rig.applyPose(event.action_kind === 'sword_strike' ? 'attack' : 'cast', q * 0.25)
         this.arena.pieces.alpha = startBoardAlpha + (targetBoardAlpha - startBoardAlpha) * q
         if (isUltimate) {
@@ -653,6 +655,7 @@ export class Cues {
             const elapsed = q * vfxDuration
             if (elapsed >= shaderDuration) release()
             const flare = Math.max(0, 1 - elapsed / Math.max(1, impact.hit_flash_ms))
+            targetRig.setHitFlash(flare)
             drawElementImpact(flash, this.attackElement, q, flare, style.primaryColor, origin.x - point.x, origin.y - point.y + 6, style)
             if (impactSprite && impactTex) {
               const fit = (event.hit_stop_tier === 'heavy' ? 240 : 175) / Math.max(1, impactTex.width, impactTex.height)
@@ -662,7 +665,7 @@ export class Cues {
             }
           })),
         animate(p.ms(impact.screen_shake_ms), (q) => {
-          this.arena.world.x = Math.sin(q * 33) * amplitude * (1 - q)
+          this.arena.shake(amplitude, q)
           target.x = targetHome + recoil * Math.sin(q * Math.PI) * (5 + amplitude * 0.6)
           targetRig.applyPose('hit', q)
         }),
@@ -684,6 +687,8 @@ export class Cues {
       targetRig.resetAfterTurn()
     } finally {
       this.arena.frozen = false
+      this.arena.shake(0, 1)
+      this.arena.rigs[event.target].setHitFlash(0)
       this.clearDramaticScene()
       flash.destroy()
       impactSprite?.destroy()

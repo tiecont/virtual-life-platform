@@ -62,24 +62,34 @@ export function stepPetRigPhysics(dt: number, state: PetRigPhysics, pose: PetPos
 export function layerMotion(state: PetRigPhysics, layer: RigLayer) {
   const { role, physicsWeight: weight } = layer;
   const faint = state.pose === 'faint';
+  const hit = state.pose === 'hit';
   const breath = faint ? 0 : Math.sin(state.time * 2.7);
+  const headBreath = faint ? 0 : Math.sin(state.time * 2.7 - 0.55);
+  const flapPhase = state.time * (state.pose === 'cast' ? 14 : 8);
   const flap = !faint && (role === 'wing_l' || role === 'wing_r')
-    ? Math.sin(state.time * (state.pose === 'cast' ? 14 : 8)) * (role === 'wing_l' ? -1 : 1) * 0.23
+    ? Math.sin(flapPhase + (role === 'wing_r' ? 0.35 : 0)) * (role === 'wing_l' ? -1 : 1) * 0.23
     : 0;
-  const tail = !faint && role === 'tail' ? Math.sin(state.time * 4.5 - 1) * 0.15 : 0;
+  const tail = !faint && role === 'tail' ? Math.sin(state.time * 4.5 - 1.1) * 0.16 : 0;
+  const headNod = !faint && (role === 'head' || role === 'eyes_closed')
+    ? Math.sin(state.time * 2.7 - 0.85) * 0.045
+    : 0;
   const aura = !faint && role === 'back_aura' ? Math.sin(state.time * 3.3) * 6 : 0;
+  const frontFxBob = !faint && role === 'front_fx' ? Math.sin(state.time * 3.9 - 0.9) * 4 : 0;
+  const frontFxSway = !faint && role === 'front_fx' ? Math.cos(state.time * 2.6 - 0.4) * 0.09 : 0;
   const sway = state.sway.position;
   const leans = role === 'head' || role === 'eyes_closed';
-  const blinks = state.time % 4.1 > 3.93;
+  const blinks = !faint && !hit && (state.time % 3.8 > 3.63);
+  const yWave = role === 'head' || role === 'eyes_closed' ? headBreath : breath;
   return {
     x: layer.offset.x + (layer.swayAxis === 'x' ? sway * weight * 12 : 0),
-    y: layer.offset.y + (state.lift.position * 15 + breath * 2) * weight +
-      (layer.swayAxis === 'y' ? (aura + sway * 8) * weight : 0),
-    rotation: (flap + tail + (leans ? state.lean.position * 0.26 : 0) +
+    y: layer.offset.y + (state.lift.position * 15 + yWave * 2) * weight +
+      (layer.swayAxis === 'y' ? (aura + sway * 8) * weight : 0) +
+      frontFxBob * weight,
+    rotation: (flap + tail + headNod + frontFxSway + (leans ? state.lean.position * 0.26 : 0) +
       (layer.swayAxis === 'rotation' ? sway * 0.26 : 0)) * weight,
     scaleX: layer.scale,
     scaleY: layer.scale * (role === 'body' ? 1 + breath * weight * 0.02 : 1),
-    alpha: role === 'back_aura' ? 0.72 + breath * 0.15 : 1,
-    visible: layer.visible && (role !== 'eyes_closed' || faint || blinks),
+    alpha: role === 'back_aura' ? 0.72 + breath * 0.15 : role === 'front_fx' ? 0.88 + Math.sin(state.time * 4.2) * 0.12 : 1,
+    visible: layer.visible && (role !== 'eyes_closed' || faint || hit || blinks),
   };
 }

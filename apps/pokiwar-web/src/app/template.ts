@@ -27,7 +27,16 @@ export interface AppDomRefs {
   pvpForfeitBtn: HTMLButtonElement
   backHubBtn: HTMLButtonElement
   resultHubBtn: HTMLButtonElement
+  resultWatchReplayBtn: HTMLButtonElement
+  resultCopyReplayBtn: HTMLButtonElement
   sandboxBar: HTMLElement
+  replayBar: HTMLElement
+  replayProgressEl: HTMLElement
+  replayToggleBtn: HTMLButtonElement
+  replayStepBtn: HTMLButtonElement
+  replaySpeedBtn: HTMLButtonElement
+  replayCopyBtn: HTMLButtonElement
+  replayExitBtn: HTMLButtonElement
   sandboxPlayerSelect: HTMLSelectElement
   sandboxOpponentSelect: HTMLSelectElement
   swapSidesBtn: HTMLButtonElement
@@ -111,6 +120,16 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
         <button type="button" data-swap-sides="true">Đổi bên (Trái ↔ Phải)</button>
         <button type="button" class="sandbox-btn-accent" data-refill-resources="true" hidden>Nạp đầy Nộ/Mana</button>
       </section>
+      <section class="replay-bar" data-replay-bar hidden>
+        <span class="replay-meta" data-replay-progress>Hiệp 1/1 · Bước 0/0</span>
+        <div class="replay-controls">
+          <button type="button" data-replay-toggle="true">Tạm dừng</button>
+          <button type="button" data-replay-step="true">Bước tiếp</button>
+          <button type="button" data-replay-speed="true">Tốc độ: 1x</button>
+          <button type="button" data-replay-copy="true">Sao chép link</button>
+          <button type="button" data-replay-exit="true">Về Sảnh</button>
+        </div>
+      </section>
       <div class="stage">
         <h1>Đấu trường Ngũ Hành</h1>
         <div class="canvas" aria-hidden="true"></div>
@@ -130,6 +149,8 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
           <strong></strong>
           <small></small>
           <div class="result-actions">
+            <button type="button" data-result-watch-replay="true" hidden>Xem Replay</button>
+            <button type="button" data-result-copy-replay="true" hidden>Sao chép link</button>
             <button type="button" class="btn-primary" data-result-hub="true">Quay về Sảnh</button>
           </div>
         </div>
@@ -198,7 +219,16 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
     pvpForfeitBtn: root.querySelector<HTMLButtonElement>('[data-pvp-forfeit]')!,
     backHubBtn: root.querySelector<HTMLButtonElement>('[data-back-hub]')!,
     resultHubBtn: root.querySelector<HTMLButtonElement>('[data-result-hub]')!,
+    resultWatchReplayBtn: root.querySelector<HTMLButtonElement>('[data-result-watch-replay]')!,
+    resultCopyReplayBtn: root.querySelector<HTMLButtonElement>('[data-result-copy-replay]')!,
     sandboxBar: root.querySelector<HTMLElement>('[data-sandbox-bar]')!,
+    replayBar: root.querySelector<HTMLElement>('[data-replay-bar]')!,
+    replayProgressEl: root.querySelector<HTMLElement>('[data-replay-progress]')!,
+    replayToggleBtn: root.querySelector<HTMLButtonElement>('[data-replay-toggle]')!,
+    replayStepBtn: root.querySelector<HTMLButtonElement>('[data-replay-step]')!,
+    replaySpeedBtn: root.querySelector<HTMLButtonElement>('[data-replay-speed]')!,
+    replayCopyBtn: root.querySelector<HTMLButtonElement>('[data-replay-copy]')!,
+    replayExitBtn: root.querySelector<HTMLButtonElement>('[data-replay-exit]')!,
     sandboxPlayerSelect: root.querySelector<HTMLSelectElement>('[data-select-pet="player"]')!,
     sandboxOpponentSelect: root.querySelector<HTMLSelectElement>('[data-select-pet="opponent"]')!,
     swapSidesBtn: root.querySelector<HTMLButtonElement>('[data-swap-sides]')!,
