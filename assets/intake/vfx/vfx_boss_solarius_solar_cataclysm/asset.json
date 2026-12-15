@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Nhật Viêm Thánh Phán — Solarius Solar Cataclysm VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "pure_energy",
+    "delivery": "solar_cataclysm",
+    "board_style": "solar_corona",
+    "primary_color": "#FF6B35",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#2e1008",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_boss_solarius_solar_cataclysm/primary.png",
+      "sha256": "7563118614d25c9b7f7ca687977b041cba1eef665cce9747fbe13a0eb9c4b6e8",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_solarius_solar_cataclysm/impact.png",
+      "sha256": "65f751755871e61be6cd5aefbe982b67b4f08f0dc27f12035bdfc15e82b2efb8",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_solarius_solar_cataclysm/board_rune.png",
+      "sha256": "c93ae5e3e6f718e8edae9eb2896e2a9591d03286460ec2d23a86c5ba2c7f9f34",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-df6383f5",
+    "last_published_r2_prefix": "bundles/vfx/vfx_boss_solarius_solar_cataclysm/v1.0.0-df6383f5/",
+    "last_published_at": "2026-12-15T16:45:02.865Z"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Ambient Loopable World Map BGM",
+  "metadata": {
+    "slot": "bgm_map",
+    "target_lufs": -14,
+    "loop": true
+  },
+  "files": [
+    {
+      "r2_key": "intake/audio/bgm_map/bgm_map.wav",
+      "sha256": "3fe10f77dd93744f91571e60ea3e6f61809bdc61b5da93918c0bfe336066bb57",
+      "runtime_path": "bgm_map.ogg"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "audio",
+    "current_bundle_version": "v1.0.0-5f8f3c33",
+    "last_published_r2_prefix": "bundles/audio/bgm_map/v1.0.0-5f8f3c33/",
+    "last_published_at": "2026-12-15T16:45:12.493Z"
+  }
+}

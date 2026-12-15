@@ -1,0 +1,30 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Đảo Ngũ Hành Khởi Nguyên — Starter Isle Arena",
+  "metadata": {
+    "arena_id": "region_1",
+    "region_id": "region_1",
+    "mood": "battle",
+    "backdrop_tint": "#0B0A18"
+  },
+  "files": [
+    {
+      "r2_key": "intake/arena/region_1/backdrop.png",
+      "sha256": "d3d3e7fea2d9189ecc0ef2d43dba2447521dce63b23d3339e58bd520cb6158fb",
+      "runtime_path": "backdrop.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "arena",
+    "current_bundle_version": "v1.0.0-798754eb",
+    "last_published_r2_prefix": "bundles/arena/region_1/v1.0.0-798754eb/",
+    "last_published_at": "2026-12-15T16:45:45.103Z"
+  }
+}

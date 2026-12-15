@@ -1,0 +1,221 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "boss_r3_ignisrex",
+    "name": "Solarius",
+    "element": "fire",
+    "tier": "mega",
+    "progression_type": "fixed_legendary",
+    "design_axes": {
+      "element": "fire",
+      "tier": "mega",
+      "material": "pure_energy",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "ancient_divine",
+      "has_wings": true,
+      "seed": "Phượng hoàng thái dương lửa đỏ cam, mào vàng khảm ngọc lam, đôi cánh kiếm hoàng kim xòe nhiều tầng và dải lửa đuôi rực cháy."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1.08,
+    "acquisition": {
+      "methods": [
+        "region_boss_encounter",
+        "guardian_trial"
+      ],
+      "album_hint": "Chạm trán và chinh phục Boss Vùng tại Chiến Dịch Pokiwar."
+    },
+    "evolution": null,
+    "fixed_upgrade": {
+      "max_stars": 5,
+      "breakthrough_levels": [
+        25,
+        45,
+        65
+      ],
+      "aura_vfx_by_star": {
+        "3": "vfx_boss_solarius_solar_cataclysm",
+        "5": "vfx_boss_solarius_solar_cataclysm"
+      }
+    },
+    "base_stats": {
+      "hp": 1960,
+      "atk": 96,
+      "def": 52,
+      "speed": 120,
+      "max_shield": 610,
+      "crit_rate": 0.2
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/boss_r3_ignisrex/concept_raw.png",
+      "sha256": "5306ddac60d2fddf18b4753c43ab8e407b5794833cd1836ac787d098a714365e",
+      "updated_at": "2026-12-15T16:40:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/boss_r3_ignisrex/core_body_raw.png",
+      "sha256": "d5c4b4df806c28ccff5285c3e58d36a957fd583e1e5bc5c969ce6aec5b8fa06e",
+      "updated_at": "2026-12-15T16:40:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/boss_r3_ignisrex/back_aura_raw.png",
+        "sha256": "fa19b688b9367174e539e7396fd0d04dcb7544b0005b911c7a031298f0382638",
+        "updated_at": "2026-12-15T16:40:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 20
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/boss_r3_ignisrex/rig/64ba6f9851a0d5c0cf38262fba79524fa1a168d5ef3c715648e0e4dd34ebbccd/pet-rig.json",
+        "sha256": "64ba6f9851a0d5c0cf38262fba79524fa1a168d5ef3c715648e0e4dd34ebbccd"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/b47f84918c9dfcad0d6947e042905041580f7ccac1a72ad50cb6fac7175afc7f/parts/back_aura.png",
+          "sha256": "b47f84918c9dfcad0d6947e042905041580f7ccac1a72ad50cb6fac7175afc7f"
+        },
+        "tail": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/a844cc77eaf15c6a2e26ce4be4179654320f86bab4f64b91241563fecb0b2cc4/parts/tail.png",
+          "sha256": "a844cc77eaf15c6a2e26ce4be4179654320f86bab4f64b91241563fecb0b2cc4"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/e990c2bb651ae9d06b189cca9eaa299d2623a808517dcfd12fa5874497ec67f9/parts/wing_l.png",
+          "sha256": "e990c2bb651ae9d06b189cca9eaa299d2623a808517dcfd12fa5874497ec67f9"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/64272a6349597f3e29c8eb5715fa7acc5b0443bcfc80613cc04e8d623a7f0a18/parts/wing_r.png",
+          "sha256": "64272a6349597f3e29c8eb5715fa7acc5b0443bcfc80613cc04e8d623a7f0a18"
+        },
+        "body": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/4697e8e226458edae9354572a3f785cd0bbdf58dcce103d80c0b3d52507af66b/parts/body.png",
+          "sha256": "4697e8e226458edae9354572a3f785cd0bbdf58dcce103d80c0b3d52507af66b"
+        },
+        "head": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/8e0deb2fd1fa8d18f788a3a8e24d52f1d7698945258d8788ee1eda776cc6dafb/parts/head.png",
+          "sha256": "8e0deb2fd1fa8d18f788a3a8e24d52f1d7698945258d8788ee1eda776cc6dafb"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/0503ffc6877eeff867e2170f001dfd36e2e563df257a5b4b548402fcd0964f55/parts/eyes_closed.png",
+          "sha256": "0503ffc6877eeff867e2170f001dfd36e2e563df257a5b4b548402fcd0964f55"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/boss_r3_ignisrex/rig/5ee94aa2f8d027b60f239ff92f1e829750472c503dacb5f51b9fee4c829aab2a/parts/front_fx.png",
+          "sha256": "5ee94aa2f8d027b60f239ff92f1e829750472c503dacb5f51b9fee4c829aab2a"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_boss_solarius_solar_cataclysm"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_bolt",
+      "impact_vfx": "vfx_boss_solarius_solar_cataclysm",
+      "hit_stop_ms": 85,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF6B35",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "solarius_corona_judgement",
+      "name": "Nhật Viêm Thánh Phán",
+      "type": "active_card",
+      "rarity": "mega",
+      "card_art": {
+        "r2_key": "intake/pet/boss_r3_ignisrex/cards/solarius_corona_judgement_art.png",
+        "sha256": "282b6e5ed46cdf18833db1dd57643a771a98dbd6302cac47961b95bbe6e8cd7a",
+        "updated_at": "2026-12-15T16:40:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Thẻ Ultimate của Boss Solarius: kích nổ toàn bộ ngọc Ngũ Hành giáng cột hỏa diễm thái dương và Thiêu Đốt 35‰.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 680
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 4
+          },
+          "board_vfx": "vfx_boss_solarius_solar_cataclysm",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.15 + COUNT_GEMS('elemental') * 18",
+          "vfx": "vfx_boss_solarius_solar_cataclysm",
+          "hit_stop_ms": 125,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_boss_solarius_solar_cataclysm",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-869aeb21",
+    "last_published_r2_prefix": "bundles/pet/boss_r3_ignisrex/v1.0.0-869aeb21/",
+    "last_published_at": "2026-12-15T16:46:26.234Z"
+  }
+}
