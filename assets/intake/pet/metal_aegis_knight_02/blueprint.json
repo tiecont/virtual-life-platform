@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_aegis_knight_02",
+    "name": "Valduron",
+    "element": "metal",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_2",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "royal_celestial",
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Hiệp sĩ thiếu niên mắt đỏ, mũ lam hai sừng bạc và ngọc trán vàng cam, khăn choàng trắng tung bay, áo choàng xẻ tà xanh vàng, đuôi giáp vây vàng và kiếm bạc tỏa khí lam."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "evolution",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa từ Ferrik hoặc thu thập mảnh tại Pháo Đài Kim Thiết."
+    },
+    "evolution": {
+      "next_pet_id": "metal_aegis_knight_03",
+      "min_level": 35,
+      "stone_cost": 50
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1440,
+      "atk": 73,
+      "def": 44,
+      "speed": 107,
+      "max_shield": 490,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_aegis_knight_02/concept_raw.png",
+      "sha256": "eff58d63afcc9a25eb5c2c194857589bfd62003a1cb3f50882f2dacca8a3b845",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_aegis_knight_02/core_body_raw.png",
+      "sha256": "356c3eb4b76298ee4e2bbed3ca8bb1177a5b167d1547a568623156d1b1a5e532",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/metal_aegis_knight_02/back_aura_raw.png",
+        "sha256": "f36c726650cb8a1308dad42258bad395d16812912ba8b928ff97018c92bc5e37",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 14
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_aegis_knight_02/rig/bd1f388fad02b7eb8e5b945db2e0752013a3f5fcefd0ca8a6e930b4dd0b8c7e3/pet-rig.json",
+        "sha256": "bd1f388fad02b7eb8e5b945db2e0752013a3f5fcefd0ca8a6e930b4dd0b8c7e3"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_aegis_knight_02/rig/f36c726650cb8a1308dad42258bad395d16812912ba8b928ff97018c92bc5e37/parts/back_aura.png",
+          "sha256": "f36c726650cb8a1308dad42258bad395d16812912ba8b928ff97018c92bc5e37"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_aegis_knight_02/rig/ced83c86f04891db84d1bbf3c0af691cdabf95a8b0d14ce80e9ade3b4df23825/parts/tail.png",
+          "sha256": "ced83c86f04891db84d1bbf3c0af691cdabf95a8b0d14ce80e9ade3b4df23825"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_aegis_knight_02/rig/86efd5c50a963a97dd38404a1cafa6285e61ef13b9ec3dab32a16b84a9b65aab/parts/body.png",
+          "sha256": "86efd5c50a963a97dd38404a1cafa6285e61ef13b9ec3dab32a16b84a9b65aab"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_aegis_knight_02/rig/e09c7e28a30d0ecdbb60ba0445fbf47865f067956aa5c452aa94b1aa5b18b70f/parts/head.png",
+          "sha256": "e09c7e28a30d0ecdbb60ba0445fbf47865f067956aa5c452aa94b1aa5b18b70f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_aegis_knight_02/rig/603c6ca1e21262ae75b7de1e76eb2206103c2d3fc2a96cfb6e56c957e395a885/parts/eyes_closed.png",
+          "sha256": "603c6ca1e21262ae75b7de1e76eb2206103c2d3fc2a96cfb6e56c957e395a885"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_aegis_knight_02/rig/1a9b0e2d78dda72b2f4a960b24a242e9b2332d114b01364ffb54f11ed783ec53/parts/front_fx.png",
+          "sha256": "1a9b0e2d78dda72b2f4a960b24a242e9b2332d114b01364ffb54f11ed783ec53"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_valduron_02_aegis_cleave"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_valduron_02_aegis_cleave",
+      "hit_stop_ms": 85,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#5CE1FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "valduron_aegis_cleave",
+      "name": "Thánh Thuẫn Liệt Trảm",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/metal_aegis_knight_02/cards/valduron_aegis_cleave_art.png",
+        "sha256": "53cbf6e8fcf37f18af4bcc10aa415a2a4460de5ca9e4707cb446888763843405",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Thẻ Ultimate của Valduron: tung kiếm khí lam vàng chấn nát phòng tuyến và tăng 18% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 600
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.26",
+          "vfx": "vfx_metal_valduron_02_aegis_cleave",
+          "hit_stop_ms": 100,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_valduron_02_aegis_cleave",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-f214781d",
+    "last_published_r2_prefix": "bundles/pet/metal_aegis_knight_02/v1.0.0-f214781d/",
+    "last_published_at": "2026-12-15T16:02:54.998Z"
+  }
+}

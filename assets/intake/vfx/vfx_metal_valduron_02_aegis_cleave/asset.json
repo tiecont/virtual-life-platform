@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thánh Thuẫn Liệt Trảm — Aegis Cleave VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "aegis_cleave",
+    "board_style": "aegis_crest",
+    "primary_color": "#5CE1FF",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#0d1b36",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_valduron_02_aegis_cleave/primary.png",
+      "sha256": "343f5a4509dc59c1c103ba275387769403eb5b17c9a5ed223cea7e4c087bee5b",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_valduron_02_aegis_cleave/impact.png",
+      "sha256": "f39eaab30341b213ecbe597c35f66bdb563ad8ca280fa9ce351baef82248159a",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_valduron_02_aegis_cleave/board_rune.png",
+      "sha256": "fa3048939027b118886560fb2d9d49c114eae6987b3d2792b8f75febccaa72c0",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-55f3c4bd",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_valduron_02_aegis_cleave/v1.0.0-55f3c4bd/",
+    "last_published_at": "2026-12-15T16:02:27.479Z"
+  }
+}

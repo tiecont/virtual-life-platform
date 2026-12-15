@@ -1,0 +1,4 @@
+Image-to-Image evolution pass from metal_aegis_knight_02 (Valduron, common_2) to metal_aegis_knight_03 (Kaiserion, common_3).
+Preserve exact facial identity, crimson eyes, silver twin-horned cobalt helmet, gold forehead gem, and royal cobalt-silver-gold palette.
+Elevate into sovereign heavy-armored grand knight proportions with high-collared white-gold battle coat, crimson-gemmed greatblade, and imposing monolithic stance.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant galaxy halo ring baked into sprite.

@@ -1,0 +1,27 @@
+2010s Asian Flash webgame RPG fantasy warrior sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart, crisp 4-color hyper-saturated cel/vector color blocking with glossy metallic gradients and hard-edged cel highlights (strictly no 3D render, no plastic/clay texture, no painterly oil). Full body inside frame with at least 15% empty margin on all four sides, zero floor/cast shadow, zero text or UI border, isolated on a clean flat neutral/dark background.
+
+Subject: Hiệp sĩ thiếu niên mắt đỏ, mũ giáp lam hai sừng bạc nhọn và viên ngọc vàng cam trên trán, khăn choàng trắng bay, giáp lam trắng viền vàng kim, áo choàng xẻ tà xanh vàng tung rộng, đuôi giáp bọc vây vàng và thanh kiếm bạc tỏa luồng kiếm khí lam.
+
+Element & Palette (Kim): polished silver steel, royal cobalt blue, sovereign gold, cyan blade plasma; motifs: knightly crest plates, sharp blade arcs, radiant steel filigree.
+
+Material Surface Blending: polished cobalt-silver alloy armor with crisp gold filigree bevels (ornate segmented alloy plates, sharp beveled edges, zero dirty scratches).
+
+Entity Archetype (humanoid_avatar): agile stylized Flash RPG teen knight proportions, sleek armored silhouette.
+
+Motion Rig Posture (grounded_agile): poised agile martial stance balanced in mid-leap dash ready to cleave forward.
+
+Pose & Body Language (dynamic_strike): dynamic forward-left cleave stance, silver broadsword raised diagonally left with swirling cyan sword aura, cape billowing wide.
+
+Face & Expression (fierce_battle): fierce narrowed crimson eyes, intense commanding battle focus.
+
+Cultural Motif Blend (royal_celestial + cyber_mecha): noble royal knightly crest and ceremonial gold filigree fused with precision segmented alloy armor plates.
+
+Composition & Camera Geometry (asymmetric_dynamic): dramatic 3/4 asymmetrical composition facing LEFT with wide horizontal cape and blade sweep.
+
+Silhouette Focus: bold asymmetrical silhouette anchored by oversized silver broadsword and wide split battle cape.
+
+Tier Design Budget (common_2): evolved intermediate knight, sharper armored pauldrons and blade aura, clean vector gradients.
+
+Vibe & Atmosphere: fierce, agile, heroic steel momentum.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no chibi, no giant galaxy halo ring baked into sprite, no excessive visual clutter.

@@ -1,0 +1,4 @@
+Clean production sprite pass based strictly on the attached concept art (1569-D3).
+Preserve 100% of the grand knight's exact design, pose, native LEFT facing, crimson eyes, tall twin-horned cobalt helmet, gold forehead gem, high-collared white-gold battle coat, cobalt-gold cape, armored tail, and crimson-gemmed silver greatblade.
+Extract cleanly via BiRefNet alpha matting with edge defringe and at least 15% transparent margin on all four sides, zero floor shadow, zero watermark artifacts.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings.
