@@ -1,4 +1,5 @@
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js'
+import { PET_ARENA_FRAME } from '@aetheria/pet-layer-rig'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { BOARD_X, BOARD_Y, coords, elementHue, H, jewel, PET_X, PET_Y, TILE, W } from './paint'
 import { loadLayerRigTextures } from './layered-pet-art'
@@ -194,10 +195,11 @@ export class Arena {
     for (const side of ['player', 'opponent'] as const) {
       const x = PET_X[side]
       const color = elementHue[specs[side].element]
-      g.ellipse(x, 199, 111, 29).fill({ color, alpha: 0.14 })
-        .ellipse(x, 195, 101, 18).stroke({ color, alpha: 0.56, width: 1 })
-        .ellipse(x, 195, 73, 12).stroke({ color, alpha: 0.28, width: 1 })
-        .ellipse(x, 194, 62, 8).fill({ color: 0x080e1c, alpha: 0.54 })
+      const y = PET_ARENA_FRAME.groundY
+      g.ellipse(x, y + 4, 111, 29).fill({ color, alpha: 0.14 })
+        .ellipse(x, y, 101, 18).stroke({ color, alpha: 0.56, width: 1 })
+        .ellipse(x, y, 73, 12).stroke({ color, alpha: 0.28, width: 1 })
+        .ellipse(x, y - 1, 62, 8).fill({ color: 0x080e1c, alpha: 0.54 })
       for (let i = 0; i < 14; i++) {
         const dx = ((i * 59) % 243) - 121
         const dy = (i * 37) % 157

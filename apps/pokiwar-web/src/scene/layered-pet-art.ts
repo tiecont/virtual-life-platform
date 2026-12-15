@@ -1,5 +1,5 @@
 import { Container, Sprite, type Texture } from 'pixi.js'
-import { createPetRigPhysics, layerMotion, stepPetRigPhysics, type PetLayerRig, type PetPose, type RigRole } from '@aetheria/pet-layer-rig'
+import { createPetRigPhysics, fitPetArenaArt, layerMotion, PET_ARENA_FRAME, stepPetRigPhysics, type PetLayerRig, type PetPose, type RigRole } from '@aetheria/pet-layer-rig'
 import type { ResolvedLayerRig } from '../assets/manifest-resolver'
 
 export interface LoadedLayerRig {
@@ -34,7 +34,7 @@ export class LayeredPetArt {
   private lastFrame?: number
 
   constructor(private readonly rig: PetLayerRig, textures: ReadonlyMap<RigRole, Texture>) {
-    const size = Math.min(220 / rig.width, 168 / rig.height)
+    const size = fitPetArenaArt(rig.width, rig.height)
     this.root.scale.set(size)
     for (const layer of rig.layers) {
       const sprite = new Sprite({ texture: textures.get(layer.role), label: layer.role })
@@ -65,7 +65,10 @@ export class LayeredPetArt {
     for (const layer of this.rig.layers) {
       const sprite = this.sprites.get(layer.role)!
       const frame = layerMotion(this.physics, layer)
-      sprite.position.set((layer.pivot.x - 0.5) * width + frame.x, (layer.pivot.y - 0.64) * height + frame.y)
+      sprite.position.set(
+        (layer.pivot.x - PET_ARENA_FRAME.artAnchorX) * width + frame.x,
+        (layer.pivot.y - PET_ARENA_FRAME.artAnchorY) * height + frame.y,
+      )
       sprite.rotation = frame.rotation
       sprite.scale.set(frame.scaleX, frame.scaleY)
       sprite.alpha = frame.alpha

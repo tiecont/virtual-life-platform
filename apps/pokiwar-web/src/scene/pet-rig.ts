@@ -1,4 +1,5 @@
 import { Container, Graphics, Sprite, type Texture } from 'pixi.js'
+import { PET_ARENA_TIER_SCALE as TIER_SCALE } from '@aetheria/pet-layer-rig'
 import { LayeredPetArt, type LoadedLayerRig } from './layered-pet-art'
 import type { Timing } from '../combat/timing'
 import type { Element, Side } from '../combat/wire'
@@ -34,12 +35,6 @@ const PALETTES: Record<Element, ElementPalette> = {
   metal: { bright: 0xf7ebd2, mid: 0xaab4c7, dark: 0x454e66, eye: 0xffe49e, aura: 0xe8d294 },
   wood: { bright: 0xb0f296, mid: 0x3b9d68, dark: 0x1e4c3d, eye: 0xf4ffd4, aura: 0x7ae388 },
   earth: { bright: 0xf0c784, mid: 0x9e6f3d, dark: 0x4a3426, eye: 0xffe9b5, aura: 0xd9a45b },
-}
-
-const TIER_SCALE: Record<PetTier, number> = {
-  basic: 0.96,
-  s: 1.07,
-  mega: 1.18,
 }
 
 export class PetRig {

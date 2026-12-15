@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import type { ActiveAssetRecord, AssetManifestV32, AssetType } from '@aetheria/asset-manifest-core'
+import { POKIWAR_AUDIO_SLOTS, type ActiveAssetRecord, type AssetManifestV32, type AssetType } from '@aetheria/asset-manifest-core'
 import { createPetLayerRig } from '@aetheria/pet-layer-rig'
 import { AssetManifestResolver } from './manifest-resolver'
 
@@ -271,6 +271,27 @@ it('resolves declared music and effects without requesting paths for undeclared 
   expect(resolver.resolveEffect('swap')).toBeUndefined()
   expect(resolver.resolvePet('ferrokit').audio.hit_voice).toBeUndefined()
   expect(resolver.resolveSkillAudio('ferrokit', 'iron_edge')).toBe('https://assets.example/nova.ogg?v=1')
+})
+
+it('resolves all shared Pokiwar audio slots from publishable manifests', async () => {
+  const assets = POKIWAR_AUDIO_SLOTS.map((slot) => makeValidRecord('audio', slot, [slot + '.ogg'], {
+    payload: { local_urls: { [slot + '.ogg']: '/audio/' + slot + '.ogg' } },
+  }))
+  const resolver = new AssetManifestResolver({
+    catalogManifestUrl: '/manifest',
+    devManifestUrl: null,
+    fetchImpl: async () => jsonResponse({ assets }),
+  })
+  await resolver.load()
+  for (const slot of POKIWAR_AUDIO_SLOTS) {
+    expect(resolver.resolveSharedAudio(slot)).toBe('/audio/' + slot + '.ogg?v=1')
+  }
+  expect(resolver.resolveMusic(undefined, 'map')).toBe('/audio/bgm_map.ogg?v=1')
+  expect(resolver.resolveMusic(undefined, 'battle')).toBe('/audio/bgm_battle.ogg?v=1')
+  expect(resolver.resolveEffect('attack_normal', 'fire')).toBe('/audio/sfx_fire.ogg?v=1')
+  expect(resolver.resolveEffect('swap')).toBe('/audio/sfx_swap.ogg?v=1')
+  expect(resolver.resolveEffect('match')).toBe('/audio/sfx_combo.ogg?v=1')
+  expect(resolver.resolveEffect('card')).toBe('/audio/sfx_card.ogg?v=1')
 })
 
 it('loads a declared layered rig once per revision and treats missing parts or descriptor as fallback', async () => {

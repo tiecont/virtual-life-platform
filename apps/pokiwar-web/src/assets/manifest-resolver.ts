@@ -3,9 +3,11 @@ import {
   type ActiveAssetRecord,
   type AssetManifestV32,
   type AssetType,
+  type PokiwarAudioSlot,
 } from '@aetheria/asset-manifest-core'
 
 import { RIG_JSON_PATH, validatePetLayerRig, type PetLayerRig, type RigRole } from '@aetheria/pet-layer-rig'
+import type { Element } from '../combat/wire'
 
 export interface ResolvedLayerRig {
   rig: PetLayerRig
@@ -16,6 +18,9 @@ export type AssetSourceTier = 'manifest' | 'creative' | 'procedural'
 export type AudioSlot = 'attack_normal' | 'hit_voice' | 'faint' | 'victory'
 
 const AUDIO_EXTENSIONS = ['ogg', 'wav', 'mp3']
+const SHARED_EFFECT_SLOTS = new Map<string, PokiwarAudioSlot>([
+  ['swap', 'sfx_swap'], ['match', 'sfx_combo'], ['card', 'sfx_card'],
+])
 
 export interface ResolvedPetAssets {
   source: AssetSourceTier
@@ -328,14 +333,34 @@ export class AssetManifestResolver {
     return resolveConfiguredMediaUrl(manifest, file, this.r2PublicBaseUrl, this.revision)
   }
 
-  resolveMusic(arenaKey = 'default'): string | undefined {
+  resolveMusic(arenaKey = 'default', mood: 'map' | 'battle' = 'battle'): string | undefined {
+    if (mood === 'map') {
+      const mapMusic = this.resolveSharedAudio('bgm_map')
+      if (mapMusic) return mapMusic
+    }
     return this.resolveAudioFile(this.lookupRecord('arena', arenaKey), ['audio/bgm', 'bgm']) ??
       this.resolveAudioFile(this.lookupRecord('audio', arenaKey + '_bgm'), ['bgm', 'audio/bgm']) ??
+      (mood === 'battle' ? this.resolveSharedAudio('bgm_battle') : undefined) ??
       this.resolveAudioFile(this.lookupRecord('arena', 'default'), ['audio/bgm', 'bgm']) ??
       this.resolveAudioFile(this.lookupRecord('audio', 'bgm'), ['bgm', 'audio/bgm'])
   }
 
-  resolveEffect(key: string): string | undefined {
+  resolveSharedAudio(slot: PokiwarAudioSlot): string | undefined {
+    const names = [slot, 'audio/' + slot]
+    return this.resolveAudioFile(this.lookupRecord('audio', slot), names) ??
+      this.resolveAudioFile(this.lookupRecord('audio', 'pokiwar_audio'), names)
+  }
+
+  resolveEffect(key: string, element?: Element): string | undefined {
+    if (key === 'attack_normal' && element) {
+      const elementalClip = this.resolveSharedAudio(`sfx_${element}`)
+      if (elementalClip) return elementalClip
+    }
+    const sharedSlot = SHARED_EFFECT_SLOTS.get(key)
+    if (sharedSlot) {
+      const clip = this.resolveSharedAudio(sharedSlot)
+      if (clip) return clip
+    }
     return this.resolveAudioFile(this.lookupRecord('audio', key), [key, 'audio/' + key])
   }
 

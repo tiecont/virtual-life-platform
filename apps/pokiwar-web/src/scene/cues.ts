@@ -134,7 +134,10 @@ export class Cues {
         return
       }
       case 'match_ended': {
-        const victoryClip = event.winner && this.assetResolver?.resolvePet(this.arena.rigs[event.winner].spec.id).audio.victory
+        const victoryClip = event.winner && (
+          this.assetResolver?.resolvePet(this.arena.rigs[event.winner].spec.id).audio.victory ??
+          (event.winner === 'player' ? this.assetResolver?.resolveSharedAudio('sfx_evolve_win') : undefined)
+        )
         if (victoryClip) void this.audio.playClipOrCue(victoryClip, 'card', t)
         this.hud.update(event)
         return
@@ -311,7 +314,8 @@ export class Cues {
     const pet = this.arena.pets[event.actor]
     const rig = this.arena.rigs[event.actor]
     if (event.action_kind === 'sword_strike') {
-      const clip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ?? this.assetResolver?.resolveEffect('attack_normal')
+      const clip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
+        this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
       void this.audio.playClipOrCue(clip, 'card', p.settings)
     }
     const home = PET_X[event.actor]

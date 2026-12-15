@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compilePetPrompts } from '@aetheria/pet-prompt-compiler';
+import { catalogPetDraft } from './pokiwar-catalog';
+import catalog from '../../../../../../../../packages/pokiwar-catalog/data/pets.json';
 import {
   DEFAULT_PET_DRAFT,
   buildAutoSyncedSeed,
@@ -9,6 +11,22 @@ import {
 } from './pet-draft';
 
 describe('pet-draft helpers (Pet Studio)', () => {
+  it('compiles all catalog identities while keeping the v3.3 tier and wing rules', () => {
+    expect(catalog.pets).toHaveLength(15);
+    for (const pet of catalog.pets as Parameters<typeof catalogPetDraft>[0][]) {
+      const draft = catalogPetDraft(pet);
+      const { bundle, error } = compileDraftSafe(draft);
+      expect(error, pet.id).toBeNull();
+      expect(bundle?.blueprintDraft.pet).toMatchObject({
+        id: pet.id, name: pet.name, element: pet.element,
+        tier: { basic: 'common_1', s: 'S', mega: 'mega' }[pet.tier],
+        progression_type: pet.tier === 'basic' ? 'evolvable' : 'fixed_legendary',
+        ...(pet.tier === 'basic' ? {} : { evolution: null }),
+      });
+      expect(draft.axes.motion_rig).toBe(pet.rig_archetype === 'flyer' ? 'floating_hover' : 'grounded_agile');
+      expect(bundle?.hasWings).toBe(false);
+    }
+  });
   it('hydrates draft cleanly from a v3.3 blueprint without raw cast drift', () => {
     const compiled = compilePetPrompts(
       {
