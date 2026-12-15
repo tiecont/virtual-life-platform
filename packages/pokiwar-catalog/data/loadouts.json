@@ -42,6 +42,90 @@
       "passive_id": "hac_viem_passive_03",
       "rage_skill_id": "hac_viem_rage_03",
       "ultimate_card_id": "dragon_inferno_cross"
+    },
+    {
+      "pet_id": "metal_aegis_knight_01",
+      "element": "metal",
+      "passive_id": "aegis_knight_passive_01",
+      "rage_skill_id": "ferrik_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "metal_aegis_knight_02",
+      "element": "metal",
+      "passive_id": "aegis_knight_passive_02",
+      "rage_skill_id": "aegis_knight_rage_02",
+      "ultimate_card_id": "valduron_aegis_cleave"
+    },
+    {
+      "pet_id": "metal_aegis_knight_03",
+      "element": "metal",
+      "passive_id": "aegis_knight_passive_03",
+      "rage_skill_id": "aegis_knight_rage_03",
+      "ultimate_card_id": "kaiserion_judgement_cross"
+    },
+    {
+      "pet_id": "water_tidal_spirit_01",
+      "element": "water",
+      "passive_id": "tidal_spirit_passive_01",
+      "rage_skill_id": "mizuha_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "water_tidal_spirit_02",
+      "element": "water",
+      "passive_id": "tidal_spirit_passive_02",
+      "rage_skill_id": "tidal_spirit_rage_02",
+      "ultimate_card_id": "suiryu_maelstrom_veil"
+    },
+    {
+      "pet_id": "water_tidal_spirit_03",
+      "element": "water",
+      "passive_id": "tidal_spirit_passive_03",
+      "rage_skill_id": "tidal_spirit_rage_03",
+      "ultimate_card_id": "watatsumi_abyssal_deluge"
+    },
+    {
+      "pet_id": "wood_verdant_lynx_01",
+      "element": "wood",
+      "passive_id": "verdant_lynx_passive_01",
+      "rage_skill_id": "konoha_rage_01",
+      "ultimate_card_id": null
+    },
+    {
+      "pet_id": "wood_verdant_lynx_02",
+      "element": "wood",
+      "passive_id": "verdant_lynx_passive_02",
+      "rage_skill_id": "verdant_lynx_rage_02",
+      "ultimate_card_id": "shinryoku_thorn_flurry"
+    },
+    {
+      "pet_id": "wood_verdant_lynx_03",
+      "element": "wood",
+      "passive_id": "verdant_lynx_passive_03",
+      "rage_skill_id": "verdant_lynx_rage_03",
+      "ultimate_card_id": "morikami_worldtree_storm"
+    },
+    {
+      "pet_id": "boss_r1_raijin",
+      "element": "metal",
+      "passive_id": "boss_raijin_passive",
+      "rage_skill_id": "boss_raijin_rage",
+      "ultimate_card_id": "raijinken_thunder_decree"
+    },
+    {
+      "pet_id": "boss_r2_hyorin",
+      "element": "water",
+      "passive_id": "boss_hyorin_passive",
+      "rage_skill_id": "boss_hyorin_rage",
+      "ultimate_card_id": "glacivern_zero_horizon"
+    },
+    {
+      "pet_id": "boss_r3_ignisrex",
+      "element": "fire",
+      "passive_id": "boss_ignisrex_passive",
+      "rage_skill_id": "boss_ignisrex_rage",
+      "ultimate_card_id": "solarius_corona_judgement"
     }
   ]
 }

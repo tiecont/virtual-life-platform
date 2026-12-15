@@ -414,6 +414,18 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
 async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
     let (app, state) = test_app();
 
+    let (base_status, base_cat) =
+        send_json(&app, Method::GET, "/api/pokiwar/v1/catalog", None, None).await;
+    assert_eq!(base_status, StatusCode::OK);
+    let base_pets_len = base_cat["bundle"]["pets_file"]["pets"]
+        .as_array()
+        .unwrap()
+        .len();
+    let base_cards_len = base_cat["bundle"]["cards_file"]["cards"]
+        .as_array()
+        .unwrap()
+        .len();
+
     let make_bp = |id: &str,
                    name: &str,
                    next: Option<&str>,
@@ -528,14 +540,14 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             .as_array()
             .unwrap()
             .len(),
-        9
+        base_pets_len + 3
     );
     assert_eq!(
         cat_res["bundle"]["cards_file"]["cards"]
             .as_array()
             .unwrap()
             .len(),
-        6
+        base_cards_len + 2
     );
 
     let (status_same, same_res) = send_json(

@@ -827,13 +827,19 @@ mod tests {
             }
         ])
         .to_string();
+        let base_val: serde_json::Value = serde_json::from_str(&catalog_json).unwrap();
+        let base_pets_len = base_val["pets_file"]["pets"].as_array().unwrap().len();
+        let base_cards_len = base_val["cards_file"]["cards"].as_array().unwrap().len();
         let merged_json =
             progression_merge_blueprints(&catalog_json, &blueprints_json, "[]").unwrap();
         let merged_val: serde_json::Value = decode(&merged_json).unwrap();
-        assert_eq!(merged_val["pets_file"]["pets"].as_array().unwrap().len(), 9);
+        assert_eq!(
+            merged_val["pets_file"]["pets"].as_array().unwrap().len(),
+            base_pets_len + 3
+        );
         assert_eq!(
             merged_val["cards_file"]["cards"].as_array().unwrap().len(),
-            6
+            base_cards_len + 2
         );
 
         // Verify WASM quest listing & claiming on unlocked 3-pet profile.

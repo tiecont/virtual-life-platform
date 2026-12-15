@@ -19,7 +19,9 @@ fn load_live_catalog() -> ProgressionCatalog {
 #[test]
 fn live_catalog_loads_cleanly_and_scales_stats() {
     let catalog = load_live_catalog();
-    assert_eq!(catalog.pets.len(), 6);
+    let evolvable_count = catalog.pets.iter().filter(|p| !p.fixed_legendary).count();
+    assert!(catalog.pets.len() >= 6);
+    assert_eq!(evolvable_count % 3, 0);
     assert_eq!(catalog.regions.len(), 3);
     assert_eq!(catalog.stages.len(), 18);
     assert_eq!(catalog.progression.levels.len(), 30);

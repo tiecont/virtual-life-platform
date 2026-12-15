@@ -62,7 +62,19 @@
     "vfx_thach_long_03_geode_cataclysm",
     "vfx_hac_viem_01_ember_cut",
     "vfx_hac_viem_02_crescent_rend",
-    "vfx_hac_viem_03_dragon_inferno"
+    "vfx_hac_viem_03_dragon_inferno",
+    "vfx_metal_ferrik_01_silver_slash",
+    "vfx_metal_valduron_02_aegis_cleave",
+    "vfx_metal_kaiserion_03_judgement_cross",
+    "vfx_water_mizuha_01_bubble_jet",
+    "vfx_water_suiryu_02_maelstrom_veil",
+    "vfx_water_watatsumi_03_abyssal_deluge",
+    "vfx_wood_konoha_01_leaf_dart",
+    "vfx_wood_shinryoku_02_thorn_flurry",
+    "vfx_wood_morikami_03_worldtree_storm",
+    "vfx_boss_raijinken_thunder_cleave",
+    "vfx_boss_glacivern_frost_nova",
+    "vfx_boss_solarius_solar_cataclysm"
   ],
   "ui_frames": [
     "card_frame_metal",

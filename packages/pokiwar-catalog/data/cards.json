@@ -92,6 +92,214 @@
           "remaining_turns": 2
         }
       }
+    },
+    {
+      "id": "valduron_aegis_cleave",
+      "name": "Thánh Thuẫn Liệt Trảm",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Valduron: tung kiếm khí lam vàng và tăng 18% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 136,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 180,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "kaiserion_judgement_cross",
+      "name": "Thánh Kiếm Phán Quyết Trận",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Kaiserion: kích nổ ngọc Ngũ Hành giáng thập tự thánh kiếm phán quyết.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 108,
+        "per_elemental": 18,
+        "target_status": null
+      }
+    },
+    {
+      "id": "suiryu_maelstrom_veil",
+      "name": "Bích Hải Toàn Lưu",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Suiryu: cuộn xoáy thủy triều công kích và tái tạo 110‰ Khiên mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 120,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 110,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "watatsumi_abyssal_deluge",
+      "name": "Thâm Uyên Hồng Thủy",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Watatsumi: kích nổ ngọc Ngũ Hành triệu hồi cột đại hồng thủy thâm uyên.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 82,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "shinryoku_thorn_flurry",
+      "name": "Kinh Cức Loạn Quyền",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Shinryoku: tung liên hoàn kinh cức quyền và gây Trúng Độc 32‰ trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 126,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "morikami_worldtree_storm",
+      "name": "Thế Giới Thụ Cuồng Phong",
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Morikami: kích nổ ngọc Ngũ Hành triệu hồi cuồng phong Thế Giới Thụ và gây Trúng Độc 30‰ trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 84,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 30,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "raijinken_thunder_decree",
+      "name": "Lôi Đình Phán Quyết",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Boss Raijinken: giáng lôi kiếm thanh lam và tăng 24% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 168,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 240,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "glacivern_zero_horizon",
+      "name": "Tuyệt Đối Băng Vực",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Boss Glacivern: bùng nổ bão băng tinh thể và hồi phục 80‰ Khiên mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "solarius_corona_judgement",
+      "name": "Nhật Viêm Thánh Phán",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Boss Solarius: kích nổ toàn bộ ngọc Ngũ Hành giáng cột hỏa diễm thái dương và Thiêu Đốt 28‰.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 92,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      }
     }
   ]
 }

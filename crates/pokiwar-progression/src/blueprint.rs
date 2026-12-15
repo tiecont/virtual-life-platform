@@ -1073,8 +1073,8 @@ mod tests {
     #[test]
     fn merges_complete_three_form_blueprint_line_and_skips_incomplete_draft() {
         let base = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
-        assert_eq!(base.pets.len(), 6);
-        assert_eq!(base.cards.len(), 4);
+        assert!(base.pets.len() >= 6);
+        assert!(base.cards.len() >= 4);
 
         let overlay = BlueprintCatalogOverlay {
             released_blueprints: vec![
@@ -1116,8 +1116,8 @@ mod tests {
         };
 
         let merged = merge_blueprints_into_catalog(&base, &overlay).unwrap();
-        assert_eq!(merged.pets.len(), 9);
-        assert_eq!(merged.cards.len(), 6);
+        assert_eq!(merged.pets.len(), base.pets.len() + 3);
+        assert_eq!(merged.cards.len(), base.cards.len() + 2);
         assert!(merged.pet("metal_aegis_01").is_some());
         assert!(merged.pet("metal_aegis_02").is_some());
         assert!(merged.pet("metal_aegis_03").is_some());
@@ -1151,7 +1151,7 @@ mod tests {
             disabled_pet_ids: vec![rival_id.clone()],
         };
         let pruned = merge_blueprints_into_catalog(&base, &overlay).unwrap();
-        assert_eq!(pruned.pets.len(), 3);
+        assert_eq!(pruned.pets.len(), base.pets.len() - 3);
         assert!(pruned.pet(&starter_id).is_some());
         assert!(pruned.pet(&rival_id).is_none());
     }
@@ -1162,8 +1162,8 @@ mod tests {
         let boss_bp = json!({
             "schema_version": "3.3.0",
             "pet": {
-                "id": "boss_r1_raijin",
-                "name": "Raijinken",
+                "id": "boss_test_chrono",
+                "name": "Chronoreign",
                 "element": "metal",
                 "tier": "S",
                 "progression_type": "fixed_legendary",
@@ -1173,11 +1173,11 @@ mod tests {
             },
             "choreography": {
                 "motion_rig": "grounded_heavy",
-                "normal_attack": { "impact_vfx": "vfx_boss_raijinken_thunder_cleave" }
+                "normal_attack": { "impact_vfx": "vfx_boss_test_chrono" }
             },
             "skill_cards": [
                 {
-                    "id": "raijinken_thunder_decree",
+                    "id": "chrono_boss_decree",
                     "name": "Thiên Lôi Phán Quyết",
                     "cost": { "mana": 34, "rage": 0, "elemental_charge": 10 },
                     "cooldown_turns": 3,
@@ -1195,25 +1195,25 @@ mod tests {
             },
         )
         .unwrap();
-        assert_eq!(merged.pets.len(), 7);
-        assert_eq!(merged.cards.len(), 5);
-        let boss = merged.pet("boss_r1_raijin").unwrap();
+        assert_eq!(merged.pets.len(), base.pets.len() + 1);
+        assert_eq!(merged.cards.len(), base.cards.len() + 1);
+        let boss = merged.pet("boss_test_chrono").unwrap();
         assert!(boss.fixed_legendary);
         assert_eq!(boss.tier, PetTier::S);
-        assert!(merged.next_evolution_pet("boss_r1_raijin").is_none());
+        assert!(merged.next_evolution_pet("boss_test_chrono").is_none());
 
         let mut profile = PlayerProfile::new_starter(&merged, "fire_hac_viem_dao_01").unwrap();
         profile.owned_pets.insert(
-            "boss_r1_raijin".into(),
+            "boss_test_chrono".into(),
             crate::OwnedPet {
-                pet_id: "boss_r1_raijin".into(),
+                pet_id: "boss_test_chrono".into(),
                 level: 25,
                 exp: 0,
                 equipped_card_id: None,
             },
         );
         assert!(matches!(
-            evolve_pet(&merged, &mut profile, "boss_r1_raijin"),
+            evolve_pet(&merged, &mut profile, "boss_test_chrono"),
             Err(ProgressionError::CannotEvolve { .. })
         ));
     }
