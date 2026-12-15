@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thâm Uyên Hồng Thủy — Abyssal Deluge VFX",
+  "metadata": {
+    "element": "water",
+    "material": "water_liquid",
+    "delivery": "abyssal_deluge",
+    "board_style": "abyssal_seal",
+    "primary_color": "#0E6BFF",
+    "secondary_color": "#47F3FF",
+    "backdrop_tint": "#071433",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_watatsumi_03_abyssal_deluge/primary.png",
+      "sha256": "e891799cc0c0e1d1b8962121808b692730d36286d64f07e83ac4bba4704a0efe",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_watatsumi_03_abyssal_deluge/impact.png",
+      "sha256": "d2bee87f9e888a14f868f1fec1796c5dc317446d0c0fce36d7e0f095896e9beb",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_watatsumi_03_abyssal_deluge/board_rune.png",
+      "sha256": "5b844eb8bf7d8e37054ab0f2bb2b0f7256d5a54ad8429058f7fe796bb48c31ec",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-52e8fac7",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_watatsumi_03_abyssal_deluge/v1.0.0-52e8fac7/",
+    "last_published_at": "2026-12-15T16:14:00.622Z"
+  }
+}
