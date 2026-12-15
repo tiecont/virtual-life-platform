@@ -22,7 +22,7 @@ const serverClient = new ServerProgressionClient()
 
 let battleRuntime: BattleRuntime | null = null
 let battleRuntimePromise: Promise<BattleRuntime> | null = null
-let pvpController!: PvpController
+const pvpRef: { current: PvpController | null } = { current: null }
 
 function setHubNotice(message: string): void {
   state.hubNotice = message
@@ -53,6 +53,7 @@ function showScreen(mode: ScreenMode): void {
   if (mode === 'hub') {
     hub.renderHub()
   }
+  battleRuntime?.updateMusic()
 }
 
 async function syncLiveCatalog(): Promise<boolean> {
@@ -92,8 +93,8 @@ async function ensureBattleRuntime(): Promise<BattleRuntime> {
         onRenderHubIfVisible: () => {
           if (state.screenMode === 'hub') hub.renderHub()
         },
-        onSendPvpAction: (matchId, action) => pvpController.sendAction(matchId, action),
-        onStopPvpCountdown: () => pvpController.stopCountdown(),
+        onSendPvpAction: (matchId, action) => pvpRef.current?.sendAction(matchId, action),
+        onStopPvpCountdown: () => pvpRef.current?.stopCountdown(),
       })
       battleRuntime = runtime
       return runtime
@@ -109,7 +110,7 @@ const hub = createHubController({
   progression,
   profileStore,
   serverClient,
-  getPvpWsClient: () => pvpController.wsClient,
+  getPvpWsClient: () => pvpRef.current!.wsClient,
   ensureBattleRuntime,
   getBattleRuntimeIfLoaded: () => battleRuntime,
   syncLiveCatalog,
@@ -118,7 +119,7 @@ const hub = createHubController({
   onSetHubNotice: setHubNotice,
 })
 
-pvpController = createPvpController({
+pvpRef.current = createPvpController({
   refs,
   state,
   serverClient,
@@ -142,13 +143,13 @@ subscribeCatalog(() => {
 })
 
 refs.backHubBtn.onclick = () => {
-  if (!pvpController.forfeitIfActive()) {
-    pvpController.returnToHub()
+  if (!pvpRef.current?.forfeitIfActive()) {
+    pvpRef.current?.returnToHub()
   }
 }
-refs.resultHubBtn.onclick = () => pvpController.returnToHub()
+refs.resultHubBtn.onclick = () => pvpRef.current?.returnToHub()
 refs.pvpForfeitBtn.onclick = () => {
-  pvpController.forfeitIfActive()
+  pvpRef.current?.forfeitIfActive()
 }
 refs.openSandboxBtn.onclick = () => {
   void ensureBattleRuntime()

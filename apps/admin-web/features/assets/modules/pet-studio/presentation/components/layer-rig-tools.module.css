@@ -40,11 +40,30 @@
   position: relative;
   isolation: isolate;
   width: min(100%, 320px);
-  aspect-ratio: 1;
   border: 1px solid var(--lf-gold-border, #a38c60);
   border-radius: 0.75rem;
   overflow: hidden;
   background: #f2ead8;
+}
+.stageArt {
+  position: absolute;
+  isolation: isolate;
+  pointer-events: none;
+}
+.stageGrid,
+.ground {
+  position: absolute;
+  pointer-events: none;
+}
+.stageGrid {
+  inset: 0;
+  background-image: linear-gradient(to right, #8a631f2b 1px, transparent 1px),
+    linear-gradient(to bottom, #8a631f2b 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+}
+.ground {
+  inset-inline: 0;
+  border-top: 2px dashed #8a631f;
 }
 .stage img {
   position: absolute;

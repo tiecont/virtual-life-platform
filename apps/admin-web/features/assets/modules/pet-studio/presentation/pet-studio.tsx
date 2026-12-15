@@ -8,17 +8,21 @@ import BlueprintTab from './components/blueprint-tab';
 import ConceptTab from './components/concept-tab';
 import IntakeTab from './components/intake-tab';
 import LayerRigTools from './components/layer-rig-tools';
+import PokiwarCatalogSelect from './components/pokiwar-catalog-select';
 import PublishTab from './components/publish-tab';
 import { STUDIO_STEPS, type StudioTab } from './constants';
 import { useAudioIntakePreview } from './hooks/use-audio-intake-preview';
 import { usePetWorkspace } from './hooks/use-pet-workspace';
+import type { PokiwarStudioPet } from './helpers/pokiwar-catalog';
 
 export default function PetStudio({
   mode,
   initialPetKey,
+  catalogPets,
 }: {
   mode: AdminAssetMode;
   initialPetKey?: string;
+  catalogPets: readonly PokiwarStudioPet[];
 }) {
   const { setNotice } = useAdminSession();
   const [activeTab, setActiveTab] = useState<StudioTab>('concept');
@@ -37,6 +41,7 @@ export default function PetStudio({
     registries,
     traitRegistry,
     localPets,
+    catalogPet,
     selectedPetKey,
     selectedPetSummary,
     blueprint,
@@ -51,7 +56,7 @@ export default function PetStudio({
   const wingRatioPercent = wingQuota?.ratioPercent ?? 0;
   const corePreviewUrl = audioIntake.pendingRaw.core_body_raw?.dataUrl ?? '';
   const auraPreviewUrl = audioIntake.pendingRaw.back_aura_raw?.dataUrl ?? '';
-  const petDisplayName = blueprint?.pet.name ?? draft.petName;
+  const petDisplayName = catalogPet?.name ?? blueprint?.pet.name ?? draft.petName;
 
   function isStepDone(stepId: StudioTab): boolean {
     if (stepId === 'concept') return Boolean(displayedCompiled && !compileError);
@@ -93,12 +98,14 @@ export default function PetStudio({
       ) : (
         <>
           <section className="aetheria-card studio-toolbar">
+            <PokiwarCatalogSelect pets={catalogPets} selected={catalogPet} disabled={busy}
+              onSelect={workspace.selectCatalogPet} />
             <label className="sop-inline-label" htmlFor="pet-studio-selector">
               <span>Hồ sơ Pet đang làm việc:</span>
               <select
                 id="pet-studio-selector"
                 className="aetheria-field"
-                value={selectedPetKey}
+                value={selectedPetSummary ? selectedPetKey : ''}
                 onChange={(e) => workspace.selectExistingPet(e.target.value)}
               >
                 <option value="">-- Tự thiết kế Pet mới từ Tab 1 --</option>
@@ -207,10 +214,12 @@ export default function PetStudio({
           ) : null}
 
           <LayerRigTools
-            key={selectedPetKey || blueprint?.pet.id || draft.petId}
+            key={catalogPet ? 'catalog:' + catalogPet.id : selectedPetKey || blueprint?.pet.id || draft.petId}
             tab={activeTab}
             petKey={blueprint?.pet.id || selectedPetKey}
-            pet={{ name: petDisplayName, element: draft.axes.element, description: draft.axes.seed ?? '' }}
+            pet={{ name: petDisplayName, element: catalogPet?.element ?? draft.axes.element, description: draft.axes.seed ?? '' }}
+            catalogArchetype={catalogPet?.rig_archetype}
+            tier={catalogPet?.tier ?? (draft.axes.tier === 'mega' ? 'mega' : draft.axes.tier === 'S' ? 's' : 'basic')}
             sourceUrl={corePreviewUrl}
             busy={busy}
             allowWings={draft.axes.silhouette_anchor === 'winged_majesty'}

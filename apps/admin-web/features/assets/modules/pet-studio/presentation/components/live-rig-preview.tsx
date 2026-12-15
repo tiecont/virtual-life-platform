@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  createPetRigPhysics, layerMotion, PET_POSES, RIG_JSON_PATH, stepPetRigPhysics, validatePetLayerRig,
-  type PetPose, type RigDraftBundle, type RigLayer, type RigRole,
+  createPetRigPhysics, fitPetArenaArt, layerMotion, PET_ARENA_FRAME, PET_ARENA_TIER_SCALE,
+  PET_POSES, RIG_JSON_PATH, stepPetRigPhysics, validatePetLayerRig,
+  type PetArenaTier, type PetPose, type RigDraftBundle, type RigLayer, type RigRole,
 } from '@aetheria/pet-layer-rig';
 import { strToU8, zipSync } from 'fflate';
 import { roleNames } from './flow-layer-intake';
@@ -23,17 +24,21 @@ function downloadRig(bundle: RigDraftBundle, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function LiveRigPreview({ petKey, bundle, busy, canSave, onLayer, onSave }: {
+export function LiveRigPreview({ petKey, bundle, tier, allowWings, busy, canSave, onLayer, onSave }: {
   petKey: string;
   bundle: RigDraftBundle;
+  tier: PetArenaTier;
+  allowWings: boolean;
   busy: boolean;
   canSave: boolean;
   onLayer: (layer: RigLayer) => void;
   onSave: (bundle: RigDraftBundle) => Promise<void>;
 }) {
   const [selectedRole, setSelectedRole] = useState<RigRole>('body');
-  const selected = bundle.rig.layers.find(({ role }) => role === selectedRole) ?? bundle.rig.layers[0];
+  const layers = bundle.rig.layers.filter(({ role }) => allowWings || (role !== 'wing_l' && role !== 'wing_r'));
+  const selected = layers.find(({ role }) => role === selectedRole) ?? layers[0];
   const [pose, setPose] = useState<PetPose>('idle');
+  const [showGrid, setShowGrid] = useState(true);
   const elements = useRef(new Map<RigRole, HTMLImageElement>());
   const physics = useRef(createPetRigPhysics());
 
@@ -59,17 +64,29 @@ export function LiveRigPreview({ petKey, bundle, busy, canSave, onLayer, onSave 
   }, [bundle.rig, pose]);
 
   const ready = {
-    ...bundle, rig: { ...bundle.rig, layers: bundle.rig.layers.filter(({ role }) => bundle.parts[role]) },
+    ...bundle, rig: { ...bundle.rig, layers: layers.filter(({ role }) => bundle.parts[role]) },
   };
   const check = validatePetLayerRig(ready.rig);
   const update = (patch: Partial<RigLayer>) => onLayer({ ...selected, ...patch });
+  const frame = PET_ARENA_FRAME;
+  const fit = fitPetArenaArt(bundle.rig.width, bundle.rig.height) * PET_ARENA_TIER_SCALE[tier];
+  const artWidth = 100 * fit * bundle.rig.width / frame.slotWidth;
+  const artHeight = 100 * fit * bundle.rig.height / frame.boardTop;
 
   return (
     <section className="aetheria-card" aria-label="Live Rig Preview">
       <div className="studio-section-header"><h2>Live Rig Preview</h2></div>
       <div className={styles.previewGrid}>
         <div>
-          <div className={styles.stage} data-pose={pose} aria-label="Khung chuyển động Pet">
+          <div className={styles.stage} data-pose={pose} aria-label="Khung chuyển động Pet"
+            style={{ aspectRatio: frame.slotWidth / frame.boardTop }}>
+            {showGrid && <div className={styles.stageGrid} aria-label="Lưới tham chiếu sân đấu" />}
+            <div className={styles.ground} style={{ top: 100 * frame.groundY / frame.boardTop + '%' }} aria-label="Vạch bệ đứng" />
+            <div className={styles.stageArt} style={{
+              width: artWidth + '%', height: artHeight + '%',
+              left: (50 - artWidth * frame.artAnchorX) + '%',
+              top: (100 * frame.originY / frame.boardTop - artHeight * frame.artAnchorY) + '%',
+            }}>
             {ready.rig.layers.map((layer) => (
               <img key={layer.role} src={bundle.parts[layer.role]} alt={roleNames[layer.role]}
                 ref={(image) => {
@@ -82,7 +99,13 @@ export function LiveRigPreview({ petKey, bundle, busy, canSave, onLayer, onSave 
                   opacity: layer.role === 'eyes_closed' ? 0 : 1,
                 }} />
             ))}
+            </div>
             {!ready.rig.layers.length && <p className="muted">Nạp từng lớp hoặc tách nhanh từ tab Intake.</p>}
+          </div>
+          <div className={styles.toolbar}>
+            <button type="button" className="aetheria-button secondary" aria-pressed={showGrid}
+              onClick={() => setShowGrid((visible) => !visible)}>Lưới tham chiếu</button>
+            <span className="small muted">Ô Pet {frame.slotWidth} × {frame.boardTop} px · {tier}</span>
           </div>
           <div className={styles.toolbar} aria-label="Trạng thái rig">
             {PET_POSES.map((item) => (
@@ -94,7 +117,7 @@ export function LiveRigPreview({ petKey, bundle, busy, canSave, onLayer, onSave 
         <div className={styles.knobs}>
           <label>Lớp đang chỉnh
             <select className="aetheria-field" value={selected.role} onChange={(event) => setSelectedRole(event.target.value as RigRole)}>
-              {bundle.rig.layers.map(({ role }) => <option key={role} value={role}>{roleNames[role]}</option>)}
+              {layers.map(({ role }) => <option key={role} value={role}>{roleNames[role]}</option>)}
             </select>
           </label>
           {(['x', 'y'] as const).map((axis) => (
@@ -112,6 +135,10 @@ export function LiveRigPreview({ petKey, bundle, busy, canSave, onLayer, onSave 
           <label>Z index ({selected.zIndex})
             <input type="range" min={-100} max={100} step={1} value={selected.zIndex} disabled={selected.role === 'back_aura'}
               onChange={(event) => update({ zIndex: event.target.valueAsNumber })} />
+          </label>
+          <label>Scale ({selected.scale.toFixed(2)})
+            <input type="range" min={0.1} max={4} step={0.01} value={selected.scale}
+              onChange={(event) => update({ scale: event.target.valueAsNumber })} />
           </label>
           <label>Physics weight ({selected.physicsWeight.toFixed(2)})
             <input type="range" min={0} max={2} step={0.05} value={selected.physicsWeight}

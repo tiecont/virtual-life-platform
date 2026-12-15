@@ -1,12 +1,16 @@
+import { PET_ARENA_FRAME } from '@aetheria/pet-layer-rig'
 import type { Element, Gem } from '../combat/wire'
 
 export const W = 900
 export const H = 632
 export const TILE = 46
 export const BOARD_X = (W - 8 * TILE) / 2
-export const BOARD_Y = 240
-export const PET_X = { player: 318, opponent: 582 }
-export const PET_Y = 146
+export const BOARD_Y = PET_ARENA_FRAME.boardTop
+export const PET_X = {
+  player: (W - PET_ARENA_FRAME.slotWidth) / 2,
+  opponent: (W + PET_ARENA_FRAME.slotWidth) / 2,
+}
+export const PET_Y = PET_ARENA_FRAME.originY
 
 export const elementHue: Record<Element, number> = {
   fire: 0xff966a,

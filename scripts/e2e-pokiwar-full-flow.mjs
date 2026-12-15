@@ -228,6 +228,22 @@ async function winStageUntilRequired(player, stageId, petId, targetWins) {
 }
 
 async function main() {
+  const catalogDir = path.join(repoRoot, 'packages/pokiwar-catalog/data');
+  const [petsFile, cardsFile, campaignsFile] = await Promise.all([
+    readFile(path.join(catalogDir, 'pets.json'), 'utf8').then((s) => JSON.parse(s)),
+    readFile(path.join(catalogDir, 'cards.json'), 'utf8').then((s) => JSON.parse(s)),
+    readFile(path.join(catalogDir, 'campaigns.json'), 'utf8').then((s) => JSON.parse(s)),
+  ]);
+  const stage1 = campaignsFile.stages.find((s) => s.id === 'r1_s1') ?? campaignsFile.stages[0];
+  assert.ok(stage1, 'Expected at least one PvE stage in campaigns.json');
+  const milestonePetId = stage1.milestone_pet_id;
+  const milestonePet = petsFile.pets.find((p) => p.id === milestonePetId);
+  assert.ok(milestonePet, `Missing milestone pet ${milestonePetId} in pets.json`);
+  const milestoneLine = milestonePet.evolution_line;
+  const alicePetId =
+    (petsFile.pets.find((p) => p.tier === 'basic' && p.id !== milestonePetId) ?? petsFile.pets[0]).id;
+  const bobPetId = milestonePetId;
+
   // 1. Verify Web Proxy & Runtime Health
   const webRes = await fetch(`${baseUrl}/`);
   assert.equal(webRes.status, 200, 'pokiwar-web index failed');
@@ -237,50 +253,51 @@ async function main() {
   const health = await apiJson('/api/pokiwar/health');
   assert.equal(health.status, 200);
   assert.equal(health.data.service, 'aetheria-game-runtime');
-  assert.equal(health.data.pets, 15);
-  assert.equal(health.data.stages, 18);
+  assert.equal(health.data.pets, petsFile.pets.length);
+  assert.equal(health.data.stages, campaignsFile.stages.length);
 
   // 2. Register + Re-login two players persisted in PostgreSQL
-  const alice = await registerAndLogin('e2e_alice', 'pyreclaw');
-  const bob = await registerAndLogin('e2e_bob', 'sylvabud');
+  const alice = await registerAndLogin('e2e_alice', alicePetId);
+  const bob = await registerAndLogin('e2e_bob', bobPetId);
 
-  // 3. PvE Stage 1 (r1_s1, required_wins=3, milestone=sylvabud):
-  //    - Alice gets new Pet `sylvabud`
-  //    - Bob already owns `sylvabud`, so duplicate converts to 10 `sylva_line` shards
-  const alicePve = await winStageUntilRequired(alice, 'r1_s1', 'pyreclaw', 3);
-  assert.equal(alicePve.wins, 3);
+  // 3. PvE Stage 1 (milestone_pet_id):
+  //    - Alice gets new Pet `milestonePetId`
+  //    - Bob already owns `milestonePetId`, so duplicate converts to 10 `milestoneLine` shards
+  const alicePve = await winStageUntilRequired(alice, stage1.id, alicePetId, stage1.required_wins);
+  assert.equal(alicePve.wins, stage1.required_wins);
   assert.equal(alicePve.lastComplete.outcome.milestone_pet?.kind, 'unlocked_new');
-  assert.equal(alicePve.lastComplete.outcome.milestone_pet?.pet_id, 'sylvabud');
-  assert.ok(alice.profile.owned_pets.sylvabud);
+  assert.equal(alicePve.lastComplete.outcome.milestone_pet?.pet_id, milestonePetId);
+  assert.ok(alice.profile.owned_pets[milestonePetId]);
 
-  const bobPve = await winStageUntilRequired(bob, 'r1_s1', 'sylvabud', 3);
-  assert.equal(bobPve.wins, 3);
+  const bobPve = await winStageUntilRequired(bob, stage1.id, bobPetId, stage1.required_wins);
+  assert.equal(bobPve.wins, stage1.required_wins);
   assert.equal(bobPve.lastComplete.outcome.milestone_pet?.kind, 'converted_duplicate_to_shards');
-  assert.equal(bobPve.lastComplete.outcome.milestone_pet?.pet_id, 'sylvabud');
+  assert.equal(bobPve.lastComplete.outcome.milestone_pet?.pet_id, milestonePetId);
   assert.equal(bobPve.lastComplete.outcome.milestone_pet?.shards_awarded, 10);
-  assert.ok((bob.profile.pet_shards.sylva_line ?? 0) >= 10);
+  assert.ok((bob.profile.pet_shards[milestoneLine] ?? 0) >= 10);
 
   // 4. Progression: Level up Pet -> Equip & Upgrade Card -> Open Capture Orbs Batch -> Update Squads
   const levelUp = await apiJson(`/api/pokiwar/v1/profiles/${alice.playerId}/level-up`, {
     method: 'POST',
     token: alice.token,
-    body: { pet_id: 'pyreclaw' },
+    body: { pet_id: alicePetId },
   });
   assert.equal(levelUp.status, 200, `level-up failed: ${JSON.stringify(levelUp.data)}`);
   assert.equal(levelUp.data.outcome.new_level, 2);
 
+  const testCardId = Object.keys(alice.profile.owned_cards ?? {})[0] ?? cardsFile.cards[0].id;
   const equip = await apiJson(`/api/pokiwar/v1/profiles/${alice.playerId}/cards/equip`, {
     method: 'POST',
     token: alice.token,
-    body: { pet_id: 'pyreclaw', card_id: 'ember_lance' },
+    body: { pet_id: alicePetId, card_id: testCardId },
   });
   assert.equal(equip.status, 200);
-  assert.equal(equip.data.outcome.card_id, 'ember_lance');
+  assert.equal(equip.data.outcome.card_id, testCardId);
 
   const cardUpgrade = await apiJson(`/api/pokiwar/v1/profiles/${alice.playerId}/cards/upgrade`, {
     method: 'POST',
     token: alice.token,
-    body: { card_id: 'ember_lance' },
+    body: { card_id: testCardId },
   });
   assert.equal(cardUpgrade.status, 200, `card upgrade failed: ${JSON.stringify(cardUpgrade.data)}`);
   assert.equal(cardUpgrade.data.outcome.new_level, 2);
@@ -293,32 +310,33 @@ async function main() {
   assert.equal(orbs.status, 200, `open-orbs failed: ${JSON.stringify(orbs.data)}`);
   assert.equal(orbs.data.outcome.results.length, 2);
 
+  const aliceTeam = [alicePetId, milestonePetId];
   const aliceSquads = await apiJson(`/api/pokiwar/v1/profiles/${alice.playerId}/squads`, {
     method: 'POST',
     token: alice.token,
     body: {
       squads: {
-        pve_pet_id: 'pyreclaw',
-        pvp_1v1: ['pyreclaw'],
-        pvp_3v3: ['pyreclaw', 'sylvabud'],
-        pvp_5v5_attack: ['pyreclaw', 'sylvabud'],
-        pvp_5v5_defense: ['pyreclaw', 'sylvabud'],
+        pve_pet_id: alicePetId,
+        pvp_1v1: [alicePetId],
+        pvp_3v3: aliceTeam,
+        pvp_5v5_attack: aliceTeam,
+        pvp_5v5_defense: aliceTeam,
       },
     },
   });
   assert.equal(aliceSquads.status, 200);
-  assert.deepEqual(aliceSquads.data.outcome.squads.pvp_5v5_attack, ['pyreclaw', 'sylvabud']);
+  assert.deepEqual(aliceSquads.data.outcome.squads.pvp_5v5_attack, aliceTeam);
 
   const bobSquads = await apiJson(`/api/pokiwar/v1/profiles/${bob.playerId}/squads`, {
     method: 'POST',
     token: bob.token,
     body: {
       squads: {
-        pve_pet_id: 'sylvabud',
-        pvp_1v1: ['sylvabud'],
-        pvp_3v3: ['sylvabud'],
-        pvp_5v5_attack: ['sylvabud'],
-        pvp_5v5_defense: ['sylvabud'],
+        pve_pet_id: bobPetId,
+        pvp_1v1: [bobPetId],
+        pvp_3v3: [bobPetId],
+        pvp_5v5_attack: [bobPetId],
+        pvp_5v5_defense: [bobPetId],
       },
     },
   });
@@ -451,7 +469,7 @@ async function main() {
       {
         e2e: 'PASS',
         baseUrl,
-        alice: { playerId: alice.playerId, r1_s1_wins: alicePve.wins, newPet: 'sylvabud', cardLv: 2 },
+        alice: { playerId: alice.playerId, wins: alicePve.wins, newPet: milestonePetId, cardLv: 2 },
         bob: { playerId: bob.playerId, r1_s1_wins: bobPve.wins, duplicateShards: 10 },
         orbsOpened: orbs.data.outcome.results.length,
         pvp1v1: { matchId: matchId1v1, reconnectVerified: reconnectedResumed },

@@ -24,7 +24,7 @@ import { Cues } from '../scene/cues'
 import { selectBoardCell } from '../ui/board-selection'
 import { CardCutIn } from '../ui/card-cutin'
 import { Hud, resources } from '../ui/hud'
-import { icon, type IconName } from '../ui/icons'
+import { icon } from '../ui/icons'
 import { bindSeedControls } from '../ui/seed-controls'
 import type { Tuner } from '../ui/tuner'
 import { readSeedInput, type AppState, type ScreenMode } from './state'
@@ -133,6 +133,7 @@ export class BattleRuntime {
         if (state.battleKind === 'pve' && state.activePveMatch && !state.activePveMatch.recorded) {
           const finishedMatch = state.activePveMatch
           finishedMatch.recorded = true
+          this.updateMusic()
           if (finishedMatch.backend === 'server' && finishedMatch.matchId) {
             const actions = [...this.duel.playerActions]
             void serverClient
@@ -184,11 +185,19 @@ export class BattleRuntime {
 
   updateMusic(): void {
     const { state, assetResolver } = this.deps
+    const inBattle =
+      state.screenMode === 'battle' &&
+      (state.battleKind !== 'pve' || Boolean(state.activePveMatch && !state.activePveMatch.recorded))
     const region =
-      state.battleKind === 'pve' && state.activePveMatch
+      inBattle && state.battleKind === 'pve' && state.activePveMatch
         ? getStage(state.activePveMatch.stageId).region_id
         : undefined
-    this.audio.setMusic(assetResolver.resolveMusic(region))
+    this.audio.setMusic(assetResolver.resolveMusic(region, inBattle ? 'battle' : 'map'))
+  }
+
+  playEvolutionCue(): void {
+    const clip = this.deps.assetResolver.resolveSharedAudio('sfx_evolve_win')
+    if (clip) void this.audio.playClipOrCue(clip, 'card', this.deps.tuner.settings)
   }
 
   async reloadAssets(): Promise<void> {

@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { localAssetVersion } from './src/assets/local-version.ts'
 
 const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4400'
 const platformApiTarget = process.env.PLATFORM_API_URL ?? 'http://127.0.0.1:4300'
@@ -130,19 +131,8 @@ async function scanLocalRuntimeAssets() {
 
       if (mediaFiles.length === 0) continue
 
-      const digest = createHash('sha256')
-        .update(JSON.stringify(mediaFiles.map((f) => `${f.path}:${f.sha256}`)))
-        .digest('hex')
-      const hasPublishedManifest =
-        typeof existingManifest?.version === 'string' &&
-        typeof existingManifest?.content_sha256 === 'string' &&
-        /^[0-9a-f]{64}$/.test(existingManifest.content_sha256)
-      const version = hasPublishedManifest
-        ? (existingManifest.version as string)
-        : `v0.1.0-${digest.slice(0, 8)}`
-      const contentSha256 = hasPublishedManifest
-        ? (existingManifest.content_sha256 as string)
-        : digest
+      const { digest, version } = localAssetVersion(mediaFiles, existingManifest)
+      const contentSha256 = digest
       const manifestVersion =
         existingManifest?.manifest_version === '3.2.0' || existingManifest?.manifest_version === '3.3.0'
           ? existingManifest.manifest_version

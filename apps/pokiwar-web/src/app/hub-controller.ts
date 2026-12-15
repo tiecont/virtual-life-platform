@@ -286,8 +286,10 @@ export function createHubController(deps: HubControllerDeps) {
           state.backendMode === 'server' && playerId
             ? serverClient.evolvePet(playerId, petId)
             : progression.evolvePet(state.pveProfile!, petId),
-        ({ outcome }) =>
-          `Tiến hóa thành công: ${getPet(outcome.from_pet_id).name} → ${getPet(outcome.to_pet_id).name} (giữ Lv ${outcome.level_preserved})!`,
+        ({ outcome }) => {
+          deps.getBattleRuntimeIfLoaded()?.playEvolutionCue()
+          return `Tiến hóa thành công: ${getPet(outcome.from_pet_id).name} → ${getPet(outcome.to_pet_id).name} (giữ Lv ${outcome.level_preserved})!`
+        },
       )
     },
     onSaveSquads(squads) {

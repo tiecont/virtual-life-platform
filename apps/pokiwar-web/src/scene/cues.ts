@@ -1,4 +1,4 @@
-import { Graphics, Sprite, type Texture } from 'pixi.js'
+import { Graphics, Sprite } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
 import { BOARD_X, coords, elementHue, gems, label, PET_X, PET_Y, TILE, W, BOARD_Y } from './paint'
 import {
@@ -197,7 +197,11 @@ export class Cues {
         this.hud.update(event)
         if (event.winner) {
           const winnerRig = this.arena.rigs[event.winner]
-          const victoryClip = this.assetResolver?.resolvePet(winnerRig.spec.id).audio.victory
+          const victoryClip =
+            this.assetResolver?.resolvePet(winnerRig.spec.id).audio.victory ??
+            (event.winner === 'player'
+              ? this.assetResolver?.resolveSharedAudio('sfx_evolve_win')
+              : undefined)
           if (victoryClip) void this.audio.playClipOrCue(victoryClip, 'card', t)
           await animate(p.ms(380), (q) => winnerRig.applyPose('victory', q))
           winnerRig.resetAfterTurn()
@@ -430,7 +434,9 @@ export class Cues {
     const rig = this.arena.rigs[event.actor]
     const resolvedPet = this.assetResolver?.resolvePet(rig.spec.id)
     if (event.action_kind === 'sword_strike') {
-      const clip = resolvedPet?.audio.attack_normal ?? this.assetResolver?.resolveEffect('attack_normal')
+      const clip =
+        resolvedPet?.audio.attack_normal ??
+        this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
       void this.audio.playClipOrCue(clip, 'card', p.settings)
     }
     const home = PET_X[event.actor]
