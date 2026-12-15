@@ -1,0 +1,10 @@
+2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart with ultra-fine facial lines and bold graphic outer contours, crisp 4-color hyper-saturated cel/vector flat color blocking with hard-edged cel-cut shadows and crisp vector leaf veins (clean graphic shapes, zero muddy airbrushing, strictly no 3D render, no plastic/clay texture, no painterly oil). Entire silhouette completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border.
+
+Subject: Thú thần rừng cổ đại (Morikami) đứng hai chân uy nghi, mào lá xanh lục kẹp cặp sừng vàng uốn cong, bờm lông trắng viền giáp vai vàng hoa văn mây, đôi hộ uyển vàng rực hai tay cuộn gió lục bảo và tia lá sáng, đai vàng bay chéo hông, đuôi rậm xanh ngọc bích.
+
+Element & Palette (Mộc): emerald green, jade-teal tail highlights, sovereign gold gauntlets & horns, crisp white fur, sapphire blue eyes.
+Entity Archetype (beast_mythic): divine forest martial guardian beast.
+Motion Rig Posture (grounded_agile): commanding agile battle stance with clawed right hand raised and left fist coiled.
+Composition & Camera Geometry (asymmetric_dynamic): 3/4 view facing RIGHT.
+Tier Design Budget (common_3): apex evolved form with ornate golden filigree gauntlets, twin crest horns, and swirling emerald energy around fists.
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no floor, no cast shadow, no text, no UI border, no cropped limbs, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant halo ring baked into character.
