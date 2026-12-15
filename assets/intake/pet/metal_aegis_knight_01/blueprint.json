@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_aegis_knight_01",
+    "name": "Ferrik",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tiểu kỵ sĩ cơ giáp mắt đỏ với mũ lam thẫm hai sừng bạc nhọn, ngọc trán vàng cam, áo choàng trắng viền vàng và thanh đoản kiếm bạc tỏa luồng khí lam."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập mảnh Ferrik tại Pháo Đài Kim Thiết hoặc Chiến Dịch Kim."
+    },
+    "evolution": {
+      "next_pet_id": "metal_aegis_knight_02",
+      "min_level": 15,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1230,
+      "atk": 62,
+      "def": 38,
+      "speed": 102,
+      "max_shield": 430,
+      "crit_rate": 0.14
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_aegis_knight_01/concept_raw.png",
+      "sha256": "d9f8604d2763d6238ca9a087baf605fd9d6bab5d75bac582cd16a9198ec2eb17",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_aegis_knight_01/core_body_raw.png",
+      "sha256": "0c76d7f4bc1e413c403d96625b29139e5b506dc012f0aa9776b5bb629de197ea",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_aegis_knight_01/rig/01455e2a527ff76527631d6890dacc5ad708c8f45d40ed7be33b4d96b5d26555/pet-rig.json",
+        "sha256": "01455e2a527ff76527631d6890dacc5ad708c8f45d40ed7be33b4d96b5d26555"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_aegis_knight_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_aegis_knight_01/rig/e796a065ade4eb1d83be1c674a1a2c508159ee84fb440a47aaec58116ff87562/parts/tail.png",
+          "sha256": "e796a065ade4eb1d83be1c674a1a2c508159ee84fb440a47aaec58116ff87562"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_aegis_knight_01/rig/2037b8add44be085ad8ea768300e34fdf1d73f1fc3fb40fe69e2bc62f7547db8/parts/body.png",
+          "sha256": "2037b8add44be085ad8ea768300e34fdf1d73f1fc3fb40fe69e2bc62f7547db8"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_aegis_knight_01/rig/f5877b63b66e6fa854852fe32454bbfd7bc0a7501270376b9704fad89e65ef90/parts/head.png",
+          "sha256": "f5877b63b66e6fa854852fe32454bbfd7bc0a7501270376b9704fad89e65ef90"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_aegis_knight_01/rig/6b54290382b72a99573bab757b696aa7e0cc143ef39a8a7d728762b2acbd372a/parts/eyes_closed.png",
+          "sha256": "6b54290382b72a99573bab757b696aa7e0cc143ef39a8a7d728762b2acbd372a"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_aegis_knight_01/rig/0fc3da571c8f79437ecb2484948038d9c1cc689e02dbc0a2a85616bda583d969/parts/front_fx.png",
+          "sha256": "0fc3da571c8f79437ecb2484948038d9c1cc689e02dbc0a2a85616bda583d969"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_ferrik_01_silver_slash"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_ferrik_01_silver_slash",
+      "hit_stop_ms": 75,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "ferrik_rage_01",
+      "name": "Ngân Kiếm Đoản Trảm",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_aegis_knight_01/cards/ferrik_rage_01_art.png",
+        "sha256": "8fae9e77053db0f876d6d0e0850d144f54b8602e1c3c5fc662f985ac9c938bcd",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ phóng ngân kiếm trảm và tăng 14% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 550
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.10",
+          "vfx": "vfx_metal_ferrik_01_silver_slash",
+          "hit_stop_ms": 85,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_ferrik_01_silver_slash",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-8d211356",
+    "last_published_r2_prefix": "bundles/pet/metal_aegis_knight_01/v1.0.0-8d211356/",
+    "last_published_at": "2026-12-15T16:02:42.412Z"
+  }
+}

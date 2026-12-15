@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Valduron (metal_aegis_knight_02) ===
+Element fallback: metal | Material timbre: heavy steel blade cleave, resonant alloy armor ring, mecha servo surge | Rig: grounded_agile
+4A. attack_normal.wav (0.4s-0.8s): High-velocity steel broadsword cleave with sharp metallic resonance, -14 LUFS target.
+4B. skill_valduron_aegis_cleave.wav (1.0s-1.8s): Resonant aegis shield hum + devastating Thánh Thuẫn Liệt Trảm silver-cyan cleave impact, -14 LUFS target.
+4C. hit_voice.wav (0.25s-0.5s): Solid metallic armor impact clang.
+4D. faint.wav (0.6s-1.2s): Descending armored turbine power-down.
+4E. victory.wav (0.7s-1.3s): Heroic metallic sword salute chime.
