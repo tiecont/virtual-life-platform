@@ -1,0 +1,11 @@
+2010s Asian Flash webgame RPG fantasy spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart, sleek glossy hard-edged vector gradients, centered inside frame with 15% empty margin on all four sides, zero floor/cast shadow, isolated on solid deep midnight-navy (#0B0A18).
+
+Subject: Hải vương tinh linh nước tối thượng lơ lửng, bờm nước trắng xanh ngọc nhiều ngọn phát sáng rực rỡ, giáp ngực ngọc bích trắng thanh mảnh có viên bảo ngọc lam giữa ngực, hai tay vây dài như tay áo thủy triều, đuôi hải long lam chia thùy uy nghi và bọt nước ánh sáng.
+
+Element & Palette (Thủy): deep sapphire blue, electric cyan, glacial white, luminous aqua core.
+Motion Rig Posture (floating_hover): weightless hovering ocean sovereign floating gracefully above the ground plane.
+Composition & Camera Geometry (asymmetric_dynamic): 3/4 asymmetrical floating pose facing LEFT.
+Silhouette Focus: billowing translucent water-mane crests, long fin-sleeves, and segmented sea-serpent tail (NO WINGS).
+Tier Design Budget (common_3): apex common evolution stage, sleek royal aquatic crests and radiant water core.
+
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings.

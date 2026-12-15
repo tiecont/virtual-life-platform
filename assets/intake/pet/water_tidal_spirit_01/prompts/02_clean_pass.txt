@@ -1,0 +1,4 @@
+Clean production sprite pass based strictly on the attached concept art (0552-D1).
+Preserve 100% of Mizuha's exact design, pose, native left-facing angle, violet eyes, triple-crest aqua head fin, cream ear fins, white ruffled collar, and curved tail.
+Keep clean crisp edges with BiRefNet alpha matting and zero dark background fringe, centered with 15% empty margin on all four sides.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS.

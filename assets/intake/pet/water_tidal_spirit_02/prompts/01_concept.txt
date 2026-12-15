@@ -1,0 +1,11 @@
+2010s Asian Flash webgame RPG fantasy creature sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart, sleek glossy hard-edged vector gradients, centered inside frame with 15% empty margin on all four sides, zero floor/cast shadow, isolated on solid deep midnight-navy (#0B0A18).
+
+Subject: Thủy thú chiến binh đứng hai chân mắt tím sắc bén, mào lam và vây tai uốn cong như dòng thủy triều ngược ra sau, cổ bèo trắng xếp lớp, hai tay vây nước linh hoạt và đuôi cá lam nhiều thùy cùng giọt nước lơ lửng.
+
+Element & Palette (Thủy): cobalt blue, electric cyan, glacial white, deep sapphire navy.
+Motion Rig Posture (grounded_agile): agile predator/martial stance ready to dash and strike swiftly.
+Composition & Camera Geometry (asymmetric_dynamic): 3/4 asymmetrical stance facing LEFT.
+Silhouette Focus: flowing hydro-fin crests and multi-lobed aquatic tail (NO WINGS).
+Tier Design Budget (common_2): evolved agile form, crisp cel vector gradients, high contrast.
+
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings.
