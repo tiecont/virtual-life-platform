@@ -680,7 +680,7 @@ export class ServerProgressionClient {
 
   async getQuests(playerId: string): Promise<{ player_id: string; quests: QuestStatus[] }> {
     return this.requestJson<{ player_id: string; quests: QuestStatus[] }>(
-      `/quests/${encodeURIComponent(playerId)}`,
+      `/profiles/${encodeURIComponent(playerId)}/quests`,
       { method: 'GET' },
     )
   }
@@ -690,7 +690,7 @@ export class ServerProgressionClient {
     questId: string,
   ): Promise<ServerMutationResponse<QuestClaimOutcome> & { quests?: QuestStatus[] }> {
     return this.requestJson<ServerMutationResponse<QuestClaimOutcome> & { quests?: QuestStatus[] }>(
-      `/quests/${encodeURIComponent(playerId)}/claim`,
+      `/profiles/${encodeURIComponent(playerId)}/quests/claim`,
       {
         method: 'POST',
         body: JSON.stringify({ quest_id: questId }),

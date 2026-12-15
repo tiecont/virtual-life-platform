@@ -422,7 +422,7 @@ describe('Duel action recording for replay verification', () => {
       if (url.endsWith('/replays/player/pkw_1')) {
         return jsonResponse({ player_id: 'pkw_1', replays: [] })
       }
-      if (url.endsWith('/quests/pkw_1')) {
+      if (url.endsWith('/profiles/pkw_1/quests')) {
         return jsonResponse({
           player_id: 'pkw_1',
           quests: [{
@@ -442,7 +442,7 @@ describe('Duel action recording for replay verification', () => {
           }],
         })
       }
-      if (url.endsWith('/quests/pkw_1/claim')) {
+      if (url.endsWith('/profiles/pkw_1/quests/claim')) {
         return jsonResponse({
           player_id: 'pkw_1',
           profile: makeProfile({ beri: 420 }),
