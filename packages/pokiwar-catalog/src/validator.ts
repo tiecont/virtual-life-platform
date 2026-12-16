@@ -331,9 +331,9 @@ function validatePets(
     return { petsById, lineToElement };
   }
 
-  if (petsFile.pets.length < MIN_PET_COUNT || petsFile.pets.length % PETS_PER_LINE !== 0) {
+  if (petsFile.pets.length < MIN_PET_COUNT) {
     errors.push(
-      `pets.json must contain at least ${MIN_PET_COUNT} pets and a multiple of ${PETS_PER_LINE}, got ${petsFile.pets.length}`,
+      `pets.json must contain at least ${MIN_PET_COUNT} pets, got ${petsFile.pets.length}`,
     );
   }
 
@@ -376,6 +376,9 @@ function validatePets(
     ) {
       errors.push(`${label}.native_facing must be "left" or "right"`);
     }
+    if (raw.fixed_legendary !== undefined && typeof raw.fixed_legendary !== 'boolean') {
+      errors.push(`${label}.fixed_legendary must be a boolean`);
+    }
 
     for (const stat of ['max_hp', 'atk', 'def', 'speed'] as const) {
       if (!isIntInRange(raw[stat], 1, I32_MAX)) {
@@ -411,11 +414,22 @@ function validatePets(
         errors.push(`Pet "${pet.id}" references missing evolves_from "${cursor}"`);
         break;
       }
+      if (parent.fixed_legendary) {
+        errors.push(`Pet "${pet.id}" cannot evolve from fixed_legendary pet "${parent.id}"`);
+        break;
+      }
       cursor = parent.evolves_from;
     }
   }
 
-  // Verify each evolution line has basic -> s -> mega in 1 element
+  const evolvablePets = [...petsById.values()].filter((pet) => !pet.fixed_legendary);
+  if (evolvablePets.length < MIN_PET_COUNT || evolvablePets.length % PETS_PER_LINE !== 0) {
+    errors.push(
+      `pets.json evolvable pets count must be at least ${MIN_PET_COUNT} and a multiple of ${PETS_PER_LINE}, got ${evolvablePets.length}`,
+    );
+  }
+
+  // Verify each evolution line: either 1 standalone fixed_legendary (s/mega) or 3 evolvable (basic -> s -> mega)
   const petsByLine = new Map<string, PetCatalogEntry[]>();
   for (const pet of petsById.values()) {
     const group = petsByLine.get(pet.evolution_line) ?? [];
@@ -430,6 +444,25 @@ function validatePets(
       continue;
     }
     lineToElement.set(line, linePets[0].element);
+
+    if (linePets.some((pet) => pet.fixed_legendary)) {
+      if (linePets.length !== 1) {
+        errors.push(
+          `Fixed-legendary line "${line}" must contain exactly 1 pet, got ${linePets.length}`,
+        );
+        continue;
+      }
+      const fixed = linePets[0];
+      if (fixed.tier === 'basic') {
+        errors.push(
+          `Fixed-legendary pet "${fixed.id}" must have tier "s" or "mega", got "basic"`,
+        );
+      }
+      if (fixed.evolves_from !== null) {
+        errors.push(`Fixed-legendary pet "${fixed.id}" must have evolves_from === null`);
+      }
+      continue;
+    }
 
     if (linePets.length !== PETS_PER_LINE) {
       errors.push(

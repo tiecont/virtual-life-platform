@@ -44,8 +44,43 @@ const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
   opponent: { ...toPetVisualSpec(getPet(initialRival)), nativeFacing: 'right' },
 }
 
+let cachedSoftwareWebGL: boolean | null = null
+
+export function detectSoftwareWebGL(): boolean {
+  if (cachedSoftwareWebGL !== null) return cachedSoftwareWebGL
+  if (typeof document === 'undefined') {
+    cachedSoftwareWebGL = false
+    return false
+  }
+  try {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1
+    canvas.height = 1
+    const gl = canvas.getContext('webgl') ?? canvas.getContext('experimental-webgl')
+    if (!gl || !('getParameter' in gl)) {
+      cachedSoftwareWebGL = false
+      return false
+    }
+    const webgl = gl as WebGLRenderingContext
+    let renderer = String(webgl.getParameter(webgl.RENDERER) ?? '')
+    const dbg = webgl.getExtension('WEBGL_debug_renderer_info')
+    if (dbg) {
+      const unmasked = webgl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+      if (typeof unmasked === 'string' && unmasked.length > 0) {
+        renderer = `${renderer} ${unmasked}`
+      }
+    }
+    webgl.getExtension('WEBGL_lose_context')?.loseContext()
+    cachedSoftwareWebGL = /SwiftShader|llvmpipe|Software|Mesa OffScreen/i.test(renderer)
+  } catch {
+    cachedSoftwareWebGL = false
+  }
+  return cachedSoftwareWebGL
+}
+
 export class Arena {
   readonly app = new Application()
+  readonly isSoftwareRenderer = detectSoftwareWebGL()
   readonly world = new Container()
   readonly backdropHolder = new Container()
   readonly dramaticOverlay = new Graphics()
@@ -62,6 +97,8 @@ export class Arena {
   frozen = false
 
   private assetResolver?: AssetManifestResolver
+  private opened = false
+  private tickerActive = true
   private lastSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS
   private activeArenaKey = 'default'
   private readonly textureCache = new Map<string, Texture>()
@@ -80,9 +117,9 @@ export class Arena {
     await this.app.init({
       width: W,
       height: H,
-      antialias: true,
+      antialias: !this.isSoftwareRenderer,
       backgroundAlpha: 0,
-      resolution: Math.min(devicePixelRatio, 2),
+      resolution: this.isSoftwareRenderer ? 1 : Math.min(devicePixelRatio || 1, 2),
       autoDensity: true,
       preference: 'webgl',
     })
@@ -106,6 +143,20 @@ export class Arena {
       this.rigs.player.updateIdle(now, settings)
       this.rigs.opponent.updateIdle(now, settings)
     })
+    this.opened = true
+    if (!this.tickerActive) {
+      this.app.ticker.stop()
+    }
+  }
+
+  setActive(active: boolean) {
+    this.tickerActive = active
+    if (!this.opened) return
+    if (active) {
+      this.app.ticker.start()
+    } else {
+      this.app.ticker.stop()
+    }
   }
 
   async reloadAssets() {
@@ -133,6 +184,18 @@ export class Arena {
       .fill({ color: 0x050812, alpha: Math.min(0.82, alpha * 0.72) })
       .rect(0, 0, W, H)
       .fill({ color: tintColor, alpha: Math.min(0.6, alpha * 0.48) })
+  }
+
+  shake(amplitudePx: number, progress: number) {
+    if (amplitudePx <= 0 || progress >= 1) {
+      this.world.position.set(0, 0)
+      return
+    }
+    const decay = Math.max(0, 1 - progress)
+    this.world.position.set(
+      Math.sin(progress * 33) * amplitudePx * decay,
+      Math.cos(progress * 47) * amplitudePx * 0.45 * decay,
+    )
   }
 
   async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
@@ -174,9 +237,20 @@ export class Arena {
     sprite.position.set(W / 2, H / 2)
     const coverScale = Math.max(W / Math.max(1, sprite.width), H / Math.max(1, sprite.height))
     sprite.scale.set(coverScale)
-    sprite.alpha = 0.45
+    sprite.alpha = 0.48
 
-    const shade = new Graphics().rect(0, 0, W, H).fill({ color: 0x090f1d, alpha: 0.42 })
+    const shade = new Graphics()
+      .rect(0, 0, W, H)
+      .fill({ color: 0x090f1d, alpha: 0.4 })
+      // Atmospheric top sky haze + bottom arena floor grounding + side vignette
+      .rect(0, 0, W, 86)
+      .fill({ color: 0x040711, alpha: 0.44 })
+      .rect(0, H - 150, W, 150)
+      .fill({ color: 0x060b16, alpha: 0.56 })
+      .rect(0, 0, 110, H)
+      .fill({ color: 0x040711, alpha: 0.28 })
+      .rect(W - 110, 0, 110, H)
+      .fill({ color: 0x040711, alpha: 0.28 })
     this.backdropHolder.addChild(sprite, shade)
   }
 

@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Watatsumi (water_tidal_spirit_03) ===
+Element fallback: water | Material timbre: water_liquid (abyssal tidal deluge, crystalline water chime, deep ocean roar) | Rig: floating_hover
+4A. attack_normal.wav (0.4s-0.8s): Ethereal high-pressure hydro-stream burst with crystalline water chime, -14 LUFS target.
+4B. skill_watatsumi_abyssal_deluge.wav (1.0s-1.8s): Majestic abyssal resonance chime + roaring tidal deluge eruption + echoing ocean wave tail.
+4C. hit_voice.wav (0.25s-0.5s): Ethereal fluid-shield ripple recoil.
+4D. faint.wav (0.6s-1.2s): Deep echoing underwater dissolve cue.
+4E. victory.wav (0.7s-1.3s): Regal celestial ocean-harp and water-chime flourish.

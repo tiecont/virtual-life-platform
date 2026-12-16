@@ -92,6 +92,87 @@ export interface DefenseTargetSummary {
   squad_levels: number[]
 }
 
+export interface ReplayRound {
+  seed: string | number
+  config: Record<string, unknown>
+  actions: Action[]
+}
+
+export interface ReplaySummary {
+  match_id: string
+  match_kind: string
+  player_a_id: string
+  player_b_id: string
+  player_a_name: string
+  player_b_name: string
+  winner_side: string | null
+  end_reason: string
+  turns_played: number
+  final_state_hash?: string
+  created_at: string
+}
+
+export interface ReplayRecord extends ReplaySummary {
+  final_state_hash: string
+  rounds: ReplayRound[]
+}
+
+export type QuestScope = 'daily' | 'weekly' | 'achievement'
+
+export interface QuestStatus {
+  id: string
+  scope: QuestScope
+  title: string
+  description: string
+  progress: number
+  target: number
+  completed: boolean
+  claimed: boolean
+  reward_beri: number
+  reward_spirit_essence: number
+  reward_guardian_soul: number
+  reward_tier1_orbs: number
+  reward_tier2_orbs: number
+}
+
+export interface QuestClaimOutcome {
+  quest_id: string
+  reward_beri: number
+  reward_spirit_essence: number
+  reward_guardian_soul: number
+  reward_tier1_orbs: number
+  reward_tier2_orbs: number
+}
+
+export interface SeasonTier {
+  id: string
+  name: string
+  min_rating: number
+  reward_beri: number
+  reward_tier2_orbs: number
+  reward_tier3_orbs: number
+}
+
+export interface SeasonInfo {
+  season_id: string
+  name: string
+  ends_at_iso: string
+  tiers: SeasonTier[]
+}
+
+export function resolveSeasonTier(
+  rating: number,
+  season: SeasonInfo | null | undefined,
+): SeasonTier | null {
+  if (!season || season.tiers.length === 0) return null
+  const sorted = [...season.tiers].sort((a, b) => a.min_rating - b.min_rating)
+  let best = sorted[0]
+  for (const tier of sorted) {
+    if (rating >= tier.min_rating) best = tier
+  }
+  return best
+}
+
 export interface ServerProfileResponse {
   player_id: string
   profile: PlayerProfile
@@ -582,6 +663,46 @@ export class ServerProgressionClient {
     return this.requestJson<{ targets: DefenseTargetSummary[] }>('/pvp/5v5/targets', {
       method: 'GET',
     })
+  }
+
+  async getReplay(matchId: string): Promise<ReplayRecord> {
+    return this.requestJson<ReplayRecord>(`/replays/${encodeURIComponent(matchId)}`, {
+      method: 'GET',
+    })
+  }
+
+  async getPlayerReplays(playerId: string): Promise<{ player_id: string; replays: ReplaySummary[] }> {
+    return this.requestJson<{ player_id: string; replays: ReplaySummary[] }>(
+      `/replays/player/${encodeURIComponent(playerId)}`,
+      { method: 'GET' },
+    )
+  }
+
+  async getQuests(playerId: string): Promise<{ player_id: string; quests: QuestStatus[] }> {
+    return this.requestJson<{ player_id: string; quests: QuestStatus[] }>(
+      `/profiles/${encodeURIComponent(playerId)}/quests`,
+      { method: 'GET' },
+    )
+  }
+
+  async claimQuest(
+    playerId: string,
+    questId: string,
+  ): Promise<ServerMutationResponse<QuestClaimOutcome> & { quests?: QuestStatus[] }> {
+    return this.requestJson<ServerMutationResponse<QuestClaimOutcome> & { quests?: QuestStatus[] }>(
+      `/profiles/${encodeURIComponent(playerId)}/quests/claim`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ quest_id: questId }),
+      },
+    )
+  }
+
+  async getPvpSeason(): Promise<SeasonInfo> {
+    const raw = await this.requestJson<SeasonInfo | { season: SeasonInfo }>('/pvp/season', {
+      method: 'GET',
+    })
+    return 'season' in raw ? raw.season : raw
   }
 
   private async requestJson<T>(path: string, init: RequestInit): Promise<T> {

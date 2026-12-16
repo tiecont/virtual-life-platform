@@ -190,9 +190,9 @@ pub(super) fn validate_pets(
     if pets_file.schema_version != 1 {
         errors.push("pets.json must have schema_version === 1".to_string());
     }
-    if pets_file.pets.len() < MIN_PET_COUNT || !pets_file.pets.len().is_multiple_of(PETS_PER_LINE) {
+    if pets_file.pets.len() < MIN_PET_COUNT {
         errors.push(format!(
-            "pets.json must contain at least {MIN_PET_COUNT} pets and a multiple of {PETS_PER_LINE}, got {}",
+            "pets.json must contain at least {MIN_PET_COUNT} pets, got {}",
             pets_file.pets.len()
         ));
     }
@@ -240,6 +240,12 @@ pub(super) fn validate_pets(
             if let Some(prev_id) = &current.evolves_from {
                 if let Some(&prev_idx) = pets_by_id.get(prev_id) {
                     let prev = &pets_file.pets[prev_idx];
+                    if prev.fixed_legendary {
+                        errors.push(format!(
+                            "pet '{}' cannot evolve from fixed_legendary pet '{}'",
+                            current.id, prev.id
+                        ));
+                    }
                     if prev.element != current.element
                         || prev.evolution_line != current.evolution_line
                     {
@@ -262,6 +268,17 @@ pub(super) fn validate_pets(
         }
     }
 
+    let evolvable_count = pets_file
+        .pets
+        .iter()
+        .filter(|pet| !pet.fixed_legendary)
+        .count();
+    if evolvable_count < MIN_PET_COUNT || !evolvable_count.is_multiple_of(PETS_PER_LINE) {
+        errors.push(format!(
+            "pets.json evolvable pets count must be at least {MIN_PET_COUNT} and a multiple of {PETS_PER_LINE}, got {evolvable_count}"
+        ));
+    }
+
     let mut next_evolution_by_id = HashMap::new();
 
     let mut pets_by_line: BTreeMap<&str, Vec<&PetCatalogEntry>> = BTreeMap::new();
@@ -278,6 +295,29 @@ pub(super) fn validate_pets(
             errors.push(format!(
                 "evolution_line '{line}' is shared across multiple elements"
             ));
+            continue;
+        }
+        if group.iter().any(|pet| pet.fixed_legendary) {
+            if group.len() != 1 {
+                errors.push(format!(
+                    "fixed_legendary evolution_line '{line}' must have exactly 1 pet, got {}",
+                    group.len()
+                ));
+                continue;
+            }
+            let fixed = group[0];
+            if fixed.tier == PetTier::Basic {
+                errors.push(format!(
+                    "fixed_legendary pet '{}' must have tier s or mega",
+                    fixed.id
+                ));
+            }
+            if fixed.evolves_from.is_some() {
+                errors.push(format!(
+                    "fixed_legendary pet '{}' must have evolves_from = null",
+                    fixed.id
+                ));
+            }
             continue;
         }
         if group.len() != PETS_PER_LINE {

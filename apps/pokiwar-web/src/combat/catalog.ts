@@ -17,6 +17,7 @@ export interface CatalogPet {
   tier: PetTier
   evolution_line: string
   evolves_from: string | null
+  fixed_legendary?: boolean
   rig_archetype: RigArchetype
   native_facing?: 'left' | 'right'
   vfx_profile: string

@@ -444,9 +444,50 @@ output:empty { display: none; }
 }
 .pve-orb-log ul { margin: 4px 0 0; padding-left: 18px; color: var(--muted); }
 
+.replay-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid #35527c; background: #101b30; font-size: 12px;
+}
+.replay-meta { color: #ffe4be; font-weight: 650; }
+.replay-controls, .result-actions, .pvp-history-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.quests-wrap { display: grid; gap: 10px; }
+.quests-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quest-card {
+  display: grid; gap: 6px; padding: 10px; border-radius: 10px;
+  border: 1px solid #293850; background: #0d1525;
+}
+.quest-card.is-claimable { border-color: #eab580; background: #171c2d; }
+.quest-card.is-claimed { opacity: 0.72; }
+.quest-card small { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.quest-progress-row { display: flex; align-items: center; gap: 8px; }
+.quest-progress-track {
+  flex: 1; height: 7px; border-radius: 999px; background: #1a2740; overflow: hidden;
+}
+.quest-progress-fill { height: 100%; background: linear-gradient(90deg, #56b6ff, #f6c26b); }
+.quest-progress-count { font-size: 11px; color: #c8d3e5; font-variant-numeric: tabular-nums; }
+.quest-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.season-tier-badge {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; border: 1px solid #b68a4a;
+  background: #2b2112; color: #ffe1a8;
+}
+.season-summary-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-bottom: 8px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid #354764; background: #111c30; font-size: 12px;
+}
+.season-summary-bar small { color: var(--muted); margin-left: auto; }
+.pvp-history-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 5px 0; border-bottom: 1px solid #1d293f;
+}
+
 @media (max-width: 1030px) {
   .app-shell[data-dev-open="true"] { grid-template-columns: 1fr; }
-  .pve-stage-grid, .pve-pet-grid, .pve-orb-grid, .pvp-mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pve-stage-grid, .pve-pet-grid, .pve-orb-grid, .pvp-mode-grid, .quests-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .squad-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
@@ -455,7 +496,7 @@ output:empty { display: none; }
 }
 @media (max-width: 560px) {
   .app-shell { width: calc(100% - 16px); margin-top: 10px; }
-  .pve-stage-grid, .pve-pet-grid, .pve-orb-grid, .pvp-mode-grid, .squad-slots, .team-roster-strip { grid-template-columns: 1fr; }
+  .pve-stage-grid, .pve-pet-grid, .pve-orb-grid, .pvp-mode-grid, .quests-list, .squad-slots, .team-roster-strip { grid-template-columns: 1fr; }
   .cards { grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .card { min-height: 55px; }
 }

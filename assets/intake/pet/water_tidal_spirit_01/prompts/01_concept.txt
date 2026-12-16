@@ -1,0 +1,21 @@
+2010s Asian Flash webgame RPG starter creature sprite (AoQi Legend / Pokiwar aesthetic), clean bold dark ink outlines, crisp flat-to-soft Flash vector gradient shading, maximum 3 clear main colors, compact cute 1.5-1.8 head ratio (strictly no 3D render or painterly oil). Full body centered inside frame with at least 15% empty margin on all four sides, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid pure white background (#FFFFFF).
+
+Subject: Tiểu linh thú nước bốn chân màu xanh da trời, mắt tím tập trung, mào đầu ba chóp xanh ngọc có hoa văn gợn sóng, tai vây kem viền lam, cổ bèo trắng xếp nếp, đuôi xanh đậm cong ngang và vài giọt nước nổi.
+
+Element & Palette (Thủy): cobalt blue, electric cyan, glacial white, deep abyssal navy; motifs: swirling water ribbons, hydro droplets, ice crystals.
+
+Material Surface Blending: sleek glossy aquatic skin and translucent cyan-cream fins with water-caustic specular highlights.
+
+Entity Archetype (beast_mythic): compact aquatic fox-drake starter creature anatomy.
+
+Motion Rig Posture (grounded_small): compact low center-of-gravity nimble stance ready to hop cleanly from the ground anchor.
+
+Composition & Camera Geometry (asymmetric_dynamic): 3/4 asymmetrical composition facing LEFT with balanced horizontal silhouette.
+
+Silhouette Focus: bold asymmetrical silhouette anchored by low coiled quadruped stance and curved hydro-tail.
+
+Tier Design Budget (common_1): minimalist 3-color biological design, simple dark outlines, zero giant rings or heavy armor.
+
+Vibe & Atmosphere: playful, alert, bright aquatic spirit charm.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no painterly oil brushstrokes, no floor, no cast shadow, no text, no UI border, no cropped limbs, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant galaxy halo ring behind back.

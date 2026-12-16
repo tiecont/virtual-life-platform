@@ -319,11 +319,112 @@ async fn pve_replay_verification_cards_squads_and_batch_orbs_end_to_end() {
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT);
+
+    // Public shareable PvE replay and player replay summary must be available.
+    let (status, replay_doc) = send_json(
+        &app,
+        Method::GET,
+        &format!("/api/pokiwar/v1/replays/{match_id}"),
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(replay_doc["match_id"], match_id);
+    assert_eq!(replay_doc["match_kind"], "pve");
+    assert_eq!(replay_doc["player_a_id"], player_id);
+    let round_seed: u64 = replay_doc["rounds"][0]["seed"]
+        .as_str()
+        .unwrap()
+        .parse()
+        .unwrap();
+    let round_cfg: CombatConfig =
+        serde_json::from_value(replay_doc["rounds"][0]["config"].clone()).unwrap();
+    let round_actions: Vec<CombatAction> =
+        serde_json::from_value(replay_doc["rounds"][0]["actions"].clone()).unwrap();
+    assert!(!round_actions.is_empty());
+    let mut r_res = start_match(round_seed, &round_cfg).unwrap();
+    for act in round_actions {
+        r_res = apply_action(&r_res.next_state, &round_cfg, act).unwrap();
+    }
+    assert_eq!(
+        r_res.state_hash.to_string(),
+        replay_doc["final_state_hash"].as_str().unwrap()
+    );
+
+    let (status, player_replays) = send_json(
+        &app,
+        Method::GET,
+        &format!("/api/pokiwar/v1/replays/player/{player_id}"),
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(player_replays["replays"][0]["match_id"], match_id);
+
+    // Quests reflect orb opening + card upgrade; claiming daily_orb_1 grants rewards and blocks double-claim.
+    let (status, quests_res) = send_json(
+        &app,
+        Method::GET,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/quests"),
+        Some(&token),
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let daily_orb = quests_res["quests"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|q| q["id"] == "daily_orb_1")
+        .unwrap();
+    assert_eq!(daily_orb["completed"], true);
+
+    let (status, claim_res) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/quests/claim"),
+        Some(&token),
+        Some(json!({ "quest_id": "daily_orb_1" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(claim_res["outcome"]["beri_gained"], 180);
+
+    let (status, _) = send_json(
+        &app,
+        Method::POST,
+        &format!("/api/pokiwar/v1/profiles/{player_id}/quests/claim"),
+        Some(&token),
+        Some(json!({ "quest_id": "daily_orb_1" })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+
+    // Season summary endpoint returns S1-2026 tiers.
+    let (status, season) =
+        send_json(&app, Method::GET, "/api/pokiwar/v1/pvp/season", None, None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(season["season_id"], "S1-2026");
+    assert!(!season["tiers"].as_array().unwrap().is_empty());
 }
 
 #[tokio::test]
 async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
     let (app, state) = test_app();
+
+    let (base_status, base_cat) =
+        send_json(&app, Method::GET, "/api/pokiwar/v1/catalog", None, None).await;
+    assert_eq!(base_status, StatusCode::OK);
+    let base_pets_len = base_cat["bundle"]["pets_file"]["pets"]
+        .as_array()
+        .unwrap()
+        .len();
+    let base_cards_len = base_cat["bundle"]["cards_file"]["cards"]
+        .as_array()
+        .unwrap()
+        .len();
 
     let make_bp = |id: &str,
                    name: &str,
@@ -439,14 +540,14 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
             .as_array()
             .unwrap()
             .len(),
-        9
+        base_pets_len + 3
     );
     assert_eq!(
         cat_res["bundle"]["cards_file"]["cards"]
             .as_array()
             .unwrap()
             .len(),
-        6
+        base_cards_len + 2
     );
 
     let (status_same, same_res) = send_json(

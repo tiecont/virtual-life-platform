@@ -87,3 +87,81 @@ pub async fn get_5v5_targets(
     let targets = state.store.list_5v5_targets(exclude.as_deref(), 20).await?;
     Ok(Json(Targets5v5Response { targets }))
 }
+
+#[derive(Serialize)]
+pub struct SeasonTierReward {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub min_rating: i32,
+    pub reward_beri: u64,
+    pub reward_tier2_orbs: u32,
+    pub reward_tier3_orbs: u32,
+}
+
+#[derive(Serialize)]
+pub struct PvpSeasonResponse {
+    pub season_id: &'static str,
+    pub name: &'static str,
+    pub ends_at_iso: &'static str,
+    pub tiers: &'static [SeasonTierReward],
+}
+
+const SEASON_TIERS: [SeasonTierReward; 6] = [
+    SeasonTierReward {
+        id: "bronze",
+        name: "Đồng",
+        min_rating: 0,
+        reward_beri: 500,
+        reward_tier2_orbs: 1,
+        reward_tier3_orbs: 0,
+    },
+    SeasonTierReward {
+        id: "silver",
+        name: "Bạc",
+        min_rating: 1050,
+        reward_beri: 1000,
+        reward_tier2_orbs: 2,
+        reward_tier3_orbs: 0,
+    },
+    SeasonTierReward {
+        id: "gold",
+        name: "Vàng",
+        min_rating: 1200,
+        reward_beri: 2000,
+        reward_tier2_orbs: 3,
+        reward_tier3_orbs: 1,
+    },
+    SeasonTierReward {
+        id: "platinum",
+        name: "Bạch Kim",
+        min_rating: 1400,
+        reward_beri: 3500,
+        reward_tier2_orbs: 4,
+        reward_tier3_orbs: 2,
+    },
+    SeasonTierReward {
+        id: "diamond",
+        name: "Kim Cương",
+        min_rating: 1650,
+        reward_beri: 6000,
+        reward_tier2_orbs: 5,
+        reward_tier3_orbs: 3,
+    },
+    SeasonTierReward {
+        id: "legend",
+        name: "Huyền Thoại",
+        min_rating: 1900,
+        reward_beri: 10_000,
+        reward_tier2_orbs: 8,
+        reward_tier3_orbs: 5,
+    },
+];
+
+pub async fn get_pvp_season() -> Json<PvpSeasonResponse> {
+    Json(PvpSeasonResponse {
+        season_id: "S1-2026",
+        name: "Mùa Giải Ngũ Hành Khởi Nguyên",
+        ends_at_iso: "2026-12-31T23:59:59Z",
+        tiers: &SEASON_TIERS,
+    })
+}

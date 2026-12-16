@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Konoha (wood_verdant_lynx_01) ===
+Element fallback: wood | Material timbre: crisp rustling leaves, agile wind dash, sharp botanical dart snap | Rig: grounded_small
+4A. attack_normal: Punchy agile strike with crisp leaf-blade swish and light forest wind snap, clean -14 LUFS target.
+4B. skill_konoha_rage_01: Rapid wind-up chime + unleashed Phi Diệp Đột Kích flurry of sharp leaf darts, clean -14 LUFS target.
+4C. hit_voice: Light agile beast recoil chirp matching plant_flora.
+4D. faint: Descending gentle leaf-scatter dissipate effect in wood tone.
+4E. victory: Bright cheerful forest chime flourish in Mộc timbre.

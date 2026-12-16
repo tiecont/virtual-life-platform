@@ -66,6 +66,8 @@ pub struct PetCatalogEntry {
     pub evolves_from: Option<String>,
     pub rig_archetype: RigArchetype,
     pub vfx_profile: String,
+    #[serde(default)]
+    pub fixed_legendary: bool,
     pub max_hp: u32,
     pub atk: u32,
     pub def: u32,

@@ -5,7 +5,9 @@
       "admin.spec.ts",
       "privacy.spec.ts",
       "calendar.spec.ts",
-      "runtime.spec.ts"
+      "runtime.spec.ts",
+      "pokiwar-full-loop.spec.ts",
+      "pokiwar-hot-reload.spec.ts"
     ],
     "city": [
       "city-activity.spec.ts",

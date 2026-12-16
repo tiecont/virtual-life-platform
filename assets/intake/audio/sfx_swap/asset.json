@@ -1,0 +1,29 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Gem Swap UI SFX",
+  "metadata": {
+    "slot": "sfx_swap",
+    "target_lufs": -14,
+    "loop": false
+  },
+  "files": [
+    {
+      "r2_key": "intake/audio/sfx_swap/sfx_swap.wav",
+      "sha256": "311827c83e5dcc229c1a125b85b6ccd056928a35d91cf5d5ef57321a3b61fb26",
+      "runtime_path": "sfx_swap.ogg"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "audio",
+    "current_bundle_version": "v1.0.0-8f14a7fe",
+    "last_published_r2_prefix": "bundles/audio/sfx_swap/v1.0.0-8f14a7fe/",
+    "last_published_at": "2026-12-15T16:45:34.389Z"
+  }
+}

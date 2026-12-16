@@ -15,6 +15,8 @@ import {
 import type {
   PlayerAccount,
   PvpRatingRecord,
+  QuestStatus,
+  SeasonInfo,
   ServerProgressionClient,
 } from '../progression/server-client'
 import type { PvpWebSocketClient } from '../pvp/pvp-client'
@@ -26,6 +28,8 @@ import { OrbsPanel } from '../ui/orbs-panel'
 import { PetsSquadPanel } from '../ui/pets-squad-panel'
 import { PvePanel } from '../ui/pve-panel'
 import { PvpPanel } from '../ui/pvp-panel'
+import { QuestsPanel } from '../ui/quests-panel'
+import { copyReplayShareUrl } from './replay-player'
 import type { BattleRuntime } from './battle-runtime'
 import { readSeedInput, type AppState, type ScreenMode } from './state'
 import type { AppDomRefs } from './template'
@@ -106,7 +110,66 @@ export function createHubController(deps: HubControllerDeps) {
     profileStore.save(nextProfile)
     const wsUrl = serverClient.getWebSocketUrl()
     if (wsUrl) deps.getPvpWsClient().connect(wsUrl)
+    void refreshSeason()
     deps.onShowScreen('hub')
+  }
+
+  let cachedSeason: SeasonInfo | null = null
+
+  async function refreshSeason(): Promise<void> {
+    if (state.backendMode !== 'server') return
+    try {
+      const season = await serverClient.getPvpSeason()
+      cachedSeason = season
+      pvpPanel.setSeason(season)
+      leaderboardPanel.setSeason(season)
+      if (
+        state.screenMode === 'hub' &&
+        (hubShell.getActiveTab() === 'pvp' || hubShell.getActiveTab() === 'leaderboard')
+      ) {
+        renderHub()
+      }
+    } catch {
+      // Season endpoint optional during partial rollout.
+    }
+  }
+
+  async function refreshQuests(): Promise<void> {
+    const playerId = currentPlayerId()
+    if (state.backendMode === 'server' && playerId) {
+      questsPanel.setLoading(true)
+      questsPanel.setNotice('')
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'quests') renderHub()
+      try {
+        const res = await serverClient.getQuests(playerId)
+        questsPanel.setQuests(res.quests)
+      } catch (err) {
+        questsPanel.setLoading(false)
+        deps.onShowError(err)
+      }
+    } else if (state.pveProfile) {
+      const wasmQuests = await progression.listQuests(state.pveProfile)
+      if (wasmQuests) {
+        questsPanel.setQuests(wasmQuests as QuestStatus[])
+        questsPanel.setNotice('')
+      } else {
+        questsPanel.setQuests([])
+        questsPanel.setNotice('Cần kết nối Server hoặc cập nhật WASM để xem Nhiệm Vụ.')
+      }
+    }
+    if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'quests') renderHub()
+  }
+
+  async function launchReplayById(matchId: string): Promise<void> {
+    try {
+      const [replay, runtime] = await Promise.all([
+        serverClient.getReplay(matchId),
+        deps.ensureBattleRuntime(),
+      ])
+      await runtime.startReplay(replay)
+    } catch (err) {
+      deps.onShowError(err)
+    }
   }
 
   async function refresh5v5Targets(): Promise<void> {
@@ -135,7 +198,7 @@ export function createHubController(deps: HubControllerDeps) {
         serverClient.getLeaderboard(mode),
         playerId ? serverClient.getPvpHistory(playerId) : Promise.resolve({ player_id: '', matches: [] }),
       ])
-      leaderboardPanel.setData(lb.entries, hist.matches)
+      leaderboardPanel.setData(lb.entries, hist.matches, cachedSeason)
       if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'leaderboard') {
         renderHub()
       }
@@ -197,11 +260,16 @@ export function createHubController(deps: HubControllerDeps) {
     },
     onSelectTab(tab: HubTab) {
       deps.onSetHubNotice('')
+      if (tab === 'quests') {
+        void refreshQuests()
+      }
       if (tab === 'pvp' && state.backendMode === 'server') {
         void refresh5v5Targets()
+        if (!cachedSeason) void refreshSeason()
       }
       if (tab === 'leaderboard' && state.backendMode === 'server') {
         void refreshLeaderboard()
+        if (!cachedSeason) void refreshSeason()
       }
       renderHub()
     },
@@ -403,6 +471,68 @@ export function createHubController(deps: HubControllerDeps) {
     onRefresh() {
       void refreshLeaderboard()
     },
+    onWatchReplay(matchId) {
+      void launchReplayById(matchId)
+    },
+    onCopyReplayLink(matchId) {
+      void copyReplayShareUrl(matchId).then((copied) => {
+        deps.onSetHubNotice(
+          copied ? 'Đã sao chép liên kết Replay trận đấu!' : `Link Replay: ?replay=${encodeURIComponent(matchId)}`,
+        )
+      })
+    },
+  })
+
+  const questsPanel = new QuestsPanel(refs.hubPanelMount, {
+    onRefresh() {
+      void refreshQuests()
+    },
+    onClaim(questId) {
+      const playerId = currentPlayerId()
+      if (!state.pveProfile) return
+      questsPanel.setClaiming(questId)
+      renderHub()
+      if (state.backendMode === 'server' && playerId) {
+        void serverClient
+          .claimQuest(playerId, questId)
+          .then((res) => {
+            state.pveProfile = res.profile
+            profileStore.save(res.profile)
+            deps.onSetHubNotice(`Đã nhận thưởng nhiệm vụ (+${res.outcome.reward_beri} Beri)!`)
+            if (res.quests) {
+              questsPanel.setQuests(res.quests)
+              renderHub()
+            } else {
+              void refreshQuests()
+            }
+          })
+          .catch((err) => {
+            questsPanel.setClaiming(null)
+            deps.onShowError(err)
+            renderHub()
+          })
+      } else {
+        void progression
+          .claimQuest(state.pveProfile, questId)
+          .then((res) => {
+            if (!res) {
+              questsPanel.setClaiming(null)
+              deps.onSetHubNotice('Nhận thưởng nhiệm vụ ngoại tuyến chưa khả dụng.')
+              renderHub()
+              return
+            }
+            state.pveProfile = res.profile
+            profileStore.save(res.profile)
+            deps.onSetHubNotice('Đã nhận thưởng nhiệm vụ!')
+            void refreshQuests()
+          })
+          .catch((err) => {
+            questsPanel.setClaiming(null)
+            deps.onShowError(err)
+            renderHub()
+          })
+      }
+    },
   })
 
   function renderHub(): void {
@@ -425,10 +555,12 @@ export function createHubController(deps: HubControllerDeps) {
       cardsPanel.render(state.pveProfile, busy)
     } else if (tab === 'orbs') {
       orbsPanel.render(state.pveProfile, busy)
+    } else if (tab === 'quests') {
+      questsPanel.render(state.backendMode === 'server', busy)
     } else if (tab === 'pvp') {
       pvpPanel.render(state.pveProfile, state.pvpRating, busy, state.backendMode === 'server')
     } else {
-      leaderboardPanel.render(currentPlayerId(), state.backendMode === 'server')
+      leaderboardPanel.render(currentPlayerId(), state.backendMode === 'server', state.pvpRating)
     }
   }
 

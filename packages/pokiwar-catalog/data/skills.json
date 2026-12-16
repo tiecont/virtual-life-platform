@@ -63,6 +63,139 @@
         "threshold_pm": 600,
         "bonus_pm": 250
       }
+    },
+    {
+      "id": "aegis_knight_passive_01",
+      "name": "Kiếm Tâm Sơ Khởi",
+      "element": "metal",
+      "description": "Tăng 11% sát thương đòn Ngũ Hành và kỹ năng.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 110
+      }
+    },
+    {
+      "id": "aegis_knight_passive_02",
+      "name": "Thánh Kiếm Cộng Hưởng",
+      "element": "metal",
+      "description": "Tăng 16.5% sát thương đòn Ngũ Hành và kỹ năng.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 165
+      }
+    },
+    {
+      "id": "aegis_knight_passive_03",
+      "name": "Hoàng Kim Kiếm Đạo",
+      "element": "metal",
+      "description": "Tăng 22% sát thương đòn Ngũ Hành và kỹ năng.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 220
+      }
+    },
+    {
+      "id": "tidal_spirit_passive_01",
+      "name": "Bọt Thủy Hộ Thân",
+      "element": "water",
+      "description": "Mỗi đầu lượt tự nhận thêm +12 Khiên thủy triều.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 12
+      }
+    },
+    {
+      "id": "tidal_spirit_passive_02",
+      "name": "Lưu Thủy Tuần Hoàn",
+      "element": "water",
+      "description": "Mỗi đầu lượt tự nhận thêm +16 Khiên thủy triều.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 16
+      }
+    },
+    {
+      "id": "tidal_spirit_passive_03",
+      "name": "Hải Vương Bất Diệt",
+      "element": "water",
+      "description": "Mỗi đầu lượt tự nhận thêm +15 Khiên thủy triều.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 15
+      }
+    },
+    {
+      "id": "verdant_lynx_passive_01",
+      "name": "Mầm Độc Rừng Xanh",
+      "element": "wood",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 20‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 20,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "verdant_lynx_passive_02",
+      "name": "Kinh Cức Huyết Độc",
+      "element": "wood",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 24‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 24,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "verdant_lynx_passive_03",
+      "name": "Thế Giới Thụ Chi Độc",
+      "element": "wood",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 28‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "boss_raijin_passive",
+      "name": "Lôi Thần Giáp Trụ",
+      "element": "metal",
+      "description": "Tăng 24% sát thương đòn Ngũ Hành và kỹ năng.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 240
+      }
+    },
+    {
+      "id": "boss_hyorin_passive",
+      "name": "Hàn Băng Hộ Chủ",
+      "element": "water",
+      "description": "Mỗi đầu lượt tự nhận thêm +10 Khiên băng tinh.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 10
+      }
+    },
+    {
+      "id": "boss_ignisrex_passive",
+      "name": "Nhật Thực Cuồng Viêm",
+      "element": "fire",
+      "description": "Khi HP từ 60% trở xuống, tăng 25% sát thương gây ra.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 600,
+        "bonus_pm": 250
+      }
     }
   ],
   "rage_skills": [
@@ -156,6 +289,191 @@
         "type": "gem_transform",
         "from_gem": "shield",
         "to_gem": "sword"
+      }
+    },
+    {
+      "id": "ferrik_rage_01",
+      "name": "Ngân Kiếm Đoản Trảm",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng ngân kiếm trảm và tăng 14% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 110,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 140,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "aegis_knight_rage_02",
+      "name": "Thánh Huy Chuyển Ngọc",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "aegis_knight_rage_03",
+      "name": "Thánh Thuẫn Hộ Tâm",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ nhận +115 Khiên và tăng 24% Công trong 2 lượt, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 115,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 240,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "mizuha_rage_01",
+      "name": "Thủy Bào Xung Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng luồng thủy bào công kích và hồi phục 80‰ Khiên mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 100,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "tidal_spirit_rage_02",
+      "name": "Thủy Lưu Hoàn Chuyển",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "tidal_spirit_rage_03",
+      "name": "Hải Triều Khải Hoàn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "konoha_rage_01",
+      "name": "Phi Diệp Đột Kích",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ phóng phi diệp sắc bén gây Trúng Độc 26‰ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "verdant_lynx_rage_02",
+      "name": "Lâm Phong Hoán Ngọc",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "verdant_lynx_rage_03",
+      "name": "Cổ Thụ Chuyển Kiếm",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "boss_raijin_rage",
+      "name": "Thiên Lôi Trảm Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng lôi kiếm trảm và tăng 22% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 155,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 220,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "boss_hyorin_rage",
+      "name": "Tinh Băng Chuyển Lưu",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "boss_ignisrex_rage",
+      "name": "Thái Dương Bộc Phát",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ giáng hỏa diễm thái dương gây Thiêu Đốt 28‰ trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 132,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
       }
     }
   ]

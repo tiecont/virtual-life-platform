@@ -6,6 +6,7 @@ pub mod catalog;
 pub mod engine;
 pub mod error;
 pub mod model;
+pub mod quests;
 pub mod rng;
 
 pub use blueprint::{
@@ -26,10 +27,15 @@ pub use engine::{
 };
 pub use error::ProgressionError;
 pub use model::{
-    BatchOrbOpenOutcome, CaptureOrbInventory, CardCraftOutcome, CardEquipOutcome,
+    ActivityCounters, BatchOrbOpenOutcome, CaptureOrbInventory, CardCraftOutcome, CardEquipOutcome,
     CardUpgradeOutcome, ElementStoneInventory, EvolutionOutcome, LevelUpOutcome, OrbOpenOutcome,
     OrbRewardOutcome, OwnedCard, OwnedPet, PetGrantOutcome, PlayerProfile, PlayerSquads,
     SquadUpdateOutcome, StageProgress, StageWinOutcome,
+};
+pub use quests::{
+    QuestClaimOutcome, QuestScope, QuestStatus, claim_quest, list_quest_statuses,
+    record_nurture_activity, record_orb_open_activity, record_pve_win_activity,
+    record_pvp_match_activity, sync_activity_buckets,
 };
 pub use rng::SplitMix64;
 

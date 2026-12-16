@@ -41,11 +41,22 @@ pub fn verify_pve_replay(
     config: &CombatConfig,
     player_actions: &[CombatAction],
 ) -> Result<ReplayResult, ReplayError> {
+    verify_pve_replay_with_transcript(seed, config, player_actions).map(|(result, _)| result)
+}
+
+/// Reconstructs and verifies a PvE match, returning both [`ReplayResult`] and the full
+/// interleaved Player + AI [`CombatAction`] transcript for deterministic client replay playback.
+pub fn verify_pve_replay_with_transcript(
+    seed: u64,
+    config: &CombatConfig,
+    player_actions: &[CombatAction],
+) -> Result<(ReplayResult, Vec<CombatAction>), ReplayError> {
     let initial =
         start_match(seed, config).map_err(|err| ReplayError::StartFailed(err.to_string()))?;
     let mut state = initial.next_state;
     let mut final_state_hash = initial.state_hash;
     let mut player_cursor = 0usize;
+    let mut transcript = Vec::new();
 
     for _ in 0..MAX_REPLAY_STEPS {
         if let MatchPhase::Ended { winner, reason } = state.phase {
@@ -55,13 +66,16 @@ pub fn verify_pve_replay(
                     player_actions.len()
                 )));
             }
-            return Ok(ReplayResult {
-                winner,
-                reason,
-                final_state_hash,
-                turns_played: state.turn_number,
-                player_actions_applied: player_cursor,
-            });
+            return Ok((
+                ReplayResult {
+                    winner,
+                    reason,
+                    final_state_hash,
+                    turns_played: state.turn_number,
+                    player_actions_applied: player_cursor,
+                },
+                transcript,
+            ));
         }
 
         let action = match state.active_side {
@@ -93,6 +107,7 @@ pub fn verify_pve_replay(
                 state.active_side
             ))
         })?;
+        transcript.push(action);
         state = resolution.next_state;
         final_state_hash = resolution.state_hash;
     }

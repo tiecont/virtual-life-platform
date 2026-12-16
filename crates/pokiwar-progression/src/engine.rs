@@ -264,6 +264,7 @@ pub fn record_stage_victory(
         .get_mut(victor_pet_id)
         .expect("victor_pet_id checked above");
     victor.exp = victor.exp.saturating_add(rewards.exp);
+    profile.activity.total_pve_wins = profile.activity.total_pve_wins.saturating_add(1);
 
     let progress = profile.stage_progress.entry(stage.id.clone()).or_default();
     progress.wins = progress.wins.saturating_add(1);
@@ -385,14 +386,17 @@ pub fn level_up_pet(
     let previous_level = pet_mut.level;
     pet_mut.exp -= level_entry.exp_to_next;
     pet_mut.level += 1;
+    let new_level = pet_mut.level;
+    let remaining_exp = pet_mut.exp;
+    profile.activity.total_level_ups = profile.activity.total_level_ups.saturating_add(1);
 
     Ok(LevelUpOutcome {
         pet_id: pet_id.to_string(),
         previous_level,
-        new_level: pet_mut.level,
+        new_level,
         exp_spent: level_entry.exp_to_next,
         beri_spent: level_entry.beri_to_next,
-        remaining_exp: pet_mut.exp,
+        remaining_exp,
     })
 }
 
@@ -405,6 +409,12 @@ pub fn evolve_pet(
     let current_entry = catalog
         .pet(pet_id)
         .ok_or_else(|| ProgressionError::PetNotFound(pet_id.to_string()))?;
+    if current_entry.fixed_legendary {
+        return Err(ProgressionError::CannotEvolve {
+            pet_id: pet_id.to_string(),
+            reason: "fixed_legendary pets cannot evolve".to_string(),
+        });
+    }
     let owned = profile
         .owned_pets
         .get(pet_id)
@@ -524,6 +534,7 @@ pub fn evolve_pet(
             *slot = target_entry.id.clone();
         }
     }
+    profile.activity.total_evolutions = profile.activity.total_evolutions.saturating_add(1);
 
     Ok(EvolutionOutcome {
         from_pet_id: current_entry.id.clone(),
@@ -571,6 +582,7 @@ pub fn open_capture_orb(
     profile.capture_orbs.try_sub(orb_tier, 1)?;
     profile.beri -= orb.beri_open_cost;
     profile.orb_rolls_count = profile.orb_rolls_count.saturating_add(1);
+    profile.activity.total_orbs_opened = profile.activity.total_orbs_opened.saturating_add(1);
     let roll_index = profile.orb_rolls_count;
 
     let mut rng = SplitMix64::from_seed_and_roll(seed, roll_index);
@@ -809,6 +821,7 @@ pub fn upgrade_card(
     let previous_level = owned_mut.level;
     owned_mut.level += 1;
     let new_level = owned_mut.level;
+    profile.activity.total_card_upgrades = profile.activity.total_card_upgrades.saturating_add(1);
 
     Ok(CardUpgradeOutcome {
         card_id: card_id.to_string(),

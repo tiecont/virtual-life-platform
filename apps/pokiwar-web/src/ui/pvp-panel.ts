@@ -1,6 +1,11 @@
 import { ELEMENT_LABELS, getPet } from '../combat/catalog'
 import type { PlayerProfile } from '../progression/adapter'
-import type { DefenseTargetSummary, PvpRatingRecord } from '../progression/server-client'
+import {
+  resolveSeasonTier,
+  type DefenseTargetSummary,
+  type PvpRatingRecord,
+  type SeasonInfo,
+} from '../progression/server-client'
 import type { PvpMode } from '../pvp/perspective'
 
 export interface PvpPanelHandlers {
@@ -42,6 +47,7 @@ export class PvpPanel {
   private queuedState: { mode: PvpMode; roomCode: string | null; position: number } | null = null
   private wsConnected = false
   private targets5v5: DefenseTargetSummary[] = []
+  private season: SeasonInfo | null = null
 
   constructor(
     private readonly host: HTMLElement,
@@ -58,6 +64,10 @@ export class PvpPanel {
 
   set5v5Targets(targets: DefenseTargetSummary[]): void {
     this.targets5v5 = targets
+  }
+
+  setSeason(season: SeasonInfo | null): void {
+    this.season = season
   }
 
   getMode(): PvpMode {
@@ -97,6 +107,23 @@ export class PvpPanel {
       ? `Hạng ELO — 1v1: ${rating.rating_1v1} (${rating.wins_1v1}W/${rating.losses_1v1}L) · 3v3: ${rating.rating_3v3} · 5v5: ${rating.rating_5v5}`
       : 'Hạng ELO mặc định: 1000'
     statusBar.append(wsBadge, eloSummary)
+    if (this.season) {
+      const activeRating = rating
+        ? this.selectedMode === '1v1'
+          ? rating.rating_1v1
+          : this.selectedMode === '3v3'
+            ? rating.rating_3v3
+            : rating.rating_5v5
+        : 1000
+      const tier = resolveSeasonTier(activeRating, this.season)
+      const seasonBadge = document.createElement('span')
+      seasonBadge.className = 'season-tier-badge'
+      seasonBadge.dataset.seasonBadge = 'true'
+      seasonBadge.textContent = tier
+        ? `${this.season.name} · Bậc ${tier.name}`
+        : this.season.name
+      statusBar.append(seasonBadge)
+    }
     wrap.append(statusBar)
 
     const modeGrid = document.createElement('div')

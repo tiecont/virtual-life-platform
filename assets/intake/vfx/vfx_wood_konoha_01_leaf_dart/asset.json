@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Phi Diệp Đột Kích — Leaf Dart VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "plant_flora",
+    "delivery": "leaf_dart",
+    "board_style": "leaf_spark",
+    "primary_color": "#5CF28E",
+    "secondary_color": "#FFB84D",
+    "backdrop_tint": "#0d2618",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_konoha_01_leaf_dart/primary.png",
+      "sha256": "cf380d7445c99cb4a98a6d5b674d5369eaa6133ddbc2c0ef44f010238376295d",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_konoha_01_leaf_dart/impact.png",
+      "sha256": "1539e624b21bc1071bc2b9730dcf373eb24150b6425e5c2a8e05e61f17987c99",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_konoha_01_leaf_dart/board_rune.png",
+      "sha256": "34be8fdd7a9f4ec4991a5ad7847e270e66d89469f3505979fca93a003b809433",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-c0d136fb",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_konoha_01_leaf_dart/v1.0.0-c0d136fb/",
+    "last_published_at": "2026-12-15T16:32:03.637Z"
+  }
+}

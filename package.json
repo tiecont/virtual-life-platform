@@ -69,6 +69,7 @@
     "test:integration": "pnpm build:packages && pnpm --filter @aetheria/platform-api build && pnpm legacy:prepare && node scripts/with-test-db.mjs pnpm exec vitest run --project integration",
     "test:security": "pnpm build:packages && node scripts/with-test-db.mjs pnpm exec vitest run --project security",
     "test:e2e": "pnpm build && node scripts/run-browser-tests.mjs",
+    "test:e2e:pokiwar": "playwright test --config config/playwright/playwright.pokiwar.config.ts --project=desktop",
     "build": "pnpm -r build",
     "db:migrate": "node --env-file-if-exists=.env --import tsx apps/platform-api/src/shared/database/migrate.ts",
     "creative:check": "node scripts/creative-catalog.mjs --check",

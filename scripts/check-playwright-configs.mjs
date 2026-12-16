@@ -9,6 +9,7 @@ export const PLAYWRIGHT_CONFIGS = Object.freeze([
   'playwright.calendar.config.ts',
   'playwright.config.ts',
   'playwright.lodge.config.ts',
+  'playwright.pokiwar.config.ts',
   'playwright.privacy.config.ts',
   'playwright.queue.config.ts',
   'playwright.runtime.config.ts',

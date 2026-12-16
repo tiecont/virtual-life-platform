@@ -3,6 +3,7 @@ pub mod models;
 pub mod postgres;
 
 use aetheria_pet_arena::PvpMode;
+use pokiwar_combat_core::CombatAction;
 use pokiwar_progression::PlayerProfile;
 use uuid::Uuid;
 
@@ -10,16 +11,19 @@ pub use self::{
     memory::InMemoryStore,
     models::{
         BoxFuture, DefenseTargetSummary, LeaderboardEntry, PlayerAccount, PveSession,
-        PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, SessionStatus,
+        PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, ReplayRecord, ReplayRound,
+        ReplaySummary, SessionStatus, format_epoch_iso_utc, now_epoch_secs,
     },
     postgres::PostgresStore,
 };
 use crate::error::RuntimeError;
 
 /// Single-source migration composition:
-/// Pokiwar gameplay tables + universal SOP v3.2/v3.3 asset catalog tables from `platform-api`.
+/// Pokiwar gameplay tables + replay/meta schema + universal SOP v3.2/v3.3 asset catalog tables.
 pub const MIGRATION_SQL: &str = concat!(
     include_str!("../../../migrations/0001_pokiwar_full_schema.sql"),
+    "\n",
+    include_str!("../../../migrations/0002_pokiwar_replays_and_meta.sql"),
     "\n",
     include_str!(
         "../../../../platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql"
@@ -125,6 +129,21 @@ pub trait PokiwarStore: Send + Sync {
         blueprint: serde_json::Value,
         status: &str,
     ) -> BoxFuture<'_, Result<u64, RuntimeError>>;
+
+    fn save_match_replay(
+        &self,
+        replay: ReplayRecord,
+        pve_actions: Option<Vec<CombatAction>>,
+    ) -> BoxFuture<'_, Result<(), RuntimeError>>;
+
+    fn get_match_replay(&self, match_id: Uuid)
+    -> BoxFuture<'_, Result<ReplayRecord, RuntimeError>>;
+
+    fn list_player_replays(
+        &self,
+        player_id: &str,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<ReplaySummary>, RuntimeError>>;
 
     fn ping(&self) -> BoxFuture<'_, Result<(), RuntimeError>>;
 }

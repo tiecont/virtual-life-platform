@@ -42,6 +42,27 @@ describe('Pet layer rig', () => {
     expect(layerMotion(state, head).rotation).toBeLessThan(0);
   });
 
+  it('closes eyes during hit, faint, and periodic blink windows while differentiating secondary phase lag', () => {
+    const rig = createPetLayerRig('flyer');
+    const eyes = rig.layers.find(({ role }) => role === 'eyes_closed')!;
+    const body = rig.layers.find(({ role }) => role === 'body')!;
+    const head = rig.layers.find(({ role }) => role === 'head')!;
+    const frontFx = rig.layers.find(({ role }) => role === 'front_fx')!;
+    const base = createPetRigPhysics();
+
+    expect(layerMotion({ ...base, time: 1.0, pose: 'idle' }, eyes).visible).toBe(false);
+    expect(layerMotion({ ...base, time: 3.7, pose: 'idle' }, eyes).visible).toBe(true);
+    expect(layerMotion({ ...base, time: 1.0, pose: 'hit' }, eyes).visible).toBe(true);
+    expect(layerMotion({ ...base, time: 1.0, pose: 'faint' }, eyes).visible).toBe(true);
+
+    const idleFrame = { ...base, time: 1.25, pose: 'idle' as const };
+    expect(layerMotion(idleFrame, head).y - head.offset.y).not.toBeCloseTo(
+      (layerMotion(idleFrame, body).y - body.offset.y) * (head.physicsWeight / body.physicsWeight),
+      5,
+    );
+    expect(layerMotion(idleFrame, frontFx).rotation).not.toBe(0);
+  });
+
   it('writes Flow instructions in row-major order with distinct anatomical parts', () => {
     const pet = { name: 'Hỏa Sư', element: 'fire', archetype: 'flyer' as const, description: 'Approved Battle Pet' };
     const singles = flowLayerPrompts(pet, 'green', 'single');

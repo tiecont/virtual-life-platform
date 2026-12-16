@@ -403,6 +403,70 @@ describe('Duel action recording for replay verification', () => {
       if (url.endsWith('/pvp/5v5/targets')) {
         return jsonResponse({ targets: [] })
       }
+      if (url.endsWith('/replays/match_99')) {
+        return jsonResponse({
+          match_id: 'match_99',
+          match_kind: 'pve',
+          player_a_id: 'pkw_1',
+          player_b_id: 'npc_stage_1',
+          player_a_name: 'Alice',
+          player_b_name: 'Thạch Long',
+          winner_side: 'player',
+          end_reason: 'knockout',
+          turns_played: 4,
+          final_state_hash: '12345',
+          created_at: '2026-12-15T12:00:00Z',
+          rounds: [{ seed: '42', config: {}, actions: [] }],
+        })
+      }
+      if (url.endsWith('/replays/player/pkw_1')) {
+        return jsonResponse({ player_id: 'pkw_1', replays: [] })
+      }
+      if (url.endsWith('/profiles/pkw_1/quests')) {
+        return jsonResponse({
+          player_id: 'pkw_1',
+          quests: [{
+            id: 'daily_win_1',
+            scope: 'daily',
+            title: 'Chiến thắng đầu ngày',
+            description: 'Thắng 1 trận PvE hoặc PvP',
+            progress: 1,
+            target: 1,
+            completed: true,
+            claimed: false,
+            reward_beri: 120,
+            reward_spirit_essence: 5,
+            reward_guardian_soul: 0,
+            reward_tier1_orbs: 1,
+            reward_tier2_orbs: 0,
+          }],
+        })
+      }
+      if (url.endsWith('/profiles/pkw_1/quests/claim')) {
+        return jsonResponse({
+          player_id: 'pkw_1',
+          profile: makeProfile({ beri: 420 }),
+          outcome: {
+            quest_id: 'daily_win_1',
+            reward_beri: 120,
+            reward_spirit_essence: 5,
+            reward_guardian_soul: 0,
+            reward_tier1_orbs: 1,
+            reward_tier2_orbs: 0,
+          },
+        })
+      }
+      if (url.endsWith('/pvp/season')) {
+        return jsonResponse({
+          season_id: 's1',
+          name: 'Mùa 1: Khởi Nguyên',
+          ends_at_iso: '2027-01-31T00:00:00Z',
+          tiers: [
+            { id: 'bronze', name: 'Đồng', min_rating: 0, reward_beri: 100, reward_tier2_orbs: 0, reward_tier3_orbs: 0 },
+            { id: 'gold', name: 'Vàng', min_rating: 1200, reward_beri: 500, reward_tier2_orbs: 2, reward_tier3_orbs: 1 },
+          ],
+        })
+      }
       return jsonResponse({ error: 'not_found', message: 'missing' }, 404)
     }
 
@@ -422,6 +486,19 @@ describe('Duel action recording for replay verification', () => {
     expect(lb.mode).toBe('1v1')
     const targets = await client.get5v5Targets()
     expect(targets.targets).toEqual([])
+
+    const replay = await client.getReplay('match_99')
+    expect(replay.match_id).toBe('match_99')
+    expect(replay.rounds).toHaveLength(1)
+    const playerReplays = await client.getPlayerReplays('pkw_1')
+    expect(playerReplays.replays).toEqual([])
+
+    const quests = await client.getQuests('pkw_1')
+    expect(quests.quests[0].id).toBe('daily_win_1')
+    const claimed = await client.claimQuest('pkw_1', 'daily_win_1')
+    expect(claimed.outcome.reward_beri).toBe(120)
+    const season = await client.getPvpSeason()
+    expect(season.season_id).toBe('s1')
 
     client.logout()
     expect(client.getAuthToken()).toBeNull()

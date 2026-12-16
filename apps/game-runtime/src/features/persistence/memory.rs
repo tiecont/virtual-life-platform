@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use aetheria_pet_arena::{DEFAULT_ELO_RATING, PvpMode};
+use pokiwar_combat_core::CombatAction;
 use pokiwar_progression::PlayerProfile;
 use tokio::sync::RwLock;
 use uuid::Uuid;
@@ -9,7 +10,8 @@ use super::{
     PokiwarStore,
     models::{
         BoxFuture, DefenseTargetSummary, LeaderboardEntry, PlayerAccount, PveSession,
-        PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, SessionStatus,
+        PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, ReplayRecord, ReplaySummary,
+        SessionStatus,
     },
 };
 use crate::error::RuntimeError;
@@ -28,6 +30,9 @@ struct InMemoryState {
     sessions: HashMap<Uuid, PveSession>,
     ratings: HashMap<String, PvpRatingRecord>,
     pvp_matches: Vec<PvpMatchRecord>,
+    replays: HashMap<Uuid, ReplayRecord>,
+    replay_order: Vec<Uuid>,
+    pve_actions: HashMap<Uuid, Vec<CombatAction>>,
     catalog_version: u64,
     pet_assets: HashMap<String, StoredPetAsset>,
 }
@@ -529,6 +534,63 @@ impl PokiwarStore for InMemoryStore {
                 .pet_assets
                 .insert(pet_id, StoredPetAsset { status, blueprint });
             Ok(guard.catalog_version)
+        })
+    }
+
+    fn save_match_replay(
+        &self,
+        replay: ReplayRecord,
+        pve_actions: Option<Vec<CombatAction>>,
+    ) -> BoxFuture<'_, Result<(), RuntimeError>> {
+        Box::pin(async move {
+            let mut guard = self.inner.write().await;
+            let id = replay.match_id;
+            if let Some(actions) = pve_actions {
+                guard.pve_actions.insert(id, actions);
+            }
+            if !guard.replays.contains_key(&id) {
+                guard.replay_order.push(id);
+            }
+            guard.replays.insert(id, replay);
+            Ok(())
+        })
+    }
+
+    fn get_match_replay(
+        &self,
+        match_id: Uuid,
+    ) -> BoxFuture<'_, Result<ReplayRecord, RuntimeError>> {
+        Box::pin(async move {
+            let guard = self.inner.read().await;
+            guard
+                .replays
+                .get(&match_id)
+                .cloned()
+                .ok_or_else(|| RuntimeError::NotFound(format!("replay not found: {match_id}")))
+        })
+    }
+
+    fn list_player_replays(
+        &self,
+        player_id: &str,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<ReplaySummary>, RuntimeError>> {
+        let player_id = player_id.to_string();
+        Box::pin(async move {
+            let guard = self.inner.read().await;
+            let lim = limit.clamp(1, 50);
+            Ok(guard
+                .replay_order
+                .iter()
+                .rev()
+                .filter_map(|id| guard.replays.get(id))
+                .filter(|r| {
+                    r.player_a_id == player_id
+                        || r.player_b_id.as_deref() == Some(player_id.as_str())
+                })
+                .take(lim)
+                .map(ReplayRecord::summary)
+                .collect())
         })
     }
 

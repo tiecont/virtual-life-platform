@@ -846,11 +846,13 @@ impl PvpManager {
         let summaries = [
             super::settlement::SettlementParticipant {
                 player_id: p0.player_id,
+                display_name: p0.display_name,
                 rating_before: p0.rating_before,
                 is_bot: p0.is_bot,
             },
             super::settlement::SettlementParticipant {
                 player_id: p1.player_id,
+                display_name: p1.display_name,
                 rating_before: p1.rating_before,
                 is_bot: p1.is_bot,
             },

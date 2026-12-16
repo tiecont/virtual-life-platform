@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Ngân Kiếm Đoản Trảm — Silver Slash VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "silver_slash",
+    "board_style": "steel_seal",
+    "primary_color": "#7FE8FF",
+    "secondary_color": "#F0F6FF",
+    "backdrop_tint": "#0c182c",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_ferrik_01_silver_slash/primary.png",
+      "sha256": "8b342bd7cf70d9251b57a67df3b7f0906379486486798cb95ea51823ebd5a8e5",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ferrik_01_silver_slash/impact.png",
+      "sha256": "a60ef93fee5ed139a394ea8e1406b09b134446c4c94345db64d40a782db2771c",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ferrik_01_silver_slash/board_rune.png",
+      "sha256": "2661ef062688ac2f5e12321127d66c7576102925be143979a75155e8a62dd185",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-3b7a2298",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_ferrik_01_silver_slash/v1.0.0-3b7a2298/",
+    "last_published_at": "2026-12-15T16:02:19.698Z"
+  }
+}

@@ -52,6 +52,7 @@ export class PetRig {
   readonly head = new Graphics()
   readonly wingFront = new Graphics()
   readonly spriteHolder = new Container()
+  readonly hitFlash = new Graphics()
 
   state: RigState = 'idle'
   private readonly dir: 1 | -1
@@ -94,7 +95,10 @@ export class PetRig {
       this.head,
       this.wingFront,
       this.spriteHolder,
+      this.hitFlash,
     )
+    this.hitFlash.blendMode = 'add'
+    this.hitFlash.alpha = 0
     this.rebuild(spec, textures)
   }
 
@@ -119,6 +123,9 @@ export class PetRig {
     for (const child of this.backAuraHolder.removeChildren()) child.destroy()
     for (const child of this.spriteHolder.removeChildren()) child.destroy({ children: true })
     this.layered = undefined
+    this.hitFlash.clear()
+    this.hitFlash.ellipse(0, -10, 62, 54).fill({ color: 0xffffff, alpha: 0.9 })
+    this.hitFlash.alpha = 0
 
     const textures: PetRigTextures | undefined =
       textureInput && typeof textureInput === 'object' && ('sprite' in textureInput || 'backAura' in textureInput || 'layered' in textureInput)
@@ -565,11 +572,18 @@ export class PetRig {
     }
   }
 
+  setHitFlash(intensity: number) {
+    const clamped = Math.max(0, Math.min(1, intensity))
+    this.hitFlash.alpha = clamped * 0.72
+    this.spriteHolder.tint = clamped > 0.25 ? 0xfff0dd : 0xffffff
+  }
+
   resetAfterTurn() {
     if (this.state === 'faint') return
     this.state = 'idle'
     this.aura.scale.set(1)
     this.backAuraHolder.scale.set(1)
+    this.setHitFlash(0)
     this.root.alpha = 1
     this.root.angle = 0
     this.applyPose('idle', 0)

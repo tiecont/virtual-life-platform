@@ -261,6 +261,15 @@ async fn pvp_1v1_private_room_anticheat_forfeit_and_elo_leaderboard() {
         .unwrap();
     assert_eq!(lb[0].player_id, id_a);
     assert!(lb.iter().any(|e| e.player_id == id_b));
+
+    // PvP replay is stored with deterministic round actions, and PvP activity updates quests.
+    let parsed_match_id: uuid::Uuid = match_id.parse().unwrap();
+    let replay = state.store.get_match_replay(parsed_match_id).await.unwrap();
+    assert_eq!(replay.match_kind, "pvp_1v1");
+    assert_eq!(replay.rounds.len(), 1);
+    assert_eq!(replay.rounds[0].actions.len(), 1);
+    assert_eq!(end_a["profile"]["activity"]["total_pvp_wins"], 1);
+    assert_eq!(end_a["profile"]["activity"]["daily_pvp_matches"], 1);
 }
 
 #[tokio::test]

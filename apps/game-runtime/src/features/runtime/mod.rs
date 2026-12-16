@@ -478,6 +478,23 @@ pub fn build_router(state: Arc<RuntimeAppState>) -> Router {
             "/api/pokiwar/v1/profiles/{player_id}/cards/craft",
             post(pet_arena::handle_craft_card),
         )
+        // Quests & Replays
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/quests",
+            get(pet_arena::get_quests),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/quests/claim",
+            post(pet_arena::handle_claim_quest),
+        )
+        .route(
+            "/api/pokiwar/v1/replays/{match_id}",
+            get(pet_arena::get_match_replay),
+        )
+        .route(
+            "/api/pokiwar/v1/replays/player/{player_id}",
+            get(pet_arena::get_player_replays),
+        )
         // PvE Replay-Verified Battles
         .route(
             "/api/pokiwar/v1/pve/start",
@@ -488,6 +505,7 @@ pub fn build_router(state: Arc<RuntimeAppState>) -> Router {
             post(pet_arena::complete_pve_session),
         )
         // PvP Info & WebSocket Arena
+        .route("/api/pokiwar/v1/pvp/season", get(pvp::get_pvp_season))
         .route("/api/pokiwar/v1/pvp/leaderboard", get(pvp::get_leaderboard))
         .route(
             "/api/pokiwar/v1/pvp/history/{player_id}",

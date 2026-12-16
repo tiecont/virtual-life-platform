@@ -34,7 +34,7 @@ apps/game-runtime (Axum HTTP + PvP WebSocket + PgPool)          apps/pokiwar-web
    - `crates/pokiwar-balance-sim/src/catalog.rs` is a thin facade over `ProgressionCatalog`.
    - `crates/pokiwar-combat-wasm` exposes `progression_merge_blueprints_json` so `apps/pokiwar-web` delegates blueprint compilation to the compiled Rust WASM core instead of maintaining a duplicate TypeScript compiler.
 2. **PostgreSQL Schema SSOT**:
-   - `apps/game-runtime/src/features/persistence/mod.rs` composes `MIGRATION_SQL` directly at compile time via `concat!(include_str!(...))` from `apps/game-runtime/migrations/0001_pokiwar_full_schema.sql` and `apps/platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql` (also copied into `apps/game-runtime/Dockerfile` for OCI builds).
+   - `apps/game-runtime/src/features/persistence/mod.rs` composes `MIGRATION_SQL` directly at compile time via `concat!(include_str!(...))` from `apps/game-runtime/migrations/0001_pokiwar_full_schema.sql`, `apps/game-runtime/migrations/0002_pokiwar_replays_and_meta.sql`, and `apps/platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql` (also copied into `apps/game-runtime/Dockerfile` for OCI builds).
 3. **Database Connection Pooling & Modular Stores**:
    - `apps/game-runtime/src/features/persistence/postgres/pool.rs` provides a bounded, semaphore-gated `PgPool` (`DATABASE_MAX_CONNECTIONS` clamped to `1..=64`, default `16`) with automatic dead-socket reconnection instead of serializing requests behind a single client mutex.
    - Query logic is organized by aggregate (`postgres/{accounts,pve,pvp,catalog,mod}.rs`, `memory.rs`, `models.rs`).
@@ -81,3 +81,10 @@ pnpm architecture:check
 pnpm ci:check
 pnpm test:governance
 ```
+
+---
+
+## 5. Production Operations & Load Testing
+
+- [Pokiwar Production Operations Runbook](docs/operations/POKIWAR_PRODUCTION_RUNBOOK.md)
+- Concurrent PvP WebSocket load benchmark: `node scripts/bench-pokiwar-pvp-load.mjs --base-url http://127.0.0.1:4400 --rooms 10`

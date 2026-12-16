@@ -36,14 +36,16 @@ afterEach(() => {
 
 describe('pokiwar-web catalog bridge', () => {
   it('loads multi-line pets, passives/rage skills, S+ ultimate cards, and progression rules dynamically', () => {
-    expect(CATALOG_PETS.length).toBeGreaterThanOrEqual(3)
-    expect(CATALOG_PETS.length % 3).toBe(0)
+    const evolvablePets = CATALOG_PETS.filter((p) => !p.fixed_legendary)
+    const evolvableLines = new Set(evolvablePets.map((p) => p.evolution_line))
+    expect(CATALOG_PETS.length).toBeGreaterThanOrEqual(6)
+    expect(evolvablePets.length % 3).toBe(0)
     expect(CATALOG_PASSIVES).toHaveLength(CATALOG_PETS.length)
     expect(CATALOG_RAGE_SKILLS).toHaveLength(CATALOG_PETS.length)
     const nonBasicCount = CATALOG_PETS.filter((p) => p.tier !== 'basic').length
     expect(CATALOG_CARDS).toHaveLength(nonBasicCount)
     expect(CATALOG_LOADOUTS).toHaveLength(CATALOG_PETS.length)
-    expect(getEvolutionLineTrios()).toHaveLength(CATALOG_PETS.length / 3)
+    expect(getEvolutionLineTrios()).toHaveLength(evolvableLines.size)
     expect(CATALOG_REGIONS).toHaveLength(3)
     expect(CATALOG_STAGES).toHaveLength(18)
     expect(CATALOG_STAGES.filter((s) => s.stage_kind === 'boss')).toHaveLength(3)
@@ -162,6 +164,9 @@ describe('pokiwar-web catalog bridge', () => {
       mkBlueprint('water_draft_01', 'Drafty', null, 1200, 55, 35, 'draft_rage', 0, 90),
     ]
 
+    const baselinePetCount = CATALOG_PETS.length
+    const baselineCardCount = CATALOG_CARDS.length
+
     const mergedJson = progression_merge_blueprints_json(
       getCatalogBundleJson(),
       JSON.stringify(blueprints),
@@ -177,8 +182,8 @@ describe('pokiwar-web catalog bridge', () => {
     expect(notifications).toBe(1)
     unsubscribe()
 
-    expect(CATALOG_PETS).toHaveLength(9)
-    expect(CATALOG_CARDS).toHaveLength(6)
+    expect(CATALOG_PETS).toHaveLength(baselinePetCount + 3)
+    expect(CATALOG_CARDS).toHaveLength(baselineCardCount + 2)
     expect(() => getPet('metal_aegis_01')).not.toThrow()
     expect(() => getPet('water_draft_01')).toThrow()
 
