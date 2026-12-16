@@ -13370,6 +13370,10 @@
       "acceptance": "Review the R18 and Dashboard v64 branch, run quality gates and merge PR 121 only into codex/pokiwar-flow-asset-library after green CI.",
       "baseRevision": "94fc824161e5f9f6248ebc996d2c0b389fbd4434",
       "verification": "Local self-review. Fixed rustfmt, Clippy, ESLint, R2 export typing and loading in the packaged API and Vitest. Cargo workspace tests passed 338 with one ignored PostgreSQL test also passed separately. Lint, 769-file boundaries, workspace package types and all four test tsconfigs passed after the fixes. API packaged with 143 dependencies including the root and verified R2 resolution. Three packaging tests, 37 PostgreSQL integration tests and seven selected Admin browser scenarios per device passed. Shared API auth throttling on a combined run was resolved by running devices separately as in CI. Rotating and legacy expiry behaviors are covered independently.",
+      "gateFixes": {
+        "revision": "bae7111656d10e927fc8fe53f3bd663e4ae0917b",
+        "verification": "Self-review after core-checks rejected the outdated build map on e582aa36. Regenerated the frozen build map for sharp, assigned both Studio tables to platform.gameplay-config and aligned the exact S3 example placeholder. CI contract passed for 27 workspaces, architecture passed for 182 tables and 769 files, infra passed. Of 228 governance tests, the two initial example failures passed on a 16-test focused rerun."
+      },
       "remaining": "Require green CI on the final PR head. Keep production and unrelated Pet review changes separate."
     },
     "castPerformanceReview": {
