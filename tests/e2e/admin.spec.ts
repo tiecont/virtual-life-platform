@@ -86,9 +86,9 @@ test('operator tabs share a single refresh when the access cookie expires', asyn
   await expect(tab.getByRole('heading', { name: 'Xưởng Chế Tác Pet' })).toBeVisible();
  }
  expect(rotations).toBe(1);
- await page.getByRole('combobox', { name: /Nạp từ Catalog Pokiwar/ }).selectOption('ferrokit');
+ await page.getByRole('combobox', { name: /Nạp từ Catalog Pokiwar/ }).selectOption('metal_aegis_knight_01');
  await expect(page.getByRole('textbox', { name: 'Creative Seed' })).toHaveValue(/broken seal of folded silver plates/);
- await expect(page.getByRole('textbox', { name: 'Pet ID (slug định danh)' })).toHaveValue('ferrokit');
+ await expect(page.getByRole('textbox', { name: 'Pet ID (slug định danh)' })).toHaveValue('metal_aegis_knight_01');
 
  now += day;
  await page.clock.fastForward(day);
