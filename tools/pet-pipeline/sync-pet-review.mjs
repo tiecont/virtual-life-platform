@@ -41,10 +41,11 @@ function add(batch, row, file, vote) {
     pet,
     form: Number(form),
     sha256,
+    replaces: row.replaces,
     file,
     rank: row.rank ?? row.classification?.rank ?? '',
     title: row.classification?.petName || 'Pet #' + pet,
-    source: { ...source, sources, parents },
+    source: { ...source, sources, parents, replaces: row.replaces },
     status: vote?.status ?? 'pending',
     note: vote?.note ?? '',
   });
@@ -127,30 +128,62 @@ async function sync(r) {
     .webp({ quality: 92 })
     .toBuffer();
   const key = await storeOriginal(r, r.status, r.extension, bytes);
-  const result = await db.query(
-    `WITH inserted AS (
+  // Keep the original object and its audit row. Never archive an operator decision.
+  let archive;
+  if (r.previous) {
+    const original = await media.readOriginal(r.previous.r2_key, r.previous.sha256);
+    const batch = r.batch + '-cu';
+    const ext = path.extname(r.previous.r2_key).slice(1);
+    const archivedKey = await storeOriginal({ ...r.previous, batch }, 'pending', ext, original);
+    archive = { batch, archivedKey };
+  }
+  const client = await db.connect();
+  try {
+    await client.query('BEGIN');
+    if (archive) {
+      const changed = await client.query(
+        `WITH archived AS (
+           UPDATE pet_review_images SET batch=$5,r2_key=$6,revision=revision+1,updated_at=now()
+           WHERE sha256=$1 AND batch=$2 AND pet=$3 AND form=$4
+             AND revision=1 AND status='pending' AND note='' AND r2_key=$7
+           RETURNING sha256,revision,status,note,r2_key)
+         INSERT INTO pet_review_history(sha256,revision,actor,status,note,r2_key)
+         SELECT sha256,revision,'archive-pending',status,note,r2_key FROM archived`,
+        [r.replaces, r.batch, r.pet, r.form, archive.batch, archive.archivedKey, r.previous.r2_key],
+      );
+      assert.equal(changed.rowCount, 1, 'Pending version changed');
+    }
+    const result = await client.query(
+      `WITH inserted AS (
  INSERT INTO pet_review_images (sha256,batch,pet,form,title,rank,width,height,source,preview,status,note,r2_key)
  VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT(sha256) DO NOTHING
  RETURNING sha256,revision,status,note,r2_key)
  INSERT INTO pet_review_history (sha256,revision,actor,status,note,r2_key)
  SELECT sha256,revision,'import',status,note,r2_key FROM inserted`,
-    [
-      r.sha256,
-      r.batch,
-      r.pet,
-      r.form,
-      r.title,
-      r.rank,
-      r.width,
-      r.height,
-      r.source,
-      preview,
-      r.status,
-      r.note,
-      key,
-    ],
-  );
-  if (result.rowCount !== 1) throw Error('Concurrent import, restart to reconcile');
+      [
+        r.sha256,
+        r.batch,
+        r.pet,
+        r.form,
+        r.title,
+        r.rank,
+        r.width,
+        r.height,
+        r.source,
+        preview,
+        r.status,
+        r.note,
+        key,
+      ],
+    );
+    if (result.rowCount !== 1) throw Error('Concurrent import, restart to reconcile');
+    await client.query('COMMIT');
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
   if (++finished % 20 === 0) console.log('Verified', finished);
 }
 try {
@@ -160,15 +193,32 @@ try {
     rows.length,
     Object.entries(Object.groupBy(rows, (r) => r.batch)).map(([b, a]) => [b, a.length]),
   );
-  const existing = await db.query('SELECT sha256,batch,pet,form FROM pet_review_images');
+  const existing = await db.query(
+    'SELECT sha256,batch,pet,form,revision,status,note,r2_key FROM pet_review_images',
+  );
   const pending = rows.filter((r) => {
     const old = existing.rows.find((x) => x.sha256 === r.sha256);
     if (old) assert(old.batch === r.batch && old.pet === r.pet && old.form === r.form);
-    else
-      assert(
-        !existing.rows.some((x) => x.batch === r.batch && x.pet === r.pet && x.form === r.form),
-        'Version conflict',
-      );
+    else {
+      const previous = existing.rows.find((x) => x.batch === r.batch && x.pet === r.pet && x.form === r.form);
+      if (
+        previous &&
+        args.includes('--archive-pending') &&
+        filter === r.batch &&
+        r.batch > 'lo-08' &&
+        /^lo-\d{2}$/.test(r.batch) &&
+        previous.sha256 === r.replaces &&
+        r.status === 'pending' &&
+        previous.revision === 1 &&
+        previous.status === 'pending' &&
+        previous.note === ''
+      ) {
+        r.previous = previous;
+        console.log('Archive pending', r.pet, r.form, previous.sha256);
+        return true;
+      }
+      assert(!previous, 'Version conflict');
+    }
     return !old;
   });
   console.log('New', pending.length);
