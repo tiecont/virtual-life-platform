@@ -21,7 +21,9 @@ async function canvasFrame(canvas:Locator){
  },png.toString('base64'));
 }
 test('unauthenticated UI and routes deny operator/service bypass, wrong Origin, arbitrary queries and private source paths',async({page,request})=>{
- await page.goto('/admin');await expect(page.getByRole('heading',{name:/quiet place/})).toBeVisible();expect(await page.locator('form').getAttribute('method')).toBe('post');
+ const [session]=await Promise.all([page.waitForResponse('/api/admin/session'),page.goto('/admin')]);
+ expect(session.status()).toBe(401);
+ await expect(page.getByRole('heading',{name:/quiet place/})).toBeVisible();expect(await page.locator('form').getAttribute('method')).toBe('post');
  for(const path of ['/api/admin/session','/api/admin/metrics?view=summary&range=current','/api/admin/observations?view=system&range=current','/api/admin/system-state?view=system&range=current'])expect((await request.get(path,{headers:{authorization:'Bearer '+serviceToken}})).status()).toBe(401);
  expect((await request.post('/api/admin/login',{headers:{origin:'https://attacker.invalid'},data:{password,code:totp(secret,Date.now())}})).status()).toBe(403);
  expect((await request.get('/api/admin/metrics?view=summary&range=24h')).status()).toBe(400);
