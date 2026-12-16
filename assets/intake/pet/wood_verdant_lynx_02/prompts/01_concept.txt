@@ -1,0 +1,10 @@
+2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart with ultra-fine facial lines and bold graphic outer contours, crisp 4-color hyper-saturated cel/vector flat color blocking with hard-edged cel-cut shadows and crisp vector leaf veins (clean graphic shapes, zero muddy airbrushing, strictly no 3D render, no plastic/clay texture, no painterly oil). Entire silhouette completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid background for lossless AI alpha matting.
+
+Subject: Võ sĩ linh miêu rừng xanh (Shinryoku) đứng hai chân thế quyền, tay phải giơ cao nắm đấm, tay trái vươn tới, bờm lông trắng xốp, giáp vai lá xanh xòe sau lưng, đai eo vàng cam và băng giáp tay cam vàng, đôi mắt xanh lam sắc bén, đuôi lá xanh xòe dày.
+
+Element & Palette (Mộc): emerald green, lime leaf highlights, crisp white fur, amber-orange gauntlets & waist belt, sapphire blue eyes.
+Entity Archetype (beast_mythic): bipedal martial beast-spirit.
+Motion Rig Posture (grounded_agile): agile grounded martial-artist stance ready to strike.
+Composition & Camera Geometry (asymmetric_dynamic): 3/4 view facing RIGHT.
+Tier Design Budget (common_2): evolved intermediate martial spirit, layered leaf mantle, dynamic fist silhouette.
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no floor, no cast shadow, no text, no UI border, no cropped limbs, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant halo ring behind back.

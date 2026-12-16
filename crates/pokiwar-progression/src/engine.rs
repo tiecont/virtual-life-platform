@@ -1,14 +1,118 @@
-use pokiwar_combat_core::{CombatConfig, Element};
+use pokiwar_combat_core::{
+    CombatConfig, DEFAULT_SECOND_ACTOR_BONUS_MANA, DEFAULT_SECOND_ACTOR_BONUS_SHIELD, Element,
+    LoadoutCard, LoadoutCardEffect, PassiveSkillConfig, PetConfig, RageSkillConfig,
+};
 
 use crate::{
-    catalog::{ALL_ELEMENTS, OrbRewardKind, ProgressionCatalog, element_name},
+    catalog::{ALL_ELEMENTS, OrbRewardKind, PetTier, ProgressionCatalog, StageKind, element_name},
     error::ProgressionError,
     model::{
-        CaptureOrbInventory, EvolutionOutcome, LevelUpOutcome, OrbOpenOutcome, OrbRewardOutcome,
-        OwnedPet, PetGrantOutcome, PlayerProfile, StageWinOutcome,
+        BatchOrbOpenOutcome, CaptureOrbInventory, CardCraftOutcome, CardEquipOutcome,
+        CardUpgradeOutcome, EvolutionOutcome, LevelUpOutcome, OrbOpenOutcome, OrbRewardOutcome,
+        OwnedCard, OwnedPet, PetGrantOutcome, PlayerProfile, PlayerSquads, SquadUpdateOutcome,
+        StageWinOutcome,
     },
     rng::SplitMix64,
 };
+
+pub const MAX_CARD_LEVEL: u8 = 5;
+
+/// Scales a [`LoadoutCard`] for `level` (`1..=MAX_CARD_LEVEL`) using pure integer permille math.
+#[must_use]
+pub fn scale_card_for_level(card: &LoadoutCard, level: u8) -> LoadoutCard {
+    let clamped = level.clamp(1, MAX_CARD_LEVEL);
+    if clamped == 1 {
+        return card.clone();
+    }
+    let mult_pm = 1000u32 + u32::from(clamped - 1) * 100;
+    let scale_u32 = |v: u32| -> u32 { ((u64::from(v) * u64::from(mult_pm)) / 1000) as u32 };
+    let scale_u16_capped = |v: u16, cap: u16| -> u16 {
+        let scaled = ((u64::from(v) * u64::from(mult_pm)) / 1000) as u16;
+        scaled.min(cap)
+    };
+
+    let mut scaled = card.clone();
+    match &mut scaled.effect {
+        LoadoutCardEffect::PowerStrike { base, .. } => {
+            *base = scale_u32(*base);
+        }
+        LoadoutCardEffect::BoardSurge {
+            base,
+            per_elemental,
+            ..
+        } => {
+            *base = scale_u32(*base);
+            *per_elemental = scale_u32(*per_elemental);
+        }
+        LoadoutCardEffect::GuardBuff { shield, .. } => {
+            *shield = scale_u32(*shield);
+        }
+        LoadoutCardEffect::ResourceDrain {
+            mana_limit,
+            rage_limit,
+            ..
+        } => {
+            *mana_limit = scale_u16_capped(*mana_limit, 100);
+            *rage_limit = scale_u16_capped(*rage_limit, 100);
+        }
+        LoadoutCardEffect::GemTransform { .. } => {
+            if clamped >= 3 {
+                scaled.cost.mana = scaled.cost.mana.saturating_sub(5).max(15);
+            }
+            if clamped >= 5 {
+                scaled.cooldown = scaled.cooldown.saturating_sub(1).max(1);
+            }
+        }
+    }
+    scaled
+}
+
+/// Resolves combat stats, ultimate/equipped card (scaled by card level), rage skill, and passive for an owned Pet.
+pub fn resolve_pet_combat_unit(
+    catalog: &ProgressionCatalog,
+    profile: &PlayerProfile,
+    pet_id: &str,
+) -> Result<
+    (
+        PetConfig,
+        Option<LoadoutCard>,
+        RageSkillConfig,
+        PassiveSkillConfig,
+    ),
+    ProgressionError,
+> {
+    let owned_pet = profile
+        .owned_pets
+        .get(pet_id)
+        .ok_or_else(|| ProgressionError::PetNotOwned(pet_id.to_string()))?;
+    let pet_config = catalog.effective_pet_config(pet_id, owned_pet.level)?;
+    let rage = catalog.rage_skill_for_pet(pet_id)?;
+    let passive = catalog.passive_for_pet(pet_id)?;
+
+    let card = if let Some(equipped_id) = &owned_pet.equipped_card_id {
+        let owned_card = profile
+            .owned_cards
+            .get(equipped_id)
+            .ok_or_else(|| ProgressionError::CardNotOwned(equipped_id.clone()))?;
+        let entry = catalog
+            .card(equipped_id)
+            .ok_or_else(|| ProgressionError::CardNotFound(equipped_id.clone()))?;
+        Some(scale_card_for_level(
+            &entry.to_loadout_card(),
+            owned_card.level,
+        ))
+    } else {
+        catalog.ultimate_card_for_pet(pet_id)?.map(|default_card| {
+            let level = profile
+                .owned_cards
+                .get(&default_card.id)
+                .map_or(1, |c| c.level);
+            scale_card_for_level(&default_card, level)
+        })
+    };
+
+    Ok((pet_config, card, rage, passive))
+}
 
 /// Returns whether `stage_id` is unlocked under `profile`'s current clear history.
 pub fn is_stage_unlocked(
@@ -48,46 +152,26 @@ pub fn build_pve_match_config(
         });
     }
 
-    let owned_pet = profile
-        .owned_pets
-        .get(player_pet_id)
-        .ok_or_else(|| ProgressionError::PetNotOwned(player_pet_id.to_string()))?;
-
-    let player_config = catalog.effective_pet_config(player_pet_id, owned_pet.level)?;
+    let (player_config, player_ultimate, player_rage, player_passive) =
+        resolve_pet_combat_unit(catalog, profile, player_pet_id)?;
     let enemy_config = catalog.effective_pet_config(&stage.enemy_pet_id, stage.enemy_level)?;
-    let player_ultimate = catalog.ultimate_card_for_pet(player_pet_id)?;
     let enemy_ultimate = catalog.ultimate_card_for_pet(&stage.enemy_pet_id)?;
-    let player_rage = catalog.rage_skill_for_pet(player_pet_id)?;
     let enemy_rage = catalog.rage_skill_for_pet(&stage.enemy_pet_id)?;
-    let player_passive = catalog.passive_for_pet(player_pet_id)?;
     let enemy_passive = catalog.passive_for_pet(&stage.enemy_pet_id)?;
 
-    let rules = &catalog.progression.combat;
-    Ok(CombatConfig {
-        pets: [player_config, enemy_config],
-        side_loadouts: None,
-        side_ultimate_cards: Some([player_ultimate, enemy_ultimate]),
-        auto_rage: true,
-        side_rage_skills: Some([Some(player_rage), Some(enemy_rage)]),
-        side_passives: Some([Some(player_passive), Some(enemy_passive)]),
-        first_actor_override: None,
-        cards: rules.cards,
-        second_actor_bonus_mana: rules.second_actor_bonus_mana,
-        second_actor_bonus_shield: rules.second_actor_bonus_shield,
-        second_actor_bonus_rage: rules.second_actor_bonus_rage,
-        max_turns_per_match: rules.max_turns_per_match,
-        max_extra_turns_per_turn: rules.max_extra_turns_per_turn,
-        advantage_mult_pm: rules.advantage_mult_pm,
-        neutral_mult_pm: rules.neutral_mult_pm,
-        disadvantage_mult_pm: rules.disadvantage_mult_pm,
-        def_scale: rules.def_scale,
-        sword_atk_pm: rules.sword_atk_pm,
-        shield_per_gem: rules.shield_per_gem,
-        mana_per_gem: rules.mana_per_gem,
-        rage_per_gem: rules.rage_per_gem,
-        elemental_charge_per_gem: rules.elemental_charge_per_gem,
-        elemental_atk_pm: rules.elemental_atk_pm,
-    })
+    let mut config = CombatConfig::from_four_layer(
+        60,
+        player_config,
+        enemy_config,
+        [Some(player_passive), Some(enemy_passive)],
+        [Some(player_rage), Some(enemy_rage)],
+        [player_ultimate, enemy_ultimate],
+        None,
+    );
+    config.second_actor_bonus_mana = DEFAULT_SECOND_ACTOR_BONUS_MANA;
+    config.second_actor_bonus_shield = DEFAULT_SECOND_ACTOR_BONUS_SHIELD;
+    config.second_actor_bonus_rage = pokiwar_combat_core::DEFAULT_SECOND_ACTOR_BONUS_RAGE;
+    Ok(config)
 }
 
 /// Grants a Pet to `profile` or converts a duplicate into evolution-line Pet Shards.
@@ -122,6 +206,7 @@ fn grant_pet_or_shards(
                 pet_id: pet.id.clone(),
                 level: 1,
                 exp: 0,
+                equipped_card_id: None,
             },
         );
         if profile.active_pet_id.is_none() {
@@ -179,6 +264,7 @@ pub fn record_stage_victory(
         .get_mut(victor_pet_id)
         .expect("victor_pet_id checked above");
     victor.exp = victor.exp.saturating_add(rewards.exp);
+    profile.activity.total_pve_wins = profile.activity.total_pve_wins.saturating_add(1);
 
     let progress = profile.stage_progress.entry(stage.id.clone()).or_default();
     progress.wins = progress.wins.saturating_add(1);
@@ -199,6 +285,22 @@ pub fn record_stage_victory(
     };
 
     let unlocked_stage_ids = if total_wins == 1 {
+        if stage.stage_kind == StageKind::Boss
+            && let Some(card_id) = catalog
+                .loadout_for_pet(&stage.enemy_pet_id)?
+                .ultimate_card_id
+                .as_ref()
+        {
+            profile
+                .owned_cards
+                .entry(card_id.clone())
+                .and_modify(|owned| owned.copies = owned.copies.saturating_add(1))
+                .or_insert(OwnedCard {
+                    card_id: card_id.clone(),
+                    level: 1,
+                    copies: 1,
+                });
+        }
         catalog
             .stages
             .iter()
@@ -284,18 +386,21 @@ pub fn level_up_pet(
     let previous_level = pet_mut.level;
     pet_mut.exp -= level_entry.exp_to_next;
     pet_mut.level += 1;
+    let new_level = pet_mut.level;
+    let remaining_exp = pet_mut.exp;
+    profile.activity.total_level_ups = profile.activity.total_level_ups.saturating_add(1);
 
     Ok(LevelUpOutcome {
         pet_id: pet_id.to_string(),
         previous_level,
-        new_level: pet_mut.level,
+        new_level,
         exp_spent: level_entry.exp_to_next,
         beri_spent: level_entry.beri_to_next,
-        remaining_exp: pet_mut.exp,
+        remaining_exp,
     })
 }
 
-/// Evolves an owned Pet within the same rank through forms 1, 2 and 3 while preserving its level and EXP.
+/// Evolves an owned Pet along `basic -> s -> mega` while preserving its level and EXP.
 pub fn evolve_pet(
     catalog: &ProgressionCatalog,
     profile: &mut PlayerProfile,
@@ -304,6 +409,12 @@ pub fn evolve_pet(
     let current_entry = catalog
         .pet(pet_id)
         .ok_or_else(|| ProgressionError::PetNotFound(pet_id.to_string()))?;
+    if current_entry.fixed_legendary {
+        return Err(ProgressionError::CannotEvolve {
+            pet_id: pet_id.to_string(),
+            reason: "fixed_legendary pets cannot evolve".to_string(),
+        });
+    }
     let owned = profile
         .owned_pets
         .get(pet_id)
@@ -313,23 +424,20 @@ pub fn evolve_pet(
             .next_evolution_pet(pet_id)
             .ok_or_else(|| ProgressionError::CannotEvolve {
                 pet_id: pet_id.to_string(),
-                reason: "pet is fixed or already at its final form".to_string(),
+                reason: "pet is already at highest evolution tier".to_string(),
             })?;
     if profile.owned_pets.contains_key(&target_entry.id) {
         return Err(ProgressionError::PetAlreadyOwned(target_entry.id.clone()));
     }
 
     let recipe = catalog
-        .evolution_recipe(
-            current_entry.form.unwrap_or_default(),
-            target_entry.form.unwrap_or_default(),
-        )
+        .evolution_recipe(current_entry.tier, target_entry.tier)
         .ok_or_else(|| ProgressionError::CannotEvolve {
             pet_id: pet_id.to_string(),
             reason: format!(
                 "missing evolution recipe {}->{}",
-                current_entry.form.unwrap_or_default(),
-                target_entry.form.unwrap_or_default()
+                current_entry.tier.as_str(),
+                target_entry.tier.as_str()
             ),
         })?;
 
@@ -405,11 +513,28 @@ pub fn evolve_pet(
             pet_id: target_entry.id.clone(),
             level: level_preserved,
             exp: old_owned.exp,
+            equipped_card_id: old_owned.equipped_card_id,
         },
     );
     if profile.active_pet_id.as_deref() == Some(pet_id) {
         profile.active_pet_id = Some(target_entry.id.clone());
     }
+    if profile.squads.pve_pet_id.as_deref() == Some(pet_id) {
+        profile.squads.pve_pet_id = Some(target_entry.id.clone());
+    }
+    for slot in profile
+        .squads
+        .pvp_1v1
+        .iter_mut()
+        .chain(profile.squads.pvp_3v3.iter_mut())
+        .chain(profile.squads.pvp_5v5_attack.iter_mut())
+        .chain(profile.squads.pvp_5v5_defense.iter_mut())
+    {
+        if slot == pet_id {
+            *slot = target_entry.id.clone();
+        }
+    }
+    profile.activity.total_evolutions = profile.activity.total_evolutions.saturating_add(1);
 
     Ok(EvolutionOutcome {
         from_pet_id: current_entry.id.clone(),
@@ -457,6 +582,7 @@ pub fn open_capture_orb(
     profile.capture_orbs.try_sub(orb_tier, 1)?;
     profile.beri -= orb.beri_open_cost;
     profile.orb_rolls_count = profile.orb_rolls_count.saturating_add(1);
+    profile.activity.total_orbs_opened = profile.activity.total_orbs_opened.saturating_add(1);
     let roll_index = profile.orb_rolls_count;
 
     let mut rng = SplitMix64::from_seed_and_roll(seed, roll_index);
@@ -535,4 +661,302 @@ pub fn open_capture_orb(
         beri_spent: orb.beri_open_cost,
         reward,
     })
+}
+
+/// Opens `count` (`1..=10`) Capture Orbs atomically.
+pub fn open_capture_orbs_batch(
+    catalog: &ProgressionCatalog,
+    profile: &mut PlayerProfile,
+    orb_tier: u8,
+    count: u8,
+    seed: u64,
+) -> Result<BatchOrbOpenOutcome, ProgressionError> {
+    if !(1..=10).contains(&count) {
+        return Err(ProgressionError::InvalidBatchCount(count));
+    }
+    let orb = catalog
+        .orb_config(orb_tier)
+        .ok_or(ProgressionError::InvalidOrbTier(orb_tier))?;
+    let owned_count = profile
+        .capture_orbs
+        .get(orb_tier)
+        .ok_or(ProgressionError::InvalidOrbTier(orb_tier))?;
+    let count_u32 = u32::from(count);
+    if owned_count < count_u32 {
+        return Err(ProgressionError::InsufficientResources {
+            resource: format!("capture_orb_tier_{orb_tier}"),
+            required: u64::from(count),
+            available: u64::from(owned_count),
+        });
+    }
+    let total_beri_cost = orb.beri_open_cost.saturating_mul(u64::from(count));
+    if profile.beri < total_beri_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: "beri".to_string(),
+            required: total_beri_cost,
+            available: profile.beri,
+        });
+    }
+
+    let mut working = profile.clone();
+    let mut results = Vec::with_capacity(usize::from(count));
+    for idx in 0..count {
+        let roll_seed = seed.wrapping_add(u64::from(idx));
+        results.push(open_capture_orb(
+            catalog,
+            &mut working,
+            orb_tier,
+            roll_seed,
+        )?);
+    }
+    *profile = working;
+    Ok(BatchOrbOpenOutcome {
+        orb_tier,
+        count,
+        total_beri_spent: total_beri_cost,
+        results,
+    })
+}
+
+/// Equips an owned Ultimate Card onto an owned Pet.
+pub fn equip_card(
+    catalog: &ProgressionCatalog,
+    profile: &mut PlayerProfile,
+    pet_id: &str,
+    card_id: &str,
+) -> Result<CardEquipOutcome, ProgressionError> {
+    if catalog.pet(pet_id).is_none() {
+        return Err(ProgressionError::PetNotFound(pet_id.to_string()));
+    }
+    if catalog.card(card_id).is_none() {
+        return Err(ProgressionError::CardNotFound(card_id.to_string()));
+    }
+    if !profile.owned_cards.contains_key(card_id) {
+        return Err(ProgressionError::CardNotOwned(card_id.to_string()));
+    }
+    let pet = profile
+        .owned_pets
+        .get_mut(pet_id)
+        .ok_or_else(|| ProgressionError::PetNotOwned(pet_id.to_string()))?;
+    pet.equipped_card_id = Some(card_id.to_string());
+    Ok(CardEquipOutcome {
+        pet_id: pet_id.to_string(),
+        card_id: Some(card_id.to_string()),
+    })
+}
+
+/// Removes any equipped Card from an owned Pet (reverting to its catalog default if any).
+pub fn unequip_card(
+    profile: &mut PlayerProfile,
+    pet_id: &str,
+) -> Result<CardEquipOutcome, ProgressionError> {
+    let pet = profile
+        .owned_pets
+        .get_mut(pet_id)
+        .ok_or_else(|| ProgressionError::PetNotOwned(pet_id.to_string()))?;
+    pet.equipped_card_id = None;
+    Ok(CardEquipOutcome {
+        pet_id: pet_id.to_string(),
+        card_id: None,
+    })
+}
+
+/// Upgrades an owned Card by 1 level (`1..=MAX_CARD_LEVEL`) atomically.
+pub fn upgrade_card(
+    catalog: &ProgressionCatalog,
+    profile: &mut PlayerProfile,
+    card_id: &str,
+) -> Result<CardUpgradeOutcome, ProgressionError> {
+    let card_entry = catalog
+        .card(card_id)
+        .ok_or_else(|| ProgressionError::CardNotFound(card_id.to_string()))?;
+    let owned = profile
+        .owned_cards
+        .get(card_id)
+        .ok_or_else(|| ProgressionError::CardNotOwned(card_id.to_string()))?;
+    if owned.level >= MAX_CARD_LEVEL {
+        return Err(ProgressionError::CardAlreadyMaxLevel {
+            card_id: card_id.to_string(),
+            max_level: MAX_CARD_LEVEL,
+        });
+    }
+
+    let level_u32 = u32::from(owned.level);
+    let element = card_entry.element.unwrap_or(Element::Metal);
+    let beri_cost = 200u64 * u64::from(owned.level);
+    let spirit_cost = 2u32 * level_u32;
+    let stone_cost = 3u32 * level_u32;
+
+    let stones_avail = profile.element_stone_count(element);
+    if stones_avail < stone_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: format!("element_stones_{}", element_name(element)),
+            required: u64::from(stone_cost),
+            available: u64::from(stones_avail),
+        });
+    }
+    if profile.spirit_essence < spirit_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: "spirit_essence".to_string(),
+            required: u64::from(spirit_cost),
+            available: u64::from(profile.spirit_essence),
+        });
+    }
+    if profile.beri < beri_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: "beri".to_string(),
+            required: beri_cost,
+            available: profile.beri,
+        });
+    }
+
+    profile.element_stones.try_sub(element, stone_cost)?;
+    profile.spirit_essence -= spirit_cost;
+    profile.beri -= beri_cost;
+
+    let owned_mut = profile
+        .owned_cards
+        .get_mut(card_id)
+        .expect("owned card verified above");
+    let previous_level = owned_mut.level;
+    owned_mut.level += 1;
+    let new_level = owned_mut.level;
+    profile.activity.total_card_upgrades = profile.activity.total_card_upgrades.saturating_add(1);
+
+    Ok(CardUpgradeOutcome {
+        card_id: card_id.to_string(),
+        previous_level,
+        new_level,
+        element,
+        element_stones_spent: stone_cost,
+        spirit_essence_spent: spirit_cost,
+        beri_spent: beri_cost,
+    })
+}
+
+/// Crafts (unlocks or adds a copy of) a catalog Card using Beri and element materials.
+pub fn craft_card(
+    catalog: &ProgressionCatalog,
+    profile: &mut PlayerProfile,
+    card_id: &str,
+) -> Result<CardCraftOutcome, ProgressionError> {
+    let card_entry = catalog
+        .card(card_id)
+        .ok_or_else(|| ProgressionError::CardNotFound(card_id.to_string()))?;
+    let element = card_entry.element.unwrap_or(Element::Metal);
+    let (beri_cost, stone_cost, spirit_cost, soul_cost) = match card_entry.pet_tier {
+        PetTier::Basic | PetTier::S => (400u64, 5u32, 3u32, 0u32),
+        PetTier::Mega => (1000u64, 12u32, 8u32, 2u32),
+    };
+
+    let stones_avail = profile.element_stone_count(element);
+    if stones_avail < stone_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: format!("element_stones_{}", element_name(element)),
+            required: u64::from(stone_cost),
+            available: u64::from(stones_avail),
+        });
+    }
+    if profile.spirit_essence < spirit_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: "spirit_essence".to_string(),
+            required: u64::from(spirit_cost),
+            available: u64::from(profile.spirit_essence),
+        });
+    }
+    if profile.guardian_soul < soul_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: "guardian_soul".to_string(),
+            required: u64::from(soul_cost),
+            available: u64::from(profile.guardian_soul),
+        });
+    }
+    if profile.beri < beri_cost {
+        return Err(ProgressionError::InsufficientResources {
+            resource: "beri".to_string(),
+            required: beri_cost,
+            available: profile.beri,
+        });
+    }
+
+    profile.element_stones.try_sub(element, stone_cost)?;
+    profile.spirit_essence -= spirit_cost;
+    profile.guardian_soul -= soul_cost;
+    profile.beri -= beri_cost;
+
+    let unlocked_new = !profile.owned_cards.contains_key(card_id);
+    let entry = profile
+        .owned_cards
+        .entry(card_id.to_string())
+        .or_insert(OwnedCard {
+            card_id: card_id.to_string(),
+            level: 1,
+            copies: 0,
+        });
+    entry.copies = entry.copies.saturating_add(1);
+
+    Ok(CardCraftOutcome {
+        card_id: card_id.to_string(),
+        unlocked_new,
+        copies: entry.copies,
+        element,
+        element_stones_spent: stone_cost,
+        spirit_essence_spent: spirit_cost,
+        guardian_soul_spent: soul_cost,
+        beri_spent: beri_cost,
+    })
+}
+
+fn validate_squad_list(
+    profile: &PlayerProfile,
+    mode: &str,
+    pets: &[String],
+    max_len: usize,
+) -> Result<(), ProgressionError> {
+    if pets.len() > max_len {
+        return Err(ProgressionError::InvalidSquad {
+            mode: mode.to_string(),
+            reason: format!("too many pets ({} > {max_len})", pets.len()),
+        });
+    }
+    for (idx, pet_id) in pets.iter().enumerate() {
+        if !profile.owned_pets.contains_key(pet_id) {
+            return Err(ProgressionError::InvalidSquad {
+                mode: mode.to_string(),
+                reason: format!("pet '{pet_id}' is not owned"),
+            });
+        }
+        if pets[..idx].iter().any(|existing| existing == pet_id) {
+            return Err(ProgressionError::InvalidSquad {
+                mode: mode.to_string(),
+                reason: format!("duplicate pet '{pet_id}' in squad"),
+            });
+        }
+    }
+    Ok(())
+}
+
+/// Validates and updates PvE / PvP 1v1 / 3v3 / 5v5 Attack & Defense squads.
+pub fn update_squads(
+    profile: &mut PlayerProfile,
+    next: PlayerSquads,
+) -> Result<SquadUpdateOutcome, ProgressionError> {
+    if let Some(pve_id) = &next.pve_pet_id
+        && !profile.owned_pets.contains_key(pve_id)
+    {
+        return Err(ProgressionError::InvalidSquad {
+            mode: "pve".to_string(),
+            reason: format!("pet '{pve_id}' is not owned"),
+        });
+    }
+    validate_squad_list(profile, "pvp_1v1", &next.pvp_1v1, 1)?;
+    validate_squad_list(profile, "pvp_3v3", &next.pvp_3v3, 3)?;
+    validate_squad_list(profile, "pvp_5v5_attack", &next.pvp_5v5_attack, 5)?;
+    validate_squad_list(profile, "pvp_5v5_defense", &next.pvp_5v5_defense, 5)?;
+
+    if let Some(pve_id) = &next.pve_pet_id {
+        profile.active_pet_id = Some(pve_id.clone());
+    }
+    profile.squads = next.clone();
+    Ok(SquadUpdateOutcome { squads: next })
 }

@@ -1,0 +1,29 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Earth Element Attack SFX",
+  "metadata": {
+    "slot": "sfx_earth",
+    "target_lufs": -14,
+    "loop": false
+  },
+  "files": [
+    {
+      "r2_key": "intake/audio/sfx_earth/sfx_earth.wav",
+      "sha256": "ae843cc1ad4bb28f7a295856510efa6d14e85a927d88ed53de7a6f8d56785b8a",
+      "runtime_path": "sfx_earth.ogg"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "audio",
+    "current_bundle_version": "v1.0.0-7bc40cf3",
+    "last_published_r2_prefix": "bundles/audio/sfx_earth/v1.0.0-7bc40cf3/",
+    "last_published_at": "2026-12-15T16:45:31.268Z"
+  }
+}

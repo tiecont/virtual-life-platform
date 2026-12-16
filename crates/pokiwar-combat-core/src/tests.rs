@@ -347,7 +347,7 @@ fn crimson_nova_costs_resources_then_impacts_and_applies_burn() {
     assert_barriers(&result.events);
     let events: Vec<_> = result.events.iter().map(|entry| &entry.event).collect();
     assert!(
-        matches!(&events[0], BattleEvent::CardCutInTriggered { card_id, mana_spent: 30, rage_spent: 20, elemental_spent: 0, .. } if card_id == "crimson_nova")
+        matches!(&events[0], BattleEvent::CardCutInTriggered { card_id, mana_spent: 30, rage_spent: 20, elemental_spent: 0, .. } if card_id == "fixture_burst")
     );
     assert!(matches!(
         events[1],
@@ -406,7 +406,7 @@ fn aegis_ward_shares_a_barrier_and_caps_shield() {
     let result = cast(&state, &config, 1);
     assert_barriers(&result.events);
     assert!(
-        matches!(&result.events[0].event, BattleEvent::CardCutInTriggered { card_id, mana_spent: 25, .. } if card_id == "aegis_ward")
+        matches!(&result.events[0].event, BattleEvent::CardCutInTriggered { card_id, mana_spent: 25, .. } if card_id == "fixture_ward")
     );
     assert!(matches!(
         result.events[2].event,
@@ -442,7 +442,7 @@ fn siphon_fang_floors_the_gain_and_caps_it_without_reversing_the_drain() {
     let result = cast(&state, &config, 2);
     assert_barriers(&result.events);
     assert!(
-        matches!(&result.events[0].event, BattleEvent::CardCutInTriggered { card_id, mana_spent: 20, .. } if card_id == "siphon_fang")
+        matches!(&result.events[0].event, BattleEvent::CardCutInTriggered { card_id, mana_spent: 20, .. } if card_id == "fixture_drain")
     );
     assert!(matches!(
         result.events[2].event,
@@ -482,7 +482,7 @@ fn prism_shift_runs_cascades_without_awarding_an_extra_turn() {
     let result = cast(&state, &config, 3);
     assert_barriers(&result.events);
     assert!(
-        matches!(&result.events[0].event, BattleEvent::CardCutInTriggered { card_id, mana_spent: 30, .. } if card_id == "prism_shift")
+        matches!(&result.events[0].event, BattleEvent::CardCutInTriggered { card_id, mana_spent: 30, .. } if card_id == "fixture_shift")
     );
     assert!(
         matches!(&result.events[2].event, BattleEvent::BoardGemsTransformed { changes, .. }
@@ -870,13 +870,18 @@ fn second_actor_receives_clamped_starting_compensation() {
 fn exclusive_ultimate_requires_the_matching_pet() {
     let mut config = four_layer_fixture();
     assert!(config.validate().is_ok());
-    for wrong in [None, Some(config.pets[0].id.clone())] {
-        config.side_ultimate_cards.as_mut().unwrap()[1]
-            .as_mut()
-            .unwrap()
-            .owner_pet_id = wrong;
-        assert!(config.validate().is_err());
-    }
+    // Unbound cross-pet cards (owner_pet_id: None) remain valid for progression loadouts.
+    config.side_ultimate_cards.as_mut().unwrap()[1]
+        .as_mut()
+        .unwrap()
+        .owner_pet_id = None;
+    assert!(config.validate().is_ok());
+    // Owner-bound ultimate cards must match their bearer.
+    config.side_ultimate_cards.as_mut().unwrap()[1]
+        .as_mut()
+        .unwrap()
+        .owner_pet_id = Some(config.pets[0].id.clone());
+    assert!(config.validate().is_err());
 }
 
 fn four_layer_fixture() -> CombatConfig {

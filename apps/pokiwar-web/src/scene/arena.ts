@@ -3,11 +3,16 @@ import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pi
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { BOARD_X, BOARD_Y, coords, elementHue, gems, H, jewel, jewelSlots, PET_X, PET_Y, TILE, W } from './paint'
 import { gemBadge } from '../ui/icons'
+import {
+  getDefaultRivalPetId,
+  getDefaultStarterPetId,
+  getPet,
+  toPetVisualSpec,
+} from '../combat/catalog'
 import { loadLayerRigTextures } from './layered-pet-art'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
 import { studio } from '../studio-config'
-import { getPet } from '../combat/catalog'
 import type { Timing } from '../combat/timing'
 
 import {previewClock} from '../combat/preview-clock'
@@ -35,14 +40,53 @@ export function animate(duration: number, draw: (progress: number) => void): Pro
 }
 export const easeOut = (p: number) => 1 - (1 - p) ** 3
 
-const DEFAULT_SPECS: Record<Side,PetVisualSpec> = {
-  player:getPet(studio.defaults.player),opponent:getPet(studio.defaults.opponent)
+const initialStarter = studio?.defaults?.player || getDefaultStarterPetId()
+const initialRival = studio?.defaults?.opponent || getDefaultRivalPetId(initialStarter)
+const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
+  player: toPetVisualSpec(getPet(initialStarter)),
+  opponent: toPetVisualSpec(getPet(initialRival)),
+}
+
+let cachedSoftwareWebGL: boolean | null = null
+
+export function detectSoftwareWebGL(): boolean {
+  if (cachedSoftwareWebGL !== null) return cachedSoftwareWebGL
+  if (typeof document === 'undefined') {
+    cachedSoftwareWebGL = false
+    return false
+  }
+  try {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1
+    canvas.height = 1
+    const gl = canvas.getContext('webgl') ?? canvas.getContext('experimental-webgl')
+    if (!gl || !('getParameter' in gl)) {
+      cachedSoftwareWebGL = false
+      return false
+    }
+    const webgl = gl as WebGLRenderingContext
+    let renderer = String(webgl.getParameter(webgl.RENDERER) ?? '')
+    const dbg = webgl.getExtension('WEBGL_debug_renderer_info')
+    if (dbg) {
+      const unmasked = webgl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+      if (typeof unmasked === 'string' && unmasked.length > 0) {
+        renderer = `${renderer} ${unmasked}`
+      }
+    }
+    webgl.getExtension('WEBGL_lose_context')?.loseContext()
+    cachedSoftwareWebGL = /SwiftShader|llvmpipe|Software|Mesa OffScreen/i.test(renderer)
+  } catch {
+    cachedSoftwareWebGL = false
+  }
+  return cachedSoftwareWebGL
 }
 
 export class Arena {
   readonly app = new Application()
+  readonly isSoftwareRenderer = detectSoftwareWebGL()
   readonly world = new Container()
   readonly backdropHolder = new Container()
+  readonly dramaticOverlay = new Graphics()
   readonly floor = new Graphics()
   readonly lighting = new Container()
   readonly boardFrame = new Graphics()
@@ -66,6 +110,8 @@ export class Arena {
   }
 
   private assetResolver?: AssetManifestResolver
+  private opened = false
+  private tickerActive = true
   private lastSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS
   private activeArenaKey = 'default'
   private readonly textureCache = new Map<string, Texture>()
@@ -89,7 +135,7 @@ export class Arena {
       height: H,
       antialias: false,
       backgroundAlpha: 0,
-      resolution,
+      resolution: this.isSoftwareRenderer ? 1 : resolution,
       autoDensity: true,
       preference: 'webgl',
     })
@@ -99,7 +145,7 @@ export class Arena {
     // Refill starts above the board. Keep incoming jewels out of the HUD.
     this.pieces.mask = this.boardLayer.addChild(new Graphics()
       .rect(BOARD_X - 6, BOARD_Y - 6, 8 * TILE + 12, 8 * TILE + 12).fill(0xffffff))
-    this.world.addChild(this.backdropHolder, this.floor, this.lighting, this.boardLayer, this.effects)
+    this.world.addChild(this.backdropHolder, this.floor, this.dramaticOverlay, this.lighting, this.boardLayer, this.effects)
 
     for (const side of ['player', 'opponent'] as const) {
       const pet = this.pets[side]
@@ -119,6 +165,20 @@ export class Arena {
       this.rigs.player.updateIdle(now, settings)
       this.rigs.opponent.updateIdle(now, settings)
     })
+    this.opened = true
+    if (!this.tickerActive) {
+      this.app.ticker.stop()
+    }
+  }
+
+  setActive(active: boolean) {
+    this.tickerActive = active
+    if (!this.opened) return
+    if (active) {
+      this.app.ticker.start()
+    } else {
+      this.app.ticker.stop()
+    }
   }
 
   async reloadAssets() {
@@ -146,26 +206,50 @@ export class Arena {
     ])
   }
 
-  async warmPet(id:string) {
+  async warmPet(id: string) {
     const rig = await this.assetResolver?.resolveLayerRig(id)
-    if (rig) await Promise.all([loadLayerRigTextures(rig,url=>this.loadTextureSafe(url)),this.preloadEffects(id)])
+    if (rig) await Promise.all([loadLayerRigTextures(rig, url => this.loadTextureSafe(url)), this.preloadEffects(id)])
   }
 
-  async setPreviewPet(player: PetVisualSpec, reloadBoard=true) {
-    this.lastSpecs = {...this.lastSpecs,player}
+  async setPreviewPet(player: PetVisualSpec, reloadBoard = true) {
+    this.lastSpecs = { ...this.lastSpecs, player }
     this.drawFloor(this.lastSpecs)
-    await Promise.all([reloadBoard && this.loadBoard(),this.loadSideRig('player',player)])
+    await Promise.all([reloadBoard && this.loadBoard(), this.loadSideRig('player', player)])
   }
 
-  async preloadEffects(id:string) {
-    const keys=new Set(Object.values(studio.profiles[id]).flatMap(item=>typeof item==='number'||!item.effect?[]:[item.effect]))
-    await Promise.all([...keys].map(async key=>{
-      const fx=this.assetResolver?.resolvePet(id,key)
-      await Promise.all([fx?.impactUrl,fx?.primaryUrl,fx?.runeUrl].map(url=>this.loadTextureSafe(url)))
+  async preloadEffects(id: string) {
+    const profile = studio.profiles[id]
+    if (!profile) return
+    const keys = new Set(Object.values(profile).flatMap(item => typeof item === 'number' || !item.effect ? [] : [item.effect]))
+    await Promise.all([...keys].map(async key => {
+      const fx = this.assetResolver?.resolvePet(id, key)
+      await Promise.all([fx?.impactUrl, fx?.primaryUrl, fx?.runeUrl].map(url => this.loadTextureSafe(url)))
     }))
   }
 
-  private async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
+  setDramaticBackdrop(tintColor: number | null, alpha: number) {
+    this.dramaticOverlay.clear()
+    if (tintColor === null || alpha <= 0.005) return
+    this.dramaticOverlay
+      .rect(0, 0, W, H)
+      .fill({ color: 0x050812, alpha: Math.min(0.82, alpha * 0.72) })
+      .rect(0, 0, W, H)
+      .fill({ color: tintColor, alpha: Math.min(0.6, alpha * 0.48) })
+  }
+
+  shake(amplitudePx: number, progress: number) {
+    if (amplitudePx <= 0 || progress >= 1) {
+      this.world.position.set(0, 0)
+      return
+    }
+    const decay = Math.max(0, 1 - progress)
+    this.world.position.set(
+      Math.sin(progress * 33) * amplitudePx * decay,
+      Math.cos(progress * 47) * amplitudePx * 0.45 * decay,
+    )
+  }
+
+  async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
     if (!url || typeof Image === 'undefined') return undefined
     const cached = this.textureCache.get(url) ?? this.loadingTextures.get(url)
     if (cached) return cached
@@ -226,15 +310,20 @@ export class Arena {
     const request = ++this.rigRequests[side]
     const resolved = this.assetResolver?.resolvePet(spec.id)
     const rig = this.rigs[side]
+    const enrichedSpec: PetVisualSpec = {
+      ...spec,
+      nativeFacing: spec.nativeFacing ?? resolved?.nativeFacing ?? 'right',
+      motionRig: spec.motionRig ?? resolved?.motionRig,
+    }
     rig.spriteHolder.scale.set(resolved?.facing === 'left' ? -1.36 : 1.36, 1.36)
     rig.backAuraHolder.scale.set(1)
-    const [layered]=await Promise.all([
-      this.assetResolver?.resolveLayerRig(spec.id).then(candidate=>candidate?loadLayerRigTextures(candidate,url=>this.loadTextureSafe(url)):undefined),
-      this.preloadEffects(spec.id)
+    const [layered] = await Promise.all([
+      this.assetResolver?.resolveLayerRig(spec.id).then(candidate => candidate ? loadLayerRigTextures(candidate, url => this.loadTextureSafe(url)) : undefined),
+      this.preloadEffects(spec.id),
     ])
     if (request !== this.rigRequests[side]) return
     if (layered) {
-      this.rigs[side].rebuild({ ...spec, rig_archetype: layered.rig.archetype }, { layered })
+      this.rigs[side].rebuild({ ...enrichedSpec, rig_archetype: layered.rig.archetype }, { layered })
       rig.setEffects(this.battleEffects)
       return
     }
@@ -254,7 +343,7 @@ export class Arena {
       return
     }
     this.rigs[side].rebuild(
-      spec,
+      enrichedSpec,
       sprite ? { sprite, backAura, backAuraBlendMode: resolved?.backAuraBlendMode } : undefined,
     )
   }

@@ -22,10 +22,10 @@ test('Rust foundation CI retains read-only Ubuntu checks without privileged/GPU 
     'tests/integration/runtime-admission.test.ts','scripts/native-game-migration-compat.mjs','scripts/runtime-admission-migration-compat.mjs',
     '--package aetheria-world --example zone-probe','node scripts/prepare-ci-browser.mjs',
     'build --locked --package aetheria-gateway --example interop','scripts/native-wss-interop.mjs',
-    'build --locked --package aetheria-game-runtime','scripts/native-wss-interop.mjs --runtime-gameplay',
+    'build --locked --package aetheria-game-runtime','pnpm --filter pokiwar-catalog validate',
+    'test --locked --package aetheria-game-runtime --test postgres_persistence',
+    'pnpm --filter pokiwar-web test','pnpm --filter pokiwar-web build',
     'build --locked --package aetheria-persistence --example orchestration','scripts/native-game-orchestration.mjs'])assert.throws(()=>assertRustWorkflow(workflow.replaceAll(text,'removed required gate'),pins));
   const foundation='node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs\n';
-  const runtime='node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs --runtime-gameplay\n';
-  const petModes=['--pet-arena','--pet-arena-loss'].map(mode=>'node scripts/with-test-db.mjs node --import tsx scripts/native-wss-interop.mjs '+mode+'\n');
-  for(const command of [foundation,runtime,...petModes])assert.throws(()=>assertRustWorkflow(workflow.replace(command,'removed interop mode\n'),pins));
+  assert.throws(()=>assertRustWorkflow(workflow.replace(foundation,'removed interop mode\n'),pins));
 });

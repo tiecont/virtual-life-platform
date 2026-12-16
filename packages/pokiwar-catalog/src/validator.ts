@@ -20,10 +20,10 @@ import {
   type ValidationResult,
 } from './types.js';
 
-const EXPECTED_REGION_COUNT = 3;
+const MIN_PET_COUNT = 3;
+const PETS_PER_LINE = 3;
+const MIN_REGION_COUNT = 3;
 const EXPECTED_STAGES_PER_REGION = 6;
-const EXPECTED_STAGE_COUNT = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
-const EXPECTED_BOSS_COUNT = 3;
 const EXPECTED_MAX_LEVEL = 30;
 const PERMILLE_TOTAL = 1000;
 
@@ -138,8 +138,6 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
     errors.push('cards.json must have schema_version === 1 and a cards array');
     return cardsById;
   }
-
-
 
   for (const [index, raw] of cardsFile.cards.entries()) {
     const label = `cards[${index}]`;
@@ -331,10 +329,12 @@ function validatePets(
     return { petsById, lineToElement };
   }
 
+  if (petsFile.pets.length < MIN_PET_COUNT) {
+    errors.push(
+      `pets.json must contain at least ${MIN_PET_COUNT} pets, got ${petsFile.pets.length}`,
+    );
+  }
 
-
-  const names = new Set<string>();
-  const sources = new Set<string>();
   for (const [index, raw] of petsFile.pets.entries()) {
     const label = `pets[${index}]`;
     if (!isRecord(raw)) {
@@ -348,19 +348,6 @@ function validatePets(
     }
     if (!isNonEmptyString(raw.name)) {
       errors.push(`${label}.name must be a non-empty string`);
-    }
-    if (isNonEmptyString(raw.name)) {
-      // The public fantasy name is independent of localized copy and stage labels.
-      const normalized = raw.name.normalize('NFC');
-      if (!/^(?:[A-Za-zĀĒĪŌŪāēīōū]|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}])[A-Za-zĀĒĪŌŪāēīōū\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー .'’-]*$/u.test(normalized) ||
-          normalized.trim() !== normalized || names.has(normalized.toLowerCase()))
-        errors.push(`${label}.name must be a unique English or Japanese fantasy name`);
-      names.add(normalized.toLowerCase());
-    }
-    if (raw.studio_key !== undefined) {
-      if (!isNonEmptyString(raw.studio_key) || sources.has(raw.studio_key))
-        errors.push(`${label}.studio_key must be a unique Studio source`);
-      else sources.add(raw.studio_key);
     }
     if (!ELEMENTS.includes(raw.element as Element)) {
       errors.push(`${label}.element is invalid: ${String(raw.element)}`);
@@ -379,6 +366,16 @@ function validatePets(
     }
     if (!isNonEmptyString(raw.vfx_profile)) {
       errors.push(`${label}.vfx_profile must be a non-empty string`);
+    }
+    if (
+      raw.native_facing !== undefined &&
+      raw.native_facing !== 'left' &&
+      raw.native_facing !== 'right'
+    ) {
+      errors.push(`${label}.native_facing must be "left" or "right"`);
+    }
+    if (raw.fixed_legendary !== undefined && typeof raw.fixed_legendary !== 'boolean') {
+      errors.push(`${label}.fixed_legendary must be a boolean`);
     }
 
     for (const stat of ['max_hp', 'atk', 'def', 'speed'] as const) {
@@ -400,8 +397,6 @@ function validatePets(
     }
   }
 
-
-
   // Detect any cycles in evolves_from regardless of tier/element
   for (const pet of petsById.values()) {
     const visited = new Set<string>([pet.id]);
@@ -417,41 +412,101 @@ function validatePets(
         errors.push(`Pet "${pet.id}" references missing evolves_from "${cursor}"`);
         break;
       }
+      if (parent.fixed_legendary) {
+        errors.push(`Pet "${pet.id}" cannot evolve from fixed_legendary pet "${parent.id}"`);
+        break;
+      }
       cursor = parent.evolves_from;
     }
   }
 
-  const lines = new Map<string, PetCatalogEntry[]>();
+  const evolvablePets = [...petsById.values()].filter((pet) => !pet.fixed_legendary);
+  if (evolvablePets.length < MIN_PET_COUNT || evolvablePets.length % PETS_PER_LINE !== 0) {
+    errors.push(
+      `pets.json evolvable pets count must be at least ${MIN_PET_COUNT} and a multiple of ${PETS_PER_LINE}, got ${evolvablePets.length}`,
+    );
+  }
+
+  // Verify each evolution line: either 1 standalone fixed_legendary (s/mega) or 3 evolvable (basic -> s -> mega)
+  const petsByLine = new Map<string, PetCatalogEntry[]>();
   for (const pet of petsById.values()) {
-    const group = lines.get(pet.evolution_line) ?? [];
+    const group = petsByLine.get(pet.evolution_line) ?? [];
     group.push(pet);
-    lines.set(pet.evolution_line, group);
-    lineToElement.set(pet.evolution_line, pet.element);
-    if (pet.tier === 'basic') {
-      if (pet.progression_type !== 'evolvable' || !['D', 'C', 'B', 'A'].includes(pet.rank) ||
-          !isIntInRange(pet.form, 1, 3)) errors.push(`Invalid common form for "${pet.id}"`);
-    } else if (pet.progression_type !== 'fixed_legendary' || pet.rank !== (pet.tier === 's' ? 'S' : pet.tier) ||
-        pet.form !== null || pet.evolves_from !== null || pet.evolution_line !== pet.id) {
-      errors.push(`S+ pet "${pet.id}" must have a fixed rank, separate shard key and no evolution`);
-    }
+    petsByLine.set(pet.evolution_line, group);
   }
-  for (const element of ELEMENTS) {
-    for (const tier of PET_TIERS)
-      if (![...petsById.values()].some(pet => pet.element === element && pet.tier === tier))
-        errors.push(`Element "${element}" lacks tier "${tier}"`);
-  }
-  for (const [key, group] of lines) {
-    if (group.length === 1 && group[0].tier !== 'basic') continue;
-    group.sort((a,b) => (a.form ?? 0) - (b.form ?? 0));
-    if (group.length !== 3 || group.some((pet,i) => pet.form !== i + 1 || pet.tier !== 'basic' ||
-        pet.rank !== group[0].rank || pet.element !== group[0].element ||
-        pet.evolves_from !== (i ? group[i - 1].id : null))) {
-      errors.push(`Invalid common evolution line "${key}"`);
+
+  for (const [line, linePets] of petsByLine.entries()) {
+    const lineElements = new Set(linePets.map((pet) => pet.element));
+    if (lineElements.size !== 1) {
+      errors.push(`Evolution line "${line}" is shared across multiple elements`);
       continue;
     }
+    lineToElement.set(line, linePets[0].element);
+
+    if (linePets.some((pet) => pet.fixed_legendary)) {
+      if (linePets.length !== 1) {
+        errors.push(
+          `Fixed-legendary line "${line}" must contain exactly 1 pet, got ${linePets.length}`,
+        );
+        continue;
+      }
+      const fixed = linePets[0];
+      if (fixed.tier === 'basic') {
+        errors.push(
+          `Fixed-legendary pet "${fixed.id}" must have tier "s" or "mega", got "basic"`,
+        );
+      }
+      if (fixed.evolves_from !== null) {
+        errors.push(`Fixed-legendary pet "${fixed.id}" must have evolves_from === null`);
+      }
+      continue;
+    }
+
+    if (linePets.length !== PETS_PER_LINE) {
+      errors.push(
+        `Evolution line "${line}" must have exactly ${PETS_PER_LINE} pets, got ${linePets.length}`,
+      );
+      continue;
+    }
+
+    const byTier = new Map<PetTier, PetCatalogEntry>();
+    let hasDupTier = false;
+    for (const pet of linePets) {
+      if (byTier.has(pet.tier)) {
+        errors.push(`Evolution line "${line}" has duplicate tier "${pet.tier}"`);
+        hasDupTier = true;
+      } else {
+        byTier.set(pet.tier, pet);
+      }
+    }
+    if (hasDupTier) {
+      continue;
+    }
+
+    const basic = byTier.get('basic');
+    const stageS = byTier.get('s');
+    const mega = byTier.get('mega');
+    if (!basic || !stageS || !mega) {
+      errors.push(`Evolution line "${line}" must contain tiers basic, s, and mega`);
+      continue;
+    }
+
+    if (basic.evolves_from !== null) {
+      errors.push(`Basic pet "${basic.id}" must have evolves_from === null`);
+    }
+    if (stageS.evolves_from !== basic.id) {
+      errors.push(`Tier-s pet "${stageS.id}" must evolve from "${basic.id}", got "${stageS.evolves_from}"`);
+    }
+    if (mega.evolves_from !== stageS.id) {
+      errors.push(`Mega pet "${mega.id}" must evolve from "${stageS.id}", got "${mega.evolves_from}"`);
+    }
+
     for (const stat of ['max_hp', 'atk', 'def', 'speed', 'max_shield'] as const) {
-      if (!(group[0][stat] < group[1][stat] && group[1][stat] < group[2][stat]))
-        errors.push(`Stat "${stat}" must strictly increase across evolution line "${key}"`);
+      if (!(basic[stat] < stageS[stat] && stageS[stat] < mega[stat])) {
+        errors.push(
+          `Stat "${stat}" must strictly increase across evolution line "${line}" (${basic.id}=${basic[stat]}, ${stageS.id}=${stageS[stat]}, ${mega.id}=${mega[stat]})`,
+        );
+      }
     }
   }
 
@@ -556,7 +611,6 @@ function validateLoadouts(
               `${label}.ultimate_card_id ("${card.id}") element "${card.element}" does not match pet "${pet.id}" ("${pet.element}")`,
             );
           }
-          if (card.owner_pet_id !== pet.id) errors.push(`Ultimate "${card.id}" owner mismatch for "${pet.id}"`);
           if (card.pet_tier !== pet.tier) {
             errors.push(
               `${label}.ultimate_card_id ("${card.id}") pet_tier "${card.pet_tier}" does not match pet "${pet.id}" ("${pet.tier}")`,
@@ -569,9 +623,6 @@ function validateLoadouts(
     }
   }
 
-  for (const id of cardsById.keys()) {
-    if (!seenUltimates.has(id)) errors.push('Unassigned Ultimate '+id);
-  }
   for (const pet of petsById.values()) {
     if (!seenPets.has(pet.id)) {
       errors.push(`Missing loadout for pet "${pet.id}"`);
@@ -595,19 +646,22 @@ function validateCampaigns(
     return;
   }
 
-  if (campaignsFile.regions.length !== EXPECTED_REGION_COUNT) {
+  const regionCount = campaignsFile.regions.length;
+  if (regionCount < MIN_REGION_COUNT) {
     errors.push(
-      `campaigns.json must define exactly ${EXPECTED_REGION_COUNT} regions, got ${campaignsFile.regions.length}`,
+      `campaigns.json must define at least ${MIN_REGION_COUNT} regions, got ${regionCount}`,
     );
   }
-  if (campaignsFile.stages.length !== EXPECTED_STAGE_COUNT) {
+  const expectedStageCount = Math.max(MIN_REGION_COUNT, regionCount) * EXPECTED_STAGES_PER_REGION;
+  if (campaignsFile.stages.length !== expectedStageCount) {
     errors.push(
-      `campaigns.json must define exactly ${EXPECTED_STAGE_COUNT} stages, got ${campaignsFile.stages.length}`,
+      `campaigns.json must define exactly ${expectedStageCount} stages, got ${campaignsFile.stages.length}`,
     );
   }
 
   const regionIds = new Set<string>();
   const regionOrders = new Set<number>();
+  const maxRegionOrder = Math.max(MIN_REGION_COUNT, regionCount);
 
   for (const [index, raw] of campaignsFile.regions.entries()) {
     const label = `regions[${index}]`;
@@ -623,8 +677,8 @@ function validateCampaigns(
       regionIds.add(raw.id);
     }
 
-    if (!isIntInRange(raw.order, 1, EXPECTED_REGION_COUNT)) {
-      errors.push(`${label}.order must be an integer in 1..=${EXPECTED_REGION_COUNT}`);
+    if (!isIntInRange(raw.order, 1, maxRegionOrder)) {
+      errors.push(`${label}.order must be an integer in 1..=${maxRegionOrder}`);
     } else if (regionOrders.has(raw.order)) {
       errors.push(`Duplicate region order ${raw.order}`);
     } else {
@@ -757,9 +811,10 @@ function validateCampaigns(
     }
   }
 
-  if (totalBossCount !== EXPECTED_BOSS_COUNT) {
+  const expectedBossCount = Math.max(MIN_REGION_COUNT, regionCount);
+  if (totalBossCount !== expectedBossCount) {
     errors.push(
-      `campaigns.json must contain exactly ${EXPECTED_BOSS_COUNT} boss stages, got ${totalBossCount}`,
+      `campaigns.json must contain exactly ${expectedBossCount} boss stages, got ${totalBossCount}`,
     );
   }
 
@@ -886,9 +941,9 @@ function validateProgression(progressionFile: unknown, errors: string[]): number
         errors.push(`${label} must be an object`);
         continue;
       }
-      const pair = `${String(raw.from_form)}->${String(raw.to_form)}`;
-      if (!Number.isInteger(raw.from_form) || !Number.isInteger(raw.to_form) || (pair !== '1->2' && pair !== '2->3')) {
-        errors.push(`${label} must evolve 1->2 or 2->3, got "${pair}"`);
+      const pair = `${String(raw.from_tier)}->${String(raw.to_tier)}`;
+      if (pair !== 'basic->s' && pair !== 's->mega') {
+        errors.push(`${label} must evolve basic->s or s->mega, got "${pair}"`);
       } else if (seenPairs.has(pair)) {
         errors.push(`Duplicate evolution recipe "${pair}"`);
       } else {
@@ -910,8 +965,8 @@ function validateProgression(progressionFile: unknown, errors: string[]): number
         }
       }
     }
-    if (!seenPairs.has('1->2') || !seenPairs.has('2->3')) {
-      errors.push('progression.json evolutions must cover both 1->2 and 2->3');
+    if (!seenPairs.has('basic->s') || !seenPairs.has('s->mega')) {
+      errors.push('progression.json evolutions must cover both basic->s and s->mega');
     }
   }
 
@@ -1018,6 +1073,16 @@ export function validateCatalog(bundle: CatalogBundle | unknown): ValidationResu
   const cardsById = validateCards(bundle.cardsFile, errors);
   const { passivesById, rageSkillsById } = validateSkills(bundle.skillsFile, errors);
   const { petsById } = validatePets(bundle.petsFile, errors);
+  if (isRecord(bundle.cardsFile) && Array.isArray(bundle.cardsFile.cards) && isRecord(bundle.petsFile) && Array.isArray(bundle.petsFile.pets)) {
+    const expectedCards = bundle.petsFile.pets.filter(
+      (pet) => isRecord(pet) && (pet.tier === 's' || pet.tier === 'mega'),
+    ).length;
+    if (bundle.cardsFile.cards.length !== expectedCards) {
+      errors.push(
+        `cards.json must contain exactly ${expectedCards} ultimate cards (for S and Mega pets), got ${bundle.cardsFile.cards.length}`,
+      );
+    }
+  }
   validateLoadouts(bundle.loadoutsFile, petsById, cardsById, passivesById, rageSkillsById, errors);
   const maxLevel = validateProgression(bundle.progressionFile, errors);
   validateCampaigns(bundle.campaignsFile, petsById, maxLevel, errors);

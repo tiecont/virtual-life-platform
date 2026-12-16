@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Shinryoku (wood_verdant_lynx_02) ===
+Element fallback: wood | Material timbre: brisk martial wind whoosh, snapping thorn vines, crisp leaf-blade flurry | Rig: grounded_agile
+4A. attack_normal: Sharp martial fist-strike whoosh with rustling leaf burst and crisp wood snap, clean -14 LUFS target.
+4B. skill_shinryoku_thorn_flurry: Rapid multi-hit thorn whip flurry + resonant emerald-wind shockwave impact, clean -14 LUFS target.
+4C. hit_voice: Fierce agile martial beast recoil bark matching plant_flora.
+4D. faint: Descending rustling wind-scatter power-down in wood tone.
+4E. victory: Crisp triumphant wood-wind martial flourish in Mộc timbre.

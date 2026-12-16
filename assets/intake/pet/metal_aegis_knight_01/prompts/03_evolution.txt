@@ -1,0 +1,4 @@
+Image-to-Image evolution pass from metal_aegis_knight_01 (Ferrik, common_1) to metal_aegis_knight_02 (Valduron, common_2).
+Preserve exact facial identity, crimson eyes, silver-horned cobalt helmet, gold forehead gem, and core steel-blue-gold palette.
+Expand into agile teen knight proportions with segmented pauldrons, flowing split battle cape, white scarf, and radiant silver-cyan broadsword.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant galaxy halo ring behind back.

@@ -11,13 +11,15 @@ export interface CatalogPet {
   name: string
   element: Element
   tier: PetTier
-  rank: string
-  form: number | null
-  progression_type: 'evolvable' | 'fixed_legendary'
+  rank?: string
+  form?: number | null
+  progression_type?: 'evolvable' | 'fixed_legendary'
   studio_key?: string
   evolution_line: string
   evolves_from: string | null
+  fixed_legendary?: boolean
   rig_archetype: RigArchetype
+  native_facing?: 'left' | 'right'
   vfx_profile: string
   max_hp: number
   atk: number
@@ -46,7 +48,7 @@ export interface CatalogCard {
   id: string
   name: string
   element: Element | null
-  owner_pet_id: string
+  owner_pet_id?: string
   pet_tier: 's' | 'mega'
   description: string
   cost: { mana: number; rage: number; elemental_charge: number }
@@ -131,8 +133,10 @@ export interface CatalogLevelEntry {
 }
 
 export interface CatalogEvolutionRecipe {
-  from_form: number
-  to_form: number
+  from_tier?: PetTier
+  to_tier?: PetTier
+  from_form?: number
+  to_form?: number
   min_pet_level: number
   element_stones: number
   spirit_essence: number
@@ -174,10 +178,10 @@ export interface CatalogProgression {
   capture_orbs: readonly CatalogOrbConfig[]
 }
 
-const combat = progressionFile.combat
-export const SECOND_ACTOR_BONUS_MANA = combat.second_actor_bonus_mana
-export const SECOND_ACTOR_BONUS_SHIELD = combat.second_actor_bonus_shield
-export const SECOND_ACTOR_BONUS_RAGE = combat.second_actor_bonus_rage
+const combat = (progressionFile as { combat?: { second_actor_bonus_mana: number; second_actor_bonus_shield: number; second_actor_bonus_rage: number } }).combat
+export const SECOND_ACTOR_BONUS_MANA = combat?.second_actor_bonus_mana ?? 20
+export const SECOND_ACTOR_BONUS_SHIELD = combat?.second_actor_bonus_shield ?? 110
+export const SECOND_ACTOR_BONUS_RAGE = combat?.second_actor_bonus_rage ?? 20
 
 export const ELEMENT_LABELS: Record<Element, string> = {
   metal: 'Kim',
@@ -199,40 +203,159 @@ export const RIG_LABELS: Record<RigArchetype, string> = {
 }
 
 export function petLabel(pet: CatalogPet) {
-  return pet.form === null ? TIER_LABELS[pet.tier] : pet.rank + ' · Dạng ' + pet.form
+  return pet.form != null && pet.rank ? pet.rank + ' · Dạng ' + pet.form : TIER_LABELS[pet.tier]
 }
 
-function presentCard(card: CatalogCard) {
-  const e = card.effect
-  const status = 'self_status' in e && e.self_status || 'target_status' in e && e.target_status
-  const icon: IconName = status ? status.kind : e.type === 'gem_transform' ? 'elemental' : 'siphon'
-  const extra = status ? ' ' + (status.magnitude_pm / 10).toLocaleString('vi-VN') + '% × ' + status.remaining_turns : ''
-  const summary = e.type === 'guard_buff' && status && status.kind === 'shield_regen'
-    ? '+' + e.shield + ' Khiên · Hồi' + extra + (card.ends_turn ? '' : ' · Giữ lượt')
-    : e.type === 'board_surge' && status && status.kind === 'poison'
-      ? e.base + ' + ' + e.per_elemental + '/ngọc Hệ · Độc' + extra
-      : card.description
-  return { name: card.name, summary, icon }
+function inferCardIcon(effect?: CatalogCardEffect, element?: Element | null): IconName {
+  if (effect) {
+    switch (effect.type) {
+      case 'guard_buff':
+        return effect.self_status.kind === 'shield_regen' || effect.self_status.kind === 'def_up'
+          ? effect.self_status.kind
+          : 'shield'
+      case 'resource_drain':
+        return 'siphon'
+      case 'gem_transform':
+        return 'elemental'
+      case 'board_surge':
+      case 'power_strike':
+        if (effect.target_status?.kind === 'burn' || effect.target_status?.kind === 'poison') {
+          return effect.target_status.kind
+        }
+        if ('self_status' in effect && effect.self_status) {
+          return effect.self_status.kind
+        }
+        return effect.type === 'board_surge' ? 'elemental' : 'sword'
+    }
+  }
+  if (element === 'fire') return 'burn'
+  if (element === 'earth') return 'def_up'
+  if (element === 'water') return 'mana'
+  if (element === 'wood') return 'poison'
+  if (element === 'metal') return 'sword'
+  return 'brand'
 }
 
-export const CATALOG_PETS = petsFile.pets as readonly CatalogPet[]
-export const CATALOG_CARDS = cardsFile.cards as readonly CatalogCard[]
-export const CARD_PRESENTATION: Record<string, ReturnType<typeof presentCard>> =
-  Object.fromEntries(CATALOG_CARDS.map(card => [card.id, presentCard(card)]))
-export const CATALOG_PASSIVES = skillsFile.passives as readonly CatalogPassive[]
-export const CATALOG_RAGE_SKILLS = skillsFile.rage_skills as readonly CatalogRageSkill[]
-export const CATALOG_LOADOUTS = loadoutsFile.loadouts as readonly CatalogLoadout[]
-export const CATALOG_REGIONS = campaignsFile.regions as readonly CatalogRegion[]
-export const CATALOG_STAGES = campaignsFile.stages as readonly CatalogStage[]
-export const CATALOG_PROGRESSION = progressionFile as unknown as CatalogProgression
-export const CATALOG_BUNDLE_JSON = JSON.stringify({
-  pets_file: petsFile,
-  cards_file: cardsFile,
-  skills_file: skillsFile,
-  loadouts_file: loadoutsFile,
-  campaigns_file: campaignsFile,
-  progression_file: progressionFile,
-})
+export function getCardPresentation(
+  cardOrId: string | { id: string; name?: string; description?: string; element?: Element | null; effect?: CatalogCardEffect },
+): { name: string; summary: string; icon: IconName; element: Element | null } {
+  const id = typeof cardOrId === 'string' ? cardOrId : cardOrId.id
+  const catalogCard = CATALOG_CARDS_BY_ID.get(id)
+  const inputObj = typeof cardOrId === 'string' ? undefined : cardOrId
+  const name = inputObj?.name ?? catalogCard?.name ?? id
+  const summary = inputObj?.description ?? catalogCard?.description ?? ''
+  const effect = inputObj?.effect ?? catalogCard?.effect
+  const element = inputObj?.element ?? catalogCard?.element ?? null
+  return { name, summary, icon: inferCardIcon(effect, element), element }
+}
+
+export function isKnownCatalogCard(cardId: string): boolean {
+  return CATALOG_CARDS_BY_ID.has(cardId)
+}
+
+export interface EvolutionLineTrio {
+  lineId: string
+  element: Element
+  basic: CatalogPet
+  s: CatalogPet
+  mega: CatalogPet
+}
+
+export function getEvolutionLineTrios(): EvolutionLineTrio[] {
+  const grouped = new Map<string, Partial<Record<PetTier, CatalogPet>>>()
+  for (const pet of CATALOG_PETS) {
+    const entry = grouped.get(pet.evolution_line) ?? {}
+    entry[pet.tier] = pet
+    grouped.set(pet.evolution_line, entry)
+  }
+  const trios: EvolutionLineTrio[] = []
+  for (const [lineId, entry] of grouped) {
+    if (entry.basic && entry.s && entry.mega) {
+      trios.push({
+        lineId,
+        element: entry.basic.element,
+        basic: entry.basic,
+        s: entry.s,
+        mega: entry.mega,
+      })
+    }
+  }
+  return trios
+}
+
+export function toPetVisualSpec(pet: CatalogPet) {
+  return {
+    id: pet.id,
+    element: pet.element,
+    tier: pet.tier,
+    speed: pet.speed,
+    rig_archetype: pet.rig_archetype,
+    nativeFacing: pet.native_facing,
+  }
+}
+
+export interface LiveCatalogBundleWire {
+  catalog_version?: number
+  pets_file: { schema_version: number; pets: CatalogPet[] }
+  cards_file: { schema_version: number; cards: CatalogCard[] }
+  skills_file: {
+    schema_version: number
+    passives: CatalogPassive[]
+    rage_skills: CatalogRageSkill[]
+  }
+  loadouts_file: { schema_version: number; loadouts: CatalogLoadout[] }
+  campaigns_file: {
+    schema_version: number
+    regions: CatalogRegion[]
+    stages: CatalogStage[]
+  }
+  progression_file: CatalogProgression
+}
+
+const BASELINE_BUNDLE: LiveCatalogBundleWire = {
+  pets_file: petsFile as unknown as LiveCatalogBundleWire['pets_file'],
+  cards_file: cardsFile as unknown as LiveCatalogBundleWire['cards_file'],
+  skills_file: skillsFile as unknown as LiveCatalogBundleWire['skills_file'],
+  loadouts_file: loadoutsFile as unknown as LiveCatalogBundleWire['loadouts_file'],
+  campaigns_file: campaignsFile as unknown as LiveCatalogBundleWire['campaigns_file'],
+  progression_file: progressionFile as unknown as CatalogProgression,
+}
+
+let activeBundle: LiveCatalogBundleWire = structuredClone(BASELINE_BUNDLE)
+let activeCatalogVersion = 0
+let activeBundleJson = JSON.stringify(activeBundle)
+let activeContentJson = normalizeBundleContentJson(activeBundle)
+const catalogListeners = new Set<() => void>()
+
+function normalizeBundleContentJson(bundle: LiveCatalogBundleWire): string {
+  return JSON.stringify({
+    pets_file: bundle.pets_file,
+    cards_file: bundle.cards_file,
+    skills_file: bundle.skills_file,
+    loadouts_file: bundle.loadouts_file,
+    campaigns_file: bundle.campaigns_file,
+    progression_file: bundle.progression_file,
+  })
+}
+
+export function subscribeCatalog(listener: () => void): () => void {
+  catalogListeners.add(listener)
+  return () => {
+    catalogListeners.delete(listener)
+  }
+}
+
+export const CATALOG_PETS: CatalogPet[] = [...activeBundle.pets_file.pets]
+export const CATALOG_CARDS: CatalogCard[] = [...activeBundle.cards_file.cards]
+export const CATALOG_PASSIVES: CatalogPassive[] = [...activeBundle.skills_file.passives]
+export const CATALOG_RAGE_SKILLS: CatalogRageSkill[] = [...activeBundle.skills_file.rage_skills]
+export const CATALOG_LOADOUTS: CatalogLoadout[] = [...activeBundle.loadouts_file.loadouts]
+export const CATALOG_REGIONS: CatalogRegion[] = [...activeBundle.campaigns_file.regions]
+export const CATALOG_STAGES: CatalogStage[] = [...activeBundle.campaigns_file.stages]
+export const CATALOG_PROGRESSION: CatalogProgression = structuredClone(activeBundle.progression_file)
+export const CATALOG_BUNDLE_JSON = activeBundleJson
+export const CARD_PRESENTATION: Record<string, { name: string; summary: string; icon: IconName }> =
+  Object.fromEntries(CATALOG_CARDS.map((card) => [card.id, { name: card.name, summary: card.description, icon: inferCardIcon(card.effect, card.element) }]))
 
 export const CATALOG_PETS_BY_ID = new Map(CATALOG_PETS.map((pet) => [pet.id, pet]))
 export const CATALOG_CARDS_BY_ID = new Map(CATALOG_CARDS.map((card) => [card.id, card]))
@@ -243,6 +366,89 @@ export const CATALOG_LOADOUTS_BY_PET_ID = new Map(
 )
 export const CATALOG_REGIONS_BY_ID = new Map(CATALOG_REGIONS.map((region) => [region.id, region]))
 export const CATALOG_STAGES_BY_ID = new Map(CATALOG_STAGES.map((stage) => [stage.id, stage]))
+
+function syncExportedCatalogState(bundle: LiveCatalogBundleWire, version: number): void {
+  activeBundle = bundle
+  activeCatalogVersion = version
+  activeBundleJson = JSON.stringify(bundle)
+  activeContentJson = normalizeBundleContentJson(bundle)
+
+  CATALOG_PETS.splice(0, CATALOG_PETS.length, ...bundle.pets_file.pets)
+  CATALOG_CARDS.splice(0, CATALOG_CARDS.length, ...bundle.cards_file.cards)
+  CATALOG_PASSIVES.splice(0, CATALOG_PASSIVES.length, ...bundle.skills_file.passives)
+  CATALOG_RAGE_SKILLS.splice(0, CATALOG_RAGE_SKILLS.length, ...bundle.skills_file.rage_skills)
+  CATALOG_LOADOUTS.splice(0, CATALOG_LOADOUTS.length, ...bundle.loadouts_file.loadouts)
+  CATALOG_REGIONS.splice(0, CATALOG_REGIONS.length, ...bundle.campaigns_file.regions)
+  CATALOG_STAGES.splice(0, CATALOG_STAGES.length, ...bundle.campaigns_file.stages)
+  Object.assign(CATALOG_PROGRESSION, bundle.progression_file)
+
+  CATALOG_PETS_BY_ID.clear()
+  for (const pet of CATALOG_PETS) CATALOG_PETS_BY_ID.set(pet.id, pet)
+  CATALOG_CARDS_BY_ID.clear()
+  for (const card of CATALOG_CARDS) CATALOG_CARDS_BY_ID.set(card.id, card)
+  CATALOG_PASSIVES_BY_ID.clear()
+  for (const passive of CATALOG_PASSIVES) CATALOG_PASSIVES_BY_ID.set(passive.id, passive)
+  CATALOG_RAGE_SKILLS_BY_ID.clear()
+  for (const skill of CATALOG_RAGE_SKILLS) CATALOG_RAGE_SKILLS_BY_ID.set(skill.id, skill)
+  CATALOG_LOADOUTS_BY_PET_ID.clear()
+  for (const loadout of CATALOG_LOADOUTS) CATALOG_LOADOUTS_BY_PET_ID.set(loadout.pet_id, loadout)
+  CATALOG_REGIONS_BY_ID.clear()
+  for (const region of CATALOG_REGIONS) CATALOG_REGIONS_BY_ID.set(region.id, region)
+  CATALOG_STAGES_BY_ID.clear()
+  for (const stage of CATALOG_STAGES) CATALOG_STAGES_BY_ID.set(stage.id, stage)
+
+  for (const listener of catalogListeners) {
+    listener()
+  }
+}
+
+export function getCatalogBundleJson(): string {
+  return activeBundleJson
+}
+
+export function getCatalogVersion(): number {
+  return activeCatalogVersion
+}
+
+export function getDefaultStarterPetId(): string {
+  const starter = CATALOG_PETS.find((pet) => pet.tier === 'basic') ?? CATALOG_PETS[0]
+  if (!starter) throw new Error('Catalog không có Pet khởi đầu nào')
+  return starter.id
+}
+
+export function getDefaultRivalPetId(excludePetId?: string): string {
+  const rival =
+    CATALOG_PETS.find((pet) => pet.tier === 'basic' && pet.id !== excludePetId) ??
+    CATALOG_PETS.find((pet) => pet.id !== excludePetId) ??
+    CATALOG_PETS[0]
+  if (!rival) throw new Error('Catalog không có Pet đối thủ nào')
+  return rival.id
+}
+
+export function applyLiveCatalogBundle(bundle: LiveCatalogBundleWire, version?: number): boolean {
+  if (!bundle?.pets_file?.pets?.length) return false
+  const nextVersion = version ?? bundle.catalog_version ?? activeCatalogVersion
+  if (
+    nextVersion === activeCatalogVersion &&
+    normalizeBundleContentJson(bundle) === activeContentJson
+  ) {
+    return false
+  }
+  syncExportedCatalogState(bundle, nextVersion)
+  return true
+}
+
+export function applyMergedBlueprintJson(mergedBundleJson: string): boolean {
+  const next = JSON.parse(mergedBundleJson) as LiveCatalogBundleWire
+  if (!next?.pets_file?.pets?.length) return false
+  if (normalizeBundleContentJson(next) === activeContentJson) return false
+  syncExportedCatalogState(next, activeCatalogVersion)
+  return true
+}
+
+export function resetCatalogToBaseline(): void {
+  syncExportedCatalogState(structuredClone(BASELINE_BUNDLE), 0)
+}
 
 export function getPet(id: string): CatalogPet {
   const pet = CATALOG_PETS_BY_ID.get(id)
@@ -289,11 +495,10 @@ export function getPetRageSkill(petId: string): CatalogRageSkill {
 export function getPetUltimateCard(petId: string): CatalogCard | null {
   const loadout = getPetLoadout(petId)
   const pet = getPet(petId)
-  if (pet.progression_type === 'evolvable' && loadout.ultimate_card_id === null) return null
-  if (!loadout.ultimate_card_id || pet.progression_type !== 'fixed_legendary') throw Error('Sai bậc tuyệt kỹ ' + petId)
+  if (!loadout.ultimate_card_id) return null
   const card = CATALOG_CARDS_BY_ID.get(loadout.ultimate_card_id)
   if (!card) throw new Error(`Thiếu thẻ Ultimate trong catalog: ${loadout.ultimate_card_id}`)
-  if (card.owner_pet_id !== petId || card.pet_tier !== pet.tier || card.element !== pet.element)
+  if ((card.owner_pet_id && card.owner_pet_id !== petId) || card.pet_tier !== pet.tier)
     throw Error('Tuyệt kỹ không thuộc Pet ' + petId)
   return card
 }
@@ -322,13 +527,32 @@ function toRustPetConfig(pet: CatalogPet) {
 function toRustLoadoutCard(card: CatalogCard) {
   return {
     id: card.id,
-    owner_pet_id: card.owner_pet_id,
+    ...(card.owner_pet_id ? { owner_pet_id: card.owner_pet_id } : {}),
     name: card.name,
     cost: card.cost,
     cooldown: card.cooldown,
     ends_turn: card.ends_turn,
     effect: card.effect,
   }
+}
+
+const DEFAULT_COMBAT_RULES = {
+  cards: [] as unknown[],
+  second_actor_bonus_mana: SECOND_ACTOR_BONUS_MANA,
+  second_actor_bonus_shield: SECOND_ACTOR_BONUS_SHIELD,
+  second_actor_bonus_rage: SECOND_ACTOR_BONUS_RAGE,
+  max_turns_per_match: 60,
+  max_extra_turns_per_turn: 2,
+  advantage_mult_pm: 1250,
+  neutral_mult_pm: 1000,
+  disadvantage_mult_pm: 800,
+  def_scale: 10,
+  sword_atk_pm: 400,
+  shield_per_gem: 18,
+  mana_per_gem: 10,
+  rage_per_gem: 10,
+  elemental_charge_per_gem: 10,
+  elemental_atk_pm: 380,
 }
 
 export function buildCatalogMatchConfig(
@@ -342,23 +566,28 @@ export function buildCatalogMatchConfig(
     const loadout = source.loadouts_file.loadouts.find(l => l.pet_id === id)
     const passive = source.skills_file.passives.find(p => p.id === loadout?.passive_id)
     const rage = source.skills_file.rage_skills.find(p => p.id === loadout?.rage_skill_id)
-    const ultimate = source.cards_file.cards.find(c => c.id === loadout?.ultimate_card_id && c.owner_pet_id === id)
+    const ultimate = loadout?.ultimate_card_id
+      ? source.cards_file.cards.find(c => c.id === loadout.ultimate_card_id && (!c.owner_pet_id || c.owner_pet_id === id))
+      : undefined
     if (!pet || !loadout || !passive || !rage || (loadout.ultimate_card_id && !ultimate))
       throw Error('Thiếu cấu hình Pet ' + id)
-    if ((pet.progression_type === 'fixed_legendary') !== Boolean(ultimate) ||
-        (ultimate && (ultimate.pet_tier !== pet.tier || ultimate.element !== pet.element)))
+    if (ultimate && ultimate.pet_tier !== pet.tier)
       throw Error('Tuyệt kỹ không thuộc Pet ' + id)
-    return { pet, ultimate, rage, passive }
+    return { pet, ultimate: ultimate ?? null, rage, passive }
   }
   const { pet: player, ultimate: playerUltimate, rage: playerRage, passive: playerPassive } = row(playerPetId, draft)
   // A mirror rehearsal must not apply the edited stats or shared skills to the reference actor.
   const { pet: opponent, ultimate: opponentUltimate, rage: opponentRage, passive: opponentPassive } =
     row(opponentPetId, draft ? studio.catalog : undefined)
-  const rules = draft ? draft.progression_file.combat : combat
-  if (!rules) throw Error('Thiếu luật chiến đấu')
+  const draftRules = draft
+    ? (draft.progression_file as { combat?: Record<string, unknown> }).combat
+    : (combat as Record<string, unknown> | undefined)
+  if (draft && !draftRules) throw Error('Thiếu luật chiến đấu')
   return JSON.stringify({
     pets: [toRustPetConfig(player), toRustPetConfig(opponent)],
-    ...rules,
+    ...DEFAULT_COMBAT_RULES,
+    ...(draftRules ?? {}),
+    cards: [],
     side_loadouts: null,
     side_ultimate_cards: [
       playerUltimate ? toRustLoadoutCard(playerUltimate) : null,

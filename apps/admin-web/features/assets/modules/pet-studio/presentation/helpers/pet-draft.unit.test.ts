@@ -25,7 +25,9 @@ describe('pet-draft helpers (Pet Studio)', () => {
         const prompt = bundle!.prompts['01_concept.txt'];
         expect(prompt).toContain(direction.signature);
         expect(prompt).toContain(pet.rig_archetype === 'flyer' ? direction.airborne : direction.grounded);
-        expect(prompt.includes('lovable collectible creature')).toBe(pet.form === 1);
+        expect(prompt.includes('lovable collectible creature')).toBe(
+          pet.form === 1 || (pet.form == null && pet.tier === 'basic' && !pet.fixed_legendary),
+        );
         expect(prompt).toContain('NO WINGS');
         expect(prompt).not.toContain('Pose & Body Language');
         expect(prompt).not.toContain('Cultural Motif Blend');
@@ -46,16 +48,27 @@ describe('pet-draft helpers (Pet Studio)', () => {
   });
 
   it('compiles all catalog identities while keeping the v3.3 tier and wing rules', () => {
-    expect(catalog.pets).toHaveLength(31);
+    const evolvablePets = catalog.pets.filter((pet) => !('fixed_legendary' in pet && pet.fixed_legendary));
+    expect(evolvablePets.length).toBeGreaterThanOrEqual(3);
+    expect(evolvablePets.length % 3).toBe(0);
     for (const pet of catalog.pets as Parameters<typeof catalogPetDraft>[0][]) {
       const draft = catalogPetDraft(pet);
       const { bundle, error } = compileDraftSafe(draft);
       expect(error, pet.id).toBeNull();
+      const expectedTier = pet.fixed_legendary
+        ? (pet.tier === 's' ? 'S' : 'mega')
+        : pet.form
+          ? 'common_' + pet.form
+          : pet.tier === 'basic'
+            ? 'common_1'
+            : pet.tier === 's'
+              ? 'S'
+              : 'mega';
       expect(bundle?.blueprintDraft.pet).toMatchObject({
         id: pet.id, name: pet.name, element: pet.element,
-        tier: pet.form ? 'common_' + pet.form : pet.rank,
-        progression_type: pet.tier === 'basic' ? 'evolvable' : 'fixed_legendary',
-        ...(pet.tier === 'basic' ? {} : { evolution: null }),
+        tier: expectedTier,
+        progression_type: pet.tier === 'basic' && !pet.fixed_legendary ? 'evolvable' : 'fixed_legendary',
+        ...(pet.tier === 'basic' && !pet.fixed_legendary ? {} : { evolution: null }),
       });
       expect(draft.axes.motion_rig).toBe(pet.rig_archetype === 'flyer' ? 'floating_hover' : 'grounded_agile');
       expect(bundle?.hasWings).toBe(false);

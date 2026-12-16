@@ -1,0 +1,200 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_hyogamaru_02",
+    "name": "Hyogamaru",
+    "element": "water",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_2",
+      "material": "crystalline",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_tail",
+      "vibe": "mystic_ethereal",
+      "has_wings": false,
+      "seed": "Sói băng giáp lam tinh thể với gai băng vĩnh cửu trên vai và đòn trảm hàn khí sắc lẹm."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Hyogamaru tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "water_fubukirex_03",
+      "min_level": 20,
+      "stone_cost": 35
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1450,
+      "atk": 74,
+      "def": 43,
+      "speed": 113,
+      "max_shield": 485,
+      "crit_rate": 0.17
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_hyogamaru_02/concept_raw.jpg",
+      "sha256": "61c26db89940cc5e0016b54ff1569229d4d8481c1b5986ca10f0d5ce092ccc31",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_hyogamaru_02/core_body_raw.png",
+      "sha256": "809c6eb645d2a9cb753a57a9dd57d83bbc2ae304d66683caf23fbb9d59747b13",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/water_hyogamaru_02/back_aura_raw.png",
+        "sha256": "a234d20dfd54a455b02527ebe65d8a06047095a7537e1c4524f49990b457918d",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 12
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_hyogamaru_02/rig/78d4252a9ae2fb83720e60f270f1ae0bd324bf583e58c21cb70bed3a1282d676/pet-rig.json",
+        "sha256": "78d4252a9ae2fb83720e60f270f1ae0bd324bf583e58c21cb70bed3a1282d676"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_hyogamaru_02/rig/c997eba41f31f35025bfc7f07efd66d6a6d897d1190104ac0e5d0eec786c450a/parts/back_aura.png",
+          "sha256": "c997eba41f31f35025bfc7f07efd66d6a6d897d1190104ac0e5d0eec786c450a"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_hyogamaru_02/rig/cb500e9c2ed3fecfa50740466ebcb2f637e87da7d6ca614e931bb311ccd07b02/parts/tail.png",
+          "sha256": "cb500e9c2ed3fecfa50740466ebcb2f637e87da7d6ca614e931bb311ccd07b02"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_hyogamaru_02/rig/98bfc551b97d24610c4c85e0ff1ea38370b809843d94a84c929035f36f9eb860/parts/body.png",
+          "sha256": "98bfc551b97d24610c4c85e0ff1ea38370b809843d94a84c929035f36f9eb860"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_hyogamaru_02/rig/c2ebe7f991e7392a2a3473afbc3f35daf88ba66216b5b51714c6af55c3d8c6ec/parts/head.png",
+          "sha256": "c2ebe7f991e7392a2a3473afbc3f35daf88ba66216b5b51714c6af55c3d8c6ec"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_hyogamaru_02/rig/041c1fc5a520126d2b69979b0897543d479831b75fc125d6d1999c37f94a3126/parts/eyes_closed.png",
+          "sha256": "041c1fc5a520126d2b69979b0897543d479831b75fc125d6d1999c37f94a3126"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_hyogamaru_02/rig/44c1d25a478177880eb896881391eebaffe92c41b73275b6e5a85361a98baf44/parts/front_fx.png",
+          "sha256": "44c1d25a478177880eb896881391eebaffe92c41b73275b6e5a85361a98baf44"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_hyogamaru_02_glacier_rend"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_hyogamaru_02_glacier_rend",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystalline"
+  },
+  "skill_cards": [
+    {
+      "id": "hyogamaru_glacier_rend",
+      "name": "Băng Hà Song Trảm",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/water_hyogamaru_02/cards/hyogamaru_glacier_rend_art.png",
+        "sha256": "11d2303b1a7329ab6df73af88b734ca310e3620ff1a229a0bc4818ad5b8dbf88",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Hyogamaru: Băng Hà Song Trảm.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "sword",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_water_hyogamaru_02_glacier_rend",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_water_hyogamaru_02_glacier_rend",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_hyogamaru_02_glacier_rend",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-43c585d2",
+    "last_published_r2_prefix": "bundles/pet/water_hyogamaru_02/v1.0.0-43c585d2/",
+    "last_published_at": "2026-12-16T04:22:25.663Z"
+  }
+}

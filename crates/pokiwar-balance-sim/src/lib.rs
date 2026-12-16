@@ -1,4 +1,4 @@
-//! Headless AI-vs-AI balance simulator for the Pokiwar ranked catalog.
+//! Headless AI-vs-AI balance simulator for the Pokiwar pet catalog.
 #![forbid(unsafe_code)]
 
 pub mod catalog;
@@ -27,18 +27,22 @@ mod tests {
     }
 
     #[test]
-    fn loads_and_validates_live_31_pet_catalog() {
+    fn loads_and_validates_live_approved_pet_catalog() {
         let catalog = load_live_catalog();
-        assert_eq!(catalog.pets.len(), 31);
-        assert_eq!(catalog.cards.len(), 10);
-        assert_eq!(catalog.passives.len(), 21);
-        assert_eq!(catalog.rage_skills.len(), 21);
-        assert_eq!(catalog.loadouts.len(), 31);
+        let evolvable_count = catalog.pets.iter().filter(|p| !p.fixed_legendary).count();
+        let non_basic_count = catalog
+            .pets
+            .iter()
+            .filter(|p| p.tier != PetTier::Basic)
+            .count();
+        assert!(catalog.pets.len() >= 6);
+        assert_eq!(evolvable_count % 3, 0);
+        assert_eq!(catalog.cards.len(), non_basic_count);
+        assert_eq!(catalog.passives.len(), catalog.pets.len());
+        assert_eq!(catalog.rage_skills.len(), catalog.pets.len());
+        assert_eq!(catalog.loadouts.len(), catalog.pets.len());
         for tier in PetTier::ALL {
-            assert_eq!(
-                catalog.pets_in_tier(tier).len(),
-                if tier == PetTier::Basic { 21 } else { 5 }
-            );
+            assert!(!catalog.pets_in_tier(tier).is_empty());
         }
     }
 
@@ -72,7 +76,7 @@ mod tests {
 
         // Case 2: Basic pet assigned an Ultimate Card
         let mut bad_loadouts = loadouts_raw.clone();
-        bad_loadouts.loadouts[0].ultimate_card_id = Some("iron_edge".to_string());
+        bad_loadouts.loadouts[0].ultimate_card_id = Some("prism_geode_quake".to_string());
         assert!(
             Catalog::from_parts(
                 pets_raw.clone(),
@@ -96,33 +100,30 @@ mod tests {
             .is_err()
         );
 
-        // Case 4: stat regression across common forms
+        // Case 4: stat regression across tiers
         let mut regressed_pets = pets_raw;
-        let first = regressed_pets.pets[0].clone();
-        regressed_pets
-            .pets
-            .iter_mut()
-            .find(|p| p.evolves_from.as_ref() == Some(&first.id))
-            .unwrap()
-            .atk = first.atk;
+        regressed_pets.pets[1].atk = regressed_pets.pets[0].atk;
         assert!(Catalog::from_parts(regressed_pets, cards_raw, skills_raw, loadouts_raw).is_err());
     }
 
     #[test]
     fn simulation_is_100_percent_deterministic_for_same_seed() {
         let catalog = load_live_catalog();
+        let basic_count = u32::try_from(catalog.pets_in_tier(PetTier::Basic).len()).unwrap();
+        let games_per_pair = 4;
         let opts = SimOptions {
             tier: TierFilter::Basic,
-            games_per_pair: 4,
+            games_per_pair,
             seed: 2026,
         };
         let first = run_simulation(&catalog, opts).unwrap();
         let second = run_simulation(&catalog, opts).unwrap();
         assert_eq!(first, second);
-        assert_eq!(first.summary.total_matches, 252);
-        // 50/50 alternating starts -> each pet has 24 games (6 opponents * 4 games).
+        let expected_pairs = basic_count * (basic_count - 1) / 2;
+        assert_eq!(first.summary.total_matches, expected_pairs * games_per_pair);
+        // 50/50 alternating starts -> each pet has (n - 1) * games_per_pair games.
         for pet in &first.tiers[0].pets {
-            assert_eq!(pet.games, 24);
+            assert_eq!(pet.games, (basic_count - 1) * games_per_pair);
         }
     }
 

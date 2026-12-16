@@ -1,0 +1,5 @@
+Clean production sprite pass based strictly on the attached concept art (1472-D3).
+Preserve 100% of Morikami's exact design, pose, native facing RIGHT, golden crest horns, sapphire eyes, cloud-scroll pauldrons, golden gauntlets, swirling green wind aura around fists, and emerald-jade tail.
+Ensure razor-clean alpha channel and 15% empty margin on all four sides.
+Do not redesign or alter proportions.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings.

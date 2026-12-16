@@ -1,0 +1,213 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "boss_r1_raijin",
+    "name": "Raijinken",
+    "element": "metal",
+    "tier": "S",
+    "progression_type": "fixed_legendary",
+    "design_axes": {
+      "element": "metal",
+      "tier": "S",
+      "material": "mecha",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "cyber_mecha",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Kỵ sĩ máy lôi điện giáp trắng lam viền vàng, mào sét đôi hoàng kim, áo choàng xanh thẫm tung bay, tay khoanh uy nghiêm phóng hồ quang điện."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.96,
+    "acquisition": {
+      "methods": [
+        "region_boss_encounter",
+        "guardian_trial"
+      ],
+      "album_hint": "Chạm trán và chinh phục Boss Vùng tại Chiến Dịch Pokiwar."
+    },
+    "evolution": null,
+    "fixed_upgrade": {
+      "max_stars": 5,
+      "breakthrough_levels": [
+        25,
+        45,
+        65
+      ],
+      "aura_vfx_by_star": {
+        "3": "vfx_boss_raijinken_thunder_cleave",
+        "5": "vfx_boss_raijinken_thunder_cleave"
+      }
+    },
+    "base_stats": {
+      "hp": 1620,
+      "atk": 76,
+      "def": 48,
+      "speed": 106,
+      "max_shield": 520,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/boss_r1_raijin/concept_raw.jpg",
+      "sha256": "5f835213333c97bc639afaa295f76f244824b359d622afdbc3f1b52ea2feb203",
+      "updated_at": "2026-12-15T16:40:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/boss_r1_raijin/core_body_raw.png",
+      "sha256": "10e9b50c9709ce4531f3ca681f79c9babd5d2b2ef2ce044b3d3042b918d5e5c6",
+      "updated_at": "2026-12-15T16:40:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/boss_r1_raijin/back_aura_raw.png",
+        "sha256": "9fca859199a728909ee2d6517547eec03677bbc59bc3f8003eb78f384ba31978",
+        "updated_at": "2026-12-15T16:40:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 14
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/boss_r1_raijin/rig/ba923255190eb40b48549bd4d51c523254847b33c2e71601303e2a08d2755955/pet-rig.json",
+        "sha256": "ba923255190eb40b48549bd4d51c523254847b33c2e71601303e2a08d2755955"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/boss_r1_raijin/rig/f67be0b0f493777cf82f8d57b096daf6cfbd65076fbacff89ce0ae217949e183/parts/back_aura.png",
+          "sha256": "f67be0b0f493777cf82f8d57b096daf6cfbd65076fbacff89ce0ae217949e183"
+        },
+        "tail": {
+          "r2_key": "intake/pet/boss_r1_raijin/rig/f00777430755735a9e7bb5627d2165c16dbd03f4c86d9189acf83810301a9ddb/parts/tail.png",
+          "sha256": "f00777430755735a9e7bb5627d2165c16dbd03f4c86d9189acf83810301a9ddb"
+        },
+        "body": {
+          "r2_key": "intake/pet/boss_r1_raijin/rig/4f41732959ffddfb738593e448f424ffaba2de41560b3b404f4dfe27160c376b/parts/body.png",
+          "sha256": "4f41732959ffddfb738593e448f424ffaba2de41560b3b404f4dfe27160c376b"
+        },
+        "head": {
+          "r2_key": "intake/pet/boss_r1_raijin/rig/51bc00d380a070ab22eed258b867d798918fdf0dd75fbc9bfbd6c24740b9ab48/parts/head.png",
+          "sha256": "51bc00d380a070ab22eed258b867d798918fdf0dd75fbc9bfbd6c24740b9ab48"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/boss_r1_raijin/rig/4eae6d71645825106735056a2f09988a79011e2a38176368d34bd521f50738d6/parts/eyes_closed.png",
+          "sha256": "4eae6d71645825106735056a2f09988a79011e2a38176368d34bd521f50738d6"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/boss_r1_raijin/rig/5fac1cffc0a5024a381697dd9bb83bf2292e145420637cb4bf4d862a2fb54c48/parts/front_fx.png",
+          "sha256": "5fac1cffc0a5024a381697dd9bb83bf2292e145420637cb4bf4d862a2fb54c48"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_boss_raijinken_thunder_cleave"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_boss_raijinken_thunder_cleave",
+      "hit_stop_ms": 85,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFD166",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "raijinken_thunder_decree",
+      "name": "Lôi Đình Phán Quyết",
+      "type": "active_card",
+      "rarity": "S",
+      "card_art": {
+        "r2_key": "intake/pet/boss_r1_raijin/cards/raijinken_thunder_decree_art.png",
+        "sha256": "c0c9cb46228ad9d1d7596653e8b3e8e087a88d08c894996abbb72e57f5604611",
+        "updated_at": "2026-12-15T16:40:00Z"
+      },
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Thẻ Ultimate của Boss Raijinken: giáng lôi kiếm thanh lam và tăng 20% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 680
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "sword",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_boss_raijinken_thunder_cleave",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.48",
+          "vfx": "vfx_boss_raijinken_thunder_cleave",
+          "hit_stop_ms": 105,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_boss_raijinken_thunder_cleave",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-0a667e65",
+    "last_published_r2_prefix": "bundles/pet/boss_r1_raijin/v1.0.0-0a667e65/",
+    "last_published_at": "2026-12-15T16:45:56.371Z"
+  }
+}

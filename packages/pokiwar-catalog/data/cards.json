@@ -2,36 +2,11 @@
   "schema_version": 1,
   "cards": [
     {
-      "id": "iron_edge",
-      "name": "Kim Phong Sắc Kiếm",
-      "element": "metal",
+      "id": "prism_geode_quake",
+      "name": "Khúc Xạ Địa Chấn",
+      "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Ferroblade: tung kiếm khí mạnh và tăng 30% Công trong 2 lượt.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 0
-      },
-      "cooldown": 2,
-      "ends_turn": true,
-      "effect": {
-        "type": "power_strike",
-        "base": 185,
-        "self_status": {
-          "kind": "atk_up",
-          "magnitude_pm": 300,
-          "remaining_turns": 2
-        },
-        "target_status": null
-      },
-      "owner_pet_id": "ferroblade"
-    },
-    {
-      "id": "aegis_ward",
-      "name": "Thánh Kim Hộ Vực",
-      "element": "metal",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Aegisking: chém thánh kiếm và giảm 35% sát thương nhận trong 2 lượt.",
+      "description": "Thẻ Ultimate của Krystagon: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -41,112 +16,41 @@
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
-        "base": 195,
+        "base": 120,
         "self_status": {
-          "kind": "damage_reduction",
-          "magnitude_pm": 350,
+          "kind": "def_up",
+          "magnitude_pm": 180,
           "remaining_turns": 2
         },
         "target_status": null
-      },
-      "owner_pet_id": "aegisking"
+      }
     },
     {
-      "id": "venom_bloom",
-      "name": "Song Đao Kết Độc",
-      "element": "wood",
-      "pet_tier": "s",
-      "description": "Mỗi ngọc Hệ cộng 15 sức mạnh vào đòn gốc 80. Giữ nguyên ngọc, gây Độc 3,5% HP tối đa trong 2 lượt.",
+      "id": "geode_cataclysm",
+      "name": "Vạn Tinh Thiên Thạch Trận",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Geodraxx: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
       "cost": {
         "mana": 35,
         "rage": 0,
-        "elemental_charge": 0
+        "elemental_charge": 10
       },
-      "cooldown": 2,
+      "cooldown": 3,
       "ends_turn": true,
       "effect": {
         "type": "board_surge",
-        "base": 80,
-        "per_elemental": 15,
-        "target_status": {
-          "kind": "poison",
-          "magnitude_pm": 35,
-          "remaining_turns": 2
-        }
-      },
-      "owner_pet_id": "sylvathorn"
+        "base": 102,
+        "per_elemental": 18,
+        "target_status": null
+      }
     },
     {
-      "id": "siphon_fang",
-      "name": "Hấp Tinh Đoạt Nộ",
-      "element": "wood",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Verdantix: rút tối đa 35 Mana & 45 Nộ đối thủ, không mất lượt.",
-      "cost": {
-        "mana": 15,
-        "rage": 0,
-        "elemental_charge": 0
-      },
-      "cooldown": 2,
-      "ends_turn": false,
-      "effect": {
-        "type": "resource_drain",
-        "mana_limit": 35,
-        "rage_limit": 45,
-        "transfer_pm": 900
-      },
-      "owner_pet_id": "verdantix"
-    },
-    {
-      "id": "tide_sanctuary",
-      "name": "Lưu Ly Hồi Giáp",
-      "element": "water",
-      "pet_tier": "s",
-      "description": "Nhận 55 Khiên và giữ lượt. Hồi 9,5% Khiên tối đa mỗi lượt trong 2 lượt.",
-      "cost": {
-        "mana": 35,
-        "rage": 0,
-        "elemental_charge": 15
-      },
-      "cooldown": 4,
-      "ends_turn": false,
-      "effect": {
-        "type": "guard_buff",
-        "shield": 55,
-        "self_status": {
-          "kind": "shield_regen",
-          "magnitude_pm": 95,
-          "remaining_turns": 2
-        }
-      },
-      "owner_pet_id": "tidecrest"
-    },
-    {
-      "id": "prism_shift",
-      "name": "Thâm Uyên Hoán Hải",
-      "element": "water",
-      "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Abysslume: chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành và kích hoạt cascade.",
-      "cost": {
-        "mana": 30,
-        "rage": 0,
-        "elemental_charge": 0
-      },
-      "cooldown": 3,
-      "ends_turn": true,
-      "effect": {
-        "type": "gem_transform",
-        "from_gem": "shield",
-        "to_gem": "elemental"
-      },
-      "owner_pet_id": "abysslume"
-    },
-    {
-      "id": "ember_lance",
-      "name": "Hỏa Thương Xuyên Giáp",
+      "id": "obsidian_crescent_rend",
+      "name": "Huyết Viêm Đoạt Nhận",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Pyremane: phóng thương lửa và gây Thiêu Đốt 35‰.",
+      "description": "Thẻ Ultimate của Enjinmaru: trảm hắc đao và gây Thiêu Đốt 35‰ trong 2 lượt.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -156,22 +60,21 @@
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
-        "base": 150,
+        "base": 132,
         "self_status": null,
         "target_status": {
           "kind": "burn",
           "magnitude_pm": 35,
           "remaining_turns": 2
         }
-      },
-      "owner_pet_id": "pyremane"
+      }
     },
     {
-      "id": "crimson_nova",
-      "name": "Bộc Phá Nguyên Tố",
+      "id": "dragon_inferno_cross",
+      "name": "Hắc Long Liệt Thiên Trảm",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Solpyreon: kích nổ toàn bộ ngọc Ngũ Hành và Thiêu Đốt.",
+      "description": "Thẻ Ultimate của Kuroenryu: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 32‰ trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -181,48 +84,67 @@
       "ends_turn": true,
       "effect": {
         "type": "board_surge",
-        "base": 95,
-        "per_elemental": 18,
+        "base": 82,
+        "per_elemental": 15,
         "target_status": {
           "kind": "burn",
           "magnitude_pm": 32,
           "remaining_turns": 2
         }
-      },
-      "owner_pet_id": "solpyreon"
+      }
     },
     {
-      "id": "bastion_fortify",
-      "name": "Thổ Bích Kiên Thành",
-      "element": "earth",
+      "id": "valduron_aegis_cleave",
+      "name": "Thánh Thuẫn Liệt Trảm",
+      "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Terraguard: cộng +100 Khiên và tăng 26% Thủ trong 2 lượt.",
+      "description": "Thẻ Ultimate của Valduron: tung kiếm khí lam vàng và tăng 18% Công trong 2 lượt.",
       "cost": {
         "mana": 30,
         "rage": 0,
         "elemental_charge": 10
       },
-      "cooldown": 3,
-      "ends_turn": false,
+      "cooldown": 2,
+      "ends_turn": true,
       "effect": {
-        "type": "guard_buff",
-        "shield": 100,
+        "type": "power_strike",
+        "base": 136,
         "self_status": {
-          "kind": "def_up",
-          "magnitude_pm": 260,
+          "kind": "atk_up",
+          "magnitude_pm": 180,
           "remaining_turns": 2
-        }
-      },
-      "owner_pet_id": "terraguard"
+        },
+        "target_status": null
+      }
     },
     {
-      "id": "terra_cataclysm",
-      "name": "Bát Phương Địa Chấn",
-      "element": "earth",
+      "id": "kaiserion_judgement_cross",
+      "name": "Thánh Kiếm Phán Quyết Trận",
+      "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Titancrag: nện chấn động Thổ hệ mạnh và tăng 28% Thủ.",
+      "description": "Thẻ Ultimate của Kaiserion: kích nổ ngọc Ngũ Hành giáng thập tự thánh kiếm phán quyết.",
       "cost": {
-        "mana": 30,
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 108,
+        "per_elemental": 18,
+        "target_status": null
+      }
+    },
+    {
+      "id": "suiryu_maelstrom_veil",
+      "name": "Bích Hải Toàn Lưu",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Suiryu: cuộn xoáy thủy triều công kích và tái tạo 110‰ Khiên mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
         "rage": 0,
         "elemental_charge": 10
       },
@@ -230,15 +152,426 @@
       "ends_turn": true,
       "effect": {
         "type": "power_strike",
-        "base": 225,
+        "base": 120,
         "self_status": {
-          "kind": "def_up",
-          "magnitude_pm": 280,
+          "kind": "shield_regen",
+          "magnitude_pm": 110,
           "remaining_turns": 2
         },
         "target_status": null
+      }
+    },
+    {
+      "id": "watatsumi_abyssal_deluge",
+      "name": "Thâm Uyên Hồng Thủy",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Watatsumi: kích nổ ngọc Ngũ Hành triệu hồi cột đại hồng thủy thâm uyên.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
       },
-      "owner_pet_id": "titancrag"
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 82,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "shinryoku_thorn_flurry",
+      "name": "Kinh Cức Loạn Quyền",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Shinryoku: tung liên hoàn kinh cức quyền và gây Trúng Độc 32‰ trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 126,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "morikami_worldtree_storm",
+      "name": "Thế Giới Thụ Cuồng Phong",
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Morikami: kích nổ ngọc Ngũ Hành triệu hồi cuồng phong Thế Giới Thụ và gây Trúng Độc 30‰ trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 84,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 30,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "raijinken_thunder_decree",
+      "name": "Lôi Đình Phán Quyết",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Boss Raijinken: giáng lôi kiếm thanh lam và tăng 24% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 168,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 240,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "glacivern_zero_horizon",
+      "name": "Tuyệt Đối Băng Vực",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Boss Glacivern: bùng nổ bão băng tinh thể và hồi phục 80‰ Khiên mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "solarius_corona_judgement",
+      "name": "Nhật Viêm Thánh Phán",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Boss Solarius: kích nổ toàn bộ ngọc Ngũ Hành giáng cột hỏa diễm thái dương và Thiêu Đốt 28‰.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 104,
+        "per_elemental": 17,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "raikozan_volt_siphon",
+      "name": "Lôi Nha Hấp Tinh",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Raikozan: phóng nanh lôi điện và tăng 16% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 128,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "thoraxis_thunder_matrix",
+      "name": "Thiên Lôi Ma Trận",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Thoraxis: kích nổ ngọc Ngũ Hành giáng lưới sấm sét tối thượng.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 112,
+        "per_elemental": 18,
+        "target_status": null
+      }
+    },
+    {
+      "id": "midoriel_bloom_alchemy",
+      "name": "Luyện Kim Hoa Trận",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Midoriel: tung bão cánh hoa và gây Trúng Độc 28‰ trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "eldrosia_canopy_sanctuary",
+      "name": "Thánh Vực Cổ Thụ",
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Eldrosia: kích nổ ngọc Ngũ Hành và gây Trúng Độc 28‰ trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 86,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 28,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "hyogamaru_glacier_rend",
+      "name": "Băng Hà Song Trảm",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Hyogamaru: tung song trảm băng hà và tái tạo 100‰ Khiên mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 32,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 124,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 100,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fubukirex_blizzard_fang",
+      "name": "Bão Tuyết Tuyệt Đỉnh",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Fubukirex: kích nổ ngọc Ngũ Hành triệu hồi bão tuyết băng hà.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 15,
+        "target_status": null
+      }
+    },
+    {
+      "id": "gouken_crimson_combo",
+      "name": "Liên Hoàn Hỏa Quyền",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Gouken: liên hoàn xích quyền và gây Thiêu Đốt 32‰ trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 128,
+        "self_status": null,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "ryujinken_dragon_fist",
+      "name": "Thăng Long Bá Quyền",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Ryujinken: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 30‰ trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 86,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 30,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "obsidrak_venom_crystal",
+      "name": "Hắc Ngọc Độc Châm",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Obsidrak: phóng tinh châm hắc ngọc và tăng 18% Thủ trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 140,
+        "self_status": {
+          "kind": "def_up",
+          "magnitude_pm": 180,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "sapphirax_abyssal_web",
+      "name": "Thâm Uyên Lam Võng",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Sapphirax: kích nổ ngọc Ngũ Hành giăng lưới bảo thạch địa chấn.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 82,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "sylvarion_emerald_howl",
+      "name": "Thánh Lâm Ngọc Khiếu",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Boss Sylvarion: phóng tiếng gầm ngọc lục bảo và gây Trúng Độc 34‰.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 152,
+        "self_status": null,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 34,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "necrodraxx_obsidian_cataclysm",
+      "name": "Hắc Nham Địa Chấn",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Boss Necrodraxx: kích nổ toàn bộ ngọc Ngũ Hành giáng hắc nham địa chấn.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 90,
+        "per_elemental": 14,
+        "target_status": null
+      }
     }
   ]
 }

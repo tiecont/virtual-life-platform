@@ -1,0 +1,1 @@
+Clean production sprite pass preserving 100% of Raijinken on solid #0B0A18 for BiRefNet alpha matting. NO WINGS, no feathered wings, no insect wings, no energy wings.

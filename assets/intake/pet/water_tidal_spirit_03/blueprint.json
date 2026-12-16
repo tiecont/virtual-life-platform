@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_tidal_spirit_03",
+    "name": "Watatsumi",
+    "element": "water",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_3",
+      "material": "organic",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Hải vương tinh linh nước tối thượng lơ lửng, bờm nước trắng xanh ngọc nhiều ngọn phát sáng rực rỡ, giáp ngực ngọc bích trắng thanh mảnh có bảo ngọc lam giữa ngực, hai tay vây dài như tay áo thủy triều, đuôi hải long lam chia thùy uy nghi."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1.04,
+    "acquisition": {
+      "methods": [
+        "evolution",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa tối thượng từ Suiryu tại Chiến Dịch Thủy."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1740,
+      "atk": 85,
+      "def": 51,
+      "speed": 113,
+      "max_shield": 585,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_tidal_spirit_03/concept_raw.jpg",
+      "sha256": "eec408d2c3b7eb18a431c3125b25134de0ba46c8773b48e5219167948e3e210a",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_tidal_spirit_03/core_body_raw.png",
+      "sha256": "44846d79ba25a6a09fe3d570a529267221fcc2007505a899e9a27150510dead9",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/water_tidal_spirit_03/back_aura_raw.png",
+        "sha256": "da3c0d9d8f57f71f0889e41b2b0393c8d42de7b7efdcfeb58d3dcb91d023a080",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 18
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_tidal_spirit_03/rig/7cef3ad438d3e7abd65abad54720e3e12e9e646e3f547bac43dc644e6337c4f5/pet-rig.json",
+        "sha256": "7cef3ad438d3e7abd65abad54720e3e12e9e646e3f547bac43dc644e6337c4f5"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_tidal_spirit_03/rig/6cf985e75f49f9303c3ba57d653a8882714d9ab4c541a110148d864fabfc0981/parts/back_aura.png",
+          "sha256": "6cf985e75f49f9303c3ba57d653a8882714d9ab4c541a110148d864fabfc0981"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_tidal_spirit_03/rig/751d6ddbff3325daf34a08a5724669debbfe4b901a317832d7b19948dbd0fc6f/parts/tail.png",
+          "sha256": "751d6ddbff3325daf34a08a5724669debbfe4b901a317832d7b19948dbd0fc6f"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_tidal_spirit_03/rig/e96746f4c5de325d0ec83f9d51dc825cc292dc3e9b44b0bb09022d7fd204d2e1/parts/body.png",
+          "sha256": "e96746f4c5de325d0ec83f9d51dc825cc292dc3e9b44b0bb09022d7fd204d2e1"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_tidal_spirit_03/rig/7b4cae45bc6b02f8af67ca8ea51a62440acdf63fb01c860b7327b30b9f20aad0/parts/head.png",
+          "sha256": "7b4cae45bc6b02f8af67ca8ea51a62440acdf63fb01c860b7327b30b9f20aad0"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_tidal_spirit_03/rig/acf7e8b08c1375a913372d7d00d3b637d036376c8724b78f0b29146cffc5f460/parts/eyes_closed.png",
+          "sha256": "acf7e8b08c1375a913372d7d00d3b637d036376c8724b78f0b29146cffc5f460"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_tidal_spirit_03/rig/a98a0303cdc40661140a16ad3d165b768d9e292e7afeabdd7da87e0b3113fd49/parts/front_fx.png",
+          "sha256": "a98a0303cdc40661140a16ad3d165b768d9e292e7afeabdd7da87e0b3113fd49"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_water_watatsumi_03_abyssal_deluge"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_abyssal_stream",
+      "impact_vfx": "vfx_water_watatsumi_03_abyssal_deluge",
+      "hit_stop_ms": 90,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#47F3FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_abyssal_crown"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "water_liquid"
+  },
+  "skill_cards": [
+    {
+      "id": "watatsumi_abyssal_deluge",
+      "name": "Thâm Uyên Hồng Thủy",
+      "type": "active_card",
+      "rarity": "mega",
+      "card_art": {
+        "r2_key": "intake/pet/water_tidal_spirit_03/cards/watatsumi_abyssal_deluge_art.png",
+        "sha256": "1117396774a833f2f297a1c9a8c0ada2bbd192fb75e0c21ae9eeb03e250702c7",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Watatsumi: kích nổ ngọc Ngũ Hành triệu hồi cột đại hồng thủy thâm uyên.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.7,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 4
+          },
+          "board_vfx": "vfx_water_watatsumi_03_abyssal_deluge",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 0.94 + COUNT_GEMS('elemental') * 16",
+          "vfx": "vfx_water_watatsumi_03_abyssal_deluge",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_watatsumi_03_abyssal_deluge",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-7abe521d",
+    "last_published_r2_prefix": "bundles/pet/water_tidal_spirit_03/v1.0.0-7abe521d/",
+    "last_published_at": "2026-12-15T16:14:59.853Z"
+  }
+}

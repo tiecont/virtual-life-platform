@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Bích Hải Toàn Lưu — Maelstrom Veil VFX",
+  "metadata": {
+    "element": "water",
+    "material": "water_liquid",
+    "delivery": "maelstrom_veil",
+    "board_style": "maelstrom_ring",
+    "primary_color": "#1A75FF",
+    "secondary_color": "#1DE9FF",
+    "backdrop_tint": "#091c3a",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_suiryu_02_maelstrom_veil/primary.png",
+      "sha256": "b0bcaca0d4050a0e29bf93fc4a0cbca76d69203543f845682b9e7cae60ece870",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_suiryu_02_maelstrom_veil/impact.png",
+      "sha256": "abdc673edf0d5fc022745976e44533dc7f336de6088b37009a60d8e86ad924ec",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_suiryu_02_maelstrom_veil/board_rune.png",
+      "sha256": "1b5ade59a8f4100b34bd9fde7c297ca0daa207e14fc48d9bd088784f7b7dafc8",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-052faf35",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_suiryu_02_maelstrom_veil/v1.0.0-052faf35/",
+    "last_published_at": "2026-12-15T16:13:50.642Z"
+  }
+}

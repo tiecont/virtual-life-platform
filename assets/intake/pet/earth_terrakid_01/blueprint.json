@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_terrakid_01",
+    "name": "Terrakid",
+    "element": "earth",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_1",
+      "material": "ancient_stone",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tiểu nhện đá ngọc bích lưng gắn cụm tinh thể lam tím lấp lánh và chân nhọn chắc khỏe."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Terrakid tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "earth_obsidrak_02",
+      "min_level": 10,
+      "stone_cost": 15
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1245,
+      "atk": 59,
+      "def": 40,
+      "speed": 99,
+      "max_shield": 450,
+      "crit_rate": 0.13
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_terrakid_01/concept_raw.jpg",
+      "sha256": "e783f1b8952ca0e209d6b7a3f3abab897e754fd02582f6d34bb89dd3683a0403",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_terrakid_01/core_body_raw.png",
+      "sha256": "0c13fb6cc19e04824182dfb2b3709c432275e7808652d18219ab2f92b6c62c40",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_terrakid_01/rig/45d8795591afa9b5f79fddf179f17524b3869676433e83fb5cf34b8ce6cb20d5/pet-rig.json",
+        "sha256": "45d8795591afa9b5f79fddf179f17524b3869676433e83fb5cf34b8ce6cb20d5"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_terrakid_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_terrakid_01/rig/b4568ce52d904fc520c42f371aa87c8dea5eaee5b5f587c6f448586333205917/parts/tail.png",
+          "sha256": "b4568ce52d904fc520c42f371aa87c8dea5eaee5b5f587c6f448586333205917"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_terrakid_01/rig/465305225a536ff0e6e035455b74a3f7cdc7a13f80937830170dba23d7d0dda7/parts/body.png",
+          "sha256": "465305225a536ff0e6e035455b74a3f7cdc7a13f80937830170dba23d7d0dda7"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_terrakid_01/rig/87190d8d7f736010c31dab51ca209423baa4e0f58a1cf27ad1ff0b04e9adf71f/parts/head.png",
+          "sha256": "87190d8d7f736010c31dab51ca209423baa4e0f58a1cf27ad1ff0b04e9adf71f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_terrakid_01/rig/96e5fe0539cbb16e760e1ccdecefcfaa2e5fad4abf100770e4fe3a80081c6c2a/parts/eyes_closed.png",
+          "sha256": "96e5fe0539cbb16e760e1ccdecefcfaa2e5fad4abf100770e4fe3a80081c6c2a"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_terrakid_01/rig/3dcf4eda32489bb7cb660493bddf35b06d3e8ff9e406c5bf348f8e2e7e561727/parts/front_fx.png",
+          "sha256": "3dcf4eda32489bb7cb660493bddf35b06d3e8ff9e406c5bf348f8e2e7e561727"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_earth_terrakid_01_shard_sting"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_terrakid_01_shard_sting",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "ancient_stone"
+  },
+  "skill_cards": [
+    {
+      "id": "terrakid_rage_01",
+      "name": "Tinh Thạch Đột Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/earth_terrakid_01/cards/terrakid_rage_01_art.png",
+        "sha256": "9889e065f18b82d4872ff1c99e7db7fcc93f720763e50e01861eb49a75e10280",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Kỹ năng đặc trưng của Terrakid: Tinh Thạch Đột Kích.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.15",
+          "vfx": "vfx_earth_terrakid_01_shard_sting",
+          "hit_stop_ms": 80,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_terrakid_01_shard_sting",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-451ee9ee",
+    "last_published_r2_prefix": "bundles/pet/earth_terrakid_01/v1.0.0-451ee9ee/",
+    "last_published_at": "2026-12-16T04:23:44.567Z"
+  }
+}

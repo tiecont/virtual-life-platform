@@ -1,0 +1,5 @@
+Clean production sprite pass based strictly on the attached concept art (1472-D1).
+Preserve 100% of Konoha's exact design, pose, native facing RIGHT, sapphire eyes, white fur tufts, amber ear/paw tips, and multi-layered emerald leaf crest.
+Remove any cast shadow, floating dust, or background artifacts so the character has razor-clean solid outer silhouette edges and 15% empty margin on all four sides via BiRefNet alpha matting.
+Do not redesign or alter proportions.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings.

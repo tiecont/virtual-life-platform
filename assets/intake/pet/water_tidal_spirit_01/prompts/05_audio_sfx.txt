@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Mizuha (water_tidal_spirit_01) ===
+Element fallback: water | Material timbre: water_liquid (bubbling hydro surge, crisp splash pop, fluid whoosh) | Rig: grounded_small
+4A. attack_normal.wav (0.4s-0.8s): Crisp pressurized bubble-jet splash pop and agile water-tail whip, -14 LUFS target.
+4B. skill_mizuha_rage_01.wav (1.0s-1.8s): Rapid hydro bubble-stream charge + resonant water burst + shimmering shield-regen chime.
+4C. hit_voice.wav (0.25s-0.5s): Light fluid splash recoil sound.
+4D. faint.wav (0.6s-1.2s): Descending water-ripple dissipate sound.
+4E. victory.wav (0.7s-1.3s): Bright playful hydro chime flourish.

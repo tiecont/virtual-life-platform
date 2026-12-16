@@ -1,6 +1,7 @@
 import { previewClock } from '../combat/preview-clock'
-import {bindFrame} from '../studio-config'
-import { CARD_PRESENTATION,CATALOG_CARDS_BY_ID } from '../combat/catalog'
+import { bindFrame } from '../studio-config'
+import type { ResolvedCardAssets } from '../assets/manifest-resolver'
+import { CARD_PRESENTATION, CATALOG_CARDS_BY_ID, getCardPresentation } from '../combat/catalog'
 import { wait, type Playback } from '../combat/timing'
 import type { EventOf } from '../combat/wire'
 import { elementHue } from '../scene/paint'
@@ -10,8 +11,8 @@ import { icon } from './icons'
 // Only the accessible label carries text. Keep the full rules on the Pet sheet.
 export function skillFace(cardId: string, art?: string) {
   const face = document.createElement('span')
-  const card=CATALOG_CARDS_BY_ID.get(cardId)
-  if(card?.element)bindFrame(face,card.element)
+  const card = CATALOG_CARDS_BY_ID.get(cardId)
+  if (card?.element) bindFrame(face, card.element)
   face.className = 'skill-face ultimate-face'
   face.setAttribute('aria-hidden', 'true')
   if (art) {
@@ -22,13 +23,16 @@ export function skillFace(cardId: string, art?: string) {
     face.append(image)
   }
   const gem = document.createElement('span')
-  gem.innerHTML = icon(CARD_PRESENTATION[cardId]?.icon ?? 'brand')
+  gem.innerHTML = icon(CARD_PRESENTATION[cardId]?.icon ?? getCardPresentation(cardId).icon ?? 'brand')
   face.append(gem)
   return face
 }
 
 export class CardCutIn {
-  constructor(private readonly layer: HTMLElement) {}
+  constructor(
+    private readonly layer: HTMLElement,
+    private readonly resolveCard?: (cardId: string, petId?: string) => ResolvedCardAssets,
+  ) {}
   private entrance?: Animation
 
   hide() {
@@ -38,11 +42,14 @@ export class CardCutIn {
 
   async show(
     event: EventOf<'card_cut_in_triggered'>,
-    playback: Playback, caster: string, art?: string,
+    playback: Playback,
+    caster = event.card_name,
+    art?: string,
   ) {
     const panel = this.layer.querySelector<HTMLElement>('.cutin-panel')!
+    const resolvedArt = art ?? this.resolveCard?.(event.card_id)?.iconUrl
     panel.setAttribute('aria-label', caster + ' · Tuyệt kỹ')
-    panel.replaceChildren(skillFace(event.card_id, art))
+    panel.replaceChildren(skillFace(event.card_id, resolvedArt))
     panel.style.setProperty('--card', '#' + elementHue[event.element].toString(16).padStart(6, '0'))
     this.layer.hidden = false
     this.entrance?.cancel()

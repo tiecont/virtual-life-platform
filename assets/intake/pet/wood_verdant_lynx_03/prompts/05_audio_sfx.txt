@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Morikami (wood_verdant_lynx_03) ===
+Element fallback: wood | Material timbre: ancient forest gale roar, resonant golden-chime wood chime, sweeping emerald tempest | Rig: grounded_agile
+4A. attack_normal: Heavy emerald-gale gauntlet strike with golden resonance and crisp leaf vortex, clean -14 LUFS target.
+4B. skill_morikami_worldtree_storm: Majestic ancient World Tree resonance + sweeping emerald-gold tempest cyclone impact, clean -14 LUFS target.
+4C. hit_voice: Deep resonant guardian beast recoil grunt matching plant_flora.
+4D. faint: Descending serene forest-gale dissipate effect in wood tone.
+4E. victory: Majestic triumphant emerald-gold fanfare flourish in Mộc timbre.

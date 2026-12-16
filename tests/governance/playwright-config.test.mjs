@@ -7,6 +7,7 @@ const expectedConfigs=[
   'playwright.calendar.config.ts',
   'playwright.config.ts',
   'playwright.lodge.config.ts',
+  'playwright.pokiwar.config.ts',
   'playwright.privacy.config.ts',
   'playwright.queue.config.ts',
   'playwright.runtime.config.ts',
@@ -35,7 +36,7 @@ test('moved configs anchor tests, reports and web servers to the repository root
   for(const name of expectedConfigs){
     const source=await readFile(`config/playwright/${name}`,'utf8');
     assert.match(source,/repositoryRoot/);
-    assert.match(source,/cwd:repositoryRoot|cwd: repositoryRoot/);
+    if(/webServer:/.test(source))assert.match(source,/cwd:repositoryRoot|cwd: repositoryRoot/);
   }
   const base=await readFile('config/playwright/playwright.config.ts','utf8');
   assert.match(base,/testDir: resolve\(repositoryRoot,'tests\/e2e'\)/);

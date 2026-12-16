@@ -9,17 +9,23 @@ export interface PokiwarStudioPet {
   element: PetElement;
   tier: 'basic' | 's' | 'mega';
   rig_archetype: RigArchetype;
-  rank: string;
-  form: number | null;
-  ultimate?: { id: string; name: string; description: string; owner_pet_id: string; ends_turn: boolean };
+  rank?: string;
+  form?: number | null;
+  fixed_legendary?: boolean;
+  evolves_from?: string | null;
+  ultimate?: { id: string; name: string; description: string; owner_pet_id?: string; ends_turn: boolean };
 }
 
 export function studioTier(pet: PokiwarStudioPet): PetTier {
+  if (pet.fixed_legendary) {
+    return pet.tier === 's' ? 'S' : 'mega';
+  }
   if (pet.tier === 'basic') {
     if (pet.form === 1 || pet.form === 2 || pet.form === 3) return `common_${pet.form}` as const;
+    if (pet.form === undefined || pet.form === null) return 'common_1';
     throw Error('Dạng Pet không hợp lệ: ' + pet.id);
   }
-  if (pet.form !== null) throw Error('Pet cố định không có dạng tiến hóa: ' + pet.id);
+  if (pet.form !== undefined && pet.form !== null) throw Error('Pet cố định không có dạng tiến hóa: ' + pet.id);
   return pet.tier === 's' ? 'S' : 'mega';
 }
 
