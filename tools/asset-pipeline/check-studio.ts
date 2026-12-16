@@ -92,6 +92,15 @@ async function test() {
     body.timing.board_refill.fall_ms = -1;
     assert.equal((await change({ action: 'draft', expected, body })).statusCode, 422);
     body.timing.board_refill.fall_ms = 247;
+    const stroke = body.profiles[body.defaults.player].sword_strike;
+    Object.assign(stroke, {
+      joints: { arm: { at: 0.5, angle: 70, x: 1, y: 2 } },
+      sound: 0.8,
+      soundAt: 0.2,
+      flash: 0.4,
+    });
+    assert.equal((await change({ action: 'draft', expected, body })).statusCode, 422);
+    stroke.joints.arm.angle = 12;
     const broken = structuredClone(body);
     broken.catalog.pets_file.pets = [];
     assert.equal((await change({ action: 'draft', expected, body: broken })).statusCode, 422);
@@ -109,6 +118,7 @@ async function test() {
     assert.equal((await change({ action: 'draft', expected, body })).statusCode, 409);
     const live = (await change({ action: 'publish', expected: draft.revision })).json();
     assert.equal((await published()).body.timing.board_refill.fall_ms, 247);
+    assert.deepEqual((await published()).body.profiles[body.defaults.player].sword_strike, stroke);
     const rolled = await change({ action: 'rollback', target: expected, expected: live.revision });
     assert.equal(rolled.statusCode, 200);
     assert.deepEqual((await published()).body, workspace.body);
@@ -146,6 +156,8 @@ async function test() {
       const navStart = Date.now();
       await page.reload();
       await waitReady();
+      const soundOptions = page.getByRole('combobox', { name: 'Nguồn âm thanh' });
+      assert.equal(await soundOptions.locator('option').count(), workspace.soundSlots.length + 1);
       console.log('warm ready ms', Date.now() - navStart);
       await page.screenshot({ path: 'artifacts/studio-check.png' });
       await page.keyboard.press('Control+k');
@@ -176,6 +188,12 @@ async function test() {
       await page.keyboard.press('Control+Shift+z');
       assert.equal(await idle.inputValue(), '1.26');
       await page.getByRole('button', { name: 'Hoàn tác' }).click();
+      const angle = page.getByRole('spinbutton', { name: 'Góc xoay °' });
+      await angle.fill('12');
+      assert.equal(await angle.inputValue(), '12');
+      assert(await page.getByRole('button', { name: 'Trả về dáng gốc' }).isEnabled());
+      await page.getByRole('button', { name: 'Hoàn tác' }).click();
+      assert.equal(await angle.inputValue(), '0');
       await page.getByLabel('Tự lưu').check();
       await page.getByRole('button', { name: 'Chạm', exact: false }).first().click();
       await page.getByRole('button', { name: 'Dáng chờ' }).click();
@@ -201,7 +219,9 @@ async function test() {
       assert(Number(await scrub.inputValue()) > 0);
       await page.getByRole('button', { name: 'Tiếp tục' }).click();
       await waitReady();
-      await rate.selectOption('2');
+      const playbackRate = process.argv.includes('--realtime') ? '1' : '2';
+      await rate.selectOption(playbackRate);
+      console.log('playback rate', playbackRate);
       console.log('PASS quick navigation, filter, undo/redo, scrub, responsive widths');
       const rest = workspace.assets
         .filter((a) => a.type === 'pet' && ![body.defaults.player, body.defaults.opponent].includes(a.key))
@@ -327,6 +347,10 @@ async function test() {
               .locator('[role="status"][aria-busy="false"]')
               .filter({ hasText: /\d+\/\d+ ảnh/ })
               .waitFor();
+            const images = page.locator('article img');
+            if (await images.count()) await page.locator('article img[src]').first().waitFor();
+            if (await images.count())
+              await images.first().evaluate((image: HTMLImageElement) => image.decode());
             const select = page.getByRole('button', { name: /Chọn ảnh chưa đồng bộ/ });
             if (await select.isEnabled()) {
               await select.click();

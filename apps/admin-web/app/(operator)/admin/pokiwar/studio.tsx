@@ -741,6 +741,26 @@ export default function Studio({ game }: { game: string }) {
                   value={active.flash ?? 1}
                   change={(flash) => change({ flash })}
                 />
+                <label>
+                  Nguồn âm thanh
+                  <select
+                    value={active.soundSlot ?? ''}
+                    onChange={(event) => change({ soundSlot: event.target.value || undefined })}
+                  >
+                    <option value="">Theo Pet và hệ</option>
+                    {active.soundSlot && !ws.soundSlots?.includes(active.soundSlot) && (
+                      <option disabled value={active.soundSlot}>
+                        {active.soundSlot} · chưa có gói
+                      </option>
+                    )}
+                    {ws.soundSlots?.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {!ws.soundSlots?.length && <small>Chưa có gói SFX chung đang áp dụng.</small>}
                 <Field
                   title="Âm lượng"
                   max={1}

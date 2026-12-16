@@ -1,4 +1,4 @@
-import type { ActiveAssetRecord } from '@aetheria/asset-manifest-core'
+import type { ActiveAssetRecord, PokiwarAudioSlot } from '@aetheria/asset-manifest-core'
 import type { EventOf, Element } from './combat/wire'
 import type {
   CatalogPet,
@@ -17,6 +17,7 @@ export type ActionProfile = Record<
 > & {
   effect: string | null
   tint: string
+  soundSlot?: PokiwarAudioSlot
   sound?: number
   soundAt?: number
   flash?: number

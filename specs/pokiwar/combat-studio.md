@@ -27,7 +27,9 @@ duel controls.
    to inspect the source motion. Pick a joint and adjust its frame, angle
    and displacement. Each joint has one adjustment per action over the
    original Blender animation. Set the audio onset, gain, camera shake
-   and flash per action. Preview speed and mute stay local to this session.
+   and flash per action. The sound picker lists only registered SFX with a
+   released audio file. Leave it on the Pet setting to use the existing
+   skill or elemental binding. Preview speed and mute stay local to this session.
 4. Review the full draft before publishing. Drafts contain the entire catalog,
    including changes made while switching Pets. An outdated revision is
    rejected. Copy unsaved edits before reloading and reconciling.

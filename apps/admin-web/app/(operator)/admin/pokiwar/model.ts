@@ -8,6 +8,7 @@ export const labels = {
 export type Strike = keyof typeof labels;
 export type Joint = { at: number; angle: number; x: number; y: number };
 export type Cue = {
+  soundSlot?: string;
   sound?: number;
   soundAt?: number;
   flash?: number;
@@ -44,6 +45,7 @@ export type Body = {
   frames: Record<string, string | null>;
 };
 export type Workspace = {
+  soundSlots?: string[];
   revision: number;
   published: number | null;
   body: Body | null;

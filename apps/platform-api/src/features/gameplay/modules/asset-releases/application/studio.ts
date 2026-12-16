@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { POKIWAR_AUDIO_SLOTS } from '@aetheria/asset-manifest-core';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
@@ -76,6 +77,10 @@ const cue = z.strictObject({
   shake: z.number().min(0).max(3),
   effect: key.nullable(),
   sound: fraction.optional(),
+  soundSlot: z
+    .enum(POKIWAR_AUDIO_SLOTS)
+    .refine((slot) => slot.startsWith('sfx_'))
+    .optional(),
   soundAt: fraction.optional(),
   flash: fraction.optional(),
   joints: z
@@ -143,6 +148,25 @@ async function checkEngine(catalog: unknown) {
     child.stdin?.end(JSON.stringify(catalog));
   });
 }
+export function studioSoundSlots(
+  rows: { asset_type: string; asset_key: string; active_manifest: { files: { path: string }[] } }[],
+) {
+  return POKIWAR_AUDIO_SLOTS.filter(
+    (slot) =>
+      slot.startsWith('sfx_') &&
+      rows.some(
+        (row) =>
+          row.asset_type === 'audio' &&
+          (row.asset_key === slot || row.asset_key === 'pokiwar_audio') &&
+          row.active_manifest.files.some(({ path }) =>
+            ['ogg', 'mp3', 'wav'].some(
+              (ext) => path === slot + '.' + ext || path === 'audio/' + slot + '.' + ext,
+            ),
+          ),
+      ),
+  );
+}
+
 export async function changeStudio(tx: PoolClient, actor: string, raw: unknown) {
   const command = commandSchema.parse(raw);
   const { action, expected } = command;
@@ -202,9 +226,13 @@ export async function changeStudio(tx: PoolClient, actor: string, raw: unknown) 
     for (const role of ['sword', 'mana', 'shield', 'rage', 'elemental'])
       requireAsset('board', body.board, role + '.png');
     for (const frame of Object.values(body.frames)) if (frame) requireAsset('ui', frame, 'frame.png');
+    const availableSounds = studioSoundSlots(rows);
     for (const p of Object.values(body.profiles))
       for (const slot of Object.values(p)) {
-        if (typeof slot !== 'number' && slot.effect) requireAsset('vfx', slot.effect, 'impact.webp');
+        if (typeof slot === 'number') continue;
+        if (slot.soundSlot && !availableSounds.includes(slot.soundSlot))
+          invalid('Missing released SFX ' + slot.soundSlot);
+        if (slot.effect) requireAsset('vfx', slot.effect, 'impact.webp');
       }
   }
   const json = JSON.stringify(body);

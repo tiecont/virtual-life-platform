@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useDeferredValue, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { FlowAssetClassification, FlowAssetRow, FlowLibraryListing } from '../../../../../server/flow-library';
 import styles from './flow-library.module.css';
@@ -69,6 +69,28 @@ function Fields({
       </label>
     </div>
   );
+}
+
+// Native lazy loading still queues multiple screens of full-resolution private
+// images. Only request the visible grid and a small margin for scrolling.
+function FlowPreview({ url, title }: { url: string; title: string }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [visible, reveal] = useState(false);
+  useEffect(() => {
+    const image = ref.current;
+    if (!image || visible) return;
+    if (typeof IntersectionObserver === 'undefined') return reveal(true);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect();
+        reveal(true);
+      }
+    }, { rootMargin: '80px' });
+    observer.observe(image);
+    return () => observer.disconnect();
+  }, [visible]);
+  return <img ref={ref} src={visible ? url : undefined} width={260} height={196}
+    className={styles.preview} alt={title} decoding="async" />;
 }
 
 export default function FlowLibrary() {
@@ -303,7 +325,7 @@ export default function FlowLibrary() {
           return (
             <article className="aetheria-card" key={asset.sha256}>
               <a href={url} target="_blank" rel="noreferrer" aria-label={`Xem ảnh gốc ${info.title}`}>
-                <img src={url} width={260} height={196} className={styles.preview} alt={info.title} loading="lazy" decoding="async" />
+                <FlowPreview url={url} title={info.title} />
               </a>
               <h3>{info.title}</h3>
               {!asset.storageSynced&&<label><input type="checkbox" disabled={busy} checked={checked.has(asset.sha256)} onChange={event=>{

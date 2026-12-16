@@ -79,8 +79,10 @@ export class Cues {
         const surge = effect?.type === 'board_surge'
         this.arena.showBoard(surge || effect?.type === 'gem_transform')
         const petId = this.arena.rigs[event.actor].spec.id
-        const clip = this.assetResolver?.resolveSkillAudio(petId, key) ?? this.assetResolver?.resolveEffect('card')
-        const profile = attackCadence(this.arena.rigs[event.actor].spec,card?'card_cast':'rage_skill')
+        const profile = attackCadence(this.arena.rigs[event.actor].spec, card ? 'card_cast' : 'rage_skill')
+        const clip = profile.soundSlot
+          ? this.assetResolver?.resolveSharedAudio(profile.soundSlot)
+          : this.assetResolver?.resolveSkillAudio(petId, key) ?? this.assetResolver?.resolveEffect('card')
         const playSound = () => void this.audio.playClipOrCue(clip, 'card', t, 1, profile.sound)
         this.skillSounds.delete(event.actor)
         const delayedGuard = profile.soundAt && effect?.type === 'guard_buff'
@@ -409,8 +411,10 @@ export class Cues {
     if(motion)motion.adjustments=cue.joints
     let onset:(()=>void)|undefined
     if (prepare) {
-      const clip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
-        this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
+      const clip = cue.soundSlot
+        ? this.assetResolver?.resolveSharedAudio(cue.soundSlot)
+        : this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
+          this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
       onset = ()=>void this.audio.playClipOrCue(clip, 'card', p.settings,1,cue.sound)
     } else {
       onset = this.skillSounds.get(event.actor)

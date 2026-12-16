@@ -3,7 +3,7 @@ import type { Pool } from 'pg';
 import type { OperatorService } from '../../../../identity/modules/operators/application/operator-service';
 import { DomainError } from '../../../../../shared/common/errors';
 import { apiErrorHandler } from '../../../../../shared/common/http-errors';
-import { changeStudio } from '../application/studio';
+import { changeStudio, studioSoundSlots } from '../application/studio';
 import type { UniversalAssetReleaseService } from '../application/service';
 import { checkedMedia } from '../infrastructure/r2';
 import { operatorToken } from './http';
@@ -27,7 +27,10 @@ export function registerStudio(
           (SELECT json_agg(json_build_object('type',asset_type,'key',asset_key,'version',active_version,
           'portrait',(SELECT f->>'r2_key' FROM jsonb_array_elements(active_manifest->'files') f WHERE f->>'path'='portrait_128.webp' LIMIT 1))) FROM game_assets WHERE status='released') AS assets
           FROM pokiwar_studio_state LEFT JOIN pokiwar_studio_versions v ON v.id=latest WHERE singleton`);
-          return rows[0];
+          const sounds = await tx.query(
+            "SELECT asset_type,asset_key,active_manifest FROM game_assets WHERE asset_type='audio' AND status='released'",
+          );
+          return { ...rows[0], soundSlots: studioSoundSlots(sounds.rows) };
         });
       });
       api.post('/api/admin/pokiwar', { bodyLimit: 1024 * 1024 }, async (req, reply) => {
