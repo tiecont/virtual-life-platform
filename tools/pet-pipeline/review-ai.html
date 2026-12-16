@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Studio · So sánh Gốc / AI HD</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#344345;--mint:#9deac8;--muted:#aabcbc}
+body{background:#0e1517;color:#f1f6f5;font:15px/1.45 system-ui,sans-serif;margin:0 auto;padding:16px 3vw 32px;max-width:1450px;font-variant-numeric:tabular-nums}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+header,nav,.tools,.group,figcaption,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav,footer,figcaption{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px}
+header span,small,p,footer,output{color:var(--muted);font-size:14px}
+h1{font-size:clamp(20px,2vw,26px);font-weight:650;letter-spacing:-.025em;margin:0}
+nav{padding:17px 0}
+button{color:inherit;cursor:pointer;background:#192629;border:1px solid #3b4d50;padding:8px 14px;border-radius:9px;font:inherit;font-weight:550}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--mint);color:var(--mint)}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:#21443c;color:var(--mint);border-color:#518b77}
+button#next{background:var(--mint);color:#102620}
+output{min-width:58px;text-align:center}
+main{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0;background:#172225;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+figcaption{padding:11px 16px}figcaption b{font-size:16px}#ai b{color:var(--mint)}
+.stage{background:#080c0e;display:grid;place-items:center;height:clamp(310px,52vh,690px);position:relative}
+.stage img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#ai{border-color:#3b6257}
+#screen{max-width:1000px;margin:auto}
+#screen .stage{height:clamp(330px,55vh,750px);--pos:50%}
+#screen .after{clip-path:inset(0 0 0 var(--pos))}
+#line{background:white;position:absolute;left:var(--pos);top:0;bottom:0;width:2px;box-shadow:0 0 5px #000}
+#line:before{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:100%;color:#0e1616;background:var(--mint);padding:6px 10px;font-size:20px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.stage:focus-within{outline:2px solid var(--mint);outline-offset:-3px}
+footer{padding:12px 0 16px}footer p{margin:0}
+#rail{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+#rail button{min-width:0;position:relative;overflow:hidden;padding:0;background:#050708;aspect-ratio:.8}
+#rail button[aria-current=true]{border:2px solid var(--mint);box-shadow:0 0 0 2px #396655}
+#rail img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#rail span{position:absolute;left:0;bottom:0;background:#091516de;color:#fff;font-size:11px;padding:1px 5px;border-radius:0 5px 0 0}
+#rail [aria-current=true] span{background:var(--mint);color:#101818}
+#error{color:#ffb8b8}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;margin-top:18px}
+#gallery button{overflow:hidden;padding:0;text-align:left;font-size:14px}
+#gallery img{aspect-ratio:1;object-fit:contain;width:100%;display:block;background:#080c0e}
+#gallery span{display:block;padding:11px 12px}
+#gallery b{color:var(--mint);margin-right:8px}
+@media(max-width:570px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#gallery span{padding:6px;font-size:12px}#gallery b{display:block}}
+[hidden]{display:none!important}
+@media(max-width:1020px){#rail{grid-template-columns:repeat(10,1fr)}#rail button{aspect-ratio:1.22}.stage{height:min(46vw,50vh)}}
+@media(max-width:680px){body{padding:12px}header span{font-size:12px}nav{padding:12px 0}.tools{width:100%;justify-content:space-between}button{padding:6px 10px;font-size:14px}figcaption{padding:8px;gap:2px}figcaption small{display:block;font-size:11px}main{gap:6px}#rail{grid-template-columns:repeat(5,1fr)}#rail button{aspect-ratio:1.4}#screen .stage{height:84vw}}
+</style></head>
+<body>
+<header><a href="/recheck">← Pet Studio · Duyệt bổ sung</a><a href="/recheck/library">Thư viện video · Duyệt AI HD →</a><span>Thử nghiệm Real-ESRGAN Anime ×4 · Cạnh dài 1.080 px</span></header>
+<section hidden id="overview">
+<h1 style="margin:18px 0 4px">20 Pet · AI HD</h1>
+<small>Chọn một Pet để so sánh với ảnh cắt từ video.</small>
+<div id="gallery"></div>
+</section>
+<div id="detail">
+<div class="group" id="sources" hidden style="margin-top:12px">
+<button id="original" aria-pressed="true">Ảnh cũ</button><button id="enhanced" aria-pressed="false">AI HD</button>
+<span>so với</span>
+<button id="match" aria-pressed="true">Video cùng cảnh</button><button id="close" aria-pressed="false">Cận cảnh</button>
+</div>
+<nav>
+<h1 id="code">So sánh ảnh Pet</h1>
+<div class="tools"><button id="pair" aria-pressed="true">Đặt cạnh nhau</button><button id="swipe" aria-pressed="false">Kéo so sánh</button></div>
+<div class="group"><button id="prev">← Trước</button><output aria-live="polite"></output><button id="next">Tiếp →</button></div>
+</nav>
+<main>
+<figure><figcaption><b>Gốc</b><small id="size"></small></figcaption><div class="stage"><img class="before" alt="Ảnh gốc phóng to"></div></figure>
+<figure id="ai"><figcaption><b>AI HD</b><small id="hd"></small></figcaption><div class="stage"><img class="after" alt="Ảnh đã tăng độ phân giải"></div></figure>
+</main>
+<figure id="screen" hidden><figcaption><b>Gốc</b><small>Kéo vạch để so sánh</small><b>AI HD</b></figcaption>
+<div class="stage"><img class="before" alt="Ảnh gốc"><img class="after" alt="Ảnh AI HD"><span id="line"></span><input type="range" value="50" aria-label="Tỷ lệ hiển thị ảnh gốc"></div></figure>
+<footer><p>Ảnh gốc được phóng cùng kích thước để so sánh. AI có thể làm lệch chi tiết nhỏ ở mắt và đường viền.</p>
+<div class="group"><a id="raw" target="_blank" rel="noopener">Mở ảnh gốc ↗</a> · <a id="full" target="_blank" rel="noopener">Mở AI HD ↗</a></div></footer>
+<div id="rail" role="group" aria-label="Chọn ảnh so sánh"></div>
+</div>
+<div id="error" role="alert"></div>
+<script>
+const $=q=>document.querySelector(q);
+let items=[],index=0;
+const video=location.pathname==='/recheck/video';
+const unique=location.pathname==='/recheck/unique';
+const base=unique?'/review-unique/':'/review-ai/';
+function overview(on){
+  $('#overview').hidden=!on;
+  $('#detail').hidden=on;
+  $('#linkMode').hidden=on;
+  if(on)history.replaceState(null,'',location.pathname);
+  window.scrollTo(0,0);
+}
+let shots=[],left='original',right='match';
+function pick(a,b){
+  left=a;right=b;
+  for(const key of ['original','enhanced','match','close'])
+    $('#'+key).setAttribute('aria-pressed',String(key===left||key===right));
+  show(index);
+}
+$('#original').onclick=()=>pick('original',right);
+$('#enhanced').onclick=()=>pick('enhanced',right);
+$('#match').onclick=()=>pick(left,'match');
+$('#close').onclick=()=>pick(left,'close');
+const url=(item,kind)=>base+item.id+'-'+kind+'.png?v='+item[kind+'Sha256'].slice(0,12);
+function show(n){
+  if(!items[n])return;
+  index=n;
+  const it=items[n];
+  $('#code').textContent=unique?it.code+' · '+it.name:it.code;
+  $('output').textContent=(n+1)+' / '+items.length;
+  $('#prev').disabled=!n;
+  $('#next').disabled=n===items.length-1;
+  $('#size').textContent=it.width+' × '+it.height+' px';
+  $('#hd').textContent=it.hdWidth+' × '+it.hdHeight+' px';
+  $('#raw').href=url(it,'original');
+  $('#full').href=url(it,'hd');
+  if(video){
+    const shot=shots[n],cut=shot[right],ai=left==='enhanced';
+    const l=ai?'AI HD':'Ảnh cũ',r=right==='close'?'Cận cảnh':'Video cùng cảnh';
+    $('#code').textContent=shot.title+' · '+it.code;
+    $('header span').textContent='Video gốc '+shot.frame.join(' × ')+' px · Cắt trực tiếp';
+    $('main b').textContent=$('#screen b').textContent=l;
+    $('#ai b').textContent=$('#screen b:last-child').textContent=r;
+    if(ai)$('#size').textContent=$('#hd').textContent;
+    $('#hd').textContent=cut.width+' × '+cut.height+' px · '+cut.at.toFixed(2)+' s';
+    $('#raw').href=url(it,ai?'hd':'original');
+    $('#full').href='/review-video/'+it.id+'-'+right+'.png?v='+cut.hash.slice(0,12);
+    $('#raw').textContent='Mở '+l+' ↗';$('#full').textContent='Mở ảnh từ video ↗';
+    $('footer p').textContent=right==='close'?'Chọn cảnh thấy rõ Pet hơn trong cùng video. Tư thế có thể khác ảnh cũ.':'Bên phải là khung hình gần nhất với ảnh cũ. Ảnh PNG giữ nguyên độ phân giải vùng cắt.';
+    document.querySelectorAll('.before').forEach(e=>e.alt=l);
+    document.querySelectorAll('.after').forEach(e=>e.alt=r);
+    $('#linkMode').href='/recheck/ai#'+it.code;
+  }else if(!unique) $('#linkMode').href='/recheck/video#'+it.code;
+  for(const el of document.querySelectorAll('.stage img')){
+    el.onerror=()=>$('#error').textContent='Không tải được ảnh. Vui lòng tải lại trang.';
+    el.src=el.classList.contains('before')?$('#raw').href:$('#full').href;
+  }
+  Array.from($('#rail').children).forEach((b,i)=>b.setAttribute('aria-current',String(i===n)));
+  history.replaceState(null,'','#'+it.code);
+}
+function split(on){
+  $('main').hidden=on;$('#screen').hidden=!on;
+  $('#pair').setAttribute('aria-pressed',String(!on));$('#swipe').setAttribute('aria-pressed',String(on));
+}
+$('#pair').onclick=()=>split(false);$('#swipe').onclick=()=>split(true);
+$('input').oninput=e=>$('#screen .stage').style.setProperty('--pos',e.target.value+'%');
+$('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);
+document.addEventListener('keydown',e=>{
+  if(unique && e.key==='Escape')overview(true);
+  if($('#detail').hidden||e.target.matches('input')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft')show(index-1);
+  if(e.key==='ArrowRight')show(index+1);
+});
+fetch(base+'trial.json',{cache:'no-store'}).then(r=>r.json()).then(async data=>{
+  items=data.items;
+  const link=document.createElement('a');
+  link.id='linkMode';link.textContent=video?'Xem lô AI HD':'Xem ảnh từ video';
+  if(unique){
+    document.title='Pet Studio · 20 Pet AI HD';
+    link.href='/recheck/unique';link.textContent='← Xem 20 Pet';
+    link.onclick=e=>{e.preventDefault();overview(true)};
+    $('main b').textContent=$('#screen b').textContent='Ảnh cắt từ video';
+    $('#raw').textContent='Mở ảnh cắt ↗';
+    $('footer p').textContent='Ảnh bên phải được tăng độ nét từ cùng khung hình. AI có thể làm thay đổi một số nét nhỏ.';
+  }else if(video){
+    document.title='Pet Studio · Ảnh cắt từ video';
+    shots=(await (await fetch('/review-video/trial.json',{cache:'no-store'})).json()).items;
+    if(shots.length!==items.length||items.some((v,i)=>v.id!==shots[i].id))throw Error('Sai lô');
+    $('#sources').hidden=false;
+  } else link.hidden=!(await fetch('/review-video/trial.json',{method:'HEAD'})).ok;
+  $('header').append(link);
+  if(!unique && (await fetch('/review-unique/trial.json',{method:'HEAD'})).ok){
+    const a=document.createElement('a');a.href='/recheck/unique';a.textContent='20 Pet · AI HD';$('header').append(a);
+  }
+  for(const [n,it] of items.entries()){
+    const b=document.createElement('button'),img=new Image(),s=document.createElement('span');
+    img.src=video?'/review-video/'+it.id+'-match.png':url(it,unique?'hd':'original');img.alt='';s.textContent=n+1;b.title=it.name||it.code;
+    if(unique){
+      const card=document.createElement('button'),caption=document.createElement('span'),tag=document.createElement('b');
+      tag.textContent=it.code;caption.append(tag,it.name);card.append(img.cloneNode(),caption);
+      card.onclick=()=>{overview(false);show(n)};
+      $('#gallery').append(card);
+    }
+    b.setAttribute('aria-label','Ảnh '+(n+1)+' · '+it.code);
+    b.onclick=()=>show(n);b.append(img,s);$('#rail').append(b);
+  }
+  const target=items.findIndex(i=>i.code===location.hash.slice(1));
+  if(unique&&target<0)overview(true);else show(Math.max(0,target));
+}).catch(()=>$('#error').textContent='Không mở được lô so sánh.');
+</script></body></html>

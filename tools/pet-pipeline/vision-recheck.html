@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Studio · Duyệt bổ sung</title>
+<style>
+*{box-sizing:border-box}body{background:#12191b;color:#faf9f4;font:16px/1.45 system-ui;margin:0 auto;max-width:1480px;padding:0 4vw 52px}
+header{position:sticky;top:0;background:#12191bf7;z-index:1;padding:22px 0;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:23px;margin:0 auto 0 0}p{color:#bdd1ce}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
+article{background:#20292c;border:1px solid #35464a;border-radius:15px;padding:14px}
+figure{margin:0;overflow:hidden;position:relative;border-radius:8px;background:#101314}
+img{position:absolute;height:auto}section{display:flex;align-items:center;gap:7px;margin-top:12px}
+button,select{border-radius:8px;border:1px solid #486166;background:#26373b;color:inherit;padding:9px;cursor:pointer;font:inherit;font-size:14px}
+button{flex:1}button:hover,button[aria-pressed=true]{background:#9af1c9;color:#102528}
+button:last-child[aria-pressed=true]{background:#ffa29a}select{margin-left:auto}output{color:#9af1c9}#error{color:#ffa29a}
+</style></head><body>
+<header><h1>Pet Studio · Duyệt bổ sung</h1><output></output>
+<select id="filter" aria-label="Lọc lựa chọn"><option value="pending">Chưa duyệt</option><option value="all">Tất cả</option><option value="keep">Đã chọn</option><option value="remake">Làm lại</option><option value="discard">Đã bỏ</option></select></header>
+<p>Ảnh xem trước phóng vào vùng có Pet. Chọn bậc nếu cần, rồi chọn thao tác để lưu. Bấm lại lựa chọn đang bật để hoàn tác.</p>
+<div role="alert" id="error"></div><main></main>
+<template><article><figure><img></figure><section><strong></strong><select aria-label="Bậc"><option value="">Chưa xếp bậc</option></select></section>
+<section><button value="keep">Chọn</button><button value="remake">Làm lại</button><button value="discard">Bỏ</button></section></article></template>
+<script>
+const $ = selector => document.querySelector(selector);
+const filter = $('#filter');
+let state;
+async function api(change) {
+  const response = await fetch('/api/recheck', change ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(change)} : {cache:'no-store'});
+  const result = await response.json();
+  if (!response.ok) throw Error(result.error || 'Không thể lưu');
+  return result;
+}
+function render(){
+  const {rows,votes,labels}=state;
+  const visible=rows.filter(row=>filter.value==='all'||(votes[row.version]?.choice||'pending')===filter.value);
+  $('output').textContent=rows.filter(row=>votes[row.version]).length+' / '+rows.length+' đã duyệt';
+  $('main').replaceChildren();
+  for(const {version,id,image,box} of visible){
+    const card=$('template').content.firstElementChild.cloneNode(true);
+    const img=card.querySelector('img'),select=card.querySelector('select'),vote=votes[version];
+    const [left,top,width,height]=box;
+    img.parentNode.style.aspectRatio='1';
+    img.onload=()=>{
+      const pad=Math.round(width*.13);
+      const x=Math.max(0,left-pad), y=Math.max(0,top-5);
+      const w=Math.min(img.naturalWidth,left+width+pad)-x;
+      const h=Math.min(img.naturalHeight,top+height+3)-y;
+      img.parentNode.style.aspectRatio=w+'/'+h;
+      img.style.width=100*img.naturalWidth/w+'%';
+      img.style.left=-100*x/w+'%';
+      img.style.top=-100*y/h+'%';
+    };
+    img.alt='Pet '+id; img.src=image;
+    card.querySelector('strong').textContent=id;
+    for(const [k,v] of Object.entries(labels)) select.add(new Option(v,k));
+    select.value=vote?.rank||'';
+    async function save(choice){
+      $('main').inert=true;
+      try{state=await api({version,choice,rank:select.value});$('#error').textContent='';render()}
+      catch(error){$('#error').textContent=error.message}
+      finally{$('main').inert=false}
+    }
+    select.onchange=()=>{if(vote && vote.choice!=='discard')save(vote.choice)};
+    for(const button of card.querySelectorAll('button')){
+      const active=vote?.choice===button.value;
+      button.setAttribute('aria-pressed',String(active));
+      button.onclick=()=>save(active?null:button.value);
+    }
+    $('main').append(card);
+  }
+  if(!visible.length)$('main').textContent='Không còn ảnh trong bộ lọc này.';
+}
+filter.onchange=render;
+api().then(data=>{state=data;render()}).catch(error=>{$('#error').textContent=error.message});
+</script></body></html>

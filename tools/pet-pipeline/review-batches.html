@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Studio · Duyệt từng vùng ảnh</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 system-ui,sans-serif;background:#101719;color:#eff4f1;margin:0 auto;max-width:1640px;padding:0 3vw 60px;font-variant-numeric:tabular-nums}
+header{position:sticky;z-index:2;top:0;padding:17px 0 12px;background:#101719fa;border-bottom:1px solid #314042}
+h1{font-size:21px;margin:0 auto 0 0}small{color:#a8b8b9;font-size:13px}
+nav,section,footer,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{margin-top:14px}button,select,input{font:inherit;font-size:14px;background:#1b282d;color:inherit;border:1px solid #425257;border-radius:8px;padding:8px 10px;cursor:pointer}
+button:hover:not(:disabled),button:focus-visible,select:focus{color:#b3f6d7;border-color:#91d6af}
+button:disabled{opacity:.35;cursor:default}button.primary{background:#96e7c3;color:#10211a;font-weight:650}
+button.primary:hover:not(:disabled){color:#163428;background:#affbd8}
+output{color:#abeccc;font-weight:600}progress{width:144px;accent-color:#8ae2b7;height:8px}
+#counter{margin-left:auto}#batch{width:82px;text-align:center}
+#info{color:#b9cccb;margin:17px 0}#error{color:#ffb6a6}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+article{border:1px solid #354449;background:#192226;border-radius:15px;padding:10px;min-width:0}
+figure{position:relative;margin:0;cursor:zoom-in}canvas{display:block;width:100%;border-radius:9px}
+figure small{position:absolute;bottom:5px;right:5px;background:#0b1114c9;color:#cad6d6;padding:2px 5px;border-radius:5px;font-size:11px}
+section{gap:6px;margin-top:10px}strong{font-size:14px}article select{margin-left:auto;max-width:53%;padding:6px}article button{padding:9px 4px;flex:1}
+article button[value=keep]{color:#a4efc8}article button[value=discard]{color:#ffb29f}
+article button[value=remake]{color:#e8cc8a}
+article button[aria-pressed=true]{background:#9ee7c1;color:#101719}article button[value=remake][aria-pressed=true]{background:#e8cc8a;color:#101719}
+article[data-voted=true]{border-color:#85bc99}footer{justify-content:center;margin-top:22px}
+dialog{background:#172225;color:white;border:1px solid #576966;border-radius:12px}dialog::backdrop{background:#040a0ed9}
+dialog canvas{width:min(70vh,77vw)}dialog button{margin-left:auto}dialog p{margin:0 0 12px}
+#notice{color:#a4efc8}#undo{padding:5px 10px}
+@media(max-width:760px){main{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}header{position:static}article{padding:6px}article button{font-size:12px;white-space:nowrap;padding:8px 4px}article select{max-width:100%;width:100%}#counter{margin-left:0}progress{display:none}}
+.basis{color:#9fe3c3;font-size:13px;margin-top:8px}article .more{width:100%;margin-top:8px;background:none;color:#acc8d3;font-size:13px}
+canvas{background:#1d282c}dialog small{display:block;text-align:center;margin-top:9px}nav select{max-width:100%}
+</style></head>
+<body>
+<header>
+<div class="line"><h1>Pet Studio · Duyệt bổ sung</h1><span id="notice" role="status"></span><button id="undo" disabled>Hoàn tác</button><output></output><progress></progress></div>
+<nav>
+<a href="/recheck/library" style="color:#9fe3c3">Thư viện video · Duyệt AI HD →</a>
+<a href="/recheck/unique" target="_blank" rel="noopener" style="color:#9fe3c3" id="unique" hidden>20 Pet · AI HD ↗</a>
+<a href="/recheck/video" target="_blank" rel="noopener" style="color:#9fe3c3" id="video" hidden>Ảnh cắt từ video ↗</a>
+<a href="/recheck/ai" target="_blank" rel="noopener" style="color:#9fe3c3" id="ai" hidden>So sánh Gốc / AI HD ↗</a>
+<button id="back" hidden>← Quay lại</button>
+<select id="mode" aria-label="Nhóm duyệt"><option value="main">Đã lọc trùng</option><option value="duplicates">Gần trùng</option><option value="original">Khớp Original</option><option value="uncertain">Cần xác minh</option></select>
+<select id="tier" aria-label="Bậc"><option value="">Tất cả bậc</option></select>
+<select id="kind" aria-label="Loại ảnh"><option value="">Tất cả nhóm ảnh</option></select>
+<select id="filter" aria-label="Lựa chọn"><option value="pending">Chưa duyệt</option><option value="keep">Đã chọn</option><option value="remake">Làm lại</option></select>
+<span id="counter"></span><button id="prev">← Trước</button><label>Lô <input type="number" id="batch" min="1"></label>
+<span id="total"></span><button id="next" class="primary">Lô sau →</button>
+</nav>
+<div id="error" role="alert"></div>
+</header>
+<p id="info">Đang tải danh sách…</p><main></main>
+<footer><button id="bottomPrev">← Lô trước</button><button id="bottomNext" class="primary">Lô tiếp theo →</button></footer>
+<template id="tile"><article>
+<figure tabindex="0"><canvas width="256" height="256"></canvas><small></small></figure><div class="basis"></div>
+<section><strong></strong><select aria-label="Chọn bậc"></select></section>
+<section><button value="keep">Chọn</button><button value="remake">Làm lại</button><button value="discard">Bỏ</button></section>
+<button class="more"></button></article></template>
+<dialog><p class="line"><strong></strong><button>Đóng</button></p><canvas width="256" height="256"></canvas><small></small></dialog>
+<script>
+const $=q=>document.querySelector(q);
+fetch('/review-unique/trial.json',{method:'HEAD'}).then(r=>{$('#unique').hidden=!r.ok}).catch(()=>{});
+fetch('/review-video/trial.json',{method:'HEAD'}).then(r=>{$('#video').hidden=!r.ok}).catch(()=>{});
+fetch('/review-ai/trial.json',{method:'HEAD'}).then(r=>{$('#ai').hidden=!r.ok}).catch(()=>{});
+const titles={first44:'44 hồ sơ đầu',profile:'Hồ sơ Pet',single:'Ảnh đơn',sheet:'Ảnh ghép',solo:'Chuyển động',battle:'Trận đấu',variant:'Ảnh liên quan',check:'Cả khung'};
+const kind=$('#kind'), filter=$('#filter'), main=$('main'), dialog=$('dialog'),mode=$('#mode'),tier=$('#tier');
+let data, cells, pages=[], current=0, historyStack=[], busy=false, related=null;
+function displayError(e){$('#error').textContent=e.message}
+async function call(path,body){
+  const response=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'});
+  const result=await response.json();
+  if(!response.ok)throw Error(result.error||'Không tải được danh sách.');
+  return result;
+}
+const picked=c=>data.votes[c.id]?.rank||c.hint.rank||'';
+const bucket=c=>c.hint.duplicateOf?'duplicates':c.hint.inOriginal?'original':c.hint.rank?'main':'uncertain';
+const visible=c=>(data.votes[c.id]?.choice||'pending')===filter.value;
+const include=c=>(related?c.hint.duplicateOf===related:bucket(c)===mode.value)&&(!kind.value||c.kind===kind.value)&&(!tier.value||picked(c)===tier.value);
+function find(start,step){
+  for(let i=start;i>=0&&i<pages.length;i+=step) if(pages[i].some(visible))return i;
+  return -1;
+}
+function count(){
+  const group=pages.flat(), n=group.filter(c=>data.votes[c.id]).length;
+  $('output').textContent=n.toLocaleString('vi')+' / '+group.length.toLocaleString('vi')+' ô đã duyệt';
+  $('progress').max=group.length||1;$('progress').value=n;
+  $('#prev').disabled=$('#bottomPrev').disabled=find(current-1,-1)<0;
+  $('#next').disabled=$('#bottomNext').disabled=find(current+1,1)<0;
+  $('#undo').disabled=!historyStack.length;
+  $('#counter').textContent=current<0?'':pages[current].filter(visible).length+' ô';
+}
+function go(i){
+  if(busy||i<0||!pages[i])return;
+  current=i;render();window.scrollTo(0,0);
+}
+function rebuild(start=null){
+  const list=cells.filter(include);
+  pages=[];
+  for(let i=0;i<list.length;i+=40)pages.push(list.slice(i,i+40));
+  current=start!==null&&pages[start]?start:find(0,1);
+  render();window.scrollTo(0,0);
+}
+function restart(){if(!data||busy)return;related=null;rebuild()}
+function bind(button,step){$(button).onclick=()=>go(find(current+step,step))}
+bind('#prev',-1);bind('#next',1);bind('#bottomPrev',-1);bind('#bottomNext',1);
+mode.onchange=()=>{kind.value=tier.value='';filter.value='pending';restart()};
+kind.onchange=tier.onchange=filter.onchange=restart;
+$('#batch').onchange=()=>{
+  const i=Number($('#batch').value)-1;
+  if(Number.isInteger(i)&&pages[i])go(i);else $('#batch').value=current+1;
+};
+function lock(value){busy=value;main.inert=value;$('header').inert=value;$('footer').inert=value}
+const snapshot=()=>({current,related,mode:mode.value,kind:kind.value,tier:tier.value,filter:filter.value});
+function restore(entry){
+  related=entry.related;mode.value=entry.mode;kind.value=entry.kind;tier.value=entry.tier;filter.value=entry.filter;
+  rebuild(entry.current);
+}
+let back;
+$('#back').onclick=()=>restore(back);
+async function choose(cell,choice,rank,card,undo=false){
+  if(busy)return;
+  lock(true);$('#error').textContent='';
+  const before=data.votes[cell.id]||null;
+  try{
+    const {vote}=await call('vote',{id:cell.id,choice,rank,before});
+    if(vote)data.votes[cell.id]=vote;else delete data.votes[cell.id];
+    if(undo)restore(historyStack.pop());
+    else{
+      historyStack.push({cell,before,...snapshot()});
+      if(!visible(cell))card.remove();else paint(card,cell);
+      if(!main.children.length){
+        const next=find(current+1,1);current=next===-1?find(0,1):next;
+        render();window.scrollTo(0,0);
+      }
+    }
+    $('#notice').textContent=(undo?'Đã hoàn tác ':'Đã lưu ')+cell.code;count();
+  }catch(e){displayError(e)}finally{lock(false)}
+}
+$('#undo').onclick=()=>{
+  const last=historyStack.at(-1);
+  if(last)choose(last.cell,last.before?.choice||null,last.before?.rank||'',null,true);
+};
+function paint(card,cell){
+  const vote=data.votes[cell.id];
+  card.dataset.voted=String(!!vote);
+  for(const button of card.querySelectorAll('button[value]'))button.setAttribute('aria-pressed',String(button.value===vote?.choice));
+  card.querySelector('select').value=picked(cell);
+}
+const sheets=new Map();
+function fallback(canvas,cell){
+  if(!sheets.has(cell.sheet)){
+    const img=new Image();img.src='/sheets/'+cell.sheet+'.webp';
+    if(sheets.size>=8)sheets.delete(sheets.keys().next().value);
+    sheets.set(cell.sheet,img);
+  }
+  const img=sheets.get(cell.sheet);
+  img.decode().then(()=>{
+    const edge=data.edge;canvas.width=canvas.height=edge;
+    canvas.getContext('2d').drawImage(img,cell.index%data.cols*edge,Math.floor(cell.index/data.cols)*edge,edge,edge,0,0,edge,edge);
+  }).catch(()=>displayError(Error('Không mở được ảnh '+cell.code)));
+}
+function tile(cell){
+  const card=$('#tile').content.firstElementChild.cloneNode(true), canvas=card.querySelector('canvas');
+  const text=cell.code+(cell.ref?' · '+cell.ref:'');
+  card.querySelector('strong').textContent=text;
+  const figure=card.querySelector('figure'), badge=card.querySelector('small');
+  const photo=new Image();
+  photo.onload=()=>{
+    const w=photo.naturalWidth,h=photo.naturalHeight;
+    const size=Math.max(w,h);canvas.width=canvas.height=size;
+    canvas.getContext('2d').drawImage(photo,Math.floor((size-w)/2),Math.floor((size-h)/2));
+    badge.textContent=w+' × '+h;
+  };
+  photo.onerror=()=>{fallback(canvas,cell);badge.textContent='Bản xem trước'};
+  photo.src='/review-hd/'+cell.id+'.jpg';
+  const label=cell.hint.rank?'Đề xuất '+data.labels[cell.hint.rank]:'Cần xác minh';
+  const reason={original:'Khớp Original',scene:'Ước lượng theo cảnh',visual:'Theo nhóm tạo hình',uncertain:'Chưa rõ chủ thể'};
+  card.querySelector('.basis').textContent=label+' · '+reason[cell.hint.basis];
+  const more=card.querySelector('.more');
+  if(cell.hint.copies){
+    more.textContent='Xem '+cell.hint.copies+' ảnh gần trùng';
+    more.onclick=()=>{
+      back=snapshot();related=cell.id;mode.value='duplicates';kind.value=tier.value='';filter.value='pending';rebuild();
+    };
+  }else more.remove();
+  figure.setAttribute('aria-label','Phóng to '+text);
+  figure.onclick=()=>{
+    dialog.querySelector('strong').textContent=text+' · '+label;
+    const large=dialog.querySelector('canvas');
+    large.width=large.height=canvas.width;large.getContext('2d').drawImage(canvas,0,0);
+    dialog.querySelector('small').textContent='Vùng gốc '+cell.rect.slice(2).join(' × ')+' px · Hiển thị '+badge.textContent;
+    dialog.showModal();
+  };
+  figure.onkeydown=e=>{if(e.key==='Enter')figure.click()};
+  const select=card.querySelector('select');
+  if(!cell.hint.rank)select.add(new Option('Cần xác minh',''));
+  for(const [key,name] of Object.entries(data.labels))select.add(new Option(name,key));
+  select.onchange=()=>{if(data.votes[cell.id])choose(cell,data.votes[cell.id].choice,select.value,card)};
+  for(const button of card.querySelectorAll('button[value]'))button.onclick=()=>choose(cell,button.value,select.value,card);
+  paint(card,cell);return card;
+}
+$('dialog button').onclick=()=>dialog.close();
+function render(){
+  main.replaceChildren();count();
+  $('#back').hidden=!related;
+  $('#batch').max=pages.length;$('#batch').value=current<0?'':current+1;
+  $('#total').textContent='/ '+pages.length;
+  const page=pages[current];
+  if(!page){$('#info').textContent='Không còn ô phù hợp với bộ lọc này.';return}
+  $('#info').textContent=({main:'Mỗi nhóm hiện một ảnh đại diện. Bạn có thể đổi bậc đề xuất trước khi chọn. Bấm ảnh để xem lớn.',duplicates:'Các góc chụp và khung gần giống được giữ riêng để đối chiếu.',original:'Có ảnh tương tự trong Original. Chỉ chọn nếu đây là biến thể cần bổ sung.',uncertain:'Chưa thấy rõ Pet trong khung. Bạn có thể gán bậc nếu nhận diện được.'})[mode.value];
+  for(const cell of page)if(visible(cell))main.append(tile(cell));
+  if(!main.children.length)main.textContent='Lô này không còn ô phù hợp.';
+}
+call('batches').then(result=>{
+  data=result;
+  cells=data.batches.flatMap(batch=>batch.cells.map((cell,index)=>({...cell,index,sheet:batch.key,kind:batch.category})));
+  for(const option of mode.options)option.textContent+=' · '+cells.filter(c=>bucket(c)===option.value).length.toLocaleString('vi');
+  for(const [key,label] of Object.entries(titles))kind.add(new Option(label,key));
+  for(const [key,label] of Object.entries(data.labels))tier.add(new Option(label,key));
+  restart();
+}).catch(displayError);
+</script></body></html>

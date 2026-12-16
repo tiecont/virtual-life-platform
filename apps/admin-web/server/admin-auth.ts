@@ -57,6 +57,7 @@ export interface OperatorAuthOptions {
   env?: Readonly<Record<string, string | undefined>>;
   requireCsrf?: boolean;
   fetcher?: typeof fetch;
+  originalLibraryRead?: boolean;
 }
 
 export type OperatorAuthResult =
@@ -107,12 +108,13 @@ export async function requireOperatorAuth(
 
   const fetcher = options.fetcher ?? fetch;
   try {
+    const headers: Record<string, string> = { accept: 'application/json', cookie };
+    if (options.originalLibraryRead && !isMutating && env.NODE_ENV === 'development') {
+      headers['x-aetheria-studio-read'] = 'original';
+    }
     const upstream = await fetcher(`${cfg.api}/v1/operator/session`, {
       method: 'GET',
-      headers: {
-        accept: 'application/json',
-        cookie,
-      },
+      headers,
       cache: 'no-store',
       redirect: 'error',
       signal: globalThis.AbortSignal.timeout(2500),

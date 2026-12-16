@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pet Studio · Thư viện Pet HD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101719;color:#edf4f2;font:15px/1.5 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:#101719f7;border-bottom:1px solid #304044}
+.wrap,main,footer{max-width:1660px;margin:auto;padding:16px 3vw}
+nav,.row,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+a,output{color:#a3eacb}a{text-decoration:none}h1{font-size:22px;margin:6px 0}
+nav{margin-top:9px}small,figcaption{color:#aabbbd}progress{accent-color:#77ddb4}
+button,select,input{cursor:pointer;color:inherit;background:#263438;border:1px solid #43565b;padding:9px;border-radius:8px;font:inherit;font-size:14px}
+input{cursor:text;max-width:100%;width:190px}input::placeholder{color:#b6c4c8}
+button:hover,select:hover{border-color:#99dfc1}button:disabled{opacity:.5;cursor:default}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:16px}
+article{background:#192326;border:1px solid #334449;border-radius:14px;padding:11px;min-width:0}
+article.voted{border-color:#78caa5}article select{max-width:56%;margin-left:auto}
+article .row:last-child button{flex:1}button[aria-pressed=true]{background:#9fe6c5;color:#10291e}
+button[value=discard][aria-pressed=true]{background:#ffbdae}button[value=remake][aria-pressed=true]{background:#ffd288}
+.view{position:relative;display:block;width:100%;padding:0;border:0;cursor:zoom-in;background:#101719;overflow:hidden;margin:10px 0}
+.view img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.view span{position:absolute;bottom:6px;right:6px;background:#091317d9;padding:2px 7px;border-radius:6px;font-size:12px}
+footer{justify-content:center;padding-bottom:48px}dialog{color:inherit;border:1px solid #4d6468;background:#192326;border-radius:15px;width:min(1520px,96vw)}
+dialog::backdrop{background:#040809e8}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0}figure img{width:100%;height:72vh;object-fit:contain;background:#101719}figcaption{text-align:center;margin:8px}
+.push{margin-left:auto}#message{color:#b1e5cb}#message.error{color:#ffb09d}
+@media(max-width:760px){header{position:static}.pair{display:block}figure img{height:34vh}main{gap:10px}h1{font-size:19px}}
+.legend .view span{position:static;display:block;text-align:left;padding:5px 8px;color:#a6cfc1}
+.legend .view img{object-fit:contain}
+.legend .single{display:block}
+.legend .single figure+figure{display:none}
+.legend strong{overflow-wrap:anywhere}
+.legend article .row:first-child{min-height:3.2em}
+.legend article select{max-width:45%}
+</style>
+<header><div class="wrap">
+<div class="row"><a href="/recheck">← Pet Studio</a><a id="legend-link" href="http://127.0.0.1:3439/recheck/legend?collection=unmatched">Pokiwar Legend · AI HD →</a><span class="push" role="status" id="message"></span><button id="undo" disabled>Hoàn tác</button></div>
+<div class="row"><h1>Thư viện Pet · AI HD</h1><output class="push"></output><progress value="0"></progress></div>
+<small>Cạnh dài 1.080 px · Bấm ảnh để so với bản cắt gốc. Bậc đề xuất có thể chỉnh trước hoặc sau khi chọn.</small>
+<nav><select id="collection" aria-label="Bộ ảnh"><option value="">Toàn bộ thư viện</option><option value="added">Lô bổ sung</option><option value="long-nguyet">Long Nguyệt</option><option value="new">Bổ sung · Video</option><option value="still">Bổ sung · Ảnh tĩnh</option></select>
+<select id="filter" aria-label="Danh sách"><option value="">Chưa duyệt</option><option value="keep">Đã chọn</option><option value="remake">Cần làm lại</option></select>
+<select id="rank" aria-label="Lọc theo bậc"><option value="">Tất cả bậc</option></select>
+<input type="search" aria-label="Tìm Pet" placeholder="Tên Pet hoặc mã…" id="search"><button id="refresh">Làm mới</button><button class="push" id="back">← Lô trước</button><span id="page"></span><button id="next">Lô tiếp →</button></nav>
+</div></header>
+<main></main>
+<footer><button id="more">Tiếp tục duyệt →</button></footer>
+<dialog><div class="row"><strong></strong><button class="push" id="close">Đóng ✕</button></div>
+<div class="pair"><figure><a target="_blank" rel="noopener"><img alt="Bản cắt gốc"></a><figcaption></figcaption></figure>
+<figure><a target="_blank" rel="noopener"><img alt="AI HD"></a><figcaption></figcaption></figure></div></dialog>
+<template><article><div class="row"><strong></strong><select aria-label="Bậc Pet"></select></div>
+<button class="view"><img loading="lazy"><span></span></button>
+<div class="row"><button value="keep">Chọn</button><button value="remake">Làm lại</button><button value="discard">Bỏ</button></div></article></template>
+<script>
+const $=s=>document.querySelector(s),size=20,dialog=$('dialog')
+let items=[],votes={},labels={},rows=[],offset=0,historyStack=[],busy=false
+const legend=location.pathname==='/recheck/legend'
+const api=legend?'legend':'library'
+const url=(pet,v)=>legend?(pet.hdWidth?'/review-legend/edits/'+pet.id+'-'+v+'.png?v='+(v==='hd'?pet.hdSha256:pet.originalSha256).slice(0,12):'/review-legend/'+pet.id+'.jpg'):'/review-library/'+pet.id+'-'+v+'.png'
+function notify(msg,error=false){$('#message').textContent=msg;$('#message').classList.toggle('error',error)}
+async function request(path,init){
+ const res=await fetch('/api/'+path,{cache:'no-store',...init})
+ if(!res.ok)throw Error((await res.json()).error||'Không thể kết nối.')
+ return res.json()
+}
+function options(select){
+ for(const [k,label] of Object.entries(labels))select.add(new Option(label,k))
+}
+function compare(p){
+ $('dialog strong').textContent=p.name+' · '+p.code
+ $('.pair').classList.toggle('single',legend&&!p.hdWidth)
+ if(legend&&!p.hdWidth){
+  const el=dialog.querySelector('figure')
+  el.querySelector('img').alt=p.name
+  el.querySelector('img').src=el.querySelector('a').href=url(p)
+  el.querySelector('figcaption').textContent=(p.side==='center'?'Album':p.side==='left'?'Bên trái':'Bên phải')+' · '+p.width+' × '+p.height
+  dialog.showModal()
+  return
+ }
+ dialog.querySelectorAll('figure').forEach((el,i)=>{
+   el.querySelector('img').src=el.querySelector('a').href=url(p,i?'hd':'original')
+   el.querySelector('figcaption').textContent=i?'AI HD · '+p.hdWidth+' × '+p.hdHeight:'Bản cắt gốc · '+p.width+' × '+p.height
+ })
+ dialog.showModal()
+}
+const collection=$('#collection')
+if(legend){
+ $('#legend-link').remove()
+ document.body.classList.add('legend')
+ document.title=$('h1').textContent='Pokiwar Legend · AI HD'
+ $('header a').href='http://127.0.0.1:3438/recheck/library'
+ $('header a').textContent='← Thư viện AI HD'
+ $('header small').textContent='Bấm ảnh để so sánh bản cắt gốc và AI HD 1.080 px. Thẻ có dấu … ghi tên chưa đầy đủ. Bậc là đề xuất.'
+ collection.replaceChildren(new Option('Chờ duyệt mới','unmatched'),new Option('Rà từng giây','seconds'),new Option('Cần đối chiếu','archive'),new Option('Tất cả nhóm','all'),new Option('Pokiwar','pokiwar'),new Option('Pukiwo','pukiwo'),new Option('Bên trái','left'),new Option('Bên phải','right'),new Option('Giữa album','center'),new Option('Lô ban đầu','first'),new Option('Bổ sung','extra'),new Option('Đã chọn ở lô cũ','previous'),new Option('Mới trong lô bổ sung','fresh'),new Option('Đã có trong Original','matched'))
+}
+const moon=new Set(['A2045','A2050','A2055','A2060','A2065'])
+function include(p,value){
+ if(p.priorDiscard)return false
+ if(value==='seconds')return !!p.secondPass
+ if(value==='all')return true
+ if(value==='archive')return !!p.priorAlbum
+ if(value==='previous')return !!p.previouslyKept
+ if(value==='fresh')return !!p.extra&&p.candidate
+ if(value==='extra')return !!p.extra
+ if(value==='first')return !p.extra&&!p.secondPass
+ if(value==='matched')return !!p.inOriginal
+ if(value==='unmatched')return p.candidate??!p.inOriginal
+ return !value||p.side===value||p.collection===value
+}
+function group(p){
+ if(legend)return include(p,collection.value)
+ if(collection.value==='long-nguyet')return moon.has(p.code)
+ if(collection.value==='added')return ['new','still'].includes(p.collection)
+ return !collection.value||collection.value===p.collection
+}
+const initial=new URL(location.href).searchParams.get('collection')
+if([...collection.options].some(o=>o.value===initial))collection.value=initial
+function stats(){
+ const groupItems=items.filter(group)
+ const n=groupItems.filter(p=>votes[p.id]).length
+ $('output').textContent=n+' / '+groupItems.length+' đã duyệt'
+ $('progress').max=groupItems.length||1;$('progress').value=n
+ $('#undo').disabled=!historyStack.length||busy
+}
+function mark(el,p){
+ const v=votes[p.id]
+ el.classList.toggle('voted',!!v)
+ el.querySelector('select').value=v?.rank||p.rank
+ for(const b of el.querySelectorAll('button[value]'))b.setAttribute('aria-pressed',v?.choice===b.value)
+ el.querySelector('span').textContent=legend?p.code+' · '+(p.side==='center'?'Album':p.side==='left'?'Trái':'Phải')+' · '+p.width+' × '+p.height+(p.hdWidth?' → HD ↗':' ↗'):p.width+' × '+p.height+' → HD ↗'
+}
+async function save(p,value,undo=false){
+ if(busy)return
+ const before=votes[p.id]||null
+ busy=true;notify('Đang lưu…')
+ document.querySelectorAll('article button,select,nav input,nav button,footer button,#undo').forEach(el=>el.disabled=true)
+ try{
+  const {vote}=await request(api+'-vote',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({id:p.id,choice:value?.choice||null,rank:value?.rank||'',before})})
+  if(undo)historyStack.pop()
+  else historyStack.push([p,before])
+  if(vote)votes[p.id]=vote
+  else delete votes[p.id]
+  const card=document.getElementById('p'+p.id)
+  if(undo)reset()
+  else if(card){
+    if(vote.choice==='discard'){
+      card.remove()
+      if(!$('main').children.length)reset()
+    }else mark(card,p)
+  }
+  notify((undo?'Đã hoàn tác ':'Đã lưu ')+p.code)
+ }catch(e){notify(e.message,true);draw()}
+ finally{
+  busy=false
+  document.querySelectorAll('article button,select,nav button,footer button').forEach(el=>el.disabled=false)
+  stats();navigation()
+ }
+}
+function navigation(){
+ $('#back').disabled=!offset
+ $('#page').textContent=rows.length?'Lô '+(1+offset/size)+' / '+Math.ceil(rows.length/size):''
+ $('#next').disabled=$('#more').disabled=offset+size>=rows.length
+}
+function draw(){
+ const root=$('main');root.replaceChildren()
+ for(const p of rows.slice(offset,offset+size)){
+  if(votes[p.id]?.choice==='discard')continue
+  const el=$('template').content.firstElementChild.cloneNode(true)
+  el.id='p'+p.id;el.querySelector('strong').textContent=p.name+(p.collection==='still'?' · Ảnh tĩnh':'')
+  const img=el.querySelector('img');img.alt=p.name;img.src=url(p,'hd')
+  if(legend&&(p.extra||p.inOriginal||p.previouslyKept||p.priorAlbum||p.secondPass)){
+   const info=document.createElement('small')
+   info.textContent=p.secondPass?'Rà từng giây'+(p.variantOf?' · Gần giống '+p.variantOf:''):p.inOriginal?'Đã có trong Original · '+p.inOriginal:p.previouslyKept?'Đã chọn · '+p.previouslyKept:p.priorAlbum?'Đối chiếu · '+p.priorAlbum:'Bổ sung · '+(p.collection==='pukiwo'?'Pukiwo':'Pokiwar')
+   info.style.color=!p.candidate?'#ffc875':'#96e6c8'
+   el.querySelector('.view').before(info)
+  }
+  if(legend)el.querySelector('.view').title='So sánh ảnh · '+p.name
+  el.querySelector('.view').onclick=()=>compare(p)
+  const rank=el.querySelector('select');options(rank)
+  rank.onchange=()=>{if(votes[p.id])save(p,{...votes[p.id],rank:rank.value})}
+  for(const b of el.querySelectorAll('button[value]'))b.onclick=()=>save(p,{choice:b.value,rank:rank.value})
+  mark(el,p);root.append(el)
+ }
+ if(!root.children.length)root.textContent=legend&&collection.value==='seconds'&&!items.some(p=>p.secondPass)?'Chưa có ảnh mới vượt qua bước đối chiếu.':'Không còn Pet trong bộ lọc này.'
+ stats();navigation()
+}
+function reset(){
+ offset=0
+ const query=$('#search').value.trim().toLocaleLowerCase('vi')
+ rows=items.filter(group).filter(p=>!query||[p.name,p.code,labels[p.rank]].join(' ').toLocaleLowerCase('vi').includes(query)).filter(p=>(votes[p.id]?.choice||'')===$('#filter').value&&(!$('#rank').value||$('#rank').value===(votes[p.id]?.rank||p.rank)))
+ draw()
+}
+async function load(){
+ if(busy)return
+ try{
+  const data=await request(api)
+  items=data.items;votes=data.votes;labels=data.labels
+  if($('#rank').options.length===1)options($('#rank'))
+  if(legend&&data.scan){
+   const {videos,frames}=data.scan
+   $('header small').textContent='Rà từng giây · '+videos+'/128 video · '+frames.toLocaleString('vi-VN')+' khung hình · Bấm ảnh để so bản cắt và AI HD 1.080 px. Bậc có thể chỉnh.'
+  }
+  if(legend)for(const option of collection.options){
+   const title=option.text.split(' · ')[0]
+   option.text=title+' · '+items.filter(p=>include(p,option.value)).length
+  }
+  historyStack=[];reset();notify('')
+ }catch(e){notify(e.message,true)}
+}
+collection.onchange=()=>{
+ const u=new URL(location.href)
+ if(collection.value)u.searchParams.set('collection',collection.value)
+ else u.searchParams.delete('collection')
+ history.replaceState(null,'',u)
+ $('#rank').value='';$('#filter').value='';$('#search').value='';reset()
+}
+$('#search').oninput=$('#filter').onchange=$('#rank').onchange=reset
+$('#refresh').onclick=load
+$('#next').onclick=$('#more').onclick=()=>{offset+=size;draw();scrollTo(0,0)}
+$('#back').onclick=()=>{offset-=size;draw();scrollTo(0,0)}
+$('#close').onclick=()=>dialog.close()
+$('#undo').onclick=()=>save(...historyStack.at(-1),true)
+load()
+</script>
+</html>

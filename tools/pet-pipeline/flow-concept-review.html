@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Studio · Duyệt concept Flow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09171e;color:#eff7ff;font:16px/1.55 system-ui}main{max-width:1200px;margin:auto;padding:24px}h1{margin:5px 0;font-size:clamp(24px,4vw,42px);letter-spacing:-.04em}h2{font-size:21px;margin:0 0 12px}p{color:#b6cad4;margin:6px 0 15px}small{letter-spacing:.14em;color:#76e5ce}nav,.actions,.links,header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}nav{position:sticky;top:0;z-index:2;padding:10px 0;background:#09171efa}button,input,select{font:inherit;font-size:14px;color:inherit;border:1px solid #436475;background:#192e3a;border-radius:9px;padding:8px;max-width:100%}button,summary,select{cursor:pointer}button:disabled{opacity:.55}button[aria-pressed=true],#export:not(:disabled){background:#99f2cf;color:#04281e}button.edit[aria-pressed=true]{background:#ffcd72}a{color:#98e7da;text-underline-offset:3px}article{padding:18px 16px;background:#122834;border-radius:16px;margin:15px 0 24px;scroll-margin-top:96px;break-inside:avoid}.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}section{min-width:0}header{justify-content:space-between;font-size:15px}em{font-size:13px;font-style:normal;color:#9ae4c7}em.inferred{color:#ffcf81}.art{position:relative;display:block;aspect-ratio:1;margin:9px 0;background:#071226;border-radius:12px;overflow:hidden}.art img{display:block;width:100%;height:100%;object-fit:contain}.art .aura{display:none}.cut .art .aura{display:block;position:absolute;bottom:0;left:0;width:100%;height:100%;mix-blend-mode:screen}.cut .pet{position:relative;z-index:1;object-fit:contain;width:86%;height:86%;margin:2% auto}.links{font-size:13px;margin:8px 0}.links a:first-child{margin-right:auto}.actions button{flex:1}.note{width:100%;margin:6px 0}details{font-size:13px;color:#bdd5de;margin:10px 0}#progress{font-size:14px;color:#aedbd4}#feedback{color:#ffcd72}#jump{flex:1}.small .art{width:128px;max-width:100%;margin:12px auto}
+.cut .art.lit::before{content:"";position:absolute;inset:3% 5% 10%;background:radial-gradient(ellipse,#5ddcff55 0%,#4784ff30 43%,transparent 70%);mix-blend-mode:plus-lighter}
+.cut .art.lit .aura{mix-blend-mode:plus-lighter}
+@media(max-width:740px){main{padding:12px}article{padding:12px}.row{grid-template-columns:1fr}section{padding:6px 0}nav{position:static}.art{max-width:440px;margin:10px auto}}
+.waiting{display:grid;place-items:center;color:#9fb9c8;border:1px dashed #446576;background:#0f222e}
+.source{font-size:13px;color:#b9d1e1;margin:5px 0}.source.draft{color:#ffcd82}
+.bulk article{content-visibility:auto;contain-intrinsic-size:auto 570px}
+.bulk nav{flex-wrap:wrap}.bulk #jump{min-width:130px}
+.bulk [hidden]{display:none}
+.redo .links{min-height:48px;align-content:flex-start}
+.redo .source{flex-basis:100%;margin:0}
+.redo h2 button{background:#244747;color:#b7ffdc}
+.redo h2 button:not(:disabled):hover{background:#b7ffdc;color:#102634}
+.redo summary{color:#a3c8d7}
+.redo .art img.pet{transition:transform .15s;transform-origin:50% 85%}
+.redo.scale section:first-child .art img.pet{transform:scale(.74)}
+.redo.scale section:nth-child(2) .art img.pet{transform:scale(.87)}
+.redo .memo{color:#ffd593}
+.redo .actions{margin-top:8px}
+</style>
+<main>
+<small>POKIWAR　/　PET STUDIO　/　GOOGLE FLOW</small>
+<h1>10 Pet · Ba dạng tiến hóa</h1>
+<p><span id="counts"></span> Chọn ảnh để mở bản đầy đủ. Chọn mã ảnh để so với Original.</p>
+<nav><select id="jump" aria-label="Đến Pet"><option value="">Chọn Pet</option></select>
+<button id="cut" aria-pressed="false">Thử vòng sáng</button><button id="size" aria-pressed="false">128 px</button><button id="export">Tải kết quả duyệt</button></nav>
+<div id="progress" role="status"></div><div id="feedback" role="alert"></div>
+<p id="info" hidden>Đây là bản thử tách nền ở kích thước nhỏ. Vòng sáng là lớp riêng. Hãy mở bản 2K để duyệt chi tiết.</p>
+<div id="pets"></div>
+</main>
+<script type="application/json" id="manifest">__FLOW_DATA__</script>
+<script type="application/json" id="saved">__APPROVED__</script>
+<script>
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('manifest').textContent);
+const bulk=!Array.isArray(data);
+const rows=(bulk?data.rows:data).sort((a,b)=>a.id-b.id||a.stage-b.stage);
+const available=rows.filter(r=>!r.pending);
+const direct=rows.filter(r=>r.mode==='ref').length;
+const owned=rows.filter(r=>r.mode==='owner').length;
+$('counts').textContent=rows.length+' ảnh gốc 2K · '+direct+' theo mẫu cùng dạng · '+(rows.length-direct-owned)+' suy diễn'+(owned?' · '+owned+' do chủ dự án tạo':'')+'.';
+const el=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n};
+function link(label,href){const n=el('a',label);n.href=href;n.target='_blank';n.rel='noopener noreferrer';return n}
+const storage=bulk?'pokiwar-review-v2/'+data.batch+(data.edition||''):'flow-review-v1/'+[...new Set(rows.map(r=>r.source.url.split('/edit/')[0]))].sort().join('|')+
+ rows.filter(r=>r.transfer).map(r=>'/'+r.key+'-'+r.sha256).join('');
+let votes=JSON.parse($('saved').textContent);
+function warn(){$('feedback').textContent='Không thể lưu trong trình duyệt. Hãy tải kết quả trước khi đóng trang.'}
+try{votes={...votes,...JSON.parse(localStorage.getItem(storage))}}catch{warn()}
+function progress(){
+ const yes=available.filter(r=>votes[r.sha256]?.status==='approved').length;
+ const no=available.filter(r=>votes[r.sha256]?.status==='revise').length;
+ $('progress').textContent=yes+' đã duyệt · '+no+' cần sửa · '+(available.length-yes-no)+' chưa chọn'+(bulk?' · '+(rows.length-available.length)+' chờ tạo':'');
+ $('export').disabled=!yes&&!no;
+}
+function save(){try{localStorage.setItem(storage,JSON.stringify(votes))}catch{warn()} progress()}
+function concept(r){
+ const panel=el('section'),head=el('header'),tag=el('em',r.mode==='ref'?'Theo mẫu':'Suy diễn');
+ tag.className=r.mode;head.append(el('b','Dạng '+r.stage),tag);
+ if(r.pending){
+  const empty=el('div','Chờ tạo ảnh');empty.className='art waiting';
+  panel.append(head,empty);
+  for(const s of r.sources)panel.append(link('Mẫu #'+s.asset.split('-')[0],'../../original/assets/'+s.asset+'.png'));
+  return panel;
+ }
+ if(r.ownerInput)tag.textContent='Chủ dự án tạo từ Dạng '+(r.stage-1);
+ if(data.edition){
+  tag.textContent=r.state==='approved'?'Đã duyệt trước':r.needs.length?'Từ dạng '+r.needs.map(k=>k.slice(-1)).join(' + '):'Mốc mới từ Original';
+ }
+ const art=link('',r.relative||'../../../../../.asset-cache/intake/flow-library/'+r.sha256+'/original.'+(r.extension??'png'));art.className='art';
+ if(r.transfer){
+  tag.textContent='Chuyển từ Dạng '+r.transfer.fromStage;
+  if(r.transfer.aura){art.classList.add('lit');tag.textContent+=' · Hào quang rời'}
+ }
+ const img=el('img');img.alt=r.classification.title;img.loading=bulk?'lazy':'eager';img.src=r.preview||'preview/'+r.key+'.webp';img.className='pet';
+ const aura=el('img');aura.alt='';aura.className='aura';aura.src='../../lo-01/form-'+r.stage+'/back_aura-512.png';
+ art.append(aura,img);
+ if(data.edition)art.style.backgroundColor=r.backdrop;
+ const links=el('div');links.className='links';
+ if(r.source.url)links.append(link('Mở Flow ↗',r.source.url));
+ if(r.upscale)links.append(link('8K nâng cấp',r.upscale.relative));
+ if(bulk){
+  const provider=el('p',r.source.provider+' · '+(r.size===1024?(data.edition==='-2k'?'Gốc 1K':'Nháp 1K'):'Gốc 2K'));
+  provider.className='source'+(r.size===1024?' draft':'');links.prepend(provider);
+ }
+ if(r.ownerInput)links.append(link('Ảnh đã dùng','inputs/'+r.key+'.jpg'));
+ for(const s of r.sources)links.append(link('#'+s.asset.split('-')[0],'../../original/assets/'+s.asset+'.png'));
+ if(data.edition&&r.state!=='approved')links.append(link('Bản trước',r.previous));
+ const actions=el('div'),yes=el('button','Duyệt'),no=el('button','Cần sửa'),note=el('input');
+ actions.className='actions';no.className='edit';actions.append(yes,no);
+ note.className='note';note.placeholder='Ghi chú cho '+r.key;note.value=votes[r.sha256]?.note||'';
+ function refresh(){
+  const value=votes[r.sha256]?.status;
+  yes.setAttribute('aria-pressed',String(value==='approved'));no.setAttribute('aria-pressed',String(value==='revise'));
+  note.hidden=value!=='revise';
+ }
+ function set(status){
+  if(votes[r.sha256]?.status===status)delete votes[r.sha256];
+  else votes[r.sha256]={status,note:status==='revise'?note.value:''};
+  refresh();save();if(!note.hidden)note.focus();
+ }
+ yes.onclick=()=>set('approved');no.onclick=()=>set('revise');
+ note.oninput=()=>{votes[r.sha256].note=note.value;save()};
+ const details=el('details');details.append(el('summary','Prompt và nguồn'),el('p',r.source.prompt),el('p',r.sources.map(s=>s.asset+'.png').join(' + ')));
+ if(r.source.task_id)details.append(el('p',r.source.model+' · '+r.source.task_id));
+ if(data.edition&&r.prior?.note){
+  const memo=el('p','Ghi chú bản trước · '+r.prior.note);
+  memo.className='memo';details.prepend(memo);
+  details.querySelector('summary').textContent='Ghi chú cũ · Prompt và nguồn';
+ }
+ panel.append(head,art,links,actions,note,details);refresh();return panel;
+}
+const filter=el('select');
+if(bulk){
+ document.body.classList.add('bulk');
+ document.title='Pokiwar · Lô '+data.batch.slice(3)+' · '+data.total+' Pet';
+ document.querySelector('small').textContent='POKIWAR　/　PET STUDIO　/　LÔ '+data.batch.slice(3);
+ document.querySelector('h1').textContent=data.total+' Pet · '+data.complete+' bộ đủ ba dạng';
+ $('counts').textContent=available.length+'/'+rows.length+' ảnh · '+available.filter(r=>r.size===2048).length+' gốc 2K · '+available.filter(r=>r.size===1024).length+' nháp 1K · '+available.filter(r=>r.upscale).length+' bản nâng 8K.';
+ $('cut').hidden=true;
+ filter.setAttribute('aria-label','Lọc bộ Pet');
+ for(const name of ['Tất cả','Đủ ba dạng','Chờ bổ sung','Chưa duyệt hết','Cần sửa'])filter.append(el('option',name));
+ $('jump').after(filter);
+ if(data.edition){
+  document.body.classList.add('redo');
+  document.title+=' · Bản dựng lại';
+  document.querySelector('h1').textContent='Lô '+data.batch.slice(3)+' · '+data.total+' bộ tiến hóa';
+  $('counts').textContent=data.edition==='-2k'
+   ? available.length+'/'+rows.length+' ảnh · '+available.filter(r=>r.size===2048).length+' gốc 2K · '+available.filter(r=>r.size===1024).length+' gốc 1K · '+data.complete+' bộ đủ ba dạng · '+rows.filter(r=>r.state==='approved').length+' ảnh đã duyệt trước.'
+   : rows.filter(r=>r.state==='checked').length+' ảnh vẽ lại 1K · '+rows.filter(r=>r.state==='approved').length+' ảnh giữ lượt duyệt · '+rows.filter(r=>r.state==='transfer').length+' ảnh chuyển dạng.';
+  filter.options[1].textContent='Có ghi chú trước';
+  filter.options[2].textContent='Đã duyệt cả bộ';
+  filter.append(el('option','Đủ ba dạng'),el('option','Chờ bổ sung'));
+  const scale=el('button','So tỷ lệ');
+  scale.title='Mô phỏng cùng sân đấu · 74%, 87%, 100%. Bấm lần nữa để trở về khung ảnh gốc.';
+  scale.setAttribute('aria-pressed','false');
+  scale.onclick=()=>scale.setAttribute('aria-pressed',String(document.body.classList.toggle('scale')));
+  $('size').before(scale);
+  const resume=el('button','Bộ chưa duyệt tiếp theo');
+  resume.onclick=()=>{
+   const active=[...document.querySelectorAll('article:not([hidden])')].filter(a=>a.querySelector('h2 button:not(:disabled)'));
+   const next=active.find(a=>a.getBoundingClientRect().top>120)||active[0];
+   if(next){next.scrollIntoView();$('jump').value=next.id}
+  };
+  $('export').before(resume);
+ }
+ filter.onchange=()=>{
+   for(const article of document.querySelectorAll('article')){
+     const items=available.filter(r=>'pet-'+r.id===article.id);
+     const show=[true,data.edition?items.some(r=>r.prior?.note):items.length===3,data.edition?items.length===3&&items.every(r=>votes[r.sha256]?.status==='approved'):items.length<3,items.some(r=>!votes[r.sha256]),items.some(r=>votes[r.sha256]?.status==='revise'),items.length===3,items.length<3][filter.selectedIndex];
+     article.hidden=!show;
+   }
+ };
+}
+for(const id of new Set(rows.map(r=>r.id))){
+ const group=el('article'),grid=el('div'),opt=el('option','Pet #'+id);
+ group.id='pet-'+id;opt.value=group.id;$('jump').append(opt);grid.className='row';
+ const items=rows.filter(r=>r.id===id);
+ group.append(el('h2','Pet #'+id+'　·　Bậc '+items[0].classification.rank+(bulk?'　·　'+items.filter(r=>!r.pending).length+'/3':'')),grid);
+ grid.append(...items.map(concept));
+ if(bulk&&items.length===3&&items.every(r=>!r.pending)){
+  const approve=el('button','Duyệt cả 3 dạng');
+  approve.title='Chỉ duyệt các ô chưa chọn, giữ nguyên yêu cầu sửa';
+  const update=()=>{approve.disabled=items.every(r=>votes[r.sha256])};
+  approve.onclick=()=>{
+   for(const panel of grid.children){
+    if(!panel.querySelector('.actions [aria-pressed="true"]'))panel.querySelector('.actions button').click();
+   }
+   update();
+  };
+  grid.addEventListener('click',update);
+  group.querySelector('h2').append('　',approve);update();
+ }
+ $('pets').append(group);
+}
+$('jump').onchange=()=>{if($('jump').value){const target=$($('jump').value);if(target.hidden){filter.selectedIndex=0;filter.onchange()}target.scrollIntoView()}};
+$('size').onclick=()=>$('size').setAttribute('aria-pressed',String(document.body.classList.toggle('small')));
+$('cut').onclick=()=>{
+ const on=document.body.classList.toggle('cut');$('cut').setAttribute('aria-pressed',String(on));$('info').hidden=!on;
+ document.querySelectorAll('.pet').forEach((img,i)=>img.src=on?'layers/'+rows[i].key+'.png':'preview/'+rows[i].key+'.webp');
+};
+$('export').onclick=()=>{
+ const decisions=available.filter(r=>votes[r.sha256]).map(r=>({key:r.key,sha256:r.sha256,...votes[r.sha256]}));
+ const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({decisions},null,2)],{type:'application/json'}));a.download='duyet-concept-flow.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+progress();
+</script></html>
