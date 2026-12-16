@@ -1,20 +1,20 @@
-use std::{net::SocketAddr, path::PathBuf, sync::Arc};
+use std::{io::Read, net::SocketAddr, sync::Arc};
 
-use pokiwar_progression::{ProgressionCatalog, default_catalog_dir};
-use pokiwar_server::{AppState, InMemoryStore, PostgresStore, ProfileStore, build_router};
+use pokiwar_server::{AppState, PostgresStore, ProfileStore, build_router};
 use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let catalog_dir = std::env::var_os("POKIWAR_CATALOG_DIR")
-        .map(PathBuf::from)
-        .unwrap_or_else(default_catalog_dir);
-    let catalog = Arc::new(ProgressionCatalog::load_from_dir(&catalog_dir)?);
-
-    let store: Arc<dyn ProfileStore> = match std::env::var("DATABASE_URL") {
-        Ok(url) if !url.trim().is_empty() => Arc::new(PostgresStore::connect(&url).await?),
-        _ => Arc::new(InMemoryStore::new()),
-    };
+    if std::env::args().nth(1).as_deref() == Some("--check-catalog") {
+        let mut raw = String::new();
+        std::io::stdin().read_to_string(&mut raw)?;
+        pokiwar_server::catalog::decode(&raw)?;
+        println!("valid");
+        return Ok(());
+    }
+    let store = Arc::new(PostgresStore::connect(&std::env::var("DATABASE_URL")?).await?);
+    let (_, catalog) = store.catalog(None).await?.ok_or("Missing catalog")?;
+    let catalog = Arc::new(catalog);
 
     let bind_raw = std::env::var("POKIWAR_SERVER_BIND").unwrap_or_else(|_| "127.0.0.1:4410".into());
     let addr: SocketAddr = bind_raw.parse()?;

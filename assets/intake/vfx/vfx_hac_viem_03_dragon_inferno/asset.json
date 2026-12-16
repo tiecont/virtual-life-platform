@@ -1,0 +1,41 @@
+{
+  "schema_version": "3.2.0",
+  "display_name": "Hắc Viêm: Hắc Long Liệt Thiên Trảm VFX",
+  "metadata": {
+    "delivery": "dragon_inferno",
+    "board_style": "dragon_brand",
+    "primary_color": "#FF1E42",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#29050b"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_hac_viem_03_dragon_inferno/primary.png",
+      "sha256": "3f22ed0a787a0138cd2dd7b88215fa35c859688bf06ac3b2cf037879629f3a56",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_hac_viem_03_dragon_inferno/impact.png",
+      "sha256": "e8c448cd47bfe9c2b1982e5c2f008107ddc17f40d41eeaf2ea3534efe66f668c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_hac_viem_03_dragon_inferno/board_rune.png",
+      "sha256": "55ff1d5373110142572b971b0f54fab211d31cf00dcf4661235d8d146012a91b",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.2.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-f68284a0",
+    "last_published_r2_prefix": "bundles/vfx/vfx_hac_viem_03_dragon_inferno/v1.0.0-f68284a0/",
+    "last_published_at": "2026-12-13T16:11:02.504Z"
+  }
+}

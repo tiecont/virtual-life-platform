@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Khúc Xạ Địa Chấn — Crystal Quake VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "crystal",
+    "delivery": "crystal_quake",
+    "board_style": "geode_bloom",
+    "primary_color": "#B47BFF",
+    "secondary_color": "#4FF2FF",
+    "backdrop_tint": "#191238",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_02_crystal_quake/primary.png",
+      "sha256": "1b4f8963093e75ae5d8e870d7b07af8bf437065c353110ce7fd3e2886a3848f3",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_02_crystal_quake/impact.png",
+      "sha256": "573ebcd762955a9c15dea3fb3f5a5b2f8f65cb56e6e4d47909ee061beed5b94f",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_thach_long_02_crystal_quake/board_rune.png",
+      "sha256": "e82288adde90253de709a2ed3ed5072f790b43678ed53f4d55445abdb11ef980",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-501023b6",
+    "last_published_r2_prefix": "bundles/vfx/vfx_thach_long_02_crystal_quake/v1.0.0-501023b6/",
+    "last_published_at": "2026-12-13T16:10:36.008Z"
+  }
+}

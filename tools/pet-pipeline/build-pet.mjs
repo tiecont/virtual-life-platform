@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validatePetBlueprintV33 } from '../../packages/asset-manifest-core/dist/index.js';
 import { withImageSource, writeImageVariants } from '../asset-pipeline/images.mjs';
+import { studioCombat } from './studio-combat.mjs';
 import { buildLayerRig } from './layer-rig.mjs';
 import { syncIntake } from '../asset-pipeline/sync-intake.mjs';
 
@@ -59,6 +60,7 @@ export async function buildPetLocal({
   // Step 2: validate-refs against Registry (Fail-Fast)
   log(`[Step 2/7] Validating capabilities & asset_dependencies against Registry`);
   const registry = JSON.parse(await readFile(registryPath, 'utf8'));
+  const binding = await studioCombat(rootDir, petKey, blueprint);
   const knownMotionRigs = registry.motion_rigs ?? registry.motion_presets ?? [];
   const knownMotionPresets = new Set([...(registry.motion_presets ?? []), ...knownMotionRigs]);
   const motionRig = blueprint.choreography?.motion_rig;
@@ -107,6 +109,24 @@ export async function buildPetLocal({
     }
   }
 
+  // Rebuild referenced art on a motion-only update as well. Stale files in
+  // runtime/ must never silently disappear from the published allowlist.
+  async function buildExtra(ref, stem) {
+    if (!ref?.r2_key?.startsWith('intake/pet/' + petKey + '/') || ref.r2_key.includes('..') ||
+        !/^(?:back_aura|cards\/[a-zA-Z0-9_-]+_art)$/.test(stem)) throw Error('Invalid art reference ' + stem);
+    const bytes = await readFile(path.join(rootDir, '.asset-cache', ref.r2_key));
+    if (createHash('sha256').update(bytes).digest('hex') !== ref.sha256)
+      throw Error('Invalid cached art digest ' + stem);
+    for (const file of await writeImageVariants(bytes, path.join(runtimeDir, stem), 512)) {
+      runtimeFiles.push(path.relative(runtimeDir, file).split(path.sep).join('/'));
+    }
+  }
+  if (blueprint.rendering?.back_aura?.enabled && blueprint.rendering.back_aura.source)
+    await buildExtra(blueprint.rendering.back_aura.source, 'back_aura');
+  for (const card of blueprint.skill_cards ?? []) {
+    if (card.card_art) await buildExtra(card.card_art, 'cards/' + card.id + '_art');
+  }
+
   runtimeFiles.push(...await buildLayerRig({
     rootDir, runtimeDir, petKey,
     refs: blueprint.rendering?.layer_rig,
@@ -141,11 +161,18 @@ export async function buildPetLocal({
   const runtimeMeta = {
     schema_version: blueprint.schema_version ?? '3.3.0',
     pet_id: blueprint.pet.id,
+    ...binding,
     name: blueprint.pet.name,
     element: blueprint.pet.element,
     tier: blueprint.pet.tier,
     progression_type: blueprint.pet.progression_type,
     battle_entry: 'simultaneous_idle',
+    native_facing: blueprint.rendering?.native_facing ?? 'right',
+    vfx_profile: blueprint.choreography.normal_attack?.impact_vfx,
+    skill_vfx: Object.fromEntries((blueprint.skill_cards ?? []).flatMap(card => {
+      const effect = card.execution_sequence?.find(step => step.vfx || step.board_vfx);
+      return effect ? [[card.id, effect.vfx ?? effect.board_vfx]] : [];
+    })),
     motion_rig: blueprint.choreography.motion_rig ?? null,
     motion_preset: blueprint.choreography.motion_preset,
     back_aura: blueprint.rendering?.back_aura ?? { enabled: false, blend_mode: 'additive' },

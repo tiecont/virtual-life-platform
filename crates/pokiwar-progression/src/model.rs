@@ -152,7 +152,7 @@ impl PlayerProfile {
         let pet = catalog
             .pet(starter_pet_id)
             .ok_or_else(|| ProgressionError::PetNotFound(starter_pet_id.to_string()))?;
-        if pet.tier != PetTier::Basic {
+        if pet.tier != PetTier::Basic || pet.form != Some(1) {
             return Err(ProgressionError::StarterMustBeBasic {
                 pet_id: starter_pet_id.to_string(),
             });

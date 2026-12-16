@@ -1,6 +1,6 @@
 import { requireOperatorAuth } from '../../../../../server/admin-auth';
 import { assertLocalAssetMode, jsonNoStore } from '../../../../../server/asset-mode';
-import { findRepoRoot, scanLocalOverview } from '../../../../../server/local-studio';
+import { findRepoRoot, scanLocalOverview,readRegistries,readPetTraitRegistry } from '../../../../../server/local-studio';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -11,6 +11,11 @@ export async function GET(request: Request): Promise<Response> {
   const auth = await requireOperatorAuth(request);
   if (!auth.ok) return auth.response;
   try {
+    if(new URL(request.url).searchParams.get('scope')==='pets'){
+      const root=findRepoRoot();
+      const [overview,registries,traits]=await Promise.all([scanLocalOverview(root,process.env,true),readRegistries(root),readPetTraitRegistry(root)]);
+      return jsonNoStore({overview,registries,traits});
+    }
     const overview = await scanLocalOverview(findRepoRoot(), process.env);
     return jsonNoStore(overview);
   } catch (err) {

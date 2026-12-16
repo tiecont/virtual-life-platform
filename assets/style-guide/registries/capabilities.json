@@ -56,7 +56,13 @@
     "vfx_metal_blade",
     "vfx_water_surge",
     "vfx_fire_flare",
-    "vfx_earth_quake"
+    "vfx_earth_quake",
+    "vfx_thach_long_01_prism_claw",
+    "vfx_thach_long_02_crystal_quake",
+    "vfx_thach_long_03_geode_cataclysm",
+    "vfx_hac_viem_01_ember_cut",
+    "vfx_hac_viem_02_crescent_rend",
+    "vfx_hac_viem_03_dragon_inferno"
   ],
   "ui_frames": [
     "card_frame_metal",

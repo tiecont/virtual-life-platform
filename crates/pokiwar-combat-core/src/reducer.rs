@@ -99,7 +99,17 @@ pub fn apply_action(
                 return Err(CombatError::WrongActor);
             }
             validate_playing_state(state, config)?;
+            if config.auto_rage {
+                return Err(CombatError::AutomaticRage);
+            }
             turn.use_rage_skill(actor)?;
+            if turn.playing()
+                && config
+                    .rage_skill_for(actor)
+                    .is_some_and(|skill| skill.ends_turn)
+            {
+                turn.end_turn(false);
+            }
         }
     }
     Ok(turn.resolution())
@@ -169,6 +179,7 @@ impl<'a> Turn<'a> {
         self.events
             .barrier(BattleEvent::GemsSwapped { actor, from, to });
         let earns_extra_turn = self.cascade(actor);
+        self.trigger_full_rage(actor);
         if self.playing() {
             self.end_turn(earns_extra_turn);
         }
@@ -411,6 +422,7 @@ impl<'a> Turn<'a> {
         });
         self.events.barrier(Resources::delta(actor, before, pet));
         self.execute_skill_effect(actor, PetActionKind::CardCast, &card_id, card_effect);
+        self.trigger_full_rage(actor);
         if self.playing() && card_ends_turn {
             self.end_turn(false);
         }
@@ -437,10 +449,20 @@ impl<'a> Turn<'a> {
         });
         self.events.barrier(Resources::delta(actor, before, pet));
         self.execute_skill_effect(actor, PetActionKind::RageSkill, &skill.id, skill.effect);
-        if self.playing() && skill.ends_turn {
-            self.end_turn(false);
-        }
         Ok(())
+    }
+
+    // This is a follow-up to the committed action. Only that action controls
+    // turn handoff. Never recurse if the skill itself causes another cascade.
+    fn trigger_full_rage(&mut self, actor: Side) {
+        if self.config.auto_rage
+            && self.playing()
+            && self.state.pet(actor).rage == self.state.pet(actor).stats.max_rage
+            && let Some(skill) = self.config.rage_skill_for(actor)
+            && check_rage_skill(&self.state, skill).is_ok()
+        {
+            self.use_rage_skill(actor).expect("validated rage skill");
+        }
     }
 
     fn execute_skill_effect(
@@ -588,6 +610,7 @@ impl<'a> Turn<'a> {
         });
         self.apply_turn_start_passive(side);
         self.advance_statuses(side, true);
+        self.trigger_full_rage(side);
     }
 
     fn apply_turn_start_passive(&mut self, side: Side) {

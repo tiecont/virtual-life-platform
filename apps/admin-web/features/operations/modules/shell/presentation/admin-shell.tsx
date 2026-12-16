@@ -2,28 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
-import {
-  AssetsVaultIcon,
-  ControlTowerIcon,
-  CrestIcon,
-  MenuBurgerIcon,
-  PetForgeIcon,
-  ShieldIcon,
-  SidebarCollapseIcon,
-} from './admin-icons';
-import {
-  AdminSessionProvider,
-  useAdminSession,
-  type OperationsTabId,
-} from './admin-session-context';
+import { CrestIcon, DockIcon, MenuBurgerIcon } from './admin-icons';
+import { AdminSessionProvider, useAdminSession, type OperationsTabId } from './admin-session-context';
 
-const WORKSPACE_LINKS = [
-  { href: '/admin', label: 'Control Tower', sub: 'Operations & Live Rules' },
-  { href: '/admin/assets', label: 'Universal Assets', sub: '7 Asset Types · Gate' },
-  { href: '/admin/pet-studio', label: 'Pet Studio', sub: 'SOP v3.3 Workshop' },
-] as const;
+import { WORKSPACE_LINKS } from './workspaces';
 
 const OPERATIONS_TABS: ReadonlyArray<readonly [OperationsTabId, string]> = [
   ['overview', 'Overview'],
@@ -36,11 +20,8 @@ const OPERATIONS_TABS: ReadonlyArray<readonly [OperationsTabId, string]> = [
   ['security', 'Session & security'],
 ];
 
-function WorkspaceIcon({ href }: { href: string }) {
-  if (href === '/admin/assets') return <AssetsVaultIcon className="nav-icon" />;
-  if (href === '/admin/pet-studio') return <PetForgeIcon className="nav-icon" />;
-  return <ControlTowerIcon className="nav-icon" />;
-}
+const colors = ['Iris', 'Ocean', 'Citrus', 'Rose'] as const;
+type Color = (typeof colors)[number];
 
 function AdminShellFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -58,16 +39,65 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
     revoke,
   } = useAdminSession();
 
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [mobileNavCollapsed, setMobileNavCollapsed] = useState(false);
+  const [color, choose] = useState<Color>('Iris');
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    try {
+      const preferred = localStorage.getItem('admin-palette');
+      choose(colors.find((c) => c === preferred) ?? 'Iris');
+      setDark(localStorage.getItem('admin-theme') === 'dark');
+    } catch {
+      /* Private browsing can disable storage. */
+    }
+  }, []);
+  function personalize(next: Color, night: boolean) {
+    const update = () => {
+      choose(next);
+      setDark(night);
+    };
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.startViewTransition(update);
+    } else update();
+    try {
+      localStorage.setItem('admin-palette', next);
+      localStorage.setItem('admin-theme', night ? 'dark' : 'light');
+    } catch {
+      /* The current session still gets the selection. */
+    }
+  }
+  const palette = useRef<HTMLDialogElement>(null);
+  const [term, query] = useState('');
+  const launch = () => {
+    query('');
+    palette.current?.showModal();
+    palette.current?.querySelector('input')?.focus();
+  };
+  useEffect(() => {
+    const open = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        launch();
+      }
+    };
+    document.addEventListener('keydown', open);
+    return () => document.removeEventListener('keydown', open);
+  }, []);
+  const matches = (label: string) => label.toLowerCase().includes(term.trim().toLowerCase());
+  const [mobileNavCollapsed, setMobileNavCollapsed] = useState(true);
 
   const isConsoleHome = pathname === '/admin';
-  const currentWorkspace =
-    WORKSPACE_LINKS.find((item) =>
-      item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href),
-    ) ?? WORKSPACE_LINKS[0];
-
+  const workspaces =
+    assetMode === 'local'
+      ? [...WORKSPACE_LINKS, { href: '/admin/assets/flow-library', label: 'Flow', sub: 'Thư viện ảnh' }]
+      : WORKSPACE_LINKS;
+  const currentWorkspace = workspaces
+    .filter((item) => pathname === item.href || pathname.startsWith(item.href + '/'))
+    .at(-1);
+  function warmRoute(href: string) {
+    if (session && href !== pathname) router.prefetch(href);
+  }
   function handleSelectOperationTab(tabId: OperationsTabId): void {
+    setMobileNavCollapsed(true);
     setOperationsTab(tabId);
     setNotice('');
     if (!isConsoleHome) {
@@ -76,126 +106,211 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div
-      className={`admin-frame ${sidebarCollapsed ? 'sidebar-collapsed' : ''} ${
-        mobileNavCollapsed ? 'mobile-nav-collapsed' : ''
-      }`}
-    >
-      <aside className="admin-sidebar" aria-label="Admin Navigation">
-        <div className="sidebar-brand">
-          <span className="brand-mark" aria-hidden="true">
-            <CrestIcon className="brand-crest-svg" />
+    <div className="admin-frame" data-tone={color} data-dark={dark}>
+      <header className="portal-header">
+        <Link className="portal-brand capsule" href="/admin" onClick={() => setOperationsTab('overview')}>
+          <span>
+            <CrestIcon className="nav-icon" />
           </span>
-          <div className="sidebar-brand-text">
-            <span className="sidebar-brand-title">AETHERIA</span>
-            <span className="brand-subtitle">Pokiwar Admin · Sanctuary</span>
-          </div>
-          <button
-            type="button"
-            className="sidebar-collapse-btn"
-            aria-label={sidebarCollapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
-            aria-expanded={!sidebarCollapsed}
-            onClick={() => setSidebarCollapsed((v) => !v)}
-          >
-            <SidebarCollapseIcon className="nav-icon" collapsed={sidebarCollapsed} />
-          </button>
-        </div>
-
-        <div className="sidebar-section">
-          <p className="eyebrow sidebar-label">Admin Suites</p>
-          <nav className="sidebar-nav" aria-label="Primary Admin Navigation">
-            {WORKSPACE_LINKS.map((item) => {
-              const active =
-                item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  className={`sidebar-link ${active ? 'active' : ''}`}
-                >
-                  <WorkspaceIcon href={item.href} />
-                  <span className="sidebar-link-text">
-                    <span className="sidebar-link-title">{item.label}</span>
-                    <span className="sidebar-link-sub">{item.sub}</span>
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-
-        {session ? (
-          <div className="sidebar-section">
-            <p className="eyebrow sidebar-label">Operator console</p>
-            <nav className="sidebar-ops-nav" aria-label="Operations">
-              {OPERATIONS_TABS.map(([id, label]) => {
-                const active = isConsoleHome && operationsTab === id;
-                return (
-                  <button
-                    type="button"
-                    key={id}
-                    aria-current={active ? 'page' : undefined}
-                    className={active ? 'active' : undefined}
-                    onClick={() => handleSelectOperationTab(id)}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-        ) : null}
-
-        <div className="sidebar-footer">
-          <div className="sidebar-badges">
-            <span className={`sop-mode-badge ${assetMode === 'production' ? 'prod' : 'local'}`}>
-              {assetMode === 'production' ? 'PRODUCTION' : 'LOCAL DEV'}
-            </span>
-            <span className={`auth-pill ${session ? 'verified' : 'locked'}`}>
-              <ShieldIcon className="auth-pill-icon" />
-              <span>{checking ? 'Checking…' : session ? 'Signed in' : 'Sign in required'}</span>
-            </span>
-          </div>
-          {session ? (
+          Aetheria
+        </Link>
+        <button
+          type="button"
+          className="capsule portal-menu"
+          aria-expanded={!mobileNavCollapsed}
+          aria-label="Điều hướng"
+          aria-controls="portal-nav"
+          onClick={() => setMobileNavCollapsed(!mobileNavCollapsed)}
+        >
+          <MenuBurgerIcon className="nav-icon" />
+        </button>
+        <nav
+          className="portal-links capsule"
+          id="portal-nav"
+          data-hidden={mobileNavCollapsed}
+          aria-label="Primary Admin Navigation"
+        >
+          {workspaces.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onFocus={() => warmRoute(item.href)}
+              onClick={() => {
+                setMobileNavCollapsed(true);
+                if (item.href === '/admin') setOperationsTab('overview');
+              }}
+              title={item.sub}
+              aria-current={currentWorkspace?.href === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        {session && (
+          <div className="portal-actions capsule">
+            <button type="button" onClick={launch} aria-label="Tìm nhanh" title="Tìm nhanh (Ctrl K)">
+              <DockIcon name="search" />
+            </button>
             <button
               type="button"
-              className="text-button sidebar-signout"
+              onClick={() => handleSelectOperationTab('audit')}
+              aria-label="Xem nhật ký"
+              title="Nhật ký"
+            >
+              <DockIcon name="audit" />
+            </button>
+            <button type="button" popoverTarget="portal-help" aria-label="Hướng dẫn" title="Hướng dẫn">
+              <DockIcon name="info" />
+            </button>
+            <aside id="portal-help" popover="auto" className="portal-popup">
+              <strong>Phím tắt</strong>
+              <p>Ctrl / ⌘ K&#x3000;Tìm trang quản trị</p>
+              <p>↑ ↓&#x3000;Chọn trang · Enter&#x3000;Mở</p>
+              <p>Esc&#x3000;Đóng</p>
+              <p>Trong Combat Studio, dùng Ctrl / ⌘ Z để hoàn tác. Thêm Shift để làm lại.</p>
+            </aside>
+          </div>
+        )}
+        <button
+          type="button"
+          className="portal-account capsule"
+          data-production={assetMode === 'production'}
+          disabled={!session}
+          onClick={() => handleSelectOperationTab('security')}
+          title="Cài đặt phiên"
+        >
+          <DockIcon name="security" />
+          <span>
+            {session ? 'Operator' : 'Private'}
+            <small>{assetMode === 'production' ? 'PRODUCTION' : 'Local Studio'}</small>
+          </span>
+          <DockIcon name="down" />
+        </button>
+      </header>
+      <aside className="portal-rail" aria-label="Admin Navigation">
+        <div className="capsule">
+          <button
+            aria-pressed={!dark}
+            title="Giao diện sáng"
+            aria-label="Giao diện sáng"
+            onClick={() => personalize(color, false)}
+          >
+            <DockIcon name="sun" />
+          </button>
+          <button
+            aria-pressed={dark}
+            title="Giao diện tối"
+            aria-label="Giao diện tối"
+            onClick={() => personalize(color, true)}
+          >
+            <DockIcon name="moon" />
+          </button>
+        </div>
+        <button className="capsule" popoverTarget="portal-colors" title="Bảng màu" aria-label="Bảng màu">
+          <span className="spectrum" />
+        </button>
+        <div id="portal-colors" popover="auto" className="portal-popup">
+          <strong>Bảng màu</strong>
+          {colors.map((c) => (
+            <button
+              key={c}
+              data-tone={c}
+              aria-pressed={color === c}
+              onClick={() => {
+                document.getElementById('portal-colors')?.hidePopover();
+                personalize(c, dark);
+              }}
+            >
+              <span className="spectrum" />
+              {c}
+            </button>
+          ))}
+        </div>
+        {session && (
+          <>
+            <nav className="capsule" aria-label="Operations">
+              {OPERATIONS_TABS.map(([id, label]) => (
+                <button
+                  key={id}
+                  aria-label={label}
+                  title={label}
+                  aria-current={isConsoleHome && operationsTab === id ? 'page' : undefined}
+                  onClick={() => handleSelectOperationTab(id)}
+                >
+                  <DockIcon name={id} />
+                </button>
+              ))}
+            </nav>
+            <button
+              className="capsule"
+              aria-label="Sign out"
+              title="Sign out"
               onClick={() => void revoke()}
               disabled={busy}
             >
-              Sign out
+              <DockIcon name="logout" />
             </button>
-          ) : null}
-        </div>
+          </>
+        )}
       </aside>
-
       <main className="admin-main console">
-        <header className="admin-topbar">
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            aria-label={mobileNavCollapsed ? 'Mở menu điều hướng Admin' : 'Thu gọn menu điều hướng Admin'}
-            aria-expanded={!mobileNavCollapsed}
-            onClick={() => setMobileNavCollapsed((v) => !v)}
+        {session && (
+          <dialog
+            ref={palette}
+            aria-label="Tìm nhanh"
+            className="command-palette"
+            onKeyDown={(e) => {
+              const el = palette.current!;
+              const items = Array.from(el.querySelectorAll<HTMLElement>('input,button'));
+              const i = items.indexOf(document.activeElement as HTMLElement);
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                items[(i + items.length + (e.key === 'ArrowDown' ? 1 : -1)) % items.length]?.focus();
+              }
+              if (e.key === 'Enter' && i === 0) items[1]?.click();
+            }}
           >
-            <MenuBurgerIcon className="nav-icon" />
-          </button>
-          <div className="topbar-heading">
-            <span className="eyebrow">Aetheria · Light Sanctuary</span>
-            <strong className="topbar-title">{currentWorkspace.label}</strong>
-          </div>
-          <div className="topbar-meta">
-            <span className={`sop-mode-badge ${assetMode === 'production' ? 'prod' : 'local'}`}>
-              {assetMode === 'production' ? 'PRODUCTION CONTROL TOWER' : 'LOCAL STUDIO MODE'}
-            </span>
-            <span className="private-label">
-              {session ? 'Operator MFA Verified' : 'Private access'}
-            </span>
-          </div>
-        </header>
-
-        <div className="notice" role="status" aria-live="polite">
+            <input
+              type="search"
+              placeholder="Tìm trang quản trị…"
+              aria-label="Tìm trang quản trị"
+              value={term}
+              onChange={(e) => query(e.target.value)}
+            />
+            {workspaces
+              .filter((item) => matches(item.label + ' ' + item.sub))
+              .map((item) => (
+                <button
+                  key={item.href}
+                  onFocus={() => warmRoute(item.href)}
+                  onPointerEnter={() => warmRoute(item.href)}
+                  onClick={() => {
+                    palette.current?.close();
+                    if (item.href === '/admin') setOperationsTab('overview');
+                    setMobileNavCollapsed(true);
+                    router.push(item.href);
+                  }}
+                >
+                  {item.label}
+                  <small>{item.sub}</small>
+                </button>
+              ))}
+            {OPERATIONS_TABS.filter(([, label]) => matches(label)).map(([id, label]) => (
+              <button
+                key={id}
+                onClick={() => {
+                  palette.current?.close();
+                  handleSelectOperationTab(id);
+                }}
+              >
+                {label}
+                <small>Control Tower</small>
+              </button>
+            ))}
+            <p>↑ ↓ Di chuyển&#x3000; Enter Mở&#x3000; Esc Đóng</p>
+          </dialog>
+        )}
+        <div className="notice" hidden={!checking && !notice} role="status" aria-live="polite">
           {checking ? 'Checking your session…' : notice}
         </div>
 
@@ -208,8 +323,8 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
               the city running.
             </h1>
             <p className="muted">
-              Sign in with your operator password and authenticator to access Control Tower,
-              Universal Asset Manager, and Pet Studio.
+              Sign in with your operator password and authenticator to access Control Tower, Universal Asset
+              Manager, and Pet Studio.
             </p>
             <form method="post" action="/api/admin/login" onSubmit={(e) => void authenticate(e)}>
               <label>
@@ -241,15 +356,13 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
                 {busy ? 'Signing in…' : 'Sign in'}
               </button>
             </form>
-            <p className="small muted">
-              Need help signing in? Use your saved operator recovery procedure.
-            </p>
+            <p className="small muted">Need help signing in? Use your saved operator recovery procedure.</p>
           </section>
         ) : session ? (
           <div className="content">{children}</div>
         ) : null}
 
-        <footer>Aetheria: SoulBound · Unified Operator Sanctuary ({assetMode})</footer>
+        <footer>Aetheria · Pokiwar Admin ({assetMode})</footer>
       </main>
     </div>
   );

@@ -1,0 +1,45 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Earth • Amber bezel",
+  "metadata": {
+    "element": "earth",
+    "role": "card_frame",
+    "slice": 14,
+    "fill": false,
+    "sources": [
+      {
+        "source": "Owner upload codex-clipboard-89150368-0867-41a0-a293-6db944328f8f.png",
+        "width": 396,
+        "height": 396,
+        "sha256": "bb382538dcf30a586b7d6fcab54ebf9b7506ab5059109cfc57e29f87464d9367"
+      },
+      {
+        "source": "OpenAI ImageGen edit",
+        "job": "exec-7b90b57f-4ea2-4972-8930-4ae0b10f3e0e",
+        "width": 1774,
+        "height": 887,
+        "sha256": "f72ae1338fc7542890d25b3b495c5c8dc5e790609ff044ff042fe0c2c25e8107"
+      }
+    ]
+  },
+  "files": [
+    {
+      "r2_key": "intake/ui/card_frame_earth/frame.png",
+      "sha256": "f0fc1fe5400af2d1ef08042f3b459f3edd9563fb0c2f568d543244796d6bf2fd",
+      "runtime_path": "frame.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "ui",
+    "current_bundle_version": "v1.0.0-f8b7bd8e",
+    "last_published_r2_prefix": "bundles/ui/card_frame_earth/v1.0.0-f8b7bd8e/",
+    "last_published_at": "2026-12-16T02:12:39.176Z"
+  }
+}

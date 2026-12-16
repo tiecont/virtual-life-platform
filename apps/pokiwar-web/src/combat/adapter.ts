@@ -11,6 +11,10 @@ export class WasmCombatAdapter implements CombatEngineAdapter {
   #ready = init()
   constructor(private configJson?: string) {}
 
+  async ready(): Promise<void> {
+    await this.#ready
+  }
+
   setConfig(configJson?: string) {
     this.configJson = configJson
   }

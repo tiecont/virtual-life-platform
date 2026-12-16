@@ -6,7 +6,7 @@
       "name": "Kim Phong Sắc Kiếm",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Bạch Kim Kiếm Sĩ: tung kiếm khí mạnh và tăng 30% Công trong 2 lượt.",
+      "description": "Thẻ Ultimate của Ferroblade: tung kiếm khí mạnh và tăng 30% Công trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -23,14 +23,15 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "owner_pet_id": "ferroblade"
     },
     {
       "id": "aegis_ward",
       "name": "Thánh Kim Hộ Vực",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Thánh Kim Chiến Hoàng: chém thánh kiếm và giảm 35% sát thương nhận trong 2 lượt.",
+      "description": "Thẻ Ultimate của Aegisking: chém thánh kiếm và giảm 35% sát thương nhận trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -47,14 +48,15 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "owner_pet_id": "aegisking"
     },
     {
       "id": "venom_bloom",
-      "name": "Độc Đằng Nở Hoa",
+      "name": "Song Đao Kết Độc",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Thanh Mộc Yêu Cơ: kích nổ ngọc Ngũ Hành và gây Độc 35‰.",
+      "description": "Mỗi ngọc Hệ cộng 15 sức mạnh vào đòn gốc 80. Giữ nguyên ngọc, gây Độc 3,5% HP tối đa trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -71,14 +73,15 @@
           "magnitude_pm": 35,
           "remaining_turns": 2
         }
-      }
+      },
+      "owner_pet_id": "sylvathorn"
     },
     {
       "id": "siphon_fang",
       "name": "Hấp Tinh Đoạt Nộ",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Cổ Mộc Thánh Thú: rút tối đa 35 Mana & 45 Nộ đối thủ, không mất lượt.",
+      "description": "Thẻ Ultimate của Verdantix: rút tối đa 35 Mana & 45 Nộ đối thủ, không mất lượt.",
       "cost": {
         "mana": 15,
         "rage": 0,
@@ -91,14 +94,15 @@
         "mana_limit": 35,
         "rage_limit": 45,
         "transfer_pm": 900
-      }
+      },
+      "owner_pet_id": "verdantix"
     },
     {
       "id": "tide_sanctuary",
-      "name": "Thủy Linh Hộ Giới",
+      "name": "Lưu Ly Hồi Giáp",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Thương Hải Giao: cộng +55 Khiên và tái tạo Khiên mỗi lượt, không mất lượt.",
+      "description": "Nhận 55 Khiên và giữ lượt. Hồi 9,5% Khiên tối đa mỗi lượt trong 2 lượt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -114,14 +118,15 @@
           "magnitude_pm": 95,
           "remaining_turns": 2
         }
-      }
+      },
+      "owner_pet_id": "tidecrest"
     },
     {
       "id": "prism_shift",
       "name": "Thâm Uyên Hoán Hải",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Huyền Hải Long Thần: chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành và kích hoạt cascade.",
+      "description": "Thẻ Ultimate của Abysslume: chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành và kích hoạt cascade.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -133,14 +138,15 @@
         "type": "gem_transform",
         "from_gem": "shield",
         "to_gem": "elemental"
-      }
+      },
+      "owner_pet_id": "abysslume"
     },
     {
       "id": "ember_lance",
       "name": "Hỏa Thương Xuyên Giáp",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Viêm Vương Sư: phóng thương lửa và gây Thiêu Đốt 35‰.",
+      "description": "Thẻ Ultimate của Pyremane: phóng thương lửa và gây Thiêu Đốt 35‰.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -157,14 +163,15 @@
           "magnitude_pm": 35,
           "remaining_turns": 2
         }
-      }
+      },
+      "owner_pet_id": "pyremane"
     },
     {
       "id": "crimson_nova",
       "name": "Bộc Phá Nguyên Tố",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Thái Dương Hỏa Đế: kích nổ toàn bộ ngọc Ngũ Hành và Thiêu Đốt.",
+      "description": "Thẻ Ultimate của Solpyreon: kích nổ toàn bộ ngọc Ngũ Hành và Thiêu Đốt.",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -181,14 +188,15 @@
           "magnitude_pm": 32,
           "remaining_turns": 2
         }
-      }
+      },
+      "owner_pet_id": "solpyreon"
     },
     {
       "id": "bastion_fortify",
       "name": "Thổ Bích Kiên Thành",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Nham Thạch Cự Thú: cộng +100 Khiên và tăng 26% Thủ trong 2 lượt.",
+      "description": "Thẻ Ultimate của Terraguard: cộng +100 Khiên và tăng 26% Thủ trong 2 lượt.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -204,14 +212,15 @@
           "magnitude_pm": 260,
           "remaining_turns": 2
         }
-      }
+      },
+      "owner_pet_id": "terraguard"
     },
     {
       "id": "terra_cataclysm",
       "name": "Bát Phương Địa Chấn",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Đại Địa Thần Tượng: nện chấn động Thổ hệ mạnh và tăng 28% Thủ.",
+      "description": "Thẻ Ultimate của Titancrag: nện chấn động Thổ hệ mạnh và tăng 28% Thủ.",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -228,7 +237,8 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "owner_pet_id": "titancrag"
     }
   ]
 }

@@ -1,7 +1,6 @@
 import { Pool } from 'pg';
-import { readConfig } from './shared/config/environment';
+import { readConfig,createRedisAdapter,readRedisConfig } from './shared/config/environment';
 import { createApp } from './app';
-import { createRedisAdapter, readRedisConfig } from './shared/config/redis';
 import { RuntimeLifecycle } from './features/operations/modules/lifecycle/application/runtime-lifecycle';
 async function main() {
   const config = readConfig();

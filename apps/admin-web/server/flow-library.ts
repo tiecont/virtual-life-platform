@@ -1,3 +1,4 @@
+import { readInBatches } from './local-read';
 import { createHash, randomUUID } from 'node:crypto';
 import { link, mkdir, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -41,7 +42,7 @@ const source = z.object({
   url: z.string().url().max(400).refine((raw) => {
     const url = new URL(raw);
     return url.protocol === 'https:' && !url.username && !url.password &&
-      ((url.hostname === 'flow.google.com' && url.pathname.startsWith('/project/')) ||
+      ((url.hostname === 'flow.google.com' && /^\/(?:u\/\d+\/)?project\//.test(url.pathname)) ||
        (url.hostname === 'labs.google' && url.pathname.includes('/tools/flow/project/')));
   }, 'Nhập liên kết project hoặc ảnh Google Flow.'),
   prompt: z.string().trim().max(12_000),
@@ -179,12 +180,16 @@ export async function listFlowAssets(root: string, env = process.env) {
   const entries = (await optional(readdir(base, { withFileTypes: true }))) ?? [];
   const assets: FlowAssetRow[] = [];
   const petForms = new Map<string, Set<string>>();
-  for (const entry of entries) {
-    if (!entry.isDirectory() || !digest.safeParse(entry.name).success) continue;
+  const rows = await readInBatches(entries, 16, async entry => {
+    if (!entry.isDirectory() || !digest.safeParse(entry.name).success) return;
     const asset = await readFlowAsset(root, entry.name);
+    if (!asset) return;
+    const receipt = target && await optional(readFile(receiptPath(root, asset, target)));
+    return { ...asset, storageSynced: Boolean(receipt) };
+  });
+  for (const asset of rows) {
     if (asset) {
-      const receipt = target && await optional(readFile(receiptPath(root, asset, target)));
-      assets.push({ ...asset, storageSynced: Boolean(receipt) });
+      assets.push(asset);
       const { petName, form } = asset.classification;
       if (petName) {
         const forms = petForms.get(petName) ?? new Set<string>();

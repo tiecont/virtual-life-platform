@@ -67,13 +67,15 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
     expect(isStageUnlocked(profile, getStage('r1_s3'))).toBe(false)
 
     const step1 = nextEvolutionTarget('pyreclaw')
-    expect(step1?.target.id).toBe('pyremane')
+    expect(step1?.target.id).toBe('pyreclaw_2')
     expect(step1?.recipe.min_pet_level).toBe(10)
 
-    const step2 = nextEvolutionTarget('pyremane')
-    expect(step2?.target.id).toBe('solpyreon')
+    const step2 = nextEvolutionTarget('pyreclaw_2')
+    expect(step2?.target.id).toBe('pyreclaw_3')
     expect(step2?.recipe.min_pet_level).toBe(20)
 
+    expect(nextEvolutionTarget('pyreclaw_3')).toBeNull()
+    expect(nextEvolutionTarget('pyremane')).toBeNull()
     expect(nextEvolutionTarget('solpyreon')).toBeNull()
   })
 
@@ -95,7 +97,8 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
     expect(summary).toContain('+45 EXP')
     expect(summary).toContain('Mộc')
     expect(summary).toContain('+1 Tinh cầu C1')
-    expect(summary).toContain('Mộc Linh Nha')
+    expect(summary).toContain('Sylvabud')
+    expect(summary).toContain(getStage('r1_s2').name)
 
     const orbPetText = formatOrbOutcome({
       orb_tier: 1,
@@ -104,7 +107,7 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
       beri_spent: 100,
       reward: { kind: 'pet', grant: { kind: 'unlocked_new', pet_id: 'ferrokit' } },
     })
-    expect(orbPetText).toContain('Kim Linh Miêu')
+    expect(orbPetText).toContain('Ferrokit')
 
     const orbDupText = formatOrbOutcome({
       orb_tier: 2,

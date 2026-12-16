@@ -1,3 +1,4 @@
+export * from './performance';
 export * from './schema';
 export * from './physics';
 export * from './flow-prompts';

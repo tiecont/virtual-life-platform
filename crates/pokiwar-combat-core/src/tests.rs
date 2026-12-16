@@ -733,6 +733,7 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
     let make_cards = |strike_id: &str, self_status: StatusInstance| {
         [
             LoadoutCard {
+                owner_pet_id: None,
                 id: strike_id.into(),
                 name: "Kim Phong Sắc Kiếm".into(),
                 cost: Cost {
@@ -753,6 +754,7 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                 },
             },
             LoadoutCard {
+                owner_pet_id: None,
                 id: "bastion_fortify".into(),
                 name: "Thổ Bích Kiên Thành".into(),
                 cost: Cost {
@@ -772,6 +774,7 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                 },
             },
             LoadoutCard {
+                owner_pet_id: None,
                 id: "siphon_fang".into(),
                 name: "Hấp Tinh Đoạt Nộ".into(),
                 cost: Cost {
@@ -788,6 +791,7 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                 },
             },
             LoadoutCard {
+                owner_pet_id: None,
                 id: "prism_shift".into(),
                 name: "Chuyển Hóa Ngũ Hành".into(),
                 cost: Cost {
@@ -862,12 +866,26 @@ fn second_actor_receives_clamped_starting_compensation() {
     assert_eq!(overridden.pets[1].shield, 0);
 }
 
+#[test]
+fn exclusive_ultimate_requires_the_matching_pet() {
+    let mut config = four_layer_fixture();
+    assert!(config.validate().is_ok());
+    for wrong in [None, Some(config.pets[0].id.clone())] {
+        config.side_ultimate_cards.as_mut().unwrap()[1]
+            .as_mut()
+            .unwrap()
+            .owner_pet_id = wrong;
+        assert!(config.validate().is_err());
+    }
+}
+
 fn four_layer_fixture() -> CombatConfig {
     let mut config = fixture();
     config.second_actor_bonus_rage = 15;
     config.side_ultimate_cards = Some([
         None,
         Some(LoadoutCard {
+            owner_pet_id: Some(config.pets[1].id.clone()),
             id: "tide_ult".into(),
             name: "Thủy Linh Hộ Giới".into(),
             cost: Cost {
@@ -1004,6 +1022,95 @@ fn four_layer_combat_restricts_ultimate_cards_to_slot_zero_and_supports_rage_ski
     .unwrap();
     assert!(ult_turn.next_state.pets[1].shield >= 90);
     assert_eq!(ult_turn.next_state.active_side, Side::Player);
+}
+
+#[test]
+fn automatic_rage_follows_cascades_without_stealing_the_turn() {
+    let mut config = four_layer_fixture();
+    config.auto_rage = true;
+    for side in [Side::Player, Side::Opponent] {
+        let mut state = start(15, &config);
+        state.active_side = side;
+        state.pets[side.index()].rage = 99;
+        assert_eq!(
+            apply_action(&state, &config, CombatAction::UseRageSkill { actor: side }),
+            Err(CombatError::AutomaticRage)
+        );
+        let mut triggered = false;
+        for (from, to) in state.board.legal_moves() {
+            let action = CombatAction::Swap {
+                actor: side,
+                from,
+                to,
+            };
+            let result = apply_action(&state, &config, action).unwrap();
+            let mut legacy = config.clone();
+            legacy.auto_rage = false;
+            let manual = apply_action(&state, &legacy, action).unwrap();
+            let count = result.events.iter().filter(|e| matches!(e.event, BattleEvent::RageSkillTriggered { actor, .. } if actor == side)).count();
+            assert_eq!(
+                count,
+                usize::from(manual.next_state.pets[side.index()].rage == 100)
+            );
+            assert_eq!(result.next_state.active_side, manual.next_state.active_side);
+            assert_eq!(result.next_state.turn_number, manual.next_state.turn_number);
+            if count == 1 {
+                triggered = true;
+                assert_eq!(result.next_state.pets[side.index()].rage, 0);
+            }
+        }
+        assert!(triggered);
+    }
+}
+
+#[test]
+fn auto_rage_does_not_chain_after_knockout_or_consume_an_extra_turn() {
+    let mut config = four_layer_fixture();
+    config.auto_rage = true;
+    let mut state = start(44, &config);
+    state.board = sword_board(&[0, 1, 3, 10]);
+    state.pets[0].rage = 100;
+    let bonus = swap(&state, &config, 2, 10);
+    assert_eq!(bonus.next_state.active_side, Side::Player);
+    assert_eq!(bonus.next_state.extra_turn_streak, 1);
+    assert_eq!(bonus.next_state.pets[0].rage, 0);
+    assert_eq!(
+        bonus
+            .events
+            .iter()
+            .filter(|e| matches!(e.event, BattleEvent::RageSkillTriggered { .. }))
+            .count(),
+        1
+    );
+    state.pets[1].hp = 1;
+    state.pets[1].shield = 0;
+    let ko = swap(&state, &config, 2, 10);
+    assert!(matches!(ko.next_state.phase, MatchPhase::Ended { .. }));
+    assert!(
+        !ko.events
+            .iter()
+            .any(|e| matches!(e.event, BattleEvent::RageSkillTriggered { .. }))
+    );
+}
+
+#[test]
+fn full_rage_at_turn_start_casts_before_the_next_input() {
+    let mut config = four_layer_fixture();
+    config.auto_rage = true;
+    config.second_actor_bonus_rage = config.pets[1].max_rage;
+    let mut state = start(44, &config);
+    state.board = sword_board(&[0, 1, 10]);
+    let result = swap(&state, &config, 2, 10);
+    assert_eq!(result.next_state.active_side, Side::Opponent);
+    assert_eq!(result.next_state.turn_number, 2);
+    assert_eq!(result.next_state.pets[1].rage, 0);
+    assert!(result.events.iter().any(|e| matches!(
+        e.event,
+        BattleEvent::RageSkillTriggered {
+            actor: Side::Opponent,
+            ..
+        }
+    )));
 }
 
 #[test]
@@ -1154,6 +1261,7 @@ fn passives_apply_at_turn_start_and_during_attacks() {
     // Mutual exclusion of side_loadouts & side_ultimate_cards fails validation.
     combat_config.side_loadouts = Some([
         std::array::from_fn(|_| LoadoutCard {
+            owner_pet_id: None,
             id: "x".into(),
             name: "x".into(),
             cost: Cost::default(),
@@ -1165,6 +1273,7 @@ fn passives_apply_at_turn_start_and_during_attacks() {
             },
         }),
         std::array::from_fn(|_| LoadoutCard {
+            owner_pet_id: None,
             id: "x".into(),
             name: "x".into(),
             cost: Cost::default(),

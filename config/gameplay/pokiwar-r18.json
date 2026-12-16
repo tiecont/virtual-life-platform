@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "player": "sylvathorn",
+    "opponent": "tidecrest",
+    "starter": "pyreclaw"
+  },
+  "board": "crystal_r18",
+  "frames": {
+    "earth": "card_frame_earth",
+    "metal": null,
+    "wood": null,
+    "water": null,
+    "fire": null
+  },
+  "pets": [
+    "sylvathorn",
+    "tidecrest",
+    "fire_hac_viem_dao_02",
+    "fire_hac_viem_dao_03",
+    "earth_thach_long_03",
+    "earth_thach_long_01",
+    "earth_thach_long_02",
+    "fire_hac_viem_dao_01"
+  ],
+  "colors": {
+    "fire": "#ff966a",
+    "water": "#6de5f4",
+    "metal": "#e3d4ad",
+    "wood": "#99e382",
+    "earth": "#e8b873"
+  }
+}

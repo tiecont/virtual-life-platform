@@ -8,6 +8,22 @@ use crate::{
     model::OrbRewardOutcome, open_capture_orb, record_stage_victory,
 };
 
+#[test]
+fn starter_and_capture_pools_exclude_advanced_forms() {
+    let catalog = load_live_catalog();
+    for pet in &catalog.pets {
+        let starter = PlayerProfile::new_starter(&catalog, &pet.id);
+        assert_eq!(starter.is_ok(), pet.form == Some(1));
+        assert_eq!(
+            catalog
+                .pets_for_tier(pet.tier)
+                .iter()
+                .any(|p| p.id == pet.id),
+            pet.form.is_none_or(|n| n == 1)
+        );
+    }
+}
+
 fn load_live_catalog() -> ProgressionCatalog {
     ProgressionCatalog::load_from_dir(&default_catalog_dir())
         .expect("live pokiwar catalog must load and validate")
@@ -16,7 +32,7 @@ fn load_live_catalog() -> ProgressionCatalog {
 #[test]
 fn live_catalog_loads_cleanly_and_scales_stats() {
     let catalog = load_live_catalog();
-    assert_eq!(catalog.pets.len(), 15);
+    assert_eq!(catalog.pets.len(), 31);
     assert_eq!(catalog.regions.len(), 3);
     assert_eq!(catalog.stages.len(), 18);
     assert_eq!(catalog.progression.levels.len(), 30);
@@ -83,7 +99,7 @@ fn corrupted_catalogs_fail_closed() {
         other => panic!("expected CatalogInvalid, got {other:?}"),
     }
 
-    // 3. Missing s->mega evolution recipe.
+    // 3. Missing form 2->3 evolution recipe.
     let mut missing_recipe: serde_json::Value = serde_json::from_str(&progression_raw).unwrap();
     missing_recipe["evolutions"].as_array_mut().unwrap().pop();
     let err = ProgressionCatalog::load_from_json_strs(
@@ -255,8 +271,11 @@ fn level_up_is_atomic_on_error_and_advances_cleanly() {
 }
 
 #[test]
-fn evolve_pet_transitions_basic_to_s_to_mega_atomically() {
+fn evolve_pet_transitions_common_forms_atomically() {
     let catalog = load_live_catalog();
+    for fixed in ["pyremane", "solpyreon", "tidecrest", "sylvathorn"] {
+        assert!(catalog.next_evolution_pet(fixed).is_none());
+    }
     let mut profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
 
     // Too low level (Lv 1 < 10) -> atomic error.
@@ -281,38 +300,38 @@ fn evolve_pet_transitions_basic_to_s_to_mega_atomically() {
     ));
     assert_eq!(profile, snap);
 
-    // Supply exact resources for both basic->s and s->mega (25+60 fire stones, 10+30 essence, 3+12 soul, 15+35 shards, 2500+10000 beri).
+    // Supply exact resources for both form 1->2 and form 2->3 (25+60 fire stones, 10+30 essence, 3+12 soul, 15+35 shards, 2500+10000 beri).
     profile.element_stones.add(Element::Fire, 85);
     profile.spirit_essence = 40;
     profile.guardian_soul = 15;
     profile.pet_shards.insert("pyre_line".to_string(), 50);
     profile.beri = 12_500;
 
-    let evo_s = evolve_pet(&catalog, &mut profile, "pyreclaw").unwrap();
-    assert_eq!(evo_s.from_pet_id, "pyreclaw");
-    assert_eq!(evo_s.to_pet_id, "pyremane");
-    assert_eq!(evo_s.from_tier, PetTier::Basic);
-    assert_eq!(evo_s.to_tier, PetTier::S);
-    assert_eq!(evo_s.level_preserved, 10);
+    let evo_second = evolve_pet(&catalog, &mut profile, "pyreclaw").unwrap();
+    assert_eq!(evo_second.from_pet_id, "pyreclaw");
+    assert_eq!(evo_second.to_pet_id, "pyreclaw_2");
+    assert_eq!(evo_second.from_tier, PetTier::Basic);
+    assert_eq!(evo_second.to_tier, PetTier::Basic);
+    assert_eq!(evo_second.level_preserved, 10);
     assert!(!profile.owned_pets.contains_key("pyreclaw"));
-    assert_eq!(profile.owned_pets["pyremane"].exp, 77);
-    assert_eq!(profile.active_pet_id.as_deref(), Some("pyremane"));
+    assert_eq!(profile.owned_pets["pyreclaw_2"].exp, 77);
+    assert_eq!(profile.active_pet_id.as_deref(), Some("pyreclaw_2"));
 
-    // Raise to Lv 20 and evolve s -> mega.
-    profile.owned_pets.get_mut("pyremane").unwrap().level = 20;
-    let evo_mega = evolve_pet(&catalog, &mut profile, "pyremane").unwrap();
-    assert_eq!(evo_mega.to_pet_id, "solpyreon");
-    assert_eq!(evo_mega.to_tier, PetTier::Mega);
-    assert_eq!(profile.active_pet_id.as_deref(), Some("solpyreon"));
+    // Raise to Lv 20 and evolve form 2 -> 3.
+    profile.owned_pets.get_mut("pyreclaw_2").unwrap().level = 20;
+    let evo_third = evolve_pet(&catalog, &mut profile, "pyreclaw_2").unwrap();
+    assert_eq!(evo_third.to_pet_id, "pyreclaw_3");
+    assert_eq!(evo_third.to_tier, PetTier::Basic);
+    assert_eq!(profile.active_pet_id.as_deref(), Some("pyreclaw_3"));
     assert_eq!(profile.beri, 0);
     assert_eq!(profile.spirit_essence, 0);
     assert_eq!(profile.guardian_soul, 0);
     assert_eq!(profile.element_stone_count(Element::Fire), 0);
     assert_eq!(profile.shard_count("pyre_line"), 0);
 
-    // Mega cannot evolve further.
+    // The third form cannot evolve further.
     assert!(matches!(
-        evolve_pet(&catalog, &mut profile, "solpyreon"),
+        evolve_pet(&catalog, &mut profile, "pyreclaw_3"),
         Err(ProgressionError::CannotEvolve { .. })
     ));
 }

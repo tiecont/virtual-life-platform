@@ -6,21 +6,21 @@
       "order": 1,
       "name": "Đảo Ngũ Hành Khởi Nguyên",
       "recommended_tier": "basic",
-      "description": "Vùng đất sơ khai quy tụ 5 Pet Ngũ Hành bậc Cơ Bản và thử thách Boss Viêm Vương Sư."
+      "description": "Vùng đất sơ khai quy tụ 5 Pet Ngũ Hành bậc Cơ Bản và thử thách Boss Pyremane."
     },
     {
       "id": "region_2",
       "order": 2,
       "name": "Thung Lũng Huyền Tinh",
       "recommended_tier": "s",
-      "description": "Chiến trường dành cho đội hình bậc S thu thập Linh Thể, Hồn Hộ Vệ và đối đầu Huyền Hải Long Thần."
+      "description": "Chiến trường dành cho đội hình bậc S thu thập Linh Thể, Hồn Hộ Vệ và đối đầu Abysslume."
     },
     {
       "id": "region_3",
       "order": 3,
       "name": "Đỉnh Thần Vực Ngũ Hành",
       "recommended_tier": "mega",
-      "description": "Đỉnh cao PvE sơ khởi quy tụ 5 Pet Mega cùng Boss Chí Tôn Thái Dương Hỏa Đế."
+      "description": "Đỉnh cao PvE sơ khởi quy tụ 5 Pet Mega cùng Boss Chí Tôn Solpyreon."
     }
   ],
   "stages": [
@@ -128,7 +128,7 @@
       "id": "r1_boss",
       "region_id": "region_1",
       "order": 6,
-      "name": "Boss: Đền Viêm Vương Sư",
+      "name": "Boss: Đền Pyremane",
       "stage_kind": "boss",
       "enemy_pet_id": "pyremane",
       "enemy_level": 12,
@@ -368,7 +368,7 @@
       "id": "r3_boss",
       "region_id": "region_3",
       "order": 6,
-      "name": "Boss: Chí Tôn Thái Dương Hỏa Đế",
+      "name": "Boss: Chí Tôn Solpyreon",
       "stage_kind": "boss",
       "enemy_pet_id": "solpyreon",
       "enemy_level": 30,

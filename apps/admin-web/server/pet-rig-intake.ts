@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
-  RIG_JSON_PATH, rigIntakeKey, validRigAssetRef, validatePetLayerRig,
+  checkMotionSources, RIG_JSON_PATH, rigIntakeKey, validRigAssetRef, validatePetLayerRig,
   type RigAssetRef, type RigDraftBundle, type RigIntakeRefs, type RigRole,
 } from '@aetheria/pet-layer-rig';
 
@@ -42,6 +42,9 @@ export async function stagePetRig(
   const images = checked.rig.layers.map(({ role, file }) => ({
     role, file, bytes: readPart(parts[role], checked.rig.width, checked.rig.height, role),
   }));
+  checkMotionSources(checked.rig.performance, Object.fromEntries(images.map(image => [image.role, hash(image.bytes)])));
+  const descriptor = Buffer.from(JSON.stringify(checked.rig, null, 2) + '\n');
+  if (descriptor.length > 4 * 1024 * 1024) throw new Error('Cấu hình chuyển động vượt 4 MiB');
   async function stage(filename: string, bytes: Buffer, type: string): Promise<RigAssetRef> {
     const sha256 = hash(bytes);
     const r2_key = rigIntakeKey(petKey, sha256, filename);
@@ -54,7 +57,7 @@ export async function stagePetRig(
 
   const refs: RigIntakeRefs['parts'] = {};
   for (const { role, file, bytes } of images) refs[role] = await stage(file, bytes, 'image/png');
-  const config = await stage(RIG_JSON_PATH, Buffer.from(JSON.stringify(checked.rig, null, 2) + '\n'), 'application/json');
+  const config = await stage(RIG_JSON_PATH, descriptor, 'application/json');
   return { config, parts: refs };
 }
 
@@ -75,5 +78,6 @@ export async function readCachedPetRig(repoRoot: string, petKey: string, value: 
     const image = await read(refs.parts?.[role], file);
     parts[role] = PNG_PREFIX + image.toString('base64');
   }
+  checkMotionSources(checked.rig.performance, Object.fromEntries(checked.rig.layers.map(({ role }) => [role, refs.parts?.[role]?.sha256])));
   return { rig: checked.rig, parts };
 }

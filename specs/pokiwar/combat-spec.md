@@ -75,7 +75,7 @@ pub enum GemKind {
     Sword     = 0, // Kiếm: sát thương vật lý (không áp dụng khắc chế Ngũ Hành)
     Shield    = 1, // Khiên: cộng giáp hấp thụ sát thương
     Mana      = 2, // Mana: tích lũy năng lượng kích hoạt Thẻ Bài
-    Rage      = 3, // Nộ: tích lũy điểm Nộ cho Thẻ Bài mạnh / Tuyệt kỹ
+    Rage      = 3, // Tích Nộ để tự phát đòn khi đầy thanh
     Elemental = 4, // Ngũ Hành: mang hệ của Pet đang hành động -> cộng Elemental Charge + gây sát thương hệ
 }
 ```
@@ -140,7 +140,8 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
    - `combo_index = wave` (wave 1 là `combo_index = 1`).
    - Hệ số combo: `combo_mult_pm = (1000 + (wave - 1) * 150).min(2000)` (Wave 1: `1.00×`, Wave 2: `1.15×`, Wave 3: `1.30×`, ..., trần `2.00×`).
 2. **Nổ ngọc (`MatchCleared`)**: Xóa các ô đã ăn khỏi bàn cờ (`board[cell] = None`).
-3. **Tích lũy tài nguyên & bay hạt (`EnergyOrbsLaunched` → `ResourceUpdated`)**:
+3. **Tích lũy tài nguyên (`EnergyOrbsLaunched` → `ResourceUpdated`)**
+   - Web phát phản ứng của Pet khi từng cụm bắt đầu tan ở `MatchCleared`, kể cả Kiếm và Hệ. Giữ sự kiện `EnergyOrbsLaunched` cho replay. HUD nhận số liệu từ `ResourceUpdated` và không đợi hạt bay.
    - Cộng dồn `Shield`, `Mana`, `Rage`, `ElementalCharge` (có áp dụng `shape_mult_pm` cho Shield theo tỉ lệ `1000 + (shape_mult_pm - 1000)/2`, và bonus Mana/Nộ của `Line5`/`ShapeL`/`ShapeT`), cập nhật vào `PetState` (chặn trần `max_*`).
 4. **Thực thi đòn đánh từ ngọc công (`Sword` & `Elemental`)**:
    - Nếu làn sóng có tổng sát thương `Sword` hoặc `Elemental` $> 0$: gộp từng loại đòn theo wave, xử lý Kiếm trước và Ngũ Hành sau. Tính và cộng sát thương thô từng cụm với hệ số riêng, rồi giảm trừ theo Thủ/Khiên cho từng loại đòn. Mỗi đòn phát `PetActionStarted` rồi `DamageImpact`.
@@ -181,7 +182,7 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
 - **Đầu lượt (`TurnStarted`)**: Giảm `cooldown` của thẻ bài đang hồi của `active_side` đi 1 (tối thiểu 0); áp dụng **Kỹ năng Bị động đầu lượt** (`TurnStartShield` / `TurnStartResource` kèm sự kiện `PassiveTriggered`); sau đó tick các trạng thái đầu lượt.
 - **Chuẩn 4 lớp kỹ năng Pokiwar (`side_ultimate_cards` + `side_rage_skills` + `side_passives`):**
   1. **Đánh thường (`Swap`):** Ăn ngọc `Sword` / `Elemental` trên bàn 8×8.
-  2. **Đánh Nộ (`UseRageSkill { actor }`):** Mọi Pet (kể cả bậc `Basic`) tích đủ `rage >= rage_cost` (`100`) kích hoạt chiêu Nộ riêng; trừ `rage`, phát `RageSkillTriggered`, và thực thi hiệu ứng.
+  2. **Đánh Nộ tự động** áp dụng cho mọi Pet, kể cả `Basic`. Khi đầy thanh và hiệu ứng hợp lệ, engine phát `RageSkillTriggered`, trừ Nộ và thực hiện đòn riêng theo §7.3.
   3. **Bị động (`PassiveEffect`):** Nội tại gắn theo Pet (`TurnStartShield`, `TurnStartResource`, `ElementalMastery`, `DamageMitigation`, `LowHpFury`, `OnElementalHitStatus`), phát `PassiveTriggered` khi kích hoạt sự kiện/hiệu ứng rõ rệt.
   4. **Thẻ Bài Ultimate (`UseCard { actor, slot_index }`):** Chỉ Pet bậc **`S` trở lên** mới có **đúng 1 Thẻ Bài Ultimate** tại `slot_index = 0` (`cost.rage = 0`, tiêu `Mana` / `ElementalCharge`), phát `CardCutInTriggered`. Pet bậc `Basic` có `0` thẻ (`UnknownCard` nếu gọi `UseCard`). *(Cấu hình cũ `side_loadouts` 4 thẻ và `phase1_fixture()` vẫn được giữ tương thích ngược cho fixture GĐ1, nhưng không được phép cấu hình đồng thời với `side_ultimate_cards`.)*
 - **Trong lượt, người chơi có thể chọn**:
@@ -189,7 +190,7 @@ Khi có ít nhất 1 cụm khớp trên bàn cờ, mỗi làn sóng `wave = 1, 2
      - Kiểm tra thẻ tồn tại, `cooldown_remaining == 0`, đủ `mana` / `rage` / `elemental_charge`. Lệnh không hợp lệ trả lỗi và giữ nguyên trạng thái.
      - Trừ tài nguyên, đặt `cooldown_remaining = card.cooldown`, phát `CardCutInTriggered` và thực thi hiệu ứng thẻ.
      - Nếu `card.ends_turn == true`: kết thúc lượt và chuyển sang đối thủ; ngược lại giữ lượt để tiếp tục thao tác.
-  2. `UseRageSkill { actor }`:
+  2. `UseRageSkill { actor }` trả lỗi `AutomaticRage` trong trận catalog. Chỉ cấu hình cũ tắt `auto_rage` mới nhận lệnh này theo các bước sau.
      - Kiểm tra Pet có `rage_skill` (`NoRageSkill`), đủ `rage >= rage_cost` (`InsufficientResources`), và bàn cờ đáp ứng điều kiện hiệu ứng (`CardHasNoEffect`).
      - Trừ `rage`, phát `RageSkillTriggered` và thực thi hiệu ứng; kết thúc lượt nếu `ends_turn == true`.
   3. `Swap { from, to }`:
@@ -271,7 +272,11 @@ Cả 2 Pet trong GĐ1 dùng chung bộ 4 Thẻ Bài chuẩn này:
 
 *Ghi chú về `prism_shift` nếu trên bàn không có viên `Shield` nào*: Lệnh trả lỗi và giữ nguyên tài nguyên, cooldown và bàn cờ.
 
-*Ghi chú chuẩn hóa 4 lớp Pokiwar (`packages/pokiwar-catalog`)*: Catalog chuẩn tách rạch ròi 4 lớp kỹ năng: **15 Bị động (`skills.json`) + 15 Kỹ năng Nộ (`skills.json`) + 10 Thẻ Bài Ultimate duy nhất cho 10 Pet bậc `S`/`Mega` (`cards.json`, `cost.rage = 0`) + 5 Pet `Basic` có `ultimate_card_id = null` (`loadouts.json` `schema_version = 2`)**. Cùng phần bù người đi sau (`second_actor_bonus_mana = 20`, `second_actor_bonus_shield = 110`, `second_actor_bonus_rage = 20`), cấu hình đạt **0 Balance Flags** trên 600 trận mô phỏng. Fixture GĐ1 (`CombatConfig::phase1_fixture()`) vẫn giữ nguyên cấu hình cũ để bảo toàn tương thích ngược.
+### 7.3. Trận dùng catalog hiện hành
+
+Web, PvE và mô phỏng bật `auto_rage`. Engine xét thanh Nộ của bên đang hành động sau toàn bộ chuỗi ngọc hoặc sau hiệu ứng thẻ. Đầu lượt, engine xét lại sau nội tại và trạng thái. Nếu trận còn tiếp tục, Nộ đã đầy và hiệu ứng hợp lệ, engine phát `RageSkillTriggered`, trừ Nộ rồi thực hiện hiệu ứng đã cấu hình. Mỗi lần xét chỉ kích hoạt một lần. Lượt thưởng và quyền giữ lượt do hành động ban đầu quyết định. AI và người chơi không gửi `UseRageSkill`. Cấu hình lịch sử thiếu `auto_rage` giữ hành vi cũ để đọc lại replay.
+
+Dạng thường không có thẻ. Mỗi Pet S trở lên có một thẻ Ultimate riêng tại ô 0. Chỉ Ultimate dùng thẻ dọc có hình. Nộ được báo trên thanh tài nguyên. Việc đếm ngọc, đổi ngọc, gây sát thương hay tạo khiên phụ thuộc vào hiệu ứng đã khai báo cho từng thẻ.
 
 ---
 

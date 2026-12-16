@@ -1,7 +1,9 @@
 import { Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import { PET_ARENA_TIER_SCALE as TIER_SCALE } from '@aetheria/pet-layer-rig'
 import { LayeredPetArt, type LoadedLayerRig } from './layered-pet-art'
+import {studio} from '../studio-config'
 import type { Timing } from '../combat/timing'
+import { GemResponse } from './gem-response'
 import type { Element, Side } from '../combat/wire'
 import type { PetTier, RigArchetype } from '../combat/catalog'
 
@@ -11,6 +13,7 @@ export interface PetVisualSpec {
   id: string
   element: Element
   tier: PetTier
+  speed?: number
   rig_archetype: RigArchetype
 }
 
@@ -54,6 +57,8 @@ export class PetRig {
   state: RigState = 'idle'
   private readonly dir: 1 | -1
   private layered?: LayeredPetArt
+  readonly absorption = new GemResponse()
+  private readonly responsePivot = new Container()
 
   constructor(
     public readonly side: Side,
@@ -61,7 +66,8 @@ export class PetRig {
     textures?: Texture | PetRigTextures,
   ) {
     this.dir = side === 'player' ? 1 : -1
-    this.root.addChild(this.shadow, this.pivot)
+    this.root.addChild(this.shadow, this.responsePivot, this.absorption.light)
+    this.responsePivot.addChild(this.pivot)
     this.pivot.addChild(
       this.aura,
       this.backAuraHolder,
@@ -77,7 +83,11 @@ export class PetRig {
   }
 
   rebuild(spec: PetVisualSpec, textureInput?: Texture | PetRigTextures) {
+    this.absorption.clear()
     this.spec = spec
+    this.root.position.set(0, 0)
+    this.shadow.position.set(0, 36)
+    this.shadow.alpha = 1
     this.state = 'idle'
     this.root.alpha = 1
     this.root.angle = 0
@@ -106,12 +116,27 @@ export class PetRig {
           : undefined
 
     if (textures?.layered || textures?.sprite) {
+      // Leave room for the whole support polygon, including a landed flyer.
+      const pads = textures.layered?.rig.performance?.pieces.filter(part => part.name.endsWith('Pad')).length ?? 0
+      const radius = pads ? (pads > 2 ? 66 : 55) : spec.rig_archetype === 'flyer' ? 48 : 62
+      const airborne = !pads && textures.layered?.rig.performance?.wingL
       this.shadow
-        .ellipse(0, 44, spec.rig_archetype === 'flyer' ? 48 : 62, 11)
-        .fill({ color: 0x050914, alpha: 0.45 })
-      this.drawTierAura(palette, spec.tier)
+        .ellipse(0, 44, airborne ? 41 : radius, airborne ? 8 : 11)
+        .fill({ color: 0x050914, alpha: airborne ? .3 : pads ? .4 : .62 })
+      if (!textures.layered && !textures.backAura) this.drawTierAura(palette, spec.tier)
       if (textures.layered) {
-        this.layered = new LayeredPetArt(textures.layered.rig, textures.layered.textures)
+        this.layered = new LayeredPetArt(textures.layered.rig, textures.layered.textures, textures.layered.bodySha256)
+        if (pads || textures.layered.rig.performance?.sole != null) {
+          // The projected ankle markers share the atlas coordinate frame.
+          // Align the mean sole with the ring once, never chase a foot mid-flight.
+          const motion = this.layered.performance!.data
+          const rest = motion.clips.idle.frames[0]
+          const heel = motion.pieces.reduce((sum, part, i) =>
+            sum + (part.name.endsWith('Pad') ? rest[6*i+6] : 0), 0) / (pads || 1)
+          const root = this.layered.root
+          const ground = 80 / (this.pivot.scale.y * this.spriteHolder.scale.y)
+          root.y = ground - ((motion.sole ?? heel + 38) + this.layered.performance!.root.y) * root.scale.y
+        }
         this.spriteHolder.addChild(this.layered.root)
         return
       }
@@ -356,13 +381,48 @@ export class PetRig {
       .stroke({ color: palette.bright, alpha: 0.7, width: 1.3 })
   }
 
+  get performance() { return this.layered?.performance }
+  get skeleton() { return this.performance ?? this.layered?.joints }
+
+  setEffects(enabled: boolean) {
+    if (this.layered) this.layered.effects = enabled
+    this.aura.visible = this.backAuraHolder.visible = enabled
+  }
+
+  // Flight is authored on the spine inside the Blender rig. Project its
+  // centre to the floor even when the combat slot itself has not moved.
+  trackFlightShadow() {
+    const motion = this.performance
+    if (!motion?.data.wingL) return
+    const centre = motion.joint(this.root, 'body')
+    if (!centre) return
+    const height = Math.max(0, Math.min(1, (this.shadow.y - 36 - centre.y) / 156))
+    this.shadow.x = centre.x
+    this.shadow.alpha = 1 - .52 * height
+    this.shadow.scale.x = 1 - .38 * height
+  }
+
+  fixedIdleRate?:number
   updateIdle(nowMs: number, idle: Timing['pet_idle']) {
-    this.layered?.update(nowMs)
-    if (this.state !== 'idle') return
+    this.absorption.advance(nowMs)
+    if (this.performance) this.performance.absorption = this.absorption
+    const rate=this.fixedIdleRate??studio.profiles[this.spec.id]?.idle??1
+    this.layered?.update(nowMs,rate)
+    nowMs*=rate
+    this.absorption.paint(this.responsePivot, this.performance, this.spec, this.dir, this.aura.visible)
+    this.trackFlightShadow()
+    if (this.state !== 'idle' || this.skeleton) return
     const phaseOffset = this.side === 'player' ? 0 : 1.35
     const breathWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.breath_cycle_ms) + phaseOffset)
     const floatWave = Math.sin((nowMs * Math.PI * 2) / Math.max(1, idle.float_cycle_ms) + phaseOffset)
     const baseScale = TIER_SCALE[this.spec.tier]
+
+    if (this.layered) {
+      this.pivot.scale.set(this.dir * baseScale, baseScale)
+      this.pivot.y = this.spec.rig_archetype === 'flyer' ? floatWave * idle.float_amplitude_px - 10 : -3 * breathWave
+      this.pivot.angle = this.dir * .95 * floatWave
+      return
+    }
 
     if (this.spec.rig_archetype === 'flyer') {
       const hover = floatWave * Math.max(5, idle.float_amplitude_px * 1.45) - 10
@@ -391,10 +451,44 @@ export class PetRig {
 
   applyPose(state: RigState, q: number) {
     this.state = state
-    this.layered?.setPose(state)
+    this.layered?.setPose(state, q)
+    // Position and angle come from the same windup / release clock.
     const baseScale = TIER_SCALE[this.spec.tier]
     const flyer = this.spec.rig_archetype === 'flyer'
 
+    // The articulated layers already animate independently. Keep the body rigid
+    // and drive the weight transfer from its pivot, mirrored for the far side.
+    if (this.performance || (this.skeleton && state !== 'faint')) {
+      this.pivot.angle = this.pivot.y = 0
+      this.pivot.scale.set(this.dir * baseScale, baseScale)
+      return
+    }
+    if (this.layered && state !== 'idle') {
+      const arc = Math.sin(q * Math.PI)
+      this.pivot.scale.set(this.dir * baseScale, baseScale)
+      switch (state) {
+        case 'attack':
+        case 'cast': {
+          const attack = state === 'attack'
+          const release = Math.max(0, Math.min(1, (q - (attack ? .51 : .39)) / (attack ? .48 : .39)))
+          const load = Math.min(1, q / .3)
+          const swing = release * release * (3 - 2 * release)
+          this.pivot.angle = this.dir * (-13 * load + (attack ? 32 : 23) * swing)
+          this.pivot.y = 6 * load * (1 - swing) - 6 * arc * swing
+          break
+        }
+        case 'hit':
+          this.pivot.angle = -this.dir * 17 * Math.sin(Math.PI * Math.pow(q, .66)) * (1 - q * .65)
+          this.pivot.y = -15 * Math.sin(Math.PI * Math.pow(q, .7))
+          break
+        case 'faint':
+          this.pivot.angle = -this.dir * 27 * q
+          this.pivot.y = 24 * q
+          this.root.alpha = 1 - .8 * q
+          break
+      }
+      return
+    }
     switch (state) {
       case 'idle':
         this.pivot.position.set(0, 0)
@@ -456,6 +550,15 @@ export class PetRig {
     }
   }
 
+  // Release secondary joints before the root finishes the landing.
+  releasePose(q: number) {
+    if (this.skeleton) {
+      this.skeleton.returnToStance(q)
+      return
+    }
+    if (q > .5) this.layered?.setPose('idle')
+  }
+
   resetAfterTurn() {
     if (this.state === 'faint') return
     this.state = 'idle'
@@ -463,6 +566,9 @@ export class PetRig {
     this.backAuraHolder.scale.set(1)
     this.root.alpha = 1
     this.root.angle = 0
+    this.shadow.y = 36
+    this.shadow.scale.set(1)
     this.applyPose('idle', 0)
+    this.trackFlightShadow()
   }
 }
