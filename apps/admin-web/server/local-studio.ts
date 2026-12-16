@@ -1,3 +1,4 @@
+import { readInBatches } from './local-read';
 import { createHash, createHmac } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -267,8 +268,8 @@ export async function scanLocalOverview(
     if(petsOnly && assetType!=='pet')continue;
     const typeDir = path.join(repoRoot, 'assets', 'intake', assetType);
     const entries = await readdir(typeDir, { withFileTypes: true }).catch(() => []);
-    for (const entry of entries) {
-      if (!entry.isDirectory() || !ASSET_KEY_PATTERN.test(entry.name)) continue;
+    await readInBatches(entries, 4, async entry => {
+      if (!entry.isDirectory() || !ASSET_KEY_PATTERN.test(entry.name)) return;
       const assetKey = entry.name;
       const intakeDir = path.join(typeDir, assetKey);
       const runtimeDir = path.join(repoRoot, 'assets', 'runtime', assetType, assetKey);
@@ -326,7 +327,7 @@ export async function scanLocalOverview(
         blueprint,
         asset_config: assetConfig,
       });
-    }
+    });
   }
 
   assets.sort((a, b) => a.asset_type.localeCompare(b.asset_type) || a.asset_key.localeCompare(b.asset_key));

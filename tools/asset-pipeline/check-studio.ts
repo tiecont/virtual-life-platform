@@ -422,6 +422,20 @@ async function test() {
             }
           }
           console.log('portal ms', path || 'overview', Date.now() - t0);
+          if (path === '/assets/flow-library' && process.argv.includes('--profile')) {
+            const stats = await page.evaluate(() => {
+              const images = performance.getEntriesByType('resource').filter(
+                (r): r is PerformanceResourceTiming => r instanceof PerformanceResourceTiming
+                  && r.initiatorType === 'img' && r.name.includes('/api/admin/assets/flow-library/'),
+              );
+              return {
+                count: images.length,
+                bytes: images.reduce((total, r) => total + r.encodedBodySize, 0),
+                previews: images.filter((r) => new URL(r.name).searchParams.get('size') === 'preview').length,
+              };
+            });
+            console.log('Flow loaded', stats);
+          }
           const tag = 'artifacts/admin' + path.replaceAll('/', '-');
           await page.screenshot({ path: tag + '.png' });
           await page.setViewportSize({ width: 390, height: 840 });

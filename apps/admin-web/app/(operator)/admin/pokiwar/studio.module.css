@@ -204,7 +204,10 @@
 .effects select {
   flex: 1;
 }
-.list {
+.surface fieldset.list {
+  display: block;
+  min-width: 0;
+  min-height: 0;
   overflow: auto;
   margin: 0 -6px;
   scrollbar-width: thin;

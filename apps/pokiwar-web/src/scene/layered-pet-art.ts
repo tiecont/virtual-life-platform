@@ -35,6 +35,7 @@ export async function loadLayerRigTextures(
 export class LayeredPetArt {
   readonly root = new Container({ label: 'pet-layer-rig', sortableChildren: true })
   private readonly sprites = new Map<RigRole, Sprite>()
+  private readonly paintedLayers: PetLayerRig['layers']
   private tailMask?: Graphics
   private physics = createPetRigPhysics()
   private lastFrame?: number
@@ -55,7 +56,10 @@ export class LayeredPetArt {
       this.joints = new JointRig(skeleton, textures.get('body')!)
       this.root.addChild(this.joints.root)
     }
-    for (const layer of rig.layers) {
+    // Blender owns the articulated layers. Only the separate aura still uses
+    // sprite physics. Keep all source textures available to the rig itself.
+    this.paintedLayers = this.performance ? rig.layers.filter(layer => layer.role === 'back_aura') : rig.layers
+    for (const layer of this.paintedLayers) {
       const sprite = new Sprite({ texture: textures.get(layer.role), label: layer.role })
       sprite.anchor.set(layer.pivot.x, layer.pivot.y)
       sprite.zIndex = layer.role === 'back_aura' ? -101 : layer.zIndex
@@ -86,8 +90,9 @@ export class LayeredPetArt {
   update(now: number, idleRate=1) {
     const elapsed = (now - (this.lastFrame ?? now)) / 1000
     this.lastFrame = now
-    this.physics = stepPetRigPhysics(elapsed, this.physics, this.physics.pose)
     this.performance?.tick(elapsed * idleRate)
+    if (!this.paintedLayers.length) return
+    this.physics = stepPetRigPhysics(elapsed, this.physics, this.physics.pose)
     this.joints?.tick(this.physics.time)
     this.paint()
   }
@@ -99,7 +104,7 @@ export class LayeredPetArt {
     const breath = Math.sin(2.7 * time - .7) * live
     const impulse = live * Math.sin(poseTime * 13) * Math.exp(-poseTime * 5)
     const facing = (this.root.parent?.scale.x ?? 1) < 0 ? -1 : 1
-    for (const layer of this.rig.layers) {
+    for (const layer of this.paintedLayers) {
       const sprite = this.sprites.get(layer.role)!
       const frame = layerMotion(this.physics, layer)
       sprite.position.set(

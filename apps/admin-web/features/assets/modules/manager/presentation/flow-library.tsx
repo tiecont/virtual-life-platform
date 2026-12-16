@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { FlowAssetClassification, FlowAssetRow, FlowLibraryListing } from '../../../../../server/flow-library';
 import styles from './flow-library.module.css';
@@ -71,9 +71,8 @@ function Fields({
   );
 }
 
-// Native lazy loading still queues multiple screens of full-resolution private
-// images. Only request the visible grid and a small margin for scrolling.
-function FlowPreview({ url, title }: { url: string; title: string }) {
+// Only request the visible grid and a small margin for scrolling.
+const FlowPreview = memo(function FlowPreview({ url, title }: { url: string; title: string }) {
   const ref = useRef<HTMLImageElement>(null);
   const [visible, reveal] = useState(false);
   useEffect(() => {
@@ -89,9 +88,25 @@ function FlowPreview({ url, title }: { url: string; title: string }) {
     observer.observe(image);
     return () => observer.disconnect();
   }, [visible]);
-  return <img ref={ref} src={visible ? url : undefined} width={260} height={196}
+  return <img ref={ref} src={visible ? url + '?size=preview' : undefined}
+    onError={e => { if (e.currentTarget.src.endsWith('?size=preview')) e.currentTarget.src = url; }} width={260} height={196}
     className={styles.preview} alt={title} decoding="async" />;
-}
+});
+
+const FlowDetails = memo(function FlowDetails({ asset }: { asset: FlowAssetRow }) {
+  const info = asset.classification;
+  return (
+    <>
+      <p>{kinds[info.kind]}{info.petName && ` · ${info.petName}`} · {stages[info.stage]}</p>
+      {info.rank && <p>Bậc {info.rank}</p>}
+      {info.form && <p>{forms[info.form]}</p>}
+      {info.theme && <p>{info.theme}</p>}
+      <p>{asset.source.model} · {asset.storageSynced ? 'Đã sync' : 'Local'} · <a href={asset.source.url} target="_blank" rel="noreferrer">Nguồn Flow ↗</a></p>
+      {asset.source.referenceUrl && <p><a href={asset.source.referenceUrl} target="_blank" rel="noreferrer">Ảnh tham khảo ↗</a></p>}
+      {asset.source.prompt && <details><summary>Xem prompt</summary><p>{asset.source.prompt}</p></details>}
+    </>
+  );
+});
 
 export default function FlowLibrary() {
   const { session } = useAdminSession();
@@ -118,10 +133,13 @@ export default function FlowLibrary() {
   useEffect(() => {
     if (!csrf) return;
     const controller = new AbortController();
-    void load(controller.signal).catch((error: Error) => {
+    const timer = window.setTimeout(() => void load(controller.signal).catch((error: Error) => {
       if (!controller.signal.aborted) setNotice(error.message);
-    }).finally(() => {if (!controller.signal.aborted) setLoading(false)});
-    return () => controller.abort();
+    }).finally(() => {if (!controller.signal.aborted) setLoading(false)}), 0);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [csrf, load]);
 
   async function mutate(action: () => Promise<string>) {
@@ -193,10 +211,13 @@ export default function FlowLibrary() {
 
   const assets = library?.assets ?? [];
   const pets = library?.pets ?? [];
-  const pending = assets.filter((asset) => !asset.storageSynced);
-  const themes = [...new Set(assets.flatMap(({ classification }) => classification.theme ? [classification.theme] : []))]
-    .sort((a, b) => a.localeCompare(b, 'vi'));
-  const ranks = [...new Set([...suggestedRanks, ...assets.flatMap(({ classification }) => classification.rank ? [classification.rank] : [])])];
+  const { pending, themes, ranks } = useMemo(() => {
+    const pending = assets.filter((asset) => !asset.storageSynced);
+    const themes = [...new Set(assets.flatMap(({ classification }) => classification.theme ? [classification.theme] : []))]
+      .sort((a, b) => a.localeCompare(b, 'vi'));
+    const ranks = [...new Set([...suggestedRanks, ...assets.flatMap(({ classification }) => classification.rank ? [classification.rank] : [])])];
+    return { pending, themes, ranks };
+  }, [assets]);
   const selectedPet = pets.find((pet) => pet.name === petFilter);
   const filledSlots = pets.reduce((total, pet) => total + pet.forms.length, 0);
   const query = useDeferredValue(search).trim().toLocaleLowerCase('vi');
@@ -333,13 +354,7 @@ export default function FlowLibrary() {
                 if(event.currentTarget.checked)next.add(asset.sha256);else next.delete(asset.sha256);
                 setChecked(next);
               }}/> Chọn đồng bộ</label>}
-              <p>{kinds[info.kind]}{info.petName && ` · ${info.petName}`} · {stages[info.stage]}</p>
-              {info.rank && <p>Bậc {info.rank}</p>}
-              {info.form && <p>{forms[info.form]}</p>}
-              {info.theme && <p>{info.theme}</p>}
-              <p>{asset.source.model} · {asset.storageSynced ? 'Đã sync' : 'Local'} · <a href={asset.source.url} target="_blank" rel="noreferrer">Nguồn Flow ↗</a></p>
-              {asset.source.referenceUrl && <p><a href={asset.source.referenceUrl} target="_blank" rel="noreferrer">Ảnh tham khảo ↗</a></p>}
-              {asset.source.prompt && <details><summary>Xem prompt</summary><p>{asset.source.prompt}</p></details>}
+              <FlowDetails asset={asset} />
               <div className={styles.actions}>
                 <button className="aetheria-button secondary" type="button" disabled={busy}
                   onClick={() => setEditing({ id: asset.sha256, value: info })}>Phân loại</button>

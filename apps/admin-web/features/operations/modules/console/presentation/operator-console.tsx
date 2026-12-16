@@ -32,11 +32,19 @@ type Audit = {
 };
 
 export default function OperatorConsole({ children }: { children: ReactNode }) {
-  const { session, clock, operationsTab, setNotice, authenticate, revoke, request, refreshSession } =
+  const { session, operationsTab, setNotice, authenticate, revoke, request, refreshSession } =
     useAdminSession();
 
   const [busy, setBusy] = useState(false);
   const [metric, setMetric] = useState<Metric | null>(null);
+  const [clock, setClock] = useState(Date.now);
+  // Only age a real sample. Clock ticks must not re-render the entire portal.
+  useEffect(() => {
+    if (operationsTab !== 'overview' || metric?.sampledAt == null) return;
+    setClock(Date.now());
+    const timer = window.setInterval(() => setClock(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [operationsTab, metric?.sampledAt]);
   const [events, setEvents] = useState<Audit[] | null>(null);
 
   useEffect(() => {

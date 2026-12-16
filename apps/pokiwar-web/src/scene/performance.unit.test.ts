@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Texture } from 'pixi.js'
-import { CUES, type Performance } from '@aetheria/pet-layer-rig'
+import { LayeredPetArt } from './layered-pet-art'
+import { CUES, createPetLayerRig, type Performance } from '@aetheria/pet-layer-rig'
 import { BattleDirector } from '../combat/director'
 import { freshTiming, playback, type ChainBeat } from '../combat/timing'
 import type { BattleEvent, EventOf } from '../combat/wire'
@@ -21,6 +22,20 @@ function performanceRig() {
 }
 
 describe('stance continuity', () => {
+  it('paints just the aura outside an articulated rig and keeps the animated face', () => {
+    const rig = { ...createPetLayerRig('walker'), performance: performanceRig().data }
+    const art = new LayeredPetArt(rig, new Map(rig.layers.map(layer => [layer.role, Texture.WHITE])))
+    expect(art.root.children).toHaveLength(2)
+    expect(art.root.getChildByLabel('head')).toBeNull()
+    const head = art.performance!.root.getChildByLabel('head')!
+    art.update(0)
+    art.update(1000 / 30)
+    expect(head.y).toBeCloseTo(4)
+    art.effects = false
+    art.update(100)
+    expect(art.root.getChildByLabel('back_aura')!.visible).toBe(false)
+  })
+
   it('projects the flight shadow under the animated body and fades it with altitude', () => {
     const pet = new Arena().rigs.opponent
     const flight = performanceRig()

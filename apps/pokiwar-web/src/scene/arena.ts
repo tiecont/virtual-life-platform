@@ -69,6 +69,8 @@ export class Arena {
   private lastSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS
   private activeArenaKey = 'default'
   private readonly textureCache = new Map<string, Texture>()
+  private readonly loadingTextures = new Map<string, Promise<Texture | undefined>>()
+  private boardFrameReady = false
   private readonly rigRequests: Record<Side, number> = { player: 0, opponent: 0 }
 
   setAssetResolver(resolver: AssetManifestResolver) {
@@ -122,6 +124,7 @@ export class Arena {
   async reloadAssets() {
     // Keep the current cells alive until the replacement set has loaded.
     this.textureCache.clear()
+    this.loadingTextures.clear()
     await this.setPets(this.lastSpecs.player, this.lastSpecs.opponent, this.activeArenaKey)
     for (const piece of this.cells.values()) {
       const sprite = piece.children[0]
@@ -164,9 +167,10 @@ export class Arena {
 
   private async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
     if (!url || typeof Image === 'undefined') return undefined
-    const cached = this.textureCache.get(url)
+    const cached = this.textureCache.get(url) ?? this.loadingTextures.get(url)
     if (cached) return cached
-    return new Promise((resolve) => {
+    // Hover, focus and switch can request the same layer before it decodes.
+    const request = new Promise<Texture | undefined>((resolve) => {
       const img = new Image()
       const finish = (texture?: Texture) => {
         clearTimeout(timeout)
@@ -179,7 +183,6 @@ export class Arena {
       img.onload = () => {
         try {
           const tex = Texture.from(img)
-          this.textureCache.set(url, tex)
           finish(tex)
         } catch {
           finish()
@@ -188,6 +191,13 @@ export class Arena {
       img.onerror = () => finish()
       img.src = url
     })
+    this.loadingTextures.set(url, request)
+    const texture = await request
+    if (this.loadingTextures.get(url) === request) {
+      this.loadingTextures.delete(url)
+      if (texture) this.textureCache.set(url, texture)
+    }
+    return texture
   }
 
   private async applyArenaBackdrop(arenaKey: string) {
@@ -306,7 +316,9 @@ export class Arena {
         g.circle(x + dx, 48 + dy, i % 3 === 0 ? 1.8 : 0.85).fill({ color, alpha: 0.26 + (i % 3) * 0.16 })
       }
     }
-    const frame = this.boardFrame.clear()
+    // Geometry depends only on the fixed board dimensions, never on the Pet.
+    if (this.boardFrameReady) return
+    const frame = this.boardFrame
     const d = 8 * TILE
     const edge = (pad: number, cut: number) => {
       const left = BOARD_X - pad, right = BOARD_X + d + pad
@@ -333,6 +345,7 @@ export class Arena {
         .fill((Math.floor(i / 8) + (i % 8)) % 2 ? 0x101f39 : 0x192944)
         .stroke({ color: 0x48618a, width: 1, alpha: .18 })
     }
+    this.boardFrameReady = true
   }
 
   name(side: Side, fallback: string) {

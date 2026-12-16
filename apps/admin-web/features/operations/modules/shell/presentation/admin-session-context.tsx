@@ -1,6 +1,5 @@
 'use client';
 
-import {usePathname} from 'next/navigation';
 import {
   createContext,
   useCallback,
@@ -30,7 +29,6 @@ export interface AdminSessionContextValue {
   busy: boolean;
   notice: string;
   setNotice: (message: string) => void;
-  clock: number;
   operationsTab: OperationsTabId;
   setOperationsTab: (tab: OperationsTabId) => void;
   authenticate: (event: FormEvent<HTMLFormElement>, step?: boolean) => Promise<void>;
@@ -95,9 +93,8 @@ export function AdminSessionProvider({
   const [clock, setClock] = useState<number>(0);
   const [operationsTab, setOperationsTab] = useState<OperationsTabId>('overview');
 
-  // Only the operations console renders live counters. Legacy sessions
-  // retain the expiry clock on every route.
-  const needsClock=(usePathname()==='/admin' && operationsTab==='overview') || Boolean(session && !session.refreshExpiresAt);
+  // Legacy sessions retain the expiry check on every route.
+  const needsClock = Boolean(session && !session.refreshExpiresAt);
   useEffect(() => {
     if(!needsClock)return;
     setClock(Date.now());
@@ -283,7 +280,6 @@ export function AdminSessionProvider({
         busy,
         notice,
         setNotice,
-        clock,
         operationsTab,
         setOperationsTab,
         authenticate,

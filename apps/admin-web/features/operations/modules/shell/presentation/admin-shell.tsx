@@ -93,6 +93,9 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
   const currentWorkspace = workspaces
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + '/'))
     .at(-1);
+  function warmRoute(href: string) {
+    if (session && href !== pathname) router.prefetch(href);
+  }
   function handleSelectOperationTab(tabId: OperationsTabId): void {
     setMobileNavCollapsed(true);
     setOperationsTab(tabId);
@@ -131,6 +134,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
+              onFocus={() => warmRoute(item.href)}
               onClick={() => {
                 setMobileNavCollapsed(true);
                 if (item.href === '/admin') setOperationsTab('overview');
@@ -278,6 +282,8 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
               .map((item) => (
                 <button
                   key={item.href}
+                  onFocus={() => warmRoute(item.href)}
+                  onPointerEnter={() => warmRoute(item.href)}
                   onClick={() => {
                     palette.current?.close();
                     if (item.href === '/admin') setOperationsTab('overview');

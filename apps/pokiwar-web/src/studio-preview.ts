@@ -4,6 +4,7 @@ import { usePreviewClock } from './combat/preview-clock'
 import { rehearse_json } from '../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
 import { records, studio, type StudioConfig } from './studio-config'
 import { Arena } from './scene/arena'
+import { W, H } from './scene/paint'
 import { CombatAudio } from './scene/audio'
 import { CardCutIn } from './ui/card-cutin'
 import { AssetManifestResolver } from './assets/manifest-resolver'
@@ -99,8 +100,12 @@ function warmOtherPets() {
         r.asset_key !== root.dataset.pet &&
         studio.profiles[r.asset_key],
     )
-    .slice(0, 4)
+    .slice(0, 6)
   const next = async () => {
+    if (busy || document.hidden) {
+      window.setTimeout(next, 500)
+      return
+    }
     const record = remaining.shift()
     if (!record) return
     try {
@@ -159,9 +164,17 @@ async function play({ id, profile, timing, action, board, catalog, frames, seed 
   const resetBoard = !shown || studio.board !== board
   studio.board = board
   if (!shown) {
-    const resolution = Math.min(2, Math.max(0.55, (root.clientWidth * devicePixelRatio) / 1088))
-    await arena.open(root, () => studio.timing.pet_idle, { player: pet, opponent: target }, 'default', resolution)
-    arena.app.canvas.style.cssText = 'width:100%;height:100%;object-fit:contain'
+    // Match the backing buffer to the displayed (object-fit: contain) area,
+    // including when the operator expands the preview after opening it.
+    const scale = () => Math.min(2, Math.max(0.55, devicePixelRatio * Math.min(root.clientWidth / W, root.clientHeight / H)))
+    await arena.open(root, () => studio.timing.pet_idle, { player: pet, opponent: target }, 'default', scale())
+    const fit = () => {
+      const next = scale()
+      if (arena.app.renderer.resolution !== next) arena.app.renderer.resize(W, H, next)
+      arena.app.canvas.style.cssText = 'width:100%;height:100%;object-fit:contain'
+    }
+    fit()
+    new ResizeObserver(fit).observe(root)
   } else if (arena.rigs.opponent.state === 'faint' || arena.rigs.player.state === 'faint') {
     await arena.setPets(pet, target)
   } else if (shown !== id + ':' + board) {
@@ -173,24 +186,27 @@ async function play({ id, profile, timing, action, board, catalog, frames, seed 
   reset()
   if (action === 'idle' && !resetBoard) return
   const config = buildCatalogMatchConfig(id, target.id, catalog)
-  adapter.setConfig(config)
-  const opening = await adapter.start(BigInt(seed))
-  let before: ViewState = JSON.parse(opening.state_json)
+  let before: ViewState
   let result: Resolution
-  if (action === 'idle') {
-    arena.replace(before.board.flat())
-    return
-  }
-  for (const card of catalog.cards_file.cards) CATALOG_CARDS_BY_ID.set(card.id, card)
-  for (const skill of catalog.skills_file.rage_skills) CATALOG_RAGE_SKILLS_BY_ID.set(skill.id, skill)
-  if (action === 'board') {
+  if (action === 'idle' || action === 'board') {
+    adapter.setConfig(config)
+    const opening = await adapter.start(BigInt(seed))
+    before = JSON.parse(opening.state_json)
+    if (action === 'idle') {
+      arena.replace(before.board.flat())
+      return
+    }
     result = await adapter.apply(opening.state_json, await adapter.chooseAi(opening.state_json))
   } else {
+    // Rehearsal already returns the opening state for the actual seed.
+    await adapter.ready()
     const run = simulate(config, action, seed)
     before = run.before
     result = run.result
     seed = run.seed
   }
+  for (const card of catalog.cards_file.cards) CATALOG_CARDS_BY_ID.set(card.id, card)
+  for (const skill of catalog.skills_file.rage_skills) CATALOG_RAGE_SKILLS_BY_ID.set(skill.id, skill)
   arena.replace(before.board.flat())
   const after: ViewState = JSON.parse(result.state_json)
   const events = result.events.map((e) => e.event)

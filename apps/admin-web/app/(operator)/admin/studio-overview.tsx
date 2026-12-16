@@ -21,17 +21,25 @@ export default function StudioOverview({ game }: { game: string }) {
   useEffect(() => {
     const abort = new AbortController();
     setFailed(false);
-    fetch('/api/admin/pokiwar', { cache: 'no-store', signal: abort.signal })
-      .then(async (res) => {
-        if (!res.ok) throw Error();
-        const workspace: Workspace = await res.json();
-        if (!workspace.body) throw Error();
-        if (!abort.signal.aborted) setData(workspace);
+    const timer = window.setTimeout(() => {
+      void fetch('/api/admin/pokiwar', {
+        cache: 'no-store',
+        signal: abort.signal,
       })
-      .catch(() => {
-        if (!abort.signal.aborted) setFailed(true);
-      });
-    return () => abort.abort();
+        .then(async (res) => {
+          if (!res.ok) throw Error();
+          const workspace: Workspace = await res.json();
+          if (!workspace.body) throw Error();
+          if (!abort.signal.aborted) setData(workspace);
+        })
+        .catch(() => {
+          if (!abort.signal.aborted) setFailed(true);
+        });
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      abort.abort();
+    };
   }, [attempt]);
   const catalog = data?.body?.catalog.pets_file.pets ?? [];
   const bundles = new Map(data?.assets?.filter((a) => a.type === 'pet').map((a) => [a.key, a]));
@@ -40,7 +48,11 @@ export default function StudioOverview({ game }: { game: string }) {
   const elements = Array.from(new Set(catalog.map((p) => p.element)));
   const groups = elements.map((element) => {
     const pets = catalog.filter((p) => p.element === element);
-    return { element, count: pets.length, ready: pets.filter((p) => bundles.has(p.id)).length };
+    return {
+      element,
+      count: pets.length,
+      ready: pets.filter((p) => bundles.has(p.id)).length,
+    };
   });
   const scale = Math.max(1, ...groups.map((g) => g.count));
   const roster = catalog
@@ -51,8 +63,18 @@ export default function StudioOverview({ game }: { game: string }) {
     )
     .sort((a, b) => Number(bundles.has(b.id)) - Number(bundles.has(a.id)));
   const tiles = [
-    { label: 'Pet có gói R2', value: matched.length, hint: ratio + '% catalog', icon: 'overview' },
-    { label: 'Thiếu gói R2', value: catalog.length - matched.length, hint: 'Cần bổ sung', icon: 'audit' },
+    {
+      label: 'Pet có gói R2',
+      value: matched.length,
+      hint: ratio + '% catalog',
+      icon: 'overview',
+    },
+    {
+      label: 'Thiếu gói R2',
+      value: catalog.length - matched.length,
+      hint: 'Cần bổ sung',
+      icon: 'audit',
+    },
     {
       label: 'Thẻ Ultimate',
       value: data?.body?.catalog.cards_file.cards.length,

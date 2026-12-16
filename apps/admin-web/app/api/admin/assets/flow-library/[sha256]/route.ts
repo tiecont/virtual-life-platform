@@ -1,6 +1,7 @@
 import { requireOperatorAuth } from '../../../../../../server/admin-auth';
 import { assertLocalAssetMode, jsonNoStore } from '../../../../../../server/asset-mode';
 import { readFlowImage, updateFlowAsset } from '../../../../../../server/flow-library';
+import { readFlowPreview } from '../../../../../../server/flow-preview';
 import { findRepoRoot } from '../../../../../../server/local-studio';
 
 export const runtime = 'nodejs';
@@ -14,7 +15,9 @@ export async function GET(request: Request, { params }: Context): Promise<Respon
   const auth = await requireOperatorAuth(request);
   if (!auth.ok) return auth.response;
   try {
-    const image = await readFlowImage(findRepoRoot(), (await params).sha256);
+    const { sha256 } = await params;
+    const preview = new URL(request.url).searchParams.get('size') === 'preview';
+    const image = await (preview ? readFlowPreview : readFlowImage)(findRepoRoot(), sha256);
     if (!image) return jsonNoStore({ message: 'Không tìm thấy ảnh.' }, 404);
     return new Response(new Uint8Array(image.bytes), {
       headers: {

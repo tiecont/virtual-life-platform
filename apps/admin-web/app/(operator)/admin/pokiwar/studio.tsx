@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useAdminSession } from '../../../../features/operations/modules/shell/presentation/admin-session-context';
 import styles from './studio.module.css';
@@ -168,10 +168,10 @@ export default function Studio({ game }: { game: string }) {
     [game, ready, profile, id, model, board, rate, muted, controls, seed],
   );
   const latest = useRef(send);
-  useEffect(() => {
+  useLayoutEffect(() => {
     latest.current = send;
   }, [send]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     let timer: number | undefined;
     function receive(e: MessageEvent) {
       if (
@@ -215,7 +215,7 @@ export default function Studio({ game }: { game: string }) {
       window.removeEventListener('message', receive);
     };
   }, [game, id, loop]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (ready) latest.current('idle');
   }, [ready, id, board, compare]);
   useEffect(() => {
@@ -280,7 +280,12 @@ export default function Studio({ game }: { game: string }) {
       });
       if (command === 'draft' && doc) {
         const revision = response.revision;
-        const current = { id: revision, created_at: new Date().toISOString(), action: command, actor: 'Bạn' };
+        const current = {
+          id: revision,
+          created_at: new Date().toISOString(),
+          action: command,
+          actor: 'Bạn',
+        };
         setWs({
           ...ws,
           revision,
@@ -330,6 +335,53 @@ export default function Studio({ game }: { game: string }) {
         )
         .sort((a, b) => Number(art.has(b.id)) - Number(art.has(a.id))) ?? [],
     [pets, query, element, rank, view, art],
+  );
+  const badge = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
+  const petButtons = useMemo(
+    () =>
+      list.map((p) => {
+        const image = art.get(p.id)?.portrait;
+        return (
+          <button
+            key={p.id}
+            aria-pressed={p.id === id}
+            onFocus={() => controls({ warm: p.id })}
+            onPointerEnter={() => controls({ warm: p.id })}
+            onClick={() => {
+              if (p.id === id) return;
+              setBusyId(p.id);
+              select(p.id);
+              action('sword_strike');
+              bind(null);
+              show(undefined);
+              say('');
+              repeat(false);
+            }}
+          >
+            {image && game ? (
+              <img
+                alt=""
+                width={42}
+                height={42}
+                loading="lazy"
+                decoding="async"
+                src={game + '/api/catalog/media/' + image}
+              />
+            ) : (
+              <span className={styles.avatar}>{p.name.slice(0, 2)}</span>
+            )}
+            <span>
+              <strong>{p.name}</strong>
+              <small>
+                {badge(p.element)} · {p.rank}
+                {p.form ? ' / ' + p.form : ''}
+              </small>
+            </span>
+            {art.has(p.id) && <i title="Có gói R2" />}
+          </button>
+        );
+      }),
+    [list, art, game, id, controls],
   );
   if (!ws)
     return (
@@ -407,7 +459,6 @@ export default function Studio({ game }: { game: string }) {
     pause(value);
     controls({ pause: value });
   };
-  const badge = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
   return (
     <section ref={container} className={styles.surface} data-focus={focus}>
       <header className={styles.toolbar}>
@@ -494,52 +545,10 @@ export default function Studio({ game }: { game: string }) {
             <option value="live">Có gói R2</option>
             <option value="missing">Thiếu hình ảnh</option>
           </select>
-          <div className={styles.list}>
-            {list.map((p) => {
-              const image = art.get(p.id)?.portrait;
-              return (
-                <button
-                  key={p.id}
-                  disabled={playing}
-                  aria-pressed={p.id === id}
-                  onFocus={() => controls({ warm: p.id })}
-                  onPointerEnter={() => controls({ warm: p.id })}
-                  onClick={() => {
-                    if (p.id === id) return;
-                    setBusyId(p.id);
-                    select(p.id);
-                    action('sword_strike');
-                    bind(null);
-                    show(undefined);
-                    say('');
-                    repeat(false);
-                  }}
-                >
-                  {image && game ? (
-                    <img
-                      alt=""
-                      width={42}
-                      height={42}
-                      loading="lazy"
-                      decoding="async"
-                      src={game + '/api/catalog/media/' + image}
-                    />
-                  ) : (
-                    <span className={styles.avatar}>{p.name.slice(0, 2)}</span>
-                  )}
-                  <span>
-                    <strong>{p.name}</strong>
-                    <small>
-                      {badge(p.element)} · {p.rank}
-                      {p.form ? ' / ' + p.form : ''}
-                    </small>
-                  </span>
-                  {art.has(p.id) && <i title="Có gói R2" />}
-                </button>
-              );
-            })}
+          <fieldset className={styles.list} disabled={playing} aria-label="Danh sách Pet">
+            {petButtons}
             {!list.length && <p>Không tìm thấy Pet.</p>}
-          </div>
+          </fieldset>
         </aside>
         <div className={styles.editor}>
           <div className={styles.line}>
@@ -801,7 +810,14 @@ export default function Studio({ game }: { game: string }) {
                     Khung · {key}
                     <select
                       value={model.frames[key] ?? ''}
-                      onChange={(e) => patch({ frames: { ...model.frames, [key]: e.target.value || null } })}
+                      onChange={(e) =>
+                        patch({
+                          frames: {
+                            ...model.frames,
+                            [key]: e.target.value || null,
+                          },
+                        })
+                      }
                     >
                       <option value="">Mặc định</option>
                       {options('ui')}
@@ -812,7 +828,14 @@ export default function Studio({ game }: { game: string }) {
                   Pet khởi đầu
                   <select
                     value={model.defaults.starter}
-                    onChange={(e) => patch({ defaults: { ...model.defaults, starter: e.target.value } })}
+                    onChange={(e) =>
+                      patch({
+                        defaults: {
+                          ...model.defaults,
+                          starter: e.target.value,
+                        },
+                      })
+                    }
                   >
                     {pets
                       .filter((p) => p.tier === 'basic' && !p.evolves_from)
