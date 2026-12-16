@@ -87,42 +87,6 @@ async function test() {
       api.inject({ url: route, method: 'POST', headers: { cookie, 'x-csrf-token': csrf }, payload });
     const expected = workspace.revision;
     const body = structuredClone(workspace.body);
-    const published = async () => (await api.inject({ url: '/api/catalog/pokiwar' })).json();
-    assert.equal((await change({ action: 'draft', expected, body }, 'a'.repeat(64))).statusCode, 403);
-    body.timing.board_refill.fall_ms = -1;
-    assert.equal((await change({ action: 'draft', expected, body })).statusCode, 422);
-    body.timing.board_refill.fall_ms = 247;
-    const stroke = body.profiles[body.defaults.player].sword_strike;
-    Object.assign(stroke, {
-      joints: { arm: { at: 0.5, angle: 70, x: 1, y: 2 } },
-      sound: 0.8,
-      soundAt: 0.2,
-      flash: 0.4,
-    });
-    assert.equal((await change({ action: 'draft', expected, body })).statusCode, 422);
-    stroke.joints.arm.angle = 12;
-    const broken = structuredClone(body);
-    broken.catalog.pets_file.pets = [];
-    assert.equal((await change({ action: 'draft', expected, body: broken })).statusCode, 422);
-    assert.equal(
-      (await change({ action: 'draft', expected, body, validateOnly: true })).json().validated,
-      true,
-    );
-    assert.equal(
-      (await change({ action: 'draft', expected, body: broken, validateOnly: true })).statusCode,
-      422,
-    );
-    const draft = (await change({ action: 'draft', expected, body })).json();
-    assert(draft.revision);
-    assert.equal((await published()).revision, expected);
-    assert.equal((await change({ action: 'draft', expected, body })).statusCode, 409);
-    const live = (await change({ action: 'publish', expected: draft.revision })).json();
-    assert.equal((await published()).body.timing.board_refill.fall_ms, 247);
-    assert.deepEqual((await published()).body.profiles[body.defaults.player].sword_strike, stroke);
-    const rolled = await change({ action: 'rollback', target: expected, expected: live.revision });
-    assert.equal(rolled.statusCode, 200);
-    assert.deepEqual((await published()).body, workspace.body);
-    console.log('PASS PostgreSQL session, CSRF, timing, Rust, draft isolation, conflict, publish, rollback');
     const context = await browser.newContext({ viewport: { width: 1570, height: 1060 } });
     await context.addCookies([
       {
@@ -141,6 +105,104 @@ async function test() {
     const start = Date.now();
     const urlAdmin = 'http://127.0.0.1:3400/admin/pokiwar';
     try {
+      if (process.argv.includes('--overview')) {
+        const home = new URL('/admin', urlAdmin).href;
+        await page.goto(home);
+        const table = page.locator('.pet-table tbody tr');
+        const pets: { name: string; element: string }[] = body.catalog.pets_file.pets;
+        await table.first().waitFor();
+        assert.equal(await table.count(), pets.length);
+        const shot = async (name: string) => {
+          await page.evaluate(async () => {
+            await Promise.allSettled(
+              document
+                .getAnimations()
+                .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+                .map((a) => a.finished),
+            );
+          });
+          await page.evaluate(() =>
+            Promise.all(
+              Array.from(document.images)
+                .filter((img) => img.loading !== 'lazy')
+                .map((img) => img.decode()),
+            ),
+          );
+          await page.screenshot({ path: 'artifacts/dashboard-' + name + '.png' });
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+        };
+        await shot('desktop');
+        const bar = page.locator('.element-bars button').first();
+        await bar.click();
+        const selected = await page.getByLabel('Lọc Pet theo hệ').inputValue();
+        assert.equal(await table.count(), pets.filter((p) => p.element === selected).length);
+        await bar.click();
+        await page.getByLabel('Tìm Pet').fill(pets[0].name);
+        await table
+          .getByRole('link', { name: new RegExp(pets[0].name) })
+          .first()
+          .waitFor();
+        await page.getByLabel('Tìm Pet').fill('');
+        await page.getByRole('button', { name: 'Bảng màu' }).click();
+        await page.getByRole('button', { name: 'Ocean' }).click();
+        await page.locator('[data-tone=Ocean].admin-frame').waitFor();
+        await page.getByRole('button', { name: 'Giao diện tối' }).click();
+        await page.locator('.admin-frame[data-dark=true]').waitFor();
+        await page.reload();
+        await table.first().waitFor();
+        await page.locator('.admin-frame[data-tone=Ocean][data-dark=true]').waitFor();
+        await shot('dark');
+        await page.getByRole('button', { name: 'Giao diện sáng' }).click();
+        await page.locator('.admin-frame[data-dark=false]').waitFor();
+        for (const width of [1024, 768, 390]) {
+          await page.setViewportSize({ width, height: 860 });
+          await shot(String(width));
+        }
+        await page.getByRole('button', { name: 'Điều hướng', exact: true }).click();
+        await page.getByRole('link', { name: 'Control Tower' }).first().waitFor();
+        console.log(
+          'PASS overview counts, chart filter, search, palette, dark mode, persistence and responsive navigation',
+        );
+        return;
+      }
+      const published = async () => (await api.inject({ url: '/api/catalog/pokiwar' })).json();
+      assert.equal((await change({ action: 'draft', expected, body }, 'a'.repeat(64))).statusCode, 403);
+      body.timing.board_refill.fall_ms = -1;
+      assert.equal((await change({ action: 'draft', expected, body })).statusCode, 422);
+      body.timing.board_refill.fall_ms = 247;
+      const stroke = body.profiles[body.defaults.player].sword_strike;
+      Object.assign(stroke, {
+        joints: { arm: { at: 0.5, angle: 70, x: 1, y: 2 } },
+        sound: 0.8,
+        soundAt: 0.2,
+        flash: 0.4,
+      });
+      assert.equal((await change({ action: 'draft', expected, body })).statusCode, 422);
+      stroke.joints.arm.angle = 12;
+      const broken = structuredClone(body);
+      broken.catalog.pets_file.pets = [];
+      assert.equal((await change({ action: 'draft', expected, body: broken })).statusCode, 422);
+      assert.equal(
+        (await change({ action: 'draft', expected, body, validateOnly: true })).json().validated,
+        true,
+      );
+      assert.equal(
+        (await change({ action: 'draft', expected, body: broken, validateOnly: true })).statusCode,
+        422,
+      );
+      const draft = (await change({ action: 'draft', expected, body })).json();
+      assert(draft.revision);
+      assert.equal((await published()).revision, expected);
+      assert.equal((await change({ action: 'draft', expected, body })).statusCode, 409);
+      const live = (await change({ action: 'publish', expected: draft.revision })).json();
+      assert.equal((await published()).body.timing.board_refill.fall_ms, 247);
+      assert.deepEqual((await published()).body.profiles[body.defaults.player].sword_strike, stroke);
+      const rolled = await change({ action: 'rollback', target: expected, expected: live.revision });
+      assert.equal(rolled.statusCode, 200);
+      assert.deepEqual((await published()).body, workspace.body);
+      console.log(
+        'PASS PostgreSQL session, CSRF, timing, Rust, draft isolation, conflict, publish, rollback',
+      );
       await page.goto(urlAdmin);
       const replay = page.getByRole('button', { name: 'Phát lại' });
       const waitReady = async () => {

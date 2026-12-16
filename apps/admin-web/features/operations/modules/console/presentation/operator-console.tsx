@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAdminSession } from '../../shell/presentation/admin-session-context';
-import Link from 'next/link';
-import { WORKSPACE_LINKS } from '../../shell/presentation/workspaces';
+import type { ReactNode } from 'react';
 
 import SystemOverview from '../../observability/presentation/system-overview';
 import AccountControls from '../../accounts/presentation/account-controls';
@@ -32,7 +31,7 @@ type Audit = {
   after_version: number;
 };
 
-export default function OperatorConsole() {
+export default function OperatorConsole({ children }: { children: ReactNode }) {
   const { session, clock, operationsTab, setNotice, authenticate, revoke, request, refreshSession } =
     useAdminSession();
 
@@ -131,33 +130,18 @@ export default function OperatorConsole() {
   if (operationsTab === 'overview') {
     return (
       <>
-        <div className="page-heading">
-          <div>
-            <p className="eyebrow">Overview</p>
-            <h1 tabIndex={-1}>City at a glance</h1>
-            <p className="muted">A current observation, available when you need it.</p>
-          </div>
-          <button
-            type="button"
-            className="aetheria-button secondary"
-            disabled={busy}
-            onClick={() => void loadMetrics()}
-          >
-            {busy ? 'Refreshing…' : 'Refresh snapshot'}
-          </button>
-        </div>
-        <nav aria-label="Workspaces" className="workspace-links">
-          {WORKSPACE_LINKS.filter((item) => item.href !== '/admin').map((item) => (
-            <Link key={item.href} href={item.href}>
-              <strong>{item.label}</strong>
-              <span aria-hidden="true">↗</span>
-              <small>{item.sub}</small>
-            </Link>
-          ))}
-        </nav>
-        <section className="aetheria-card">
+        {children}
+        <section className="aetheria-card dashboard-metrics">
           <div className="card-heading">
-            <h2>Operational snapshot</h2>
+            <h2>City at a glance</h2>
+            <button
+              type="button"
+              className="aetheria-button secondary"
+              disabled={busy}
+              onClick={() => void loadMetrics()}
+            >
+              {busy ? 'Refreshing…' : 'Refresh snapshot'}
+            </button>
             <span className={`sample-status ${status.toLowerCase()}`}>
               {status === 'FRESH'
                 ? 'Fresh observation'
