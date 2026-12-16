@@ -13360,6 +13360,15 @@
   "pokiwarProgram": {
     "status": "PHASE_3_IN_PROGRESS",
     "updatedAt": "2026-12-16",
+    "adminUxReview": {
+      "id": "PW-UX",
+      "related": ["PW-STUDIO", "PW-PLAY"],
+      "status": "REVIEW",
+      "acceptance": "Use the shared Admin navigation and a three-panel, single-Pet workspace to adjust motion, camera, timing, sound and VFX, inspect real WASM outcomes against a fixed opponent, compare and undo drafts, and batch-select media.",
+      "baseRevision": "94337fc4ae877755af7339d3f889ca293e793e1e",
+      "verification": "Local self-review. Isolated Next build, Admin and API types, Vite and WASM builds passed. Browser tests on a PostgreSQL clone covered 24 action previews across eight rigs, mirror play, edits, undo, autosave, diff, conflict, publish and rollback. 114 Admin integration, 57 Admin and release unit, 83 web, 12 catalog, 11 rig, 9 pipeline, 40 Rust and 17 governance tests passed. Performance on local Chromium Vulkan at 1x measured 60 FPS median and 233.5 ms median switch time with warm services. Ameton, Krystagon and Kuroba passed schema and 20 simulations each without crashes. All 50 R2 files and three manifests verified. Local catalog v6.",
+      "remaining": "Review PR 121 and CI. 23 additional catalog entries lack matching approved rigs. Shared SFX need released registered audio. Qualify packaged service performance, balance, rights and operator access separately. Production promotion remains with the production Admin Portal."
+    },
     "combatStudioReview": {
       "id": "PW-STUDIO",
       "related": ["PW-CONTROL", "PW-PLAY"],
