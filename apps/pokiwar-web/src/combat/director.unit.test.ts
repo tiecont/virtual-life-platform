@@ -33,6 +33,53 @@ function result(side: 'player' | 'opponent', events: Envelope[], cursor: bigint)
 const envelope = (seq: number, group: number, blocking: boolean, event: BattleEvent): Envelope => ({ seq, group, blocking, event })
 
 describe('BattleDirector', () => {
+  it('counts all cleared waves once before the first strike and never pauses between linked hits', async () => {
+    const count = signal(), shown = signal()
+    const trace: string[] = []
+    const director = new BattleDirector(async e => { trace.push(e.type) }, () => {}, {
+      connectAttacks: () => true,
+      async settled(waves, attacking, p) {
+        trace.push('count')
+        expect(waves.map(w => w.wave)).toEqual([1, 2])
+        expect(attacking).toBe(true)
+        expect(p.settings.cascade.tally_ms).toBeGreaterThan(0)
+        shown.open()
+        await count.pending
+      },
+      paid: () => {},
+    })
+    const events = [1,2].flatMap((wave): BattleEvent[] => [
+      { type:'match_cleared', actor:'player', wave, combo_index:wave, clusters:[] },
+      lunge, impact, { type:'gems_spawned', wave, spawns:[] },
+    ])
+    const run = director.play(events.map((e,i) => envelope(i,i+1,true,e)), timing())
+    await shown.pending
+    expect(trace).toEqual(['match_cleared','gems_spawned','match_cleared','gems_spawned','count'])
+    count.open()
+    await run
+    expect(trace.slice(5)).toEqual(['pet_action_started','damage_impact','pet_action_started','damage_impact'])
+  })
+
+  it('pays the final wave before automatic rage and preserves the cast barrier', async () => {
+    const trace: string[] = []
+    const director = new BattleDirector(async e => { trace.push(e.type) }, () => {}, {
+      settled: () => {}, paid: () => trace.push('paid'),
+    })
+    const events: BattleEvent[] = [
+      { type: 'match_cleared', actor: 'player', wave: 1, combo_index: 1, clusters: [] },
+      lunge, impact,
+      { type: 'gems_spawned', wave: 1, spawns: [] },
+      { type: 'rage_skill_triggered', actor: 'player', skill_id: 'r', skill_name: 'r', element: 'wood', rage_spent: 100 },
+      { type: 'pet_action_started', actor: 'player', target: 'opponent', action_kind: 'rage_skill', element: 'wood', vfx_key: 'r' },
+      impact,
+    ]
+    await director.play(events.map((e, i) => envelope(i, i + 1, true, e)), timing())
+    expect(trace).toEqual([
+      'match_cleared', 'gems_spawned', 'pet_action_started', 'damage_impact', 'paid',
+      'rage_skill_triggered', 'pet_action_started', 'damage_impact',
+    ])
+  })
+
   it('starts peers concurrently, waits for the full group and finishes windup before impact', async () => {
     const trailing = signal(), started = signal(), mid = signal()
     const trace: string[] = []

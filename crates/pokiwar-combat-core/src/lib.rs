@@ -6,6 +6,7 @@ mod board;
 mod config;
 mod damage;
 mod events;
+pub mod lineage;
 mod model;
 mod reducer;
 

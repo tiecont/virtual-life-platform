@@ -188,24 +188,12 @@ button:disabled { cursor: default; opacity: .56; }
 .result-actions { margin-top: 12px; display: flex; justify-content: center; gap: 8px; }
 
 .stage {
-  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 900 / 632;
+  position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1088 / 720;
   border: 1px solid #344158; border-radius: 16px;
   background:
     radial-gradient(ellipse at 24% 20%, #7b3c392e, transparent 41%),
     radial-gradient(ellipse at 76% 20%, #24708534, transparent 39%),
     linear-gradient(154deg, #1b2239 0%, #161f34 48%, #101a2b 100%);
-}
-.stage::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .46;
-  background:
-    linear-gradient(180deg, transparent 30%, #0b1324 40%, transparent 65%),
-    repeating-linear-gradient(106deg, transparent 0 62px, #a5b5de0c 63px 64px, transparent 65px 118px),
-    repeating-linear-gradient(0deg, transparent 0 42px, #abbbdd14 43px, transparent 44px 78px);
-}
-.stage h1 {
-  position: absolute; z-index: 2; inset: 1.75% 0 auto; margin: 0;
-  color: #f7e6cc; text-align: center; font: 600 clamp(15px, 2.55vw, 36px)/1.14 Georgia, serif;
-  text-shadow: 0 2px 18px #050a13; pointer-events: none;
 }
 .canvas { position: absolute; inset: 0; }
 .canvas canvas { display: block; width: 100% !important; height: 100% !important; }
@@ -231,10 +219,10 @@ button:disabled { cursor: default; opacity: .56; }
 .pet-bars { margin-top: 7px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
 .meter { min-width: 0; display: grid; grid-template-columns: 1fr auto; gap: 2px; font-size: clamp(6px, .75vw, 10px); }
 .meter.hp { grid-column: 1 / -1; --fill: #fa917b; font-size: clamp(7px, .84vw, 12px); }
-.meter.shield { --fill: #eabe78; }
+.meter.shield { --fill: #93ed69; }
 .meter.mana { --fill: #78d7ff; }
-.meter.rage { --fill: #b9a2fa; }
-.meter.elemental_charge { --fill: #85dbb0; }
+.meter.rage { --fill: #ff8868; }
+.meter.elemental_charge { --fill: #daacff; }
 .meter-title { color: #c3cee0; white-space: nowrap; }
 .meter-title .ui-icon { color: var(--fill); }
 .meter-value { font-variant-numeric: tabular-nums; }
@@ -251,13 +239,15 @@ button:disabled { cursor: default; opacity: .56; }
   padding-left: 12px; border-left: 1px solid #485572; font-size: clamp(7px, 1vw, 13px);
 }
 .gem-guide > span { display: flex; align-items: center; gap: 4px; }
+.pet .portrait:has(img:not([src])) { display: none; }
 .wave-tally {
   position: absolute; right: 4%; top: 51%; width: 21%; padding: 10px 12px;
   background: #101a2bea; border: 1px solid #344765; border-radius: 9px;
   font-size: clamp(7px, 1vw, 12px); pointer-events: none;
 }
 .wave-tally > strong { display: block; color: var(--amber); margin-bottom: 6px; }
-.tally-row { display: grid; grid-template-columns: 1em 1fr auto; gap: 5px; align-items: center; padding: 3px 0; }
+.tally-row { display: grid; grid-template-columns: 22px 1fr auto; gap: 5px; align-items: center; padding: 3px 0; }
+.tally-row .gem-chip { width: 22px; height: 22px; object-fit: contain; flex-shrink: 0; }
 .tally-row > :first-child, .tally-row > strong { color: var(--gem-tone); }
 .tally-row > strong { font-variant-numeric: tabular-nums; }
 .stage[data-board-frozen="true"] .board-hit { box-shadow: 0 0 0 2px #e8bc785e; border-radius: 9px; }
@@ -343,8 +333,6 @@ button:disabled { cursor: default; opacity: .56; }
 }
 .card:disabled { opacity: .72; }
 .card:not(:disabled):not(.ultimate-locked) { border-color: #c59b6d; box-shadow: inset 0 0 15px #dbab6627; }
-.card.rage-skill-btn { --card: #cfa5ff; }
-.card.rage-skill-btn:not(:disabled) { border-color: #b983ff; box-shadow: inset 0 0 16px #b983ff2b; }
 .card.ultimate-locked { opacity: .58; cursor: default; border-style: dashed; border-color: #36455f; --card: #8ea0bd; }
 .card[data-element="metal"] { --card: #cbd8ef; }
 .card[data-element="wood"] { --card: #7de08f; }
@@ -406,6 +394,10 @@ output:empty { display: none; }
 }
 .backend-badge[data-backend-status="local"] {
   border-color: #8f6b36; background: #261e12; color: #ffd49a;
+}
+.pve-hub {
+  margin-bottom: 10px; padding: 12px; display: grid; gap: 10px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
 }
 
 .pve-resources { display: flex; flex-wrap: wrap; gap: 8px; }

@@ -130,6 +130,25 @@ function createFakeRedis() {
 }
 
 describe('UniversalAssetReleaseService (Release Control Tower & Redis/Postgres)', () => {
+  it('uses the database version even with an old Redis pointer and survives a cache outage', async () => {
+    const store = new InMemoryAssetReleaseStore();
+    const cache = createFakeRedis();
+    const service = new UniversalAssetReleaseService(store, CAPABILITIES, undefined, cache);
+    const first = await service.getRuntimeManifest();
+    cache.map.set(CATALOG_VERSION_KEY, String(first.catalog_version));
+
+    const manifest = makeVfxManifest();
+    await store.executeBatchRelease({ manifests: [manifest], actor: 'admin-1', releaseNotes: '', engineCapabilities: CAPABILITIES });
+    expect((await service.getRuntimeManifest(first.catalog_version)).assets).toHaveLength(1);
+
+    const unavailable = async () => { throw Error('Redis unavailable'); };
+    const uncached = new UniversalAssetReleaseService(store, CAPABILITIES, undefined, {
+      get: unavailable, set: unavailable, delete: unavailable,
+    });
+    const disabled = await uncached.setStatus({ assetType: 'vfx', assetKey: manifest.asset_key, status: 'disabled', actor: 'admin-1' });
+    expect(await uncached.getRuntimeManifest()).toMatchObject({ catalog_version: disabled.catalog_version, unchanged: false, assets: [] });
+  });
+
   it('blocks unreleased dependencies singly, succeeds with atomic Batch Release, invalidates Redis, and supports 1-Click Rollback', async () => {
     const store = new InMemoryAssetReleaseStore();
     const redis = createFakeRedis();

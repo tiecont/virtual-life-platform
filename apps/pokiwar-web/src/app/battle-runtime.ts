@@ -113,7 +113,8 @@ export class BattleRuntime {
       },
       () => this.syncControls(),
       {
-        settled: (waves) => this.hud.showTally(waves),
+        connectAttacks: (actor) => Boolean(this.arena.rigs[actor].performance),
+        settled: (waves, attacking, timing) => this.hud.showTally(waves, attacking, timing),
         paid: (wave) => this.hud.payTally(wave),
       },
     )

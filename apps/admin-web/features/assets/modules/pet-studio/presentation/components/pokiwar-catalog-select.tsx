@@ -20,11 +20,18 @@ export default function PokiwarCatalogSelect({ pets, selected, disabled, onSelec
         {Object.entries(elements).map(([element, label]) => (
           <optgroup key={element} label={label}>
             {pets.filter((pet) => pet.element === element).map((pet) => (
-              <option key={pet.id} value={pet.id}>{pet.tier} · {pet.name} ({pet.id}) · {pet.rig_archetype}</option>
+              <option key={pet.id} value={pet.id}>{pet.rank}{pet.form ? ' · Dạng ' + pet.form : ''} · {pet.name} ({pet.id}) · {pet.rig_archetype}</option>
             ))}
           </optgroup>
         ))}
       </select>
+      {selected?.ultimate && (
+        <span>
+          <strong>{selected.name} · Tuyệt kỹ riêng · {selected.ultimate.name}</strong>
+          <br />{selected.ultimate.description}
+          <br />{selected.ultimate.ends_turn ? 'Kết thúc lượt' : 'Giữ lượt'} · Hình thái cố định
+        </span>
+      )}
     </label>
   );
 }

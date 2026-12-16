@@ -1,5 +1,88 @@
 {
   "schema_version": 1,
+  "combat": {
+    "cards": [
+      {
+        "cost": {
+          "mana": 30,
+          "rage": 20,
+          "elemental_charge": 0
+        },
+        "cooldown": 2,
+        "ends_turn": true,
+        "effect": {
+          "type": "crimson_nova",
+          "base": 90,
+          "per_elemental": 18,
+          "burn": {
+            "kind": "burn",
+            "magnitude_pm": 30,
+            "remaining_turns": 2
+          }
+        }
+      },
+      {
+        "cost": {
+          "mana": 25,
+          "rage": 0,
+          "elemental_charge": 0
+        },
+        "cooldown": 3,
+        "ends_turn": false,
+        "effect": {
+          "type": "aegis_ward",
+          "shield": 120,
+          "reduction": {
+            "kind": "damage_reduction",
+            "magnitude_pm": 400,
+            "remaining_turns": 2
+          }
+        }
+      },
+      {
+        "cost": {
+          "mana": 20,
+          "rage": 0,
+          "elemental_charge": 0
+        },
+        "cooldown": 2,
+        "ends_turn": false,
+        "effect": {
+          "type": "siphon_fang",
+          "mana_limit": 25,
+          "rage_limit": 25,
+          "transfer_pm": 500
+        }
+      },
+      {
+        "cost": {
+          "mana": 30,
+          "rage": 0,
+          "elemental_charge": 0
+        },
+        "cooldown": 3,
+        "ends_turn": true,
+        "effect": {
+          "type": "prism_shift"
+        }
+      }
+    ],
+    "second_actor_bonus_mana": 20,
+    "second_actor_bonus_shield": 110,
+    "second_actor_bonus_rage": 20,
+    "max_turns_per_match": 60,
+    "max_extra_turns_per_turn": 2,
+    "advantage_mult_pm": 1250,
+    "neutral_mult_pm": 1000,
+    "disadvantage_mult_pm": 800,
+    "def_scale": 10,
+    "sword_atk_pm": 400,
+    "shield_per_gem": 18,
+    "mana_per_gem": 10,
+    "rage_per_gem": 10,
+    "elemental_charge_per_gem": 10,
+    "elemental_atk_pm": 380
+  },
   "max_level": 30,
   "levels": [
     { "level": 1, "exp_to_next": 100, "beri_to_next": 120, "hp_bonus_pm": 0, "atk_bonus_pm": 0, "def_bonus_pm": 0, "speed_bonus_pm": 0 },

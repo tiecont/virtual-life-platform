@@ -1,16 +1,12 @@
-import { PET_ARENA_FRAME } from '@aetheria/pet-layer-rig'
 import type { Element, Gem } from '../combat/wire'
 
-export const W = 900
-export const H = 632
-export const TILE = 46
+export const W = 1088
+export const H = 720
+export const TILE = 52
 export const BOARD_X = (W - 8 * TILE) / 2
-export const BOARD_Y = PET_ARENA_FRAME.boardTop
-export const PET_X = {
-  player: (W - PET_ARENA_FRAME.slotWidth) / 2,
-  opponent: (W + PET_ARENA_FRAME.slotWidth) / 2,
-}
-export const PET_Y = PET_ARENA_FRAME.originY
+export const BOARD_Y = 138
+export const PET_X = { player: 157, opponent: W - 157 }
+export const PET_Y = 404
 
 export const elementHue: Record<Element, number> = {
   fire: 0xff966a,
@@ -21,12 +17,16 @@ export const elementHue: Record<Element, number> = {
 }
 
 export const gems: Record<Gem, { label: string; tone: number; base: number }> = {
-  sword: { label: 'Kiếm', tone: 0xff9690, base: 0xa33d55 },
-  shield: { label: 'Khiên', tone: 0xf5c679, base: 0xaa692b },
-  mana: { label: 'Mana', tone: 0x74dfff, base: 0x3076a8 },
-  rage: { label: 'Nộ', tone: 0xcda2ff, base: 0x7151ba },
-  elemental: { label: 'Điện tích hệ', tone: 0x8ce5af, base: 0x367f68 },
+  sword: { label: 'Kiếm', tone: 0xffdc72, base: 0xd78c05 },
+  shield: { label: 'Khiên', tone: 0x93ed69, base: 0x249c27 },
+  mana: { label: 'Mana', tone: 0x74dfff, base: 0x087bd1 },
+  rage: { label: 'Nộ', tone: 0xff8868, base: 0xcb2544 },
+  elemental: { label: 'Điện tích hệ', tone: 0xdaacff, base: 0x8433d4 },
 }
+
+// R04 is immutable. Pick the facet colour for each HUD resource, then
+// layer the corresponding UI glyph above it. Slot numbers remain row-major.
+export const jewelSlots: Record<Gem, number> = { sword: 0, shield: 6, mana: 1, rage: 2, elemental: 8 }
 
 export const coords = (cell: number) => ({
   x: BOARD_X + ((cell % 8) + 0.5) * TILE,

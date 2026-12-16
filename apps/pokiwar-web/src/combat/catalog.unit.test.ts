@@ -7,6 +7,8 @@ import {
   progression_new_starter_json,
 } from '../../../../crates/pokiwar-combat-wasm/browser/dist/pokiwar.js'
 import {
+  CARD_PRESENTATION,
+  CATALOG_BUNDLE_JSON,
   CATALOG_CARDS,
   CATALOG_LOADOUTS,
   CATALOG_PASSIVES,
@@ -76,6 +78,52 @@ describe('pokiwar-web catalog bridge', () => {
       icon: 'elemental',
       element: 'earth',
     })
+  })
+
+  it('isolates a mirror rehearsal from the reference actor and rejects an incomplete edit', () => {
+    const draft = JSON.parse(CATALOG_BUNDLE_JSON)
+    draft.progression_file.combat = {
+      second_actor_bonus_mana: 20,
+      second_actor_bonus_shield: 110,
+      second_actor_bonus_rage: 20,
+      max_turns_per_match: 60,
+      max_extra_turns_per_turn: 2,
+      advantage_mult_pm: 1250,
+      neutral_mult_pm: 1000,
+      disadvantage_mult_pm: 800,
+      def_scale: 10,
+      sword_atk_pm: 400,
+      shield_per_gem: 18,
+      mana_per_gem: 10,
+      rage_per_gem: 10,
+      elemental_charge_per_gem: 10,
+      elemental_atk_pm: 380,
+    }
+    const left = draft.pets_file.pets[0]
+    const previous = left.max_hp
+    left.max_hp += 101
+    const cfg = JSON.parse(buildCatalogMatchConfig(left.id, left.id, draft))
+    expect(cfg.pets.map((p: { max_hp: number }) => p.max_hp)).toEqual([previous + 101, previous])
+    delete draft.progression_file.combat
+    expect(() => buildCatalogMatchConfig(left.id, left.id, draft)).toThrow('Thiếu luật')
+  })
+
+  it('projects one Ultimate for every S+ pet and none for basic forms', () => {
+    for (const pet of CATALOG_PETS) {
+      const cfg = JSON.parse(buildCatalogMatchConfig(pet.id, pet.id))
+      const expectedCard = getPetUltimateCard(pet.id)
+      for (const slot of cfg.side_ultimate_cards) {
+        if (pet.tier === 'basic') {
+          expect(slot).toBeNull()
+          expect(expectedCard).toBeNull()
+        } else {
+          expect(slot.id).toBe(expectedCard?.id)
+          expect(slot.effect).toEqual(expectedCard?.effect)
+          expect(slot.name).toBe(expectedCard?.name)
+          expect(CARD_PRESENTATION[slot.id].name).toBe(slot.name)
+        }
+      }
+    }
   })
 
   it('builds valid 4-layer duel config: Basic=0 cards, S+=1 Ultimate Card + Rage Skill + Passive', () => {

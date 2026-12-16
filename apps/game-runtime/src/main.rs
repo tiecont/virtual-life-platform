@@ -28,6 +28,32 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         probe(bind).await?;
         return Ok(());
     }
+    if args == ["--check-catalog"] {
+        use std::io::Read;
+        let mut raw = String::new();
+        std::io::stdin().read_to_string(&mut raw)?;
+        #[derive(serde::Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct CatalogCheckInput {
+            pets_file: pokiwar_progression::PetsFile,
+            cards_file: pokiwar_progression::CardsFile,
+            skills_file: pokiwar_progression::SkillsFile,
+            loadouts_file: pokiwar_progression::LoadoutsFile,
+            campaigns_file: pokiwar_progression::CampaignsFile,
+            progression_file: pokiwar_progression::ProgressionFile,
+        }
+        let doc: CatalogCheckInput = serde_json::from_str(&raw)?;
+        ProgressionCatalog::from_parts(
+            doc.pets_file,
+            doc.cards_file,
+            doc.skills_file,
+            doc.loadouts_file,
+            doc.campaigns_file,
+            doc.progression_file,
+        )?;
+        println!("valid");
+        return Ok(());
+    }
     if !args.is_empty() {
         return Err(format!("unknown runtime arguments: {args:?}").into());
     }

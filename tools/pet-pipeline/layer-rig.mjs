@@ -21,6 +21,7 @@ export async function buildLayerRig({ rootDir, runtimeDir, petKey, refs, allowsW
     return bytes;
   }
   const raw = await read(refs?.config, RIG_JSON_PATH);
+  if (raw.length > 4 * 1024 * 1024) throw new Error('Pet rig exceeds 4 MiB');
   const checked = validatePetLayerRig(JSON.parse(raw));
   if (!checked.valid) throw new Error('Invalid pet-rig.json: ' + checked.errors.join('; '));
   if (!allowsWings && checked.rig.layers.some(({ role }) => role === 'wing_l' || role === 'wing_r')) {
@@ -30,6 +31,9 @@ export async function buildLayerRig({ rootDir, runtimeDir, petKey, refs, allowsW
   const layers = await Promise.all(checked.rig.layers.map(async ({ role, file }) => ({
     file, bytes: await read(refs.parts?.[role], file),
   })));
+  rigTools.checkMotionSources(checked.rig.performance, Object.fromEntries(
+    checked.rig.layers.map(({ role }) => [role, refs.parts[role].sha256]),
+  ));
   const wanted = new Set(layers.map(({ file }) => file));
   await mkdir(path.join(runtimeDir, 'parts'), { recursive: true });
   await rm(descriptor, { force: true });

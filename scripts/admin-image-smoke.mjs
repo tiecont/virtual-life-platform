@@ -95,6 +95,8 @@ try {
   assert.equal(factor,'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ');
   const spki=createHash('sha256').update(new X509Certificate(cert).publicKey.export({type:'spki',format:'der'})).digest('base64');
   browser=await chromium.launch({args:['--ignore-certificate-errors-spki-list='+spki]});
+  const accessName='__Host-city_operator', refreshName=accessName+'_refresh';
+  const operatorNames=[accessName,refreshName];
   let cookies,session;
   const outcomes=[];
   for(const profile of [{name:'desktop',viewport:{width:1280,height:800}},{name:'mobile',viewport:{width:360,height:800},isMobile:true}]){
@@ -119,14 +121,19 @@ try {
     await page.getByRole('button',{name:'Refresh snapshot'}).click();await expect(page.getByText('Fresh observation',{exact:true})).toBeVisible();
     await page.getByRole('button',{name:'System & traffic',exact:true}).click();await page.getByRole('button',{name:'Refresh system snapshot',exact:true}).click();await expect(page.getByText('Fresh observation',{exact:true})).toBeVisible();await expect(page.getByRole('heading',{name:'Configured system map'})).toBeVisible();const system=await page.evaluate(async()=>(await fetch('/api/admin/observations?view=system&range=current')).json());assert.equal(system.status,'FRESH');assert.equal(system.observation.schemaVersion,2);assert.equal(system.observation.source,'platform-api');const ownerSources=await page.evaluate(async()=>(await fetch('/api/admin/system-state?view=system&range=current')).json());assert.equal(ownerSources.status,'FRESH');assert.equal(ownerSources.system.database.status,'OBSERVED');assert.equal(ownerSources.system.pool.status,'OBSERVED');assert.equal(ownerSources.system.versions.expectedSchemaVersion,1);assert.equal(ownerSources.system.versions.expectedMigrationCount,expectedMigrations);assert(!/traceId|spanId|roomKey/.test(JSON.stringify(system)));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));await page.screenshot({path:resolve(directory,'system-'+profile.name+'.png'),fullPage:true});
     await page.getByRole('button',{name:'Audit trail',exact:true}).click();await page.getByRole('button',{name:'Load audit'}).click();await expect(page.getByRole('cell',{name:'bootstrap',exact:true})).toBeVisible();
-    cookies=await context.cookies(origin);const cookie=cookies.find(value=>value.name==='__Host-city_operator');assert(cookie?.secure&&cookie.httpOnly&&cookie.sameSite==='Strict'&&cookie.path==='/');assert(!(await page.evaluate(()=>document.cookie)).includes('__Host-city_operator'));
+    cookies=await context.cookies(origin);
+    for(const name of operatorNames){
+      const current=cookies.find(item=>item.name===name);
+      assert(current?.secure&&current.httpOnly&&current.sameSite==='Strict'&&current.path==='/'&&/^[a-f0-9]{64}$/.test(current.value));
+      assert(!(await page.evaluate(()=>document.cookie)).includes(name));
+    }
     session=await page.evaluate(async()=>(await fetch('/api/admin/session')).json());assert(/^[a-f0-9]{64}$/.test(session.csrfToken));
     assert(await page.locator('link[rel=stylesheet]').count()>0);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));assert.deepEqual(errors,[]);
     await page.screenshot({path:resolve(directory,'admin-'+profile.name+'.png'),fullPage:true});outcomes.push({profile:profile.name,hydrated:true,actualMfaSession:true,freshMetrics:true,actualSystemObservation:true,actualDatabasePoolSources:true,audit:true,secureHttpOnlyCookie:true,noHorizontalOverflow:true});await context.close();
   }
   facts.scenarios.push({id:'ADMIN-03',outOfBandImageCliBootstrap:true,otpReplayWindowUnmodified:true,browserProfiles:outcomes,physicalDevice:false});
   stage='operator-boundary';
-  const cookie=()=> '__Host-city_operator='+cookies.find(value=>value.name==='__Host-city_operator').value;
+  const cookie=(name=accessName)=>name+'='+cookies.find(item=>item.name===name).value;
   const jsonHeaders=()=>({origin,cookie:cookie(),'content-type':'application/json','x-csrf-token':session.csrfToken});
   assert.equal((await request('/api/admin/logout','POST',{...jsonHeaders(),origin:'https://attacker.invalid'},'{}')).status,403);
   assert.equal((await request('/api/admin/logout','POST',{...jsonHeaders(),'x-csrf-token':'0'.repeat(64)},'{}')).status,403);
@@ -137,9 +144,22 @@ try {
   facts.scenarios.push({id:'ADMIN-04',wrongOriginAndCsrfDenied:true,playerAndServiceCredentialsDenied:true,arbitraryQueriesAndActionsDenied:true,operatorStillUsable:true});
   stage='step-up';
   const oldCookie=cookie(),stepped=await request('/api/admin/step-up','POST',jsonHeaders(),JSON.stringify({password,code:await nextCode()}));assert.equal(stepped.status,200);session=JSON.parse(stepped.body);
-  const rotated=stepped.headers['set-cookie'];assert.equal(rotated.length,1);const value=rotated[0].split(';')[0].split('=')[1];assert.notEqual('__Host-city_operator='+value,oldCookie);cookies.find(value=>value.name==='__Host-city_operator').value=value;
+  const rotated=stepped.headers['set-cookie'];
+  assert.equal(rotated?.length,operatorNames.length);
+  for(const name of operatorNames){
+    const header=rotated.find(line=>line.startsWith(name+'='));
+    assert(header,'Missing rotated operator cookie');
+    const [pair,...parts]=header.split(';');
+    const attributes=parts.map(part=>part.trim().toLowerCase());
+    for(const required of ['secure','httponly','samesite=strict','path=/'])assert(attributes.includes(required));
+    assert(!attributes.some(attr=>attr.startsWith('domain=')));
+    const current=cookies.find(item=>item.name===name);
+    const value=pair.slice(name.length+1);
+    assert(/^[a-f0-9]{64}$/.test(value)&&value!==current.value,'Operator credential did not rotate');
+    current.value=value;
+  }
   assert.equal((await request('/api/admin/session','GET',{cookie:oldCookie})).status,401);assert.equal((await request('/api/admin/audit','GET',{cookie:cookie()})).status,200);
-  facts.scenarios.push({id:'ADMIN-05',actualPasswordTotpStepUp:true,cookieRotated:true,previousSessionDenied:true,auditUsable:true});
+  facts.scenarios.push({id:'ADMIN-05',actualPasswordTotpStepUp:true,cookieRotated:true,refreshCookieRotated:true,previousSessionDenied:true,auditUsable:true});
   stage='runtime-switch';await browser.close();browser=undefined;
   values.IMAGE_ADMIN_API_ORIGIN='http://operator-api:4300';values.IMAGE_ADMIN_ORIGIN='https://runtime-admin.invalid';values.IMAGE_ADMIN_METRICS_TOKEN='0'.repeat(64);
   await compose(['up','-d','--no-deps','--force-recreate','--wait','--wait-timeout','60','admin']);
@@ -153,6 +173,7 @@ try {
   values.IMAGE_ADMIN_ORIGIN=origin;
   await compose(['up','-d','--no-deps','--force-recreate','--wait','--wait-timeout','60','admin']);
   assert.equal((await request('/api/admin/revoke-all','POST',jsonHeaders(),'{}')).status,200);assert.equal((await request('/api/admin/session','GET',{cookie:cookie()})).status,401);
+  assert.equal((await request('/api/admin/refresh','POST',{origin,cookie:cookie(refreshName),'content-type':'application/json'},'{}')).status,401);
   await compose(['exec','-T','api','node','-e',"fetch('http://127.0.0.1:4300/health/ready').then(r=>{if(!r.ok)throw Error('API affected');console.log('API remains ready');})"]);
   facts.scenarios.push({id:'ADMIN-06',sameImageAfterRuntimeRestart:true,newApiAliasAndOriginEffective:true,uncoordinatedApiOriginDenied:true,wrongMetricsCredentialUnknownNotZero:true,revocationAfterOriginalOriginRestored:true,oldSessionDenied:true,apiRemainsReady:true});
   assert(!signal.aborted);facts.result='PASS';

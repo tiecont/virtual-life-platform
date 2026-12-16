@@ -25,6 +25,10 @@ export interface PetCatalogEntry {
   name: string;
   element: Element;
   tier: PetTier;
+  rank: string;
+  form: number | null;
+  progression_type: 'evolvable' | 'fixed_legendary';
+  studio_key?: string;
   evolution_line: string;
   evolves_from: string | null;
   rig_archetype: RigArchetype;
@@ -92,6 +96,7 @@ export interface CardCatalogEntry {
   id: string;
   name: string;
   element: Element | null;
+  owner_pet_id: string;
   pet_tier: PetTier;
   description: string;
   cost: CardCost;
@@ -233,8 +238,8 @@ export interface PetLevelEntry {
 }
 
 export interface EvolutionRecipe {
-  from_tier: PetTier;
-  to_tier: PetTier;
+  from_form: number;
+  to_form: number;
   min_pet_level: number;
   element_stones: number;
   spirit_essence: number;

@@ -27,8 +27,10 @@ export const WORLD_LOCK_V33_DARK =
 /**
  * SOP v3.3 streamlined WORLD_LOCK for `common_1` (Light #FFFFFF).
  */
-export const WORLD_LOCK_V33_COMMON_1_LIGHT =
-  '2010s Asian Flash webgame RPG starter creature sprite (AoQi Legend / Pokiwar aesthetic), clean bold dark ink outlines, crisp flat-to-soft Flash vector gradient shading, maximum 3 clear main colors, compact cute 1.5-1.8 head ratio (strictly no 3D render or painterly oil). Full body centered inside frame with at least 15% empty margin on all four sides, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid pure white background (#FFFFFF).';
+const STARTER_WORLD_LOCK =
+  'Original Pokiwar fantasy starter spirit sprite in crisp 2D Asian Flash vector style. Draw color-matched tapered ink, distinct hard-edged cel shadow shapes and selective compact highlights. Use at most three clear main colors and compact starter proportions. Full body centered inside frame with at least 15% empty margin on all four sides, no floor or cast shadow, no text or UI border, no 3D or painterly oil.';
+export const WORLD_LOCK_V33_COMMON_1_LIGHT = STARTER_WORLD_LOCK + ' Isolated on a solid pure white background (#FFFFFF).';
+export const WORLD_LOCK_V33_COMMON_1_DARK = STARTER_WORLD_LOCK + ' Isolated on a solid deep midnight-navy background (#0B0A18).';
 
 export const WORLD_LOCK_V3_DARK = WORLD_LOCK_V33_DARK;
 export const WORLD_LOCK_COMMON_1_LIGHT = WORLD_LOCK_V33_COMMON_1_LIGHT;
@@ -714,7 +716,7 @@ export const VIBE_SPECS: Record<VibeTone, { label: string; prompt: string }> = {
 };
 
 export const TIER_BUDGET_SPECS: Record<PetTier, string> = {
-  common_1: 'minimalist 3-color biological design, simple dark outlines, zero giant rings or heavy armor',
+  common_1: 'minimalist three-color fantasy starter with one hallmark elemental shape in the silhouette, simple dark outlines, zero giant rings or heavy armor',
   common_2: 'evolved intermediate creature, sharper biological crests/fangs, clean vector gradients, still compact',
   common_3: 'final common evolution stage, sleek battle-ready plates and clear elemental accents',
   S: 'crisp S-rank fixed champion silhouette with 1 unmistakable focal motif and sleek dynamic trims; forbid giant galaxy halos',

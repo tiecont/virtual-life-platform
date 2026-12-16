@@ -1,0 +1,88 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Crystal • R18",
+  "metadata": {
+    "roles": [
+      "sword",
+      "shield",
+      "mana",
+      "rage",
+      "elemental"
+    ],
+    "reserve": [
+      "heart",
+      "paw",
+      "frost"
+    ],
+    "sources": [
+      {
+        "source": "Owner upload codex-clipboard-89150368-0867-41a0-a293-6db944328f8f.png",
+        "width": 396,
+        "height": 396,
+        "sha256": "bb382538dcf30a586b7d6fcab54ebf9b7506ab5059109cfc57e29f87464d9367"
+      },
+      {
+        "source": "OpenAI ImageGen edit",
+        "job": "exec-7b90b57f-4ea2-4972-8930-4ae0b10f3e0e",
+        "width": 1774,
+        "height": 887,
+        "sha256": "f72ae1338fc7542890d25b3b495c5c8dc5e790609ff044ff042fe0c2c25e8107"
+      }
+    ]
+  },
+  "files": [
+    {
+      "r2_key": "intake/board/crystal_r18/sword.png",
+      "sha256": "f0fc1fe5400af2d1ef08042f3b459f3edd9563fb0c2f568d543244796d6bf2fd",
+      "runtime_path": "sword.png"
+    },
+    {
+      "r2_key": "intake/board/crystal_r18/shield.png",
+      "sha256": "83f4769d46ed5fb01f1c3bd758dc8e4f3f1a2e72e64fe78fcf5fd6b7280689a4",
+      "runtime_path": "shield.png"
+    },
+    {
+      "r2_key": "intake/board/crystal_r18/mana.png",
+      "sha256": "c8677d3f12855568d286420ef4f387f506c1367ec05a37fc0fc050919163ee3a",
+      "runtime_path": "mana.png"
+    },
+    {
+      "r2_key": "intake/board/crystal_r18/rage.png",
+      "sha256": "e1c32d75fb01646eb86a6b1dc62f323c39f2bc378b90df9515a5f10aa4ef0e68",
+      "runtime_path": "rage.png"
+    },
+    {
+      "r2_key": "intake/board/crystal_r18/elemental.png",
+      "sha256": "4fb044dbf43a28bf279ec28f83288cf1f5dad8c2dc93e75e2f82af3bb706ad96",
+      "runtime_path": "elemental.png"
+    },
+    {
+      "r2_key": "intake/board/crystal_r18/heart.png",
+      "sha256": "c6a0e50ec73fa24f71ebcd6766ed58acce6d549217a57bb63acd89a866ab403f",
+      "runtime_path": "heart.png"
+    },
+    {
+      "r2_key": "intake/board/crystal_r18/paw.png",
+      "sha256": "124629566104527fc4b7c77458cf58a03c969c0bf83d104236752e3cd982a2cc",
+      "runtime_path": "paw.png"
+    },
+    {
+      "r2_key": "intake/board/crystal_r18/frost.png",
+      "sha256": "90cca23c42e98e127f6f029b7e99899de506c9bfadd6451ca6ace355c435a68e",
+      "runtime_path": "frost.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "board",
+    "current_bundle_version": "v1.0.0-b8c1a4f7",
+    "last_published_r2_prefix": "bundles/board/crystal_r18/v1.0.0-b8c1a4f7/",
+    "last_published_at": "2026-12-16T02:12:25.595Z"
+  }
+}

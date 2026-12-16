@@ -106,6 +106,7 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
         <div class="battle-topbar-left">
           <button type="button" data-back-hub="true">← Về Sảnh</button>
           <span class="pve-badge" data-battle-badge>PvE</span>
+          <span class="pve-badge">Lượt <span data-round>1</span></span>
         </div>
         <p data-turn aria-live="polite">Đang chuẩn bị trận đấu...</p>
         <div class="battle-topbar-right">

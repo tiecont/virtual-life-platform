@@ -1,18 +1,34 @@
+import Link from 'next/link';
+import PetReview from '../../../../features/assets/modules/pet-studio/presentation/pet-review';
 import PetStudio from '../../../../features/assets/modules/pet-studio/presentation/pet-studio';
-import type { PokiwarStudioPet } from '../../../../features/assets/modules/pet-studio/presentation/helpers/pokiwar-catalog';
+import styles from '../../../../features/assets/modules/pet-studio/presentation/pet-review.module.css';
 import { getAdminAssetMode } from '../../../../server/asset-mode';
-import catalog from '../../../../../../packages/pokiwar-catalog/data/pets.json';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminPetStudioPage({
   searchParams,
 }: {
-  searchParams: Promise<{ key?: string }>;
+  searchParams: Promise<{ key?: string; tab?: string }>;
 }) {
-  const { key } = await searchParams;
+  const { key, tab } = await searchParams;
   const mode = getAdminAssetMode(process.env);
-  const pets = mode === 'local' ? (catalog.pets as PokiwarStudioPet[]).map(({ id, name, element, tier, rig_archetype }) =>
-    ({ id, name, element, tier, rig_archetype })) : [];
-  return <PetStudio mode={mode} initialPetKey={key} catalogPets={pets} />;
+  const review = tab === 'review';
+  return (
+    <>
+      <nav className={styles.navigation} aria-label="Thư viện Pet Studio">
+        <Link href="/admin/pet-studio" aria-current={review ? undefined : 'page'}>
+          Production
+        </Link>
+        <Link href="/admin/pet-studio?tab=review" aria-current={review ? 'page' : undefined}>
+          Duyệt Pet
+        </Link>
+      </nav>
+      {review ? (
+        <PetReview />
+      ) : (
+        <PetStudio mode={mode} initialPetKey={key} />
+      )}
+    </>
+  );
 }

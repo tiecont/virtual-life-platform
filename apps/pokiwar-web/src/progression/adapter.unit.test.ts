@@ -96,6 +96,7 @@ describe('pokiwar-web progression helpers & ProfileStore', () => {
     expect(summary).toContain('Mộc')
     expect(summary).toContain('+1 Tinh cầu C1')
     expect(summary).toContain('Ameton')
+    expect(summary).toContain(getStage('r1_s2').name)
 
     const orbPetText = formatOrbOutcome({
       orb_tier: 1,

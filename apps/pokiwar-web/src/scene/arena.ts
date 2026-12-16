@@ -1,7 +1,8 @@
-import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js'
-import { PET_ARENA_FRAME } from '@aetheria/pet-layer-rig'
+import { createPetLayerRig } from '@aetheria/pet-layer-rig'
+import { Application, Container, Graphics, Rectangle, Sprite, Texture } from 'pixi.js'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
-import { BOARD_X, BOARD_Y, coords, elementHue, H, jewel, PET_X, PET_Y, TILE, W } from './paint'
+import { BOARD_X, BOARD_Y, coords, elementHue, gems, H, jewel, jewelSlots, PET_X, PET_Y, TILE, W } from './paint'
+import { gemBadge } from '../ui/icons'
 import {
   getDefaultRivalPetId,
   getDefaultStarterPetId,
@@ -11,17 +12,19 @@ import {
 import { loadLayerRigTextures } from './layered-pet-art'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
+import { studio } from '../studio-config'
 import type { Timing } from '../combat/timing'
 
+import {previewClock} from '../combat/preview-clock'
 export function animate(duration: number, draw: (progress: number) => void): Promise<void> {
   if (duration <= 0) {
     draw(1)
     return Promise.resolve()
   }
-  const started = performance.now()
+  const started = previewClock?.now() ?? performance.now()
   return new Promise((resolve, reject) => {
     const tick = (now: number) => {
-      const progress = Math.max(0, Math.min(1, (now - started) / duration))
+      const progress = Math.max(0, Math.min(1, ((previewClock?.now() ?? now) - started) / duration))
       try {
         draw(progress)
       } catch (error) {
@@ -37,11 +40,11 @@ export function animate(duration: number, draw: (progress: number) => void): Pro
 }
 export const easeOut = (p: number) => 1 - (1 - p) ** 3
 
-const initialStarter = getDefaultStarterPetId()
-const initialRival = getDefaultRivalPetId(initialStarter)
+const initialStarter = studio?.defaults?.player || getDefaultStarterPetId()
+const initialRival = studio?.defaults?.opponent || getDefaultRivalPetId(initialStarter)
 const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
-  player: { ...toPetVisualSpec(getPet(initialStarter)), nativeFacing: 'left' },
-  opponent: { ...toPetVisualSpec(getPet(initialRival)), nativeFacing: 'right' },
+  player: toPetVisualSpec(getPet(initialStarter)),
+  opponent: toPetVisualSpec(getPet(initialRival)),
 }
 
 let cachedSoftwareWebGL: boolean | null = null
@@ -85,16 +88,26 @@ export class Arena {
   readonly backdropHolder = new Container()
   readonly dramaticOverlay = new Graphics()
   readonly floor = new Graphics()
+  readonly lighting = new Container()
+  readonly boardFrame = new Graphics()
   readonly effects = new Container()
   readonly pieces = new Container()
-  readonly cells = new Map<number, Graphics>()
+  readonly cells = new Map<number, Container>()
+  private readonly jewels = new Map<Gem, Texture>()
   readonly pets = { player: new Container(), opponent: new Container() }
   readonly rigs = {
     player: new PetRig('player', DEFAULT_SPECS.player),
     opponent: new PetRig('opponent', DEFAULT_SPECS.opponent),
   }
   readonly cursor = new Graphics()
-  frozen = false
+  private readonly boardLayer = new Container()
+  battleEffects = true
+
+  setBattleEffects(enabled: boolean) {
+    this.battleEffects = enabled
+    this.lighting.visible = this.effects.visible = enabled
+    for (const rig of Object.values(this.rigs)) rig.setEffects(enabled)
+  }
 
   private assetResolver?: AssetManifestResolver
   private opened = false
@@ -102,6 +115,8 @@ export class Arena {
   private lastSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS
   private activeArenaKey = 'default'
   private readonly textureCache = new Map<string, Texture>()
+  private readonly loadingTextures = new Map<string, Promise<Texture | undefined>>()
+  private boardFrameReady = false
   private readonly rigRequests: Record<Side, number> = { player: 0, opponent: 0 }
 
   setAssetResolver(resolver: AssetManifestResolver) {
@@ -113,19 +128,24 @@ export class Arena {
     idle: () => Timing['pet_idle'],
     initialSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS,
     arenaKey = 'default',
+    resolution = Math.min(devicePixelRatio, 2),
   ) {
     await this.app.init({
       width: W,
       height: H,
-      antialias: !this.isSoftwareRenderer,
+      antialias: false,
       backgroundAlpha: 0,
-      resolution: this.isSoftwareRenderer ? 1 : Math.min(devicePixelRatio || 1, 2),
+      resolution: this.isSoftwareRenderer ? 1 : resolution,
       autoDensity: true,
       preference: 'webgl',
     })
     host.append(this.app.canvas)
     this.app.stage.addChild(this.world)
-    this.world.addChild(this.backdropHolder, this.floor, this.dramaticOverlay, this.pieces, this.cursor, this.effects)
+    this.boardLayer.addChild(this.boardFrame, this.pieces, this.cursor)
+    // Refill starts above the board. Keep incoming jewels out of the HUD.
+    this.pieces.mask = this.boardLayer.addChild(new Graphics()
+      .rect(BOARD_X - 6, BOARD_Y - 6, 8 * TILE + 12, 8 * TILE + 12).fill(0xffffff))
+    this.world.addChild(this.backdropHolder, this.floor, this.dramaticOverlay, this.lighting, this.boardLayer, this.effects)
 
     for (const side of ['player', 'opponent'] as const) {
       const pet = this.pets[side]
@@ -136,9 +156,11 @@ export class Arena {
 
     await this.setPets(initialSpecs.player, initialSpecs.opponent, arenaKey)
 
+    // Keep the renderer on the same RAF clock as joints and effects. A
+    // fractional cap skips frames on high-refresh and variable-refresh displays.
+    this.app.ticker.maxFPS = 0
     this.app.ticker.add(() => {
-      if (this.frozen) return
-      const now = performance.now()
+      const now = previewClock?.now() ?? performance.now()
       const settings = idle()
       this.rigs.player.updateIdle(now, settings)
       this.rigs.opponent.updateIdle(now, settings)
@@ -160,8 +182,15 @@ export class Arena {
   }
 
   async reloadAssets() {
+    // Keep the current cells alive until the replacement set has loaded.
     this.textureCache.clear()
+    this.loadingTextures.clear()
     await this.setPets(this.lastSpecs.player, this.lastSpecs.opponent, this.activeArenaKey)
+    for (const piece of this.cells.values()) {
+      const sprite = piece.children[0]
+      const texture = this.jewels.get(piece.label as Gem)
+      if (texture && sprite instanceof Sprite) sprite.texture = texture
+    }
   }
 
   async setPets(playerSpec: PetVisualSpec, opponentSpec: PetVisualSpec, arenaKey = this.activeArenaKey) {
@@ -170,10 +199,32 @@ export class Arena {
     this.activeArenaKey = arenaKey
     this.drawFloor(specs)
     await Promise.all([
+      this.loadBoard(),
       this.applyArenaBackdrop(arenaKey),
       this.loadSideRig('player', playerSpec),
       this.loadSideRig('opponent', opponentSpec),
     ])
+  }
+
+  async warmPet(id: string) {
+    const rig = await this.assetResolver?.resolveLayerRig(id)
+    if (rig) await Promise.all([loadLayerRigTextures(rig, url => this.loadTextureSafe(url)), this.preloadEffects(id)])
+  }
+
+  async setPreviewPet(player: PetVisualSpec, reloadBoard = true) {
+    this.lastSpecs = { ...this.lastSpecs, player }
+    this.drawFloor(this.lastSpecs)
+    await Promise.all([reloadBoard && this.loadBoard(), this.loadSideRig('player', player)])
+  }
+
+  async preloadEffects(id: string) {
+    const profile = studio.profiles[id]
+    if (!profile) return
+    const keys = new Set(Object.values(profile).flatMap(item => typeof item === 'number' || !item.effect ? [] : [item.effect]))
+    await Promise.all([...keys].map(async key => {
+      const fx = this.assetResolver?.resolvePet(id, key)
+      await Promise.all([fx?.impactUrl, fx?.primaryUrl, fx?.runeUrl].map(url => this.loadTextureSafe(url)))
+    }))
   }
 
   setDramaticBackdrop(tintColor: number | null, alpha: number) {
@@ -200,9 +251,10 @@ export class Arena {
 
   async loadTextureSafe(url: string | undefined): Promise<Texture | undefined> {
     if (!url || typeof Image === 'undefined') return undefined
-    const cached = this.textureCache.get(url)
+    const cached = this.textureCache.get(url) ?? this.loadingTextures.get(url)
     if (cached) return cached
-    return new Promise((resolve) => {
+    // Hover, focus and switch can request the same layer before it decodes.
+    const request = new Promise<Texture | undefined>((resolve) => {
       const img = new Image()
       const finish = (texture?: Texture) => {
         clearTimeout(timeout)
@@ -215,7 +267,6 @@ export class Arena {
       img.onload = () => {
         try {
           const tex = Texture.from(img)
-          this.textureCache.set(url, tex)
           finish(tex)
         } catch {
           finish()
@@ -224,6 +275,13 @@ export class Arena {
       img.onerror = () => finish()
       img.src = url
     })
+    this.loadingTextures.set(url, request)
+    const texture = await request
+    if (this.loadingTextures.get(url) === request) {
+      this.loadingTextures.delete(url)
+      if (texture) this.textureCache.set(url, texture)
+    }
+    return texture
   }
 
   private async applyArenaBackdrop(arenaKey: string) {
@@ -237,20 +295,9 @@ export class Arena {
     sprite.position.set(W / 2, H / 2)
     const coverScale = Math.max(W / Math.max(1, sprite.width), H / Math.max(1, sprite.height))
     sprite.scale.set(coverScale)
-    sprite.alpha = 0.48
+    sprite.alpha = 1
 
-    const shade = new Graphics()
-      .rect(0, 0, W, H)
-      .fill({ color: 0x090f1d, alpha: 0.4 })
-      // Atmospheric top sky haze + bottom arena floor grounding + side vignette
-      .rect(0, 0, W, 86)
-      .fill({ color: 0x040711, alpha: 0.44 })
-      .rect(0, H - 150, W, 150)
-      .fill({ color: 0x060b16, alpha: 0.56 })
-      .rect(0, 0, 110, H)
-      .fill({ color: 0x040711, alpha: 0.28 })
-      .rect(W - 110, 0, 110, H)
-      .fill({ color: 0x040711, alpha: 0.28 })
+    const shade = new Graphics().rect(0, 0, W, H).fill({ color: 0x12132a, alpha: 0.08 })
     this.backdropHolder.addChild(sprite, shade)
   }
 
@@ -262,18 +309,22 @@ export class Arena {
 
     const request = ++this.rigRequests[side]
     const resolved = this.assetResolver?.resolvePet(spec.id)
+    const rig = this.rigs[side]
     const enrichedSpec: PetVisualSpec = {
       ...spec,
       nativeFacing: spec.nativeFacing ?? resolved?.nativeFacing ?? 'right',
       motionRig: spec.motionRig ?? resolved?.motionRig,
     }
-
-    const candidate = await this.assetResolver?.resolveLayerRig(spec.id)
-    if (request !== this.rigRequests[side]) return
-    const layered = candidate ? await loadLayerRigTextures(candidate, (url) => this.loadTextureSafe(url)) : undefined
+    rig.spriteHolder.scale.set(resolved?.facing === 'left' ? -1.36 : 1.36, 1.36)
+    rig.backAuraHolder.scale.set(1)
+    const [layered] = await Promise.all([
+      this.assetResolver?.resolveLayerRig(spec.id).then(candidate => candidate ? loadLayerRigTextures(candidate, url => this.loadTextureSafe(url)) : undefined),
+      this.preloadEffects(spec.id),
+    ])
     if (request !== this.rigRequests[side]) return
     if (layered) {
-      this.rigs[side].rebuild(enrichedSpec, { layered })
+      this.rigs[side].rebuild({ ...enrichedSpec, rig_archetype: layered.rig.archetype }, { layered })
+      rig.setEffects(this.battleEffects)
       return
     }
 
@@ -282,40 +333,176 @@ export class Arena {
       this.loadTextureSafe(resolved?.backAuraUrl),
     ])
     if (request !== this.rigRequests[side]) return
+    if (sprite && resolved?.atlasMotion) {
+      const model = createPetLayerRig(spec.rig_archetype)
+      model.layers = model.layers.filter(({ role }) => role === 'body' || role === 'head')
+      model.performance = resolved.atlasMotion
+      this.rigs[side].rebuild(spec, { layered: {
+        rig: model, textures: new Map([['body', sprite], ['head', sprite]]),
+      } })
+      return
+    }
     this.rigs[side].rebuild(
       enrichedSpec,
       sprite ? { sprite, backAura, backAuraBlendMode: resolved?.backAuraBlendMode } : undefined,
     )
   }
 
+  resetPose(side: Side) {
+    if (this.rigs[side].state === 'faint') return
+    this.rigs[side].resetAfterTurn()
+    this.pets[side].position.set(PET_X[side], PET_Y)
+    this.pets[side].scale.set(1)
+  }
+
+  private boardTransition = 0
+  private boardVisible = true
+
+  showBoard(visible: boolean) {
+    if (this.boardVisible === visible) return
+    this.boardVisible = visible
+    const generation = ++this.boardTransition
+    const setVisible = (value: boolean) => {
+      this.boardFrame.visible = this.pieces.visible = this.cursor.visible = value
+    }
+    if (!this.boardLayer.parent) {
+      setVisible(visible)
+      return
+    }
+    const initial = this.boardLayer.alpha
+    if (visible) setVisible(true)
+    void animate(visible ? 134 : 95, q => {
+      if (generation !== this.boardTransition) return
+      const opacity = initial + (Number(visible) - initial) * easeOut(q)
+      this.boardLayer.alpha = opacity
+      this.boardLayer.y = -10 * (1 - opacity)
+      if (q === 1) setVisible(visible)
+    })
+  }
+
+  effectSprite(url?: string, layer = this.effects) {
+    const texture = url && this.textureCache.get(url)
+    if (!texture) return
+    const sprite = new Sprite(texture)
+    sprite.anchor.set(0.5)
+    layer.addChild(sprite)
+    return sprite
+  }
+
   private drawFloor(specs: Record<Side, PetVisualSpec>) {
-    const g = this.floor
-    g.clear()
+    const g = this.floor.clear()
     for (const side of ['player', 'opponent'] as const) {
       const x = PET_X[side]
       const color = elementHue[specs[side].element]
-      const y = PET_ARENA_FRAME.groundY
+      const y = PET_Y + 81
       g.ellipse(x, y + 4, 111, 29).fill({ color, alpha: 0.14 })
         .ellipse(x, y, 101, 18).stroke({ color, alpha: 0.56, width: 1 })
         .ellipse(x, y, 73, 12).stroke({ color, alpha: 0.28, width: 1 })
-        .ellipse(x, y - 1, 62, 8).fill({ color: 0x080e1c, alpha: 0.54 })
+
       for (let i = 0; i < 14; i++) {
         const dx = ((i * 59) % 243) - 121
         const dy = (i * 37) % 157
         g.circle(x + dx, 48 + dy, i % 3 === 0 ? 1.8 : 0.85).fill({ color, alpha: 0.26 + (i % 3) * 0.16 })
       }
     }
-    g.roundRect(BOARD_X - 10, BOARD_Y - 10, TILE * 8 + 20, TILE * 8 + 20, 19)
-      .fill({ color: 0x080e1c, alpha: 0.92 }).stroke({ color: 0x344967, width: 1 })
+    // Geometry depends only on the fixed board dimensions, never on the Pet.
+    if (this.boardFrameReady) return
+    const frame = this.boardFrame
+    const d = 8 * TILE
+    const edge = (pad: number, cut: number) => {
+      const left = BOARD_X - pad, right = BOARD_X + d + pad
+      const top = BOARD_Y - pad, bottom = BOARD_Y + d + pad
+      return frame.poly([left+cut,top, right-cut,top, right,top+cut, right,bottom-cut,
+        right-cut,bottom, left+cut,bottom, left,bottom-cut, left,top+cut])
+    }
+    edge(13, 18).fill(0x081225).stroke({color:0x201424, width:2})
+    edge(11, 17).fill(0x263d61).stroke({color:0xc69c62, width:1.5})
+    edge(8, 15).fill(0x0c1c35).stroke({color:0x53769d, width:1})
+    edge(4, 11).fill(0x070f22).stroke({color:0x947049, width:1})
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+      const x = BOARD_X + (sx > 0 ? d : 0), y = BOARD_Y + (sy > 0 ? d : 0)
+      frame.moveTo(x - sx*46, y + sy*10).lineTo(x - sx*6, y + sy*10)
+        .lineTo(x + sx*10, y - sy*6).lineTo(x + sx*10, y - sy*46)
+        .stroke({color:0xffdb8f, width:2})
+      const cx = x + sx*3, cy = y + sy*3
+      frame.poly([cx-7,cy,cx,cy-7,cx+7,cy,cx,cy+7]).fill(0x153a59).stroke({color:0xffdf99,width:1.6})
+        .poly([cx-3.5,cy,cx,cy-4,cx+3.5,cy,cx,cy+4]).fill(0x84faff)
+    }
     for (let i = 0; i < 64; i++) {
       const { x, y } = coords(i)
-      g.roundRect(x - TILE / 2 + 2, y - TILE / 2 + 2, TILE - 4, TILE - 4, 8)
-        .fill((Math.floor(i / 8) + (i % 8)) % 2 ? 0x151e31 : 0x1a253a)
+      frame.roundRect(x - TILE / 2 + 2, y - TILE / 2 + 2, TILE - 4, TILE - 4, 8)
+        .fill((Math.floor(i / 8) + (i % 8)) % 2 ? 0x101f39 : 0x192944)
+        .stroke({ color: 0x48618a, width: 1, alpha: .18 })
     }
+    this.boardFrameReady = true
+  }
+
+  name(side: Side, fallback: string) {
+    return this.assetResolver?.resolvePet(this.rigs[side].spec.id).displayName ?? fallback
+  }
+
+  private boardIcons?: Record<Gem, string>
+
+  gemImage(kind: Gem) {
+    return this.boardIcons?.[kind] ?? gemBadge(kind)
+  }
+
+  private async loadBoard() {
+    const icons = this.assetResolver?.resolveBoardIcons()
+    const kinds = Object.keys(gems) as Gem[]
+    if (icons) {
+      if (this.boardIcons && kinds.every(gem => this.boardIcons?.[gem] === icons[gem])) return
+      // Resolve all five first so a failed request cannot mix the two themes.
+      const loaded = await Promise.all(kinds.map(async gem => {
+        const tex = await this.loadTextureSafe(icons[gem])
+        if (!tex || tex.width !== 128 || tex.height !== 128) throw Error('Invalid board icon ' + gem)
+        return [gem, tex] as const
+      }))
+      for (const [gem, tex] of loaded) this.jewels.set(gem, tex)
+      this.boardIcons = icons
+      return
+    }
+    const url = this.assetResolver?.resolveBoard()
+    if (!this.boardIcons && this.jewels.size === kinds.length) return
+    const atlas = await this.loadTextureSafe(url)
+    this.boardIcons = undefined
+    await Promise.all(kinds.map(async gem => {
+      const symbol = await this.loadTextureSafe(gemBadge(gem))
+      if (!symbol) {
+        this.jewels.delete(gem)
+        return
+      }
+      if (!atlas || atlas.width !== 396 || atlas.height !== 396) {
+        this.jewels.set(gem, symbol)
+        return
+      }
+      const cell = jewelSlots[gem]
+      const frame = new Rectangle(2 + cell % 3 * 132, 2 + Math.floor(cell / 3) * 132, 128, 128)
+      // Fade the rim and face together. Per-sprite alpha would reveal the
+      // original facet glyph through the resource icon during a surge.
+      const chip = new Container()
+      const facet = new Texture({ source: atlas.source, frame })
+      const rim = chip.addChild(new Sprite(facet))
+      const icon = chip.addChild(new Sprite(symbol))
+      icon.anchor.set(.5)
+      icon.position.set(rim.width / 2, rim.height / 2)
+      icon.width = icon.height = rim.width * .96
+      const composite = this.app.renderer.generateTexture({ target: chip, resolution: 1 })
+      this.jewels.set(gem, composite)
+      chip.destroy({ children: true })
+      facet.destroy(false)
+    }))
   }
 
   add(cell: number, gem: Gem) {
-    const piece = jewel(gem)
+    const texture = this.jewels.get(gem)
+    const piece = texture ? new Container() : jewel(gem)
+    piece.label = gem
+    if (texture) {
+      const chip = piece.addChild(new Sprite(texture))
+      chip.anchor.set(.5)
+      chip.width = chip.height = TILE - 3
+    }
     const { x, y } = coords(cell)
     piece.position.set(x, y)
     this.pieces.addChild(piece)
@@ -324,18 +511,42 @@ export class Arena {
   }
 
   replace(cells: readonly (Gem | null)[]) {
-    for (const piece of this.pieces.removeChildren()) piece.destroy()
-    this.cells.clear()
+    // A rehearsal presents both the opening and the committed board. Reuse
+    // settled cells, including after swaps, but never an old theme's sprite.
+    const detached = this.pieces.removeChildren()
+    for (const [cell, piece] of this.cells) {
+      const gem = cells[cell]
+      const chip = !piece.destroyed && piece.children[0]
+      const texture = chip instanceof Sprite ? chip.texture : undefined
+      if (!gem || piece.destroyed || piece.label !== gem || texture !== this.jewels.get(gem)) {
+        this.cells.delete(cell)
+        continue
+      }
+      const { x, y } = coords(cell)
+      piece.position.set(x, y)
+      piece.scale.set(1)
+      piece.alpha = 1
+      piece.tint = 0xffffff
+    }
     cells.forEach((gem, cell) => {
-      if (gem) this.add(cell, gem)
+      if (!gem) return
+      const retained = this.cells.get(cell)
+      if (retained) this.pieces.addChild(retained)
+      else this.add(cell, gem)
     })
+    for (const piece of detached) if (!piece.parent) piece.destroy({ children: true })
   }
 
   select(cell?: number) {
     this.cursor.clear()
     if (cell === undefined) return
     const { x, y } = coords(cell)
-    this.cursor.roundRect(x - 21, y - 21, 42, 42, 9).stroke({ color: 0xffe0a0, width: 2.2 })
+    this.cursor.roundRect(x - 25, y - 25, 50, 50, 9)
+      .fill({ color: 0xffecab, alpha: .24 }).stroke({ color: 0xfff2ae, width: 3 })
+    for (const u of [-1, 1]) for (const v of [-1, 1]) {
+      this.cursor.moveTo(x + 15 * u, y + 27 * v).lineTo(x + 27 * u, y + 27 * v)
+        .lineTo(x + 27 * u, y + 15 * v).stroke({ color: 0xffffff, width: 3 })
+    }
   }
 
   mapPoint(x: number, y: number) {

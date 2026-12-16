@@ -1,30 +1,43 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
+import { ELEMENT_SPECS } from '@aetheria/pet-prompt-compiler';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
-import BlueprintTab from './components/blueprint-tab';
 import ConceptTab from './components/concept-tab';
-import IntakeTab from './components/intake-tab';
 import LayerRigTools from './components/layer-rig-tools';
 import PokiwarCatalogSelect from './components/pokiwar-catalog-select';
-import PublishTab from './components/publish-tab';
 import { STUDIO_STEPS, type StudioTab } from './constants';
 import { useAudioIntakePreview } from './hooks/use-audio-intake-preview';
 import { usePetWorkspace } from './hooks/use-pet-workspace';
 import type { PokiwarStudioPet } from './helpers/pokiwar-catalog';
 
+import BlueprintTab from './components/blueprint-tab';
+import IntakeTab from './components/intake-tab';
+import PublishTab from './components/publish-tab';
+
 export default function PetStudio({
   mode,
   initialPetKey,
-  catalogPets,
 }: {
   mode: AdminAssetMode;
   initialPetKey?: string;
-  catalogPets: readonly PokiwarStudioPet[];
 }) {
   const { setNotice } = useAdminSession();
+  const [catalogPets,setCatalogPets]=useState<PokiwarStudioPet[]>([]);
+  useEffect(()=>{
+    if(mode!=='local')return;
+    const controller=new AbortController();
+    // Skip requests cancelled by a remount before the workspace settles.
+    const timer = window.setTimeout(()=>void fetch('/api/admin/pokiwar',{signal:controller.signal,cache:'no-store'}).then(async response=>{
+      if(!response.ok)throw Error('Catalog unavailable');
+      const {body}=await response.json();
+      const {pets_file,cards_file}=body.catalog;
+      setCatalogPets(pets_file.pets.map((pet:PokiwarStudioPet)=>({...pet,ultimate:cards_file.cards.find((c:NonNullable<PokiwarStudioPet['ultimate']>)=>c.owner_pet_id===pet.id)})));
+    }).catch(()=>{if(!controller.signal.aborted)setNotice('Không tải được catalog từ PostgreSQL.')}),0);
+    return ()=>{clearTimeout(timer);controller.abort()};
+  },[mode,setNotice]);
   const [activeTab, setActiveTab] = useState<StudioTab>('concept');
 
   const audioIntake = useAudioIntakePreview();
@@ -74,16 +87,19 @@ export default function PetStudio({
   }
 
   return (
-    <section className="studio-light-surface" data-element={draft.axes.element}>
-      <div className="page-heading">
+    <section className="studio-light-surface pokiwar-studio" data-element={draft.axes.element}>
+      <div className="pokiwar-studio-hero">
         <div>
-          <p className="eyebrow">SOP v3.3 · Open Combinatorial Fantasy</p>
+          <p className="eyebrow">Pokiwar · Pet Studio</p>
           <h1 tabIndex={-1}>Xưởng Chế Tác Pet</h1>
-          <p className="muted">
-            Chọn trực tiếp các trục thiết kế, tư thế, biểu cảm và hình thái điểm neo — biên dịch 6
-            file prompt tức thì.
-          </p>
+          <p>Dựng silhouette Ngũ Hành, duyệt ảnh gốc rồi đưa Pet vào rig.</p>
         </div>
+        {mode === 'local' && (
+          <div className="pokiwar-studio-active">
+            <span>{ELEMENT_SPECS[draft.axes.element].label} · {draft.axes.tier}</span>
+            <strong>{petDisplayName}</strong>
+          </div>
+        )}
       </div>
 
       {mode === 'production' ? (
@@ -97,7 +113,8 @@ export default function PetStudio({
         </section>
       ) : (
         <>
-          <section className="aetheria-card studio-toolbar">
+          <section className="aetheria-card studio-toolbar" aria-label="Chọn hồ sơ Pet">
+            <Link className="aetheria-button secondary" href={'/admin/pokiwar?pet='+encodeURIComponent(catalogPet?.id??selectedPetKey??'')}>Xem chuyển động và chỉnh hiệu ứng</Link>
             <PokiwarCatalogSelect pets={catalogPets} selected={catalogPet} disabled={busy}
               onSelect={workspace.selectCatalogPet} />
             <label className="sop-inline-label" htmlFor="pet-studio-selector">
@@ -166,6 +183,14 @@ export default function PetStudio({
               wingRatioPercent={wingRatioPercent}
               traitRegistry={traitRegistry}
               draft={draft}
+              catalogPet={catalogPet}
+              usedConceptDirections={localPets.reduce<Record<string, string[]>>((used, pet) => {
+                const direction = pet.blueprint?.pet.design_axes?.concept_brief?.direction;
+                if (direction && pet.asset_key !== catalogPet?.id) {
+                  (used[direction] ??= []).push(pet.display_name);
+                }
+                return used;
+              }, Object.create(null))}
               displayedCompiled={displayedCompiled}
               compileError={compileError}
               onUpdateAxes={workspace.updateAxes}

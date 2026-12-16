@@ -1,67 +1,78 @@
+import { previewClock } from '../combat/preview-clock'
+import { bindFrame } from '../studio-config'
 import type { ResolvedCardAssets } from '../assets/manifest-resolver'
-import { ELEMENT_LABELS } from '../combat/catalog'
+import { CARD_PRESENTATION, CATALOG_CARDS_BY_ID, getCardPresentation } from '../combat/catalog'
 import { wait, type Playback } from '../combat/timing'
 import type { EventOf } from '../combat/wire'
-import { animate, easeOut } from '../scene/arena'
 import { elementHue } from '../scene/paint'
+import { icon } from './icons'
+
+// A compact portrait card is shared by the deck, collection and cast cue.
+// Only the accessible label carries text. Keep the full rules on the Pet sheet.
+export function skillFace(cardId: string, art?: string) {
+  const face = document.createElement('span')
+  const card = CATALOG_CARDS_BY_ID.get(cardId)
+  if (card?.element) bindFrame(face, card.element)
+  face.className = 'skill-face ultimate-face'
+  face.setAttribute('aria-hidden', 'true')
+  if (art) {
+    const image = document.createElement('img')
+    image.src = art
+    image.alt = ''
+    image.onerror = () => image.remove()
+    face.append(image)
+  }
+  const gem = document.createElement('span')
+  gem.innerHTML = icon(CARD_PRESENTATION[cardId]?.icon ?? getCardPresentation(cardId).icon ?? 'brand')
+  face.append(gem)
+  return face
+}
 
 export class CardCutIn {
   constructor(
     private readonly layer: HTMLElement,
     private readonly resolveCard?: (cardId: string, petId?: string) => ResolvedCardAssets,
   ) {}
+  private entrance?: Animation
 
-  async show(event: EventOf<'card_cut_in_triggered'>, playback: Playback, actorPetId?: string) {
-    const beat = playback.settings.card_cutin
-    const backdrop = this.layer.querySelector<HTMLElement>('.cutin-backdrop')!
+  hide() {
+    this.entrance?.cancel()
+    this.layer.hidden = true
+  }
+
+  async show(
+    event: EventOf<'card_cut_in_triggered'>,
+    playback: Playback,
+    caster = event.card_name,
+    art?: string,
+  ) {
     const panel = this.layer.querySelector<HTMLElement>('.cutin-panel')!
-    const accentHex = `#${elementHue[event.element].toString(16).padStart(6, '0')}`
-    panel.style.setProperty('--cutin-accent', accentHex)
-    panel.dataset.element = event.element
-
-    const cardAsset = this.resolveCard?.(event.card_id, actorPetId)
-    panel.innerHTML = ''
-
-    const speedLines = document.createElement('div')
-    speedLines.className = 'cutin-speedlines'
-    speedLines.setAttribute('aria-hidden', 'true')
-    panel.append(speedLines)
-
-    if (cardAsset?.iconUrl) {
-      const artFrame = document.createElement('div')
-      artFrame.className = 'cutin-art-frame'
-      const img = document.createElement('img')
-      img.className = 'cutin-art'
-      img.src = cardAsset.iconUrl
-      img.alt = event.card_name
-      img.onerror = () => artFrame.remove()
-      artFrame.append(img)
-      panel.append(artFrame)
-    }
-
-    const meta = document.createElement('div')
-    meta.className = 'cutin-meta'
-    const tag = document.createElement('span')
-    tag.className = 'cutin-tag'
-    tag.textContent = `ULTIMATE · ${ELEMENT_LABELS[event.element].toUpperCase()}`
-    const title = document.createElement('strong')
-    title.textContent = event.card_name
-    meta.append(tag, title)
-    panel.append(meta)
-
+    const resolvedArt = art ?? this.resolveCard?.(event.card_id)?.iconUrl
+    panel.setAttribute('aria-label', caster + ' · Tuyệt kỹ')
+    panel.replaceChildren(skillFace(event.card_id, resolvedArt))
+    panel.style.setProperty('--card', '#' + elementHue[event.element].toString(16).padStart(6, '0'))
     this.layer.hidden = false
-    const travel = Math.max(420, this.layer.clientWidth)
-    const dir = event.actor === 'opponent' ? -1 : 1
-    const slide = (x: number, opacity: number) => {
-      panel.style.transform = `translateX(${Math.round(x)}px) skewX(-8deg)`
-      backdrop.style.opacity = String(opacity)
+    this.entrance?.cancel()
+    const sign = event.actor === 'player' ? -1 : 1
+    const duration = playback.ms(playback.settings.card_cutin.enter_ms)
+    this.entrance = panel.animate([
+      { transform: `translateX(${sign * 90}%) rotate(${sign * 14}deg) scale(.68)`, opacity: 0 },
+      { transform: 'translateX(0) rotate(0) scale(1.08)', opacity: 1, offset: .77 },
+      { transform: 'scale(1)', opacity: 1 },
+    ], { duration, easing: 'ease-out' })
+    if (previewClock) {
+      const animation = this.entrance
+      const clock = previewClock
+      const start = clock.now()
+      animation.pause()
+      const sync = () => {
+        if (animation !== this.entrance || this.layer.hidden) return
+        const elapsed = clock.now() - start
+        animation.currentTime = Math.min(duration, elapsed)
+        if (elapsed < duration) requestAnimationFrame(sync)
+      }
+      sync()
     }
-    try {
-      await animate(playback.ms(beat.enter_ms), (q) => slide(-dir * travel * (1 - easeOut(q)), q * beat.backdrop_dim_alpha))
-      await wait(playback.ms(beat.hold_ms))
-      await animate(playback.ms(beat.exit_ms), (q) => slide(dir * travel * q, (1 - q) * beat.backdrop_dim_alpha))
-    } finally {
-      this.layer.hidden = true
-    }
+    await wait(duration / 2)
   }
 }

@@ -1,9 +1,5 @@
-import petsFile from '../../../../packages/pokiwar-catalog/data/pets.json'
-import cardsFile from '../../../../packages/pokiwar-catalog/data/cards.json'
-import skillsFile from '../../../../packages/pokiwar-catalog/data/skills.json'
-import loadoutsFile from '../../../../packages/pokiwar-catalog/data/loadouts.json'
-import campaignsFile from '../../../../packages/pokiwar-catalog/data/campaigns.json'
-import progressionFile from '../../../../packages/pokiwar-catalog/data/progression.json'
+import {studio} from '../studio-config'
+const {pets_file:petsFile,cards_file:cardsFile,skills_file:skillsFile,loadouts_file:loadoutsFile,campaigns_file:campaignsFile,progression_file:progressionFile}=studio.catalog
 import type { IconName } from '../ui/icons'
 import type { Element, Gem, Status } from './wire'
 
@@ -15,6 +11,10 @@ export interface CatalogPet {
   name: string
   element: Element
   tier: PetTier
+  rank?: string
+  form?: number | null
+  progression_type?: 'evolvable' | 'fixed_legendary'
+  studio_key?: string
   evolution_line: string
   evolves_from: string | null
   fixed_legendary?: boolean
@@ -48,6 +48,7 @@ export interface CatalogCard {
   id: string
   name: string
   element: Element | null
+  owner_pet_id?: string
   pet_tier: 's' | 'mega'
   description: string
   cost: { mana: number; rage: number; elemental_charge: number }
@@ -132,8 +133,10 @@ export interface CatalogLevelEntry {
 }
 
 export interface CatalogEvolutionRecipe {
-  from_tier: PetTier
-  to_tier: PetTier
+  from_tier?: PetTier
+  to_tier?: PetTier
+  from_form?: number
+  to_form?: number
   min_pet_level: number
   element_stones: number
   spirit_essence: number
@@ -175,9 +178,10 @@ export interface CatalogProgression {
   capture_orbs: readonly CatalogOrbConfig[]
 }
 
-export const SECOND_ACTOR_BONUS_MANA = 20
-export const SECOND_ACTOR_BONUS_SHIELD = 110
-export const SECOND_ACTOR_BONUS_RAGE = 20
+const combat = (progressionFile as { combat?: { second_actor_bonus_mana: number; second_actor_bonus_shield: number; second_actor_bonus_rage: number } }).combat
+export const SECOND_ACTOR_BONUS_MANA = combat?.second_actor_bonus_mana ?? 20
+export const SECOND_ACTOR_BONUS_SHIELD = combat?.second_actor_bonus_shield ?? 110
+export const SECOND_ACTOR_BONUS_RAGE = combat?.second_actor_bonus_rage ?? 20
 
 export const ELEMENT_LABELS: Record<Element, string> = {
   metal: 'Kim',
@@ -196,6 +200,10 @@ export const TIER_LABELS: Record<PetTier, string> = {
 export const RIG_LABELS: Record<RigArchetype, string> = {
   walker: 'Đi bộ',
   flyer: 'Bay',
+}
+
+export function petLabel(pet: CatalogPet) {
+  return pet.form != null && pet.rank ? pet.rank + ' · Dạng ' + pet.form : TIER_LABELS[pet.tier]
 }
 
 function inferCardIcon(effect?: CatalogCardEffect, element?: Element | null): IconName {
@@ -280,6 +288,7 @@ export function toPetVisualSpec(pet: CatalogPet) {
     id: pet.id,
     element: pet.element,
     tier: pet.tier,
+    speed: pet.speed,
     rig_archetype: pet.rig_archetype,
     nativeFacing: pet.native_facing,
   }
@@ -344,6 +353,9 @@ export const CATALOG_LOADOUTS: CatalogLoadout[] = [...activeBundle.loadouts_file
 export const CATALOG_REGIONS: CatalogRegion[] = [...activeBundle.campaigns_file.regions]
 export const CATALOG_STAGES: CatalogStage[] = [...activeBundle.campaigns_file.stages]
 export const CATALOG_PROGRESSION: CatalogProgression = structuredClone(activeBundle.progression_file)
+export const CATALOG_BUNDLE_JSON = activeBundleJson
+export const CARD_PRESENTATION: Record<string, { name: string; summary: string; icon: IconName }> =
+  Object.fromEntries(CATALOG_CARDS.map((card) => [card.id, { name: card.name, summary: card.description, icon: inferCardIcon(card.effect, card.element) }]))
 
 export const CATALOG_PETS_BY_ID = new Map(CATALOG_PETS.map((pet) => [pet.id, pet]))
 export const CATALOG_CARDS_BY_ID = new Map(CATALOG_CARDS.map((card) => [card.id, card]))
@@ -482,9 +494,12 @@ export function getPetRageSkill(petId: string): CatalogRageSkill {
 
 export function getPetUltimateCard(petId: string): CatalogCard | null {
   const loadout = getPetLoadout(petId)
-  if (loadout.ultimate_card_id === null) return null
+  const pet = getPet(petId)
+  if (!loadout.ultimate_card_id) return null
   const card = CATALOG_CARDS_BY_ID.get(loadout.ultimate_card_id)
   if (!card) throw new Error(`Thiếu thẻ Ultimate trong catalog: ${loadout.ultimate_card_id}`)
+  if ((card.owner_pet_id && card.owner_pet_id !== petId) || card.pet_tier !== pet.tier)
+    throw Error('Tuyệt kỹ không thuộc Pet ' + petId)
   return card
 }
 
@@ -512,6 +527,7 @@ function toRustPetConfig(pet: CatalogPet) {
 function toRustLoadoutCard(card: CatalogCard) {
   return {
     id: card.id,
+    ...(card.owner_pet_id ? { owner_pet_id: card.owner_pet_id } : {}),
     name: card.name,
     cost: card.cost,
     cooldown: card.cooldown,
@@ -520,24 +536,64 @@ function toRustLoadoutCard(card: CatalogCard) {
   }
 }
 
-export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: string): string {
-  const player = getPet(playerPetId)
-  const opponent = getPet(opponentPetId)
-  const playerUltimate = getPetUltimateCard(playerPetId)
-  const opponentUltimate = getPetUltimateCard(opponentPetId)
-  const playerRage = getPetRageSkill(playerPetId)
-  const opponentRage = getPetRageSkill(opponentPetId)
-  const playerPassive = getPetPassive(playerPetId)
-  const opponentPassive = getPetPassive(opponentPetId)
+const DEFAULT_COMBAT_RULES = {
+  cards: [] as unknown[],
+  second_actor_bonus_mana: SECOND_ACTOR_BONUS_MANA,
+  second_actor_bonus_shield: SECOND_ACTOR_BONUS_SHIELD,
+  second_actor_bonus_rage: SECOND_ACTOR_BONUS_RAGE,
+  max_turns_per_match: 60,
+  max_extra_turns_per_turn: 2,
+  advantage_mult_pm: 1250,
+  neutral_mult_pm: 1000,
+  disadvantage_mult_pm: 800,
+  def_scale: 10,
+  sword_atk_pm: 400,
+  shield_per_gem: 18,
+  mana_per_gem: 10,
+  rage_per_gem: 10,
+  elemental_charge_per_gem: 10,
+  elemental_atk_pm: 380,
+}
 
+export function buildCatalogMatchConfig(
+  playerPetId: string, opponentPetId: string, draft?: typeof studio.catalog,
+): string {
+  function row(id: string, source?: typeof studio.catalog) {
+    if (!source) return {
+      pet: getPet(id), ultimate: getPetUltimateCard(id), rage: getPetRageSkill(id), passive: getPetPassive(id),
+    }
+    const pet = source.pets_file.pets.find(p => p.id === id)
+    const loadout = source.loadouts_file.loadouts.find(l => l.pet_id === id)
+    const passive = source.skills_file.passives.find(p => p.id === loadout?.passive_id)
+    const rage = source.skills_file.rage_skills.find(p => p.id === loadout?.rage_skill_id)
+    const ultimate = loadout?.ultimate_card_id
+      ? source.cards_file.cards.find(c => c.id === loadout.ultimate_card_id && (!c.owner_pet_id || c.owner_pet_id === id))
+      : undefined
+    if (!pet || !loadout || !passive || !rage || (loadout.ultimate_card_id && !ultimate))
+      throw Error('Thiếu cấu hình Pet ' + id)
+    if (ultimate && ultimate.pet_tier !== pet.tier)
+      throw Error('Tuyệt kỹ không thuộc Pet ' + id)
+    return { pet, ultimate: ultimate ?? null, rage, passive }
+  }
+  const { pet: player, ultimate: playerUltimate, rage: playerRage, passive: playerPassive } = row(playerPetId, draft)
+  // A mirror rehearsal must not apply the edited stats or shared skills to the reference actor.
+  const { pet: opponent, ultimate: opponentUltimate, rage: opponentRage, passive: opponentPassive } =
+    row(opponentPetId, draft ? studio.catalog : undefined)
+  const draftRules = draft
+    ? (draft.progression_file as { combat?: Record<string, unknown> }).combat
+    : (combat as Record<string, unknown> | undefined)
+  if (draft && !draftRules) throw Error('Thiếu luật chiến đấu')
   return JSON.stringify({
     pets: [toRustPetConfig(player), toRustPetConfig(opponent)],
+    ...DEFAULT_COMBAT_RULES,
+    ...(draftRules ?? {}),
     cards: [],
     side_loadouts: null,
     side_ultimate_cards: [
       playerUltimate ? toRustLoadoutCard(playerUltimate) : null,
       opponentUltimate ? toRustLoadoutCard(opponentUltimate) : null,
     ],
+    auto_rage: true,
     side_rage_skills: [
       {
         id: playerRage.id,
@@ -571,20 +627,5 @@ export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: stri
       },
     ],
     first_actor_override: null,
-    second_actor_bonus_mana: SECOND_ACTOR_BONUS_MANA,
-    second_actor_bonus_shield: SECOND_ACTOR_BONUS_SHIELD,
-    second_actor_bonus_rage: SECOND_ACTOR_BONUS_RAGE,
-    max_turns_per_match: 60,
-    max_extra_turns_per_turn: 2,
-    advantage_mult_pm: 1250,
-    neutral_mult_pm: 1000,
-    disadvantage_mult_pm: 800,
-    def_scale: 10,
-    sword_atk_pm: 400,
-    shield_per_gem: 18,
-    mana_per_gem: 10,
-    rage_per_gem: 10,
-    elemental_charge_per_gem: 10,
-    elemental_atk_pm: 380,
   })
 }

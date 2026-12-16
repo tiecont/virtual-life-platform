@@ -37,6 +37,10 @@ export class PvePanel {
     private readonly handlers: PvePanelHandlers,
   ) {}
 
+  private name(id: string) {
+    return this.handlers.resolvePetAssets?.(id).displayName ?? getPet(id).name
+  }
+
   render(profile: PlayerProfile, busy: boolean, activeStageId: string | null): void {
     this.profile = profile
     this.busy = busy
@@ -124,12 +128,12 @@ export class PvePanel {
       head.append(titleWrap, badge)
 
       const enemyLine = document.createElement('small')
-      enemyLine.textContent = `Đối thủ: ${enemy.name} (Lv ${stage.enemy_level})`
+      enemyLine.textContent = `Đối thủ: ${this.name(enemy.id)} (Lv ${stage.enemy_level})`
 
       const milestoneLine = document.createElement('small')
       milestoneLine.textContent = prog.milestone_claimed
-        ? `Mốc thắng: ${prog.wins}/${stage.required_wins} (Đã nhận ${milestonePet.name})`
-        : `Mốc thắng: ${prog.wins}/${stage.required_wins} → Nhận ${milestonePet.name}`
+        ? `Mốc thắng: ${prog.wins}/${stage.required_wins} (Đã nhận ${this.name(milestonePet.id)})`
+        : `Mốc thắng: ${prog.wins}/${stage.required_wins} → Nhận ${this.name(milestonePet.id)}`
 
       const rewardLine = document.createElement('small')
       const rw = stage.per_win_rewards

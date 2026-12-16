@@ -94,6 +94,9 @@ pub enum LoadoutCardEffect {
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct LoadoutCard {
     pub id: String,
+    /// Four-card legacy loadouts have no exclusive owner. Ultimates always do.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub owner_pet_id: Option<String>,
     pub name: String,
     pub cost: Cost,
     pub cooldown: u8,
@@ -172,6 +175,9 @@ pub struct CombatConfig {
     pub side_ultimate_cards: Option<[Option<LoadoutCard>; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub side_rage_skills: Option<[Option<RageSkillConfig>; 2]>,
+    /// Absent on historical replays, where rage was a separate player input.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub auto_rage: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub side_passives: Option<[Option<PassiveSkillConfig>; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -298,6 +304,7 @@ impl CombatConfig {
             side_loadouts: None,
             side_ultimate_cards: Some(side_ultimate_cards),
             side_rage_skills: Some(side_rage_skills),
+            auto_rage: false,
             side_passives: Some(side_passives),
             first_actor_override,
             second_actor_bonus_mana: DEFAULT_SECOND_ACTOR_BONUS_MANA,
@@ -410,6 +417,7 @@ impl CombatConfig {
             side_loadouts: None,
             side_ultimate_cards: None,
             side_rage_skills: None,
+            auto_rage: false,
             side_passives: None,
             first_actor_override: None,
             second_actor_bonus_mana: 0,
@@ -506,10 +514,15 @@ impl CombatConfig {
                     .any(|card| !valid_loadout_card(card))
             })
             || self.side_ultimate_cards.as_ref().is_some_and(|ultimates| {
-                ultimates
-                    .iter()
-                    .flatten()
-                    .any(|card| !valid_loadout_card(card))
+                ultimates.iter().zip(&self.pets).any(|(slot, pet)| {
+                    slot.as_ref().is_some_and(|card| {
+                        !valid_loadout_card(card)
+                            || card
+                                .owner_pet_id
+                                .as_deref()
+                                .is_some_and(|owner| owner != pet.id.as_str())
+                    })
+                })
             })
             || self.side_rage_skills.as_ref().is_some_and(|skills| {
                 skills

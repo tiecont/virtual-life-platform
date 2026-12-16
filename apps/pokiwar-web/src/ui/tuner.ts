@@ -27,6 +27,7 @@ export class Tuner {
     }
     this.paintSpeed()
     const list = root.querySelector('[data-knobs]')!
+    if (list.hasAttribute('hidden'))return
     for (const [group, groupLabel] of Object.entries(groups)) {
       const section = document.createElement('details')
       section.open = group === 'swap'
@@ -43,7 +44,7 @@ export class Tuner {
         const control = typeof initial === 'string' ? document.createElement('select') : document.createElement('input')
         if (control instanceof HTMLSelectElement) {
           row.className = 'select-knob'
-          control.append(new Option('easeOutCubic'), new Option('linear'))
+          control.append(new Option('easeOutCubic'), new Option('easeOutQuad'), new Option('linear'))
         } else {
           control.type = 'number'
           control.min = '0'

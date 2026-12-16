@@ -1,9 +1,13 @@
+import { isDeepStrictEqual } from 'node:util'
+import petsFile from '../../packages/pokiwar-catalog/data/pets.json' with { type: 'json' }
+import cardsFile from '../../packages/pokiwar-catalog/data/cards.json' with { type: 'json' }
 import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { duelReviewMedia, localArt } from './local-art.ts'
 import { localAssetVersion } from './src/assets/local-version.ts'
 
 const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4400'
@@ -72,7 +76,7 @@ async function walkFiles(dir: string, prefix = ''): Promise<string[]> {
   return out
 }
 
-async function scanLocalRuntimeAssets() {
+async function scanLocalRuntimeAssets(aliases: Map<string, string>) {
   const records: unknown[] = []
   let typeDirs
   try {
@@ -105,6 +109,21 @@ async function scanLocalRuntimeAssets() {
           ? await readJsonIfExists(path.join(intakeRoot, 'pet', assetKey, 'blueprint.json'))
           : null
 
+      const registered = assetType === 'pet'
+        ? (petsFile.pets.find(pet => pet.id === assetKey) as (typeof petsFile.pets)[number] & { studio_key?: string; rank?: string; progression_type?: string } | undefined)
+        : undefined
+      if (registered && (registered.studio_key || runtimeMeta?.studio_key)) {
+        const qa = await readJsonIfExists(path.join(bundleDir, 'qa_report.json'))
+        const card = (cardsFile.cards as Array<{ owner_pet_id?: string }>).find(row => row.owner_pet_id === registered.id)
+        if (!card || !registered.studio_key || runtimeMeta?.studio_key !== registered.studio_key ||
+            runtimeMeta.pet_id !== registered.id || (registered.rank && runtimeMeta.tier !== registered.rank) ||
+            (registered.progression_type && runtimeMeta.progression_type !== registered.progression_type) ||
+            !isDeepStrictEqual(runtimeMeta.ultimate, card) || qa?.validated !== true ||
+            !(Number(qa.sim_matches) >= 20) || qa.sim_crashes !== 0 ||
+            createHash('sha256').update(JSON.stringify(runtimeMeta)).digest('hex') !== qa.metadata_sha256)
+          throw Error('Rebuild Studio asset and Ultimate for ' + assetKey)
+      }
+      const alias = assetType === 'pet' && petsFile.pets.find(pet => pet.id === aliases.get(assetKey))
       const allRelFiles = await walkFiles(bundleDir)
       const mediaFiles: Array<{
         path: string
@@ -173,8 +192,9 @@ async function scanLocalRuntimeAssets() {
           ...(typeof existingManifest?.payload === 'object' && existingManifest.payload
             ? (existingManifest.payload as Record<string, unknown>)
             : {}),
-          ...(runtimeMeta ? { runtime_meta: runtimeMeta } : {}),
+          ...(runtimeMeta ? { runtime_meta: alias ? { ...runtimeMeta, name: alias.name } : runtimeMeta } : {}),
           ...(blueprint ? { blueprint } : {}),
+          ...(assetType === 'pet' && aliases.has(assetKey) ? { pet_id: aliases.get(assetKey) } : {}),
           local_urls: localUrls,
         },
         published_at:
@@ -232,20 +252,34 @@ async function scanCreativeAssets() {
   return { pets, arenas, cards }
 }
 
-async function fetchCatalogFromOrigin(baseUrl: string) {
+interface LiveCatalogSnapshot {
+  catalog_version: number
+  assets: unknown[]
+}
+
+let latestLiveCatalog: LiveCatalogSnapshot | undefined
+let liveCatalogRequest: Promise<LiveCatalogSnapshot> | undefined
+
+async function fetchCatalogFromOrigin(baseUrl: string, useSince: boolean): Promise<LiveCatalogSnapshot | null> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 700)
   try {
-    const res = await fetch(`${baseUrl}/api/catalog/manifest`, {
+    const since = useSince && latestLiveCatalog ? `?since=${latestLiveCatalog.catalog_version}` : ''
+    const res = await fetch(`${baseUrl}/api/catalog/manifest${since}`, {
       signal: controller.signal,
     })
     if (!res.ok) return null
-    const data = (await res.json()) as { catalog_version?: number; assets?: unknown[] }
+    const data = (await res.json()) as Partial<LiveCatalogSnapshot> & { unchanged?: boolean }
+    if (useSince && data.unchanged && latestLiveCatalog && latestLiveCatalog.catalog_version === data.catalog_version) {
+      return latestLiveCatalog
+    }
     if (!Array.isArray(data.assets)) return null
-    return {
+    const snapshot: LiveCatalogSnapshot = {
       catalog_version: typeof data.catalog_version === 'number' ? data.catalog_version : 0,
       assets: data.assets,
     }
+    if (useSince) latestLiveCatalog = snapshot
+    return snapshot
   } catch {
     return null
   } finally {
@@ -253,34 +287,58 @@ async function fetchCatalogFromOrigin(baseUrl: string) {
   }
 }
 
-async function fetchLiveCatalogSafely() {
-  const primary = await fetchCatalogFromOrigin(platformApiTarget)
+async function readLiveCatalog(): Promise<LiveCatalogSnapshot> {
+  const primary = await fetchCatalogFromOrigin(platformApiTarget, true)
   if (primary && (primary.assets.length > 0 || primary.catalog_version > 0)) {
     return primary
   }
-  const fallback = await fetchCatalogFromOrigin(pokiwarServerTarget)
+  const fallback = await fetchCatalogFromOrigin(pokiwarServerTarget, false)
   if (fallback) {
     return fallback
   }
   return primary ?? { catalog_version: 0, assets: [] }
 }
 
+function fetchLiveCatalogSafely(): Promise<LiveCatalogSnapshot> {
+  liveCatalogRequest ??= readLiveCatalog().finally(() => { liveCatalogRequest = undefined })
+  return liveCatalogRequest
+}
+
 function pokiwarLocalAssetsPlugin(): Plugin {
-  return {
-    name: 'pokiwar-local-assets',
-    configureServer(server) {
+  const install = (server: Pick<import('vite').ViteDevServer, 'middlewares'>) => {
+      const audition = process.env.POKIWAR_DUEL_REVIEW === '1'
+      let media: ReturnType<typeof duelReviewMedia> | undefined
+      let approvedImages = new Map<string, Buffer>()
       server.middlewares.use(async (req, res, next) => {
         const urlPath = (req.url ?? '').split('?')[0]
         if (!urlPath.startsWith('/__pokiwar_assets/')) {
           return next()
         }
 
+        const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress ?? '')
+        if (urlPath.startsWith('/__pokiwar_assets/audition/')) {
+          const clip = local && (await media)?.files.get(urlPath)
+          if (!clip) {
+            res.statusCode = 404
+            res.end()
+            return
+          }
+          res.setHeader('content-type', MIME_BY_EXT[path.extname(urlPath)])
+          res.setHeader('cache-control', 'private, no-store')
+          res.end(clip)
+          return
+        }
+
         if (urlPath === '/__pokiwar_assets/manifest.json') {
+          const review = audition && local ? await (media ??= duelReviewMedia(repoRoot)) : undefined
+          const art = await localArt(repoRoot)
+          approvedImages = art.images
           const [live, localRuntime, creative] = await Promise.all([
             fetchLiveCatalogSafely(),
-            scanLocalRuntimeAssets(),
+            scanLocalRuntimeAssets(art.aliases),
             scanCreativeAssets(),
           ])
+          if (review) creative.arenas.default = review.arena
           res.statusCode = 200
           res.setHeader('content-type', 'application/json; charset=utf-8')
           res.setHeader('cache-control', 'no-store')
@@ -289,12 +347,18 @@ function pokiwarLocalAssetsPlugin(): Plugin {
               catalog_version: live.catalog_version,
               live_assets: live.assets,
               local_runtime_assets: localRuntime,
-              creative_assets: creative,
+              creative_assets: { ...creative, reviewAudio: review?.urls, pets: art.sprites, boardUrl: art.boardUrl, boardIcons: art.boardIcons },
             }),
           )
           return
         }
 
+        if (approvedImages.has(urlPath)) {
+          res.setHeader('content-type', 'image/png')
+          res.setHeader('cache-control', 'private, no-store')
+          res.end(approvedImages.get(urlPath))
+          return
+        }
         let baseDir: string | null = null
         let relPath = ''
         if (urlPath.startsWith('/__pokiwar_assets/runtime/')) {
@@ -329,8 +393,8 @@ function pokiwarLocalAssetsPlugin(): Plugin {
           res.end('Not found')
         }
       })
-    },
   }
+  return { name: 'pokiwar-local-assets', configureServer: install, configurePreviewServer: install }
 }
 
 export default defineConfig({
@@ -369,14 +433,16 @@ export default defineConfig({
       allow: [repoRoot],
     },
     proxy: {
+      '/api/catalog/pokiwar': { target: platformApiTarget, changeOrigin: true },
+      '/api/catalog/media': { target: platformApiTarget, changeOrigin: true },
+      '/api/catalog/manifest': {
+        target: pokiwarServerTarget,
+        changeOrigin: true,
+      },
       '/api/pokiwar/health': {
         target: pokiwarServerTarget,
         changeOrigin: true,
         rewrite: () => '/health',
-      },
-      '/api/catalog': {
-        target: pokiwarServerTarget,
-        changeOrigin: true,
       },
       '/api/pokiwar': {
         target: pokiwarServerTarget,
@@ -389,5 +455,5 @@ export default defineConfig({
       },
     },
   },
-  test: { include: ['src/**/*.unit.test.ts'] },
+  test: { setupFiles:['./src/test-setup.ts'],include: ['src/**/*.unit.test.ts'] },
 })

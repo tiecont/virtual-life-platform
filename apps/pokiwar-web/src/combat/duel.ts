@@ -6,7 +6,7 @@ import type { Action, Resolution, ViewState } from './wire'
 interface DuelView {
   timing(): Playback
   changed(): void
-  present(view: ViewState, resolution: Resolution): void
+  present(view: ViewState, resolution: Resolution): void | Promise<void>
   started(view: ViewState): void
   error(error: unknown): void
 }
@@ -114,7 +114,7 @@ export class Duel {
       await this.director.play(resolution.events, this.ui.timing())
     } finally {
       // Resolve visual drift even if an individual cue failed.
-      this.ui.present(this.view, resolution)
+      await this.ui.present(this.view, resolution)
     }
   }
 }

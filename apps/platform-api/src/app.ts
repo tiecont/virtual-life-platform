@@ -132,7 +132,8 @@ import {RuntimeTicketIssuer} from './features/identity/modules/runtime-access/ap
 import type {EngineCapabilities} from '@aetheria/asset-manifest-core';
 import {PostgresAssetReleaseStore} from './features/gameplay/modules/asset-releases/infrastructure/store';
 import {UniversalAssetReleaseService, type CatalogCachePort, type R2BundleInventoryPort} from './features/gameplay/modules/asset-releases/application/service';
-import {registerUniversalAssetReleases} from './features/gameplay/modules/asset-releases/presentation/http';
+import { registerPetReview } from './features/gameplay/modules/pet-review/presentation/http';
+import {registerStudio,r2Inventory,registerUniversalAssetReleases} from './features/gameplay/modules/asset-releases/presentation/http';
 class SafeHttpErrors implements ExceptionFilter {
   catch(error: unknown, host: ArgumentsHost) {
     const context = host.switchToHttp();
@@ -183,7 +184,7 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
     reply.header('x-request-id', req.id).header('x-content-type-options', 'nosniff').header('cache-control', 'no-store').header('referrer-policy', 'same-origin');
     if(draining&&!['/health/live','/health/ready'].includes(req.routeOptions.url??''))return reply.code(503).send({error:{code:'WORLD_UNAVAILABLE',message:'Server is stopping',requestId:req.id}});
     const routeUrl = req.routeOptions.url ?? '';
-    const allowedOrigin=(routeUrl.startsWith('/v1/operator/') || routeUrl.startsWith('/api/admin/releases/'))?config.ADMIN_ORIGIN:config.WEB_ORIGIN;
+    const allowedOrigin=(routeUrl.startsWith('/v1/operator/') || routeUrl.startsWith('/api/admin/releases/') || routeUrl==='/api/admin/pokiwar'||routeUrl==='/api/admin/pet-review')?config.ADMIN_ORIGIN:config.WEB_ORIGIN;
     let nativeRequest=false;
     try{if(nativeIdentity&&(req.routeOptions.url??'').startsWith('/v1/native/')){assertNativeTransport(req);nativeRequest=true;}else nativeRequest=await prepareNativeApiRequest(req,nativeIdentity);}catch(error){return apiErrorHandler(error,req,reply);}
     if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && req.headers.origin !== allowedOrigin && !nativeRequest) {
@@ -226,8 +227,11 @@ export async function createApp(config: Config, db: Pick<Pool, 'query' | 'connec
   const gameplayConfig=new OperatorGameplayConfig(new GameplayConfigStore(),operator,gameplayValidator,gameplaySimulator);
   registerGameplayConfig(http,config,gameplayConfig,options.now);
   const universalCapabilities:EngineCapabilities=options.universalAssets?.capabilities??{schema_version:'3.3.0',engine_schema_version:'3.3.0',board_ops:['CONVERT_GEMS','CLEAR_ROW','CLEAR_COL','SPAWN_BOMB','LOCK_GEMS','PURIFY_BOARD'],motion_rigs:['grounded_small','grounded_agile','grounded_heavy','floating_hover','serpentine_coil','radiant_emblem'],motion_presets:['grounded_small','grounded_agile','grounded_heavy','floating_hover','serpentine_coil','radiant_emblem','motion_critter_hop','motion_quadruped_prowl','motion_insect_dart','motion_hover_warrior','motion_avatar_stance','motion_mystic_float','motion_titan_heavy','motion_serpent_coil','motion_entity_orbit','motion_duo_sync'],statuses:['burn','poison','shield_regen','atk_up','def_up','damage_reduction','freeze','stun']};
-  const universalAssetService=new UniversalAssetReleaseService(new PostgresAssetReleaseStore(db),universalCapabilities,options.universalAssets?.bundles,options.universalAssets?.redis);
+  const universalAssetService=new UniversalAssetReleaseService(new PostgresAssetReleaseStore(db),universalCapabilities,options.universalAssets?.bundles ?? r2Inventory(),options.universalAssets?.redis);
+  http.addHook('onClose', async () => { await options.universalAssets?.redis?.close?.(); });
   registerUniversalAssetReleases(http,config,universalAssetService,operator);
+  registerStudio(http,db,operator,universalAssetService,config.NODE_ENV==='production'?'__Host-city_operator':'city_operator');
+  registerPetReview(http,operator,config.NODE_ENV==='production'?'__Host-city_operator':'city_operator');
   const roomAuthority = new RoomAuthority(db);
   // No allocator timer, room hook or production activation in this UI slice.
   const admission=config.NODE_ENV!=='production'&&config.LOCAL_ADMISSION_UX==='1'?new AdmissionStore(db,identity,{epoch:randomUUID(),assert:()=>roomAuthority.assert()}):undefined;

@@ -2,6 +2,7 @@ export interface CatalogCachePort {
   get(key: string): Promise<string | null>;
   set(key: string, value: string, options?: { ttlSeconds?: number }): Promise<unknown>;
   delete(key: string): Promise<unknown>;
+  close?(): Promise<void>;
 }
 
 export const CATALOG_VERSION_KEY = 'pokiwar:catalog:version';

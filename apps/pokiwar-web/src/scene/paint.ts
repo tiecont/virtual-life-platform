@@ -1,4 +1,4 @@
-import { Graphics, Text } from 'pixi.js'
+import { Container, Graphics, Text } from 'pixi.js'
 import type { Gem, Side } from '../combat/wire'
 import { gems } from './constants'
 
@@ -13,7 +13,7 @@ export function label(value: string, size: number, color = 0xffeee0, stroke = 0x
   return text
 }
 
-export function jewel(kind: Gem): Graphics {
+export function jewel(kind: Gem): Container {
   const { tone, base } = gems[kind]
   const g = new Graphics()
     .poly([-17,-9,-8,-18,8,-18,17,-9,17,9,8,18,-8,18,-17,9]).fill({ color: 0x000000, alpha: 0.24 })
@@ -36,14 +36,19 @@ export function jewel(kind: Gem): Graphics {
         .quadraticCurveTo(-11,1,0,-11).fill(ink).circle(3,3,2).fill(tone)
       break
     case 'rage':
-      g.poly([2,-11,-8,1,-1,1,-4,11,9,-3,2,-3,5,-11]).fill(ink)
+      g.moveTo(0,-11).bezierCurveTo(0,-5,-6,-4,-4,1).lineTo(-7,-2)
+        .bezierCurveTo(-13,12,10,15,8,0).lineTo(5,-5)
+        .quadraticCurveTo(5,-1,2,0).quadraticCurveTo(4,-7,0,-11).fill(ink)
       break
     case 'elemental':
       g.poly([0,-11,3,-4,10,0,3,4,0,11,-3,4,-10,0,-3,-4]).fill(ink)
         .circle(0,0,3).fill(base)
       break
   }
-  return g
+  const tile = new Container()
+  g.scale.set(1.28)
+  tile.addChild(g)
+  return tile
 }
 
 export function petShape(side: Side) {

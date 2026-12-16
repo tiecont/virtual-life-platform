@@ -57,6 +57,7 @@ export interface AssetStatusResult {
 }
 
 export interface AssetReleaseStorePort {
+  getCatalogState(): Promise<{ catalog_version: number; updated_at: string }>;
   listCatalog(): Promise<{ catalog_version: number; assets: ActiveAssetRecord[]; updated_at: string }>;
   getCatalogManifest(sinceVersion?: number): Promise<CatalogSnapshotResponse>;
   listVersions(assetType: AssetType, assetKey: string): Promise<AssetVersionHistoryRecord[]>;
@@ -147,38 +148,39 @@ async function projectPetDomainPostgres(
 export class PostgresAssetReleaseStore implements AssetReleaseStorePort {
   constructor(private readonly db: Pick<Pool, 'query' | 'connect'>) {}
 
+  async getCatalogState() {
+    const result = await this.db.query<{ active_catalog_version: string | number; updated_at: Date | string }>(
+      'SELECT active_catalog_version, updated_at FROM game_catalog_state WHERE singleton = TRUE',
+    );
+    const row = result.rows[0];
+    return {
+      catalog_version: row ? Number(row.active_catalog_version) : 0,
+      updated_at: row ? new Date(row.updated_at).toISOString() : new Date(0).toISOString(),
+    };
+  }
+
   async listCatalog(): Promise<{
     catalog_version: number;
     assets: ActiveAssetRecord[];
     updated_at: string;
   }> {
-    const [stateRes, assetsRes] = await Promise.all([
-      this.db.query<{ active_catalog_version: string | number; updated_at: Date | string }>(
-        'SELECT active_catalog_version, updated_at FROM game_catalog_state WHERE singleton = TRUE',
-      ),
-      this.db.query<{
-        asset_type: AssetType;
-        asset_key: string;
-        status: 'released' | 'disabled';
-        active_version: string;
-        active_r2_prefix: string;
-        active_manifest: AssetManifestV32;
-      }>(
-        `SELECT asset_type, asset_key, status, active_version, active_r2_prefix, active_manifest
-         FROM game_assets
-         ORDER BY asset_type ASC, asset_key ASC`,
-      ),
-    ]);
-    const row = stateRes.rows[0];
-    const catalogVersion = row ? Number(row.active_catalog_version) : 0;
-    const updatedAt = row?.updated_at
-      ? new Date(row.updated_at).toISOString()
-      : new Date(0).toISOString();
-
+    const result = await this.db.query<{
+      active_catalog_version: string | number;
+      updated_at: Date | string;
+      asset: ActiveAssetRecord | null;
+    }>(`SELECT s.active_catalog_version, s.updated_at, to_jsonb(a) AS asset
+         FROM game_catalog_state s
+         LEFT JOIN (
+           SELECT asset_type, asset_key, status, active_version, active_r2_prefix, active_manifest
+           FROM game_assets
+         ) a ON TRUE
+         WHERE s.singleton = TRUE
+         ORDER BY a.asset_type ASC, a.asset_key ASC`);
+    const row = result.rows[0];
     return {
-      catalog_version: catalogVersion,
-      assets: assetsRes.rows,
-      updated_at: updatedAt,
+      catalog_version: row ? Number(row.active_catalog_version) : 0,
+      assets: result.rows.flatMap(({ asset }) => asset ? [asset] : []),
+      updated_at: row ? new Date(row.updated_at).toISOString() : new Date(0).toISOString(),
     };
   }
 
@@ -187,7 +189,7 @@ export class PostgresAssetReleaseStore implements AssetReleaseStorePort {
     if (
       typeof sinceVersion === 'number' &&
       Number.isInteger(sinceVersion) &&
-      sinceVersion >= catalog.catalog_version
+      sinceVersion === catalog.catalog_version
     ) {
       return {
         catalog_version: catalog.catalog_version,
@@ -586,6 +588,10 @@ export class InMemoryAssetReleaseStore implements AssetReleaseStorePort {
     return `${type}:${assetKey}`;
   }
 
+  async getCatalogState() {
+    return { catalog_version: this.catalogVersion, updated_at: this.updatedAt };
+  }
+
   async listCatalog() {
     return {
       catalog_version: this.catalogVersion,
@@ -598,7 +604,7 @@ export class InMemoryAssetReleaseStore implements AssetReleaseStorePort {
     if (
       typeof sinceVersion === 'number' &&
       Number.isInteger(sinceVersion) &&
-      sinceVersion >= this.catalogVersion
+      sinceVersion === this.catalogVersion
     ) {
       return {
         catalog_version: this.catalogVersion,

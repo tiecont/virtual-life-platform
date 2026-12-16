@@ -31,6 +31,15 @@ export const MOTION_RIGS = [
 ] as const;
 export type MotionRig = (typeof MOTION_RIGS)[number];
 
+export interface PetConceptBrief {
+  direction: string;
+  motion_rig: MotionRig;
+  signature: string;
+  pose: string;
+  expression: string;
+  palette: string;
+}
+
 export const ENTITY_ARCHETYPES = [
   'beast_mythic',
   'humanoid_avatar',
@@ -203,6 +212,7 @@ export interface PetBlueprintV32 {
       vibe: string;
       has_wings: boolean;
       seed: string;
+      concept_brief?: PetConceptBrief;
       traits?: Record<string, string>;
     };
     attack_style: 'melee' | 'ranged';

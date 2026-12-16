@@ -33,6 +33,12 @@ export function progression_update_squads_json(profile_json: string, squads_json
 
 export function progression_upgrade_card_json(catalog_json: string, profile_json: string, card_id: string): string;
 
+/**
+ * Rehearse a legal move on a fresh, disposable match. No progression or
+ * network action is exposed, and automatic rage remains enabled.
+ */
+export function rehearse_json(seed: bigint, config_json: string, cue: string): string;
+
 export function start_match_json(seed: bigint, config_json?: string | null): string;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
@@ -55,6 +61,7 @@ export interface InitOutput {
     readonly progression_unequip_card_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly progression_update_squads_json: (a: number, b: number, c: number, d: number) => [number, number, number, number];
     readonly progression_upgrade_card_json: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number, number];
+    readonly rehearse_json: (a: bigint, b: number, c: number, d: number, e: number) => [number, number, number, number];
     readonly start_match_json: (a: bigint, b: number, c: number) => [number, number, number, number];
     readonly __wbindgen_externrefs: WebAssembly.Table;
     readonly __wbindgen_malloc: (a: number, b: number) => number;

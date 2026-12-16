@@ -21,6 +21,31 @@ it('interactive calls forward only the operator cookie and exact Origin, never r
  expect(result.status).toBe(200);expect(await result.json()).toEqual(session);expect(observed[0].url).toBe(api+'/v1/operator/login');expect(observed[0].headers.get('cookie')).toBe(cookie);expect(observed[0].headers.get('origin')).toBe(origin);expect(observed[0].headers.get('authorization')).toBeNull();expect(observed[0].headers.get('x-forwarded-for')).toBeNull();expect(result.headers.get('set-cookie')).toContain('HttpOnly');
  expect((await handler(new Request(origin+'/api/admin/step-up',{method:'POST',headers:{origin,cookie},body:'{}'}))).status).toBe(403);expect(observed).toHaveLength(1);
 });
+it('passes only the refresh cookie upstream and requires a complete rotated pair', async () => {
+ const refresh = 'city_operator_refresh=' + 'd'.repeat(64);
+ const issued = { ...session, refreshExpiresAt: '2027-01-30T00:00:00.000Z' };
+ const attributes = '; Path=/; HttpOnly; SameSite=Strict';
+ let incomplete = false;
+ const handler = createAdminHandler(config(), async (url, init) => {
+  expect(url).toBe(api + '/v1/operator/refresh');
+  expect(new Headers(init?.headers).get('cookie')).toBe(refresh);
+  const headers = new Headers();
+  headers.append('set-cookie', 'city_operator=' + 'e'.repeat(64) + attributes);
+  if (!incomplete) headers.append('set-cookie', 'city_operator_refresh=' + 'f'.repeat(64) + attributes);
+  return Response.json(issued, { headers });
+ });
+ const request = (cookies: string, requestOrigin = origin) => new Request(origin + '/api/admin/refresh', {
+  method: 'POST', headers: { origin: requestOrigin, cookie: cookies }, body: '{}',
+ });
+ expect((await handler(request(cookie))).status).toBe(401);
+ expect((await handler(request(refresh, 'https://other.invalid'))).status).toBe(403);
+ expect((await handler(request(refresh + '; ' + refresh))).status).toBe(401);
+ const success = await handler(request(cookie + '; ' + refresh));
+ expect(await success.json()).toEqual(issued);
+ expect(success.headers.getSetCookie()).toHaveLength(2);
+ incomplete = true;
+ expect((await handler(request(refresh))).status).toBe(503);
+});
 it('metrics coalesce/cache within a fixed query budget, preserve true zero, mark outage stale/UNKNOWN and reauthenticate cached reads',async()=>{
  let now=1804478400000,live=true,valid=true,reads=0,auths=0;
  const handler=createAdminHandler(config(),async(url,init)=>{

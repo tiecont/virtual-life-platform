@@ -121,6 +121,7 @@ impl CardCatalogEntry {
     pub fn to_loadout_card(&self) -> LoadoutCard {
         LoadoutCard {
             id: self.id.clone(),
+            owner_pet_id: None,
             name: self.name.clone(),
             cost: self.cost,
             cooldown: self.cooldown,

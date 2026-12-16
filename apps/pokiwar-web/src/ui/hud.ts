@@ -1,4 +1,6 @@
-import type { Arena } from '../scene/arena'
+import { CATALOG_PETS_BY_ID } from '../combat/catalog'
+import { animate, type Arena } from '../scene/arena'
+import type { Playback } from '../combat/timing'
 import { elementHue, gems } from '../scene/paint'
 import { icon } from './icons'
 import type {
@@ -35,10 +37,10 @@ export class Hud {
     this.tally = this.stage.querySelector<HTMLElement>('.wave-tally')!
     for (const side of sides) {
       this.root.querySelector<HTMLElement>(`[data-pet="${side}"]`)!.innerHTML =
-        `<div class="pet-heading"><span data-element></span><h2 data-name></h2></div>
+        `<div class="portrait"><img alt=""></div><div class="pet-heading"><span data-element></span><h2 data-name></h2></div>
           <div class="pet-passive" data-passive hidden></div>
           <div class="pet-bars">${bars.map((kind) => {
-            const name = kind === 'hp' ? 'HP' : resources[kind]
+            const name = kind === 'hp' ? 'Máu' : resources[kind]
             const graphic = icon(kind === 'elemental_charge' ? 'elemental' : kind)
             return `<div class="meter ${kind}" data-bar="${kind}"><span class="meter-title">${graphic} ${name}</span><span class="meter-value"></span><div class="track" role="progressbar" aria-label="${name}"><i></i></div></div>`
           }).join('')}</div><div class="statuses" data-statuses></div>`
@@ -49,7 +51,7 @@ export class Hud {
   private pet(side: Side) { return this.pets?.[side === 'player' ? 0 : 1] }
   private turn(text: string) { this.root.querySelector<HTMLElement>('[data-turn]')!.textContent = text }
 
-  showTally(waves: readonly EventOf<'match_cleared'>[]) {
+  async showTally(waves: readonly EventOf<'match_cleared'>[], attacking: boolean, timing: Playback) {
     this.tallyCounts.clear()
     for (const { clusters } of waves) {
       for (const { gem, cells } of clusters) {
@@ -57,8 +59,23 @@ export class Hud {
       }
     }
     this.stage.dataset.boardFrozen = 'true'
+    if (!attacking || !this.tallyCounts.size) return
+    this.arena.showBoard(false)
     this.tally.hidden = false
+    const title = this.tally.querySelector('strong')!
+    title.hidden = waves.length < 2
+    title.textContent = 'Liên hoàn ×' + waves.length
     this.drawTally()
+    const rows = Array.from(this.tally.querySelectorAll<HTMLElement>('.tally-row'))
+    const { tally_ms, tally_stagger_ms } = timing.settings.cascade
+    const duration = tally_ms + (rows.length - 1) * tally_stagger_ms
+    await animate(timing.ms(duration), progress => {
+      rows.forEach((row, index) => {
+        const t = Math.max(0, Math.min(1, (progress * duration - index * tally_stagger_ms) / Math.max(1, tally_ms * .52)))
+        row.style.opacity = String(.2 + .8 * t)
+        row.style.transform = 'translateY(' + (1 - t) * .35 + 'em) scale(' + (1 + .12 * Math.sin(t * Math.PI)) + ')'
+      })
+    })
   }
 
   payTally({ clusters }: EventOf<'match_cleared'>) {
@@ -83,11 +100,15 @@ export class Hud {
       row.className = 'tally-row'
       row.dataset.gem = kind
       row.style.setProperty('--gem-tone', `#${gem.tone.toString(16)}`)
-      row.innerHTML = icon(kind)
+      const chip = document.createElement('img')
+      chip.className = 'gem-chip'
+      chip.alt = ''
+      chip.src = this.arena.gemImage(kind)
+      row.append(chip)
       const caption = document.createElement('span')
       caption.textContent = gem.label
       const quantity = document.createElement('strong')
-      quantity.textContent = `x${count}`
+      quantity.textContent = String(count)
       row.append(caption, quantity)
       return row
     }))
@@ -96,6 +117,7 @@ export class Hud {
   private clearTally() {
     this.tallyCounts.clear()
     this.tally.hidden = true
+    this.arena.showBoard(true)
     delete this.stage.dataset.boardFrozen
   }
 
@@ -110,7 +132,8 @@ export class Hud {
         box.removeAttribute('title')
       } else {
         box.hidden = false
-        box.textContent = `Bị động: ${passive.name}`
+        box.innerHTML = icon('brand')
+        box.setAttribute('aria-label', passive.description)
         box.title = passive.description
       }
     }
@@ -133,6 +156,27 @@ export class Hud {
     return true
   }
 
+  private showGains(event: EventOf<'resource_updated'>) {
+    const panel = this.panel(event.side)
+    for (const key of Object.keys(resources) as Resource[]) {
+      const gain = key === 'elemental_charge' ? event.delta_elemental : event[`delta_${key}`]
+      if (gain <= 0) continue
+      const bar = panel.querySelector(`[data-bar="${key}"]`)!
+      bar.querySelector('.meter-gain')?.remove()
+      const popup = document.createElement('span')
+      popup.className = 'meter-gain'
+      popup.textContent = '+' + gain
+      bar.append(popup)
+      const anim = popup.animate([
+        { transform: 'translate(-50%, 0)', opacity: 0 },
+        { transform: 'translate(-50%, 65%)', opacity: 1, offset: .18 },
+        { transform: 'translate(-50%, 75%)', opacity: 1, offset: .7 },
+        { transform: 'translate(-50%, 110%)', opacity: 0 },
+      ], { duration: 680 })
+      anim.onfinish = () => popup.remove()
+    }
+  }
+
   sync(state: ViewState) {
     this.clearTally()
     this.pets = structuredClone(state.pets)
@@ -141,9 +185,11 @@ export class Hud {
   }
 
   private showTurn(side: Side, number: number) {
-    const opponentName = this.pet('opponent')?.stats.name ?? 'Đối thủ'
-    this.turn(`Lượt ${number} - ${side === 'player' ? 'Đến lượt bạn' : `${opponentName} đang đi`}`)
+    const opponentName = this.arena.name('opponent', this.pet('opponent')?.stats.name ?? 'Đối thủ')
+    this.turn(side === 'player' ? 'Đến lượt bạn' : `${opponentName} đang đi`)
     this.root.dataset.actor = side
+    const roundEl = this.root.querySelector<HTMLElement>('[data-round]')
+    if (roundEl) roundEl.textContent = String(number)
   }
 
   update(event: BattleEvent) {
@@ -157,6 +203,7 @@ export class Hud {
       case 'resource_updated': {
         const pet = this.pet(event.side)
         if (!pet) break
+        this.showGains(event)
         for (const key of Object.keys(resources) as Resource[]) this.showResource(event.side, key, event[key])
         break
       }
@@ -174,6 +221,12 @@ export class Hud {
       }
       case 'damage_impact':
       case 'status_ticked': {
+        const panel = this.panel(event.target)
+        if (event.type === 'damage_impact' || event.damage > 0) {
+          panel.querySelector('.portrait')?.animate([
+            { filter: 'brightness(2.4)' }, { filter: 'brightness(1)' },
+          ], { duration: 280 })
+        }
         const pet = this.pet(event.target)
         if (!pet) break
         pet.hp = event.target_hp_after
@@ -201,9 +254,10 @@ export class Hud {
     if (!pet) return
     const panel = this.panel(side)
     panel.style.setProperty('--pet-color', `#${elementHue[pet.stats.element].toString(16).padStart(6, '0')}`)
-    panel.querySelector('[data-name]')!.textContent = pet.stats.name
-    panel.querySelector('[data-element]')!.textContent =
-      { fire: 'Hỏa', water: 'Thủy', earth: 'Thổ', metal: 'Kim', wood: 'Mộc' }[pet.stats.element]
+    panel.querySelector('[data-name]')!.textContent = this.arena.name(side, pet.stats.name)
+    const element = { fire: 'Hỏa', water: 'Thủy', earth: 'Thổ', metal: 'Kim', wood: 'Mộc' }[pet.stats.element]
+    const tier = CATALOG_PETS_BY_ID.get(pet.stats.id)?.tier
+    panel.querySelector('[data-element]')!.textContent = tier === 's' ? 'S · ' + element : element
     for (const key of bars) this.drawMeter(panel, pet, key)
     const list = panel.querySelector('[data-statuses]')!
     list.replaceChildren(...pet.statuses.map((status) => {
@@ -222,7 +276,7 @@ export class Hud {
     const bar = panel.querySelector<HTMLElement>(`[data-bar="${key}"]`)!
     const range = bar.querySelector('.track')!
     const max = pet.stats[`max_${key}`]
-    bar.querySelector('.meter-value')!.textContent = `${pet[key]}`
+    bar.querySelector('.meter-value')!.textContent = key === 'hp' ? `${pet.hp} / ${max}` : `${pet[key]}`
     range.setAttribute('aria-valuemax', String(max))
     range.setAttribute('aria-valuenow', String(pet[key]))
     bar.querySelector<HTMLElement>('i')!.style.width = `${max ? pet[key] * 100 / max : 0}%`

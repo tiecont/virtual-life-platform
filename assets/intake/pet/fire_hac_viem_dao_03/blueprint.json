@@ -66,8 +66,8 @@
     },
     "layer_rig": {
       "config": {
-        "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/8358ddf7f064ecd166cfc1a5e9b6c3d29a3ea6aa03bdb6978a00cd9ede8ff8a3/pet-rig.json",
-        "sha256": "8358ddf7f064ecd166cfc1a5e9b6c3d29a3ea6aa03bdb6978a00cd9ede8ff8a3"
+        "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/cd011790fc98f8e78873b75551a252eb21692248ad582887a43d28ab004155b1/pet-rig.json",
+        "sha256": "cd011790fc98f8e78873b75551a252eb21692248ad582887a43d28ab004155b1"
       },
       "parts": {
         "back_aura": {
@@ -176,8 +176,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.1-51a0faa7",
-    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_03/v1.0.1-51a0faa7/",
-    "last_published_at": "2026-12-14T03:40:49.880Z"
+    "current_bundle_version": "v1.0.2-dda906bd",
+    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_03/v1.0.2-dda906bd/",
+    "last_published_at": "2026-12-16T02:06:16.390Z"
   }
 }

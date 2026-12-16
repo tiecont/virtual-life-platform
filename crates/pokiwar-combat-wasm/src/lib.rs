@@ -205,6 +205,92 @@ fn start(seed: u64, config_json: Option<&str>) -> JsonResult<String> {
     encode(start_match(seed, &config)?, &config)
 }
 
+/// Rehearse a legal move on a fresh, disposable match. No progression or
+/// network action is exposed, and automatic rage remains enabled.
+#[wasm_bindgen]
+pub fn rehearse_json(seed: u64, config_json: &str, cue: &str) -> Result<String, JsError> {
+    rehearse(seed, config_json, cue).map_err(to_js_error)
+}
+
+fn rehearse(seed: u64, config_json: &str, cue: &str) -> JsonResult<String> {
+    use pokiwar_combat_core::{BattleEvent, PetActionKind};
+    let mut config = config(Some(config_json))?;
+    let actor = Side::Player;
+    config.first_actor_override = Some(actor);
+    let mut opening = start_match(seed, &config)?.next_state;
+    let pet = &mut opening.pets[0];
+    match cue {
+        "card_cast" => {
+            let cost = config
+                .side_ultimate_cards
+                .as_ref()
+                .and_then(|pair| pair[0].as_ref())
+                .ok_or("Missing ultimate")?
+                .cost;
+            pet.mana = cost.mana;
+            pet.rage = cost.rage;
+            pet.elemental_charge = cost.elemental_charge;
+        }
+        "rage_skill" => pet.rage = pet.stats.max_rage,
+        "sword_strike" | "elemental_cast" => {}
+        _ => return Err("Unsupported rehearsal".into()),
+    }
+    let result = if cue == "card_cast" {
+        apply_action(
+            &opening,
+            &config,
+            CombatAction::UseCard {
+                actor,
+                slot_index: 0,
+            },
+        )?
+    } else {
+        // Pick the shortest real cascade containing this action. Keep the
+        // original RNG and all events so secondary effects remain visible.
+        let mut best: Option<TurnResolution> = None;
+        for (from, to) in opening.board.legal_moves() {
+            let turn = apply_action(&opening, &config, CombatAction::Swap { actor, from, to })?;
+            if turn.events.iter().any(|item| match &item.event {
+                BattleEvent::PetActionStarted {
+                    action_kind: PetActionKind::SwordStrike,
+                    ..
+                } => cue == "sword_strike",
+                BattleEvent::PetActionStarted {
+                    action_kind: PetActionKind::ElementalCast,
+                    ..
+                } => cue == "elemental_cast",
+                BattleEvent::RageSkillTriggered { .. } => cue == "rage_skill",
+                _ => false,
+            }) && best
+                .as_ref()
+                .is_none_or(|b| b.events.len() > turn.events.len())
+            {
+                best = Some(turn);
+            }
+        }
+        best.ok_or("No matching move for this seed")?
+    };
+    Ok(format!(
+        r#"{{"before":{},"result":{}}}"#,
+        serde_json::to_string(&opening)?,
+        encode(result, &config)?
+    ))
+}
+
+#[test]
+fn rehearsal_uses_a_real_seeded_turn() {
+    let json = serde_json::to_string(&CombatConfig::phase1_fixture()).unwrap();
+    let value = (0..10)
+        .find_map(|seed| rehearse(seed, &json, "sword_strike").ok())
+        .unwrap();
+    let parsed: serde_json::Value = serde_json::from_str(&value).unwrap();
+    let after: MatchState = decode(parsed["result"]["state_json"].as_str().unwrap()).unwrap();
+    let before: MatchState = serde_json::from_value(parsed["before"].clone()).unwrap();
+    assert!(after.pets[1].hp < before.pets[1].hp || after.pets[1].shield < before.pets[1].shield);
+    assert!(rehearse(1, &json, "card_cast").is_err());
+    assert!(rehearse(1, &json, "unknown").is_err());
+}
+
 fn act(state_json: &str, config_json: Option<&str>, action_json: &str) -> JsonResult<String> {
     let config = config(config_json)?;
     encode(
@@ -602,6 +688,7 @@ mod tests {
         custom.second_actor_bonus_mana = 20;
         custom.second_actor_bonus_shield = 110;
         let card = |id: &str, name: &str, effect| LoadoutCard {
+            owner_pet_id: None,
             id: id.into(),
             name: name.into(),
             cost: Cost {

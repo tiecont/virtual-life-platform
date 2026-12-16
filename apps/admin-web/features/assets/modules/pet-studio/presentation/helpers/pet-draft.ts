@@ -128,6 +128,7 @@ export function hydratePetDraftFromBlueprint(
     expression: narrowOptionalEnum<ExpressionStyle>(rawAxes.expression, EXPRESSION_STYLES),
     ...(Object.keys(parsedTraits).length > 0 ? { traits: parsedTraits } : {}),
     seed: designAxes?.seed,
+    concept_brief: designAxes?.concept_brief,
   });
 
   const firstSkill = blueprint.skill_cards?.[0];
@@ -189,6 +190,19 @@ export function getDraftSignature(draft: PetDraftState): string {
     skillName: draft.skillName.trim(),
     skillDescription: draft.skillDescription.trim(),
   });
+}
+
+export function applyDraftConceptToBlueprint(
+  saved: PetBlueprintV33 | null,
+  compiled: PetBlueprintV33,
+): PetBlueprintV33 {
+  if (!saved || saved.pet.id !== compiled.pet.id) return compiled;
+  const hasConcept = compiled.pet.design_axes.concept_brief || saved.pet.design_axes?.concept_brief;
+  if (!hasConcept) return saved;
+  return {
+    ...saved,
+    pet: { ...saved.pet, design_axes: compiled.pet.design_axes },
+  };
 }
 
 /**

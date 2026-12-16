@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useAdminSession } from '../../shell/presentation/admin-session-context';
+import type { ReactNode } from 'react';
+
 import SystemOverview from '../../observability/presentation/system-overview';
 import AccountControls from '../../accounts/presentation/account-controls';
 import EventCalendar from '../../events/presentation/event-calendar';
@@ -29,20 +31,20 @@ type Audit = {
   after_version: number;
 };
 
-export default function OperatorConsole() {
-  const {
-    session,
-    clock,
-    operationsTab,
-    setNotice,
-    authenticate,
-    revoke,
-    request,
-    refreshSession,
-  } = useAdminSession();
+export default function OperatorConsole({ children }: { children: ReactNode }) {
+  const { session, operationsTab, setNotice, authenticate, revoke, request, refreshSession } =
+    useAdminSession();
 
   const [busy, setBusy] = useState(false);
   const [metric, setMetric] = useState<Metric | null>(null);
+  const [clock, setClock] = useState(Date.now);
+  // Only age a real sample. Clock ticks must not re-render the entire portal.
+  useEffect(() => {
+    if (operationsTab !== 'overview' || metric?.sampledAt == null) return;
+    setClock(Date.now());
+    const timer = window.setInterval(() => setClock(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [operationsTab, metric?.sampledAt]);
   const [events, setEvents] = useState<Audit[] | null>(null);
 
   useEffect(() => {
@@ -85,9 +87,7 @@ export default function OperatorConsole() {
   if (!session) return null;
 
   const age =
-    metric?.sampledAt === null || metric?.sampledAt === undefined
-      ? Infinity
-      : clock - metric.sampledAt;
+    metric?.sampledAt === null || metric?.sampledAt === undefined ? Infinity : clock - metric.sampledAt;
   const status =
     !metric || age > 30000 || age < -5000
       ? 'UNKNOWN'
@@ -138,24 +138,18 @@ export default function OperatorConsole() {
   if (operationsTab === 'overview') {
     return (
       <>
-        <div className="page-heading">
-          <div>
-            <p className="eyebrow">Overview</p>
-            <h1 tabIndex={-1}>City at a glance</h1>
-            <p className="muted">A current observation, available when you need it.</p>
-          </div>
-          <button
-            type="button"
-            className="aetheria-button secondary"
-            disabled={busy}
-            onClick={() => void loadMetrics()}
-          >
-            {busy ? 'Refreshing…' : 'Refresh snapshot'}
-          </button>
-        </div>
-        <section className="aetheria-card">
+        {children}
+        <section className="aetheria-card dashboard-metrics">
           <div className="card-heading">
-            <h2>Operational snapshot</h2>
+            <h2>City at a glance</h2>
+            <button
+              type="button"
+              className="aetheria-button secondary"
+              disabled={busy}
+              onClick={() => void loadMetrics()}
+            >
+              {busy ? 'Refreshing…' : 'Refresh snapshot'}
+            </button>
             <span className={`sample-status ${status.toLowerCase()}`}>
               {status === 'FRESH'
                 ? 'Fresh observation'
@@ -283,8 +277,8 @@ export default function OperatorConsole() {
             Revoke all sessions
           </button>
           <p className="small muted">
-            Current session ends by {new Date(session.expiresAt).toLocaleTimeString()}. Inactivity
-            also expires it.
+            Current session ends by {new Date(session.expiresAt).toLocaleTimeString()}. Inactivity also
+            expires it.
           </p>
         </section>
       </div>

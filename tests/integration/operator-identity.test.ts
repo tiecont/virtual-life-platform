@@ -24,6 +24,13 @@ beforeEach(async()=>{
 afterEach(async()=>{await server?.app.close();await pool?.end();await admin.query(`DROP SCHEMA "${schema}" CASCADE`);});
 afterAll(async()=>{await admin.end();});
 const code=(key=secret)=>totp(key,now), cookie=(r:{headers:Record<string,unknown>})=>String(r.headers['set-cookie']).split(';')[0];
+function refreshCookie(response: { headers: Record<string, unknown> }) {
+ const cookies = response.headers['set-cookie'];
+ if (!Array.isArray(cookies)) throw Error('Expected both operator cookies');
+ const refresh = cookies.find(value => String(value).startsWith('city_operator_refresh='));
+ if (!refresh) throw Error('Missing refresh cookie');
+ return String(refresh).split(';')[0];
+}
 const send=(path:string,payload:Record<string,unknown>,headers:Record<string,string>={},address='127.0.0.2')=>server.http.inject({method:'POST',url:'/v1/operator/'+path,payload,headers:{origin,...headers},remoteAddress:address});
 async function login(key=secret){const response=await send('login',{password,code:code(key)});expect(response.statusCode).toBe(200);return {cookie:cookie(response),session:OperatorSessionSchema.parse(response.json()),response};}
 type User=Awaited<ReturnType<typeof login>>;
@@ -63,10 +70,54 @@ it('expires step-up independently, rotates on fresh MFA without extending absolu
  const step=await send('step-up',{password,code:code()},headers(user));expect(step.statusCode).toBe(200);const current={cookie:cookie(step),session:OperatorSessionSchema.parse(step.json()),response:step};expect(current.cookie!==user.cookie).toBe(true);expect(current.session.expiresAt).toBe(user.session.expiresAt);expect((await session(user)).statusCode).toBe(401);
  expect((await send('revoke-all',{},headers(current))).statusCode).toBe(200);expect((await session(current)).statusCode).toBe(401);expect((await pool.query('SELECT count(*)::int AS n FROM identity_operator_sessions WHERE revoked_at IS NULL')).rows[0].n).toBe(0);
 });
-it('enforces server-side idle expiry and fixed absolute expiry even with repeated activity',async()=>{
- const idle=await login();now+=15*60000;expect((await session(idle)).statusCode).toBe(401);now+=30000;const active=await login();
- for(let n=0;n<47;n++){now+=10*60000;expect((await session(active)).statusCode).toBe(200);}now=Date.parse(active.session.expiresAt);expect((await session(active)).statusCode).toBe(401);
+it('rotates both cookies after access expiry, with fresh lifetimes and no extension of MFA', async () => {
+ const day = 24 * 3600000;
+ const original = await login();
+ const originalRefresh = refreshCookie(original.response);
+ expect(Date.parse(original.session.expiresAt)).toBe(now + day);
+ expect(Date.parse(original.session.refreshExpiresAt!)).toBe(now + 30 * day);
+ now += 15 * 60000;
+ expect((await session(original)).statusCode).toBe(200);
+ now = Date.parse(original.session.expiresAt);
+ expect((await session(original)).statusCode).toBe(401);
+ expect((await send('refresh', {}, { cookie: originalRefresh, origin: playerOrigin })).statusCode).toBe(403);
+ expect((await send('refresh', {}, { cookie: original.cookie })).statusCode).toBe(401);
+
+ const rotated = await send('refresh', {}, { cookie: originalRefresh });
+ expect(rotated.statusCode).toBe(200);
+ const current = { cookie: cookie(rotated), session: OperatorSessionSchema.parse(rotated.json()), response: rotated };
+ expect(current.cookie).not.toBe(original.cookie);
+ expect(refreshCookie(rotated)).not.toBe(originalRefresh);
+ expect(Date.parse(current.session.expiresAt)).toBe(now + day);
+ expect(Date.parse(current.session.refreshExpiresAt!)).toBe(now + 30 * day);
+ expect(current.session.stepUpUntil).toBe(original.session.stepUpUntil);
+ expect((await server.http.inject({url:'/v1/operator/audit',headers:{cookie:current.cookie}})).statusCode).toBe(403);
+ expect((await session(current)).statusCode).toBe(200);
+ expect((await send('refresh', {}, { cookie: originalRefresh })).statusCode).toBe(401);
+ expect((await session(current)).statusCode).toBe(401);
+ expect((await send('refresh', {}, { cookie: refreshCookie(rotated) })).statusCode).toBe(401);
 });
+
+it('one concurrent refresh commits and replay revokes the active family', async () => {
+ const original = await login();
+ const request = { cookie: refreshCookie(original.response) };
+ const rotated = await Promise.all([send('refresh', {}, request), send('refresh', {}, request)]);
+ expect(rotated.map(reply => reply.statusCode).sort()).toEqual([200, 401]);
+ expect((await session(original)).statusCode).toBe(401);
+ const winner = rotated.find(reply => reply.statusCode === 200)!;
+ expect((await server.http.inject({ url: '/v1/operator/session', headers: { cookie: cookie(winner) } })).statusCode).toBe(401);
+});
+
+it('rejects expired and logged-out refresh cookies', async () => {
+ const original = await login();
+ expect((await send('logout', {}, headers(original))).statusCode).toBe(200);
+ expect((await send('refresh', {}, { cookie: refreshCookie(original.response) })).statusCode).toBe(401);
+ now += 30000;
+ const current = await login();
+ now = Date.parse(current.session.refreshExpiresAt!);
+ expect((await send('refresh', {}, { cookie: refreshCookie(current.response) })).statusCode).toBe(401);
+});
+
 it('recovery consumes one code atomically, replaces MFA on the same subject and revokes old sessions and remaining old codes',async()=>{
  const user=await login(),input={password,recoveryCode:recovery.recoveryCodes[0],newTotpSecret:replacement,code:code(replacement)};
  const result=await Promise.all([send('recover',input,{},'127.0.0.5'),send('recover',input,{},'127.0.0.6')]);expect(result.map(r=>r.statusCode).sort()).toEqual([200,401]);const recovered=result.find(r=>r.statusCode===200)!.json();expect(recovered.subject===recovery.subject).toBe(true);expect(recovered.recoveryCodes.length).toBe(10);expect((await session(user)).statusCode).toBe(401);

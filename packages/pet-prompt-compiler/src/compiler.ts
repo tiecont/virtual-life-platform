@@ -5,6 +5,7 @@ import {
   MOTION_RIGS,
   PET_ELEMENTS,
   ALL_PET_TIERS,
+  isPetConceptBrief,
   isFixedLegendaryTier,
   type CompositionGeometry,
   type CulturalMotif,
@@ -27,7 +28,7 @@ import {
   SILHOUETTE_ANCHOR_SPECS,
   TIER_BUDGET_SPECS,
   VIBE_SPECS,
-  WORLD_LOCK_V33_COMMON_1_LIGHT,
+  WORLD_LOCK_V33_COMMON_1_DARK,
   WORLD_LOCK_V33_DARK,
   lookupElementMaterialBlend,
 } from './matrices';
@@ -103,6 +104,11 @@ export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes
     input.motion_rig ?? mappedLegacy?.motion_rig ?? 'grounded_agile';
   if (!(MOTION_RIGS as readonly string[]).includes(motion_rig)) {
     throw new Error(`Invalid motion_rig "${String(motion_rig)}"`);
+  }
+  const concept_brief = input.concept_brief;
+  if (concept_brief !== undefined &&
+    (!isPetConceptBrief(concept_brief) || concept_brief.motion_rig !== motion_rig)) {
+    throw new Error('Concept brief is incomplete or uses a different motion rig. Select a matching direction.');
   }
 
   let rawMotifs: string[];
@@ -189,6 +195,7 @@ export function normalizePetDesignAxes(input: PetDesignAxesInput): PetDesignAxes
     ...(expression ? { expression } : {}),
     ...(traits ? { traits } : {}),
     seed: input.seed,
+    ...(concept_brief ? { concept_brief } : {}),
     ...(input.body_plan ? { body_plan: input.body_plan } : {}),
   };
 }
@@ -370,8 +377,7 @@ export function compilePetPrompts(
   const hasWings = traitHasWings(registry, traitSel, axes.silhouette_anchor);
 
   const progressionType = isFixedLegendaryTier(axes.tier) ? 'fixed_legendary' : 'evolvable';
-  const worldLock =
-    axes.tier === 'common_1' ? WORLD_LOCK_V33_COMMON_1_LIGHT : WORLD_LOCK_V33_DARK;
+  const worldLock = axes.tier === 'common_1' ? WORLD_LOCK_V33_COMMON_1_DARK : WORLD_LOCK_V33_DARK;
   const tierBudgetSummary = TIER_BUDGET_SPECS[axes.tier];
   const elementMaterialBlend = lookupElementMaterialBlend(axes.element, axes.material);
   const negativePrompt = buildDynamicNegative(axes, registry);
@@ -452,14 +458,34 @@ export function compilePetPrompts(
     ? [`Body Proportion & Anatomy (${bodyPropTrait.id}): ${bodyPropTrait.prompt}.`]
     : [`Entity Archetype (${axes.entity_archetype}): ${archetypeSpec.prompt}.`];
 
-  const conceptParts = [
+  const brief = axes.concept_brief;
+  const conceptParts = brief ? [
+    `Draw one original ${elementSpec.label}-element fantasy creature for a 2D game. ${seedSubject}.`,
+    ...(axes.tier === 'common_1' ? [
+      'Art direction: a lovable collectible creature drawn as a hand-inked 2010s Flash RPG sprite. Give its face room to act at gameplay scale. Use an oversized expressive head or face area, a compact body, short springy limbs where applicable, and a clear tilt or weight shift.',
+    ] : []),
+    `Signature silhouette: ${brief.signature}`,
+    `Pose: ${brief.pose}`,
+    `Expression: ${brief.expression}`,
+    `Palette and materials: ${brief.palette}`,
+    'Use tapered dark colored contours, sharp-edged cel shadows, and short luminous color gradients inside the main shapes. Keep the face and the elemental feature clear at 128 pixels. Place the brightest highlights selectively around the face and the defining feature.',
+    axes.composition_geometry === 'asymmetric_dynamic' ? 'Full-body three-quarter view facing right.' : 'Full-body composition with a clear central axis.',
+    'Center the complete silhouette with a 15% clear margin on every side against flat midnight navy (#0B0A18). No lettering, floor, cast shadow, or UI.',
+    `Tier budget: ${tierBudgetSummary}.`,
+    `Avoid: ${effectiveNegativePrompt}.`,
+  ] : [
     worldLock,
     `Subject: ${seedSubject}.`,
+    ...(axes.tier === 'common_1'
+      ? ['Fantasy silhouette: integrate one recognizable elemental form into the body and read it at 128 pixels before adding surface detail. Avoid a real-world animal in costume or armor.']
+      : []),
     `Element & Palette (${elementSpec.label}): ${elementSpec.palette}; motifs: ${elementSpec.motifs}.`,
     ...(paletteTrait && paletteTrait.id !== 'element_signature'
       ? [`Color Contrast Mode (${paletteTrait.id}): ${paletteTrait.prompt}.`]
       : []),
-    `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
+    axes.tier === 'common_1'
+      ? `Material Finish: ${materialSpec.label}. Use only enough texture to describe the signature shape and two or three large tonal planes. Keep the starter surface free of dense ornament.`
+      : `Material Surface Blending: ${elementMaterialBlend} (${materialSpec.visual}).`,
     ...archetypeOrProportionLines,
     ...(speciesTrait ? [`Species & Lineage Motif (${speciesTrait.id}): ${speciesTrait.prompt}.`] : []),
     `Motion Rig Posture (${axes.motion_rig}): ${rigSpec.prompt}.`,
@@ -575,6 +601,7 @@ export function compilePetPrompts(
         vibe: axes.vibe,
         has_wings: hasWings,
         seed: axes.seed.trim() || petName,
+        ...(brief ? { concept_brief: brief } : {}),
         ...(axes.traits ? { traits: axes.traits } : {}),
       },
       attack_style: attackStyle,
