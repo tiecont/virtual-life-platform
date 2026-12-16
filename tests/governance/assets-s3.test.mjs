@@ -78,7 +78,7 @@ test('.env.example advertises only explicit S3/Tigris placeholders',async()=>{
   assert.match(env,/^S3_ENDPOINT=https:\/\/REPLACE_WITH_LOCAL_TIGRIS_ENDPOINT$/m);
   assert.match(env,/^S3_BUCKET=REPLACE_WITH_PRIVATE_LOCAL_ASSET_BUCKET$/m);
   assert.match(env,/^S3_ACCESS_KEY_ID=REPLACE_WITH_LOCAL_TIGRIS_ACCESS_KEY$/m);
-  assert.match(env,/^S3_SECRET_ACCESS_KEY=REPLACE_WITH_LOCAL_TIGRIS_SECRET$/m);
+  assert.match(env,/^S3_SECRET_ACCESS_KEY=REPLACE_WITH_S3_SECRET$/m);
   assert.match(env,/^S3_REGION=auto$/m);
   assert.doesNotMatch(env,/AKIA[0-9A-Z]{16}|tid_[A-Za-z0-9_-]{16,}/);
 });
