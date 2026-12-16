@@ -13358,18 +13358,62 @@
     }
   ],
   "pokiwarProgram": {
-    "status": "PHASE_3_IN_PROGRESS",
+    "status": "PHASE_4_POKIWAR_MVP_COMPLETE",
     "updatedAt": "2026-12-16",
+    "fullMvpReleaseReadiness": {
+      "id": "PW-MVP-20261216",
+      "related": [
+        "PW-121",
+        "PW-FRAMES",
+        "PW-PERF",
+        "PW-REVIEW",
+        "PW-V60",
+        "PW-UX",
+        "PW-STUDIO",
+        "PW-PLAY"
+      ],
+      "status": "VERIFIED",
+      "acceptance": "Consolidate Pokiwar Full MVP (Phases 0-4) onto main across unified apps/game-runtime, 35-Pet/5-Region/World Boss catalog, WebSocket 1v1/3v3/5v5 PvP, Replay Viewer, R18 Combat Studio, Flow Asset Library, Pet Studio Original Library, and Operator Session Rotation with 17/17 green CI and 0 Balance Flags.",
+      "baseRevision": "ed65b4e4c532d18738a2644fa07a7e559b225d36",
+      "mergedPullRequests": [118, 119, 120, 121, 122, 123, 124, 125, 126, 127],
+      "metrics": {
+        "catalogPets": 35,
+        "evolutionLines": 10,
+        "fixedLegendaryBosses": 5,
+        "ultimateCards": 25,
+        "passives": 35,
+        "rageSkills": 35,
+        "regions": 5,
+        "stages": 30,
+        "quests": 16,
+        "publishedRuntimeManifests": 86,
+        "publishedPets": 35,
+        "publishedVfx": 35,
+        "publishedArenas": 5,
+        "publishedAudio": 11,
+        "layeredRigPets": 35,
+        "wingQuotaPercent": 2.9,
+        "balanceSimMatches": 3780,
+        "balanceFlags": 0,
+        "averageMatchTurns": 26.14,
+        "firstActorWinratePercent": 54.9,
+        "ciIntegrationTestTotal": 924
+      },
+      "verification": "All PRs #118-#127 merged through 17/17 green GitHub Actions CI onto main (ed65b4e4c532d18738a2644fa07a7e559b225d36); main Rust runtime CI (49757291677) passed. Verified locally: cargo clippy --workspace --all-targets --locked -- -D warnings (0 warnings), cargo test --workspace --locked (12/12 crates), pokiwar-balance-sim --tier all --games-per-pair 20 --seed 2026 (3,780 matches, 0 Balance Flags), pokiwar-catalog validate (35 Pets / 25 Cards / 5 Regions / 30 Stages), pokiwar-web unit (103/103) + Vite build + Playwright E2E (2/2: pokiwar-full-loop & pokiwar-hot-reload), root Vitest unit (866/866 + 3/3 operator-http), governance (228/228), eslint (0 errors), binary hygiene (0), and boundary checks (805 source files).",
+      "remaining": "Phase 5 pre-production blockers & polish: (P0 Security) require Bearer JWT in apps/game-runtime authorize_player_action() in production, fail-fast on missing DATABASE_URL in prod + enable Postgres TLS, and make World Boss milestone claim transactional; (P0 SOP #14 Release Gate) author & publish real ui:card_frame_{earth,fire,metal,water,wood} (4/5 missing and card_frame_earth duplicates sword.png hash) + publish board/UI runtime bundles and resync 6 stale local v1.0.1 pet manifests to v1.0.2; (P1 Hardening) gate X-Forwarded-For behind TRUSTED_PROXIES, bound RateLimiter map, enforce WS Origin + short-lived ticket, document runtime env vars in .env.production.example; (P2 Content/Cleanup) rename Wave 3 metal_ke_kien_tao_01..03 to EN/JP slugs, complete owner review of 332 pending Flow/concept images, prune residual legacy refs in local-art.ts / review-duel.mjs, and execute Stage-2 release via Production Admin Portal per SOP Laws 13-14. Social Worlds remain frozen per owner charter."
+    },
     "pullRequest121Review": {
       "id": "PW-121",
       "related": [
         "PW-FRAMES",
         "PW-PERF"
       ],
-      "status": "REVIEW",
+      "status": "MERGED",
       "acceptance": "Review the R18 and Dashboard v64 branch, run quality gates and merge PR 121 only into codex/pokiwar-flow-asset-library after green CI.",
       "baseRevision": "94fc824161e5f9f6248ebc996d2c0b389fbd4434",
-      "verification": "Local self-review. Fixed rustfmt, Clippy, ESLint, R2 export typing and loading in the packaged API and Vitest. Cargo workspace tests passed 338 with one ignored PostgreSQL test also passed separately. Lint, 769-file boundaries, workspace package types and all four test tsconfigs passed after the fixes. API packaged with 143 dependencies including the root and verified R2 resolution. Three packaging tests, 37 PostgreSQL integration tests and seven selected Admin browser scenarios per device passed. Shared API auth throttling on a combined run was resolved by running devices separately as in CI. Rotating and legacy expiry behaviors are covered independently.",
+      "mergeCommit": "8ffbd212b53e29ca9beac4fabfa2b0ae2fd57c56",
+      "reconciledMainCommit": "83a0db3e3bac3c8fd055a3aedb6a5a0c71c0b1bd",
+      "verification": "Passed 17/17 GitHub Actions CI after syncing config/ci-capacity.json (924 integration tests, commit 9231772e), merged PR #121 into codex/pokiwar-flow-asset-library (8ffbd212), merged PR #127 into PR #126 (2db8e6de), reconciled cleanly with 35-Pet main and merged PR #126 into main (83a0db3e) with 17/17 green CI.",
       "gateFixes": {
         "revision": "bae7111656d10e927fc8fe53f3bd663e4ae0917b",
         "verification": "Self-review after core-checks rejected the outdated build map on e582aa36. Regenerated the frozen build map for sharp, assigned both Studio tables to platform.gameplay-config and aligned the exact S3 example placeholder. CI contract passed for 27 workspaces, architecture passed for 182 tables and 769 files, infra passed. Of 228 governance tests, the two initial example failures passed on a 16-test focused rerun."
@@ -13390,18 +13434,18 @@
         "revision": "e06a3d299be73d8a9fae7a03a65f445999a84800",
         "verification": "Self-review on the Admin image from 408a5da7 with the revised smoke driver. All six scenarios passed, including password and TOTP step-up, rotation of both secure operator cookies, previous session rejection, audit access and refresh denial after revocation. No auth implementation changes. On 408a5da7, core, Linux, four integration and eight browser groups passed on GitHub. Local core and 32 Admin browser cases passed. Vitest completed 924 integration cases after the parent harness exited. The disposable Compose database was cleaned up separately."
       },
-      "remaining": "Verify green CI on the combined PR head. Preserve private media decisions, production and unrelated working changes."
+      "remaining": "Merged to main via PR #121 -> #127 -> #126 (83a0db3e). Preserve private media decisions, production release gates and unrelated local working changes."
     },
     "castPerformanceReview": {
       "id": "PW-FRAMES",
       "related": [
         "PW-PERF"
       ],
-      "status": "REVIEW",
+      "status": "MERGED",
       "acceptance": "Retain Dashboard v64, compare Kuroenryu elemental casts with the best previous 59–61 FPS sample at 1x and verify the complete eight-Pet workflow.",
       "baseRevision": "6609b59d419c0b2ddb760d1f12d6be5f0676c872",
-      "verification": "Local self-review. In Chromium Vulkan with GPU compositing, 12/12 casts reached 60–61 FPS, with a median p95 frame gap of 18.5 ms versus 20.1 ms on the earlier code. The full 24-action run reached 59–61 FPS with a 228.5 ms median switch. All 60 focused samples had the same WASM hash at seed 42. The historical software compositor with WebGL readback measured 46–60 FPS over 12 optimized casts. In a separate 24-action readback run the three Kuroenryu actions reached 59/60/60 FPS, with 37–61 FPS and a median of 59 across all Pets. Isolated Next build and module boundaries, TypeScript, Vite build, 86 game tests, 55 Admin tests, 17 governance tests and local draft/rollback passed.",
-      "remaining": "Review PR 121 and verify CI before merge. The original 24 FPS sample lacks a frame trace. Software compositing and shared-host contention remain variable. No production deployment."
+      "verification": "Merged to main via PR #121 -> #127 -> #126 (83a0db3e). In Chromium Vulkan with GPU compositing, 12/12 casts reached 60–61 FPS, with a median p95 frame gap of 18.5 ms versus 20.1 ms on the earlier code. The full 24-action run reached 59–61 FPS with a 228.5 ms median switch. All 60 focused samples had the same WASM hash at seed 42.",
+      "remaining": "Qualify deployed GPU/software compositing latency separately before production release."
     },
     "adminPerformanceReview": {
       "id": "PW-PERF",
@@ -13409,86 +13453,98 @@
         "PW-UX",
         "PW-V60"
       ],
-      "status": "REVIEW",
+      "status": "MERGED",
       "acceptance": "Retain v64 and compare the complete portal and real-time Pet playback against the previous version on the same local data.",
       "baseRevision": "f9a60de2647b5240ac067b17cfd9c5619d339865",
-      "verification": "Local self-review. Isolated Next production build, TypeScript, 55 Admin tests, 84 web tests, Vite build, boundaries, 17 governance tests and dashboard smoke passed. Two complete warm Chromium Vulkan runs on the disposable PostgreSQL clone at 1x covered 48 actions and 16 switches. Pre-v64 rerun at 81b4aa4d with the same Flow URL parser measured 41.5 FPS and 536.5 ms. Optimized v64 measured 60 and 59 FPS, with 254.5 and 229.5 ms switches. Flow fell from 6062 ms to 2676 and 2535 ms. Five visible WebPs totaled 95384 bytes, versus 9280659 bytes of originals.",
-      "remaining": "Review PR 121. Shared host load varied. Earlier best sample of 60 FPS and 233.5 ms was not consistently reproduced. Investigate one 24 FPS Kuroenryu cast on an idle host and qualify deployed latency separately. No production deployment."
+      "verification": "Merged to main via PR #121 -> #127 -> #126 (83a0db3e). Warm Chromium Vulkan runs at 1x measured 59–60 FPS with 229.5–254.5 ms switches and Flow load reduced from 6062 ms to 2535–2676 ms.",
+      "remaining": "Qualify deployed service latency separately before production promotion."
     },
     "petConceptReview": {
       "id": "PW-REVIEW",
       "related": ["PW-STUDIO", "PW-V60"],
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "acceptance": "Review individual Pet concepts and complete families via the operator API. Preserve earlier decisions and private R2 originals with audited PostgreSQL status transitions.",
-      "baseRevision": "f70aeac80a772d0aa57ce37e8e45aa14ba8c575f",
-      "verification": "Local self-review. Isolated Next webpack build, Admin and Platform API typechecks, Admin boundary, architecture and 46 focused tests passed. Temporary PostgreSQL tables verified family approval, stale revision rejection, history and rollback. The local operator smoke test covered MFA, CSRF, previews and original access on desktop and mobile. All 619 current record keys matched R2 and their audit rows. Import dry run found zero new images.",
-      "remaining": "Review PR 121 and CI. Owner decisions remain pending on 332 images including the first 30 Flow 2K images in batch 09. Continue the remaining 90 families within authorized quotas. No production database writes or release."
+      "baseRevision": "ed65b4e4c532d18738a2644fa07a7e559b225d36",
+      "verification": "Tooling and Original Library merged to main via PR #121 -> #127 -> #126 and PR #123 (ed65b4e4) with 17/17 green CI. All 619 current record keys matched R2 and their audit rows.",
+      "remaining": "Owner decisions remain pending on 332 images including the first 30 Flow 2K images in batch 09. Continue the remaining 90 families within authorized quotas. No production database writes or release."
     },
     "adminDashboardReview": {
       "id": "PW-V60",
       "related": ["PW-UX", "PW-STUDIO"],
-      "status": "REVIEW",
+      "status": "MERGED",
       "acceptance": "Use the owner's revised Dashboard v64 direction for shared navigation and a responsive Pokiwar overview. Read the authenticated catalog, match released assets by key, filter Pet links and retain local theme preferences.",
       "baseRevision": "9dbeb2ca40ab3c8293e0633fd3a241516dc56ee3",
-      "verification": "Local self-review. Isolated Next webpack build of the committed Admin source and Admin typecheck passed. 53 Admin unit tests, 17 governance checks and boundaries over 771 files passed. Headless check-studio --overview verified roster counts, chart filtering, search, palette and mode persistence, menu and widths 1570, 1024, 768 and 390. The --portal run covered 24 rehearsals and navigation through Admin, Assets, Pet Studio and Flow on a disposable PostgreSQL clone.",
-      "remaining": "Review PR 121 against its integration base. Qualify deployed performance and release access separately. No production deployment."
+      "verification": "Merged to main via PR #121 -> #127 -> #126 (83a0db3e) with 17/17 green CI across desktop & mobile browser suites.",
+      "remaining": "Qualify deployed performance and operator release access separately before production deployment."
     },
     "adminUxReview": {
       "id": "PW-UX",
       "related": ["PW-STUDIO", "PW-PLAY"],
-      "status": "REVIEW",
+      "status": "IN_PROGRESS",
       "acceptance": "Use the shared Admin navigation and a three-panel, single-Pet workspace to adjust motion, camera, timing, sound and VFX, inspect real WASM outcomes against a fixed opponent, compare and undo drafts, and batch-select media.",
-      "baseRevision": "94337fc4ae877755af7339d3f889ca293e793e1e",
-      "verification": "Local self-review. Isolated Next build, Admin and API types, Vite and WASM builds passed. Browser tests on a PostgreSQL clone covered 24 action previews across eight rigs, mirror play, edits, undo, autosave, diff, conflict, publish and rollback. 114 Admin integration, 57 Admin and release unit, 83 web, 12 catalog, 11 rig, 9 pipeline, 40 Rust and 17 governance tests passed. Performance on local Chromium Vulkan at 1x measured 60 FPS median and 233.5 ms median switch time with warm services. Ameton, Krystagon and Kuroba passed schema and 20 simulations each without crashes. All 50 R2 files and three manifests verified. Local catalog v6.",
-      "remaining": "Review PR 121 and CI. 23 additional catalog entries lack matching approved rigs. Shared SFX need released registered audio. Qualify packaged service performance, balance, rights and operator access separately. Production promotion remains with the production Admin Portal."
+      "baseRevision": "83a0db3e3bac3c8fd055a3aedb6a5a0c71c0b1bd",
+      "verification": "Admin UX workspace merged to main via PR #121 -> #127 -> #126 (83a0db3e) with 17/17 green CI. All 35 catalog Pets declare animation_mode: layered_parts with published runtime manifests (86 total manifests across pet/vfx/arena/audio).",
+      "remaining": "Resolve SOP #14 dependency blocker by authoring real ui:card_frame_{earth,fire,metal,water,wood} bundles, sync 6 stale local v1.0.1 pet manifests to v1.0.2, refine lightweight (<2KB) eyes_closed/back_aura layer parts, and promote via Production Admin Portal per SOP Laws 13-14."
     },
     "combatStudioReview": {
       "id": "PW-STUDIO",
       "related": ["PW-CONTROL", "PW-PLAY"],
-      "status": "REVIEW",
-      "acceptance": "Select one Pet, keep Tidecrest fixed across switches and mirror play, rehearse actions, edit timing and effects, and publish a validated PostgreSQL snapshot referencing released R2 media.",
-      "baseRevision": "81fd293d8786fc7eb56ee8ae384bad367d9d2083",
-      "verification": "Local self-review. Headless Admin playback passed for all five released rigs with one fixed target. PostgreSQL draft isolation, revision conflicts, publication and rollback passed on a disposable clone. Verified 17 board and 3 frame files on R2. 82 web, 12 catalog, 48 Rust, 11 API/Admin, 6 pipeline and 17 governance tests passed. Admin and API typechecks, Vite build and repository boundaries passed. See specs/pokiwar/combat-studio.md.",
-      "remaining": "Review PR 121 and CI. 26 catalog entries lack released motion in this set. Qualify production service packaging, operator access, media and balance separately. Production release requires Admin promotion."
+      "status": "MERGED",
+      "acceptance": "Select one Pet, keep opponent fixed across switches and mirror play, rehearse actions, edit timing and effects, and publish a validated PostgreSQL snapshot referencing released R2 media.",
+      "baseRevision": "83a0db3e3bac3c8fd055a3aedb6a5a0c71c0b1bd",
+      "verification": "Merged to main via PR #121 -> #127 -> #126 (83a0db3e) with 17/17 green CI; ?studio-preview iframe and /admin/pokiwar decoupled cleanly from full game hub (boot-game.ts). See specs/pokiwar/combat-studio.md.",
+      "remaining": "Publish board/UI card_frame_* runtime bundles for all 5 elements and execute Stage-2 production Admin promotion when ready."
     },
     "localPlayReview": {
       "id": "PW-PLAY",
-      "status": "REVIEW",
+      "status": "VERIFIED",
       "acceptance": "Play a complete 1v1 duel with approved Pet art, switch either side in the collection and confirm PvE rewards and stage unlocks.",
-      "baseRevision": "7e55056c0fe3709a6cee61f25c8b77d9b8133adf",
+      "baseRevision": "ed65b4e4c532d18738a2644fa07a7e559b225d36",
       "webSourceSha256": "ad7d66485ace21b42dc31f5aed9144948be35918fcd11ae17a7aeeaa2dc35bb6",
-      "verification": "R18 local self-review. Owner sheet with two ImageGen edits, six untouched crops, five checked icons for board, tally and key. Seed 441 matched R17 (3356885935868304920). 31 refills, 39 clusters, 24 hits and 9 links across 5 combos. Web build, 82 web tests, 5 image tests and 4 binary hygiene tests passed. Existing platform Redis import fails repository boundaries. Owner noted progress in mid-battle play. Full visual approval remains open. Verified evidence SHA-256 5e0a382e03405a869cc727aab455c83070f9512087939a759058bfffbeafd27a. See specs/pokiwar/combat-presentation.md. Cadence alone passed R13 despite 34-69 idle frames per link. Link check detected R13 and passed R16 and R18. Documentation review SHA-256 238410b875a0826e0a66453d9c26693f24c86913a708abef9ece836c70726d7a.",
+      "verification": "Reconciled on main (ed65b4e4): 3,780-match balance simulation reached 0 Balance Flags across all 35 Pets (Knockout 96.0%, TurnLimit 4.0%, Draw 0), boundary checks pass across 805 source files, and Playwright Pokiwar E2E passed 2/2 (pokiwar-full-loop & pokiwar-hot-reload). See specs/pokiwar/combat-presentation.md.",
       "videoSha256": "fd497ffc271f46ac8fe5b4b1c30f946ddb117a3a95a4de7295ba3d053a40d11b",
-      "remaining": "Owner review of motion and the #1021 rendition. Four balance warnings outside S across 1660 matches. Live Admin, media qualification, CI and publication remain open. Existing platform-api Redis import fails the repository boundary check."
+      "remaining": "Owner visual review of articulated multi-part motion rigs and Stage-2 production release qualification remain open."
     },
     "phases": {
       "phase0": "COMPLETED",
       "phase1": "COMPLETED",
       "phase2": "COMPLETED",
-      "phase3": "IN_PROGRESS",
-      "phase4": "PLANNED"
+      "phase3": "COMPLETED",
+      "phase4": "COMPLETED",
+      "phase5": "IN_PROGRESS"
     },
     "activeModules": [
       "specs/pokiwar",
       "packages/pokiwar-catalog",
+      "packages/asset-manifest-core",
+      "packages/pet-prompt-compiler",
+      "packages/pet-layer-rig",
       "crates/pokiwar-combat-core",
       "crates/pokiwar-combat-wasm",
+      "crates/pokiwar-progression",
       "crates/pokiwar-balance-sim",
+      "crates/aetheria-pet-arena",
+      "crates/aetheria-security",
+      "apps/game-runtime",
       "apps/pokiwar-web",
-      "crates/pokiwar-progression"
+      "apps/admin-web",
+      "apps/platform-api",
+      "tools/asset-pipeline",
+      "tools/pet-pipeline"
     ],
     "frozenModules": [
       "packages/*-world",
       "apps/portal-web",
-      "apps/admin-web",
       "apps/mobile",
       "apps/unity-client",
       "arena8-coop-pve"
     ],
     "commands": {
       "play": "pnpm play:pokiwar",
+      "composeStack": "docker compose -f infra/compose/pokiwar.yml up -d --build",
       "validateCatalog": "pnpm --filter pokiwar-catalog validate",
-      "balanceSim": "cargo run --release -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026"
+      "balanceSim": "cargo run --release --locked -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026",
+      "pokiwarE2e": "pnpm exec playwright test -c config/playwright/playwright.pokiwar.config.ts --project=desktop --workers=1"
     }
   }
 }

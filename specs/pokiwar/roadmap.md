@@ -1,8 +1,8 @@
-# Lộ Trình Tái Cấu Trúc & Đóng Băng Phạm Vi (Pokiwar Roadmap — Phase 0 Charter)
+# Lộ Trình Tái Cấu Trúc & Đóng Băng Phạm Vi (Pokiwar Roadmap — Phase 0–5 Status)
 
-Trạng thái: **GĐ0–GĐ2 ĐÃ HOÀN THÀNH · ĐANG TRIỂN KHAI GIAI ĐOẠN 3 (PVE & PROGRESSION)**  
-Ngày cập nhật: 2026-12-09  
-Mục tiêu: Tái cấu trúc dự án Aetheria thành kiến trúc tập trung 100% vào lõi chiến đấu giải đố đối kháng chuẩn Pokiwar, khóa chặt từng giai đoạn bằng cổng kiểm duyệt cứng trước khi mở rộng nội dung, PvE và PvP Authoritative.
+Trạng thái: **GĐ0–GĐ4 POKIWAR FULL MVP ĐÃ HOÀN THÀNH TRÊN `main` (`PR #118–#127`) · ĐANG TRIỂN KHAI GIAI ĐOẠN 5 (PRE-PROD HARDENING, SOP #14 ASSETS & STAGE-2 RELEASE)**
+Ngày cập nhật: 2026-12-16
+Mục tiêu: Tái cấu trúc dự án Aetheria thành kiến trúc tập trung 100% vào lõi chiến đấu giải đố đối kháng chuẩn Pokiwar, khóa chặt từng giai đoạn bằng cổng kiểm duyệt cứng trước khi mở rộng nội dung, PvE, PvP Authoritative và phát hành Production.
 
 ---
 
@@ -97,22 +97,33 @@ apps/platform-api/                 # [GĐ3-4] Lưu tài khoản, kho Pet, Tinh c
 - **Phạm vi**: Chuẩn hóa 2 bộ khung chuyển động dùng chung (`walker` & `flyer`, đủ 5 trạng thái `Idle`/`Attack`/`Cast`/`Hit`/`Faint`) + kho VFX 5 hệ Ngũ Hành; mở rộng `packages/pokiwar-catalog` lên 15 Pet khởi đầu (3 Pet/hệ, mỗi hệ 1 dòng tiến hóa `basic → s → mega`) + 9 Thẻ Bài + 5 Loadout + schema validator; chạy `crates/pokiwar-balance-sim` đạt **0 Balance Flags**.
 - **Cổng kiểm duyệt GĐ2 (Gate 2)**: Đã qua (Schema validator xanh 100%, 0 Balance Flags trên 600 trận vòng tròn, bộ chọn 15 Pet hoạt động trên `apps/pokiwar-web`).
 
-### Giai đoạn 3: Vòng lặp PvE, Thu thập Pet theo mốc thắng & Tiến hóa (4–6 tuần) — *ĐANG TRIỂN KHAI*
+### Giai đoạn 3: Vòng lặp PvE, Thu thập Pet theo mốc thắng & Tiến hóa (4–6 tuần) — *ĐÃ HOÀN THÀNH (2026-12-16)*
 - **Đặc tả liên quan**: Xem chi tiết tại [pve-spec.md](pve-spec.md).
 - **Quy tắc chuẩn Pokiwar gốc**:
-  - **Trong trận đấu**: Thuần đối kháng 8×8 cho tới `Knockout` (giữ nguyên 100% điều kiện kết thúc trận của `pokiwar-combat-core`; **không** có cơ chế ném Tinh cầu bắt Pet giữa trận khi HP thấp).
+  - **Trong trận đấu**: Thuần đối kháng 8×8 cho tới `Knockout` hoặc `TurnLimit` (giữ nguyên 100% điều kiện kết thúc trận của `pokiwar-combat-core`; **không** có cơ chế ném Tinh cầu bắt Pet giữa trận khi HP thấp).
   - **Nhận Pet PvE**: Thắng đủ số trận quy định (`required_wins`) tại từng ải Pet/Boss → nhận thẳng `milestone_pet_id` (nếu đã sở hữu Pet đó sẽ tự quy đổi thành **Mảnh Pet**).
-  - **Tinh cầu (cấp 1, 2, 3)**: Vật phẩm dùng **ngoài trận** để mở/triệu hồi Pet, Mảnh Pet hoặc nguyên liệu nâng cấp.
-- **Phạm vi**: Bản đồ **3 Khu vực đầu tiên (18 ải = 3 khu vực × (5 ải Pet + 1 ải Boss cuối khu vực))**; kho Pet, nâng cấp cấp độ (`EXP + Beri`), tiến hóa `basic → s → mega` bằng **Đá Ngũ Hành + Linh Thể + Hồn Hộ Vệ + Mảnh Pet**, quy đổi Pet trùng thành Mảnh Pet, lắp/nâng cấp Thẻ Bài; nối `game-server` / `crates/pokiwar-progression` lưu tiến trình & xác thực vượt ải.
-- **Cổng kiểm duyệt GĐ3 (Gate 3)**: Vòng lặp cày ải → nhận Pet theo mốc thắng → mở Tinh cầu ngoài trận → nâng cấp/tiến hóa → đánh Boss 3 Khu vực chạy ổn định qua server có kiểm chứng trạng thái, dữ liệu lưu bền vững qua PostgreSQL.
+  - **Tinh cầu (cấp 1, 2, 3)**: Vật phẩm dùng **ngoài trận** để mở/triệu hồi Pet, Mảnh Pet hoặc nguyên liệu nâng cấp theo bảng xác suất `1000‰`.
+- **Phạm vi đã hoàn thành trên `main` (`PR #119`, `#120`, `#122`)**: Mở rộng lên **5 Khu vực / 30 ải** (25 ải Pet + 5 Boss `fixed_legendary`), **35 Pet** (10 dòng tiến hóa 3 dạng `basic → s → mega` + 5 Boss), **25 Thẻ Bài Ultimate**, **35 Nội tại + 35 Kỹ năng Nộ**, **16 Nhiệm vụ** (Hằng ngày / Hằng tuần / Thành tựu), nâng cấp Lv 1–30, tiến hóa 3 dạng bằng Đá Ngũ Hành + Linh Thể + Hồn Hộ Vệ + Mảnh Pet, quy đổi Pet trùng, lắp/nâng cấp Thẻ Bài, và **35-Pet Codex**. Toàn bộ trận PvE được xác thực deterministic replay (`seed + CombatAction[]`) trên `apps/game-runtime` và lưu bền vững qua PostgreSQL (`0001`–`0003` + `0074`).
+- **Cổng kiểm duyệt GĐ3 (Gate 3)**: **ĐÃ QUA** (`pokiwar-balance-sim` đạt **0 Balance Flags** trên **3,780 trận** vòng tròn 35 Pet, `pokiwar-catalog validate` xanh 100%, Playwright E2E `pokiwar-full-loop` & `pokiwar-hot-reload` pass `2/2`, `17/17` GitHub Actions CI xanh).
 
-### Giai đoạn 4: Đấu trường PvP Authoritative & Mở khóa Social Worlds (4–8 tuần)
-- **Phạm vi**: Đưa `pokiwar-combat-core` chạy chế độ Authoritative Room qua WebSocket cho Đấu trường PvP gồm đủ **3 chế độ chuẩn Pokiwar**:
-  1. **Chuyên nghiệp (`1v1`)**: Xếp hạng solo 1v1 đối kháng trực tiếp.
-  2. **Tự do (`3v3`)**: Đấu đội 3v3 linh hoạt đội hình.
-  3. **Thần Vực / Bá Vương (`5v5`)**: Đấu trường quy mô 5v5 tranh hạng đỉnh cao.
-  Client chỉ gửi tọa độ hoán đổi hoặc lệnh thẻ bài, server trả `BattleEvent[]` đồng bộ cho các máy. Sau khi PvE & PvP 1v1 ổn định và có phản hồi chơi thử tích cực, mở khóa lại lớp Social Worlds (thời trang, phòng trưng bày Pet, Boss khung giờ vàng).
-- **Cổng kiểm duyệt GĐ4 (Gate 4)**: PvP không thể gian lận trạng thái bàn cờ/sát thương từ client, đồng bộ diễn hoạt khớp 100%, reconnect không mất trận.
+### Giai đoạn 4: Đấu trường PvP Authoritative, World Boss & Combat Studio — *ĐÃ HOÀN THÀNH PHẦN POKIWAR MVP (2026-12-16)*
+- **Phạm vi đã hoàn thành trên `main` (`PR #119`, `#120`, `#121`, `#122`, `#123`, `#124`, `#125`, `#126`, `#127`)**:
+  - Hợp nhất toàn bộ backend thành duy nhất **`apps/game-runtime`** (gỡ bỏ `crates/pokiwar-server`, tích hợp `--check-catalog`, `PgPool` giới hạn kết nối, production hardening `JWT_SECRET` / CORS / rate-limit / redaction / graceful shutdown).
+  - Đấu trường **PvP Authoritative qua WebSocket (`/ws/pokiwar/v1/pvp`)** với đủ **3 chế độ**:
+    1. **Chuyên nghiệp (`1v1`)**: Ghép cặp ELO, bảng xếp hạng & Mùa giải (Seasons).
+    2. **Tự do (`3v3`)**: Đội hình 3 Pet, tự động chuyển Pet khi Knockout.
+    3. **Thần Vực / Bá Vương (`5v5`)**: Đội hình Công/Thủ 5 Pet, đánh chiếm thứ hạng.
+  - **World Boss Raid** (`12,000 HP`, tối đa 20 lượt, 3 lượt/ngày, Giờ Vàng `1.5×`, 3 mốc thưởng sát thương & Bảng xếp hạng) + **Replay Viewer** chia sẻ được.
+  - **R18 Combat Studio (`/admin/pokiwar` & `?studio-preview`)**, **Dashboard v64**, **Flow Asset Library (`/admin/assets/flow-library`)**, **Pet Studio Original Library (`/api/admin/pet-studio/original/*`)**, **Operator Session Rotation (`0075`)**, và **86 runtime asset manifests** (`35/35` Pet đã khai báo `layered_parts`, `35` VFX, `5` Arena, `11` Audio; tỷ lệ Pet có cánh `2.9% ≤ 25%`).
+  - *Ghi chú Social Worlds*: Các gói thế giới xã hội (`packages/*-world`, `apps/portal-web`, `apps/mobile`, `apps/unity-client`) tiếp tục giữ **đóng băng** theo quyết định kiến trúc của chủ dự án.
+- **Cổng kiểm duyệt GĐ4 (Gate 4)**: **ĐÃ QUA** (Server authoritative kiểm tra 100% nước đi qua `pokiwar-combat-core`, xử lý timeout/reconnect 45s/forfeit, `17/17` CI xanh trên `main`).
+
+### Giai đoạn 5: Pre-Production Security Hardening, SOP #14 Assets & Phát Hành Stage-2 — *ĐANG TRIỂN KHAI*
+- **Hạng mục ưu tiên tiếp theo**:
+  1. **P0 Bảo mật Pre-Prod (`apps/game-runtime`)**: Bắt buộc Bearer JWT trong `authorize_player_action()` ở môi trường Production (chặn IDOR khi thiếu header), fail-fast khi thiếu `DATABASE_URL` ở Production + bật TLS (`rustls`) cho `PgPool`, và gom `claim_world_boss_milestone` vào 1 PostgreSQL transaction nguyên tử.
+  2. **P0 Cổng SOP Luật 14 (`ui:card_frame_*` & Board/UI)**: Tạo và publish đủ 5 khung thẻ `ui:card_frame_{earth,fire,metal,water,wood}` thật (hiện thiếu 4/5 hệ và `card_frame_earth` trùng hash với `sword.png`), đồng bộ `assets/runtime/{board,ui}` và 6 manifest cục bộ `v1.0.1` lên `v1.0.2`.
+  3. **P1 Hardening & Vận hành**: Giới hạn `X-Forwarded-For` qua `TRUSTED_PROXIES`, chặn kích thước bộ nhớ `RateLimiter`, thêm kiểm tra `Origin` + short-lived ticket cho WebSocket PvP, bổ sung biến môi trường runtime vào `.env.production.example`.
+  4. **P2 Nội dung Wave 3 & Stage-2 Release**: Đổi tên dòng draft Wave 3 (`metal_ke_kien_tao_01..03`) sang tên Fantasy Anh/Nhật, duyệt 332 ảnh Flow/concept tồn đọng, dọn tham chiếu legacy còn sót (`local-art.ts`, `review-duel.mjs`), và phát hành **Stage-2 Production** qua Production Admin Portal theo Luật 13 & 14 của SOP v3.3.
 
 ---
 

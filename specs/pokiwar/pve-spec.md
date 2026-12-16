@@ -1,8 +1,8 @@
-# Đặc Tả PvE, Thu Thập Pet & Tiến Hóa (Pokiwar Phase 3 — `pve-spec.md`)
+# Đặc Tả PvE, Thu Thập Pet, Nhiệm Vụ & World Boss (Pokiwar Phase 3–4 — `pve-spec.md`)
 
-Trạng thái: **CHỐT ĐẶC TẢ BƯỚC 3.1 (ĐÚNG CORE POKIWAR GỐC)**  
-Ngày cập nhật: 2026-12-09  
-Tài liệu nguồn dữ liệu thực thi: `packages/pokiwar-catalog/data/campaigns.json` & `packages/pokiwar-catalog/data/progression.json`
+Trạng thái: **ĐÃ TRIỂN KHAI & NGHIỆM THU TRÊN `main` (WAVE 2 — 5 KHU VỰC / 30 ẢI / 35 PET / WORLD BOSS)**
+Ngày cập nhật: 2026-12-16
+Tài liệu nguồn dữ liệu thực thi: `packages/pokiwar-catalog/data/campaigns.json`, `packages/pokiwar-catalog/data/progression.json`, `crates/pokiwar-progression/src/{quests.rs,world_boss.rs}`
 
 ---
 
@@ -12,32 +12,37 @@ Tài liệu nguồn dữ liệu thực thi: `packages/pokiwar-catalog/data/campa
    - Mọi trận PvE đều sử dụng đúng luật bàn cờ 8×8 chuẩn Pokiwar và kết thúc thuần bằng `Knockout` hoặc `TurnLimit`.
    - **Không** có cơ chế ném Tinh cầu bắt Pet giữa trận khi HP địch thấp; không thay đổi điều kiện kết thúc trận của `pokiwar-combat-core`.
 2. **Nhận Pet qua mốc thắng PvE (`required_wins`)**:
-   - Mỗi ải PvE (15 ải Pet + 3 ải Boss cuối khu vực) có mục tiêu **số trận thắng tích lũy (`required_wins`)**.
+   - Mỗi ải PvE (**25 ải Pet + 5 ải Boss cuối khu vực = 30 ải**) có mục tiêu **số trận thắng tích lũy (`required_wins`)**.
    - Mỗi lần thắng ải đều nhận phần thưởng theo lượt (`per_win_rewards`).
    - Khi tổng số trận thắng tại ải đạt mốc `required_wins`, người chơi nhận thẳng `milestone_pet_id`. Nếu đã sở hữu Pet đó trong kho, hệ thống tự động quy đổi sang **Mảnh Pet** tương ứng theo bậc.
 3. **Tinh cầu (Cấp 1, 2, 3) dùng ngoài trận**:
-   - Tinh cầu rơi từ thưởng vượt ải hoặc sự kiện được mở tại màn hình **Kho / Triệu hồi ngoài trận** theo bảng xác suất phần nghìn nguyên (`u16`, tổng đúng `1000‰`).
+   - Tinh cầu rơi từ thưởng vượt ải, nhiệm vụ hoặc World Boss được mở tại màn hình **Kho / Triệu hồi ngoài trận** theo bảng xác suất phần nghìn nguyên (`u16`, tổng đúng `1000‰`).
    - Mở Tinh cầu trả về **Pet nguyên con**, **Mảnh Pet**, hoặc **nguyên liệu nuôi dưỡng** (Đá Ngũ Hành, Linh Thể, Hồn Hộ Vệ, Beri).
 
 ---
 
-## 2. Bản Đồ 3 Khu Vực Đầu Tiên (18 Ải = 3 × 6)
+## 2. Bản Đồ 5 Khu Vực Hiện Hành (30 Ải = 5 × 6)
 
-Mỗi khu vực gồm **5 ải Pet** đại diện đủ 5 hệ Ngũ Hành và **1 ải Boss cuối khu vực**, nối nhau qua `unlock_after_stage_id` tạo đồ thị mở khóa tuyến tính không vòng lặp:
+Mỗi khu vực gồm **5 ải Pet** đại diện đủ 5 hệ Ngũ Hành và **1 ải Boss `fixed_legendary` cuối khu vực**, nối nhau qua `unlock_after_stage_id` tạo đồ thị mở khóa tuyến tính không vòng lặp:
 
-| Khu vực | ID | Thứ tự | Chủ đề & Bậc Pet | Số ải | Boss cuối khu vực |
+| Khu vực | ID | Thứ tự | Chủ đề & Bậc Pet | Số ải | Boss cuối khu vực (`fixed_legendary`) |
 |---|---|---|---|---|---|
-| **Khu vực 1: Đảo Ngũ Hành Khởi Nguyên** | `region_1` | 1 | 5 Pet bậc `basic` | 5 Pet + 1 Boss | `pyremane` (Pyremane, Lv 12) |
-| **Khu vực 2: Thung Lũng Huyền Tinh** | `region_2` | 2 | 5 Pet bậc `s` | 5 Pet + 1 Boss | `abysslume` (Abysslume, Lv 22) |
-| **Khu vực 3: Đỉnh Thần Vực Ngũ Hành** | `region_3` | 3 | 5 Pet bậc `mega` | 5 Pet + 1 Boss | `solpyreon` (Solpyreon, Lv 30) |
+| **Khu vực 1: Đảo Ngũ Hành Khởi Nguyên** | `region_1` | 1 | 5 Pet Wave 1 bậc `basic` | 5 Pet + 1 Boss | `boss_r1_raijin` (Raijinken · Kim · bậc `s`, Lv 12) |
+| **Khu vực 2: Thung Lũng Huyền Tinh** | `region_2` | 2 | 5 Pet Wave 1 bậc `s` | 5 Pet + 1 Boss | `boss_r2_hyorin` (Glacivern · Thủy · bậc `s`, Lv 22) |
+| **Khu vực 3: Đỉnh Thần Vực Ngũ Hành** | `region_3` | 3 | 5 Pet Wave 1 bậc `mega` | 5 Pet + 1 Boss | `boss_r3_ignisrex` (Solarius · Hỏa · bậc `mega`, Lv 30) |
+| **Khu vực 4: Thánh Địa Cổ Thụ** | `region_4` | 4 | 5 Pet Wave 2 bậc `s` | 5 Pet + 1 Boss | `boss_r2_sylvarion` (Sylvarion · Mộc · bậc `s`, Lv 27) |
+| **Khu vực 5: Thâm Uyên Đăng Hồn** | `region_5` | 5 | 5 Pet Wave 2 bậc `mega` | 5 Pet + 1 Boss | `boss_r4_necrodraxx` (Necrodraxx · Thổ · bậc `mega`, Lv 30) |
 
 ### Quy ước `required_wins` & Phần thưởng mỗi trận (`per_win_rewards`)
 - **Ải Pet Khu vực 1 (`r1_s1` → `r1_s5`)**: `required_wins = 3`, thưởng mỗi trận gồm `beri` (120–160), `exp` (45–65), `element_stones` (2–3 viên đúng hệ ải), `spirit_essence` (1–2), `capture_orbs.tier1` (1).
-- **Boss Khu vực 1 (`r1_boss`)**: `required_wins = 5`, thưởng mỗi trận `beri = 240`, `exp = 100`, `element_stones = 4 (fire)`, `spirit_essence = 3`, `guardian_soul = 1`, `capture_orbs.tier2 = 1`.
-- **Ải Pet Khu vực 2 (`r2_s1` → `r2_s5`)**: `required_wins = 4`, thưởng `beri` (260–340), `exp` (115–155), `element_stones` (4–5), `spirit_essence` (3–4), `guardian_soul` (1), `capture_orbs.tier2 = 1`.
-- **Boss Khu vực 2 (`r2_boss`)**: `required_wins = 5`, thưởng `beri = 480`, `exp = 220`, `element_stones = 6 (water)`, `spirit_essence = 6`, `guardian_soul = 2`, `capture_orbs` (`tier2 = 1`, `tier3 = 1`).
-- **Ải Pet Khu vực 3 (`r3_s1` → `r3_s5`)**: `required_wins = 5`, thưởng `beri` (460–580), `exp` (210–270), `element_stones` (6–8), `spirit_essence` (5–7), `guardian_soul` (2), `capture_orbs.tier3 = 1`.
-- **Boss Khu vực 3 (`r3_boss`)**: `required_wins = 5`, thưởng `beri = 800`, `exp = 360`, `element_stones = 10 (fire)`, `spirit_essence = 10`, `guardian_soul = 4`, `capture_orbs.tier3 = 2`.
+- **Boss Khu vực 1 (`r1_boss`)**: `required_wins = 5`, thưởng mỗi trận `beri = 240`, `exp = 100`, `element_stones = 4`, `spirit_essence = 3`, `guardian_soul = 1`, `capture_orbs.tier2 = 1`.
+- **Ải Pet Khu vực 2 & 4**: `required_wins = 4`, thưởng `beri`, `exp`, `element_stones`, `spirit_essence`, `guardian_soul`, `capture_orbs.tier2`.
+- **Boss Khu vực 2 & 4 (`r2_boss`, `r4_boss`)**: `required_wins = 5`, thưởng bậc S kèm `capture_orbs.tier2` & `tier3`.
+- **Ải Pet & Boss Khu vực 3 & 5**: `required_wins = 5`, thưởng bậc Mega cao nhất kèm `guardian_soul` và `capture_orbs.tier3`.
+
+### Nhiệm vụ & World Boss Raid (Tích hợp Phase 3–4)
+- **16 Nhiệm vụ (`crates/pokiwar-progression/src/quests.rs`)**: Gồm các nhóm `daily` (reset 00:00 UTC), `weekly` và `achievement` theo dõi thắng PvE, mở Tinh cầu, trận PvP, tiến hóa và Raid Boss; nhận thưởng Beri, Linh Thể, Hồn Hộ Vệ và Tinh cầu C1/C2.
+- **World Boss Raid (`crates/pokiwar-progression/src/world_boss.rs`)**: Boss thế giới `12,000 HP`, Lv 30, tối đa `20` lượt, `3` lượt tham gia/ngày, cho phép chốt sát thương sau tối thiểu 1 nước đi hợp lệ; **Giờ Vàng (`12:00–14:00` & `19:00–22:00` UTC)** nhân `1.5×` Beri & Linh Thể; kèm 3 mốc thưởng tích lũy (`2,500` / `7,500` / `15,000` sát thương) và Bảng xếp hạng trên PostgreSQL (`0003_pokiwar_world_boss.sql`).
 
 ---
 
