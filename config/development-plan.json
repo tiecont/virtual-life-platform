@@ -13360,6 +13360,18 @@
   "pokiwarProgram": {
     "status": "PHASE_3_IN_PROGRESS",
     "updatedAt": "2026-12-16",
+    "adminPerformanceReview": {
+      "id": "PW-PERF",
+      "related": [
+        "PW-UX",
+        "PW-V60"
+      ],
+      "status": "REVIEW",
+      "acceptance": "Retain v64 and compare the complete portal and real-time Pet playback against the previous version on the same local data.",
+      "baseRevision": "f9a60de2647b5240ac067b17cfd9c5619d339865",
+      "verification": "Local self-review. Isolated Next production build, TypeScript, 55 Admin tests, 84 web tests, Vite build, boundaries, 17 governance tests and dashboard smoke passed. Two complete warm Chromium Vulkan runs on the disposable PostgreSQL clone at 1x covered 48 actions and 16 switches. Pre-v64 rerun at 81b4aa4d with the same Flow URL parser measured 41.5 FPS and 536.5 ms. Optimized v64 measured 60 and 59 FPS, with 254.5 and 229.5 ms switches. Flow fell from 6062 ms to 2676 and 2535 ms. Five visible WebPs totaled 95384 bytes, versus 9280659 bytes of originals.",
+      "remaining": "Review PR 121. Shared host load varied. Earlier best sample of 60 FPS and 233.5 ms was not consistently reproduced. Investigate one 24 FPS Kuroenryu cast on an idle host and qualify deployed latency separately. No production deployment."
+    },
     "adminDashboardReview": {
       "id": "PW-V60",
       "related": ["PW-UX", "PW-STUDIO"],

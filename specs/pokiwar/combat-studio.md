@@ -73,6 +73,30 @@ server on ports 4300 and 4410 by default. For a built game route the
 same API paths through its host. Keep the preview frame and message
 origins restricted to the configured hosts.
 
+## Comparing Admin performance
+
+Use a disposable local `pokiwar_studio_test` clone on port 55452. The check
+bootstraps a test operator and exercises draft, publication and rollback.
+Point the local validator and game server at the test setup. Start the
+Admin and game front ends on the loopback origins above. The test starts
+its own API on port 4300. Keep production services disconnected.
+
+Run `node --env-file=.env --import tsx tools/asset-pipeline/check-studio.ts --portal --realtime --vulkan --profile`
+with the same catalog, media cache, viewport and renderer for both revisions.
+Use `--overview` separately for the dashboard filters, themes and layout.
+Keep the first compilation separate from warm navigation. Record concurrent
+build or render load and repeat the comparison when it changes materially.
+
+- Compare the median FPS across all actions at 1× and report the range.
+  Preserve the animation clock, resolution of the displayed scene and effects.
+- Compare the median of all Pet switches. The end-to-end measurement includes
+  browser automation. The first entry in `Pet scene ms` is startup. Later entries
+  measure dispatch to scene readiness within the app.
+- Flow timing includes loading the page, decoding the first visible image
+  and exercising batch selection when available. Compare image bytes only
+  for equal visible sets. The grid requests private WebP previews. Opening
+  an original or syncing an asset still uses the verified source file.
+
 ## Initial import
 
 Prepare the approved runtime assets listed in `config/gameplay/pokiwar-r18.json`
