@@ -504,4 +504,120 @@ describe('Duel action recording for replay verification', () => {
     expect(client.getAuthToken()).toBeNull()
     expect(client.getWebSocketUrl()).toBeNull()
   })
+
+  it('fetches World Boss status, starts/completes raid sessions, and claims milestones', async () => {
+    const storage = makeMemoryStorage()
+    const updatedProfile = makeProfile({ beri: 1100 })
+    const requests: string[] = []
+
+    const mockStatus = {
+      day_bucket: 20400,
+      boss_pet_id: 'boss_r5_void_titan',
+      boss_name: 'Chronos',
+      boss_element: 'earth',
+      boss_max_hp: 12000,
+      max_turns: 20,
+      max_daily_attempts: 3,
+      golden_hour_active: true,
+      server_time_epoch: 1765000000,
+      next_reset_epoch_secs: 1765065600,
+      milestones: [
+        {
+          threshold: 2500,
+          reward_beri: 600,
+          reward_spirit_essence: 4,
+          reward_guardian_soul: 0,
+          reward_tier2_orbs: 1,
+          reward_tier3_orbs: 0,
+          claimed: false,
+          claimable: true,
+        },
+      ],
+      player_cycle: {
+        day_bucket: 20400,
+        player_id: 'pkw_1',
+        attempts_used: 1,
+        best_single_damage: 3200,
+        total_damage: 3200,
+        claimed_milestones: [],
+      },
+      leaderboard: [],
+    }
+
+    const client = new ServerProgressionClient({
+      baseUrl: 'http://127.0.0.1:4400',
+      storage,
+      fetchImpl: async (input, init) => {
+        const url = String(input)
+        const method = init?.method ?? 'GET'
+        requests.push(`${method} ${url}`)
+        if (url.includes('/world-boss/start')) {
+          return jsonResponse({
+            match_id: 'wb_match_1',
+            day_bucket: 20400,
+            boss_pet_id: 'boss_r5_void_titan',
+            player_pet_id: 'fire_hac_viem_dao_01',
+            seed: '777',
+            config: { pets: [] },
+          })
+        }
+        if (url.includes('/world-boss/complete')) {
+          return jsonResponse({
+            match_id: 'wb_match_1',
+            verified: true,
+            damage_dealt: 3200,
+            boss_remaining_hp: 8800,
+            defeated_boss: false,
+            turns_played: 2,
+            final_state_hash: '999',
+            rewards: {
+              damage_dealt: 3200,
+              defeated_boss: false,
+              golden_hour: true,
+              beri_gained: 417,
+              spirit_essence_gained: 4,
+              guardian_soul_gained: 0,
+            },
+            cycle: mockStatus.player_cycle,
+            profile: updatedProfile,
+            status: mockStatus,
+          })
+        }
+        if (url.includes('/world-boss/claim-milestone')) {
+          return jsonResponse({
+            player_id: 'pkw_1',
+            outcome: {
+              threshold: 2500,
+              beri_gained: 600,
+              spirit_essence_gained: 4,
+              guardian_soul_gained: 0,
+              tier2_orbs_gained: 1,
+              tier3_orbs_gained: 0,
+            },
+            cycle: { ...mockStatus.player_cycle, claimed_milestones: [2500] },
+            profile: updatedProfile,
+            status: mockStatus,
+          })
+        }
+        return jsonResponse(mockStatus)
+      },
+    })
+
+    const st = await client.getWorldBossStatus('pkw_1')
+    expect(st.boss_max_hp).toBe(12000)
+    const started = await client.startWorldBossSession('pkw_1', 'fire_hac_viem_dao_01')
+    expect(started.match_id).toBe('wb_match_1')
+    const completed = await client.completeWorldBossSession('wb_match_1', [
+      { type: 'swap', actor: 'player', from: 0, to: 1 },
+    ])
+    expect(completed.damage_dealt).toBe(3200)
+    const claimed = await client.claimWorldBossMilestone('pkw_1', 2500)
+    expect(claimed.outcome.beri_gained).toBe(600)
+    expect(requests.map((r) => r.replace('http://127.0.0.1:4400', ''))).toEqual([
+      'GET /api/pokiwar/v1/world-boss?player_id=pkw_1',
+      'POST /api/pokiwar/v1/world-boss/start',
+      'POST /api/pokiwar/v1/world-boss/complete',
+      'POST /api/pokiwar/v1/world-boss/claim-milestone',
+    ])
+  })
 })

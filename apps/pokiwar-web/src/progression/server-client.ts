@@ -28,6 +28,101 @@ export interface ServerHealth {
   stages: number
 }
 
+export interface WorldBossMilestoneView {
+  threshold: number
+  reward_beri: number
+  reward_spirit_essence: number
+  reward_guardian_soul: number
+  reward_tier2_orbs: number
+  reward_tier3_orbs: number
+  claimed: boolean
+  claimable: boolean
+}
+
+export interface WorldBossPlayerCycle {
+  day_bucket: number
+  player_id: string
+  attempts_used: number
+  best_single_damage: number
+  total_damage: number
+  claimed_milestones: number[]
+}
+
+export interface WorldBossLeaderboardEntry {
+  rank: number
+  player_id: string
+  display_name: string
+  total_damage: number
+  best_single_damage: number
+  attempts_used: number
+  latest_match_id: string | null
+}
+
+export interface WorldBossStatusResponse {
+  day_bucket: number
+  boss_pet_id: string
+  boss_name: string
+  boss_element: string
+  boss_max_hp: number
+  max_turns: number
+  max_daily_attempts: number
+  golden_hour_active: boolean
+  server_time_epoch: number
+  next_reset_epoch_secs: number
+  milestones: WorldBossMilestoneView[]
+  player_cycle: WorldBossPlayerCycle | null
+  leaderboard: WorldBossLeaderboardEntry[]
+}
+
+export interface StartWorldBossResponse {
+  match_id: string
+  day_bucket: number
+  boss_pet_id: string
+  player_pet_id: string
+  seed: string
+  config: Record<string, unknown>
+}
+
+export interface WorldBossRewardOutcome {
+  damage_dealt: number
+  defeated_boss: boolean
+  golden_hour: boolean
+  beri_gained: number
+  spirit_essence_gained: number
+  guardian_soul_gained: number
+}
+
+export interface CompleteWorldBossResponse {
+  match_id: string
+  verified: boolean
+  damage_dealt: number
+  boss_remaining_hp: number
+  defeated_boss: boolean
+  turns_played: number
+  final_state_hash: string
+  rewards: WorldBossRewardOutcome
+  cycle: WorldBossPlayerCycle
+  profile: PlayerProfile
+  status: WorldBossStatusResponse
+}
+
+export interface WorldBossMilestoneOutcome {
+  threshold: number
+  beri_gained: number
+  spirit_essence_gained: number
+  guardian_soul_gained: number
+  tier2_orbs_gained: number
+  tier3_orbs_gained: number
+}
+
+export interface ClaimWorldBossMilestoneResponse {
+  player_id: string
+  outcome: WorldBossMilestoneOutcome
+  cycle: WorldBossPlayerCycle
+  profile: PlayerProfile
+  status: WorldBossStatusResponse
+}
+
 export interface PlayerAccount {
   player_id: string
   username: string | null
@@ -703,6 +798,38 @@ export class ServerProgressionClient {
       method: 'GET',
     })
     return 'season' in raw ? raw.season : raw
+  }
+
+  async getWorldBossStatus(playerId?: string): Promise<WorldBossStatusResponse> {
+    const query = playerId ? `?player_id=${encodeURIComponent(playerId)}` : ''
+    return this.requestJson<WorldBossStatusResponse>(`/world-boss${query}`, { method: 'GET' })
+  }
+
+  async startWorldBossSession(playerId: string, petId: string): Promise<StartWorldBossResponse> {
+    return this.requestJson<StartWorldBossResponse>('/world-boss/start', {
+      method: 'POST',
+      body: JSON.stringify({ player_id: playerId, pet_id: petId }),
+    })
+  }
+
+  async completeWorldBossSession(
+    matchId: string,
+    actions: Action[],
+  ): Promise<CompleteWorldBossResponse> {
+    return this.requestJson<CompleteWorldBossResponse>('/world-boss/complete', {
+      method: 'POST',
+      body: JSON.stringify({ match_id: matchId, actions }),
+    })
+  }
+
+  async claimWorldBossMilestone(
+    playerId: string,
+    threshold: number,
+  ): Promise<ClaimWorldBossMilestoneResponse> {
+    return this.requestJson<ClaimWorldBossMilestoneResponse>('/world-boss/claim-milestone', {
+      method: 'POST',
+      body: JSON.stringify({ player_id: playerId, threshold }),
+    })
   }
 
   private async requestJson<T>(path: string, init: RequestInit): Promise<T> {

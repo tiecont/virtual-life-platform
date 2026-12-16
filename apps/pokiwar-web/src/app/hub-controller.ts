@@ -18,10 +18,12 @@ import type {
   QuestStatus,
   SeasonInfo,
   ServerProgressionClient,
+  WorldBossStatusResponse,
 } from '../progression/server-client'
 import type { PvpWebSocketClient } from '../pvp/pvp-client'
 import { AuthScreen } from '../ui/auth-screen'
 import { CardsPanel } from '../ui/cards-panel'
+import { CodexPanel } from '../ui/codex-panel'
 import { HubShell, type HubTab } from '../ui/hub-shell'
 import { LeaderboardPanel } from '../ui/leaderboard-panel'
 import { OrbsPanel } from '../ui/orbs-panel'
@@ -29,6 +31,7 @@ import { PetsSquadPanel } from '../ui/pets-squad-panel'
 import { PvePanel } from '../ui/pve-panel'
 import { PvpPanel } from '../ui/pvp-panel'
 import { QuestsPanel } from '../ui/quests-panel'
+import { WorldBossPanel } from '../ui/world-boss-panel'
 import { copyReplayShareUrl } from './replay-player'
 import type { BattleRuntime } from './battle-runtime'
 import { readSeedInput, type AppState, type ScreenMode } from './state'
@@ -208,6 +211,27 @@ export function createHubController(deps: HubControllerDeps) {
     }
   }
 
+  async function refreshWorldBoss(): Promise<void> {
+    if (state.backendMode !== 'server') return
+    worldBossPanel.setLoading(true)
+    worldBossPanel.setNotice('')
+    if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'world_boss') renderHub()
+    try {
+      const playerId = currentPlayerId() ?? undefined
+      const status = await serverClient.getWorldBossStatus(playerId)
+      worldBossPanel.setStatus(status)
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'world_boss') renderHub()
+    } catch (err) {
+      worldBossPanel.setLoading(false)
+      deps.onShowError(err)
+    }
+  }
+
+  function setWorldBossStatus(status: WorldBossStatusResponse): void {
+    worldBossPanel.setStatus(status)
+    if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'world_boss') renderHub()
+  }
+
   const authScreen = new AuthScreen(refs.authMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     async onLogin(username, password) {
@@ -262,6 +286,9 @@ export function createHubController(deps: HubControllerDeps) {
       deps.onSetHubNotice('')
       if (tab === 'quests') {
         void refreshQuests()
+      }
+      if (tab === 'world_boss' && state.backendMode === 'server') {
+        void refreshWorldBoss()
       }
       if (tab === 'pvp' && state.backendMode === 'server') {
         void refresh5v5Targets()
@@ -535,6 +562,60 @@ export function createHubController(deps: HubControllerDeps) {
     },
   })
 
+  const codexPanel = new CodexPanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    onSelectOwnedPet(petId) {
+      void selectActivePet(petId).catch(deps.onShowError)
+    },
+  })
+
+  const worldBossPanel = new WorldBossPanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    onRefresh() {
+      void refreshWorldBoss()
+    },
+    onStartRaid(petId) {
+      const playerId = currentPlayerId()
+      if (state.backendMode !== 'server' || !playerId) {
+        deps.onShowError('Cần đăng nhập chế độ trực tuyến để vào Raid Boss Thế Giới.')
+        return
+      }
+      deps.onSetHubNotice('')
+      void serverClient
+        .startWorldBossSession(playerId, petId)
+        .then(async (started) => {
+          const runtime = await deps.ensureBattleRuntime()
+          await runtime.startWorldBoss(started)
+        })
+        .catch(deps.onShowError)
+    },
+    onClaimMilestone(threshold) {
+      const playerId = currentPlayerId()
+      if (state.backendMode !== 'server' || !playerId) return
+      worldBossPanel.setClaiming(threshold)
+      renderHub()
+      void serverClient
+        .claimWorldBossMilestone(playerId, threshold)
+        .then((res) => {
+          state.pveProfile = res.profile
+          profileStore.save(res.profile)
+          worldBossPanel.setStatus(res.status)
+          deps.onSetHubNotice(
+            `Đã nhận quà mốc ${threshold.toLocaleString('vi-VN')} sát thương (+${res.outcome.beri_gained} Beri)!`,
+          )
+          renderHub()
+        })
+        .catch((err) => {
+          worldBossPanel.setClaiming(null)
+          deps.onShowError(err)
+          renderHub()
+        })
+    },
+    onWatchReplay(matchId) {
+      void launchReplayById(matchId)
+    },
+  })
+
   function renderHub(): void {
     if (!state.pveProfile) return
     const busy = deps.getBattleRuntimeIfLoaded()?.isBusy() ?? false
@@ -549,6 +630,10 @@ export function createHubController(deps: HubControllerDeps) {
     const tab = hubShell.getActiveTab()
     if (tab === 'campaign') {
       pvePanel.render(state.pveProfile, busy, state.activePveMatch?.stageId ?? null)
+    } else if (tab === 'world_boss') {
+      worldBossPanel.render(state.pveProfile, state.backendMode === 'server', busy)
+    } else if (tab === 'codex') {
+      codexPanel.render(state.pveProfile, busy)
     } else if (tab === 'pets') {
       petsSquadPanel.render(state.pveProfile, busy)
     } else if (tab === 'cards') {
@@ -574,6 +659,7 @@ export function createHubController(deps: HubControllerDeps) {
     hubShell,
     pvpPanel,
     renderHub,
+    setWorldBossStatus,
     handleAuthenticated,
     refreshCatalogBoundViews,
   }

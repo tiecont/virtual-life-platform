@@ -99,6 +99,7 @@ async function ensureBattleRuntime(): Promise<BattleRuntime> {
         },
         onSendPvpAction: (matchId, action) => pvpRef.current?.sendAction(matchId, action),
         onStopPvpCountdown: () => pvpRef.current?.stopCountdown(),
+        onWorldBossCompleted: (status) => hub.setWorldBossStatus(status),
       })
       battleRuntime = runtime
       runtime.arena.setActive(state.screenMode === 'battle')
