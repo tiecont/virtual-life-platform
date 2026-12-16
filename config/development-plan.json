@@ -13386,6 +13386,10 @@
         "revision": "8d40b0a6fcbb67a3d2c74112ffa419821d8ad5f8",
         "verification": "Self-review. The mobile unauthenticated UI test now explicitly asserts HTTP 401 before inspecting the form. It passed on a separate fresh database. The full source scan passed for 237 files and git diff --check passed."
       },
+      "adminImageReview": {
+        "revision": "e06a3d299be73d8a9fae7a03a65f445999a84800",
+        "verification": "Self-review on the Admin image from 408a5da7 with the revised smoke driver. All six scenarios passed, including password and TOTP step-up, rotation of both secure operator cookies, previous session rejection, audit access and refresh denial after revocation. No auth implementation changes. On 408a5da7, core, Linux, four integration and eight browser groups passed on GitHub. Local core and 32 Admin browser cases passed. Vitest completed 924 integration cases after the parent harness exited. The disposable Compose database was cleaned up separately."
+      },
       "remaining": "Verify green CI on the combined PR head. Preserve private media decisions, production and unrelated working changes."
     },
     "castPerformanceReview": {
