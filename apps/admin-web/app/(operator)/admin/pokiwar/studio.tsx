@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import Link from 'next/link';
 import { useAdminSession } from '../../../../features/operations/modules/shell/presentation/admin-session-context';
 import styles from './studio.module.css';
@@ -42,6 +42,15 @@ const eventLabels: Record<string, string> = {
   rage_skill_triggered: 'Nộ',
 };
 type Action = Strike | 'idle' | 'board';
+
+// Match and impact messages arrive on the animation path. Keep those updates
+// local to the live region instead of reconciling every control on each beat.
+function PreviewStatus({ reporter }: { reporter: Ref<(text: string) => void> }) {
+  const [text, setText] = useState('Đang tải cảnh…');
+  useImperativeHandle(reporter, () => setText, []);
+  return <span role="status" className={styles.badge}>{text}</span>;
+}
+
 export default function Studio({ game }: { game: string }) {
   const { session, assetMode } = useAdminSession();
   const [ws, setWs] = useState<Workspace>();
@@ -54,8 +63,8 @@ export default function Studio({ game }: { game: string }) {
     [element, byElement] = useState(''),
     [view, byView] = useState('');
   const [tab, open] = useState(0),
-    [message, say] = useState(''),
-    [status, report] = useState('Đang tải cảnh…');
+    [message, say] = useState('');
+  const reporter = useRef<((text: string) => void) | null>(null);
   const [playing, play] = useState(false),
     [ready, connect] = useState(false),
     [saving, lock] = useState(false);
@@ -148,7 +157,7 @@ export default function Studio({ game }: { game: string }) {
       pause(false);
       move(0);
       show(undefined);
-      report(cue === 'idle' ? 'Đang tải Pet…' : 'Đang phát…');
+      reporter.current?.(cue === 'idle' ? 'Đang tải Pet…' : 'Đang phát…');
       controls({ pause: false, rate, muted });
       frame.current?.contentWindow?.postMessage(
         {
@@ -190,13 +199,13 @@ export default function Studio({ game }: { game: string }) {
         return;
       }
       if (v.state === 'event') {
-        report(eventLabels[v.detail] ?? 'Đang phát…');
+        reporter.current?.(eventLabels[v.detail] ?? 'Đang phát…');
         return;
       }
       if (v.id && id !== v.id) return;
       play(false);
       setBusyId('');
-      report(v.detail);
+      reporter.current?.(v.detail);
       pause(false);
       if (v.state === 'done') {
         move(0);
@@ -564,7 +573,7 @@ export default function Studio({ game }: { game: string }) {
           <div
             className={styles.stage}
             data-pet={id}
-            data-active={ready && !blocked && status !== 'Đang tải cảnh…'}
+            data-active={ready && !blocked}
           >
             {game && ws.published ? (
               <iframe
@@ -577,9 +586,7 @@ export default function Studio({ game }: { game: string }) {
             ) : (
               <p>Chưa có cấu hình đã áp dụng</p>
             )}
-            <span role="status" className={styles.badge}>
-              {status}
-            </span>
+            <PreviewStatus reporter={reporter} />
             {result && <Outcome result={result} />}
           </div>
           <div className={styles.actions}>

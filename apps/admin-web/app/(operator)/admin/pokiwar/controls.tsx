@@ -344,28 +344,20 @@ export function JointEditor({
     </details>
   );
 }
-export function Timeline({
-  cue,
-  change,
-  rig,
-  clip,
-  playhead,
-  seek,
-  rest,
-}: {
-  cue: Cue;
-  change: (v: Partial<Cue>) => void;
+type PlaybackControls = {
   rig: Rig | null;
   clip: Strike;
   playhead: Ref<(frame: number) => void>;
   seek: (f: number) => void;
   rest: () => void;
-}) {
+};
+
+function Playhead({ rig, clip, playhead, seek, rest }: PlaybackControls) {
   const [frame, setFrame] = useState(0);
   useImperativeHandle(playhead, () => setFrame, []);
   const data = rig?.clips[clip];
   return (
-    <div className={styles.timeline}>
+    <>
       <div className={styles.line}>
         <strong>Nhịp chuyển động</strong>
         {data && (
@@ -393,6 +385,21 @@ export function Timeline({
           </button>
         </label>
       )}
+    </>
+  );
+}
+
+export function Timeline({
+  cue,
+  change,
+  ...playback
+}: PlaybackControls & {
+  cue: Cue;
+  change: (v: Partial<Cue>) => void;
+}) {
+  return (
+    <div className={styles.timeline}>
+      <Playhead {...playback} />
       <div className={styles.tracks}>
         {(['load', 'release', 'recover'] as const).map((k) => (
           <label key={k}>

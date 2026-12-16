@@ -24,7 +24,8 @@ export class BlenderRig {
   private atRest = false
   private blendAge = 0
   private previous?: number[]
-  private displayed!: number[]
+  private readonly displayed: number[] = []
+  private readonly blendTarget: number[] = []
   private readonly eyes?: MeshSimple
   private readonly head: number
   get clip() { return this.data.clips[this.cue] }
@@ -89,7 +90,8 @@ export class BlenderRig {
       // A new action can begin on any frame of the breath cycle. Preserve
       // that pose for its first frame and let the authored anticipation take over.
       const prepared = lead?.cue === cue ? lead : undefined
-      this.previous = prepared?.matched || (cue === 'idle' && this.atRest) ? undefined : this.displayed
+      // The pose is overwritten on the next tick. Snapshot only at a transition.
+      this.previous = prepared?.matched || (cue === 'idle' && this.atRest) ? undefined : this.displayed.slice()
       this.startFrame = prepared?.frame ?? 0
       this.blendAge = 0
     }
@@ -168,7 +170,7 @@ export class BlenderRig {
     const sample = !idle && frame < wind
       ? this.startFrame + (wind - this.startFrame) * frame / wind : frame
     this.activeFrame = Math.round(sample)
-    const row = samplePose(this.clip.frames, sample, idle)
+    const row = samplePose(this.clip.frames, sample, idle, this.displayed)
     if (link) {
       const next = this.data.clips[link.cue]
       const t = link.progress
@@ -176,7 +178,7 @@ export class BlenderRig {
       // preparation pose before its clock takes over, without replaying rest.
       const frame = next.wind * .55 * t
       this.lead = { cue: link.cue, frame, matched: t === 1 }
-      blendPose(row, samplePose(next.frames, frame, false), t*t*(3-2*t))
+      blendPose(row, samplePose(next.frames, frame, false, this.blendTarget), t*t*(3-2*t))
     }
     if (idle) {
       const pending = this.anticipation
@@ -185,7 +187,7 @@ export class BlenderRig {
         const t = pending.progress
         const frame = next.wind * .38 * t
         this.lead = { cue: pending.cue, frame, matched: false }
-        blendPose(row, samplePose(next.frames, frame, false), .72*t*t*(3-2*t))
+        blendPose(row, samplePose(next.frames, frame, false, this.blendTarget), .72*t*t*(3-2*t))
       }
       this.absorption?.pose(row, this.joints)
     }
@@ -201,7 +203,7 @@ export class BlenderRig {
       const start = this.cue === 'hit' ? this.clip.contact * .52 : this.clip.contact
         + (this.clip.frames.length - 1 - this.clip.contact) * .58
       const t = Math.min(1, Math.max(0, (frame-start)/Math.max(1, this.clip.frames.length-1-start)))
-      if (t > 0) blendPose(row, samplePose(this.data.clips.idle.frames, this.clock, true), t*t*(3-2*t))
+      if (t > 0) blendPose(row, samplePose(this.data.clips.idle.frames, this.clock, true, this.blendTarget), t*t*(3-2*t))
     }
     // Render non-destructive joint keys in the exported coordinate space.
     // Endpoints return to the original animation for a continuous transition.
@@ -224,7 +226,6 @@ export class BlenderRig {
         row[j+5]+=key.y*weight
       }
     }
-    this.displayed = row
     this.meshes.forEach((mesh, i) => {
       const j = 1 + 6 * i
       mesh.setFromMatrix(this.matrix.set(row[j],row[j+1],row[j+2],row[j+3],row[j+4],row[j+5]))
@@ -256,18 +257,25 @@ export function blendPose(out: number[], from: number[], weight: number) {
 
 // Periodic cubic tangents at the idle seam. Approach is the first scalar
 // and stays bounded, independently of joint overshoot.
-export function samplePose(frames: number[][], frame: number, loop: boolean) {
+export function samplePose(frames: number[][], frame: number, loop: boolean, out: number[] = []) {
   const end = frames.length-1
   const n = Math.max(0, Math.min(frame, end))
   const k = Math.floor(n), t = n-k
   const a = frames[k]
-  if (!t) return a.slice()
+  out.length = a.length
+  if (!t) {
+    for (let j = 0; j < a.length; j++) out[j] = a[j]
+    return out
+  }
   const b = frames[k+1]
   const prev = frames[k-1] ?? (loop ? frames[end-1] : a)
   const next = frames[k+2] ?? (loop ? frames[1] : b)
-  return a.map((v, j) => {
-    if (!j) return v + (b[j]-v)*t
+  out[0] = a[0] + (b[0]-a[0])*t
+  const weight = t*t*(3-2*t), tangent = t*(1-t)
+  for (let j = 1; j < a.length; j++) {
+    const v = a[j]
     const left = (b[j]-prev[j])*.5, right = (next[j]-v)*.5
-    return v + (b[j]-v)*t*t*(3-2*t) + t*(1-t)*(left*(1-t)-right*t)
-  })
+    out[j] = v + (b[j]-v)*weight + tangent*(left*(1-t)-right*t)
+  }
+  return out
 }

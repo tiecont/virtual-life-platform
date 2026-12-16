@@ -36,6 +36,18 @@ describe('absorption on articulated branches', () => {
 })
 
 describe('motion continuity and rhythm', () => {
+  it('fully overwrites reusable pose buffers at the loop seam and on exact frames', () => {
+    const frames = [[0, 1, 0, 0, 1, 0, 4], [1, 1, 0, 0, 1, 6, 0], [0, 1, 0, 0, 1, 0, 4]]
+    const original = structuredClone(frames)
+    const out = new Array(20).fill(99)
+    expect(samplePose(frames, .5, true, out)).toBe(out)
+    expect(out).toEqual([.5, 1, 0, 0, 1, 3, 2])
+    out.fill(-1)
+    expect(samplePose(frames, 1, false, out)).toEqual(original[1])
+    out.fill(-1)
+    expect(frames).toEqual(original)
+  })
+
   it('interpolates opposite orientations without losing the limb, while leaving source frames intact', () => {
     const idle = [0,1,0,0,1,0,0], opposite = [0,-1,0,0,-1,12,0]
     const pose = samplePose([idle,opposite],1,false)

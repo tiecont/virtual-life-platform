@@ -455,6 +455,14 @@ export class Cues {
     if (event.shield_absorbed) this.floatNumber(event.target, `Khiên −${event.shield_absorbed}`, 0xffdf9e, lifetime, 25)
     if (event.hp_damage) this.floatNumber(event.target, `−${event.hp_damage}`, 0xff7460, lifetime, charged ? 53 : 42)
     const flash = new Graphics()
+    const recoil = event.target === 'player' ? -1 : 1
+    const rays = Array.from({ length: 24 }, (_, i) => {
+      const theta = floorHit ? Math.PI * (1.06 + .88 * (i / 24)) : i * 2.4
+      return {
+        x: Math.cos(theta) + (shoulder ? recoil * .67 : 0),
+        y: Math.sin(theta) * (edge ? .56 : 1),
+      }
+    })
     const echo = edge && charged
     const veil = new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x10172f)
     veil.alpha = (charged ? .1 : .04)*(rhythm.flash??1)
@@ -481,7 +489,6 @@ export class Cues {
       const target = this.arena.pets[event.target]
       const targetRig = this.arena.rigs[event.target]
       const targetHome = PET_X[event.target]
-      const recoil = event.target === 'player' ? -1 : 1
       const amplitude = !this.arena.battleEffects ? 0 : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`]
       const vfx = rhythm.linger*Math.max(impact.hit_flash_ms, echo ? 450 : 0, impact.vfx_linger_ms * (finisher ? 3.2 : charged ? 1.55 : 1))
       const shaderDuration = Math.min(impact.hit_flash_ms, 130)
@@ -527,7 +534,7 @@ export class Cues {
             if (!burst && !emitter?.data.wingL && !emitter?.data.offhand) drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
             else {
               flash.clear()
-              for (let i = 1; i <= 6; i++) {
+              for (let i = 1; flare > 0 && i <= 6; i++) {
                 flash.circle(0, 0, (8 + 17 * i) * flare).fill({ color: 0xfff3d7, alpha: .18 * flare })
               }
               if (echo && !emitter?.data.offhand) cinderEcho(flash, elapsed, recoil, hue)
@@ -536,11 +543,10 @@ export class Cues {
               }
               if (floorHit || shoulder) pressure(flash, 0, q, hue, charged ? 204 : 110)
               const radius = charged ? 192 : 104
-              for (let i = 0; i < 24; i++) {
-                const theta = floorHit ? Math.PI * (1.06 + .88 * (i / 24)) : i * 2.4
+              for (let i = 0; i < rays.length; i++) {
                 const r = (41 + radius * easeOut(q)) * (.55 + (i * 31 % 50) / 100)
                 const length = (10 + i % 5 * 8) * (1 - q)
-                const x = Math.cos(theta) + (shoulder ? recoil * .67 : 0), y = Math.sin(theta) * (edge ? .56 : 1)
+                const { x, y } = rays[i]
                 const gravity = 105 * q * q
                 flash.moveTo(x * r, y * r + gravity).lineTo(x * (r - length), y * (r - length) + gravity)
                   .stroke({ color: i % 3 ? hue : 0xfff4d2, alpha: (1 - q * q), width: 2 + i % 3 })

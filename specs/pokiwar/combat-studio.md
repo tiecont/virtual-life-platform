@@ -97,6 +97,34 @@ build or render load and repeat the comparison when it changes materially.
   for equal visible sets. The grid requests private WebP previews. Opening
   an original or syncing an asset still uses the verified source file.
 
+### Repeating an elemental cast
+
+With the same local services, use the released catalog key for the Pet.
+The following command checks Kuroenryu at normal speed.
+
+```sh
+node --env-file=.env --import tsx tools/asset-pipeline/check-studio.ts \
+  --realtime --vulkan --gpu-compositing \
+  --profile-element=fire_hac_viem_dao_03 --runs=12 --min-cast-fps=59
+```
+
+Check the printed Chromium GPU status. Hardware WebGL and hardware page
+compositing are separate. The historical headless Vulkan preset forces
+software compositing and can report WebGL `enabled_readback`. Omit
+`--gpu-compositing` to repeat that stress case. Compare revisions within
+each mode and keep those results separate. The option only changes the
+headless test browser. It has no effect on operator browser preferences.
+
+Each run checks the WASM result hash against the first run. The optional
+FPS floor applies to every cast after collecting all samples. The FPS number
+is the game's existing playback counter. Frame gaps in milliseconds cover
+the entire click through readiness interval, including browser automation.
+The top-level fields describe the game iframe. The `host` fields describe
+the Admin page. Compare the two p95, p99, maximum gap and count over 25 ms.
+Where supported, `long` lists long tasks in the iframe and long animation
+frames on the host. An empty list alone cannot rule out scheduling delays.
+Run the full `--portal` scenario separately to check navigation and edits.
+
 ## Initial import
 
 Prepare the approved runtime assets listed in `config/gameplay/pokiwar-r18.json`

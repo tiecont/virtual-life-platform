@@ -24,17 +24,24 @@ export function pressure(g: Graphics, x: number, t: number, hue: number, radius:
   }
 }
 
+// These 25 samples are shared by the three ribbon passes and every pose.
+// Pixi retains the final points until render, so only cache the coefficients.
+const ribbonShape = Array.from({length: 25}, (_, i) => {
+  const t = 1 - Math.abs(1 - i / 12)
+  return { t, curve: 4 * t * (1 - t), width: (i < 12 ? -1 : 1) * t * (1 - t) * (2 + 3 * t) }
+})
+
 // A tapered curve leaves a luminous core and a wider envelope. The end
 // catches up to the tip, so it clears the silhouette before the next beat.
 export function ribbon(g: Graphics, x: number, y: number, dx: number, dy: number,
   bend: number, width: number, hue: number, alpha: number) {
   if (alpha <= .001) return
   for (const k of [1.9, .74, .19]) {
-    const points: number[] = []
-    for (let i = 0; i <= 24; i++) {
-      const t = 1 - Math.abs(1 - i / 12)
-      const spread = k * width * (i < 12 ? -1 : 1) * t * (1 - t) * (2 + 3 * t)
-      points.push(x + t * dx, y + t * dy + bend * 4 * t * (1 - t) + spread)
+    const points = new Array<number>(ribbonShape.length * 2)
+    for (let i = 0; i < ribbonShape.length; i++) {
+      const point = ribbonShape[i]
+      points[2*i] = x + point.t * dx
+      points[2*i+1] = y + point.t * dy + bend * point.curve + k * width * point.width
     }
     g.poly(points).fill({color: k < .2 ? 0xfff7d7 : hue, alpha: alpha * (k > 1 ? .18 : k > .2 ? .58 : .96)})
   }

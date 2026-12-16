@@ -32,12 +32,25 @@ async function test() {
           '--enable-features=Vulkan',
           '--disable-vulkan-surface',
           '--enable-gpu',
-          '--disable-gpu-compositing',
+          ...(process.argv.includes('--gpu-compositing') ? [] : ['--disable-gpu-compositing']),
           '--mute-audio',
         ]
       : ['--enable-unsafe-swiftshader', '--mute-audio'],
   });
   try {
+    if (process.argv.includes('--profile') || process.argv.some((arg) => arg.startsWith('--profile-element='))) {
+      const session = await browser.newBrowserCDPSession();
+      try {
+        const { gpu } = await session.send('SystemInfo.getInfo');
+        console.log('Chromium GPU', JSON.stringify({
+          compositing: gpu.featureStatus?.gpu_compositing,
+          webgl: gpu.featureStatus?.webgl,
+          raster: gpu.featureStatus?.rasterization,
+        }));
+      } finally {
+        await session.detach();
+      }
+    }
     const now = Date.now();
     let time = now - 60000;
     const op = new OperatorService(db, randomBytes(32).toString('hex'), () => time);
@@ -299,7 +312,14 @@ async function test() {
             return ext && gl?.getParameter(ext.UNMASKED_RENDERER_WEBGL);
           }),
       );
-      for (const id of candidates.length
+      const focus = process.argv.find((arg) => arg.startsWith('--profile-element='))?.split('=')[1];
+      const floor = process.argv.find((arg) => arg.startsWith('--min-cast-fps='))?.split('=')[1];
+      if (floor !== undefined) assert(focus && Number.isFinite(Number(floor)) && Number(floor) > 0);
+      if (focus) {
+        assert(!candidates.length && playbackRate === '1', 'Use a released Pet at --realtime');
+        assert(workspace.assets.some((a) => a.type === 'pet' && a.key === focus), 'Missing released Pet');
+      }
+      for (const id of focus ? [focus] : candidates.length
         ? candidates
         : [body.defaults.opponent, ...rest, body.defaults.player]) {
         const pet = body.catalog.pets_file.pets.find((p) => p.id === id);
@@ -327,6 +347,67 @@ async function test() {
           await page.getByRole('button', { name: 'Chạm', exact: false }).first().click();
           await canvas.screenshot({ path: 'artifacts/' + id + '-contact.png' });
           await page.getByRole('button', { name: 'Dáng chờ' }).click();
+        }
+        if (focus) {
+          const runs = Number(process.argv.find((arg) => arg.startsWith('--runs='))?.split('=')[1] ?? 12);
+          assert(Number.isInteger(runs) && runs > 0 && runs <= 100);
+          const cast = page.getByRole('button', { name: 'Chiêu hệ', exact: true });
+          let expectedHash: string | null = null;
+          const rates: number[] = [];
+          for (let run = 1; run <= runs; run++) {
+            const monitor = () => {
+              const frames: number[] = [];
+              const start = performance.now();
+              const sampler = {
+                tick() {
+                  frames.push(performance.now());
+                  handle = requestAnimationFrame(sampler.tick);
+                },
+              };
+              let handle = requestAnimationFrame(sampler.tick);
+              const long: { start: number; duration: number; script: number }[] = [];
+              const observer = new PerformanceObserver((list) => {
+                for (const entry of list.getEntries()) {
+                  const frame = entry as PerformanceEntry & { scripts?: PerformanceEntry[] };
+                  long.push({ start: Math.round(entry.startTime - start), duration: Math.round(entry.duration),
+                    script: Math.round(frame.scripts?.reduce((sum, s) => sum + s.duration, 0) ?? 0) });
+                }
+              });
+              const type = window === top ? 'long-animation-frame' : 'longtask';
+              if (PerformanceObserver.supportedEntryTypes.includes(type)) observer.observe({ type });
+              return () => {
+                cancelAnimationFrame(handle);
+                observer.disconnect();
+                const gaps = frames.slice(1).map((time, i) => time - frames[i]).sort((a, b) => a - b);
+                const [p95, p99, max] = [.95, .99, 1].map((p) =>
+                  Math.round(gaps[Math.ceil(gaps.length * p) - 1] * 10) / 10);
+                return { frames: frames.length, p95, p99, max,
+                  over25: gaps.filter((ms) => ms > 25).length, long };
+              };
+            };
+            const [sample, outer] = await Promise.all([
+              scene.evaluateHandle(monitor), page.evaluateHandle(monitor),
+            ]);
+            await cast.click();
+            await waitReady();
+            const [stats, host] = await Promise.all([
+              sample.evaluate((finish) => finish()), outer.evaluate((finish) => finish()),
+            ]);
+            await Promise.all([sample.dispose(), outer.dispose()]);
+            const output = page.locator('[data-hash]');
+            const hash = await output.getAttribute('data-hash');
+            assert(hash && stats.frames > 1);
+            expectedHash ??= hash;
+            assert.equal(hash, expectedHash, 'Rehearsal changed at the same seed');
+            const fps = Number((await output.innerText()).match(/(\d+) FPS/)?.[1]);
+            assert(fps > 0);
+            rates.push(fps);
+            console.log('cast', JSON.stringify({ run, id, hash, fps, ...stats, host }));
+          }
+          const minimum = Math.min(...rates);
+          console.log('Elemental FPS', { runs, minimum, maximum: Math.max(...rates) });
+          if (floor !== undefined) assert(minimum >= Number(floor), 'Cast below requested FPS floor');
+          return;
         }
         for (const label of pet.tier === 'basic'
           ? ['Đánh thường', 'Chiêu hệ', 'Nộ']

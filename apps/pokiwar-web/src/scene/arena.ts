@@ -422,11 +422,30 @@ export class Arena {
   }
 
   replace(cells: readonly (Gem | null)[]) {
-    for (const piece of this.pieces.removeChildren()) piece.destroy({ children: true })
-    this.cells.clear()
+    // A rehearsal presents both the opening and the committed board. Reuse
+    // settled cells, including after swaps, but never an old theme's sprite.
+    const detached = this.pieces.removeChildren()
+    for (const [cell, piece] of this.cells) {
+      const gem = cells[cell]
+      const chip = !piece.destroyed && piece.children[0]
+      const texture = chip instanceof Sprite ? chip.texture : undefined
+      if (!gem || piece.destroyed || piece.label !== gem || texture !== this.jewels.get(gem)) {
+        this.cells.delete(cell)
+        continue
+      }
+      const { x, y } = coords(cell)
+      piece.position.set(x, y)
+      piece.scale.set(1)
+      piece.alpha = 1
+      piece.tint = 0xffffff
+    }
     cells.forEach((gem, cell) => {
-      if (gem) this.add(cell, gem)
+      if (!gem) return
+      const retained = this.cells.get(cell)
+      if (retained) this.pieces.addChild(retained)
+      else this.add(cell, gem)
     })
+    for (const piece of detached) if (!piece.parent) piece.destroy({ children: true })
   }
 
   select(cell?: number) {

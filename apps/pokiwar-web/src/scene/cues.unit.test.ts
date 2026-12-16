@@ -70,6 +70,23 @@ describe('cue filters', () => {
   })
 })
 
+it('retains unchanged gems, resets transient motion and discards removed and transformed cells', () => {
+  const arena = new Arena()
+  arena.replace(['mana', 'sword', 'shield'])
+  const [same, changed, gone] = arena.pieces.children
+  const x = same.x
+  same.x += 120
+  same.alpha = .2
+  same.scale.set(1.2)
+  same.tint = 0xff8800
+  arena.replace(['mana', 'shield', null])
+  expect(arena.cells.get(0)).toBe(same)
+  expect([same.x, same.alpha, same.scale.x, same.tint]).toEqual([x, 1, 1, 0xffffff])
+  expect(changed.destroyed && gone.destroyed).toBe(true)
+  expect(arena.cells.size).toBe(2)
+  expect(arena.pieces.children.map(p => p.label)).toEqual(['mana', 'shield'])
+})
+
 it('hides the whole board during a dash and brings it back without replacing cells', async () => {
   const arena = new Arena()
   const original = arena.add(4, 'mana')
