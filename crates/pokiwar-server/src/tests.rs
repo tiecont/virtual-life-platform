@@ -148,13 +148,13 @@ fn replay_verifier_matches_exact_match_and_rejects_tampered_transcripts() {
 
 #[tokio::test]
 async fn http_health_and_profile_lifecycle_work() {
-    let (app, _, _) = build_test_app(777);
+    let (app, catalog, _) = build_test_app(777);
 
     let (status, health) = send_json(&app, Method::GET, "/health", None).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(health["service"], "pokiwar-server");
-    assert_eq!(health["pets"], 15);
-    assert_eq!(health["stages"], 18);
+    assert_eq!(health["pets"], catalog.pets.len());
+    assert_eq!(health["stages"], catalog.stages.len());
 
     // Invalid player_id rejected.
     let (status, _) = send_json(
@@ -339,7 +339,7 @@ async fn authoritative_pve_loop_anti_replay_and_progression_endpoints_work() {
     ready.element_stones.fire = 30;
     *ready.pet_shards.entry("pyre_line".to_string()).or_insert(0) += 20;
     store.save_profile("hero_pve", ready).await.unwrap();
-    assert!(catalog.pet("pyremane").is_some());
+    assert!(catalog.pet("pyreclaw_2").is_some());
 
     let (status, evolved) = send_json(
         &app,
@@ -349,8 +349,8 @@ async fn authoritative_pve_loop_anti_replay_and_progression_endpoints_work() {
     )
     .await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(evolved["outcome"]["to_pet_id"], "pyremane");
-    assert!(evolved["profile"]["owned_pets"]["pyremane"].is_object());
+    assert_eq!(evolved["outcome"]["to_pet_id"], "pyreclaw_2");
+    assert!(evolved["profile"]["owned_pets"]["pyreclaw_2"].is_object());
 }
 
 #[test]

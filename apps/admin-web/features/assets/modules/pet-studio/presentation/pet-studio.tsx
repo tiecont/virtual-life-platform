@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState,useEffect } from 'react';
 import { ELEMENT_SPECS } from '@aetheria/pet-prompt-compiler';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
@@ -19,13 +19,23 @@ import type { PokiwarStudioPet } from './helpers/pokiwar-catalog';
 export default function PetStudio({
   mode,
   initialPetKey,
-  catalogPets,
 }: {
   mode: AdminAssetMode;
   initialPetKey?: string;
-  catalogPets: readonly PokiwarStudioPet[];
 }) {
   const { setNotice } = useAdminSession();
+  const [catalogPets,setCatalogPets]=useState<PokiwarStudioPet[]>([]);
+  useEffect(()=>{
+    if(mode!=='local')return;
+    const controller=new AbortController();
+    fetch('/api/admin/pokiwar',{signal:controller.signal,cache:'no-store'}).then(async response=>{
+      if(!response.ok)throw Error('Catalog unavailable');
+      const {body}=await response.json();
+      const {pets_file,cards_file}=body.catalog;
+      setCatalogPets(pets_file.pets.map((pet:PokiwarStudioPet)=>({...pet,ultimate:cards_file.cards.find((c:NonNullable<PokiwarStudioPet['ultimate']>)=>c.owner_pet_id===pet.id)})));
+    }).catch(()=>{if(!controller.signal.aborted)setNotice('Không tải được catalog từ PostgreSQL.')});
+    return ()=>controller.abort();
+  },[mode,setNotice]);
   const [activeTab, setActiveTab] = useState<StudioTab>('concept');
 
   const audioIntake = useAudioIntakePreview();
@@ -102,6 +112,7 @@ export default function PetStudio({
       ) : (
         <>
           <section className="aetheria-card studio-toolbar" aria-label="Chọn hồ sơ Pet">
+            <Link href={'/admin/pokiwar?pet='+encodeURIComponent(catalogPet?.id??selectedPetKey??'')}>Xem chuyển động và chỉnh hiệu ứng</Link>
             <PokiwarCatalogSelect pets={catalogPets} selected={catalogPet} disabled={busy}
               onSelect={workspace.selectCatalogPet} />
             <label className="sop-inline-label" htmlFor="pet-studio-selector">

@@ -1,3 +1,4 @@
+import {bindFrame} from '../studio-config'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { CATALOG_PETS, ELEMENT_LABELS, petLabel, getPet, getPetPassive, getPetRageSkill, getPetUltimateCard } from '../combat/catalog'
 import type { Side } from '../combat/wire'
@@ -10,6 +11,7 @@ export function petTile(id: string, name: string, url?: string) {
   const button = document.createElement('button')
   button.type = 'button'
   button.dataset.id = id
+  bindFrame(button,pet.element)
   button.style.setProperty('--tone', '#' + elementHue[pet.element].toString(16))
   button.innerHTML = `<span>${petLabel(pet)}</span><img alt=""><strong></strong>`
   button.querySelector('strong')!.textContent = name

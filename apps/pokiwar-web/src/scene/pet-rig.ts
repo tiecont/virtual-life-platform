@@ -1,6 +1,7 @@
 import { Container, Graphics, Sprite, type Texture } from 'pixi.js'
 import { PET_ARENA_TIER_SCALE as TIER_SCALE } from '@aetheria/pet-layer-rig'
 import { LayeredPetArt, type LoadedLayerRig } from './layered-pet-art'
+import {studio} from '../studio-config'
 import type { Timing } from '../combat/timing'
 import { GemResponse } from './gem-response'
 import type { Element, Side } from '../combat/wire'
@@ -401,10 +402,13 @@ export class PetRig {
     this.shadow.scale.x = 1 - .38 * height
   }
 
+  fixedIdleRate?:number
   updateIdle(nowMs: number, idle: Timing['pet_idle']) {
     this.absorption.advance(nowMs)
     if (this.performance) this.performance.absorption = this.absorption
-    this.layered?.update(nowMs)
+    const rate=this.fixedIdleRate??studio.profiles[this.spec.id]?.idle??1
+    this.layered?.update(nowMs,rate)
+    nowMs*=rate
     this.absorption.paint(this.responsePivot, this.performance, this.spec, this.dir, this.aura.visible)
     this.trackFlightShadow()
     if (this.state !== 'idle' || this.skeleton) return

@@ -1,8 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
 import type { FlowAssetClassification, FlowAssetRow, FlowLibraryListing } from '../../../../../server/flow-library';
 import styles from './flow-library.module.css';
@@ -171,8 +170,8 @@ export default function FlowLibrary() {
   const ranks = [...new Set([...suggestedRanks, ...assets.flatMap(({ classification }) => classification.rank ? [classification.rank] : [])])];
   const selectedPet = pets.find((pet) => pet.name === petFilter);
   const filledSlots = pets.reduce((total, pet) => total + pet.forms.length, 0);
-  const query = search.trim().toLocaleLowerCase('vi');
-  const shown = assets.filter(({ classification: { title, petName, kind, theme, form, rank }, originalName }) => {
+  const query = useDeferredValue(search).trim().toLocaleLowerCase('vi');
+  const shown = useMemo(()=>assets.filter(({ classification: { title, petName, kind, theme, form, rank }, originalName }) => {
     if (filter === 'unassigned' && (kind !== 'pet' || petName)) return false;
     if (filter !== 'all' && filter !== 'unassigned' && filter !== kind) return false;
     if (themeFilter && themeFilter !== theme) return false;
@@ -180,7 +179,7 @@ export default function FlowLibrary() {
     if (rankFilter && rankFilter !== rank) return false;
     if (formFilter && formFilter !== form) return false;
     return `${title} ${petName ?? ''} ${theme ?? ''} ${rank ?? ''} ${originalName}`.toLocaleLowerCase('vi').includes(query);
-  });
+  }),[assets,filter,themeFilter,petFilter,rankFilter,formFilter,query]);
 
   return (
     <section className={styles.library}>
@@ -288,7 +287,7 @@ export default function FlowLibrary() {
           return (
             <article className="aetheria-card" key={asset.sha256}>
               <a href={url} target="_blank" rel="noreferrer" aria-label={`Xem ảnh gốc ${info.title}`}>
-                <Image src={url} width={260} height={196} className={styles.preview} alt={info.title} unoptimized />
+                <img src={url} width={260} height={196} className={styles.preview} alt={info.title} loading="lazy" decoding="async" />
               </a>
               <h3>{info.title}</h3>
               <p>{kinds[info.kind]}{info.petName && ` · ${info.petName}`} · {stages[info.stage]}</p>

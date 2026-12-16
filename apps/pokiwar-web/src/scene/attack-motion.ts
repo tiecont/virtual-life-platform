@@ -77,14 +77,14 @@ export async function playAttack(
   const close = clip ? clip.kind === 'dash' : event.action_kind === 'sword_strike' || (event.action_kind === 'card_cast' && element === 'fire')
   const dash = close && home !== target
   const ground = clip ? clip.kind === 'field' : charged && element === 'earth'
-  const hue = art?.accent ?? elementHue[element]
+  const rhythm = attackCadence(rig.spec,event.action_kind)
+  const hue = Number.parseInt(rhythm.tint.slice(1),16)
   const articulated = rig.skeleton
   const samples: Sample[] = []
   const offhand: Sample[] = []
   const unit = motion ? 1000 / motion.data.fps : 0
   const launch = motion && (dash || continuing) ? pet.x : home
   const launchY = continuing ? pet.y : PET_Y
-  const rhythm = attackCadence(rig.spec, event.action_kind, !!motion?.data.offhand, !!motion?.data.emitter)
   // The rig has its own windup. The tuner sets a floor, not a second hold.
   const prep = rhythm.load * (clip ? Math.max(clip.wind * unit, beat.windup_ms)
     : beat.windup_ms * (charged ? 1.5 : 1) * (articulated ? 1.45 : 1))
@@ -126,6 +126,7 @@ export async function playAttack(
 
   const back = arena.lighting.addChild(new Container())
   const front = arena.effects.addChild(new Container())
+  front.alpha=back.alpha=rhythm.opacity
   const tint = back.addChild(new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x131935))
   const rune = charged && arena.effectSprite(art?.runeUrl, back)
   const trail = back.addChild(new Graphics())
@@ -412,7 +413,7 @@ export async function playAttack(
   // The slash, wake and last crystals keep moving through the impact.
   // Their lifetime is independent of the next authoritative event.
   const fade = channel ? (charged ? 455 : 285) : motion?.data.offhand ? (charged ? 405 : 215) : Math.min(prep + flight, playback.settings.impact.vfx_linger_ms * (charged ? 1.17 : .72))
-  const tail = animate(playback.ms(fade),
+  const tail = animate(playback.ms(fade*rhythm.linger),
     q => paint(1, 1, q)).finally(cleanup)
   return { tail }
 }

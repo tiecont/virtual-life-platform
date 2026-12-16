@@ -1,6 +1,4 @@
-use pokiwar_combat_core::{
-    CombatConfig, DEFAULT_SECOND_ACTOR_BONUS_MANA, DEFAULT_SECOND_ACTOR_BONUS_SHIELD, Element,
-};
+use pokiwar_combat_core::{CombatConfig, Element};
 
 use crate::{
     catalog::{ALL_ELEMENTS, OrbRewardKind, ProgressionCatalog, element_name},
@@ -64,18 +62,32 @@ pub fn build_pve_match_config(
     let player_passive = catalog.passive_for_pet(player_pet_id)?;
     let enemy_passive = catalog.passive_for_pet(&stage.enemy_pet_id)?;
 
-    let mut config = CombatConfig::phase1_fixture();
-    config.pets = [player_config, enemy_config];
-    config.side_loadouts = None;
-    config.side_ultimate_cards = Some([player_ultimate, enemy_ultimate]);
-    config.auto_rage = true;
-    config.side_rage_skills = Some([Some(player_rage), Some(enemy_rage)]);
-    config.side_passives = Some([Some(player_passive), Some(enemy_passive)]);
-    config.first_actor_override = None;
-    config.second_actor_bonus_mana = DEFAULT_SECOND_ACTOR_BONUS_MANA;
-    config.second_actor_bonus_shield = DEFAULT_SECOND_ACTOR_BONUS_SHIELD;
-    config.second_actor_bonus_rage = pokiwar_combat_core::DEFAULT_SECOND_ACTOR_BONUS_RAGE;
-    Ok(config)
+    let rules = &catalog.progression.combat;
+    Ok(CombatConfig {
+        pets: [player_config, enemy_config],
+        side_loadouts: None,
+        side_ultimate_cards: Some([player_ultimate, enemy_ultimate]),
+        auto_rage: true,
+        side_rage_skills: Some([Some(player_rage), Some(enemy_rage)]),
+        side_passives: Some([Some(player_passive), Some(enemy_passive)]),
+        first_actor_override: None,
+        cards: rules.cards,
+        second_actor_bonus_mana: rules.second_actor_bonus_mana,
+        second_actor_bonus_shield: rules.second_actor_bonus_shield,
+        second_actor_bonus_rage: rules.second_actor_bonus_rage,
+        max_turns_per_match: rules.max_turns_per_match,
+        max_extra_turns_per_turn: rules.max_extra_turns_per_turn,
+        advantage_mult_pm: rules.advantage_mult_pm,
+        neutral_mult_pm: rules.neutral_mult_pm,
+        disadvantage_mult_pm: rules.disadvantage_mult_pm,
+        def_scale: rules.def_scale,
+        sword_atk_pm: rules.sword_atk_pm,
+        shield_per_gem: rules.shield_per_gem,
+        mana_per_gem: rules.mana_per_gem,
+        rage_per_gem: rules.rage_per_gem,
+        elemental_charge_per_gem: rules.elemental_charge_per_gem,
+        elemental_atk_pm: rules.elemental_atk_pm,
+    })
 }
 
 /// Grants a Pet to `profile` or converts a duplicate into evolution-line Pet Shards.

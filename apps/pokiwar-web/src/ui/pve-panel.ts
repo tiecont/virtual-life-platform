@@ -1,3 +1,4 @@
+import {studio} from '../studio-config'
 import {
   CATALOG_PETS,
   CATALOG_PROGRESSION,
@@ -42,7 +43,7 @@ function buildPetThumb(url: string | undefined, alt: string): HTMLImageElement |
 export class PvePanel {
   private activeRegionId: string = CATALOG_REGIONS[0]?.id ?? 'region_1'
   private activeTab: PveTab = 'campaign'
-  private starterChoice = 'pyreclaw'
+  private starterChoice = studio.defaults.starter
   private profile: PlayerProfile | null = null
   private inspected?: string
   private busy = false
@@ -77,7 +78,7 @@ export class PvePanel {
     this.activeStageId = activeStageId
 
     const basicStarters = CATALOG_PETS.filter((pet) => pet.tier === 'basic' && pet.form === 1)
-    const activePetId = profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? 'pyreclaw'
+    const activePetId = profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? studio.defaults.starter
     const activePetName = this.name(activePetId)
     const stones = profile.element_stones
 

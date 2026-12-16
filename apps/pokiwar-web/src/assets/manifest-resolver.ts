@@ -1,3 +1,4 @@
+import {records,studio} from '../studio-config'
 import {
   validateAssetManifest,
   type ActiveAssetRecord,
@@ -260,6 +261,10 @@ export class AssetManifestResolver {
     this.layerRigs.clear()
     this.aliases.clear()
 
+    if(records){
+      for(const record of records)this.registerManifestRecord(record)
+      return this.getSummary()
+    }
     // Tier 1B + 2 (Dev Bridge): Pet Studio runtime exports + server-side /api/catalog/manifest + assets/creative
     if (this.devManifestUrl) {
       try {
@@ -439,7 +444,7 @@ export class AssetManifestResolver {
     }
   }
 
-  resolvePet(petId: string): ResolvedPetAssets {
+  resolvePet(petId: string, effect?:string|null): ResolvedPetAssets {
     const record = this.lookupRecord('pet', petId)
     const audio: ResolvedPetAssets['audio'] = {}
     for (const slot of DEFAULT_AUDIO_SLOTS) {
@@ -485,7 +490,7 @@ export class AssetManifestResolver {
         : undefined
 
       const meta = m.payload?.runtime_meta
-      const profile = isRecord(meta) && typeof meta.vfx_profile === 'string' ? meta.vfx_profile : undefined
+      const profile = effect!==undefined?effect:isRecord(meta) && typeof meta.vfx_profile === 'string' ? meta.vfx_profile : undefined
       const fx = profile ? this.lookupRecord('vfx', profile)?.active_manifest : undefined
       const style = fx?.payload?.runtime_meta
       const colors = isRecord(style) && isRecord(style.metadata) ? style.metadata : {}
@@ -496,7 +501,7 @@ export class AssetManifestResolver {
         return {
           source: 'manifest',
           version: record.active_version,
-          displayName: isRecord(meta) && typeof meta.name === 'string' ? meta.name : undefined,
+          displayName: records ? CATALOG_PETS.find(p=>p.id===petId)?.name : isRecord(meta) && typeof meta.name === 'string' ? meta.name : undefined,
           facing: isRecord(meta) && meta.native_facing === 'left' ? 'left' : 'right',
           skillArt: card && resolveConfiguredMediaUrl(m, card.path, this.r2PublicBaseUrl, this.revision),
           runeUrl: fx && resolveConfiguredMediaUrl(fx, 'board_rune.webp', this.r2PublicBaseUrl, this.revision),
@@ -546,7 +551,14 @@ export class AssetManifestResolver {
   }
 
   resolveBoardIcons() {
-    return this.creative.boardIcons
+    if(!records)return this.creative.boardIcons
+    const board=this.lookupRecord('board',studio.board)?.active_manifest
+    if(!board)throw Error('Missing board '+studio.board)
+    return Object.fromEntries((['sword','shield','mana','rage','elemental'] as const).map(role=>{
+      const url=resolveFileUrl(board,role+'.png',this.r2PublicBaseUrl,this.revision)
+      if(!url)throw Error('Missing board icon '+role)
+      return [role,url]
+    })) as Record<Gem,string>
   }
 
   resolveBoard() {

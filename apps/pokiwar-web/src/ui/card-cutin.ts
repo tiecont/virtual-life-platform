@@ -1,4 +1,5 @@
-import { CARD_PRESENTATION } from '../combat/catalog'
+import {bindFrame} from '../studio-config'
+import { CARD_PRESENTATION,CATALOG_CARDS_BY_ID } from '../combat/catalog'
 import { wait, type Playback } from '../combat/timing'
 import type { EventOf } from '../combat/wire'
 import { elementHue } from '../scene/paint'
@@ -8,6 +9,8 @@ import { icon } from './icons'
 // Only the accessible label carries text. Keep the full rules on the Pet sheet.
 export function skillFace(cardId: string, art?: string) {
   const face = document.createElement('span')
+  const card=CATALOG_CARDS_BY_ID.get(cardId)
+  if(card?.element)bindFrame(face,card.element)
   face.className = 'skill-face ultimate-face'
   face.setAttribute('aria-hidden', 'true')
   if (art) {

@@ -1,5 +1,6 @@
 import type { EventOf } from './wire'
-import defaults from '../../../../specs/pokiwar/animation-timing.json'
+import {studio} from '../studio-config'
+const defaults=studio.timing
 
 export type Timing = typeof defaults
 export type TimingGroup = { [K in keyof Timing]: Timing[K] extends Record<string, unknown> ? K : never }[keyof Timing]

@@ -20,15 +20,12 @@ import {
   type ValidationResult,
 } from './types.js';
 
-const EXPECTED_PET_COUNT = 31;
-const EXPECTED_ULTIMATE_CARD_COUNT = 10;
 const EXPECTED_REGION_COUNT = 3;
 const EXPECTED_STAGES_PER_REGION = 6;
 const EXPECTED_STAGE_COUNT = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
 const EXPECTED_BOSS_COUNT = 3;
 const EXPECTED_MAX_LEVEL = 30;
 const PERMILLE_TOTAL = 1000;
-const PHASE1_PET_IDS = ['pyreclaw', 'tidelume'] as const;
 
 const U8_MAX = 255;
 const U16_MAX = 65_535;
@@ -142,11 +139,7 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
     return cardsById;
   }
 
-  if (cardsFile.cards.length !== EXPECTED_ULTIMATE_CARD_COUNT) {
-    errors.push(
-      `cards.json must contain exactly ${EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards (for S and Mega pets), got ${cardsFile.cards.length}`,
-    );
-  }
+
 
   for (const [index, raw] of cardsFile.cards.entries()) {
     const label = `cards[${index}]`;
@@ -338,9 +331,7 @@ function validatePets(
     return { petsById, lineToElement };
   }
 
-  if (petsFile.pets.length !== EXPECTED_PET_COUNT) {
-    errors.push(`pets.json must contain exactly ${EXPECTED_PET_COUNT} pets, got ${petsFile.pets.length}`);
-  }
+
 
   const names = new Set<string>();
   const sources = new Set<string>();
@@ -409,11 +400,7 @@ function validatePets(
     }
   }
 
-  for (const requiredPet of PHASE1_PET_IDS) {
-    if (!petsById.has(requiredPet)) {
-      errors.push(`Missing required Phase 1 pet: ${requiredPet}`);
-    }
-  }
+
 
   // Detect any cycles in evolves_from regardless of tier/element
   for (const pet of petsById.values()) {
@@ -582,6 +569,9 @@ function validateLoadouts(
     }
   }
 
+  for (const id of cardsById.keys()) {
+    if (!seenUltimates.has(id)) errors.push('Unassigned Ultimate '+id);
+  }
   for (const pet of petsById.values()) {
     if (!seenPets.has(pet.id)) {
       errors.push(`Missing loadout for pet "${pet.id}"`);

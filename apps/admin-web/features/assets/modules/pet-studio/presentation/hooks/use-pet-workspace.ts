@@ -235,30 +235,13 @@ export function usePetWorkspace({
       if (mode !== 'local' || !session) return;
       setBusy(true);
       try {
-        const [ovRes, regRes, traitRes] = await Promise.all([
-          fetch('/api/admin/assets/local-overview', {
-            cache: 'no-store',
-            credentials: 'same-origin',
-          }),
-          fetch('/api/admin/assets/registries', {
-            cache: 'no-store',
-            credentials: 'same-origin',
-          }),
-          fetch('/api/admin/pet-studio/traits', {
-            cache: 'no-store',
-            credentials: 'same-origin',
-          }),
-        ]);
-        const ovJson = (await ovRes.json()) as LocalOverviewResult & { message?: string };
-        if (!ovRes.ok) throw new Error(ovJson.message ?? 'Không tải được dữ liệu workspace');
+        const response=await fetch('/api/admin/assets/local-overview?scope=pets',{cache:'no-store',credentials:'same-origin'});
+        const result=await response.json() as {overview:LocalOverviewResult;registries:EngineCapabilities;traits:PetTraitRegistry;message?:string};
+        if(!response.ok)throw Error(result.message??'Không tải được dữ liệu workspace');
+        const ovJson=result.overview;
         setOverview(ovJson);
-        if (regRes.ok) {
-          setRegistries((await regRes.json()) as EngineCapabilities);
-        }
-        if (traitRes.ok) {
-          setTraitRegistry((await traitRes.json()) as PetTraitRegistry);
-        }
-
+        setRegistries(result.registries);
+        setTraitRegistry(result.traits);
         const pets = ovJson.assets.filter((a) => a.asset_type === 'pet');
         const lookupKey = preferredKey ?? selectedPetKeyRef.current;
         const target = pets.find((p) => p.asset_key === lookupKey) ?? pets[0] ?? null;

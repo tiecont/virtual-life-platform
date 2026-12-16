@@ -170,7 +170,7 @@ export class UniversalAssetReleaseService {
     return result;
   }
 
-  private async refreshCatalogCache(version: number): Promise<void> {
+  async refreshCatalogCache(version: number): Promise<void> {
     try {
       await invalidateCatalogCache(this.redis, version);
     } catch {

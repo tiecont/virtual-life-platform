@@ -176,8 +176,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.1-51a0faa7",
-    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_03/v1.0.1-51a0faa7/",
-    "last_published_at": "2026-12-14T03:40:49.880Z"
+    "current_bundle_version": "v1.0.2-dda906bd",
+    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_03/v1.0.2-dda906bd/",
+    "last_published_at": "2026-12-16T02:06:16.390Z"
   }
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import {usePathname} from 'next/navigation';
 import {
   createContext,
   useCallback,
@@ -94,11 +95,15 @@ export function AdminSessionProvider({
   const [clock, setClock] = useState<number>(0);
   const [operationsTab, setOperationsTab] = useState<OperationsTabId>('overview');
 
+  // Only the operations console renders live counters. Legacy sessions
+  // retain the expiry clock on every route.
+  const needsClock=usePathname()==='/admin'||Boolean(session&&!session.refreshExpiresAt);
   useEffect(() => {
+    if(!needsClock)return;
     setClock(Date.now());
     const timer = setInterval(() => setClock(Date.now()), 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [needsClock]);
 
   useEffect(() => {
     if (session && !session.refreshExpiresAt && clock >= Date.parse(session.idleExpiresAt)) {

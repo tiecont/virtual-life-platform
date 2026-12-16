@@ -22,6 +22,7 @@ import {
 const WORKSPACE_LINKS = [
   { href: '/admin', label: 'Control Tower', sub: 'Operations & Live Rules' },
   { href: '/admin/assets', label: 'Universal Assets', sub: '7 Asset Types · Gate' },
+  { href: '/admin/pokiwar', label: 'Pokiwar', sub: 'Combat Studio' },
   { href: '/admin/pet-studio', label: 'Pet Studio', sub: 'SOP v3.3 Workshop' },
 ] as const;
 
@@ -38,7 +39,7 @@ const OPERATIONS_TABS: ReadonlyArray<readonly [OperationsTabId, string]> = [
 
 function WorkspaceIcon({ href }: { href: string }) {
   if (href === '/admin/assets') return <AssetsVaultIcon className="nav-icon" />;
-  if (href === '/admin/pet-studio') return <PetForgeIcon className="nav-icon" />;
+  if (href === '/admin/pet-studio' || href === '/admin/pokiwar') return <PetForgeIcon className="nav-icon" />;
   return <ControlTowerIcon className="nav-icon" />;
 }
 
@@ -195,7 +196,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
           </div>
         </header>
 
-        <div className="notice" role="status" aria-live="polite">
+        <div className="notice" hidden={!checking&&!notice} role="status" aria-live="polite">
           {checking ? 'Checking your session…' : notice}
         </div>
 

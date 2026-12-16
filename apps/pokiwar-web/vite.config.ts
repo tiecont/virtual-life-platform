@@ -394,6 +394,7 @@ export default defineConfig({
       allow: [repoRoot],
     },
     proxy: {
+      '/api/catalog/': { target:platformApiTarget,changeOrigin:true },
       '/api/pokiwar/health': {
         target: pokiwarServerTarget,
         changeOrigin: true,
@@ -405,5 +406,5 @@ export default defineConfig({
       },
     },
   },
-  test: { include: ['src/**/*.unit.test.ts'] },
+  test: { setupFiles:['./src/test-setup.ts'],include: ['src/**/*.unit.test.ts'] },
 })

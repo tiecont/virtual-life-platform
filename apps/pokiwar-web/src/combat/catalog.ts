@@ -1,9 +1,5 @@
-import petsFile from '../../../../packages/pokiwar-catalog/data/pets.json'
-import cardsFile from '../../../../packages/pokiwar-catalog/data/cards.json'
-import skillsFile from '../../../../packages/pokiwar-catalog/data/skills.json'
-import loadoutsFile from '../../../../packages/pokiwar-catalog/data/loadouts.json'
-import campaignsFile from '../../../../packages/pokiwar-catalog/data/campaigns.json'
-import progressionFile from '../../../../packages/pokiwar-catalog/data/progression.json'
+import {studio} from '../studio-config'
+const {pets_file:petsFile,cards_file:cardsFile,skills_file:skillsFile,loadouts_file:loadoutsFile,campaigns_file:campaignsFile,progression_file:progressionFile}=studio.catalog
 import type { IconName } from '../ui/icons'
 import type { Element, Gem, Status } from './wire'
 
@@ -178,9 +174,10 @@ export interface CatalogProgression {
   capture_orbs: readonly CatalogOrbConfig[]
 }
 
-export const SECOND_ACTOR_BONUS_MANA = 20
-export const SECOND_ACTOR_BONUS_SHIELD = 110
-export const SECOND_ACTOR_BONUS_RAGE = 20
+const combat = progressionFile.combat
+export const SECOND_ACTOR_BONUS_MANA = combat.second_actor_bonus_mana
+export const SECOND_ACTOR_BONUS_SHIELD = combat.second_actor_bonus_shield
+export const SECOND_ACTOR_BONUS_RAGE = combat.second_actor_bonus_rage
 
 export const ELEMENT_LABELS: Record<Element, string> = {
   metal: 'Kim',
@@ -334,42 +331,6 @@ function toRustLoadoutCard(card: CatalogCard) {
   }
 }
 
-const PHASE1_CARDS_FALLBACK = [
-  {
-    cost: { mana: 30, rage: 20, elemental_charge: 0 },
-    cooldown: 2,
-    ends_turn: true,
-    effect: {
-      type: 'crimson_nova',
-      base: 90,
-      per_elemental: 18,
-      burn: { kind: 'burn', magnitude_pm: 30, remaining_turns: 2 },
-    },
-  },
-  {
-    cost: { mana: 25, rage: 0, elemental_charge: 0 },
-    cooldown: 3,
-    ends_turn: false,
-    effect: {
-      type: 'aegis_ward',
-      shield: 120,
-      reduction: { kind: 'damage_reduction', magnitude_pm: 400, remaining_turns: 2 },
-    },
-  },
-  {
-    cost: { mana: 20, rage: 0, elemental_charge: 0 },
-    cooldown: 2,
-    ends_turn: false,
-    effect: { type: 'siphon_fang', mana_limit: 25, rage_limit: 25, transfer_pm: 500 },
-  },
-  {
-    cost: { mana: 30, rage: 0, elemental_charge: 0 },
-    cooldown: 3,
-    ends_turn: true,
-    effect: { type: 'prism_shift' },
-  },
-] as const
-
 export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: string): string {
   const player = getPet(playerPetId)
   const opponent = getPet(opponentPetId)
@@ -382,7 +343,7 @@ export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: stri
 
   return JSON.stringify({
     pets: [toRustPetConfig(player), toRustPetConfig(opponent)],
-    cards: PHASE1_CARDS_FALLBACK,
+    ...combat,
     side_loadouts: null,
     side_ultimate_cards: [
       playerUltimate ? toRustLoadoutCard(playerUltimate) : null,
@@ -422,20 +383,5 @@ export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: stri
       },
     ],
     first_actor_override: null,
-    second_actor_bonus_mana: SECOND_ACTOR_BONUS_MANA,
-    second_actor_bonus_shield: SECOND_ACTOR_BONUS_SHIELD,
-    second_actor_bonus_rage: SECOND_ACTOR_BONUS_RAGE,
-    max_turns_per_match: 60,
-    max_extra_turns_per_turn: 2,
-    advantage_mult_pm: 1250,
-    neutral_mult_pm: 1000,
-    disadvantage_mult_pm: 800,
-    def_scale: 10,
-    sword_atk_pm: 400,
-    shield_per_gem: 18,
-    mana_per_gem: 10,
-    rage_per_gem: 10,
-    elemental_charge_per_gem: 10,
-    elemental_atk_pm: 380,
   })
 }

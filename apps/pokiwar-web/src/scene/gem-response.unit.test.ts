@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { attackCadence, glide } from './attack-cadence'
+import { seedCadence as attackCadence } from '../../../../tools/asset-pipeline/seed-cadence'
+import { glide } from './attack-cadence'
 import { absorbPose } from './gem-response'
 import { blendPose, samplePose } from './blender-rig'
 import type { PetVisualSpec } from './pet-rig'

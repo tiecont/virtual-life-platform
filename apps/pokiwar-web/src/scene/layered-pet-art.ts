@@ -83,11 +83,11 @@ export class LayeredPetArt {
     this.paint()
   }
 
-  update(now: number) {
+  update(now: number, idleRate=1) {
     const elapsed = (now - (this.lastFrame ?? now)) / 1000
     this.lastFrame = now
     this.physics = stepPetRigPhysics(elapsed, this.physics, this.physics.pose)
-    this.performance?.tick(elapsed)
+    this.performance?.tick(elapsed * idleRate)
     this.joints?.tick(this.physics.time)
     this.paint()
   }

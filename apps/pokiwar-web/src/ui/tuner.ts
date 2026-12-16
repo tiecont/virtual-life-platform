@@ -27,6 +27,7 @@ export class Tuner {
     }
     this.paintSpeed()
     const list = root.querySelector('[data-knobs]')!
+    if (list.hasAttribute('hidden'))return
     for (const [group, groupLabel] of Object.entries(groups)) {
       const section = document.createElement('details')
       section.open = group === 'swap'

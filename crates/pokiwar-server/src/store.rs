@@ -45,6 +45,8 @@ impl SessionStatus {
 /// Server-owned PvE match session record.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct PveSession {
+    #[serde(default)]
+    pub catalog_version: Option<i64>,
     pub match_id: Uuid,
     pub player_id: String,
     pub stage_id: String,
@@ -57,6 +59,13 @@ pub struct PveSession {
 
 /// Persistence abstraction supporting both in-memory tests and live PostgreSQL.
 pub trait ProfileStore: Send + Sync {
+    fn catalog(
+        &self,
+        _version: Option<i64>,
+    ) -> BoxFuture<'_, Result<Option<(i64, pokiwar_progression::ProgressionCatalog)>, ServerError>>
+    {
+        Box::pin(async { Ok(None) })
+    }
     fn create_profile(
         &self,
         player_id: &str,
@@ -249,6 +258,29 @@ impl PostgresStore {
 }
 
 impl ProfileStore for PostgresStore {
+    fn catalog(
+        &self,
+        version: Option<i64>,
+    ) -> BoxFuture<'_, Result<Option<(i64, pokiwar_progression::ProgressionCatalog)>, ServerError>>
+    {
+        Box::pin(async move {
+            let row = self
+                .client
+                .lock()
+                .await
+                .query_one(
+                    "SELECT id, (body->'catalog')::text FROM pokiwar_studio_versions
+                 WHERE id=COALESCE($1, (SELECT published FROM pokiwar_studio_state WHERE singleton))
+                 AND action IN ('publish','rollback')",
+                    &[&version],
+                )
+                .await
+                .map_err(|_| {
+                    ServerError::Internal("Published Pokiwar catalog unavailable".into())
+                })?;
+            Ok(Some((row.get(0), crate::catalog::decode(row.get(1))?)))
+        })
+    }
     fn create_profile(
         &self,
         player_id: &str,
@@ -330,7 +362,7 @@ impl ProfileStore for PostgresStore {
     fn create_session(&self, session: PveSession) -> BoxFuture<'_, Result<(), ServerError>> {
         Box::pin(async move {
             let match_id = session.match_id.to_string();
-            let config_json = serde_json::to_string(&session.config)
+            let config_json = serde_json::to_string(&(&session.config, session.catalog_version))
                 .map_err(|err| ServerError::Internal(format!("serialize config failed: {err}")))?;
             let seed_i64 = session.seed as i64;
             let client = self.client.lock().await;
@@ -375,14 +407,18 @@ impl ProfileStore for PostgresStore {
                 )));
             };
             let config_raw: String = row.get(4);
-            let config: CombatConfig = serde_json::from_str(&config_raw).map_err(|err| {
-                ServerError::Internal(format!("corrupt config json in db: {err}"))
-            })?;
+            let (config, catalog_version): (CombatConfig, Option<i64>) =
+                serde_json::from_str(&config_raw)
+                    .or_else(|_| serde_json::from_str(&config_raw).map(|config| (config, None)))
+                    .map_err(|err| {
+                        ServerError::Internal(format!("corrupt config json in db: {err}"))
+                    })?;
             let status_raw: String = row.get(5);
             let status = SessionStatus::parse(&status_raw)?;
             let seed_i64: i64 = row.get(3);
             let hash_i64: Option<i64> = row.get(6);
             Ok(PveSession {
+                catalog_version,
                 match_id,
                 player_id: row.get(0),
                 stage_id: row.get(1),

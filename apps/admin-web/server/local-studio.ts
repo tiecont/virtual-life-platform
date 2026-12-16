@@ -254,6 +254,7 @@ export function assertValidAssetCoords(assetType: string, assetKey: string): Ass
 export async function scanLocalOverview(
   repoRoot = findRepoRoot(),
   env: Readonly<Record<string, string | undefined>> = process.env,
+  petsOnly=false,
 ): Promise<LocalOverviewResult> {
   const countsByType = Object.fromEntries(ASSET_TYPES.map((type) => [type, 0])) as Record<
     AssetType,
@@ -263,6 +264,7 @@ export async function scanLocalOverview(
   const petWingEntries: Array<{ has_wings?: boolean; silhouette_anchor?: string }> = [];
 
   for (const assetType of ASSET_TYPES) {
+    if(petsOnly && assetType!=='pet')continue;
     const typeDir = path.join(repoRoot, 'assets', 'intake', assetType);
     const entries = await readdir(typeDir, { withFileTypes: true }).catch(() => []);
     for (const entry of entries) {
@@ -271,25 +273,18 @@ export async function scanLocalOverview(
       const intakeDir = path.join(typeDir, assetKey);
       const runtimeDir = path.join(repoRoot, 'assets', 'runtime', assetType, assetKey);
 
-      const blueprint =
-        assetType === 'pet'
-          ? await readJsonOptional<PetBlueprintV32>(path.join(intakeDir, 'blueprint.json'))
-          : null;
-      const assetConfig =
-        assetType !== 'pet'
-          ? await readJsonOptional<Record<string, unknown>>(path.join(intakeDir, 'asset.json'))
-          : null;
-      const intakeFiles =
-        (await readJsonOptional<
-          Record<string, { r2_key: string; sha256: string; updated_at: string; r2_uploaded: boolean }>
-        >(path.join(intakeDir, 'intake-files.json'))) ?? {};
-      const promptEntries = await readdir(path.join(intakeDir, 'prompts')).catch(() => []);
-      const promptFiles = promptEntries.filter((f) => f.endsWith('.txt')).sort();
-
-      const qaReport = await readJsonOptional<Record<string, unknown>>(path.join(runtimeDir, 'qa_report.json'));
-      const runtimeMeta = await readJsonOptional<Record<string, unknown>>(path.join(runtimeDir, 'runtime_meta.json'));
-      const rawManifest = await readJsonOptional<unknown>(path.join(runtimeDir, 'manifest.json'));
-      const manifestCheck = rawManifest ? validateAssetManifest(rawManifest) : null;
+      const [blueprint,assetConfig,intake,promptEntries,qaReport,runtimeMeta,rawManifest]=await Promise.all([
+        assetType==='pet'?readJsonOptional<PetBlueprintV32>(path.join(intakeDir,'blueprint.json')):null,
+        assetType!=='pet'?readJsonOptional<Record<string,unknown>>(path.join(intakeDir,'asset.json')):null,
+        readJsonOptional<LocalAssetSummary['intake_files']>(path.join(intakeDir,'intake-files.json')),
+        readdir(path.join(intakeDir,'prompts')).catch(()=>[]),
+        readJsonOptional<Record<string,unknown>>(path.join(runtimeDir,'qa_report.json')),
+        readJsonOptional<Record<string,unknown>>(path.join(runtimeDir,'runtime_meta.json')),
+        petsOnly?null:readJsonOptional<unknown>(path.join(runtimeDir,'manifest.json')),
+      ]);
+      const intakeFiles=intake??{};
+      const promptFiles=promptEntries.filter(f=>f.endsWith('.txt')).sort();
+      const manifestCheck=rawManifest?validateAssetManifest(rawManifest):null;
 
       let blueprintValid = true;
       let validationErrors: string[] = [];
@@ -326,7 +321,7 @@ export async function scanLocalOverview(
         intake_files: intakeFiles,
         runtime_built: Boolean(qaReport && runtimeMeta),
         qa_report: qaReport,
-        runtime_meta: runtimeMeta,
+        runtime_meta: petsOnly?null:runtimeMeta,
         manifest: manifestCheck?.valid ? (rawManifest as AssetManifestV32) : null,
         blueprint,
         asset_config: assetConfig,

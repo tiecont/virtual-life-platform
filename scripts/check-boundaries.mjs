@@ -34,9 +34,10 @@ export function assertImportAllowed(from, specifier, root) {
       throw new Error(`Forbidden workspace package: ${path} → ${specifier}`);
     }
     if (path.startsWith('packages/contracts/') && targetPackage !== 'config') throw new Error(`Contracts must not import SDK/apps: ${specifier}`);
+    const serverR2 = specifier === '@aetheria/asset-manifest-core/r2.cjs' && path === 'apps/platform-api/src/features/gameplay/modules/asset-releases/infrastructure/r2.ts';
     const privatePetAcquisition = specifier === '@aetheria/contracts/pet-acquisition-v3' && path.startsWith('apps/platform-api/src/features/pets/');
     const publicRenderer = specifier === '@aetheria/pixi-scene/csp-renderer'&&path.startsWith('apps/mobile/') || specifier === '@aetheria/pixi-scene/renderer' && (path.startsWith('apps/portal-web/')||path.startsWith('packages/game-client/'));
-    if (specifier.split('/').length > 2 && !publicRenderer && !publicUi && !publicGameStyles && !privatePetAcquisition) throw new Error(`Workspace deep import: ${specifier}`);
+    if (specifier.split('/').length > 2 && !publicRenderer && !publicUi && !publicGameStyles && !privatePetAcquisition && !serverR2) throw new Error(`Workspace deep import: ${specifier}`);
   }
 }
 export async function checkBoundaries(root) {

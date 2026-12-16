@@ -119,6 +119,9 @@
   ],
   "asset_dependencies": [],
   "publishing": {
-    "asset_type": "pet"
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-f720829d",
+    "last_published_r2_prefix": "bundles/pet/tidecrest/v1.0.0-f720829d/",
+    "last_published_at": "2026-12-16T02:06:28.424Z"
   }
 }

@@ -12,15 +12,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::ProgressionError;
 
-const EXPECTED_PET_COUNT: usize = 31;
-const EXPECTED_ULTIMATE_CARD_COUNT: usize = 10;
 const EXPECTED_REGION_COUNT: usize = 3;
 const EXPECTED_STAGES_PER_REGION: usize = 6;
 const EXPECTED_STAGE_COUNT: usize = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
 const EXPECTED_BOSS_COUNT: usize = 3;
 const EXPECTED_MAX_LEVEL: u8 = 30;
 const PERMILLE_TOTAL: u32 = 1000;
-const PHASE1_PET_IDS: [&str; 2] = ["pyreclaw", "tidelume"];
 pub const ALL_ELEMENTS: [Element; 5] = [
     Element::Metal,
     Element::Wood,
@@ -331,7 +328,29 @@ pub struct CaptureOrbConfig {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CombatRules {
+    pub cards: [pokiwar_combat_core::CardConfig; 4],
+    pub second_actor_bonus_mana: u16,
+    pub second_actor_bonus_shield: u32,
+    pub second_actor_bonus_rage: u16,
+    pub max_turns_per_match: u16,
+    pub max_extra_turns_per_turn: u8,
+    pub advantage_mult_pm: u16,
+    pub neutral_mult_pm: u16,
+    pub disadvantage_mult_pm: u16,
+    pub def_scale: u16,
+    pub sword_atk_pm: u16,
+    pub shield_per_gem: u16,
+    pub mana_per_gem: u16,
+    pub rage_per_gem: u16,
+    pub elemental_charge_per_gem: u16,
+    pub elemental_atk_pm: u16,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ProgressionFile {
+    pub combat: CombatRules,
     pub schema_version: u32,
     pub max_level: u8,
     pub levels: Vec<PetLevelEntry>,
@@ -429,6 +448,15 @@ impl ProgressionCatalog {
         progression_file: ProgressionFile,
     ) -> Result<Self, ProgressionError> {
         let mut errors = Vec::new();
+        let rules = &progression_file.combat;
+        if rules.max_turns_per_match == 0
+            || rules.def_scale == 0
+            || rules.neutral_mult_pm == 0
+            || rules.advantage_mult_pm < rules.neutral_mult_pm
+            || rules.disadvantage_mult_pm > rules.neutral_mult_pm
+        {
+            errors.push("Invalid combat turn limit, defence scale or elemental multipliers".into());
+        }
 
         let cards_by_id = validate_cards(&cards_file, &mut errors);
         let (passives_by_id, rage_skills_by_id) = validate_skills(&skills_file, &mut errors);
@@ -612,12 +640,6 @@ fn validate_cards(cards_file: &CardsFile, errors: &mut Vec<String>) -> HashMap<S
     if cards_file.schema_version != 1 {
         errors.push("cards.json must have schema_version === 1".to_string());
     }
-    if cards_file.cards.len() != EXPECTED_ULTIMATE_CARD_COUNT {
-        errors.push(format!(
-            "cards.json must contain exactly {EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards, got {}",
-            cards_file.cards.len()
-        ));
-    }
 
     let mut cards_by_id = HashMap::new();
     for (idx, card) in cards_file.cards.iter().enumerate() {
@@ -778,11 +800,8 @@ fn validate_pets(
     if pets_file.schema_version != 1 {
         errors.push("pets.json must have schema_version === 1".to_string());
     }
-    if pets_file.pets.len() != EXPECTED_PET_COUNT {
-        errors.push(format!(
-            "pets.json must contain exactly {EXPECTED_PET_COUNT} pets, got {}",
-            pets_file.pets.len()
-        ));
+    if pets_file.pets.is_empty() {
+        errors.push("Empty Pet catalog".to_string());
     }
 
     let mut pets_by_id = HashMap::new();
@@ -810,12 +829,6 @@ fn validate_pets(
         }
         if pet.max_mana == 0 || pet.max_rage == 0 || pet.max_elemental_charge == 0 {
             errors.push(format!("pets[{idx}] resource caps must be > 0"));
-        }
-    }
-
-    for anchor in PHASE1_PET_IDS {
-        if !pets_by_id.contains_key(anchor) {
-            errors.push(format!("missing required Phase 1 pet: {anchor}"));
         }
     }
 
@@ -1022,6 +1035,11 @@ fn validate_loadouts(
         }
     }
 
+    for card in &cards_file.cards {
+        if !seen_ultimates.contains(card.id.as_str()) {
+            errors.push(format!("Unassigned Ultimate '{}'", card.id));
+        }
+    }
     loadouts_by_pet
 }
 

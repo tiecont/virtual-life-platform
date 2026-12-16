@@ -65,6 +65,18 @@ export async function proxyProductionRelease(
   const denied = assertProductionAssetMode(env);
   if (denied) return denied;
 
+  return proxyOperatorApi(request,'/api/admin/releases/'+subpath.replace(/^\/+/,''),env);
+}
+
+export async function proxyPokiwar(request:Request):Promise<Response>{
+  const cfg=adminConfig(process.env);
+  if (!cfg || (getAdminAssetMode()==='local' && !['localhost','127.0.0.1','[::1]'].includes(new URL(cfg.api).hostname))) {
+    return jsonNoStore({error:'ADMIN_API_UNCONFIGURED'},503);
+  }
+  return proxyOperatorApi(request,'/api/admin/pokiwar',process.env);
+}
+
+async function proxyOperatorApi(request:Request, apiPath:string, env:Readonly<Record<string,string|undefined>>){
   const method = request.method.toUpperCase();
   const hasBody = method !== 'GET' && method !== 'HEAD';
   const auth = await requireOperatorAuth(request, { env, requireCsrf: hasBody });
@@ -82,8 +94,7 @@ export async function proxyProductionRelease(
     );
   }
 
-  const normalizedSubpath = subpath.replace(/^\/+/, '');
-  const url = `${rawApi.replace(/\/+$/, '')}/api/admin/releases/${normalizedSubpath}`;
+  const url = rawApi.replace(/\/+$/, '')+apiPath;
   const headers = new Headers();
   headers.set('cookie', auth.cookie);
   for (const name of ['x-csrf-token', 'content-type', 'accept']) {

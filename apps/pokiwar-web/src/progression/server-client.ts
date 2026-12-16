@@ -1,3 +1,4 @@
+import {studio} from '../studio-config'
 import type { Action, EndReason } from '../combat/wire'
 import type {
   EvolutionOutcome,
@@ -179,7 +180,7 @@ export class ServerProgressionClient {
     return fetched
   }
 
-  async ensureProfile(starterPetId = 'pyreclaw'): Promise<ServerProfileResponse> {
+  async ensureProfile(starterPetId = studio.defaults.starter): Promise<ServerProfileResponse> {
     const existingId = this.getSavedPlayerId()
     if (existingId) {
       try {

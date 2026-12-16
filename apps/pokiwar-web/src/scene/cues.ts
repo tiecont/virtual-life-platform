@@ -385,7 +385,7 @@ export class Cues {
     const motion = rig.performance
     const prepare = event.action_kind === 'sword_strike' || event.action_kind === 'elemental_cast'
     if (motion && prepare) {
-      const rhythm = attackCadence(rig.spec, event.action_kind, !!motion.data.offhand, !!motion.data.emitter)
+      const rhythm = attackCadence(rig.spec,event.action_kind)
       await animate(p.ms(p.settings.pet_action.focus_ms * rhythm.focus), q => {
         if (p.chain?.previous) motion.connect(event.action_kind, q)
         else motion.prepare(event.action_kind, q)
@@ -399,7 +399,7 @@ export class Cues {
     this.attackKind = event.action_kind
     this.attackElement = event.element ?? rig.spec.element
     this.charged = event.action_kind === 'rage_skill' || event.action_kind === 'card_cast'
-    const artwork = this.assetResolver?.resolvePet(rig.spec.id)
+    const artwork = this.assetResolver?.resolvePet(rig.spec.id,attackCadence(rig.spec,event.action_kind).effect)
     const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork)
     this.tail = tail
   }
@@ -408,11 +408,12 @@ export class Cues {
 
   private async impact(event: EventOf<'damage_impact'>, p: Playback) {
     const { impact, pet_action } = p.settings
-    const art = this.assetResolver?.resolvePet(this.arena.rigs[event.actor].spec.id)
+    const rhythm=attackCadence(this.arena.rigs[event.actor].spec,this.attackKind)
+    const art = this.assetResolver?.resolvePet(this.arena.rigs[event.actor].spec.id,rhythm.effect)
     const finisher = event.target_hp_after === 0
     const charged = this.charged || finisher
     this.charged = false
-    const hue = art?.accent ?? (this.attackElement ? elementHue[this.attackElement] : 0xffe0b0)
+    const hue = Number.parseInt(rhythm.tint.slice(1),16)
     const emitter = this.arena.rigs[event.actor].performance
     const passThrough = emitter?.data.offhand && emitter.clip === emitter.data.clips.rage_skill
     const edge = emitter?.clip.kind === 'dash' && !passThrough ? emitter.edge(this.arena.world) : undefined
@@ -457,8 +458,8 @@ export class Cues {
       const targetRig = this.arena.rigs[event.target]
       const targetHome = PET_X[event.target]
       const recoil = event.target === 'player' ? -1 : 1
-      const amplitude = !this.arena.battleEffects ? 0 : impact[`shake_px_${event.hit_stop_tier}`]
-      const vfx = Math.max(impact.hit_flash_ms, echo ? 450 : 0, impact.vfx_linger_ms * (finisher ? 3.2 : charged ? 1.55 : 1))
+      const amplitude = !this.arena.battleEffects ? 0 : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`]
+      const vfx = rhythm.linger*Math.max(impact.hit_flash_ms, echo ? 450 : 0, impact.vfx_linger_ms * (finisher ? 3.2 : charged ? 1.55 : 1))
       const shaderDuration = Math.min(impact.hit_flash_ms, 130)
       const crossed = Math.abs(origin.x - PET_X[event.actor]) > 100
       const home = PET_X[event.actor]
@@ -474,7 +475,6 @@ export class Cues {
       const settleY = bank ? PET_Y - 18 : diving ? PET_Y - 24 : PET_Y
       const duration = emitter ? emitter.recoveryMs
         : pet_action.recover_ms * (crossed ? charged ? 2.48 : 1.92 : 1.38)
-      const rhythm = attackCadence(sourceRig.spec, this.attackKind, !!emitter?.data.offhand, !!emitter?.data.emitter)
       const fullRecovery = p.ms(duration * rhythm.recover)
       // The victim recoils on its own clock. Resolve the short reaction as
       // the attacker follows through, keeping the next windup at normal speed.

@@ -62,12 +62,12 @@ describe('pokiwar-catalog validator', () => {
     expect(errors).toContain('unique Studio source');
   });
 
-  it('rejects missing element / wrong pet count', async () => {
+  it('rejects missing element and dangling loadouts', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
     bundle.petsFile.pets = bundle.petsFile.pets.filter((pet) => pet.element !== 'metal');
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
-    expect(result.errors.some((err) => err.includes('exactly 31 pets'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('pet_id'))).toBe(true);
     expect(result.errors.some((err) => err.includes('Element "metal"'))).toBe(true);
   });
 
