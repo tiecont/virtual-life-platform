@@ -1,8 +1,8 @@
 {
   "schema_version": "3.3.0",
   "pet": {
-    "id": "metal_ke_kien_tao_02",
-    "name": "Kẻ Kiến Tạo · Dạng 2",
+    "id": "metal_aetherblade_02",
+    "name": "Valkyron",
     "element": "metal",
     "tier": "common_2",
     "progression_type": "evolvable",
@@ -23,10 +23,10 @@
     "scale_ratio": 0.9,
     "acquisition": {
       "methods": ["stage_boss_drop", "shard_exchange"],
-      "album_hint": "Thu thập Kẻ Kiến Tạo · Dạng 2 qua tiến hóa từ Dạng 1 hoặc ghép Mảnh."
+      "album_hint": "Thu thập Valkyron qua tiến hóa từ Auronis hoặc ghép Mảnh."
     },
     "evolution": {
-      "next_pet_id": "metal_ke_kien_tao_03",
+      "next_pet_id": "metal_aetherblade_03",
       "min_level": 25,
       "stone_cost": 60
     },
@@ -89,22 +89,22 @@
   },
   "audio": {
     "attack_normal": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/attack_normal.wav",
+      "r2_key": "intake/pet/metal_aetherblade_02/audio/attack_normal.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "hit_voice": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/hit_voice.wav",
+      "r2_key": "intake/pet/metal_aetherblade_02/audio/hit_voice.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "faint": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/faint.wav",
+      "r2_key": "intake/pet/metal_aetherblade_02/audio/faint.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "victory": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/victory.wav",
+      "r2_key": "intake/pet/metal_aetherblade_02/audio/victory.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
@@ -113,17 +113,17 @@
   },
   "skill_cards": [
     {
-      "id": "metal_ke_kien_tao_02_lance_array",
-      "name": "Trận Phi Kiếm Kiến Tạo",
+      "id": "metal_aetherblade_02_lance_array",
+      "name": "Valkyron Lance Array",
       "type": "active_card",
       "rarity": "common_2",
       "card_art": {
-        "r2_key": "intake/pet/metal_ke_kien_tao_02/cards/metal_ke_kien_tao_02_lance_array_art.png",
+        "r2_key": "intake/pet/metal_aetherblade_02/cards/metal_aetherblade_02_lance_array_art.png",
         "sha256": "",
         "updated_at": "2026-12-11T14:10:00Z"
       },
       "sfx": {
-        "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/skill_metal_ke_kien_tao_02_lance_array.wav",
+        "r2_key": "intake/pet/metal_aetherblade_02/audio/skill_metal_aetherblade_02_lance_array.wav",
         "sha256": "",
         "updated_at": "2026-12-11T14:10:00Z"
       },

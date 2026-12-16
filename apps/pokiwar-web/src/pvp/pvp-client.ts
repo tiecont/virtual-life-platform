@@ -110,6 +110,8 @@ export interface PvpClientHandlers {
 export class PvpWebSocketClient {
   private ws: PvpSocketLike | null = null
   private currentUrl: string | null = null
+  private urlProvider: (() => Promise<string | null>) | null = null
+  private dialGeneration = 0
   private manualClose = false
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null
   private heartbeatTimer: ReturnType<typeof setInterval> | null = null
@@ -127,18 +129,35 @@ export class PvpWebSocketClient {
   }
 
   connect(wsUrl: string): void {
-    if (this.ws && this.currentUrl === wsUrl && (this.ws.readyState === 0 || this.ws.readyState === 1)) {
+    if (
+      this.ws &&
+      !this.urlProvider &&
+      this.currentUrl === wsUrl &&
+      (this.ws.readyState === 0 || this.ws.readyState === 1)
+    ) {
       return
     }
     this.disconnect()
     this.manualClose = false
     this.currentUrl = wsUrl
-    this.openSocket(wsUrl)
+    this.urlProvider = null
+    this.openSocket(wsUrl, this.dialGeneration)
+  }
+
+  connectWithUrlProvider(provider: () => Promise<string | null>): void {
+    this.disconnect()
+    this.manualClose = false
+    this.currentUrl = null
+    this.urlProvider = provider
+    const gen = this.dialGeneration
+    void this.openFromProvider(provider, gen)
   }
 
   disconnect(): void {
+    this.dialGeneration += 1
     this.manualClose = true
     this.currentUrl = null
+    this.urlProvider = null
     this.reconnectAttempts = 0
     this.pendingCommands = []
     if (this.reconnectTimer) {
@@ -196,7 +215,45 @@ export class PvpWebSocketClient {
     this.sendPayload({ type: 'reconnect', match_id: matchId ?? null })
   }
 
-  private openSocket(wsUrl: string): void {
+  private async openFromProvider(
+    provider: () => Promise<string | null>,
+    gen: number,
+  ): Promise<void> {
+    let wsUrl: string | null = null
+    try {
+      wsUrl = await provider()
+    } catch {
+      wsUrl = null
+    }
+    if (this.manualClose || this.dialGeneration !== gen || this.urlProvider !== provider) {
+      return
+    }
+    if (!wsUrl) {
+      this.scheduleReconnect(gen)
+      return
+    }
+    this.openSocket(wsUrl, gen)
+  }
+
+  private scheduleReconnect(gen: number): void {
+    if (this.manualClose || this.dialGeneration !== gen) return
+    const provider = this.urlProvider
+    const target = this.currentUrl
+    if (!provider && !target) return
+    const delayMs = Math.min(8000, 600 * 2 ** Math.min(this.reconnectAttempts, 4))
+    this.reconnectAttempts += 1
+    this.reconnectTimer = setTimeout(() => {
+      this.reconnectTimer = null
+      if (this.manualClose || this.dialGeneration !== gen) return
+      if (provider && this.urlProvider === provider) {
+        void this.openFromProvider(provider, gen)
+      } else if (target && this.currentUrl === target) {
+        this.openSocket(target, gen)
+      }
+    }, delayMs)
+  }
+
+  private openSocket(wsUrl: string, gen: number): void {
     const sock = this.wsFactory(wsUrl)
     this.ws = sock
 
@@ -237,17 +294,7 @@ export class PvpWebSocketClient {
         this.ws = null
       }
       this.handlers.onStatusChange?.(false)
-      if (!this.manualClose && this.currentUrl) {
-        const delayMs = Math.min(8000, 600 * 2 ** Math.min(this.reconnectAttempts, 4))
-        this.reconnectAttempts += 1
-        const target = this.currentUrl
-        this.reconnectTimer = setTimeout(() => {
-          this.reconnectTimer = null
-          if (!this.manualClose && this.currentUrl === target) {
-            this.openSocket(target)
-          }
-        }, delayMs)
-      }
+      this.scheduleReconnect(gen)
     }
   }
 

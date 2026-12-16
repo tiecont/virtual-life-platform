@@ -456,6 +456,9 @@ describe('Duel action recording for replay verification', () => {
           },
         })
       }
+      if (url.endsWith('/auth/ws-ticket') && init?.method === 'POST') {
+        return jsonResponse({ ticket: 'wst_single_use_123', expires_in_secs: 60 }, 200)
+      }
       if (url.endsWith('/pvp/season')) {
         return jsonResponse({
           season_id: 's1',
@@ -478,6 +481,9 @@ describe('Duel action recording for replay verification', () => {
     const reg = await client.register('alice', 'secret123', 'fire_hac_viem_dao_01', 'Alice')
     expect(reg.token).toBe('jwt_tok_123')
     expect(client.getWebSocketUrl()).toBe('ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?token=jwt_tok_123')
+    expect(await client.resolveWebSocketUrl()).toBe(
+      'ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?ticket=wst_single_use_123',
+    )
 
     await client.upgradeCard('pkw_1', 'obsidian_crescent_rend')
     expect(seenHeaders[1].authorization).toBe('Bearer jwt_tok_123')

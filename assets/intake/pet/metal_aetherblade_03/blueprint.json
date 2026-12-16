@@ -1,8 +1,8 @@
 {
   "schema_version": "3.3.0",
   "pet": {
-    "id": "metal_ke_kien_tao_03",
-    "name": "Kẻ Kiến Tạo · Dạng 3",
+    "id": "metal_aetherblade_03",
+    "name": "Aetherion",
     "element": "metal",
     "tier": "common_3",
     "progression_type": "evolvable",
@@ -23,7 +23,7 @@
     "scale_ratio": 1.0,
     "acquisition": {
       "methods": ["stage_boss_drop", "shard_exchange"],
-      "album_hint": "Thu thập Kẻ Kiến Tạo · Dạng 3 qua tiến hóa từ Dạng 2 hoặc ghép Mảnh."
+      "album_hint": "Thu thập Aetherion qua tiến hóa từ Valkyron hoặc ghép Mảnh."
     },
     "evolution": null,
     "fixed_upgrade": null,
@@ -85,22 +85,22 @@
   },
   "audio": {
     "attack_normal": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_03/audio/attack_normal.wav",
+      "r2_key": "intake/pet/metal_aetherblade_03/audio/attack_normal.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "hit_voice": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_03/audio/hit_voice.wav",
+      "r2_key": "intake/pet/metal_aetherblade_03/audio/hit_voice.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "faint": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_03/audio/faint.wav",
+      "r2_key": "intake/pet/metal_aetherblade_03/audio/faint.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "victory": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_03/audio/victory.wav",
+      "r2_key": "intake/pet/metal_aetherblade_03/audio/victory.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
@@ -109,17 +109,17 @@
   },
   "skill_cards": [
     {
-      "id": "metal_ke_kien_tao_03_sovereign_core",
-      "name": "Lõi Ngai Kiến Thiết",
+      "id": "metal_aetherblade_03_sovereign_core",
+      "name": "Aetherion Sovereign Core",
       "type": "active_card",
       "rarity": "common_3",
       "card_art": {
-        "r2_key": "intake/pet/metal_ke_kien_tao_03/cards/metal_ke_kien_tao_03_sovereign_core_art.png",
+        "r2_key": "intake/pet/metal_aetherblade_03/cards/metal_aetherblade_03_sovereign_core_art.png",
         "sha256": "",
         "updated_at": "2026-12-11T14:10:00Z"
       },
       "sfx": {
-        "r2_key": "intake/pet/metal_ke_kien_tao_03/audio/skill_metal_ke_kien_tao_03_sovereign_core.wav",
+        "r2_key": "intake/pet/metal_aetherblade_03/audio/skill_metal_aetherblade_03_sovereign_core.wav",
         "sha256": "",
         "updated_at": "2026-12-11T14:10:00Z"
       },

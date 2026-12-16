@@ -1,4 +1,8 @@
-use std::sync::Arc;
+use std::{
+    collections::HashMap,
+    sync::{Arc, Mutex},
+    time::{Duration, Instant},
+};
 
 use aetheria_security::player_auth::{
     DEFAULT_TOKEN_TTL_SECS, PlayerAuthClaims, PlayerTokenService, hash_password, verify_password,
@@ -92,14 +96,81 @@ pub fn require_bearer_claims(
         .ok_or_else(|| RuntimeError::Unauthorized("missing Bearer token".to_string()))
 }
 
+pub const MAX_WS_TICKETS: usize = 8_192;
+pub const WS_TICKET_TTL_SECS: u64 = 60;
+
+#[derive(Default)]
+pub struct WsTicketStore {
+    tickets: Mutex<HashMap<String, (String, Instant)>>,
+}
+
+impl WsTicketStore {
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    #[must_use]
+    pub fn issue(&self, player_id: &str) -> String {
+        self.issue_at(player_id, Instant::now())
+    }
+
+    #[must_use]
+    pub fn issue_at(&self, player_id: &str, now: Instant) -> String {
+        let ticket = format!("wst_{}{}", Uuid::new_v4().simple(), Uuid::new_v4().simple());
+        let expires_at = now + Duration::from_secs(WS_TICKET_TTL_SECS);
+        let mut guard = self
+            .tickets
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        if guard.len() >= MAX_WS_TICKETS {
+            guard.retain(|_, (_, exp)| *exp > now);
+            while guard.len() >= MAX_WS_TICKETS {
+                let oldest = guard
+                    .iter()
+                    .min_by_key(|(_, (_, exp))| *exp)
+                    .map(|(k, _)| k.clone());
+                if let Some(evict) = oldest {
+                    guard.remove(&evict);
+                } else {
+                    break;
+                }
+            }
+        }
+        guard.insert(ticket.clone(), (player_id.to_string(), expires_at));
+        ticket
+    }
+
+    #[must_use]
+    pub fn consume(&self, ticket: &str) -> Option<String> {
+        self.consume_at(ticket, Instant::now())
+    }
+
+    #[must_use]
+    pub fn consume_at(&self, ticket: &str, now: Instant) -> Option<String> {
+        let trimmed = ticket.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        let mut guard = self
+            .tickets
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner());
+        let (player_id, expires_at) = guard.remove(trimmed)?;
+        if now >= expires_at {
+            return None;
+        }
+        Some(player_id)
+    }
+}
+
 pub fn authorize_player_action(
     headers: &HeaderMap,
     tokens: &PlayerTokenService,
     target_player_id: &str,
 ) -> Result<(), RuntimeError> {
-    if let Some(claims) = extract_bearer_claims(headers, tokens)?
-        && claims.sub != target_player_id
-    {
+    let claims = require_bearer_claims(headers, tokens)?;
+    if claims.sub != target_player_id {
         return Err(RuntimeError::Forbidden(
             "authenticated token does not own target player_id".to_string(),
         ));
@@ -147,6 +218,12 @@ pub struct MeResponse {
     pub account: PlayerAccount,
     pub profile: PlayerProfile,
     pub rating: PvpRatingRecord,
+}
+
+#[derive(Serialize)]
+pub struct WsTicketResponse {
+    pub ticket: String,
+    pub expires_in_secs: u64,
 }
 
 fn random_salt() -> [u8; 16] {
@@ -362,6 +439,19 @@ pub async fn me(
         account,
         profile,
         rating,
+    }))
+}
+
+pub async fn issue_ws_ticket(
+    State(state): State<Arc<RuntimeAppState>>,
+    headers: HeaderMap,
+) -> Result<Json<WsTicketResponse>, RuntimeError> {
+    let claims = require_bearer_claims(&headers, &state.tokens)?;
+    let account = state.store.get_account_by_id(&claims.sub).await?;
+    let ticket = state.ws_tickets.issue(&account.player_id);
+    Ok(Json(WsTicketResponse {
+        ticket,
+        expires_in_secs: WS_TICKET_TTL_SECS,
     }))
 }
 

@@ -8,8 +8,9 @@ use std::{
 };
 
 use aetheria_game_runtime::{
-    AppEnv, CorsConfig, InMemoryStore, LiveCatalogHandle, PokiwarStore, PostgresStore, PvpConfig,
-    RateLimitConfig, RuntimeAppState, build_router, probe, resolve_dev_seed, resolve_jwt_secret,
+    AppEnv, CorsConfig, InMemoryStore, LiveCatalogHandle, PgTlsMode, PokiwarStore, PostgresStore,
+    PvpConfig, RateLimitConfig, RuntimeAppState, TrustedProxies, build_router, csprng_u64, probe,
+    resolve_database_url, resolve_dev_seed, resolve_jwt_secret, resolve_max_connections,
     seed_dev_accounts,
 };
 use pokiwar_progression::{
@@ -73,24 +74,61 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let allowed_origins_var = std::env::var("ALLOWED_ORIGINS").ok();
     let cors = CorsConfig::from_env(app_env, allowed_origins_var.as_deref())
         .map_err(std::io::Error::other)?;
+    let trusted_proxies_var = std::env::var("TRUSTED_PROXIES").ok();
+    let trusted_proxies =
+        TrustedProxies::from_env(trusted_proxies_var.as_deref()).map_err(std::io::Error::other)?;
 
     let catalog_dir = std::env::var("POKIWAR_CATALOG_DIR")
         .map(PathBuf::from)
         .unwrap_or_else(|_| default_catalog_dir());
     let catalog = Arc::new(ProgressionCatalog::load_from_dir(&catalog_dir)?);
 
-    let db_url = std::env::var("DATABASE_URL")
+    let db_url_raw = std::env::var("DATABASE_URL")
         .or_else(|_| std::env::var("AETHERIA_GAME_DATABASE_URL"))
-        .ok()
-        .filter(|s| !s.trim().is_empty());
+        .ok();
+    let allow_ephemeral_var = std::env::var("AETHERIA_ALLOW_EPHEMERAL_STORE").ok();
+    let (db_url, ephemeral_override_used) = resolve_database_url(
+        app_env,
+        db_url_raw.as_deref(),
+        allow_ephemeral_var.as_deref(),
+    )
+    .map_err(std::io::Error::other)?;
 
     let store: Arc<dyn PokiwarStore> = match db_url {
         Some(url) => {
-            println!("aetheria-game-runtime connecting to PostgreSQL...");
-            Arc::new(PostgresStore::connect(&url).await?)
+            let max_conns =
+                resolve_max_connections(std::env::var("DATABASE_MAX_CONNECTIONS").ok().as_deref());
+            let tls_mode = PgTlsMode::resolve(
+                app_env.is_production(),
+                std::env::var("DATABASE_TLS_MODE").ok().as_deref(),
+                &url,
+            )
+            .map_err(std::io::Error::other)?;
+            let ca_cert_pem = match std::env::var("DATABASE_CA_CERT_FILE")
+                .ok()
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty())
+            {
+                Some(path) => Some(std::fs::read(&path).map_err(|err| {
+                    std::io::Error::other(format!(
+                        "failed to read DATABASE_CA_CERT_FILE `{path}`: {err}"
+                    ))
+                })?),
+                None => None,
+            };
+            println!(
+                "aetheria-game-runtime connecting to PostgreSQL (tls={tls_mode:?}, pool={max_conns})..."
+            );
+            Arc::new(PostgresStore::connect_with_tls(&url, max_conns, tls_mode, ca_cert_pem).await?)
         }
         None => {
-            println!("aetheria-game-runtime using InMemoryStore (no DATABASE_URL set)");
+            if ephemeral_override_used {
+                eprintln!(
+                    "aetheria-game-runtime WARNING: running InMemoryStore in production via AETHERIA_ALLOW_EPHEMERAL_STORE=1 (smoke/test only)"
+                );
+            } else {
+                println!("aetheria-game-runtime using InMemoryStore (no DATABASE_URL set)");
+            }
             Arc::new(InMemoryStore::new())
         }
     };
@@ -102,18 +140,18 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Vec::new()
     };
 
-    let nanos = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map_or(0x517c_c1b7_2722_0a95, |d| d.as_nanos() as u64);
+    let salt = csprng_u64();
     let catalog_handle = LiveCatalogHandle::with_local_blueprints(catalog, local_blueprints);
-    let state = Arc::new(RuntimeAppState::with_live_catalog(
+    let state = Arc::new(RuntimeAppState::with_full_config(
+        app_env,
         catalog_handle,
         Arc::clone(&store),
         &jwt_secret,
         PvpConfig::default(),
         cors,
+        trusted_proxies,
         RateLimitConfig::default(),
-        nanos,
+        salt,
     ));
     let (_, synced_catalog) = state.sync_catalog_from_store().await?;
 

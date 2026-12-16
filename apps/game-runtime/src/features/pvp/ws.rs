@@ -5,7 +5,7 @@ use axum::{
         State, WebSocketUpgrade,
         ws::{Message, WebSocket},
     },
-    http::{HeaderMap, Uri},
+    http::{HeaderMap, Uri, header},
     response::Response,
 };
 use futures_util::{SinkExt, StreamExt};
@@ -29,18 +29,48 @@ pub async fn ws_pvp_handler(
     uri: Uri,
     headers: HeaderMap,
 ) -> Result<Response, RuntimeError> {
-    let query_token = parse_query_param(&uri, "token");
-    let claims = if let Some(raw_token) = query_token.as_deref().filter(|s| !s.trim().is_empty()) {
-        state.tokens.verify(raw_token.trim())?
-    } else if let Some(bearer) = extract_bearer_claims(&headers, &state.tokens)? {
-        bearer
-    } else {
-        return Err(RuntimeError::Unauthorized(
-            "missing session token for PvP WebSocket".to_string(),
+    if let Some(origin_raw) = headers.get(header::ORIGIN) {
+        let origin = origin_raw
+            .to_str()
+            .map_err(|_| RuntimeError::Forbidden("invalid WebSocket Origin header".to_string()))?;
+        if !state.cors.is_allowed(origin) {
+            return Err(RuntimeError::Forbidden(
+                "WebSocket origin is not allowed".to_string(),
+            ));
+        }
+    } else if state.app_env.is_production()
+        && !state.cors.allowed_origins.is_empty()
+        && !headers.contains_key(header::AUTHORIZATION)
+    {
+        return Err(RuntimeError::Forbidden(
+            "missing Origin header for production WebSocket connection".to_string(),
         ));
-    };
+    }
 
-    let account = state.store.get_account_by_id(&claims.sub).await?;
+    let query_ticket = parse_query_param(&uri, "ticket");
+    let query_token = parse_query_param(&uri, "token");
+    let player_id =
+        if let Some(raw_ticket) = query_ticket.as_deref().filter(|s| !s.trim().is_empty()) {
+            state.ws_tickets.consume(raw_ticket).ok_or_else(|| {
+                RuntimeError::Unauthorized("invalid or expired WebSocket ticket".to_string())
+            })?
+        } else if let Some(bearer) = extract_bearer_claims(&headers, &state.tokens)? {
+            bearer.sub
+        } else if let Some(raw_token) = query_token.as_deref().filter(|s| !s.trim().is_empty()) {
+            if state.app_env.is_production() {
+                return Err(RuntimeError::Unauthorized(
+                "query JWT token is disabled in production; use POST /api/pokiwar/v1/auth/ws-ticket"
+                    .to_string(),
+            ));
+            }
+            state.tokens.verify(raw_token.trim())?.sub
+        } else {
+            return Err(RuntimeError::Unauthorized(
+                "missing session credential for PvP WebSocket".to_string(),
+            ));
+        };
+
+    let account = state.store.get_account_by_id(&player_id).await?;
     Ok(ws.on_upgrade(move |socket| {
         handle_socket(socket, state, account.player_id, account.display_name)
     }))

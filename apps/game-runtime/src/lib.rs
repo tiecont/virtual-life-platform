@@ -8,15 +8,23 @@ use std::time::Duration;
 
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
+pub use aetheria_security::transport::PgTlsMode;
 pub use error::RuntimeError;
 pub use features::{
-    auth::seed_dev_accounts,
-    persistence::{InMemoryStore, PokiwarStore, PostgresStore, ReleasedCatalogSnapshot},
+    auth::{WsTicketStore, seed_dev_accounts},
+    persistence::{
+        InMemoryStore, PokiwarStore, PostgresStore, ReleasedCatalogSnapshot,
+        postgres::pool::resolve_max_connections,
+    },
     pvp::manager::PvpConfig,
     runtime::{
         LiveCatalogHandle, RuntimeAppState, build_router,
-        config::{AppEnv, CorsConfig, resolve_dev_seed, resolve_jwt_secret},
-        rate_limit::RateLimitConfig,
+        config::{
+            AppEnv, CorsConfig, TrustedProxies, resolve_database_url, resolve_dev_seed,
+            resolve_jwt_secret,
+        },
+        csprng_u64,
+        rate_limit::{MAX_RATE_LIMIT_BUCKETS, RateLimitConfig},
         security::sanitize_uri_for_log,
     },
 };

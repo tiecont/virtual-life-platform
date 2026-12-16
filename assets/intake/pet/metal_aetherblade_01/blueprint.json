@@ -1,8 +1,8 @@
 {
   "schema_version": "3.3.0",
   "pet": {
-    "id": "metal_ke_kien_tao_01",
-    "name": "Kẻ Kiến Tạo · Dạng 1",
+    "id": "metal_aetherblade_01",
+    "name": "Auronis",
     "element": "metal",
     "tier": "common_1",
     "progression_type": "evolvable",
@@ -23,10 +23,10 @@
     "scale_ratio": 0.78,
     "acquisition": {
       "methods": ["stage_boss_drop", "shard_exchange"],
-      "album_hint": "Thu thập Kẻ Kiến Tạo · Dạng 1 qua ải Chiến Dịch hoặc ghép Mảnh."
+      "album_hint": "Thu thập Auronis qua ải Chiến Dịch hoặc ghép Mảnh."
     },
     "evolution": {
-      "next_pet_id": "metal_ke_kien_tao_02",
+      "next_pet_id": "metal_aetherblade_02",
       "min_level": 10,
       "stone_cost": 25
     },
@@ -89,22 +89,22 @@
   },
   "audio": {
     "attack_normal": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_01/audio/attack_normal.wav",
+      "r2_key": "intake/pet/metal_aetherblade_01/audio/attack_normal.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "hit_voice": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_01/audio/hit_voice.wav",
+      "r2_key": "intake/pet/metal_aetherblade_01/audio/hit_voice.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "faint": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_01/audio/faint.wav",
+      "r2_key": "intake/pet/metal_aetherblade_01/audio/faint.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
     "victory": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_01/audio/victory.wav",
+      "r2_key": "intake/pet/metal_aetherblade_01/audio/victory.wav",
       "sha256": "",
       "updated_at": "2026-12-11T14:10:00Z"
     },
@@ -113,17 +113,17 @@
   },
   "skill_cards": [
     {
-      "id": "metal_ke_kien_tao_01_blade_shift",
-      "name": "Kiếm Mạch Khởi Nguyên",
+      "id": "metal_aetherblade_01_blade_shift",
+      "name": "Aether Blade Shift",
       "type": "active_card",
       "rarity": "common_1",
       "card_art": {
-        "r2_key": "intake/pet/metal_ke_kien_tao_01/cards/metal_ke_kien_tao_01_blade_shift_art.png",
+        "r2_key": "intake/pet/metal_aetherblade_01/cards/metal_aetherblade_01_blade_shift_art.png",
         "sha256": "",
         "updated_at": "2026-12-11T14:10:00Z"
       },
       "sfx": {
-        "r2_key": "intake/pet/metal_ke_kien_tao_01/audio/skill_metal_ke_kien_tao_01_blade_shift.wav",
+        "r2_key": "intake/pet/metal_aetherblade_01/audio/skill_metal_aetherblade_01_blade_shift.wav",
         "sha256": "",
         "updated_at": "2026-12-11T14:10:00Z"
       },

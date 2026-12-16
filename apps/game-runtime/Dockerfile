@@ -27,6 +27,7 @@ LABEL org.opencontainers.image.title="Aetheria Pokiwar game runtime"
 LABEL org.opencontainers.image.revision="${SOURCE_REVISION}"
 COPY --from=build /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libssl.so.3
 COPY --from=build /usr/lib/x86_64-linux-gnu/libcrypto.so.3 /usr/lib/x86_64-linux-gnu/libcrypto.so.3
+COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=build /build/target/release/aetheria-game-runtime /usr/local/bin/aetheria-game-runtime
 COPY --from=build /build/packages/pokiwar-catalog/data /app/packages/pokiwar-catalog/data
 USER 65532:65532

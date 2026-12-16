@@ -394,21 +394,37 @@ export class ServerProgressionClient {
     }
   }
 
-  getWebSocketUrl(): string | null {
-    if (!this.authToken) return null
-    const encoded = encodeURIComponent(this.authToken)
+  private buildWebSocketUrlWithParam(param: 'ticket' | 'token', value: string): string {
+    const encoded = encodeURIComponent(value)
     if (this.baseUrl.startsWith('http://') || this.baseUrl.startsWith('https://')) {
       const u = new URL(this.baseUrl)
       u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:'
       u.pathname = '/ws/pokiwar/v1/pvp'
-      u.search = `token=${encoded}`
+      u.search = `${param}=${encoded}`
       return u.toString()
     }
     if (typeof window !== 'undefined') {
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-      return `${proto}//${window.location.host}/ws/pokiwar/v1/pvp?token=${encoded}`
+      return `${proto}//${window.location.host}/ws/pokiwar/v1/pvp?${param}=${encoded}`
     }
-    return `ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?token=${encoded}`
+    return `ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?${param}=${encoded}`
+  }
+
+  getWebSocketUrl(): string | null {
+    if (!this.authToken) return null
+    return this.buildWebSocketUrlWithParam('token', this.authToken)
+  }
+
+  async issueWsTicket(): Promise<{ ticket: string; expires_in_secs: number }> {
+    return this.requestJson<{ ticket: string; expires_in_secs: number }>('/auth/ws-ticket', {
+      method: 'POST',
+    })
+  }
+
+  async resolveWebSocketUrl(): Promise<string | null> {
+    if (!this.authToken) return null
+    const issued = await this.issueWsTicket()
+    return this.buildWebSocketUrlWithParam('ticket', issued.ticket)
   }
 
   getSavedPlayerId(): string | null {
