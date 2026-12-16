@@ -110,7 +110,7 @@
       "name": "@aetheria/asset-manifest-core",
       "path": "packages/asset-manifest-core",
       "kind": "compiled-package",
-      "build": "tsc -p tsconfig.json",
+      "build": "tsc -p tsconfig.json && node -e \"require('node:fs').copyFileSync('r2.cjs', 'dist/r2.cjs')\"",
       "typecheck": "tsc -p tsconfig.json --noEmit",
       "dependencies": [],
       "configurationDependencies": [],

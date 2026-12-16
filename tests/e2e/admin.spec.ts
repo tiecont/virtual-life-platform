@@ -148,7 +148,7 @@ test('public VI/EN preview separates fantasy content from private operations on 
  await page.getByRole('link',{name:'EN',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('lang','en');
  await expect(page.getByRole('heading',{level:1})).toContainText('is waiting for you');
  await expect(page.locator('audio,video,canvas')).toHaveCount(0);
- expect(await page.locator('figure img').evaluate(image=>(image as HTMLImageElement).naturalWidth)).toBe(836);
+ await expect(page.locator('figure img')).toHaveJSProperty('naturalWidth',836);
  await page.getByText('Is this a game account or a beta place?',{exact:true}).click();await expect(page.getByText('No. Preregistration does not create a game account or guarantee early access or a Windows beta place.',{exact:true})).toBeVisible();
  await expect(page.getByText(/City at a glance|Requests since API start|Database and delivery/)).toHaveCount(0);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

@@ -52,9 +52,6 @@ export async function packageApiRuntime(sourceRoot, destination) {
     if (firstParty) {
       await cp(resolve(source, 'package.json'), resolve(target, 'package.json'));
       await cp(resolve(source, 'dist'), resolve(target, 'dist'), {recursive: true});
-      if (manifest.name === '@aetheria/asset-manifest-core' && manifest.exports?.['./r2.cjs']?.default === './r2.cjs') {
-        await cp(resolve(source, 'r2.cjs'), resolve(target, 'r2.cjs'));
-      }
       await removeTests(resolve(target, 'dist'));
     } else {
       assert(!manifest.name.startsWith('@aetheria/'), 'Unrecognized first-party package');
