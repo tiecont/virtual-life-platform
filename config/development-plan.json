@@ -13360,6 +13360,15 @@
   "pokiwarProgram": {
     "status": "PHASE_3_IN_PROGRESS",
     "updatedAt": "2026-12-16",
+    "combatStudioReview": {
+      "id": "PW-STUDIO",
+      "related": ["PW-CONTROL", "PW-PLAY"],
+      "status": "REVIEW",
+      "acceptance": "Select one Pet, keep Tidecrest fixed across switches and mirror play, rehearse actions, edit timing and effects, and publish a validated PostgreSQL snapshot referencing released R2 media.",
+      "baseRevision": "81fd293d8786fc7eb56ee8ae384bad367d9d2083",
+      "verification": "Local self-review. Headless Admin playback passed for all five released rigs with one fixed target. PostgreSQL draft isolation, revision conflicts, publication and rollback passed on a disposable clone. Verified 17 board and 3 frame files on R2. 82 web, 12 catalog, 48 Rust, 11 API/Admin, 6 pipeline and 17 governance tests passed. Admin and API typechecks, Vite build and repository boundaries passed. See specs/pokiwar/combat-studio.md.",
+      "remaining": "Review PR 121 and CI. 26 catalog entries lack released motion in this set. Qualify production service packaging, operator access, media and balance separately. Production release requires Admin promotion."
+    },
     "localPlayReview": {
       "id": "PW-PLAY",
       "status": "REVIEW",
