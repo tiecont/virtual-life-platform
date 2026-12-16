@@ -1,0 +1,39 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Metal • Aether Silver Bezel",
+  "metadata": {
+    "element": "metal",
+    "role": "card_frame",
+    "slice": 26,
+    "fill": false,
+    "sources": [
+      {
+        "provider": "Gemini Image API (image-generator)",
+        "source": "card_frame_metal_1797419875606.jpg",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "b2402d51e33b0b60d86d2d3b43e8fd51160c97989f375ff6fb237bd1f53d37dc"
+      }
+    ]
+  },
+  "files": [
+    {
+      "r2_key": "intake/ui/card_frame_metal/frame.png",
+      "sha256": "3a052f4324748ea08694eeefb3d74a90c7e7677e31bc253dbe2f0b373218edca",
+      "runtime_path": "frame.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "ui",
+    "current_bundle_version": "v1.0.0-5fbd2460",
+    "last_published_r2_prefix": "bundles/ui/card_frame_metal/v1.0.0-5fbd2460/",
+    "last_published_at": "2026-12-16T11:20:05.036Z"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Fire • Molten Ruby Bezel",
+  "metadata": {
+    "element": "fire",
+    "role": "card_frame",
+    "slice": 26,
+    "fill": false,
+    "sources": [
+      {
+        "provider": "Gemini Image API (image-generator)",
+        "source": "card_frame_fire_1797419866660.jpg",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "6797db2e2d522cb142c3416d22eded07cc2d7e6fab1f4f2e3275bfb5ae372936"
+      }
+    ]
+  },
+  "files": [
+    {
+      "r2_key": "intake/ui/card_frame_fire/frame.png",
+      "sha256": "ef143db9b5f01b44daa43a71d0b947c9f2bf30c3df6d1f8cdaed8dd0c5d180a8",
+      "runtime_path": "frame.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "ui",
+    "current_bundle_version": "v1.0.0-bc4ed370",
+    "last_published_r2_prefix": "bundles/ui/card_frame_fire/v1.0.0-bc4ed370/",
+    "last_published_at": "2026-12-16T11:20:01.149Z"
+  }
+}

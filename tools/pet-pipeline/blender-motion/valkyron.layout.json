@@ -1,0 +1,83 @@
+{
+  "sole": 419,
+  "spine": [266, 232],
+  "tip": [44, 368],
+  "tail_contour": [144, 198, 230, 198, 230, 290, 144, 290],
+  "bones": [
+    {
+      "name": "bladesL",
+      "parent": "spine",
+      "pivot": [204, 198],
+      "depth": 0,
+      "contour": [72, 86, 206, 86, 206, 278, 72, 278],
+      "socket": {
+        "name": "fanL",
+        "point": [106, 92]
+      }
+    },
+    {
+      "name": "bladesR",
+      "parent": "spine",
+      "pivot": [324, 198],
+      "depth": 0,
+      "contour": [320, 86, 454, 86, 454, 284, 320, 284],
+      "socket": {
+        "name": "fanR",
+        "point": [422, 90]
+      }
+    },
+    {
+      "name": "rearLeg",
+      "parent": "spine",
+      "pivot": [288, 288],
+      "depth": 1,
+      "contour": [274, 276, 356, 276, 356, 412, 274, 412]
+    },
+    {
+      "name": "leadLeg",
+      "parent": "spine",
+      "pivot": [246, 288],
+      "depth": 2,
+      "contour": [174, 276, 260, 276, 260, 422, 174, 422]
+    },
+    {
+      "name": "torso",
+      "parent": "spine",
+      "pivot": [266, 232],
+      "depth": 4,
+      "contour": [166, 174, 362, 174, 362, 356, 266, 322, 166, 358]
+    },
+    {
+      "name": "offArm",
+      "parent": "spine",
+      "pivot": [292, 206],
+      "depth": 6,
+      "contour": [284, 188, 356, 188, 356, 264, 284, 264],
+      "socket": {
+        "name": "offhand",
+        "point": [324, 208]
+      }
+    },
+    {
+      "name": "upperArm",
+      "parent": "spine",
+      "pivot": [238, 206],
+      "depth": 7,
+      "contour": [182, 192, 256, 192, 256, 276, 182, 276]
+    },
+    {
+      "name": "wrist",
+      "parent": "upperArm",
+      "pivot": [194, 266],
+      "depth": 8,
+      "contour": [176, 248, 214, 248, 214, 286, 176, 286]
+    },
+    {
+      "name": "blade",
+      "parent": "edgePlane",
+      "pivot": [194, 266],
+      "depth": 9,
+      "contour": [40, 256, 186, 242, 344, 160, 356, 186, 212, 286, 160, 342, 42, 372]
+    }
+  ]
+}

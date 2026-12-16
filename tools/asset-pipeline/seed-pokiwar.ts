@@ -22,7 +22,11 @@ async function main() {
   const local = process.argv.includes('--apply-local');
   const { defaults, board, frames, pets, colors } = recipe;
   const profiles: Record<string, unknown> = {};
-  const assets = new Set(['board/' + board, 'ui/' + frames.earth, ...pets.map((id) => 'pet/' + id)]);
+  const assets = new Set([
+    'board/' + board,
+    ...Object.values(frames).filter((f): f is string => Boolean(f)).map((f) => 'ui/' + f),
+    ...pets.map((id) => 'pet/' + id),
+  ]);
   for (const pet of catalog.pets_file.pets) {
     const path = 'assets/runtime/pet/' + pet.id;
     const rig = pets.includes(pet.id)

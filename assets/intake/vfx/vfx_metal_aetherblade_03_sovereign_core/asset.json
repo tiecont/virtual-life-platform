@@ -1,0 +1,41 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Aetherblade: Aetherion Sovereign Core VFX",
+  "metadata": {
+    "delivery": "sovereign_core",
+    "board_style": "orbital_mandala",
+    "primary_color": "#00E5FF",
+    "secondary_color": "#FFF099",
+    "backdrop_tint": "#051326"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_03_sovereign_core/primary.png",
+      "sha256": "61c1b00e37e316769d2dc0da78e975e4a4f30f943e93a23b1ac6d1e2d5a11eae",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_03_sovereign_core/impact.png",
+      "sha256": "e4864da5f7a965ee67c80980097531d2a0ae405afb717f91ddc8cdc047d69719",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_03_sovereign_core/board_rune.png",
+      "sha256": "b0dc2914ae782417578535ac62acdaaca77686dbcf3fb2e4e3c5dbc68a90047a",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-bc42235a",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_aetherblade_03_sovereign_core/v1.0.0-bc42235a/",
+    "last_published_at": "2026-12-16T11:29:58.346Z"
+  }
+}
