@@ -33,7 +33,7 @@ it('concurrent idempotent retries commit one declaration and a changed payload c
 });
 it('player credentials, anonymous callers, duplicate cookies, Origin and CSRF cannot enter the operator boundary',async()=>{
  const op=await login(),guest=await server.identity.guest({requestId:randomUUID(),displayName:'Owned fixture',avatarKey:'mint'}),body=input();
- expect((await send({...op,cookie:''},body)).statusCode).toBe(401);expect((await send({...op,cookie:'city_operator='+guest.token},body)).statusCode).toBe(403);
+ expect((await send({...op,cookie:''},body)).statusCode).toBe(401);const player=await send({...op,cookie:'city_operator='+guest.token},body);expect(player.statusCode).toBe(401);expect(player.body).toContain('UNAUTHENTICATED');
  expect((await send({...op,cookie:op.cookie+'; '+op.cookie},body)).statusCode).toBe(401);expect((await send({...op,csrf:'0'.repeat(64)},body)).statusCode).toBe(403);
  expect((await server.http.inject({method:'POST',url:'/v1/operator/art-intake',headers:{origin:'https://attacker.invalid',cookie:op.cookie,'x-csrf-token':op.csrf},payload:body})).statusCode).toBe(403);
  expect((await read('city_operator='+guest.token,body.requestId)).statusCode).toBe(401);expect((await pool.query('SELECT 1 FROM operator_art_drafts')).rowCount).toBe(0);

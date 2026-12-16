@@ -69,8 +69,20 @@ it('system observations enforce exact queries, authenticated fresh reads and cac
  expect((await handler(request('revoke-all',{},user.cookie,user.session.csrfToken))).status).toBe(200);expect((await handler(request(path,undefined,user.cookie))).status).toBe(401);
 });
 
-it('system owner-port proxy exposes independent sources under the existing read policy and denies idle-expired authority',async()=>{
+it('system owner-port proxy exposes independent sources and enforces rotating access expiry',async()=>{
  const user=await login(),path='system-state?view=system&range=current';expect((await handler(request(path))).status).toBe(401);for(const invalid of [path+'&query=arbitrary',path.replace('current','1h'),path+'&view=system'])expect((await handler(request(invalid,undefined,user.cookie))).status).toBe(400);
  const expectedMigrationCount=Object.keys(await migrationManifest()).length;
- const response=await handler(request(path,undefined,user.cookie));expect(response.status).toBe(200);const value=await response.json();expect(value).toMatchObject({status:'FRESH',system:{database:{status:'OBSERVED',value:{responding:true}},pool:{status:'OBSERVED'},backlog:{status:'NOT_CONFIGURED'},workerLiveness:'UNKNOWN',versions:{expectedSchemaVersion:1,expectedMigrationCount}}});expect(JSON.stringify(value)).not.toContain(readToken);now+=300001;expect((await handler(request(path,undefined,user.cookie))).status).toBe(200);now+=15*60000+1;expect((await handler(request(path,undefined,user.cookie))).status).toBe(401);
+ const response=await handler(request(path,undefined,user.cookie));expect(response.status).toBe(200);const value=await response.json();expect(value).toMatchObject({status:'FRESH',system:{database:{status:'OBSERVED',value:{responding:true}},pool:{status:'OBSERVED'},backlog:{status:'NOT_CONFIGURED'},workerLiveness:'UNKNOWN',versions:{expectedSchemaVersion:1,expectedMigrationCount}}});expect(JSON.stringify(value)).not.toContain(readToken);now+=300001;expect((await handler(request(path,undefined,user.cookie))).status).toBe(200);now+=15*60000+1;
+ expect((await handler(request(path,undefined,user.cookie))).status).toBe(200);
+ now=Date.parse(user.session.expiresAt)+1;
+ expect((await handler(request(path,undefined,user.cookie))).status).toBe(401);
+});
+
+it('system owner-port proxy denies idle-expired legacy sessions',async()=>{
+ const user=await login(),path='system-state?view=system&range=current';
+ const legacy=await pool.query('UPDATE identity_operator_sessions SET refresh_hash=NULL,refresh_family=NULL,refresh_expires_at=NULL,refresh_used_at=NULL WHERE revoked_at IS NULL');
+ expect(legacy.rowCount).toBe(1);
+ expect((await handler(request(path,undefined,user.cookie))).status).toBe(200);
+ now+=15*60000+1;
+ expect((await handler(request(path,undefined,user.cookie))).status).toBe(401);
 });
