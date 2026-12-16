@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import {
   createContext,
   useCallback,
@@ -39,6 +40,23 @@ export interface AdminSessionContextValue {
 }
 
 const AdminSessionContext = createContext<AdminSessionContextValue | null>(null);
+const STUDIO_REFRESH_WINDOW_MS = 5 * 60_000;
+const STUDIO_REFRESH_INTERVAL_MS = 60_000;
+
+function isLoopback() {
+  return ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+}
+
+async function readOperatorSession(signal: AbortSignal): Promise<OperatorSession | null> {
+  const response = await fetch('/api/admin/session', {
+    cache: 'no-store',
+    credentials: 'same-origin',
+    signal,
+  });
+  if (response.status === 401) return null;
+  if (!response.ok) throw Error('Operator session unavailable.');
+  return OperatorSessionSchema.parse(await response.json());
+}
 
 export function useAdminSession(): AdminSessionContextValue {
   const ctx = useContext(AdminSessionContext);
@@ -55,6 +73,8 @@ export function AdminSessionProvider({
   assetMode: AdminAssetMode;
   children: ReactNode;
 }) {
+  const pathname = usePathname();
+  const isLocalStudio = assetMode === 'local' && pathname === '/admin/pet-studio';
   const [session, setSession] = useState<OperatorSession | null>(null);
   const [checking, setChecking] = useState<boolean>(true);
   const [busy, setBusy] = useState<boolean>(false);
@@ -69,37 +89,70 @@ export function AdminSessionProvider({
   }, []);
 
   useEffect(() => {
+    const keepAlive = isLocalStudio && isLoopback();
     if (
       session &&
       clock &&
-      (clock >= Date.parse(session.idleExpiresAt) || clock >= Date.parse(session.expiresAt))
+      (clock >= Date.parse(session.expiresAt) || (!keepAlive && clock >= Date.parse(session.idleExpiresAt)))
     ) {
       setSession(null);
       setNotice('Your session expired. Sign in again.');
     }
-  }, [clock, session]);
+  }, [clock, isLocalStudio, session]);
 
   useEffect(() => {
-    let active = true;
-    fetch('/api/admin/session', { cache: 'no-store', credentials: 'same-origin' })
-      .then(async (response) => {
-        if (response.status === 401) return null;
-        if (!response.ok) throw Error();
-        return OperatorSessionSchema.parse(await response.json());
-      })
+    const controller = new AbortController();
+    readOperatorSession(controller.signal)
       .then((value) => {
-        if (active) setSession(value);
+        if (!controller.signal.aborted) setSession(value);
       })
       .catch(() => {
-        if (active) setNotice('Sign-in is temporarily unavailable. Please try again.');
+        if (!controller.signal.aborted) setNotice('Sign-in is temporarily unavailable. Please try again.');
       })
       .finally(() => {
-        if (active) setChecking(false);
+        if (!controller.signal.aborted) setChecking(false);
       });
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
   }, []);
+
+  useEffect(() => {
+    if (!session || !isLocalStudio || !isLoopback()) return;
+    const idleExpiry = Date.parse(session.idleExpiresAt);
+    // The idle window cannot extend beyond the absolute lifetime.
+    if (idleExpiry >= Date.parse(session.expiresAt)) return;
+
+    // The operator can be working in Flow while this local tab is in the background.
+    // The server still enforces absolute expiry, revocation, and fresh MFA for protected writes.
+    const controller = new AbortController();
+    let nextAttempt = idleExpiry - STUDIO_REFRESH_WINDOW_MS;
+    let pending = false;
+
+    async function renew() {
+      const now = Date.now();
+      if (pending || now < nextAttempt) return;
+      pending = true;
+      nextAttempt = now + STUDIO_REFRESH_INTERVAL_MS;
+      try {
+        const current = await readOperatorSession(controller.signal);
+        if (controller.signal.aborted) return;
+        setSession((previous) => (previous === session ? current : previous));
+        if (!current) setNotice('Your session expired. Sign in again.');
+      } catch {
+        // Preserve the draft during a transient failure. Retrying never replays a write.
+      } finally {
+        pending = false;
+      }
+    }
+
+    const timer = setInterval(renew, STUDIO_REFRESH_INTERVAL_MS);
+    document.addEventListener('visibilitychange', renew);
+    void renew();
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', renew);
+    };
+  }, [isLocalStudio, session]);
 
   const request = useCallback(
     async <T = unknown,>(action: string, body?: unknown, signal?: AbortSignal): Promise<T> => {
