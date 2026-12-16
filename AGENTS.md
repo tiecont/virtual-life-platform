@@ -1,12 +1,12 @@
 # Repository Instructions
 
-## Pokiwar 5-Phase Active Direction (2026-12-09)
+## Pokiwar 5-Phase Active Direction (2026-12-16)
 
-- **Current Phase:** Phase 0, Phase 1, and Phase 2 are complete (15 Pets balanced at 0 balance flags, `pokiwar-combat-core`, `pokiwar-combat-wasm`, `pokiwar-balance-sim`, and `apps/pokiwar-web`). Active implementation is now in **Phase 3 (PvE & Progression)**.
-- **Active Pokiwar modules:** `specs/pokiwar`, `packages/pokiwar-catalog`, `crates/pokiwar-combat-core`, `crates/pokiwar-combat-wasm`, `crates/pokiwar-balance-sim`, `apps/pokiwar-web`, and upcoming `crates/pokiwar-progression`.
-- **Frozen legacy modules (do not expand):** `packages/*-world`, `apps/portal-web`, `apps/admin-web`, `apps/mobile`, `apps/unity-client`, `arena8-coop-pve`.
-- **Active Game Assets & Pet Studio modules (SOP v3.3 — Open Combinatorial Fantasy System):** `docs/workflows/ADD_PET_SOP.md`, `packages/asset-manifest-core`, `packages/pet-prompt-compiler`, `tools/asset-pipeline`, `tools/pet-pipeline`, `apps/admin-web` (`/admin/assets`, `/admin/pet-studio`, `/api/admin/pet-studio/deconstruct-reference`), and the Universal Asset Release Control Tower in `apps/platform-api` (`/api/admin/releases/*`, `/api/catalog/manifest`).
-- **Standard commands:** `pnpm play:pokiwar`, `pnpm --filter pokiwar-catalog validate`, `cargo run --release -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026`.
+- **Current Phase:** Phases 0–4 (**Pokiwar Full MVP**) are complete on `main` (`PR #118–#127`): **35 Pets** balanced at **0 Balance Flags** across 3,780 matches (10 × 3-form evolutionary lines + 5 `fixed_legendary` Bosses), 25 Ultimate Cards, 5 Regions / 30 PvE Stages, 16 Quests, World Boss Raid, 35-Pet Codex, unified authoritative `apps/game-runtime` (PostgreSQL + `1v1`/`3v3`/`5v5` PvP WebSocket + Replay Viewer; `crates/pokiwar-server` removed), `apps/pokiwar-web` (`?studio-preview` + full Hub), R18 Combat Studio (`/admin/pokiwar`), Flow Asset Library, Pet Studio Original Library, and 86 published runtime asset manifests (`2.9%` wing quota). Active work is now **Phase 5 (Pre-Production Security Hardening, SOP #14 Card Frame & Board/UI Release, Wave 3 Fantasy Intake & Stage-2 Promotion)**; Social Worlds remain frozen per owner charter.
+- **Active Pokiwar modules:** `specs/pokiwar`, `packages/pokiwar-catalog`, `crates/pokiwar-combat-core`, `crates/pokiwar-combat-wasm`, `crates/pokiwar-progression`, `crates/pokiwar-balance-sim`, `crates/aetheria-pet-arena`, `crates/aetheria-security`, `apps/game-runtime`, and `apps/pokiwar-web`.
+- **Frozen legacy modules (do not expand):** `packages/*-world`, `apps/portal-web`, `apps/mobile`, `apps/unity-client`, `arena8-coop-pve`.
+- **Active Game Assets & Pet Studio modules (SOP v3.3 — Open Combinatorial Fantasy System):** `docs/workflows/ADD_PET_SOP.md`, `packages/asset-manifest-core`, `packages/pet-prompt-compiler`, `packages/pet-layer-rig`, `tools/asset-pipeline`, `tools/pet-pipeline`, `apps/admin-web` (`/admin/assets`, `/admin/assets/flow-library`, `/admin/pet-studio`, `/admin/pokiwar`, `/api/admin/pet-studio/deconstruct-reference`, `/api/admin/pet-studio/original/*`), and the Universal Asset Release Control Tower + Pokiwar Snapshot API in `apps/platform-api` (`/api/admin/releases/*`, `/api/catalog/manifest`, `/api/admin/pokiwar`, `/api/catalog/pokiwar`).
+- **Standard commands:** `pnpm play:pokiwar`, `docker compose -f infra/compose/pokiwar.yml up -d --build`, `pnpm --filter pokiwar-catalog validate`, `cargo run --release --locked -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026`.
 
 ## SOP v3.3: 14 Điều Luật Cứng & Quy Chuẩn Open Combinatorial cho Game Assets & Pet Studio (2026-12-09)
 

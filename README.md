@@ -7,15 +7,16 @@ and existing room authority. New gameplay routes are default-off.
 
 [Production roadmap and complete campaign scope](specs/acceptance/production-roadmap.md)
 
-## Pokiwar 5-Phase Roadmap (Active Direction)
+## Pokiwar 5-Phase Roadmap (Active Direction — Updated 2026-12-16)
 
-- **Status:** Phase 0, Phase 1 (Golden Vertical Slice), and Phase 2 (15 Pets balanced with 0 balance flags, shared Walker/Flyer rigs, 5-element VFX, WASM bridge, `apps/pokiwar-web`, `crates/pokiwar-balance-sim`) are completed. Now entering **Phase 3 (PvE & Progression)**.
-- **Active modules:** `specs/pokiwar`, `packages/pokiwar-catalog`, `crates/pokiwar-combat-core`, `crates/pokiwar-combat-wasm`, `crates/pokiwar-balance-sim`, `apps/pokiwar-web`, and upcoming `crates/pokiwar-progression`.
-- **Frozen legacy modules:** `packages/*-world`, `apps/portal-web`, `apps/admin-web`, `apps/mobile`, `apps/unity-client`, `arena8-coop-pve` (retained in workspace; outside the active Pokiwar delivery path).
+- **Status:** Phases 0–4 (**Pokiwar Full MVP**) are completed and merged on `main` (`PR #118–#127`): **35 Pets** (10 three-form evolutionary lines `basic → s → mega` + 5 `fixed_legendary` Bosses, **0 Balance Flags** across 3,780 round-robin matches), **25 Ultimate Cards**, **5 Regions / 30 PvE Stages**, **16 Quests**, **World Boss Raid** (12,000 HP, Golden Hour 1.5×, Leaderboard), **35-Pet Codex**, unified authoritative **`apps/game-runtime`** (PostgreSQL + live WebSocket **`1v1` / `3v3` / `5v5` PvP** + Seasons + **Replay Viewer**), **R18 Combat Studio** (`/admin/pokiwar` & `?studio-preview`), **Flow Asset Library**, **Pet Studio Original Library**, and **86 published runtime asset manifests** (`2.9%` wing quota). Now entering **Phase 5 (Pre-Production Security Hardening, SOP #14 Card Frame & Board/UI Release, Wave 3 Asset Intake & Stage-2 Promotion)**.
+- **Active modules:** `specs/pokiwar`, `packages/pokiwar-catalog`, `packages/asset-manifest-core`, `packages/pet-prompt-compiler`, `packages/pet-layer-rig`, `crates/pokiwar-combat-core`, `crates/pokiwar-combat-wasm`, `crates/pokiwar-progression`, `crates/pokiwar-balance-sim`, `crates/aetheria-pet-arena`, `crates/aetheria-security`, `apps/game-runtime`, `apps/pokiwar-web`, `apps/admin-web` (`/admin/pokiwar`, `/admin/pet-studio`, `/admin/assets`, `/admin/assets/flow-library`), `apps/platform-api` (`/api/admin/pokiwar`, `/api/catalog/pokiwar`, `/api/admin/releases/*`, `/api/catalog/manifest`), `tools/asset-pipeline`, `tools/pet-pipeline`.
+- **Frozen legacy modules:** `packages/*-world`, `apps/portal-web`, `apps/mobile`, `apps/unity-client`, `arena8-coop-pve` (retained in workspace; outside the active Pokiwar delivery path).
 - **Standard Pokiwar commands:**
   - `pnpm play:pokiwar` — Launch the desktop browser Pokiwar playable client (`apps/pokiwar-web`)
-  - `pnpm --filter pokiwar-catalog validate` — Validate the 15-Pet catalog, cards, loadouts, and progression/campaign data
-  - `cargo run --release -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026` — Run deterministic AI-vs-AI round-robin balance simulation
+  - `docker compose -f infra/compose/pokiwar.yml up -d --build` — Boot the full local Pokiwar stack (PostgreSQL + `apps/game-runtime` + `apps/pokiwar-web`)
+  - `pnpm --filter pokiwar-catalog validate` — Validate the 35-Pet catalog, 25 cards, loadouts, and 5-region / 30-stage campaign & progression data
+  - `cargo run --release --locked -p pokiwar-balance-sim -- --tier all --games-per-pair 20 --seed 2026` — Run deterministic AI-vs-AI round-robin balance simulation (3,780 matches)
 
 ## Development
 
