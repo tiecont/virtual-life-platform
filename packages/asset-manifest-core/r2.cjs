@@ -1,8 +1,8 @@
 /* global module, process, URL, Buffer, clearTimeout, setTimeout */
-const assert = module.require('node:assert/strict');
-const { createHash, createHmac } = module.require('node:crypto');
-const https = module.require('node:https');
-const { URLSearchParams } = module.require('node:url');
+const assert = process.getBuiltinModule('node:assert/strict');
+const { createHash, createHmac } = process.getBuiltinModule('node:crypto');
+const https = process.getBuiltinModule('node:https');
+const { URLSearchParams } = process.getBuiltinModule('node:url');
 
 const SAFE_KEY_RE = /^(?:intake|bundles)\/[A-Za-z0-9._/-]+$/;
 
