@@ -12,11 +12,11 @@ Các tệp ảnh trong bảng nằm trong thư mục Aetheria trên máy. Sau kh
 
 Ảnh đầu vào cho Dạng 1 và Dạng 3 nằm trong [gallery nội bộ](../../local-gallery/pet-nu/images/anh-00001.jpg). Dạng 2 dùng trực tiếp hai ảnh Flow của Dạng 1 và Dạng 3 làm mẫu. Prompt Dạng 2 xác định mốc hình thể ở giữa, có khả năng chiến đấu và giữ Dạng 3 là đỉnh sức mạnh thị giác.
 
-Trạng thái Pet Studio **Đã duyệt concept (2026-12-11) · Đã build runtime local** (chưa Publish R2, chưa Release Production):
+Trạng thái Pet Studio **Đã duyệt concept (2026-12-11) · Intake draft (`metal_aetherblade_01..03`: Auronis / Valkyron / Aetherion)** (chưa Clean Pass cuối, chưa Layer Rig, chưa Publish R2, chưa Release Production):
 
-- `metal_ke_kien_tao_01`: [blueprint.json](../../../../assets/intake/pet/metal_ke_kien_tao_01/blueprint.json) — BiRefNet tách sạch nền lưới và vòng sáng sàn (384×512 RGBA, 63.72% alpha=0, 20 trận `pokiwar-balance-sim` 0 crash).
-- `metal_ke_kien_tao_02`: [blueprint.json](../../../../assets/intake/pet/metal_ke_kien_tao_02/blueprint.json) — BiRefNet tách sạch nền và vòng sáng sàn, giữ nét 6 phi kiếm và màn hình hologram (512×384 RGBA, 74.15% alpha=0, 20 trận `pokiwar-balance-sim` 0 crash).
-- `metal_ke_kien_tao_03`: [blueprint.json](../../../../assets/intake/pet/metal_ke_kien_tao_03/blueprint.json) — BiRefNet tách sạch nền lưới và vòng sáng ngoài, còn đĩa sáng nhỏ ngay dưới chân ngai trong lòng bệ ngồi (512×384 RGBA, 56.55% alpha=0, 20 trận `pokiwar-balance-sim` 0 crash).
+- `metal_aetherblade_01` (**Auronis**): [blueprint.json](../../../../assets/intake/pet/metal_aetherblade_01/blueprint.json) — BiRefNet tách sạch nền lưới và vòng sáng sàn (384×512 RGBA, 63.72% alpha=0, 20 trận `pokiwar-balance-sim` 0 crash).
+- `metal_aetherblade_02` (**Valkyron**): [blueprint.json](../../../../assets/intake/pet/metal_aetherblade_02/blueprint.json) — BiRefNet tách sạch nền và vòng sáng sàn, giữ nét 6 phi kiếm và màn hình hologram (512×384 RGBA, 74.15% alpha=0, 20 trận `pokiwar-balance-sim` 0 crash).
+- `metal_aetherblade_03` (**Aetherion**): [blueprint.json](../../../../assets/intake/pet/metal_aetherblade_03/blueprint.json) — BiRefNet tách sạch nền lưới và vòng sáng ngoài, còn đĩa sáng nhỏ ngay dưới chân ngai trong lòng bệ ngồi (512×384 RGBA, 56.55% alpha=0, 20 trận `pokiwar-balance-sim` 0 crash).
 
 Lưu ý: vẫn cần bước Clean Pass nền trống (nếu muốn loại bỏ hoàn toàn đĩa sáng dưới bệ Dạng 3) và kiểm tra quyền/IP trước khi Publish hoặc Release Production.
 

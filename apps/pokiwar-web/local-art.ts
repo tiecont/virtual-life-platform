@@ -8,7 +8,7 @@ import petsFile from '../../packages/pokiwar-catalog/data/pets.json' with { type
 const families = {
   hac_viem_line: { runtime: 'fire_hac_viem_dao', concept: '0484' },
   thach_long_line: { runtime: 'earth_thach_long', concept: '0368' },
-  ferro_line: { runtime: 'metal_ke_kien_tao' },
+  ferro_line: { runtime: 'metal_aetherblade' },
   sylva_line: { concept: '1954', facing: 'right', hashes: [
     '6bbe5b76a71af66acceaf04d5b9ab8372b8ebb3058daca5f02b650161e19bbab',
     '041ded622be414915db35d453ed64e2e7ec8e7bdc72fc958cbf6eb96df10708b',
