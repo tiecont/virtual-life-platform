@@ -13359,7 +13359,17 @@
   ],
   "pokiwarProgram": {
     "status": "PHASE_3_IN_PROGRESS",
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-16",
+    "localPlayReview": {
+      "id": "PW-PLAY",
+      "status": "REVIEW",
+      "acceptance": "Play a complete 1v1 duel with approved Pet art, switch either side in the collection and confirm PvE rewards and stage unlocks.",
+      "baseRevision": "7e55056c0fe3709a6cee61f25c8b77d9b8133adf",
+      "webSourceSha256": "ad7d66485ace21b42dc31f5aed9144948be35918fcd11ae17a7aeeaa2dc35bb6",
+      "verification": "R18 local self-review. Owner sheet with two ImageGen edits, six untouched crops, five checked icons for board, tally and key. Seed 441 matched R17 (3356885935868304920). 31 refills, 39 clusters, 24 hits and 9 links across 5 combos. Web build, 82 web tests, 5 image tests and 4 binary hygiene tests passed. Existing platform Redis import fails repository boundaries. Owner noted progress in mid-battle play. Full visual approval remains open. Verified evidence SHA-256 5e0a382e03405a869cc727aab455c83070f9512087939a759058bfffbeafd27a. See specs/pokiwar/combat-presentation.md. Cadence alone passed R13 despite 34-69 idle frames per link. Link check detected R13 and passed R16 and R18. Documentation review SHA-256 238410b875a0826e0a66453d9c26693f24c86913a708abef9ece836c70726d7a.",
+      "videoSha256": "fd497ffc271f46ac8fe5b4b1c30f946ddb117a3a95a4de7295ba3d053a40d11b",
+      "remaining": "Owner review of motion and the #1021 rendition. Four balance warnings outside S across 1660 matches. Live Admin, media qualification, CI and publication remain open. Existing platform-api Redis import fails the repository boundary check."
+    },
     "phases": {
       "phase0": "COMPLETED",
       "phase1": "COMPLETED",

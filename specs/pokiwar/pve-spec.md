@@ -27,9 +27,9 @@ Mỗi khu vực gồm **5 ải Pet** đại diện đủ 5 hệ Ngũ Hành và *
 
 | Khu vực | ID | Thứ tự | Chủ đề & Bậc Pet | Số ải | Boss cuối khu vực |
 |---|---|---|---|---|---|
-| **Khu vực 1: Đảo Ngũ Hành Khởi Nguyên** | `region_1` | 1 | 5 Pet bậc `basic` | 5 Pet + 1 Boss | `pyremane` (Viêm Vương Sư, Lv 12) |
-| **Khu vực 2: Thung Lũng Huyền Tinh** | `region_2` | 2 | 5 Pet bậc `s` | 5 Pet + 1 Boss | `abysslume` (Huyền Hải Long Thần, Lv 22) |
-| **Khu vực 3: Đỉnh Thần Vực Ngũ Hành** | `region_3` | 3 | 5 Pet bậc `mega` | 5 Pet + 1 Boss | `solpyreon` (Thái Dương Hỏa Đế, Lv 30) |
+| **Khu vực 1: Đảo Ngũ Hành Khởi Nguyên** | `region_1` | 1 | 5 Pet bậc `basic` | 5 Pet + 1 Boss | `pyremane` (Pyremane, Lv 12) |
+| **Khu vực 2: Thung Lũng Huyền Tinh** | `region_2` | 2 | 5 Pet bậc `s` | 5 Pet + 1 Boss | `abysslume` (Abysslume, Lv 22) |
+| **Khu vực 3: Đỉnh Thần Vực Ngũ Hành** | `region_3` | 3 | 5 Pet bậc `mega` | 5 Pet + 1 Boss | `solpyreon` (Solpyreon, Lv 30) |
 
 ### Quy ước `required_wins` & Phần thưởng mỗi trận (`per_win_rewards`)
 - **Ải Pet Khu vực 1 (`r1_s1` → `r1_s5`)**: `required_wins = 3`, thưởng mỗi trận gồm `beri` (120–160), `exp` (45–65), `element_stones` (2–3 viên đúng hệ ải), `spirit_essence` (1–2), `capture_orbs.tier1` (1).
@@ -51,13 +51,16 @@ Mỗi khu vực gồm **5 ải Pet** đại diện đủ 5 hệ Ngũ Hành và *
     - Mỗi cấp tăng thêm `+25‰` HP/ATK/DEF (`+725‰` tại Lv 30) và `+10‰` Speed (`+290‰` tại Lv 30).
     - Phép tính trong engine luôn dùng số nguyên: `effective_stat = base_stat + (base_stat * bonus_pm) / 1000`.
 
-### 3.2. Công thức Tiến hóa (`basic → s → mega`)
+### 3.2. Tiến hóa Pet thường trong cùng một bậc
+
+Pet khởi đầu và Pet thường nhận qua Tinh cầu đều thuộc dạng 1. Pet từ S trở lên có một ngoại hình cố định, khóa mảnh riêng và tuyệt kỹ riêng. Các Pet này không tham gia công thức tiến hóa.
+
 Tiến hóa giữ nguyên dòng tiến hóa (`evolution_line`) và cấp độ hiện tại của Pet, nâng cấp `pet_id` theo `evolves_from` trong `pets.json`:
 
 | Bước tiến hóa | Cấp tối thiểu | Đá Ngũ Hành (đúng hệ) | Linh Thể | Hồn Hộ Vệ | Mảnh Pet (dòng tiến hóa) | Beri |
 |---|---|---|---|---|---|---|
-| `basic → s` | Lv 10 | 25 | 10 | 3 | 15 | 2,500 |
-| `s → mega` | Lv 20 | 60 | 30 | 12 | 35 | 10,000 |
+| Dạng 1 → 2 | Lv 10 | 25 | 10 | 3 | 15 | 2,500 |
+| Dạng 2 → 3 | Lv 20 | 60 | 30 | 12 | 35 | 10,000 |
 
 ### 3.3. Quy đổi Pet trùng → Mảnh Pet (`duplicate_shard_conversion`)
 Khi nhận được Pet đã có sẵn (từ `milestone_pet_id` hoặc mở Tinh cầu):

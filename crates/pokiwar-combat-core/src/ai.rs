@@ -24,7 +24,7 @@ pub fn choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatActi
                 };
             }
         }
-        if let Some(rage_skill) = config.rage_skill_for(actor)
+        if !config.auto_rage && let Some(rage_skill) = config.rage_skill_for(actor)
             && check_rage_skill(state, rage_skill).is_ok()
             && effect_is_useful(
                 state,

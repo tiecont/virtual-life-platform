@@ -11,17 +11,9 @@ use pokiwar_combat_core::{
 };
 use serde::{Deserialize, Serialize};
 
-const EXPECTED_PET_COUNT: usize = 15;
-const EXPECTED_PETS_PER_ELEMENT: usize = 3;
+const EXPECTED_PET_COUNT: usize = 31;
 const EXPECTED_ULTIMATE_CARD_COUNT: usize = 10;
 const PHASE1_PET_IDS: [&str; 2] = ["pyreclaw", "tidelume"];
-const ALL_ELEMENTS: [Element; 5] = [
-    Element::Metal,
-    Element::Wood,
-    Element::Water,
-    Element::Fire,
-    Element::Earth,
-];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -57,6 +49,9 @@ pub struct PetCatalogEntry {
     pub element: Element,
     pub tier: PetTier,
     pub evolution_line: String,
+    pub form: Option<u8>,
+    pub rank: String,
+    pub progression_type: String,
     pub evolves_from: Option<String>,
     pub rig_archetype: RigArchetype,
     pub vfx_profile: String,
@@ -96,6 +91,7 @@ pub struct PetsFile {
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct CardCatalogEntry {
+    pub owner_pet_id: String,
     pub id: String,
     pub name: String,
     pub element: Option<Element>,
@@ -111,6 +107,7 @@ impl CardCatalogEntry {
     pub fn to_loadout_card(&self) -> LoadoutCard {
         LoadoutCard {
             id: self.id.clone(),
+            owner_pet_id: Some(self.owner_pet_id.clone()),
             name: self.name.clone(),
             cost: self.cost,
             cooldown: self.cooldown,
@@ -322,96 +319,23 @@ impl Catalog {
             }
         }
 
-        let mut line_to_element = HashMap::new();
-        for element in ALL_ELEMENTS {
-            let in_element: Vec<&PetCatalogEntry> = pets_file
+        pokiwar_combat_core::lineage::validate_lineages(
+            pets_file
                 .pets
                 .iter()
-                .filter(|pet| pet.element == element)
-                .collect();
-            if in_element.len() != EXPECTED_PETS_PER_ELEMENT {
-                errors.push(format!(
-                    "element {element:?} must have {EXPECTED_PETS_PER_ELEMENT} pets, got {}",
-                    in_element.len()
-                ));
-                continue;
-            }
-            let lines: HashSet<&str> = in_element
-                .iter()
-                .map(|pet| pet.evolution_line.as_str())
-                .collect();
-            if lines.len() != 1 {
-                errors.push(format!(
-                    "element {element:?} must share 1 evolution_line, got {}",
-                    lines.len()
-                ));
-                continue;
-            }
-            let line = *lines.iter().next().expect("checked len == 1");
-            if line_to_element.insert(line.to_string(), element).is_some() {
-                errors.push(format!(
-                    "evolution line \"{line}\" is shared across multiple elements"
-                ));
-            }
-
-            let by_tier = |tier: PetTier| -> Option<&PetCatalogEntry> {
-                let matches: Vec<&PetCatalogEntry> = in_element
-                    .iter()
-                    .copied()
-                    .filter(|pet| pet.tier == tier)
-                    .collect();
-                (matches.len() == 1).then(|| matches[0])
-            };
-
-            let (Some(basic), Some(stage_s), Some(mega)) = (
-                by_tier(PetTier::Basic),
-                by_tier(PetTier::S),
-                by_tier(PetTier::Mega),
-            ) else {
-                errors.push(format!(
-                    "element {element:?} must contain one pet each of basic, s, and mega"
-                ));
-                continue;
-            };
-
-            if basic.evolves_from.is_some() {
-                errors.push(format!(
-                    "basic pet \"{}\" must have evolves_from = null",
-                    basic.id
-                ));
-            }
-            if stage_s.evolves_from.as_deref() != Some(basic.id.as_str()) {
-                errors.push(format!(
-                    "s pet \"{}\" must evolve from \"{}\"",
-                    stage_s.id, basic.id
-                ));
-            }
-            if mega.evolves_from.as_deref() != Some(stage_s.id.as_str()) {
-                errors.push(format!(
-                    "mega pet \"{}\" must evolve from \"{}\"",
-                    mega.id, stage_s.id
-                ));
-            }
-
-            for (label, a, b, c) in [
-                ("max_hp", basic.max_hp, stage_s.max_hp, mega.max_hp),
-                ("atk", basic.atk, stage_s.atk, mega.atk),
-                ("def", basic.def, stage_s.def, mega.def),
-                ("speed", basic.speed, stage_s.speed, mega.speed),
-                (
-                    "max_shield",
-                    basic.max_shield,
-                    stage_s.max_shield,
-                    mega.max_shield,
-                ),
-            ] {
-                if !(a < b && b < c) {
-                    errors.push(format!(
-                        "stat \"{label}\" must strictly increase across \"{line}\" ({a}, {b}, {c})"
-                    ));
-                }
-            }
-        }
+                .map(|p| pokiwar_combat_core::lineage::Lineage {
+                    id: &p.id,
+                    line: &p.evolution_line,
+                    element: p.element,
+                    tier: p.tier.as_str(),
+                    rank: &p.rank,
+                    form: p.form,
+                    progression: &p.progression_type,
+                    parent: p.evolves_from.as_deref(),
+                    stats: [p.max_hp, p.atk, p.def, p.speed, p.max_shield],
+                }),
+            &mut errors,
+        );
 
         let mut loadouts_by_pet = HashMap::new();
         let mut seen_ultimates = HashSet::new();
@@ -486,6 +410,12 @@ impl Catalog {
                         match cards_by_id.get(card_id) {
                             Some(&c_idx) => {
                                 let card = &cards_file.cards[c_idx];
+                                if card.owner_pet_id != pet.id {
+                                    errors.push(format!(
+                                        "ultimate '{card_id}' owner mismatch for {}",
+                                        pet.id
+                                    ));
+                                }
                                 if card.pet_tier != tier {
                                     errors.push(format!(
                                         "card \"{card_id}\" pet_tier mismatch with pet \"{}\"",
@@ -608,6 +538,7 @@ impl Catalog {
             self.ultimate_card_for_pet(player_pet_id)?,
             self.ultimate_card_for_pet(opponent_pet_id)?,
         ]);
+        config.auto_rage = true;
         config.side_rage_skills = Some([
             Some(self.rage_skill_for_pet(player_pet_id)?),
             Some(self.rage_skill_for_pet(opponent_pet_id)?),

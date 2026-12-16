@@ -1,0 +1,187 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_hac_viem_dao_02",
+    "name": "Enjinmaru",
+    "element": "fire",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_2",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Chiến binh giáp hắc kim sắc bén mắt ruby đỏ rực, giáp má lưỡi đao bạc, đuôi gai cong, tay cầm cự đao trăng khuyết đen bạc viền huyết diễm"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "evolution",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa từ Kuroba hoặc thu thập mảnh tại Đấu Trường Hỏa."
+    },
+    "evolution": {
+      "next_pet_id": "fire_hac_viem_dao_03",
+      "min_level": 25,
+      "stone_cost": 50
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1450,
+      "atk": 76,
+      "def": 39,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "segmentation_engine": "birefnet",
+    "native_facing": "left",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_hac_viem_dao_02/concept_raw.jpg",
+      "sha256": "666a3800630a7fad6100b6763dea0e7f892de09f513fe3810d2e91e7b8489014",
+      "updated_at": "2026-12-13T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_hac_viem_dao_02/core_body_raw.png",
+      "sha256": "4baaed4215bcf284054067547bb5a32fc5108fa549a3051a92eee30c77956ba3",
+      "updated_at": "2026-12-13T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_02/back_aura_raw.png",
+        "sha256": "089c5f29efd90e9722590feb05ade3c710357ae231e342fdb6e5e799a6cc7167",
+        "updated_at": "2026-12-13T15:30:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 14
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_02/rig/fbd737a215ec68f150f353641c226fc2f3c4910913ecde839f9da4745a4cd84e/pet-rig.json",
+        "sha256": "fbd737a215ec68f150f353641c226fc2f3c4910913ecde839f9da4745a4cd84e"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_02/rig/b5921cf2463f55a80bb215b42e0c02ecb9ea50228909fee9fca598b8fc7c184d/parts/back_aura.png",
+          "sha256": "b5921cf2463f55a80bb215b42e0c02ecb9ea50228909fee9fca598b8fc7c184d"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_02/rig/cd45cb72dcce137b2d4222f9ccec44c551d2cfc8dde62993c190f22a659be61c/parts/tail.png",
+          "sha256": "cd45cb72dcce137b2d4222f9ccec44c551d2cfc8dde62993c190f22a659be61c"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_02/rig/ebfc6226b8c3a68ebe6dc511e81264da14cc429153321044aa1f3b5ead0c8171/parts/body.png",
+          "sha256": "ebfc6226b8c3a68ebe6dc511e81264da14cc429153321044aa1f3b5ead0c8171"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_02/rig/6f3207434190a771a59d72e0117a554f253f50ad3f0007c88651793eacd29e14/parts/head.png",
+          "sha256": "6f3207434190a771a59d72e0117a554f253f50ad3f0007c88651793eacd29e14"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_02/rig/37ed7eeee334981f02d47d005c0b912cc6f95756dadb849fe89137768ea85be6/parts/eyes_closed.png",
+          "sha256": "37ed7eeee334981f02d47d005c0b912cc6f95756dadb849fe89137768ea85be6"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_02/rig/17a45abaa5e0d74a120d1c29755cc09c7ecf6ebcd5abfeb129036d95e63aafd9/parts/front_fx.png",
+          "sha256": "17a45abaa5e0d74a120d1c29755cc09c7ecf6ebcd5abfeb129036d95e63aafd9"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_hac_viem_02_crescent_rend"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_hac_viem_02_crescent_rend",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF4F38",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "obsidian_crescent_rend",
+      "name": "Huyết Viêm Đoạt Nhận",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_02/cards/obsidian_crescent_rend_art.png",
+        "sha256": "b960b4c051f8c28c7d66bd259ae4d8b210a741645462d6c5334f26e0afaac8e0",
+        "updated_at": "2026-12-13T15:30:00Z"
+      },
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Lao nhanh vung cự đao trăng khuyết đen đỏ chém xé không gian và gây Thiêu Đốt 35‰ trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 600
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.48",
+          "vfx": "vfx_hac_viem_02_crescent_rend",
+          "hit_stop_ms": 100,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_hac_viem_02_crescent_rend",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.1-d606598d",
+    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_02/v1.0.1-d606598d/",
+    "last_published_at": "2026-12-14T03:40:34.269Z"
+  }
+}

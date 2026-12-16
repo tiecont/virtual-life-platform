@@ -1,3 +1,4 @@
+import type { EventOf } from './wire'
 import defaults from '../../../../specs/pokiwar/animation-timing.json'
 
 export type Timing = typeof defaults
@@ -6,7 +7,15 @@ export const freshTiming = (): Timing => structuredClone(defaults)
 export const SPEEDS = defaults.playback.speed_presets
 export const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
+type Strike = EventOf<'pet_action_started'>['action_kind']
+export interface ChainBeat {
+  previous?: Strike
+  next?: Strike
+  index: number
+}
+
 export interface Playback {
+  chain?: ChainBeat
   settings: Timing
   ms(duration: number): number
   hitStop(duration: number): number

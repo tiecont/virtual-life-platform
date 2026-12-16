@@ -1,0 +1,87 @@
+{
+  "id": "crystal-v1",
+  "inputs": [
+    {
+      "source": "Owner upload codex-clipboard-89150368-0867-41a0-a293-6db944328f8f.png",
+      "width": 396,
+      "height": 396,
+      "sha256": "bb382538dcf30a586b7d6fcab54ebf9b7506ab5059109cfc57e29f87464d9367"
+    },
+    {
+      "source": "OpenAI ImageGen edit",
+      "job": "exec-7b90b57f-4ea2-4972-8930-4ae0b10f3e0e",
+      "width": 1774,
+      "height": 887,
+      "sha256": "f72ae1338fc7542890d25b3b495c5c8dc5e790609ff044ff042fe0c2c25e8107"
+    }
+  ],
+  "crops": {
+    "sword": [
+      1,
+      142,
+      85,
+      728,
+      720
+    ],
+    "mana": [
+      0,
+      134,
+      2,
+      128,
+      128
+    ],
+    "rage": [
+      0,
+      266,
+      2,
+      128,
+      128
+    ],
+    "heart": [
+      0,
+      2,
+      134,
+      128,
+      128
+    ],
+    "shield": [
+      1,
+      896,
+      85,
+      728,
+      720
+    ],
+    "paw": [
+      0,
+      266,
+      134,
+      128,
+      128
+    ],
+    "frost": [
+      0,
+      134,
+      266,
+      128,
+      128
+    ],
+    "elemental": [
+      0,
+      266,
+      266,
+      128,
+      128
+    ]
+  },
+  "outputHashes": {
+    "sword.png": "f0fc1fe5400af2d1ef08042f3b459f3edd9563fb0c2f568d543244796d6bf2fd",
+    "mana.png": "c8677d3f12855568d286420ef4f387f506c1367ec05a37fc0fc050919163ee3a",
+    "rage.png": "e1c32d75fb01646eb86a6b1dc62f323c39f2bc378b90df9515a5f10aa4ef0e68",
+    "heart.png": "c6a0e50ec73fa24f71ebcd6766ed58acce6d549217a57bb63acd89a866ab403f",
+    "shield.png": "83f4769d46ed5fb01f1c3bd758dc8e4f3f1a2e72e64fe78fcf5fd6b7280689a4",
+    "paw.png": "124629566104527fc4b7c77458cf58a03c969c0bf83d104236752e3cd982a2cc",
+    "frost.png": "90cca23c42e98e127f6f029b7e99899de506c9bfadd6451ca6ace355c435a68e",
+    "elemental.png": "4fb044dbf43a28bf279ec28f83288cf1f5dad8c2dc93e75e2f82af3bb706ad96",
+    "Board-Gems.png": "d70262d9ee8226b4ef7bdd4e64c28f0e4d6279b1bb30705f2d9d6e28524f97db"
+  }
+}

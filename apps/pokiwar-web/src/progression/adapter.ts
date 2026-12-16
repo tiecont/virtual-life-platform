@@ -10,6 +10,7 @@ import {
   CATALOG_BUNDLE_JSON,
   CATALOG_PETS,
   CATALOG_PROGRESSION,
+  CATALOG_STAGES_BY_ID,
   ELEMENT_LABELS,
   getPet,
   type CatalogEvolutionRecipe,
@@ -261,10 +262,11 @@ export function nextEvolutionTarget(
 ): { target: CatalogPet; recipe: CatalogEvolutionRecipe } | null {
   const current = CATALOG_PETS.find((pet) => pet.id === petId)
   if (!current) return null
-  const target = CATALOG_PETS.find((pet) => pet.evolves_from === petId)
+  if (current.progression_type !== 'evolvable') return null
+  const target = CATALOG_PETS.find((pet) => pet.evolves_from === petId && pet.rank === current.rank && pet.tier === 'basic')
   if (!target) return null
   const recipe = CATALOG_PROGRESSION.evolutions.find(
-    (entry) => entry.from_tier === current.tier && entry.to_tier === target.tier,
+    (entry) => entry.from_form === current.form && entry.to_form === target.form,
   )
   if (!recipe) return null
   return { target, recipe }
@@ -278,14 +280,14 @@ function petDisplayName(petId: string): string {
   }
 }
 
-export function formatPetGrant(grant: PetGrantOutcome): string {
+export function formatPetGrant(grant: PetGrantOutcome, name = petDisplayName): string {
   if (grant.kind === 'unlocked_new') {
-    return `Nhận Pet mới: ${petDisplayName(grant.pet_id)}`
+    return `Nhận Pet mới: ${name(grant.pet_id)}`
   }
-  return `Pet trùng (${petDisplayName(grant.pet_id)}) → +${grant.shards_awarded} Mảnh (${grant.evolution_line})`
+  return `Pet trùng (${name(grant.pet_id)}) → +${grant.shards_awarded} Mảnh (${grant.evolution_line})`
 }
 
-export function formatStageWinSummary(outcome: StageWinOutcome): string {
+export function formatStageWinSummary(outcome: StageWinOutcome, name = petDisplayName): string {
   const parts: string[] = [
     `+${outcome.beri_gained} Beri`,
     `+${outcome.exp_gained} EXP`,
@@ -302,20 +304,20 @@ export function formatStageWinSummary(outcome: StageWinOutcome): string {
   if (outcome.capture_orbs_gained.tier3 > 0) {
     parts.push(`+${outcome.capture_orbs_gained.tier3} Tinh cầu C3`)
   }
-  if (outcome.milestone_pet) parts.push(formatPetGrant(outcome.milestone_pet))
+  if (outcome.milestone_pet) parts.push(formatPetGrant(outcome.milestone_pet, name))
   if (outcome.unlocked_stage_ids.length > 0) {
-    parts.push(`Mở khóa: ${outcome.unlocked_stage_ids.join(', ')}`)
+    parts.push(`Mở khóa: ${outcome.unlocked_stage_ids.map(id => CATALOG_STAGES_BY_ID.get(id)?.name ?? id).join(', ')}`)
   }
   return parts.join(' · ')
 }
 
-export function formatOrbOutcome(outcome: OrbOpenOutcome): string {
+export function formatOrbOutcome(outcome: OrbOpenOutcome, name = petDisplayName): string {
   const { reward } = outcome
   switch (reward.kind) {
     case 'pet':
-      return formatPetGrant(reward.grant)
+      return formatPetGrant(reward.grant, name)
     case 'pet_shard':
-      return `+${reward.amount} Mảnh ${petDisplayName(reward.pet_id)}`
+      return `+${reward.amount} Mảnh ${name(reward.pet_id)}`
     case 'element_stone':
       return `+${reward.amount} Đá ${ELEMENT_LABELS[reward.element]}`
     case 'spirit_essence':

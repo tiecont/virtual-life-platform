@@ -1,0 +1,190 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_ke_kien_tao_02",
+    "name": "Kẻ Kiến Tạo · Dạng 2",
+    "element": "metal",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_2",
+      "material": "mecha",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": ["cyber_mecha"],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Chiến binh cơ giáp cỡ vừa tóc vàng cầm trường thương và sáu phi kiếm lam trắng."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": ["stage_boss_drop", "shard_exchange"],
+      "album_hint": "Thu thập Kẻ Kiến Tạo · Dạng 2 qua tiến hóa từ Dạng 1 hoặc ghép Mảnh."
+    },
+    "evolution": {
+      "next_pet_id": "metal_ke_kien_tao_03",
+      "min_level": 25,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1460,
+      "atk": 175,
+      "def": 98,
+      "crit_rate": 0.17
+    }
+  },
+  "rendering": {
+    "animation_mode": "procedural_single",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_ke_kien_tao_02/concept_raw.png",
+      "sha256": "f0b0721dd7fb377f86a5c8d5c0b41b95e13777dbc2e910105cfb50ca253d9b3f",
+      "updated_at": "2026-12-11T14:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_ke_kien_tao_02/core_body_raw.png",
+      "sha256": "f0b0721dd7fb377f86a5c8d5c0b41b95e13777dbc2e910105cfb50ca253d9b3f",
+      "updated_at": "2026-12-11T14:10:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_blade"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_blade",
+      "hit_stop_ms": 70,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFE07A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "attack_normal": {
+      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/attack_normal.wav",
+      "sha256": "",
+      "updated_at": "2026-12-11T14:10:00Z"
+    },
+    "hit_voice": {
+      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/hit_voice.wav",
+      "sha256": "",
+      "updated_at": "2026-12-11T14:10:00Z"
+    },
+    "faint": {
+      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/faint.wav",
+      "sha256": "",
+      "updated_at": "2026-12-11T14:10:00Z"
+    },
+    "victory": {
+      "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/victory.wav",
+      "sha256": "",
+      "updated_at": "2026-12-11T14:10:00Z"
+    },
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_ke_kien_tao_02_lance_array",
+      "name": "Trận Phi Kiếm Kiến Tạo",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/metal_ke_kien_tao_02/cards/metal_ke_kien_tao_02_lance_array_art.png",
+        "sha256": "",
+        "updated_at": "2026-12-11T14:10:00Z"
+      },
+      "sfx": {
+        "r2_key": "intake/pet/metal_ke_kien_tao_02/audio/skill_metal_ke_kien_tao_02_lance_array.wav",
+        "sha256": "",
+        "updated_at": "2026-12-11T14:10:00Z"
+      },
+      "cost": {
+        "mana": 110,
+        "rage": 70
+      },
+      "cooldown_turns": 2,
+      "description": "Chuyển 3 viên ngọc Mộc thành ngọc Kiếm và phóng loạt phi kiếm cộng hưởng sát thương theo số ngọc Kiếm.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_board_wood_crystal_bloom",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45 + COUNT_GEMS('sword') * 50",
+          "vfx": "vfx_metal_blade",
+          "hit_stop_ms": 100,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_blade",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_board_wood_crystal_bloom",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": null,
+    "last_published_r2_prefix": null,
+    "last_published_at": null
+  }
+}

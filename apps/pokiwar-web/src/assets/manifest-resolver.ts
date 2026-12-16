@@ -6,10 +6,12 @@ import {
   type PokiwarAudioSlot,
 } from '@aetheria/asset-manifest-core'
 
-import { RIG_JSON_PATH, validatePetLayerRig, type PetLayerRig, type RigRole } from '@aetheria/pet-layer-rig'
-import type { Element } from '../combat/wire'
+import { checkMotionSources, performanceError, type Performance, RIG_JSON_PATH, validatePetLayerRig, type PetLayerRig, type RigRole } from '@aetheria/pet-layer-rig'
+import { CATALOG_PETS } from '../combat/catalog'
+import type { Element, Gem } from '../combat/wire'
 
 export interface ResolvedLayerRig {
+  bodySha256?: string
   rig: PetLayerRig
   urls: Partial<Record<RigRole, string>>
 }
@@ -23,6 +25,15 @@ const SHARED_EFFECT_SLOTS = new Map<string, PokiwarAudioSlot>([
 ])
 
 export interface ResolvedPetAssets {
+  atlasMotion?: Performance
+  displayName?: string
+  facing?: 'left' | 'right'
+  skillArt?: string
+  impactUrl?: string
+  primaryUrl?: string
+  runeUrl?: string
+  backdropTint?: number
+  accent?: number
   source: AssetSourceTier
   version?: string
   spriteUrl?: string
@@ -45,7 +56,10 @@ export interface ResolvedCardAssets {
 }
 
 export interface CreativeAssetMap {
-  pets?: Record<string, { spriteUrl?: string; portraitUrl?: string }>
+  reviewAudio?: Record<string, string>
+  boardUrl?: string
+  boardIcons?: Record<Gem, string>
+  pets?: Record<string, { spriteUrl?: string; portraitUrl?: string; facing?: string; atlasHash?: string; atlasMotion?: Performance }>
   arenas?: Record<string, string>
   cards?: Record<string, string>
 }
@@ -350,7 +364,7 @@ export class AssetManifestResolver {
       this.resolveAudioFile(this.lookupRecord('audio', arenaKey + '_bgm'), ['bgm', 'audio/bgm']) ??
       (mood === 'battle' ? this.resolveSharedAudio('bgm_battle') : undefined) ??
       this.resolveAudioFile(this.lookupRecord('arena', 'default'), ['audio/bgm', 'bgm']) ??
-      this.resolveAudioFile(this.lookupRecord('audio', 'bgm'), ['bgm', 'audio/bgm'])
+      this.resolveAudioFile(this.lookupRecord('audio', 'bgm'), ['bgm', 'audio/bgm']) ?? this.creative.reviewAudio?.music
   }
 
   resolveSharedAudio(slot: PokiwarAudioSlot): string | undefined {
@@ -369,7 +383,9 @@ export class AssetManifestResolver {
       const clip = this.resolveSharedAudio(sharedSlot)
       if (clip) return clip
     }
-    return this.resolveAudioFile(this.lookupRecord('audio', key), [key, 'audio/' + key])
+    return this.resolveAudioFile(this.lookupRecord('audio', key), [key, 'audio/' + key]) ??
+      (element ? this.creative.reviewAudio?.[key + '_' + element] : undefined) ??
+      this.creative.reviewAudio?.[key]
   }
 
   resolveSkillAudio(petId: string, cardId: string): string | undefined {
@@ -395,8 +411,16 @@ export class AssetManifestResolver {
       const response = await this.fetchImpl(configUrl, { signal: AbortSignal.timeout(5000) })
       if (!response.ok) return
       const bytes = await response.text()
-      if (bytes.length > 16 * 1024) return
-      const checked = validatePetLayerRig(JSON.parse(bytes))
+      const config = manifest.files.find(item => item.path === RIG_JSON_PATH)
+      if (bytes.length > 4 * 1024 * 1024) return
+      const data = JSON.parse(bytes)
+      if (data?.performance !== undefined) {
+        const raw = new TextEncoder().encode(bytes)
+        if (!config || config.size_bytes !== raw.length) return
+        const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', raw))
+        if (Array.from(hash, x => x.toString(16).padStart(2, '0')).join('') !== config.sha256) return
+      } else if (bytes.length > 16 * 1024) return
+      const checked = validatePetLayerRig(data)
       if (!checked.valid) return
       const urls: ResolvedLayerRig['urls'] = {}
       for (const { file, role } of checked.rig.layers) {
@@ -404,7 +428,11 @@ export class AssetManifestResolver {
         if (!url) return
         urls[role] = url
       }
-      return { rig: checked.rig, urls }
+      checkMotionSources(checked.rig.performance, Object.fromEntries(checked.rig.layers.map(({ role, file }) =>
+        [role, manifest.files.find(item => item.path === file)?.sha256])))
+      const body = checked.rig.layers.find(layer => layer.role === 'body')
+      const bodySha256 = manifest.files.find(file => file.path === body?.file)?.sha256
+      return { rig: checked.rig, urls, bodySha256 }
     } catch {
       // The standalone sprite and procedural rig can still start the match.
       return undefined
@@ -456,10 +484,26 @@ export class AssetManifestResolver {
         ? resolveFileUrl(m, backAuraPath, this.r2PublicBaseUrl, this.revision)
         : undefined
 
+      const meta = m.payload?.runtime_meta
+      const profile = isRecord(meta) && typeof meta.vfx_profile === 'string' ? meta.vfx_profile : undefined
+      const fx = profile ? this.lookupRecord('vfx', profile)?.active_manifest : undefined
+      const style = fx?.payload?.runtime_meta
+      const colors = isRecord(style) && isRecord(style.metadata) ? style.metadata : {}
+      const rgb = (value: unknown) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
+        ? Number.parseInt(value.slice(1), 16) : undefined
+      const card = m.files.find(f => /^cards\/[^/]+_art\.webp$/.test(f.path))
       if (spriteUrl || portraitUrl) {
         return {
           source: 'manifest',
           version: record.active_version,
+          displayName: isRecord(meta) && typeof meta.name === 'string' ? meta.name : undefined,
+          facing: isRecord(meta) && meta.native_facing === 'left' ? 'left' : 'right',
+          skillArt: card && resolveConfiguredMediaUrl(m, card.path, this.r2PublicBaseUrl, this.revision),
+          runeUrl: fx && resolveConfiguredMediaUrl(fx, 'board_rune.webp', this.r2PublicBaseUrl, this.revision),
+          backdropTint: rgb(colors.backdrop_tint),
+          accent: rgb(colors.primary_color),
+          impactUrl: fx && resolveConfiguredMediaUrl(fx, 'impact.webp', this.r2PublicBaseUrl, this.revision),
+          primaryUrl: fx && resolveConfiguredMediaUrl(fx, 'primary.webp', this.r2PublicBaseUrl, this.revision),
           spriteUrl,
           portraitUrl,
           backAuraUrl,
@@ -477,8 +521,16 @@ export class AssetManifestResolver {
       const portraitUrl = creative.portraitUrl
         ? withRevision(creative.portraitUrl, this.revision)
         : spriteUrl
+      const { atlasMotion, atlasHash } = creative
+      if (atlasMotion !== undefined) {
+        const error = performanceError(atlasMotion, ['body', 'head'])
+        if (error) throw Error(error)
+        checkMotionSources(atlasMotion, { body: atlasHash, head: atlasHash })
+      }
       return {
         source: 'creative',
+        atlasMotion,
+        facing: creative.facing === 'left' ? 'left' : 'right',
         spriteUrl,
         portraitUrl,
         backAuraBlendMode: 'add',
@@ -491,6 +543,14 @@ export class AssetManifestResolver {
       backAuraBlendMode: 'add',
       audio,
     }
+  }
+
+  resolveBoardIcons() {
+    return this.creative.boardIcons
+  }
+
+  resolveBoard() {
+    return this.creative.boardUrl
   }
 
   resolveArena(arenaKey = 'default'): ResolvedArenaAssets {
@@ -569,17 +629,16 @@ export class AssetManifestResolver {
       else if (key.startsWith('ui:') || key.startsWith('item:')) manifestCards += 1
     }
 
-    const creativePets = Object.keys(this.creative.pets ?? {}).length
     const creativeArenas = Object.keys(this.creative.arenas ?? {}).length
     const creativeCards = Object.keys(this.creative.cards ?? {}).length
 
-    const realPetCount = Math.max(manifestPets, creativePets)
+    const realPetCount = CATALOG_PETS.filter(pet => this.resolvePet(pet.id).spriteUrl).length
     const realArenaCount = Math.max(manifestArenas, creativeArenas)
     const realCardCount = Math.max(manifestCards, creativeCards)
 
     const sourceLabel =
       manifestPets + manifestArenas + manifestCards > 0
-        ? `Manifest (${manifestPets} Pet)`
+        ? `Manifest · ${realPetCount}/${CATALOG_PETS.length} Pet có hình`
         : realPetCount + realArenaCount + realCardCount > 0
           ? `Creative Local (${realPetCount} Pet)`
           : 'Procedural'

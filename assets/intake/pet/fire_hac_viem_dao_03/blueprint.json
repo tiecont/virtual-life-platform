@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_hac_viem_dao_03",
+    "name": "Kuroenryu",
+    "element": "fire",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Long chiến vương giáp hắc diện thạch viền bạc và lõi huyết diễm phát sáng, mũ rồng sừng nhọn mắt đỏ rực, đuôi rồng gai dài, vung Hắc Viêm Long Đao khổng lồ chéo thân"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "evolution",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa tối thượng từ Enjinmaru tại Đấu Trường Hỏa."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1750,
+      "atk": 93,
+      "def": 47,
+      "crit_rate": 0.18
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "segmentation_engine": "birefnet",
+    "native_facing": "left",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_hac_viem_dao_03/concept_raw.jpg",
+      "sha256": "e71396042c318de6942d16b7e9b8288eb5936eab3bf3826982d392a176134984",
+      "updated_at": "2026-12-13T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_hac_viem_dao_03/core_body_raw.png",
+      "sha256": "a12375d7dad6ddc92d890db58c2e4d3b4686ec73f7be38b1eb16a7e6c5146758",
+      "updated_at": "2026-12-13T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_03/back_aura_raw.png",
+        "sha256": "4b374e56cd09aa203f8c1fd34e0856c164703d7796332742eccf6c85a623e9a0",
+        "updated_at": "2026-12-13T15:30:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 20
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/cd011790fc98f8e78873b75551a252eb21692248ad582887a43d28ab004155b1/pet-rig.json",
+        "sha256": "cd011790fc98f8e78873b75551a252eb21692248ad582887a43d28ab004155b1"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/a10ab7d432edbaac6c43cde4a842c273d907c643eddbf482df19db7ea51a3793/parts/back_aura.png",
+          "sha256": "a10ab7d432edbaac6c43cde4a842c273d907c643eddbf482df19db7ea51a3793"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/2b6f3f0a8298ae9171425f7fc3bf6307280d6e25f8c12cb2f123370dd015e75e/parts/tail.png",
+          "sha256": "2b6f3f0a8298ae9171425f7fc3bf6307280d6e25f8c12cb2f123370dd015e75e"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/d79c40bc5ceffd493de9087277d3ccda5a335db5c9d2b5ceb3db2eed7bde9790/parts/body.png",
+          "sha256": "d79c40bc5ceffd493de9087277d3ccda5a335db5c9d2b5ceb3db2eed7bde9790"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/2a0db64b6e3a606e9a3c291c829f1700134bc67a290653cad3411d6e78ca9f9f/parts/head.png",
+          "sha256": "2a0db64b6e3a606e9a3c291c829f1700134bc67a290653cad3411d6e78ca9f9f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/035ef384c20be80f72e5183024428bc814341b89477f8aa40bb04d3e7ccce63c/parts/eyes_closed.png",
+          "sha256": "035ef384c20be80f72e5183024428bc814341b89477f8aa40bb04d3e7ccce63c"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_03/rig/2b1e4bd9872fa4a287a53854bd6ee1eddfa0e68ee030e58c38b9bcade48d9f6a/parts/front_fx.png",
+          "sha256": "2b1e4bd9872fa4a287a53854bd6ee1eddfa0e68ee030e58c38b9bcade48d9f6a"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_hac_viem_03_dragon_inferno"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_hac_viem_03_dragon_inferno",
+      "hit_stop_ms": 90,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF4F38",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "dragon_inferno_cross",
+      "name": "Hắc Long Liệt Thiên Trảm",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_03/cards/dragon_inferno_cross_art.png",
+        "sha256": "6b4c08a107c7ca451e11fd13ae5b9049e4b9ae774a0e0cbd04f407b88cba9eed",
+        "updated_at": "2026-12-13T15:30:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Chém chữ X Hắc Long bùng nổ cột dung nham đỏ rực theo ngọc Ngũ Hành trên bàn cờ và gây Thiêu Đốt 32‰ trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.72,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "95 + COUNT_GEMS('elemental') * 18",
+          "vfx": "vfx_hac_viem_03_dragon_inferno",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_hac_viem_03_dragon_inferno",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.1-51a0faa7",
+    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_03/v1.0.1-51a0faa7/",
+    "last_published_at": "2026-12-14T03:40:49.880Z"
+  }
+}

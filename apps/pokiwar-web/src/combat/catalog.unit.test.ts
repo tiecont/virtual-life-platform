@@ -20,12 +20,12 @@ import {
 } from './catalog'
 
 describe('pokiwar-web catalog bridge', () => {
-  it('loads 15 pets, 15 passives/rage skills, 10 ultimate cards (S+), and progression rules', () => {
-    expect(CATALOG_PETS).toHaveLength(15)
-    expect(CATALOG_PASSIVES).toHaveLength(15)
-    expect(CATALOG_RAGE_SKILLS).toHaveLength(15)
+  it('loads 31 pets, 21 passives/rage skills, 10 ultimate cards (S+), and progression rules', () => {
+    expect(CATALOG_PETS).toHaveLength(31)
+    expect(CATALOG_PASSIVES).toHaveLength(21)
+    expect(CATALOG_RAGE_SKILLS).toHaveLength(21)
     expect(CATALOG_CARDS).toHaveLength(10)
-    expect(CATALOG_LOADOUTS).toHaveLength(15)
+    expect(CATALOG_LOADOUTS).toHaveLength(31)
     expect(CATALOG_REGIONS).toHaveLength(3)
     expect(CATALOG_STAGES).toHaveLength(18)
     expect(CATALOG_STAGES.filter((s) => s.stage_kind === 'boss')).toHaveLength(3)
@@ -33,12 +33,30 @@ describe('pokiwar-web catalog bridge', () => {
     expect(CATALOG_PROGRESSION.levels).toHaveLength(30)
     expect(CATALOG_PROGRESSION.capture_orbs).toHaveLength(3)
     const bundle = JSON.parse(CATALOG_BUNDLE_JSON)
-    expect(bundle.skills_file.passives).toHaveLength(15)
-    expect(bundle.skills_file.rage_skills).toHaveLength(15)
+    expect(bundle.skills_file.passives).toHaveLength(21)
+    expect(bundle.skills_file.rage_skills).toHaveLength(21)
     expect(bundle.campaigns_file.stages).toHaveLength(18)
     expect(bundle.progression_file.max_level).toBe(30)
     for (const card of CATALOG_CARDS) {
       expect(CARD_PRESENTATION[card.id]).toBeDefined()
+    }
+  })
+
+  it('projects one owner-bound Ultimate for every fixed pet and none for common forms', () => {
+    for (const pet of CATALOG_PETS) {
+      const cfg = JSON.parse(buildCatalogMatchConfig(pet.id, pet.id))
+      const card = CATALOG_CARDS.find(c => c.owner_pet_id === pet.id)
+      for (const slot of cfg.side_ultimate_cards) {
+        if (pet.form !== null) {
+          expect(slot).toBeNull()
+          expect(card).toBeUndefined()
+        } else {
+          expect(slot.owner_pet_id).toBe(pet.id)
+          expect(slot.effect).toEqual(card?.effect)
+          expect(slot.name).toBe(card?.name)
+          expect(CARD_PRESENTATION[slot.id].name).toBe(slot.name)
+        }
+      }
     }
   })
 

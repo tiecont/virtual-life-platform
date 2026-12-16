@@ -15,6 +15,10 @@ export interface CatalogPet {
   name: string
   element: Element
   tier: PetTier
+  rank: string
+  form: number | null
+  progression_type: 'evolvable' | 'fixed_legendary'
+  studio_key?: string
   evolution_line: string
   evolves_from: string | null
   rig_archetype: RigArchetype
@@ -46,6 +50,7 @@ export interface CatalogCard {
   id: string
   name: string
   element: Element | null
+  owner_pet_id: string
   pet_tier: 's' | 'mega'
   description: string
   cost: { mana: number; rage: number; elemental_charge: number }
@@ -130,8 +135,8 @@ export interface CatalogLevelEntry {
 }
 
 export interface CatalogEvolutionRecipe {
-  from_tier: PetTier
-  to_tier: PetTier
+  from_form: number
+  to_form: number
   min_pet_level: number
   element_stones: number
   spirit_essence: number
@@ -196,21 +201,27 @@ export const RIG_LABELS: Record<RigArchetype, string> = {
   flyer: 'Bay',
 }
 
-export const CARD_PRESENTATION: Record<string, { name: string; summary: string; icon: IconName }> = {
-  crimson_nova: { name: 'Bộc Phá Nguyên Tố', summary: 'Nổ theo ngọc Hệ & thiêu đốt', icon: 'burn' },
-  aegis_ward: { name: 'Thánh Kim Hộ Vực', summary: 'Chém thánh kiếm & giảm 35% sát thương', icon: 'shield' },
-  siphon_fang: { name: 'Hấp Tinh Đoạt Nộ', summary: 'Hút Mana và Nộ đối thủ', icon: 'siphon' },
-  prism_shift: { name: 'Thâm Uyên Hoán Hải', summary: 'Đổi Khiên thành ngọc Hệ', icon: 'elemental' },
-  iron_edge: { name: 'Kim Phong Sắc Kiếm', summary: 'Chém mạnh & tăng 30% công', icon: 'atk_up' },
-  venom_bloom: { name: 'Độc Đằng Nở Hoa', summary: 'Nổ theo ngọc Hệ & trúng độc', icon: 'poison' },
-  tide_sanctuary: { name: 'Thủy Linh Hộ Giới', summary: 'Khiên & hồi khiên mỗi lượt', icon: 'shield_regen' },
-  ember_lance: { name: 'Hỏa Thương Xuyên Giáp', summary: 'Đâm xuyên & thiêu đốt', icon: 'burn' },
-  bastion_fortify: { name: 'Thổ Bích Kiên Thành', summary: 'Khiên & tăng 26% thủ', icon: 'def_up' },
-  terra_cataclysm: { name: 'Bát Phương Địa Chấn', summary: 'Đánh mạnh & tăng 28% thủ', icon: 'def_up' },
+export function petLabel(pet: CatalogPet) {
+  return pet.form === null ? TIER_LABELS[pet.tier] : pet.rank + ' · Dạng ' + pet.form
+}
+
+function presentCard(card: CatalogCard) {
+  const e = card.effect
+  const status = 'self_status' in e && e.self_status || 'target_status' in e && e.target_status
+  const icon: IconName = status ? status.kind : e.type === 'gem_transform' ? 'elemental' : 'siphon'
+  const extra = status ? ' ' + (status.magnitude_pm / 10).toLocaleString('vi-VN') + '% × ' + status.remaining_turns : ''
+  const summary = e.type === 'guard_buff' && status && status.kind === 'shield_regen'
+    ? '+' + e.shield + ' Khiên · Hồi' + extra + (card.ends_turn ? '' : ' · Giữ lượt')
+    : e.type === 'board_surge' && status && status.kind === 'poison'
+      ? e.base + ' + ' + e.per_elemental + '/ngọc Hệ · Độc' + extra
+      : card.description
+  return { name: card.name, summary, icon }
 }
 
 export const CATALOG_PETS = petsFile.pets as readonly CatalogPet[]
 export const CATALOG_CARDS = cardsFile.cards as readonly CatalogCard[]
+export const CARD_PRESENTATION: Record<string, ReturnType<typeof presentCard>> =
+  Object.fromEntries(CATALOG_CARDS.map(card => [card.id, presentCard(card)]))
 export const CATALOG_PASSIVES = skillsFile.passives as readonly CatalogPassive[]
 export const CATALOG_RAGE_SKILLS = skillsFile.rage_skills as readonly CatalogRageSkill[]
 export const CATALOG_LOADOUTS = loadoutsFile.loadouts as readonly CatalogLoadout[]
@@ -280,9 +291,13 @@ export function getPetRageSkill(petId: string): CatalogRageSkill {
 
 export function getPetUltimateCard(petId: string): CatalogCard | null {
   const loadout = getPetLoadout(petId)
-  if (loadout.ultimate_card_id === null) return null
+  const pet = getPet(petId)
+  if (pet.progression_type === 'evolvable' && loadout.ultimate_card_id === null) return null
+  if (!loadout.ultimate_card_id || pet.progression_type !== 'fixed_legendary') throw Error('Sai bậc tuyệt kỹ ' + petId)
   const card = CATALOG_CARDS_BY_ID.get(loadout.ultimate_card_id)
   if (!card) throw new Error(`Thiếu thẻ Ultimate trong catalog: ${loadout.ultimate_card_id}`)
+  if (card.owner_pet_id !== petId || card.pet_tier !== pet.tier || card.element !== pet.element)
+    throw Error('Tuyệt kỹ không thuộc Pet ' + petId)
   return card
 }
 
@@ -310,6 +325,7 @@ function toRustPetConfig(pet: CatalogPet) {
 function toRustLoadoutCard(card: CatalogCard) {
   return {
     id: card.id,
+    owner_pet_id: card.owner_pet_id,
     name: card.name,
     cost: card.cost,
     cooldown: card.cooldown,
@@ -372,6 +388,7 @@ export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: stri
       playerUltimate ? toRustLoadoutCard(playerUltimate) : null,
       opponentUltimate ? toRustLoadoutCard(opponentUltimate) : null,
     ],
+    auto_rage: true,
     side_rage_skills: [
       {
         id: playerRage.id,

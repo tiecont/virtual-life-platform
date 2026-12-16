@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { POKIWAR_AUDIO_SLOTS, type ActiveAssetRecord, type AssetManifestV32, type AssetType } from '@aetheria/asset-manifest-core'
-import { createPetLayerRig } from '@aetheria/pet-layer-rig'
+import { CUES, createPetLayerRig } from '@aetheria/pet-layer-rig'
 import { AssetManifestResolver } from './manifest-resolver'
 
 function sha256Hex(text: string): string {
@@ -345,4 +345,125 @@ it('loads a declared layered rig once per revision and treats missing parts or d
   expect(resolver.resolvePet('pyreclaw').spriteUrl).toBeUndefined()
   await resolver.reload()
   expect((await resolver.resolveLayerRig('pyreclaw'))?.urls.head).toMatch(/v=2$/)
+})
+
+it('counts usable roster sprites once, ignoring unrelated records, aliases and portraits alone', async () => {
+  const resolver = new AssetManifestResolver({
+    catalogManifestUrl: null,
+    fetchImpl: async () => jsonResponse({
+      local_runtime_assets: [
+        makeValidRecord('pet', 'fire_test', ['sprite.webp', 'cards/slash_art.webp'], {
+          payload: {
+            pet_id: 'solpyreon',
+            runtime_meta: { native_facing: 'left', name: 'Champion' },
+            local_urls: { 'cards/slash_art.webp': '/cards/skill.webp' },
+          },
+        }),
+        makeValidRecord('pet', 'unrelated', ['sprite.webp']),
+      ],
+      creative_assets: { pets: {
+        solpyreon: { spriteUrl: '/old.webp' },
+        tidelume: { spriteUrl: '/water.webp', facing: 'left' },
+        ferrokit: { portraitUrl: '/icon.webp' },
+      } },
+    }),
+  })
+  const summary = await resolver.load()
+  expect(summary.realPetCount).toBe(2)
+  expect(resolver.resolvePet('solpyreon')).toMatchObject({
+    source: 'manifest', facing: 'left', displayName: 'Champion', skillArt: '/cards/skill.webp?v=1',
+  })
+  expect(resolver.resolvePet('tidelume')).toMatchObject({ source: 'creative', facing: 'left' })
+})
+
+it('reads the tint and rune from the linked VFX manifest and rejects invalid colors', async () => {
+  const pet = makeValidRecord('pet', 'solpyreon', ['sprite.webp'], {
+    payload: { runtime_meta: { vfx_profile: 'ember' } },
+  })
+  const effect = makeValidRecord('vfx', 'ember', ['board_rune.webp'], {
+    payload: {
+      local_urls: { 'board_rune.webp': '/fx/rune.webp' },
+      runtime_meta: { metadata: { backdrop_tint: '#180d3a', primary_color: '#f0xx00' } },
+    },
+  })
+  const resolver = new AssetManifestResolver({
+    catalogManifestUrl: null,
+    fetchImpl: async () => jsonResponse({ local_runtime_assets: [pet, effect] }),
+  })
+  await resolver.load()
+  const art = resolver.resolvePet('solpyreon')
+  expect(art.runeUrl).toBe('/fx/rune.webp?v=1')
+  expect(art.backdropTint).toBe(0x180d3a)
+  expect(art.accent).toBeUndefined()
+})
+
+it('keeps the audition opt-in and selects an elemental hit before the shared one', () => {
+  const resolver = new AssetManifestResolver({ initialCreative: {
+    reviewAudio: { music: '/theme.mp3', hit_fire: '/fire.wav', hit: '/impact.wav' },
+  } })
+  expect(resolver.resolveMusic()).toBe('/theme.mp3')
+  expect(resolver.resolveEffect('hit', 'fire')).toBe('/fire.wav')
+  expect(resolver.resolveEffect('hit', 'earth')).toBe('/impact.wav')
+  expect(resolver.resolveEffect('swap')).toBeUndefined()
+  expect(new AssetManifestResolver().resolveMusic()).toBeUndefined()
+})
+
+it('binds larger Blender performances to the descriptor hash and the exact layer digests', async () => {
+  const roles = ['body','head'] as const
+  const complete = makeValidRecord('pet', 'pyreclaw', ['pet-rig.json','parts/body.png','parts/head.png'])
+  const preset = createPetLayerRig('walker')
+  const rig = {
+    ...preset, layers: preset.layers.filter(layer => layer.role === 'body' || layer.role === 'head'),
+    performance: {
+      schema: 'pokiwar-performance/v1', fps:30,
+      hashes: { body:sha256Hex('parts/body.png'),head:sha256Hex('parts/head.png') },
+      pieces:roles.map(role => ({ role, name:role, vertices:[0,0,4,0,0,4], uv:[0,0,4,0,0,4], triangles:[0,1,2] })),
+      clips:Object.fromEntries(CUES.map((key,i) => [key, {
+        kind:'body', title:'Động tác '+i, wind:3, release:6, contact:14, gap:190,
+        frames:Array.from({length:85},(_,t) => [0,1,0,0,1,1,0,1,0,0,1,t*(i+1),0]),
+      }])),
+    },
+  }
+  const raw = JSON.stringify(rig)
+  expect(raw.length).toBeGreaterThan(16384)
+  const descriptor = complete.active_manifest.files[0]
+  descriptor.sha256 = sha256Hex(raw)
+  descriptor.size_bytes = new TextEncoder().encode(raw).length
+  async function read() {
+    const resolver = new AssetManifestResolver({
+      devManifestUrl: null, catalogManifestUrl:'/catalog', r2PublicBaseUrl:'https://cdn.example.test',
+      fetchImpl: async input => jsonResponse(String(input).startsWith('/catalog') ? {assets:[complete]} : rig),
+    })
+    await resolver.load()
+    return resolver.resolveLayerRig('pyreclaw')
+  }
+  expect((await read())?.rig.performance?.clips.idle.frames).toHaveLength(85)
+  descriptor.sha256 = sha256Hex('wrong')
+  expect(await read()).toBeUndefined()
+  descriptor.sha256 = sha256Hex(raw)
+  complete.active_manifest.files[1].sha256 = sha256Hex('changed art')
+  expect(await read()).toBeUndefined()
+})
+
+it('requires the approved atlas digest for every animated region of a local sprite', () => {
+  const atlasHash = sha256Hex('approved atlas')
+  const parts = ['body', 'head'] as const
+  const atlasMotion = {
+    schema: 'pokiwar-performance/v1' as const, fps: 30,
+    hashes: { body: atlasHash, head: atlasHash },
+    pieces: parts.map(role => ({ role, name: role, vertices: [0,0,4,0,0,4], uv: [0,0,4,0,0,4], triangles: [0,1,2] })),
+    clips: Object.fromEntries(CUES.map((key, i) => [key, {
+      title: key, kind: 'body', wind: 0, release: 1, contact: 2, gap: 160,
+      frames: [0,1,2,0].map(t => [0,1,0,0,1,t*(i+1),0,1,0,0,1,0,0]),
+    }])) as import('@aetheria/pet-layer-rig').Performance['clips'],
+  }
+  const resolve = () => new AssetManifestResolver({ initialCreative: { pets: {
+    sylvathorn: { spriteUrl: '/approved.png', atlasHash, atlasMotion },
+  } } }).resolvePet('sylvathorn')
+  expect(resolve().atlasMotion).toEqual(atlasMotion)
+  atlasMotion.hashes.head = sha256Hex('stale')
+  expect(resolve).toThrow(/SHA-256 mismatch: head/)
+  atlasMotion.hashes.head = atlasHash
+  atlasMotion.pieces[1].uv[0] = -1
+  expect(resolve).toThrow(/Invalid motion piece/)
 })

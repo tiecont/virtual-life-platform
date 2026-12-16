@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validatePetBlueprintV33 } from '../../packages/asset-manifest-core/dist/index.js';
 import { withImageSource, writeImageVariants } from '../asset-pipeline/images.mjs';
+import { studioCombat } from './studio-combat.mjs';
 import { buildLayerRig } from './layer-rig.mjs';
 import { syncIntake } from '../asset-pipeline/sync-intake.mjs';
 
@@ -59,6 +60,7 @@ export async function buildPetLocal({
   // Step 2: validate-refs against Registry (Fail-Fast)
   log(`[Step 2/7] Validating capabilities & asset_dependencies against Registry`);
   const registry = JSON.parse(await readFile(registryPath, 'utf8'));
+  const binding = await studioCombat(rootDir, petKey, blueprint);
   const knownMotionRigs = registry.motion_rigs ?? registry.motion_presets ?? [];
   const knownMotionPresets = new Set([...(registry.motion_presets ?? []), ...knownMotionRigs]);
   const motionRig = blueprint.choreography?.motion_rig;
@@ -141,11 +143,18 @@ export async function buildPetLocal({
   const runtimeMeta = {
     schema_version: blueprint.schema_version ?? '3.3.0',
     pet_id: blueprint.pet.id,
+    ...binding,
     name: blueprint.pet.name,
     element: blueprint.pet.element,
     tier: blueprint.pet.tier,
     progression_type: blueprint.pet.progression_type,
     battle_entry: 'simultaneous_idle',
+    native_facing: blueprint.rendering?.native_facing ?? 'right',
+    vfx_profile: blueprint.choreography.normal_attack?.impact_vfx,
+    skill_vfx: Object.fromEntries((blueprint.skill_cards ?? []).flatMap(card => {
+      const effect = card.execution_sequence?.find(step => step.vfx || step.board_vfx);
+      return effect ? [[card.id, effect.vfx ?? effect.board_vfx]] : [];
+    })),
     motion_rig: blueprint.choreography.motion_rig ?? null,
     motion_preset: blueprint.choreography.motion_preset,
     back_aura: blueprint.rendering?.back_aura ?? { enabled: false, blend_mode: 'additive' },

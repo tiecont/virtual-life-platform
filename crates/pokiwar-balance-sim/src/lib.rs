@@ -1,4 +1,4 @@
-//! Headless AI-vs-AI balance simulator for the Pokiwar 15-pet catalog.
+//! Headless AI-vs-AI balance simulator for the Pokiwar ranked catalog.
 #![forbid(unsafe_code)]
 
 pub mod catalog;
@@ -27,15 +27,18 @@ mod tests {
     }
 
     #[test]
-    fn loads_and_validates_live_15_pet_catalog() {
+    fn loads_and_validates_live_31_pet_catalog() {
         let catalog = load_live_catalog();
-        assert_eq!(catalog.pets.len(), 15);
+        assert_eq!(catalog.pets.len(), 31);
         assert_eq!(catalog.cards.len(), 10);
-        assert_eq!(catalog.passives.len(), 15);
-        assert_eq!(catalog.rage_skills.len(), 15);
-        assert_eq!(catalog.loadouts.len(), 15);
+        assert_eq!(catalog.passives.len(), 21);
+        assert_eq!(catalog.rage_skills.len(), 21);
+        assert_eq!(catalog.loadouts.len(), 31);
         for tier in PetTier::ALL {
-            assert_eq!(catalog.pets_in_tier(tier).len(), 5);
+            assert_eq!(
+                catalog.pets_in_tier(tier).len(),
+                if tier == PetTier::Basic { 21 } else { 5 }
+            );
         }
     }
 
@@ -93,9 +96,15 @@ mod tests {
             .is_err()
         );
 
-        // Case 4: stat regression across tiers
+        // Case 4: stat regression across common forms
         let mut regressed_pets = pets_raw;
-        regressed_pets.pets[1].atk = regressed_pets.pets[0].atk;
+        let first = regressed_pets.pets[0].clone();
+        regressed_pets
+            .pets
+            .iter_mut()
+            .find(|p| p.evolves_from.as_ref() == Some(&first.id))
+            .unwrap()
+            .atk = first.atk;
         assert!(Catalog::from_parts(regressed_pets, cards_raw, skills_raw, loadouts_raw).is_err());
     }
 
@@ -110,10 +119,10 @@ mod tests {
         let first = run_simulation(&catalog, opts).unwrap();
         let second = run_simulation(&catalog, opts).unwrap();
         assert_eq!(first, second);
-        assert_eq!(first.summary.total_matches, 40);
-        // 50/50 alternating starts -> each pet has 16 games (4 opponents * 4 games).
+        assert_eq!(first.summary.total_matches, 252);
+        // 50/50 alternating starts -> each pet has 24 games (6 opponents * 4 games).
         for pet in &first.tiers[0].pets {
-            assert_eq!(pet.games, 16);
+            assert_eq!(pet.games, 24);
         }
     }
 

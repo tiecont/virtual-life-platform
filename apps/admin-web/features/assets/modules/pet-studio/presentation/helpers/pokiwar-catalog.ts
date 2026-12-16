@@ -1,4 +1,4 @@
-import type { PetElement } from '@aetheria/asset-manifest-core';
+import type { PetElement, PetTier } from '@aetheria/asset-manifest-core';
 import { normalizePetDesignAxes, type PetDesignAxes } from '@aetheria/pet-prompt-compiler';
 import type { RigArchetype } from '@aetheria/pet-layer-rig';
 import type { PetDraftState } from './pet-draft';
@@ -9,9 +9,19 @@ export interface PokiwarStudioPet {
   element: PetElement;
   tier: 'basic' | 's' | 'mega';
   rig_archetype: RigArchetype;
+  rank: string;
+  form: number | null;
+  ultimate?: { id: string; name: string; description: string; owner_pet_id: string; ends_turn: boolean };
 }
 
-export const studioTier = { basic: 'common_1', s: 'S', mega: 'mega' } as const;
+export function studioTier(pet: PokiwarStudioPet): PetTier {
+  if (pet.tier === 'basic') {
+    if (pet.form === 1 || pet.form === 2 || pet.form === 3) return `common_${pet.form}` as const;
+    throw Error('Dạng Pet không hợp lệ: ' + pet.id);
+  }
+  if (pet.form !== null) throw Error('Pet cố định không có dạng tiến hóa: ' + pet.id);
+  return pet.tier === 's' ? 'S' : 'mega';
+}
 
 const fantasyElements: Partial<Record<PetElement, { material: PetDesignAxes['material']; signature: string }>> = {
   metal: { material: 'armored_metal', signature: 'a broken seal of folded silver plates framing a gold living core' },
@@ -40,7 +50,7 @@ export function catalogPetDraft(pet: PokiwarStudioPet, existing?: PetDraftState)
   const axes = normalizePetDesignAxes({
     ...existing?.axes,
     element: pet.element,
-    tier: studioTier[pet.tier],
+    tier: studioTier(pet),
     material: existing?.axes.material ?? elementalDesign(pet.element).material,
     silhouette_anchor: existing?.axes.silhouette_anchor ?? (pet.rig_archetype === 'walker' ? 'low_predator_coil' : 'orbiting_relics'),
     motion_rig: existing?.axes.motion_rig ?? (pet.rig_archetype === 'flyer' ? 'floating_hover' : 'grounded_agile'),
@@ -52,8 +62,8 @@ export function catalogPetDraft(pet: PokiwarStudioPet, existing?: PetDraftState)
     petId: pet.id,
     petName: pet.name,
     attackStyle: existing?.attackStyle ?? 'melee',
-    skillName: existing?.skillName ?? '',
-    skillDescription: existing?.skillDescription ?? '',
+    skillName: pet.ultimate?.name ?? existing?.skillName ?? '',
+    skillDescription: pet.ultimate?.description ?? existing?.skillDescription ?? '',
     seedAutoSynced: false,
     activePresetId: null,
   };

@@ -68,6 +68,7 @@ pub fn build_pve_match_config(
     config.pets = [player_config, enemy_config];
     config.side_loadouts = None;
     config.side_ultimate_cards = Some([player_ultimate, enemy_ultimate]);
+    config.auto_rage = true;
     config.side_rage_skills = Some([Some(player_rage), Some(enemy_rage)]);
     config.side_passives = Some([Some(player_passive), Some(enemy_passive)]);
     config.first_actor_override = None;
@@ -282,7 +283,7 @@ pub fn level_up_pet(
     })
 }
 
-/// Evolves an owned Pet along `basic -> s -> mega` while preserving its level and EXP.
+/// Evolves an owned Pet within the same rank through forms 1, 2 and 3 while preserving its level and EXP.
 pub fn evolve_pet(
     catalog: &ProgressionCatalog,
     profile: &mut PlayerProfile,
@@ -300,20 +301,23 @@ pub fn evolve_pet(
             .next_evolution_pet(pet_id)
             .ok_or_else(|| ProgressionError::CannotEvolve {
                 pet_id: pet_id.to_string(),
-                reason: "pet is already at highest evolution tier".to_string(),
+                reason: "pet is fixed or already at its final form".to_string(),
             })?;
     if profile.owned_pets.contains_key(&target_entry.id) {
         return Err(ProgressionError::PetAlreadyOwned(target_entry.id.clone()));
     }
 
     let recipe = catalog
-        .evolution_recipe(current_entry.tier, target_entry.tier)
+        .evolution_recipe(
+            current_entry.form.unwrap_or_default(),
+            target_entry.form.unwrap_or_default(),
+        )
         .ok_or_else(|| ProgressionError::CannotEvolve {
             pet_id: pet_id.to_string(),
             reason: format!(
                 "missing evolution recipe {}->{}",
-                current_entry.tier.as_str(),
-                target_entry.tier.as_str()
+                current_entry.form.unwrap_or_default(),
+                target_entry.form.unwrap_or_default()
             ),
         })?;
 

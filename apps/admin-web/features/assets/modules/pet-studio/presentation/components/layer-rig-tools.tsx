@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPetLayerRig, validatePetLayerRig, type FlowPet, type PetArenaTier, type RigArchetype, type RigDraftBundle } from '@aetheria/pet-layer-rig';
 import type { StudioTab } from '../constants';
 import { FlowLayerIntake } from './flow-layer-intake';
+import { MotionEditor } from './motion-editor';
 import { LiveRigPreview } from './live-rig-preview';
 
 export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier, sourceUrl, busy, canSave, allowWings, hasSaved, onSave }: {
@@ -60,8 +61,13 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
           })}
           onParts={(parts) => edit((current) => ({ ...current, parts: { ...current.parts, ...parts } }))} />
       ) : (
+        <>
+        <MotionEditor bundle={bundle} busy={busy} onChange={(performance) => edit(current => ({
+          ...current, rig: { ...current.rig, performance },
+        }))} />
         <LiveRigPreview petKey={petKey} bundle={bundle} tier={tier} allowWings={allowWings} busy={busy} canSave={canSave} onSave={onSave}
           onLayer={(layer) => edit((current) => ({ ...current, rig: { ...current.rig, layers: current.rig.layers.map((entry) => entry.role === layer.role ? layer : entry) } }))} />
+        </>
       )}
     </>
   );

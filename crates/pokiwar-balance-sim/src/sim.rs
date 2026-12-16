@@ -247,6 +247,10 @@ pub fn run_simulation(
             for j in (i + 1)..tier_pets.len() {
                 let pet_a = tier_pets[i];
                 let pet_b = tier_pets[j];
+                // Compare common forms at the same stage, independent of premium ranks.
+                if pet_a.form != pet_b.form {
+                    continue;
+                }
                 for game in 0..options.games_per_pair {
                     // Alternate seats and always grant first move to Side::Player so
                     // each pet goes first exactly 50% of the time in each matchup.

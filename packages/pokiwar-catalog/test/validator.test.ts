@@ -12,14 +12,14 @@ function cloneBundle(bundle: CatalogBundle): CatalogBundle {
 }
 
 describe('pokiwar-catalog validator', () => {
-  it('validates the live 15-pet 4-layer catalog bundle cleanly', async () => {
+  it('validates the live 31-pet 4-layer catalog bundle cleanly', async () => {
     const bundle = await loadAndValidateCatalog(DEFAULT_DATA_DIR);
-    expect(bundle.petsFile.pets).toHaveLength(15);
-    expect(bundle.skillsFile.passives).toHaveLength(15);
-    expect(bundle.skillsFile.rage_skills).toHaveLength(15);
+    expect(bundle.petsFile.pets).toHaveLength(31);
+    expect(bundle.skillsFile.passives).toHaveLength(21);
+    expect(bundle.skillsFile.rage_skills).toHaveLength(21);
     expect(bundle.cardsFile.cards).toHaveLength(10);
     expect(bundle.loadoutsFile.schema_version).toBe(2);
-    expect(bundle.loadoutsFile.loadouts).toHaveLength(15);
+    expect(bundle.loadoutsFile.loadouts).toHaveLength(31);
     const basicLoadouts = bundle.loadoutsFile.loadouts.filter((entry) => {
       const pet = bundle.petsFile.pets.find((p) => p.id === entry.pet_id);
       return pet?.tier === 'basic';
@@ -34,12 +34,40 @@ describe('pokiwar-catalog validator', () => {
     expect(bundle.progressionFile.capture_orbs).toHaveLength(3);
   });
 
+  it('keeps the original roster IDs and fantasy names across forms', async () => {
+    const bundle = await loadCatalogBundle(DEFAULT_DATA_DIR);
+    const names = Object.fromEntries(bundle.petsFile.pets.map(p => [p.id, p.name]));
+    expect(names).toMatchObject({
+      ferrokit: 'Ferrokit', ferroblade: 'Ferroblade', aegisking: 'Aegisking',
+      sylvabud: 'Sylvabud', sylvathorn: 'Sylvathorn', verdantix: 'Verdantix',
+      tidelume: 'Tidelume', tidecrest: 'Tidecrest', abysslume: 'Abysslume',
+      pyreclaw: 'Pyreclaw', pyremane: 'Pyremane', solpyreon: 'Solpyreon',
+      terrapup: 'Terrapup', terraguard: 'Terraguard', titancrag: 'Titancrag',
+      earth_thach_long_01: 'Ameton', earth_thach_long_02: 'Krystagon', earth_thach_long_03: 'Geodraxx',
+      fire_hac_viem_dao_01: 'Kuroba', fire_hac_viem_dao_02: 'Enjinmaru', fire_hac_viem_dao_03: 'Kuroenryu',
+    });
+    bundle.petsFile.pets[0].name = 'Thú Cưng';
+    expect(validateCatalog(bundle).errors.join()).toContain('fantasy name');
+  });
+
+  it('rejects borrowed Ultimates, reused Studio sources and S+ evolution', async () => {
+    const b = await loadCatalogBundle(DEFAULT_DATA_DIR);
+    const fixed = b.petsFile.pets.filter(p => p.studio_key);
+    fixed[0].form = 2;
+    fixed[0].studio_key = fixed[1].studio_key;
+    b.cardsFile.cards[0].owner_pet_id = b.cardsFile.cards[1].owner_pet_id;
+    const errors = validateCatalog(b).errors.join();
+    expect(errors).toContain('owner mismatch');
+    expect(errors).toContain('fixed rank');
+    expect(errors).toContain('unique Studio source');
+  });
+
   it('rejects missing element / wrong pet count', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
     bundle.petsFile.pets = bundle.petsFile.pets.filter((pet) => pet.element !== 'metal');
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
-    expect(result.errors.some((err) => err.includes('exactly 15 pets'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('exactly 31 pets'))).toBe(true);
     expect(result.errors.some((err) => err.includes('Element "metal"'))).toBe(true);
   });
 
@@ -56,7 +84,7 @@ describe('pokiwar-catalog validator', () => {
   it('rejects evolution cycles in evolves_from', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
     const basic = bundle.petsFile.pets.find((pet) => pet.id === 'pyreclaw')!;
-    const mega = bundle.petsFile.pets.find((pet) => pet.id === 'solpyreon')!;
+    const mega = bundle.petsFile.pets.find((pet) => pet.id === 'pyreclaw_3')!;
     basic.evolves_from = mega.id;
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
@@ -66,7 +94,7 @@ describe('pokiwar-catalog validator', () => {
   it('rejects stat regression across evolution tiers', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
     const basic = bundle.petsFile.pets.find((pet) => pet.id === 'pyreclaw')!;
-    const stageS = bundle.petsFile.pets.find((pet) => pet.id === 'pyremane')!;
+    const stageS = bundle.petsFile.pets.find((pet) => pet.id === 'pyreclaw_2')!;
     stageS.atk = basic.atk;
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);

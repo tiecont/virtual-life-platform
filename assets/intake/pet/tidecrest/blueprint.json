@@ -1,0 +1,124 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "tidecrest",
+    "name": "Tidecrest",
+    "element": "water",
+    "tier": "S",
+    "studio_key": "1756-D3",
+    "progression_type": "fixed_legendary",
+    "evolution": null,
+    "fixed_upgrade": {
+      "max_stars": 5
+    },
+    "base_stats": {
+      "hp": 1530,
+      "atk": 68,
+      "def": 47
+    },
+    "rig_archetype": "flyer",
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "design_axes": {
+      "element": "water",
+      "tier": "S",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "has_wings": true,
+      "seed": "Rồng trắng vảy lưu ly, hai cánh băng và tinh tú vàng"
+    }
+  },
+  "rendering": {
+    "animation_mode": "procedural_single",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/tidecrest/concept_raw.jpg",
+      "sha256": "189e3f31767a62f6416723a36a86bd5fd3232cd044f3bc3b85cb35bc72ce45c4"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/tidecrest/core_body_raw.png",
+      "sha256": "4e0096ecc1551296f73f1a981eb785e41eefd4db3c9a84592689edcc972ecd30"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/tidecrest/rig/f870f0cd99b862de0f0ccba6bc9af5e76391a4ebe2eecbb80f65ed4d00b4aea1/pet-rig.json",
+        "sha256": "f870f0cd99b862de0f0ccba6bc9af5e76391a4ebe2eecbb80f65ed4d00b4aea1"
+      },
+      "parts": {
+        "body": {
+          "r2_key": "intake/pet/tidecrest/rig/4e0096ecc1551296f73f1a981eb785e41eefd4db3c9a84592689edcc972ecd30/parts/body.png",
+          "sha256": "4e0096ecc1551296f73f1a981eb785e41eefd4db3c9a84592689edcc972ecd30"
+        },
+        "head": {
+          "r2_key": "intake/pet/tidecrest/rig/4e0096ecc1551296f73f1a981eb785e41eefd4db3c9a84592689edcc972ecd30/parts/head.png",
+          "sha256": "4e0096ecc1551296f73f1a981eb785e41eefd4db3c9a84592689edcc972ecd30"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "battle_entry": "simultaneous_idle",
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "sword_strike",
+      "impact_vfx": "vfx_water_surge"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "type": "ultimate",
+      "rarity": "S",
+      "id": "tide_sanctuary",
+      "name": "Lưu Ly Hồi Giáp",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Nhận 55 Khiên và giữ lượt. Hồi 9,5% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 15
+      },
+      "cooldown": 4,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 55,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 95,
+          "remaining_turns": 2
+        }
+      },
+      "owner_pet_id": "tidecrest",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "pet"
+  }
+}

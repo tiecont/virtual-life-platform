@@ -35,8 +35,8 @@
   ],
   "evolutions": [
     {
-      "from_tier": "basic",
-      "to_tier": "s",
+      "from_form": 1,
+      "to_form": 2,
       "min_pet_level": 10,
       "element_stones": 25,
       "spirit_essence": 10,
@@ -45,8 +45,8 @@
       "beri_cost": 2500
     },
     {
-      "from_tier": "s",
-      "to_tier": "mega",
+      "from_form": 2,
+      "to_form": 3,
       "min_pet_level": 20,
       "element_stones": 60,
       "spirit_essence": 30,

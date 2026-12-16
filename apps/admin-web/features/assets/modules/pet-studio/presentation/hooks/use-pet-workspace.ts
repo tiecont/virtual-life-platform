@@ -456,8 +456,8 @@ export function usePetWorkspace({
 
   function selectCatalogPet(pet: PokiwarStudioPet) {
     const existing = localPets.find(({ asset_key }) => asset_key === pet.id)?.blueprint;
-    const tier = studioTier[pet.tier];
-    const fixed = tier !== 'common_1';
+    const tier = studioTier(pet);
+    const fixed = pet.tier !== 'basic';
     const canonical = existing ? {
       ...existing,
       pet: {

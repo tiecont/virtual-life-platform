@@ -9,6 +9,23 @@ Tài liệu quy chuẩn toàn diện (Single Source of Truth) cho toàn bộ vò
   * **Admin Portal Dual-Mode (ADMIN\_ASSET\_MODE \= local \| production):** Một ứng dụng duy nhất chạy theo 2 chế độ an toàn: Chế độ `local` gồm Universal Asset Manager (`/admin/assets`) quản lý toàn bộ tài nguyên game và Pet Production Studio (`/admin/pet-studio`) chuyên dụng cho Pet \-\> upload raw lên R2 `intake/`, chạy pipeline tối ưu local, kiểm thử Sandbox và Publish Bundle (kèm `manifest.json`) lên R2 `bundles/` (tuyệt đối không kết nối/ghi PostgreSQL Production); Chế độ `production` khóa toàn bộ thao tác ghi ổ đĩa/CLI, mở Release Control Tower quét các bundle mới từ R2, tự động chạy Compatibility Gate, cho phép Release đơn lẻ / Batch Release nguyên tử vào PostgreSQL Production, quản lý lịch sử phiên bản và Rollback 1 chạm.  
   * **AI Coding Agent:** Triển khai hệ thống quản lý assets đa thể loại & Pet Studio, vận hành dây chuyền đóng gói trên máy local (Bước 0–7 cho Pet hoặc optimizer chuẩn cho các asset khác: đồng bộ cache theo `sha256` từ R2 về `.asset-cache/`, chạy pipeline đóng gói ra `assets/runtime/`, kiểm định schema, mô phỏng 20 trận headless); chỉ thực thi xuất Bundle lên R2 khi có lệnh Publish và tuyệt đối không tự ý ghi vào PostgreSQL Production.
 
+## Tên Pet, dạng tiến hóa và tuyệt kỹ
+
+Trước khi tách lớp và khi xem lại trận, dùng [hướng dẫn thiết kế và kiểm tra chuyển động](../../specs/pokiwar/combat-presentation.md). Mỗi dạng có tư thế, điểm phát hiệu ứng và cách nối đòn riêng. Dùng thử cùng một trận khi tắt và bật VFX.
+
+Dùng tên riêng fantasy tiếng Anh hoặc tiếng Nhật cho Pet. Giữ nguyên tên đã duyệt theo ID, kể cả khi tên thư mục khác tên hiển thị. Ví dụ, `fire_hac_viem_dao_02` là **Enjinmaru** và `tidecrest` là **Tidecrest**. Bậc, hệ và số dạng có nhãn riêng. Mô tả đặc quyền bằng tiếng Việt trong hồ sơ Pet. Mặt thẻ trong trận chỉ hiển thị hình. Khi đổi tên hiển thị, giữ ID, khóa lưu, đường dẫn nguồn và phiên bản đã phát hành.
+
+Pet thường có cùng `rank` qua ba dạng `form` 1, 2, 3. Pet từ S trở lên có một ngoại hình, `form: null`, `evolution: null` và một tuyệt kỹ riêng gắn với `owner_pet_id`. Không suy ra dạng của Pet từ hậu tố ảnh trong thư viện. Chỉ thay đổi bàn cờ khi hiệu ứng đã đăng ký yêu cầu. Sylvathorn đếm ngọc Hệ còn lại, còn Tidecrest nhận và hồi Khiên.
+
+Với Pet cố định đã có `studio_key` trong catalog cục bộ, sửa thẻ `type: "ultimate"` trong blueprint. Dùng `--check` để đối chiếu và `--sync` để cập nhật thẻ đã gắn đúng chủ trong catalog. Lệnh build kiểm tra lại danh tính, chỉ số và toàn bộ thẻ trước khi ghi metadata. Quy trình này chỉ thay đổi dữ liệu cục bộ.
+
+```sh
+pnpm --filter pokiwar-catalog build
+node tools/pet-pipeline/studio-combat.mjs --sync sylvathorn
+node tools/pet-pipeline/studio-combat.mjs --check sylvathorn
+node tools/pet-pipeline/build-pet.mjs --key sylvathorn --skip-sync
+```
+
 # **MỤC LỤC**
 
 * **PHẦN 1:** Hệ thống Phân bậc Pokiwar (10 Hạng mục) & Chuẩn hóa Vòng đời 8 Chặng  
@@ -53,9 +70,9 @@ Hệ thống Pet chuẩn Pokiwar tách cứng thành 2 nhánh ngay từ cấu tr
 2. **Ngoài trận – Kho Pet & Đội hình:** Chân dung (`portrait_128`), khung phẩm chất/sao, hoạt ảnh `Idle` ở trang chi tiết.  
 3. **Ngoài trận – Nâng cấp sức mạnh:** Tiến hóa đổi sang `pet_id` mới (`evolvable`) hoặc Đột phá / Tăng sao / Bật lớp Aura (`fixed_legendary`).  
 4. **Trong trận – Chờ lượt (Idle & Status):** Chuyển động thở/lơ lửng/vẫy đuôi-dải lụa liên tục \+ hiển thị lớp `back_aura` xoay nhẹ \+ biểu tượng hiệu ứng (Khiên, Bỏng, Đóng băng, Choáng, Hào quang đầy Nộ).  
-5. **Trong trận – Đánh thường (Normal Attack):** Kích hoạt khi ghép ngọc Kiếm. Gồm 2 kiểu: **Cận chiến** (lao tới \-\> đánh \-\> `hit-stop` \-\> lùi về) hoặc **Tầm xa** (gồng nhẹ \-\> bắn đạn/tia năng lượng từ `cast_origin` \-\> nổ tại `hit_center` mục tiêu).  
-6. **Trong trận – Hấp thụ tài nguyên (Resource Absorb):** Hạt năng lượng bay từ ngọc Khiên/Mana/Nộ vừa nổ về phía Pet \-\> Pet lóe sáng hấp thụ hoặc dựng lớp VFX khiên.  
-7. **Trong trận – Kích hoạt Thẻ Bài / Đánh Nộ (Skill Card):** Tối nền màn hình \-\> Trượt ảnh Thẻ Bài (`Card Cut-in`) \+ tên chiêu \+ SFX \-\> Pet vào tư thế `Cast` \-\> Tác động bàn cờ (`Board Mutation`) \-\> Bắn VFX chiêu thức \-\> Rung màn hình \+ nhảy số sát thương.  
+5. **Trong trận – Đánh thường.** Khi ghép ngọc Kiếm, diễn đòn theo hình thể. Pet cận chiến tiếp cận và chạm đích. Pet đánh xa truyền lực tới điểm phát đang chuyển động. Trong liên kích, giữ nhịp ra chiêu thường và nối từ thế vừa chạm sang động tác tiếp theo. Chỉ trở về thế chờ sau đòn cuối nếu trận còn tiếp diễn.
+6. **Trong trận – Hấp thụ tài nguyên (Resource Absorb)**. Ngay khi từng cụm ngọc bắt đầu tan, Pet đang ăn ngọc phản ứng nhẹ bằng các khớp và ánh sáng riêng cho Kiếm, Khiên, Mana, Nộ hoặc Hệ. Nối phản ứng vào nhịp thở, chuyển động cánh, đuôi và đòn kế tiếp. Không bay hạt từ ngọc lên thanh tài nguyên. Chọn thời gian lấy đà, ra đòn và hồi thế theo đặc điểm khung xương, hệ và tốc độ của Pet. Chỉ cập nhật chỉ số theo sự kiện của Combat Engine.
+7. **Trong trận – Nộ và Ultimate.** Khi thanh Nộ đầy, Combat Engine tự kích hoạt đòn Nộ sau chuỗi ngọc. HUD nháy thanh Nộ, không hiện thẻ và không chờ người chơi bấm. Chỉ Pet S trở lên có một thẻ Ultimate độc quyền dạng đứng, hiển thị ảnh và không in tên chiêu. Tác động lên bàn cờ, trạng thái và số lần gây sát thương phải khớp với sự kiện của engine. Khiên có thể giữ lượt mà không gây sát thương.
 8. **Trong trận – Trúng đòn / Gục / Thắng (Hit, Faint, Victory):** Giật lùi \+ chớp trắng khi dính đòn; ngã gục/tan biến khi HP về 0; ăn mừng nhẹ khi chiến thắng.
 
 # **PHẦN 2: DNA ĐỒ HỌA FLASH VECTOR, QUY TRÌNH ASSETS 2-PASS & BẢN ĐỒ TÀI NGUYÊN**
