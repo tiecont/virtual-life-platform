@@ -8,7 +8,7 @@ use std::{
         Arc, RwLock,
         atomic::{AtomicU64, Ordering},
     },
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    time::Duration,
 };
 
 use aetheria_security::player_auth::PlayerTokenService;
@@ -25,16 +25,17 @@ use pokiwar_progression::{
 };
 use serde::Serialize;
 use tokio::sync::watch;
+use uuid::Uuid;
 
 use self::{
-    config::CorsConfig,
+    config::{AppEnv, CorsConfig, TrustedProxies},
     rate_limit::{RateLimitConfig, RateLimiter, extract_client_key},
     security::request_log_middleware,
 };
 use crate::{
     error::RuntimeError,
     features::{
-        auth,
+        auth::{self, WsTicketStore},
         persistence::{PokiwarStore, ReleasedCatalogSnapshot},
         pet_arena,
         pvp::{
@@ -44,6 +45,14 @@ use crate::{
         },
     },
 };
+
+#[must_use]
+pub fn csprng_u64() -> u64 {
+    let bytes = *Uuid::new_v4().as_bytes();
+    u64::from_le_bytes([
+        bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7],
+    ])
+}
 
 #[derive(Clone)]
 pub struct LiveCatalogHandle {
@@ -111,11 +120,14 @@ impl LiveCatalogHandle {
 
 #[derive(Clone)]
 pub struct RuntimeAppState {
+    pub app_env: AppEnv,
     pub catalog: LiveCatalogHandle,
     pub store: Arc<dyn PokiwarStore>,
     pub tokens: Arc<PlayerTokenService>,
+    pub ws_tickets: Arc<WsTicketStore>,
     pub pvp: Arc<PvpManager>,
     pub cors: CorsConfig,
+    pub trusted_proxies: TrustedProxies,
     pub rate_limiter: Arc<RateLimiter>,
     pub rate_limits: RateLimitConfig,
     pub server_secret_salt: u64,
@@ -132,10 +144,7 @@ impl RuntimeAppState {
         auth_secret: &str,
         pvp_config: PvpConfig,
     ) -> Self {
-        let nanos = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .map_or(0x517c_c1b7_2722_0a95, |d| d.as_nanos() as u64);
-        Self::with_salt(catalog, store, auth_secret, pvp_config, nanos)
+        Self::with_salt(catalog, store, auth_secret, pvp_config, csprng_u64())
     }
 
     #[must_use]
@@ -188,6 +197,32 @@ impl RuntimeAppState {
         rate_limits: RateLimitConfig,
         server_secret_salt: u64,
     ) -> Self {
+        Self::with_full_config(
+            AppEnv::Development,
+            catalog,
+            store,
+            auth_secret,
+            pvp_config,
+            cors,
+            TrustedProxies::none(),
+            rate_limits,
+            server_secret_salt,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    #[must_use]
+    pub fn with_full_config(
+        app_env: AppEnv,
+        catalog: LiveCatalogHandle,
+        store: Arc<dyn PokiwarStore>,
+        auth_secret: &str,
+        pvp_config: PvpConfig,
+        cors: CorsConfig,
+        trusted_proxies: TrustedProxies,
+        rate_limits: RateLimitConfig,
+        server_secret_salt: u64,
+    ) -> Self {
         let tokens = Arc::new(PlayerTokenService::from_secret(auth_secret));
         let pvp = Arc::new(PvpManager::new(
             catalog.clone(),
@@ -197,11 +232,14 @@ impl RuntimeAppState {
         ));
         let (shutdown_tx, _) = watch::channel(false);
         Self {
+            app_env,
             catalog,
             store,
             tokens,
+            ws_tickets: Arc::new(WsTicketStore::new()),
             pvp,
             cors,
+            trusted_proxies,
             rate_limiter: Arc::new(RateLimiter::new()),
             rate_limits,
             server_secret_salt,
@@ -309,7 +347,14 @@ async fn rate_limit_middleware(
     next: Next,
 ) -> Result<Response, RuntimeError> {
     let path = request.uri().path();
-    let rule = if path.starts_with("/api/pokiwar/v1/auth/") && path != "/api/pokiwar/v1/auth/me" {
+    let method = request.method();
+    let rule = if path == "/api/pokiwar/v1/auth/ws-ticket" || path == "/ws/pokiwar/v1/pvp" {
+        Some((
+            "ws_upgrade",
+            state.rate_limits.ws_upgrade_max_requests,
+            state.rate_limits.ws_upgrade_window_secs,
+        ))
+    } else if path.starts_with("/api/pokiwar/v1/auth/") && path != "/api/pokiwar/v1/auth/me" {
         Some((
             "auth",
             state.rate_limits.auth_max_requests,
@@ -321,7 +366,7 @@ async fn rate_limit_middleware(
             state.rate_limits.orb_max_requests,
             state.rate_limits.orb_window_secs,
         ))
-    } else if request.method() == Method::POST
+    } else if method == Method::POST
         && matches!(
             path,
             "/api/pokiwar/v1/world-boss/start"
@@ -334,11 +379,13 @@ async fn rate_limit_middleware(
             state.rate_limits.world_boss_max_requests,
             state.rate_limits.world_boss_window_secs,
         ))
-    } else if path == "/ws/pokiwar/v1/pvp" {
+    } else if matches!(*method, Method::POST | Method::PUT | Method::DELETE)
+        && path.starts_with("/api/pokiwar/v1/")
+    {
         Some((
-            "ws_upgrade",
-            state.rate_limits.ws_upgrade_max_requests,
-            state.rate_limits.ws_upgrade_window_secs,
+            "mutation",
+            state.rate_limits.mutation_max_requests,
+            state.rate_limits.mutation_window_secs,
         ))
     } else {
         None
@@ -349,7 +396,7 @@ async fn rate_limit_middleware(
             .extensions()
             .get::<ConnectInfo<SocketAddr>>()
             .map(|c| c.0);
-        let key = extract_client_key(request.headers(), peer);
+        let key = extract_client_key(request.headers(), peer, &state.trusted_proxies);
         if let Err(retry_after_secs) =
             state
                 .rate_limiter
@@ -449,6 +496,10 @@ pub fn build_router(state: Arc<RuntimeAppState>) -> Router {
             post(auth::upgrade_guest),
         )
         .route("/api/pokiwar/v1/auth/me", get(auth::me))
+        .route(
+            "/api/pokiwar/v1/auth/ws-ticket",
+            post(auth::issue_ws_ticket),
+        )
         // Profiles, Squads, Nurturing, Cards & Orbs
         .route("/api/pokiwar/v1/profiles", post(pet_arena::create_profile))
         .route(

@@ -7,6 +7,10 @@ use std::{
 
 use axum::http::HeaderMap;
 
+use super::config::TrustedProxies;
+
+pub const MAX_RATE_LIMIT_BUCKETS: usize = 8_192;
+
 #[derive(Clone, Copy, Debug)]
 pub struct RateLimitConfig {
     pub auth_max_requests: u32,
@@ -15,6 +19,8 @@ pub struct RateLimitConfig {
     pub orb_window_secs: u64,
     pub world_boss_max_requests: u32,
     pub world_boss_window_secs: u64,
+    pub mutation_max_requests: u32,
+    pub mutation_window_secs: u64,
     pub ws_upgrade_max_requests: u32,
     pub ws_upgrade_window_secs: u64,
     pub ws_matchmaking_max_requests: u32,
@@ -30,6 +36,8 @@ impl Default for RateLimitConfig {
             orb_window_secs: 60,
             world_boss_max_requests: 30,
             world_boss_window_secs: 60,
+            mutation_max_requests: 120,
+            mutation_window_secs: 60,
             ws_upgrade_max_requests: 30,
             ws_upgrade_window_secs: 60,
             ws_matchmaking_max_requests: 15,
@@ -41,6 +49,7 @@ impl Default for RateLimitConfig {
 #[derive(Clone, Copy, Debug)]
 struct WindowBucket {
     window_start: Instant,
+    expires_at: Instant,
     count: u32,
 }
 
@@ -53,6 +62,19 @@ impl RateLimiter {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    #[must_use]
+    pub fn len(&self) -> usize {
+        self.buckets
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+            .len()
+    }
+
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
     }
 
     pub fn check(
@@ -81,17 +103,31 @@ impl RateLimiter {
             .buckets
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
-        if guard.len() > 4096 {
-            guard.retain(|_, bucket| now.saturating_duration_since(bucket.window_start) < window);
+
+        if !guard.contains_key(&composite) && guard.len() >= MAX_RATE_LIMIT_BUCKETS {
+            guard.retain(|_, bucket| bucket.expires_at > now);
+            while guard.len() >= MAX_RATE_LIMIT_BUCKETS {
+                let oldest_key = guard
+                    .iter()
+                    .min_by_key(|(_, bucket)| bucket.expires_at)
+                    .map(|(k, _)| k.clone());
+                if let Some(evict) = oldest_key {
+                    guard.remove(&evict);
+                } else {
+                    break;
+                }
+            }
         }
 
         let entry = guard.entry(composite).or_insert(WindowBucket {
             window_start: now,
+            expires_at: now + window,
             count: 0,
         });
         let elapsed = now.saturating_duration_since(entry.window_start);
         if elapsed >= window {
             entry.window_start = now;
+            entry.expires_at = now + window;
             entry.count = 1;
             return Ok(());
         }
@@ -105,20 +141,30 @@ impl RateLimiter {
 }
 
 #[must_use]
-pub fn extract_client_key(headers: &HeaderMap, peer: Option<SocketAddr>) -> String {
-    if let Some(xff) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok())
-        && let Some(first) = xff
-            .split(',')
-            .next()
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-    {
-        return first.to_string();
-    }
-    if let Some(xri) = headers.get("x-real-ip").and_then(|v| v.to_str().ok()) {
-        let trimmed = xri.trim();
-        if !trimmed.is_empty() {
-            return trimmed.to_string();
+pub fn extract_client_key(
+    headers: &HeaderMap,
+    peer: Option<SocketAddr>,
+    trusted_proxies: &TrustedProxies,
+) -> String {
+    let allow_forwarded = match peer {
+        Some(addr) => trusted_proxies.is_trusted(addr.ip()),
+        None => trusted_proxies.trust_missing_peer(),
+    };
+    if allow_forwarded {
+        if let Some(xff) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok())
+            && let Some(first) = xff
+                .split(',')
+                .next()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+        {
+            return first.to_string();
+        }
+        if let Some(xri) = headers.get("x-real-ip").and_then(|v| v.to_str().ok()) {
+            let trimmed = xri.trim();
+            if !trimmed.is_empty() {
+                return trimmed.to_string();
+            }
         }
     }
     peer.map_or_else(|| "local".to_string(), |addr| addr.ip().to_string())
@@ -126,6 +172,10 @@ pub fn extract_client_key(headers: &HeaderMap, peer: Option<SocketAddr>) -> Stri
 
 #[cfg(test)]
 mod tests {
+    use std::net::{IpAddr, Ipv4Addr};
+
+    use axum::http::HeaderValue;
+
     use super::*;
 
     #[test]
@@ -150,6 +200,37 @@ mod tests {
         assert_eq!(
             limiter.check_at("auth", "1.2.3.4", 2, window, t0 + Duration::from_secs(61)),
             Ok(())
+        );
+    }
+
+    #[test]
+    fn rate_limiter_stays_strictly_bounded_under_ip_flood() {
+        let limiter = RateLimiter::new();
+        let t0 = Instant::now();
+        let window = Duration::from_secs(60);
+        for i in 0..(MAX_RATE_LIMIT_BUCKETS + 500) {
+            let _ = limiter.check_at("auth", &format!("ip-{i}"), 5, window, t0);
+        }
+        assert!(limiter.len() <= MAX_RATE_LIMIT_BUCKETS);
+    }
+
+    #[test]
+    fn extract_client_key_ignores_untrusted_forwarded_headers() {
+        let mut headers = HeaderMap::new();
+        headers.insert("x-forwarded-for", HeaderValue::from_static("203.0.113.99"));
+        let direct_peer = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(198, 51, 100, 42)), 54321);
+
+        let none_trusted = TrustedProxies::none();
+        assert_eq!(
+            extract_client_key(&headers, Some(direct_peer), &none_trusted),
+            "198.51.100.42"
+        );
+        assert_eq!(extract_client_key(&headers, None, &none_trusted), "local");
+
+        let proxy_trusted = TrustedProxies::from_env(Some("10.0.0.1, 198.51.100.42")).unwrap();
+        assert_eq!(
+            extract_client_key(&headers, Some(direct_peer), &proxy_trusted),
+            "203.0.113.99"
         );
     }
 }

@@ -2,8 +2,15 @@ use std::time::Instant;
 
 use axum::{extract::Request, http::Uri, middleware::Next, response::Response};
 
-const SENSITIVE_QUERY_KEYS: [&str; 6] =
-    ["token", "jwt", "access_token", "auth", "secret", "password"];
+const SENSITIVE_QUERY_KEYS: [&str; 7] = [
+    "token",
+    "ticket",
+    "jwt",
+    "access_token",
+    "auth",
+    "secret",
+    "password",
+];
 
 #[must_use]
 pub fn sanitize_uri_for_log(uri: &Uri) -> String {
@@ -56,12 +63,12 @@ mod tests {
         assert!(!cleaned.contains("eyJ"));
         assert!(!cleaned.contains("secret"));
 
-        let auth_uri: Uri = "/api/test?JWT=abc&access_token=xyz&limit=20"
+        let auth_uri: Uri = "/api/test?JWT=abc&access_token=xyz&ticket=wst_12345&limit=20"
             .parse()
             .unwrap();
         assert_eq!(
             sanitize_uri_for_log(&auth_uri),
-            "/api/test?JWT=[REDACTED]&access_token=[REDACTED]&limit=20"
+            "/api/test?JWT=[REDACTED]&access_token=[REDACTED]&ticket=[REDACTED]&limit=20"
         );
     }
 }

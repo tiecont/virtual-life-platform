@@ -4,7 +4,7 @@ pub mod postgres;
 
 use aetheria_pet_arena::PvpMode;
 use pokiwar_combat_core::CombatAction;
-use pokiwar_progression::PlayerProfile;
+use pokiwar_progression::{PlayerProfile, WorldBossMilestoneOutcome};
 use uuid::Uuid;
 
 pub use self::{
@@ -183,6 +183,23 @@ pub trait PokiwarStore: Send + Sync {
         max_daily_attempts: u32,
         updated_profile: PlayerProfile,
     ) -> BoxFuture<'_, Result<(WorldBossPlayerCycle, PlayerProfile), RuntimeError>>;
+
+    fn claim_world_boss_milestone_atomic(
+        &self,
+        day_bucket: u64,
+        player_id: &str,
+        threshold: u32,
+    ) -> BoxFuture<
+        '_,
+        Result<
+            (
+                WorldBossMilestoneOutcome,
+                WorldBossPlayerCycle,
+                PlayerProfile,
+            ),
+            RuntimeError,
+        >,
+    >;
 
     fn get_world_boss_leaderboard(
         &self,

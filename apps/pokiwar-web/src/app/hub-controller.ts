@@ -111,8 +111,9 @@ export function createHubController(deps: HubControllerDeps) {
     state.pveProfile = nextProfile
     state.pvpRating = nextRating
     profileStore.save(nextProfile)
-    const wsUrl = serverClient.getWebSocketUrl()
-    if (wsUrl) deps.getPvpWsClient().connect(wsUrl)
+    if (serverClient.getAuthToken()) {
+      deps.getPvpWsClient().connectWithUrlProvider(() => serverClient.resolveWebSocketUrl())
+    }
     void refreshSeason()
     deps.onShowScreen('hub')
   }

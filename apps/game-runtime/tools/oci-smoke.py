@@ -71,13 +71,25 @@ try:
     )
     assert wildcard_cors.returncode != 0, "Expected fail-fast for ALLOWED_ORIGINS=* in production"
 
-    # Positive production container with POKIWAR_DEV_SEED=1 (must be ignored in production).
+    # Negative 4: missing DATABASE_URL must fail fast in production unless smoke override is set.
+    missing_db = docker(
+        "run", "--rm", "--network=none", "--read-only", "--cap-drop=ALL",
+        "--security-opt=no-new-privileges",
+        "-e", "APP_ENV=production",
+        "-e", f"JWT_SECRET={VALID_JWT}",
+        "-e", f"ALLOWED_ORIGINS={ALLOWED_ORIGIN}",
+        image, check=False,
+    )
+    assert missing_db.returncode != 0, "Expected fail-fast when DATABASE_URL is missing in production"
+
+    # Positive production container with explicit smoke-only ephemeral store flag and POKIWAR_DEV_SEED=1 (must be ignored).
     docker(
         "run", "-d", "--name", name, "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
         "--pids-limit=64", "--memory=256m",
         "-e", "APP_ENV=production",
         "-e", f"JWT_SECRET={VALID_JWT}",
         "-e", f"ALLOWED_ORIGINS={ALLOWED_ORIGIN}",
+        "-e", "AETHERIA_ALLOW_EPHEMERAL_STORE=1",
         "-e", "POKIWAR_DEV_SEED=1",
         "-p", "127.0.0.1::4400",
         image,
@@ -136,6 +148,7 @@ try:
         missingJwtRejected=True,
         shortJwtRejected=True,
         wildcardCorsRejected=True,
+        missingDatabaseUrlRejected=True,
         devSeedIgnoredInProd=True,
         corsAllowlistVerified=True,
         liveness=200,

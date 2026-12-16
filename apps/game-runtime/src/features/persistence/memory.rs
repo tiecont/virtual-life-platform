@@ -1,8 +1,10 @@
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use aetheria_pet_arena::{DEFAULT_ELO_RATING, PvpMode};
 use pokiwar_combat_core::CombatAction;
-use pokiwar_progression::{PlayerProfile, ProgressionError};
+use pokiwar_progression::{
+    PlayerProfile, ProgressionError, WorldBossMilestoneOutcome, claim_world_boss_milestone,
+};
 use tokio::sync::RwLock;
 use uuid::Uuid;
 
@@ -794,6 +796,53 @@ impl PokiwarStore for InMemoryStore {
             guard.world_boss_completed_order.push(match_id);
 
             Ok((updated_cycle, updated_profile))
+        })
+    }
+
+    fn claim_world_boss_milestone_atomic(
+        &self,
+        day_bucket: u64,
+        player_id: &str,
+        threshold: u32,
+    ) -> BoxFuture<
+        '_,
+        Result<
+            (
+                WorldBossMilestoneOutcome,
+                WorldBossPlayerCycle,
+                PlayerProfile,
+            ),
+            RuntimeError,
+        >,
+    > {
+        let player_id = player_id.to_string();
+        Box::pin(async move {
+            let mut guard = self.inner.write().await;
+            let mut profile = guard.profiles.get(&player_id).cloned().ok_or_else(|| {
+                RuntimeError::NotFound(format!("profile not found: '{player_id}'"))
+            })?;
+            let mut cycle = guard
+                .world_boss_cycles
+                .get(&(day_bucket, player_id.clone()))
+                .cloned()
+                .unwrap_or(WorldBossPlayerCycle {
+                    day_bucket,
+                    player_id: player_id.clone(),
+                    ..WorldBossPlayerCycle::default()
+                });
+            let mut claimed_set: BTreeSet<u32> = cycle.claimed_milestones.iter().copied().collect();
+            let outcome = claim_world_boss_milestone(
+                &mut profile,
+                cycle.total_damage,
+                &mut claimed_set,
+                threshold,
+            )?;
+            cycle.claimed_milestones = claimed_set.into_iter().collect();
+            guard.profiles.insert(player_id.clone(), profile.clone());
+            guard
+                .world_boss_cycles
+                .insert((day_bucket, player_id), cycle.clone());
+            Ok((outcome, cycle, profile))
         })
     }
 

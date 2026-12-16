@@ -10,9 +10,8 @@ use pokiwar_combat_core::{CombatAction, CombatConfig, Element};
 use pokiwar_progression::{
     PlayerProfile, ProgressionError, WORLD_BOSS_DAILY_ATTEMPTS, WORLD_BOSS_HP,
     WORLD_BOSS_MAX_TURNS, WorldBossMilestoneOutcome, WorldBossRewardOutcome,
-    apply_world_boss_attempt_rewards, build_world_boss_match_config, claim_world_boss_milestone,
-    daily_bucket, element_name, is_world_boss_golden_hour, select_world_boss_for_day,
-    world_boss_milestones,
+    apply_world_boss_attempt_rewards, build_world_boss_match_config, daily_bucket, element_name,
+    is_world_boss_golden_hour, select_world_boss_for_day, world_boss_milestones,
 };
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -344,23 +343,10 @@ pub async fn claim_world_boss_milestone_handler(
 
     let now_secs = now_epoch_secs();
     let day = daily_bucket(now_secs);
-    let mut cycle = state
+    let (outcome, saved_cycle, saved_profile) = state
         .store
-        .get_world_boss_cycle(day, &req.player_id)
+        .claim_world_boss_milestone_atomic(day, &req.player_id, req.threshold)
         .await?;
-    let mut profile = state.store.get_profile(&req.player_id).await?;
-
-    let mut claimed_set: BTreeSet<u32> = cycle.claimed_milestones.iter().copied().collect();
-    let outcome = claim_world_boss_milestone(
-        &mut profile,
-        cycle.total_damage,
-        &mut claimed_set,
-        req.threshold,
-    )?;
-    cycle.claimed_milestones = claimed_set.into_iter().collect();
-
-    let saved_profile = state.store.save_profile(&req.player_id, profile).await?;
-    let saved_cycle = state.store.save_world_boss_cycle(cycle).await?;
     let status = build_status_response(&state, Some(&req.player_id), now_secs).await?;
 
     Ok(Json(ClaimWorldBossMilestoneResponse {

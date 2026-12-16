@@ -7,8 +7,9 @@ mod replays;
 mod world_boss;
 
 use aetheria_pet_arena::PvpMode;
+use aetheria_security::transport::PgTlsMode;
 use pokiwar_combat_core::CombatAction;
-use pokiwar_progression::PlayerProfile;
+use pokiwar_progression::{PlayerProfile, WorldBossMilestoneOutcome};
 use uuid::Uuid;
 
 use self::pool::{PgPool, resolve_max_connections};
@@ -41,6 +42,23 @@ impl PostgresStore {
     ) -> Result<Self, RuntimeError> {
         let pool =
             PgPool::connect_and_migrate(database_url, max_connections, MIGRATION_SQL).await?;
+        Ok(Self { pool })
+    }
+
+    pub async fn connect_with_tls(
+        database_url: &str,
+        max_connections: usize,
+        tls_mode: PgTlsMode,
+        ca_cert_pem: Option<Vec<u8>>,
+    ) -> Result<Self, RuntimeError> {
+        let pool = PgPool::connect_and_migrate_with_tls(
+            database_url,
+            max_connections,
+            tls_mode,
+            ca_cert_pem,
+            MIGRATION_SQL,
+        )
+        .await?;
         Ok(Self { pool })
     }
 
@@ -321,6 +339,31 @@ impl PokiwarStore for PostgresStore {
                 final_state_hash,
                 max_daily_attempts,
                 updated_profile,
+            )
+            .await
+        })
+    }
+
+    fn claim_world_boss_milestone_atomic(
+        &self,
+        day_bucket: u64,
+        player_id: &str,
+        threshold: u32,
+    ) -> BoxFuture<
+        '_,
+        Result<
+            (
+                WorldBossMilestoneOutcome,
+                WorldBossPlayerCycle,
+                PlayerProfile,
+            ),
+            RuntimeError,
+        >,
+    > {
+        let player_id = player_id.to_string();
+        Box::pin(async move {
+            world_boss::claim_world_boss_milestone_atomic(
+                &self.pool, day_bucket, &player_id, threshold,
             )
             .await
         })

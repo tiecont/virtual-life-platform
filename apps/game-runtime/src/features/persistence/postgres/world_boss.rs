@@ -1,5 +1,9 @@
+use std::collections::BTreeSet;
+
 use pokiwar_combat_core::CombatConfig;
-use pokiwar_progression::{PlayerProfile, ProgressionError};
+use pokiwar_progression::{
+    PlayerProfile, ProgressionError, WorldBossMilestoneOutcome, claim_world_boss_milestone,
+};
 use uuid::Uuid;
 
 use super::pool::PgPool;
@@ -321,6 +325,132 @@ pub(super) async fn complete_world_boss_session(
         },
         updated_profile,
     ))
+}
+
+pub(super) async fn claim_world_boss_milestone_atomic(
+    pool: &PgPool,
+    day_bucket: u64,
+    player_id: &str,
+    threshold: u32,
+) -> Result<
+    (
+        WorldBossMilestoneOutcome,
+        WorldBossPlayerCycle,
+        PlayerProfile,
+    ),
+    RuntimeError,
+> {
+    let day_i64 = day_bucket as i64;
+    let mut client = pool.acquire().await?;
+    let tx = client
+        .transaction()
+        .await
+        .map_err(|err| RuntimeError::Internal(format!("postgres begin milestone tx: {err}")))?;
+
+    let profile_row = tx
+        .query_opt(
+            "SELECT profile_json::text FROM pokiwar_profiles WHERE player_id = $1 FOR UPDATE",
+            &[&player_id],
+        )
+        .await
+        .map_err(|err| RuntimeError::Internal(format!("postgres lock profile failed: {err}")))?;
+    let Some(profile_row) = profile_row else {
+        return Err(RuntimeError::NotFound(format!(
+            "profile not found: '{player_id}'"
+        )));
+    };
+    let profile_raw: String = profile_row.get(0);
+    let mut profile: PlayerProfile = serde_json::from_str(&profile_raw)
+        .map_err(|err| RuntimeError::Internal(format!("corrupt profile_json in db: {err}")))?;
+
+    let cycle_row = tx
+        .query_opt(
+            "SELECT attempts_used, best_single_damage, total_damage, claimed_milestones_json::text \
+             FROM pokiwar_world_boss_cycles \
+             WHERE day_bucket = $1 AND player_id = $2 FOR UPDATE",
+            &[&day_i64, &player_id],
+        )
+        .await
+        .map_err(|err| {
+            RuntimeError::Internal(format!("postgres lock world boss cycle failed: {err}"))
+        })?;
+
+    let mut cycle = if let Some(row) = cycle_row {
+        let attempts: i32 = row.get(0);
+        let best: i64 = row.get(1);
+        let total: i64 = row.get(2);
+        let claimed_raw: String = row.get(3);
+        let claimed_milestones: Vec<u32> = serde_json::from_str(&claimed_raw).map_err(|err| {
+            RuntimeError::Internal(format!("corrupt claimed_milestones_json in db: {err}"))
+        })?;
+        WorldBossPlayerCycle {
+            day_bucket,
+            player_id: player_id.to_string(),
+            attempts_used: attempts.max(0) as u32,
+            best_single_damage: best.max(0) as u64,
+            total_damage: total.max(0) as u64,
+            claimed_milestones,
+        }
+    } else {
+        WorldBossPlayerCycle {
+            day_bucket,
+            player_id: player_id.to_string(),
+            ..WorldBossPlayerCycle::default()
+        }
+    };
+
+    let mut claimed_set: BTreeSet<u32> = cycle.claimed_milestones.iter().copied().collect();
+    let outcome = claim_world_boss_milestone(
+        &mut profile,
+        cycle.total_damage,
+        &mut claimed_set,
+        threshold,
+    )?;
+    cycle.claimed_milestones = claimed_set.into_iter().collect();
+
+    let profile_json = serde_json::to_string(&profile)
+        .map_err(|err| RuntimeError::Internal(format!("serialize profile failed: {err}")))?;
+    let claimed_json = serde_json::to_string(&cycle.claimed_milestones)
+        .map_err(|err| RuntimeError::Internal(format!("serialize milestones failed: {err}")))?;
+
+    tx.execute(
+        "UPDATE pokiwar_profiles \
+         SET profile_json = $2::text::jsonb, version = version + 1, updated_at = NOW() \
+         WHERE player_id = $1",
+        &[&player_id, &profile_json],
+    )
+    .await
+    .map_err(|err| RuntimeError::Internal(format!("postgres update profile failed: {err}")))?;
+
+    let attempts_i32 = i32::try_from(cycle.attempts_used).unwrap_or(i32::MAX);
+    let best_i64 = cycle.best_single_damage as i64;
+    let total_i64 = cycle.total_damage as i64;
+    tx.execute(
+        "INSERT INTO pokiwar_world_boss_cycles \
+         (day_bucket, player_id, attempts_used, best_single_damage, total_damage, claimed_milestones_json, updated_at) \
+         VALUES ($1, $2, $3, $4, $5, $6::text::jsonb, NOW()) \
+         ON CONFLICT (day_bucket, player_id) DO UPDATE SET \
+         claimed_milestones_json = EXCLUDED.claimed_milestones_json, \
+         updated_at = NOW()",
+        &[
+            &day_i64,
+            &player_id,
+            &attempts_i32,
+            &best_i64,
+            &total_i64,
+            &claimed_json,
+        ],
+    )
+    .await
+    .map_err(|err| {
+        RuntimeError::Internal(format!("postgres update world boss milestones failed: {err}"))
+    })?;
+
+    tx.commit()
+        .await
+        .map_err(|err| RuntimeError::Internal(format!("postgres commit milestone tx: {err}")))?;
+
+    Ok((outcome, cycle, profile))
 }
 
 pub(super) async fn get_world_boss_leaderboard(

@@ -83,4 +83,42 @@ describe('PvpWebSocketClient', () => {
     expect(sockets[1].closed).toBe(true)
     vi.useRealTimers()
   })
+
+  it('mints a fresh single-use ticket URL on initial connect and every reconnect', async () => {
+    vi.useFakeTimers()
+    const dialedUrls: string[] = []
+    const sockets: MockSocket[] = []
+    let counter = 0
+
+    const client = new PvpWebSocketClient(
+      { onMessage: () => {} },
+      (url) => {
+        dialedUrls.push(url)
+        const s = new MockSocket()
+        sockets.push(s)
+        return s
+      },
+    )
+
+    client.connectWithUrlProvider(async () => {
+      counter += 1
+      return `ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?ticket=wst_${counter}`
+    })
+
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(dialedUrls).toEqual(['ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?ticket=wst_1'])
+    sockets[0].open()
+
+    sockets[0].readyState = 3
+    sockets[0].onclose?.({})
+    await vi.advanceTimersByTimeAsync(650)
+    expect(dialedUrls).toEqual([
+      'ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?ticket=wst_1',
+      'ws://127.0.0.1:4400/ws/pokiwar/v1/pvp?ticket=wst_2',
+    ])
+
+    client.disconnect()
+    vi.useRealTimers()
+  })
 })

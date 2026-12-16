@@ -3,11 +3,187 @@
 use native_tls::{Certificate, Protocol, TlsConnector};
 use postgres_native_tls::MakeTlsConnector;
 use tokio::task::JoinHandle;
-use tokio_postgres::{Client, Config, Error, config::ChannelBinding, config::SslMode};
+use tokio_postgres::{Client, Config, Error, NoTls, config::ChannelBinding, config::SslMode};
 
 use crate::TrustError;
 
 pub type RuntimeConnection = (Client, JoinHandle<Result<(), Error>>);
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PgTlsMode {
+    Disable,
+    Prefer,
+    Require,
+}
+
+impl PgTlsMode {
+    pub fn resolve(
+        is_production: bool,
+        raw_env: Option<&str>,
+        database_url: &str,
+    ) -> Result<Self, String> {
+        if let Some(trimmed) = raw_env.map(str::trim).filter(|s| !s.is_empty()) {
+            return match trimmed.to_ascii_lowercase().as_str() {
+                "disable" | "off" | "false" | "0" => Ok(Self::Disable),
+                "prefer" => Ok(Self::Prefer),
+                "require" | "verify-ca" | "verify-full" | "on" | "true" | "1" => Ok(Self::Require),
+                other => Err(format!(
+                    "invalid DATABASE_TLS_MODE `{other}`; expected `disable`, `prefer`, or `require`"
+                )),
+            };
+        }
+
+        if let Some(sslmode) = extract_sslmode_param(database_url) {
+            return match sslmode.to_ascii_lowercase().as_str() {
+                "disable" => Ok(Self::Disable),
+                "prefer" | "allow" => Ok(Self::Prefer),
+                "require" | "verify-ca" | "verify-full" => Ok(Self::Require),
+                other => Err(format!("unsupported PostgreSQL sslmode `{other}`")),
+            };
+        }
+
+        if is_production {
+            Ok(Self::Require)
+        } else {
+            Ok(Self::Disable)
+        }
+    }
+}
+
+fn extract_sslmode_param(database_url: &str) -> Option<&str> {
+    if let Some((_, query)) = database_url.split_once('?') {
+        for pair in query.split('&') {
+            if let Some((k, v)) = pair.split_once('=')
+                && k.eq_ignore_ascii_case("sslmode")
+            {
+                let value = v.trim();
+                if !value.is_empty() {
+                    return Some(value);
+                }
+            }
+        }
+    }
+    for token in database_url.split_whitespace() {
+        if let Some((k, v)) = token.split_once('=')
+            && k.eq_ignore_ascii_case("sslmode")
+        {
+            let value = v.trim();
+            if !value.is_empty() {
+                return Some(value);
+            }
+        }
+    }
+    None
+}
+
+fn normalize_database_url_for_tokio_postgres(database_url: &str) -> String {
+    let Some((base, query)) = database_url.split_once('?') else {
+        return database_url.to_string();
+    };
+    let mut normalized = Vec::new();
+    for pair in query.split('&') {
+        if let Some((k, v)) = pair.split_once('=')
+            && k.eq_ignore_ascii_case("sslmode")
+            && matches!(
+                v.trim().to_ascii_lowercase().as_str(),
+                "verify-ca" | "verify-full"
+            )
+        {
+            normalized.push(format!("{k}=require"));
+            continue;
+        }
+        normalized.push(pair.to_string());
+    }
+    format!("{base}?{}", normalized.join("&"))
+}
+
+fn build_tls_connector(ca_cert_pem: Option<&[u8]>) -> Result<MakeTlsConnector, String> {
+    let mut builder = TlsConnector::builder();
+    builder.min_protocol_version(Some(Protocol::Tlsv12));
+    if let Some(pem) = ca_cert_pem {
+        if pem.is_empty() || pem.len() > 262_144 {
+            return Err("invalid PostgreSQL CA certificate PEM size".to_string());
+        }
+        builder.disable_built_in_roots(true);
+        builder.add_root_certificate(
+            Certificate::from_pem(pem)
+                .map_err(|err| format!("invalid PostgreSQL CA PEM: {err}"))?,
+        );
+    }
+    let tls = builder
+        .build()
+        .map_err(|err| format!("postgres TLS connector build failed: {err}"))?;
+    Ok(MakeTlsConnector::new(tls))
+}
+
+pub async fn connect_postgres_client(
+    database_url: &str,
+    tls_mode: PgTlsMode,
+    ca_cert_pem: Option<&[u8]>,
+) -> Result<(Client, JoinHandle<()>), String> {
+    let normalized = normalize_database_url_for_tokio_postgres(database_url);
+    let mut cfg: Config = normalized
+        .parse()
+        .map_err(|err| format!("invalid postgres DATABASE_URL: {err}"))?;
+
+    match tls_mode {
+        PgTlsMode::Disable => {
+            cfg.ssl_mode(SslMode::Disable);
+            let (client, connection) = cfg
+                .connect(NoTls)
+                .await
+                .map_err(|err| format!("postgres connect failed: {err}"))?;
+            let task = tokio::spawn(async move {
+                if let Err(err) = connection.await {
+                    eprintln!("aetheria-game-runtime postgres connection error: {err}");
+                }
+            });
+            Ok((client, task))
+        }
+        PgTlsMode::Require => {
+            cfg.ssl_mode(SslMode::Require);
+            let connector = build_tls_connector(ca_cert_pem)?;
+            let (client, connection) = cfg
+                .connect(connector)
+                .await
+                .map_err(|err| format!("postgres TLS connect failed: {err}"))?;
+            let task = tokio::spawn(async move {
+                if let Err(err) = connection.await {
+                    eprintln!("aetheria-game-runtime postgres TLS connection error: {err}");
+                }
+            });
+            Ok((client, task))
+        }
+        PgTlsMode::Prefer => {
+            let mut prefer_cfg = cfg.clone();
+            prefer_cfg.ssl_mode(SslMode::Prefer);
+            let connector = build_tls_connector(ca_cert_pem)?;
+            match prefer_cfg.connect(connector).await {
+                Ok((client, connection)) => {
+                    let task = tokio::spawn(async move {
+                        if let Err(err) = connection.await {
+                            eprintln!("aetheria-game-runtime postgres TLS connection error: {err}");
+                        }
+                    });
+                    Ok((client, task))
+                }
+                Err(_) => {
+                    cfg.ssl_mode(SslMode::Disable);
+                    let (client, connection) = cfg
+                        .connect(NoTls)
+                        .await
+                        .map_err(|err| format!("postgres connect failed: {err}"))?;
+                    let task = tokio::spawn(async move {
+                        if let Err(err) = connection.await {
+                            eprintln!("aetheria-game-runtime postgres connection error: {err}");
+                        }
+                    });
+                    Ok((client, task))
+                }
+            }
+        }
+    }
+}
 
 pub async fn connect_runtime_postgres(
     config: &Config,
@@ -68,4 +244,48 @@ pub async fn connect_runtime_postgres(
         return Err(TrustError::PolicyUnavailable);
     }
     Ok((client, task))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pg_tls_mode_defaults_to_require_in_production_and_parses_overrides() {
+        assert_eq!(
+            PgTlsMode::resolve(true, None, "postgresql://u:p@db.example:5432/app"),
+            Ok(PgTlsMode::Require)
+        );
+        assert_eq!(
+            PgTlsMode::resolve(false, None, "postgresql://u:p@127.0.0.1:5432/app"),
+            Ok(PgTlsMode::Disable)
+        );
+        assert_eq!(
+            PgTlsMode::resolve(
+                false,
+                None,
+                "postgresql://u:p@db.example:5432/app?sslmode=verify-full"
+            ),
+            Ok(PgTlsMode::Require)
+        );
+        assert_eq!(
+            PgTlsMode::resolve(
+                true,
+                Some("disable"),
+                "postgresql://u:p@db.example:5432/app?sslmode=require"
+            ),
+            Ok(PgTlsMode::Disable)
+        );
+        assert_eq!(
+            PgTlsMode::resolve(true, Some("prefer"), "postgresql://u:p@db.example:5432/app"),
+            Ok(PgTlsMode::Prefer)
+        );
+        assert!(PgTlsMode::resolve(true, Some("invalid_mode"), "postgresql://u:p@h/d").is_err());
+        assert_eq!(
+            normalize_database_url_for_tokio_postgres(
+                "postgresql://u:p@db.example:5432/app?sslmode=verify-full&application_name=pkw"
+            ),
+            "postgresql://u:p@db.example:5432/app?sslmode=require&application_name=pkw"
+        );
+    }
 }

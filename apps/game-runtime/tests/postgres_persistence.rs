@@ -216,10 +216,23 @@ async fn postgres_store_persists_accounts_pve_replays_and_pvp_matches() {
         u64::from(wb_replay.damage_dealt)
     );
 
-    completed_cycle.claimed_milestones.push(2500);
+    // Verify atomic World Boss milestone claim under concurrent double-claim race (FOR UPDATE).
+    completed_cycle.total_damage = completed_cycle.total_damage.max(3_000);
     store.save_world_boss_cycle(completed_cycle).await.unwrap();
+    let beri_before_milestone = store.get_profile(&player_id).await.unwrap().beri;
+    let (claim_a, claim_b) = tokio::join!(
+        store.claim_world_boss_milestone_atomic(day, &player_id, 2500),
+        store.claim_world_boss_milestone_atomic(day, &player_id, 2500),
+    );
+    assert_eq!(
+        usize::from(claim_a.is_ok()) + usize::from(claim_b.is_ok()),
+        1,
+        "expected exactly one concurrent PostgreSQL milestone claim to succeed"
+    );
     let reloaded_cycle = store.get_world_boss_cycle(day, &player_id).await.unwrap();
     assert_eq!(reloaded_cycle.claimed_milestones, vec![2500]);
+    let beri_after_milestone = store.get_profile(&player_id).await.unwrap().beri;
+    assert_eq!(beri_after_milestone, beri_before_milestone + 600);
 
     store
         .save_match_replay(

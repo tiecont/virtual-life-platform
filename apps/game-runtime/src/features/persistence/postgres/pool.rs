@@ -6,8 +6,9 @@ use std::{
     },
 };
 
+use aetheria_security::transport::{PgTlsMode, connect_postgres_client};
 use tokio::sync::{Mutex, OwnedMutexGuard, OwnedSemaphorePermit, Semaphore};
-use tokio_postgres::{Client, NoTls};
+use tokio_postgres::Client;
 
 use crate::error::RuntimeError;
 
@@ -21,11 +22,12 @@ pub fn resolve_max_connections(raw: Option<&str>) -> usize {
 
 /// Bounded multi-connection PostgreSQL client pool built purely on `tokio` + `tokio_postgres`.
 ///
-/// Replaces the single `Mutex<Client>` bottleneck while preserving zero extra dependencies for
-/// `--locked` CI builds: concurrent requests claim independent idle sockets in parallel, and
-/// closed connections are lazily re-established on acquire.
+/// Supports configurable TLS (`PgTlsMode`) and optional explicit CA PEM bundles while keeping
+/// concurrent request handling lock-free across idle slots.
 pub struct PgPool {
     database_url: Arc<str>,
+    tls_mode: PgTlsMode,
+    ca_cert_pem: Option<Arc<[u8]>>,
     slots: Vec<Arc<Mutex<Option<Client>>>>,
     semaphore: Arc<Semaphore>,
     cursor: AtomicUsize,
@@ -54,15 +56,14 @@ impl DerefMut for PooledPgClient {
     }
 }
 
-async fn open_raw_client(database_url: &str) -> Result<Client, RuntimeError> {
-    let (client, connection) = tokio_postgres::connect(database_url, NoTls)
+async fn open_raw_client(
+    database_url: &str,
+    tls_mode: PgTlsMode,
+    ca_cert_pem: Option<&[u8]>,
+) -> Result<Client, RuntimeError> {
+    let (client, _task) = connect_postgres_client(database_url, tls_mode, ca_cert_pem)
         .await
-        .map_err(|err| RuntimeError::Internal(format!("postgres connect failed: {err}")))?;
-    tokio::spawn(async move {
-        if let Err(err) = connection.await {
-            eprintln!("aetheria-game-runtime postgres connection error: {err}");
-        }
-    });
+        .map_err(RuntimeError::Internal)?;
     Ok(client)
 }
 
@@ -72,8 +73,32 @@ impl PgPool {
         max_connections: usize,
         migration_sql: &str,
     ) -> Result<Self, RuntimeError> {
+        let tls_mode = PgTlsMode::resolve(
+            false,
+            std::env::var("DATABASE_TLS_MODE").ok().as_deref(),
+            database_url,
+        )
+        .map_err(RuntimeError::Internal)?;
+        Self::connect_and_migrate_with_tls(
+            database_url,
+            max_connections,
+            tls_mode,
+            None,
+            migration_sql,
+        )
+        .await
+    }
+
+    pub async fn connect_and_migrate_with_tls(
+        database_url: &str,
+        max_connections: usize,
+        tls_mode: PgTlsMode,
+        ca_cert_pem: Option<Vec<u8>>,
+        migration_sql: &str,
+    ) -> Result<Self, RuntimeError> {
         let size = max_connections.clamp(1, 64);
-        let primary = open_raw_client(database_url).await?;
+        let ca_shared: Option<Arc<[u8]>> = ca_cert_pem.map(Arc::from);
+        let primary = open_raw_client(database_url, tls_mode, ca_shared.as_deref()).await?;
         primary
             .batch_execute(migration_sql)
             .await
@@ -87,6 +112,8 @@ impl PgPool {
 
         Ok(Self {
             database_url: Arc::from(database_url),
+            tls_mode,
+            ca_cert_pem: ca_shared,
             slots,
             semaphore: Arc::new(Semaphore::new(size)),
             cursor: AtomicUsize::new(0),
@@ -122,7 +149,14 @@ impl PgPool {
         };
 
         if guard.as_ref().is_none_or(Client::is_closed) {
-            *guard = Some(open_raw_client(&self.database_url).await?);
+            *guard = Some(
+                open_raw_client(
+                    &self.database_url,
+                    self.tls_mode,
+                    self.ca_cert_pem.as_deref(),
+                )
+                .await?,
+            );
         }
 
         Ok(PooledPgClient {
