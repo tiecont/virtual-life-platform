@@ -873,7 +873,7 @@ mod tests {
         )
         .unwrap();
         let q_list: serde_json::Value = decode(&q_list_raw).unwrap();
-        assert_eq!(q_list["quests"].as_array().unwrap().len(), 10);
+        assert_eq!(q_list["quests"].as_array().unwrap().len(), 16);
         let q_claimed_raw = progression_claim_quest(
             &catalog_json,
             &serde_json::to_string(&q_profile).unwrap(),

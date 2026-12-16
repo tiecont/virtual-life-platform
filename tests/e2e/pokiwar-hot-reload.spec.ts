@@ -1,9 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import http from 'node:http';
 import net, { type AddressInfo } from 'node:net';
+import path from 'node:path';
 import {
   attachErrorCollectors,
   findFreePort,
+  repoRoot,
   startPokiwarStack,
   type PokiwarStack,
 } from './support/pokiwar-harness';
@@ -331,7 +334,10 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
 
     const catalogApiBase = bridgeUrl ?? stack.runtimeUrl;
 
-    // 1. Check initial catalog_version has 18 Pets
+    // 1. Check initial catalog_version matches the baseline Pokiwar catalog
+    const baselinePets = JSON.parse(
+      readFileSync(path.join(repoRoot, 'packages/pokiwar-catalog/data/pets.json'), 'utf8'),
+    ) as { pets: { id: string }[] };
     const initialCat = (await fetch(`${catalogApiBase}/api/pokiwar/v1/catalog`).then((r) =>
       r.json(),
     )) as {
@@ -339,9 +345,9 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
       bundle: { pets_file: { pets: { id: string }[] } };
     };
     const initialPetCount = initialCat.bundle.pets_file.pets.length;
-    expect(initialPetCount).toBe(18);
+    expect(initialPetCount).toBe(baselinePets.pets.length);
 
-    // 2. Open Pokiwar Web Hub and confirm 18 Pets before promotion
+    // 2. Open Pokiwar Web Hub and confirm baseline Pet count before promotion
     await page.goto(stack.webUrl);
     await page.waitForLoadState('networkidle');
     await page.locator('[data-auth-tab="guest"]').click();

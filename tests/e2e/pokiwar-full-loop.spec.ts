@@ -59,16 +59,29 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     await expect(pageA.locator('[data-backend-status="server"]')).toBeVisible();
     await expect(pageA.locator('.pve-chip').filter({ hasText: 'Pet / Thẻ' })).toContainText(/\/\d+/);
 
-    // Verify all 3 Regions (18 stages) and 5-element roster options via Dev Tools
+    // Verify all 5 Regions (30 stages) and 5-element Wave 1 + Wave 2 roster options via Dev Tools
     await expect(pageA.locator('[data-region-id="region_1"]')).toBeVisible();
     await expect(pageA.locator('[data-region-id="region_2"]')).toBeVisible();
     await expect(pageA.locator('[data-region-id="region_3"]')).toBeVisible();
+    await expect(pageA.locator('[data-region-id="region_4"]')).toBeVisible();
+    await expect(pageA.locator('[data-region-id="region_5"]')).toBeVisible();
     // Set 2x playback speed via Dev Tools (wait for lazy BattleRuntime to mount speed buttons)
     await pageA.locator('[data-toggle-dev="true"]').click();
     const sandboxText = await pageA.locator('[data-open-sandbox="true"]').textContent();
     expect(sandboxText).toMatch(/\d+\s+Pet/);
     const selectorText = await pageA.locator('[data-select-pet="player"]').textContent();
-    for (const starterName of ['Ferrik', 'Konoha', 'Mizuha', 'Ameton', 'Kuroba']) {
+    for (const starterName of [
+      'Ferrik',
+      'Konoha',
+      'Mizuha',
+      'Ameton',
+      'Kuroba',
+      'Voltfang',
+      'Sylphira',
+      'Yukiko',
+      'Rekka',
+      'Terrakid',
+    ]) {
       expect(selectorText).toContain(starterName);
     }
     const speed2xA = pageA.locator('[data-speeds] button', { hasText: '2' }).first();
@@ -120,6 +133,50 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
 
     await pageA.locator('[data-hub-tab="quests"]').click();
     await expect(pageA.locator('[data-quest-id]').first()).toBeVisible({ timeout: 10_000 });
+
+    // 3b. Open 35-Pet Codex tab and verify element filter
+    await pageA.locator('[data-hub-tab="codex"]').click();
+    await expect(pageA.locator('[data-codex-pet-id]')).toHaveCount(35, { timeout: 10_000 });
+    await pageA.locator('[data-codex-element="water"]').click();
+    const waterCount = await pageA.locator('[data-codex-pet-id]').count();
+    expect(waterCount).toBeGreaterThanOrEqual(6);
+    expect(waterCount).toBeLessThan(35);
+    await pageA.locator('[data-codex-element="all"]').click();
+    await expect(pageA.locator('[data-codex-pet-id]')).toHaveCount(35);
+
+    // 3c. World Boss Raid -> 1 valid swap -> Cash out -> Leaderboard verification
+    await pageA.locator('[data-hub-tab="world_boss"]').click();
+    const wbStartBtn = pageA.locator('[data-testid="world-boss-start-btn"]');
+    await expect(wbStartBtn).toBeEnabled({ timeout: 15_000 });
+    await wbStartBtn.click();
+
+    await expect(pageA.locator('.battle-mount')).toBeVisible({ timeout: 15_000 });
+    await expect(pageA.locator('.board-hit')).toHaveAttribute('data-locked', 'false', {
+      timeout: 15_000,
+    });
+    const [wbFrom, wbTo] = await findLegalSwapCells(pageA);
+    await pageA.locator(`.board-hit button[data-cell="${wbFrom}"]`).click();
+    await pageA.locator(`.board-hit button[data-cell="${wbTo}"]`).click();
+
+    const wbCashoutBtn = pageA.locator('[data-testid="world-boss-cashout-btn"]');
+    await expect(async () => {
+      const cashoutEnabled = (await wbCashoutBtn.isVisible()) && (await wbCashoutBtn.isEnabled());
+      const ended = await pageA.locator('.result').isVisible();
+      expect(cashoutEnabled || ended).toBe(true);
+    }).toPass({ timeout: 75_000 });
+
+    if (!(await pageA.locator('.result').isVisible())) {
+      await wbCashoutBtn.click();
+    }
+    await expect(pageA.locator('.result')).toBeVisible({ timeout: 20_000 });
+    await expect(pageA.locator('.result small')).toContainText('Server đã xác thực', {
+      timeout: 20_000,
+    });
+    await pageA.locator('[data-result-hub="true"]').click();
+    await expect(pageA.locator('.hub-mount')).toBeVisible();
+    await expect(pageA.locator('[data-world-boss-leaderboard]')).toContainText('Đấu Sĩ Alpha', {
+      timeout: 15_000,
+    });
 
     // 4. Live 1v1 WebSocket PvP with Player A & Player B -> Play turn -> Forfeit -> Replay Viewer
     await pageB.goto(stack.webUrl);
