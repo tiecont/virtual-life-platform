@@ -50,3 +50,31 @@ test('packaging refuses an escaping dependency and a missing required binding in
     } finally {await rm(f.root, {recursive: true, force: true});}
   }
 });
+
+test('the typed R2 subpath resolves from the packaged API outside the workspace', async () => {
+  const f = await fixture();
+  try {
+    const name = '@aetheria/asset-manifest-core';
+    const source = resolve(f.source, 'packages/asset-manifest-core');
+    const original = new URL('../../packages/asset-manifest-core/', import.meta.url);
+    const manifest = JSON.parse(await readFile(new URL('package.json', original), 'utf8'));
+    assert.equal(manifest.exports['./r2.cjs'].types, './r2.cjs.d.ts');
+    await f.file(resolve(source, 'package.json'), JSON.stringify(manifest));
+    assert.equal(manifest.exports['./r2.cjs'].default, './dist/r2.cjs');
+    await f.file(resolve(source, 'dist/r2.cjs'), await readFile(new URL('r2.cjs', original)));
+    await f.file(resolve(source, 'dist/index.js'), 'module.exports = {};');
+    const api = resolve(f.api, 'package.json');
+    const app = JSON.parse(await readFile(api, 'utf8'));
+    app.dependencies[name] = 'workspace:*';
+    await f.file(api, JSON.stringify(app));
+    await mkdir(resolve(f.api, 'node_modules/@aetheria'));
+    await symlink(source, resolve(f.api, 'node_modules', name));
+    const output = resolve(f.root, 'runtime');
+    await packageApiRuntime(f.source, output);
+    const load = createRequire(resolve(output, 'package.json'));
+    assert.match(load.resolve(name + '/r2.cjs'), /[\\/]dist[\\/]r2\.cjs$/);
+    const client = load(name + '/r2.cjs');
+    assert.equal(typeof client.downloadR2Object, 'function');
+    assert.equal(typeof client.listR2Keys, 'function');
+  } finally { await rm(f.root, { recursive: true, force: true }); }
+});

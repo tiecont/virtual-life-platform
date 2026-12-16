@@ -12,16 +12,12 @@ use serde::{Deserialize, Serialize};
 
 use crate::error::ProgressionError;
 
-const EXPECTED_PET_COUNT: usize = 15;
-const EXPECTED_PETS_PER_ELEMENT: usize = 3;
-const EXPECTED_ULTIMATE_CARD_COUNT: usize = 10;
 const EXPECTED_REGION_COUNT: usize = 3;
 const EXPECTED_STAGES_PER_REGION: usize = 6;
 const EXPECTED_STAGE_COUNT: usize = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
 const EXPECTED_BOSS_COUNT: usize = 3;
 const EXPECTED_MAX_LEVEL: u8 = 30;
 const PERMILLE_TOTAL: u32 = 1000;
-const PHASE1_PET_IDS: [&str; 2] = ["pyreclaw", "tidelume"];
 pub const ALL_ELEMENTS: [Element; 5] = [
     Element::Metal,
     Element::Wood,
@@ -75,6 +71,9 @@ pub struct PetCatalogEntry {
     pub element: Element,
     pub tier: PetTier,
     pub evolution_line: String,
+    pub form: Option<u8>,
+    pub rank: String,
+    pub progression_type: String,
     pub evolves_from: Option<String>,
     pub rig_archetype: RigArchetype,
     pub vfx_profile: String,
@@ -96,6 +95,7 @@ pub struct PetsFile {
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct CardCatalogEntry {
+    pub owner_pet_id: String,
     pub id: String,
     pub name: String,
     pub element: Option<Element>,
@@ -112,6 +112,7 @@ impl CardCatalogEntry {
     pub fn to_loadout_card(&self) -> LoadoutCard {
         LoadoutCard {
             id: self.id.clone(),
+            owner_pet_id: Some(self.owner_pet_id.clone()),
             name: self.name.clone(),
             cost: self.cost,
             cooldown: self.cooldown,
@@ -269,8 +270,8 @@ pub struct PetLevelEntry {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct EvolutionRecipe {
-    pub from_tier: PetTier,
-    pub to_tier: PetTier,
+    pub from_form: u8,
+    pub to_form: u8,
     pub min_pet_level: u8,
     pub element_stones: u32,
     pub spirit_essence: u32,
@@ -327,7 +328,29 @@ pub struct CaptureOrbConfig {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CombatRules {
+    pub cards: [pokiwar_combat_core::CardConfig; 4],
+    pub second_actor_bonus_mana: u16,
+    pub second_actor_bonus_shield: u32,
+    pub second_actor_bonus_rage: u16,
+    pub max_turns_per_match: u16,
+    pub max_extra_turns_per_turn: u8,
+    pub advantage_mult_pm: u16,
+    pub neutral_mult_pm: u16,
+    pub disadvantage_mult_pm: u16,
+    pub def_scale: u16,
+    pub sword_atk_pm: u16,
+    pub shield_per_gem: u16,
+    pub mana_per_gem: u16,
+    pub rage_per_gem: u16,
+    pub elemental_charge_per_gem: u16,
+    pub elemental_atk_pm: u16,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ProgressionFile {
+    pub combat: CombatRules,
     pub schema_version: u32,
     pub max_level: u8,
     pub levels: Vec<PetLevelEntry>,
@@ -425,6 +448,15 @@ impl ProgressionCatalog {
         progression_file: ProgressionFile,
     ) -> Result<Self, ProgressionError> {
         let mut errors = Vec::new();
+        let rules = &progression_file.combat;
+        if rules.max_turns_per_match == 0
+            || rules.def_scale == 0
+            || rules.neutral_mult_pm == 0
+            || rules.advantage_mult_pm < rules.neutral_mult_pm
+            || rules.disadvantage_mult_pm > rules.neutral_mult_pm
+        {
+            errors.push("Invalid combat turn limit, defence scale or elemental multipliers".into());
+        }
 
         let cards_by_id = validate_cards(&cards_file, &mut errors);
         let (passives_by_id, rage_skills_by_id) = validate_skills(&skills_file, &mut errors);
@@ -454,7 +486,9 @@ impl ProgressionCatalog {
 
         let mut pets_by_tier: BTreeMap<PetTier, Vec<usize>> = BTreeMap::new();
         for (idx, pet) in pets_file.pets.iter().enumerate() {
-            pets_by_tier.entry(pet.tier).or_default().push(idx);
+            if pet.form.is_none_or(|form| form == 1) {
+                pets_by_tier.entry(pet.tier).or_default().push(idx);
+            }
         }
         for indices in pets_by_tier.values_mut() {
             indices.sort_by(|&a, &b| pets_file.pets[a].id.cmp(&pets_file.pets[b].id));
@@ -504,15 +538,11 @@ impl ProgressionCatalog {
     }
 
     #[must_use]
-    pub fn evolution_recipe(
-        &self,
-        from_tier: PetTier,
-        to_tier: PetTier,
-    ) -> Option<&EvolutionRecipe> {
+    pub fn evolution_recipe(&self, from_form: u8, to_form: u8) -> Option<&EvolutionRecipe> {
         self.progression
             .evolutions
             .iter()
-            .find(|recipe| recipe.from_tier == from_tier && recipe.to_tier == to_tier)
+            .find(|recipe| recipe.from_form == from_form && recipe.to_form == to_form)
     }
 
     #[must_use]
@@ -609,12 +639,6 @@ pub const fn scale_stat_pm(base: u32, bonus_pm: u16) -> u32 {
 fn validate_cards(cards_file: &CardsFile, errors: &mut Vec<String>) -> HashMap<String, usize> {
     if cards_file.schema_version != 1 {
         errors.push("cards.json must have schema_version === 1".to_string());
-    }
-    if cards_file.cards.len() != EXPECTED_ULTIMATE_CARD_COUNT {
-        errors.push(format!(
-            "cards.json must contain exactly {EXPECTED_ULTIMATE_CARD_COUNT} ultimate cards, got {}",
-            cards_file.cards.len()
-        ));
     }
 
     let mut cards_by_id = HashMap::new();
@@ -776,11 +800,8 @@ fn validate_pets(
     if pets_file.schema_version != 1 {
         errors.push("pets.json must have schema_version === 1".to_string());
     }
-    if pets_file.pets.len() != EXPECTED_PET_COUNT {
-        errors.push(format!(
-            "pets.json must contain exactly {EXPECTED_PET_COUNT} pets, got {}",
-            pets_file.pets.len()
-        ));
+    if pets_file.pets.is_empty() {
+        errors.push("Empty Pet catalog".to_string());
     }
 
     let mut pets_by_id = HashMap::new();
@@ -808,12 +829,6 @@ fn validate_pets(
         }
         if pet.max_mana == 0 || pet.max_rage == 0 || pet.max_elemental_charge == 0 {
             errors.push(format!("pets[{idx}] resource caps must be > 0"));
-        }
-    }
-
-    for anchor in PHASE1_PET_IDS {
-        if !pets_by_id.contains_key(anchor) {
-            errors.push(format!("missing required Phase 1 pet: {anchor}"));
         }
     }
 
@@ -854,110 +869,23 @@ fn validate_pets(
         }
     }
 
-    let mut line_to_element = HashMap::new();
-    let mut next_evolution_by_id = HashMap::new();
-
-    for element in ALL_ELEMENTS {
-        let group: Vec<&PetCatalogEntry> = pets_file
+    let next_evolution_by_id = pokiwar_combat_core::lineage::validate_lineages(
+        pets_file
             .pets
             .iter()
-            .filter(|pet| pet.element == element)
-            .collect();
-        if group.len() != EXPECTED_PETS_PER_ELEMENT {
-            errors.push(format!(
-                "element '{}' must have {EXPECTED_PETS_PER_ELEMENT} pets, got {}",
-                element_name(element),
-                group.len()
-            ));
-            continue;
-        }
-
-        let lines: HashSet<&str> = group
-            .iter()
-            .map(|pet| pet.evolution_line.as_str())
-            .collect();
-        if lines.len() != 1 {
-            errors.push(format!(
-                "element '{}' must share 1 evolution_line, got {}",
-                element_name(element),
-                lines.len()
-            ));
-            continue;
-        }
-        let line = lines
-            .into_iter()
-            .next()
-            .expect("lines len is 1")
-            .to_string();
-        if line_to_element.insert(line.clone(), element).is_some() {
-            errors.push(format!("duplicate evolution_line '{line}'"));
-        }
-
-        let mut by_tier = HashMap::new();
-        for pet in group {
-            if by_tier.insert(pet.tier, pet).is_some() {
-                errors.push(format!(
-                    "element '{}' has duplicate tier '{}'",
-                    element_name(element),
-                    pet.tier.as_str()
-                ));
-            }
-        }
-
-        let (Some(basic), Some(stage_s), Some(mega)) = (
-            by_tier.get(&PetTier::Basic),
-            by_tier.get(&PetTier::S),
-            by_tier.get(&PetTier::Mega),
-        ) else {
-            errors.push(format!(
-                "element '{}' must contain tiers basic, s, and mega",
-                element_name(element)
-            ));
-            continue;
-        };
-
-        if basic.evolves_from.is_some() {
-            errors.push(format!(
-                "basic pet '{}' must have evolves_from = null",
-                basic.id
-            ));
-        }
-        if stage_s.evolves_from.as_deref() != Some(basic.id.as_str()) {
-            errors.push(format!(
-                "tier-s pet '{}' must evolve from '{}'",
-                stage_s.id, basic.id
-            ));
-        } else {
-            next_evolution_by_id.insert(basic.id.clone(), stage_s.id.clone());
-        }
-        if mega.evolves_from.as_deref() != Some(stage_s.id.as_str()) {
-            errors.push(format!(
-                "mega pet '{}' must evolve from '{}'",
-                mega.id, stage_s.id
-            ));
-        } else {
-            next_evolution_by_id.insert(stage_s.id.clone(), mega.id.clone());
-        }
-
-        for (label, b, s, m) in [
-            ("max_hp", basic.max_hp, stage_s.max_hp, mega.max_hp),
-            ("atk", basic.atk, stage_s.atk, mega.atk),
-            ("def", basic.def, stage_s.def, mega.def),
-            ("speed", basic.speed, stage_s.speed, mega.speed),
-            (
-                "max_shield",
-                basic.max_shield,
-                stage_s.max_shield,
-                mega.max_shield,
-            ),
-        ] {
-            if !(b < s && s < m) {
-                errors.push(format!(
-                    "stat '{label}' must strictly increase across line '{line}' ({b}, {s}, {m})"
-                ));
-            }
-        }
-    }
+            .map(|p| pokiwar_combat_core::lineage::Lineage {
+                id: &p.id,
+                line: &p.evolution_line,
+                element: p.element,
+                tier: p.tier.as_str(),
+                rank: &p.rank,
+                form: p.form,
+                progression: &p.progression_type,
+                parent: p.evolves_from.as_deref(),
+                stats: [p.max_hp, p.atk, p.def, p.speed, p.max_shield],
+            }),
+        errors,
+    );
 
     (pets_by_id, next_evolution_by_id)
 }
@@ -1079,6 +1007,12 @@ fn validate_loadouts(
                                     pet.id
                                 ));
                             }
+                            if card.owner_pet_id != pet.id {
+                                errors.push(format!(
+                                    "ultimate '{card_id}' owner mismatch for {}",
+                                    pet.id
+                                ));
+                            }
                             if card.pet_tier != tier {
                                 errors.push(format!(
                                     "ultimate card '{card_id}' pet_tier mismatch with pet '{}'",
@@ -1101,6 +1035,11 @@ fn validate_loadouts(
         }
     }
 
+    for card in &cards_file.cards {
+        if !seen_ultimates.contains(card.id.as_str()) {
+            errors.push(format!("Unassigned Ultimate '{}'", card.id));
+        }
+    }
     loadouts_by_pet
 }
 
@@ -1165,21 +1104,16 @@ fn validate_progression(
 
     let mut seen_evolutions = BTreeSet::new();
     for (idx, recipe) in progression.evolutions.iter().enumerate() {
-        let pair = (recipe.from_tier, recipe.to_tier);
-        if !matches!(
-            pair,
-            (PetTier::Basic, PetTier::S) | (PetTier::S, PetTier::Mega)
-        ) {
+        let pair = (recipe.from_form, recipe.to_form);
+        if !matches!(pair, (1, 2) | (2, 3)) {
             errors.push(format!(
-                "evolutions[{idx}] must be basic->s or s->mega, got {}->{}",
-                recipe.from_tier.as_str(),
-                recipe.to_tier.as_str()
+                "evolutions[{idx}] must be form 1->2 or form 2->3, got {}->{}",
+                recipe.from_form, recipe.to_form
             ));
         } else if !seen_evolutions.insert(pair) {
             errors.push(format!(
                 "duplicate evolution recipe {}->{}",
-                recipe.from_tier.as_str(),
-                recipe.to_tier.as_str()
+                recipe.from_form, recipe.to_form
             ));
         }
         if recipe.min_pet_level == 0 || recipe.min_pet_level > progression.max_level {
@@ -1189,10 +1123,10 @@ fn validate_progression(
             ));
         }
     }
-    if !seen_evolutions.contains(&(PetTier::Basic, PetTier::S))
-        || !seen_evolutions.contains(&(PetTier::S, PetTier::Mega))
-    {
-        errors.push("progression.json evolutions must cover both basic->s and s->mega".to_string());
+    if !seen_evolutions.contains(&(1, 2)) || !seen_evolutions.contains(&(2, 3)) {
+        errors.push(
+            "progression.json evolutions must cover both form 1->2 and form 2->3".to_string(),
+        );
     }
 
     let shards = progression.duplicate_shard_conversion;

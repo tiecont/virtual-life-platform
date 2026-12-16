@@ -7,6 +7,9 @@ import { apiErrorHandler } from '../../../../../shared/common/http-errors';
 import type { OperatorService } from '../../../../identity/modules/operators/application/operator-service';
 import type { UniversalAssetReleaseService } from '../application/service';
 
+export {registerStudio} from './studio';
+export {r2Inventory} from '../infrastructure/r2';
+
 const AssetTypeSchema = z.enum(ASSET_TYPES);
 const AssetKeySchema = z.string().regex(/^[a-z0-9][a-z0-9_-]{1,95}$/);
 const AssetRefSchema = z.strictObject({
@@ -34,7 +37,7 @@ const ManifestQuerySchema = z.object({
   since: z.coerce.number().int().min(0).optional(),
 });
 
-function operatorToken(req: FastifyRequest, cookieName: string): string {
+export function operatorToken(req: FastifyRequest, cookieName: string): string {
   const pairs = (req.headers.cookie ?? '')
     .split(';')
     .map((value) => value.trim())
@@ -59,18 +62,12 @@ export function registerUniversalAssetReleases(
 
   async function requireOperator(req: FastifyRequest, mutate: boolean): Promise<string> {
     if (!operator) {
-      return 'operator-console';
+      throw new DomainError('UNAUTHENTICATED',401,'Operator authentication required');
     }
     const token = operatorToken(req, cookieName);
-    let subject = 'operator';
-    await operator.controlRead(token, async () => {
-      subject = 'operator';
-      return { ok: true };
-    });
-    if (mutate && typeof req.headers['x-csrf-token'] !== 'string') {
-      throw new DomainError('FORBIDDEN', 403, 'CSRF token required');
-    }
-    return subject;
+    const identity = async (_tx: unknown, subject: string) => subject;
+    return mutate ? operator.controlWrite(token, req.headers['x-csrf-token'], identity)
+      : operator.controlRead(token, identity);
   }
 
   http.register(async (api) => {

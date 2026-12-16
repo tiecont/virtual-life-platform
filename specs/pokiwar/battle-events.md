@@ -60,7 +60,7 @@ pub enum HitStopTier { Light, Medium, Heavy }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum PetActionKind { SwordStrike, ElementalCast, CardCast, GuardBuff }
+pub enum PetActionKind { SwordStrike, ElementalCast, RageSkill, CardCast, GuardBuff }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -122,6 +122,18 @@ pub enum BattleEvent {
         mana_spent: u16,
         rage_spent: u16,
         elemental_spent: u16,
+    },
+    RageSkillTriggered {
+        actor: Side,
+        skill_id: String,
+        skill_name: String,
+        element: Element,
+        rage_spent: u16,
+    },
+    PassiveTriggered {
+        owner: Side,
+        passive_id: String,
+        passive_name: String,
     },
     BoardGemsTransformed {
         actor: Side,
@@ -215,39 +227,18 @@ Các struct con:
 
 ## 3. Quy tắc thứ tự phát & hàng đợi của `BattleDirector` (Action Queue & Barriers)
 
-### 3.1. Nhịp thở chuẩn Pokiwar cho 1 nước hoán đổi (1 Turn Beat Chart)
+### 3.1. Thứ tự tính và thứ tự hiển thị một nước đi
 
-`BattleDirector` tiêu thụ tuần tự `BattleEventEnvelope[]`. Các bước có nhịp thở tách bạch:
+[Combat Engine](../../crates/pokiwar-combat-core/src/reducer.rs) tính từng đợt. [BattleDirector](../../apps/pokiwar-web/src/combat/director.ts) kiểm tra `seq`, `group` và điểm kết nhóm trước khi sắp các nhóm để phát. Ví dụ JSON ở mục 4 mô tả thứ tự sự kiện do engine gửi. Không dùng thứ tự đó làm danh sách khung hình.
 
-```text
-[1] GemsSwapped (180ms)               -- blocking: true
-      │
-      ▼
-[2] MatchCleared (70ms gồng + 150ms nổ + banner nếu 4/5/L/T; âm thanh pitch theo combo_index)
-      │                               -- blocking: true
-      ▼
-[3] EnergyOrbsLaunched (260ms bay vòng cung)  -- group G, blocking: false (nhiều cụm bay cùng nhịp)
-    + ResourceUpdated (120ms nảy thanh)       -- chạy ngay khi hạt đầu chạm thanh
-      │  [BARRIER: đợi toàn bộ group G xong]
-      ▼
-[4] PetActionStarted (140ms gồng + 120ms lao) -- blocking: true (nếu wave có sát thương)
-      │
-      ▼
-[5] DamageImpact (Hit-stop 45-95ms -> Rung màn hình + VFX + Số sát thương bay 650ms + Pet thu thế)
-      │                               -- blocking: true (với bước kế, trừ số sát thương trôi nền)
-      ▼
-[6] GemsFell + GemsSpawned (cùng group G2: rơi song song theo cột + nảy nhẹ 70ms khi chạm đáy)
-      │  [BARRIER: đợi toàn bộ group G2 chạm đáy]
-      ▼
-[7] Pause giữa cascade (110ms) -> Nếu có wave mới, quay lại [2] với combo_index + 1
-      │
-      ▼
-[8] BoardShuffled (nếu deadlock: 450ms banner + 320ms xáo)  -- blocking: true
-      │
-      ▼
-[9] Tick cuối lượt → ExtraTurnGranted (nếu có) → TurnEnded → TurnStarted → tick đầu lượt → mở khóa input
-    Nếu hết lượt tối đa: TurnEnded → MatchEnded, không mở lượt mới.
-```
+| Giai đoạn | Engine ghi vào kết quả | Web hiển thị |
+|---|---|---|
+| Đổi ô | Chấp nhận hoặc từ chối nước đi. | Đổi chỗ hoặc bật ngược lại khi bị từ chối. |
+| Mỗi đợt ngọc | Xóa cụm, tính tài nguyên và sát thương. Nếu trận còn tiếp tục, lấp chỗ trống rồi tìm cụm tiếp theo. | Phát các nhóm của bàn trước. Pet phản ứng khi từng cụm tan. Ngọc cũ và mới cùng đợt rơi song song. Chỉ xáo bàn nếu có sự kiện tương ứng. |
+| Sau chuỗi ngọc | Kiểm tra điều kiện tự đánh Nộ rồi xử lý kết thúc lượt nếu trận còn tiếp tục. | Nếu có đòn đánh, tổng kết ngọc một lần. Với chuỗi nối được, cập nhật tài nguyên từ các đợt theo thứ tự rồi phát các đòn liên tục. Giữ nguyên chi phí và hiệu ứng đi cùng lần kích hoạt Nộ. |
+| Kết thúc | Phát sự kiện theo kết quả thực tế, gồm cả trường hợp thêm lượt hoặc hạ gục. | Chỉ nối đòn khi cùng bên đánh và cùng mục tiêu. Không nối qua thẻ, chuyển lượt hoặc hạ gục. Trả quyền thao tác khi hàng đợi hoàn tất và trạng thái cho phép. |
+
+Giữ nguyên số lần và thứ tự trúng đòn. Khi chỉ sửa cách trình bày, so `battle.json` với bản trước rồi dùng `timing.json` và `motion.json` để [đo nhịp thực tế](combat-presentation.md). Tra các khoảng thời gian tại [cấu hình chung](animation-timing.json).
 
 ### 3.2. Nhịp cho 4 Thẻ Bài đặc trưng
 - Mọi thẻ bắt đầu bằng `CardCutInTriggered` rồi một `ResourceUpdated` ở nhóm riêng để cập nhật chi phí.
@@ -262,10 +253,12 @@ Các struct con:
 |---|---|---|---|
 | `MatchStarted`, `TurnStarted` | `true` | Không | Dựng/reset bàn cờ, cập nhật chỉ báo lượt. |
 | `GemsSwapped`, `SwapRejected` | `true` | Không | Hoán đổi 2 ô trong `swap.duration_ms` (hoặc rung trả về nếu rejected). |
-| `MatchCleared` | `true` | Không | Gồng nhẹ (`anticipate_pulse_ms`), nổ hạt + phát SFX nâng cao độ theo `combo_index`, xóa ô trên lưới. |
-| `EnergyOrbsLaunched` | `false` | Có (cùng 1 wave) | Sinh các hạt ánh sáng bay vòng cung từ `source_cells` tới đúng thanh `target_resource`. |
-| `ResourceUpdated` | `true` | Chốt nhóm quỹ đạo hoặc nhóm của `aegis_ward`; các lần cập nhật khác có nhóm riêng | Cập nhật thanh HUD và flash thanh (`bar_flash_ms`). Nếu có hạt bay, cập nhật khi hạt chạm đích. |
-| `CardCutInTriggered` | `true` | Không | Làm tối nền, trượt banner Thẻ Bài vào-giữ-ra (`card_cutin.*`), khóa thao tác trong khi chạy. |
+| `MatchCleared` | `true` | Không | Gồng nhẹ (`anticipate_pulse_ms`), phát phản ứng riêng của Pet ngay khi từng cụm tan, phát SFX theo `combo_index` và xóa ô. |
+| `EnergyOrbsLaunched` | `false` | Có (cùng 1 wave) | Giữ thông tin nguồn và tài nguyên cho replay. Không phát thêm hiệu ứng bay lên HUD. |
+| `ResourceUpdated` | `true` | Chốt nhóm tài nguyên hoặc nhóm của `aegis_ward` | Cập nhật thanh HUD và cho thanh sáng nhẹ (`bar_flash_ms`) ngay khi nhận giá trị. |
+| `CardCutInTriggered` | `true` | Không | Hiện hình thẻ Ultimate dạng đứng. Giữ bàn khi chiêu cần hiển thị ô được đếm hoặc đổi màu. |
+| `RageSkillTriggered` | `true` | Không | Nháy thanh Nộ, tự phát đòn theo sự kiện và không hiện thêm thẻ. |
+| `PassiveTriggered` | Theo nhóm | Có thể đi với trạng thái sau va chạm | Cập nhật dấu hiệu bị động của chủ sở hữu. Không hiện thẻ Ultimate. |
 | `BoardGemsTransformed` | `true` | Không | Lật/biến màu từng ô trong `changes` theo độ trễ `stagger_per_cell_ms`. |
 | `ResourceDrained` | `true` | Không | Hạt hút bay từ thanh mục tiêu về thanh người dùng (`resource_drain.flight_ms`), sau đó cập nhật cả 2 HUD. |
 | `StatusApplied` | `true` riêng; `false` khi đi cùng `ResourceUpdated` của `aegis_ward` | Chỉ dùng chung cho `aegis_ward` | Bật hiệu ứng trạng thái. Burn của `crimson_nova` vào nhóm mới ngay sau `DamageImpact`. |

@@ -212,7 +212,7 @@ export function applyConceptDirection(
 
   return {
     element: pet.element,
-    tier: studioTier[pet.tier],
+    tier: studioTier(pet),
     entity_archetype: direction.archetype,
     motion_rig: motionRig,
     silhouette_anchor: direction.anchor,

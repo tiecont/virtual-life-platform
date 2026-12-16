@@ -10,6 +10,13 @@ function cuePitch(kind: AudioCue, timing: Timing, comboIndex: number) {
   return 2 ** (Math.min(combo_pitch_max_semitones, (comboIndex - 1) * combo_pitch_step_semitones) / 12)
 }
 
+// Skip the lead-in so the transient aligns with the impact on the board.
+const audition = '/__pokiwar_assets/audition/'
+const clipStarts = new Map([
+  [audition + 'counter.wav', .085],
+  [audition + 'excalibur.wav', .49],
+])
+
 export class CombatAudio {
   readonly channels: Record<AudioChannel, SoundChannel> = {
     music: sound.channel('music'),
@@ -46,7 +53,8 @@ export class CombatAudio {
     return pending
   }
 
-  async playClipOrCue(url: string | undefined, kind: AudioCue, timing: Timing, comboIndex = 1) {
+  async playClipOrCue(url: string | undefined, kind: AudioCue, timing: Timing, comboIndex = 1, gain = 1) {
+    if (gain <= 0) return
     const context = this.context
     if (this.channels.effects.muted || context?.state !== 'running') return
     if (url) {
@@ -55,14 +63,17 @@ export class CombatAudio {
       if (this.clipCache.get('effects:' + url) !== pending) return
       if (clip && !this.channels.effects.muted && context.state === 'running') {
         try {
-          await clip.play({ volume: 0.42, speed: cuePitch(kind, timing, comboIndex) })
+          const speed = cuePitch(kind, timing, comboIndex)
+          await clip.play(url.startsWith(audition)
+            ? { volume: gain*(kind === 'hit' ? .76 : .49), speed, start: clipStarts.get(url) ?? 0 }
+            : { volume: .42*gain, speed })
           return
         } catch {
           // Keep the cue audible if the file cannot be played.
         }
       }
     }
-    this.cue(kind, timing, comboIndex)
+    this.cue(kind, timing, comboIndex, gain)
   }
 
   setMusic(url: string | undefined) {
@@ -83,7 +94,7 @@ export class CombatAudio {
       return
     }
     try {
-      await clip.play({ loop: true })
+      await clip.play(music.url.startsWith(audition) ? { loop: true, volume: .22 } : { loop: true })
     } catch {
       // The battle can play without optional background music.
     }
@@ -121,7 +132,7 @@ export class CombatAudio {
     if (this.output) this.output.gain.value = muted ? 0 : volume
   }
 
-  private cue(kind: AudioCue, timing: Timing, comboIndex: number) {
+  private cue(kind: AudioCue, timing: Timing, comboIndex: number, volume:number) {
     const context = this.context
     if (this.channels.effects.muted || context?.state !== 'running' || !this.output) return
     const note = context.createOscillator()
@@ -138,7 +149,7 @@ export class CombatAudio {
     note.frequency.setValueAtTime(from * pitch, start)
     note.frequency.exponentialRampToValueAtTime(to * pitch, start + length)
     gain.gain.setValueAtTime(0.0001, start)
-    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, level), start + 0.009)
+    gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, level*volume), start + 0.009)
     gain.gain.exponentialRampToValueAtTime(0.0001, start + length)
     note.connect(gain).connect(this.output)
     note.start(start)

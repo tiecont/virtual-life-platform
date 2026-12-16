@@ -5,15 +5,15 @@
     "hit_stop_speed_scale": 0.5
   },
   "swap": {
-    "duration_ms": 180,
+    "duration_ms": 160,
     "reject_bounce_ms": 140,
     "easing": "easeOutCubic"
   },
   "match_clear": {
-    "anticipate_pulse_ms": 70,
-    "burst_ms": 150,
+    "anticipate_pulse_ms": 95,
+    "burst_ms": 155,
     "stagger_per_cluster_ms": 45,
-    "match4_banner_ms": 260
+    "match4_banner_ms": 310
   },
   "energy_orb": {
     "flight_ms": 260,
@@ -38,6 +38,8 @@
   },
   "pet_action": {
     "windup_ms": 140,
+    "focus_ms": 145,
+    "settle_ms": 105,
     "lunge_ms": 120,
     "cast_pose_ms": 220,
     "recover_ms": 180,
@@ -56,22 +58,22 @@
     "vfx_linger_ms": 220
   },
   "board_refill": {
-    "fall_per_row_ms": 48,
-    "fall_min_ms": 110,
-    "fall_max_ms": 340,
-    "bounce_settle_ms": 70
+    "fall_ms": 200,
+    "bounce_settle_ms": 65
   },
   "cascade": {
-    "pause_between_waves_ms": 110
+    "pause_between_waves_ms": 55,
+    "tally_ms": 410,
+    "tally_stagger_ms": 85
   },
   "deadlock": {
     "banner_ms": 450,
     "shuffle_ms": 320
   },
   "turn": {
-    "extra_turn_banner_ms": 520,
-    "handoff_pause_ms": 220,
-    "ai_think_delay_ms": 420
+    "extra_turn_banner_ms": 355,
+    "handoff_pause_ms": 145,
+    "ai_think_delay_ms": 640
   },
   "pet_idle": {
     "breath_cycle_ms": 2200,

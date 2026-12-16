@@ -9,6 +9,23 @@ Tài liệu quy chuẩn toàn diện (Single Source of Truth) cho toàn bộ vò
   * **Admin Portal Dual-Mode (ADMIN\_ASSET\_MODE \= local \| production):** Một ứng dụng duy nhất chạy theo 2 chế độ an toàn: Chế độ `local` gồm Universal Asset Manager (`/admin/assets`) quản lý toàn bộ tài nguyên game và Pet Production Studio (`/admin/pet-studio`) chuyên dụng cho Pet \-\> upload raw lên R2 `intake/`, chạy pipeline tối ưu local, kiểm thử Sandbox và Publish Bundle (kèm `manifest.json`) lên R2 `bundles/` (tuyệt đối không kết nối/ghi PostgreSQL Production); Chế độ `production` khóa toàn bộ thao tác ghi ổ đĩa/CLI, mở Release Control Tower quét các bundle mới từ R2, tự động chạy Compatibility Gate, cho phép Release đơn lẻ / Batch Release nguyên tử vào PostgreSQL Production, quản lý lịch sử phiên bản và Rollback 1 chạm.  
   * **AI Coding Agent:** Triển khai hệ thống quản lý assets đa thể loại & Pet Studio, vận hành dây chuyền đóng gói trên máy local (Bước 0–7 cho Pet hoặc optimizer chuẩn cho các asset khác: đồng bộ cache theo `sha256` từ R2 về `.asset-cache/`, chạy pipeline đóng gói ra `assets/runtime/`, kiểm định schema, mô phỏng 20 trận headless); chỉ thực thi xuất Bundle lên R2 khi có lệnh Publish và tuyệt đối không tự ý ghi vào PostgreSQL Production.
 
+## Tên Pet, dạng tiến hóa và tuyệt kỹ
+
+Trước khi tách lớp và khi xem lại trận, dùng [hướng dẫn thiết kế và kiểm tra chuyển động](../../specs/pokiwar/combat-presentation.md). Mỗi dạng có tư thế, điểm phát hiệu ứng và cách nối đòn riêng. Dùng thử cùng một trận khi tắt và bật VFX.
+
+Dùng tên riêng fantasy tiếng Anh hoặc tiếng Nhật cho Pet. Giữ nguyên tên đã duyệt theo ID, kể cả khi tên thư mục khác tên hiển thị. Ví dụ, `fire_hac_viem_dao_02` là **Enjinmaru** và `tidecrest` là **Tidecrest**. Bậc, hệ và số dạng có nhãn riêng. Mô tả đặc quyền bằng tiếng Việt trong hồ sơ Pet. Mặt thẻ trong trận chỉ hiển thị hình. Khi đổi tên hiển thị, giữ ID, khóa lưu, đường dẫn nguồn và phiên bản đã phát hành.
+
+Pet thường có cùng `rank` qua ba dạng `form` 1, 2, 3. Pet từ S trở lên có một ngoại hình, `form: null`, `evolution: null` và một tuyệt kỹ riêng gắn với `owner_pet_id`. Không suy ra dạng của Pet từ hậu tố ảnh trong thư viện. Chỉ thay đổi bàn cờ khi hiệu ứng đã đăng ký yêu cầu. Sylvathorn đếm ngọc Hệ còn lại, còn Tidecrest nhận và hồi Khiên.
+
+Với Pet cố định đã có `studio_key` trong catalog cục bộ, sửa thẻ `type: "ultimate"` trong blueprint. Dùng `--check` để đối chiếu và `--sync` để cập nhật thẻ đã gắn đúng chủ trong catalog. Lệnh build kiểm tra lại danh tính, chỉ số và toàn bộ thẻ trước khi ghi metadata. Quy trình này chỉ thay đổi dữ liệu cục bộ.
+
+```sh
+pnpm --filter pokiwar-catalog build
+node tools/pet-pipeline/studio-combat.mjs --sync sylvathorn
+node tools/pet-pipeline/studio-combat.mjs --check sylvathorn
+node tools/pet-pipeline/build-pet.mjs --key sylvathorn --skip-sync
+```
+
 # **MỤC LỤC**
 
 * **PHẦN 1:** Hệ thống Phân bậc Pokiwar (10 Hạng mục) & Chuẩn hóa Vòng đời 8 Chặng  
@@ -53,9 +70,9 @@ Hệ thống Pet chuẩn Pokiwar tách cứng thành 2 nhánh ngay từ cấu tr
 2. **Ngoài trận – Kho Pet & Đội hình:** Chân dung (`portrait_128`), khung phẩm chất/sao, hoạt ảnh `Idle` ở trang chi tiết.  
 3. **Ngoài trận – Nâng cấp sức mạnh:** Tiến hóa đổi sang `pet_id` mới (`evolvable`) hoặc Đột phá / Tăng sao / Bật lớp Aura (`fixed_legendary`).  
 4. **Trong trận – Chờ lượt (Idle & Status):** Chuyển động thở/lơ lửng/vẫy đuôi-dải lụa liên tục \+ hiển thị lớp `back_aura` xoay nhẹ \+ biểu tượng hiệu ứng (Khiên, Bỏng, Đóng băng, Choáng, Hào quang đầy Nộ).  
-5. **Trong trận – Đánh thường (Normal Attack):** Kích hoạt khi ghép ngọc Kiếm. Gồm 2 kiểu: **Cận chiến** (lao tới \-\> đánh \-\> `hit-stop` \-\> lùi về) hoặc **Tầm xa** (gồng nhẹ \-\> bắn đạn/tia năng lượng từ `cast_origin` \-\> nổ tại `hit_center` mục tiêu).  
-6. **Trong trận – Hấp thụ tài nguyên (Resource Absorb):** Hạt năng lượng bay từ ngọc Khiên/Mana/Nộ vừa nổ về phía Pet \-\> Pet lóe sáng hấp thụ hoặc dựng lớp VFX khiên.  
-7. **Trong trận – Kích hoạt Thẻ Bài / Đánh Nộ (Skill Card):** Tối nền màn hình \-\> Trượt ảnh Thẻ Bài (`Card Cut-in`) \+ tên chiêu \+ SFX \-\> Pet vào tư thế `Cast` \-\> Tác động bàn cờ (`Board Mutation`) \-\> Bắn VFX chiêu thức \-\> Rung màn hình \+ nhảy số sát thương.  
+5. **Trong trận – Đánh thường.** Khi ghép ngọc Kiếm, diễn đòn theo hình thể. Pet cận chiến tiếp cận và chạm đích. Pet đánh xa truyền lực tới điểm phát đang chuyển động. Trong liên kích, giữ nhịp ra chiêu thường và nối từ thế vừa chạm sang động tác tiếp theo. Chỉ trở về thế chờ sau đòn cuối nếu trận còn tiếp diễn.
+6. **Trong trận – Hấp thụ tài nguyên (Resource Absorb)**. Ngay khi từng cụm ngọc bắt đầu tan, Pet đang ăn ngọc phản ứng nhẹ bằng các khớp và ánh sáng riêng cho Kiếm, Khiên, Mana, Nộ hoặc Hệ. Nối phản ứng vào nhịp thở, chuyển động cánh, đuôi và đòn kế tiếp. Không bay hạt từ ngọc lên thanh tài nguyên. Chọn thời gian lấy đà, ra đòn và hồi thế theo đặc điểm khung xương, hệ và tốc độ của Pet. Chỉ cập nhật chỉ số theo sự kiện của Combat Engine.
+7. **Trong trận – Nộ và Ultimate.** Khi thanh Nộ đầy, Combat Engine tự kích hoạt đòn Nộ sau chuỗi ngọc. HUD nháy thanh Nộ, không hiện thẻ và không chờ người chơi bấm. Chỉ Pet S trở lên có một thẻ Ultimate độc quyền dạng đứng, hiển thị ảnh và không in tên chiêu. Tác động lên bàn cờ, trạng thái và số lần gây sát thương phải khớp với sự kiện của engine. Khiên có thể giữ lượt mà không gây sát thương.
 8. **Trong trận – Trúng đòn / Gục / Thắng (Hit, Faint, Victory):** Giật lùi \+ chớp trắng khi dính đòn; ngã gục/tan biến khi HP về 0; ăn mừng nhẹ khi chiến thắng.
 
 # **PHẦN 2: DNA ĐỒ HỌA FLASH VECTOR, QUY TRÌNH ASSETS 2-PASS & BẢN ĐỒ TÀI NGUYÊN**
@@ -239,7 +256,7 @@ Phối ngẫu nhiên các cặp trục **đối lập về văn hóa và vật l
 
 ### **Tầng 2 & Reference Deconstructor (Vision LLM — Chỉ chạy tại Local)**
 
-Widget **Reference Deconstructor** gọi `POST /api/admin/pet-studio/deconstruct-reference` (chặn cứng ở `production` mode) với system prompt chỉ cho phép AI **bóc tách cấu trúc thiết kế trừu tượng** (tỷ lệ, bố cục, tương phản sáng tối, motif văn hóa, điểm neo) và viết lại thành **`seed` nguyên bản 100%** + tự điền toàn bộ trục Tab 1; **tuyệt đối cấm sao chép nhân vật, trang phục hay IP gốc**.
+Widget **Reference Deconstructor** gọi `POST /api/admin/pet-studio/deconstruct-reference` (chặn cứng ở `production` mode) với system prompt chỉ cho phép AI **bóc tách cấu trúc thiết kế trừu tượng** (tỷ lệ, bố cục, tương phản sáng tối, motif văn hóa, điểm neo) và viết lại thành **`seed` nguyên bản 100%** + tự điền toàn bộ trục Tab 1.
 
 # **PHẦN 4: KIẾN TRÚC QUẢN LÝ & VERSIONING TOÀN BỘ GAME ASSETS (SOP v3.3)**
 
@@ -546,11 +563,27 @@ Một mã nguồn Admin Portal duy nhất nhưng phân tách quyền hạn tuy�
     * **4\. Diff & Preview:** So sánh trực quan phiên bản mới với phiên bản đang chạy (ảnh trước/sau, chỉ số thay đổi, danh sách file thay đổi).  
   * **Hành động phát hành:** Nút Release đơn lẻ (chỉ mở khi đèn Compatibility Gate báo Xanh); Nút Batch Release nguyên tử (Tick chọn nhiều assets: cho phép chọn cùng lúc 1 VFX \+ 1 Audio \+ 1 Pet phụ thuộc và ghi tất cả vào PostgreSQL trong 1 transaction duy nhất, tăng catalog\_version và làm mới cache Redis).
 
+### Thư viện ảnh Google Flow (`/admin/assets/flow-library`)
+
+**Quy tắc sản xuất từ thư viện ảnh**
+
+1. Chủ dự án đã phê duyệt toàn bộ ảnh và thư mục con trong `artifacts/pokiwar-production/local-gallery/` làm tư liệu concept nội bộ để tham khảo thiết kế Pet cho Aetheria. Ghi tên Pet, đường dẫn ảnh trong gallery và trạng thái từng dạng trước khi viết prompt. Quy trình dùng đường dẫn local làm căn cứ chọn ảnh và bỏ bước xác minh nguồn bên ngoài bằng tìm kiếm web, tra cứu tên nhân vật hoặc đối chiếu SHA-256.
+2. Khi người dùng chỉ định một Pet khớp duy nhất trong `local-gallery`, tiến hành ngay quy trình ba dạng trên Google Flow và nhập Admin. Chỉ hỏi người dùng chọn mục khi nhiều mục trong gallery trùng tên và yêu cầu chưa chỉ rõ mục nào. Dùng tỷ lệ, dáng, chất liệu và motif từ concept để phát triển thiết kế riêng cho Aetheria. Giữ nguyên các master Aetheria đã có và ưu tiên tạo dạng còn thiếu.
+3. Kiểm tra các dạng đã có trong Flow và Admin trước khi tạo. Khi chủ dự án đã chọn ảnh cho hai dạng của cùng Pet, dùng cả hai làm mẫu trực quan và chỉ tạo dạng còn thiếu. Nếu đã có Dạng 1 và Dạng 3, yêu cầu Dạng 2 có tỷ lệ ở giữa, đủ khả năng chiến đấu và giữ Dạng 3 là mốc uy lực cao nhất. Với thiết kế Aetheria đã có, giữ nhận diện qua hình thể, bảng màu và chi tiết đặc trưng. Với ảnh tham khảo từ trò chơi khác, dùng bố cục, tỷ lệ, bảng màu và nhịp tạo hình để phát triển thiết kế riêng cho Aetheria.
+4. Chạy từng lượt trên Google Flow với **Nano Banana 3 · Image · 2K · x1**. Dùng một prompt ngắn cho mỗi dạng. Chỉ rõ chủ thể trong ảnh đính kèm, giữ dấu nhận diện chung và nêu một thay đổi chính về tư thế, hành động hoặc cách dùng năng lực. Dạng 1 là baby chibi bé xíu, đầu và mắt cân với thân. Dạng 2 cỡ vừa, thể hiện khả năng chiến đấu qua một hành động rõ ràng, ví dụ dựng cấu kiện để đỡ đòn. Dạng 3 trưởng thành, có khí chất và aura riêng thể hiện khả năng điều khiển sức mạnh. Kiểm tra ảnh và tải bản gốc 2K trước khi chạy dạng tiếp theo.
+5. Lưu ba ảnh gốc 2K, prompt đã dùng và link kết quả Flow trong thư mục riêng của Pet dưới `artifacts/pokiwar-production/library/`. Ghi model và đường dẫn ảnh concept local cùng thông tin của bộ. Nhập ảnh vào Admin ở công đoạn Concept, cùng tên Pet và cùng bậc đề xuất, rồi mở lại thư viện để xác nhận đủ **3/3 dạng**. Trình ba ảnh cạnh nhau theo thứ tự Dạng 1–3 để chủ dự án duyệt concept. Chờ duyệt trước khi chạy Clean Pass, sync storage hoặc publish.
+
+Thư viện lưu ảnh gốc trong `.asset-cache/intake/flow-library/`, bỏ qua ảnh trùng SHA-256 và cho phép sửa phân loại. Bộ lọc bậc, dạng và chủ đề mỹ thuật hoạt động độc lập.
+
+Nút **Sync với storage** sao lưu một chiều ảnh gốc và từng phiên bản metadata vào `intake/flow-library/` của bucket riêng. Admin đọc `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` và `S3_FORCE_PATH_STYLE` từ env phía server. Ảnh đã sync vẫn cần đi qua các bước duyệt, đóng gói và phát hành của SOP trước khi xuất hiện trong game.
+
 ## **5.3. Đặc tả Pet Production Studio (/admin/pet-studio) — Gắn trực tiếp vào Universal Asset Manager**
+
+Ở bước duyệt concept, dùng [Thư viện ảnh Google Flow](#thư-viện-ảnh-google-flow-adminassetsflow-library) để xem đủ ba dạng và đối chiếu prompt gốc. Sau khi chủ dự án duyệt, dùng ảnh gốc đã duyệt cho Google Flow Layer Intake trong Tab 2.
 
 Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trước, điều chỉnh Tab 4 khớp mô hình 2 chặng:
 
-* **Tab 1 — Dynamic Prompt Studio (SOP v3.3 Open Combinatorial):** Thanh Wing Quota Meter \<= 25%, bộ chọn `entity_archetype` (5) \+ `motion_rig` (6) \+ `cultural_motif` (chọn 1 hoặc phối tối đa 2) \+ `composition_geometry` (4, bỏ ép `facing RIGHT` với `sacred_symmetry`), nút **`Random Mutation`** phối dị biến tránh cánh khi `>= 25%`, và widget **`Reference Deconstructor`** (chỉ bật ở `ADMIN_ASSET_MODE=local`, kéo-thả ảnh tham khảo để Vision LLM bóc tách ngữ pháp thiết kế trừu tượng thành `seed` nguyên bản và auto-fill Tab 1, tuyệt đối không sao chép IP gốc). Xem trước 5 prompt tức thì và bấm Khởi tạo Intake trong Git (`assets/intake/pet/<pet_id>/`).  
+* **Tab 1 — Dynamic Prompt Studio (SOP v3.3 Open Combinatorial):** Thanh Wing Quota Meter \<= 25%, bộ chọn `entity_archetype` (5) \+ `motion_rig` (6) \+ `cultural_motif` (chọn 1 hoặc phối tối đa 2) \+ `composition_geometry` (4, bỏ ép `facing RIGHT` với `sacred_symmetry`), nút **`Random Mutation`** phối dị biến tránh cánh khi `>= 25%`, và widget **`Reference Deconstructor`** (chỉ bật ở `ADMIN_ASSET_MODE=local`, kéo-thả ảnh tham khảo để Vision LLM bóc tách ngữ pháp thiết kế trừu tượng thành `seed` nguyên bản và auto-fill Tab 1). Xem trước 5 prompt tức thì và bấm Khởi tạo Intake trong Git (`assets/intake/pet/<pet_id>/`).
 * **Tab 2 — Asset Intake, Live Arena QC & Lưu R2:** Kéo-thả ảnh 2-Pass \+ âm thanh, Live Arena Mockup 128px / 200px \+ Audio QC Bar \+ nút Lưu Assets lên R2 & Cập nhật Repo (upload lên R2 intake/pet/\<pet\_id\>/... qua module R2 có sẵn, tính sha256 và ghi blueprint.json).  
 * **Tab 3 — Blueprint & Skill Sequence Editor:** Khóa fixed\_legendary cho bậc S+, khóa simultaneous\_idle (không Spawn), dropdown execution\_sequence khóa theo Registry và tự động trích xuất danh sách asset\_dependencies (vfx, ui, audio).  
 * **Tab 4 — Local Pipeline Runner, Pet Sandbox & Publish Bundle (local mode):** Chạy Bước 0 (sync-intake từ R2 về .asset-cache/) \-\> Bước 1–7 local ra assets/runtime/pet/\<pet\_id\>/. Test trên Pet Sandbox 7 nút (không có nút Spawn). Nút Publish Pet Bundle to R2 (chỉ mở khi pass Validate \+ 20 trận sim 0 crash \+ tick QC Sandbox): tự động đóng gói manifest.json, đẩy immutable lên R2 bundles/pet/\<pet\_id\>/\<version\>/ và cập nhật khối publishing trong blueprint.json. Sau đó hiển thị thông báo mở Production Release Control Tower để kiểm tra Compatibility Gate và bấm Go Live.
@@ -561,7 +594,7 @@ Giữ nguyên toàn bộ thiết kế 4 Tab chuyên sâu cho Pet từ bản trư
   * `GET /api/admin/assets/local-overview` — Danh sách intake/runtime local, thống kê theo asset\_type và wing\_ratio.  
   * `GET /api/admin/assets/registries` — Trả về toàn bộ Code Registries (`board_ops`, `motion_rigs`, `motion_presets`, `statuses`) và danh sách Asset Keys hiện có.  
   * `POST /api/admin/pet-studio/compile` — Biên dịch bộ trục SOP v3.3 (hoặc tương thích ngược `body_plan`) \-\> 5 prompt \+ nháp `blueprint.json` v3.3.  
-  * `POST /api/admin/pet-studio/deconstruct-reference` — Chỉ bật ở `local` mode (`assertLocalAssetMode`): nhận ảnh tham khảo, gọi Vision LLM (Gemini/OpenAI theo biến môi trường) chỉ bóc tách DNA thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif) và tái tạo `seed` nguyên bản \+ auto-fill các trục Tab 1 (tuyệt đối không sao chép IP gốc; báo lỗi cấu hình rõ ràng nếu chưa có API key).  
+  * `POST /api/admin/pet-studio/deconstruct-reference` — Chỉ bật ở `local` mode (`assertLocalAssetMode`): nhận ảnh tham khảo, gọi Vision LLM (Gemini/OpenAI theo biến môi trường) chỉ bóc tách DNA thiết kế trừu tượng (tỷ lệ, bố cục, chất liệu, motif) và tái tạo `seed` nguyên bản \+ auto-fill các trục Tab 1 (báo lỗi cấu hình rõ ràng nếu chưa có API key).
   * `POST /api/admin/assets/:assetType/:assetKey/intake` — Khởi tạo hoặc upload raw assets lên R2 intake/\<type\>/\<key\>/, tính sha256, ghi JSON vào Git repo.  
   * `POST /api/admin/assets/:assetType/:assetKey/build` — Chạy CLI pipeline local (SSE streaming log; với pet chạy Bước 0–7).  
   * `POST /api/admin/assets/:assetType/:assetKey/publish` — Đóng gói manifest.json và đẩy immutable bundle lên R2 bundles/\<type\>/\<key\>/\<version\>/.  

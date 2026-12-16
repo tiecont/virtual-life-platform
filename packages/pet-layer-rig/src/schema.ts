@@ -1,3 +1,4 @@
+import { performanceError, type Performance } from './performance';
 export const PET_RIG_SCHEMA = 'pokiwar-pet-rig/v1';
 export const RIG_SIZE = 512;
 export const RIG_ROLES = ['back_aura', 'tail', 'wing_l', 'wing_r', 'body', 'head', 'eyes_closed', 'front_fx'] as const;
@@ -27,6 +28,7 @@ export interface PetLayerRig {
   width: number;
   height: number;
   layers: RigLayer[];
+  performance?: Performance;
 }
 
 export const rigPartPath = (role: RigRole): string => 'parts/' + role + '.png';
@@ -102,6 +104,11 @@ export function validatePetLayerRig(value: unknown): { valid: true; rig: PetLaye
   }
   for (const role of RIG_REQUIRED_ROLES) {
     if (!visibleRoles.has(role)) errors.push('Visible layer required: ' + role);
+  }
+  if (value.performance !== undefined) {
+    if (value.width !== 512 || value.height !== 512) errors.push('Blender motion requires a 512px rig');
+    const error = performanceError(value.performance, [...visibleRoles]);
+    if (error) errors.push(error);
   }
   return errors.length ? { valid: false, errors } : { valid: true, rig: value as unknown as PetLayerRig };
 }

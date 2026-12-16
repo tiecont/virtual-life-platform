@@ -1,12 +1,15 @@
+import {studio} from '../studio-config'
 import {
   CATALOG_PETS,
   CATALOG_PROGRESSION,
   CATALOG_REGIONS,
+  CATALOG_STAGES,
   ELEMENT_LABELS,
   TIER_LABELS,
-  getPet,
+  getPet, petLabel,
   getStagesForRegion,
 } from '../combat/catalog'
+import { galleryPets, petTile } from './collection'
 import type { ResolvedPetAssets } from '../assets/manifest-resolver'
 import {
   isStageUnlocked,
@@ -40,8 +43,9 @@ function buildPetThumb(url: string | undefined, alt: string): HTMLImageElement |
 export class PvePanel {
   private activeRegionId: string = CATALOG_REGIONS[0]?.id ?? 'region_1'
   private activeTab: PveTab = 'campaign'
-  private starterChoice = 'pyreclaw'
+  private starterChoice = studio.defaults.starter
   private profile: PlayerProfile | null = null
+  private inspected?: string
   private busy = false
   private activeStageId: string | null = null
   private notice = ''
@@ -51,6 +55,10 @@ export class PvePanel {
     private readonly host: HTMLElement,
     private readonly handlers: PvePanelHandlers,
   ) {}
+
+  private name(id: string) {
+    return this.handlers.resolvePetAssets?.(id).displayName ?? getPet(id).name
+  }
 
   pushOrbLog(entry: string): void {
     this.orbHistory = [entry, ...this.orbHistory].slice(0, 6)
@@ -63,14 +71,15 @@ export class PvePanel {
     }
   }
 
-  render(profile: PlayerProfile, busy: boolean, activeStageId: string | null): void {
+  render(profile: PlayerProfile, busy: boolean, activeStageId: string | null, message = this.notice): void {
+    this.notice = message
     this.profile = profile
     this.busy = busy
     this.activeStageId = activeStageId
 
-    const basicStarters = CATALOG_PETS.filter((pet) => pet.tier === 'basic')
-    const activePetId = profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? 'pyreclaw'
-    const activePetName = CATALOG_PETS.find((p) => p.id === activePetId)?.name ?? activePetId
+    const basicStarters = CATALOG_PETS.filter((pet) => pet.tier === 'basic' && pet.form === 1)
+    const activePetId = profile.active_pet_id ?? Object.keys(profile.owned_pets)[0] ?? studio.defaults.starter
+    const activePetName = this.name(activePetId)
     const stones = profile.element_stones
 
     const tabButtons: { id: PveTab; label: string }[] = [
@@ -129,7 +138,7 @@ export class PvePanel {
     for (const starter of basicStarters) {
       const opt = document.createElement('option')
       opt.value = starter.id
-      opt.textContent = `${starter.name} (${ELEMENT_LABELS[starter.element]})`
+      opt.textContent = `${this.name(starter.id)} (${ELEMENT_LABELS[starter.element]})`
       if (starter.id === this.starterChoice) opt.selected = true
       starterSelect.append(opt)
     }
@@ -142,6 +151,7 @@ export class PvePanel {
     resetBtn.disabled = busy
     resetBtn.textContent = 'Tạo lại hồ sơ PvE'
     resetBtn.onclick = () => {
+      if (!window.confirm('Tạo lại hồ sơ sẽ thay thế tiến trình PvE đang chơi. Tiếp tục?')) return
       this.orbHistory = []
       this.notice = ''
       this.handlers.onResetStarter(this.starterChoice)
@@ -229,12 +239,12 @@ export class PvePanel {
       head.append(titleWrap, badge)
 
       const enemyLine = document.createElement('small')
-      enemyLine.textContent = `Đối thủ: ${enemy.name} (Lv ${stage.enemy_level})`
+      enemyLine.textContent = `Đối thủ: ${this.name(enemy.id)} (Lv ${stage.enemy_level})`
 
       const milestoneLine = document.createElement('small')
       milestoneLine.textContent = prog.milestone_claimed
-        ? `Mốc thắng: ${prog.wins}/${stage.required_wins} (Đã nhận ${milestonePet.name})`
-        : `Mốc thắng: ${prog.wins}/${stage.required_wins} → Nhận ${milestonePet.name}`
+        ? `Mốc thắng: ${prog.wins}/${stage.required_wins} (Đã nhận ${this.name(milestonePet.id)})`
+        : `Mốc thắng: ${prog.wins}/${stage.required_wins} → Nhận ${this.name(milestonePet.id)}`
 
       const rewardLine = document.createElement('small')
       const rw = stage.per_win_rewards
@@ -263,8 +273,45 @@ export class PvePanel {
     const grid = document.createElement('div')
     grid.className = 'pve-pet-grid'
 
-    const ownedList = Object.values(profile.owned_pets)
-    for (const owned of ownedList) {
+    const tiles = document.createElement('div')
+    tiles.className = 'tiles'
+    const selected = this.inspected ?? activePetId
+    for (const pet of galleryPets) {
+      const tile = petTile(pet.id, this.name(pet.id), this.handlers.resolvePetAssets?.(pet.id).spriteUrl)
+      tile.setAttribute('aria-pressed', String(selected === pet.id))
+      tile.classList.toggle('unowned', !profile.owned_pets[pet.id])
+      if (pet.id === activePetId) tile.querySelector('span')!.textContent = 'Xuất trận'
+      tile.onclick = () => {
+        this.inspected = pet.id
+        this.render(profile, busy, this.activeStageId)
+      }
+      tiles.append(tile)
+    }
+    grid.append(tiles)
+    const owned = profile.owned_pets[selected]
+    if (!owned) {
+      const source = CATALOG_STAGES.find(stage => stage.milestone_pet_id === selected)
+      const card = document.createElement('article')
+      card.className = 'pve-pet-card'
+      const thumb = buildPetThumb(this.handlers.resolvePetAssets?.(selected).spriteUrl, this.name(selected))
+      if (thumb) card.append(thumb)
+      const title = document.createElement('strong')
+      title.textContent = this.name(selected)
+      const hint = document.createElement('p')
+      hint.textContent = source ? `Thắng ${source.required_wins} lần tại ải ${source.name} để nhận Pet này.` : 'Chưa sở hữu'
+      card.append(title, hint)
+      if (source) {
+        const show = document.createElement('button')
+        show.textContent = 'Xem ải'
+        show.onclick = () => {
+          this.activeTab = 'campaign'
+          this.activeRegionId = source.region_id
+          this.render(profile, busy, this.activeStageId)
+        }
+        card.append(show)
+      }
+      grid.append(card)
+    } else {
       const pet = getPet(owned.pet_id)
       const levelEntry = CATALOG_PROGRESSION.levels.find((l) => l.level === owned.level)
       const evo = nextEvolutionTarget(owned.pet_id)
@@ -280,14 +327,14 @@ export class PvePanel {
       const titleWrap = document.createElement('div')
       titleWrap.className = 'pve-card-title-row'
       const petArt = this.handlers.resolvePetAssets?.(pet.id)
-      const thumb = buildPetThumb(petArt?.portraitUrl ?? petArt?.spriteUrl, pet.name)
+      const thumb = buildPetThumb(petArt?.spriteUrl ?? petArt?.portraitUrl, this.name(pet.id))
       if (thumb) titleWrap.append(thumb)
       const title = document.createElement('strong')
-      title.textContent = pet.name
+      title.textContent = this.name(pet.id)
       titleWrap.append(title)
       const tier = document.createElement('span')
       tier.className = 'pve-badge'
-      tier.textContent = `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]}`
+      tier.textContent = `${ELEMENT_LABELS[pet.element]} · ${petLabel(pet)}`
       head.append(titleWrap, tier)
 
       const lvLine = document.createElement('small')
@@ -297,7 +344,7 @@ export class PvePanel {
         : `Cấp ${owned.level}/${CATALOG_PROGRESSION.max_level} · EXP: ${owned.exp}/${levelEntry?.exp_to_next ?? 0}`
 
       const shardLine = document.createElement('small')
-      shardLine.textContent = `Mảnh ${pet.evolution_line}: ${shards} · Đá ${ELEMENT_LABELS[pet.element]}: ${stones}`
+      shardLine.textContent = `Mảnh ${ELEMENT_LABELS[pet.element]}: ${shards} · Đá ${ELEMENT_LABELS[pet.element]}: ${stones}`
 
       const actions = document.createElement('div')
       actions.className = 'pve-pet-actions'
@@ -337,7 +384,7 @@ export class PvePanel {
         evoBtn.type = 'button'
         evoBtn.disabled = busy || !canEvolve
         evoBtn.title = `Cần Lv${recipe.min_pet_level}, ${recipe.element_stones} Đá, ${recipe.spirit_essence} Linh Thể, ${recipe.guardian_soul} Hồn Hộ Vệ, ${recipe.pet_shards} Mảnh, ${recipe.beri_cost} Beri`
-        evoBtn.textContent = `Tiến hóa → ${target.name}`
+        evoBtn.textContent = `Tiến hóa → ${this.name(target.id)}`
         evoBtn.onclick = () => this.handlers.onEvolvePet(owned.pet_id)
         actions.append(evoBtn)
       }

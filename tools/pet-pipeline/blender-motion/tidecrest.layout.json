@@ -1,0 +1,228 @@
+{
+  "pixels": 512,
+  "spine": [301,286],
+  "bones": [
+    {
+      "name": "farWing",
+      "parent": "spine",
+      "pivot": [351,252],
+      "depth": 0,
+      "contour": [394,137,492,31,493,119,424,205,379,242,354,262,345,242,363,221,372,201,411,191],
+      "socket": {
+        "name": "wingR",
+        "point": [480,47]
+      }
+    },
+    {
+      "name": "hind",
+      "parent": "spine",
+      "pivot": [248,338],
+      "depth": 1,
+      "contour": [208,333,275,325,267,385,222,391,214,372]
+    },
+    {
+      "name": "hindFold",
+      "parent": "hind",
+      "pivot": [235,369],
+      "depth": 1,
+      "contour": [217,361,249,367,234,405,209,402]
+    },
+    {
+      "name": "hindToes",
+      "parent": "hindFold",
+      "pivot": [222,396],
+      "depth": 1,
+      "contour": [210,385,235,390,236,424,195,427]
+    },
+    {
+      "name": "whip",
+      "pivot": [195,331],
+      "contour": [103,316,153,297,201,288,188,345,149,365,112,333],
+      "depth": 2,
+      "parent": "spine"
+    },
+    {
+      "name": "tailBend",
+      "pivot": [133,342],
+      "contour": [106,314,152,362,125,379,112,391,66,379,86,361,76,363],
+      "depth": 2,
+      "parent": "whip"
+    },
+    {
+      "name": "tailBow",
+      "pivot": [96,381],
+      "contour": [64,377,115,385,114,413,129,428,83,450,60,413],
+      "depth": 2,
+      "parent": "tailBend"
+    },
+    {
+      "name": "tailCurl",
+      "pivot": [102,433],
+      "contour": [73,431,117,414,142,446,160,450,151,488,87,479],
+      "depth": 2,
+      "parent": "tailBow"
+    },
+    {
+      "name": "tailMid",
+      "pivot": [153,465],
+      "contour": [141,449,199,448,216,480,146,490],
+      "depth": 2,
+      "parent": "tailCurl"
+    },
+    {
+      "name": "tailDrift",
+      "pivot": [205,457],
+      "contour": [189,446,251,420,266,447,208,481],
+      "depth": 2,
+      "parent": "tailMid"
+    },
+    {
+      "name": "tailEnd",
+      "pivot": [255,435],
+      "contour": [242,421,284,400,315,402,314,441,293,440,258,453],
+      "depth": 2,
+      "parent": "tailDrift"
+    },
+    {
+      "name": "tailFin",
+      "pivot": [308,422],
+      "contour": [302,405,381,394,418,483,310,468,302,435],
+      "depth": 2,
+      "parent": "tailEnd"
+    },
+    {
+      "name": "rearLeg",
+      "parent": "spine",
+      "pivot": [212,321],
+      "depth": 3,
+      "contour": [165,303,215,284,242,327,202,382,173,381,167,354]
+    },
+    {
+      "name": "rearLegFold",
+      "parent": "rearLeg",
+      "pivot": [188,366],
+      "depth": 3,
+      "contour": [171,355,203,360,190,388,173,408,146,400,152,381]
+    },
+    {
+      "name": "rearLegToes",
+      "parent": "rearLegFold",
+      "pivot": [160,397],
+      "depth": 3,
+      "contour": [148,389,175,400,172,441,125,438,135,405]
+    },
+    {
+      "name": "farClaw",
+      "parent": "spine",
+      "pivot": [348,293],
+      "depth": 4,
+      "contour": [347,266,393,300,384,335,344,328,324,320]
+    },
+    {
+      "name": "farClawFold",
+      "parent": "farClaw",
+      "pivot": [372,318],
+      "depth": 4,
+      "contour": [359,304,385,305,414,329,411,349,380,347,364,333]
+    },
+    {
+      "name": "farClawToes",
+      "parent": "farClawFold",
+      "pivot": [406,338],
+      "depth": 4,
+      "contour": [393,327,419,318,449,328,455,382,391,376,383,350],
+      "socket": {
+        "name": "claw",
+        "point": [440,352]
+      }
+    },
+    {
+      "name": "body",
+      "parent": "spine",
+      "pivot": [314,292],
+      "depth": 5,
+      "contour": [162,305,237,269,274,241,284,170,322,137,354,182,340,217,376,278,354,323,315,351,221,356]
+    },
+    {
+      "name": "wing",
+      "parent": "spine",
+      "pivot": [266,267],
+      "depth": 6,
+      "contour": [14,21,84,20,249,151,255,207,276,244,264,276,236,265,186,224,106,186,42,122],
+      "socket": {
+        "name": "wingL",
+        "point": [40,34]
+      }
+    },
+    {
+      "name": "head",
+      "parent": "spine",
+      "pivot": [322,175],
+      "depth": 7,
+      "contour": [235,93,296,55,364,66,398,151,417,185,408,203,401,207,392,201,385,202,381,195,373,192,359,180,347,194,317,189,266,223,275,157],
+      "role": "head",
+      "socket": {
+        "name": "emitter",
+        "point": [401,206]
+      }
+    },
+    {
+      "name": "crest",
+      "parent": "spine",
+      "pivot": [260,126],
+      "depth": 8,
+      "contour": [216,114,251,76,287,92,296,133,261,174,241,151]
+    },
+    {
+      "name": "paw",
+      "parent": "spine",
+      "pivot": [278,288],
+      "depth": 9,
+      "contour": [264,198,293,231,319,274,293,310,285,336,237,325,245,289,265,280]
+    },
+    {
+      "name": "pawFold",
+      "parent": "paw",
+      "pivot": [266,324],
+      "depth": 9,
+      "contour": [258,312,285,300,312,327,325,349,303,364,279,345]
+    },
+    {
+      "name": "pawToes",
+      "parent": "pawFold",
+      "pivot": [309,349],
+      "depth": 9,
+      "contour": [291,342,315,333,356,353,344,398,300,396]
+    },
+    {
+      "name": "fan",
+      "parent": "spine",
+      "pivot": [260,270],
+      "depth": 5,
+      "contour": [19,203,173,221,211,238,269,262,254,291,203,280,134,293,17,249],
+      "socket": {
+        "name": "fanL",
+        "point": [32,216]
+      }
+    },
+    {
+      "name": "farFan",
+      "parent": "spine",
+      "pivot": [363,264],
+      "depth": 1,
+      "contour": [361,251,414,219,493,202,484,260,402,285,354,274],
+      "socket": {
+        "name": "fanR",
+        "point": [480,213]
+      }
+    },
+    {
+      "name": "jaw",
+      "parent": "head",
+      "pivot": [361,184],
+      "depth": 6,
+      "role": "body",
+      "contour": [346,180,360,177,375,190,382,194,386,200,394,199,403,205,387,214,358,196,344,194]
+    }
+  ]
+}

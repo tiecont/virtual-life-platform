@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPetLayerRig, validatePetLayerRig, type FlowPet, type PetArenaTier, type RigArchetype, type RigDraftBundle } from '@aetheria/pet-layer-rig';
 import type { StudioTab } from '../constants';
 import { FlowLayerIntake } from './flow-layer-intake';
+import { MotionEditor } from './motion-editor';
 import { LiveRigPreview } from './live-rig-preview';
 
 export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier, sourceUrl, busy, canSave, allowWings, hasSaved, onSave }: {
@@ -22,8 +23,12 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
   const [bundle, setBundle] = useState<RigDraftBundle>(() => ({ rig: createPetLayerRig(catalogArchetype ?? (allowWings ? 'flyer' : 'walker')), parts: {} }));
   const [loadError, setLoadError] = useState('');
   const edited = useRef(false);
+  const [opened, setOpened] = useState(false);
   useEffect(() => {
-    if (!petKey || !hasSaved) return;
+    if (tab === 'intake' || tab === 'blueprint') setOpened(true);
+  }, [tab]);
+  useEffect(() => {
+    if (!opened || !petKey || !hasSaved || edited.current) return;
     const controller = new AbortController();
     void fetch('/api/admin/assets/pet/' + encodeURIComponent(petKey) + '/intake', {
       signal: controller.signal,
@@ -40,7 +45,7 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
       if (!controller.signal.aborted) setLoadError(error instanceof Error ? error.message : 'Không đọc được rig đã lưu');
     });
     return () => controller.abort();
-  }, [petKey, hasSaved, catalogArchetype]);
+  }, [opened, petKey, hasSaved, catalogArchetype]);
 
   function edit(update: (current: RigDraftBundle) => RigDraftBundle) {
     edited.current = true;
@@ -60,8 +65,13 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
           })}
           onParts={(parts) => edit((current) => ({ ...current, parts: { ...current.parts, ...parts } }))} />
       ) : (
+        <>
+        <MotionEditor bundle={bundle} busy={busy} onChange={(performance) => edit(current => ({
+          ...current, rig: { ...current.rig, performance },
+        }))} />
         <LiveRigPreview petKey={petKey} bundle={bundle} tier={tier} allowWings={allowWings} busy={busy} canSave={canSave} onSave={onSave}
           onLayer={(layer) => edit((current) => ({ ...current, rig: { ...current.rig, layers: current.rig.layers.map((entry) => entry.role === layer.role ? layer : entry) } }))} />
+        </>
       )}
     </>
   );

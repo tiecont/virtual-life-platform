@@ -1,24 +1,27 @@
-import { Graphics, Text } from 'pixi.js'
-import { PET_ARENA_FRAME } from '@aetheria/pet-layer-rig'
+import { Container, Graphics, Text } from 'pixi.js'
 import type { Element, Gem, Side } from '../combat/wire'
 
-export const W = 900
-export const H = 632
-export const TILE = 46
+export const W = 1088
+export const H = 720
+export const TILE = 52
 export const BOARD_X = (W - 8 * TILE) / 2
-export const BOARD_Y = PET_ARENA_FRAME.boardTop
-export const PET_X = { player: (W - PET_ARENA_FRAME.slotWidth) / 2, opponent: (W + PET_ARENA_FRAME.slotWidth) / 2 }
-export const PET_Y = PET_ARENA_FRAME.originY
+export const BOARD_Y = 138
+export const PET_X = { player: 157, opponent: W - 157 }
+export const PET_Y = 404
 export const elementHue: Record<Element, number> = {
   fire: 0xff966a, water: 0x6de5f4, metal: 0xe3d4ad, wood: 0x99e382, earth: 0xe8b873,
 }
 export const gems: Record<Gem, { label: string; tone: number; base: number }> = {
-  sword: { label: 'Kiếm', tone: 0xff9690, base: 0xa33d55 },
-  shield: { label: 'Khiên', tone: 0xf5c679, base: 0xaa692b },
-  mana: { label: 'Mana', tone: 0x74dfff, base: 0x3076a8 },
-  rage: { label: 'Nộ', tone: 0xcda2ff, base: 0x7151ba },
-  elemental: { label: 'Điện tích hệ', tone: 0x8ce5af, base: 0x367f68 },
+  sword: { label: 'Kiếm', tone: 0xffdc72, base: 0xd78c05 },
+  shield: { label: 'Khiên', tone: 0x93ed69, base: 0x249c27 },
+  mana: { label: 'Mana', tone: 0x74dfff, base: 0x087bd1 },
+  rage: { label: 'Nộ', tone: 0xff8868, base: 0xcb2544 },
+  elemental: { label: 'Điện tích hệ', tone: 0xdaacff, base: 0x8433d4 },
 }
+
+// R04 is immutable. Pick the facet colour for each HUD resource, then
+// layer the corresponding UI glyph above it. Slot numbers remain row-major.
+export const jewelSlots: Record<Gem, number> = { sword: 0, shield: 6, mana: 1, rage: 2, elemental: 8 }
 
 export const coords = (cell: number) => ({
   x: BOARD_X + (cell % 8 + 0.5) * TILE,
@@ -34,7 +37,7 @@ export function label(value: string, size: number, color = 0xffeee0, stroke = 0x
   return text
 }
 
-export function jewel(kind: Gem): Graphics {
+export function jewel(kind: Gem): Container {
   const { tone, base } = gems[kind]
   const g = new Graphics()
     .poly([-17,-9,-8,-18,8,-18,17,-9,17,9,8,18,-8,18,-17,9]).fill({ color: 0x000000, alpha: 0.24 })
@@ -57,14 +60,19 @@ export function jewel(kind: Gem): Graphics {
         .quadraticCurveTo(-11,1,0,-11).fill(ink).circle(3,3,2).fill(tone)
       break
     case 'rage':
-      g.poly([2,-11,-8,1,-1,1,-4,11,9,-3,2,-3,5,-11]).fill(ink)
+      g.moveTo(0,-11).bezierCurveTo(0,-5,-6,-4,-4,1).lineTo(-7,-2)
+        .bezierCurveTo(-13,12,10,15,8,0).lineTo(5,-5)
+        .quadraticCurveTo(5,-1,2,0).quadraticCurveTo(4,-7,0,-11).fill(ink)
       break
     case 'elemental':
       g.poly([0,-11,3,-4,10,0,3,4,0,11,-3,4,-10,0,-3,-4]).fill(ink)
         .circle(0,0,3).fill(base)
       break
   }
-  return g
+  const tile = new Container()
+  g.scale.set(1.28)
+  tile.addChild(g)
+  return tile
 }
 
 export function petShape(side: Side) {

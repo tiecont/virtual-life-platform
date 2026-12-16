@@ -1,3 +1,4 @@
+import { readInBatches } from './local-read';
 import { createHash, createHmac } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -102,7 +103,7 @@ export async function readRegistries(repoRoot = findRepoRoot()): Promise<EngineC
   return JSON.parse(raw) as EngineCapabilities;
 }
 
-function resolveR2Target(
+export function resolveR2Target(
   env: Readonly<Record<string, string | undefined>> = process.env,
 ): R2Target | null {
   const endpoint = env.S3_ENDPOINT;
@@ -142,12 +143,14 @@ function encodeRfc3986Path(objectKey: string): string {
     .join('/');
 }
 
-async function putR2IntakeObject(
+async function requestR2IntakeObject(
   target: R2Target,
+  method: 'PUT' | 'HEAD',
   objectKey: string,
   bytes: Buffer,
   contentType: string,
-): Promise<void> {
+  extraHeaders: Record<string, string> = {},
+): Promise<Response> {
   const baseUrl = new URL(target.endpoint);
   const pathPrefix = baseUrl.pathname.replace(/\/+$/, '');
   const encodedKey = encodeRfc3986Path(objectKey.replace(/^\/+/, ''));
@@ -162,16 +165,19 @@ async function putR2IntakeObject(
   const dateStamp = amzDate.slice(0, 8);
   const payloadHash = sha256Hex(bytes);
 
-  const signedHeaders = 'cache-control;content-type;host;x-amz-content-sha256;x-amz-date';
-  const cacheControl = 'no-store';
-  const canonicalHeaders =
-    `cache-control:${cacheControl}\n` +
-    `content-type:${contentType}\n` +
-    `host:${host}\n` +
-    `x-amz-content-sha256:${payloadHash}\n` +
-    `x-amz-date:${amzDate}\n`;
+  const headers: Record<string, string> = {
+    'cache-control': 'no-store',
+    'content-type': contentType,
+    host,
+    'x-amz-content-sha256': payloadHash,
+    'x-amz-date': amzDate,
+    ...extraHeaders,
+  };
+  const names = Object.keys(headers).sort();
+  const signedHeaders = names.join(';');
+  const canonicalHeaders = names.map((name) => `${name}:${headers[name]}\n`).join('');
 
-  const canonicalRequest = ['PUT', canonicalUri, '', canonicalHeaders, signedHeaders, payloadHash].join('\n');
+  const canonicalRequest = [method, canonicalUri, '', canonicalHeaders, signedHeaders, payloadHash].join('\n');
   const credentialScope = `${dateStamp}/${target.region}/s3/aws4_request`;
   const stringToSign = ['AWS4-HMAC-SHA256', amzDate, credentialScope, sha256Hex(canonicalRequest)].join('\n');
 
@@ -185,20 +191,46 @@ async function putR2IntakeObject(
     `AWS4-HMAC-SHA256 Credential=${target.accessKeyId}/${credentialScope}, ` +
     `SignedHeaders=${signedHeaders}, Signature=${signature}`;
 
-  const res = await fetch(url, {
-    method: 'PUT',
-    headers: {
-      'cache-control': cacheControl,
-      'content-type': contentType,
-      'x-amz-content-sha256': payloadHash,
-      'x-amz-date': amzDate,
-      authorization,
-    },
-    body: new Uint8Array(bytes),
+  // The Fetch runtime derives the Host header from the signed URL.
+  delete headers.host;
+  return fetch(url, {
+    method,
+    headers: { ...headers, authorization },
+    body: method === 'PUT' ? new Uint8Array(bytes) : undefined,
+    redirect: 'error',
+    signal: AbortSignal.timeout(30_000),
   });
+}
+
+async function putR2IntakeObject(
+  target: R2Target,
+  objectKey: string,
+  bytes: Buffer,
+  contentType: string,
+): Promise<void> {
+  const res = await requestR2IntakeObject(target, 'PUT', objectKey, bytes, contentType);
   if (!res.ok) {
     throw new Error(`R2 intake PUT ${objectKey} failed (${res.status}): ${await res.text()}`);
   }
+}
+
+export async function putImmutableFlowIntakeObject(
+  target: R2Target,
+  objectKey: string,
+  bytes: Buffer,
+  contentType: string,
+): Promise<void> {
+  const sha = sha256Hex(bytes);
+  const headers = { 'if-none-match': '*', 'x-amz-meta-sha256': sha };
+  const res = await requestR2IntakeObject(target, 'PUT', objectKey, bytes, contentType, headers);
+  if (res.ok) return;
+  await res.body?.cancel();
+  if (res.status === 412 || res.status === 409) {
+    const stored = await requestR2IntakeObject(target, 'HEAD', objectKey, Buffer.alloc(0), contentType);
+    if (stored.ok && stored.headers.get('x-amz-meta-sha256') === sha) return;
+    throw new Error('Storage đã có object khác nội dung hoặc đang ghi. Hãy kiểm tra rồi sync lại.');
+  }
+  throw new Error(`Storage từ chối lưu intake (HTTP ${res.status}).`);
 }
 
 async function readJsonOptional<T>(filePath: string): Promise<T | null> {
@@ -223,6 +255,7 @@ export function assertValidAssetCoords(assetType: string, assetKey: string): Ass
 export async function scanLocalOverview(
   repoRoot = findRepoRoot(),
   env: Readonly<Record<string, string | undefined>> = process.env,
+  petsOnly=false,
 ): Promise<LocalOverviewResult> {
   const countsByType = Object.fromEntries(ASSET_TYPES.map((type) => [type, 0])) as Record<
     AssetType,
@@ -232,33 +265,27 @@ export async function scanLocalOverview(
   const petWingEntries: Array<{ has_wings?: boolean; silhouette_anchor?: string }> = [];
 
   for (const assetType of ASSET_TYPES) {
+    if(petsOnly && assetType!=='pet')continue;
     const typeDir = path.join(repoRoot, 'assets', 'intake', assetType);
     const entries = await readdir(typeDir, { withFileTypes: true }).catch(() => []);
-    for (const entry of entries) {
-      if (!entry.isDirectory() || !ASSET_KEY_PATTERN.test(entry.name)) continue;
+    await readInBatches(entries, 4, async entry => {
+      if (!entry.isDirectory() || !ASSET_KEY_PATTERN.test(entry.name)) return;
       const assetKey = entry.name;
       const intakeDir = path.join(typeDir, assetKey);
       const runtimeDir = path.join(repoRoot, 'assets', 'runtime', assetType, assetKey);
 
-      const blueprint =
-        assetType === 'pet'
-          ? await readJsonOptional<PetBlueprintV32>(path.join(intakeDir, 'blueprint.json'))
-          : null;
-      const assetConfig =
-        assetType !== 'pet'
-          ? await readJsonOptional<Record<string, unknown>>(path.join(intakeDir, 'asset.json'))
-          : null;
-      const intakeFiles =
-        (await readJsonOptional<
-          Record<string, { r2_key: string; sha256: string; updated_at: string; r2_uploaded: boolean }>
-        >(path.join(intakeDir, 'intake-files.json'))) ?? {};
-      const promptEntries = await readdir(path.join(intakeDir, 'prompts')).catch(() => []);
-      const promptFiles = promptEntries.filter((f) => f.endsWith('.txt')).sort();
-
-      const qaReport = await readJsonOptional<Record<string, unknown>>(path.join(runtimeDir, 'qa_report.json'));
-      const runtimeMeta = await readJsonOptional<Record<string, unknown>>(path.join(runtimeDir, 'runtime_meta.json'));
-      const rawManifest = await readJsonOptional<unknown>(path.join(runtimeDir, 'manifest.json'));
-      const manifestCheck = rawManifest ? validateAssetManifest(rawManifest) : null;
+      const [blueprint,assetConfig,intake,promptEntries,qaReport,runtimeMeta,rawManifest]=await Promise.all([
+        assetType==='pet'?readJsonOptional<PetBlueprintV32>(path.join(intakeDir,'blueprint.json')):null,
+        assetType!=='pet'?readJsonOptional<Record<string,unknown>>(path.join(intakeDir,'asset.json')):null,
+        readJsonOptional<LocalAssetSummary['intake_files']>(path.join(intakeDir,'intake-files.json')),
+        readdir(path.join(intakeDir,'prompts')).catch(()=>[]),
+        readJsonOptional<Record<string,unknown>>(path.join(runtimeDir,'qa_report.json')),
+        readJsonOptional<Record<string,unknown>>(path.join(runtimeDir,'runtime_meta.json')),
+        petsOnly?null:readJsonOptional<unknown>(path.join(runtimeDir,'manifest.json')),
+      ]);
+      const intakeFiles=intake??{};
+      const promptFiles=promptEntries.filter(f=>f.endsWith('.txt')).sort();
+      const manifestCheck=rawManifest?validateAssetManifest(rawManifest):null;
 
       let blueprintValid = true;
       let validationErrors: string[] = [];
@@ -295,12 +322,12 @@ export async function scanLocalOverview(
         intake_files: intakeFiles,
         runtime_built: Boolean(qaReport && runtimeMeta),
         qa_report: qaReport,
-        runtime_meta: runtimeMeta,
+        runtime_meta: petsOnly?null:runtimeMeta,
         manifest: manifestCheck?.valid ? (rawManifest as AssetManifestV32) : null,
         blueprint,
         asset_config: assetConfig,
       });
-    }
+    });
   }
 
   assets.sort((a, b) => a.asset_type.localeCompare(b.asset_type) || a.asset_key.localeCompare(b.asset_key));

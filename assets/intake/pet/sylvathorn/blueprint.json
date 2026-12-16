@@ -1,0 +1,128 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "sylvathorn",
+    "name": "Sylvathorn",
+    "element": "wood",
+    "tier": "S",
+    "studio_key": "1021-D3",
+    "progression_type": "fixed_legendary",
+    "evolution": null,
+    "fixed_upgrade": {
+      "max_stars": 5
+    },
+    "base_stats": {
+      "hp": 1490,
+      "atk": 73,
+      "def": 43
+    },
+    "rig_archetype": "flyer",
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "design_axes": {
+      "element": "wood",
+      "tier": "S",
+      "material": "crystal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "has_wings": false,
+      "seed": "Chim săn mồi lông ngọc bích với đôi đao lá"
+    }
+  },
+  "rendering": {
+    "animation_mode": "procedural_single",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/sylvathorn/concept_raw.jpg",
+      "sha256": "849360dd59263e997f708b9067e7d75a93314fe3963476336fcb9349e7772ded"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/sylvathorn/core_body_raw.png",
+      "sha256": "6b02392c933331513d7c4ca6bfb80b6c21c0b2b00671074147b5be0e309e71d5"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/sylvathorn/rig/6d6db8ebebcd4cb3170563b85302b0f566df7e30a5bc67ce1aedfdfd7d501ed3/pet-rig.json",
+        "sha256": "6d6db8ebebcd4cb3170563b85302b0f566df7e30a5bc67ce1aedfdfd7d501ed3"
+      },
+      "parts": {
+        "body": {
+          "r2_key": "intake/pet/sylvathorn/rig/6b02392c933331513d7c4ca6bfb80b6c21c0b2b00671074147b5be0e309e71d5/parts/body.png",
+          "sha256": "6b02392c933331513d7c4ca6bfb80b6c21c0b2b00671074147b5be0e309e71d5"
+        },
+        "head": {
+          "r2_key": "intake/pet/sylvathorn/rig/6b02392c933331513d7c4ca6bfb80b6c21c0b2b00671074147b5be0e309e71d5/parts/head.png",
+          "sha256": "6b02392c933331513d7c4ca6bfb80b6c21c0b2b00671074147b5be0e309e71d5"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "battle_entry": "simultaneous_idle",
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "sword_strike",
+      "impact_vfx": "vfx_wood_thorn"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "type": "ultimate",
+      "rarity": "S",
+      "id": "venom_bloom",
+      "name": "Song Đao Kết Độc",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Mỗi ngọc Hệ cộng 15 sức mạnh vào đòn gốc 80. Giữ nguyên ngọc, gây Độc 3,5% HP tối đa trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 0
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 80,
+        "per_elemental": 15,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 35,
+          "remaining_turns": 2
+        }
+      },
+      "owner_pet_id": "sylvathorn",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-11a0e09f",
+    "last_published_r2_prefix": "bundles/pet/sylvathorn/v1.0.0-11a0e09f/",
+    "last_published_at": "2026-12-16T02:06:37.669Z"
+  }
+}

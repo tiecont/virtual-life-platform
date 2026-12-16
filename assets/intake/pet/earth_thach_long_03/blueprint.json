@@ -1,0 +1,202 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_thach_long_03",
+    "name": "Geodraxx",
+    "element": "earth",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_3",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "mythic_ancient",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Cự long tinh thể bá vương bốn chân giáp đá nâu đen trụ thấp uy nghi, cẳng tay và đuôi bọc tinh thể tím lam sắc nhọn, dải gai pha lê amethyst khổng lồ dọc sống lưng, mắt lam ngọc cổ đại."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.04,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập mảnh Geodraxx tại Địa Mạch Pha Lê hoặc Chiến Dịch Thổ."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1785,
+      "atk": 84,
+      "def": 57,
+      "speed": 108,
+      "max_shield": 605,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_thach_long_03/concept_raw.jpg",
+      "sha256": "e2f229356d4e2235eb497d0473214494aa2cd95005da2502f05d6941bfd4f785",
+      "updated_at": "2026-12-13T16:08:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_thach_long_03/core_body_raw.png",
+      "sha256": "a9eb0854d92145c9d32b8df96b9e7bbcfe3011b5aa63e11bdac88fc85847cb3a",
+      "updated_at": "2026-12-13T16:08:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/earth_thach_long_03/back_aura_raw.png",
+        "sha256": "bbd8516327914579240fba7feb48c521ecdd88079df79122c21936fc87269829",
+        "updated_at": "2026-12-13T16:08:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 18
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_thach_long_03/rig/82adadef812c5ce59da4ec185c6c6a688a189683bf7451608c589fe7251b7be2/pet-rig.json",
+        "sha256": "82adadef812c5ce59da4ec185c6c6a688a189683bf7451608c589fe7251b7be2"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_thach_long_03/rig/29e0c072184c18358c2d4dbe7d495853218af7feb103541cd081c45f01314f97/parts/back_aura.png",
+          "sha256": "29e0c072184c18358c2d4dbe7d495853218af7feb103541cd081c45f01314f97"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_thach_long_03/rig/4c8894927177d944234f26fa5c45d2ce3b9e174cb68c025b21e32a6b20c9f28c/parts/tail.png",
+          "sha256": "4c8894927177d944234f26fa5c45d2ce3b9e174cb68c025b21e32a6b20c9f28c"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_thach_long_03/rig/0ae73a9954f0f65e9429ab8f22dfe62b69faebedf90824682efea5b4dfc2309c/parts/body.png",
+          "sha256": "0ae73a9954f0f65e9429ab8f22dfe62b69faebedf90824682efea5b4dfc2309c"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_thach_long_03/rig/29ad28b3c8755a207a7070e3bdea722e022e9d8af08ae033e15affef1bc7d608/parts/head.png",
+          "sha256": "29ad28b3c8755a207a7070e3bdea722e022e9d8af08ae033e15affef1bc7d608"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_thach_long_03/rig/72e132a9300aabf870c320d93a0f4fa43b8f5b221d9e70b9b44017bfe311fac1/parts/eyes_closed.png",
+          "sha256": "72e132a9300aabf870c320d93a0f4fa43b8f5b221d9e70b9b44017bfe311fac1"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_thach_long_03/rig/48fd6b7cd956f41a668af435d39a563499b0e426da0c3f3b728fed20cfb73c35/parts/front_fx.png",
+          "sha256": "48fd6b7cd956f41a668af435d39a563499b0e426da0c3f3b728fed20cfb73c35"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_thach_long_03_geode_cataclysm"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_crystal_ram",
+      "impact_vfx": "vfx_thach_long_03_geode_cataclysm",
+      "hit_stop_ms": 75,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#9E6BFF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_roar_crystal"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "geode_cataclysm",
+      "name": "Vạn Tinh Thiên Thạch Trận",
+      "type": "active_card",
+      "rarity": "mega",
+      "card_art": {
+        "r2_key": "intake/pet/earth_thach_long_03/cards/geode_cataclysm_art.png",
+        "sha256": "b4d614624ad009092fbb7c75aa9c26dd65931b9def6504e12de84fc60a7c50c8",
+        "updated_at": "2026-12-13T16:08:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Geodraxx: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 4
+          },
+          "board_vfx": "vfx_thach_long_03_geode_cataclysm",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.02 + COUNT_GEMS('elemental') * 18",
+          "vfx": "vfx_thach_long_03_geode_cataclysm",
+          "hit_stop_ms": 125,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_thach_long_03_geode_cataclysm",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.2-296922b1",
+    "last_published_r2_prefix": "bundles/pet/earth_thach_long_03/v1.0.2-296922b1/",
+    "last_published_at": "2026-12-16T02:05:52.835Z"
+  }
+}

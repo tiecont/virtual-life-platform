@@ -1,0 +1,182 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_hac_viem_dao_01",
+    "name": "Kuroba",
+    "element": "fire",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_1",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "xuanhuan",
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Chiến binh giáp hắc diện thạch tí hon, mũ giáp sừng rồng bạc mắt đỏ rực, đuôi giáp nhỏ cong sau lưng, hai tay cầm đoản đao đen viền đỏ rực"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Kuroba tại ải Dung Nham Hắc Đao hoặc ghép Mảnh."
+    },
+    "evolution": {
+      "next_pet_id": "fire_hac_viem_dao_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1210,
+      "atk": 64,
+      "def": 33,
+      "crit_rate": 0.15
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "segmentation_engine": "birefnet",
+    "native_facing": "left",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_hac_viem_dao_01/concept_raw.png",
+      "sha256": "c2571bd847817196dc21039c212e3c2e217fda0e4bcd80ac9cc991f45f0995ff",
+      "updated_at": "2026-12-13T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_hac_viem_dao_01/core_body_raw.png",
+      "sha256": "dc49173fc8471359fa60e8fb7e560a713fd88f5bd9cb670be98fd4c5d558622e",
+      "updated_at": "2026-12-13T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_01/rig/c39fbea1c30bc7abef8725dd07ad3884e2753ac558dfdbb2a161ecc31ad8e5ba/pet-rig.json",
+        "sha256": "c39fbea1c30bc7abef8725dd07ad3884e2753ac558dfdbb2a161ecc31ad8e5ba"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_01/rig/4f3f6aab1d298c9e5259130817a2fdbf994ec0cb74aecb03e3b9cd5f804f3a04/parts/tail.png",
+          "sha256": "4f3f6aab1d298c9e5259130817a2fdbf994ec0cb74aecb03e3b9cd5f804f3a04"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_01/rig/993581fecb21586e9e073424ba93e4b438ce91c962e6d6449efaa50e6ec6dc0e/parts/body.png",
+          "sha256": "993581fecb21586e9e073424ba93e4b438ce91c962e6d6449efaa50e6ec6dc0e"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_01/rig/60f86ea0890cbdaa4b96d481a1a64a621fd012410d470d4fb3f88c3ecf0cefcc/parts/head.png",
+          "sha256": "60f86ea0890cbdaa4b96d481a1a64a621fd012410d470d4fb3f88c3ecf0cefcc"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_01/rig/32bd22a0776df790b03e04ec33e6399d2639c9f152c6fcfc99a49ad682dea1e7/parts/eyes_closed.png",
+          "sha256": "32bd22a0776df790b03e04ec33e6399d2639c9f152c6fcfc99a49ad682dea1e7"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_hac_viem_dao_01/rig/ed67bd927a8b487c89dcf4e91198a46c6cc93c503f606b64b1fb07b43f7597ab/parts/front_fx.png",
+          "sha256": "ed67bd927a8b487c89dcf4e91198a46c6cc93c503f606b64b1fb07b43f7597ab"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_hac_viem_01_ember_cut"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_hac_viem_01_ember_cut",
+      "hit_stop_ms": 70,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF4F38",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "hac_viem_rage_01",
+      "name": "Xích Viêm Đoản Trảm",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/fire_hac_viem_dao_01/cards/hac_viem_rage_01_art.png",
+        "sha256": "8bab124a3da40728e1ea79fa1e3845434117cce725d21ccf8e2675514e3d850b",
+        "updated_at": "2026-12-13T15:30:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ vung đoản đao Hắc Viêm chém vòng cung chữ V, gây Thiêu Đốt 25‰ trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 550
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.08",
+          "vfx": "vfx_hac_viem_01_ember_cut",
+          "hit_stop_ms": 90,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_hac_viem_01_ember_cut",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.2-250095be",
+    "last_published_r2_prefix": "bundles/pet/fire_hac_viem_dao_01/v1.0.2-250095be/",
+    "last_published_at": "2026-12-16T03:01:46.673Z"
+  }
+}

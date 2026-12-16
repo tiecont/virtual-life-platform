@@ -29,7 +29,6 @@ export interface AdminSessionContextValue {
   busy: boolean;
   notice: string;
   setNotice: (message: string) => void;
-  clock: number;
   operationsTab: OperationsTabId;
   setOperationsTab: (tab: OperationsTabId) => void;
   authenticate: (event: FormEvent<HTMLFormElement>, step?: boolean) => Promise<void>;
@@ -94,11 +93,14 @@ export function AdminSessionProvider({
   const [clock, setClock] = useState<number>(0);
   const [operationsTab, setOperationsTab] = useState<OperationsTabId>('overview');
 
+  // Legacy sessions retain the expiry check on every route.
+  const needsClock = Boolean(session && !session.refreshExpiresAt);
   useEffect(() => {
+    if(!needsClock)return;
     setClock(Date.now());
     const timer = setInterval(() => setClock(Date.now()), 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [needsClock]);
 
   useEffect(() => {
     if (session && !session.refreshExpiresAt && clock >= Date.parse(session.idleExpiresAt)) {
@@ -278,7 +280,6 @@ export function AdminSessionProvider({
         busy,
         notice,
         setNotice,
-        clock,
         operationsTab,
         setOperationsTab,
         authenticate,

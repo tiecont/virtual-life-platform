@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ASSET_TYPES,
   POKIWAR_AUDIO_SLOTS,
@@ -83,6 +83,8 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
   // Production Control Tower state
   const [queueData, setQueueData] = useState<ReleaseQueueResponse | null>(null);
   const [catalogData, setCatalogData] = useState<ReleaseCatalogResponse | null>(null);
+  const [filterText, setFilterText] = useState('');
+  const query = useDeferredValue(filterText).trim().toLowerCase();
   const [selectedBatch, setSelectedBatch] = useState<Record<string, boolean>>({});
   const [releaseNotes, setReleaseNotes] = useState<string>('');
   const [timelineTarget, setTimelineTarget] = useState<{
@@ -142,28 +144,31 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
     }
   }, [session, setNotice]);
 
+  const mounted = useRef(false);
   useEffect(() => {
+    if (!session || mounted.current) return;
+    mounted.current = true;
     if (mode === 'local') {
       void loadLocal();
     } else {
       void loadProduction();
     }
-  }, [mode, loadLocal, loadProduction]);
+  }, [mode, loadLocal, loadProduction,session]);
 
   const filteredLocalAssets = useMemo(() => {
     const items = localOverview?.assets ?? [];
-    return filterType === 'all' ? items : items.filter((item) => item.asset_type === filterType);
-  }, [localOverview, filterType]);
+    return items.filter(item => (filterType === 'all' || item.asset_type === filterType) && item.asset_key.toLowerCase().includes(query));
+  }, [localOverview, filterType, query]);
 
   const filteredProdCatalog = useMemo(() => {
     const items = catalogData?.assets ?? [];
-    return filterType === 'all' ? items : items.filter((item) => item.asset_type === filterType);
-  }, [catalogData, filterType]);
+    return items.filter(item => (filterType === 'all' || item.asset_type === filterType) && item.asset_key.toLowerCase().includes(query));
+  }, [catalogData, filterType, query]);
 
   const filteredProdQueue = useMemo(() => {
     const items = queueData?.queue ?? [];
-    return filterType === 'all' ? items : items.filter((item) => item.asset_type === filterType);
-  }, [queueData, filterType]);
+    return items.filter(item => (filterType === 'all' || item.asset_type === filterType) && item.asset_key.toLowerCase().includes(query));
+  }, [queueData, filterType, query]);
 
   const selectedQueueItems = useMemo(() => {
     return (queueData?.queue ?? []).filter(
@@ -447,6 +452,7 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
       </div>
 
       <div className="sop-filter-bar" role="group" aria-label="Filter by asset type">
+        <input className="aetheria-field" type="search" aria-label="Tìm tài nguyên" placeholder="Tìm theo mã tài nguyên…" value={filterText} onChange={e=>setFilterText(e.target.value)} />
         <button
           type="button"
           className={`sop-pill ${filterType === 'all' ? 'selected' : ''}`}
@@ -471,6 +477,9 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
           <div className="aetheria-card">
             <div className="card-heading">
               <h2>Local Studio Overview (R2 Intake & Immutable Bundles)</h2>
+              <Link className="aetheria-button secondary" href="/admin/assets/flow-library">
+                Thư viện ảnh Flow
+              </Link>
               <button type="button" className="aetheria-button secondary" onClick={() => void loadLocal()} disabled={busy}>
                 Refresh Workspace
               </button>
@@ -721,6 +730,8 @@ export default function UniversalAssetManager({ mode }: { mode: AdminAssetMode }
                 onChange={(e) => setReleaseNotes(e.target.value)}
                 placeholder="Release batch notes (optional)"
               />
+              <button type="button" className="aetheria-button secondary" disabled={busy||!filteredProdQueue.length} onClick={()=>setSelectedBatch(Object.fromEntries(filteredProdQueue.map(q=>[q.asset_type+':'+q.asset_key+':'+q.version,true])))}>Chọn kết quả ({filteredProdQueue.length})</button>
+              <button type="button" className="aetheria-button secondary" disabled={busy||!selectedQueueItems.length} onClick={()=>setSelectedBatch({})}>Bỏ chọn</button>
               <button
                 type="button"
                 className="aetheria-button"

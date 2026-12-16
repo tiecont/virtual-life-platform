@@ -1,15 +1,18 @@
-import { Graphics } from 'pixi.js'
+import { attackCadence, glide } from './attack-cadence'
+import { Graphics, type Container } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
-import { coords, elementHue, gems, label, PET_X, PET_Y, TILE, W } from './paint'
-import { drawElementActionChannel, drawElementImpact, drawStatusAura, elementGlow, impactShader, ShaderVfx } from './vfx'
+import { coords, elementHue, gems, H, label, PET_X, PET_Y, TILE, W } from './paint'
+import { cinderEcho, pressure, ribbon } from './performance-fx'
+import { playAttack, smooth } from './attack-motion'
+import { drawElementImpact, drawStatusAura, elementGlow, impactShader, ShaderVfx } from './vfx'
 import { wait, type Playback } from '../combat/timing'
-import { resourceFlights } from '../combat/resource-flight'
+import { CATALOG_CARDS_BY_ID, CATALOG_RAGE_SKILLS_BY_ID, getPet } from '../combat/catalog'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import type { CombatAudio } from './audio'
 import type { CardCutIn } from '../ui/card-cutin'
 
-const resourceHue = { shield: 0xf5c679, mana: 0x74dfff, rage: 0xcda2ff, elemental_charge: 0x8ce5af }
+const resourceHue = { shield: gems.shield.tone, mana: gems.mana.tone, rage: gems.rage.tone, elemental_charge: gems.elemental.tone }
 type Point = { x: number; y: number }
 interface CueHud {
   update(event: BattleEvent): void
@@ -20,6 +23,10 @@ interface CueHud {
 }
 export class Cues {
   private attackElement: Element | null = null
+  private charged = false
+  private readonly skillSounds = new Map<Side, () => void>()
+  private attackKind: EventOf<'pet_action_started'>['action_kind'] = 'sword_strike'
+  private tail?: Promise<void>
   readonly shaders = new ShaderVfx()
   constructor(
     private readonly arena: Arena,
@@ -29,52 +36,75 @@ export class Cues {
     private readonly assetResolver?: AssetManifestResolver,
   ) {}
 
-  async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback, wave?: EventOf<'match_cleared'>) {
+  async play(event: BattleEvent, group: readonly BattleEvent[], p: Playback, _wave?: EventOf<'match_cleared'>) {
     const t = p.settings
     switch (event.type) {
       case 'match_started':
+        this.cardCutIn.hide?.()
+        for (const stack of Object.values(this.numbers)) {
+          for (const text of stack) text.destroy()
+          stack.clear()
+        }
+        this.charged = false
+        this.attackElement = null
+        this.arena.showBoard(true)
         this.arena.replace(event.cells)
         return
       case 'gems_swapped':
       case 'swap_rejected':
         return this.swap(event, p)
       case 'match_cleared':
+        this.arena.showBoard(true)
         return this.clear(event, p)
       case 'energy_orbs_launched':
-        // The group's resource commit owns the shared flight clock.
+        // Kept in the event stream for replay compatibility. The cluster
+        // has already animated on the Pet, so there is no flight barrier.
         return
       case 'resource_updated': {
-        const incoming = group.filter((cue): cue is EventOf<'energy_orbs_launched'> => cue.type === 'energy_orbs_launched')
-        if (incoming.length) {
-          await this.collect(incoming, event, p, wave)
-          this.hud.update(event)
-          return
-        }
         this.hud.update(event)
         const resources = new Set<Resource>()
         if (event.delta_shield) resources.add('shield')
         if (event.delta_mana) resources.add('mana')
         if (event.delta_rage) resources.add('rage')
         if (event.delta_elemental) resources.add('elemental_charge')
-        await Promise.all([...resources].map((kind) => this.hud.flash(event.side, kind, p.ms(t.energy_orb.bar_flash_ms))))
+        // The bars already reflect the commit. Their highlight can finish during windup.
+        for (const kind of resources) void this.hud.flash(event.side, kind, p.ms(t.energy_orb.bar_flash_ms))
         return
       }
-      case 'card_cut_in_triggered': {
-        const petId = this.arena.rigs[event.actor].spec.id
-        const clip = this.assetResolver?.resolveSkillAudio(petId, event.card_id) ?? this.assetResolver?.resolveEffect('card')
-        void this.audio.playClipOrCue(clip, 'card', t)
-        return this.cardCutIn.show(event, p)
-      }
+      case 'card_cut_in_triggered':
       case 'rage_skill_triggered': {
+        const card = event.type === 'card_cut_in_triggered'
+        const key = card ? event.card_id : event.skill_id
+        const effect = (card ? CATALOG_CARDS_BY_ID : CATALOG_RAGE_SKILLS_BY_ID).get(key)?.effect
+        const surge = effect?.type === 'board_surge'
+        this.arena.showBoard(surge || effect?.type === 'gem_transform')
         const petId = this.arena.rigs[event.actor].spec.id
-        const clip = this.assetResolver?.resolveSkillAudio(petId, event.skill_id) ?? this.assetResolver?.resolveEffect('card')
-        void this.audio.playClipOrCue(clip, 'card', t)
-        return this.banner(`Nộ: ${event.skill_name}`, p.ms(t.card_cutin.enter_ms + t.card_cutin.hold_ms))
+        const profile = attackCadence(this.arena.rigs[event.actor].spec, card ? 'card_cast' : 'rage_skill')
+        const clip = profile.soundSlot
+          ? this.assetResolver?.resolveSharedAudio(profile.soundSlot)
+          : this.assetResolver?.resolveSkillAudio(petId, key) ?? this.assetResolver?.resolveEffect('card')
+        const playSound = () => void this.audio.playClipOrCue(clip, 'card', t, 1, profile.sound)
+        this.skillSounds.delete(event.actor)
+        const delayedGuard = profile.soundAt && effect?.type === 'guard_buff'
+        if (profile.soundAt && (surge || effect?.type === 'power_strike'))
+          this.skillSounds.set(event.actor, playSound)
+        else if (!delayedGuard) playSound()
+        const art = this.assetResolver?.resolvePet(petId)
+        const carry = !card && p.chain?.previous && this.arena.rigs[event.actor].performance
+        await Promise.all([
+          carry && animate(p.ms(120), q => carry.connect('rage_skill', .58*q)),
+          card ? this.cardCutIn.show(event, p, art?.displayName ?? getPet(petId).name, art?.skillArt || art?.spriteUrl)
+            : this.hud.flash(event.actor, 'rage', p.ms(120)),
+          surge && this.resonate(event.actor, p),
+          effect?.type === 'guard_buff' && this.guard(event.actor, p, profile, delayedGuard ? playSound : undefined),
+        ])
+        return
       }
       case 'passive_triggered':
         this.hud.update(event)
         return
       case 'board_gems_transformed':
+        this.arena.showBoard(true)
         return this.transform(event, p)
       case 'resource_drained':
         return this.drain(event, p)
@@ -82,17 +112,15 @@ export class Cues {
         return this.windup(event, p)
       case 'damage_impact':
         return this.impact(event, p)
-      case 'gems_fell': {
-        const moves = event.moves.map((move) => ({ ...move, piece: this.arena.cells.get(move.from) }))
-        for (const move of moves) this.arena.cells.delete(move.from)
-        return this.refill(moves.map(({ to, from, gem, piece }) => ({
-          cell: to, piece: piece ?? this.arena.add(to, gem), rows: Math.floor(to / 8) - Math.floor(from / 8),
-        })), p)
+      case 'gems_fell':
+        // The reducer pairs moves and new gems in the same group. Let the
+        // closing event own the clock so they cannot land on different ticks.
+        if (group.some(e => e.type === 'gems_spawned' && e.wave === event.wave)) return
+        return this.refill(event.moves, [], p)
+      case 'gems_spawned': {
+        const fall = group.find(e => e.type === 'gems_fell' && e.wave === event.wave)
+        return this.refill(fall?.type === 'gems_fell' ? fall.moves : [], event.spawns, p)
       }
-      case 'gems_spawned':
-        return this.refill(event.spawns.map(({ cell, gem, drop_rows }) => ({
-          cell, piece: this.arena.add(cell, gem), rows: drop_rows,
-        })), p)
       case 'board_shuffled':
         await this.banner(event.reason === 'deadlock' ? 'Xáo bàn - Hết nước đi' : 'Xáo bàn - Kết thúc chuỗi', p.ms(t.deadlock.banner_ms))
         await animate(p.ms(t.deadlock.shuffle_ms / 2), (q) => { this.arena.pieces.alpha = 1 - q })
@@ -100,8 +128,11 @@ export class Cues {
         await animate(p.ms(t.deadlock.shuffle_ms / 2), (q) => { this.arena.pieces.alpha = q })
         return
       case 'extra_turn_granted':
-        return this.banner('Thêm lượt!', p.ms(t.turn.extra_turn_banner_ms))
+        this.cardCutIn.hide?.()
+        this.arena.showBoard(true)
+        return this.banner('Thêm lượt!', p.ms(t.turn.extra_turn_banner_ms), 115)
       case 'pet_fainted': {
+        this.arena.showBoard(false)
         const rig = this.arena.rigs[event.side]
         const faintClip = this.assetResolver?.resolvePet(rig.spec.id).audio.faint
         void this.audio.playClipOrCue(faintClip, 'hit', t)
@@ -111,11 +142,17 @@ export class Cues {
         return
       }
       case 'turn_ended':
+        await this.tail
+        this.tail = undefined
+        this.cardCutIn.hide?.()
+        this.charged = false
+        this.arena.resetPose(event.side)
+        this.arena.showBoard(!Object.values(this.arena.rigs).some(rig => rig.state === 'faint'))
         return wait(p.ms(t.turn.handoff_pause_ms))
       case 'status_ticked':
         this.hud.update(event)
         if (event.damage > 0) {
-          await this.floatNumber(PET_X[event.target], PET_Y, `-${event.damage}`, 0xff9d79, p.ms(t.impact.damage_number_pop_ms))
+          this.floatNumber(event.target, `-${event.damage}`, 0xff9d79, p.ms(t.impact.damage_number_pop_ms))
         }
         return
       case 'status_applied': {
@@ -124,16 +161,15 @@ export class Cues {
         aura.position.set(PET_X[event.target], PET_Y - 6)
         this.arena.effects.addChild(aura)
         const hue = elementHue[this.arena.rigs[event.target].spec.element]
-        try {
-          await this.shaders.during(aura, () => elementGlow(hue), () =>
-            animate(p.ms(t.energy_orb.bar_flash_ms * 2), (q) => drawStatusAura(aura, event.kind, q)),
-          )
-        } finally {
-          aura.destroy()
-        }
+        const light = this.shaders.during(aura, () => elementGlow(hue), () =>
+          animate(p.ms(t.energy_orb.bar_flash_ms * 2), (q) => drawStatusAura(aura, event.kind, q)),
+        ).finally(() => aura.destroy())
+        if (p.chain) this.overlap.push(light)
+        else await light
         return
       }
       case 'match_ended': {
+        this.cardCutIn.hide?.()
         const victoryClip = event.winner && (
           this.assetResolver?.resolvePet(this.arena.rigs[event.winner].spec.id).audio.victory ??
           (event.winner === 'player' ? this.assetResolver?.resolveSharedAudio('sfx_evolve_win') : undefined)
@@ -158,7 +194,8 @@ export class Cues {
     const a = coords(event.from), b = coords(event.to)
     const bounce = event.type === 'swap_rejected'
     void this.audio.playClipOrCue(this.assetResolver?.resolveEffect('swap'), 'swap', p.settings)
-    const easing = p.settings.swap.easing === 'easeOutCubic' ? easeOut : (q: number) => q
+    const easing = p.settings.swap.easing === 'easeOutCubic' ? easeOut
+      : p.settings.swap.easing === 'easeOutQuad' ? (q: number) => 1 - (1 - q) ** 2 : (q: number) => q
     await animate(p.ms(bounce ? p.settings.swap.reject_bounce_ms : p.settings.swap.duration_ms), (q) => {
       const distance = bounce ? 0.23 * Math.sin(Math.PI * q) : easing(q)
       first.position.set(a.x + (b.x - a.x) * distance, a.y + (b.y - a.y) * distance)
@@ -171,96 +208,142 @@ export class Cues {
 
   private async clear(event: EventOf<'match_cleared'>, p: Playback) {
     const { match_clear: beat, cascade } = p.settings
-    const preview = Math.max(beat.anticipate_pulse_ms, event.wave > 1 ? cascade.pause_between_waves_ms : 0)
+    if (event.wave > 1) await wait(p.ms(cascade.pause_between_waves_ms))
+    const preview = beat.anticipate_pulse_ms
     void this.audio.playClipOrCue(this.assetResolver?.resolveEffect('match'), 'match', p.settings, event.combo_index)
     await Promise.all(event.clusters.map(async (cluster, index) => {
       if (index && beat.stagger_per_cluster_ms) await wait(p.ms(index * beat.stagger_per_cluster_ms))
       const pieces = cluster.cells.flatMap((cell) => this.arena.cells.get(cell) ?? [])
       const color = gems[cluster.gem].tone
       const shape = { line3: '', line4: '4 VIÊN', line5: '5 VIÊN', shape_l: 'HÌNH L', shape_t: 'HÌNH T' }[cluster.shape]
+      const anchor = coords(cluster.anchor_cell)
       const banner = shape
-        ? this.banner(shape, p.ms(Math.min(beat.match4_banner_ms, preview + beat.burst_ms)), 229 + 22 * index)
+        ? this.banner(shape, p.ms(beat.match4_banner_ms), anchor.y, anchor.x)
         : Promise.resolve()
       await animate(p.ms(preview), (q) => {
-        for (const piece of pieces) { piece.tint = 0xffeedd; piece.scale.set(1 + q * 0.18) }
+        for (const piece of pieces) { piece.tint = 0xfff4ea; piece.scale.set(1 + smooth(q) * .11) }
       })
+      this.arena.rigs[event.actor].absorption.start(cluster.gem, cluster.cells.length, p.ms(1))
       const ring = new Graphics()
       ring.position.copyFrom(coords(cluster.anchor_cell))
       this.arena.effects.addChild(ring)
       await animate(p.ms(beat.burst_ms), (q) => {
-        ring.clear().circle(0, 0, 5 + q * 39).stroke({ color, alpha: 1 - q, width: 3 })
+        ring.clear()
+        // Let the player see every matched cell before the pieces settle.
+        const bloom = easeOut(q)
+        for (const piece of pieces) {
+          ring.circle(piece.x - anchor.x, piece.y - anchor.y, 12 + bloom * 18)
+            .stroke({ color, alpha: .9 * (1 - q), width: 2.5 })
+          piece.alpha = 1 - smooth(q)
+          piece.scale.set(1.11 - .86 * smooth(q))
+        }
         for (let i = 0; i < 9; i++) {
           const angle = i / 9 * Math.PI * 2
           ring.circle(Math.cos(angle) * 30 * q, Math.sin(angle) * 30 * q, 2.5 * (1 - q)).fill(color)
         }
-        for (const piece of pieces) { piece.alpha = 1 - q; piece.scale.set(1.18 + q * 0.32) }
       })
       ring.destroy()
-      for (const cell of cluster.cells) { this.arena.cells.get(cell)?.destroy(); this.arena.cells.delete(cell) }
+      for (const cell of cluster.cells) { this.arena.cells.get(cell)?.destroy({ children: true }); this.arena.cells.delete(cell) }
       await banner
     }))
   }
 
-  private async collect(
-    incoming: readonly EventOf<'energy_orbs_launched'>[],
-    commit: EventOf<'resource_updated'>,
-    p: Playback,
-    wave?: EventOf<'match_cleared'>,
-  ) {
-    const beat = p.settings.energy_orb
-    const flightMs = p.ms(beat.flight_ms)
-    const scheduled = resourceFlights(incoming, commit, flightMs, p.ms(beat.stagger_per_orb_ms))
-    if (!scheduled.length) return
-    const endpoints = new Map<Resource, Point>()
-    const gemByCell = new Map(wave?.clusters.flatMap(({ gem, cells }) => cells.map((cell) => [cell, gem] as const)))
-    const flights = scheduled.map((flight) => {
-      if (!endpoints.has(flight.resource)) {
-        endpoints.set(flight.resource, this.hud.point(commit.side, flight.resource))
-      }
-      const light = this.makeOrb(resourceHue[flight.resource])
-      light.visible = false
-      const gem = gemByCell.get(flight.cell)
-      const start = (gem && this.hud.tallyPoint(gem)) || coords(flight.cell)
-      return { ...flight, light, start, end: endpoints.get(flight.resource)! }
-    })
-    let landed = 0
-    let elapsed = 0
-    let previousFrame = performance.now()
+  // A defensive Ultimate has no damage_impact. Its own contact marker
+  // anchors the shield bloom. Only committed resource events change the HUD.
+  private async guard(side: Side, p: Playback, rhythm:ReturnType<typeof attackCadence>, onset?: () => void) {
+    const hue = Number.parseInt(rhythm.tint.slice(1),16)
+    const rig = this.arena.rigs[side]
+    const motion = rig.performance
+    const clip = motion?.select('guard_buff')
+    if(motion)motion.adjustments=rhythm.joints
+    const pulse = this.arena.effects.addChild(new Graphics())
+    pulse.alpha=rhythm.opacity
+    const contact = (motion && clip ? 1000 * clip.contact / motion.data.fps : p.settings.card_cutin.enter_ms) * rhythm.load
+    const total = contact + (motion?.recoveryMs ?? p.settings.card_cutin.hold_ms)*rhythm.recover
     try {
-      await new Promise<void>((resolve, reject) => {
-        const frame = (now: number) => {
-          try {
-            // Keep each landing beat visible on slow frames. Excess wall time
-            // never jumps across the next jewel's landing.
-            elapsed = Math.min(flights[landed].land, elapsed + Math.max(0, now - previousFrame))
-            previousFrame = now
-            while (landed < flights.length && flights[landed].land <= elapsed) {
-              const { resource, value, light } = flights[landed++]
-              light.visible = false
-              if (this.hud.showResource(commit.side, resource, value)) {
-                // The flash tails off under the next chip/beat.
-                void this.hud.flash(commit.side, resource, p.ms(beat.bar_flash_ms))
-              }
-            }
-            if (landed === flights.length) {
-              resolve()
-              return
-            }
-            for (let i = landed; i < flights.length; i++) {
-              const { start, end, launch, light } = flights[i]
-              if (launch > elapsed) break
-              light.visible = true
-              this.moveOrb(light, start, end, (elapsed - launch) / flightMs, beat.arc_height_px)
-            }
-            requestAnimationFrame(frame)
-          } catch (error) {
-            reject(error)
+      // Raise the shield on the downstroke and leave time for the wings to reopen.
+      const lift = (motion?.data.wingL ? contact * .78 : contact)*rhythm.release
+      const duration = lift + total - contact
+      await animate(p.ms(duration), t => {
+        const elapsed = duration * t
+        const frame = elapsed < lift ? elapsed * contact / lift : contact + elapsed - lift
+        const rise = Math.min(1, frame / contact)
+        if (onset && rise >= (rhythm.soundAt ?? 0)) {
+          onset()
+          onset = undefined
+        }
+        const fade = Math.max(0, (frame - contact) / (total - contact))
+        if (frame <= contact) rig.applyPose('cast', rise)
+        else if (motion) motion.returnToStance(fade)
+        else rig.releasePose(fade)
+        const centre = motion?.data.wingL && motion.joint(this.arena.world, 'body')
+        const cx = centre?.x ?? PET_X[side], cy = centre?.y ?? PET_Y - 27
+        rig.trackFlightShadow()
+        pulse.clear()
+        const light = smooth(rise) * (1 - smooth(fade))
+        const radius = 45 + 75 * smooth((rise - .55) / .45) + 16 * easeOut(fade)
+        if (motion?.data.wingL) {
+          const bloom = smooth((rise - .57) / .43)
+          for (let i = -3; i <= 3; i++) {
+            const x = cx + i * (17 + 16*bloom)
+            const y = cy + 87 - (187 - Math.abs(i)*27)*bloom
+            const w = 17 * bloom
+            pulse.poly([x-w,cy+64,x-w,y+32,x,y,x+w,y+32,x+w,cy+64,x,cy+87])
+              .fill({color:0x63ceff,alpha:light * (.07+.06*Math.abs(i))})
+              .stroke({color:0xc3faff,width:1.3,alpha:light*.6})
+            pulse.poly([x-w,y+32,x,y,x,cy+87]).fill({color:0xffffff,alpha:light*.1})
           }
         }
-        frame(previousFrame)
+        pulse.ellipse(cx, cy + 105, radius, radius * .19)
+          .stroke({color:hue, width:4, alpha:light})
+        for (let i = 0; i < 12; i++) {
+          const angle = Math.PI * i / 6 + .38 * rise + .15 * fade
+          const point = (a: number, r: number) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]
+          const a = angle - .247, b = angle + .247
+          const facet = [...point(a,radius), ...point(angle,radius+10), ...point(b,radius), ...point(angle,radius-26)]
+          pulse.poly(facet).fill({ color:hue, alpha:light * (.19 + .11 * Math.cos(9*t+i)) })
+            .stroke({color:0xc3faff, width:1.6, alpha:light * .9})
+          const [x,y] = point(angle, radius + 34 * fade)
+          const d = (i%3 === 0 ? 14 : 5) * light
+          pulse.poly([x-d,y,x-2,y-2,x,y-d*1.6,x+2,y-2,x+d,y,x+2,y+2,x,y+d*1.6,x-2,y+2])
+            .fill({color:0xfff7ce,alpha:light})
+          const [u,v] = point(angle + 1.8*t, 140 - 64 * rise + 90 * fade)
+          pulse.circle(u,v,2+i%3).fill({color:hue,alpha:light})
+        }
       })
     } finally {
-      for (const { light } of flights) light.destroy()
+      pulse.destroy()
+      rig.resetAfterTurn()
+    }
+  }
+
+  private async resonate(side: Side, p: Playback) {
+    if (!this.arena.battleEffects) return
+    const pieces = Array.from(this.arena.cells, ([cell, piece]) =>
+      ({ cell, piece, alpha: piece.alpha, active: piece.label === 'elemental' }))
+    const active = pieces.filter(item => item.active)
+    const hue = resourceHue.elemental_charge
+    const halo = this.arena.effects.addChild(new Graphics())
+    const caption = this.arena.effects.addChild(label('Cộng hưởng · ' + active.length + ' ngọc Hệ', 22, hue))
+    caption.position.set(W / 2, 112)
+    const { card_cutin, energy_orb } = p.settings
+    try {
+      await animate(p.ms(card_cutin.enter_ms + card_cutin.hold_ms), q => {
+        const intensity = Math.min(1, q * 4)
+        halo.clear()
+        for (const { piece, alpha, active } of pieces) {
+          if (!active) piece.alpha = alpha * (1 - .71 * intensity)
+          else halo.circle(piece.x, piece.y, 20 + 5 * Math.sin(q * Math.PI))
+            .stroke({ width: 3, color: hue, alpha: intensity })
+        }
+      })
+      const target = { x: PET_X[side], y: PET_Y - 40 }
+      await Promise.all(active.map(({ cell }) =>
+        this.orb(coords(cell), target, hue, p.ms(energy_orb.flight_ms), energy_orb.arc_height_px)))
+    } finally {
+      for (const { piece, alpha } of pieces) piece.alpha = alpha
+      halo.destroy()
+      caption.destroy()
     }
   }
 
@@ -271,15 +354,18 @@ export class Cues {
     return light
   }
 
-  private moveOrb(light: Graphics, start: Point, end: Point, q: number, arc: number) {
+  private moveOrb(light: Container, start: Point, end: Point, q: number, arc: number) {
     const x = start.x + (end.x - start.x) * q, y = start.y + (end.y - start.y) * q
     light.position.set(x, y - 4 * arc * q * (1 - q))
   }
 
   private async orb(start: Point, end: Point, tint: number, duration: number, arc: number) {
     const light = this.makeOrb(tint)
-    await animate(duration, (q) => this.moveOrb(light, start, end, q, arc))
-    light.destroy()
+    try {
+      await animate(duration, (q) => this.moveOrb(light, start, end, q, arc))
+    } finally {
+      light.destroy()
+    }
   }
 
   private async transform(event: EventOf<'board_gems_transformed'>, p: Playback) {
@@ -288,7 +374,7 @@ export class Cues {
       if (i) await wait(p.ms(beat.stagger_per_cell_ms * i))
       const previous = this.arena.cells.get(cell)
       await animate(p.ms(beat.wave_ms / 2), (q) => previous?.scale.set(1 - q, 1))
-      previous?.destroy()
+      previous?.destroy({ children: true })
       const piece = this.arena.add(cell, to_gem)
       await animate(p.ms(beat.wave_ms / 2), (q) => piece.scale.set(q, 1))
       piece.alpha = 0.62
@@ -310,127 +396,264 @@ export class Cues {
   }
 
   private async windup(event: EventOf<'pet_action_started'>, p: Playback) {
-    const beat = p.settings.pet_action
-    const pet = this.arena.pets[event.actor]
     const rig = this.arena.rigs[event.actor]
-    if (event.action_kind === 'sword_strike') {
-      const clip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
-        this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
-      void this.audio.playClipOrCue(clip, 'card', p.settings)
-    }
-    const home = PET_X[event.actor]
-    const direction = event.actor === 'player' ? 1 : -1
-    this.attackElement = event.element
-    const hue = event.element ? elementHue[event.element] : 0xffe0b0
-    const motion = new Graphics()
-    this.arena.effects.addChild(motion)
-    try {
-      await animate(p.ms(beat.windup_ms), (q) => {
-        pet.x = home - direction * 12 * q
-        pet.scale.set(1 + q * 0.1, 1 - q * 0.12)
-        rig.applyPose(event.action_kind === 'sword_strike' ? 'attack' : 'cast', q * 0.25)
-        this.arena.pieces.alpha = 1 - 0.65 * q
-        motion.clear().ellipse(pet.x, PET_Y + 43, 22 + q * 19, 7 + q * 4)
-          .stroke({ color: hue, width: 2, alpha: q * 0.8 })
+    this.arena.showBoard(false)
+    const motion = rig.performance
+    const prepare = event.action_kind === 'sword_strike' || event.action_kind === 'elemental_cast'
+    if (motion && prepare) {
+      const rhythm = attackCadence(rig.spec,event.action_kind)
+      await animate(p.ms(p.settings.pet_action.focus_ms * rhythm.focus), q => {
+        if (p.chain?.previous) motion.connect(event.action_kind, q)
+        else motion.prepare(event.action_kind, q)
       })
-      if (event.action_kind === 'sword_strike') {
-        await animate(p.ms(beat.lunge_ms), (q) => {
-          pet.x = home - direction * 12 + direction * (beat.lunge_distance_px + 12) * easeOut(q)
-          pet.y = PET_Y - Math.sin(q * Math.PI) * 19
-          pet.scale.set(1.1 - q * 0.1, 0.88 + q * 0.12)
-          rig.applyPose('attack', 0.25 + q * 0.75)
-          motion.clear().moveTo(home - direction * 33, PET_Y + 21)
-            .quadraticCurveTo(pet.x - direction * 43, pet.y - 12, pet.x + direction * 43, pet.y - 8)
-            .stroke({ color: hue, width: 6, alpha: Math.sin(q * Math.PI) * 0.75 })
-        })
-      } else {
-        await this.shaders.during(motion, () => elementGlow(hue), () => animate(p.ms(beat.cast_pose_ms), (q) => {
-          pet.x = home - direction * 12 * (1 - q)
-          pet.y = PET_Y - 22 * easeOut(q)
-          pet.scale.set(1, 0.88 + q * 0.25)
-          rig.applyPose('cast', 0.25 + q * 0.75)
-          const handX = pet.x + direction * 45
-          const handY = pet.y - 10
-          drawElementActionChannel(motion, event.element, handX, handY, PET_X[event.target], PET_Y - 8, q, hue)
-        }))
-      }
-    } finally {
-      motion.destroy()
     }
+    const cue=attackCadence(rig.spec,event.action_kind)
+    if(motion)motion.adjustments=cue.joints
+    let onset:(()=>void)|undefined
+    if (prepare) {
+      const clip = cue.soundSlot
+        ? this.assetResolver?.resolveSharedAudio(cue.soundSlot)
+        : this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
+          this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
+      onset = ()=>void this.audio.playClipOrCue(clip, 'card', p.settings,1,cue.sound)
+    } else {
+      onset = this.skillSounds.get(event.actor)
+      this.skillSounds.delete(event.actor)
+    }
+    this.attackKind = event.action_kind
+    this.attackElement = event.element ?? rig.spec.element
+    this.charged = event.action_kind === 'rage_skill' || event.action_kind === 'card_cast'
+    const artwork = this.assetResolver?.resolvePet(rig.spec.id,attackCadence(rig.spec,event.action_kind).effect)
+    const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork,onset)
+    this.tail = tail
   }
+
+  private readonly overlap: Promise<void>[] = []
 
   private async impact(event: EventOf<'damage_impact'>, p: Playback) {
     const { impact, pet_action } = p.settings
-    const hue = this.attackElement ? elementHue[this.attackElement] : 0xffe0b0
+    const rhythm=attackCadence(this.arena.rigs[event.actor].spec,this.attackKind)
+    const art = this.assetResolver?.resolvePet(this.arena.rigs[event.actor].spec.id,rhythm.effect)
+    const finisher = event.target_hp_after === 0
+    const charged = this.charged || finisher
+    this.charged = false
+    const hue = Number.parseInt(rhythm.tint.slice(1),16)
+    const emitter = this.arena.rigs[event.actor].performance
+    const passThrough = emitter?.data.offhand && emitter.clip === emitter.data.clips.rage_skill
+    const edge = emitter?.clip.kind === 'dash' && !passThrough ? emitter.edge(this.arena.world) : undefined
+    const shoulder = emitter?.clip.kind === 'dash' && !edge && !passThrough
+    const floorHit = emitter?.clip.kind === 'field'
+    const side = event.target === 'player' ? -1 : 1
+    const point = {
+      x: edge?.tip.x ?? PET_X[event.target] - (shoulder ? side * 53 : 0),
+      y: edge?.tip.y ?? PET_Y + (floorHit ? 21 : shoulder ? -4 : -31),
+    }
+    const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice ?? this.assetResolver?.resolveEffect('hit', charged ? this.attackElement ?? undefined : undefined)
+    void this.audio.playClipOrCue(hitClip, 'hit', p.settings,1,rhythm.sound)
+    this.hud.update(event)
+    const lifetime = p.ms(impact.damage_number_pop_ms * 1.95)
+    if (event.shield_absorbed) this.floatNumber(event.target, `Khiên −${event.shield_absorbed}`, 0xffdf9e, lifetime, 25)
+    if (event.hp_damage) this.floatNumber(event.target, `−${event.hp_damage}`, 0xff7460, lifetime, charged ? 53 : 42)
     const flash = new Graphics()
-    const point = { x: PET_X[event.target], y: PET_Y - 8 }
+    const recoil = event.target === 'player' ? -1 : 1
+    const rays = Array.from({ length: 24 }, (_, i) => {
+      const theta = floorHit ? Math.PI * (1.06 + .88 * (i / 24)) : i * 2.4
+      return {
+        x: Math.cos(theta) + (shoulder ? recoil * .67 : 0),
+        y: Math.sin(theta) * (edge ? .56 : 1),
+      }
+    })
+    const echo = edge && charged
+    const veil = new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x10172f)
+    veil.alpha = (charged ? .1 : .04)*(rhythm.flash??1)
+    this.arena.lighting.addChild(veil)
+    const next = emitter && !finisher && p.chain?.next ? emitter.data.clips[p.chain.next] : undefined
+    const slip = !next && emitter?.clip.kind === 'dash' ? this.arena.lighting.addChild(new Graphics()) : undefined
+    if (slip) slip.blendMode = 'add'
+    const burst = this.arena.effectSprite(art?.impactUrl)
+    burst?.position.copyFrom(point)
+    if (burst) {
+      burst.blendMode = 'screen'
+      burst.scale.set((charged ? 138 : 98) / burst.texture.width)
+      burst.alpha = .75
+    }
     flash.position.copyFrom(point)
     flash.circle(0, 0, 19).fill({ color: 0xffffff, alpha: 0.9 })
     this.arena.effects.addChild(flash)
     try {
-      this.arena.frozen = true
-      const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice ?? this.assetResolver?.resolveEffect('hit')
-      void this.audio.playClipOrCue(hitClip, 'hit', p.settings)
-      this.hud.update(event)
-      await wait(p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`]))
-      this.arena.frozen = false
+      // Keep the contact pose for hit stop, but let the light and idle layers run.
+      const hold = p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`] * (finisher ? 1.45 : 1))
       const source = this.arena.pets[event.actor]
       const sourceRig = this.arena.rigs[event.actor]
-      const origin = { x: source.x, y: source.y }
+      const origin = { x: source.x, y: source.y, angle: sourceRig.pivot.angle, offset: sourceRig.pivot.y }
       const target = this.arena.pets[event.target]
       const targetRig = this.arena.rigs[event.target]
       const targetHome = PET_X[event.target]
-      const recoil = event.target === 'player' ? -1 : 1
-      const amplitude = impact[`shake_px_${event.hit_stop_tier}`]
-      const vfx = Math.max(impact.hit_flash_ms, impact.vfx_linger_ms)
+      const amplitude = !this.arena.battleEffects ? 0 : rhythm.shake * impact[`shake_px_${event.hit_stop_tier}`]
+      const vfx = rhythm.linger*Math.max(impact.hit_flash_ms, echo ? 450 : 0, impact.vfx_linger_ms * (finisher ? 3.2 : charged ? 1.55 : 1))
       const shaderDuration = Math.min(impact.hit_flash_ms, 130)
+      const crossed = Math.abs(origin.x - PET_X[event.actor]) > 100
+      const home = PET_X[event.actor]
+      // A second melee contact stays inside reach. For a ranged continuation
+      // take a curved step out to casting distance without crossing mid-field.
+      const bank = next && next.kind === 'wave' && emitter?.data.wingL
+      const diving = next?.kind === 'dash' && emitter?.clip.kind === 'wave'
+      const spacing = next?.kind === 'dash' ? next.gap + 14 : Math.abs(home-targetHome)*.39
+      const settleAt = !next ? home : diving ? origin.x + recoil * 52
+        : crossed ? targetHome - recoil * spacing : origin.x + recoil * Math.abs(home-targetHome)*.27
+      // The authored recovery already lifts the chest and folds the legs.
+      // Keep the turn shallow, then carry the lift into the next wingbeat.
+      const settleY = bank ? PET_Y - 18 : diving ? PET_Y - 24 : PET_Y
+      const duration = emitter ? emitter.recoveryMs
+        : pet_action.recover_ms * (crossed ? charged ? 2.48 : 1.92 : 1.38)
+      const fullRecovery = p.ms(duration * rhythm.recover)
+      // The victim recoils on its own clock. Resolve the short reaction as
+      // the attacker follows through, keeping the next windup at normal speed.
+      const reaction = p.ms(targetRig.performance
+        ? targetRig.performance.hitMs * (finisher ? 1 : charged ? .86 : .60)
+        : impact.screen_shake_ms * 1.52)
+      const recovery = next && emitter ? Math.max(fullRecovery * emitter.linkRecovery, reaction - hold) : fullRecovery
+      const retreat = (t: number) => glide(t - .085, emitter?.data.claw ? .71 : .65)
+      const targetStart = { y: targetRig.pivot.y, angle: targetRig.pivot.angle }
       await Promise.all([
+        this.tail,
+        ...this.overlap.splice(0),
         this.shaders.during(flash, () => shaderDuration > 0 ? impactShader(event) : undefined,
           (release) => animate(p.ms(vfx), (q) => {
+            const envelope = (1 - smooth(q)) * (charged ? .42 : .15)
+            veil.alpha = envelope*(rhythm.flash??1)
+            if (burst) {
+              burst.alpha = (.75 + .25 * smooth(q * 6)) * (1 - smooth((q - .12) / .88))
+              burst.angle = recoil * easeOut(q) * (charged ? 58 : 28)
+              const size = charged ? 122 + 201 * easeOut(q) : 86 + 118 * easeOut(q)
+              burst.scale.set(size / burst.texture.width)
+            }
             const elapsed = q * vfx
             if (elapsed >= shaderDuration) release()
             const flare = Math.max(0, 1 - elapsed / Math.max(1, impact.hit_flash_ms))
-            drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
+            if (!burst && !emitter?.data.wingL && !emitter?.data.offhand) drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
+            else {
+              flash.clear()
+              for (let i = 1; flare > 0 && i <= 6; i++) {
+                flash.circle(0, 0, (8 + 17 * i) * flare).fill({ color: 0xfff3d7, alpha: .18 * flare })
+              }
+              if (echo && !emitter?.data.offhand) cinderEcho(flash, elapsed, recoil, hue)
+              if (edge && elapsed < 136) {
+                ribbon(flash, -recoil * 176, 6, recoil * 322, -28, 14, 13, hue, (1 - elapsed / 136) ** 2)
+              }
+              if (floorHit || shoulder) pressure(flash, 0, q, hue, charged ? 204 : 110)
+              const radius = charged ? 192 : 104
+              for (let i = 0; i < rays.length; i++) {
+                const r = (41 + radius * easeOut(q)) * (.55 + (i * 31 % 50) / 100)
+                const length = (10 + i % 5 * 8) * (1 - q)
+                const { x, y } = rays[i]
+                const gravity = 105 * q * q
+                flash.moveTo(x * r, y * r + gravity).lineTo(x * (r - length), y * (r - length) + gravity)
+                  .stroke({ color: i % 3 ? hue : 0xfff4d2, alpha: (1 - q * q), width: 2 + i % 3 })
+              }
+            }
           })),
-        animate(p.ms(impact.screen_shake_ms), (q) => {
-          this.arena.world.x = Math.sin(q * 33) * amplitude * (1 - q)
-          target.x = targetHome + recoil * Math.sin(q * Math.PI) * (5 + amplitude * 0.6)
+        animate(reaction, (q) => {
+          // The initial displacement is fast. The feet regain ground gradually.
+          const kick = (1 - (1 - Math.min(1, q * 5.5)) ** 3) * (1 - smooth((q - .19) / .67))
+          const settle = Math.sin(Math.PI * Math.max(0, (q - .5) * 2)) * .12
+          const shake = Math.sin(q * 15) * amplitude * (1 - q) ** 3
+          this.arena.world.x = recoil * shake * (floorHit ? .22 : .83)
+          this.arena.world.y = (floorHit ? .83 : .18) * shake
+          target.y = PET_Y - (floorHit ? (charged ? 24 : 11) * kick : 0)
+          targetRig.shadow.y = 36 + PET_Y - target.y
+          target.x = targetHome + recoil * (kick - settle) * (targetRig.skeleton ? shoulder ? 33 : charged ? 22 : 13 : (charged ? 38 : 21) + amplitude * .7)
           targetRig.applyPose('hit', q)
+          targetRig.pivot.angle += targetStart.angle * (1 - smooth(q * 4))
+          targetRig.pivot.y += targetStart.y * (1 - smooth(q * 4))
+          // The target can breathe again while the attacker is still
+          // travelling home. Waiting for both froze short reaction clips.
+          if (q === 1) targetRig.resetAfterTurn()
         }),
-        animate(p.ms(pet_action.recover_ms), (q) => {
+        animate(hold + recovery, (q) => {
+          const elapsed = q * (hold + recovery)
+          // Compress motion at contact without pinning every joint for the hold.
+          const slow = emitter ? .23 : 0
+          const t = recovery ? Math.min(1, (Math.min(elapsed,hold)*slow + Math.max(0,elapsed-hold))/(recovery+slow*hold)) : 1
+          if (emitter) emitter.returnToStance(next ? emitter.linkRecovery*t : t)
+          const travel = next ? smooth(t) : emitter ? retreat(t) : smooth(t / .87)
+          const land = Math.sin(Math.PI * Math.max(0, (t - .8) * 5))
+          const arc = 4 * travel * (1 - travel)
+          const follow = Math.sin(Math.PI * Math.min(1, t * 3.4))
           source.position.set(
-            origin.x + (PET_X[event.actor] - origin.x) * easeOut(q),
-            origin.y + (PET_Y - origin.y) * easeOut(q),
+            origin.x + (settleAt - origin.x) * travel + recoil * (crossed || sourceRig.skeleton ? 0 : 6) * follow,
+            origin.y + (settleY - origin.y) * travel - (bank ? 8 * arc : 0) - (crossed || sourceRig.skeleton ? 0 : 9 * arc - 7 * land),
           )
-          source.scale.y += (1 - source.scale.y) * q
-          this.arena.pieces.alpha = 0.35 + 0.65 * q
+          if (slip && emitter) {
+            slip.clear()
+            const behind = 1 - retreat(t - .14)
+            const start = settleAt + (origin.x - settleAt) * behind
+            const dx = source.x - start
+            const a = Math.min(1, Math.abs(dx) / 340) * (1 - smooth((t - .65) / .35))
+            ribbon(slip, start, PET_Y + 44, dx, 19, 21, edge ? 10 : 16, hue, .64 * a)
+            ribbon(slip, start, PET_Y + 79, dx, -4, -8, 4, hue, a)
+            pressure(slip, settleAt, (t - .62) / .38, hue, edge ? 66 : 108)
+          }
+          sourceRig.shadow.y = 36 + PET_Y - source.y
+          sourceRig.shadow.scale.x = (1 - Math.max(0, PET_Y - source.y) * .35 / 95)
+          sourceRig.trackFlightShadow()
+          sourceRig.pivot.angle = origin.angle * (1 - travel) + recoil * (5 * follow - 15 * arc + 3 * land)
+          sourceRig.pivot.y = origin.offset * (1 - travel)
+          if (sourceRig.skeleton) {
+            sourceRig.pivot.angle = 0
+            sourceRig.pivot.y = 0
+          }
+          if (!sourceRig.performance) sourceRig.releasePose(t)
+          if (q === 1 && !next) sourceRig.resetAfterTurn()
         }),
-        ...(event.hp_damage ? [this.floatNumber(point.x, point.y - 16, `-${event.hp_damage}`, 0xff8e82, p.ms(impact.damage_number_pop_ms))] : []),
-        ...(event.shield_absorbed ? [this.floatNumber(point.x + 38, point.y + 14, `Khiên ${event.shield_absorbed}`, 0xffdf9e, p.ms(impact.damage_number_pop_ms))] : []),
       ])
-      sourceRig.resetAfterTurn()
-      targetRig.resetAfterTurn()
+      if (emitter && !finisher && !next) {
+        // Both actors are already breathing while the last numbers resolve.
+        await wait(p.ms(pet_action.settle_ms * rhythm.settle))
+      }
     } finally {
-      this.arena.frozen = false
+      this.tail = undefined
+      this.arena.world.x = this.arena.world.y = 0
+      slip?.destroy()
+      veil.destroy()
+      burst?.destroy()
       flash.destroy()
     }
   }
 
-  private async refill(entries: { cell: number; piece: Graphics; rows: number }[], p: Playback) {
+  private async refill(
+    moves: EventOf<'gems_fell'>['moves'], spawns: EventOf<'gems_spawned'>['spawns'], p: Playback,
+  ) {
     const beat = p.settings.board_refill
-    await Promise.all(entries.map(async ({ cell, piece, rows }) => {
-      this.arena.cells.set(cell, piece)
+    const moved = moves.map(move => ({ ...move, piece: this.arena.cells.get(move.from) }))
+    for (const { from } of moved) this.arena.cells.delete(from)
+    const entries = moved.map(({ from, to, gem, piece }) => {
+      const tile = piece ?? this.arena.add(to, gem)
+      this.arena.cells.set(to, tile)
+      return { tile, start: coords(from).y, dest: coords(to) }
+    })
+    // New gems enter as a stack above the mask. drop_rows counts from
+    // the top edge, so the deepest destination gives the column's offset.
+    const depth = Array<number>(8).fill(0)
+    for (const { cell, drop_rows } of spawns) depth[cell % 8] = Math.max(depth[cell % 8], drop_rows)
+    for (const { cell, gem } of spawns) {
       const dest = coords(cell)
-      const y = dest.y - TILE * rows
-      const duration = Math.max(beat.fall_min_ms, Math.min(beat.fall_max_ms, beat.fall_per_row_ms * rows))
-      await animate(p.ms(duration), (q) => piece.position.set(dest.x, y + (dest.y - y) * q ** 2))
-      await animate(p.ms(beat.bounce_settle_ms), (q) => { piece.y = dest.y - 4 * Math.sin(q * Math.PI) })
-    }))
+      entries.push({ tile: this.arena.add(cell, gem), start: dest.y - TILE * depth[cell % 8], dest })
+    }
+    if (!entries.length) return
+    await animate(p.ms(beat.fall_ms), q => {
+      const progress = q * q
+      for (const { tile, start, dest } of entries) tile.position.set(dest.x, start + (dest.y - start) * progress)
+    })
+    await animate(p.ms(beat.bounce_settle_ms), q => {
+      const lift = 5 * Math.sin(q * Math.PI) * (1 - q)
+      for (const { tile, dest } of entries) tile.y = dest.y - lift
+    })
   }
 
-  private async banner(content: string, duration: number, y = 220) {
+  private async banner(content: string, duration: number, y = 220, x = W / 2) {
     const type = label(content, 22, 0xffe2a8)
-    type.position.set(W / 2, y)
+    type.position.set(x, y)
     this.arena.effects.addChild(type)
     await animate(duration, (q) => {
       type.alpha = Math.min(1, q * 6, (1 - q) * 6)
@@ -439,15 +662,42 @@ export class Cues {
     type.destroy()
   }
 
-  private async floatNumber(x: number, y: number, value: string, color: number, duration: number) {
-    const text = label(value, 26, color)
-    text.position.set(x, y)
+  private readonly numbers = {
+    player: new Set<ReturnType<typeof label>>(),
+    opponent: new Set<ReturnType<typeof label>>(),
+  }
+
+  // Popups live outside the blocking combat timeline. New hits lift earlier
+  // numbers on the same side, leaving the central board free for input.
+  private floatNumber(side: Side, value: string, color: number, duration: number, size = 34) {
+    const stack = this.numbers[side]
+    const text = label(value, size, color)
+    const baseline = PET_Y - 102
+    text.position.set(PET_X[side], baseline)
+    // Keep later wing rays and contact flashes behind earlier hits.
+    this.arena.effects.sortableChildren = true
+    text.zIndex = 100
     this.arena.effects.addChild(text)
-    await animate(duration, (q) => {
-      text.y = y - 42 * easeOut(q)
-      text.scale.set(1 + 0.24 * Math.sin(Math.PI * Math.min(1, q * 3)))
+    stack.add(text)
+    for (const [index, older] of [...stack].reverse().entries()) {
+      if (index > 4) {
+        stack.delete(older)
+        older.destroy()
+      } else if (index) older.y = Math.min(older.y, baseline - index * 42)
+    }
+    let raised = 0
+    void animate(duration, (q) => {
+      if (text.destroyed) return
+      const index = [...stack].reverse().indexOf(text)
+      // Shield and HP loss can arrive on the very same frame. Reserve a
+      // separate row immediately, before the first pop is rendered.
+      raised = Math.max(raised, 42 * index)
+      text.y = baseline - raised - 21 * easeOut(q)
+      const scale = index ? Math.min(1, 33 / size) : 1 + .18 * Math.sin(Math.PI * Math.min(1, q * 5))
+      text.scale.set(scale)
       text.alpha = Math.min(1, (1 - q) * 4)
+    }).finally(() => {
+      if (stack.delete(text)) text.destroy()
     })
-    text.destroy()
   }
 }
