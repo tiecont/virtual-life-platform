@@ -1,0 +1,29 @@
+2010s Asian Flash webgame RPG fantasy creature/spirit character sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart with ultra-fine facial lines and bold graphic outer contours, crisp 4-color hyper-saturated cel/vector flat color blocking with hard-edged cel-cut shadows and bold contrasting two-tone inner/outer drapery linings (clean graphic shapes with minimal metal trim clutter, zero muddy airbrushing, strictly no 3D render, no plastic/clay texture, no painterly oil, no realistic metal grit). Entire wide fantasy macro-silhouette including sweeping ribbons, hair waves, horns, and colossal ornamental scrollwork completely inside frame with at least 15% empty margin on all four sides, centered, zero floor/cast shadow, zero text or UI border, isolated on a clean flat solid deep midnight-navy background (#0B0A18) so neon/white-core cel highlights pop vividly.
+
+Subject: Long chiến vương giáp hắc diện thạch viền bạc và lõi huyết diễm phát sáng, mũ rồng sừng nhọn mắt đỏ rực, đuôi rồng gai dài, vung Hắc Viêm Long Đao khổng lồ chéo thân.
+
+Element & Palette (Hỏa): crimson red, blazing orange, charcoal black, blinding white-yellow core; motifs: razor-tipped flame claws, molten magma veins, glowing embers.
+
+Material Surface Blending: charcoal-blackened forged armor with incandescent crimson-gold bevels (ornate segmented polished alloy armor with crisp metallic filigree trim, sharp beveled edges (no dirty scratches)).
+
+Entity Archetype (humanoid_avatar): wide zoomed-out full-stage Pokiwar/AoQi fantasy spirit sprite: the slender 6.5-7 head humanoid figure is drawn SMALL and delicate in the lower-center of the canvas (tiny refined head occupying less than 1/12 of the image height, narrow waist and full slender limbs intact, entire humanoid body height only ~45-50% of the canvas), dwarfed like a small jewel at the center of colossal surrounding fantasy structures towering high above the head and expanding 3.5-4x wider than the body to the far left and far right (never a large close-up human portrait filling 70%+ of the height).
+
+Motion Rig Posture (grounded_agile): poised agile predator or swift martial stance balanced on slender limbs ready to dash and strike.
+
+Pose & Body Language (colossus_guard): immovable heavyweight bastion stance anchored firmly to the ground plane with broad towering shoulders, colossal shield/armor plates, and unshakable guardian weight.
+
+Face & Expression (fierce_battle): razor-sharp fierce narrowed eyes, intense commanding battle focus, fearless determined expression.
+
+Cultural Motif Blend (xuanhuan + gothic_abyss): Xianxia/Xuanhuan celestial cultivation ornaments, jade seals, windswept silk sashes, and flying spirit talismans fused with oversized glossy crescent horns, extravagant curling neon-magenta/violet baroque filigree back-scrollwork, asymmetrical layered midnight-indigo drapery with electric-cyan inner lining, hanging star-and-crystal bead chains, and floating glowing petals.
+
+Composition & Camera Geometry (asymmetric_dynamic): dramatic 3/4 asymmetrical composition facing RIGHT with wide horizontal visual sweep (1.3x wider than tall, never stiff flat front-facing symmetry).
+
+Silhouette Focus: bold asymmetrical silhouette anchored by an oversized weapon diagonally across the stance.
+
+Camera Scale Law: wide zoomed-out distant full-stage shot — render the slender humanoid figure SMALL in the center-lower middle (tiny head < 1/12 image height, full humanoid body only ~45-50% of canvas height, never filling 70%+ of canvas height) while colossal surrounding fantasy structures tower high above the head and explode 3.5-4x wider to both sides.
+
+Tier Design Budget (common_3): final common evolution stage, sleek battle-ready plates and clear elemental accents.
+
+Vibe & Atmosphere: overwhelming, immovable juggernaut intensity.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no chibi, no baby proportions, no oversized cute head, no cute round cartoon eyes, no giant galaxy halo ring behind back, no excessive visual clutter, no big round anime head, no close-up portrait, no giant human figure filling the frame.

@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_aegis_knight_03",
+    "name": "Kaiserion",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "royal_celestial",
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Hiệp sĩ trưởng thành tối thượng mắt đỏ, mũ lam cao hai sừng bạc lớn và ngọc vàng cam, áo choàng trắng cổ cao viền vàng kim, đuôi giáp dài và đại kiếm bạc khảm ngọc đỏ."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.04,
+    "acquisition": {
+      "methods": [
+        "evolution",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa tối thượng từ Valduron tại Pháo Đài Kim Thiết."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1730,
+      "atk": 88,
+      "def": 52,
+      "speed": 112,
+      "max_shield": 580,
+      "crit_rate": 0.18
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_aegis_knight_03/concept_raw.png",
+      "sha256": "0e48cb09ecd56e9ad5a82ce6b81677013c610f4a2d76a366d4179c14e1ee11ac",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_aegis_knight_03/core_body_raw.png",
+      "sha256": "328b1e8ecbc42a69c78a4666cbf30175eaf4f409bf6e62b814f919b5e7d12f85",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/metal_aegis_knight_03/back_aura_raw.png",
+        "sha256": "0f44f7b693e28deb5f18396258e21495e947916668117aebfe521a211904cc22",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 18
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_aegis_knight_03/rig/fb7d7afc0f8ac950208b9714ed88614eb9158117223da8640e235881bac7dc3f/pet-rig.json",
+        "sha256": "fb7d7afc0f8ac950208b9714ed88614eb9158117223da8640e235881bac7dc3f"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_aegis_knight_03/rig/0f44f7b693e28deb5f18396258e21495e947916668117aebfe521a211904cc22/parts/back_aura.png",
+          "sha256": "0f44f7b693e28deb5f18396258e21495e947916668117aebfe521a211904cc22"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_aegis_knight_03/rig/5cae536ac439cc5d53fecd401b7347428de41ac785ef82fa7cd8cae2cfca8e68/parts/tail.png",
+          "sha256": "5cae536ac439cc5d53fecd401b7347428de41ac785ef82fa7cd8cae2cfca8e68"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_aegis_knight_03/rig/2cbafff34eff1c3c5ba2828b902d4e114507f28e714291f33f4fc14e46bec62f/parts/body.png",
+          "sha256": "2cbafff34eff1c3c5ba2828b902d4e114507f28e714291f33f4fc14e46bec62f"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_aegis_knight_03/rig/d27c8d648512727f9849cdfd9bad22fb5ea939860212abbf55e602f3a9be4f13/parts/head.png",
+          "sha256": "d27c8d648512727f9849cdfd9bad22fb5ea939860212abbf55e602f3a9be4f13"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_aegis_knight_03/rig/69f835da6bbf78f66b85511ad48779ad73ac931323a94e6600e8a7fee5e29bad/parts/eyes_closed.png",
+          "sha256": "69f835da6bbf78f66b85511ad48779ad73ac931323a94e6600e8a7fee5e29bad"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_aegis_knight_03/rig/206de0e7ea1b36229716afe810d3e198b457cbdfc56cd4fdc140433cc07fe317/parts/front_fx.png",
+          "sha256": "206de0e7ea1b36229716afe810d3e198b457cbdfc56cd4fdc140433cc07fe317"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_metal_kaiserion_03_judgement_cross"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_heavy_cleave",
+      "impact_vfx": "vfx_metal_kaiserion_03_judgement_cross",
+      "hit_stop_ms": 95,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFD166",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "kaiserion_judgement_cross",
+      "name": "Thánh Kiếm Phán Quyết Trận",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_aegis_knight_03/cards/kaiserion_judgement_cross_art.png",
+        "sha256": "39620023ae7ef3da2dd74cc8d12be05643d224d8c827c66aa1058930a814dabc",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Thẻ Ultimate của Kaiserion: kích nổ ngọc Ngũ Hành giáng thập tự thánh kiếm phán quyết.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.72,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 650
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_metal_kaiserion_03_judgement_cross",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "94 + COUNT_GEMS('elemental') * 17",
+          "vfx": "vfx_metal_kaiserion_03_judgement_cross",
+          "hit_stop_ms": 120,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_kaiserion_03_judgement_cross",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-9af63c56",
+    "last_published_r2_prefix": "bundles/pet/metal_aegis_knight_03/v1.0.0-9af63c56/",
+    "last_published_at": "2026-12-15T16:03:10.115Z"
+  }
+}

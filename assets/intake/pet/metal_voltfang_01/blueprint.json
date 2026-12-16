@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_voltfang_01",
+    "name": "Voltfang",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "mecha",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Linh thú lôi báo cơ khí mắt xanh ánh điện, sừng tia chớp vàng trên trán và giáp đuôi dẫn điện linh hoạt."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Voltfang tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "metal_raikozan_02",
+      "min_level": 10,
+      "stone_cost": 15
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1215,
+      "atk": 66,
+      "def": 36,
+      "speed": 110,
+      "max_shield": 415,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_voltfang_01/concept_raw.jpg",
+      "sha256": "5829dd3ea2caa5e7718de152dde26b0c3df22954946e27d56b1bd3c1a5715294",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_voltfang_01/core_body_raw.png",
+      "sha256": "bed15f263360c7a52d2d223fc74749649cfdce7abcf29889f908140c66555af1",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_voltfang_01/rig/83cbdaba169047cacd21fa608bd1e8e1e6a7172cda2bdcca6f786623de6823f8/pet-rig.json",
+        "sha256": "83cbdaba169047cacd21fa608bd1e8e1e6a7172cda2bdcca6f786623de6823f8"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_voltfang_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_voltfang_01/rig/066f64ee86444a872f49fafc9b134f20f4fee05457f5abfa7c20086df95b5926/parts/tail.png",
+          "sha256": "066f64ee86444a872f49fafc9b134f20f4fee05457f5abfa7c20086df95b5926"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_voltfang_01/rig/795cfda5875e8fdea9ffe0b8fd1c491aeae4126b1cbd5d24b9825a6f418bf364/parts/body.png",
+          "sha256": "795cfda5875e8fdea9ffe0b8fd1c491aeae4126b1cbd5d24b9825a6f418bf364"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_voltfang_01/rig/9cff3780cc672691b96b8ac99bc645a3c1c910d1d0d022d18bffca0e39285163/parts/head.png",
+          "sha256": "9cff3780cc672691b96b8ac99bc645a3c1c910d1d0d022d18bffca0e39285163"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_voltfang_01/rig/332886a9d039463534ea9f48033a25501dfb07301b725aa355421b4961bc93ba/parts/eyes_closed.png",
+          "sha256": "332886a9d039463534ea9f48033a25501dfb07301b725aa355421b4961bc93ba"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_voltfang_01/rig/7b57aa35dced90699d7de7a9ca468497829d852fba1c0efa9d30eb3aac251c89/parts/front_fx.png",
+          "sha256": "7b57aa35dced90699d7de7a9ca468497829d852fba1c0efa9d30eb3aac251c89"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_voltfang_01_spark_bite"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_voltfang_01_spark_bite",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "voltfang_rage_01",
+      "name": "Điện Nha Xung Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_voltfang_01/cards/voltfang_rage_01_art.png",
+        "sha256": "4a9b5b59cb4e0c6d94872e975de40f85cbcbbea8ba5537a9a0c1fc1e5c187aa5",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Kỹ năng đặc trưng của Voltfang: Điện Nha Xung Kích.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.15",
+          "vfx": "vfx_metal_voltfang_01_spark_bite",
+          "hit_stop_ms": 80,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_voltfang_01_spark_bite",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.1-4e1cb3d5",
+    "last_published_r2_prefix": "bundles/pet/metal_voltfang_01/v1.0.1-4e1cb3d5/",
+    "last_published_at": "2026-12-16T04:20:50.620Z"
+  }
+}

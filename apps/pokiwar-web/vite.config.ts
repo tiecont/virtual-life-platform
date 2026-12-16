@@ -10,7 +10,7 @@ import { defineConfig } from 'vitest/config'
 import { duelReviewMedia, localArt } from './local-art.ts'
 import { localAssetVersion } from './src/assets/local-version.ts'
 
-const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4410'
+const pokiwarServerTarget = process.env.POKIWAR_SERVER_URL ?? 'http://127.0.0.1:4400'
 const platformApiTarget = process.env.PLATFORM_API_URL ?? 'http://127.0.0.1:4300'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
@@ -109,13 +109,15 @@ async function scanLocalRuntimeAssets(aliases: Map<string, string>) {
           ? await readJsonIfExists(path.join(intakeRoot, 'pet', assetKey, 'blueprint.json'))
           : null
 
-      const registered = assetType === 'pet' && petsFile.pets.find(pet => pet.id === assetKey)
+      const registered = assetType === 'pet'
+        ? (petsFile.pets.find(pet => pet.id === assetKey) as (typeof petsFile.pets)[number] & { studio_key?: string; rank?: string; progression_type?: string } | undefined)
+        : undefined
       if (registered && (registered.studio_key || runtimeMeta?.studio_key)) {
         const qa = await readJsonIfExists(path.join(bundleDir, 'qa_report.json'))
-        const card = cardsFile.cards.find(row => row.owner_pet_id === registered.id)
+        const card = (cardsFile.cards as Array<{ owner_pet_id?: string }>).find(row => row.owner_pet_id === registered.id)
         if (!card || !registered.studio_key || runtimeMeta?.studio_key !== registered.studio_key ||
-            runtimeMeta.pet_id !== registered.id || runtimeMeta.tier !== registered.rank ||
-            runtimeMeta.progression_type !== registered.progression_type ||
+            runtimeMeta.pet_id !== registered.id || (registered.rank && runtimeMeta.tier !== registered.rank) ||
+            (registered.progression_type && runtimeMeta.progression_type !== registered.progression_type) ||
             !isDeepStrictEqual(runtimeMeta.ultimate, card) || qa?.validated !== true ||
             !(Number(qa.sim_matches) >= 20) || qa.sim_crashes !== 0 ||
             createHash('sha256').update(JSON.stringify(runtimeMeta)).digest('hex') !== qa.metadata_sha256)
@@ -149,11 +151,16 @@ async function scanLocalRuntimeAssets(aliases: Map<string, string>) {
       if (mediaFiles.length === 0) continue
 
       const { digest, version } = localAssetVersion(mediaFiles, existingManifest)
+      const contentSha256 = digest
+      const manifestVersion =
+        existingManifest?.manifest_version === '3.2.0' || existingManifest?.manifest_version === '3.3.0'
+          ? existingManifest.manifest_version
+          : '3.3.0'
       const r2Prefix = `bundles/${assetType}/${assetKey}/${version}/`
       const nowIso = new Date().toISOString()
 
       const manifest = {
-        manifest_version: '3.3.0',
+        manifest_version: manifestVersion,
         asset_type: assetType,
         asset_key: assetKey,
         display_name:
@@ -161,7 +168,7 @@ async function scanLocalRuntimeAssets(aliases: Map<string, string>) {
           (typeof existingManifest?.display_name === 'string' && existingManifest.display_name) ||
           assetKey,
         version,
-        content_sha256: digest,
+        content_sha256: contentSha256,
         r2_prefix: r2Prefix,
         files: mediaFiles.map((f) => ({
           ...f,
@@ -253,25 +260,43 @@ interface LiveCatalogSnapshot {
 let latestLiveCatalog: LiveCatalogSnapshot | undefined
 let liveCatalogRequest: Promise<LiveCatalogSnapshot> | undefined
 
-async function readLiveCatalog(): Promise<LiveCatalogSnapshot> {
+async function fetchCatalogFromOrigin(baseUrl: string, useSince: boolean): Promise<LiveCatalogSnapshot | null> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 700)
   try {
-    const since = latestLiveCatalog ? `?since=${latestLiveCatalog.catalog_version}` : ''
-    const res = await fetch(`${platformApiTarget}/api/catalog/manifest${since}`, {
+    const since = useSince && latestLiveCatalog ? `?since=${latestLiveCatalog.catalog_version}` : ''
+    const res = await fetch(`${baseUrl}/api/catalog/manifest${since}`, {
       signal: controller.signal,
     })
-    if (!res.ok) return { catalog_version: 0, assets: [] }
+    if (!res.ok) return null
     const data = (await res.json()) as Partial<LiveCatalogSnapshot> & { unchanged?: boolean }
-    if (data.unchanged && latestLiveCatalog && latestLiveCatalog.catalog_version === data.catalog_version) return latestLiveCatalog
-    if (typeof data.catalog_version !== 'number' || !Array.isArray(data.assets)) return { catalog_version: 0, assets: [] }
-    latestLiveCatalog = { catalog_version: data.catalog_version, assets: data.assets }
-    return latestLiveCatalog
+    if (useSince && data.unchanged && latestLiveCatalog && latestLiveCatalog.catalog_version === data.catalog_version) {
+      return latestLiveCatalog
+    }
+    if (!Array.isArray(data.assets)) return null
+    const snapshot: LiveCatalogSnapshot = {
+      catalog_version: typeof data.catalog_version === 'number' ? data.catalog_version : 0,
+      assets: data.assets,
+    }
+    if (useSince) latestLiveCatalog = snapshot
+    return snapshot
   } catch {
-    return { catalog_version: 0, assets: [] }
+    return null
   } finally {
     clearTimeout(timer)
   }
+}
+
+async function readLiveCatalog(): Promise<LiveCatalogSnapshot> {
+  const primary = await fetchCatalogFromOrigin(platformApiTarget, true)
+  if (primary && (primary.assets.length > 0 || primary.catalog_version > 0)) {
+    return primary
+  }
+  const fallback = await fetchCatalogFromOrigin(pokiwarServerTarget, false)
+  if (fallback) {
+    return fallback
+  }
+  return primary ?? { catalog_version: 0, assets: [] }
 }
 
 function fetchLiveCatalogSafely(): Promise<LiveCatalogSnapshot> {
@@ -374,6 +399,20 @@ function pokiwarLocalAssetsPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [pokiwarLocalAssetsPlugin()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'pixi-core', test: /node_modules[\\/]pixi\.js/, priority: 40, maxSize: 320_000 },
+            { name: 'pixi-sound', test: /node_modules[\\/]@pixi[\\/]sound/, priority: 30, maxSize: 320_000 },
+            { name: 'pixi-filters', test: /node_modules[\\/]pixi-filters/, priority: 25, maxSize: 320_000 },
+            { name: 'vendor', test: /node_modules/, priority: 10, maxSize: 320_000 },
+          ],
+        },
+      },
+    },
+  },
   resolve: {
     alias: {
       '@aetheria/pet-layer-rig': path.resolve(repoRoot, 'packages', 'pet-layer-rig', 'src', 'index.ts'),
@@ -394,7 +433,12 @@ export default defineConfig({
       allow: [repoRoot],
     },
     proxy: {
-      '/api/catalog/': { target:platformApiTarget,changeOrigin:true },
+      '/api/catalog/pokiwar': { target: platformApiTarget, changeOrigin: true },
+      '/api/catalog/media': { target: platformApiTarget, changeOrigin: true },
+      '/api/catalog/manifest': {
+        target: pokiwarServerTarget,
+        changeOrigin: true,
+      },
       '/api/pokiwar/health': {
         target: pokiwarServerTarget,
         changeOrigin: true,
@@ -402,6 +446,11 @@ export default defineConfig({
       },
       '/api/pokiwar': {
         target: pokiwarServerTarget,
+        changeOrigin: true,
+      },
+      '/ws/pokiwar': {
+        target: pokiwarServerTarget,
+        ws: true,
         changeOrigin: true,
       },
     },

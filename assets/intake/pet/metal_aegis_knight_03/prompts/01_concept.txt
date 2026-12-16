@@ -1,0 +1,27 @@
+2010s Asian Flash webgame RPG fantasy sovereign champion sprite (AoQi Legend / Aola Star / Pokiwar aesthetic), razor-sharp color-matched ink lineart, crisp 4-color hyper-saturated cel/vector flat color blocking with glossy metallic gradients and sharp bevel highlights (strictly no 3D render, no plastic/clay texture, no painterly oil). Full body inside frame with at least 15% empty margin on all four sides, zero floor/cast shadow, zero text or UI border, isolated on a clean flat neutral/dark background.
+
+Subject: Hiệp sĩ trưởng thành tối thượng mắt đỏ, mũ giáp lam cao hai sừng bạc lớn và ngọc vàng cam trên trán, áo choàng trắng cổ cao viền vàng kim tung bay, giáp chân lam bạc sắc bén, đuôi giáp dài viền vàng và thanh đại kiếm bạc khảm ngọc đỏ cầm chéo trước thân.
+
+Element & Palette (Kim): gleaming silver steel, royal cobalt blue, sovereign gold, crimson pommel gem, luminous violet-white blade edge; motifs: grand royal filigree, colossal greatsword, sovereign sigils.
+
+Material Surface Blending: sovereign royal cobalt-white ceremonial plate armor with ornate gold filigree bevels and razor-sharp forged silver greatblade.
+
+Entity Archetype (humanoid_avatar): commanding slender heroic Flash RPG grand knight proportions with colossal greatsword and sweeping high-collared cape.
+
+Motion Rig Posture (grounded_heavy): planted immovable heavyweight bastion stance anchored firmly to the ground plane with broad commanding shoulders.
+
+Pose & Body Language (colossus_guard): towering guardian stance facing LEFT, holding the oversized silver-crimson greatblade diagonally across the body with armored tail sweeping behind.
+
+Face & Expression (fierce_battle): fierce narrowed crimson eyes, regal immovable battle authority.
+
+Cultural Motif Blend (royal_celestial + cyber_mecha): noble royal knightly coat, gold filigree trim, and sovereign crest fused with razor-sharp precision-beveled alloy plates.
+
+Composition & Camera Geometry (asymmetric_dynamic): dramatic 3/4 asymmetrical composition facing LEFT with wide diagonal greatblade and flowing cape sweep.
+
+Silhouette Focus: bold asymmetrical heavyweight silhouette anchored by colossal silver greatsword diagonally across the stance.
+
+Tier Design Budget (common_3): final common evolution stage, sleek battle-ready ceremonial coat, crisp metallic gradients, zero wings.
+
+Vibe & Atmosphere: ancient_divine, immovable sovereign knight authority.
+
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no chibi, no giant galaxy halo ring baked into sprite, no excessive visual clutter.

@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_fubukirex_03",
+    "name": "Fubukirex",
+    "element": "water",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_3",
+      "material": "crystalline",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "heavy_mantle",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Cự thú băng giá sừng sững phủ dải tinh thể lam bích vĩnh cửu cùng hàn phong bão tuyết gầm vang."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.05,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Fubukirex tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1735,
+      "atk": 87,
+      "def": 51,
+      "speed": 114,
+      "max_shield": 565,
+      "crit_rate": 0.18
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_fubukirex_03/concept_raw.jpg",
+      "sha256": "6ea8702b6c3fbfbb933ce95c9b2cd6b55d96a09497c0e74ec901c3ab26cabac0",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_fubukirex_03/core_body_raw.png",
+      "sha256": "b4542d1fea251f950eedf1dd2fb6c553d5ede9ed93b5f06bdcb15d63ef1c19c7",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/water_fubukirex_03/back_aura_raw.png",
+        "sha256": "d3d187ff94f9bd7ecd8626a4d52bdbb7c17d7ae2d69650be6731d60efcb43c4c",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 16
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_fubukirex_03/rig/96c7263e58bf407313aa5d8083726eb7e77ef1e47ff40fb44bd7a034480391b2/pet-rig.json",
+        "sha256": "96c7263e58bf407313aa5d8083726eb7e77ef1e47ff40fb44bd7a034480391b2"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_fubukirex_03/rig/0458dd790a1bbe5570373bace3f2db81f0668a789f762bb1f10a9bc653545158/parts/back_aura.png",
+          "sha256": "0458dd790a1bbe5570373bace3f2db81f0668a789f762bb1f10a9bc653545158"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_fubukirex_03/rig/68866dfce622d56d60d314fec6dfd4cc397667fff87b1055b900dcd07dacc19a/parts/tail.png",
+          "sha256": "68866dfce622d56d60d314fec6dfd4cc397667fff87b1055b900dcd07dacc19a"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_fubukirex_03/rig/433bbc06a4498ec2a9de448091f7772dc73e14e475786cf671d55b973c928c65/parts/body.png",
+          "sha256": "433bbc06a4498ec2a9de448091f7772dc73e14e475786cf671d55b973c928c65"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_fubukirex_03/rig/2231b4e8de301e02579d82fcad8a6faf9286ca218acf6b2f5057d01350ea8b3a/parts/head.png",
+          "sha256": "2231b4e8de301e02579d82fcad8a6faf9286ca218acf6b2f5057d01350ea8b3a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_fubukirex_03/rig/7ed9afa8056bddc893767ce03a58575352c803bbb8ec37679685d37debda5bbb/parts/eyes_closed.png",
+          "sha256": "7ed9afa8056bddc893767ce03a58575352c803bbb8ec37679685d37debda5bbb"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_fubukirex_03/rig/8fa79d488543b348f7520c8e0103f45373a73da31030d3b8bc03e37b1afaf674/parts/front_fx.png",
+          "sha256": "8fa79d488543b348f7520c8e0103f45373a73da31030d3b8bc03e37b1afaf674"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_water_fubukirex_03_blizzard_fang"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_fubukirex_03_blizzard_fang",
+      "hit_stop_ms": 80,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystalline"
+  },
+  "skill_cards": [
+    {
+      "id": "fubukirex_blizzard_fang",
+      "name": "Bão Tuyết Tuyệt Đỉnh",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/water_fubukirex_03/cards/fubukirex_blizzard_fang_art.png",
+        "sha256": "d5cf4421360247be15b4eb9f1fcf38eed6edd784d272dab5a8ff3104c3fb99fd",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 36,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Fubukirex: Bão Tuyết Tuyệt Đỉnh.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "sword",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_water_fubukirex_03_blizzard_fang",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_water_fubukirex_03_blizzard_fang",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_fubukirex_03_blizzard_fang",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-881af113",
+    "last_published_r2_prefix": "bundles/pet/water_fubukirex_03/v1.0.0-881af113/",
+    "last_published_at": "2026-12-16T04:22:43.435Z"
+  }
+}

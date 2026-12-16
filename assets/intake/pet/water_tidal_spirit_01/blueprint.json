@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_tidal_spirit_01",
+    "name": "Mizuha",
+    "element": "water",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_1",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tiểu linh thú nước bốn chân màu xanh da trời, mắt tím tập trung, mào đầu ba chóp xanh ngọc có hoa văn gợn sóng, tai vây kem viền lam, cổ bèo trắng xếp nếp, đuôi xanh đậm cong ngang và vài giọt nước nổi."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập mảnh Mizuha tại Đảo Khởi Nguyên hoặc Chiến Dịch Thủy."
+    },
+    "evolution": {
+      "next_pet_id": "water_tidal_spirit_02",
+      "min_level": 15,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1260,
+      "atk": 60,
+      "def": 38,
+      "speed": 101,
+      "max_shield": 435,
+      "crit_rate": 0.12
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_tidal_spirit_01/concept_raw.jpg",
+      "sha256": "0515c0061a9a9cf06aa63c4f973b1cfb5d7fa5c9833d31b29539bce45275d47f",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_tidal_spirit_01/core_body_raw.png",
+      "sha256": "0bc48d6da99d67db61c948870f6e661c26ce676511ed204b536fa740cf8a8df1",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_tidal_spirit_01/rig/234d344a55b0e908c41a124fb2c23f80ebfed8ca84ba6f667b5e5b0635ceb083/pet-rig.json",
+        "sha256": "234d344a55b0e908c41a124fb2c23f80ebfed8ca84ba6f667b5e5b0635ceb083"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_tidal_spirit_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_tidal_spirit_01/rig/b4c09f65a97d36ff7abc4778ef30a5afe68fd313b60235b1acfba7746f312a22/parts/tail.png",
+          "sha256": "b4c09f65a97d36ff7abc4778ef30a5afe68fd313b60235b1acfba7746f312a22"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_tidal_spirit_01/rig/bd4f827402d60daaa80f0c757148cabf62f7e519f67f3fc6c517784efecd1bc4/parts/body.png",
+          "sha256": "bd4f827402d60daaa80f0c757148cabf62f7e519f67f3fc6c517784efecd1bc4"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_tidal_spirit_01/rig/68a4bc43b76c000526567617cf4773ab534ced287e4dabcfdc4a11effdb438ee/parts/head.png",
+          "sha256": "68a4bc43b76c000526567617cf4773ab534ced287e4dabcfdc4a11effdb438ee"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_tidal_spirit_01/rig/9b1488e9e145739f4e1165301a460f37463da570460d15c5d7f3b5daa26f14db/parts/eyes_closed.png",
+          "sha256": "9b1488e9e145739f4e1165301a460f37463da570460d15c5d7f3b5daa26f14db"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_tidal_spirit_01/rig/fef6d7eaa1c0493f465dd2502129586e6d7cabf6cd736a60017b266ed81405ad/parts/front_fx.png",
+          "sha256": "fef6d7eaa1c0493f465dd2502129586e6d7cabf6cd736a60017b266ed81405ad"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_water_mizuha_01_bubble_jet"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_hydro_pulse",
+      "impact_vfx": "vfx_water_mizuha_01_bubble_jet",
+      "hit_stop_ms": 75,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#1DE9FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_hydro_leap"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "water_liquid"
+  },
+  "skill_cards": [
+    {
+      "id": "mizuha_rage_01",
+      "name": "Thủy Bào Xung Kích",
+      "type": "active_card",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/water_tidal_spirit_01/cards/mizuha_rage_01_art.png",
+        "sha256": "a09f513625ab881802bf208ba862c1c3e7872754265b46a1473153aae03ec968",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ phóng luồng thủy bào công kích và hồi phục 80‰ Khiên mỗi lượt trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.6,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 600
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.06",
+          "vfx": "vfx_water_mizuha_01_bubble_jet",
+          "hit_stop_ms": 85,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_mizuha_01_bubble_jet",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-5e62c0d3",
+    "last_published_r2_prefix": "bundles/pet/water_tidal_spirit_01/v1.0.0-5e62c0d3/",
+    "last_published_at": "2026-12-15T16:14:26.833Z"
+  }
+}

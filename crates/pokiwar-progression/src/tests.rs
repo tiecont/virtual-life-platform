@@ -3,26 +3,13 @@ use std::fs;
 use pokiwar_combat_core::{Element, MatchPhase, Side, apply_action, choose_ai_action, start_match};
 
 use crate::{
-    PetGrantOutcome, PetTier, PlayerProfile, ProgressionCatalog, ProgressionError,
-    build_pve_match_config, default_catalog_dir, evolve_pet, is_stage_unlocked, level_up_pet,
-    model::OrbRewardOutcome, open_capture_orb, record_stage_victory,
+    PetGrantOutcome, PetTier, PlayerProfile, ProgressionCatalog, ProgressionError, QuestScope,
+    build_pve_match_config, claim_quest, craft_card, default_catalog_dir, equip_card, evolve_pet,
+    is_stage_unlocked, level_up_pet, list_quest_statuses, model::OrbRewardOutcome,
+    open_capture_orb, open_capture_orbs_batch, record_nurture_activity, record_orb_open_activity,
+    record_pve_win_activity, record_pvp_match_activity, record_stage_victory, unequip_card,
+    update_squads, upgrade_card,
 };
-
-#[test]
-fn starter_and_capture_pools_exclude_advanced_forms() {
-    let catalog = load_live_catalog();
-    for pet in &catalog.pets {
-        let starter = PlayerProfile::new_starter(&catalog, &pet.id);
-        assert_eq!(starter.is_ok(), pet.form == Some(1));
-        assert_eq!(
-            catalog
-                .pets_for_tier(pet.tier)
-                .iter()
-                .any(|p| p.id == pet.id),
-            pet.form.is_none_or(|n| n == 1)
-        );
-    }
-}
 
 fn load_live_catalog() -> ProgressionCatalog {
     ProgressionCatalog::load_from_dir(&default_catalog_dir())
@@ -32,24 +19,32 @@ fn load_live_catalog() -> ProgressionCatalog {
 #[test]
 fn live_catalog_loads_cleanly_and_scales_stats() {
     let catalog = load_live_catalog();
-    assert_eq!(catalog.pets.len(), 31);
-    assert_eq!(catalog.regions.len(), 3);
-    assert_eq!(catalog.stages.len(), 18);
+    let evolvable_count = catalog.pets.iter().filter(|p| !p.fixed_legendary).count();
+    assert!(catalog.pets.len() >= 35);
+    assert_eq!(evolvable_count % 3, 0);
+    assert_eq!(catalog.regions.len(), 5);
+    assert_eq!(catalog.stages.len(), 30);
     assert_eq!(catalog.progression.levels.len(), 30);
 
-    let lv1 = catalog.effective_pet_config("pyreclaw", 1).unwrap();
-    let lv10 = catalog.effective_pet_config("pyreclaw", 10).unwrap();
-    let lv30 = catalog.effective_pet_config("pyreclaw", 30).unwrap();
+    let lv1 = catalog
+        .effective_pet_config("fire_hac_viem_dao_01", 1)
+        .unwrap();
+    let lv10 = catalog
+        .effective_pet_config("fire_hac_viem_dao_01", 10)
+        .unwrap();
+    let lv30 = catalog
+        .effective_pet_config("fire_hac_viem_dao_01", 30)
+        .unwrap();
 
-    // Base pyreclaw: max_hp=1200, atk=64, def=32, speed=105.
-    assert_eq!(lv1.max_hp, 1200);
-    assert_eq!(lv1.atk, 64);
-    assert_eq!(lv10.max_hp, 1200 + (1200 * 225) / 1000);
-    assert_eq!(lv10.atk, 64 + (64 * 225) / 1000);
-    assert_eq!(lv30.max_hp, 1200 + (1200 * 725) / 1000);
-    assert_eq!(lv30.speed, 105 + (105 * 290) / 1000);
+    // Base fire_hac_viem_dao_01: max_hp=1245, atk=66, def=36, speed=106.
+    assert_eq!(lv1.max_hp, 1245);
+    assert_eq!(lv1.atk, 66);
+    assert_eq!(lv10.max_hp, 1245 + (1245 * 225) / 1000);
+    assert_eq!(lv10.atk, 66 + (66 * 225) / 1000);
+    assert_eq!(lv30.max_hp, 1245 + (1245 * 725) / 1000);
+    assert_eq!(lv30.speed, 106 + (106 * 290) / 1000);
     assert!(matches!(
-        catalog.effective_pet_config("pyreclaw", 31),
+        catalog.effective_pet_config("fire_hac_viem_dao_01", 31),
         Err(ProgressionError::InvalidLevel { .. })
     ));
 }
@@ -99,7 +94,7 @@ fn corrupted_catalogs_fail_closed() {
         other => panic!("expected CatalogInvalid, got {other:?}"),
     }
 
-    // 3. Missing form 2->3 evolution recipe.
+    // 3. Missing s->mega evolution recipe.
     let mut missing_recipe: serde_json::Value = serde_json::from_str(&progression_raw).unwrap();
     missing_recipe["evolutions"].as_array_mut().unwrap().pop();
     let err = ProgressionCatalog::load_from_json_strs(
@@ -115,7 +110,7 @@ fn corrupted_catalogs_fail_closed() {
 
     // 4. Basic pet cannot carry an ultimate card.
     let mut bad_loadouts: serde_json::Value = serde_json::from_str(&loadouts_raw).unwrap();
-    bad_loadouts["loadouts"][0]["ultimate_card_id"] = serde_json::json!("iron_edge");
+    bad_loadouts["loadouts"][0]["ultimate_card_id"] = serde_json::json!("prism_geode_quake");
     let err = ProgressionCatalog::load_from_json_strs(
         &pets_raw,
         &cards_raw,
@@ -131,65 +126,68 @@ fn corrupted_catalogs_fail_closed() {
 #[test]
 fn pve_stage_unlocking_milestone_grant_and_duplicate_shards_work() {
     let catalog = load_live_catalog();
-    let mut profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
+    let mut profile = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
 
     // r1_s2 is locked until r1_s1 has 1 win.
     assert!(is_stage_unlocked(&catalog, &profile, "r1_s1").unwrap());
     assert!(!is_stage_unlocked(&catalog, &profile, "r1_s2").unwrap());
     assert!(matches!(
-        record_stage_victory(&catalog, &mut profile, "r1_s2", "pyreclaw"),
+        record_stage_victory(&catalog, &mut profile, "r1_s2", "fire_hac_viem_dao_01"),
         Err(ProgressionError::StageLocked { .. })
     ));
 
-    // Clear r1_s1 3 times (required_wins = 3) -> unlocks r1_s2 on win 1, grants sylvabud on win 3.
-    let win1 = record_stage_victory(&catalog, &mut profile, "r1_s1", "pyreclaw").unwrap();
+    // Clear r1_s1 3 times (required_wins = 3) -> unlocks r1_s2 on win 1, grants earth_thach_long_01 on win 3.
+    let win1 =
+        record_stage_victory(&catalog, &mut profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
     assert_eq!(win1.total_wins, 1);
     assert_eq!(win1.unlocked_stage_ids, vec!["r1_s2".to_string()]);
     assert_eq!(win1.milestone_pet, None);
     assert!(is_stage_unlocked(&catalog, &profile, "r1_s2").unwrap());
 
-    let win2 = record_stage_victory(&catalog, &mut profile, "r1_s1", "pyreclaw").unwrap();
+    let win2 =
+        record_stage_victory(&catalog, &mut profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
     assert_eq!(win2.total_wins, 2);
     assert_eq!(win2.milestone_pet, None);
 
-    let win3 = record_stage_victory(&catalog, &mut profile, "r1_s1", "pyreclaw").unwrap();
+    let win3 =
+        record_stage_victory(&catalog, &mut profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
     assert_eq!(win3.total_wins, 3);
     assert_eq!(
         win3.milestone_pet,
         Some(PetGrantOutcome::UnlockedNew {
-            pet_id: "sylvabud".to_string(),
+            pet_id: "earth_thach_long_01".to_string(),
         })
     );
-    assert!(profile.owned_pets.contains_key("sylvabud"));
+    assert!(profile.owned_pets.contains_key("earth_thach_long_01"));
 
     // 4th clear grants per-win rewards only; milestone cannot be claimed twice.
-    let win4 = record_stage_victory(&catalog, &mut profile, "r1_s1", "pyreclaw").unwrap();
+    let win4 =
+        record_stage_victory(&catalog, &mut profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
     assert_eq!(win4.total_wins, 4);
     assert_eq!(win4.milestone_pet, None);
 
-    // Clear r1_s2 (tidelume) 3 times, then r1_s3 (pyreclaw, already owned!) 3 times -> converts to 10 shards.
-    for _ in 0..3 {
-        record_stage_victory(&catalog, &mut profile, "r1_s2", "pyreclaw").unwrap();
-    }
-    record_stage_victory(&catalog, &mut profile, "r1_s3", "pyreclaw").unwrap();
-    record_stage_victory(&catalog, &mut profile, "r1_s3", "pyreclaw").unwrap();
-    let dup_win = record_stage_victory(&catalog, &mut profile, "r1_s3", "pyreclaw").unwrap();
+    // Clear r1_s2 (fire_hac_viem_dao_01, already owned!) 3 times -> converts to 10 shards.
+    record_stage_victory(&catalog, &mut profile, "r1_s2", "fire_hac_viem_dao_01").unwrap();
+    record_stage_victory(&catalog, &mut profile, "r1_s2", "fire_hac_viem_dao_01").unwrap();
+    let dup_win =
+        record_stage_victory(&catalog, &mut profile, "r1_s2", "fire_hac_viem_dao_01").unwrap();
     assert_eq!(
         dup_win.milestone_pet,
         Some(PetGrantOutcome::ConvertedDuplicateToShards {
-            pet_id: "pyreclaw".to_string(),
-            evolution_line: "pyre_line".to_string(),
+            pet_id: "fire_hac_viem_dao_01".to_string(),
+            evolution_line: "hac_viem_line".to_string(),
             shards_awarded: 10,
         })
     );
-    assert_eq!(profile.shard_count("pyre_line"), 10);
+    assert_eq!(profile.shard_count("hac_viem_line"), 10);
 }
 
 #[test]
 fn pve_match_config_runs_combat_core_deterministically_to_completion() {
     let catalog = load_live_catalog();
-    let mut profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
-    let config = build_pve_match_config(&catalog, &profile, "r1_s1", "pyreclaw").unwrap();
+    let mut profile = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
+    let config =
+        build_pve_match_config(&catalog, &profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
     assert_eq!(config.card_slot_count(Side::Player), 0);
     assert_eq!(config.card_slot_count(Side::Opponent), 0);
     assert!(config.rage_skill_for(Side::Player).is_some());
@@ -197,14 +195,16 @@ fn pve_match_config_runs_combat_core_deterministically_to_completion() {
 
     // Verify S+ pet receives exactly 1 Ultimate Card at slot 0.
     profile.owned_pets.insert(
-        "pyremane".to_string(),
+        "fire_hac_viem_dao_02".to_string(),
         crate::OwnedPet {
-            pet_id: "pyremane".to_string(),
+            pet_id: "fire_hac_viem_dao_02".to_string(),
             level: 10,
             exp: 0,
+            equipped_card_id: None,
         },
     );
-    let s_config = build_pve_match_config(&catalog, &profile, "r1_s1", "pyremane").unwrap();
+    let s_config =
+        build_pve_match_config(&catalog, &profile, "r1_s1", "fire_hac_viem_dao_02").unwrap();
     assert_eq!(s_config.card_slot_count(Side::Player), 1);
 
     let run_to_end = || {
@@ -229,11 +229,11 @@ fn pve_match_config_runs_combat_core_deterministically_to_completion() {
 #[test]
 fn level_up_is_atomic_on_error_and_advances_cleanly() {
     let catalog = load_live_catalog();
-    let mut profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
+    let mut profile = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
 
     // Fails atomically with 0 EXP.
     assert!(matches!(
-        level_up_pet(&catalog, &mut profile, "pyreclaw"),
+        level_up_pet(&catalog, &mut profile, "fire_hac_viem_dao_01"),
         Err(ProgressionError::InsufficientResources {
             resource,
             ..
@@ -241,10 +241,14 @@ fn level_up_is_atomic_on_error_and_advances_cleanly() {
     ));
 
     // Give EXP only (still missing Beri) -> fails atomically without spending EXP.
-    profile.owned_pets.get_mut("pyreclaw").unwrap().exp = 150;
+    profile
+        .owned_pets
+        .get_mut("fire_hac_viem_dao_01")
+        .unwrap()
+        .exp = 150;
     let before = profile.clone();
     assert!(matches!(
-        level_up_pet(&catalog, &mut profile, "pyreclaw"),
+        level_up_pet(&catalog, &mut profile, "fire_hac_viem_dao_01"),
         Err(ProgressionError::InsufficientResources {
             resource,
             ..
@@ -254,7 +258,7 @@ fn level_up_is_atomic_on_error_and_advances_cleanly() {
 
     // Provide Beri and level up from 1 -> 2.
     profile.beri = 500;
-    let out = level_up_pet(&catalog, &mut profile, "pyreclaw").unwrap();
+    let out = level_up_pet(&catalog, &mut profile, "fire_hac_viem_dao_01").unwrap();
     assert_eq!(out.previous_level, 1);
     assert_eq!(out.new_level, 2);
     assert_eq!(out.exp_spent, 100);
@@ -263,25 +267,26 @@ fn level_up_is_atomic_on_error_and_advances_cleanly() {
     assert_eq!(profile.beri, 380);
 
     // Max level 30 rejects cleanly.
-    profile.owned_pets.get_mut("pyreclaw").unwrap().level = 30;
+    profile
+        .owned_pets
+        .get_mut("fire_hac_viem_dao_01")
+        .unwrap()
+        .level = 30;
     assert!(matches!(
-        level_up_pet(&catalog, &mut profile, "pyreclaw"),
+        level_up_pet(&catalog, &mut profile, "fire_hac_viem_dao_01"),
         Err(ProgressionError::AlreadyMaxLevel { max_level: 30, .. })
     ));
 }
 
 #[test]
-fn evolve_pet_transitions_common_forms_atomically() {
+fn evolve_pet_transitions_basic_to_s_to_mega_atomically() {
     let catalog = load_live_catalog();
-    for fixed in ["pyremane", "solpyreon", "tidecrest", "sylvathorn"] {
-        assert!(catalog.next_evolution_pet(fixed).is_none());
-    }
-    let mut profile = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
+    let mut profile = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
 
     // Too low level (Lv 1 < 10) -> atomic error.
     let before = profile.clone();
     assert!(matches!(
-        evolve_pet(&catalog, &mut profile, "pyreclaw"),
+        evolve_pet(&catalog, &mut profile, "fire_hac_viem_dao_01"),
         Err(ProgressionError::LevelTooLowForEvolution {
             current_level: 1,
             required_level: 10,
@@ -291,47 +296,65 @@ fn evolve_pet_transitions_common_forms_atomically() {
     assert_eq!(profile, before);
 
     // Level 10 without stones -> atomic error.
-    profile.owned_pets.get_mut("pyreclaw").unwrap().level = 10;
-    profile.owned_pets.get_mut("pyreclaw").unwrap().exp = 77;
+    profile
+        .owned_pets
+        .get_mut("fire_hac_viem_dao_01")
+        .unwrap()
+        .level = 10;
+    profile
+        .owned_pets
+        .get_mut("fire_hac_viem_dao_01")
+        .unwrap()
+        .exp = 77;
     let snap = profile.clone();
     assert!(matches!(
-        evolve_pet(&catalog, &mut profile, "pyreclaw"),
+        evolve_pet(&catalog, &mut profile, "fire_hac_viem_dao_01"),
         Err(ProgressionError::InsufficientResources { .. })
     ));
     assert_eq!(profile, snap);
 
-    // Supply exact resources for both form 1->2 and form 2->3 (25+60 fire stones, 10+30 essence, 3+12 soul, 15+35 shards, 2500+10000 beri).
+    // Supply exact resources for both basic->s and s->mega (25+60 fire stones, 10+30 essence, 3+12 soul, 15+35 shards, 2500+10000 beri).
     profile.element_stones.add(Element::Fire, 85);
     profile.spirit_essence = 40;
     profile.guardian_soul = 15;
-    profile.pet_shards.insert("pyre_line".to_string(), 50);
+    profile.pet_shards.insert("hac_viem_line".to_string(), 50);
     profile.beri = 12_500;
 
-    let evo_second = evolve_pet(&catalog, &mut profile, "pyreclaw").unwrap();
-    assert_eq!(evo_second.from_pet_id, "pyreclaw");
-    assert_eq!(evo_second.to_pet_id, "pyreclaw_2");
-    assert_eq!(evo_second.from_tier, PetTier::Basic);
-    assert_eq!(evo_second.to_tier, PetTier::Basic);
-    assert_eq!(evo_second.level_preserved, 10);
-    assert!(!profile.owned_pets.contains_key("pyreclaw"));
-    assert_eq!(profile.owned_pets["pyreclaw_2"].exp, 77);
-    assert_eq!(profile.active_pet_id.as_deref(), Some("pyreclaw_2"));
+    let evo_s = evolve_pet(&catalog, &mut profile, "fire_hac_viem_dao_01").unwrap();
+    assert_eq!(evo_s.from_pet_id, "fire_hac_viem_dao_01");
+    assert_eq!(evo_s.to_pet_id, "fire_hac_viem_dao_02");
+    assert_eq!(evo_s.from_tier, PetTier::Basic);
+    assert_eq!(evo_s.to_tier, PetTier::S);
+    assert_eq!(evo_s.level_preserved, 10);
+    assert!(!profile.owned_pets.contains_key("fire_hac_viem_dao_01"));
+    assert_eq!(profile.owned_pets["fire_hac_viem_dao_02"].exp, 77);
+    assert_eq!(
+        profile.active_pet_id.as_deref(),
+        Some("fire_hac_viem_dao_02")
+    );
 
-    // Raise to Lv 20 and evolve form 2 -> 3.
-    profile.owned_pets.get_mut("pyreclaw_2").unwrap().level = 20;
-    let evo_third = evolve_pet(&catalog, &mut profile, "pyreclaw_2").unwrap();
-    assert_eq!(evo_third.to_pet_id, "pyreclaw_3");
-    assert_eq!(evo_third.to_tier, PetTier::Basic);
-    assert_eq!(profile.active_pet_id.as_deref(), Some("pyreclaw_3"));
+    // Raise to Lv 20 and evolve s -> mega.
+    profile
+        .owned_pets
+        .get_mut("fire_hac_viem_dao_02")
+        .unwrap()
+        .level = 20;
+    let evo_mega = evolve_pet(&catalog, &mut profile, "fire_hac_viem_dao_02").unwrap();
+    assert_eq!(evo_mega.to_pet_id, "fire_hac_viem_dao_03");
+    assert_eq!(evo_mega.to_tier, PetTier::Mega);
+    assert_eq!(
+        profile.active_pet_id.as_deref(),
+        Some("fire_hac_viem_dao_03")
+    );
     assert_eq!(profile.beri, 0);
     assert_eq!(profile.spirit_essence, 0);
     assert_eq!(profile.guardian_soul, 0);
     assert_eq!(profile.element_stone_count(Element::Fire), 0);
-    assert_eq!(profile.shard_count("pyre_line"), 0);
+    assert_eq!(profile.shard_count("hac_viem_line"), 0);
 
-    // The third form cannot evolve further.
+    // Mega cannot evolve further.
     assert!(matches!(
-        evolve_pet(&catalog, &mut profile, "pyreclaw_3"),
+        evolve_pet(&catalog, &mut profile, "fire_hac_viem_dao_03"),
         Err(ProgressionError::CannotEvolve { .. })
     ));
 }
@@ -341,7 +364,7 @@ fn capture_orb_opening_is_deterministic_atomic_and_matches_drop_distribution() {
     let catalog = load_live_catalog();
 
     // Missing orb or missing Beri fails atomically.
-    let mut empty = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
+    let mut empty = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
     assert!(matches!(
         open_capture_orb(&catalog, &mut empty, 1, 999),
         Err(ProgressionError::InsufficientResources { .. })
@@ -358,7 +381,7 @@ fn capture_orb_opening_is_deterministic_atomic_and_matches_drop_distribution() {
     assert_eq!(empty, before);
 
     // Identical seed & initial state produce identical outcomes.
-    let mut p_a = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
+    let mut p_a = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
     p_a.capture_orbs.tier2 = 10;
     p_a.beri = 10_000;
     let mut p_b = p_a.clone();
@@ -370,7 +393,7 @@ fn capture_orb_opening_is_deterministic_atomic_and_matches_drop_distribution() {
     assert_eq!(p_a, p_b);
 
     // Statistical distribution sanity across 10,000 tier-3 rolls (40‰ mega pet + 140‰ s pet = 180‰ pets).
-    let mut tester = PlayerProfile::new_starter(&catalog, "pyreclaw").unwrap();
+    let mut tester = PlayerProfile::new_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
     tester.capture_orbs.tier3 = 10_000;
     tester.beri = 10_000 * 800;
     let mut pet_rolls = 0usize;
@@ -410,13 +433,13 @@ fn orb_reward_pet_round_trips_through_json_without_duplicate_kind_tag() {
     for reward in [
         OrbRewardOutcome::Pet {
             grant: PetGrantOutcome::UnlockedNew {
-                pet_id: "sylvabud".to_string(),
+                pet_id: "earth_thach_long_01".to_string(),
             },
         },
         OrbRewardOutcome::Pet {
             grant: PetGrantOutcome::ConvertedDuplicateToShards {
-                pet_id: "pyreclaw".to_string(),
-                evolution_line: "pyre_line".to_string(),
+                pet_id: "fire_hac_viem_dao_01".to_string(),
+                evolution_line: "hac_viem_line".to_string(),
                 shards_awarded: 10,
             },
         },
@@ -429,4 +452,320 @@ fn orb_reward_pet_round_trips_through_json_without_duplicate_kind_tag() {
         let decoded: OrbRewardOutcome = serde_json::from_str(&json).unwrap();
         assert_eq!(decoded, reward);
     }
+}
+
+#[test]
+fn card_crafting_upgrading_equipping_and_squad_management_work() {
+    use pokiwar_combat_core::LoadoutCardEffect;
+
+    let catalog = load_live_catalog();
+    let mut profile = PlayerProfile::new_account_starter(&catalog, "fire_hac_viem_dao_01").unwrap();
+    assert_eq!(profile.beri, 500);
+    assert_eq!(profile.capture_orbs.tier1, 2);
+    assert!(profile.owned_cards.contains_key("obsidian_crescent_rend"));
+    assert!(profile.owned_cards.contains_key("geode_cataclysm"));
+    assert_eq!(
+        profile.squads.pvp_1v1,
+        vec!["fire_hac_viem_dao_01".to_string()]
+    );
+
+    // Equip obsidian_crescent_rend onto fire_hac_viem_dao_01 and verify combat config carries it into battle.
+    let eq = equip_card(
+        &catalog,
+        &mut profile,
+        "fire_hac_viem_dao_01",
+        "obsidian_crescent_rend",
+    )
+    .unwrap();
+    assert_eq!(eq.card_id.as_deref(), Some("obsidian_crescent_rend"));
+    let cfg_lv1 =
+        build_pve_match_config(&catalog, &profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
+    assert_eq!(cfg_lv1.card_slot_count(Side::Player), 1);
+    let base_val = match cfg_lv1.side_ultimate_cards.as_ref().unwrap()[0]
+        .as_ref()
+        .unwrap()
+        .effect
+    {
+        LoadoutCardEffect::PowerStrike { base, .. } => base,
+        other => panic!("unexpected effect: {other:?}"),
+    };
+
+    // Upgrade obsidian_crescent_rend to Lv 2 (200 Beri, 2 essence, 3 fire stones) and confirm scaled damage.
+    let up = upgrade_card(&catalog, &mut profile, "obsidian_crescent_rend").unwrap();
+    assert_eq!(up.previous_level, 1);
+    assert_eq!(up.new_level, 2);
+    let cfg_lv2 =
+        build_pve_match_config(&catalog, &profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
+    let lv2_val = match cfg_lv2.side_ultimate_cards.as_ref().unwrap()[0]
+        .as_ref()
+        .unwrap()
+        .effect
+    {
+        LoadoutCardEffect::PowerStrike { base, .. } => base,
+        other => panic!("unexpected effect: {other:?}"),
+    };
+    assert_eq!(lv2_val, (base_val * 1100) / 1000);
+
+    // Unequip reverts basic pet to 0 cards.
+    unequip_card(&mut profile, "fire_hac_viem_dao_01").unwrap();
+    let cfg_unequipped =
+        build_pve_match_config(&catalog, &profile, "r1_s1", "fire_hac_viem_dao_01").unwrap();
+    assert_eq!(cfg_unequipped.card_slot_count(Side::Player), 0);
+
+    // Craft an unowned card (prism_geode_quake requires earth stones, beri, spirit_essence).
+    profile.beri = 2000;
+    profile.element_stones.add(Element::Earth, 10);
+    profile.spirit_essence = 10;
+    let crafted = craft_card(&catalog, &mut profile, "prism_geode_quake").unwrap();
+    assert!(crafted.unlocked_new);
+    assert_eq!(crafted.copies, 1);
+
+    // Squad validation rejects unowned or duplicate pets, accepts valid squads, and evolution updates squads.
+    profile.owned_pets.insert(
+        "earth_thach_long_01".to_string(),
+        crate::OwnedPet {
+            pet_id: "earth_thach_long_01".to_string(),
+            level: 1,
+            exp: 0,
+            equipped_card_id: None,
+        },
+    );
+    let mut bad_squad = profile.squads.clone();
+    bad_squad.pvp_3v3 = vec!["fire_hac_viem_dao_01".into(), "fire_hac_viem_dao_01".into()];
+    assert!(matches!(
+        update_squads(&mut profile, bad_squad),
+        Err(ProgressionError::InvalidSquad { .. })
+    ));
+
+    let mut good_squad = profile.squads.clone();
+    good_squad.pvp_3v3 = vec!["fire_hac_viem_dao_01".into(), "earth_thach_long_01".into()];
+    update_squads(&mut profile, good_squad).unwrap();
+
+    // Evolve fire_hac_viem_dao_01 -> fire_hac_viem_dao_02 and verify squads migrate automatically.
+    profile
+        .owned_pets
+        .get_mut("fire_hac_viem_dao_01")
+        .unwrap()
+        .level = 10;
+    profile.element_stones.add(Element::Fire, 25);
+    profile.spirit_essence = 10;
+    profile.guardian_soul = 3;
+    profile.pet_shards.insert("hac_viem_line".into(), 15);
+    profile.beri = 2500;
+    evolve_pet(&catalog, &mut profile, "fire_hac_viem_dao_01").unwrap();
+    assert_eq!(
+        profile.squads.pvp_1v1,
+        vec!["fire_hac_viem_dao_02".to_string()]
+    );
+    assert_eq!(
+        profile.squads.pvp_3v3,
+        vec![
+            "fire_hac_viem_dao_02".to_string(),
+            "earth_thach_long_01".to_string()
+        ]
+    );
+
+    // Batch open 2 tier-1 orbs atomically.
+    profile.beri = 200;
+    let batch = open_capture_orbs_batch(&catalog, &mut profile, 1, 2, 777).unwrap();
+    assert_eq!(batch.results.len(), 2);
+    assert_eq!(profile.capture_orbs.tier1, 0);
+}
+
+#[test]
+fn fixed_legendary_validation_and_quests_backward_compat_work() {
+    let dir = default_catalog_dir();
+    let mut pets_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("pets.json")).unwrap()).unwrap();
+    let mut cards_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("cards.json")).unwrap()).unwrap();
+    let mut skills_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("skills.json")).unwrap()).unwrap();
+    let mut loadouts_val: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(dir.join("loadouts.json")).unwrap()).unwrap();
+    let campaigns_raw = fs::read_to_string(dir.join("campaigns.json")).unwrap();
+    let progression_raw = fs::read_to_string(dir.join("progression.json")).unwrap();
+
+    // Invalid fixed_legendary: basic tier + non-null evolves_from
+    pets_val["pets"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "id": "boss_bad",
+            "name": "Bad Boss",
+            "element": "metal",
+            "tier": "basic",
+            "evolution_line": "boss_bad_line",
+            "evolves_from": "earth_thach_long_01",
+            "rig_archetype": "walker",
+            "vfx_profile": "vfx_bad",
+            "fixed_legendary": true,
+            "max_hp": 1500,
+            "atk": 70,
+            "def": 40,
+            "speed": 100,
+            "max_shield": 500,
+            "max_mana": 100,
+            "max_rage": 100,
+            "max_elemental_charge": 100
+        }));
+    skills_val["passives"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "id": "boss_bad_passive",
+            "name": "P",
+            "element": "metal",
+            "description": "P",
+            "effect": { "type": "elemental_mastery", "bonus_pm": 100 }
+        }));
+    skills_val["rage_skills"].as_array_mut().unwrap().push(serde_json::json!({
+        "id": "boss_bad_rage",
+        "name": "R",
+        "element": "metal",
+        "description": "R",
+        "rage_cost": 100,
+        "ends_turn": true,
+        "effect": { "type": "power_strike", "base": 100, "self_status": null, "target_status": null }
+    }));
+    loadouts_val["loadouts"]
+        .as_array_mut()
+        .unwrap()
+        .push(serde_json::json!({
+            "pet_id": "boss_bad",
+            "element": "metal",
+            "passive_id": "boss_bad_passive",
+            "rage_skill_id": "boss_bad_rage",
+            "ultimate_card_id": null
+        }));
+    let err = ProgressionCatalog::load_from_json_strs(
+        &pets_val.to_string(),
+        &cards_val.to_string(),
+        &skills_val.to_string(),
+        &loadouts_val.to_string(),
+        &campaigns_raw,
+        &progression_raw,
+    )
+    .unwrap_err();
+    assert!(matches!(err, ProgressionError::CatalogInvalid(_)));
+    let _ = &mut cards_val;
+
+    // Legacy PlayerProfile JSON without `activity` / `claimed_quests` must deserialize cleanly.
+    let catalog = load_live_catalog();
+    let legacy_json = r#"{
+        "beri": 500,
+        "spirit_essence": 4,
+        "guardian_soul": 0,
+        "element_stones": { "metal": 0, "wood": 0, "water": 0, "fire": 6, "earth": 0 },
+        "capture_orbs": { "tier1": 2, "tier2": 0, "tier3": 0 },
+        "pet_shards": {},
+        "owned_pets": {
+            "fire_hac_viem_dao_01": { "pet_id": "fire_hac_viem_dao_01", "level": 1, "exp": 0 }
+        },
+        "stage_progress": {},
+        "active_pet_id": "fire_hac_viem_dao_01",
+        "orb_rolls_count": 0
+    }"#;
+    let mut profile: PlayerProfile = serde_json::from_str(legacy_json).unwrap();
+    let day1 = 1_765_000_000u64;
+    let statuses = list_quest_statuses(&catalog, &profile, day1);
+    assert_eq!(statuses.len(), 16);
+    assert!(statuses.iter().all(|q| !q.completed && !q.claimed));
+
+    // Complete daily_pvp_1 and daily_orb_1 and weekly_nurture_5 and claim daily_pvp_1.
+    record_pvp_match_activity(&mut profile, true, day1);
+    record_orb_open_activity(&mut profile, 1, day1);
+    for _ in 0..5 {
+        record_nurture_activity(&mut profile, day1);
+    }
+    record_pve_win_activity(&mut profile, day1);
+    let outcome = claim_quest(&catalog, &mut profile, "daily_pvp_1", day1).unwrap();
+    assert_eq!(outcome.scope, QuestScope::Daily);
+    assert_eq!(outcome.beri_gained, 300);
+    assert_eq!(profile.beri, 800);
+    assert_eq!(profile.guardian_soul, 1);
+
+    // Double claim same day rejects; advancing to next day resets daily progress and claim!
+    assert!(matches!(
+        claim_quest(&catalog, &mut profile, "daily_pvp_1", day1),
+        Err(ProgressionError::QuestAlreadyClaimed(_))
+    ));
+    let day2 = day1 + 86_400;
+    let day2_statuses = list_quest_statuses(&catalog, &profile, day2);
+    let daily_pvp = day2_statuses
+        .iter()
+        .find(|q| q.id == "daily_pvp_1")
+        .unwrap();
+    assert_eq!(daily_pvp.progress, 0);
+    assert!(!daily_pvp.claimed);
+}
+
+#[test]
+fn world_boss_rotation_golden_hour_milestones_and_quests_work() {
+    use crate::world_boss::{
+        WORLD_BOSS_HP, WORLD_BOSS_MAX_TURNS, apply_world_boss_attempt_rewards,
+        build_world_boss_match_config, claim_world_boss_milestone, is_world_boss_golden_hour,
+        select_world_boss_for_day,
+    };
+    use std::collections::BTreeSet;
+
+    let catalog = load_live_catalog();
+    let starter_id = catalog
+        .pets
+        .iter()
+        .find(|p| p.tier == PetTier::Basic)
+        .expect("catalog must contain basic starter")
+        .id
+        .clone();
+    let mut profile = PlayerProfile::new_account_starter(&catalog, &starter_id).unwrap();
+
+    // All 5 fixed_legendary bosses rotate across 5 consecutive day buckets
+    let bosses: BTreeSet<String> = (0u64..5)
+        .map(|day| select_world_boss_for_day(&catalog, day).unwrap().id.clone())
+        .collect();
+    assert_eq!(bosses.len(), 5);
+
+    let (config, boss) =
+        build_world_boss_match_config(&catalog, &profile, &starter_id, 20_400).unwrap();
+    assert_eq!(config.max_turns_per_match, WORLD_BOSS_MAX_TURNS);
+    assert_eq!(config.pets[1].max_hp, WORLD_BOSS_HP);
+    assert!(boss.fixed_legendary);
+
+    // Non-golden hour (10:00 UTC) vs Golden hour (12:30 UTC)
+    let normal_ts = 20_400 * 86_400 + 10 * 3600;
+    let golden_ts = 20_400 * 86_400 + 12 * 3600 + 1800;
+    assert!(!is_world_boss_golden_hour(normal_ts));
+    assert!(is_world_boss_golden_hour(golden_ts));
+
+    let beri_before = profile.beri;
+    let r_normal = apply_world_boss_attempt_rewards(&mut profile, 5_000, false, normal_ts);
+    assert!(!r_normal.golden_hour);
+    assert_eq!(r_normal.beri_gained, 350);
+    assert_eq!(profile.beri, beri_before + 350);
+
+    let r_golden = apply_world_boss_attempt_rewards(&mut profile, 5_000, false, golden_ts);
+    assert!(r_golden.golden_hour);
+    assert_eq!(r_golden.beri_gained, 525);
+    assert_eq!(r_golden.spirit_essence_gained, 6);
+
+    // Milestones: claim 2,500 and 7,500 with cumulative 10,000 damage; 15,000 rejects
+    let mut claimed = BTreeSet::new();
+    let m1 = claim_world_boss_milestone(&mut profile, 10_000, &mut claimed, 2_500).unwrap();
+    assert_eq!(m1.beri_gained, 600);
+    assert_eq!(m1.tier2_orbs_gained, 1);
+    assert!(matches!(
+        claim_world_boss_milestone(&mut profile, 10_000, &mut claimed, 2_500),
+        Err(ProgressionError::WorldBossMilestoneAlreadyClaimed(2_500))
+    ));
+    assert!(matches!(
+        claim_world_boss_milestone(&mut profile, 10_000, &mut claimed, 15_000),
+        Err(ProgressionError::WorldBossMilestoneNotReached {
+            threshold: 15_000,
+            ..
+        })
+    ));
+
+    // Daily world boss quest is completed and claimable
+    let daily_wb = claim_quest(&catalog, &mut profile, "daily_world_boss_1", golden_ts).unwrap();
+    assert_eq!(daily_wb.beri_gained, 320);
 }

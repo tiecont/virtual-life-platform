@@ -1,0 +1,3 @@
+Image-to-Image evolution pass from water_tidal_spirit_01 (Mizuha, common_1) to common_2 (Suiryu).
+Preserve violet eye identity and aqua-cyan/white/deep-blue palette while evolving into an agile bipedal water spirit warrior with sweeping hydro-fin crests and multi-lobed aquatic tail.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, NO WINGS.

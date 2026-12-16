@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_tidal_spirit_02",
+    "name": "Suiryu",
+    "element": "water",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_2",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Thủy thú chiến binh đứng hai chân mắt tím sắc bén, mào lam và vây tai uốn như dòng thủy triều ngược ra sau, cổ bèo trắng xếp lớp, hai tay vây nước linh hoạt và đuôi cá lam nhiều thùy cùng giọt nước lơ lửng."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "evolution",
+        "shard_exchange"
+      ],
+      "album_hint": "Tiến hóa từ Mizuha hoặc thu thập mảnh tại Chiến Dịch Thủy."
+    },
+    "evolution": {
+      "next_pet_id": "water_tidal_spirit_03",
+      "min_level": 35,
+      "stone_cost": 50
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1470,
+      "atk": 70,
+      "def": 44,
+      "speed": 107,
+      "max_shield": 505,
+      "crit_rate": 0.14
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_tidal_spirit_02/concept_raw.jpg",
+      "sha256": "36161f3838c43cf9c31b017d4b4b58186d57493e4d60a3e1d83a625b9eaaff6a",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_tidal_spirit_02/core_body_raw.png",
+      "sha256": "6eeed785b3ea1772534b42ec201f1dff835358e14898e17e5f73395924066f4f",
+      "updated_at": "2026-12-15T15:30:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/water_tidal_spirit_02/back_aura_raw.png",
+        "sha256": "168666b4bad99147a1db495e17cc0494f150ef38193155f570473e5dbf78021f",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 14
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_tidal_spirit_02/rig/e7c6194bad0758d0f9b8b2ef6506c91ce9a9f6461be26ee31b2cb15ba92f8654/pet-rig.json",
+        "sha256": "e7c6194bad0758d0f9b8b2ef6506c91ce9a9f6461be26ee31b2cb15ba92f8654"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_tidal_spirit_02/rig/341a3284d1776e55f3660be4ce4d9f32dc212c2607775d609934441e5d259986/parts/back_aura.png",
+          "sha256": "341a3284d1776e55f3660be4ce4d9f32dc212c2607775d609934441e5d259986"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_tidal_spirit_02/rig/f4e70c80ab0b02c4aa7a1162043a66a7754d76a5d44652d6355cf3eed93aa051/parts/tail.png",
+          "sha256": "f4e70c80ab0b02c4aa7a1162043a66a7754d76a5d44652d6355cf3eed93aa051"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_tidal_spirit_02/rig/56094cd8d23d4f1716b2bc97c5275cae43fc9a0bd54b013c7efab9f2aefb6581/parts/body.png",
+          "sha256": "56094cd8d23d4f1716b2bc97c5275cae43fc9a0bd54b013c7efab9f2aefb6581"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_tidal_spirit_02/rig/4000d15d285c69cef3c021a03c66f482cf0b256bf08c73a5cd7a273b0a5b0fda/parts/head.png",
+          "sha256": "4000d15d285c69cef3c021a03c66f482cf0b256bf08c73a5cd7a273b0a5b0fda"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_tidal_spirit_02/rig/878493b5f3aaf09001794ddecfa998357915e1ef3fe825939dc4bcd44eed7af9/parts/eyes_closed.png",
+          "sha256": "878493b5f3aaf09001794ddecfa998357915e1ef3fe825939dc4bcd44eed7af9"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_tidal_spirit_02/rig/882a2679e73363bdcb05053e6bd89e26e842db12ee5c18dd380a72f5a7272f0b/parts/front_fx.png",
+          "sha256": "882a2679e73363bdcb05053e6bd89e26e842db12ee5c18dd380a72f5a7272f0b"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_suiryu_02_maelstrom_veil"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_tidal_surge",
+      "impact_vfx": "vfx_water_suiryu_02_maelstrom_veil",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#1DE9FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_tidal_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "water_liquid"
+  },
+  "skill_cards": [
+    {
+      "id": "suiryu_maelstrom_veil",
+      "name": "Bích Hải Toàn Lưu",
+      "type": "active_card",
+      "rarity": "S",
+      "card_art": {
+        "r2_key": "intake/pet/water_tidal_spirit_02/cards/suiryu_maelstrom_veil_art.png",
+        "sha256": "99d91237dee010bb2d0e5bba5b84ea0c0027b86d7c7956e567e13a3242f26e24",
+        "updated_at": "2026-12-15T15:30:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Suiryu: cuộn xoáy thủy triều công kích và tái tạo 110‰ Khiên mỗi lượt trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "mana",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_water_suiryu_02_maelstrom_veil",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.24",
+          "vfx": "vfx_water_suiryu_02_maelstrom_veil",
+          "hit_stop_ms": 100,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_suiryu_02_maelstrom_veil",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-836fbdf3",
+    "last_published_r2_prefix": "bundles/pet/water_tidal_spirit_02/v1.0.0-836fbdf3/",
+    "last_published_at": "2026-12-15T16:14:42.008Z"
+  }
+}

@@ -116,6 +116,31 @@ pub struct OwnedPet {
     pub pet_id: String,
     pub level: u8,
     pub exp: u32,
+    #[serde(default)]
+    pub equipped_card_id: Option<String>,
+}
+
+/// Owned Ultimate Card stored in a player's progression profile.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct OwnedCard {
+    pub card_id: String,
+    pub level: u8,
+    pub copies: u32,
+}
+
+/// Player's configured battle formations for PvE and PvP modes.
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct PlayerSquads {
+    #[serde(default)]
+    pub pve_pet_id: Option<String>,
+    #[serde(default)]
+    pub pvp_1v1: Vec<String>,
+    #[serde(default)]
+    pub pvp_3v3: Vec<String>,
+    #[serde(default)]
+    pub pvp_5v5_attack: Vec<String>,
+    #[serde(default)]
+    pub pvp_5v5_defense: Vec<String>,
 }
 
 /// Per-stage cumulative PvE victory tracking.
@@ -125,7 +150,50 @@ pub struct StageProgress {
     pub milestone_claimed: bool,
 }
 
-/// Complete serializable PvE player progression profile.
+/// Daily, weekly, and lifetime activity counters for Quests and Achievements.
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ActivityCounters {
+    #[serde(default)]
+    pub daily_bucket: u64,
+    #[serde(default)]
+    pub daily_pve_wins: u32,
+    #[serde(default)]
+    pub daily_orbs_opened: u32,
+    #[serde(default)]
+    pub daily_pvp_matches: u32,
+    #[serde(default)]
+    pub daily_world_boss_runs: u32,
+    #[serde(default)]
+    pub weekly_bucket: u64,
+    #[serde(default)]
+    pub weekly_pve_wins: u32,
+    #[serde(default)]
+    pub weekly_pvp_wins: u32,
+    #[serde(default)]
+    pub weekly_upgrades_and_evolutions: u32,
+    #[serde(default)]
+    pub weekly_world_boss_damage: u64,
+    #[serde(default)]
+    pub total_pve_wins: u64,
+    #[serde(default)]
+    pub total_pvp_matches: u64,
+    #[serde(default)]
+    pub total_pvp_wins: u64,
+    #[serde(default)]
+    pub total_orbs_opened: u64,
+    #[serde(default)]
+    pub total_level_ups: u64,
+    #[serde(default)]
+    pub total_evolutions: u64,
+    #[serde(default)]
+    pub total_card_upgrades: u64,
+    #[serde(default)]
+    pub total_world_boss_runs: u64,
+    #[serde(default)]
+    pub total_world_boss_damage: u64,
+}
+
+/// Complete serializable PvE & PvP player progression profile.
 #[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
 pub struct PlayerProfile {
     pub beri: u64,
@@ -137,10 +205,20 @@ pub struct PlayerProfile {
     pub pet_shards: BTreeMap<String, u32>,
     /// Owned Pets keyed by `pet_id`.
     pub owned_pets: BTreeMap<String, OwnedPet>,
+    /// Owned Cards keyed by `card_id`.
+    #[serde(default)]
+    pub owned_cards: BTreeMap<String, OwnedCard>,
+    /// Configured squad lineups for PvE and PvP.
+    #[serde(default)]
+    pub squads: PlayerSquads,
     /// PvE stage clear counters keyed by `stage_id`.
     pub stage_progress: BTreeMap<String, StageProgress>,
     pub active_pet_id: Option<String>,
     pub orb_rolls_count: u64,
+    #[serde(default)]
+    pub activity: ActivityCounters,
+    #[serde(default)]
+    pub claimed_quests: BTreeMap<String, u64>,
 }
 
 impl PlayerProfile {
@@ -152,7 +230,7 @@ impl PlayerProfile {
         let pet = catalog
             .pet(starter_pet_id)
             .ok_or_else(|| ProgressionError::PetNotFound(starter_pet_id.to_string()))?;
-        if pet.tier != PetTier::Basic || pet.form != Some(1) {
+        if pet.tier != PetTier::Basic {
             return Err(ProgressionError::StarterMustBeBasic {
                 pet_id: starter_pet_id.to_string(),
             });
@@ -165,9 +243,68 @@ impl PlayerProfile {
                 pet_id: pet.id.clone(),
                 level: 1,
                 exp: 0,
+                equipped_card_id: None,
             },
         );
         profile.active_pet_id = Some(pet.id.clone());
+        Ok(profile)
+    }
+
+    /// Initializes a Full MVP account profile with starter resources, squads, and starter cards.
+    pub fn new_account_starter(
+        catalog: &ProgressionCatalog,
+        starter_pet_id: &str,
+    ) -> Result<Self, ProgressionError> {
+        let mut profile = Self::new_starter(catalog, starter_pet_id)?;
+        let pet = catalog
+            .pet(starter_pet_id)
+            .expect("starter_pet_id validated by new_starter");
+        profile.beri = 500;
+        profile.spirit_essence = 4;
+        profile.element_stones.add(pet.element, 6);
+        profile.capture_orbs.tier1 = 2;
+
+        profile.squads = PlayerSquads {
+            pve_pet_id: Some(pet.id.clone()),
+            pvp_1v1: vec![pet.id.clone()],
+            pvp_3v3: vec![pet.id.clone()],
+            pvp_5v5_attack: vec![pet.id.clone()],
+            pvp_5v5_defense: vec![pet.id.clone()],
+        };
+
+        let primary_card_id = catalog
+            .cards
+            .iter()
+            .find(|card| card.pet_tier == PetTier::S && card.element == Some(pet.element))
+            .or_else(|| {
+                catalog
+                    .cards
+                    .iter()
+                    .find(|card| card.pet_tier == PetTier::S)
+            })
+            .map(|card| card.id.as_str());
+        let secondary_card_id = catalog
+            .cards
+            .iter()
+            .find(|card| card.pet_tier == PetTier::Mega && card.element != Some(pet.element))
+            .or_else(|| {
+                catalog
+                    .cards
+                    .iter()
+                    .find(|card| Some(card.id.as_str()) != primary_card_id)
+            })
+            .map(|card| card.id.as_str());
+
+        for card_id in [primary_card_id, secondary_card_id].into_iter().flatten() {
+            profile
+                .owned_cards
+                .entry(card_id.to_string())
+                .or_insert(OwnedCard {
+                    card_id: card_id.to_string(),
+                    level: 1,
+                    copies: 1,
+                });
+        }
         Ok(profile)
     }
 
@@ -273,4 +410,51 @@ pub struct OrbOpenOutcome {
     pub roll_pm: u16,
     pub beri_spent: u64,
     pub reward: OrbRewardOutcome,
+}
+
+/// Result returned when opening a batch of Capture Orbs (`1..=10`).
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct BatchOrbOpenOutcome {
+    pub orb_tier: u8,
+    pub count: u8,
+    pub total_beri_spent: u64,
+    pub results: Vec<OrbOpenOutcome>,
+}
+
+/// Result returned when equipping or unequipping a Card on an owned Pet.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct CardEquipOutcome {
+    pub pet_id: String,
+    pub card_id: Option<String>,
+}
+
+/// Result returned when upgrading an owned Card's level (`1..=5`).
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct CardUpgradeOutcome {
+    pub card_id: String,
+    pub previous_level: u8,
+    pub new_level: u8,
+    pub element: Element,
+    pub element_stones_spent: u32,
+    pub spirit_essence_spent: u32,
+    pub beri_spent: u64,
+}
+
+/// Result returned when crafting/unlocking a Card.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct CardCraftOutcome {
+    pub card_id: String,
+    pub unlocked_new: bool,
+    pub copies: u32,
+    pub element: Element,
+    pub element_stones_spent: u32,
+    pub spirit_essence_spent: u32,
+    pub guardian_soul_spent: u32,
+    pub beri_spent: u64,
+}
+
+/// Result returned when updating PvE/PvP squad formations.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct SquadUpdateOutcome {
+    pub squads: PlayerSquads,
 }

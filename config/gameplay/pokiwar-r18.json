@@ -1,8 +1,8 @@
 {
   "defaults": {
-    "player": "sylvathorn",
-    "opponent": "tidecrest",
-    "starter": "pyreclaw"
+    "player": "fire_hac_viem_dao_02",
+    "opponent": "earth_thach_long_02",
+    "starter": "fire_hac_viem_dao_01"
   },
   "board": "crystal_r18",
   "frames": {
@@ -13,14 +13,12 @@
     "fire": null
   },
   "pets": [
-    "sylvathorn",
-    "tidecrest",
+    "fire_hac_viem_dao_01",
     "fire_hac_viem_dao_02",
     "fire_hac_viem_dao_03",
-    "earth_thach_long_03",
     "earth_thach_long_01",
     "earth_thach_long_02",
-    "fire_hac_viem_dao_01"
+    "earth_thach_long_03"
   ],
   "colors": {
     "fire": "#ff966a",

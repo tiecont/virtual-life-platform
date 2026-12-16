@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_sapphirax_03",
+    "name": "Sapphirax",
+    "element": "earth",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_3",
+      "material": "crystalline",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "gothic_abyss",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "heavy_mantle",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Thần nhện lam bảo thạch giáp nặng khắc phù văn cổ đại giăng lưới lăng kính địa chấn."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.05,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Sapphirax tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1730,
+      "atk": 81,
+      "def": 54,
+      "speed": 107,
+      "max_shield": 580,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_sapphirax_03/concept_raw.jpg",
+      "sha256": "7b5814b18e9858c8c9aa88994065909c11cc2367a0370cee0f538b44afdbafc8",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_sapphirax_03/core_body_raw.png",
+      "sha256": "ab40109a0cd452e2cfafd17577730603d52c79cfefae51dd62aa2d3e988d73d4",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/earth_sapphirax_03/back_aura_raw.png",
+        "sha256": "d0148782cceaa12951d2a90027de7a44d974e6c8b8da1910c94bd921f7578206",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 16
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_sapphirax_03/rig/ea7d4b52be37d39c52d15494e1aa29a2486e4b40a127f1cf221160201f712ad4/pet-rig.json",
+        "sha256": "ea7d4b52be37d39c52d15494e1aa29a2486e4b40a127f1cf221160201f712ad4"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_sapphirax_03/rig/fc86094092dd020f1312c129d852d9864e6b04b532d448fdbd5b523e13bb66f5/parts/back_aura.png",
+          "sha256": "fc86094092dd020f1312c129d852d9864e6b04b532d448fdbd5b523e13bb66f5"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_sapphirax_03/rig/b082797d97bc454cf20ea202afd09214b236f1c984c288ec44e568665edacc01/parts/tail.png",
+          "sha256": "b082797d97bc454cf20ea202afd09214b236f1c984c288ec44e568665edacc01"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_sapphirax_03/rig/b3c5af53a71d9d3b327346f356fbacbb67260e95ffcc69c1849dba256f27d1e4/parts/body.png",
+          "sha256": "b3c5af53a71d9d3b327346f356fbacbb67260e95ffcc69c1849dba256f27d1e4"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_sapphirax_03/rig/f9e7304820793e16001dec4cabdc7126cab2d2211ad107854217ee22984d79a3/parts/head.png",
+          "sha256": "f9e7304820793e16001dec4cabdc7126cab2d2211ad107854217ee22984d79a3"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_sapphirax_03/rig/49d06531c1a59901b583faae677c326a8846576b63aad73cb77115712c969130/parts/eyes_closed.png",
+          "sha256": "49d06531c1a59901b583faae677c326a8846576b63aad73cb77115712c969130"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_sapphirax_03/rig/6c903e02f758bd64ca83a65a1a5a732b63bf7a81b0151f950ab4cdd285f0c601/parts/front_fx.png",
+          "sha256": "6c903e02f758bd64ca83a65a1a5a732b63bf7a81b0151f950ab4cdd285f0c601"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_earth_sapphirax_03_abyssal_web"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_sapphirax_03_abyssal_web",
+      "hit_stop_ms": 80,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystalline"
+  },
+  "skill_cards": [
+    {
+      "id": "sapphirax_abyssal_web",
+      "name": "Thâm Uyên Lam Võng",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/earth_sapphirax_03/cards/sapphirax_abyssal_web_art.png",
+        "sha256": "357e2d0afe7e4127b5effa571d811c85d64d65b0c9d2a5946bb4e1e1c91c3d06",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 36,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Sapphirax: Thâm Uyên Lam Võng.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "sword",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_earth_sapphirax_03_abyssal_web",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_earth_sapphirax_03_abyssal_web",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_sapphirax_03_abyssal_web",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-baa303e9",
+    "last_published_r2_prefix": "bundles/pet/earth_sapphirax_03/v1.0.0-baa303e9/",
+    "last_published_at": "2026-12-16T04:24:12.078Z"
+  }
+}

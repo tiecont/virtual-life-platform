@@ -4,6 +4,7 @@ import { freshTiming, playback } from '../combat/timing'
 import type { EventOf } from '../combat/wire'
 import { Arena } from './arena'
 import { Cues } from './cues'
+import { PetRig } from './pet-rig'
 import { ShaderVfx } from './vfx'
 
 const { destroy } = vi.hoisted(() => ({ destroy: vi.fn() }))
@@ -67,6 +68,84 @@ describe('cue filters', () => {
     await expect(controller.during(target, create, async () => { throw new Error('cue failed') })).rejects.toThrow('cue failed')
     expect(target.filters).toBeNull()
     expect(destroy).toHaveBeenCalledTimes(2)
+  })
+
+  it('dims board pieces to 0.08 during rage_skill and restores them on damage_impact recover, plus plays victory pose on match_ended', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'performance'] })
+    vi.stubGlobal('requestAnimationFrame', (draw: FrameRequestCallback) => setTimeout(() => draw(performance.now()), 16))
+    const arena = new Arena()
+    const hud = { update: vi.fn(), tallyPoint: vi.fn(), showResource: vi.fn(), point: vi.fn(), flash: vi.fn() }
+    const cues = new Cues(
+      arena,
+      hud,
+      { playClipOrCue: vi.fn() } as unknown as ConstructorParameters<typeof Cues>[2],
+      { show: vi.fn(async () => {}) } as unknown as ConstructorParameters<typeof Cues>[3],
+    )
+    const settings = freshTiming()
+    const p = playback(settings, 1)
+
+    const windup = cues.play(
+      { type: 'pet_action_started', actor: 'player', target: 'opponent', action_kind: 'rage_skill', element: 'fire', vfx_key: 'vfx_hac_viem_03_dragon_inferno' },
+      [],
+      p,
+    )
+    await vi.runAllTimersAsync()
+    await windup
+    expect(arena.pieces.alpha).toBeCloseTo(0.08, 2)
+    expect(arena.dramaticOverlay.context.instructions.length).toBeGreaterThan(0)
+
+    const hitFlashSpy = vi.spyOn(arena.rigs.opponent, 'setHitFlash')
+    const shakeSpy = vi.spyOn(arena, 'shake')
+    const impactCue = cues.play(
+      {
+        type: 'damage_impact', actor: 'player', target: 'opponent', raw_damage: 300, mitigated_damage: 300,
+        shield_absorbed: 0, hp_damage: 300, target_hp_after: 500, target_shield_after: 0,
+        element_relation: 'neutral', vfx_key: 'vfx_hac_viem_03_dragon_inferno', hit_stop_tier: 'heavy', combo_index: 1,
+      },
+      [],
+      p,
+    )
+    await vi.runAllTimersAsync()
+    await impactCue
+    expect(arena.pieces.alpha).toBe(1)
+    expect(shakeSpy).toHaveBeenCalled()
+    expect(arena.world.x).toBe(0)
+    expect(arena.world.y).toBe(0)
+    expect(hitFlashSpy).toHaveBeenCalledWith(expect.any(Number))
+    expect(arena.rigs.opponent.hitFlash.alpha).toBe(0)
+
+    const victorySpy = vi.spyOn(arena.rigs.player, 'applyPose')
+    const endCue = cues.play({ type: 'match_ended', winner: 'player', reason: 'knockout', turn_number: 5 }, [], p)
+    await vi.runAllTimersAsync()
+    await endCue
+    expect(victorySpy).toHaveBeenCalledWith('victory', expect.any(Number))
+    expect(arena.rigs.player.state).toBe('idle')
+  })
+})
+
+describe('PetRig facing and motion_rig behavior', () => {
+  it('mirrors left-facing and right-facing source sprites properly on both sides and differentiates motion_rig poses', () => {
+    const rightOnPlayer = new PetRig('player', { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
+    const rightOnOpponent = new PetRig('opponent', { id: 'earth_thach_long_01', element: 'earth', tier: 'basic', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_small' })
+    const leftOnPlayer = new PetRig('player', { id: 'fire_hac_viem_dao_02', element: 'fire', tier: 's', rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
+    const leftOnOpponent = new PetRig('opponent', { id: 'fire_hac_viem_dao_02', element: 'fire', tier: 's', rig_archetype: 'walker', nativeFacing: 'left', motionRig: 'grounded_agile' })
+
+    expect(rightOnPlayer.pivot.scale.x).toBeGreaterThan(0)
+    expect(rightOnOpponent.pivot.scale.x).toBeLessThan(0)
+    expect(leftOnPlayer.pivot.scale.x).toBeLessThan(0)
+    expect(leftOnOpponent.pivot.scale.x).toBeGreaterThan(0)
+
+    const heavy = new PetRig('player', { id: 'earth_thach_long_03', element: 'earth', tier: 'mega', rig_archetype: 'walker', nativeFacing: 'right', motionRig: 'grounded_heavy' })
+    const timing = freshTiming()
+    rightOnPlayer.updateIdle(240, timing.pet_idle)
+    heavy.updateIdle(240, timing.pet_idle)
+    expect(rightOnPlayer.pivot.y).not.toBe(heavy.pivot.y)
+
+    heavy.applyPose('attack', 0.25)
+    expect(heavy.pivot.y).toBeLessThan(0)
+    heavy.applyPose('victory', 0.25)
+    expect(heavy.state).toBe('victory')
+    expect(heavy.pivot.y).toBeLessThan(0)
   })
 })
 
@@ -313,8 +392,8 @@ describe('board timing and skill previews', () => {
     const c = arena.add(27, 'elemental')
     b.alpha = .8
     const skill = cues.play({
-      type: 'card_cut_in_triggered', actor: 'opponent', slot: 0, card_id: 'venom_bloom',
-      card_name: 'Độc Đằng Nở Hoa', element: 'wood',
+      type: 'card_cut_in_triggered', actor: 'opponent', slot: 0, card_id: 'geode_cataclysm',
+      card_name: 'Vạn Tinh Thiên Thạch Trận', element: 'earth',
     }, [], playback(freshTiming(), 1))
     await vi.advanceTimersByTimeAsync(320)
     expect(arena.pieces.visible).toBe(true)

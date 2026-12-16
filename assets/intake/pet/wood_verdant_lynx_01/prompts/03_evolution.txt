@@ -1,0 +1,3 @@
+Image-to-Image evolution pass from wood_verdant_lynx_01 (Konoha, common_1) to wood_verdant_lynx_02 (Shinryoku, common_2).
+Preserve exact white fur, sapphire eye hue, amber ear/paw accents, and layered emerald leaf motif while evolving into an agile bipedal martial-artist lynx stance facing RIGHT with flared dorsal leaf mantle and wrapped amber gauntlets.
+Negative constraints: no 3D render, no floor, no cast shadow, no text, no UI border, NO WINGS, no feathered wings, no insect wings, no energy wings.

@@ -1,0 +1,2 @@
+Clean BiRefNet cutout sprite pass for Yukiko preserving native LEFT facing and 15% padding.
+NO WINGS, NO floor shadow, NO text, NO corner marks.

@@ -1,0 +1,1 @@
+Audio fallback (earth, crystalline), normalized -14 LUFS, no spawn SFX (SOP Law 2 & 10).

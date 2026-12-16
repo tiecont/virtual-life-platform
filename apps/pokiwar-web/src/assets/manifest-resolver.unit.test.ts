@@ -78,34 +78,34 @@ function jsonResponse(body: unknown, status = 200): Response {
 
 describe('AssetManifestResolver 3-tier priority & fallback', () => {
   it('prioritizes valid SOP v3.2/v3.3 manifests over creative local and procedural fallback', async () => {
-    const pyreRecord = makeValidRecord(
+    const fireRecord = makeValidRecord(
       'pet',
-      'pyreclaw_custom_key',
+      'kuroba_custom_key',
       ['sprite.webp', 'portrait_128.webp', 'back_aura.webp', 'audio/attack_normal.ogg'],
       {
         payload: {
           blueprint: {
-            pet: { id: 'pyreclaw' },
+            pet: { id: 'fire_hac_viem_dao_01' },
             rendering: { back_aura: { blend_mode: 'additive' } },
           },
           local_urls: {
-            'sprite.webp': '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/sprite.webp',
+            'sprite.webp': '/__pokiwar_assets/runtime/pet/kuroba_custom_key/sprite.webp',
             'portrait_128.webp':
-              '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/portrait_128.webp',
-            'back_aura.webp': '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/back_aura.webp',
+              '/__pokiwar_assets/runtime/pet/kuroba_custom_key/portrait_128.webp',
+            'back_aura.webp': '/__pokiwar_assets/runtime/pet/kuroba_custom_key/back_aura.webp',
             'audio/attack_normal.ogg':
-              '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/audio/attack_normal.ogg',
+              '/__pokiwar_assets/runtime/pet/kuroba_custom_key/audio/attack_normal.ogg',
           },
         },
       },
     )
 
-    const disabledRecord = makeValidRecord('pet', 'tidelume', ['sprite.webp'], {
+    const disabledRecord = makeValidRecord('pet', 'earth_thach_long_01', ['sprite.webp'], {
       status: 'disabled',
     })
 
     const arenaRecord = makeValidRecord('arena', 'region_1', ['backdrop.webp'])
-    const cardRecord = makeValidRecord('ui', 'iron_edge', ['card.png'])
+    const cardRecord = makeValidRecord('ui', 'prism_geode_quake', ['card.png'])
 
     const resolver = new AssetManifestResolver({
       catalogManifestUrl: '/api/catalog/manifest',
@@ -118,14 +118,14 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
             catalog_version: 2,
             creative_assets: {
               pets: {
-                pyreclaw: { spriteUrl: '/creative/pyreclaw.png' },
-                tidelume: { spriteUrl: '/creative/tidelume.png' },
+                fire_hac_viem_dao_01: { spriteUrl: '/creative/kuroba.png' },
+                earth_thach_long_01: { spriteUrl: '/creative/ameton.png' },
               },
               arenas: {
                 default: '/creative/arena-default.png',
               },
               cards: {
-                ember_lance: '/creative/ember_lance.png',
+                obsidian_crescent_rend: '/creative/obsidian_crescent_rend.png',
               },
             },
           })
@@ -134,7 +134,7 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
           return jsonResponse({
             catalog_version: 9,
             unchanged: false,
-            assets: [pyreRecord, disabledRecord, arenaRecord, cardRecord],
+            assets: [fireRecord, disabledRecord, arenaRecord, cardRecord],
           })
         }
         throw new Error(`Unexpected URL ${url}`)
@@ -144,30 +144,30 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
     const summary = await resolver.load()
     expect(summary.catalogVersion).toBe(9)
 
-    // Tier 1 (manifest) beats creative for pyreclaw & resolves sprite + backAura + audio
-    const pyre = resolver.resolvePet('pyreclaw')
-    expect(pyre.source).toBe('manifest')
-    expect(pyre.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/sprite.webp?v=1')
-    expect(pyre.portraitUrl).toBe(
-      '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/portrait_128.webp?v=1',
+    // Tier 1 (manifest) beats creative for fire_hac_viem_dao_01 & resolves sprite + backAura + audio
+    const kuroba = resolver.resolvePet('fire_hac_viem_dao_01')
+    expect(kuroba.source).toBe('manifest')
+    expect(kuroba.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/kuroba_custom_key/sprite.webp?v=1')
+    expect(kuroba.portraitUrl).toBe(
+      '/__pokiwar_assets/runtime/pet/kuroba_custom_key/portrait_128.webp?v=1',
     )
-    expect(pyre.backAuraUrl).toBe(
-      '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/back_aura.webp?v=1',
+    expect(kuroba.backAuraUrl).toBe(
+      '/__pokiwar_assets/runtime/pet/kuroba_custom_key/back_aura.webp?v=1',
     )
-    expect(pyre.backAuraBlendMode).toBe('add')
-    expect(pyre.audio.attack_normal).toBe(
-      '/__pokiwar_assets/runtime/pet/pyreclaw_custom_key/audio/attack_normal.ogg?v=1',
+    expect(kuroba.backAuraBlendMode).toBe('add')
+    expect(kuroba.audio.attack_normal).toBe(
+      '/__pokiwar_assets/runtime/pet/kuroba_custom_key/audio/attack_normal.ogg?v=1',
     )
 
-    // Disabled manifest for tidelume falls back cleanly to Tier 2 (creative local)
-    const tide = resolver.resolvePet('tidelume')
-    expect(tide.source).toBe('creative')
-    expect(tide.spriteUrl).toBe('/creative/tidelume.png?v=1')
+    // Disabled manifest for earth_thach_long_01 falls back cleanly to Tier 2 (creative local)
+    const ameton = resolver.resolvePet('earth_thach_long_01')
+    expect(ameton.source).toBe('creative')
+    expect(ameton.spriteUrl).toBe('/creative/ameton.png?v=1')
 
     // Unmapped pet falls back cleanly to Tier 3 (procedural PixiJS)
-    const ferro = resolver.resolvePet('ferrokit')
-    expect(ferro.source).toBe('procedural')
-    expect(ferro.spriteUrl).toBeUndefined()
+    const krystagon = resolver.resolvePet('earth_thach_long_02')
+    expect(krystagon.source).toBe('procedural')
+    expect(krystagon.spriteUrl).toBeUndefined()
 
     // Arena & card resolve R2 URLs when local_urls not present, else creative/procedural
     const r1Arena = resolver.resolveArena('region_1')
@@ -179,16 +179,16 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
     expect(fallbackArena.source).toBe('creative')
     expect(fallbackArena.backdropUrl).toBe('/creative/arena-default.png?v=1')
 
-    expect(resolver.resolveCard('iron_edge')).toEqual({
+    expect(resolver.resolveCard('prism_geode_quake')).toEqual({
       source: 'manifest',
       version: cardRecord.active_version,
       iconUrl: `https://cdn.example.r2.dev/${cardRecord.active_r2_prefix}card.png?v=1`,
     })
-    expect(resolver.resolveCard('ember_lance')).toEqual({
+    expect(resolver.resolveCard('obsidian_crescent_rend')).toEqual({
       source: 'creative',
-      iconUrl: '/creative/ember_lance.png?v=1',
+      iconUrl: '/creative/obsidian_crescent_rend.png?v=1',
     })
-    expect(resolver.resolveCard('prism_shift')).toEqual({ source: 'procedural' })
+    expect(resolver.resolveCard('geode_cataclysm')).toEqual({ source: 'procedural' })
   })
 
   it('ignores corrupt manifests, falls back cleanly when endpoints fail, and bumps revision on reload', async () => {
@@ -203,9 +203,11 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
           return jsonResponse({
             catalog_version: 1,
             local_runtime_assets: [
-              makeValidRecord('pet', 'ferrokit', ['sprite.webp'], {
+              makeValidRecord('pet', 'earth_thach_long_02', ['sprite.webp'], {
                 payload: {
-                  local_urls: { 'sprite.webp': '/__pokiwar_assets/runtime/pet/ferrokit/sprite.webp' },
+                  local_urls: {
+                    'sprite.webp': '/__pokiwar_assets/runtime/pet/earth_thach_long_02/sprite.webp',
+                  },
                 },
               }),
             ],
@@ -230,15 +232,15 @@ describe('AssetManifestResolver 3-tier priority & fallback', () => {
     const initial = await resolver.load()
     expect(initial.sourceLabel).toBe('Procedural')
     expect(resolver.resolvePet('bad_pet').source).toBe('procedural')
-    expect(resolver.resolvePet('ferrokit').source).toBe('procedural')
+    expect(resolver.resolvePet('earth_thach_long_02').source).toBe('procedural')
 
-    // Simulate publishing ferrokit in Pet Studio and clicking "Tải lại Asset"
+    // Simulate publishing earth_thach_long_02 in Pet Studio and clicking "Tải lại Asset"
     publishCount = 1
     const refreshed = await resolver.reload()
     expect(refreshed.realPetCount).toBe(1)
-    const ferro = resolver.resolvePet('ferrokit')
-    expect(ferro.source).toBe('manifest')
-    expect(ferro.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/ferrokit/sprite.webp?v=2')
+    const krystagon = resolver.resolvePet('earth_thach_long_02')
+    expect(krystagon.source).toBe('manifest')
+    expect(krystagon.spriteUrl).toBe('/__pokiwar_assets/runtime/pet/earth_thach_long_02/sprite.webp?v=2')
   })
 })
 
@@ -267,9 +269,16 @@ it('resolves declared music and effects without requesting paths for undeclared 
   const arena = makeValidRecord('arena', 'region_1', ['audio/bgm.ogg'], {
     payload: { local_urls: { 'audio/bgm.ogg': '/media/region.ogg' } },
   })
-  const pet = makeValidRecord('pet', 'ferrokit', ['audio/hit_voice.ogg', 'audio/skill_iron_edge.ogg'], {
-    payload: { local_urls: { 'audio/skill_iron_edge.ogg': 'https://assets.example/nova.ogg' } },
-  })
+  const pet = makeValidRecord(
+    'pet',
+    'earth_thach_long_02',
+    ['audio/hit_voice.ogg', 'audio/skill_prism_geode_quake.ogg'],
+    {
+      payload: {
+        local_urls: { 'audio/skill_prism_geode_quake.ogg': 'https://assets.example/nova.ogg' },
+      },
+    },
+  )
   const effect = makeValidRecord('audio', 'match', ['match.ogg'], {
     payload: { local_urls: { 'match.ogg': '/media/match.ogg' } },
   })
@@ -290,8 +299,10 @@ it('resolves declared music and effects without requesting paths for undeclared 
   expect(resolver.resolveEffect('match')).toBe('/media/match.ogg?v=1')
   expect(resolver.resolveEffect('hit')).toBeUndefined()
   expect(resolver.resolveEffect('swap')).toBeUndefined()
-  expect(resolver.resolvePet('ferrokit').audio.hit_voice).toBeUndefined()
-  expect(resolver.resolveSkillAudio('ferrokit', 'iron_edge')).toBe('https://assets.example/nova.ogg?v=1')
+  expect(resolver.resolvePet('earth_thach_long_02').audio.hit_voice).toBeUndefined()
+  expect(resolver.resolveSkillAudio('earth_thach_long_02', 'prism_geode_quake')).toBe(
+    'https://assets.example/nova.ogg?v=1',
+  )
 })
 
 it('resolves all shared Pokiwar audio slots from publishable manifests', async () => {
@@ -318,9 +329,9 @@ it('resolves all shared Pokiwar audio slots from publishable manifests', async (
 it('loads a declared layered rig once per revision and treats missing parts or descriptor as fallback', async () => {
   const preset = createPetLayerRig('walker')
   const rig = { ...preset, layers: preset.layers.filter(({ role }) => role === 'body' || role === 'head') }
-  const complete = makeValidRecord('pet', 'pyreclaw', ['pet-rig.json', 'parts/body.png', 'parts/head.png'])
-  const incomplete = makeValidRecord('pet', 'tidelume', ['pet-rig.json', 'parts/body.png', 'sprite.webp'])
-  const legacy = makeValidRecord('pet', 'terrapup', ['sprite.webp'])
+  const complete = makeValidRecord('pet', 'fire_hac_viem_dao_01', ['pet-rig.json', 'parts/body.png', 'parts/head.png'])
+  const incomplete = makeValidRecord('pet', 'earth_thach_long_01', ['pet-rig.json', 'parts/body.png', 'sprite.webp'])
+  const legacy = makeValidRecord('pet', 'earth_thach_long_03', ['sprite.webp'])
   const fetched: string[] = []
   const resolver = new AssetManifestResolver({
     devManifestUrl: null,
@@ -333,18 +344,154 @@ it('loads a declared layered rig once per revision and treats missing parts or d
     },
   })
   await resolver.load()
-  const [first, second] = await Promise.all([resolver.resolveLayerRig('pyreclaw'), resolver.resolveLayerRig('pyreclaw')])
+  const [first, second] = await Promise.all([
+    resolver.resolveLayerRig('fire_hac_viem_dao_01'),
+    resolver.resolveLayerRig('fire_hac_viem_dao_01'),
+  ])
   expect(first?.rig).toEqual(rig)
   expect(first).toBe(second)
   expect(first?.urls.head).toBe('https://cdn.example.test/' + complete.active_r2_prefix + 'parts/head.png?v=1')
   expect(fetched.filter((url) => url.includes(complete.active_r2_prefix))).toHaveLength(1)
-  expect(await resolver.resolveLayerRig('tidelume')).toBeUndefined()
-  expect(resolver.resolvePet('tidelume').spriteUrl).toContain('sprite.webp')
-  expect(await resolver.resolveLayerRig('terrapup')).toBeUndefined()
+  expect(await resolver.resolveLayerRig('earth_thach_long_01')).toBeUndefined()
+  expect(resolver.resolvePet('earth_thach_long_01').spriteUrl).toContain('sprite.webp')
+  expect(await resolver.resolveLayerRig('earth_thach_long_03')).toBeUndefined()
   expect(fetched.some((url) => url.includes(legacy.active_r2_prefix))).toBe(false)
-  expect(resolver.resolvePet('pyreclaw').spriteUrl).toBeUndefined()
+  expect(resolver.resolvePet('fire_hac_viem_dao_01').spriteUrl).toBeUndefined()
   await resolver.reload()
-  expect((await resolver.resolveLayerRig('pyreclaw'))?.urls.head).toMatch(/v=2$/)
+  expect((await resolver.resolveLayerRig('fire_hac_viem_dao_01'))?.urls.head).toMatch(/v=2$/)
+})
+
+it('resolves vfx bundles, pet runtime metadata (facing/rig/vfx/skillVfx), and pet-bundled card art', async () => {
+  const vfxRecord = makeValidRecord(
+    'vfx',
+    'vfx_hac_viem_02_crescent_rend',
+    ['primary.webp', 'impact.png', 'board_rune.webp'],
+    {
+      payload: {
+        runtime_meta: {
+          metadata: {
+            delivery: 'crescent_rend',
+            board_style: 'crescent_brand',
+            primary_color: '#FF2A4B',
+            secondary_color: '#FF7730',
+            backdrop_tint: '#330710',
+          },
+        },
+        local_urls: {
+          'primary.webp': '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/primary.webp',
+          'impact.png': '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/impact.png',
+          'board_rune.webp': '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/board_rune.webp',
+        },
+      },
+    },
+  )
+
+  const leftFacingPet = makeValidRecord(
+    'pet',
+    'fire_hac_viem_dao_02',
+    ['sprite.webp', 'cards/obsidian_crescent_rend_art.webp'],
+    {
+      payload: {
+        runtime_meta: {
+          pet_id: 'fire_hac_viem_dao_02',
+          native_facing: 'left',
+          motion_rig: 'grounded_agile',
+          vfx_profile: 'vfx_hac_viem_02_crescent_rend',
+          skill_vfx: {
+            hac_viem_rage_02: 'vfx_hac_viem_02_crescent_rend',
+            obsidian_crescent_rend: 'vfx_hac_viem_02_crescent_rend',
+          },
+        },
+        local_urls: {
+          'sprite.webp': '/__pokiwar_assets/runtime/pet/fire_hac_viem_dao_02/sprite.webp',
+          'cards/obsidian_crescent_rend_art.webp':
+            '/__pokiwar_assets/runtime/pet/fire_hac_viem_dao_02/cards/obsidian_crescent_rend_art.webp',
+        },
+      },
+    },
+  )
+
+  const blueprintPet = makeValidRecord(
+    'pet',
+    'earth_thach_long_03',
+    ['sprite.png', 'cards/geode_cataclysm_art.png'],
+    {
+      payload: {
+        blueprint: {
+          pet: { id: 'earth_thach_long_03', design_axes: { motion_rig: 'grounded_heavy' } },
+          rendering: { native_facing: 'right' },
+          choreography: { normal_attack: { impact_vfx: 'vfx_thach_long_03_geode_cataclysm' } },
+          skill_cards: [{ id: 'geode_cataclysm', vfx_key: 'vfx_thach_long_03_geode_cataclysm' }],
+        },
+      },
+    },
+  )
+
+  const standaloneCard = makeValidRecord('ui', 'obsidian_crescent_rend', ['card.webp'])
+
+  const resolver = new AssetManifestResolver({
+    devManifestUrl: null,
+    catalogManifestUrl: '/catalog',
+    r2PublicBaseUrl: 'https://cdn.example.test',
+    fetchImpl: async () =>
+      jsonResponse({
+        catalog_version: 12,
+        assets: [vfxRecord, leftFacingPet, blueprintPet, standaloneCard],
+      }),
+  })
+  await resolver.load()
+
+  const vfx = resolver.resolveVfx('vfx_hac_viem_02_crescent_rend')
+  expect(vfx.source).toBe('manifest')
+  expect(vfx.primaryUrl).toBe(
+    '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/primary.webp?v=1',
+  )
+  expect(vfx.impactUrl).toBe(
+    '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/impact.png?v=1',
+  )
+  expect(vfx.boardRuneUrl).toBe(
+    '/__pokiwar_assets/runtime/vfx/vfx_hac_viem_02_crescent_rend/board_rune.webp?v=1',
+  )
+  expect(vfx.metadata).toEqual({
+    delivery: 'crescent_rend',
+    board_style: 'crescent_brand',
+    primary_color: '#FF2A4B',
+    secondary_color: '#FF7730',
+    backdrop_tint: '#330710',
+  })
+  expect(resolver.resolveVfx('unknown_vfx')).toEqual({
+    source: 'procedural',
+    vfxKey: 'unknown_vfx',
+    metadata: {},
+  })
+
+  const firePet = resolver.resolvePet('fire_hac_viem_dao_02')
+  expect(firePet.nativeFacing).toBe('left')
+  expect(firePet.motionRig).toBe('grounded_agile')
+  expect(firePet.vfxProfile).toBe('vfx_hac_viem_02_crescent_rend')
+  expect(firePet.skillVfx).toEqual({
+    hac_viem_rage_02: 'vfx_hac_viem_02_crescent_rend',
+    obsidian_crescent_rend: 'vfx_hac_viem_02_crescent_rend',
+  })
+
+  const earthPet = resolver.resolvePet('earth_thach_long_03')
+  expect(earthPet.nativeFacing).toBe('right')
+  expect(earthPet.motionRig).toBe('grounded_heavy')
+  expect(earthPet.vfxProfile).toBe('vfx_thach_long_03_geode_cataclysm')
+  expect(earthPet.skillVfx).toEqual({ geode_cataclysm: 'vfx_thach_long_03_geode_cataclysm' })
+
+  // Default nativeFacing is 'right' for unknown pets
+  expect(resolver.resolvePet('unknown_pet').nativeFacing).toBe('right')
+
+  // Standalone UI card wins over pet-bundled art; pet-bundled cards/*_art.(webp|png) resolves when no UI bundle exists
+  expect(resolver.resolveCard('obsidian_crescent_rend', 'fire_hac_viem_dao_02').iconUrl).toBe(
+    `https://cdn.example.test/${standaloneCard.active_r2_prefix}card.webp?v=1`,
+  )
+  expect(resolver.resolveCard('geode_cataclysm', 'earth_thach_long_03')).toEqual({
+    source: 'manifest',
+    version: blueprintPet.active_version,
+    iconUrl: `https://cdn.example.test/${blueprintPet.active_r2_prefix}cards/geode_cataclysm_art.png?v=1`,
+  })
 })
 
 it('counts usable roster sprites once, ignoring unrelated records, aliases and portraits alone', async () => {
@@ -354,7 +501,7 @@ it('counts usable roster sprites once, ignoring unrelated records, aliases and p
       local_runtime_assets: [
         makeValidRecord('pet', 'fire_test', ['sprite.webp', 'cards/slash_art.webp'], {
           payload: {
-            pet_id: 'solpyreon',
+            pet_id: 'fire_hac_viem_dao_03',
             runtime_meta: { native_facing: 'left', name: 'Champion' },
             local_urls: { 'cards/slash_art.webp': '/cards/skill.webp' },
           },
@@ -362,18 +509,18 @@ it('counts usable roster sprites once, ignoring unrelated records, aliases and p
         makeValidRecord('pet', 'unrelated', ['sprite.webp']),
       ],
       creative_assets: { pets: {
-        solpyreon: { spriteUrl: '/old.webp' },
-        tidelume: { spriteUrl: '/water.webp', facing: 'left' },
-        ferrokit: { portraitUrl: '/icon.webp' },
+        fire_hac_viem_dao_03: { spriteUrl: '/old.webp' },
+        water_tidal_spirit_01: { spriteUrl: '/water.webp', facing: 'left' },
+        metal_aegis_knight_01: { portraitUrl: '/icon.webp' },
       } },
     }),
   })
   const summary = await resolver.load()
   expect(summary.realPetCount).toBe(2)
-  expect(resolver.resolvePet('solpyreon')).toMatchObject({
+  expect(resolver.resolvePet('fire_hac_viem_dao_03')).toMatchObject({
     source: 'manifest', facing: 'left', displayName: 'Champion', skillArt: '/cards/skill.webp?v=1',
   })
-  expect(resolver.resolvePet('tidelume')).toMatchObject({ source: 'creative', facing: 'left' })
+  expect(resolver.resolvePet('water_tidal_spirit_01')).toMatchObject({ source: 'creative', facing: 'left' })
 })
 
 it('reads the tint and rune from the linked VFX manifest and rejects invalid colors', async () => {

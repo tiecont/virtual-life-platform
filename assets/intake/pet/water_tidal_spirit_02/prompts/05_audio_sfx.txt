@@ -1,0 +1,7 @@
+=== 05_audio_sfx.txt for Suiryu (water_tidal_spirit_02) ===
+Element fallback: water | Material timbre: water_liquid (swirling tidal vortex, razor water-blade whip, deep ocean swell) | Rig: grounded_agile
+4A. attack_normal.wav (0.4s-0.8s): Swift hydro-fin slash with crisp pressurized water spray, -14 LUFS target.
+4B. skill_suiryu_maelstrom_veil.wav (1.0s-1.8s): Swirling maelstrom surge + high-velocity water-veil strike + shimmering tidal barrier chime.
+4C. hit_voice.wav (0.25s-0.5s): Crisp splash-impact recoil sound.
+4D. faint.wav (0.6s-1.2s): Descending vortex water dissipate cue.
+4E. victory.wav (0.7s-1.3s): Swift triumphant ocean-chime flourish.

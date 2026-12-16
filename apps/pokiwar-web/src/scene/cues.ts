@@ -170,12 +170,18 @@ export class Cues {
       }
       case 'match_ended': {
         this.cardCutIn.hide?.()
-        const victoryClip = event.winner && (
-          this.assetResolver?.resolvePet(this.arena.rigs[event.winner].spec.id).audio.victory ??
-          (event.winner === 'player' ? this.assetResolver?.resolveSharedAudio('sfx_evolve_win') : undefined)
-        )
-        if (victoryClip) void this.audio.playClipOrCue(victoryClip, 'card', t)
+        this.arena.setDramaticBackdrop(null, 0)
+        this.arena.pieces.alpha = 1
         this.hud.update(event)
+        if (event.winner) {
+          const winnerRig = this.arena.rigs[event.winner]
+          const victoryClip =
+            this.assetResolver?.resolvePet(winnerRig.spec.id).audio.victory ??
+            (event.winner === 'player' ? this.assetResolver?.resolveSharedAudio('sfx_evolve_win') : undefined)
+          if (victoryClip) void this.audio.playClipOrCue(victoryClip, 'card', t)
+          await animate(p.ms(380), (q) => winnerRig.applyPose('victory', q))
+          winnerRig.resetAfterTurn()
+        }
         return
       }
       case 'turn_started':
@@ -423,6 +429,10 @@ export class Cues {
     this.attackKind = event.action_kind
     this.attackElement = event.element ?? rig.spec.element
     this.charged = event.action_kind === 'rage_skill' || event.action_kind === 'card_cast'
+    if (this.charged) {
+      this.arena.pieces.alpha = 0.08
+      this.arena.setDramaticBackdrop(elementHue[this.attackElement], 0.75)
+    }
     const artwork = this.assetResolver?.resolvePet(rig.spec.id,attackCadence(rig.spec,event.action_kind).effect)
     const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork,onset)
     this.tail = tail
@@ -531,6 +541,7 @@ export class Cues {
             const elapsed = q * vfx
             if (elapsed >= shaderDuration) release()
             const flare = Math.max(0, 1 - elapsed / Math.max(1, impact.hit_flash_ms))
+            targetRig.setHitFlash(flare)
             if (!burst && !emitter?.data.wingL && !emitter?.data.offhand) drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
             else {
               flash.clear()
@@ -558,6 +569,7 @@ export class Cues {
           const kick = (1 - (1 - Math.min(1, q * 5.5)) ** 3) * (1 - smooth((q - .19) / .67))
           const settle = Math.sin(Math.PI * Math.max(0, (q - .5) * 2)) * .12
           const shake = Math.sin(q * 15) * amplitude * (1 - q) ** 3
+          this.arena.shake(amplitude, q)
           this.arena.world.x = recoil * shake * (floorHit ? .22 : .83)
           this.arena.world.y = (floorHit ? .83 : .18) * shake
           target.y = PET_Y - (floorHit ? (charged ? 24 : 11) * kick : 0)
@@ -613,7 +625,11 @@ export class Cues {
       }
     } finally {
       this.tail = undefined
+      this.arena.shake(0, 1)
       this.arena.world.x = this.arena.world.y = 0
+      this.arena.rigs[event.target].setHitFlash(0)
+      this.arena.setDramaticBackdrop(null, 0)
+      this.arena.pieces.alpha = 1
       slip?.destroy()
       veil.destroy()
       burst?.destroy()

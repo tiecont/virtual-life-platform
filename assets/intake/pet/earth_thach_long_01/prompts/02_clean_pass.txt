@@ -1,0 +1,5 @@
+Clean production sprite pass based strictly on the attached concept art.
+Preserve 100% of the creature's exact design, pose, composition geometry, face/core, two-tone cel/vector color blocking, colored ink lineart, ribbons, horns, and filigree.
+Keep clean crisp edges on a flat pure white (#FFFFFF) background with zero cast floor shadow or floating dust.
+Do not redesign or alter proportions.
+Negative constraints: no 3D render, no Blender, no Unreal Engine, no plastic/clay texture, no photorealism, no Western comic grit or rusty metal scratches, no painterly oil brushstrokes, no floor, no cast shadow, no skill-buff hexagonal shield overlay, no text, no UI border, no cropped limbs/weapons, NO WINGS, no feathered wings, no insect wings, no energy wings, no giant galaxy halo ring behind back, no excessive visual clutter.

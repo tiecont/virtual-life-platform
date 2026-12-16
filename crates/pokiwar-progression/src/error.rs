@@ -41,6 +41,33 @@ pub enum ProgressionError {
         required_level: u8,
     },
     InvalidOrbTier(u8),
+    InvalidBatchCount(u8),
+    CardNotFound(String),
+    CardNotOwned(String),
+    CardAlreadyMaxLevel {
+        card_id: String,
+        max_level: u8,
+    },
+    InvalidSquad {
+        mode: String,
+        reason: String,
+    },
+    QuestNotFound(String),
+    QuestNotCompleted {
+        quest_id: String,
+        progress: u64,
+        target: u64,
+    },
+    QuestAlreadyClaimed(String),
+    WorldBossAttemptsExhausted {
+        max_attempts: u32,
+    },
+    WorldBossMilestoneNotFound(u32),
+    WorldBossMilestoneNotReached {
+        threshold: u32,
+        total_damage: u64,
+    },
+    WorldBossMilestoneAlreadyClaimed(u32),
 }
 
 impl fmt::Display for ProgressionError {
@@ -67,7 +94,7 @@ impl fmt::Display for ProgressionError {
             Self::PetNotOwned(pet_id) => write!(f, "pet is not owned: {pet_id}"),
             Self::PetAlreadyOwned(pet_id) => write!(f, "target pet is already owned: {pet_id}"),
             Self::StarterMustBeBasic { pet_id } => {
-                write!(f, "starter pet '{pet_id}' must be a first-form common pet")
+                write!(f, "starter pet '{pet_id}' must be basic tier")
             }
             Self::InvalidLevel {
                 pet_id,
@@ -100,6 +127,48 @@ impl fmt::Display for ProgressionError {
                 "pet '{pet_id}' requires level {required_level} to evolve (current {current_level})"
             ),
             Self::InvalidOrbTier(tier) => write!(f, "invalid capture orb tier: {tier}"),
+            Self::InvalidBatchCount(count) => {
+                write!(f, "invalid batch count {count} (expected 1..=10)")
+            }
+            Self::CardNotFound(card_id) => write!(f, "unknown card: {card_id}"),
+            Self::CardNotOwned(card_id) => write!(f, "card is not owned: {card_id}"),
+            Self::CardAlreadyMaxLevel { card_id, max_level } => {
+                write!(f, "card '{card_id}' is already at max level {max_level}")
+            }
+            Self::InvalidSquad { mode, reason } => {
+                write!(f, "invalid {mode} squad: {reason}")
+            }
+            Self::QuestNotFound(quest_id) => write!(f, "unknown quest: {quest_id}"),
+            Self::QuestNotCompleted {
+                quest_id,
+                progress,
+                target,
+            } => write!(
+                f,
+                "quest '{quest_id}' is not completed yet ({progress}/{target})"
+            ),
+            Self::QuestAlreadyClaimed(quest_id) => {
+                write!(f, "quest '{quest_id}' reward has already been claimed")
+            }
+            Self::WorldBossAttemptsExhausted { max_attempts } => {
+                write!(
+                    f,
+                    "daily world boss attempts exhausted ({max_attempts}/{max_attempts})"
+                )
+            }
+            Self::WorldBossMilestoneNotFound(threshold) => {
+                write!(f, "unknown world boss milestone threshold: {threshold}")
+            }
+            Self::WorldBossMilestoneNotReached {
+                threshold,
+                total_damage,
+            } => write!(
+                f,
+                "world boss damage milestone {threshold} not reached ({total_damage}/{threshold})"
+            ),
+            Self::WorldBossMilestoneAlreadyClaimed(threshold) => {
+                write!(f, "world boss milestone {threshold} already claimed")
+            }
         }
     }
 }

@@ -1,0 +1,213 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "boss_r2_hyorin",
+    "name": "Glacivern",
+    "element": "water",
+    "tier": "S",
+    "progression_type": "fixed_legendary",
+    "design_axes": {
+      "element": "water",
+      "tier": "S",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cáo sao băng trắng xanh bốn chân, tai dài phát sáng cổ ngữ sao, bờm băng tinh thể nhiều lớp, đuôi xòe sao chổi và quỹ đạo sao xanh quanh thân."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.98,
+    "acquisition": {
+      "methods": [
+        "region_boss_encounter",
+        "guardian_trial"
+      ],
+      "album_hint": "Chạm trán và chinh phục Boss Vùng tại Chiến Dịch Pokiwar."
+    },
+    "evolution": null,
+    "fixed_upgrade": {
+      "max_stars": 5,
+      "breakthrough_levels": [
+        25,
+        45,
+        65
+      ],
+      "aura_vfx_by_star": {
+        "3": "vfx_boss_glacivern_frost_nova",
+        "5": "vfx_boss_glacivern_frost_nova"
+      }
+    },
+    "base_stats": {
+      "hp": 1680,
+      "atk": 78,
+      "def": 49,
+      "speed": 112,
+      "max_shield": 540,
+      "crit_rate": 0.18
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/boss_r2_hyorin/concept_raw.jpg",
+      "sha256": "0ce801b3fff1ae8afea19451d77d4c0c8dedf94a24e4e1b8c1588625ff531cb9",
+      "updated_at": "2026-12-15T16:40:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/boss_r2_hyorin/core_body_raw.png",
+      "sha256": "4ecbf0c9af710a3ddcc959e631338c2e8e8e0c38bbad9b127ed23a9b2a287721",
+      "updated_at": "2026-12-15T16:40:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/boss_r2_hyorin/back_aura_raw.png",
+        "sha256": "83d8207722284b8f20b95dc37d1f27cf66061ce210de53b2d4b519f122547981",
+        "updated_at": "2026-12-15T16:40:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 14
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/boss_r2_hyorin/rig/acbf83d4ba8c0c387d37b85c0391fa5a4bcb841b67c5e16ac87ae958ce88af1d/pet-rig.json",
+        "sha256": "acbf83d4ba8c0c387d37b85c0391fa5a4bcb841b67c5e16ac87ae958ce88af1d"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/boss_r2_hyorin/rig/d490a0bc6b0f973315cc2ca8ca43ea27f42257b1af5ce754f1c5554f7ab52c6d/parts/back_aura.png",
+          "sha256": "d490a0bc6b0f973315cc2ca8ca43ea27f42257b1af5ce754f1c5554f7ab52c6d"
+        },
+        "tail": {
+          "r2_key": "intake/pet/boss_r2_hyorin/rig/5cb6d8b96ee2f39b5f8799a178d20a512722d0eb2c4544e06f161934bd3bcb45/parts/tail.png",
+          "sha256": "5cb6d8b96ee2f39b5f8799a178d20a512722d0eb2c4544e06f161934bd3bcb45"
+        },
+        "body": {
+          "r2_key": "intake/pet/boss_r2_hyorin/rig/af95590ee4e57d30c1002b738bc9e787a09f6355805d8f750d954916d454fd0c/parts/body.png",
+          "sha256": "af95590ee4e57d30c1002b738bc9e787a09f6355805d8f750d954916d454fd0c"
+        },
+        "head": {
+          "r2_key": "intake/pet/boss_r2_hyorin/rig/f69f63abd6e22dcaf2c7b8423aea03cf1e256cb103df374031cdf9d95687b7f3/parts/head.png",
+          "sha256": "f69f63abd6e22dcaf2c7b8423aea03cf1e256cb103df374031cdf9d95687b7f3"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/boss_r2_hyorin/rig/49d935277fa80078197404621d35ad4ba1807423c8d22012cad6c83baacea4d4/parts/eyes_closed.png",
+          "sha256": "49d935277fa80078197404621d35ad4ba1807423c8d22012cad6c83baacea4d4"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/boss_r2_hyorin/rig/dd8397078e547c2b759ca8807702e20367af141b9e1ec489cabe05052c4508b9/parts/front_fx.png",
+          "sha256": "dd8397078e547c2b759ca8807702e20367af141b9e1ec489cabe05052c4508b9"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_boss_glacivern_frost_nova"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_boss_glacivern_frost_nova",
+      "hit_stop_ms": 85,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7DD3FC",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "glacivern_zero_horizon",
+      "name": "Tuyệt Đối Băng Vực",
+      "type": "active_card",
+      "rarity": "S",
+      "card_art": {
+        "r2_key": "intake/pet/boss_r2_hyorin/cards/glacivern_zero_horizon_art.png",
+        "sha256": "3affdcab896cfd18f512287b1949673c3174f3c209cdfb74e1f229a811eb21e7",
+        "updated_at": "2026-12-15T16:40:00Z"
+      },
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Boss Glacivern: bùng nổ bão băng tinh thể và hồi phục 120‰ Khiên mỗi lượt trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 680
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "mana",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_boss_glacivern_frost_nova",
+          "duration_ms": 380
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.42",
+          "vfx": "vfx_boss_glacivern_frost_nova",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_boss_glacivern_frost_nova",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-2501331b",
+    "last_published_r2_prefix": "bundles/pet/boss_r2_hyorin/v1.0.0-2501331b/",
+    "last_published_at": "2026-12-15T16:46:10.594Z"
+  }
+}

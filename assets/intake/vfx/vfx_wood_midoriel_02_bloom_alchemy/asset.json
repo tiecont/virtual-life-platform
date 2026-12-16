@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Luyện Kim Hoa Trận — Bloom Alchemy VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "living_flora",
+    "delivery": "bloom_alchemy",
+    "board_style": "emerald_seal",
+    "primary_color": "#45DF8F",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_midoriel_02_bloom_alchemy/primary.png",
+      "sha256": "41cef2f9fad509a7927dbf49969bb79e49b7fa9d87262980a740d9223d3a5413",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_midoriel_02_bloom_alchemy/impact.png",
+      "sha256": "1fbad104188a119421fd96d2570eebcde5ed37e1529ea3397bac718155a6a613",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_midoriel_02_bloom_alchemy/board_rune.png",
+      "sha256": "bd51747a935f0e7560a10feff6ed1da6ac36730ec521db080570cfc6c08be749",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-93c140af",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_midoriel_02_bloom_alchemy/v1.0.0-93c140af/",
+    "last_published_at": "2026-12-16T04:16:50.214Z"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thiên Lôi Ma Trận — Thunder Matrix VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "thunder_matrix",
+    "board_style": "steel_seal",
+    "primary_color": "#5CC8FF",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_thoraxis_03_thunder_matrix/primary.png",
+      "sha256": "e5b83a897cb4e2023b08737e00be19ff94eb404d61a06ee246c38dbb9193d591",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_thoraxis_03_thunder_matrix/impact.png",
+      "sha256": "282ca25d0a42f6603240693a3182360e54b50d86762c2054e4a932c235550516",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_thoraxis_03_thunder_matrix/board_rune.png",
+      "sha256": "a3e198e4a306efe5d9b376a50731f4787f961a26c6daeb6cc3b1866f1aed448f",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-65df29d3",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_thoraxis_03_thunder_matrix/v1.0.0-65df29d3/",
+    "last_published_at": "2026-12-16T04:16:26.240Z"
+  }
+}

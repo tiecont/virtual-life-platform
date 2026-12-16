@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Liên Hoàn Hỏa Quyền — Crimson Combo VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "blazing_plasma",
+    "delivery": "crimson_combo",
+    "board_style": "ember_seal",
+    "primary_color": "#FF4838",
+    "secondary_color": "#FFC83D",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_gouken_02_crimson_combo/primary.png",
+      "sha256": "dc3803720404f95baea67830ec82c62f0872b5222cb37df0a795dd1e24c2a9af",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_gouken_02_crimson_combo/impact.png",
+      "sha256": "a22e573a39f1c069916cd51ab497ccc0467e9b7f645f9f1f920e6fd130bdc165",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_gouken_02_crimson_combo/board_rune.png",
+      "sha256": "cb0341d9a24dd74216f0acfa7fec27ea2b6c61a2f173a19cbbc0aafb0a2f5462",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-e48ff6e2",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_gouken_02_crimson_combo/v1.0.0-e48ff6e2/",
+    "last_published_at": "2026-12-16T04:18:44.736Z"
+  }
+}

@@ -188,7 +188,8 @@ export class Hud {
     const opponentName = this.arena.name('opponent', this.pet('opponent')?.stats.name ?? 'Đối thủ')
     this.turn(side === 'player' ? 'Đến lượt bạn' : `${opponentName} đang đi`)
     this.root.dataset.actor = side
-    this.root.querySelector('[data-round]')!.textContent = String(number)
+    const roundEl = this.root.querySelector<HTMLElement>('[data-round]')
+    if (roundEl) roundEl.textContent = String(number)
   }
 
   update(event: BattleEvent) {

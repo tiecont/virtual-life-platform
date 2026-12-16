@@ -1,0 +1,30 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thung Lũng Huyền Tinh — Crystal Valley Arena",
+  "metadata": {
+    "arena_id": "region_2",
+    "region_id": "region_2",
+    "mood": "battle",
+    "backdrop_tint": "#0B0A18"
+  },
+  "files": [
+    {
+      "r2_key": "intake/arena/region_2/backdrop.png",
+      "sha256": "0cf589936ca4e9d2112bf2abbe74cb27e5b16843615762830b82e6ae4c35ef9c",
+      "runtime_path": "backdrop.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "arena",
+    "current_bundle_version": "v1.0.0-b7167a8a",
+    "last_published_r2_prefix": "bundles/arena/region_2/v1.0.0-b7167a8a/",
+    "last_published_at": "2026-12-15T16:45:48.499Z"
+  }
+}
