@@ -2,7 +2,7 @@
 // Requires loopback Admin dev and Vite. Never bootstrap an operator in a live DB.
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import { Pool } from 'pg';
 import { createRequire } from 'node:module';
@@ -25,7 +25,17 @@ async function test() {
   const api = Fastify();
   const browser = await chromium.launch({
     headless: true,
-    args: ['--enable-unsafe-swiftshader', '--mute-audio'],
+    args: process.argv.includes('--vulkan')
+      ? [
+          '--use-gl=angle',
+          '--use-angle=vulkan',
+          '--enable-features=Vulkan',
+          '--disable-vulkan-surface',
+          '--enable-gpu',
+          '--disable-gpu-compositing',
+          '--mute-audio',
+        ]
+      : ['--enable-unsafe-swiftshader', '--mute-audio'],
   });
   try {
     const now = Date.now();
@@ -41,13 +51,33 @@ async function test() {
       assert(req.headers.cookie === cookie);
       return op.session(token);
     });
-    registerStudio(
-      api,
-      db,
-      op,
-      new UniversalAssetReleaseService(new PostgresAssetReleaseStore(db), capabilities),
-      'city_operator',
-    );
+    const service = new UniversalAssetReleaseService(new PostgresAssetReleaseStore(db), capabilities);
+    const candidates = process.argv
+      .filter((arg) => arg.startsWith('--candidate='))
+      .map((arg) => arg.split('=')[1]);
+    if (candidates.length) {
+      assert.equal(process.env.POKIWAR_MEDIA_CACHE, resolve('assets/runtime'));
+      const manifests = await Promise.all(
+        candidates.map(async (id) => {
+          assert(/^[a-z0-9_-]+$/.test(id));
+          const m = JSON.parse(await readFile('assets/runtime/pet/' + id + '/manifest.json', 'utf8'));
+          assert.equal(m.asset_key, id);
+          assert(
+            m.asset_type === 'pet' &&
+              m.qa_report.validated &&
+              m.qa_report.sim_matches >= 20 &&
+              m.qa_report.sim_crashes === 0,
+          );
+          return m;
+        }),
+      );
+      await service.executeRelease({
+        items: manifests.map(({ asset_type, asset_key, version }) => ({ asset_type, asset_key, version })),
+        manifests,
+        actor: 'local-preview-test',
+      });
+    }
+    registerStudio(api, db, op, service, 'city_operator');
     await api.listen({ host: '127.0.0.1', port: 4300 });
     const route = '/api/admin/pokiwar';
     assert.equal((await api.inject({ url: route })).statusCode, 401);
@@ -65,6 +95,14 @@ async function test() {
     const broken = structuredClone(body);
     broken.catalog.pets_file.pets = [];
     assert.equal((await change({ action: 'draft', expected, body: broken })).statusCode, 422);
+    assert.equal(
+      (await change({ action: 'draft', expected, body, validateOnly: true })).json().validated,
+      true,
+    );
+    assert.equal(
+      (await change({ action: 'draft', expected, body: broken, validateOnly: true })).statusCode,
+      422,
+    );
     const draft = (await change({ action: 'draft', expected, body })).json();
     assert(draft.revision);
     assert.equal((await published()).revision, expected);
@@ -92,8 +130,8 @@ async function test() {
     });
     const start = Date.now();
     const urlAdmin = 'http://127.0.0.1:3400/admin/pokiwar';
-    await page.goto(urlAdmin);
     try {
+      await page.goto(urlAdmin);
       const replay = page.getByRole('button', { name: 'Phát lại' });
       const waitReady = async () => {
         await replay.waitFor({ timeout: 25000 });
@@ -105,11 +143,83 @@ async function test() {
       };
       await waitReady();
       console.log('initial ready ms', Date.now() - start);
+      const navStart = Date.now();
+      await page.reload();
+      await waitReady();
+      console.log('warm ready ms', Date.now() - navStart);
       await page.screenshot({ path: 'artifacts/studio-check.png' });
+      await page.keyboard.press('Control+k');
+      await page.getByRole('dialog').waitFor();
+      await page.keyboard.press('Escape');
+      const search = page.getByRole('searchbox', { name: 'Tìm Pet' });
+      const paintTime = async (control: typeof search, value: string) =>
+        control.evaluate(async (element, value) => {
+          const input = element as HTMLInputElement;
+          const start = performance.now();
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          await new Promise<void>((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+          );
+          return Math.round(performance.now() - start);
+        }, value);
+      console.log('search to second RAF ms', await paintTime(search, 'Tidecrest'));
+      assert.equal(await page.getByRole('button', { name: /Tidecrest/ }).count(), 1);
+      await search.clear();
+      const idle = page.getByRole('spinbutton', { name: 'Nhịp chờ' });
+      const initIdle = await idle.inputValue();
+      await page.getByLabel('Tự lưu').uncheck();
+      console.log('idle input to second RAF ms', await paintTime(idle, '1.26'));
+      await waitReady();
+      await page.keyboard.press('Control+z');
+      assert.equal(await idle.inputValue(), initIdle);
+      await page.keyboard.press('Control+Shift+z');
+      assert.equal(await idle.inputValue(), '1.26');
+      await page.getByRole('button', { name: 'Hoàn tác' }).click();
+      await page.getByLabel('Tự lưu').check();
+      await page.getByRole('button', { name: 'Chạm', exact: false }).first().click();
+      await page.getByRole('button', { name: 'Dáng chờ' }).click();
+      for (const width of [1280, 390]) {
+        await page.setViewportSize({ width, height: 840 });
+        await page.screenshot({ path: 'artifacts/studio-' + width + '.png', fullPage: true });
+        assert(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          'overflow at ' + width,
+        );
+      }
+      await page.setViewportSize({ width: 1570, height: 1060 });
+      const rate = page.getByLabel('Tốc độ xem');
+      await rate.selectOption('0.5');
+      await replay.click();
+      const scrub = page.getByRole('slider', { name: 'Tua tư thế' });
+      await page.waitForFunction(
+        () => Number(document.querySelector<HTMLInputElement>('[aria-label="Tua tư thế"]')?.value) > 0,
+      );
+      await page.getByRole('button', { name: 'Tạm dừng' }).click();
+      await page.getByRole('button', { name: 'Tiếp tục' }).waitFor();
+      await page.getByRole('button', { name: 'Bước một khung' }).click();
+      assert(Number(await scrub.inputValue()) > 0);
+      await page.getByRole('button', { name: 'Tiếp tục' }).click();
+      await waitReady();
+      await rate.selectOption('2');
+      console.log('PASS quick navigation, filter, undo/redo, scrub, responsive widths');
       const rest = workspace.assets
         .filter((a) => a.type === 'pet' && ![body.defaults.player, body.defaults.opponent].includes(a.key))
         .map((a) => a.key);
-      for (const id of [body.defaults.opponent, ...rest, body.defaults.player]) {
+      console.log(
+        'Renderer',
+        await page
+          .frameLocator('iframe')
+          .locator('canvas')
+          .evaluate((c: HTMLCanvasElement) => {
+            const gl = c.getContext('webgl2');
+            const ext = gl?.getExtension('WEBGL_debug_renderer_info');
+            return ext && gl?.getParameter(ext.UNMASKED_RENDERER_WEBGL);
+          }),
+      );
+      for (const id of candidates.length
+        ? candidates
+        : [body.defaults.opponent, ...rest, body.defaults.player]) {
         const pet = body.catalog.pets_file.pets.find((p) => p.id === id);
         const begin = Date.now();
         await page
@@ -128,16 +238,33 @@ async function test() {
         const scene = page.frameLocator('iframe').locator('#app');
         assert.equal(await scene.getAttribute('data-pet'), id);
         assert.equal(await scene.getAttribute('data-target'), target.id);
+        if (candidates.length) {
+          await page.getByText('Chuyển động gốc', { exact: true }).waitFor({ timeout: 3000 });
+          const canvas = page.frameLocator('iframe').locator('canvas');
+          await canvas.screenshot({ path: 'artifacts/' + id + '-rest.png' });
+          await page.getByRole('button', { name: 'Chạm', exact: false }).first().click();
+          await canvas.screenshot({ path: 'artifacts/' + id + '-contact.png' });
+          await page.getByRole('button', { name: 'Dáng chờ' }).click();
+        }
         for (const label of pet.tier === 'basic'
-          ? ['Đánh thường', 'Nộ']
+          ? ['Đánh thường', 'Chiêu hệ', 'Nộ']
           : ['Đánh thường', 'Ultimate', 'Thử lượt ngọc']) {
           const mark = Date.now();
           await page.getByRole('button', { name: label, exact: true }).click();
           await waitReady();
           assert((await page.getByText(/Chuyển động gốc/).count()) > 0);
+          assert(await page.locator('[data-hash]').getAttribute('data-hash'));
+          console.log('wasm', await page.locator('[data-hash]').innerText());
+          if (label === 'Ultimate') await page.screenshot({ path: 'artifacts/studio-' + pet.id + '.png' });
           console.log('playback ms', label, Date.now() - mark);
         }
       }
+      console.log(
+        'Pet scene ms',
+        await page.evaluate(() =>
+          performance.getEntriesByName('studio-pet-ready').map((x) => Math.round(x.duration)),
+        ),
+      );
       await page.getByRole('button', { name: 'Timing', exact: true }).click();
       await page.getByRole('spinbutton', { name: 'fall ms', exact: true }).fill('231');
       await page.getByRole('button', { name: 'Lưu nháp', exact: true }).click();
@@ -146,7 +273,79 @@ async function test() {
         (await published()).body.timing.board_refill.fall_ms,
         workspace.body.timing.board_refill.fall_ms,
       );
-      console.log('PASS Admin playback + saved draft');
+      await page.getByRole('spinbutton', { name: 'fall ms', exact: true }).fill('253');
+      await page.getByText(/Đã tự lưu v/).waitFor({ timeout: 12000 });
+      await page.getByRole('button', { name: 'Lịch sử', exact: true }).click();
+      await page
+        .getByText(/231|253/)
+        .first()
+        .waitFor();
+      await page.getByRole('button', { name: 'Xem bản live' }).click();
+      await waitReady();
+      await page.getByRole('button', { name: 'Về bản nháp' }).click();
+      await waitReady();
+      console.log('PASS Admin playback + saved draft, autosave, diff, compare');
+      if (process.argv.includes('--portal')) {
+        const home = new URL('/admin', urlAdmin).href;
+        for (const path of ['', '/assets', '/pet-studio', '/assets/flow-library']) {
+          const t0 = Date.now();
+          if (path === '/assets/flow-library') await page.goto(home + path);
+          else {
+            await page.keyboard.press('Control+k');
+            const menu = page.getByRole('dialog');
+            await menu
+              .getByRole('searchbox')
+              .fill(
+                path === '/pet-studio'
+                  ? 'Pet Studio'
+                  : path === '/assets'
+                    ? 'Universal Assets'
+                    : 'Control Tower',
+              );
+            await page.keyboard.press('Enter');
+            await page.waitForURL(home + path);
+          }
+          if (!path) await page.getByText('City at a glance').waitFor();
+          if (path === '/assets') {
+            await page.getByRole('searchbox', { name: 'Tìm tài nguyên' }).fill(body.board);
+            await page.getByRole('row').filter({ hasText: body.board }).first().waitFor();
+          }
+          if (path === '/pet-studio') {
+            const selector = page.locator('#pokiwar-catalog-pet');
+            await selector
+              .locator('option[value="' + body.defaults.player + '"]')
+              .waitFor({ state: 'attached' });
+            await selector.selectOption(body.defaults.player);
+            await page.getByRole('tab', { name: /Blueprint/i }).click();
+            await page.getByRole('link', { name: 'Xem chuyển động và chỉnh hiệu ứng' }).waitFor();
+            await page.getByRole('region', { name: 'Chuyển động Blender' }).waitFor();
+            await page.getByRole('heading', { name: /Biên Tập Blueprint/ }).waitFor();
+          }
+          if (path === '/assets/flow-library') {
+            await page.getByRole('group', { name: 'Chọn ảnh hàng loạt' }).waitFor();
+            await page
+              .locator('[role="status"][aria-busy="false"]')
+              .filter({ hasText: /\d+\/\d+ ảnh/ })
+              .waitFor();
+            const select = page.getByRole('button', { name: /Chọn ảnh chưa đồng bộ/ });
+            if (await select.isEnabled()) {
+              await select.click();
+              await page.getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
+              assert(await page.getByRole('button', { name: 'Bỏ chọn', exact: true }).isDisabled());
+              console.log('PASS Flow selection + deselection');
+            }
+          }
+          console.log('portal ms', path || 'overview', Date.now() - t0);
+          const tag = 'artifacts/admin' + path.replaceAll('/', '-');
+          await page.screenshot({ path: tag + '.png' });
+          await page.setViewportSize({ width: 390, height: 840 });
+          await page.screenshot({ path: tag + '-mobile.png' });
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+          assert(overflow <= 1, path + ' mobile overflow ' + overflow);
+          console.log('portal overflow', path, overflow);
+          await page.setViewportSize({ width: 1570, height: 1060 });
+        }
+      }
       await page.goto('http://127.0.0.1:5179');
       await page.locator('.canvas canvas').waitFor();
       await page.locator('.opening').waitFor({ state: 'detached' });

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import '@aetheria/ui/tokens.css';
 import '@aetheria/ui/components.css';
 import './styles.css';
+import './workspace.css';
 import AdminShell from '../../features/operations/modules/shell/presentation/admin-shell';
 import { getAdminAssetMode } from '../../server/asset-mode';
 

@@ -10,15 +10,16 @@ import { studio } from '../studio-config'
 import { getPet } from '../combat/catalog'
 import type { Timing } from '../combat/timing'
 
+import {previewClock} from '../combat/preview-clock'
 export function animate(duration: number, draw: (progress: number) => void): Promise<void> {
   if (duration <= 0) {
     draw(1)
     return Promise.resolve()
   }
-  const started = performance.now()
+  const started = previewClock?.now() ?? performance.now()
   return new Promise((resolve, reject) => {
     const tick = (now: number) => {
-      const progress = Math.max(0, Math.min(1, (now - started) / duration))
+      const progress = Math.max(0, Math.min(1, ((previewClock?.now() ?? now) - started) / duration))
       try {
         draw(progress)
       } catch (error) {
@@ -111,7 +112,7 @@ export class Arena {
     // fractional cap skips frames on high-refresh and variable-refresh displays.
     this.app.ticker.maxFPS = 0
     this.app.ticker.add(() => {
-      const now = performance.now()
+      const now = previewClock?.now() ?? performance.now()
       const settings = idle()
       this.rigs.player.updateIdle(now, settings)
       this.rigs.opponent.updateIdle(now, settings)
@@ -142,10 +143,15 @@ export class Arena {
     ])
   }
 
-  async setPreviewPet(player: PetVisualSpec) {
+  async warmPet(id:string) {
+    const rig = await this.assetResolver?.resolveLayerRig(id)
+    if (rig) await Promise.all([loadLayerRigTextures(rig,url=>this.loadTextureSafe(url)),this.preloadEffects(id)])
+  }
+
+  async setPreviewPet(player: PetVisualSpec, reloadBoard=true) {
     this.lastSpecs = {...this.lastSpecs,player}
     this.drawFloor(this.lastSpecs)
-    await Promise.all([this.loadBoard(),this.loadSideRig('player',player)])
+    await Promise.all([reloadBoard && this.loadBoard(),this.loadSideRig('player',player)])
   }
 
   async preloadEffects(id:string) {

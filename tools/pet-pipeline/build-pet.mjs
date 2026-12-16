@@ -109,6 +109,24 @@ export async function buildPetLocal({
     }
   }
 
+  // Rebuild referenced art on a motion-only update as well. Stale files in
+  // runtime/ must never silently disappear from the published allowlist.
+  async function buildExtra(ref, stem) {
+    if (!ref?.r2_key?.startsWith('intake/pet/' + petKey + '/') || ref.r2_key.includes('..') ||
+        !/^(?:back_aura|cards\/[a-zA-Z0-9_-]+_art)$/.test(stem)) throw Error('Invalid art reference ' + stem);
+    const bytes = await readFile(path.join(rootDir, '.asset-cache', ref.r2_key));
+    if (createHash('sha256').update(bytes).digest('hex') !== ref.sha256)
+      throw Error('Invalid cached art digest ' + stem);
+    for (const file of await writeImageVariants(bytes, path.join(runtimeDir, stem), 512)) {
+      runtimeFiles.push(path.relative(runtimeDir, file).split(path.sep).join('/'));
+    }
+  }
+  if (blueprint.rendering?.back_aura?.enabled && blueprint.rendering.back_aura.source)
+    await buildExtra(blueprint.rendering.back_aura.source, 'back_aura');
+  for (const card of blueprint.skill_cards ?? []) {
+    if (card.card_art) await buildExtra(card.card_art, 'cards/' + card.id + '_art');
+  }
+
   runtimeFiles.push(...await buildLayerRig({
     rootDir, runtimeDir, petKey,
     refs: blueprint.rendering?.layer_rig,

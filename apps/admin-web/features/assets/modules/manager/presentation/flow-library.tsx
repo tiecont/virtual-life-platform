@@ -85,15 +85,21 @@ export default function FlowLibrary() {
   const [rankFilter, setRankFilter] = useState('');
   const [formFilter, setFormFilter] = useState('');
   const [search, setSearch] = useState('');
+  const [checked, setChecked] = useState<Set<string>>(()=>new Set());
   const [visible, setVisible] = useState(24);
   const [editing, setEditing] = useState<{ id: string; value: FlowAssetClassification } | null>(null);
-  const load = useCallback(async () => {
-    setLibrary(await json<FlowLibraryListing>(await fetch(ENDPOINT, { cache: 'no-store' })));
+  const load = useCallback(async (signal?: AbortSignal) => {
+    const response = await json<FlowLibraryListing>(await fetch(ENDPOINT, { cache: 'no-store', signal }));
+    if (!signal?.aborted) setLibrary(response);
   }, []);
 
   useEffect(() => {
     if (!csrf) return;
-    void load().catch((error: Error) => setNotice(error.message)).finally(() => setLoading(false));
+    const controller = new AbortController();
+    void load(controller.signal).catch((error: Error) => {
+      if (!controller.signal.aborted) setNotice(error.message);
+    }).finally(() => {if (!controller.signal.aborted) setLoading(false)});
+    return () => controller.abort();
   }, [csrf, load]);
 
   async function mutate(action: () => Promise<string>) {
@@ -153,6 +159,7 @@ export default function FlowLibrary() {
             method: 'POST', headers: { 'x-csrf-token': csrf ?? '' },
           }));
           synced += 1;
+          setChecked(old=>{const next=new Set(old);next.delete(asset.sha256);return next});
         } catch (error) {
           const message = error instanceof Error ? error.message : 'Yêu cầu thất bại.';
           failures.push(`${asset.classification.title} (${message})`);
@@ -181,6 +188,8 @@ export default function FlowLibrary() {
     return `${title} ${petName ?? ''} ${theme ?? ''} ${rank ?? ''} ${originalName}`.toLocaleLowerCase('vi').includes(query);
   }),[assets,filter,themeFilter,petFilter,rankFilter,formFilter,query]);
 
+  const selected=pending.filter(row=>checked.has(row.sha256));
+  const batch=shown.slice(0,visible).filter(row=>!row.storageSynced);
   return (
     <section className={styles.library}>
       <header>
@@ -197,8 +206,9 @@ export default function FlowLibrary() {
       <datalist id="flow-art-themes">
         {themes.map((theme) => <option key={theme} value={theme} />)}
       </datalist>
-      <form className="aetheria-card" onSubmit={upload}>
-        <h2>Nhập ảnh Flow</h2>
+      <details className="aetheria-card flow-import">
+        <summary>Nhập ảnh Flow</summary>
+        <form onSubmit={upload}>
         <fieldset disabled={!csrf || busy} className={styles.formFields}>
           <Fields value={input} onChange={setInput} />
           <div className={styles.fields}>
@@ -216,7 +226,7 @@ export default function FlowLibrary() {
               <input className="aetheria-field" name="referenceUrl" type="url" maxLength={400} />
             </label>
             <label>Model
-              <input className="aetheria-field" name="model" defaultValue="Nano Banana 3" required maxLength={80} />
+              <input className="aetheria-field" name="model" placeholder="Model đã dùng" required maxLength={80} />
             </label>
             <label>Prompt
               <textarea className="aetheria-field" name="prompt" rows={2} maxLength={12000} />
@@ -224,7 +234,8 @@ export default function FlowLibrary() {
           </div>
           <button className="aetheria-button" type="submit">Lưu ảnh local</button>
         </fieldset>
-      </form>
+        </form>
+      </details>
       <div className={styles.toolbar}>
         <label>Tìm ảnh
           <input className="aetheria-field" type="search" value={search} onChange={(e) => { setSearch(e.target.value); setVisible(24); }} />
@@ -271,7 +282,7 @@ export default function FlowLibrary() {
         {selectedPet && ` ${selectedPet.name}: ${Object.entries(forms).map(([id, label]) =>
           `${label} ${selectedPet.forms.includes(id) ? 'có ảnh' : 'còn thiếu'}`).join(' · ')}.`}
       </p>}
-      <p role="status" className={styles.status}>{notice || (loading ? 'Đang tải thư viện…' : `${shown.length}/${assets.length} ảnh`)}</p>
+      <p role="status" aria-busy={loading} className={styles.status}>{notice || (loading ? 'Đang tải thư viện…' : `${shown.length}/${assets.length} ảnh`)}</p>
       {editing && (
         <form className="aetheria-card" onSubmit={classify}>
           <h2>Chỉnh phân loại</h2>
@@ -280,6 +291,11 @@ export default function FlowLibrary() {
           <button className="aetheria-button secondary" type="button" onClick={() => setEditing(null)}>Hủy</button>
         </form>
       )}
+      <div className={styles.actions} role="group" aria-label="Chọn ảnh hàng loạt">
+        <button type="button" className="aetheria-button secondary" disabled={busy||!batch.length} onClick={()=>setChecked(new Set(batch.map(row=>row.sha256)))}>Chọn ảnh chưa đồng bộ đang hiện ({batch.length})</button>
+        <button type="button" className="aetheria-button secondary" disabled={busy||!selected.length} onClick={()=>setChecked(new Set())}>Bỏ chọn</button>
+        <button type="button" className="aetheria-button" disabled={busy||!csrf||!library?.storage.configured||!selected.length} onClick={()=>sync(selected)}>Đồng bộ {selected.length} ảnh đã chọn</button>
+      </div>
       <div className={styles.grid}>
         {shown.slice(0, visible).map((asset) => {
           const info = asset.classification;
@@ -290,6 +306,11 @@ export default function FlowLibrary() {
                 <img src={url} width={260} height={196} className={styles.preview} alt={info.title} loading="lazy" decoding="async" />
               </a>
               <h3>{info.title}</h3>
+              {!asset.storageSynced&&<label><input type="checkbox" disabled={busy} checked={checked.has(asset.sha256)} onChange={event=>{
+                const next=new Set(checked);
+                if(event.currentTarget.checked)next.add(asset.sha256);else next.delete(asset.sha256);
+                setChecked(next);
+              }}/> Chọn đồng bộ</label>}
               <p>{kinds[info.kind]}{info.petName && ` · ${info.petName}`} · {stages[info.stage]}</p>
               {info.rank && <p>Bậc {info.rank}</p>}
               {info.form && <p>{forms[info.form]}</p>}

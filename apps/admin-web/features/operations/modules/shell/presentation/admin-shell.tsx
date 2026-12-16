@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { AdminAssetMode } from '../../../../../server/asset-mode';
 import {
   AssetsVaultIcon,
@@ -13,18 +13,9 @@ import {
   ShieldIcon,
   SidebarCollapseIcon,
 } from './admin-icons';
-import {
-  AdminSessionProvider,
-  useAdminSession,
-  type OperationsTabId,
-} from './admin-session-context';
+import { AdminSessionProvider, useAdminSession, type OperationsTabId } from './admin-session-context';
 
-const WORKSPACE_LINKS = [
-  { href: '/admin', label: 'Control Tower', sub: 'Operations & Live Rules' },
-  { href: '/admin/assets', label: 'Universal Assets', sub: '7 Asset Types · Gate' },
-  { href: '/admin/pokiwar', label: 'Pokiwar', sub: 'Combat Studio' },
-  { href: '/admin/pet-studio', label: 'Pet Studio', sub: 'SOP v3.3 Workshop' },
-] as const;
+import { WORKSPACE_LINKS } from './workspaces';
 
 const OPERATIONS_TABS: ReadonlyArray<readonly [OperationsTabId, string]> = [
   ['overview', 'Overview'],
@@ -59,8 +50,27 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
     revoke,
   } = useAdminSession();
 
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const [mobileNavCollapsed, setMobileNavCollapsed] = useState(false);
+  const [preference, setSidebarCollapsed] = useState<boolean>();
+  const sidebarCollapsed = preference ?? pathname === '/admin/pokiwar';
+  const palette = useRef<HTMLDialogElement>(null);
+  const [term, query] = useState('');
+  const launch = () => {
+    query('');
+    palette.current?.showModal();
+    palette.current?.querySelector('input')?.focus();
+  };
+  useEffect(() => {
+    const open = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        launch();
+      }
+    };
+    document.addEventListener('keydown', open);
+    return () => document.removeEventListener('keydown', open);
+  }, []);
+  const matches = (label: string) => label.toLowerCase().includes(term.trim().toLowerCase());
+  const [mobileNavCollapsed, setMobileNavCollapsed] = useState(true);
 
   const isConsoleHome = pathname === '/admin';
   const currentWorkspace =
@@ -96,7 +106,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
             className="sidebar-collapse-btn"
             aria-label={sidebarCollapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'}
             aria-expanded={!sidebarCollapsed}
-            onClick={() => setSidebarCollapsed((v) => !v)}
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
           >
             <SidebarCollapseIcon className="nav-icon" collapsed={sidebarCollapsed} />
           </button>
@@ -106,11 +116,13 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
           <p className="eyebrow sidebar-label">Admin Suites</p>
           <nav className="sidebar-nav" aria-label="Primary Admin Navigation">
             {WORKSPACE_LINKS.map((item) => {
-              const active =
-                item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href);
+              const active = item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
+                  title={item.label + ' · ' + item.sub}
+                  aria-label={item.label}
+                  onClick={() => setMobileNavCollapsed(true)}
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={`sidebar-link ${active ? 'active' : ''}`}
@@ -186,17 +198,70 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
             <span className="eyebrow">Aetheria · Light Sanctuary</span>
             <strong className="topbar-title">{currentWorkspace.label}</strong>
           </div>
+          {session && (
+            <button type="button" className="quick-find" onClick={launch}>
+              Tìm nhanh <kbd>Ctrl K</kbd>
+            </button>
+          )}
           <div className="topbar-meta">
             <span className={`sop-mode-badge ${assetMode === 'production' ? 'prod' : 'local'}`}>
               {assetMode === 'production' ? 'PRODUCTION CONTROL TOWER' : 'LOCAL STUDIO MODE'}
             </span>
-            <span className="private-label">
-              {session ? 'Operator MFA Verified' : 'Private access'}
-            </span>
+            <span className="private-label">{session ? 'Operator MFA Verified' : 'Private access'}</span>
           </div>
         </header>
 
-        <div className="notice" hidden={!checking&&!notice} role="status" aria-live="polite">
+        {session && (
+          <dialog
+            ref={palette}
+            aria-label="Tìm nhanh"
+            className="command-palette"
+            onKeyDown={(e) => {
+              const el = palette.current!;
+              const items = Array.from(el.querySelectorAll<HTMLElement>('input,button'));
+              const i = items.indexOf(document.activeElement as HTMLElement);
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                items[(i + items.length + (e.key === 'ArrowDown' ? 1 : -1)) % items.length]?.focus();
+              }
+              if (e.key === 'Enter' && i === 0) items[1]?.click();
+            }}
+          >
+            <input
+              type="search"
+              placeholder="Tìm trang quản trị…"
+              aria-label="Tìm trang quản trị"
+              value={term}
+              onChange={(e) => query(e.target.value)}
+            />
+            {WORKSPACE_LINKS.filter((item) => matches(item.label + ' ' + item.sub)).map((item) => (
+              <button
+                key={item.href}
+                onClick={() => {
+                  palette.current?.close();
+                  router.push(item.href);
+                }}
+              >
+                {item.label}
+                <small>{item.sub}</small>
+              </button>
+            ))}
+            {OPERATIONS_TABS.filter(([, label]) => matches(label)).map(([id, label]) => (
+              <button
+                key={id}
+                onClick={() => {
+                  palette.current?.close();
+                  handleSelectOperationTab(id);
+                }}
+              >
+                {label}
+                <small>Control Tower</small>
+              </button>
+            ))}
+            <p>↑ ↓ Di chuyển　 Enter Mở　 Esc Đóng</p>
+          </dialog>
+        )}
+        <div className="notice" hidden={!checking && !notice} role="status" aria-live="polite">
           {checking ? 'Checking your session…' : notice}
         </div>
 
@@ -209,8 +274,8 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
               the city running.
             </h1>
             <p className="muted">
-              Sign in with your operator password and authenticator to access Control Tower,
-              Universal Asset Manager, and Pet Studio.
+              Sign in with your operator password and authenticator to access Control Tower, Universal Asset
+              Manager, and Pet Studio.
             </p>
             <form method="post" action="/api/admin/login" onSubmit={(e) => void authenticate(e)}>
               <label>
@@ -242,9 +307,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
                 {busy ? 'Signing in…' : 'Sign in'}
               </button>
             </form>
-            <p className="small muted">
-              Need help signing in? Use your saved operator recovery procedure.
-            </p>
+            <p className="small muted">Need help signing in? Use your saved operator recovery procedure.</p>
           </section>
         ) : session ? (
           <div className="content">{children}</div>

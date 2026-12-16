@@ -17,6 +17,12 @@ function data(): Performance {
 const valid = (performance: Performance) => validatePetLayerRig({...createPetLayerRig('walker'),performance}).valid;
 
 describe('Pet Studio Blender performance', () => {
+  it('supports authored floor contact without changing legacy rigs', () => {
+    expect(valid(data())).toBe(true);
+    expect(valid({ ...data(), sole: 413 })).toBe(true);
+    for (const sole of [-1, 513, NaN, Infinity]) expect(valid({ ...data(), sole })).toBe(false);
+  });
+
   it('validates independent secondary and emission attachments', () => {
     for (const socket of ['offhand', 'emitter'] as const) {
       const motion = data();

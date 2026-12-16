@@ -331,19 +331,34 @@ function toRustLoadoutCard(card: CatalogCard) {
   }
 }
 
-export function buildCatalogMatchConfig(playerPetId: string, opponentPetId: string): string {
-  const player = getPet(playerPetId)
-  const opponent = getPet(opponentPetId)
-  const playerUltimate = getPetUltimateCard(playerPetId)
-  const opponentUltimate = getPetUltimateCard(opponentPetId)
-  const playerRage = getPetRageSkill(playerPetId)
-  const opponentRage = getPetRageSkill(opponentPetId)
-  const playerPassive = getPetPassive(playerPetId)
-  const opponentPassive = getPetPassive(opponentPetId)
-
+export function buildCatalogMatchConfig(
+  playerPetId: string, opponentPetId: string, draft?: typeof studio.catalog,
+): string {
+  function row(id: string, source?: typeof studio.catalog) {
+    if (!source) return {
+      pet: getPet(id), ultimate: getPetUltimateCard(id), rage: getPetRageSkill(id), passive: getPetPassive(id),
+    }
+    const pet = source.pets_file.pets.find(p => p.id === id)
+    const loadout = source.loadouts_file.loadouts.find(l => l.pet_id === id)
+    const passive = source.skills_file.passives.find(p => p.id === loadout?.passive_id)
+    const rage = source.skills_file.rage_skills.find(p => p.id === loadout?.rage_skill_id)
+    const ultimate = source.cards_file.cards.find(c => c.id === loadout?.ultimate_card_id && c.owner_pet_id === id)
+    if (!pet || !loadout || !passive || !rage || (loadout.ultimate_card_id && !ultimate))
+      throw Error('Thiếu cấu hình Pet ' + id)
+    if ((pet.progression_type === 'fixed_legendary') !== Boolean(ultimate) ||
+        (ultimate && (ultimate.pet_tier !== pet.tier || ultimate.element !== pet.element)))
+      throw Error('Tuyệt kỹ không thuộc Pet ' + id)
+    return { pet, ultimate, rage, passive }
+  }
+  const { pet: player, ultimate: playerUltimate, rage: playerRage, passive: playerPassive } = row(playerPetId, draft)
+  // A mirror rehearsal must not apply the edited stats or shared skills to the reference actor.
+  const { pet: opponent, ultimate: opponentUltimate, rage: opponentRage, passive: opponentPassive } =
+    row(opponentPetId, draft ? studio.catalog : undefined)
+  const rules = draft ? draft.progression_file.combat : combat
+  if (!rules) throw Error('Thiếu luật chiến đấu')
   return JSON.stringify({
     pets: [toRustPetConfig(player), toRustPetConfig(opponent)],
-    ...combat,
+    ...rules,
     side_loadouts: null,
     side_ultimate_cards: [
       playerUltimate ? toRustLoadoutCard(playerUltimate) : null,

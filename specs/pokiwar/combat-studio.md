@@ -10,21 +10,44 @@ duel controls.
 
 1. Choose an action. Edit the Pet's idle rate, cadence, impact strength,
    tint, opacity, persistence and released effect. Replay the action.
-   The action buttons rehearse presentation without awarding damage or
-   rewards. The board test runs a deterministic WASM move. It uses the
-   published combat catalog with the preview presentation overrides.
+   A rehearsal starts a private WASM match. For a normal strike, elemental
+   cast or automatic rage, it finds the shortest legal cascade with the
+   requested event, trying up to 16 consecutive seeds. Rage starts full.
+   Ultimate uses the equipped card in slot zero with exactly its resource
+   cost. Board rehearsal plays an AI move. Check the actual seed, changed
+   cells, transformations, status effects and resource deltas under the
+   preview. None of these actions grant progression. The left side uses
+   the draft. The reference Pet keeps its published stats during mirror
+   tests. Shared board rules still apply to both sides.
 2. Check shared timing separately. Changing shared board timing affects
    every Pet. Use the asset tab to select an available board or card frame.
    Manage media versions through `/admin/assets` and author rigs in Pet Studio.
    Catalog-only entries need a released rig for authored motion.
-3. Review the full draft before publishing. Drafts contain the entire catalog,
+3. Pause or step through the preview. Drag the frame control while stopped
+   to inspect the source motion. Pick a joint and adjust its frame, angle
+   and displacement. Each joint has one adjustment per action over the
+   original Blender animation. Set the audio onset, gain, camera shake
+   and flash per action. Preview speed and mute stay local to this session.
+4. Review the full draft before publishing. Drafts contain the entire catalog,
    including changes made while switching Pets. An outdated revision is
    rejected. Copy unsaved edits before reloading and reconciling.
-4. Publish from Admin with CSRF and operator authorization. Check the new
+   Use Ctrl/Cmd+Z and Shift+Ctrl/Cmd+Z for undo and redo. Automatic saves
+   write drafts only. Compare the live version and inspect the changes
+   in History. Imports pass schema and Rust validation before editing.
+5. Publish from Admin with CSRF and operator authorization. Check the new
    match after publication. Restore a compatible published snapshot from
    history to reverse configuration changes. This creates a new version.
    Media releases and rollbacks have their own compatibility gate.
    A snapshot missing the combat rules must be upgraded before reuse.
+
+## Navigation and batch work
+
+Ctrl/Cmd+K opens the workspace menu. Type a workspace or operations tab,
+move with the arrow keys and press Enter. In the Flow library select
+unsynced images by row or by visible results. Check the count before
+syncing. A successful transfer clears its selection. In the production
+release queue, filtering and selecting results still require compatibility
+and dependency checks before a batch can be released.
 
 ## Service requirements
 
@@ -57,7 +80,12 @@ from the repository root to export `artifacts/pokiwar-import.json`.
 For a fresh loopback development database only, add `--apply-local` to
 release the checked R2 inventory locally and initialize the catalog.
 Use `--upgrade-rules` with this flag only for the initial development
-snapshot missing the combat block. Later changes go through Admin.
+snapshot missing the combat block. For approved additions to a local
+snapshot use `--sync-approved`. For an existing Pet use a separate
+`--apply-local` invocation with one `--release-pet=key@oldVersion@newVersion`
+argument per Pet. Check every manifest and SHA with `verify-bundle.mjs`
+first. This changes only local media references through the release service.
+Use Admin for normal edits.
 Production requires the production Admin release gate for the assets,
 then the reviewed JSON import, draft and publish. Never point the CLI
 at production. The game requires a published snapshot to start.

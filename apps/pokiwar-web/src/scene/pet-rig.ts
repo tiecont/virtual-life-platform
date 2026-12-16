@@ -126,16 +126,16 @@ export class PetRig {
       if (!textures.layered && !textures.backAura) this.drawTierAura(palette, spec.tier)
       if (textures.layered) {
         this.layered = new LayeredPetArt(textures.layered.rig, textures.layered.textures, textures.layered.bodySha256)
-        if (pads) {
+        if (pads || textures.layered.rig.performance?.sole != null) {
           // The projected ankle markers share the atlas coordinate frame.
           // Align the mean sole with the ring once, never chase a foot mid-flight.
           const motion = this.layered.performance!.data
           const rest = motion.clips.idle.frames[0]
           const heel = motion.pieces.reduce((sum, part, i) =>
-            sum + (part.name.endsWith('Pad') ? rest[6*i+6] : 0), 0) / pads
+            sum + (part.name.endsWith('Pad') ? rest[6*i+6] : 0), 0) / (pads || 1)
           const root = this.layered.root
           const ground = 80 / (this.pivot.scale.y * this.spriteHolder.scale.y)
-          root.y = ground - (heel + 38 + this.layered.performance!.root.y) * root.scale.y
+          root.y = ground - ((motion.sole ?? heel + 38) + this.layered.performance!.root.y) * root.scale.y
         }
         this.spriteHolder.addChild(this.layered.root)
         return

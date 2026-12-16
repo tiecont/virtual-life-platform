@@ -1,3 +1,4 @@
+import { previewClock } from '../combat/preview-clock'
 import {bindFrame} from '../studio-config'
 import { CARD_PRESENTATION,CATALOG_CARDS_BY_ID } from '../combat/catalog'
 import { wait, type Playback } from '../combat/timing'
@@ -52,6 +53,19 @@ export class CardCutIn {
       { transform: 'translateX(0) rotate(0) scale(1.08)', opacity: 1, offset: .77 },
       { transform: 'scale(1)', opacity: 1 },
     ], { duration, easing: 'ease-out' })
+    if (previewClock) {
+      const animation = this.entrance
+      const clock = previewClock
+      const start = clock.now()
+      animation.pause()
+      const sync = () => {
+        if (animation !== this.entrance || this.layer.hidden) return
+        const elapsed = clock.now() - start
+        animation.currentTime = Math.min(duration, elapsed)
+        if (elapsed < duration) requestAnimationFrame(sync)
+      }
+      sync()
+    }
     await wait(duration / 2)
   }
 }

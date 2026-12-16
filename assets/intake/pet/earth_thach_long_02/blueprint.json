@@ -72,8 +72,8 @@
     },
     "layer_rig": {
       "config": {
-        "r2_key": "intake/pet/earth_thach_long_02/rig/4357acdb23b0c156067cf4bc241dfece0016cc4ac11b692d48ed368981a5206b/pet-rig.json",
-        "sha256": "4357acdb23b0c156067cf4bc241dfece0016cc4ac11b692d48ed368981a5206b"
+        "r2_key": "intake/pet/earth_thach_long_02/rig/6e6a39223231f7dd775e033bb9ac0a3a9e3c95686993e1a8d364f3d296d91c5c/pet-rig.json",
+        "sha256": "6e6a39223231f7dd775e033bb9ac0a3a9e3c95686993e1a8d364f3d296d91c5c"
       },
       "parts": {
         "back_aura": {
@@ -199,8 +199,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.1-2695d981",
-    "last_published_r2_prefix": "bundles/pet/earth_thach_long_02/v1.0.1-2695d981/",
-    "last_published_at": "2026-12-14T03:39:49.022Z"
+    "current_bundle_version": "v1.0.2-75c1c74d",
+    "last_published_r2_prefix": "bundles/pet/earth_thach_long_02/v1.0.2-75c1c74d/",
+    "last_published_at": "2026-12-16T03:01:46.468Z"
   }
 }

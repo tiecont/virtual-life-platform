@@ -14,7 +14,15 @@ type Strike = EventOf<'pet_action_started'>['action_kind']
 export type ActionProfile = Record<
   'load' | 'focus' | 'release' | 'recover' | 'settle' | 'shake' | 'opacity' | 'linger',
   number
-> & { effect: string | null; tint: string }
+> & {
+  effect: string | null
+  tint: string
+  sound?: number
+  soundAt?: number
+  flash?: number
+  joints?: Record<string, JointKey>
+}
+export type JointKey = { at: number; angle: number; x: number; y: number }
 export interface StudioConfig {
   timing: typeof import('../../../specs/pokiwar/animation-timing.json')
   defaults: { player: string; opponent: string; starter: string }

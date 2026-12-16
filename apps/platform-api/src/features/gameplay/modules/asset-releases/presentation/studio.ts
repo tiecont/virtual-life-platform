@@ -22,8 +22,10 @@ export function registerStudio(
         reply.header('cache-control', 'private,no-store');
         return operator.controlRead(operatorToken(req, cookie), async (tx) => {
           const { rows } = await tx.query(`SELECT coalesce(latest,0)::int AS revision,published::int,v.body,
+          (SELECT body FROM pokiwar_studio_versions WHERE id=published AND published<>latest) AS baseline,
           (SELECT json_agg(h) FROM (SELECT id::int,action,actor,created_at,digest,origin::int FROM pokiwar_studio_versions ORDER BY id DESC LIMIT 40) h) AS history,
-          (SELECT json_agg(json_build_object('type',asset_type,'key',asset_key,'version',active_version)) FROM game_assets WHERE status='released') AS assets
+          (SELECT json_agg(json_build_object('type',asset_type,'key',asset_key,'version',active_version,
+          'portrait',(SELECT f->>'r2_key' FROM jsonb_array_elements(active_manifest->'files') f WHERE f->>'path'='portrait_128.webp' LIMIT 1))) FROM game_assets WHERE status='released') AS assets
           FROM pokiwar_studio_state LEFT JOIN pokiwar_studio_versions v ON v.id=latest WHERE singleton`);
           return rows[0];
         });

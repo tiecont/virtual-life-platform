@@ -42,6 +42,17 @@ describe('pokiwar-web catalog bridge', () => {
     }
   })
 
+  it('isolates a mirror rehearsal from the reference actor and rejects an incomplete edit', () => {
+    const draft = JSON.parse(CATALOG_BUNDLE_JSON)
+    const left = draft.pets_file.pets[0]
+    const previous = left.max_hp
+    left.max_hp += 101
+    const cfg = JSON.parse(buildCatalogMatchConfig(left.id, left.id, draft))
+    expect(cfg.pets.map((p: {max_hp:number}) => p.max_hp)).toEqual([previous+101,previous])
+    delete draft.progression_file.combat
+    expect(() => buildCatalogMatchConfig(left.id, left.id, draft)).toThrow('Thiếu luật')
+  })
+
   it('projects one owner-bound Ultimate for every fixed pet and none for common forms', () => {
     for (const pet of CATALOG_PETS) {
       const cfg = JSON.parse(buildCatalogMatchConfig(pet.id, pet.id))

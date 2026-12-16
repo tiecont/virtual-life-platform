@@ -1,4 +1,5 @@
 import { Container, Matrix, MeshSimple, type Texture } from 'pixi.js'
+import type {ActionProfile} from '../studio-config'
 import type { GemResponse } from './gem-response'
 import { PET_ARENA_FRAME, type MotionCue, type Performance, type PetPose, type RigRole } from '@aetheria/pet-layer-rig'
 
@@ -11,6 +12,8 @@ export class BlenderRig {
   private readonly matrix = new Matrix()
   private cue: MotionCue = 'idle'
   private clock = 0
+  activeFrame = 0
+  get activeCue() { return this.cue }
   absorption?: GemResponse
   private readonly joints = new Map<string, number>()
   private anticipation?: { cue: MotionCue, progress: number }
@@ -155,12 +158,16 @@ export class BlenderRig {
     return ghost
   }
 
+  adjustments?: ActionProfile['joints']
+  scrub(frame:number) { this.draw(Math.max(0, Math.min(this.clip.frames.length-1,frame))) }
+
   private draw(frame: number, link?: { cue: MotionCue, progress: number }) {
     const idle = this.cue === 'idle'
     this.atRest = !idle && this.cue !== 'faint' && frame >= this.clip.frames.length-1
     const wind = this.clip.wind
     const sample = !idle && frame < wind
       ? this.startFrame + (wind - this.startFrame) * frame / wind : frame
+    this.activeFrame = Math.round(sample)
     const row = samplePose(this.clip.frames, sample, idle)
     if (link) {
       const next = this.data.clips[link.cue]
@@ -195,6 +202,27 @@ export class BlenderRig {
         + (this.clip.frames.length - 1 - this.clip.contact) * .58
       const t = Math.min(1, Math.max(0, (frame-start)/Math.max(1, this.clip.frames.length-1-start)))
       if (t > 0) blendPose(row, samplePose(this.data.clips.idle.frames, this.clock, true), t*t*(3-2*t))
+    }
+    // Render non-destructive joint keys in the exported coordinate space.
+    // Endpoints return to the original animation for a continuous transition.
+    if (!idle && this.adjustments && this.cue !== 'hit' && this.cue !== 'faint') {
+      const t = Math.min(1,frame / Math.max(1,this.clip.frames.length-1))
+      for (const [name,key] of Object.entries(this.adjustments)) {
+        const j = this.joints.get(name)
+        if (!j) continue
+        const at = Math.max(.01,Math.min(.99,key.at))
+        const u = t < at ? t/at : (1-t)/(1-at)
+        const weight = u*u*(3-2*u)
+        const a = weight*key.angle*Math.PI/180
+        const c = Math.cos(a), s = Math.sin(a)
+        for(const k of [j,j+2]){
+          const x = row[k], y = row[k+1]
+          row[k] = x*c-y*s
+          row[k+1] = x*s+y*c
+        }
+        row[j+4]+=key.x*weight
+        row[j+5]+=key.y*weight
+      }
     }
     this.displayed = row
     this.meshes.forEach((mesh, i) => {

@@ -1,0 +1,106 @@
+export const labels = {
+  sword_strike: 'Đánh thường',
+  elemental_cast: 'Chiêu hệ',
+  rage_skill: 'Nộ',
+  card_cast: 'Ultimate',
+  guard_buff: 'Phòng thủ',
+};
+export type Strike = keyof typeof labels;
+export type Joint = { at: number; angle: number; x: number; y: number };
+export type Cue = {
+  sound?: number;
+  soundAt?: number;
+  flash?: number;
+  joints?: Record<string, Joint>;
+  tint: string;
+  effect: string | null;
+} & Record<'focus' | 'load' | 'release' | 'recover' | 'settle' | 'opacity' | 'linger' | 'shake', number>;
+export type Profile = Record<Strike, Cue> & { idle: number };
+export type Pet = {
+  id: string;
+  name: string;
+  tier: string;
+  element: string;
+  rank: string;
+  form: number | null;
+  rig_archetype: string;
+  evolves_from: string | null;
+};
+export type Body = {
+  catalog: {
+    pets_file: { pets: Pet[] };
+    cards_file: {
+      cards: { id: string; owner_pet_id: string; description: string; effect: { type: string } }[];
+    };
+    loadouts_file: { loadouts: { pet_id: string; rage_skill_id: string; passive_id: string }[] };
+    skills_file: { rage_skills: { id: string; effect: { type: string } }[]; passives: { id: string }[] };
+    progression_file: Record<string, unknown>;
+    campaigns_file: Record<string, unknown>;
+  };
+  profiles: Record<string, Profile>;
+  timing: Record<string, Record<string, unknown>>;
+  defaults: Record<string, string>;
+  board: string;
+  frames: Record<string, string | null>;
+};
+export type Workspace = {
+  revision: number;
+  published: number | null;
+  body: Body | null;
+  baseline?: Body | null;
+  assets: { type: string; key: string; version: string; portrait?: string | null }[] | null;
+  history: { id: number; actor: string; action: string; created_at: string }[] | null;
+};
+export const stages = {
+  focus: 'Lấy đà',
+  load: 'Tích lực',
+  release: 'Ra đòn',
+  recover: 'Thu đòn',
+  settle: 'Về tư thế',
+  opacity: 'Độ sáng',
+  linger: 'Dư ảnh',
+  shake: 'Rung màn hình',
+};
+export const groups: Record<string, string> = {
+  playback: 'Tốc độ',
+  swap: 'Đổi ngọc',
+  match_clear: 'Ăn ngọc',
+  board_refill: 'Rơi ngọc',
+  cascade: 'Liên kích',
+  turn: 'Đổi lượt',
+  impact: 'Va chạm',
+  pet_idle: 'Nhịp thở',
+  pet_action: 'Ra đòn',
+  card_cutin: 'Thẻ bài',
+  audio: 'Âm thanh',
+  energy_orb: 'Tài nguyên',
+  gem_transform: 'Đổi loại ngọc',
+  resource_drain: 'Hút năng lượng',
+  deadlock: 'Xáo bàn',
+};
+export const tabs = ['Chuyển động', 'Timing', 'Catalog', 'Tài nguyên', 'Lịch sử'];
+
+export type Clip = { frames: number; wind: number; contact: number };
+export type Rig = { joints: string[]; fps: number; clips: Record<Strike, Clip> };
+export type Result = {
+  seed: number;
+  hash: string;
+  changes: number;
+  transforms: number;
+  fps: number;
+  sides: Record<string, number>[];
+  statuses: string[];
+};
+export function differences(a: unknown, b: unknown, path = '', out: string[] = []) {
+  if (a === b) return out;
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      differences(Reflect.get(a, key), Reflect.get(b, key), path ? path + ' / ' + key : key, out);
+    }
+  } else {
+    const display = (value: unknown) =>
+      value == null ? '—' : typeof value === 'object' ? JSON.stringify(value).slice(0, 120) : String(value);
+    out.push(path + ' · ' + display(a) + ' → ' + display(b));
+  }
+  return out;
+}

@@ -75,6 +75,20 @@ const cue = z.strictObject({
   linger: multiplier,
   shake: z.number().min(0).max(3),
   effect: key.nullable(),
+  sound: fraction.optional(),
+  soundAt: fraction.optional(),
+  flash: fraction.optional(),
+  joints: z
+    .record(
+      z.string().regex(/^[A-Za-z][A-Za-z0-9_.-]{0,63}$/),
+      z.strictObject({
+        at: fraction,
+        angle: z.number().min(-45).max(45),
+        x: z.number().min(-64).max(64),
+        y: z.number().min(-64).max(64),
+      }),
+    )
+    .optional(),
 });
 const profile = z.strictObject({
   idle: multiplier,
@@ -95,7 +109,12 @@ const bodySchema = z.strictObject({
   frames: z.record(z.enum(['earth', 'water', 'wood', 'fire', 'metal']), key.nullable()),
 });
 export const commandSchema = z.discriminatedUnion('action', [
-  z.strictObject({ action: z.literal('draft'), expected: z.number().int().nonnegative(), body: bodySchema }),
+  z.strictObject({
+    action: z.literal('draft'),
+    expected: z.number().int().nonnegative(),
+    body: bodySchema,
+    validateOnly: z.literal(true).optional(),
+  }),
   z.strictObject({ action: z.literal('publish'), expected: z.number().int().positive() }),
   z.strictObject({
     action: z.literal('rollback'),
@@ -167,6 +186,8 @@ export async function changeStudio(tx: PoolClient, actor: string, raw: unknown) 
   const head = (await tx.query('SELECT latest FROM pokiwar_studio_state WHERE singleton FOR UPDATE')).rows[0];
   if (Number(head.latest) !== expected)
     throw new DomainError('INVALID_REQUEST', 409, 'Phiên bản đã thay đổi. Tải lại trước khi lưu.');
+  if (action === 'draft' && command.validateOnly)
+    return { revision: expected, catalogVersion: null, validated: true };
   const publish = action !== 'draft';
   if (publish) {
     await tx.query('SELECT singleton FROM game_catalog_state WHERE singleton FOR UPDATE');

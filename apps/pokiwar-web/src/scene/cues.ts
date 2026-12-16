@@ -24,6 +24,7 @@ interface CueHud {
 export class Cues {
   private attackElement: Element | null = null
   private charged = false
+  private readonly skillSounds = new Map<Side, () => void>()
   private attackKind: EventOf<'pet_action_started'>['action_kind'] = 'sword_strike'
   private tail?: Promise<void>
   readonly shaders = new ShaderVfx()
@@ -79,7 +80,13 @@ export class Cues {
         this.arena.showBoard(surge || effect?.type === 'gem_transform')
         const petId = this.arena.rigs[event.actor].spec.id
         const clip = this.assetResolver?.resolveSkillAudio(petId, key) ?? this.assetResolver?.resolveEffect('card')
-        void this.audio.playClipOrCue(clip, 'card', t)
+        const profile = attackCadence(this.arena.rigs[event.actor].spec,card?'card_cast':'rage_skill')
+        const playSound = () => void this.audio.playClipOrCue(clip, 'card', t, 1, profile.sound)
+        this.skillSounds.delete(event.actor)
+        const delayedGuard = profile.soundAt && effect?.type === 'guard_buff'
+        if (profile.soundAt && (surge || effect?.type === 'power_strike'))
+          this.skillSounds.set(event.actor, playSound)
+        else if (!delayedGuard) playSound()
         const art = this.assetResolver?.resolvePet(petId)
         const carry = !card && p.chain?.previous && this.arena.rigs[event.actor].performance
         await Promise.all([
@@ -87,7 +94,7 @@ export class Cues {
           card ? this.cardCutIn.show(event, p, art?.displayName ?? getPet(petId).name, art?.skillArt || art?.spriteUrl)
             : this.hud.flash(event.actor, 'rage', p.ms(120)),
           surge && this.resonate(event.actor, p),
-          effect?.type === 'guard_buff' && this.guard(event.actor, p, elementHue[event.element]),
+          effect?.type === 'guard_buff' && this.guard(event.actor, p, profile, delayedGuard ? playSound : undefined),
         ])
         return
       }
@@ -241,21 +248,28 @@ export class Cues {
 
   // A defensive Ultimate has no damage_impact. Its own contact marker
   // anchors the shield bloom. Only committed resource events change the HUD.
-  private async guard(side: Side, p: Playback, hue: number) {
+  private async guard(side: Side, p: Playback, rhythm:ReturnType<typeof attackCadence>, onset?: () => void) {
+    const hue = Number.parseInt(rhythm.tint.slice(1),16)
     const rig = this.arena.rigs[side]
     const motion = rig.performance
     const clip = motion?.select('guard_buff')
+    if(motion)motion.adjustments=rhythm.joints
     const pulse = this.arena.effects.addChild(new Graphics())
-    const contact = motion && clip ? 1000 * clip.contact / motion.data.fps : p.settings.card_cutin.enter_ms
-    const total = contact + (motion?.recoveryMs ?? p.settings.card_cutin.hold_ms)
+    pulse.alpha=rhythm.opacity
+    const contact = (motion && clip ? 1000 * clip.contact / motion.data.fps : p.settings.card_cutin.enter_ms) * rhythm.load
+    const total = contact + (motion?.recoveryMs ?? p.settings.card_cutin.hold_ms)*rhythm.recover
     try {
       // Raise the shield on the downstroke and leave time for the wings to reopen.
-      const lift = motion?.data.wingL ? contact * .78 : contact
+      const lift = (motion?.data.wingL ? contact * .78 : contact)*rhythm.release
       const duration = lift + total - contact
       await animate(p.ms(duration), t => {
         const elapsed = duration * t
         const frame = elapsed < lift ? elapsed * contact / lift : contact + elapsed - lift
         const rise = Math.min(1, frame / contact)
+        if (onset && rise >= (rhythm.soundAt ?? 0)) {
+          onset()
+          onset = undefined
+        }
         const fade = Math.max(0, (frame - contact) / (total - contact))
         if (frame <= contact) rig.applyPose('cast', rise)
         else if (motion) motion.returnToStance(fade)
@@ -391,16 +405,22 @@ export class Cues {
         else motion.prepare(event.action_kind, q)
       })
     }
-    if (event.action_kind === 'sword_strike') {
+    const cue=attackCadence(rig.spec,event.action_kind)
+    if(motion)motion.adjustments=cue.joints
+    let onset:(()=>void)|undefined
+    if (prepare) {
       const clip = this.assetResolver?.resolvePet(rig.spec.id).audio.attack_normal ??
         this.assetResolver?.resolveEffect('attack_normal', rig.spec.element)
-      void this.audio.playClipOrCue(clip, 'card', p.settings)
+      onset = ()=>void this.audio.playClipOrCue(clip, 'card', p.settings,1,cue.sound)
+    } else {
+      onset = this.skillSounds.get(event.actor)
+      this.skillSounds.delete(event.actor)
     }
     this.attackKind = event.action_kind
     this.attackElement = event.element ?? rig.spec.element
     this.charged = event.action_kind === 'rage_skill' || event.action_kind === 'card_cast'
     const artwork = this.assetResolver?.resolvePet(rig.spec.id,attackCadence(rig.spec,event.action_kind).effect)
-    const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork)
+    const { tail } = await playAttack(this.arena, event, p, this.attackElement, artwork,onset)
     this.tail = tail
   }
 
@@ -425,7 +445,7 @@ export class Cues {
       y: edge?.tip.y ?? PET_Y + (floorHit ? 21 : shoulder ? -4 : -31),
     }
     const hitClip = this.assetResolver?.resolvePet(this.arena.rigs[event.target].spec.id).audio.hit_voice ?? this.assetResolver?.resolveEffect('hit', charged ? this.attackElement ?? undefined : undefined)
-    void this.audio.playClipOrCue(hitClip, 'hit', p.settings)
+    void this.audio.playClipOrCue(hitClip, 'hit', p.settings,1,rhythm.sound)
     this.hud.update(event)
     const lifetime = p.ms(impact.damage_number_pop_ms * 1.95)
     if (event.shield_absorbed) this.floatNumber(event.target, `Khiên −${event.shield_absorbed}`, 0xffdf9e, lifetime, 25)
@@ -433,7 +453,7 @@ export class Cues {
     const flash = new Graphics()
     const echo = edge && charged
     const veil = new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x10172f)
-    veil.alpha = charged ? .1 : .04
+    veil.alpha = (charged ? .1 : .04)*(rhythm.flash??1)
     this.arena.lighting.addChild(veil)
     const next = emitter && !finisher && p.chain?.next ? emitter.data.clips[p.chain.next] : undefined
     const slip = !next && emitter?.clip.kind === 'dash' ? this.arena.lighting.addChild(new Graphics()) : undefined
@@ -490,7 +510,7 @@ export class Cues {
         this.shaders.during(flash, () => shaderDuration > 0 ? impactShader(event) : undefined,
           (release) => animate(p.ms(vfx), (q) => {
             const envelope = (1 - smooth(q)) * (charged ? .42 : .15)
-            veil.alpha = envelope
+            veil.alpha = envelope*(rhythm.flash??1)
             if (burst) {
               burst.alpha = (.75 + .25 * smooth(q * 6)) * (1 - smooth((q - .12) / .88))
               burst.angle = recoil * easeOut(q) * (charged ? 58 : 28)

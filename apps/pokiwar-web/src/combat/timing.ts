@@ -1,3 +1,4 @@
+import {previewClock} from './preview-clock'
 import type { EventOf } from './wire'
 import {studio} from '../studio-config'
 const defaults=studio.timing
@@ -6,7 +7,7 @@ export type Timing = typeof defaults
 export type TimingGroup = { [K in keyof Timing]: Timing[K] extends Record<string, unknown> ? K : never }[keyof Timing]
 export const freshTiming = (): Timing => structuredClone(defaults)
 export const SPEEDS = defaults.playback.speed_presets
-export const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+export const wait = (ms: number) => previewClock ? previewClock.until(ms) : new Promise<void>((resolve) => setTimeout(resolve, ms))
 
 type Strike = EventOf<'pet_action_started'>['action_kind']
 export interface ChainBeat {

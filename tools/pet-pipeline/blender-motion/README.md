@@ -25,6 +25,12 @@ Trong layout, `supports` ánh xạ tên chân sang ba khớp liên tiếp dướ
 
 Trong sheet, `stance.offsets` điều chỉnh dáng thân khi đứng. Với từng chân, `stance.contacts` lưu `mark` gồm x, y của cổ chân trong hệ tọa độ ảnh 512 và góc bàn chân theo độ. `bend` chọn hướng gập khớp với giá trị 1 hoặc -1. Trường `max_flexion` giới hạn góc gập theo độ để khớp không lật khi thân hạ thấp. Blender giải hai đoạn xương cứng tại từng khóa. Trong `stance.release`, mỗi khóa gắn với số khung hình có sẵn của chiêu. Giá trị 0 giữ chân trụ, 1 thả chân theo động tác và các giá trị trung gian chuyển dần giữa hai thế. Khóa không khai báo giữ chân trụ. Kiểm tra độ lệch tại cổ chân trong suốt chu kỳ thở và dấu tiếp đất khi hồi thế. Nếu chân không với tới, chỉnh lại trọng tâm và điểm tựa trong sheet.
 
+## Mốc tiếp đất của rig tách lớp
+
+Khi các phần chân đã nằm trong ảnh thân và không có bộ khớp `Pad`, ghi `sole` trong layout theo tọa độ Y của mặt tiếp đất trên ảnh 512 px, tính từ mép trên. Đối chiếu `ameton.layout.json`, `krystagon.layout.json` và `kuroba.layout.json` với các sheet cùng tên. Dùng đúng ảnh có SHA-256 trong sheet. Blender giữ mốc trong cảnh và xuất vào performance. Client căn gốc một lần khi nạp, giữ nguyên dịch chuyển trong lúc diễn. Không dùng mốc này cho Pet bay lơ lửng.
+
+Kiểm tra chân so với vòng nền ở tư thế chờ, khung chạm và lúc thu đòn. Chạy lại build và mô phỏng sau khi đổi mốc. Dùng `tools/asset-pipeline/upload-pinned-intake.mjs pet PET_KEY` cho JSON rig sau khi duyệt. Công cụ xác minh hash trước và sau khi tải. Quy trình publish bundle riêng vẫn áp dụng.
+
 ## Tư thế bay và nối đòn
 
 Với Pet giữ độ cao khi chờ, dùng khớp bay tự do trong layout và đặt góc gập chân trong từng khóa. Bỏ `supports` và `stance` khi không có điểm trụ. Kiểm tra độ cao thân theo cánh, độ trễ của đuôi và khoảng trống dưới chân ở cả hai hướng. Giữ động tác hạ thấp khi lao vào, nâng thân khi lấy lại khoảng cách và hạ cánh khi gục.

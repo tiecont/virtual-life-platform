@@ -1,78 +1,23 @@
 'use client';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useAdminSession } from '../../../../features/operations/modules/shell/presentation/admin-session-context';
 import styles from './studio.module.css';
 
-const labels = {
-  sword_strike: 'Đánh thường',
-  elemental_cast: 'Chiêu hệ',
-  rage_skill: 'Nộ',
-  card_cast: 'Ultimate',
-  guard_buff: 'Phòng thủ',
-};
-type Strike = keyof typeof labels;
-type Cue = { tint: string; effect: string | null } & Record<
-  'focus' | 'load' | 'release' | 'recover' | 'settle' | 'opacity' | 'linger' | 'shake',
-  number
->;
-type Profile = Record<Strike, Cue> & { idle: number };
-type Pet = {
-  id: string;
-  name: string;
-  tier: string;
-  element: string;
-  rank: string;
-  form: number | null;
-  rig_archetype: string;
-  evolves_from: string | null;
-};
-type Body = {
-  catalog: {
-    pets_file: { pets: Pet[] };
-    cards_file: { cards: { owner_pet_id: string; description: string }[] };
-  };
-  profiles: Record<string, Profile>;
-  timing: Record<string, Record<string, unknown>>;
-  defaults: Record<string, string>;
-  board: string;
-  frames: Record<string, string | null>;
-};
-type Workspace = {
-  revision: number;
-  published: number | null;
-  body: Body | null;
-  assets: { type: string; key: string; version: string }[] | null;
-  history: { id: number; actor: string; action: string; created_at: string }[] | null;
-};
-const stages = {
-  focus: 'Lấy đà',
-  load: 'Tích lực',
-  release: 'Ra đòn',
-  recover: 'Thu đòn',
-  settle: 'Về tư thế',
-  opacity: 'Độ sáng',
-  linger: 'Dư ảnh',
-  shake: 'Rung màn hình',
-};
-const groups: Record<string, string> = {
-  playback: 'Tốc độ',
-  swap: 'Đổi ngọc',
-  match_clear: 'Ăn ngọc',
-  board_refill: 'Rơi ngọc',
-  cascade: 'Liên kích',
-  turn: 'Đổi lượt',
-  impact: 'Va chạm',
-  pet_idle: 'Nhịp thở',
-  pet_action: 'Ra đòn',
-  card_cutin: 'Thẻ bài',
-  audio: 'Âm thanh',
-  energy_orb: 'Tài nguyên',
-  gem_transform: 'Đổi loại ngọc',
-  resource_drain: 'Hút năng lượng',
-  deadlock: 'Xáo bàn',
-};
-const tabs = ['Chuyển động', 'Timing', 'Catalog', 'Tài nguyên', 'Lịch sử'];
+import {
+  labels,
+  stages,
+  tabs,
+  differences,
+  type Body,
+  type Strike,
+  type Workspace,
+  type Rig,
+  type Result,
+  type Cue,
+  type Profile,
+} from './model';
+import { Field, Catalog, Timing, Timeline, JointEditor, Outcome } from './controls';
 async function request(csrf?: string, data?: unknown) {
   const res = await fetch('/api/admin/pokiwar', {
     cache: 'no-store',
@@ -89,99 +34,145 @@ async function request(csrf?: string, data?: unknown) {
   return value;
 }
 
-function Field({
-  title,
-  value,
-  change,
-  min = 0,
-  max = 4,
-  step = 0.01,
-}: {
-  title: string;
-  value: number;
-  change: (n: number) => void;
-  min?: number;
-  max?: number;
-  step?: number;
-}) {
-  return (
-    <label className={styles.field}>
-      <span>{title}</span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => change(e.target.valueAsNumber)}
-      />
-      <input
-        aria-label={title}
-        type="number"
-        min={min}
-        max={max}
-        step="any"
-        value={Number(value.toFixed(3))}
-        onChange={(e) => {
-          if (e.target.validity.valid && Number.isFinite(e.target.valueAsNumber))
-            change(e.target.valueAsNumber);
-        }}
-      />
-    </label>
-  );
-}
+const eventLabels: Record<string, string> = {
+  pet_action_started: 'Ra đòn',
+  damage_impact: 'Chạm đích',
+  match_cleared: 'Ăn ngọc',
+  card_cut_in_triggered: 'Ultimate',
+  rage_skill_triggered: 'Nộ',
+};
+type Action = Strike | 'idle' | 'board';
 export default function Studio({ game }: { game: string }) {
   const { session, assetMode } = useAdminSession();
   const [ws, setWs] = useState<Workspace>();
   const [doc, setDoc] = useState<Body>();
-  const [filter, search] = useState(''),
-    [id, select] = useState(''),
+  const [id, select] = useState(''),
     [kind, action] = useState<Strike>('sword_strike');
+  const [filter, search] = useState(''),
+    query = useDeferredValue(filter).trim().toLowerCase();
+  const [rank, byRank] = useState(''),
+    [element, byElement] = useState(''),
+    [view, byView] = useState('');
   const [tab, open] = useState(0),
-    [group, pickGroup] = useState('board_refill');
-  const [message, say] = useState(''),
+    [message, say] = useState(''),
     [status, report] = useState('Đang tải cảnh…');
   const [playing, play] = useState(false),
     [ready, connect] = useState(false),
     [saving, lock] = useState(false);
-  const [raw, edit] = useState('');
-  const frame = useRef<HTMLIFrameElement>(null);
+  const [paused, pause] = useState(false),
+    [muted, mute] = useState(true),
+    [rate, speed] = useState(1);
+  const [seed, setSeed] = useState(42),
+    [loop, repeat] = useState(false),
+    [focus, expand] = useState(false);
+  const [rig, bind] = useState<Rig | null>(null),
+    [result, show] = useState<Result>();
+  const [compare, compareToLive] = useState(false),
+    [auto, autoSave] = useState(true);
+  const [busyId, setBusyId] = useState('');
+  const playhead = useRef<((frame: number) => void) | null>(null);
+  const move = (frame: number) => playhead.current?.(frame);
+  const frame = useRef<HTMLIFrameElement>(null),
+    container = useRef<HTMLElement>(null);
+  const past = useRef<Body[]>([]),
+    future = useRef<Body[]>([]),
+    last = useRef(0),
+    inFlight = useRef(false),
+    failed = useRef<Body | undefined>(undefined);
   const load = useCallback(async () => {
     const value: Workspace = await request();
+    const requested = new URLSearchParams(location.search).get('pet') ?? '';
     setWs(value);
-    const pet = new URLSearchParams(location.search).get('pet') ?? '';
     if (value.body) {
       setDoc(value.body);
       select(
         (old) =>
-          [old, pet].find((key) => Object.hasOwn(value.body!.profiles, key)) ?? value.body!.defaults.player,
+          [old, requested].find((key) => Object.hasOwn(value.body!.profiles, key)) ??
+          value.body!.defaults.player,
       );
     }
-    edit('');
+    past.current = [];
+    future.current = [];
+    compareToLive(false);
   }, []);
   const started = useRef(false);
   useEffect(() => {
     if (!started.current) {
       started.current = true;
-      void load().catch((error) => say(error.message));
+      void load().catch((e) => say(e.message));
     }
   }, [load]);
-  const profile = doc?.profiles[id],
-    board = doc?.board,
-    timing = doc?.timing;
+  const baseline = ws?.baseline ?? (ws?.published === ws?.revision ? ws?.body : null);
+  const model = compare && baseline ? baseline : doc;
+  const profile = model?.profiles[id];
+  const board = model?.board;
+  const dirty = !!doc && doc !== ws?.body;
+  const undo = (redo = false) => {
+    if (!doc || compare || inFlight.current) return;
+    const next = (redo ? future : past).current.pop();
+    if (!next) return;
+    (redo ? past : future).current.push(doc);
+    last.current = 0;
+    setDoc(next);
+    say('');
+    if (!next.profiles[id]) select(next.defaults.player);
+  };
+  const changeDoc = (next: Body) => {
+    if (doc) {
+      const now = performance.now();
+      if (!last.current || now - last.current > 320) {
+        past.current.push(doc);
+        if (past.current.length > 60) past.current.shift();
+      }
+      future.current = [];
+      last.current = now;
+    }
+    setDoc(next);
+    say('');
+  };
+  const controls = useCallback(
+    (data: object) => {
+      if (game) frame.current?.contentWindow?.postMessage({ type: 'pokiwar-transport', ...data }, game);
+    },
+    [game],
+  );
   const send = useCallback(
-    (cue: Strike | 'idle' | 'board') => {
-      if (!game || !profile || !ready) return;
+    (cue: Action) => {
+      if (!game || !ready || !profile || !model) return;
+      if (cue === 'idle') {
+        performance.clearMarks('studio-switch');
+        performance.mark('studio-switch');
+      }
       play(true);
+      setBusyId(id);
+      pause(false);
+      move(0);
+      show(undefined);
       report(cue === 'idle' ? 'Đang tải Pet…' : 'Đang phát…');
+      controls({ pause: false, rate, muted });
       frame.current?.contentWindow?.postMessage(
-        { type: 'pokiwar-preview', id, action: cue, profile, board, timing },
+        {
+          type: 'pokiwar-preview',
+          id,
+          action: cue,
+          profile,
+          board,
+          timing: model.timing,
+          catalog: model.catalog,
+          frames: model.frames,
+          seed,
+        },
         game,
       );
     },
-    [game, ready, id, profile, board, timing],
+    [game, ready, profile, id, model, board, rate, muted, controls, seed],
   );
+  const latest = useRef(send);
   useEffect(() => {
+    latest.current = send;
+  }, [send]);
+  useEffect(() => {
+    let timer: number | undefined;
     function receive(e: MessageEvent) {
       if (
         e.origin !== game ||
@@ -189,60 +180,163 @@ export default function Studio({ game }: { game: string }) {
         e.data?.type !== 'pokiwar-preview'
       )
         return;
-      if (e.data.state === 'ready') connect(true);
-      else {
-        play(false);
-        report(e.data.detail);
+      const v = e.data;
+      if (v.state === 'ready') {
+        connect(true);
+        return;
       }
+      if (v.state === 'frame') {
+        if (v.id === id && Number.isInteger(v.frame)) move(v.frame);
+        return;
+      }
+      if (v.state === 'event') {
+        report(eventLabels[v.detail] ?? 'Đang phát…');
+        return;
+      }
+      if (v.id && id !== v.id) return;
+      play(false);
+      setBusyId('');
+      report(v.detail);
+      pause(false);
+      if (v.state === 'done') {
+        move(0);
+        if (v.action === 'idle' && performance.getEntriesByName('studio-switch').length) {
+          performance.measure('studio-pet-ready', 'studio-switch');
+          performance.clearMarks('studio-switch');
+        }
+        bind(v.rig);
+        show(v.result);
+        if (loop && v.action !== 'idle') timer = window.setTimeout(() => latest.current(v.action), 300);
+      } else repeat(false);
     }
     window.addEventListener('message', receive);
-    return () => window.removeEventListener('message', receive);
-  }, [game]);
-  const latest = useRef(send);
-  useEffect(() => {
-    latest.current = send;
-  }, [send]);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('message', receive);
+    };
+  }, [game, id, loop]);
   useEffect(() => {
     if (ready) latest.current('idle');
-  }, [ready, id, board, profile?.idle]);
-  const dirty = doc !== ws?.body || !!raw;
+  }, [ready, id, board, compare]);
+  useEffect(() => {
+    if (!ready || !profile) return;
+    controls({ id, idle: profile.idle });
+  }, [controls, ready, id, profile?.idle]);
   useEffect(() => {
     if (!dirty) return;
-    function guard(e: BeforeUnloadEvent) {
+    const guard = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = true;
-    }
+    };
     window.addEventListener('beforeunload', guard);
     return () => window.removeEventListener('beforeunload', guard);
   }, [dirty]);
-  async function save(command: 'draft' | 'publish' | 'rollback', target?: number) {
-    if (!session || !ws || saving) return;
+  useEffect(() => {
+    function shortcuts(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        expand(false);
+        repeat(false);
+      }
+      if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+      const k = e.key.toLowerCase();
+      if (k === 's') {
+        e.preventDefault();
+        if (dirty && !compare) void save('draft');
+      }
+      if (
+        k === 'z' &&
+        !(e.target instanceof HTMLTextAreaElement) &&
+        !(e.target instanceof HTMLInputElement && ['text', 'search'].includes(e.target.type))
+      ) {
+        e.preventDefault();
+        undo(e.shiftKey);
+      }
+    }
+    document.addEventListener('keydown', shortcuts);
+    return () => document.removeEventListener('keydown', shortcuts);
+  });
+  async function save(command: 'draft' | 'publish' | 'rollback', target?: number, automatic = false) {
+    if (!session || !ws || inFlight.current || compare) return;
     if (
       command !== 'draft' &&
-      !window.confirm(
-        (command === 'publish' ? 'Áp dụng bản nháp' : 'Khôi phục bản ' + target) + ' trên ' + assetMode + '?',
-      )
+      (dirty ||
+        !window.confirm(
+          (command === 'publish' ? 'Áp dụng bản nháp' : 'Khôi phục bản ' + target) +
+            ' trên ' +
+            assetMode +
+            '?',
+        ))
     )
       return;
+    inFlight.current = true;
     lock(true);
     say('');
     try {
-      await request(session.csrfToken, {
+      const response = await request(session.csrfToken, {
         action: command,
         expected: ws.revision,
         target,
         body: command === 'draft' ? doc : undefined,
       });
-      if (command !== 'draft') connect(false);
-      await load();
-      say(command === 'draft' ? 'Đã lưu nháp' : 'Đã cập nhật bản đang chạy');
+      if (command === 'draft' && doc) {
+        const revision = response.revision;
+        const current = { id: revision, created_at: new Date().toISOString(), action: command, actor: 'Bạn' };
+        setWs({
+          ...ws,
+          revision,
+          baseline,
+          body: doc,
+          history: [current, ...(ws.history ?? [])].slice(0, 40),
+        });
+        last.current = 0;
+        say(automatic ? 'Đã tự lưu v' + revision : 'Đã lưu nháp');
+      } else {
+        connect(false);
+        await load();
+        say('Đã cập nhật bản đang chạy');
+      }
     } catch (e) {
+      failed.current = doc;
       say(String(e));
+      autoSave(false);
     } finally {
       lock(false);
+      inFlight.current = false;
     }
   }
-  if (!ws) return <div role="status">{message || 'Đang đọc PostgreSQL…'}</div>;
+  useEffect(() => {
+    if (!auto || !dirty || saving || !ws || !session || !doc || failed.current === doc || compare) return;
+    const id = window.setTimeout(() => void save('draft', undefined, true), 2300);
+    return () => clearTimeout(id);
+  }, [auto, dirty, saving, ws, session, doc, compare]);
+  const changes = useMemo(
+    () => (tab === 4 && baseline && doc ? differences(baseline, doc) : []),
+    [tab, baseline, doc],
+  );
+  const art = useMemo(
+    () => new Map(ws?.assets?.filter((a) => a.type === 'pet').map((a) => [a.key, a])),
+    [ws?.assets],
+  );
+  const pets = model?.catalog.pets_file.pets;
+  const list = useMemo(
+    () =>
+      pets
+        ?.filter(
+          (p) =>
+            (p.name + ' ' + p.id + ' ' + p.element).toLowerCase().includes(query) &&
+            (!element || p.element === element) &&
+            (!rank || p.rank === rank) &&
+            (!view || (view === 'live') === art.has(p.id)),
+        )
+        .sort((a, b) => Number(art.has(b.id)) - Number(art.has(a.id))) ?? [],
+    [pets, query, element, rank, view, art],
+  );
+  if (!ws)
+    return (
+      <div className={styles.loading} role="status">
+        {message || 'Đang mở Combat Studio…'}
+      </div>
+    );
   const file = (
     <label>
       Nhập cấu hình
@@ -251,10 +345,20 @@ export default function Studio({ game }: { game: string }) {
         accept=".json"
         onChange={async (e) => {
           try {
-            const parsed = JSON.parse(await e.target.files![0].text());
-            if (!parsed?.profiles?.[parsed?.defaults?.player] || !parsed?.catalog?.pets_file?.pets)
-              throw Error('Sai cấu trúc');
-            setDoc(parsed);
+            const source = e.currentTarget.files?.[0];
+            e.currentTarget.value = '';
+            if (!session || !source || inFlight.current || compare) return;
+            if (source.size > 1024 * 1024) throw Error('Tệp quá lớn');
+            const parsed = JSON.parse(await source.text());
+            const checked = await request(session.csrfToken, {
+              action: 'draft',
+              body: parsed,
+              expected: ws.revision,
+              validateOnly: true,
+            });
+            if (!checked.validated) throw Error('Sai cấu trúc');
+            action('sword_strike');
+            changeDoc(parsed);
             select(parsed.defaults.player);
           } catch {
             say('Tệp cấu hình không hợp lệ.');
@@ -263,7 +367,7 @@ export default function Studio({ game }: { game: string }) {
       />
     </label>
   );
-  if (!doc || !profile)
+  if (!doc || !profile || !model || !pets)
     return (
       <section className={styles.surface}>
         <h2>Khởi tạo Pokiwar</h2>
@@ -271,108 +375,212 @@ export default function Studio({ game }: { game: string }) {
         {message}
       </section>
     );
-  const pets = doc.catalog.pets_file.pets,
-    pet = pets.find((p) => p.id === id)!;
-  const card = doc.catalog.cards_file.cards.find((c) => c.owner_pet_id === id);
+  const pet = pets.find((p) => p.id === id)!;
+  const card = model.catalog.cards_file.cards.find((c) => c.owner_pet_id === id);
+  const loadout = model.catalog.loadouts_file.loadouts.find((l) => l.pet_id === id);
+  const rage = model.catalog.skills_file.rage_skills.find((r) => r.id === loadout?.rage_skill_id);
+  const clip =
+    (kind === 'card_cast' ? card : kind === 'rage_skill' ? rage : undefined)?.effect.type === 'guard_buff'
+      ? 'guard_buff'
+      : kind;
   const active = profile[kind];
-  const patch = (part: Partial<Body>) => setDoc({ ...doc, ...part });
+  const patch = (part: Partial<Body>) => changeDoc({ ...doc, ...part });
   const update = (change: Partial<Profile>) =>
     patch({ profiles: { ...doc.profiles, [id]: { ...profile, ...change } } });
   const change = (fields: Partial<Cue>) => update({ [kind]: { ...active, ...fields } });
-  const items = (type: string) => (ws.assets ?? []).filter((a) => a.type === type);
-  const art = new Set(items('pet').map((a) => a.key));
-  const list = pets
-    .filter((p) => (p.name + ' ' + p.id + ' ' + p.element).toLowerCase().includes(filter.toLowerCase()))
-    .sort((a, b) => Number(art.has(b.id)) - Number(art.has(a.id)));
   const options = (type: string) =>
-    items(type).map((a) => (
-      <option key={a.key} value={a.key}>
-        {a.key} · {a.version}
-      </option>
-    ));
-  const frozen = saving || !!raw;
+    ws.assets
+      ?.filter((a) => a.type === type)
+      .map((a) => (
+        <option key={a.key} value={a.key}>
+          {a.key} · {a.version}
+        </option>
+      ));
+  const seek = (n: number, joints = active.joints) => {
+    if (playing) return;
+    move(n);
+    controls({ id, frame: n, cue: clip, joints });
+  };
+  const blocked = playing || !ready || !!busyId;
+  const frozen = saving || compare;
+  const transport = (value: boolean) => {
+    pause(value);
+    controls({ pause: value });
+  };
+  const badge = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
   return (
-    <section className={styles.surface}>
-      <header>
+    <section ref={container} className={styles.surface} data-focus={focus}>
+      <header className={styles.toolbar}>
         <div>
           <small>
-            POKIWAR　/　{assetMode.toUpperCase()}　·　v{ws.published ?? '—'}
+            POKIWAR　/　{assetMode.toUpperCase()} · v{ws.published ?? '—'}
           </small>
           <h2>Combat Studio</h2>
         </div>
-        <span role="status">{message || (dirty ? 'Chưa lưu' : 'Bản làm việc v' + ws.revision)}</span>
+        <span role="status" className={styles.notice}>
+          {saving ? 'Đang lưu…' : message || (dirty ? 'Chưa lưu' : 'Bản làm việc v' + ws.revision)}
+        </span>
+        <label className={styles.autosave}>
+          <input
+            type="checkbox"
+            checked={auto}
+            onChange={(e) => {
+              failed.current = undefined;
+              autoSave(e.target.checked);
+            }}
+          />{' '}
+          Tự lưu
+        </label>
         <button
-          disabled={frozen || !dirty}
-          onClick={() => {
-            setDoc(ws.body ?? undefined);
-            if (ws.body) select(ws.body.defaults.player);
-          }}
+          aria-label="Hoàn tác"
+          title="Ctrl Z"
+          disabled={frozen || !past.current.length}
+          onClick={() => undo()}
         >
-          Hoàn tác
+          ↶
+        </button>
+        <button
+          aria-label="Làm lại"
+          title="Ctrl Shift Z"
+          disabled={frozen || !future.current.length}
+          onClick={() => undo(true)}
+        >
+          ↷
         </button>
         <button disabled={frozen || !dirty} onClick={() => save('draft')}>
           Lưu nháp
         </button>
         <button
           className={styles.primary}
-          disabled={saving || dirty || ws.history?.[0]?.action !== 'draft'}
+          disabled={frozen || dirty || ws.history?.[0]?.action !== 'draft'}
           onClick={() => save('publish')}
         >
           Áp dụng
         </button>
       </header>
       <div className={styles.layout}>
-        <aside>
+        <aside className={styles.library}>
+          <div className={styles.line}>
+            <strong>Thư viện Pet</strong>
+            <small>
+              {list.length} / {pets.length}
+            </small>
+          </div>
           <input
             type="search"
-            placeholder="Tìm Pet hoặc hệ"
             aria-label="Tìm Pet"
+            placeholder="Tìm tên hoặc hệ…"
             value={filter}
             onChange={(e) => search(e.target.value)}
           />
-          <small>
-            {list.length} PET　·　{art.size} GÓI R2
-          </small>
+          <div className={styles.filters}>
+            <select aria-label="Hệ" value={element} onChange={(e) => byElement(e.target.value)}>
+              <option value="">Hệ</option>
+              {Array.from(new Set(pets.map((p) => p.element))).map((v) => (
+                <option key={v} value={v}>
+                  {badge(v)}
+                </option>
+              ))}
+            </select>
+            <select aria-label="Hạng" value={rank} onChange={(e) => byRank(e.target.value)}>
+              <option value="">Hạng</option>
+              {Array.from(new Set(pets.map((p) => p.rank))).map((v) => (
+                <option key={v}>{v}</option>
+              ))}
+            </select>
+          </div>
+          <select aria-label="Trạng thái" value={view} onChange={(e) => byView(e.target.value)}>
+            <option value="">Tất cả · {art.size} gói R2</option>
+            <option value="live">Có gói R2</option>
+            <option value="missing">Thiếu hình ảnh</option>
+          </select>
           <div className={styles.list}>
-            {list.map((p) => (
-              <button
-                key={p.id}
-                disabled={playing}
-                aria-pressed={p.id === id}
-                onClick={() => {
-                  select(p.id);
-                  action('sword_strike');
-                  say('');
-                }}
-              >
-                <strong>{p.name}</strong>
-                <small>
-                  {p.element} · {p.rank} {p.form ? ' / ' + p.form : ''} {art.has(p.id) ? ' · R2' : ''}
-                </small>
-              </button>
-            ))}
+            {list.map((p) => {
+              const image = art.get(p.id)?.portrait;
+              return (
+                <button
+                  key={p.id}
+                  disabled={playing}
+                  aria-pressed={p.id === id}
+                  onFocus={() => controls({ warm: p.id })}
+                  onPointerEnter={() => controls({ warm: p.id })}
+                  onClick={() => {
+                    if (p.id === id) return;
+                    setBusyId(p.id);
+                    select(p.id);
+                    action('sword_strike');
+                    bind(null);
+                    show(undefined);
+                    say('');
+                    repeat(false);
+                  }}
+                >
+                  {image && game ? (
+                    <img
+                      alt=""
+                      width={42}
+                      height={42}
+                      loading="lazy"
+                      decoding="async"
+                      src={game + '/api/catalog/media/' + image}
+                    />
+                  ) : (
+                    <span className={styles.avatar}>{p.name.slice(0, 2)}</span>
+                  )}
+                  <span>
+                    <strong>{p.name}</strong>
+                    <small>
+                      {badge(p.element)} · {p.rank}
+                      {p.form ? ' / ' + p.form : ''}
+                    </small>
+                  </span>
+                  {art.has(p.id) && <i title="Có gói R2" />}
+                </button>
+              );
+            })}
+            {!list.length && <p>Không tìm thấy Pet.</p>}
           </div>
         </aside>
         <div className={styles.editor}>
           <div className={styles.line}>
             <h3>{pet.name}</h3>
-            <span>
-              {status}　·　Mục tiêu cố định · {pets.find((p) => p.id === ws.body?.defaults.opponent)?.name}
-            </span>
+            <small>
+              Mục tiêu cố định ·{' '}
+              {ws.body?.catalog.pets_file.pets.find((p) => p.id === ws.body?.defaults.opponent)?.name}
+            </small>
+            <button aria-label="Tập trung" aria-pressed={focus} onClick={() => expand(!focus)}>
+              {focus ? 'Thu gọn' : '⛶'}
+            </button>
           </div>
-          {game && ws.published ? (
-            <iframe key={ws.published} ref={frame} title="Xem thử trận đấu" src={game + '/?studio-preview'} />
-          ) : (
-            <p>Chưa có game hoặc cấu hình đã áp dụng.</p>
-          )}
-          <div className={styles.line}>
+          <div
+            className={styles.stage}
+            data-pet={id}
+            data-active={ready && !blocked && status !== 'Đang tải cảnh…'}
+          >
+            {game && ws.published ? (
+              <iframe
+                key={ws.published}
+                ref={frame}
+                title="Xem thử trận đấu"
+                allow="autoplay"
+                src={game + '/?studio-preview'}
+              />
+            ) : (
+              <p>Chưa có cấu hình đã áp dụng</p>
+            )}
+            <span role="status" className={styles.badge}>
+              {status}
+            </span>
+            {result && <Outcome result={result} />}
+          </div>
+          <div className={styles.actions}>
             {(Object.keys(labels) as Strike[])
-              .filter((k) => k !== 'guard_buff' && (k !== 'card_cast' || !!card))
+              .filter((k) => k !== 'guard_buff' && (k !== 'card_cast' || card))
               .map((k) => (
                 <button
-                  disabled={!ready || playing}
                   key={k}
-                  aria-pressed={k === kind}
+                  disabled={blocked}
+                  aria-pressed={kind === k}
                   onClick={() => {
                     action(k);
                     send(k);
@@ -381,34 +589,130 @@ export default function Studio({ game }: { game: string }) {
                   {labels[k]}
                 </button>
               ))}
-            <button disabled={!ready || playing} onClick={() => send('board')}>
+            <button disabled={blocked} onClick={() => send('board')}>
               Thử lượt ngọc
             </button>
-            <button className={styles.primary} disabled={!ready || playing} onClick={() => send(kind)}>
-              ▶ Phát lại
+          </div>
+          <div className={styles.line}>
+            <button disabled={blocked} className={styles.primary} onClick={() => send(kind)}>
+              Phát lại
+            </button>
+            <button
+              disabled={!playing}
+              aria-label={paused ? 'Tiếp tục' : 'Tạm dừng'}
+              onClick={() => transport(!paused)}
+            >
+              {paused ? '▶' : 'Ⅱ'}
+            </button>
+            <button
+              aria-label="Bước một khung"
+              disabled={!playing}
+              onClick={() => {
+                pause(true);
+                controls({ step: true });
+              }}
+            >
+              ▸│
+            </button>
+            <button aria-label="Lặp" aria-pressed={loop} onClick={() => repeat(!loop)}>
+              ↻
+            </button>
+            <button
+              aria-label="Âm thanh"
+              aria-pressed={!muted}
+              onClick={() => {
+                controls({ muted: !muted });
+                mute(!muted);
+              }}
+            >
+              {muted ? 'Bật âm' : 'Tắt âm'}
+            </button>
+            <select
+              aria-label="Tốc độ xem"
+              value={rate}
+              onChange={(e) => {
+                const rate = Number(e.target.value);
+                speed(rate);
+                controls({ rate });
+              }}
+            >
+              {[0.25, 0.5, 1, 1.5, 2].map((n) => (
+                <option key={n} value={n}>
+                  {n}×
+                </option>
+              ))}
+            </select>
+            <input
+              aria-label="Seed"
+              type="number"
+              min={0}
+              max={4294967295}
+              value={seed}
+              onChange={(e) => {
+                if (e.target.validity.valid && Number.isSafeInteger(e.target.valueAsNumber))
+                  setSeed(e.target.valueAsNumber);
+              }}
+            />
+            <button
+              aria-pressed={compare}
+              disabled={blocked || !baseline?.profiles[id]}
+              onClick={() => compareToLive(!compare)}
+            >
+              {compare ? 'Về bản nháp' : 'Xem bản live'}
             </button>
           </div>
-          {kind === 'card_cast' && <p>{card?.description}</p>}
+          <fieldset disabled={compare || playing}>
+            <Timeline
+              cue={active}
+              rig={rig}
+              clip={clip}
+              change={change}
+              playhead={playhead}
+              seek={seek}
+              rest={() => {
+                move(0);
+                controls({ rest: true, id });
+              }}
+            />
+          </fieldset>
+        </div>
+        <aside className={styles.inspector}>
           <nav>
-            {tabs.map((name, i) => (
-              <button key={name} aria-pressed={i === tab} onClick={() => open(i)}>
-                {name}
+            {tabs.map((k, i) => (
+              <button key={k} aria-pressed={tab === i} onClick={() => open(i)}>
+                {k}
               </button>
             ))}
           </nav>
-          <fieldset disabled={saving}>
+          {compare && <p>Đang xem bản đang áp dụng · chỉ đọc</p>}
+          <fieldset disabled={compare || saving || playing}>
             {tab === 0 && (
               <>
                 <div className={styles.line}>
-                  <strong>{labels[kind]}</strong>
-                  <label>
-                    Màu{' '}
-                    <input
-                      type="color"
-                      value={active.tint}
-                      onChange={(e) => change({ tint: e.target.value })}
+                  <h3>{labels[kind]}</h3>
+                  <Link href={'/admin/pet-studio?key=' + encodeURIComponent(id)}>Pet Studio ↗</Link>
+                </div>
+                {kind === 'card_cast' && <p>{card?.description}</p>}
+                <Field title="Nhịp chờ" min={0.2} value={profile.idle} change={(idle) => update({ idle })} />
+                {Object.entries(stages)
+                  .slice(0, 5)
+                  .map(([key, title]) => (
+                    <Field
+                      key={key}
+                      title={title}
+                      value={active[key as keyof typeof stages]}
+                      min={0.2}
+                      change={(n) => change({ [key]: n })}
                     />
-                  </label>
+                  ))}
+                <h4>Hiệu ứng · camera · âm thanh</h4>
+                <div className={styles.effects}>
+                  <input
+                    aria-label="Màu"
+                    type="color"
+                    value={active.tint}
+                    onChange={(e) => change({ tint: e.target.value })}
+                  />
                   <select
                     aria-label="Hiệu ứng"
                     value={active.effect ?? ''}
@@ -417,202 +721,118 @@ export default function Studio({ game }: { game: string }) {
                     <option value="">Hiệu ứng theo rig</option>
                     {options('vfx')}
                   </select>
-                  <Link href={'/admin/pet-studio?key=' + encodeURIComponent(id)}>Sửa rig ↗</Link>
                 </div>
-                <div className={styles.grid}>
-                  <Field
-                    title="Nhịp chờ"
-                    value={profile.idle}
-                    min={0.2}
-                    change={(idle) => update({ idle })}
+                <Field
+                  title="Độ sáng"
+                  max={1}
+                  value={active.opacity}
+                  change={(opacity) => change({ opacity })}
+                />
+                <Field
+                  title="Dư ảnh"
+                  min={0.2}
+                  value={active.linger}
+                  change={(linger) => change({ linger })}
+                />
+                <Field title="Rung cảnh" max={3} value={active.shake} change={(shake) => change({ shake })} />
+                <Field
+                  title="Chớp nền"
+                  max={1}
+                  value={active.flash ?? 1}
+                  change={(flash) => change({ flash })}
+                />
+                <Field
+                  title="Âm lượng"
+                  max={1}
+                  value={active.sound ?? 1}
+                  change={(sound) => change({ sound })}
+                />
+                {rig ? (
+                  <JointEditor
+                    key={id + kind}
+                    rig={rig}
+                    cue={active}
+                    clip={clip}
+                    change={change}
+                    seek={seek}
                   />
-                  {Object.entries(stages).map(([k, label]) => (
-                    <Field
-                      key={k}
-                      title={label}
-                      value={active[k as keyof typeof stages]}
-                      change={(n) => change({ [k]: n })}
-                      min={['shake', 'opacity'].includes(k) ? 0 : 0.2}
-                      max={k === 'opacity' ? 1 : k === 'shake' ? 3 : 4}
-                    />
-                  ))}
-                </div>
+                ) : (
+                  <p>{ready ? 'Chưa có rig tách khớp.' : 'Đang tải rig…'}</p>
+                )}
               </>
             )}
-            {tab === 1 && (
-              <>
-                <select aria-label="Nhóm timing" value={group} onChange={(e) => pickGroup(e.target.value)}>
-                  {Object.keys(timing!)
-                    .filter((k) => k !== 'schema_version')
-                    .map((k) => (
-                      <option key={k} value={k}>
-                        {groups[k] ?? k}
-                      </option>
-                    ))}
-                </select>
-                <div className={styles.grid}>
-                  {Object.entries(timing![group]).map(([key, n]) =>
-                    typeof n === 'number' ? (
-                      <Field
-                        key={key}
-                        title={key.replaceAll('_', ' ')}
-                        value={n}
-                        min={key.endsWith('_ms') ? 1 : 0}
-                        max={
-                          key.endsWith('_ms')
-                            ? 15000
-                            : key.endsWith('px')
-                              ? 512
-                              : key.includes('semitones')
-                                ? 24
-                                : 1
-                        }
-                        step={key.endsWith('_ms') ? 1 : 0.005}
-                        change={(value) =>
-                          patch({ timing: { ...timing, [group]: { ...timing![group], [key]: value } } })
-                        }
-                      />
-                    ) : null,
-                  )}
-                </div>
-              </>
-            )}
+            {tab === 1 && <Timing doc={model} patch={patch} />}
             {tab === 2 && (
               <>
-                <div className={styles.line}>
-                  <label>
-                    Tên Pet{' '}
-                    <input
-                      value={pet.name}
-                      onChange={(e) =>
-                        patch({
-                          catalog: {
-                            ...doc.catalog,
-                            pets_file: {
-                              ...doc.catalog.pets_file,
-                              pets: pets.map((p) => (p === pet ? { ...p, name: e.target.value } : p)),
-                            },
-                          },
-                        })
-                      }
-                    />
-                  </label>
-                </div>
-                <div className={styles.grid}>
-                  {Object.entries(pet).map(([key, n]) =>
-                    typeof n === 'number' && key !== 'form' ? (
-                      <Field
-                        key={key}
-                        title={key}
-                        min={1}
-                        max={65535}
-                        step={1}
-                        value={n}
-                        change={(value) =>
-                          patch({
-                            catalog: {
-                              ...doc.catalog,
-                              pets_file: {
-                                ...doc.catalog.pets_file,
-                                pets: pets.map((p) => (p === pet ? { ...p, [key]: value } : p)),
-                              },
-                            },
-                          })
-                        }
-                      />
-                    ) : null,
-                  )}
-                </div>
-                <details>
-                  <summary>Cấu hình nâng cao · JSON</summary>
-                  <textarea
-                    aria-label="Cấu hình"
-                    value={raw || JSON.stringify(doc, null, 2)}
-                    onChange={(e) => edit(e.target.value)}
-                  />
-                  <button
-                    onClick={() => {
-                      try {
-                        const value = JSON.parse(raw);
-                        if (
-                          !value.profiles?.[id] ||
-                          !value.catalog?.pets_file?.pets?.some((p: Pet) => p.id === id)
-                        )
-                          throw Error('Thiếu Pet');
-                        setDoc(value);
-                        edit('');
-                      } catch {
-                        say('Kiểm tra lại JSON');
-                      }
-                    }}
-                  >
-                    Dùng thay đổi
-                  </button>
-                  <button onClick={() => edit('')}>Bỏ chỉnh JSON</button>
-                  {file}
-                </details>
+                <Catalog doc={model} pet={pet} patch={patch} />
+                {file}
               </>
             )}
             {tab === 3 && (
-              <div className={styles.grid}>
+              <>
                 <label>
                   Bộ ngọc
-                  <select value={doc.board} onChange={(e) => patch({ board: e.target.value })}>
+                  <select value={model.board} onChange={(e) => patch({ board: e.target.value })}>
                     {options('board')}
                   </select>
                 </label>
-                {Object.keys(doc.frames).map((key) => (
+                {Object.keys(model.frames).map((key) => (
                   <label key={key}>
                     Khung · {key}
                     <select
-                      value={doc.frames[key] ?? ''}
-                      onChange={(e) => patch({ frames: { ...doc.frames, [key]: e.target.value || null } })}
+                      value={model.frames[key] ?? ''}
+                      onChange={(e) => patch({ frames: { ...model.frames, [key]: e.target.value || null } })}
                     >
                       <option value="">Mặc định</option>
                       {options('ui')}
                     </select>
                   </label>
                 ))}
-                {Object.entries(doc.defaults)
-                  .filter(([role]) => role === 'starter')
-                  .map(([role, current]) => (
-                    <label key={role}>
-                      Pet khởi đầu
-                      <select
-                        value={current}
-                        onChange={(e) => patch({ defaults: { ...doc.defaults, [role]: e.target.value } })}
-                      >
-                        {pets
-                          .filter((p) => role !== 'starter' || (p.tier === 'basic' && !p.evolves_from))
-                          .map((p) => (
-                            <option key={p.id} value={p.id}>
-                              {p.name}
-                            </option>
-                          ))}
-                      </select>
-                    </label>
-                  ))}
+                <label>
+                  Pet khởi đầu
+                  <select
+                    value={model.defaults.starter}
+                    onChange={(e) => patch({ defaults: { ...model.defaults, starter: e.target.value } })}
+                  >
+                    {pets
+                      .filter((p) => p.tier === 'basic' && !p.evolves_from)
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                  </select>
+                </label>
                 <Link href="/admin/assets">Quản lý phiên bản R2 ↗</Link>
-              </div>
+              </>
             )}
-            {tab === 4 &&
-              ws.history?.map((h) => (
-                <div key={h.id} className={styles.line}>
-                  <strong>
-                    v{h.id} · {h.action}
-                  </strong>
-                  <span>
-                    {h.actor} · {new Date(h.created_at).toLocaleString('vi-VN')}
-                  </span>
-                  {h.action !== 'draft' && h.id !== ws.published && (
-                    <button disabled={dirty} onClick={() => save('rollback', h.id)}>
-                      Khôi phục
-                    </button>
-                  )}
-                </div>
-              ))}
+            {tab === 4 && (
+              <>
+                <h4>
+                  {changes.length} thay đổi so với v{ws.published}
+                </h4>
+                {changes.map((line, i) => (
+                  <p key={i}>{line}</p>
+                ))}
+                {ws.history?.map((h) => (
+                  <div key={h.id} className={styles.history}>
+                    <strong>
+                      v{h.id} · {h.action}
+                    </strong>
+                    <small>
+                      {h.actor} · {new Date(h.created_at).toLocaleString('vi-VN')}
+                    </small>
+                    {h.action !== 'draft' && h.id !== ws.published && (
+                      <button disabled={dirty} onClick={() => save('rollback', h.id)}>
+                        Khôi phục
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </>
+            )}
           </fieldset>
-        </div>
+        </aside>
       </div>
     </section>
   );

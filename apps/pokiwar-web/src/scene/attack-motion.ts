@@ -64,7 +64,7 @@ function sweep(g: Graphics, samples: Sample[], now: number, color: number) {
 
 export async function playAttack(
   arena: Arena, event: EventOf<'pet_action_started'>, playback: Playback,
-  element: Element, art: ResolvedPetAssets | undefined,
+  element: Element, art: ResolvedPetAssets | undefined, onset?:()=>void,
 ) {
   const beat = playback.settings.pet_action
   const pet = arena.pets[event.actor], rig = arena.rigs[event.actor]
@@ -380,6 +380,7 @@ export async function playAttack(
 
   try {
     await animate(playback.ms(prep + flight), t => {
+      if (onset && t >= (rhythm.soundAt??0)) {onset();onset=undefined}
       const wind = split ? smooth(t / split) : 1
       const q = split === 1 ? Number(t === 1) : clamp((t - split) / (1 - split))
       if (dash) pet.position.copyFrom(path(q))

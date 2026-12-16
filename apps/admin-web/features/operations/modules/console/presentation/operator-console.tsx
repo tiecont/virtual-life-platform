@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { useAdminSession } from '../../shell/presentation/admin-session-context';
+import Link from 'next/link';
+import { WORKSPACE_LINKS } from '../../shell/presentation/workspaces';
+
 import SystemOverview from '../../observability/presentation/system-overview';
 import AccountControls from '../../accounts/presentation/account-controls';
 import EventCalendar from '../../events/presentation/event-calendar';
@@ -30,16 +33,8 @@ type Audit = {
 };
 
 export default function OperatorConsole() {
-  const {
-    session,
-    clock,
-    operationsTab,
-    setNotice,
-    authenticate,
-    revoke,
-    request,
-    refreshSession,
-  } = useAdminSession();
+  const { session, clock, operationsTab, setNotice, authenticate, revoke, request, refreshSession } =
+    useAdminSession();
 
   const [busy, setBusy] = useState(false);
   const [metric, setMetric] = useState<Metric | null>(null);
@@ -85,9 +80,7 @@ export default function OperatorConsole() {
   if (!session) return null;
 
   const age =
-    metric?.sampledAt === null || metric?.sampledAt === undefined
-      ? Infinity
-      : clock - metric.sampledAt;
+    metric?.sampledAt === null || metric?.sampledAt === undefined ? Infinity : clock - metric.sampledAt;
   const status =
     !metric || age > 30000 || age < -5000
       ? 'UNKNOWN'
@@ -153,6 +146,15 @@ export default function OperatorConsole() {
             {busy ? 'Refreshing…' : 'Refresh snapshot'}
           </button>
         </div>
+        <nav aria-label="Workspaces" className="workspace-links">
+          {WORKSPACE_LINKS.filter((item) => item.href !== '/admin').map((item) => (
+            <Link key={item.href} href={item.href}>
+              <strong>{item.label}</strong>
+              <span aria-hidden="true">↗</span>
+              <small>{item.sub}</small>
+            </Link>
+          ))}
+        </nav>
         <section className="aetheria-card">
           <div className="card-heading">
             <h2>Operational snapshot</h2>
@@ -283,8 +285,8 @@ export default function OperatorConsole() {
             Revoke all sessions
           </button>
           <p className="small muted">
-            Current session ends by {new Date(session.expiresAt).toLocaleTimeString()}. Inactivity
-            also expires it.
+            Current session ends by {new Date(session.expiresAt).toLocaleTimeString()}. Inactivity also
+            expires it.
           </p>
         </section>
       </div>

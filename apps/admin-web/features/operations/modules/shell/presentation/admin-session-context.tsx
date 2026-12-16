@@ -97,7 +97,7 @@ export function AdminSessionProvider({
 
   // Only the operations console renders live counters. Legacy sessions
   // retain the expiry clock on every route.
-  const needsClock=usePathname()==='/admin'||Boolean(session&&!session.refreshExpiresAt);
+  const needsClock=(usePathname()==='/admin' && operationsTab==='overview') || Boolean(session && !session.refreshExpiresAt);
   useEffect(() => {
     if(!needsClock)return;
     setClock(Date.now());

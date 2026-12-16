@@ -195,6 +195,7 @@ def build(folder, layout, sheet, output):
             if not set(track) <= {str(p[0]) for p in sheet['clips'][cue][6]}:
                 raise ValueError(f"{cue}: release must coincide with an authored key")
     scene['layer_hashes'] = json.dumps(hashes)
+    if 'sole' in layout: scene['sole'] = float(layout['sole'])
     if 'tip' in layout:
         grip = origins['blade']
         scene['tip'] = [a-b for a,b in zip(layout['tip'],grip)]
@@ -263,6 +264,7 @@ def export(path):
     scene = bpy.context.scene
     objects = sorted([o for o in scene.objects if o.type=='MESH' and 'role' in o], key=lambda o:o['order'])
     out = dict(schema='pokiwar-performance/v1',fps=scene.render.fps,hashes=json.loads(scene['layer_hashes']),pieces=[],clips={})
+    if 'sole' in scene: out['sole'] = scene['sole']
     for idx,obj in enumerate(objects):
         mesh = obj.data
         uv = mesh.uv_layers.active.data

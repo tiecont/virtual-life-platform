@@ -9,17 +9,22 @@ import {
   signedR2Request,
 } from './r2-client.mjs';
 
-// Only immutable, SHA-pinned inputs from a named board/UI descriptor.
+// Only immutable, SHA-pinned inputs from a named board/UI descriptor or Pet rig.
 const [type, key] = process.argv.slice(2);
-assert(['board', 'ui'].includes(type) && /^[a-z0-9_]+$/.test(key ?? ''));
+assert(['board', 'ui', 'pet'].includes(type) && /^[a-z0-9_]+$/.test(key ?? ''));
 const prefix = 'intake/' + type + '/' + key + '/';
-const { files } = JSON.parse(await readFile('assets/' + prefix + 'asset.json', 'utf8'));
+const files =
+  type === 'pet'
+    ? [JSON.parse(await readFile('assets/' + prefix + 'blueprint.json', 'utf8')).rendering.layer_rig.config]
+    : JSON.parse(await readFile('assets/' + prefix + 'asset.json', 'utf8')).files;
 const target = r2TargetFromEnv();
 const hash = (body) => createHash('sha256').update(body).digest('hex');
 const inputs = await Promise.all(
   files.map(async ({ r2_key: key, sha256 }) => {
     assertSafeR2Key(key);
-    assert(key.startsWith(prefix) && key.endsWith('.png'));
+    assert(/^[0-9a-f]{64}$/.test(sha256));
+    if (type === 'pet') assert.equal(key, prefix + 'rig/' + sha256 + '/pet-rig.json');
+    else assert(key.startsWith(prefix) && key.endsWith('.png'));
     const body = await readFile('.asset-cache/' + key);
     assert.equal(hash(body), sha256, key);
     return { key, body, sha256 };
@@ -32,7 +37,7 @@ for (const { key, body, sha256 } of inputs) {
       key,
       method: 'PUT',
       body,
-      headers: { 'content-type': 'image/png', 'if-none-match': '*' },
+      headers: { 'content-type': type === 'pet' ? 'application/json' : 'image/png', 'if-none-match': '*' },
     }),
   );
   assert([200, 201, 412].includes(status), key + ' PUT ' + status);

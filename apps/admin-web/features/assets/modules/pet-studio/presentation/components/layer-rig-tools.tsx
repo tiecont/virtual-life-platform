@@ -23,8 +23,12 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
   const [bundle, setBundle] = useState<RigDraftBundle>(() => ({ rig: createPetLayerRig(catalogArchetype ?? (allowWings ? 'flyer' : 'walker')), parts: {} }));
   const [loadError, setLoadError] = useState('');
   const edited = useRef(false);
+  const [opened, setOpened] = useState(false);
   useEffect(() => {
-    if (!petKey || !hasSaved) return;
+    if (tab === 'intake' || tab === 'blueprint') setOpened(true);
+  }, [tab]);
+  useEffect(() => {
+    if (!opened || !petKey || !hasSaved || edited.current) return;
     const controller = new AbortController();
     void fetch('/api/admin/assets/pet/' + encodeURIComponent(petKey) + '/intake', {
       signal: controller.signal,
@@ -41,7 +45,7 @@ export default function LayerRigTools({ tab, petKey, pet, catalogArchetype, tier
       if (!controller.signal.aborted) setLoadError(error instanceof Error ? error.message : 'Không đọc được rig đã lưu');
     });
     return () => controller.abort();
-  }, [petKey, hasSaved, catalogArchetype]);
+  }, [opened, petKey, hasSaved, catalogArchetype]);
 
   function edit(update: (current: RigDraftBundle) => RigDraftBundle) {
     edited.current = true;

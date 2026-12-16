@@ -18,6 +18,8 @@ type Attachment = { index: number; tip: [number,number]; grip: [number,number] }
 export type Performance = {
   schema: 'pokiwar-performance/v1';
   hashes: Partial<Record<RigRole, string>>;
+  /** Ground contact in source pixels for rigs without ankle markers. */
+  sole?: number;
   pieces: MotionPiece[];
   edge?: Attachment;
   offhand?: Attachment;
@@ -40,6 +42,7 @@ const vector = (v: unknown, n: number, min: number, max: number) =>
 export function performanceError(data: unknown, roles: string[]): string | undefined {
   if (!object(data) || data.schema !== 'pokiwar-performance/v1' || !object(data.clips) ||
       !object(data.hashes) || !Array.isArray(data.pieces) || !between(data.pieces.length, 2, 48) ||
+      ('sole' in data && !between(data.sole, 0, 512)) ||
       !between(data.fps, 12, 60) || !Number.isInteger(data.fps)) return 'Invalid Blender performance';
   const names = new Set<string>();
   const used = new Set<string>();
