@@ -12,7 +12,10 @@ pub use rating::{
     DEFAULT_ELO_RATING, DEFAULT_K_FACTOR, EloOutcome, EloUpdate, MIN_ELO_RATING, PvpRewards,
     calculate_elo, pvp_rewards,
 };
-pub use replay::{ReplayError, ReplayResult, verify_pve_replay, verify_pve_replay_with_transcript};
+pub use replay::{
+    ReplayError, ReplayResult, WorldBossReplayResult, verify_pve_replay,
+    verify_pve_replay_with_transcript, verify_world_boss_replay_with_transcript,
+};
 pub use team_battle::{
     CardSlotView, ClientActionViews, PassiveSlotView, PetSwitchNotice, PvpMode, RageSkillSlotView,
     TeamBattleError, TeamBattleSession, TeamBattleView, TeamEndReason, TeamMatchFinished,

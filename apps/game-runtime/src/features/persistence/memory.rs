@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use aetheria_pet_arena::{DEFAULT_ELO_RATING, PvpMode};
 use pokiwar_combat_core::CombatAction;
-use pokiwar_progression::PlayerProfile;
+use pokiwar_progression::{PlayerProfile, ProgressionError};
 use tokio::sync::RwLock;
 use uuid::Uuid;
 
@@ -11,7 +11,8 @@ use super::{
     models::{
         BoxFuture, DefenseTargetSummary, LeaderboardEntry, PlayerAccount, PveSession,
         PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, ReplayRecord, ReplaySummary,
-        SessionStatus,
+        RuntimeAssetManifestResponse, RuntimeAssetRecord, SessionStatus, WorldBossLeaderboardEntry,
+        WorldBossPlayerCycle, WorldBossSession, format_epoch_iso_utc, now_epoch_secs,
     },
 };
 use crate::error::RuntimeError;
@@ -35,6 +36,9 @@ struct InMemoryState {
     pve_actions: HashMap<Uuid, Vec<CombatAction>>,
     catalog_version: u64,
     pet_assets: HashMap<String, StoredPetAsset>,
+    world_boss_cycles: HashMap<(u64, String), WorldBossPlayerCycle>,
+    world_boss_sessions: HashMap<Uuid, WorldBossSession>,
+    world_boss_completed_order: Vec<Uuid>,
 }
 
 /// Thread-safe in-memory [`PokiwarStore`] implementation for isolated unit/API tests and local fallback.
@@ -590,6 +594,258 @@ impl PokiwarStore for InMemoryStore {
                 })
                 .take(lim)
                 .map(ReplayRecord::summary)
+                .collect())
+        })
+    }
+
+    fn get_runtime_asset_manifest(
+        &self,
+        client_version: Option<u64>,
+    ) -> BoxFuture<'_, Result<RuntimeAssetManifestResponse, RuntimeError>> {
+        Box::pin(async move {
+            let guard = self.inner.read().await;
+            let version = guard.catalog_version;
+            let updated_at = format_epoch_iso_utc(now_epoch_secs());
+            if client_version == Some(version) && version > 0 {
+                return Ok(RuntimeAssetManifestResponse {
+                    catalog_version: version,
+                    unchanged: true,
+                    assets: Vec::new(),
+                    updated_at,
+                });
+            }
+            let mut keys: Vec<_> = guard.pet_assets.keys().cloned().collect();
+            keys.sort();
+            let assets = keys
+                .into_iter()
+                .filter_map(|key| {
+                    let asset = &guard.pet_assets[&key];
+                    if asset.status != "released" {
+                        return None;
+                    }
+                    let display_name = asset
+                        .blueprint
+                        .get("pet")
+                        .and_then(|p| p.get("name"))
+                        .and_then(|v| v.as_str())
+                        .unwrap_or(&key)
+                        .to_string();
+                    Some(RuntimeAssetRecord {
+                        asset_type: "pet".to_string(),
+                        asset_key: key.clone(),
+                        display_name,
+                        status: "released".to_string(),
+                        active_version: "v1.0.0".to_string(),
+                        active_r2_prefix: format!("bundles/pet/{key}/v1.0.0/"),
+                        active_manifest: serde_json::json!({
+                            "schema_version": "3.3.0",
+                            "asset_type": "pet",
+                            "asset_key": key,
+                            "version": "v1.0.0",
+                            "payload": {
+                                "blueprint": asset.blueprint,
+                            }
+                        }),
+                        updated_at: updated_at.clone(),
+                    })
+                })
+                .collect();
+            Ok(RuntimeAssetManifestResponse {
+                catalog_version: version,
+                unchanged: false,
+                assets,
+                updated_at,
+            })
+        })
+    }
+
+    fn get_world_boss_cycle(
+        &self,
+        day_bucket: u64,
+        player_id: &str,
+    ) -> BoxFuture<'_, Result<WorldBossPlayerCycle, RuntimeError>> {
+        let player_id = player_id.to_string();
+        Box::pin(async move {
+            let guard = self.inner.read().await;
+            Ok(guard
+                .world_boss_cycles
+                .get(&(day_bucket, player_id.clone()))
+                .cloned()
+                .unwrap_or(WorldBossPlayerCycle {
+                    day_bucket,
+                    player_id,
+                    ..WorldBossPlayerCycle::default()
+                }))
+        })
+    }
+
+    fn save_world_boss_cycle(
+        &self,
+        cycle: WorldBossPlayerCycle,
+    ) -> BoxFuture<'_, Result<WorldBossPlayerCycle, RuntimeError>> {
+        Box::pin(async move {
+            let mut guard = self.inner.write().await;
+            guard
+                .world_boss_cycles
+                .insert((cycle.day_bucket, cycle.player_id.clone()), cycle.clone());
+            Ok(cycle)
+        })
+    }
+
+    fn create_world_boss_session(
+        &self,
+        session: WorldBossSession,
+    ) -> BoxFuture<'_, Result<(), RuntimeError>> {
+        Box::pin(async move {
+            let mut guard = self.inner.write().await;
+            guard.world_boss_sessions.insert(session.match_id, session);
+            Ok(())
+        })
+    }
+
+    fn get_world_boss_session(
+        &self,
+        match_id: Uuid,
+    ) -> BoxFuture<'_, Result<WorldBossSession, RuntimeError>> {
+        Box::pin(async move {
+            let guard = self.inner.read().await;
+            guard
+                .world_boss_sessions
+                .get(&match_id)
+                .cloned()
+                .ok_or_else(|| {
+                    RuntimeError::NotFound(format!("world boss session not found: {match_id}"))
+                })
+        })
+    }
+
+    fn complete_world_boss_session(
+        &self,
+        match_id: Uuid,
+        damage_dealt: u32,
+        final_state_hash: u64,
+        max_daily_attempts: u32,
+        updated_profile: PlayerProfile,
+    ) -> BoxFuture<'_, Result<(WorldBossPlayerCycle, PlayerProfile), RuntimeError>> {
+        Box::pin(async move {
+            let mut guard = self.inner.write().await;
+            let (day_bucket, player_id, status) = {
+                let session = guard.world_boss_sessions.get(&match_id).ok_or_else(|| {
+                    RuntimeError::NotFound(format!("world boss session not found: {match_id}"))
+                })?;
+                (
+                    session.day_bucket,
+                    session.player_id.clone(),
+                    session.status,
+                )
+            };
+            if status != SessionStatus::Pending {
+                return Err(RuntimeError::Conflict(format!(
+                    "world boss session {match_id} already finalized"
+                )));
+            }
+            if !guard.profiles.contains_key(&player_id) {
+                return Err(RuntimeError::NotFound(format!(
+                    "profile not found: '{player_id}'"
+                )));
+            }
+
+            let existing_cycle = guard
+                .world_boss_cycles
+                .get(&(day_bucket, player_id.clone()))
+                .cloned()
+                .unwrap_or(WorldBossPlayerCycle {
+                    day_bucket,
+                    player_id: player_id.clone(),
+                    ..WorldBossPlayerCycle::default()
+                });
+            if existing_cycle.attempts_used >= max_daily_attempts {
+                return Err(ProgressionError::WorldBossAttemptsExhausted {
+                    max_attempts: max_daily_attempts,
+                }
+                .into());
+            }
+
+            let dmg = u64::from(damage_dealt);
+            let updated_cycle = WorldBossPlayerCycle {
+                day_bucket,
+                player_id: player_id.clone(),
+                attempts_used: existing_cycle.attempts_used.saturating_add(1),
+                best_single_damage: existing_cycle.best_single_damage.max(dmg),
+                total_damage: existing_cycle.total_damage.saturating_add(dmg),
+                claimed_milestones: existing_cycle.claimed_milestones,
+            };
+
+            guard
+                .profiles
+                .insert(player_id.clone(), updated_profile.clone());
+            guard
+                .world_boss_cycles
+                .insert((day_bucket, player_id), updated_cycle.clone());
+            if let Some(session) = guard.world_boss_sessions.get_mut(&match_id) {
+                session.status = if session.config.pets[1].max_hp <= damage_dealt {
+                    SessionStatus::CompletedWin
+                } else {
+                    SessionStatus::CompletedLoss
+                };
+                session.damage_dealt = damage_dealt;
+                session.final_state_hash = Some(final_state_hash);
+            }
+            guard.world_boss_completed_order.push(match_id);
+
+            Ok((updated_cycle, updated_profile))
+        })
+    }
+
+    fn get_world_boss_leaderboard(
+        &self,
+        day_bucket: u64,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<WorldBossLeaderboardEntry>, RuntimeError>> {
+        Box::pin(async move {
+            let guard = self.inner.read().await;
+            let mut entries: Vec<_> = guard
+                .world_boss_cycles
+                .values()
+                .filter(|c| c.day_bucket == day_bucket && c.attempts_used > 0)
+                .cloned()
+                .collect();
+            entries.sort_by(|a, b| {
+                b.total_damage
+                    .cmp(&a.total_damage)
+                    .then_with(|| b.best_single_damage.cmp(&a.best_single_damage))
+                    .then_with(|| a.player_id.cmp(&b.player_id))
+            });
+            let lim = limit.clamp(1, 50);
+            Ok(entries
+                .into_iter()
+                .take(lim)
+                .enumerate()
+                .map(|(idx, c)| {
+                    let display_name = guard
+                        .accounts
+                        .get(&c.player_id)
+                        .map_or_else(|| c.player_id.clone(), |acc| acc.display_name.clone());
+                    let latest_match_id = guard
+                        .world_boss_completed_order
+                        .iter()
+                        .rev()
+                        .copied()
+                        .find(|id| {
+                            guard.world_boss_sessions.get(id).is_some_and(|s| {
+                                s.day_bucket == day_bucket && s.player_id == c.player_id
+                            })
+                        });
+                    WorldBossLeaderboardEntry {
+                        rank: (idx + 1) as u32,
+                        player_id: c.player_id,
+                        display_name,
+                        total_damage: c.total_damage,
+                        best_single_damage: c.best_single_damage,
+                        attempts_used: c.attempts_used,
+                        latest_match_id,
+                    }
+                })
                 .collect())
         })
     }

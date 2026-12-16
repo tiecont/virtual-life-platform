@@ -61,7 +61,7 @@ struct QuestDef {
     reward_tier2_orbs: u32,
 }
 
-const QUEST_DEFS: [QuestDef; 10] = [
+const QUEST_DEFS: [QuestDef; 16] = [
     QuestDef {
         id: "daily_pve_3",
         scope: QuestScope::Daily,
@@ -182,6 +182,78 @@ const QUEST_DEFS: [QuestDef; 10] = [
         reward_tier1_orbs: 0,
         reward_tier2_orbs: 0,
     },
+    QuestDef {
+        id: "daily_world_boss_1",
+        scope: QuestScope::Daily,
+        title: "Thử Thách Boss Thế Giới",
+        description: "Hoàn thành 1 lượt đánh Boss Thế Giới trong ngày.",
+        target: 1,
+        reward_beri: 320,
+        reward_spirit_essence: 4,
+        reward_guardian_soul: 1,
+        reward_tier1_orbs: 0,
+        reward_tier2_orbs: 0,
+    },
+    QuestDef {
+        id: "weekly_world_boss_15k",
+        scope: QuestScope::Weekly,
+        title: "Chuyên Gia Raid Boss",
+        description: "Gây tổng cộng 15.000 sát thương lên Boss Thế Giới trong tuần.",
+        target: 15_000,
+        reward_beri: 1500,
+        reward_spirit_essence: 10,
+        reward_guardian_soul: 3,
+        reward_tier1_orbs: 0,
+        reward_tier2_orbs: 1,
+    },
+    QuestDef {
+        id: "ach_collect_10_pets",
+        scope: QuestScope::Achievement,
+        title: "Đội Hình Tinh Anh",
+        description: "Sở hữu ít nhất 10 Linh Thú khác nhau.",
+        target: 10,
+        reward_beri: 1200,
+        reward_spirit_essence: 8,
+        reward_guardian_soul: 2,
+        reward_tier1_orbs: 0,
+        reward_tier2_orbs: 1,
+    },
+    QuestDef {
+        id: "ach_collect_25_pets",
+        scope: QuestScope::Achievement,
+        title: "Đại Sưu Tập Sổ Tay",
+        description: "Sở hữu ít nhất 25 Linh Thú khác nhau.",
+        target: 25,
+        reward_beri: 3000,
+        reward_spirit_essence: 18,
+        reward_guardian_soul: 6,
+        reward_tier1_orbs: 0,
+        reward_tier2_orbs: 2,
+    },
+    QuestDef {
+        id: "ach_pve_boss_5",
+        scope: QuestScope::Achievement,
+        title: "Chinh Phục Ngũ Đại Thủ Lĩnh",
+        description: "Đánh bại tất cả 5 Boss ải Chiến Dịch.",
+        target: 5,
+        reward_beri: 2500,
+        reward_spirit_essence: 15,
+        reward_guardian_soul: 5,
+        reward_tier1_orbs: 0,
+        reward_tier2_orbs: 2,
+    },
+    QuestDef {
+        id: "ach_mega_evolution_1",
+        scope: QuestScope::Achievement,
+        title: "Thức Tỉnh Bậc Mega",
+        description: "Sở hữu ít nhất 1 Linh Thú tiến hóa bậc Mega.",
+        target: 1,
+        reward_beri: 2200,
+        reward_spirit_essence: 12,
+        reward_guardian_soul: 4,
+        reward_tier1_orbs: 0,
+        reward_tier2_orbs: 2,
+    },
 ];
 
 #[must_use]
@@ -201,6 +273,7 @@ pub fn sync_activity_buckets(activity: &mut ActivityCounters, now_epoch_secs: u6
         activity.daily_pve_wins = 0;
         activity.daily_orbs_opened = 0;
         activity.daily_pvp_matches = 0;
+        activity.daily_world_boss_runs = 0;
     }
     let w_bucket = weekly_bucket(now_epoch_secs);
     if activity.weekly_bucket != w_bucket {
@@ -208,6 +281,7 @@ pub fn sync_activity_buckets(activity: &mut ActivityCounters, now_epoch_secs: u6
         activity.weekly_pve_wins = 0;
         activity.weekly_pvp_wins = 0;
         activity.weekly_upgrades_and_evolutions = 0;
+        activity.weekly_world_boss_damage = 0;
     }
 }
 
@@ -238,6 +312,26 @@ pub fn record_pvp_match_activity(profile: &mut PlayerProfile, won: bool, now_epo
         profile.activity.weekly_pvp_wins = profile.activity.weekly_pvp_wins.saturating_add(1);
         profile.activity.total_pvp_wins = profile.activity.total_pvp_wins.saturating_add(1);
     }
+}
+
+pub fn record_world_boss_activity(
+    profile: &mut PlayerProfile,
+    damage_dealt: u32,
+    now_epoch_secs: u64,
+) {
+    sync_activity_buckets(&mut profile.activity, now_epoch_secs);
+    profile.activity.daily_world_boss_runs =
+        profile.activity.daily_world_boss_runs.saturating_add(1);
+    profile.activity.total_world_boss_runs =
+        profile.activity.total_world_boss_runs.saturating_add(1);
+    profile.activity.weekly_world_boss_damage = profile
+        .activity
+        .weekly_world_boss_damage
+        .saturating_add(u64::from(damage_dealt));
+    profile.activity.total_world_boss_damage = profile
+        .activity
+        .total_world_boss_damage
+        .saturating_add(u64::from(damage_dealt));
 }
 
 fn quest_progress(
@@ -306,7 +400,7 @@ fn quest_progress(
             }
         }
         "ach_pvp_10_wins" => profile.activity.total_pvp_wins,
-        "ach_pve_boss_1" => catalog
+        "ach_pve_boss_1" | "ach_pve_boss_5" => catalog
             .stages
             .iter()
             .filter(|stage| {
@@ -315,6 +409,30 @@ fn quest_progress(
                         .stage_progress
                         .get(&stage.id)
                         .is_some_and(|prog| prog.wins >= 1)
+            })
+            .count() as u64,
+        "daily_world_boss_1" => {
+            if same_day {
+                u64::from(profile.activity.daily_world_boss_runs)
+            } else {
+                0
+            }
+        }
+        "weekly_world_boss_15k" => {
+            if same_week {
+                profile.activity.weekly_world_boss_damage
+            } else {
+                0
+            }
+        }
+        "ach_collect_10_pets" | "ach_collect_25_pets" => profile.owned_pets.len() as u64,
+        "ach_mega_evolution_1" => profile
+            .owned_pets
+            .keys()
+            .filter(|pet_id| {
+                catalog
+                    .pet(pet_id)
+                    .is_some_and(|pet| !pet.fixed_legendary && pet.tier == PetTier::Mega)
             })
             .count() as u64,
         _ => 0,

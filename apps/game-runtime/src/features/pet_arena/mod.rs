@@ -1,10 +1,12 @@
+pub mod world_boss;
+
 use std::sync::Arc;
 
 use aetheria_pet_arena::verify_pve_replay_with_transcript;
 use axum::{
     Json,
     extract::{Path, State},
-    http::{HeaderMap, StatusCode, Uri},
+    http::{HeaderMap, HeaderName, HeaderValue, StatusCode, Uri, header},
 };
 use pokiwar_combat_core::{CombatAction, CombatConfig, MatchEndReason, Side};
 use pokiwar_progression::{
@@ -63,6 +65,34 @@ pub async fn get_live_catalog(
         unchanged: false,
         bundle: Some(catalog.to_live_bundle(catalog_version)),
     }))
+}
+
+pub async fn get_runtime_asset_manifest(
+    State(state): State<Arc<RuntimeAppState>>,
+    uri: Uri,
+) -> Result<
+    (
+        HeaderMap,
+        Json<crate::features::persistence::RuntimeAssetManifestResponse>,
+    ),
+    RuntimeError,
+> {
+    let client_version = parse_query_param(&uri, "client_version")
+        .or_else(|| parse_query_param(&uri, "since"))
+        .and_then(|v| v.parse::<u64>().ok());
+    let manifest = state
+        .store
+        .get_runtime_asset_manifest(client_version)
+        .await?;
+    let mut headers = HeaderMap::new();
+    headers.insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("public, max-age=5"),
+    );
+    if let Ok(ver_val) = HeaderValue::from_str(&manifest.catalog_version.to_string()) {
+        headers.insert(HeaderName::from_static("x-catalog-version"), ver_val);
+    }
+    Ok((headers, Json(manifest)))
 }
 
 #[derive(Serialize)]

@@ -669,7 +669,7 @@ fn fixed_legendary_validation_and_quests_backward_compat_work() {
     let mut profile: PlayerProfile = serde_json::from_str(legacy_json).unwrap();
     let day1 = 1_765_000_000u64;
     let statuses = list_quest_statuses(&catalog, &profile, day1);
-    assert_eq!(statuses.len(), 10);
+    assert_eq!(statuses.len(), 16);
     assert!(statuses.iter().all(|q| !q.completed && !q.claimed));
 
     // Complete daily_pvp_1 and daily_orb_1 and weekly_nurture_5 and claim daily_pvp_1.
@@ -698,4 +698,74 @@ fn fixed_legendary_validation_and_quests_backward_compat_work() {
         .unwrap();
     assert_eq!(daily_pvp.progress, 0);
     assert!(!daily_pvp.claimed);
+}
+
+#[test]
+fn world_boss_rotation_golden_hour_milestones_and_quests_work() {
+    use crate::world_boss::{
+        WORLD_BOSS_HP, WORLD_BOSS_MAX_TURNS, apply_world_boss_attempt_rewards,
+        build_world_boss_match_config, claim_world_boss_milestone, is_world_boss_golden_hour,
+        select_world_boss_for_day,
+    };
+    use std::collections::BTreeSet;
+
+    let catalog = load_live_catalog();
+    let starter_id = catalog
+        .pets
+        .iter()
+        .find(|p| p.tier == PetTier::Basic)
+        .expect("catalog must contain basic starter")
+        .id
+        .clone();
+    let mut profile = PlayerProfile::new_account_starter(&catalog, &starter_id).unwrap();
+
+    // All 5 fixed_legendary bosses rotate across 5 consecutive day buckets
+    let bosses: BTreeSet<String> = (0u64..5)
+        .map(|day| select_world_boss_for_day(&catalog, day).unwrap().id.clone())
+        .collect();
+    assert_eq!(bosses.len(), 5);
+
+    let (config, boss) =
+        build_world_boss_match_config(&catalog, &profile, &starter_id, 20_400).unwrap();
+    assert_eq!(config.max_turns_per_match, WORLD_BOSS_MAX_TURNS);
+    assert_eq!(config.pets[1].max_hp, WORLD_BOSS_HP);
+    assert!(boss.fixed_legendary);
+
+    // Non-golden hour (10:00 UTC) vs Golden hour (12:30 UTC)
+    let normal_ts = 20_400 * 86_400 + 10 * 3600;
+    let golden_ts = 20_400 * 86_400 + 12 * 3600 + 1800;
+    assert!(!is_world_boss_golden_hour(normal_ts));
+    assert!(is_world_boss_golden_hour(golden_ts));
+
+    let beri_before = profile.beri;
+    let r_normal = apply_world_boss_attempt_rewards(&mut profile, 5_000, false, normal_ts);
+    assert!(!r_normal.golden_hour);
+    assert_eq!(r_normal.beri_gained, 350);
+    assert_eq!(profile.beri, beri_before + 350);
+
+    let r_golden = apply_world_boss_attempt_rewards(&mut profile, 5_000, false, golden_ts);
+    assert!(r_golden.golden_hour);
+    assert_eq!(r_golden.beri_gained, 525);
+    assert_eq!(r_golden.spirit_essence_gained, 6);
+
+    // Milestones: claim 2,500 and 7,500 with cumulative 10,000 damage; 15,000 rejects
+    let mut claimed = BTreeSet::new();
+    let m1 = claim_world_boss_milestone(&mut profile, 10_000, &mut claimed, 2_500).unwrap();
+    assert_eq!(m1.beri_gained, 600);
+    assert_eq!(m1.tier2_orbs_gained, 1);
+    assert!(matches!(
+        claim_world_boss_milestone(&mut profile, 10_000, &mut claimed, 2_500),
+        Err(ProgressionError::WorldBossMilestoneAlreadyClaimed(2_500))
+    ));
+    assert!(matches!(
+        claim_world_boss_milestone(&mut profile, 10_000, &mut claimed, 15_000),
+        Err(ProgressionError::WorldBossMilestoneNotReached {
+            threshold: 15_000,
+            ..
+        })
+    ));
+
+    // Daily world boss quest is completed and claimable
+    let daily_wb = claim_quest(&catalog, &mut profile, "daily_world_boss_1", golden_ts).unwrap();
+    assert_eq!(daily_wb.beri_gained, 320);
 }

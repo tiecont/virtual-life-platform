@@ -196,6 +196,66 @@ pub struct ReleasedCatalogSnapshot {
     pub disabled_pet_ids: Vec<String>,
 }
 
+/// Active released asset record compatible with `@aetheria/asset-manifest-core` `ActiveAssetRecord`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RuntimeAssetRecord {
+    pub asset_type: String,
+    pub asset_key: String,
+    pub display_name: String,
+    pub status: String,
+    pub active_version: String,
+    pub active_r2_prefix: String,
+    pub active_manifest: serde_json::Value,
+    pub updated_at: String,
+}
+
+/// Universal Asset Control Tower `GET /api/catalog/manifest` payload served by `game-runtime`.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct RuntimeAssetManifestResponse {
+    pub catalog_version: u64,
+    pub unchanged: bool,
+    pub assets: Vec<RuntimeAssetRecord>,
+    pub updated_at: String,
+}
+
+/// Daily per-player World Boss raid progress persisted by `day_bucket` and `player_id`.
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct WorldBossPlayerCycle {
+    pub day_bucket: u64,
+    pub player_id: String,
+    pub attempts_used: u32,
+    pub best_single_damage: u64,
+    pub total_damage: u64,
+    pub claimed_milestones: Vec<u32>,
+}
+
+/// Server-issued deterministic World Boss raid session awaiting replay verification.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct WorldBossSession {
+    pub match_id: Uuid,
+    pub day_bucket: u64,
+    pub player_id: String,
+    pub boss_pet_id: String,
+    pub player_pet_id: String,
+    pub seed: u64,
+    pub config: CombatConfig,
+    pub status: SessionStatus,
+    pub damage_dealt: u32,
+    pub final_state_hash: Option<u64>,
+}
+
+/// Ranked entry in the daily World Boss raid damage leaderboard.
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct WorldBossLeaderboardEntry {
+    pub rank: u32,
+    pub player_id: String,
+    pub display_name: String,
+    pub total_damage: u64,
+    pub best_single_damage: u64,
+    pub attempts_used: u32,
+    pub latest_match_id: Option<Uuid>,
+}
+
 /// Deterministic combat round payload stored inside a shareable [`ReplayRecord`].
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct ReplayRound {

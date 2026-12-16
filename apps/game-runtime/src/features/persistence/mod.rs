@@ -12,7 +12,9 @@ pub use self::{
     models::{
         BoxFuture, DefenseTargetSummary, LeaderboardEntry, PlayerAccount, PveSession,
         PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, ReplayRecord, ReplayRound,
-        ReplaySummary, SessionStatus, format_epoch_iso_utc, now_epoch_secs,
+        ReplaySummary, RuntimeAssetManifestResponse, RuntimeAssetRecord, SessionStatus,
+        WorldBossLeaderboardEntry, WorldBossPlayerCycle, WorldBossSession, format_epoch_iso_utc,
+        now_epoch_secs,
     },
     postgres::PostgresStore,
 };
@@ -24,6 +26,8 @@ pub const MIGRATION_SQL: &str = concat!(
     include_str!("../../../migrations/0001_pokiwar_full_schema.sql"),
     "\n",
     include_str!("../../../migrations/0002_pokiwar_replays_and_meta.sql"),
+    "\n",
+    include_str!("../../../migrations/0003_pokiwar_world_boss.sql"),
     "\n",
     include_str!(
         "../../../../platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql"
@@ -144,6 +148,47 @@ pub trait PokiwarStore: Send + Sync {
         player_id: &str,
         limit: usize,
     ) -> BoxFuture<'_, Result<Vec<ReplaySummary>, RuntimeError>>;
+
+    fn get_runtime_asset_manifest(
+        &self,
+        client_version: Option<u64>,
+    ) -> BoxFuture<'_, Result<RuntimeAssetManifestResponse, RuntimeError>>;
+
+    fn get_world_boss_cycle(
+        &self,
+        day_bucket: u64,
+        player_id: &str,
+    ) -> BoxFuture<'_, Result<WorldBossPlayerCycle, RuntimeError>>;
+
+    fn save_world_boss_cycle(
+        &self,
+        cycle: WorldBossPlayerCycle,
+    ) -> BoxFuture<'_, Result<WorldBossPlayerCycle, RuntimeError>>;
+
+    fn create_world_boss_session(
+        &self,
+        session: WorldBossSession,
+    ) -> BoxFuture<'_, Result<(), RuntimeError>>;
+
+    fn get_world_boss_session(
+        &self,
+        match_id: Uuid,
+    ) -> BoxFuture<'_, Result<WorldBossSession, RuntimeError>>;
+
+    fn complete_world_boss_session(
+        &self,
+        match_id: Uuid,
+        damage_dealt: u32,
+        final_state_hash: u64,
+        max_daily_attempts: u32,
+        updated_profile: PlayerProfile,
+    ) -> BoxFuture<'_, Result<(WorldBossPlayerCycle, PlayerProfile), RuntimeError>>;
+
+    fn get_world_boss_leaderboard(
+        &self,
+        day_bucket: u64,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<WorldBossLeaderboardEntry>, RuntimeError>>;
 
     fn ping(&self) -> BoxFuture<'_, Result<(), RuntimeError>>;
 }

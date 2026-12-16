@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { validateAssetManifest } from '../../packages/asset-manifest-core/dist/index.js';
 import { buildNonPetAsset } from './build-asset.mjs';
 import { publishBundle } from './publish-bundle.mjs';
+import { releasePublishedBundles } from './release-published-bundles.mjs';
 import { syncIntake } from './sync-intake.mjs';
 import { buildPetLocal } from '../pet-pipeline/build-pet.mjs';
 
@@ -220,6 +221,79 @@ test('asset-pipeline & pet-pipeline enforce SHA-256 sync, Fail-Fast QA, and immu
     assert.equal(pubV33.manifest.manifest_version, '3.3.0');
     assert.deepEqual(pubV33.manifest.required_capabilities.motion_rigs, ['radiant_emblem']);
     assert.deepEqual(validateAssetManifest(pubV33.manifest), { valid: true, errors: [] });
+
+    // 5. Stage 2 Control Tower Release CLI enforces Compatibility Gate, Wing Quota, and atomic TX
+    const drySummary = await releasePublishedBundles({ rootDir: tempRoot, dryRun: true, strict: true });
+    assert.equal(drySummary.mode, 'dry-run');
+    assert.equal(drySummary.totalBundles, 3);
+    assert.equal(drySummary.ready.length, 3);
+    assert.equal(drySummary.wingQuotaOk, true);
+
+    const executedQueries = [];
+    const mockPgClient = {
+      async query(sql, params = []) {
+        executedQueries.push({ sql: sql.trim(), params });
+        if (sql.includes('FROM game_assets')) return { rows: [] };
+        if (sql.includes('FROM game_catalog_state')) return { rows: [{ active_catalog_version: 4 }] };
+        if (sql.includes('INSERT INTO asset_release_batches')) return { rows: [{ id: 19 }] };
+        return { rows: [] };
+      },
+    };
+    const execResult = await releasePublishedBundles({
+      rootDir: tempRoot,
+      dryRun: false,
+      execute: true,
+      pgClient: mockPgClient,
+      actor: 'unit-test-operator',
+    });
+    assert.equal(execResult.mode, 'executed');
+    assert.equal(execResult.committed, true);
+    assert.equal(execResult.catalogVersion, 5);
+    assert.equal(execResult.batchId, 19);
+    assert.equal(execResult.releasedCount, 3);
+    assert.equal(executedQueries[1].sql, 'BEGIN');
+    assert.equal(executedQueries.at(-1).sql, 'COMMIT');
+
+    // 6. Verify --release-ready promotes ready bundles cleanly while strict default blocks missing dependency
+    const blockedManifestPath = path.join(tempRoot, 'assets', 'runtime', 'vfx', 'vfx_test_slash', 'manifest.json');
+    const blockedManifest = JSON.parse(await readFile(blockedManifestPath, 'utf8'));
+    blockedManifest.asset_dependencies = [{ asset_type: 'ui', asset_key: 'missing_frame' }];
+    await writeFile(blockedManifestPath, JSON.stringify(blockedManifest, null, 2));
+
+    await assert.rejects(
+      () =>
+        releasePublishedBundles({
+          rootDir: tempRoot,
+          dryRun: false,
+          execute: true,
+          pgClient: mockPgClient,
+        }),
+      /Compatibility Gate blocked execution/,
+    );
+
+    const partialExec = await releasePublishedBundles({
+      rootDir: tempRoot,
+      dryRun: false,
+      execute: true,
+      releaseReady: true,
+      pgClient: mockPgClient,
+      actor: 'unit-test-partial',
+    });
+    assert.equal(partialExec.mode, 'executed');
+    assert.equal(partialExec.ready.length, 2);
+    assert.equal(partialExec.blocked.length, 1);
+    assert.equal(partialExec.skippedBlockedCount, 1);
+    assert.equal(partialExec.releasedCount, 2);
+
+    // 7. Enforce Wing Quota > 25% block
+    const v33ManifestPath = path.join(tempRoot, 'assets', 'runtime', 'pet', 'solar_relic_v33', 'manifest.json');
+    const v33Manifest = JSON.parse(await readFile(v33ManifestPath, 'utf8'));
+    v33Manifest.payload.blueprint.pet.design_axes.has_wings = true;
+    await writeFile(v33ManifestPath, JSON.stringify(v33Manifest, null, 2));
+    await assert.rejects(
+      () => releasePublishedBundles({ rootDir: tempRoot, dryRun: true }),
+      /Wing Quota exceeded/,
+    );
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }
