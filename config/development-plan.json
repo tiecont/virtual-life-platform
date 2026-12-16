@@ -13378,6 +13378,14 @@
         "revision": "484463f76e2b9da1d81a9cff9d90da2a0cbc393a",
         "verification": "Self-review after PW-REVIEW joined PR 121. Fixed missing test fixture initialization for root Vitest. All 86 Pokiwar tests passed in the root project. Admin and asset release/review tests passed 63 cases. Temporary PostgreSQL review transactions passed family approval, conflict, history and rollback checks. Architecture passed with 184 tables and 776 source files. The prior revision passed 228 governance tests, both application builds and typecheck."
       },
+      "compatibilityReview": {
+        "revision": "38e176860a12fe9bd39b0bf203cd8396d7d7d54b",
+        "verification": "Self-review against 7e55056c. Core and all four integration groups passed on 1a7d3f4f. After the image and migration failures, both archived runtime checks passed locally on disposable PostgreSQL with the full 76-entry journal through 0077, including rejection of frozen 0074 policies. Three packaging tests passed. check-image --target=api passed runtime inspection, migration equality and HTTP/socket smoke on the source-built image. Mobile passed 11 tests including decoded preview width, with a cold session request still pending on the first login assertion."
+      },
+      "browserReview": {
+        "revision": "8d40b0a6fcbb67a3d2c74112ffa419821d8ad5f8",
+        "verification": "Self-review. The mobile unauthenticated UI test now explicitly asserts HTTP 401 before inspecting the form. It passed on a separate fresh database. The full source scan passed for 237 files and git diff --check passed."
+      },
       "remaining": "Verify green CI on the combined PR head. Preserve private media decisions, production and unrelated working changes."
     },
     "castPerformanceReview": {
