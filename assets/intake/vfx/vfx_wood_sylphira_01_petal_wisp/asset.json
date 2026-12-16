@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Hoa Linh Điệp Vũ — Petal Wisp VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "living_flora",
+    "delivery": "petal_wisp",
+    "board_style": "emerald_seal",
+    "primary_color": "#58E89A",
+    "secondary_color": "#F7E98E",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylphira_01_petal_wisp/primary.png",
+      "sha256": "8feea5bb21e54b0bcba46cc922d045703e2af6826ff5af873a26cee6a09897b1",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylphira_01_petal_wisp/impact.png",
+      "sha256": "02c0f7b6841eb5cfcf897b34f95c0943a04c44ec2a0737e00d16eacdd0c447e2",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylphira_01_petal_wisp/board_rune.png",
+      "sha256": "3636840c2a60697ffb30b1ef79f12bb31b9aec45e34c6cd2f8f2915718eb989d",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-85e33dd7",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_sylphira_01_petal_wisp/v1.0.0-85e33dd7/",
+    "last_published_at": "2026-12-16T04:16:39.601Z"
+  }
+}

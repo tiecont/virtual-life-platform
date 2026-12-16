@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thăng Long Bá Quyền — Dragon Fist VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "blazing_plasma",
+    "delivery": "dragon_fist",
+    "board_style": "ember_seal",
+    "primary_color": "#FF3B30",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_ryujinken_03_dragon_fist/primary.png",
+      "sha256": "f7bf072e3f84e331ca07fcabd59b14129f0d6d29f92016df937ba634a6587156",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ryujinken_03_dragon_fist/impact.png",
+      "sha256": "4e12b3f034029d914452603eff97dbd1bb47c9fa23d320708dda95776b592a28",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_ryujinken_03_dragon_fist/board_rune.png",
+      "sha256": "8f84077e4b5752ba08c520b89dcebf5ce86906d4f0c6469158d327b5e7eeed88",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-4bd679cc",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_ryujinken_03_dragon_fist/v1.0.0-4bd679cc/",
+    "last_published_at": "2026-12-16T04:18:57.503Z"
+  }
+}

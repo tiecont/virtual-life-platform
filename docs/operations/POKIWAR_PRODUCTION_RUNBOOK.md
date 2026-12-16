@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | **Authoritative Runtime** | `apps/game-runtime` (`aetheria-game-runtime`) | Axum HTTP API, WebSocket 1v1/3v3/5v5 PvP rooms, PostgreSQL persistence, live R2/blueprint catalog sync |
 | **Web Client** | `apps/pokiwar-web` (`dist/`) | Static Vite + PixiJS + WASM client (`crates/pokiwar-combat-wasm`) |
-| **PostgreSQL** | `apps/game-runtime/migrations/0001..0002` + `0074_universal_asset_versioning.sql` | Accounts, profiles, PvE sessions/actions, PvP ratings/matches, deterministic match replays, released Pet Studio assets |
+| **PostgreSQL** | `apps/game-runtime/migrations/0001..0003` + `0074_universal_asset_versioning.sql` | Accounts, profiles, PvE sessions/actions, PvP ratings/matches, World Boss raid cycles/sessions, deterministic match replays, released Pet Studio assets |
 | **R2 Asset CDN** | `bundles/{pet,vfx,audio,arena}/<key>/<version>/` | Immutable published bundles served with `manifest.json` |
 
 ---
@@ -33,7 +33,8 @@
 `MIGRATION_SQL` in `apps/game-runtime/src/features/persistence/mod.rs` composes:
 1. `apps/game-runtime/migrations/0001_pokiwar_full_schema.sql` (`pokiwar_accounts`, `pokiwar_profiles`, `pokiwar_pve_sessions`, `pokiwar_pvp_ratings`, `pokiwar_pvp_matches`)
 2. `apps/game-runtime/migrations/0002_pokiwar_replays_and_meta.sql` (`pokiwar_pve_sessions.actions_json`, `pokiwar_match_replays`)
-3. `apps/platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql` (`game_assets`, `game_catalog_state`, `pet_skill_cards`, `pets`)
+3. `apps/game-runtime/migrations/0003_pokiwar_world_boss.sql` (`pokiwar_world_boss_cycles`, `pokiwar_world_boss_sessions`, and `'world_boss'` replay kind on `pokiwar_match_replays`)
+4. `apps/platform-api/src/shared/database/migrations/0074_universal_asset_versioning.sql` (`game_assets`, `game_catalog_state`, `pet_skill_cards`, `pets`)
 
 All DDL uses `CREATE TABLE IF NOT EXISTS` / `ADD COLUMN IF NOT EXISTS` / `CREATE INDEX IF NOT EXISTS`, making startup re-runs idempotent.
 
@@ -57,19 +58,23 @@ pg_dump "$DATABASE_URL" --format=custom --file="pokiwar_pre_upgrade_$(date -u +%
 
 ## 5. Key API & WebSocket Endpoints
 
-- **Catalog & Assets:** `GET /api/pokiwar/v1/catalog?since=<version>`
+- **Catalog & Assets:** `GET /api/pokiwar/v1/catalog?since=<version>`, `GET /api/catalog/manifest?client_version=<version>`
 - **Auth:** `POST /api/pokiwar/v1/auth/{register,login,guest,upgrade-guest}`, `GET /api/pokiwar/v1/auth/me`
-- **Progression & Quests:** `GET /api/pokiwar/v1/profiles/{player_id}`, `GET /api/pokiwar/v1/profiles/{player_id}/quests`, `POST /api/pokiwar/v1/profiles/{player_id}/quests/claim`
+- **Progression & Quests:** `GET /api/pokiwar/v1/profiles/{player_id}`, `GET /api/pokiwar/v1/profiles/{player_id}/quests` (16 quests), `POST /api/pokiwar/v1/profiles/{player_id}/quests/claim`
 - **PvE & Replays:** `POST /api/pokiwar/v1/pve/{start,complete}`, `GET /api/pokiwar/v1/replays/{match_id}`, `GET /api/pokiwar/v1/replays/player/{player_id}`
+- **World Boss Daily Raid:** `GET /api/pokiwar/v1/world-boss?player_id=<id>`, `POST /api/pokiwar/v1/world-boss/{start,complete,claim-milestone}` (12,000 HP · 20 turns · 3 daily attempts · Golden Hour UTC `12:00–14:00` & `19:00–22:00` 1.5x rewards · milestones `2,500 / 7,500 / 15,000`)
 - **PvP & Season:** `GET /api/pokiwar/v1/pvp/{season,leaderboard,history/{player_id},5v5/targets}`, `WS /ws/pokiwar/v1/pvp`
 
 ---
 
 ## 6. Asset Release & Hot-Reload (SOP Law 13 & 14)
 
-1. Local Pet Studio builds and publishes immutable bundles to R2 `bundles/<type>/<key>/<version>/` only (never writes directly to Production PostgreSQL).
-2. Production Admin Portal runs the Compatibility Gate (`min_engine_schema`, `motion_rigs`, `board_ops`, `asset_dependencies`) and commits the release inside a single PostgreSQL transaction, incrementing `game_catalog_state.active_catalog_version`.
-3. `aetheria-game-runtime` detects `store.get_catalog_version() != catalog.version()` on `/api/pokiwar/v1/catalog` and profile initialization, recompiling the live `ProgressionCatalog` without restarting active PvP rooms.
+1. Local Pet Studio builds and publishes immutable bundles to R2 `bundles/<type>/<key>/<version>/` only (never writes directly to Production PostgreSQL). Baseline validated catalog contains 35 Pets (10 3-form lines + 5 Sovereign Bosses), 25 Ultimate Cards, and 5 Regions / 30 Stages with Wing Quota `1/35 (2.86% <= 25%)`.
+2. Control Tower Stage 2 Promotion CLI checks Compatibility Gate (`min_engine_schema`, `motion_rigs`, `board_ops`, `statuses`, `asset_dependencies`) and Wing Quota before applying an atomic PostgreSQL transaction across `game_catalog_state`, `asset_release_batches`, `game_asset_versions`, `game_assets`, `pets`, and `pet_skill_cards`:
+   - `node tools/asset-pipeline/release-published-bundles.mjs --dry-run` (default inspect all bundles)
+   - `node tools/asset-pipeline/release-published-bundles.mjs --execute --database-url "$DATABASE_URL"` (strict SOP Law 14 fail-closed promotion)
+   - Add `--release-ready` when promoting only compatibility-ready bundles (e.g., skipping partial UI-frame dependencies cleanly).
+3. `aetheria-game-runtime` detects `store.get_catalog_version() != catalog.version()` on `/api/pokiwar/v1/catalog` and profile initialization, recompiling the live `ProgressionCatalog` without restarting active PvP rooms, while `GET /api/catalog/manifest` serves Control Tower assets directly.
 4. Rollback: revert `game_assets` active version in Admin Portal to the prior immutable R2 version and bump `active_catalog_version`.
 
 ---

@@ -1,0 +1,2 @@
+Clean BiRefNet cutout sprite pass for Eldrosia preserving native RIGHT facing and 15% padding.
+NO WINGS, NO floor shadow, NO text, NO corner marks.

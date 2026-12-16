@@ -1,0 +1,31 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thánh Địa Cổ Thụ — Verdant Sanctum Arena",
+  "metadata": {
+    "arena_id": "region_4",
+    "region_id": "region_4",
+    "mood": "battle",
+    "backdrop_tint": "#0B0A18",
+    "source_sha256": "1586104ca6826ab8d9ec1872961457a42de03faf68104fa3209eb319a3ee1390"
+  },
+  "files": [
+    {
+      "r2_key": "intake/arena/region_4/backdrop.png",
+      "sha256": "7f7b6689c1d3087456ade120c38556a9463c1c2b41a3f6ec8520a1cffb02325b",
+      "runtime_path": "backdrop.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "arena",
+    "current_bundle_version": "v1.0.0-a8dc1f4e",
+    "last_published_r2_prefix": "bundles/arena/region_4/v1.0.0-a8dc1f4e/",
+    "last_published_at": "2026-12-16T04:19:55.676Z"
+  }
+}

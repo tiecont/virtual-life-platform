@@ -1,19 +1,29 @@
-use aetheria_game_runtime::{PokiwarStore, PostgresStore, seed_dev_accounts};
-use aetheria_pet_arena::{PvpMode, verify_pve_replay};
+use aetheria_game_runtime::{
+    PokiwarStore, PostgresStore,
+    features::persistence::{
+        ReplayRecord, ReplayRound, SessionStatus, WorldBossSession, format_epoch_iso_utc,
+        now_epoch_secs,
+    },
+    seed_dev_accounts,
+};
+use aetheria_pet_arena::{PvpMode, verify_pve_replay, verify_world_boss_replay_with_transcript};
 use aetheria_security::player_auth::hash_password;
 use pokiwar_combat_core::{
     CombatAction, MatchPhase, Side, apply_action, choose_ai_action, start_match,
 };
 use pokiwar_progression::{
-    PlayerProfile, ProgressionCatalog, build_pve_match_config, default_catalog_dir,
+    PlayerProfile, ProgressionCatalog, WORLD_BOSS_DAILY_ATTEMPTS, apply_world_boss_attempt_rewards,
+    build_pve_match_config, build_world_boss_match_config, daily_bucket, default_catalog_dir,
     record_stage_victory,
 };
+use serde_json::json;
 use uuid::Uuid;
 
 #[tokio::test]
 async fn postgres_store_persists_accounts_pve_replays_and_pvp_matches() {
-    let Ok(db_url) = std::env::var("TEST_DATABASE_URL") else {
-        eprintln!("skipping postgres_persistence (TEST_DATABASE_URL not set)");
+    let Ok(db_url) = std::env::var("TEST_DATABASE_URL").or_else(|_| std::env::var("DATABASE_URL"))
+    else {
+        eprintln!("skipping postgres_persistence (TEST_DATABASE_URL/DATABASE_URL not set)");
         return;
     };
 
@@ -118,4 +128,131 @@ async fn postgres_store_persists_accounts_pve_replays_and_pvp_matches() {
 
     let targets = store.list_5v5_targets(Some(&player_id), 10).await.unwrap();
     assert!(targets.iter().any(|t| t.player_id == "dev_rival_01"));
+
+    // Verify Control Tower runtime asset manifest SQL & version short-circuit.
+    let asset_key = format!("pg_pet_{}", &suffix[..8]);
+    let catalog_ver = store
+        .upsert_released_pet_asset(
+            &asset_key,
+            "PG Released Pet",
+            "v1.0.0",
+            json!({ "schema_version": "3.3.0", "pet": { "id": asset_key, "name": "PG Released Pet" } }),
+            "released",
+        )
+        .await
+        .unwrap();
+    assert!(catalog_ver >= 1);
+
+    let manifest = store.get_runtime_asset_manifest(None).await.unwrap();
+    assert!(!manifest.unchanged);
+    assert_eq!(manifest.catalog_version, catalog_ver);
+    assert!(manifest.assets.iter().any(|a| a.asset_key == asset_key));
+
+    let manifest_same = store
+        .get_runtime_asset_manifest(Some(catalog_ver))
+        .await
+        .unwrap();
+    assert!(manifest_same.unchanged);
+    assert!(manifest_same.assets.is_empty());
+
+    // Verify World Boss SQL (0003_pokiwar_world_boss.sql): cycle, session, atomic complete, replay, leaderboard.
+    let now_secs = now_epoch_secs();
+    let day = daily_bucket(now_secs);
+    let initial_cycle = store.get_world_boss_cycle(day, &player_id).await.unwrap();
+    assert_eq!(initial_cycle.attempts_used, 0);
+
+    let wb_prof = store.get_profile(&player_id).await.unwrap();
+    let (wb_config, boss) =
+        build_world_boss_match_config(&catalog, &wb_prof, "fire_hac_viem_dao_01", day).unwrap();
+    let wb_seed = 4096u64;
+    let wb_match_id = Uuid::new_v4();
+    store
+        .create_world_boss_session(WorldBossSession {
+            match_id: wb_match_id,
+            day_bucket: day,
+            player_id: player_id.clone(),
+            boss_pet_id: boss.id.clone(),
+            player_pet_id: "fire_hac_viem_dao_01".to_string(),
+            seed: wb_seed,
+            config: wb_config.clone(),
+            status: SessionStatus::Pending,
+            damage_dealt: 0,
+            final_state_hash: None,
+        })
+        .await
+        .unwrap();
+    let loaded_wb = store.get_world_boss_session(wb_match_id).await.unwrap();
+    assert_eq!(loaded_wb.status, SessionStatus::Pending);
+
+    let mut wb_state = start_match(wb_seed, &wb_config).unwrap().next_state;
+    while matches!(wb_state.phase, MatchPhase::Playing) && wb_state.active_side == Side::Opponent {
+        let ai = choose_ai_action(&wb_state, &wb_config);
+        wb_state = apply_action(&wb_state, &wb_config, ai).unwrap().next_state;
+    }
+    let first_act = choose_ai_action(&wb_state, &wb_config);
+    let (wb_replay, wb_transcript) =
+        verify_world_boss_replay_with_transcript(wb_seed, &wb_config, &[first_act]).unwrap();
+
+    let mut wb_updated_prof = store.get_profile(&player_id).await.unwrap();
+    apply_world_boss_attempt_rewards(
+        &mut wb_updated_prof,
+        wb_replay.damage_dealt,
+        wb_replay.defeated_boss,
+        now_secs,
+    );
+    let (mut completed_cycle, _) = store
+        .complete_world_boss_session(
+            wb_match_id,
+            wb_replay.damage_dealt,
+            wb_replay.final_state_hash,
+            WORLD_BOSS_DAILY_ATTEMPTS,
+            wb_updated_prof,
+        )
+        .await
+        .unwrap();
+    assert_eq!(completed_cycle.attempts_used, 1);
+    assert_eq!(
+        completed_cycle.total_damage,
+        u64::from(wb_replay.damage_dealt)
+    );
+
+    completed_cycle.claimed_milestones.push(2500);
+    store.save_world_boss_cycle(completed_cycle).await.unwrap();
+    let reloaded_cycle = store.get_world_boss_cycle(day, &player_id).await.unwrap();
+    assert_eq!(reloaded_cycle.claimed_milestones, vec![2500]);
+
+    store
+        .save_match_replay(
+            ReplayRecord {
+                match_id: wb_match_id,
+                match_kind: "world_boss".to_string(),
+                player_a_id: player_id.clone(),
+                player_b_id: None,
+                player_a_name: "PG Tester".to_string(),
+                player_b_name: format!("{} (Boss Thế Giới)", boss.name),
+                winner_side: wb_replay.winner,
+                end_reason: "raid_cashout".to_string(),
+                turns_played: u32::from(wb_replay.turns_played),
+                final_state_hash: wb_replay.final_state_hash.to_string(),
+                created_at: format_epoch_iso_utc(now_secs),
+                rounds: vec![ReplayRound {
+                    seed: wb_seed.to_string(),
+                    config: wb_config,
+                    actions: wb_transcript,
+                }],
+            },
+            None,
+        )
+        .await
+        .unwrap();
+    let loaded_wb_replay = store.get_match_replay(wb_match_id).await.unwrap();
+    assert_eq!(loaded_wb_replay.match_kind, "world_boss");
+
+    let wb_leaderboard = store.get_world_boss_leaderboard(day, 20).await.unwrap();
+    let entry = wb_leaderboard
+        .iter()
+        .find(|row| row.player_id == player_id)
+        .expect("player must appear on world boss leaderboard");
+    assert_eq!(entry.display_name, "PG Tester");
+    assert_eq!(entry.latest_match_id, Some(wb_match_id));
 }

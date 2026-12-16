@@ -1,0 +1,208 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "boss_r4_necrodraxx",
+    "name": "Necrodraxx",
+    "element": "earth",
+    "tier": "mega",
+    "progression_type": "fixed_legendary",
+    "design_axes": {
+      "element": "earth",
+      "tier": "mega",
+      "material": "ancient_stone",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "gothic_abyss",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "heavy_mantle",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cự long hắc diện thạch cổ đại với gai đá hổ phách rực cháy và uy thế chấn động tầng địa mạch."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.08,
+    "acquisition": {
+      "methods": [
+        "region_boss_encounter",
+        "guardian_trial"
+      ],
+      "album_hint": "Thu thập Necrodraxx tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": null,
+    "fixed_upgrade": {
+      "max_stars": 5,
+      "breakthrough_levels": [
+        20,
+        40,
+        60
+      ],
+      "aura_vfx_by_star": {
+        "3": "vfx_boss_necrodraxx_obsidian_cataclysm",
+        "5": "vfx_boss_necrodraxx_obsidian_cataclysm"
+      }
+    },
+    "base_stats": {
+      "hp": 1790,
+      "atk": 87,
+      "def": 52,
+      "speed": 108,
+      "max_shield": 570,
+      "crit_rate": 0.19
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/boss_r4_necrodraxx/concept_raw.jpg",
+      "sha256": "c089fc1804c2fa8390f08c5d0db57af3ad29be7f89c73f237296bffe9f3373ae",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/boss_r4_necrodraxx/core_body_raw.png",
+      "sha256": "1c6b5456f4008e371b2987f2e9ad52071e0031668463b98c3f36dcf27dc0dd9c",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/boss_r4_necrodraxx/back_aura_raw.png",
+        "sha256": "f7ff70bf2711be85bc9d19ef0cbe410f729499eda0a5b8f03f92d8a61f7e396c",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 16
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/boss_r4_necrodraxx/rig/a82fb4ae84bbc4916144b3dabcfa97912face3e54dfe7df16ed0790eb6f3f70d/pet-rig.json",
+        "sha256": "a82fb4ae84bbc4916144b3dabcfa97912face3e54dfe7df16ed0790eb6f3f70d"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/boss_r4_necrodraxx/rig/2c3facd7b794848d29b1b2cc6983237cf0e908a83c9229c1708585d918a0185a/parts/back_aura.png",
+          "sha256": "2c3facd7b794848d29b1b2cc6983237cf0e908a83c9229c1708585d918a0185a"
+        },
+        "tail": {
+          "r2_key": "intake/pet/boss_r4_necrodraxx/rig/68d7bc8c90cd0fa947eb2bd30dbd0ddf4a1d3e7d560e55a5a2d332d45a98ce0b/parts/tail.png",
+          "sha256": "68d7bc8c90cd0fa947eb2bd30dbd0ddf4a1d3e7d560e55a5a2d332d45a98ce0b"
+        },
+        "body": {
+          "r2_key": "intake/pet/boss_r4_necrodraxx/rig/db1f270bb78b78b98a12d0c56f629c65954571963f0241e545580e9559c7b7b4/parts/body.png",
+          "sha256": "db1f270bb78b78b98a12d0c56f629c65954571963f0241e545580e9559c7b7b4"
+        },
+        "head": {
+          "r2_key": "intake/pet/boss_r4_necrodraxx/rig/a97f228bc6e2aa05862841ce756a3b98bdcef40fb6f16ad43fe73c2a6e82a782/parts/head.png",
+          "sha256": "a97f228bc6e2aa05862841ce756a3b98bdcef40fb6f16ad43fe73c2a6e82a782"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/boss_r4_necrodraxx/rig/892a1a4f8c38b760878d8d6fca9a52c56757167cd1de619964e9cb450e3eab82/parts/eyes_closed.png",
+          "sha256": "892a1a4f8c38b760878d8d6fca9a52c56757167cd1de619964e9cb450e3eab82"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/boss_r4_necrodraxx/rig/1c12b836f7ea2ae5d15e9ebb751f3a3b6e4c75123c6d61f8fe716b0ebfdba026/parts/front_fx.png",
+          "sha256": "1c12b836f7ea2ae5d15e9ebb751f3a3b6e4c75123c6d61f8fe716b0ebfdba026"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_boss_necrodraxx_obsidian_cataclysm"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_boss_necrodraxx_obsidian_cataclysm",
+      "hit_stop_ms": 80,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "ancient_stone"
+  },
+  "skill_cards": [
+    {
+      "id": "necrodraxx_obsidian_cataclysm",
+      "name": "Hắc Nham Địa Chấn",
+      "type": "active_card",
+      "rarity": "mega",
+      "card_art": {
+        "r2_key": "intake/pet/boss_r4_necrodraxx/cards/necrodraxx_obsidian_cataclysm_art.png",
+        "sha256": "2c24601893bbbd8c9b411c67a11d8bb0225cb6248627371fdff5d54f7b0267b4",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 36,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Necrodraxx: Hắc Nham Địa Chấn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "sword",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_boss_necrodraxx_obsidian_cataclysm",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_boss_necrodraxx_obsidian_cataclysm",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_boss_necrodraxx_obsidian_cataclysm",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-c055bd6a",
+    "last_published_r2_prefix": "bundles/pet/boss_r4_necrodraxx/v1.0.0-c055bd6a/",
+    "last_published_at": "2026-12-16T04:24:41.945Z"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_ryujinken_03",
+    "name": "Ryujinken",
+    "element": "fire",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_3",
+      "material": "blazing_plasma",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "heavy_mantle",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Long quyền tông sư khoác chiến bào hỏa long vàng đỏ hội tụ xoáy lửa mặt trời vào cú đấm hủy diệt."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.04,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Ryujinken tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1685,
+      "atk": 93,
+      "def": 48,
+      "speed": 117,
+      "max_shield": 530,
+      "crit_rate": 0.21
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_ryujinken_03/concept_raw.jpg",
+      "sha256": "a68e4034f99e6a64b3023b0e39f2cf6ddf572fc9e96d78e17ac0fd56d0a10479",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_ryujinken_03/core_body_raw.png",
+      "sha256": "69d7a86e129802b3749a5c7c3a747ffd036fc709112209f9303b5dc0a3d8b5f3",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/fire_ryujinken_03/back_aura_raw.png",
+        "sha256": "73cab1bcf7957d1abcab4d581c85d8ac63668017d85a9261f4f0bf159c5334de",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 16
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_ryujinken_03/rig/2f0f6f9bb8a61b0c05aa2495c5935100efd83916fd3eb06261791eb3229085f0/pet-rig.json",
+        "sha256": "2f0f6f9bb8a61b0c05aa2495c5935100efd83916fd3eb06261791eb3229085f0"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_ryujinken_03/rig/d8f9511f1992a5a8ca34d5a47d5c0fe689b73da7d7f35cda65155b5ac215f74a/parts/back_aura.png",
+          "sha256": "d8f9511f1992a5a8ca34d5a47d5c0fe689b73da7d7f35cda65155b5ac215f74a"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_ryujinken_03/rig/71d39453ed5e74dfe4568604ac7e320b8d8a9f7b141fec9d03aa58fb4c5bf07f/parts/tail.png",
+          "sha256": "71d39453ed5e74dfe4568604ac7e320b8d8a9f7b141fec9d03aa58fb4c5bf07f"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_ryujinken_03/rig/81c072dc8e8eaa56d057a5a145247c00822462818e9bd04a8c612c1c6f583e30/parts/body.png",
+          "sha256": "81c072dc8e8eaa56d057a5a145247c00822462818e9bd04a8c612c1c6f583e30"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_ryujinken_03/rig/0feb28d7fac43f92198c48d52a41be6090bd1895779c1de231470d025a7cf826/parts/head.png",
+          "sha256": "0feb28d7fac43f92198c48d52a41be6090bd1895779c1de231470d025a7cf826"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_ryujinken_03/rig/0611fa65aa9c53bd7905b410064042723f0fb77e019e72ba6595d4153c58319c/parts/eyes_closed.png",
+          "sha256": "0611fa65aa9c53bd7905b410064042723f0fb77e019e72ba6595d4153c58319c"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_ryujinken_03/rig/db328691b99f74888c80ad44c0f3cf28214f9decffa1e23bf887d889d5ac04db/parts/front_fx.png",
+          "sha256": "db328691b99f74888c80ad44c0f3cf28214f9decffa1e23bf887d889d5ac04db"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_fire_ryujinken_03_dragon_fist"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_ryujinken_03_dragon_fist",
+      "hit_stop_ms": 80,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "blazing_plasma"
+  },
+  "skill_cards": [
+    {
+      "id": "ryujinken_dragon_fist",
+      "name": "Thăng Long Bá Quyền",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/fire_ryujinken_03/cards/ryujinken_dragon_fist_art.png",
+        "sha256": "53f21005d66603788d7e9bf85ed265210a87e79afff8f91b58bb4db98a02c12f",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 36,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Ryujinken: Thăng Long Bá Quyền.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_fire_ryujinken_03_dragon_fist",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_fire_ryujinken_03_dragon_fist",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_ryujinken_03_dragon_fist",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-29a530b5",
+    "last_published_r2_prefix": "bundles/pet/fire_ryujinken_03/v1.0.0-29a530b5/",
+    "last_published_at": "2026-12-16T04:23:30.459Z"
+  }
+}

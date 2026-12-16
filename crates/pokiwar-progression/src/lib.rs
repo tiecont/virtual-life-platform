@@ -8,6 +8,7 @@ pub mod error;
 pub mod model;
 pub mod quests;
 pub mod rng;
+pub mod world_boss;
 
 pub use blueprint::{
     BlueprintCatalogOverlay, load_validated_local_pet_blueprints, merge_blueprints_into_catalog,
@@ -33,11 +34,18 @@ pub use model::{
     SquadUpdateOutcome, StageProgress, StageWinOutcome,
 };
 pub use quests::{
-    QuestClaimOutcome, QuestScope, QuestStatus, claim_quest, list_quest_statuses,
+    QuestClaimOutcome, QuestScope, QuestStatus, claim_quest, daily_bucket, list_quest_statuses,
     record_nurture_activity, record_orb_open_activity, record_pve_win_activity,
-    record_pvp_match_activity, sync_activity_buckets,
+    record_pvp_match_activity, record_world_boss_activity, sync_activity_buckets, weekly_bucket,
 };
 pub use rng::SplitMix64;
+pub use world_boss::{
+    WORLD_BOSS_DAILY_ATTEMPTS, WORLD_BOSS_HP, WORLD_BOSS_LEVEL, WORLD_BOSS_MAX_TURNS,
+    WORLD_BOSS_MILESTONES, WorldBossMilestoneDef, WorldBossMilestoneOutcome,
+    WorldBossRewardOutcome, apply_world_boss_attempt_rewards, build_world_boss_match_config,
+    claim_world_boss_milestone, is_world_boss_golden_hour, select_world_boss_for_day,
+    world_boss_milestones,
+};
 
 #[cfg(test)]
 mod tests;

@@ -25,6 +25,7 @@ export interface AppDomRefs {
   teamStrip: HTMLElement
   pvpTimerEl: HTMLElement
   pvpForfeitBtn: HTMLButtonElement
+  worldBossCashoutBtn: HTMLButtonElement
   backHubBtn: HTMLButtonElement
   resultHubBtn: HTMLButtonElement
   resultWatchReplayBtn: HTMLButtonElement
@@ -109,6 +110,7 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
         <p data-turn aria-live="polite">Đang chuẩn bị trận đấu...</p>
         <div class="battle-topbar-right">
           <span class="pvp-timer" data-pvp-timer hidden>30s</span>
+          <button type="button" class="btn-primary" data-world-boss-cashout="true" data-testid="world-boss-cashout-btn" hidden>Chốt Sát Thương Raid</button>
           <button type="button" class="btn-danger" data-pvp-forfeit hidden>Đầu hàng</button>
         </div>
       </header>
@@ -217,6 +219,7 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
     teamStrip: root.querySelector<HTMLElement>('[data-team-strip]')!,
     pvpTimerEl: root.querySelector<HTMLElement>('[data-pvp-timer]')!,
     pvpForfeitBtn: root.querySelector<HTMLButtonElement>('[data-pvp-forfeit]')!,
+    worldBossCashoutBtn: root.querySelector<HTMLButtonElement>('[data-world-boss-cashout]')!,
     backHubBtn: root.querySelector<HTMLButtonElement>('[data-back-hub]')!,
     resultHubBtn: root.querySelector<HTMLButtonElement>('[data-result-hub]')!,
     resultWatchReplayBtn: root.querySelector<HTMLButtonElement>('[data-result-watch-replay]')!,

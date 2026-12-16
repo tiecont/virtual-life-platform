@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_eldrosia_03",
+    "name": "Eldrosia",
+    "element": "wood",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_3",
+      "material": "living_flora",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Nữ thần rừng thiêng đội vương miện lá vàng hoàng gia và trường bào cổ thụ phát sáng lục bảo."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1.02,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Eldrosia tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1750,
+      "atk": 84,
+      "def": 52,
+      "speed": 115,
+      "max_shield": 575,
+      "crit_rate": 0.17
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_eldrosia_03/concept_raw.png",
+      "sha256": "75cde8d4eb5cd9f40e0ff4459a9f0a01f6765eb67ada5438778316d7274b2b50",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_eldrosia_03/core_body_raw.png",
+      "sha256": "826d76e0e6e82e9de3b5d48d7fb016180268e3dfeef587e74fbee88b4514aa4d",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/wood_eldrosia_03/back_aura_raw.png",
+        "sha256": "1e39edbd2455a14ca8b2e22ad9a5e4cdfb9bbd3d68c315e6abd1d352ea0ce8c7",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 16
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_eldrosia_03/rig/450cd339225c436cbdbb7058db5e71dc03fc3560bf91ed676608d319f1e24ca7/pet-rig.json",
+        "sha256": "450cd339225c436cbdbb7058db5e71dc03fc3560bf91ed676608d319f1e24ca7"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_eldrosia_03/rig/08fb4703a8fb14081572bffb2d016e40866c16d23d8f07f742640895c7988caa/parts/back_aura.png",
+          "sha256": "08fb4703a8fb14081572bffb2d016e40866c16d23d8f07f742640895c7988caa"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_eldrosia_03/rig/6a20db9e682b88e30f68997944206d76cd988d739979f02f1cc9cf9be94d9d46/parts/tail.png",
+          "sha256": "6a20db9e682b88e30f68997944206d76cd988d739979f02f1cc9cf9be94d9d46"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_eldrosia_03/rig/ee33927445fd190bcb58ad26494d37ede89332f9e18b29bc451d67dfeab955ab/parts/body.png",
+          "sha256": "ee33927445fd190bcb58ad26494d37ede89332f9e18b29bc451d67dfeab955ab"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_eldrosia_03/rig/981fa9d622f8d8059334c8bdefca6f37790208b9b24bf9aea3c526e88d152d45/parts/head.png",
+          "sha256": "981fa9d622f8d8059334c8bdefca6f37790208b9b24bf9aea3c526e88d152d45"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_eldrosia_03/rig/4f5d6d9a8b74f893cec4afd24bad3ba6d046d97ac5ebbf590ebe0e21a630c854/parts/eyes_closed.png",
+          "sha256": "4f5d6d9a8b74f893cec4afd24bad3ba6d046d97ac5ebbf590ebe0e21a630c854"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_eldrosia_03/rig/f1c02e2246d98373de5b779e82f913e82b179b230c074154f57b71915285e524/parts/front_fx.png",
+          "sha256": "f1c02e2246d98373de5b779e82f913e82b179b230c074154f57b71915285e524"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_wood_eldrosia_03_canopy_sanctuary"
+    },
+    "normal_attack": {
+      "trigger": "elemental_match",
+      "motion": "ranged_cast_wave",
+      "impact_vfx": "vfx_wood_eldrosia_03_canopy_sanctuary",
+      "hit_stop_ms": 80,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "living_flora"
+  },
+  "skill_cards": [
+    {
+      "id": "eldrosia_canopy_sanctuary",
+      "name": "Thánh Vực Cổ Thụ",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/wood_eldrosia_03/cards/eldrosia_canopy_sanctuary_art.png",
+        "sha256": "4afb3b3a725140e486ab96d5782c95c0c1212ae57983e504ee037ef5636ea163",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 36,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Eldrosia: Thánh Vực Cổ Thụ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "sword",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_wood_eldrosia_03_canopy_sanctuary",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_wood_eldrosia_03_canopy_sanctuary",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_eldrosia_03_canopy_sanctuary",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-0ff96bc1",
+    "last_published_r2_prefix": "bundles/pet/wood_eldrosia_03/v1.0.0-0ff96bc1/",
+    "last_published_at": "2026-12-16T04:21:59.387Z"
+  }
+}

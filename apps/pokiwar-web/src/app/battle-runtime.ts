@@ -1,6 +1,7 @@
 import type { AssetManifestResolver } from '../assets/manifest-resolver'
 import { WasmCombatAdapter } from '../combat/adapter'
 import {
+  CATALOG_STAGES,
   buildCatalogMatchConfig,
   getCardPresentation,
   getDefaultRivalPetId,
@@ -17,7 +18,12 @@ import {
   type ProfileStore,
   type WasmProgressionAdapter,
 } from '../progression/adapter'
-import type { ReplayRecord, ServerProgressionClient } from '../progression/server-client'
+import type {
+  ReplayRecord,
+  ServerProgressionClient,
+  StartWorldBossResponse,
+  WorldBossStatusResponse,
+} from '../progression/server-client'
 import type { PetSwitchNotice, TeamBattleView } from '../pvp/perspective'
 import { Arena } from '../scene/arena'
 import { CombatAudio, type AudioChannel } from '../scene/audio'
@@ -47,6 +53,7 @@ export interface BattleRuntimeDeps {
   onRenderHubIfVisible: () => void
   onSendPvpAction: (matchId: string, action: Action) => void
   onStopPvpCountdown: () => void
+  onWorldBossCompleted?: (status: WorldBossStatusResponse) => void
 }
 
 export class BattleRuntime {
@@ -120,6 +127,9 @@ export class BattleRuntime {
         if (state.battleKind === 'pve' && state.activePveMatch) {
           state.activePveMatch.recorded = false
         }
+        if (state.battleKind === 'world_boss' && state.activeWorldBossMatch) {
+          state.activeWorldBossMatch.recorded = false
+        }
         state.lastCompletedMatchId = null
         this.syncResultReplayButtons()
         this.resetPetContainers()
@@ -174,6 +184,8 @@ export class BattleRuntime {
               })
               .catch(deps.onShowError)
           }
+        } else if (state.battleKind === 'world_boss') {
+          void this.finalizeWorldBossMatch(true)
         }
       },
       error: deps.onShowError,
@@ -270,8 +282,10 @@ export class BattleRuntime {
     state.activeReplayMatchId = null
     state.battleKind = 'pve'
     state.activePvpMatch = null
+    state.activeWorldBossMatch = null
     this.deps.onStopPvpCountdown()
     refs.pvpForfeitBtn.hidden = true
+    refs.worldBossCashoutBtn.hidden = true
     refs.sandboxBar.hidden = true
     refs.replayBar.hidden = true
     refs.teamStrip.hidden = true
@@ -345,8 +359,10 @@ export class BattleRuntime {
     state.battleKind = 'sandbox'
     state.activePveMatch = null
     state.activePvpMatch = null
+    state.activeWorldBossMatch = null
     this.deps.onStopPvpCountdown()
     refs.pvpForfeitBtn.hidden = true
+    refs.worldBossCashoutBtn.hidden = true
     refs.teamStrip.hidden = true
     refs.battleBanner.hidden = true
     refs.replayBar.hidden = true
@@ -384,11 +400,13 @@ export class BattleRuntime {
     await this.ready
     this.replayPlayer.stop()
     state.activeReplayMatchId = null
+    state.activeWorldBossMatch = null
     this.deps.onShowScreen('battle')
     refs.sandboxBar.hidden = true
     refs.replayBar.hidden = true
     refs.result.hidden = true
     refs.error.hidden = true
+    refs.worldBossCashoutBtn.hidden = true
     refs.pvpForfeitBtn.hidden = false
     refs.battleBanner.hidden = !isResumed
     if (isResumed) refs.battleBanner.textContent = 'Đã khôi phục trận PvP đang diễn ra!'
@@ -460,10 +478,12 @@ export class BattleRuntime {
     state.battleKind = 'replay'
     state.activePveMatch = null
     state.activePvpMatch = null
+    state.activeWorldBossMatch = null
     state.activeReplayMatchId = replay.match_id
     state.lastCompletedMatchId = replay.match_id
     this.deps.onStopPvpCountdown()
     refs.pvpForfeitBtn.hidden = true
+    refs.worldBossCashoutBtn.hidden = true
     refs.sandboxBar.hidden = true
     refs.teamStrip.hidden = true
     refs.battleBanner.hidden = true
@@ -474,6 +494,102 @@ export class BattleRuntime {
     this.deps.onShowScreen('battle')
     this.updateMusic()
     await this.replayPlayer.start(replay)
+  }
+
+  async startWorldBoss(started: StartWorldBossResponse): Promise<void> {
+    const { refs, state } = this.deps
+    await this.ready
+    this.unlockAudio()
+
+    const boss = getPet(started.boss_pet_id)
+    const bossStage = CATALOG_STAGES.find((s) => s.enemy_pet_id === started.boss_pet_id)
+    const serverSeed = BigInt(started.seed)
+
+    this.replayPlayer.stop()
+    state.activeReplayMatchId = null
+    state.battleKind = 'world_boss'
+    state.activePveMatch = null
+    state.activePvpMatch = null
+    state.activeWorldBossMatch = {
+      matchId: started.match_id,
+      bossPetId: started.boss_pet_id,
+      playerPetId: started.player_pet_id,
+      seed: serverSeed,
+      recorded: false,
+    }
+    this.deps.onStopPvpCountdown()
+    refs.pvpForfeitBtn.hidden = true
+    refs.sandboxBar.hidden = true
+    refs.replayBar.hidden = true
+    refs.teamStrip.hidden = true
+    refs.worldBossCashoutBtn.hidden = false
+    refs.worldBossCashoutBtn.disabled = true
+    refs.battleBadge.textContent = `Boss Thế Giới · ${boss.name}`
+    refs.battleBanner.textContent = `Raid Boss Thế Giới: ${boss.name} (12.000 HP · Tối đa 20 lượt). Sau ít nhất 1 nước đi hợp lệ bạn có thể nhấn "Chốt Sát Thương Raid".`
+    refs.battleBanner.hidden = false
+
+    this.adapter.setConfig(JSON.stringify(started.config))
+    this.deps.onShowScreen('battle')
+    await this.arena.setPets(
+      toPetVisualSpec(getPet(started.player_pet_id)),
+      toPetVisualSpec(boss),
+      bossStage?.region_id ?? 'region_5',
+    )
+    this.updateMusic()
+    refs.seed.value = started.seed
+    await this.duel.start(serverSeed)
+  }
+
+  private async finalizeWorldBossMatch(naturalEnd: boolean): Promise<void> {
+    const { refs, state, serverClient, profileStore } = this.deps
+    const active = state.activeWorldBossMatch
+    if (!active || active.recorded || this.duel.playerActions.length < 1) return
+
+    active.recorded = true
+    refs.worldBossCashoutBtn.hidden = true
+    refs.worldBossCashoutBtn.disabled = true
+    state.lastCompletedMatchId = active.matchId
+    this.syncControls()
+
+    try {
+      const completed = await serverClient.completeWorldBossSession(active.matchId, [
+        ...this.duel.playerActions,
+      ])
+      state.pveProfile = completed.profile
+      profileStore.save(completed.profile)
+
+      refs.result.hidden = false
+      refs.result.querySelector('strong')!.textContent = completed.defeated_boss
+        ? 'Hạ Gục Boss Thế Giới!'
+        : naturalEnd
+          ? 'Kết Thúc Lượt Raid Boss'
+          : 'Đã Chốt Sát Thương Raid'
+
+      const rewardParts = [
+        `Server đã xác thực · ${completed.damage_dealt.toLocaleString('vi-VN')} sát thương`,
+        `+${completed.rewards.beri_gained} Beri`,
+      ]
+      if (completed.rewards.spirit_essence_gained > 0) {
+        rewardParts.push(`+${completed.rewards.spirit_essence_gained} Linh Thể`)
+      }
+      if (completed.rewards.guardian_soul_gained > 0) {
+        rewardParts.push(`+${completed.rewards.guardian_soul_gained} Hồn Hộ Vệ`)
+      }
+      if (completed.rewards.golden_hour) {
+        rewardParts.push('Giờ Vàng x1.5')
+      }
+      refs.result.querySelector('small')!.textContent = rewardParts.join(' · ')
+      this.syncResultReplayButtons()
+      this.updateMusic()
+      this.deps.onSetHubNotice(
+        `Raid Boss Thế Giới: gây ${completed.damage_dealt.toLocaleString('vi-VN')} sát thương (+${completed.rewards.beri_gained} Beri)`,
+      )
+      this.deps.onWorldBossCompleted?.(completed.status)
+    } catch (err) {
+      active.recorded = false
+      this.syncControls()
+      this.deps.onShowError(err)
+    }
   }
 
   stopReplay(): void {
@@ -530,6 +646,13 @@ export class BattleRuntime {
     refs.refillResourcesBtn.hidden = state.battleKind !== 'sandbox'
     refs.refillResourcesBtn.disabled = state.battleKind !== 'sandbox' || !canInput
     refs.swapSidesBtn.disabled = state.battleKind !== 'sandbox' || this.duel.busy
+    const showWorldBossCashout =
+      state.battleKind === 'world_boss' &&
+      Boolean(state.activeWorldBossMatch) &&
+      !state.activeWorldBossMatch?.recorded
+    refs.worldBossCashoutBtn.hidden = !showWorldBossCashout
+    refs.worldBossCashoutBtn.disabled =
+      !showWorldBossCashout || !canInput || this.duel.playerActions.length < 1
     refs.start.disabled = this.duel.busy || state.battleKind === 'pvp'
     refs.replay.disabled =
       this.duel.busy || this.duel.seed === undefined || state.battleKind === 'pvp'
@@ -540,6 +663,7 @@ export class BattleRuntime {
   private canAcceptInput(): boolean {
     const { state } = this.deps
     if (state.battleKind === 'replay') return false
+    if (state.battleKind === 'world_boss' && state.activeWorldBossMatch?.recorded) return false
     if (state.battleKind === 'pvp') {
       return Boolean(
         state.activePvpMatch &&
@@ -818,6 +942,10 @@ export class BattleRuntime {
           detail.textContent = `${detail.textContent ?? ''} · Đã sao chép link Replay!`
         }
       })
+    }
+
+    refs.worldBossCashoutBtn.onclick = () => {
+      void this.finalizeWorldBossMatch(false)
     }
 
     refs.refillResourcesBtn.onclick = () => {

@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thánh Lâm Ngọc Khiếu — Emerald Howl VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "living_flora",
+    "delivery": "emerald_howl",
+    "board_style": "emerald_seal",
+    "primary_color": "#45E394",
+    "secondary_color": "#F7B538",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_boss_sylvarion_emerald_howl/primary.png",
+      "sha256": "af1374b2a94f8586504a6aa6b34297ff9787790920a74e290bd75c43d152b354",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_sylvarion_emerald_howl/impact.png",
+      "sha256": "9d82c6c76b986ce2577d76aa772591f2ee768833b31861628c966b746e7c750e",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_sylvarion_emerald_howl/board_rune.png",
+      "sha256": "0520bdf5fcd73afeecc567db166e3c7cb04b2e9ba10fa124e83de8900bfac1f6",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-769a20c7",
+    "last_published_r2_prefix": "bundles/vfx/vfx_boss_sylvarion_emerald_howl/v1.0.0-769a20c7/",
+    "last_published_at": "2026-12-16T04:17:23.139Z"
+  }
+}

@@ -22,10 +22,8 @@ import {
 
 const MIN_PET_COUNT = 3;
 const PETS_PER_LINE = 3;
-const EXPECTED_REGION_COUNT = 3;
+const MIN_REGION_COUNT = 3;
 const EXPECTED_STAGES_PER_REGION = 6;
-const EXPECTED_STAGE_COUNT = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
-const EXPECTED_BOSS_COUNT = 3;
 const EXPECTED_MAX_LEVEL = 30;
 const PERMILLE_TOTAL = 1000;
 
@@ -648,19 +646,22 @@ function validateCampaigns(
     return;
   }
 
-  if (campaignsFile.regions.length !== EXPECTED_REGION_COUNT) {
+  const regionCount = campaignsFile.regions.length;
+  if (regionCount < MIN_REGION_COUNT) {
     errors.push(
-      `campaigns.json must define exactly ${EXPECTED_REGION_COUNT} regions, got ${campaignsFile.regions.length}`,
+      `campaigns.json must define at least ${MIN_REGION_COUNT} regions, got ${regionCount}`,
     );
   }
-  if (campaignsFile.stages.length !== EXPECTED_STAGE_COUNT) {
+  const expectedStageCount = Math.max(MIN_REGION_COUNT, regionCount) * EXPECTED_STAGES_PER_REGION;
+  if (campaignsFile.stages.length !== expectedStageCount) {
     errors.push(
-      `campaigns.json must define exactly ${EXPECTED_STAGE_COUNT} stages, got ${campaignsFile.stages.length}`,
+      `campaigns.json must define exactly ${expectedStageCount} stages, got ${campaignsFile.stages.length}`,
     );
   }
 
   const regionIds = new Set<string>();
   const regionOrders = new Set<number>();
+  const maxRegionOrder = Math.max(MIN_REGION_COUNT, regionCount);
 
   for (const [index, raw] of campaignsFile.regions.entries()) {
     const label = `regions[${index}]`;
@@ -676,8 +677,8 @@ function validateCampaigns(
       regionIds.add(raw.id);
     }
 
-    if (!isIntInRange(raw.order, 1, EXPECTED_REGION_COUNT)) {
-      errors.push(`${label}.order must be an integer in 1..=${EXPECTED_REGION_COUNT}`);
+    if (!isIntInRange(raw.order, 1, maxRegionOrder)) {
+      errors.push(`${label}.order must be an integer in 1..=${maxRegionOrder}`);
     } else if (regionOrders.has(raw.order)) {
       errors.push(`Duplicate region order ${raw.order}`);
     } else {
@@ -810,9 +811,10 @@ function validateCampaigns(
     }
   }
 
-  if (totalBossCount !== EXPECTED_BOSS_COUNT) {
+  const expectedBossCount = Math.max(MIN_REGION_COUNT, regionCount);
+  if (totalBossCount !== expectedBossCount) {
     errors.push(
-      `campaigns.json must contain exactly ${EXPECTED_BOSS_COUNT} boss stages, got ${totalBossCount}`,
+      `campaigns.json must contain exactly ${expectedBossCount} boss stages, got ${totalBossCount}`,
     );
   }
 

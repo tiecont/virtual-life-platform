@@ -1,7 +1,13 @@
 use std::collections::HashSet;
 
 use super::pool::PgPool;
-use crate::{error::RuntimeError, features::persistence::models::ReleasedCatalogSnapshot};
+use crate::{
+    error::RuntimeError,
+    features::persistence::models::{
+        ReleasedCatalogSnapshot, RuntimeAssetManifestResponse, RuntimeAssetRecord,
+        format_epoch_iso_utc, now_epoch_secs,
+    },
+};
 
 pub(super) async fn get_catalog_version(pool: &PgPool) -> Result<u64, RuntimeError> {
     let client = pool.acquire().await?;
@@ -146,4 +152,81 @@ pub(super) async fn upsert_released_pet_asset(
     })?;
     let new_ver: i64 = ver_row.get(0);
     Ok(new_ver.max(0) as u64)
+}
+
+pub(super) async fn get_runtime_asset_manifest(
+    pool: &PgPool,
+    client_version: Option<u64>,
+) -> Result<RuntimeAssetManifestResponse, RuntimeError> {
+    let client = pool.acquire().await?;
+    let state_row = client
+        .query_opt(
+            "SELECT active_catalog_version, \
+             to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') \
+             FROM game_catalog_state WHERE singleton = TRUE",
+            &[],
+        )
+        .await
+        .map_err(|err| RuntimeError::Internal(format!("postgres catalog state failed: {err}")))?;
+
+    let (catalog_version, updated_at) = match state_row {
+        Some(row) => {
+            let ver: i64 = row.get(0);
+            let ts: String = row.get(1);
+            (ver.max(0) as u64, ts)
+        }
+        None => (0u64, format_epoch_iso_utc(now_epoch_secs())),
+    };
+
+    if client_version == Some(catalog_version) && catalog_version > 0 {
+        return Ok(RuntimeAssetManifestResponse {
+            catalog_version,
+            unchanged: true,
+            assets: Vec::new(),
+            updated_at,
+        });
+    }
+
+    let rows = client
+        .query(
+            "SELECT asset_type, asset_key, display_name, status, active_version, active_r2_prefix, \
+             active_manifest::text, \
+             to_char(updated_at AT TIME ZONE 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') \
+             FROM game_assets \
+             WHERE status = 'released' \
+               AND active_version IS NOT NULL \
+               AND active_r2_prefix IS NOT NULL \
+               AND active_manifest IS NOT NULL \
+             ORDER BY asset_type ASC, asset_key ASC",
+            &[],
+        )
+        .await
+        .map_err(|err| {
+            RuntimeError::Internal(format!("postgres load runtime manifest failed: {err}"))
+        })?;
+
+    let mut assets = Vec::with_capacity(rows.len());
+    for row in rows {
+        let raw_manifest: String = row.get(6);
+        let active_manifest = serde_json::from_str(&raw_manifest).map_err(|err| {
+            RuntimeError::Internal(format!("corrupt active_manifest json in db: {err}"))
+        })?;
+        assets.push(RuntimeAssetRecord {
+            asset_type: row.get(0),
+            asset_key: row.get(1),
+            display_name: row.get(2),
+            status: row.get(3),
+            active_version: row.get(4),
+            active_r2_prefix: row.get(5),
+            active_manifest,
+            updated_at: row.get(7),
+        });
+    }
+
+    Ok(RuntimeAssetManifestResponse {
+        catalog_version,
+        unchanged: false,
+        assets,
+        updated_at,
+    })
 }

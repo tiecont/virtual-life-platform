@@ -232,24 +232,37 @@ async function scanCreativeAssets() {
   return { pets, arenas, cards }
 }
 
-async function fetchLiveCatalogSafely() {
+async function fetchCatalogFromOrigin(baseUrl: string) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 700)
   try {
-    const res = await fetch(`${platformApiTarget}/api/catalog/manifest`, {
+    const res = await fetch(`${baseUrl}/api/catalog/manifest`, {
       signal: controller.signal,
     })
-    if (!res.ok) return { catalog_version: 0, assets: [] }
+    if (!res.ok) return null
     const data = (await res.json()) as { catalog_version?: number; assets?: unknown[] }
+    if (!Array.isArray(data.assets)) return null
     return {
       catalog_version: typeof data.catalog_version === 'number' ? data.catalog_version : 0,
-      assets: Array.isArray(data.assets) ? data.assets : [],
+      assets: data.assets,
     }
   } catch {
-    return { catalog_version: 0, assets: [] }
+    return null
   } finally {
     clearTimeout(timer)
   }
+}
+
+async function fetchLiveCatalogSafely() {
+  const primary = await fetchCatalogFromOrigin(platformApiTarget)
+  if (primary && (primary.assets.length > 0 || primary.catalog_version > 0)) {
+    return primary
+  }
+  const fallback = await fetchCatalogFromOrigin(pokiwarServerTarget)
+  if (fallback) {
+    return fallback
+  }
+  return primary ?? { catalog_version: 0, assets: [] }
 }
 
 function pokiwarLocalAssetsPlugin(): Plugin {
@@ -360,6 +373,10 @@ export default defineConfig({
         target: pokiwarServerTarget,
         changeOrigin: true,
         rewrite: () => '/health',
+      },
+      '/api/catalog': {
+        target: pokiwarServerTarget,
+        changeOrigin: true,
       },
       '/api/pokiwar': {
         target: pokiwarServerTarget,

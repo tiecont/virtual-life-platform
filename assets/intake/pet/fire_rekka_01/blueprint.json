@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_rekka_01",
+    "name": "Rekka",
+    "element": "fire",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_1",
+      "material": "blazing_plasma",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tiểu võ tăng hỏa hồ rực lửa quấn băng tay chiến đấu và chỏm tóc lửa cam bùng cháy."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Rekka tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "fire_gouken_02",
+      "min_level": 10,
+      "stone_cost": 15
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1185,
+      "atk": 65,
+      "def": 34,
+      "speed": 108,
+      "max_shield": 395,
+      "crit_rate": 0.17
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_rekka_01/concept_raw.jpg",
+      "sha256": "a9de31e5110fcc02aa49583a0a97e3d0a45289cfd16a44592228ebca88231a60",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_rekka_01/core_body_raw.png",
+      "sha256": "f5594e2949df9ac8778df6fb663b45f03e57fac4c82e5f6447295753a1202d1c",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_rekka_01/rig/e001bcfe175fbe4a495018f3ca5316ffb86aaa2e862287183a4ce979f49dceca/pet-rig.json",
+        "sha256": "e001bcfe175fbe4a495018f3ca5316ffb86aaa2e862287183a4ce979f49dceca"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_rekka_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_rekka_01/rig/378af044728e5688b1efbc0aefc46b37d1efefc9d1a49a148574de629367d50d/parts/tail.png",
+          "sha256": "378af044728e5688b1efbc0aefc46b37d1efefc9d1a49a148574de629367d50d"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_rekka_01/rig/64198ab99d0c51faa955d21b60fbd5fd58dfeb0e517a83155b5a525d981f76ab/parts/body.png",
+          "sha256": "64198ab99d0c51faa955d21b60fbd5fd58dfeb0e517a83155b5a525d981f76ab"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_rekka_01/rig/abcedb5fc2eb1437bf041efdd234aee1b149d08961a73c9a644a1422a378af45/parts/head.png",
+          "sha256": "abcedb5fc2eb1437bf041efdd234aee1b149d08961a73c9a644a1422a378af45"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_rekka_01/rig/e557d6dac4482a322c20ace6122d290e46f5726ccfa11b8dd1c03181235fbb95/parts/eyes_closed.png",
+          "sha256": "e557d6dac4482a322c20ace6122d290e46f5726ccfa11b8dd1c03181235fbb95"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_rekka_01/rig/b9fd54b7b41558a8b21bddacda4091675e3df4c303abdf2c2d4237c016e462c2/parts/front_fx.png",
+          "sha256": "b9fd54b7b41558a8b21bddacda4091675e3df4c303abdf2c2d4237c016e462c2"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_fire_rekka_01_ember_jab"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_rekka_01_ember_jab",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "blazing_plasma"
+  },
+  "skill_cards": [
+    {
+      "id": "rekka_rage_01",
+      "name": "Xích Diễm Quyền",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/fire_rekka_01/cards/rekka_rage_01_art.png",
+        "sha256": "f21ca97a5c47814025513b30691e268063882ec65461226f619d29f882f21bf0",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Kỹ năng đặc trưng của Rekka: Xích Diễm Quyền.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.15",
+          "vfx": "vfx_fire_rekka_01_ember_jab",
+          "hit_stop_ms": 80,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_rekka_01_ember_jab",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b1935f9f",
+    "last_published_r2_prefix": "bundles/pet/fire_rekka_01/v1.0.0-b1935f9f/",
+    "last_published_at": "2026-12-16T04:23:02.890Z"
+  }
+}

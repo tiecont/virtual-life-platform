@@ -59,6 +59,15 @@ pub enum ProgressionError {
         target: u64,
     },
     QuestAlreadyClaimed(String),
+    WorldBossAttemptsExhausted {
+        max_attempts: u32,
+    },
+    WorldBossMilestoneNotFound(u32),
+    WorldBossMilestoneNotReached {
+        threshold: u32,
+        total_damage: u64,
+    },
+    WorldBossMilestoneAlreadyClaimed(u32),
 }
 
 impl fmt::Display for ProgressionError {
@@ -140,6 +149,25 @@ impl fmt::Display for ProgressionError {
             ),
             Self::QuestAlreadyClaimed(quest_id) => {
                 write!(f, "quest '{quest_id}' reward has already been claimed")
+            }
+            Self::WorldBossAttemptsExhausted { max_attempts } => {
+                write!(
+                    f,
+                    "daily world boss attempts exhausted ({max_attempts}/{max_attempts})"
+                )
+            }
+            Self::WorldBossMilestoneNotFound(threshold) => {
+                write!(f, "unknown world boss milestone threshold: {threshold}")
+            }
+            Self::WorldBossMilestoneNotReached {
+                threshold,
+                total_damage,
+            } => write!(
+                f,
+                "world boss damage milestone {threshold} not reached ({total_damage}/{threshold})"
+            ),
+            Self::WorldBossMilestoneAlreadyClaimed(threshold) => {
+                write!(f, "world boss milestone {threshold} already claimed")
             }
         }
     }

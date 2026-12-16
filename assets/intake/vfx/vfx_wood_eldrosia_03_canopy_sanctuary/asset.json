@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thánh Vực Cổ Thụ — Canopy Sanctuary VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "living_flora",
+    "delivery": "canopy_sanctuary",
+    "board_style": "emerald_seal",
+    "primary_color": "#38D98C",
+    "secondary_color": "#FFE074",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_eldrosia_03_canopy_sanctuary/primary.png",
+      "sha256": "3f1293b95219573bfea89ca13d2414bd7c0db6cb4472a0614788a43b59c72a2a",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_eldrosia_03_canopy_sanctuary/impact.png",
+      "sha256": "0371ad5c5d1fb82c6cd8f8c5c63ebb62f866e2a477c2ad3fa499d6edb5588eac",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_eldrosia_03_canopy_sanctuary/board_rune.png",
+      "sha256": "4dd9b582eda2b347cd4dffb41cb025601c0a635cd10636a1efda79a45572038d",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-d386fad5",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_eldrosia_03_canopy_sanctuary/v1.0.0-d386fad5/",
+    "last_published_at": "2026-12-16T04:17:04.959Z"
+  }
+}

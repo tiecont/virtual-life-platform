@@ -321,6 +321,19 @@ async fn rate_limit_middleware(
             state.rate_limits.orb_max_requests,
             state.rate_limits.orb_window_secs,
         ))
+    } else if request.method() == Method::POST
+        && matches!(
+            path,
+            "/api/pokiwar/v1/world-boss/start"
+                | "/api/pokiwar/v1/world-boss/complete"
+                | "/api/pokiwar/v1/world-boss/claim-milestone"
+        )
+    {
+        Some((
+            "world_boss",
+            state.rate_limits.world_boss_max_requests,
+            state.rate_limits.world_boss_window_secs,
+        ))
     } else if path == "/ws/pokiwar/v1/pvp" {
         Some((
             "ws_upgrade",
@@ -421,8 +434,12 @@ pub fn build_router(state: Arc<RuntimeAppState>) -> Router {
         .route("/health/ready", get(health_ready))
         .route("/api/pokiwar/health", get(health))
         .route("/metrics", get(metrics))
-        // Live Dynamic Catalog
+        // Live Dynamic Catalog & Universal Asset Control Tower Manifest
         .route("/api/pokiwar/v1/catalog", get(pet_arena::get_live_catalog))
+        .route(
+            "/api/catalog/manifest",
+            get(pet_arena::get_runtime_asset_manifest),
+        )
         // Auth & Session
         .route("/api/pokiwar/v1/auth/register", post(auth::register))
         .route("/api/pokiwar/v1/auth/login", post(auth::login))
@@ -503,6 +520,23 @@ pub fn build_router(state: Arc<RuntimeAppState>) -> Router {
         .route(
             "/api/pokiwar/v1/pve/complete",
             post(pet_arena::complete_pve_session),
+        )
+        // World Boss Daily Raid
+        .route(
+            "/api/pokiwar/v1/world-boss",
+            get(pet_arena::world_boss::get_world_boss_status),
+        )
+        .route(
+            "/api/pokiwar/v1/world-boss/start",
+            post(pet_arena::world_boss::start_world_boss_session),
+        )
+        .route(
+            "/api/pokiwar/v1/world-boss/complete",
+            post(pet_arena::world_boss::complete_world_boss_session),
+        )
+        .route(
+            "/api/pokiwar/v1/world-boss/claim-milestone",
+            post(pet_arena::world_boss::claim_world_boss_milestone_handler),
         )
         // PvP Info & WebSocket Arena
         .route("/api/pokiwar/v1/pvp/season", get(pvp::get_pvp_season))

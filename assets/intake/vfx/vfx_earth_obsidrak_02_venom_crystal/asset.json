@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Hắc Ngọc Độc Châm — Venom Crystal VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "crystalline",
+    "delivery": "venom_crystal",
+    "board_style": "stone_seal",
+    "primary_color": "#647DFF",
+    "secondary_color": "#C77DFF",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_obsidrak_02_venom_crystal/primary.png",
+      "sha256": "511096c535267f0cb88633f7161c60605ba43e38a54f0441bcce6825a5e5aba9",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_obsidrak_02_venom_crystal/impact.png",
+      "sha256": "9d92b7720674be073247937373956fa6da8da2b83ae4c3d01741e29a8db71776",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_obsidrak_02_venom_crystal/board_rune.png",
+      "sha256": "c9778adbcf7ccf77ac863d8b3a3c9bc3ec558619c4224d4908f4255bdfc6133a",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-ea16faa7",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_obsidrak_02_venom_crystal/v1.0.0-ea16faa7/",
+    "last_published_at": "2026-12-16T04:19:30.739Z"
+  }
+}

@@ -6,22 +6,33 @@ import type { Page } from '@playwright/test';
 
 export const repoRoot = path.resolve(__dirname, '../../..');
 const SHARED_LOCAL_TARGET = '/home/tiecont/Aetheria-Workspace/shared-cargo-target';
+const allocatedPorts = new Set<number>();
 
-export async function findFreePort(): Promise<number> {
-  return await new Promise<number>((resolve, reject) => {
+async function canBindPort(port: number): Promise<boolean> {
+  return await new Promise<boolean>((resolve) => {
     const srv = net.createServer();
     srv.unref();
-    srv.on('error', reject);
-    srv.listen(0, '127.0.0.1', () => {
-      const addr = srv.address();
-      if (!addr || typeof addr === 'string') {
-        srv.close(() => reject(new Error('Failed to bind ephemeral port')));
-        return;
-      }
-      const { port } = addr;
-      srv.close((err) => (err ? reject(err) : resolve(port)));
+    srv.once('error', () => resolve(false));
+    srv.listen(port, '127.0.0.1', () => {
+      srv.close(() => resolve(true));
     });
   });
+}
+
+export async function findFreePort(): Promise<number> {
+  const minPort = 18_100;
+  const maxPort = 27_999;
+  const span = maxPort - minPort + 1;
+  const startOffset = Math.floor(Math.random() * span);
+  for (let i = 0; i < span; i += 1) {
+    const candidate = minPort + ((startOffset + i) % span);
+    if (allocatedPorts.has(candidate)) continue;
+    if (await canBindPort(candidate)) {
+      allocatedPorts.add(candidate);
+      return candidate;
+    }
+  }
+  throw new Error(`No free port available in range ${minPort}..${maxPort}`);
 }
 
 function isExecutable(filePath: string): boolean {

@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_yukiko_01",
+    "name": "Yukiko",
+    "element": "water",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_1",
+      "material": "flowing_liquid",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_tail",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tiểu hồ ly băng tuyết bộ lông trắng muốt, chóp tai xanh ngọc và đuôi bông tuyết bồng bềnh."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Yukiko tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "water_hyogamaru_02",
+      "min_level": 10,
+      "stone_cost": 15
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1205,
+      "atk": 62,
+      "def": 36,
+      "speed": 107,
+      "max_shield": 415,
+      "crit_rate": 0.15
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_yukiko_01/concept_raw.jpg",
+      "sha256": "8c39a12cecacdaa7be94b3bba90052981e871f2024da793d69f64c1cd26faf2a",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_yukiko_01/core_body_raw.png",
+      "sha256": "ede7dd4b095eca7633f6062ec12992113a7e69d2fe216a74992a2e6441bb0759",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_yukiko_01/rig/83cbdaba169047cacd21fa608bd1e8e1e6a7172cda2bdcca6f786623de6823f8/pet-rig.json",
+        "sha256": "83cbdaba169047cacd21fa608bd1e8e1e6a7172cda2bdcca6f786623de6823f8"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_yukiko_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_yukiko_01/rig/191028c19e163f14c0fdb09772f8f3287e850aa9405c28a61993367ed13da990/parts/tail.png",
+          "sha256": "191028c19e163f14c0fdb09772f8f3287e850aa9405c28a61993367ed13da990"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_yukiko_01/rig/dbd1a5e302453e93b411def4bc5b2a0f9fb13bac2bd8f5a06fdad1741a418196/parts/body.png",
+          "sha256": "dbd1a5e302453e93b411def4bc5b2a0f9fb13bac2bd8f5a06fdad1741a418196"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_yukiko_01/rig/28f5afa5f243ed7de345ec5427a3e39ad37b43c392a9028d7d0a520cf8ecc4f9/parts/head.png",
+          "sha256": "28f5afa5f243ed7de345ec5427a3e39ad37b43c392a9028d7d0a520cf8ecc4f9"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_yukiko_01/rig/6642f581d8915c50382cda6fb5606b19e8cd293073aed6f767556cf7389ebe37/parts/eyes_closed.png",
+          "sha256": "6642f581d8915c50382cda6fb5606b19e8cd293073aed6f767556cf7389ebe37"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_yukiko_01/rig/123d870781d86e1db5735b30145f0b7265b99105b6044e5b48a4cf33dc2f4dec/parts/front_fx.png",
+          "sha256": "123d870781d86e1db5735b30145f0b7265b99105b6044e5b48a4cf33dc2f4dec"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_water_yukiko_01_frost_paw"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_yukiko_01_frost_paw",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "flowing_liquid"
+  },
+  "skill_cards": [
+    {
+      "id": "yukiko_rage_01",
+      "name": "Băng Trảo Tuyết Vũ",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/water_yukiko_01/cards/yukiko_rage_01_art.png",
+        "sha256": "85f80650c6954d7c99c8e515ccdd0af03fd5b10f8575578bfd47ad8cda64a3c2",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Kỹ năng đặc trưng của Yukiko: Băng Trảo Tuyết Vũ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.15",
+          "vfx": "vfx_water_yukiko_01_frost_paw",
+          "hit_stop_ms": 80,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_yukiko_01_frost_paw",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b86c7ca3",
+    "last_published_r2_prefix": "bundles/pet/water_yukiko_01/v1.0.0-b86c7ca3/",
+    "last_published_at": "2026-12-16T04:22:12.962Z"
+  }
+}

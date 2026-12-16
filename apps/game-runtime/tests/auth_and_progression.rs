@@ -595,3 +595,211 @@ async fn live_catalog_endpoint_hot_reloads_released_three_form_pet_line() {
     assert_eq!(pve_status, StatusCode::OK);
     assert_eq!(pve_start["config"]["pets"][0]["id"], "metal_aegis_01");
 }
+
+fn first_player_action(seed: u64, config: CombatConfig) -> CombatAction {
+    let mut state = start_match(seed, &config).unwrap().next_state;
+    while matches!(state.phase, MatchPhase::Playing) && state.active_side == Side::Opponent {
+        let ai = choose_ai_action(&state, &config);
+        state = apply_action(&state, &config, ai).unwrap().next_state;
+    }
+    choose_ai_action(&state, &config)
+}
+
+#[tokio::test]
+async fn world_boss_full_loop_and_runtime_asset_manifest() {
+    let (app, state) = test_app();
+
+    // 1. /api/catalog/manifest serves released Control Tower assets & client_version short-circuit
+    state
+        .store
+        .upsert_released_pet_asset(
+            "water_yukiko_01",
+            "Yukiko",
+            "v1.0.0",
+            json!({ "schema_version": "3.3.0", "pet": { "id": "water_yukiko_01", "name": "Yukiko" } }),
+            "released",
+        )
+        .await
+        .unwrap();
+
+    let (m_status, m_res) = send_json(&app, Method::GET, "/api/catalog/manifest", None, None).await;
+    assert_eq!(m_status, StatusCode::OK);
+    assert_eq!(m_res["catalog_version"], 1);
+    assert_eq!(m_res["unchanged"], false);
+    assert_eq!(m_res["assets"].as_array().unwrap().len(), 1);
+    assert_eq!(m_res["assets"][0]["asset_key"], "water_yukiko_01");
+
+    let (m_same_status, m_same) = send_json(
+        &app,
+        Method::GET,
+        "/api/catalog/manifest?client_version=1",
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(m_same_status, StatusCode::OK);
+    assert_eq!(m_same["unchanged"], true);
+    assert_eq!(m_same["assets"].as_array().unwrap().len(), 0);
+
+    // 2. Register trainer and check World Boss status
+    let starter_id = state
+        .current_catalog()
+        .pets
+        .iter()
+        .find(|p| p.tier == pokiwar_progression::PetTier::Basic)
+        .unwrap()
+        .id
+        .clone();
+    let (reg_status, reg) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/auth/register",
+        None,
+        Some(json!({
+            "username": "raid_champion",
+            "password": "secret_password",
+            "display_name": "Raid Champion",
+            "starter_pet_id": starter_id
+        })),
+    )
+    .await;
+    assert_eq!(reg_status, StatusCode::CREATED);
+    let token = reg["token"].as_str().unwrap().to_string();
+    let player_id = reg["account"]["player_id"].as_str().unwrap().to_string();
+
+    let (wb_status, wb) = send_json(
+        &app,
+        Method::GET,
+        "/api/pokiwar/v1/world-boss",
+        Some(&token),
+        None,
+    )
+    .await;
+    assert_eq!(wb_status, StatusCode::OK);
+    assert_eq!(wb["boss_max_hp"], 12_000);
+    assert_eq!(wb["max_turns"], 20);
+    assert_eq!(wb["max_daily_attempts"], 3);
+    assert_eq!(wb["milestones"].as_array().unwrap().len(), 3);
+    assert_eq!(wb["player_cycle"]["attempts_used"], 0);
+    let day_bucket = wb["day_bucket"].as_u64().unwrap();
+
+    // 3. Complete 3 raid runs with server-verified early cashout and inspect replay + leaderboard
+    let mut first_match_id = String::new();
+    for attempt in 1..=3u32 {
+        let (st_status, start_res) = send_json(
+            &app,
+            Method::POST,
+            "/api/pokiwar/v1/world-boss/start",
+            Some(&token),
+            Some(json!({
+                "player_id": player_id,
+                "pet_id": starter_id
+            })),
+        )
+        .await;
+        assert_eq!(st_status, StatusCode::OK);
+        let match_id = start_res["match_id"].as_str().unwrap().to_string();
+        if attempt == 1 {
+            first_match_id = match_id.clone();
+        }
+        let seed: u64 = start_res["seed"].as_str().unwrap().parse().unwrap();
+        let config: CombatConfig = serde_json::from_value(start_res["config"].clone()).unwrap();
+        let act = first_player_action(seed, config);
+
+        let (comp_status, comp_res) = send_json(
+            &app,
+            Method::POST,
+            "/api/pokiwar/v1/world-boss/complete",
+            Some(&token),
+            Some(json!({
+                "match_id": match_id,
+                "actions": [act]
+            })),
+        )
+        .await;
+        assert_eq!(comp_status, StatusCode::OK);
+        assert_eq!(comp_res["verified"], true);
+        assert_eq!(comp_res["cycle"]["attempts_used"], attempt);
+    }
+
+    // 4th raid attempt in the same day must be rejected
+    let (fourth_status, _) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/world-boss/start",
+        Some(&token),
+        Some(json!({
+            "player_id": player_id,
+            "pet_id": starter_id
+        })),
+    )
+    .await;
+    assert_eq!(fourth_status, StatusCode::BAD_REQUEST);
+
+    // Replay for World Boss match is persisted with match_kind = "world_boss"
+    let (rep_status, rep) = send_json(
+        &app,
+        Method::GET,
+        &format!("/api/pokiwar/v1/replays/{first_match_id}"),
+        None,
+        None,
+    )
+    .await;
+    assert_eq!(rep_status, StatusCode::OK);
+    assert_eq!(rep["match_kind"], "world_boss");
+
+    // Leaderboard reflects the player
+    let (lb_status, lb) = send_json(
+        &app,
+        Method::GET,
+        "/api/pokiwar/v1/world-boss",
+        Some(&token),
+        None,
+    )
+    .await;
+    assert_eq!(lb_status, StatusCode::OK);
+    assert_eq!(lb["leaderboard"][0]["player_id"], player_id);
+
+    // Claiming 2500 milestone when total_damage < 2500 fails cleanly, then succeeds once threshold reached
+    if lb["player_cycle"]["total_damage"].as_u64().unwrap() < 2_500 {
+        let (early_claim_status, _) = send_json(
+            &app,
+            Method::POST,
+            "/api/pokiwar/v1/world-boss/claim-milestone",
+            Some(&token),
+            Some(json!({
+                "player_id": player_id,
+                "threshold": 2500
+            })),
+        )
+        .await;
+        assert_eq!(early_claim_status, StatusCode::BAD_REQUEST);
+    }
+
+    let mut boosted_cycle = state
+        .store
+        .get_world_boss_cycle(day_bucket, &player_id)
+        .await
+        .unwrap();
+    boosted_cycle.total_damage = boosted_cycle.total_damage.max(2_600);
+    state
+        .store
+        .save_world_boss_cycle(boosted_cycle)
+        .await
+        .unwrap();
+
+    let (claim_status, claim_res) = send_json(
+        &app,
+        Method::POST,
+        "/api/pokiwar/v1/world-boss/claim-milestone",
+        Some(&token),
+        Some(json!({
+            "player_id": player_id,
+            "threshold": 2500
+        })),
+    )
+    .await;
+    assert_eq!(claim_status, StatusCode::OK);
+    assert_eq!(claim_res["outcome"]["beri_gained"], 600);
+    assert_eq!(claim_res["outcome"]["tier2_orbs_gained"], 1);
+}

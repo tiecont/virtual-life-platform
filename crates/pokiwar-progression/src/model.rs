@@ -162,6 +162,8 @@ pub struct ActivityCounters {
     #[serde(default)]
     pub daily_pvp_matches: u32,
     #[serde(default)]
+    pub daily_world_boss_runs: u32,
+    #[serde(default)]
     pub weekly_bucket: u64,
     #[serde(default)]
     pub weekly_pve_wins: u32,
@@ -169,6 +171,8 @@ pub struct ActivityCounters {
     pub weekly_pvp_wins: u32,
     #[serde(default)]
     pub weekly_upgrades_and_evolutions: u32,
+    #[serde(default)]
+    pub weekly_world_boss_damage: u64,
     #[serde(default)]
     pub total_pve_wins: u64,
     #[serde(default)]
@@ -183,6 +187,10 @@ pub struct ActivityCounters {
     pub total_evolutions: u64,
     #[serde(default)]
     pub total_card_upgrades: u64,
+    #[serde(default)]
+    pub total_world_boss_runs: u64,
+    #[serde(default)]
+    pub total_world_boss_damage: u64,
 }
 
 /// Complete serializable PvE & PvP player progression profile.

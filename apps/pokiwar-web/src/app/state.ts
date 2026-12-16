@@ -6,7 +6,15 @@ import type { PvpMode, TeamBattleView } from '../pvp/perspective'
 
 export type ScreenMode = 'auth' | 'hub' | 'battle'
 export type BackendMode = 'server' | 'local'
-export type BattleKind = 'pve' | 'pvp' | 'sandbox' | 'replay'
+export type BattleKind = 'pve' | 'pvp' | 'world_boss' | 'sandbox' | 'replay'
+
+export interface ActiveWorldBossMatch {
+  matchId: string
+  bossPetId: string
+  playerPetId: string
+  seed: bigint
+  recorded: boolean
+}
 
 export interface ActivePveMatch {
   stageId: string
@@ -40,6 +48,7 @@ export interface AppState {
   battleKind: BattleKind
   activePveMatch: ActivePveMatch | null
   activePvpMatch: ActivePvpMatch | null
+  activeWorldBossMatch: ActiveWorldBossMatch | null
   activeReplayMatchId: string | null
   lastCompletedMatchId: string | null
   pvpAnimChain: Promise<void>
@@ -63,6 +72,7 @@ export function createInitialAppState(): AppState {
     battleKind: 'pve',
     activePveMatch: null,
     activePvpMatch: null,
+    activeWorldBossMatch: null,
     activeReplayMatchId: null,
     lastCompletedMatchId: null,
     pvpAnimChain: Promise.resolve(),

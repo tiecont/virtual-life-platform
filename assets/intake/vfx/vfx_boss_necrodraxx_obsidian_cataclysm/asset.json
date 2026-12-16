@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Hắc Nham Địa Chấn — Obsidian Cataclysm VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "ancient_stone",
+    "delivery": "obsidian_cataclysm",
+    "board_style": "stone_seal",
+    "primary_color": "#FF9E2C",
+    "secondary_color": "#9B5DE5",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_boss_necrodraxx_obsidian_cataclysm/primary.png",
+      "sha256": "6fc4f9bf9f3ce2ee0f7c8a524eb301d3c29917d49178b53d8f21d48b3a40d57b",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_necrodraxx_obsidian_cataclysm/impact.png",
+      "sha256": "d9cf6d574cf3b19b5136ceea2d5e18bc809302846116e28dbe93f75069116e0a",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_boss_necrodraxx_obsidian_cataclysm/board_rune.png",
+      "sha256": "fe5d47d26fbdba9cb961ab357937583a1b8184395ac8f47cebd61d694295b8fc",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-9a5fb924",
+    "last_published_r2_prefix": "bundles/vfx/vfx_boss_necrodraxx_obsidian_cataclysm/v1.0.0-9a5fb924/",
+    "last_published_at": "2026-12-16T04:19:50.316Z"
+  }
+}

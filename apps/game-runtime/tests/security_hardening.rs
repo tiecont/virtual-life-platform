@@ -146,6 +146,8 @@ async fn rate_limiting_enforces_auth_orb_and_ws_matchmaking_quotas() {
             auth_window_secs: 60,
             orb_max_requests: 2,
             orb_window_secs: 60,
+            world_boss_max_requests: 30,
+            world_boss_window_secs: 60,
             ws_upgrade_max_requests: 10,
             ws_upgrade_window_secs: 60,
             ws_matchmaking_max_requests: 1,
@@ -319,4 +321,180 @@ async fn rate_limiting_enforces_auth_orb_and_ws_matchmaking_quotas() {
     .unwrap();
     assert_eq!(msg2["type"], "error");
     assert_eq!(msg2["code"], "rate_limited");
+}
+
+#[tokio::test]
+async fn rate_limiting_enforces_world_boss_mutation_quotas() {
+    let state = build_hardened_state(
+        Some("http://127.0.0.1:5178"),
+        RateLimitConfig {
+            world_boss_max_requests: 3,
+            world_boss_window_secs: 60,
+            ..RateLimitConfig::default()
+        },
+    );
+    let app = build_router(Arc::clone(&state));
+
+    let reg_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(Method::POST)
+                .uri("/api/pokiwar/v1/auth/register")
+                .header(header::CONTENT_TYPE, "application/json")
+                .header("x-forwarded-for", "198.51.100.20")
+                .body(Body::from(
+                    json!({
+                        "username": "wb_ratelimit_user",
+                        "password": "password123",
+                        "starter_pet_id": "fire_hac_viem_dao_01"
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(reg_res.status(), StatusCode::CREATED);
+    let reg_body: Value = serde_json::from_slice(
+        &axum::body::to_bytes(reg_res.into_body(), 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    let token = reg_body["token"].as_str().unwrap().to_string();
+    let player_id = reg_body["account"]["player_id"]
+        .as_str()
+        .unwrap()
+        .to_string();
+
+    // 1st mutation slot: POST /world-boss/start succeeds.
+    let start_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(Method::POST)
+                .uri("/api/pokiwar/v1/world-boss/start")
+                .header(header::AUTHORIZATION, format!("Bearer {token}"))
+                .header(header::CONTENT_TYPE, "application/json")
+                .header("x-forwarded-for", "198.51.100.20")
+                .body(Body::from(
+                    json!({
+                        "player_id": player_id,
+                        "pet_id": "fire_hac_viem_dao_01"
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(start_res.status(), StatusCode::OK);
+
+    // 2nd mutation slot: POST /world-boss/complete reaches handler (empty actions -> 400).
+    let complete_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(Method::POST)
+                .uri("/api/pokiwar/v1/world-boss/complete")
+                .header(header::AUTHORIZATION, format!("Bearer {token}"))
+                .header(header::CONTENT_TYPE, "application/json")
+                .header("x-forwarded-for", "198.51.100.20")
+                .body(Body::from(
+                    json!({
+                        "match_id": uuid::Uuid::new_v4(),
+                        "actions": []
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_ne!(complete_res.status(), StatusCode::TOO_MANY_REQUESTS);
+
+    // 3rd mutation slot: POST /world-boss/claim-milestone reaches handler (400, not 429).
+    let claim_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(Method::POST)
+                .uri("/api/pokiwar/v1/world-boss/claim-milestone")
+                .header(header::AUTHORIZATION, format!("Bearer {token}"))
+                .header(header::CONTENT_TYPE, "application/json")
+                .header("x-forwarded-for", "198.51.100.20")
+                .body(Body::from(
+                    json!({
+                        "player_id": player_id,
+                        "threshold": 2500
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(claim_res.status(), StatusCode::BAD_REQUEST);
+
+    // 4th mutation from same IP exceeds 3 req quota -> 429 Too Many Requests with Retry-After.
+    let blocked_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(Method::POST)
+                .uri("/api/pokiwar/v1/world-boss/start")
+                .header(header::AUTHORIZATION, format!("Bearer {token}"))
+                .header(header::CONTENT_TYPE, "application/json")
+                .header("x-forwarded-for", "198.51.100.20")
+                .body(Body::from(
+                    json!({
+                        "player_id": player_id,
+                        "pet_id": "fire_hac_viem_dao_01"
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(blocked_res.status(), StatusCode::TOO_MANY_REQUESTS);
+    assert!(blocked_res.headers().get(header::RETRY_AFTER).is_some());
+
+    // Read endpoint GET /world-boss and a different client IP remain unblocked.
+    let status_res = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method(Method::GET)
+                .uri("/api/pokiwar/v1/world-boss")
+                .header(header::AUTHORIZATION, format!("Bearer {token}"))
+                .header("x-forwarded-for", "198.51.100.20")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(status_res.status(), StatusCode::OK);
+
+    let other_ip_res = app
+        .oneshot(
+            Request::builder()
+                .method(Method::POST)
+                .uri("/api/pokiwar/v1/world-boss/start")
+                .header(header::AUTHORIZATION, format!("Bearer {token}"))
+                .header(header::CONTENT_TYPE, "application/json")
+                .header("x-forwarded-for", "198.51.100.21")
+                .body(Body::from(
+                    json!({
+                        "player_id": player_id,
+                        "pet_id": "fire_hac_viem_dao_01"
+                    })
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(other_ip_res.status(), StatusCode::OK);
 }

@@ -1,0 +1,1 @@
+Audio fallback (earth, ancient_stone), normalized -14 LUFS, no spawn SFX (SOP Law 2 & 10).

@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_thoraxis_03",
+    "name": "Thoraxis",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "cyber_mecha",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Lôi long thiết giáp khổng lồ với sừng điện cực hoàng kim, vai pháo plasma lam và chiến giáp kim loại cổ đại."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.05,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Thoraxis tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1810,
+      "atk": 96,
+      "def": 54,
+      "speed": 120,
+      "max_shield": 595,
+      "crit_rate": 0.2
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_thoraxis_03/concept_raw.jpg",
+      "sha256": "ca0fc568cfe7ce6fae4c4c2eaf8dea673b761ebb2a3c1f72b0bb12ebcd9b2de2",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_thoraxis_03/core_body_raw.png",
+      "sha256": "22a3c029d32841d76ce34cd2ef3c916e4f7f5e30bf13a7f41d431076f6419d9d",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/metal_thoraxis_03/back_aura_raw.png",
+        "sha256": "ec550c63f39cc444a260cbe743060fe11fdcdb59a39cb02e557316f0e81e52b7",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 16
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_thoraxis_03/rig/576990d2bb7076946d4e4a7875bd12c59c24cb8eac0ef165bc773909451a53c9/pet-rig.json",
+        "sha256": "576990d2bb7076946d4e4a7875bd12c59c24cb8eac0ef165bc773909451a53c9"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_thoraxis_03/rig/3dcdcc14a37439040cf3e1e6e47c55487e6ec44be80aee8d05d88446cbf92618/parts/back_aura.png",
+          "sha256": "3dcdcc14a37439040cf3e1e6e47c55487e6ec44be80aee8d05d88446cbf92618"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_thoraxis_03/rig/4b1ad3cd43ae1fe4cc61613a3b1538564498bcaaa58a20d501dcf26d6cb87bd6/parts/tail.png",
+          "sha256": "4b1ad3cd43ae1fe4cc61613a3b1538564498bcaaa58a20d501dcf26d6cb87bd6"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_thoraxis_03/rig/ef962e0eff982fbc501be83dc699798d56be490bbdce9d5dbbe59ed87be57c8b/parts/body.png",
+          "sha256": "ef962e0eff982fbc501be83dc699798d56be490bbdce9d5dbbe59ed87be57c8b"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_thoraxis_03/rig/960becd74ce602f44a63fe497e77fa180fffe3a683ddb9cef724814ebc0f9db9/parts/head.png",
+          "sha256": "960becd74ce602f44a63fe497e77fa180fffe3a683ddb9cef724814ebc0f9db9"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_thoraxis_03/rig/868888170de7397b521d455fd943c2a691965ff81f100752252a989e25e48f9a/parts/eyes_closed.png",
+          "sha256": "868888170de7397b521d455fd943c2a691965ff81f100752252a989e25e48f9a"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_thoraxis_03/rig/a168743ae1adef55f346bd9bfcc729935a294c0a39232cfd2691f28583c0bcd2/parts/front_fx.png",
+          "sha256": "a168743ae1adef55f346bd9bfcc729935a294c0a39232cfd2691f28583c0bcd2"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_metal_thoraxis_03_thunder_matrix"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_thoraxis_03_thunder_matrix",
+      "hit_stop_ms": 80,
+      "camera_shake": "heavy"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "thoraxis_thunder_matrix",
+      "name": "Thiên Lôi Ma Trận",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_thoraxis_03/cards/thoraxis_thunder_matrix_art.png",
+        "sha256": "2f2c09736c11b469ee632d849ab9a92bc87d142835cb75af9f6f92c508af9f73",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 36,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Thoraxis: Thiên Lôi Ma Trận.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_metal_thoraxis_03_thunder_matrix",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_metal_thoraxis_03_thunder_matrix",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_thoraxis_03_thunder_matrix",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-46b5ed30",
+    "last_published_r2_prefix": "bundles/pet/metal_thoraxis_03/v1.0.0-46b5ed30/",
+    "last_published_at": "2026-12-16T04:21:18.253Z"
+  }
+}

@@ -86,11 +86,17 @@ impl RuntimeError {
                 ProgressionError::StageNotFound(_)
                 | ProgressionError::PetNotFound(_)
                 | ProgressionError::CardNotFound(_)
-                | ProgressionError::QuestNotFound(_) => (StatusCode::NOT_FOUND, "not_found"),
+                | ProgressionError::QuestNotFound(_)
+                | ProgressionError::WorldBossMilestoneNotFound(_) => {
+                    (StatusCode::NOT_FOUND, "not_found")
+                }
                 ProgressionError::PetAlreadyOwned(_)
                 | ProgressionError::AlreadyMaxLevel { .. }
                 | ProgressionError::CardAlreadyMaxLevel { .. }
-                | ProgressionError::QuestAlreadyClaimed(_) => (StatusCode::CONFLICT, "conflict"),
+                | ProgressionError::QuestAlreadyClaimed(_)
+                | ProgressionError::WorldBossMilestoneAlreadyClaimed(_) => {
+                    (StatusCode::CONFLICT, "conflict")
+                }
                 ProgressionError::StageLocked { .. }
                 | ProgressionError::PetNotOwned(_)
                 | ProgressionError::CardNotOwned(_)
@@ -102,7 +108,9 @@ impl RuntimeError {
                 | ProgressionError::InvalidOrbTier(_)
                 | ProgressionError::InvalidBatchCount(_)
                 | ProgressionError::InvalidSquad { .. }
-                | ProgressionError::QuestNotCompleted { .. } => {
+                | ProgressionError::QuestNotCompleted { .. }
+                | ProgressionError::WorldBossAttemptsExhausted { .. }
+                | ProgressionError::WorldBossMilestoneNotReached { .. } => {
                     (StatusCode::BAD_REQUEST, "progression_rejected")
                 }
                 ProgressionError::Io(_)

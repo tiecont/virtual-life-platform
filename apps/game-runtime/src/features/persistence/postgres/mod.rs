@@ -4,6 +4,7 @@ pub mod pool;
 mod pve;
 mod pvp;
 mod replays;
+mod world_boss;
 
 use aetheria_pet_arena::PvpMode;
 use pokiwar_combat_core::CombatAction;
@@ -16,7 +17,8 @@ use super::{
     models::{
         BoxFuture, DefenseTargetSummary, LeaderboardEntry, PlayerAccount, PveSession,
         PvpMatchRecord, PvpRatingRecord, ReleasedCatalogSnapshot, ReplayRecord, ReplaySummary,
-        SessionStatus,
+        RuntimeAssetManifestResponse, SessionStatus, WorldBossLeaderboardEntry,
+        WorldBossPlayerCycle, WorldBossSession,
     },
 };
 use crate::error::RuntimeError;
@@ -260,6 +262,78 @@ impl PokiwarStore for PostgresStore {
     ) -> BoxFuture<'_, Result<Vec<ReplaySummary>, RuntimeError>> {
         let player_id = player_id.to_string();
         Box::pin(async move { replays::list_player_replays(&self.pool, &player_id, limit).await })
+    }
+
+    fn get_runtime_asset_manifest(
+        &self,
+        client_version: Option<u64>,
+    ) -> BoxFuture<'_, Result<RuntimeAssetManifestResponse, RuntimeError>> {
+        Box::pin(
+            async move { catalog::get_runtime_asset_manifest(&self.pool, client_version).await },
+        )
+    }
+
+    fn get_world_boss_cycle(
+        &self,
+        day_bucket: u64,
+        player_id: &str,
+    ) -> BoxFuture<'_, Result<WorldBossPlayerCycle, RuntimeError>> {
+        let player_id = player_id.to_string();
+        Box::pin(async move {
+            world_boss::get_world_boss_cycle(&self.pool, day_bucket, &player_id).await
+        })
+    }
+
+    fn save_world_boss_cycle(
+        &self,
+        cycle: WorldBossPlayerCycle,
+    ) -> BoxFuture<'_, Result<WorldBossPlayerCycle, RuntimeError>> {
+        Box::pin(async move { world_boss::save_world_boss_cycle(&self.pool, cycle).await })
+    }
+
+    fn create_world_boss_session(
+        &self,
+        session: WorldBossSession,
+    ) -> BoxFuture<'_, Result<(), RuntimeError>> {
+        Box::pin(async move { world_boss::create_world_boss_session(&self.pool, session).await })
+    }
+
+    fn get_world_boss_session(
+        &self,
+        match_id: Uuid,
+    ) -> BoxFuture<'_, Result<WorldBossSession, RuntimeError>> {
+        Box::pin(async move { world_boss::get_world_boss_session(&self.pool, match_id).await })
+    }
+
+    fn complete_world_boss_session(
+        &self,
+        match_id: Uuid,
+        damage_dealt: u32,
+        final_state_hash: u64,
+        max_daily_attempts: u32,
+        updated_profile: PlayerProfile,
+    ) -> BoxFuture<'_, Result<(WorldBossPlayerCycle, PlayerProfile), RuntimeError>> {
+        Box::pin(async move {
+            world_boss::complete_world_boss_session(
+                &self.pool,
+                match_id,
+                damage_dealt,
+                final_state_hash,
+                max_daily_attempts,
+                updated_profile,
+            )
+            .await
+        })
+    }
+
+    fn get_world_boss_leaderboard(
+        &self,
+        day_bucket: u64,
+        limit: usize,
+    ) -> BoxFuture<'_, Result<Vec<WorldBossLeaderboardEntry>, RuntimeError>> {
+        Box::pin(async move {
+            world_boss::get_world_boss_leaderboard(&self.pool, day_bucket, limit).await
+        })
     }
 
     fn ping(&self) -> BoxFuture<'_, Result<(), RuntimeError>> {
