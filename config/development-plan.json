@@ -13374,7 +13374,11 @@
         "revision": "bae7111656d10e927fc8fe53f3bd663e4ae0917b",
         "verification": "Self-review after core-checks rejected the outdated build map on e582aa36. Regenerated the frozen build map for sharp, assigned both Studio tables to platform.gameplay-config and aligned the exact S3 example placeholder. CI contract passed for 27 workspaces, architecture passed for 182 tables and 769 files, infra passed. Of 228 governance tests, the two initial example failures passed on a 16-test focused rerun."
       },
-      "remaining": "Require green CI on the final PR head. Keep production and unrelated Pet review changes separate."
+      "integratedReview": {
+        "revision": "484463f76e2b9da1d81a9cff9d90da2a0cbc393a",
+        "verification": "Self-review after PW-REVIEW joined PR 121. Fixed missing test fixture initialization for root Vitest. All 86 Pokiwar tests passed in the root project. Admin and asset release/review tests passed 63 cases. Temporary PostgreSQL review transactions passed family approval, conflict, history and rollback checks. Architecture passed with 184 tables and 776 source files. The prior revision passed 228 governance tests, both application builds and typecheck."
+      },
+      "remaining": "Verify green CI on the combined PR head. Preserve private media decisions, production and unrelated working changes."
     },
     "castPerformanceReview": {
       "id": "PW-FRAMES",
