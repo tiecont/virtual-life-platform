@@ -13360,6 +13360,15 @@
   "pokiwarProgram": {
     "status": "PHASE_3_IN_PROGRESS",
     "updatedAt": "2026-12-16",
+    "adminDashboardReview": {
+      "id": "PW-V60",
+      "related": ["PW-UX", "PW-STUDIO"],
+      "status": "REVIEW",
+      "acceptance": "Use the owner's revised Dashboard v64 direction for shared navigation and a responsive Pokiwar overview. Read the authenticated catalog, match released assets by key, filter Pet links and retain local theme preferences.",
+      "baseRevision": "9dbeb2ca40ab3c8293e0633fd3a241516dc56ee3",
+      "verification": "Local self-review. Isolated Next webpack build of the committed Admin source and Admin typecheck passed. 53 Admin unit tests, 17 governance checks and boundaries over 771 files passed. Headless check-studio --overview verified roster counts, chart filtering, search, palette and mode persistence, menu and widths 1570, 1024, 768 and 390. The --portal run covered 24 rehearsals and navigation through Admin, Assets, Pet Studio and Flow on a disposable PostgreSQL clone.",
+      "remaining": "Review PR 121 against its integration base. Qualify deployed performance and release access separately. No production deployment."
+    },
     "adminUxReview": {
       "id": "PW-UX",
       "related": ["PW-STUDIO", "PW-PLAY"],
