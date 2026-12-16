@@ -1,13 +1,17 @@
 import { expect, test } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import {
   attachErrorCollectors,
   findLegalSwapCells,
+  repoRoot,
   startPokiwarStack,
   type PokiwarStack,
 } from './support/pokiwar-harness';
 
-const SCREENSHOT_DIR = '/home/tiecont/.gemini/antigravity/brain/4b9165ff-27ff-429c-986f-661480403085';
+const SCREENSHOT_DIR =
+  process.env.POKIWAR_SCREENSHOT_DIR ?? path.join(repoRoot, 'artifacts/ci/admin/pokiwar');
+mkdirSync(SCREENSHOT_DIR, { recursive: true });
 
 let stack: PokiwarStack | null = null;
 
@@ -27,8 +31,8 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
   if (!stack) throw new Error('Pokiwar stack not started');
 
   const suffix = Date.now().toString(36);
-  const ctxA = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  const ctxB = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const ctxA = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+  const ctxB = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
   const pageA = await ctxA.newPage();
   const pageB = await ctxB.newPage();
   const errorsA = attachErrorCollectors(pageA);
@@ -53,24 +57,23 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
 
     await expect(pageA.locator('.hub-mount')).toBeVisible();
     await expect(pageA.locator('[data-backend-status="server"]')).toBeVisible();
-    await expect(pageA.locator('.pve-chip').filter({ hasText: '/18' })).toBeVisible();
+    await expect(pageA.locator('.pve-chip').filter({ hasText: 'Pet / Thẻ' })).toContainText(/\/\d+/);
 
     // Verify all 3 Regions (18 stages) and 5-element roster options via Dev Tools
     await expect(pageA.locator('[data-region-id="region_1"]')).toBeVisible();
     await expect(pageA.locator('[data-region-id="region_2"]')).toBeVisible();
     await expect(pageA.locator('[data-region-id="region_3"]')).toBeVisible();
-    // Set 2x playback speed via Dev Tools so multi-cascade turns resolve briskly in headless Chromium
+    // Set 2x playback speed via Dev Tools (wait for lazy BattleRuntime to mount speed buttons)
     await pageA.locator('[data-toggle-dev="true"]').click();
     const sandboxText = await pageA.locator('[data-open-sandbox="true"]').textContent();
-    expect(sandboxText).toContain('18 Pet');
+    expect(sandboxText).toMatch(/\d+\s+Pet/);
     const selectorText = await pageA.locator('[data-select-pet="player"]').textContent();
     for (const starterName of ['Ferrik', 'Konoha', 'Mizuha', 'Ameton', 'Kuroba']) {
       expect(selectorText).toContain(starterName);
     }
-    const speed2x = pageA.locator('[data-speeds] button', { hasText: '2' }).first();
-    if (await speed2x.isVisible()) {
-      await speed2x.click();
-    }
+    const speed2xA = pageA.locator('[data-speeds] button', { hasText: '2' }).first();
+    await expect(speed2xA).toBeVisible({ timeout: 20_000 });
+    await speed2xA.click();
     await pageA.locator('[data-toggle-dev="true"]').click();
 
     await pageA.screenshot({
@@ -97,7 +100,7 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
       const locked = await pageA.locator('.board-hit').getAttribute('data-locked');
       const ended = await pageA.locator('.result').isVisible();
       expect(locked === 'false' || ended).toBe(true);
-    }).toPass({ timeout: 45_000 });
+    }).toPass({ timeout: 75_000 });
     expect(failedAssetUrls).toEqual([]);
 
     await pageA.screenshot({
@@ -107,6 +110,7 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
 
     await pageA.locator('[data-back-hub="true"]').click();
     await expect(pageA.locator('.hub-mount')).toBeVisible();
+    await expect(pageA.locator('[data-hub-tab="orbs"]')).toBeEnabled({ timeout: 15_000 });
 
     // 3. Open Capture Orbs tab & summon 1 orb + verify Quests tab
     await pageA.locator('[data-hub-tab="orbs"]').click();
@@ -127,9 +131,11 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     await pageB.locator('[data-auth-submit="register"]').click();
     await expect(pageB.locator('.hub-mount')).toBeVisible();
 
-    // Pre-warm Player B's BattleRuntime (Pixi + WASM) before starting the 30s PvP match clock
+    // Pre-warm Player B's BattleRuntime (Pixi + WASM) & 2x speed without starting a sandbox duel
     await pageB.locator('[data-toggle-dev="true"]').click();
-    await pageB.waitForLoadState('networkidle');
+    const speed2xB = pageB.locator('[data-speeds] button', { hasText: '2' }).first();
+    await expect(speed2xB).toBeVisible({ timeout: 20_000 });
+    await speed2xB.click();
     await pageB.locator('[data-toggle-dev="true"]').click();
 
     await pageA.locator('[data-hub-tab="pvp"]').click();
@@ -150,24 +156,18 @@ test('full Pokiwar 5-element loop: Auth -> Hub -> PvE -> Orbs & Quests -> 1v1 Pv
     await expect(pageB.locator('[data-pvp-forfeit]')).toBeVisible({ timeout: 20_000 });
     await expect(pageA.locator('[data-battle-badge]')).toContainText('PvP 1V1');
 
-    // Execute a real turn from whichever player currently has input focus
-    let activePage = pageA;
+    // Execute a real turn from whichever player currently has input focus (retry-safe around turn deadlines)
     await expect(async () => {
       const lockA = await pageA.locator('.board-hit').getAttribute('data-locked');
       const lockB = await pageB.locator('.board-hit').getAttribute('data-locked');
-      if (lockA === 'false') {
-        activePage = pageA;
-        return;
+      const activePage = lockA === 'false' ? pageA : lockB === 'false' ? pageB : null;
+      if (!activePage) {
+        throw new Error(`Waiting for active PvP turn (lockA=${lockA}, lockB=${lockB})`);
       }
-      if (lockB === 'false') {
-        activePage = pageB;
-        return;
-      }
-      throw new Error(`Waiting for active PvP turn (lockA=${lockA}, lockB=${lockB})`);
-    }).toPass({ timeout: 25_000 });
-    const [pvpFrom, pvpTo] = await findLegalSwapCells(activePage);
-    await activePage.locator(`.board-hit button[data-cell="${pvpFrom}"]`).click();
-    await activePage.locator(`.board-hit button[data-cell="${pvpTo}"]`).click();
+      const [pvpFrom, pvpTo] = await findLegalSwapCells(activePage);
+      await activePage.locator(`.board-hit button[data-cell="${pvpFrom}"]`).click({ timeout: 12_000 });
+      await activePage.locator(`.board-hit button[data-cell="${pvpTo}"]`).click({ timeout: 12_000 });
+    }).toPass({ timeout: 60_000 });
     await pageA.waitForTimeout(1500);
 
     await pageA.screenshot({

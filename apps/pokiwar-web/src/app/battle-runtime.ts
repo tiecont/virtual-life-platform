@@ -78,6 +78,10 @@ export class BattleRuntime {
     )
     this.cues = new Cues(this.arena, this.hud, this.audio, this.cutIn, assetResolver)
 
+    if (this.arena.isSoftwareRenderer) {
+      refs.shaderToggle.checked = false
+      this.cues.shaders.setEnabled(false)
+    }
     refs.shaderToggle.onchange = () => {
       this.cues.shaders.setEnabled(refs.shaderToggle.checked)
     }

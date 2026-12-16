@@ -44,8 +44,43 @@ const DEFAULT_SPECS: Record<Side, PetVisualSpec> = {
   opponent: { ...toPetVisualSpec(getPet(initialRival)), nativeFacing: 'right' },
 }
 
+let cachedSoftwareWebGL: boolean | null = null
+
+export function detectSoftwareWebGL(): boolean {
+  if (cachedSoftwareWebGL !== null) return cachedSoftwareWebGL
+  if (typeof document === 'undefined') {
+    cachedSoftwareWebGL = false
+    return false
+  }
+  try {
+    const canvas = document.createElement('canvas')
+    canvas.width = 1
+    canvas.height = 1
+    const gl = canvas.getContext('webgl') ?? canvas.getContext('experimental-webgl')
+    if (!gl || !('getParameter' in gl)) {
+      cachedSoftwareWebGL = false
+      return false
+    }
+    const webgl = gl as WebGLRenderingContext
+    let renderer = String(webgl.getParameter(webgl.RENDERER) ?? '')
+    const dbg = webgl.getExtension('WEBGL_debug_renderer_info')
+    if (dbg) {
+      const unmasked = webgl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)
+      if (typeof unmasked === 'string' && unmasked.length > 0) {
+        renderer = `${renderer} ${unmasked}`
+      }
+    }
+    webgl.getExtension('WEBGL_lose_context')?.loseContext()
+    cachedSoftwareWebGL = /SwiftShader|llvmpipe|Software|Mesa OffScreen/i.test(renderer)
+  } catch {
+    cachedSoftwareWebGL = false
+  }
+  return cachedSoftwareWebGL
+}
+
 export class Arena {
   readonly app = new Application()
+  readonly isSoftwareRenderer = detectSoftwareWebGL()
   readonly world = new Container()
   readonly backdropHolder = new Container()
   readonly dramaticOverlay = new Graphics()
@@ -62,6 +97,8 @@ export class Arena {
   frozen = false
 
   private assetResolver?: AssetManifestResolver
+  private opened = false
+  private tickerActive = true
   private lastSpecs: Record<Side, PetVisualSpec> = DEFAULT_SPECS
   private activeArenaKey = 'default'
   private readonly textureCache = new Map<string, Texture>()
@@ -80,9 +117,9 @@ export class Arena {
     await this.app.init({
       width: W,
       height: H,
-      antialias: true,
+      antialias: !this.isSoftwareRenderer,
       backgroundAlpha: 0,
-      resolution: Math.min(devicePixelRatio, 2),
+      resolution: this.isSoftwareRenderer ? 1 : Math.min(devicePixelRatio || 1, 2),
       autoDensity: true,
       preference: 'webgl',
     })
@@ -106,6 +143,20 @@ export class Arena {
       this.rigs.player.updateIdle(now, settings)
       this.rigs.opponent.updateIdle(now, settings)
     })
+    this.opened = true
+    if (!this.tickerActive) {
+      this.app.ticker.stop()
+    }
+  }
+
+  setActive(active: boolean) {
+    this.tickerActive = active
+    if (!this.opened) return
+    if (active) {
+      this.app.ticker.start()
+    } else {
+      this.app.ticker.stop()
+    }
   }
 
   async reloadAssets() {

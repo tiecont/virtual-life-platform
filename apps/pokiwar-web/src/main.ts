@@ -53,6 +53,7 @@ function showScreen(mode: ScreenMode): void {
   refs.battleMount.hidden = mode !== 'battle'
   refs.appShell.dataset.devOpen = String(state.devToolsOpen)
   refs.devDrawer.hidden = !state.devToolsOpen
+  battleRuntime?.arena.setActive(mode === 'battle')
   if (mode === 'hub') {
     hub.renderHub()
   }
@@ -100,6 +101,7 @@ async function ensureBattleRuntime(): Promise<BattleRuntime> {
         onStopPvpCountdown: () => pvpRef.current?.stopCountdown(),
       })
       battleRuntime = runtime
+      runtime.arena.setActive(state.screenMode === 'battle')
       return runtime
     })
   }

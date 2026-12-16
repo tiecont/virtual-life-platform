@@ -1,10 +1,11 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import { accessSync, constants as fsConstants } from 'node:fs';
+import { accessSync, constants as fsConstants, existsSync } from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
 
 export const repoRoot = path.resolve(__dirname, '../../..');
+const SHARED_LOCAL_TARGET = '/home/tiecont/Aetheria-Workspace/shared-cargo-target';
 
 export async function findFreePort(): Promise<number> {
   return await new Promise<number>((resolve, reject) => {
@@ -33,12 +34,18 @@ function isExecutable(filePath: string): boolean {
 }
 
 export function resolveRuntimeBinary(): string | null {
+  const envTarget = process.env.CARGO_TARGET_DIR?.trim();
   const candidates = [
-    process.env.CARGO_TARGET_DIR
-      ? path.join(process.env.CARGO_TARGET_DIR, 'debug/aetheria-game-runtime')
+    envTarget ? path.join(envTarget, 'debug/aetheria-game-runtime') : null,
+    envTarget ? path.join(envTarget, 'release/aetheria-game-runtime') : null,
+    existsSync(SHARED_LOCAL_TARGET)
+      ? path.join(SHARED_LOCAL_TARGET, 'debug/aetheria-game-runtime')
       : null,
-    '/home/tiecont/Aetheria-Workspace/shared-cargo-target/debug/aetheria-game-runtime',
-    '/home/tiecont/Aetheria-Workspace/shared-cargo-target/release/aetheria-game-runtime',
+    existsSync(SHARED_LOCAL_TARGET)
+      ? path.join(SHARED_LOCAL_TARGET, 'release/aetheria-game-runtime')
+      : null,
+    path.join(repoRoot, 'artifacts/rust/target/debug/aetheria-game-runtime'),
+    path.join(repoRoot, 'artifacts/rust/target/release/aetheria-game-runtime'),
     path.join(repoRoot, 'target/debug/aetheria-game-runtime'),
     path.join(repoRoot, 'target/release/aetheria-game-runtime'),
   ].filter((v): v is string => Boolean(v));
@@ -95,6 +102,9 @@ export async function startPokiwarStack(options?: {
   const webUrl = `http://127.0.0.1:${webPort}`;
 
   const runtimeBin = resolveRuntimeBinary();
+  const defaultTargetDir = existsSync(SHARED_LOCAL_TARGET)
+    ? SHARED_LOCAL_TARGET
+    : path.join(repoRoot, 'target');
   const runtimeEnv: NodeJS.ProcessEnv = {
     ...process.env,
     APP_ENV: 'development',
@@ -103,8 +113,7 @@ export async function startPokiwarStack(options?: {
     POKIWAR_DEV_SEED: '1',
     POKIWAR_CATALOG_DIR: path.join(repoRoot, 'packages/pokiwar-catalog/data'),
     CARGO_BUILD_JOBS: process.env.CARGO_BUILD_JOBS ?? '4',
-    CARGO_TARGET_DIR:
-      process.env.CARGO_TARGET_DIR ?? '/home/tiecont/Aetheria-Workspace/shared-cargo-target',
+    CARGO_TARGET_DIR: process.env.CARGO_TARGET_DIR ?? defaultTargetDir,
   };
   if (options?.databaseUrl) {
     runtimeEnv.DATABASE_URL = options.databaseUrl;
@@ -127,7 +136,12 @@ export async function startPokiwarStack(options?: {
   });
 
   try {
-    await waitForHttpOk(`${runtimeUrl}/health`, runtimeProc, 'aetheria-game-runtime');
+    await waitForHttpOk(
+      `${runtimeUrl}/health`,
+      runtimeProc,
+      'aetheria-game-runtime',
+      runtimeBin ? 60_000 : 240_000,
+    );
   } catch (err) {
     await killProcess(runtimeProc);
     throw new Error(`${err instanceof Error ? err.message : String(err)}\n${runtimeLogs}`);

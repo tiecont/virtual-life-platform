@@ -221,6 +221,30 @@ jobs:
         if: ${{ matrix.group == 'legacy' }}
         run: node scripts/prepare-deadline-baseline.mjs --allow-network
       - run: pnpm build
+      - name: Install Rust toolchain for admin Pokiwar E2E
+        if: ${{ matrix.group == 'admin' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/aetheria-rust-installer"
+          curl -fsSL https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init -o "$RUNNER_TEMP/aetheria-rust-installer/rustup-init"
+          printf 'b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55  %s\n' "$RUNNER_TEMP/aetheria-rust-installer/rustup-init" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/aetheria-rust-installer/rustup-init"
+          RUSTUP_HOME=/tmp/aetheria-rustup CARGO_HOME=/tmp/aetheria-cargo "$RUNNER_TEMP/aetheria-rust-installer/rustup-init" -y --no-modify-path --profile minimal --default-toolchain 1.99.1
+          echo "RUSTUP_HOME=/tmp/aetheria-rustup" >> "$GITHUB_ENV"
+          echo "CARGO_HOME=/tmp/aetheria-cargo" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_DIR=$GITHUB_WORKSPACE/target" >> "$GITHUB_ENV"
+          echo "/tmp/aetheria-cargo/bin" >> "$GITHUB_PATH"
+      - name: Cache Rust build artifacts for admin Pokiwar E2E
+        if: ${{ matrix.group == 'admin' }}
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: .
+          shared-key: browser-admin-pokiwar
+          cache-on-failure: true
+      - name: Build authoritative Pokiwar game-runtime binary
+        if: ${{ matrix.group == 'admin' }}
+        run: CARGO_BUILD_JOBS=4 cargo build --locked -p aetheria-game-runtime
       - run: node scripts/prepare-ci-browser.mjs
       # Each spec/device still gets a disposable DB/API;never combine IP budgets.
       - run: pnpm ci:browser "$CI_BROWSER_GROUP"
