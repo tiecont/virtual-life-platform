@@ -151,20 +151,27 @@ pub fn extract_client_key(
         None => trusted_proxies.trust_missing_peer(),
     };
     if allow_forwarded {
-        if let Some(xff) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok())
-            && let Some(first) = xff
-                .split(',')
-                .next()
-                .map(str::trim)
-                .filter(|s| !s.is_empty())
-        {
-            return first.to_string();
-        }
-        if let Some(xri) = headers.get("x-real-ip").and_then(|v| v.to_str().ok()) {
-            let trimmed = xri.trim();
-            if !trimmed.is_empty() {
-                return trimmed.to_string();
+        if let Some(xff) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok()) {
+            // Walk right-to-left: a trusted reverse proxy appends the real peer IP on the right,
+            // so the rightmost valid IP not in `trusted_proxies` cannot be forged by the client.
+            let mut last_valid_ip = None;
+            for entry in xff.rsplit(',').map(str::trim).filter(|s| !s.is_empty()) {
+                let Ok(ip) = entry.parse::<std::net::IpAddr>() else {
+                    continue;
+                };
+                last_valid_ip = Some(ip);
+                if !trusted_proxies.is_trusted(ip) {
+                    return ip.to_string();
+                }
             }
+            if let Some(ip) = last_valid_ip {
+                return ip.to_string();
+            }
+        }
+        if let Some(xri) = headers.get("x-real-ip").and_then(|v| v.to_str().ok())
+            && let Ok(ip) = xri.trim().parse::<std::net::IpAddr>()
+        {
+            return ip.to_string();
         }
     }
     peer.map_or_else(|| "local".to_string(), |addr| addr.ip().to_string())
@@ -231,6 +238,23 @@ mod tests {
         assert_eq!(
             extract_client_key(&headers, Some(direct_peer), &proxy_trusted),
             "203.0.113.99"
+        );
+
+        // Spoofed leftmost XFF entry is ignored in favor of the rightmost untrusted IP.
+        headers.insert(
+            "x-forwarded-for",
+            HeaderValue::from_static("1.1.1.1, 203.0.113.77, 10.0.0.1"),
+        );
+        assert_eq!(
+            extract_client_key(&headers, Some(direct_peer), &proxy_trusted),
+            "203.0.113.77"
+        );
+
+        // Malformed XFF falls back safely to socket peer IP.
+        headers.insert("x-forwarded-for", HeaderValue::from_static("not-an-ip"));
+        assert_eq!(
+            extract_client_key(&headers, Some(direct_peer), &proxy_trusted),
+            "198.51.100.42"
         );
     }
 }

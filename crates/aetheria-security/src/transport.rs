@@ -76,25 +76,39 @@ fn extract_sslmode_param(database_url: &str) -> Option<&str> {
     None
 }
 
-fn normalize_database_url_for_tokio_postgres(database_url: &str) -> String {
-    let Some((base, query)) = database_url.split_once('?') else {
-        return database_url.to_string();
-    };
-    let mut normalized = Vec::new();
-    for pair in query.split('&') {
-        if let Some((k, v)) = pair.split_once('=')
-            && k.eq_ignore_ascii_case("sslmode")
-            && matches!(
-                v.trim().to_ascii_lowercase().as_str(),
-                "verify-ca" | "verify-full"
-            )
-        {
-            normalized.push(format!("{k}=require"));
-            continue;
-        }
-        normalized.push(pair.to_string());
+fn normalize_sslmode_token(k: &str, v: &str) -> String {
+    if !k.eq_ignore_ascii_case("sslmode") {
+        return format!("{k}={v}");
     }
-    format!("{base}?{}", normalized.join("&"))
+    match v.trim().to_ascii_lowercase().as_str() {
+        "verify-ca" | "verify-full" => format!("{k}=require"),
+        "allow" => format!("{k}=prefer"),
+        _ => format!("{k}={v}"),
+    }
+}
+
+fn normalize_database_url_for_tokio_postgres(database_url: &str) -> String {
+    if let Some((base, query)) = database_url.split_once('?') {
+        let normalized: Vec<String> = query
+            .split('&')
+            .map(|pair| match pair.split_once('=') {
+                Some((k, v)) => normalize_sslmode_token(k, v),
+                None => pair.to_string(),
+            })
+            .collect();
+        return format!("{base}?{}", normalized.join("&"));
+    }
+    if database_url.contains("sslmode=") {
+        return database_url
+            .split_whitespace()
+            .map(|token| match token.split_once('=') {
+                Some((k, v)) => normalize_sslmode_token(k, v),
+                None => token.to_string(),
+            })
+            .collect::<Vec<_>>()
+            .join(" ");
+    }
+    database_url.to_string()
 }
 
 fn build_tls_connector(ca_cert_pem: Option<&[u8]>) -> Result<MakeTlsConnector, String> {
@@ -155,32 +169,21 @@ pub async fn connect_postgres_client(
             Ok((client, task))
         }
         PgTlsMode::Prefer => {
-            let mut prefer_cfg = cfg.clone();
-            prefer_cfg.ssl_mode(SslMode::Prefer);
+            // `tokio_postgres::config::SslMode::Prefer` negotiates TLS and only falls back to
+            // cleartext when the server explicitly declines SSL ('N'), failing closed on invalid
+            // certificates or TLS handshake errors.
+            cfg.ssl_mode(SslMode::Prefer);
             let connector = build_tls_connector(ca_cert_pem)?;
-            match prefer_cfg.connect(connector).await {
-                Ok((client, connection)) => {
-                    let task = tokio::spawn(async move {
-                        if let Err(err) = connection.await {
-                            eprintln!("aetheria-game-runtime postgres TLS connection error: {err}");
-                        }
-                    });
-                    Ok((client, task))
+            let (client, connection) = cfg
+                .connect(connector)
+                .await
+                .map_err(|err| format!("postgres TLS prefer connect failed: {err}"))?;
+            let task = tokio::spawn(async move {
+                if let Err(err) = connection.await {
+                    eprintln!("aetheria-game-runtime postgres connection error: {err}");
                 }
-                Err(_) => {
-                    cfg.ssl_mode(SslMode::Disable);
-                    let (client, connection) = cfg
-                        .connect(NoTls)
-                        .await
-                        .map_err(|err| format!("postgres connect failed: {err}"))?;
-                    let task = tokio::spawn(async move {
-                        if let Err(err) = connection.await {
-                            eprintln!("aetheria-game-runtime postgres connection error: {err}");
-                        }
-                    });
-                    Ok((client, task))
-                }
-            }
+            });
+            Ok((client, task))
         }
     }
 }
@@ -286,6 +289,18 @@ mod tests {
                 "postgresql://u:p@db.example:5432/app?sslmode=verify-full&application_name=pkw"
             ),
             "postgresql://u:p@db.example:5432/app?sslmode=require&application_name=pkw"
+        );
+        assert_eq!(
+            normalize_database_url_for_tokio_postgres(
+                "host=db.example user=u dbname=app sslmode=verify-ca"
+            ),
+            "host=db.example user=u dbname=app sslmode=require"
+        );
+        assert_eq!(
+            normalize_database_url_for_tokio_postgres(
+                "postgresql://u:p@db.example:5432/app?sslmode=allow"
+            ),
+            "postgresql://u:p@db.example:5432/app?sslmode=prefer"
         );
     }
 }

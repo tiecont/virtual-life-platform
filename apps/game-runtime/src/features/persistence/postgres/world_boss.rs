@@ -347,6 +347,20 @@ pub(super) async fn claim_world_boss_milestone_atomic(
         .await
         .map_err(|err| RuntimeError::Internal(format!("postgres begin milestone tx: {err}")))?;
 
+    // Lock `pokiwar_world_boss_cycles` BEFORE `pokiwar_profiles` to match
+    // `complete_world_boss_session` lock ordering and prevent AB-BA deadlocks (40P01).
+    let cycle_row = tx
+        .query_opt(
+            "SELECT attempts_used, best_single_damage, total_damage, claimed_milestones_json::text \
+             FROM pokiwar_world_boss_cycles \
+             WHERE day_bucket = $1 AND player_id = $2 FOR UPDATE",
+            &[&day_i64, &player_id],
+        )
+        .await
+        .map_err(|err| {
+            RuntimeError::Internal(format!("postgres lock world boss cycle failed: {err}"))
+        })?;
+
     let profile_row = tx
         .query_opt(
             "SELECT profile_json::text FROM pokiwar_profiles WHERE player_id = $1 FOR UPDATE",
@@ -362,18 +376,6 @@ pub(super) async fn claim_world_boss_milestone_atomic(
     let profile_raw: String = profile_row.get(0);
     let mut profile: PlayerProfile = serde_json::from_str(&profile_raw)
         .map_err(|err| RuntimeError::Internal(format!("corrupt profile_json in db: {err}")))?;
-
-    let cycle_row = tx
-        .query_opt(
-            "SELECT attempts_used, best_single_damage, total_damage, claimed_milestones_json::text \
-             FROM pokiwar_world_boss_cycles \
-             WHERE day_bucket = $1 AND player_id = $2 FOR UPDATE",
-            &[&day_i64, &player_id],
-        )
-        .await
-        .map_err(|err| {
-            RuntimeError::Internal(format!("postgres lock world boss cycle failed: {err}"))
-        })?;
 
     let mut cycle = if let Some(row) = cycle_row {
         let attempts: i32 = row.get(0);
