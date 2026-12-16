@@ -1,0 +1,39 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Wood • Emerald Jade Bezel",
+  "metadata": {
+    "element": "wood",
+    "role": "card_frame",
+    "slice": 26,
+    "fill": false,
+    "sources": [
+      {
+        "provider": "Gemini Image API (image-generator)",
+        "source": "card_frame_wood_1797419927417.jpg",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "7c00e0eb3cb27152d8399f027c7ee679dde859fc9e682c939cbbbac635767dd6"
+      }
+    ]
+  },
+  "files": [
+    {
+      "r2_key": "intake/ui/card_frame_wood/frame.png",
+      "sha256": "f35efc909cf7892589520e1dfd001d7b21ef3a5d4931893edab563c0f3a59ce4",
+      "runtime_path": "frame.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "ui",
+    "current_bundle_version": "v1.0.0-f8e75a11",
+    "last_published_r2_prefix": "bundles/ui/card_frame_wood/v1.0.0-f8e75a11/",
+    "last_published_at": "2026-12-16T11:20:12.652Z"
+  }
+}

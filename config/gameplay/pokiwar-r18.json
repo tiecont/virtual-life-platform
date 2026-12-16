@@ -7,10 +7,10 @@
   "board": "crystal_r18",
   "frames": {
     "earth": "card_frame_earth",
-    "metal": null,
-    "wood": null,
-    "water": null,
-    "fire": null
+    "metal": "card_frame_metal",
+    "wood": "card_frame_wood",
+    "water": "card_frame_water",
+    "fire": "card_frame_fire"
   },
   "pets": [
     "fire_hac_viem_dao_01",

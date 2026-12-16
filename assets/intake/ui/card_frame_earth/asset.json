@@ -1,31 +1,25 @@
 {
   "schema_version": "3.3.0",
-  "display_name": "Earth • Amber bezel",
+  "display_name": "Earth • Amber Crystal Bezel",
   "metadata": {
     "element": "earth",
     "role": "card_frame",
-    "slice": 14,
+    "slice": 26,
     "fill": false,
     "sources": [
       {
-        "source": "Owner upload codex-clipboard-89150368-0867-41a0-a293-6db944328f8f.png",
-        "width": 396,
-        "height": 396,
-        "sha256": "bb382538dcf30a586b7d6fcab54ebf9b7506ab5059109cfc57e29f87464d9367"
-      },
-      {
-        "source": "OpenAI ImageGen edit",
-        "job": "exec-7b90b57f-4ea2-4972-8930-4ae0b10f3e0e",
-        "width": 1774,
-        "height": 887,
-        "sha256": "f72ae1338fc7542890d25b3b495c5c8dc5e790609ff044ff042fe0c2c25e8107"
+        "provider": "Gemini Image API (image-generator)",
+        "source": "card_frame_earth_1797419844791.jpg",
+        "width": 1024,
+        "height": 1024,
+        "sha256": "2422501d28644a9391181e8f9ebf6acda1dc54f1b2999f5723d6ed60d60f1383"
       }
     ]
   },
   "files": [
     {
-      "r2_key": "intake/ui/card_frame_earth/frame.png",
-      "sha256": "f0fc1fe5400af2d1ef08042f3b459f3edd9563fb0c2f568d543244796d6bf2fd",
+      "r2_key": "intake/ui/card_frame_earth/frame_v2.png",
+      "sha256": "af34de51bae2ea9a7bbb0756fc444a52342cd47f564b12b38384b0e4491114cd",
       "runtime_path": "frame.png"
     }
   ],
@@ -38,8 +32,8 @@
   "asset_dependencies": [],
   "publishing": {
     "asset_type": "ui",
-    "current_bundle_version": "v1.0.0-f8b7bd8e",
-    "last_published_r2_prefix": "bundles/ui/card_frame_earth/v1.0.0-f8b7bd8e/",
-    "last_published_at": "2026-12-16T02:12:39.176Z"
+    "current_bundle_version": "v1.0.1-985a55b7",
+    "last_published_r2_prefix": "bundles/ui/card_frame_earth/v1.0.1-985a55b7/",
+    "last_published_at": "2026-12-16T11:19:57.408Z"
   }
 }

@@ -1,0 +1,26 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_aetherblade_03/concept_raw.png",
+    "sha256": "c379ba3d9858ebc8d3d5c6d249d689177f8888af3ab1dfb2195eda23017e122c",
+    "updated_at": "2026-12-16T11:35:43.845Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_aetherblade_03/core_body_raw.png",
+    "sha256": "ca97b5ef35612398c8a97b8603048812ab6281b095771ce8d2536f30e4268790",
+    "updated_at": "2026-12-16T11:35:43.845Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_aetherblade_03/card_art_raw.png",
+    "sha256": "ce04ba460f53871229162d53838e54ca1c9cc0ab5e9e28dd73f1a23e9eb4d6d6",
+    "updated_at": "2026-12-16T11:35:43.845Z",
+    "r2_uploaded": true
+  },
+  "back_aura_raw": {
+    "r2_key": "intake/pet/metal_aetherblade_03/back_aura_raw.png",
+    "sha256": "c3b32fbfd4578972411d81172c1c0c0ba97397619405eb8673330e8db184e691",
+    "updated_at": "2026-12-16T11:35:43.845Z",
+    "r2_uploaded": true
+  }
+}

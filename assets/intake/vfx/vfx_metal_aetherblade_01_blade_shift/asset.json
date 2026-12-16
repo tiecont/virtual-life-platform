@@ -1,0 +1,41 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Aetherblade: Auronis Blade Shift VFX",
+  "metadata": {
+    "delivery": "blade_shift",
+    "board_style": "aether_prism",
+    "primary_color": "#38D9FF",
+    "secondary_color": "#E6F7FF",
+    "backdrop_tint": "#081A2E"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_01_blade_shift/primary.png",
+      "sha256": "e139d683a6a8c18c705a0b4c5da2895df2169312467804b44047730ac1f9886f",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_01_blade_shift/impact.png",
+      "sha256": "071e9eac07ac035838387ca5214168cbdf4c4840433b870a95fbfdc3aecd8a5c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_01_blade_shift/board_rune.png",
+      "sha256": "f8711c19faff8a4489e45efbe4b1e9740a0a2cee7da5a841de66955df15ca8ba",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-389b29e0",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_aetherblade_01_blade_shift/v1.0.0-389b29e0/",
+    "last_published_at": "2026-12-16T11:29:39.982Z"
+  }
+}

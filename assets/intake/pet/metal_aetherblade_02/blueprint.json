@@ -12,7 +12,9 @@
       "material": "mecha",
       "entity_archetype": "humanoid_avatar",
       "motion_rig": "grounded_agile",
-      "cultural_motif": ["cyber_mecha"],
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
       "composition_geometry": "asymmetric_dynamic",
       "silhouette_anchor": "orbiting_relics",
       "vibe": "fierce_agile",
@@ -22,7 +24,10 @@
     "attack_style": "melee",
     "scale_ratio": 0.9,
     "acquisition": {
-      "methods": ["stage_boss_drop", "shard_exchange"],
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
       "album_hint": "Thu thập Valkyron qua tiến hóa từ Auronis hoặc ghép Mảnh."
     },
     "evolution": {
@@ -36,26 +41,64 @@
       "atk": 175,
       "def": 98,
       "crit_rate": 0.17
-    }
+    },
+    "rig_archetype": "walker"
   },
   "rendering": {
-    "animation_mode": "procedural_single",
+    "animation_mode": "layered_parts",
     "segmentation_engine": "birefnet",
     "concept_source": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_02/concept_raw.png",
+      "r2_key": "intake/pet/metal_aetherblade_02/concept_raw.png",
       "sha256": "f0b0721dd7fb377f86a5c8d5c0b41b95e13777dbc2e910105cfb50ca253d9b3f",
-      "updated_at": "2026-12-11T14:10:00Z"
+      "updated_at": "2026-12-16T11:35:39.210Z"
     },
     "core_body_source": {
-      "r2_key": "intake/pet/metal_ke_kien_tao_02/core_body_raw.png",
-      "sha256": "f0b0721dd7fb377f86a5c8d5c0b41b95e13777dbc2e910105cfb50ca253d9b3f",
-      "updated_at": "2026-12-11T14:10:00Z"
+      "r2_key": "intake/pet/metal_aetherblade_02/core_body_raw.png",
+      "sha256": "66f74fa6a46e06f9640e9685871babac1073b9915e2a0669ce62595d69eae396",
+      "updated_at": "2026-12-16T11:35:39.210Z"
     },
     "back_aura": {
-      "enabled": false,
-      "source": null,
+      "enabled": true,
       "blend_mode": "additive",
-      "rotation_deg_per_sec": 0
+      "rotation_deg_per_sec": 16,
+      "source": {
+        "r2_key": "intake/pet/metal_aetherblade_02/back_aura_raw.png",
+        "sha256": "3720e63484c18e7024cd4e81c4daa1027c441e327743490a07d46358495d4c04",
+        "updated_at": "2026-12-16T11:35:39.210Z"
+      }
+    },
+    "native_facing": "left",
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_aetherblade_02/rig/be24d67dc8c827ac5174b2170e973da40fd172c6919f95a5d3c7d9ce9cd11f44/pet-rig.json",
+        "sha256": "be24d67dc8c827ac5174b2170e973da40fd172c6919f95a5d3c7d9ce9cd11f44"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_aetherblade_02/rig/3720e63484c18e7024cd4e81c4daa1027c441e327743490a07d46358495d4c04/parts/back_aura.png",
+          "sha256": "3720e63484c18e7024cd4e81c4daa1027c441e327743490a07d46358495d4c04"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_aetherblade_02/rig/94d78f1036db191806f246e52961570dfb52389e5b0e8d5fa9353376df0c3888/parts/tail.png",
+          "sha256": "94d78f1036db191806f246e52961570dfb52389e5b0e8d5fa9353376df0c3888"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_aetherblade_02/rig/f13eb13d9e8c4b59f749ece4af7a199c3fcd75b9c390ddc02b8a12035e0f2b5f/parts/body.png",
+          "sha256": "f13eb13d9e8c4b59f749ece4af7a199c3fcd75b9c390ddc02b8a12035e0f2b5f"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_aetherblade_02/rig/b82398e657535b9426d088989196fecb11429cbf4e058de26ac8f43e6672e762/parts/head.png",
+          "sha256": "b82398e657535b9426d088989196fecb11429cbf4e058de26ac8f43e6672e762"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_aetherblade_02/rig/cc16afa8b4b6ad8cb3a1cc2751350d8094ec55fb099c78234ea928c3b1568709/parts/eyes_closed.png",
+          "sha256": "cc16afa8b4b6ad8cb3a1cc2751350d8094ec55fb099c78234ea928c3b1568709"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_aetherblade_02/rig/bdae5bdba9a96182f671d50296bbdf43af0c0c73605d032776d1ecf984498df3/parts/front_fx.png",
+          "sha256": "bdae5bdba9a96182f671d50296bbdf43af0c0c73605d032776d1ecf984498df3"
+        }
+      }
     }
   },
   "choreography": {
@@ -64,12 +107,12 @@
     "motion_preset": "grounded_agile",
     "idle": {
       "motion": "grounded_agile_idle",
-      "ambient_vfx": "vfx_metal_blade"
+      "ambient_vfx": "vfx_metal_aetherblade_02_lance_array"
     },
     "normal_attack": {
       "trigger": "sword_match",
       "motion": "melee_dash_strike",
-      "impact_vfx": "vfx_metal_blade",
+      "impact_vfx": "vfx_metal_aetherblade_02_lance_array",
       "hit_stop_ms": 70,
       "camera_shake": "medium"
     },
@@ -88,26 +131,6 @@
     }
   },
   "audio": {
-    "attack_normal": {
-      "r2_key": "intake/pet/metal_aetherblade_02/audio/attack_normal.wav",
-      "sha256": "",
-      "updated_at": "2026-12-11T14:10:00Z"
-    },
-    "hit_voice": {
-      "r2_key": "intake/pet/metal_aetherblade_02/audio/hit_voice.wav",
-      "sha256": "",
-      "updated_at": "2026-12-11T14:10:00Z"
-    },
-    "faint": {
-      "r2_key": "intake/pet/metal_aetherblade_02/audio/faint.wav",
-      "sha256": "",
-      "updated_at": "2026-12-11T14:10:00Z"
-    },
-    "victory": {
-      "r2_key": "intake/pet/metal_aetherblade_02/audio/victory.wav",
-      "sha256": "",
-      "updated_at": "2026-12-11T14:10:00Z"
-    },
     "fallback_element": "metal",
     "fallback_material": "mecha"
   },
@@ -118,14 +141,9 @@
       "type": "active_card",
       "rarity": "common_2",
       "card_art": {
-        "r2_key": "intake/pet/metal_aetherblade_02/cards/metal_aetherblade_02_lance_array_art.png",
-        "sha256": "",
-        "updated_at": "2026-12-11T14:10:00Z"
-      },
-      "sfx": {
-        "r2_key": "intake/pet/metal_aetherblade_02/audio/skill_metal_aetherblade_02_lance_array.wav",
-        "sha256": "",
-        "updated_at": "2026-12-11T14:10:00Z"
+        "r2_key": "intake/pet/metal_aetherblade_02/card_art_raw.png",
+        "sha256": "d8447b3dc77995fe3407ffa88b0934e91b827406939c03d1cb2a034ce17ef99d",
+        "updated_at": "2026-12-16T11:35:39.210Z"
       },
       "cost": {
         "mana": 110,
@@ -150,14 +168,14 @@
             "to": "sword",
             "max_count": 3
           },
-          "board_vfx": "vfx_board_wood_crystal_bloom",
+          "board_vfx": "vfx_metal_aetherblade_02_lance_array",
           "duration_ms": 380
         },
         {
           "step": 3,
           "action": "DEAL_DAMAGE",
           "formula": "atk * 1.45 + COUNT_GEMS('sword') * 50",
-          "vfx": "vfx_metal_blade",
+          "vfx": "vfx_metal_aetherblade_02_lance_array",
           "hit_stop_ms": 100,
           "camera_shake": "medium"
         }
@@ -167,12 +185,7 @@
   "asset_dependencies": [
     {
       "asset_type": "vfx",
-      "asset_key": "vfx_metal_blade",
-      "min_version": "v1.0.0"
-    },
-    {
-      "asset_type": "vfx",
-      "asset_key": "vfx_board_wood_crystal_bloom",
+      "asset_key": "vfx_metal_aetherblade_02_lance_array",
       "min_version": "v1.0.0"
     },
     {
@@ -183,8 +196,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": null,
-    "last_published_r2_prefix": null,
-    "last_published_at": null
+    "current_bundle_version": "v1.0.0-161601f6",
+    "last_published_r2_prefix": "bundles/pet/metal_aetherblade_02/v1.0.0-161601f6/",
+    "last_published_at": "2026-12-16T11:40:22.209Z"
   }
 }

@@ -1,0 +1,41 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Aetherblade: Valkyron Lance Array VFX",
+  "metadata": {
+    "delivery": "lance_array",
+    "board_style": "cyber_matrix",
+    "primary_color": "#22C7FF",
+    "secondary_color": "#FFD97D",
+    "backdrop_tint": "#07182B"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_02_lance_array/primary.png",
+      "sha256": "a872b955c0a923fd1d557ba10a6da54e03a644ed83f9e1bcb441225c2d41efd9",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_02_lance_array/impact.png",
+      "sha256": "3be31dc2eb24006addecf672e573690c29bbf131b20a7104e13c5b56c3b18757",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aetherblade_02_lance_array/board_rune.png",
+      "sha256": "65dc6e7b238fbea11a1715b4796db9eb15af4a753325dd1292f9d38522570ac4",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-294faa1a",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_aetherblade_02_lance_array/v1.0.0-294faa1a/",
+    "last_published_at": "2026-12-16T11:29:49.279Z"
+  }
+}

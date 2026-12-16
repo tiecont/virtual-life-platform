@@ -1,0 +1,57 @@
+{
+  "spine": [264, 268],
+  "tail_contour": [350, 280, 450, 280, 450, 410, 350, 410],
+  "bones": [
+    {
+      "name": "rearBladesL",
+      "parent": "spine",
+      "pivot": [150, 206],
+      "depth": 1,
+      "contour": [118, 124, 166, 124, 166, 212, 118, 212],
+      "socket": {
+        "name": "fanL",
+        "point": [154, 130]
+      }
+    },
+    {
+      "name": "rearBladesR",
+      "parent": "spine",
+      "pivot": [344, 204],
+      "depth": 2,
+      "contour": [326, 150, 368, 150, 368, 208, 326, 208],
+      "socket": {
+        "name": "fanR",
+        "point": [340, 156]
+      }
+    },
+    {
+      "name": "finBlades",
+      "parent": "spine",
+      "pivot": [152, 294],
+      "depth": 4,
+      "contour": [36, 190, 164, 190, 148, 322, 120, 382, 36, 382],
+      "socket": {
+        "name": "offhand",
+        "point": [42, 366]
+      }
+    },
+    {
+      "name": "throne",
+      "parent": "spine",
+      "pivot": [264, 270],
+      "depth": 6,
+      "contour": [166, 100, 326, 100, 326, 208, 338, 208, 338, 296, 396, 296, 396, 434, 120, 442, 148, 322, 164, 212]
+    },
+    {
+      "name": "consoleArm",
+      "parent": "throne",
+      "pivot": [338, 248],
+      "depth": 14,
+      "contour": [336, 202, 448, 202, 448, 298, 336, 298],
+      "socket": {
+        "name": "emitter",
+        "point": [412, 238]
+      }
+    }
+  ]
+}
