@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet Studio · Bản nháp Flow</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1921;color:#e8f3fd;max-width:1150px;margin:auto;padding:24px;font:16px/1.5 system-ui}
+h1,h2,p{margin:6px 0 12px}small,a{color:#9aebd6}p{color:#bdd1de}article{margin:24px auto;padding:18px;background:#122834;border-radius:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}section{min-width:0}.art{display:grid;place-items:center;aspect-ratio:1;background:#0a1b26;border-radius:10px;overflow:hidden;margin:10px 0;color:#97b2c3}
+img{width:100%;display:block}a{margin-right:14px}details{font-size:14px;padding-top:8px}summary{cursor:pointer;color:#c4d9e2}
+.redraw{color:#ffbc84}.pending{color:#a0b9c9}.downloaded{color:#83efca}small{letter-spacing:.16em}
+@media(max-width:680px){.grid{grid-template-columns:1fr}body{padding:12px}}
+</style>
+<small>POKIWAR　/　PET STUDIO　/　GOOGLE FLOW</small>
+<h1></h1><p id="counts"></p><p>Chọn hình để mở ảnh gốc 2K. Ảnh đánh dấu vẽ lại được giữ để so sánh. Lô này chưa mở duyệt.</p>
+<main></main>
+<script type="application/json" id="data">__DRAFT__</script>
+<script>
+const {plan,records,batch}=JSON.parse(document.querySelector('#data').textContent);
+const el=(name,text='')=>{const n=document.createElement(name);n.textContent=text;return n};
+function link(text,url){const n=el('a',text);n.href=url;n.target='_blank';n.rel='noopener';return n}
+document.querySelector('h1').textContent='Bản nháp · Lô '+batch.slice(3);
+const redraw=plan.filter(r=>r.action==='redraw').length;
+document.querySelector('#counts').textContent=records.length+'/'+plan.length+' ảnh đã tải · '+redraw+' ảnh cần vẽ lại · '+(plan.length-records.length)+' ảnh chưa tạo';
+const statusText={downloaded:'Đã tải',redraw:'Cần vẽ lại',pending:'Chưa tạo'};
+for(const id of [...new Set(plan.map(r=>r.id))].sort()){
+  const card=el('article'),grid=el('div');grid.className='grid';
+  card.append(el('h2','Pet #'+id),grid);
+  for(const item of plan.filter(r=>r.id===id).sort((a,b)=>a.stage-b.stage)){
+    const current=records.find(r=>r.key===item.key);
+    const panel=el('section'),label=el('b','Dạng '+item.stage+' · '+statusText[item.action]);
+    label.className=item.action;
+    const art=current?link('','../pack/'+item.key+'.'+(current.extension??'png')):el('div','Chờ Flow');
+    art.className='art';
+    if(current){const img=el('img');img.src='preview/'+item.key+'.webp';img.alt=item.key;art.append(img)}
+    panel.append(label,art);
+    for(const ref of item.refs)panel.append(link('Mẫu '+ref,'../../../original/assets/'+ref+'.png'));
+    if(current)panel.append(link('Flow ↗',current.source.url));
+    const details=el('details');
+    details.append(el('summary',(item.mode==='ref'?'Theo mẫu':'Suy diễn')+' · '+(item.action==='redraw'?'Yêu cầu vẽ lại':'Prompt')),el('p',item.prompt));
+    panel.append(details);grid.append(panel);
+  }
+  document.querySelector('main').append(card);
+}
+</script></html>

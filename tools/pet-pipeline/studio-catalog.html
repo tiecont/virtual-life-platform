@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog concept · Pet Studio</title>
+<style>
+:root { color-scheme: dark; font-family: Inter,system-ui,sans-serif; background:#14191a; color:#eef0ec; --pane:#1e2526; --line:#354140; --dim:#aab6b1; --accent:#b5eac0; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1400px; margin:auto; padding:36px clamp(16px,4vw,64px) 48px; }
+header { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:16px; margin-bottom:20px; }
+h1 { font-size:clamp(27px,4vw,43px); font-weight:660; letter-spacing:-.045em; margin:0 0 6px; }
+h2 { margin:0 0 12px; font-size:19px; }
+h3 { margin:0; font-size:16px; overflow-wrap:anywhere; }
+p { margin:0 0 8px; }
+.muted, small { color:var(--dim); }
+a { color:var(--accent); text-underline-offset:3px; }
+.links { display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+.metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; margin-bottom:24px; }
+.metrics div { background:var(--pane); border:1px solid var(--line); border-radius:9px; padding:11px; }
+.metrics strong { display:block; color:var(--accent); font-size:21px; }
+.metrics span { font-size:13px; color:var(--dim); }
+.name-review { padding:15px; border:1px solid var(--line); border-radius:10px; background:#182020; margin-bottom:24px; }
+.name-review > summary { font-size:19px; font-weight:650; }
+.review-controls { display:flex; align-items:end; flex-wrap:wrap; gap:10px; margin:12px 0 9px; }
+.review-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:8px; }
+.review-card { display:flex; flex-direction:column; gap:6px; padding:9px; }
+.review-card .meta, .review-card .stages { margin:0; }
+.review-card .stages { display:flex; }
+.review-card figure { flex:1; }
+.review-card figure a, .review-card .placeholder { aspect-ratio:auto; height:65px; }
+.review-card button { margin-top:auto; font-size:13px; }
+.review-card[data-assigned=true] { border-color:var(--accent); }
+.tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+button, input, select, textarea { background:#222c2c; border:1px solid #465450; border-radius:7px; color:inherit; padding:8px 10px; font:inherit; }
+button { cursor:pointer; }
+button[aria-current=true] { background:var(--accent); border-color:var(--accent); color:#16251b; font-weight:650; }
+button:disabled { opacity:.5; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.filters { display:grid; grid-template-columns:minmax(190px,1.5fr) repeat(4,minmax(120px,1fr)); gap:8px; align-items:end; }
+.filters label, .filters input, .filters select { min-width:0; }
+.filters input, .filters select { width:100%; }
+label { display:grid; gap:4px; color:var(--dim); font-size:13px; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:9px; color:var(--dim); margin:12px 0; }
+.controls span:first-child { margin-inline-end:auto; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:12px; }
+.card { min-width:0; border:1px solid var(--line); border-radius:10px; background:var(--pane); padding:13px; }
+.card-heading { display:flex; gap:9px; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.card-heading label { display:flex; align-items:center; gap:5px; white-space:nowrap; }
+.card-heading input { accent-color:#9bddad; }
+.crop-grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr)); }
+.crop-card[data-choice="keep"] { border-color:var(--accent); }
+.crop-card[data-choice="remake"] { border-color:#f0d49a; }
+.crop-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.crop-actions button { font-size:13px; padding-inline:8px; }
+.crop-actions button[aria-pressed="true"] { background:var(--accent); color:#16251b; }
+.crop-actions button[data-decision="remake"][aria-pressed="true"] { background:#f0d49a; color:#362917; }
+.crop-actions button[data-decision="discard"][aria-pressed="true"] { background:#ffd2bf; color:#3d1e14; border-color:#ffd2bf; }
+.crop-rank { margin-bottom:8px; }
+.crop-rank select, #remake-note { width:100%; min-width:0; }
+.crop-remake { margin:8px 0 0; overflow-wrap:anywhere; white-space:pre-wrap; }
+#remake-dialog { width:min(460px,calc(100% - 32px)); color:inherit; background:var(--pane); border:1px solid var(--line); border-radius:10px; padding:20px; }
+#remake-dialog::backdrop { background:#101616cc; }
+#remake-note { resize:vertical; }
+#remake-dialog .crop-actions { margin-top:12px; }
+.crop-card .stages.single figure a { aspect-ratio:5 / 4; }
+.crop-card figure img { padding:6px; }
+.crop-card figcaption { overflow-wrap:anywhere; }
+.review-toolbar { margin:8px 0 0; flex-wrap:wrap; display:flex; gap:8px; align-items:center; }
+.review-toolbar p { margin:0; flex:1 0 100%; }
+.review-toolbar .upload { border:1px solid #465450; border-radius:7px; padding:8px 10px; display:inline-block; font:inherit; color:inherit; cursor:pointer; }
+.review-toolbar .upload:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+.upload input { position:absolute; opacity:0; inline-size:1px; block-size:1px; }
+.meta { color:var(--dim); font-size:13px; margin-bottom:10px; }
+.stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; margin-bottom:8px; }
+.stages.single { grid-template-columns:1fr; }
+figure { margin:0; min-width:0; }
+figure a, .placeholder { display:flex; justify-content:center; align-items:center; width:100%; aspect-ratio:1/1; background:#141a1b; border:1px solid #2e3b3a; border-radius:6px; overflow:hidden; }
+.stages.single figure a, .stages.single .placeholder { aspect-ratio:2/1; }
+img { display:block; width:100%; height:100%; object-fit:contain; }
+figcaption { margin-top:4px; color:var(--dim); font-size:11px; overflow-wrap:anywhere; }
+.placeholder { font-size:11px; color:var(--dim); }
+summary { cursor:pointer; color:var(--accent); font-size:13px; }
+ul { padding-left:19px; }
+li { margin:5px 0; overflow-wrap:anywhere; }
+[hidden] { display:none !important; }
+@media(max-width:850px) { .filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Catalog concept Pet Studio</h1>
+    <p class="muted">Duyệt từng cụm, kiểm tra ảnh và chọn lô sản xuất.</p>
+  </div>
+  <div class="links">
+    <a href="./master-catalog.json">Master Catalog</a>
+    <a href="./image-inventory.json">Kiểm kê ảnh</a>
+  </div>
+</header>
+<div class="metrics" id="metrics"></div>
+<details class="name-review" id="name-review" open hidden>
+  <summary>Gán ảnh mẫu cho Pet còn thiếu</summary>
+  <div class="review-controls">
+    <label>Pet cần gán<select id="target-name"></select></label>
+    <label>Nhóm ứng viên<select id="review-group">
+      <option value="">Tất cả ứng viên</option>
+      <option value="galaxy">Galaxy</option>
+      <option value="ancient">Ancient</option>
+      <option value="theme">Hổ, kiếm sĩ, bóng tối và rồng</option>
+    </select></label>
+    <button type="button" id="export-names">Tải bản gán tên</button>
+  </div>
+  <p class="muted" id="review-status" aria-live="polite"></p>
+  <div class="review-grid" id="review-candidates"></div>
+</details>
+<nav class="tabs" aria-label="Chế độ xem">
+  <button type="button" data-mode="pets" aria-current="true">Cụm Pet</button>
+  <button type="button" data-mode="missing" aria-current="false">Pet thiếu ảnh mẫu</button>
+  <button type="button" data-mode="sources" aria-current="false">Ảnh cần rà soát</button>
+  <button type="button" data-mode="approved" aria-current="false" hidden>Pet đã chốt</button>
+</nav>
+<div class="filters" id="filters">
+  <label>Tìm Pet<input id="search" type="search" placeholder="Tên hoặc mã Pet"></label>
+  <label>Bậc<select id="rank"><option value="">Tất cả bậc</option></select></label>
+  <label>Ngũ hành<select id="element"><option value="">Tất cả hệ</option></select></label>
+  <label>Số dạng<select id="stages"><option value="">Tất cả</option></select></label>
+  <label>Nhóm<select id="group">
+    <option value="">Tất cả cụm</option>
+    <option value="manifest">Đã có tên</option>
+    <option value="automatic_candidate">Cụm tự động</option>
+    <option value="ready_for_flow">Đủ ảnh mẫu dự kiến</option>
+    <option value="missing_stages">Cần bổ sung hoặc kiểm tra ảnh</option>
+    <option value="completed">Bộ 2K đã có</option>
+  </select></label>
+</div>
+<div class="filters" id="source-filters" hidden>
+  <label>Thư mục<select id="folder"><option value="">Tất cả thư mục</option></select></label>
+  <label id="crop-search-label" hidden>Tìm bản cắt<input id="crop-search" type="search" placeholder="Mã ảnh hoặc nhóm Pet"></label>
+  <label id="crop-flag-label" hidden>Tình trạng ảnh<select id="crop-flag"><option value="">Tất cả bản cắt</option></select></label>
+  <label id="crop-decision-label" hidden>Lựa chọn<select id="crop-decision">
+    <option value="">Tất cả lựa chọn</option>
+    <option value="pending">Chưa duyệt</option>
+    <option value="keep">Đã chọn</option>
+    <option value="remake">Chọn và làm lại</option>
+    <option value="discard">Đã bỏ</option>
+  </select></label>
+  <label id="crop-form-label" hidden>Dạng<select id="crop-form">
+    <option value="">Tất cả dạng</option>
+  </select></label>
+</div>
+<div class="review-toolbar" id="crop-toolbar" hidden>
+  <p class="muted" id="crop-progress" aria-live="polite"></p>
+  <button type="button" id="crop-refresh" hidden>Làm mới lô</button>
+  <button type="button" id="crop-backup">Sao lưu lượt duyệt</button>
+  <label class="upload">Nhập lượt duyệt<input id="crop-restore" type="file" accept=".json,application/json"></label>
+  <p class="muted" id="crop-feedback" role="status"></p>
+</div>
+<div class="controls">
+  <span id="result" aria-live="polite"></span>
+  <button type="button" id="export">Tải lô đã chọn</button>
+  <button type="button" id="export-approved" hidden>Tải danh sách Pet đã chốt</button>
+  <button type="button" id="prev" aria-label="Trang trước">←</button>
+  <button type="button" id="next" aria-label="Trang sau">→</button>
+</div>
+<div class="grid" id="cards"></div>
+<dialog id="remake-dialog" aria-labelledby="remake-title">
+  <form method="dialog">
+    <h2 id="remake-title">Chọn và làm lại</h2>
+    <p class="meta" id="remake-target"></p>
+    <label>Hướng làm lại<textarea id="remake-note" rows="4" maxlength="500" placeholder="Ví dụ giữ tạo hình, đổi tư thế và bỏ nền" autofocus></textarea></label>
+    <div class="crop-actions">
+      <button type="submit" value="save">Lưu lựa chọn</button>
+      <button type="submit" value="cancel">Đóng</button>
+      <button type="submit" value="remove" id="remove-remake" hidden>Bỏ chọn</button>
+    </div>
+  </form>
+</dialog>
+</main>
+<script type="application/json" id="catalog">##CATALOG_DATA##</script>
+<script>
+const data = JSON.parse(document.getElementById('catalog').textContent);
+const el = id => document.getElementById(id);
+const vision = data.mode === 'vision';
+const liveReview = vision && location.protocol === 'http:' && location.hostname === '127.0.0.1';
+const statusLabel = { ready_for_flow: 'Đủ ảnh mẫu dự kiến', missing_stages: 'Cần bổ sung hoặc kiểm tra ảnh mẫu', completed: 'Đã có bộ 2K' };
+const readinessLabel = {
+  insufficient_forms: 'Cần đối chiếu hoặc bổ sung dạng.',
+  context_frame_needs_clean_reference: 'Ảnh mẫu lấy từ khung hình theo tập. Cần ảnh tham chiếu sạch.',
+  low_resolution_reference: 'Ảnh mẫu quá nhỏ để đưa thẳng vào Flow.',
+};
+const groups = { episode_frame: 'Khung hình theo tập', review_source: 'Cần tách hoặc phân loại', thumbnail_only: 'Chỉ có hình thu nhỏ' };
+const selected = new Set();
+const nameReview = data.name_review || {targets: [], candidates: []};
+const reviewTargets = new Map(nameReview.targets.map(target => [target.pet_id, target]));
+const reviewCandidates = new Map(nameReview.candidates.map(candidate => [candidate.pet_id, candidate]));
+const nameStorageKey = 'aetheria-studio-name-review-v1';
+const assignments = new Map();
+let canSaveNames = true;
+const perPage = 36;
+let mode = 'pets';
+let page = 0;
+const cropLabels = {
+  clear: 'Chưa ghi nhận lỗi',
+  label: 'Còn chữ hoặc logo',
+  nearby: 'Dính chi tiết bên cạnh',
+  source_clip: 'Khuyết chi tiết từ ảnh nguồn',
+};
+const cropStorageKey = 'aetheria-studio-crop-review-v1';
+const cropsByPath = new Map(data.sourceQueue.map(crop => [crop.path, crop]));
+const cropDecisions = new Map();
+const cropRanks = new Map();
+const ranksByPet = new Map(data.sourceQueue.map(crop => [crop.pet_id, crop.rank]));
+for (const pet of data.pets) {
+  if (ranksByPet.has(pet.pet_id) && pet.pokiwar_rank) ranksByPet.set(pet.pet_id, pet.pokiwar_rank);
+}
+const cropThumbnails = new Map(data.sourceQueue.filter(crop => crop.thumbnail).map(crop => [crop.path, crop.thumbnail]));
+let canSaveCrops = true;
+let remakeTarget;
+let importedReviewId;
+let reviewReady = !liveReview;
+let reviewBusy = false;
+let reviewError = '';
+let batchPaths;
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+function appendOptionList(id, values) {
+  values.forEach(([value, label]) => el(id).add(new Option(label, value)));
+}
+function loadAssignments() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(nameStorageKey) || '{}');
+    const used = new Set();
+    for (const [target, candidate] of Object.entries(stored)) {
+      if (reviewTargets.has(target) && reviewCandidates.get(candidate)?.paths.length && !used.has(candidate)) {
+        assignments.set(target, candidate);
+        used.add(candidate);
+      }
+    }
+  } catch {
+    canSaveNames = false;
+  }
+}
+function drawNameReview() {
+  const target = el('target-name').value;
+  const group = el('review-group').value;
+  const candidates = nameReview.candidates.filter(candidate => !group ||
+    (group === 'theme' ? candidate.themes.length : candidate.pokiwar_rank === group));
+  const assignedTo = new Map([...assignments].map(([targetId, candidateId]) => [candidateId, targetId]));
+  const storageNote = canSaveNames ? 'Lưu trên trình duyệt.' : 'Tải bản gán tên để lưu lựa chọn.';
+  el('review-status').textContent = `${candidates.length} ứng viên · Đã gán ${assignments.size}/${reviewTargets.size} tên. ${storageNote}`;
+  el('export-names').disabled = !assignments.size;
+  el('review-candidates').replaceChildren(...candidates.map(candidate => {
+    const card = node('article', undefined, 'card review-card');
+    const existing = assignedTo.get(candidate.pet_id);
+    const tags = [data.rank_labels[candidate.pokiwar_rank], ...candidate.themes].filter(Boolean);
+    card.dataset.assigned = Boolean(existing);
+    card.append(node('h3', candidate.name), node('p', tags.join(' · '), 'meta'));
+    const images = node('div', undefined, 'stages');
+    candidate.paths.forEach((path, index) => images.append(imageTile(
+      path, candidate.forms ? `Dạng ${candidate.forms[index]}` : `Ảnh ${index + 1}`)));
+    if (candidate.paths.length) card.append(images);
+    else card.append(node('p', 'Chưa có ảnh mẫu', 'meta'));
+    if (existing) card.append(node('p', `Đã gán cho ${reviewTargets.get(existing).name}`, 'meta'));
+    const pick = node('button', existing === target ? 'Bỏ gán' : 'Gán ảnh');
+    pick.type = 'button';
+    pick.dataset.candidate = candidate.pet_id;
+    pick.disabled = !candidate.paths.length || Boolean(existing && existing !== target);
+    pick.addEventListener('click', () => {
+      if (existing === target) assignments.delete(target);
+      else assignments.set(target, candidate.pet_id);
+      try {
+        localStorage.setItem(nameStorageKey, JSON.stringify(Object.fromEntries(assignments)));
+        canSaveNames = true;
+      } catch {
+        canSaveNames = false;
+      }
+      drawNameReview();
+      if (mode === 'missing') render();
+      el('review-candidates').querySelector(`[data-candidate="${CSS.escape(candidate.pet_id)}"]`)?.focus();
+    });
+    card.append(pick);
+    return card;
+  }));
+}
+function imageTile(path, label) {
+  const fig = node('figure');
+  if (path) {
+    const link = node('a');
+    link.href = path;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    const image = node('img');
+      image.src = cropThumbnails.get(path) || path;
+    image.alt = label;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    link.append(image);
+    fig.append(link);
+  } else {
+    fig.append(node('div', 'Thiếu ảnh', 'placeholder'));
+  }
+  fig.append(node('figcaption', label));
+  return fig;
+}
+function petCard(pet) {
+  const card = node('article', undefined, 'card');
+  const heading = node('div', undefined, 'card-heading');
+  heading.append(node('h3', pet.name));
+  const pick = node('input');
+  pick.type = 'checkbox';
+  pick.checked = selected.has(pet.pet_id);
+  pick.disabled = pet.stage_count === 0 || pet.studio_status === 'completed';
+  const label = node('label');
+  label.append(pick, ' Chọn');
+  pick.addEventListener('change', () => {
+    if (pick.checked) selected.add(pet.pet_id);
+    else selected.delete(pet.pet_id);
+    updateExport();
+  });
+  heading.append(label);
+  card.append(heading);
+  const rank = data.rank_labels[pet.pokiwar_rank] || 'Chưa rõ bậc';
+  const status = vision && pet.studio_status !== 'completed' ? `${pet.stage_count}/3 dạng có ảnh` : statusLabel[pet.studio_status];
+  card.append(node('p', [rank, pet.element || 'Chưa rõ hệ', status].join(' · '), 'meta'));
+  const forms = node('div', undefined, pet.expected_stage_count === 1 ? 'stages single' : 'stages');
+  pet.stages.slice(0, pet.expected_stage_count).forEach((path, index) => {
+    const caption = pet.expected_stage_count === 1 ? 'Ngoại hình cố định' : `Dạng ${index + 1}`;
+    forms.append(imageTile(path, caption));
+  });
+  card.append(forms);
+  if (pet.review_required || (vision && pet.alternative_images.length)) {
+    const details = node('details');
+    details.append(node('summary', vision ? 'Bản cắt khác' : 'Xem căn cứ đề xuất'));
+    details.append(node('p', pet.rank_basis, 'meta'));
+    if (!vision && pet.progression_type === 'evolvable' && !['D', 'C', 'B', 'A'].includes(pet.pokiwar_rank)) {
+      details.append(node('p', 'Bậc đề xuất dùng ngoại hình cố định trong game. Các ảnh hiện có được giữ để duyệt.', 'meta'));
+    }
+    if (readinessLabel[pet.readiness_reason]) {
+      details.append(node('p', readinessLabel[pet.readiness_reason], 'meta'));
+    }
+    if (pet.alternative_images.length) {
+      const alt = node('div', undefined, 'stages');
+      pet.alternative_images.forEach((image, index) => alt.append(imageTile(
+        image.path, vision ? `${image.audit_id} · Dạng ${image.stage}` : `Ảnh phụ ${index + 1}`)));
+      details.append(alt);
+    }
+    card.append(details);
+  }
+  return card;
+}
+function missingCard(pet) {
+  const card = node('article', undefined, 'card');
+  const target = nameReview.targets.find(entry => entry.name === pet.name);
+  const assigned = target && reviewCandidates.get(assignments.get(target.pet_id));
+  card.append(node('h3', pet.name), node('p', assigned ? `Ảnh đã chọn từ ${assigned.name}.` : pet.matches.length
+    ? 'Có kết quả từ chữ nhận dạng. Cần đối chiếu với hình.' : 'Chưa có ảnh khớp được xác minh.', 'meta'));
+  if (assigned) {
+    const images = node('div', undefined, 'stages');
+    assigned.paths.forEach((path, index) => images.append(imageTile(
+      path, assigned.forms ? `Dạng ${assigned.forms[index]}` : `Ảnh đã chọn ${index + 1}`)));
+    card.append(images);
+  }
+  pet.matches.forEach(match => {
+    const group = node('div', undefined, 'stages single');
+    group.append(imageTile(match.path, `${match.evidence} · ${match.text || match.source}`));
+    card.append(group);
+  });
+  return card;
+}
+function sourceCard(source) {
+  if (vision) return cropCard(source);
+  const card = node('article', undefined, 'card');
+  const group = node('div', undefined, 'stages single');
+  group.append(imageTile(source.path, source.path.split('/').slice(2).join('/')));
+  card.append(group, node('small', groups[source.group]));
+  return card;
+}
+function cropSlot(crop) {
+  return `${crop.pet_id}:${crop.stage}`;
+}
+function isSelectedCrop(choice) {
+  return choice === 'keep' || choice === 'remake';
+}
+function cropReviewState() {
+  return {
+    schema_version: 2,
+    decisions: [...cropDecisions].map(([path, decision]) => ({path, ...decision, version: cropsByPath.get(path).version})),
+    ranks: Object.fromEntries(cropRanks),
+  };
+}
+function mergeCropDecisions(rows, ranks = {}) {
+  const occupied = new Set([...cropDecisions].filter(([, decision]) => isSelectedCrop(decision.choice))
+    .map(([path]) => cropSlot(cropsByPath.get(path))));
+  let added = 0;
+  for (const row of rows) {
+    const crop = cropsByPath.get(row?.path);
+    if (!crop || row.version !== crop.version || (!isSelectedCrop(row.choice) && row.choice !== 'discard')) continue;
+    if (cropDecisions.has(row.path) || (isSelectedCrop(row.choice) && occupied.has(cropSlot(crop)))) continue;
+    const decision = {choice: row.choice};
+    if (row.choice === 'remake' && typeof row.remake_note === 'string') {
+      decision.remake_note = row.remake_note.slice(0, 500);
+    }
+    cropDecisions.set(row.path, decision);
+    if (isSelectedCrop(row.choice)) occupied.add(cropSlot(crop));
+    added++;
+  }
+  for (const [petId, rank] of Object.entries(ranks || {})) {
+    if (ranksByPet.has(petId) && typeof rank === 'string' && Object.hasOwn(data.rank_labels, rank) && !cropRanks.has(petId)) {
+      cropRanks.set(petId, rank);
+    }
+  }
+  return added;
+}
+function saveCropDecisions() {
+  try {
+    localStorage.setItem(cropStorageKey, JSON.stringify({...cropReviewState(), imported_review_id: importedReviewId}));
+    canSaveCrops = true;
+  } catch {
+    canSaveCrops = false;
+  }
+}
+async function requestReview(operation) {
+  const response = await fetch('./api/review', operation ? {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(operation),
+  } : {cache: 'no-store'});
+  const payload = await response.json();
+  if (!response.ok) throw new Error(payload.error || 'Không cập nhật được lượt duyệt.');
+  cropDecisions.clear();
+  cropRanks.clear();
+  mergeCropDecisions(payload.review.decisions, payload.review.ranks);
+  return payload;
+}
+async function saveLiveReview(operation) {
+  if (!reviewReady || reviewBusy) return null;
+  reviewBusy = true;
+  reviewError = '';
+  updateCropProgress();
+  for (const field of el('cards').querySelectorAll('.crop-actions button, .crop-rank select')) field.disabled = true;
+  try {
+    return await requestReview(operation);
+  } catch (error) {
+    reviewError = error.message;
+    return null;
+  } finally {
+    reviewBusy = false;
+    render();
+  }
+}
+async function refreshLiveReview() {
+  if (reviewBusy) return;
+  reviewBusy = true;
+  reviewError = '';
+  updateCropProgress();
+  try {
+    await requestReview();
+    reviewReady = true;
+    batchPaths = undefined;
+    for (const id of ['folder', 'crop-search', 'crop-flag', 'crop-form']) el(id).value = '';
+    el('crop-decision').value = 'pending';
+    selectMode('sources');
+  } catch (error) {
+    reviewError = error.message;
+  } finally {
+    reviewBusy = false;
+    render();
+  }
+}
+function assignedName(crop) {
+  const assignment = [...assignments].find(([, candidate]) => candidate === crop.pet_id);
+  return assignment ? reviewTargets.get(assignment[0]).name : crop.pet_name;
+}
+async function selectCrop(crop, choice, remakeNote = '') {
+  const current = cropDecisions.get(crop.path)?.choice;
+  const previous = isSelectedCrop(choice) && data.sourceQueue.find(other =>
+    other.path !== crop.path && cropSlot(other) === cropSlot(crop) && isSelectedCrop(cropDecisions.get(other.path)?.choice));
+  const undo = !choice || (current === choice && choice !== 'remake');
+  if (liveReview) {
+    const saved = await saveLiveReview({
+      op: 'decision', path: crop.path, version: crop.version, choice: undo ? null : choice, remake_note: remakeNote,
+    });
+    if (!saved) return;
+  } else if (undo) {
+    cropDecisions.delete(crop.path);
+  } else {
+    if (previous) cropDecisions.delete(previous.path);
+    cropDecisions.set(crop.path, choice === 'remake' ? {choice, remake_note: remakeNote.trim()} : {choice});
+  }
+  if (!liveReview) saveCropDecisions();
+  const label = `${crop.audit_id} · Dạng ${crop.stage}`;
+  const action = {keep: 'Đã chọn', remake: 'Đã chọn để làm lại', discard: 'Đã bỏ'}[choice];
+  el('crop-feedback').textContent = undo ? `Đã hoàn tác lựa chọn ${label}.`
+    : `${action} ${label}${previous ? ` thay cho ${previous.audit_id}` : ''}.`;
+  if (!liveReview) render();
+  const retained = [...el('cards').querySelectorAll('.crop-card')].find(card => card.dataset.path === crop.path);
+  (retained?.querySelector(`[data-decision="${choice || 'remake'}"]`) ||
+    el('cards').querySelector(`[data-decision="${choice}"]`) || el('crop-decision')).focus();
+}
+function openRemake(crop) {
+  remakeTarget = crop;
+  const decision = cropDecisions.get(crop.path);
+  el('remake-target').textContent = `${assignedName(crop)} · ${crop.audit_id} · Dạng ${crop.stage}`;
+  el('remake-note').value = decision?.remake_note || '';
+  el('remove-remake').hidden = decision?.choice !== 'remake';
+  const dialog = el('remake-dialog');
+  dialog.returnValue = '';
+  dialog.showModal();
+}
+function cropRankInput(crop) {
+  const label = node('label', 'Bậc của Pet', 'crop-rank');
+  const select = node('select');
+  for (const [rank, title] of Object.entries(data.rank_labels)) select.add(new Option(title, rank));
+  select.value = cropRanks.get(crop.pet_id) || ranksByPet.get(crop.pet_id);
+  select.dataset.petRank = crop.pet_id;
+  select.disabled = reviewBusy || !reviewReady;
+  select.addEventListener('change', () => {
+    if (liveReview) {
+      saveLiveReview({op: 'rank', pet_id: crop.pet_id, rank: select.value});
+      return;
+    }
+    cropRanks.set(crop.pet_id, select.value);
+    for (const other of el('cards').querySelectorAll('select[data-pet-rank]')) {
+      if (other.dataset.petRank === crop.pet_id) other.value = select.value;
+    }
+    saveCropDecisions();
+    updateCropProgress();
+  });
+  label.append(select);
+  return label;
+}
+function cropCard(crop) {
+  const card = node('article', undefined, 'card crop-card');
+  card.dataset.path = crop.path;
+  const decision = cropDecisions.get(crop.path);
+  card.dataset.choice = decision?.choice || 'pending';
+  const image = node('div', undefined, 'stages single');
+  image.append(imageTile(crop.path, `${crop.audit_id} · Dạng ${crop.stage} · ${cropLabels[crop.crop_flag || 'clear']}`));
+  card.append(node('h3', assignedName(crop)), image, node('p', crop.element, 'meta'), cropRankInput(crop));
+  const actions = node('div', undefined, 'crop-actions');
+  const kept = card.dataset.choice === 'keep';
+  const remake = card.dataset.choice === 'remake';
+  const discarded = card.dataset.choice === 'discard';
+  const occupied = data.sourceQueue.some(other => other.path !== crop.path && cropSlot(other) === cropSlot(crop) &&
+    isSelectedCrop(cropDecisions.get(other.path)?.choice));
+  for (const [choice, label] of [
+    ['keep', kept ? 'Bỏ chọn' : occupied ? 'Chọn thay' : 'Chọn'],
+    ['remake', remake ? 'Sửa hướng làm lại' : 'Chọn và làm lại'],
+    ['discard', discarded ? 'Hoàn tác bỏ' : 'Bỏ'],
+  ]) {
+    const button = node('button', label);
+    button.type = 'button';
+    button.disabled = reviewBusy || !reviewReady;
+    button.dataset.decision = choice;
+    button.setAttribute('aria-pressed', String(card.dataset.choice === choice));
+    button.setAttribute('aria-label', `${label} ${crop.audit_id} dạng ${crop.stage}`);
+    button.addEventListener('click', () => choice === 'remake' ? openRemake(crop) : selectCrop(crop, choice));
+    actions.append(button);
+  }
+  card.append(actions);
+  if (remake && decision.remake_note) card.append(node('p', decision.remake_note, 'meta crop-remake'));
+  return card;
+}
+function approvedPets() {
+  const byPet = new Map();
+  for (const [path, decision] of cropDecisions) {
+    if (!isSelectedCrop(decision.choice)) continue;
+    const crop = cropsByPath.get(path);
+    if (!byPet.has(crop.pet_id)) byPet.set(crop.pet_id, []);
+    byPet.get(crop.pet_id).push(crop);
+  }
+  return [...byPet].map(([petId, crops]) => {
+    crops.sort((a, b) => a.stage - b.stage);
+    const lead = crops.at(-1);
+    const stages = [null, null, null];
+    for (const crop of crops) stages[crop.stage - 1] = crop.path;
+    const images = crops.map(({path, stage, audit_id, version}) => {
+      const {choice, remake_note} = cropDecisions.get(path);
+      return {path, stage, audit_id, version, action: choice, ...(choice === 'remake' && {remake_note: remake_note?.trim() || ''})};
+    });
+    return {
+      pet_id: petId, name: assignedName(lead), element: lead.element,
+      pokiwar_rank: cropRanks.get(petId) || ranksByPet.get(petId),
+      stage_count: crops.length, stages, images,
+    };
+  }).sort((a, b) => b.stage_count - a.stage_count || a.name.localeCompare(b.name, 'vi'));
+}
+function approvedCard(pet) {
+  const card = node('article', undefined, 'card');
+  const forms = node('div', undefined, 'stages');
+  const toRemake = new Map(pet.images.filter(image => image.action === 'remake').map(image => [image.stage, image]));
+  pet.stages.forEach((path, i) => {
+    const remake = toRemake.get(i + 1);
+    const form = imageTile(path, `Dạng ${i + 1}${remake ? ' · Cần làm lại' : ''}`);
+    if (remake?.remake_note) form.querySelector('figcaption').append(node('p', remake.remake_note));
+    forms.append(form);
+  });
+  card.append(node('h3', pet.name), node('p',
+    [pet.element, data.rank_labels[pet.pokiwar_rank], `${pet.stage_count}/3 dạng đã chọn`].filter(Boolean).join(' · '), 'meta'), forms);
+  return card;
+}
+function updateCropProgress() {
+  const decisions = [...cropDecisions.values()];
+  const kept = decisions.filter(decision => decision.choice === 'keep').length;
+  const remakes = decisions.filter(decision => decision.choice === 'remake').length;
+  const status = `Đã duyệt ${decisions.length.toLocaleString('vi')}/${data.sourceQueue.length.toLocaleString('vi')} bản cắt · ${kept} đã chọn · ${remakes} cần làm lại · ${decisions.length - kept - remakes} đã bỏ`;
+  const saveStatus = liveReview ? (reviewError ? `Lỗi lưu hoặc tải lô · ${reviewError}`
+    : reviewBusy ? 'Đang cập nhật workspace…' : 'Lựa chọn đã lưu vào workspace.')
+    : canSaveCrops ? 'Lựa chọn lưu trên trình duyệt này.' : 'Hãy tải bản sao lưu để giữ lựa chọn.';
+  el('crop-progress').textContent = `${status}. ${saveStatus}`;
+  el('crop-refresh').disabled = reviewBusy;
+  el('crop-backup').disabled = reviewBusy || (!cropDecisions.size && !cropRanks.size);
+  el('crop-restore').disabled = reviewBusy || !reviewReady;
+  el('export-approved').disabled = reviewBusy || (!kept && !remakes);
+}
+function updateExport() {
+  el('export').textContent = `Tải lô đã chọn (${selected.size})`;
+  el('export').disabled = !selected.size;
+}
+function normalize(str) {
+  return str.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu, '').replaceAll('đ', 'd');
+}
+function render() {
+  const query = normalize(el('search').value.trim());
+  const rank = el('rank').value;
+  const element = el('element').value;
+  const stage = el('stages').value;
+  const group = el('group').value;
+  const folder = el('folder').value;
+  let items;
+  let renderCard;
+  if (mode === 'pets') {
+    items = data.pets.filter(pet =>
+      (!query || normalize(`${pet.name} ${pet.pet_id}`).includes(query)) &&
+      (!rank || (pet.pokiwar_rank || 'unclassified') === rank) &&
+      (!element || (pet.element || 'unclassified') === element) &&
+      (stage === '' || pet.stage_count === Number(stage)) &&
+      (!group || [pet.identity_basis, pet.studio_status].includes(group)));
+    renderCard = petCard;
+  } else if (mode === 'missing') {
+    items = data.missing_named_pets;
+    renderCard = missingCard;
+  } else if (mode === 'approved') {
+    items = approvedPets();
+    renderCard = approvedCard;
+  } else {
+    items = data.sourceQueue.filter(source => !folder || source.folder === folder);
+    if (vision) {
+      const search = normalize(el('crop-search').value.trim());
+      const issue = el('crop-flag').value;
+      const choice = el('crop-decision').value;
+      const form = el('crop-form').value;
+      items = items.filter(crop =>
+        (!search || normalize(`${crop.audit_id} ${crop.pet_id} ${assignedName(crop)}`).includes(search)) &&
+        (!issue || (crop.crop_flag || 'clear') === issue) &&
+        (!choice || (cropDecisions.get(crop.path)?.choice || 'pending') === choice) &&
+        (!form || crop.stage === Number(form)));
+      if (!reviewReady) items = [];
+      if (liveReview && choice === 'pending' && !folder && !search && !issue && !form) {
+        if (!batchPaths || !items.some(crop => batchPaths.has(crop.path))) {
+          batchPaths = new Set(items.slice(0, perPage).map(crop => crop.path));
+        }
+        items = items.filter(crop => batchPaths.has(crop.path));
+      }
+    }
+    renderCard = sourceCard;
+  }
+  const pages = Math.max(1, Math.ceil(items.length / perPage));
+  page = Math.min(page, pages - 1);
+  el('cards').classList.toggle('crop-grid', vision && mode === 'sources');
+  el('cards').replaceChildren(...items.slice(page * perPage, (page + 1) * perPage).map(renderCard));
+  if (!items.length) {
+    const empty = mode === 'approved' ? 'Hãy chọn ảnh trong mục Duyệt bản cắt.'
+      : mode === 'sources' && !reviewReady ? 'Đang lấy lượt duyệt từ workspace.'
+      : mode === 'sources' && liveReview && cropDecisions.size === data.sourceQueue.length ? 'Đã duyệt hết thư viện.'
+      : 'Không có mục khớp bộ lọc.';
+    el('cards').append(node('p', empty, 'muted'));
+  }
+  el('result').textContent = `${items.length.toLocaleString('vi')} mục · Trang ${page + 1}/${pages}`;
+  el('prev').disabled = page === 0;
+  el('next').disabled = page + 1 === pages;
+  updateExport();
+  if (vision) updateCropProgress();
+}
+function downloadJson(filename, payload) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+  const link = node('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportBatch() {
+  const pets = data.pets.filter(pet => selected.has(pet.pet_id));
+  downloadJson('pet-studio-review-batch.json', { type: 'pet-studio-review-batch', schema_version: 1, pets });
+}
+function exportNames() {
+  const names = [...assignments].map(([target, candidate]) => ({
+    pet_id: target, name: reviewTargets.get(target).name, candidate_id: candidate,
+    candidate_name: reviewCandidates.get(candidate).name, images: reviewCandidates.get(candidate).paths,
+  }));
+  downloadJson('pet-studio-name-assignments.json', { type: 'pet-studio-name-assignments', schema_version: 1, assignments: names });
+}
+function exportApproved() {
+  if (liveReview) {
+    const link = node('a');
+    link.href = './pet-studio-approved-catalog.json';
+    link.download = 'pet-studio-approved-catalog.json';
+    link.click();
+    return;
+  }
+  downloadJson('pet-studio-approved-catalog.json', {
+    type: 'pet-studio-approved-catalog', schema_version: 2,
+    asset_root: 'artifacts/pokiwar-production/studio-ready', pets: approvedPets(),
+  });
+}
+function backupCropDecisions() {
+  downloadJson('pet-studio-crop-review.json', {
+    type: 'pet-studio-crop-review', ...cropReviewState(),
+  });
+}
+async function importCropDecisions(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const backup = JSON.parse(await file.text());
+    if (backup.type !== 'pet-studio-crop-review' || ![1, 2].includes(backup.schema_version) ||
+        !Array.isArray(backup.decisions)) throw new Error('Bản sao lưu lượt duyệt không hợp lệ.');
+    let result;
+    if (liveReview) {
+      result = await saveLiveReview({op: 'import', review: backup});
+      if (!result) return;
+    } else {
+      const previousRanks = cropRanks.size;
+      const added = mergeCropDecisions(backup.decisions, backup.ranks);
+      result = {added, added_ranks: cropRanks.size - previousRanks};
+      saveCropDecisions();
+    }
+    el('crop-feedback').textContent = `Đã nhập ${result.added} lựa chọn mới và ${result.added_ranks} bậc Pet. ${backup.decisions.length - result.added} mục đã có, trùng dạng hoặc khác phiên bản.`;
+    render();
+  } catch {
+    el('crop-feedback').textContent = 'Không đọc được tệp sao lưu lượt duyệt Pet Studio.';
+  } finally {
+    event.target.value = '';
+  }
+}
+function selectMode(nextMode) {
+  mode = nextMode;
+  document.querySelectorAll('[data-mode]').forEach(tab => tab.setAttribute('aria-current', tab.dataset.mode === mode));
+  el('filters').hidden = mode !== 'pets';
+  el('source-filters').hidden = mode !== 'sources';
+  el('crop-toolbar').hidden = !vision || mode !== 'sources';
+  el('export').hidden = mode !== 'pets';
+  el('export-approved').hidden = mode !== 'approved';
+  page = 0;
+  render();
+}
+if (vision) {
+  el('name-review').open = false;
+  document.querySelector('[data-mode="sources"]').textContent = 'Duyệt bản cắt';
+  document.querySelector('[data-mode="approved"]').hidden = false;
+  const option = el('group').querySelector('[value="automatic_candidate"]');
+  option.value = 'vision';
+  option.textContent = 'Đã duyệt Vision';
+  for (const id of ['crop-search-label', 'crop-flag-label', 'crop-decision-label', 'crop-form-label']) {
+    el(id).hidden = false;
+  }
+  const counts = data.sourceQueue.reduce((total, crop) => {
+    const issue = crop.crop_flag || 'clear';
+    total.set(issue, (total.get(issue) || 0) + 1);
+    return total;
+  }, new Map());
+  appendOptionList('crop-flag', Object.entries(cropLabels).map(([key, label]) =>
+    [key, `${label} (${(counts.get(key) || 0).toLocaleString('vi')})`]));
+  appendOptionList('crop-form', [1, 2, 3].map(form => [form, `Dạng ${form}`]));
+  if (liveReview) {
+    el('crop-refresh').hidden = false;
+    el('crop-refresh').addEventListener('click', refreshLiveReview);
+    el('crop-decision').value = 'pending';
+  } else {
+    try {
+      const previous = JSON.parse(localStorage.getItem(cropStorageKey) || '[]');
+      if (Array.isArray(previous)) mergeCropDecisions(previous);
+      else if (previous?.schema_version === 2 && Array.isArray(previous.decisions)) {
+        mergeCropDecisions(previous.decisions, previous.ranks);
+        importedReviewId = previous.imported_review_id;
+      }
+    } catch {
+      canSaveCrops = false;
+    }
+    if (data.imported_crop_review && importedReviewId !== data.imported_crop_review_id) {
+      mergeCropDecisions(data.imported_crop_review.decisions, data.imported_crop_review.ranks);
+      importedReviewId = data.imported_crop_review_id;
+      saveCropDecisions();
+    }
+  }
+  el('crop-backup').addEventListener('click', backupCropDecisions);
+  el('crop-restore').addEventListener('change', importCropDecisions);
+  el('export-approved').addEventListener('click', exportApproved);
+  el('remake-dialog').addEventListener('close', event => {
+    const result = event.target.returnValue;
+    if (result === 'save') selectCrop(remakeTarget, 'remake', el('remake-note').value);
+    if (result === 'remove') selectCrop(remakeTarget, null);
+    remakeTarget = undefined;
+  });
+}
+const metrics = vision ? [
+  ['Bản cắt để duyệt', data.stats.vision_crops],
+  ['Chưa ghi nhận lỗi', data.stats.vision_catalog_crops],
+  ['Có chi tiết cần xem', data.stats.vision_crops - data.stats.vision_catalog_crops],
+] : [
+  ['Ảnh gốc đã kiểm kê', data.stats.originals],
+  ['Nhóm ảnh duy nhất sau lọc', data.stats.original_visual_unique],
+  ['Sprite tách từ atlas', data.stats.atlas_sprites],
+  ['Cụm Pet để duyệt', data.stats.pet_clusters],
+];
+metrics.forEach(([label, value]) => {
+  const metric = node('div');
+  metric.append(node('strong', value.toLocaleString('vi')), node('span', label));
+  el('metrics').append(metric);
+});
+appendOptionList('rank', [...Object.entries(data.rank_labels), ['unclassified', 'Chưa rõ bậc']]);
+appendOptionList('element', [...data.elements.map(item => [item, item]), ['unclassified', 'Chưa rõ hệ']]);
+appendOptionList('stages', [0, 1, 2, 3].map(n => [n, `${n} dạng`]));
+appendOptionList('folder', [...new Set(data.sourceQueue.map(item => item.folder))].sort().map(s => [s, s]));
+document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => selectMode(button.dataset.mode)));
+['search', 'rank', 'element', 'stages', 'folder', 'group', 'crop-search', 'crop-flag', 'crop-decision', 'crop-form'].forEach(id => el(id).addEventListener('input', () => {
+  page = 0;
+  render();
+}));
+el('export').addEventListener('click', exportBatch);
+if (reviewTargets.size) {
+  el('name-review').hidden = false;
+  appendOptionList('target-name', nameReview.targets.map(target => [target.pet_id, target.name]));
+  loadAssignments();
+  el('target-name').addEventListener('input', drawNameReview);
+  el('review-group').addEventListener('input', drawNameReview);
+  el('export-names').addEventListener('click', exportNames);
+  drawNameReview();
+}
+el('prev').addEventListener('click', () => { page--; render(); });
+el('next').addEventListener('click', () => { page++; render(); });
+selectMode(vision && location.hash !== '#catalog' ? 'sources' : 'pets');
+if (liveReview) refreshLiveReview();
+</script>
+</body>
+</html>

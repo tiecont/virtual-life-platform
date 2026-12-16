@@ -12,6 +12,10 @@ export const operatorCookieName=(production:boolean)=>production?'__Host-city_op
 const operatorRefreshCookieName=(production:boolean)=>production?'__Host-city_operator_refresh':'city_operator_refresh';
 export function registerOperator(http:FastifyInstance,config:Config,service:OperatorService|undefined,now=Date.now,accounts?:AccountControlService,privacy?:PrivacyRequestService){
  const production=config.NODE_ENV==='production';
+ const localStudio = config.NODE_ENV === 'development' && config.ADMIN_ORIGIN &&
+   ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(config.ADMIN_ORIGIN).hostname);
+ const originalRead = (req: FastifyRequest) => localStudio && req.method === 'GET' &&
+   req.routeOptions.url === '/v1/operator/session' && req.headers['x-aetheria-studio-read'] === 'original';
  const limiter=new WindowLimiter(now,1000),name=operatorCookieName(production),refreshName=operatorRefreshCookieName(production);
  const options={path:'/',httpOnly:true,secure:config.NODE_ENV==='production',sameSite:'strict' as const};
  const token=(req:FastifyRequest)=>{const value=req.cookies[name];if(typeof value!=='string'||!/^[a-f0-9]{64}$/.test(value))throw new DomainError('UNAUTHENTICATED',401,'Operator authentication required');return value;};
@@ -20,12 +24,16 @@ export function registerOperator(http:FastifyInstance,config:Config,service:Oper
   reply.setCookie(name,result.token,{...options,maxAge:maxAge(result.session.expiresAt)});
   reply.setCookie(refreshName,result.refreshToken,{...options,maxAge:maxAge(result.session.refreshExpiresAt!)});
  };
+ function takeOperatorBudget(req: FastifyRequest) {
+  if (!limiter.take('http:' + req.ip, 60) || !limiter.take('operator-total', 120)) {
+   throw new DomainError('RATE_LIMITED', 429, 'Please wait before trying again');
+  }
+ }
  http.register(async api=>{
   api.setErrorHandler(apiErrorHandler);
   api.addHook('onRequest',async req=>{
    if(!service)throw new DomainError('NOT_FOUND',404,'Route not found');
-   if(!limiter.take('http:'+req.ip,60))throw new DomainError('RATE_LIMITED',429,'Please wait before trying again');
-   if(!limiter.take('operator-total',120))throw new DomainError('RATE_LIMITED',429,'Please wait before trying again');
+   if (!originalRead(req)) takeOperatorBudget(req);
    if(req.method==='POST'&&['/v1/operator/login','/v1/operator/recover','/v1/operator/step-up'].includes(req.routeOptions.url??'')&&!limiter.take('auth:'+req.ip,5,5*60000))throw new DomainError('RATE_LIMITED',429,'Please wait before authenticating');
   });
   api.post('/login',async(req,reply)=>{const result=await service!.login(OperatorLoginSchema.parse(req.body));cookies(reply,result);return result.session;});
@@ -37,7 +45,16 @@ export function registerOperator(http:FastifyInstance,config:Config,service:Oper
    const result=await service!.refresh(matches[0].slice(refreshName.length+1));cookies(reply,result);return result.session;
   });
   api.post('/recover',req=>service!.recover(OperatorRecoverySchema.parse(req.body)));
-  api.get('/session',req=>{z.strictObject({}).parse(req.query);return service!.session(token(req));});
+  api.get('/session', async req => {
+   try {
+    z.strictObject({}).parse(req.query);
+    return await service!.session(token(req));
+   } catch (error) {
+    // Only successful local Original reads are exempt. Each image still validates the live session.
+    if (originalRead(req)) takeOperatorBudget(req);
+    throw error;
+   }
+  });
   api.post('/step-up',async(req,reply)=>{const result=await service!.stepUp(token(req),req.headers['x-csrf-token'],OperatorLoginSchema.parse(req.body));cookies(reply,result);return result.session;});
   for(const path of ['/logout','/revoke-all'])api.post(path,async(req,reply)=>{z.strictObject({}).parse(req.body??{});const result=await service!.logout(token(req),req.headers['x-csrf-token'],path==='/revoke-all');reply.clearCookie(name,options);reply.clearCookie(refreshName,options);return result;});
   api.get('/audit',req=>{z.strictObject({}).parse(req.query);return service!.auditEvents(token(req));});
