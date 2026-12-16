@@ -164,9 +164,9 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
             </button>
             <aside id="portal-help" popover="auto" className="portal-popup">
               <strong>Phím tắt</strong>
-              <p>Ctrl / ⌘ K　Tìm trang quản trị</p>
-              <p>↑ ↓　Chọn trang · Enter　Mở</p>
-              <p>Esc　Đóng</p>
+              <p>Ctrl / ⌘ K&#x3000;Tìm trang quản trị</p>
+              <p>↑ ↓&#x3000;Chọn trang · Enter&#x3000;Mở</p>
+              <p>Esc&#x3000;Đóng</p>
               <p>Trong Combat Studio, dùng Ctrl / ⌘ Z để hoàn tác. Thêm Shift để làm lại.</p>
             </aside>
           </div>
@@ -307,7 +307,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
                 <small>Control Tower</small>
               </button>
             ))}
-            <p>↑ ↓ Di chuyển　 Enter Mở　 Esc Đóng</p>
+            <p>↑ ↓ Di chuyển&#x3000; Enter Mở&#x3000; Esc Đóng</p>
           </dialog>
         )}
         <div className="notice" hidden={!checking && !notice} role="status" aria-live="polite">

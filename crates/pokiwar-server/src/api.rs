@@ -183,7 +183,7 @@ async fn create_profile(
 ) -> Result<(StatusCode, Json<ProfileResponse>), ServerError> {
     validate_player_id(&req.player_id)?;
     let starter =
-        PlayerProfile::new_starter(&*catalog_for(&state, None).await?.1, &req.starter_pet_id)?;
+        PlayerProfile::new_starter(&catalog_for(&state, None).await?.1, &req.starter_pet_id)?;
     let created = state.store.create_profile(&req.player_id, starter).await?;
     Ok((
         StatusCode::CREATED,
@@ -241,7 +241,7 @@ async fn handle_level_up(
     validate_player_id(&player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
     let outcome = level_up_pet(
-        &*catalog_for(&state, None).await?.1,
+        &catalog_for(&state, None).await?.1,
         &mut profile,
         &req.pet_id,
     )?;
@@ -261,7 +261,7 @@ async fn handle_evolve(
     validate_player_id(&player_id)?;
     let mut profile = state.store.get_profile(&player_id).await?;
     let outcome = evolve_pet(
-        &*catalog_for(&state, None).await?.1,
+        &catalog_for(&state, None).await?.1,
         &mut profile,
         &req.pet_id,
     )?;
@@ -287,7 +287,7 @@ async fn handle_open_orb(
     let mut profile = state.store.get_profile(&player_id).await?;
     let seed = state.next_seed();
     let outcome = open_capture_orb(
-        &*catalog_for(&state, None).await?.1,
+        &catalog_for(&state, None).await?.1,
         &mut profile,
         req.orb_tier,
         seed,
@@ -386,7 +386,7 @@ async fn complete_pve_session(
     if won {
         let mut profile = state.store.get_profile(&session.player_id).await?;
         let outcome = record_stage_victory(
-            &*catalog_for(&state, session.catalog_version).await?.1,
+            &catalog_for(&state, session.catalog_version).await?.1,
             &mut profile,
             &session.stage_id,
             &session.player_pet_id,

@@ -1,7 +1,8 @@
-const assert = require('node:assert/strict');
-const { createHash, createHmac } = require('node:crypto');
-const https = require('node:https');
-const { URLSearchParams } = require('node:url');
+/* global module, process, URL, Buffer, clearTimeout, setTimeout */
+const assert = module.require('node:assert/strict');
+const { createHash, createHmac } = module.require('node:crypto');
+const https = module.require('node:https');
+const { URLSearchParams } = module.require('node:url');
 
 const SAFE_KEY_RE = /^(?:intake|bundles)\/[A-Za-z0-9._/-]+$/;
 

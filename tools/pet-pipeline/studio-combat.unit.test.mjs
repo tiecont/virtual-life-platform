@@ -12,11 +12,11 @@ for (const id of ['sylvathorn', 'tidecrest']) {
     const draft = await load('assets/intake/pet/' + id + '/blueprint.json')
     const {ultimate} = await studioCombat(process.cwd(), id, draft)
     assert.equal(ultimate.owner_pet_id, id)
-    const duplicate = structuredClone(draft)
+    const duplicate = globalThis.structuredClone(draft)
     duplicate.skill_cards.push({...duplicate.skill_cards[0], id:'extra', type:'active_card'})
     await assert.rejects(studioCombat(process.cwd(), id, duplicate))
     for (const patch of [{owner_pet_id:'other'}, {type:'active_card'}, {effect:{type:'unsupported'}}]) {
-      const wrong = structuredClone(draft)
+      const wrong = globalThis.structuredClone(draft)
       Object.assign(wrong.skill_cards[0], patch)
       await assert.rejects(studioCombat(process.cwd(), id, wrong))
     }

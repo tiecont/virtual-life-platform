@@ -1043,7 +1043,7 @@ fn automatic_rage_follows_cascades_without_stealing_the_turn() {
                 from,
                 to,
             };
-            let result = apply_action(&state, &config, action.clone()).unwrap();
+            let result = apply_action(&state, &config, action).unwrap();
             let mut legacy = config.clone();
             legacy.auto_rage = false;
             let manual = apply_action(&state, &legacy, action).unwrap();

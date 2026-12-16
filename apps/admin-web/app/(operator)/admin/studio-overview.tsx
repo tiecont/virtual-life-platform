@@ -118,8 +118,8 @@ export default function StudioOverview({ game }: { game: string }) {
               {elements.length} hệ · {new Set(catalog.map((p) => p.rank)).size} bậc
             </p>
             <nav aria-label="Workspaces">
-              <Link href="/admin/pokiwar">Combat Studio　↗</Link>
-              <Link href="/admin/pet-studio">Pet Studio　↗</Link>
+              <Link href="/admin/pokiwar">Combat Studio&#x3000;↗</Link>
+              <Link href="/admin/pet-studio">Pet Studio&#x3000;↗</Link>
             </nav>
             <div className="spotlight">
               <span>Xem chuyển động</span>

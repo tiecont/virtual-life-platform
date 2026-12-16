@@ -52,7 +52,7 @@ export async function packageApiRuntime(sourceRoot, destination) {
     if (firstParty) {
       await cp(resolve(source, 'package.json'), resolve(target, 'package.json'));
       await cp(resolve(source, 'dist'), resolve(target, 'dist'), {recursive: true});
-      if (manifest.name === '@aetheria/asset-manifest-core' && manifest.exports?.['./r2.cjs'] === './r2.cjs') {
+      if (manifest.name === '@aetheria/asset-manifest-core' && manifest.exports?.['./r2.cjs']?.default === './r2.cjs') {
         await cp(resolve(source, 'r2.cjs'), resolve(target, 'r2.cjs'));
       }
       await removeTests(resolve(target, 'dist'));

@@ -17,9 +17,9 @@ export function compileUltimate(draft, pet, existing) {
       p.base_stats.hp !== pet.max_hp || p.base_stats.atk !== pet.atk || p.base_stats.def !== pet.def ||
       draft.choreography.motion_rig !== p.design_axes?.motion_rig)
     throw Error(p.id + ': Studio identity, rank or stats disagree with combat')
-  const cards = draft.skill_cards.filter(c => c.type === 'ultimate')
-  if (draft.skill_cards.length !== 1 || cards.length !== 1) throw Error(p.id + ': expected exactly one exclusive Ultimate')
-  const {type, rarity, execution_sequence, ...card} = cards[0]
+  if (draft.skill_cards.length !== 1) throw Error(p.id + ': expected exactly one exclusive Ultimate')
+  const {type, rarity, execution_sequence, ...card} = draft.skill_cards[0]
+  if (type !== 'ultimate') throw Error(p.id + ': expected exactly one exclusive Ultimate')
   if (rarity !== p.tier || card.id !== existing?.id || card.owner_pet_id !== p.id ||
       card.pet_tier !== pet.tier || card.element !== pet.element || !card.description?.trim() ||
       !isDeepStrictEqual(execution_sequence, [{step:1,action:'PLAY_CARD_CUTIN'}]))

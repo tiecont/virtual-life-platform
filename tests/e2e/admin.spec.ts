@@ -1,5 +1,7 @@
 import {test,expect,type Page,type Locator} from '@playwright/test';
 import {Pool} from 'pg';
+import pets_file from '../../packages/pokiwar-catalog/data/pets.json';
+import cards_file from '../../packages/pokiwar-catalog/data/cards.json';
 import {OperatorObservationViewSchema,OperatorSystemViewSchema} from '@aetheria/contracts';
 import {totp} from '../../apps/platform-api/src/features/identity/modules/operators/infrastructure/operator-crypto';
 const secret='GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ',password='synthetic-admin-browser-password-only',serviceToken='e'.repeat(64);
@@ -72,6 +74,9 @@ test('operator tabs share a single refresh when the access cookie expires', asyn
   return route.fulfill({ json: current() });
  });
 
+ // The mocked session has no operator cookie. Supply the catalog from test inputs for both tabs.
+ await context.route('**/api/admin/pokiwar', route =>
+  route.fulfill({ json: { body: { catalog: { pets_file, cards_file } } } }));
  const other = await context.newPage();
  await page.clock.install({ time: start });
  await Promise.all([page.goto('/admin/pet-studio'), other.goto('/admin/pet-studio')]);
@@ -97,9 +102,26 @@ test('synthetic observation fixtures show loading, true zero, stale, missing and
   if(mode==='error'){await route.fulfill({status:503,contentType:'application/json',body:'{}'});return;}
   await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({status:mode==='stale'?'STALE':mode==='unknown'?'UNKNOWN':'FRESH',sampledAt:mode==='unknown'?null:Date.now()-(mode==='stale'?15000:0),values:mode==='unknown'?Object.fromEntries(Object.keys(values).map(key=>[key,null])):values})});
  });
- await page.getByRole('button',{name:'Refresh snapshot'}).focus();await page.keyboard.press('Enter');await expect(page.getByRole('button',{name:'Refreshing…'})).toBeDisabled();mode='fresh';release?.();await expect(page.getByText('Fresh observation',{exact:true})).toBeVisible();await expect(page.locator('dd').first()).toHaveText('0');
- mode='stale';await page.getByRole('button',{name:'Refresh snapshot'}).click();await expect(page.getByText('Stale observation',{exact:true})).toBeVisible();mode='unknown';await page.getByRole('button',{name:'Refresh snapshot'}).click();await expect(page.getByText('Metrics unknown',{exact:true})).toBeVisible();await expect(page.locator('dd').first()).toHaveText('—');
- mode='error';await page.getByRole('button',{name:'Refresh snapshot'}).click();await expect(page.getByRole('status')).toContainText('service is unavailable');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);await page.screenshot({path:test.info().outputPath('operator-unknown.png'),fullPage:true});await page.clock.fastForward(16*60000);await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Refresh snapshot'}).focus();await page.keyboard.press('Enter');await expect(page.getByRole('button',{name:'Refreshing…'})).toBeDisabled();mode='fresh';release?.();await expect(page.getByText('Fresh observation',{exact:true})).toBeVisible();await expect(page.getByText('Connections',{exact:true}).locator('..').locator('dd')).toHaveText('0');
+ mode='stale';await page.getByRole('button',{name:'Refresh snapshot'}).click();await expect(page.getByText('Stale observation',{exact:true})).toBeVisible();mode='unknown';await page.getByRole('button',{name:'Refresh snapshot'}).click();await expect(page.getByText('Metrics unknown',{exact:true})).toBeVisible();await expect(page.getByText('Connections',{exact:true}).locator('..').locator('dd')).toHaveText('—');
+ mode='error';await page.getByRole('button',{name:'Refresh snapshot'}).click();await expect(page.getByRole('status').filter({hasText:'service is unavailable'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);await page.screenshot({path:test.info().outputPath('operator-unknown.png'),fullPage:true});
+ // A rotating session is still valid at the old idle threshold.
+ await page.clock.fastForward(16*60000);
+ await expect(page.getByRole('heading',{name:'City at a glance'})).toBeVisible();
+});
+test('legacy operator session without a refresh family expires after idle timeout',async({page})=>{
+ const start=Date.now();
+ await page.clock.install({time:new Date(start)});
+ await page.route('**/api/admin/session',route=>route.fulfill({json:{
+  subject:'11111111-4111-4111-8111-111111111111',audience:'operator',
+  expiresAt:new Date(start+3600000).toISOString(),
+  idleExpiresAt:new Date(start+15*60000).toISOString(),
+  stepUpUntil:new Date(start-1).toISOString(),csrfToken:'b'.repeat(64),
+ }}));
+ await page.goto('/admin');
+ await expect(page.getByRole('heading',{name:'City at a glance'})).toBeVisible();
+ await page.clock.fastForward(16*60000);
+ await expect(page.getByRole('button',{name:'Sign in',exact:true})).toBeVisible();
 });
 test('actual account controls minimize data, revoke player sessions and require refresh after optimistic conflict',async({page,request})=>{
  const created=await request.post('http://127.0.0.1:4300/v1/session/guest',{headers:{origin:'http://127.0.0.1:3300'},data:{requestId:crypto.randomUUID(),displayName:'Admin control visitor',avatarKey:'mint'}});expect(created.status()).toBe(201);const id=(await created.json()).profile.id as string;

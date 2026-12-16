@@ -473,7 +473,7 @@ export default function Studio({ game }: { game: string }) {
       <header className={styles.toolbar}>
         <div>
           <small>
-            POKIWAR　/　{assetMode.toUpperCase()} · v{ws.published ?? '—'}
+            POKIWAR&#x3000;/&#x3000;{assetMode.toUpperCase()} · v{ws.published ?? '—'}
           </small>
           <h2>Combat Studio</h2>
         </div>

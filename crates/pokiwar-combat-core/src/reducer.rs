@@ -103,7 +103,11 @@ pub fn apply_action(
                 return Err(CombatError::AutomaticRage);
             }
             turn.use_rage_skill(actor)?;
-            if turn.playing() && config.rage_skill_for(actor).is_some_and(|skill| skill.ends_turn) {
+            if turn.playing()
+                && config
+                    .rage_skill_for(actor)
+                    .is_some_and(|skill| skill.ends_turn)
+            {
                 turn.end_turn(false);
             }
         }
@@ -451,7 +455,8 @@ impl<'a> Turn<'a> {
     // This is a follow-up to the committed action. Only that action controls
     // turn handoff. Never recurse if the skill itself causes another cascade.
     fn trigger_full_rage(&mut self, actor: Side) {
-        if self.config.auto_rage && self.playing()
+        if self.config.auto_rage
+            && self.playing()
             && self.state.pet(actor).rage == self.state.pet(actor).stats.max_rage
             && let Some(skill) = self.config.rage_skill_for(actor)
             && check_rage_skill(&self.state, skill).is_ok()

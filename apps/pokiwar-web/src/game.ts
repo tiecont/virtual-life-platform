@@ -12,7 +12,7 @@ import {
 } from './combat/catalog'
 import { BattleDirector } from './combat/director'
 import { Duel } from './combat/duel'
-import type { Card, Resolution, Side, ViewState } from './combat/wire'
+import type { Card, Resolution, ViewState } from './combat/wire'
 import {
   ProfileStore,
   WasmProgressionAdapter,

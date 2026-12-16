@@ -10,7 +10,10 @@
     "test": "vitest run"
   },
   "exports": {
-    "./r2.cjs": "./r2.cjs",
+    "./r2.cjs": {
+      "types": "./r2.cjs.d.ts",
+      "default": "./r2.cjs"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"

@@ -41,11 +41,11 @@ try {
     window.cancelAnimationFrame = id=>raf.delete(id)
     window.setTimeout = (fn,delay,...args)=>{ timers.set(++serial,{fn,args,at:now+(Number(delay)||0)}); return serial }
     window.clearTimeout = id=>timers.delete(id)
-    performance.now=()=>now
+    window.performance.now=()=>now
     const contexts=[]
     // Use the real WebAudio graph with a silent, offline destination. No sound
     // reaches the user's output devices, even when a frame takes longer to render.
-    window.AudioContext=class extends OfflineAudioContext {
+    window.AudioContext=class extends window.OfflineAudioContext {
       constructor(){
         super(2, Math.ceil((limit/fps+2)*48000),48000)
         contexts.push(this)
@@ -70,7 +70,7 @@ try {
         for(let i=0;i<data.length;i++)samples[2*i+c]+=data[i]
       }
       const bytes=new Uint8Array(samples.buffer)
-      for(let i=0;i<bytes.length;i+=98304)await window.saveAudio(btoa(String.fromCharCode(...bytes.subarray(i,i+98304))))
+      for(let i=0;i<bytes.length;i+=98304)await window.saveAudio(window.btoa(String.fromCharCode(...bytes.subarray(i,i+98304))))
       return contexts.length
     }
     window.advance=async frame=>{
@@ -225,7 +225,7 @@ try {
           for(const index of [from,to]){
             const b=document.querySelector('[data-cell="'+index+'"]')
             const r=b.getBoundingClientRect()
-            for(const type of ['pointerdown','pointerup'])b.dispatchEvent(new PointerEvent(type,{isPrimary:true,bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}))
+            for(const type of ['pointerdown','pointerup'])b.dispatchEvent(new window.PointerEvent(type,{isPrimary:true,bubbles:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2}))
           }
         },a)
         else if (a.type === 'use_card') await click('.cards [data-slot="'+a.slot_index+'"]')

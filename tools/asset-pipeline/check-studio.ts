@@ -2,7 +2,7 @@
 // Requires loopback Admin dev and Vite. Never bootstrap an operator in a live DB.
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 import { Pool } from 'pg';
 import { createRequire } from 'node:module';
