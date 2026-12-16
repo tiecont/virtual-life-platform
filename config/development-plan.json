@@ -13360,6 +13360,17 @@
   "pokiwarProgram": {
     "status": "PHASE_3_IN_PROGRESS",
     "updatedAt": "2026-12-16",
+    "castPerformanceReview": {
+      "id": "PW-FRAMES",
+      "related": [
+        "PW-PERF"
+      ],
+      "status": "REVIEW",
+      "acceptance": "Retain Dashboard v64, compare Kuroenryu elemental casts with the best previous 59–61 FPS sample at 1x and verify the complete eight-Pet workflow.",
+      "baseRevision": "6609b59d419c0b2ddb760d1f12d6be5f0676c872",
+      "verification": "Local self-review. In Chromium Vulkan with GPU compositing, 12/12 casts reached 60–61 FPS, with a median p95 frame gap of 18.5 ms versus 20.1 ms on the earlier code. The full 24-action run reached 59–61 FPS with a 228.5 ms median switch. All 60 focused samples had the same WASM hash at seed 42. The historical software compositor with WebGL readback measured 46–60 FPS over 12 optimized casts. In a separate 24-action readback run the three Kuroenryu actions reached 59/60/60 FPS, with 37–61 FPS and a median of 59 across all Pets. Isolated Next build and module boundaries, TypeScript, Vite build, 86 game tests, 55 Admin tests, 17 governance tests and local draft/rollback passed.",
+      "remaining": "Review PR 121 and verify CI before merge. The original 24 FPS sample lacks a frame trace. Software compositing and shared-host contention remain variable. No production deployment."
+    },
     "adminPerformanceReview": {
       "id": "PW-PERF",
       "related": [
