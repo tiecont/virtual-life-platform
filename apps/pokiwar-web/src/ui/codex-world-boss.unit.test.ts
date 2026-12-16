@@ -29,7 +29,7 @@ interface MockEl {
   get innerHTML(): string
 }
 
-function createMockEl(tagName: string): MockEl {
+function createMockEl(tagName: string, nonEmptyInnerHtmlCalls: string[]): MockEl {
   const children: MockEl[] = []
   const el: MockEl = {
     tagName: tagName.toUpperCase(),
@@ -54,7 +54,11 @@ function createMockEl(tagName: string): MockEl {
       el.attributes[k] = v
     },
     set innerHTML(val: string) {
-      if (val === '') children.length = 0
+      if (val === '') {
+        children.length = 0
+      } else {
+        nonEmptyInnerHtmlCalls.push(val)
+      }
     },
     get innerHTML(): string {
       return ''
@@ -75,11 +79,26 @@ function collectByDataset(root: MockEl, key: string, value?: string): MockEl[] {
   return hits
 }
 
-function stubDom(): MockEl {
+function collectByTag(root: MockEl, tagName: string): MockEl[] {
+  const target = tagName.toUpperCase()
+  const hits: MockEl[] = []
+  const visit = (node: MockEl): void => {
+    if (node.tagName === target) hits.push(node)
+    for (const child of node.children) visit(child)
+  }
+  visit(root)
+  return hits
+}
+
+function stubDom(): { host: MockEl; nonEmptyInnerHtmlCalls: string[] } {
+  const nonEmptyInnerHtmlCalls: string[] = []
   vi.stubGlobal('document', {
-    createElement: (tag: string) => createMockEl(tag),
+    createElement: (tag: string) => createMockEl(tag, nonEmptyInnerHtmlCalls),
   })
-  return createMockEl('div')
+  return {
+    host: createMockEl('div', nonEmptyInnerHtmlCalls),
+    nonEmptyInnerHtmlCalls,
+  }
 }
 
 function makeProfile(): PlayerProfile {
@@ -114,11 +133,12 @@ afterEach(() => {
 
 describe('CodexPanel', () => {
   it('renders all 35 pets (10 trios + 5 bosses) and filters cleanly by element', () => {
-    const host = stubDom()
+    const { host, nonEmptyInnerHtmlCalls } = stubDom()
     const panel = new CodexPanel(host as unknown as HTMLElement)
     const profile = makeProfile()
 
     panel.render(profile, false)
+    expect(nonEmptyInnerHtmlCalls).toEqual([])
     const allCards = collectByDataset(host, 'codexPetId')
     expect(allCards).toHaveLength(35)
     expect(collectByDataset(host, 'codexLine')).toHaveLength(10)
@@ -131,11 +151,29 @@ describe('CodexPanel', () => {
     expect(waterCards.length).toBeGreaterThan(0)
     expect(waterCards.every((c) => c.dataset.element === 'water')).toBe(true)
   })
+
+  it('escapes pet names via textContent without innerHTML interpolation', () => {
+    const { host, nonEmptyInnerHtmlCalls } = stubDom()
+    const panel = new CodexPanel(host as unknown as HTMLElement)
+    const targetPet = CATALOG_PETS.find((p) => !p.fixed_legendary && p.tier === 'basic')!
+    const originalName = targetPet.name
+    const xssPayload = '<img src=x onerror="window.__codexXss=1">'
+    targetPet.name = xssPayload
+    try {
+      panel.render(makeProfile(), false)
+      expect(nonEmptyInnerHtmlCalls).toEqual([])
+      expect(collectByTag(host, 'img')).toHaveLength(0)
+      const strongTexts = collectByTag(host, 'strong').map((el) => el.textContent)
+      expect(strongTexts.some((t) => t.includes(xssPayload))).toBe(true)
+    } finally {
+      targetPet.name = originalName
+    }
+  })
 })
 
 describe('WorldBossPanel', () => {
   it('renders daily World Boss info, starts raid, claims milestone, and opens replay', () => {
-    const host = stubDom()
+    const { host, nonEmptyInnerHtmlCalls } = stubDom()
     const starter = CATALOG_PETS.find((p) => p.tier === 'basic')!
     const boss = CATALOG_PETS.find((p) => p.fixed_legendary)!
     const onStartRaid = vi.fn()
@@ -205,6 +243,7 @@ describe('WorldBossPanel', () => {
 
     panel.setStatus(status)
     panel.render(makeProfile(), true, false)
+    expect(nonEmptyInnerHtmlCalls).toEqual([])
 
     const startBtn = collectByDataset(host, 'testid', 'world-boss-start-btn')[0]
     expect(startBtn.disabled).toBe(false)
@@ -222,5 +261,64 @@ describe('WorldBossPanel', () => {
     const watchBtn = collectByDataset(host, 'watchWbReplay', 'wb_match_1')[0]
     watchBtn.onclick?.()
     expect(onWatchReplay).toHaveBeenCalledWith('wb_match_1')
+  })
+
+  it('prevents stored XSS in boss_name and leaderboard display_name by using textContent', () => {
+    const { host, nonEmptyInnerHtmlCalls } = stubDom()
+    const boss = CATALOG_PETS.find((p) => p.fixed_legendary)!
+    const panel = new WorldBossPanel(host as unknown as HTMLElement, {
+      onRefresh: () => {},
+      onStartRaid: () => {},
+      onClaimMilestone: () => {},
+      onWatchReplay: () => {},
+    })
+
+    const xssBossName = '<img src=x onerror="alert(1)">'
+    const xssDisplayName = '<script>window.__wbXss=1</script><b>Hacker</b>'
+    panel.setStatus({
+      day_bucket: 20400,
+      boss_pet_id: boss.id,
+      boss_name: xssBossName,
+      boss_element: boss.element,
+      boss_max_hp: 12000,
+      max_turns: 20,
+      max_daily_attempts: 3,
+      golden_hour_active: true,
+      server_time_epoch: 1765000000,
+      next_reset_epoch_secs: 1765065600,
+      milestones: [
+        {
+          threshold: 2500,
+          reward_beri: 600,
+          reward_spirit_essence: 4,
+          reward_guardian_soul: 0,
+          reward_tier2_orbs: 1,
+          reward_tier3_orbs: 0,
+          claimed: false,
+          claimable: false,
+        },
+      ],
+      player_cycle: null,
+      leaderboard: [
+        {
+          rank: 1,
+          player_id: 'attacker',
+          display_name: xssDisplayName,
+          total_damage: 9000,
+          best_single_damage: 4500,
+          attempts_used: 2,
+          latest_match_id: null,
+        },
+      ],
+    })
+
+    panel.render(makeProfile(), true, false)
+
+    expect(nonEmptyInnerHtmlCalls).toEqual([])
+    expect(collectByTag(host, 'script')).toHaveLength(0)
+    expect(collectByTag(host, 'img')).toHaveLength(0)
+    const strongTexts = collectByTag(host, 'strong').map((el) => el.textContent)
+    expect(strongTexts).toContain(xssBossName)
+    expect(strongTexts).toContain(`#1 ${xssDisplayName}`)
   })
 })

@@ -321,6 +321,19 @@ async fn rate_limit_middleware(
             state.rate_limits.orb_max_requests,
             state.rate_limits.orb_window_secs,
         ))
+    } else if request.method() == Method::POST
+        && matches!(
+            path,
+            "/api/pokiwar/v1/world-boss/start"
+                | "/api/pokiwar/v1/world-boss/complete"
+                | "/api/pokiwar/v1/world-boss/claim-milestone"
+        )
+    {
+        Some((
+            "world_boss",
+            state.rate_limits.world_boss_max_requests,
+            state.rate_limits.world_boss_window_secs,
+        ))
     } else if path == "/ws/pokiwar/v1/pvp" {
         Some((
             "ws_upgrade",

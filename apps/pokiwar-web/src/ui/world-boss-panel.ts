@@ -135,23 +135,45 @@ export class WorldBossPanel {
     info.className = 'wb-hero-info'
     const elLabel =
       ELEMENT_LABELS[st.boss_element as Element] ?? st.boss_element.toUpperCase()
-    const goldenBadge = st.golden_hour_active
-      ? '<span class="season-tier-badge">Giờ Vàng x1.5 Thưởng Đang Bật!</span>'
-      : '<span class="pve-badge">Giờ Vàng: 12:00–14:00 &amp; 19:00–22:00 UTC</span>'
 
-    info.innerHTML = `
-      <div class="pve-card-head">
-        <strong>${st.boss_name}</strong>
-        <span class="pve-badge">Hệ ${elLabel} · Lv 30</span>
-      </div>
-      <div class="wb-meta-badges">
-        <span class="pve-badge">HP ${st.boss_max_hp.toLocaleString('vi-VN')}</span>
-        <span class="pve-badge">Tối đa ${st.max_turns} lượt</span>
-        <span class="pve-badge">Lượt hôm nay: ${attemptsLeft}/${st.max_daily_attempts}</span>
-        ${goldenBadge}
-      </div>
-      <small>Tổng sát thương hôm nay: <b>${(st.player_cycle?.total_damage ?? 0).toLocaleString('vi-VN')}</b> · Kỷ lục 1 trận: <b>${(st.player_cycle?.best_single_damage ?? 0).toLocaleString('vi-VN')}</b></small>
-    `
+    const heroHead = document.createElement('div')
+    heroHead.className = 'pve-card-head'
+    const bossTitle = document.createElement('strong')
+    bossTitle.textContent = st.boss_name
+    const bossElBadge = document.createElement('span')
+    bossElBadge.className = 'pve-badge'
+    bossElBadge.textContent = `Hệ ${elLabel} · Lv 30`
+    heroHead.append(bossTitle, bossElBadge)
+
+    const metaBadges = document.createElement('div')
+    metaBadges.className = 'wb-meta-badges'
+    const makeBadge = (text: string, className = 'pve-badge'): HTMLSpanElement => {
+      const span = document.createElement('span')
+      span.className = className
+      span.textContent = text
+      return span
+    }
+    metaBadges.append(
+      makeBadge(`HP ${st.boss_max_hp.toLocaleString('vi-VN')}`),
+      makeBadge(`Tối đa ${st.max_turns} lượt`),
+      makeBadge(`Lượt hôm nay: ${attemptsLeft}/${st.max_daily_attempts}`),
+      st.golden_hour_active
+        ? makeBadge('Giờ Vàng x1.5 Thưởng Đang Bật!', 'season-tier-badge')
+        : makeBadge('Giờ Vàng: 12:00–14:00 & 19:00–22:00 UTC'),
+    )
+
+    const dmgSummary = document.createElement('small')
+    const totalPrefix = document.createElement('span')
+    totalPrefix.textContent = 'Tổng sát thương hôm nay: '
+    const totalDmgBold = document.createElement('b')
+    totalDmgBold.textContent = (st.player_cycle?.total_damage ?? 0).toLocaleString('vi-VN')
+    const bestPrefix = document.createElement('span')
+    bestPrefix.textContent = ' · Kỷ lục 1 trận: '
+    const bestDmgBold = document.createElement('b')
+    bestDmgBold.textContent = (st.player_cycle?.best_single_damage ?? 0).toLocaleString('vi-VN')
+    dmgSummary.append(totalPrefix, totalDmgBold, bestPrefix, bestDmgBold)
+
+    info.append(heroHead, metaBadges, dmgSummary)
 
     const controls = document.createElement('div')
     controls.className = 'wb-action-row'
@@ -205,7 +227,12 @@ export class WorldBossPanel {
 
       const mHead = document.createElement('div')
       mHead.className = 'pve-card-head'
-      mHead.innerHTML = `<strong>Mốc ${m.threshold.toLocaleString('vi-VN')} ST</strong><span class="pve-badge">${m.claimed ? 'Đã nhận' : m.claimable ? 'Có thể nhận' : 'Đang tích lũy'}</span>`
+      const mLabel = document.createElement('strong')
+      mLabel.textContent = `Mốc ${m.threshold.toLocaleString('vi-VN')} ST`
+      const mStatus = document.createElement('span')
+      mStatus.className = 'pve-badge'
+      mStatus.textContent = m.claimed ? 'Đã nhận' : m.claimable ? 'Có thể nhận' : 'Đang tích lũy'
+      mHead.append(mLabel, mStatus)
 
       const desc = document.createElement('small')
       desc.textContent = formatMilestoneRewards(m)
@@ -247,7 +274,11 @@ export class WorldBossPanel {
         const row = document.createElement('div')
         row.className = 'pvp-history-row'
         const left = document.createElement('div')
-        left.innerHTML = `<strong>#${entry.rank} ${entry.display_name}</strong> <small>(${entry.total_damage.toLocaleString('vi-VN')} tổng ST · Kỷ lục ${entry.best_single_damage.toLocaleString('vi-VN')} · ${entry.attempts_used}/3 lượt)</small>`
+        const rankName = document.createElement('strong')
+        rankName.textContent = `#${entry.rank} ${entry.display_name}`
+        const lbStats = document.createElement('small')
+        lbStats.textContent = ` (${entry.total_damage.toLocaleString('vi-VN')} tổng ST · Kỷ lục ${entry.best_single_damage.toLocaleString('vi-VN')} · ${entry.attempts_used}/${st.max_daily_attempts} lượt)`
+        left.append(rankName, lbStats)
         row.append(left)
 
         if (entry.latest_match_id) {

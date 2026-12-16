@@ -181,7 +181,12 @@ export class CodexPanel {
 
       const groupHead = document.createElement('div')
       groupHead.className = 'codex-trio-head'
-      groupHead.innerHTML = `<strong>${trio.basic.name} → ${trio.s.name} → ${trio.mega.name}</strong><span class="pve-badge">${ELEMENT_LABELS[trio.element]}</span>`
+      const trioTitle = document.createElement('strong')
+      trioTitle.textContent = `${trio.basic.name} → ${trio.s.name} → ${trio.mega.name}`
+      const trioBadge = document.createElement('span')
+      trioBadge.className = 'pve-badge'
+      trioBadge.textContent = ELEMENT_LABELS[trio.element]
+      groupHead.append(trioTitle, trioBadge)
 
       const row = document.createElement('div')
       row.className = 'codex-trio-grid'

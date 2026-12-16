@@ -103,7 +103,7 @@ try:
     pokiwar = json.loads(pokiwar_raw)
     assert live["gameplay_enabled"] is True and live["status"] == "ok"
     assert ready["status"] == "ok"
-    assert pokiwar["service"] == "aetheria-game-runtime" and pokiwar["pets"] >= 3 and pokiwar["pets"] % 3 == 0
+    assert pokiwar["service"] == "aetheria-game-runtime" and pokiwar["pets"] >= 35 and pokiwar.get("stages", 0) >= 30
 
     # Dev seed must NOT run in production.
     request(

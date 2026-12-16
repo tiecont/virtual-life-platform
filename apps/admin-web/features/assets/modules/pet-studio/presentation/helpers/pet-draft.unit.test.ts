@@ -12,8 +12,9 @@ import {
 
 describe('pet-draft helpers (Pet Studio)', () => {
   it('compiles all catalog identities while keeping the v3.3 tier and wing rules', () => {
-    expect(catalog.pets.length).toBeGreaterThanOrEqual(3);
-    expect(catalog.pets.length % 3).toBe(0);
+    const evolvablePets = catalog.pets.filter((pet) => !('fixed_legendary' in pet && pet.fixed_legendary));
+    expect(evolvablePets.length).toBeGreaterThanOrEqual(3);
+    expect(evolvablePets.length % 3).toBe(0);
     for (const pet of catalog.pets as Parameters<typeof catalogPetDraft>[0][]) {
       const draft = catalogPetDraft(pet);
       const { bundle, error } = compileDraftSafe(draft);
