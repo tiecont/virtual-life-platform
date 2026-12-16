@@ -42,6 +42,16 @@ afterEach(async () => {
 });
 
 describe('local Google Flow library', () => {
+  it('preserves the Google account index for multi-account project links', async () => {
+    const root = await temporaryRoot();
+    const url = 'https://flow.google.com/u/2/project/demo/edit/qualified-image';
+    const { sha256 } = await addFlowAsset(root, sample, { ...intake, source: { ...intake.source, url } });
+    expect((await readFlowImage(root, sha256))?.asset.source.url).toBe(url);
+    await expect(addFlowAsset(root, sample, {
+      ...intake, source: { ...intake.source, url: url.replace('/u/2/', '/u/other/') },
+    })).rejects.toThrow('Google Flow');
+  });
+
   it('persists the original, reference and custom Pet names, and skips duplicate bytes', async () => {
     const root = await temporaryRoot();
     const requests = await Promise.all([

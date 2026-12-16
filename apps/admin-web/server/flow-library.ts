@@ -41,7 +41,7 @@ const source = z.object({
   url: z.string().url().max(400).refine((raw) => {
     const url = new URL(raw);
     return url.protocol === 'https:' && !url.username && !url.password &&
-      ((url.hostname === 'flow.google.com' && url.pathname.startsWith('/project/')) ||
+      ((url.hostname === 'flow.google.com' && /^\/(?:u\/\d+\/)?project\//.test(url.pathname)) ||
        (url.hostname === 'labs.google' && url.pathname.includes('/tools/flow/project/')));
   }, 'Nhập liên kết project hoặc ảnh Google Flow.'),
   prompt: z.string().trim().max(12_000),
