@@ -1,0 +1,208 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "boss_r2_sylvarion",
+    "name": "Sylvarion",
+    "element": "wood",
+    "tier": "S",
+    "progression_type": "fixed_legendary",
+    "design_axes": {
+      "element": "wood",
+      "tier": "S",
+      "material": "living_flora",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "ancient_divine",
+      "has_wings": false,
+      "seed": "Thánh thú kỳ lân-sói hộ vệ rừng cổ với sừng xoắn vàng kim và giáp vai ngọc lục bảo phát sáng."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1.02,
+    "acquisition": {
+      "methods": [
+        "region_boss_encounter",
+        "guardian_trial"
+      ],
+      "album_hint": "Thu thập Sylvarion tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": null,
+    "fixed_upgrade": {
+      "max_stars": 5,
+      "breakthrough_levels": [
+        20,
+        40,
+        60
+      ],
+      "aura_vfx_by_star": {
+        "3": "vfx_boss_sylvarion_emerald_howl",
+        "5": "vfx_boss_sylvarion_emerald_howl"
+      }
+    },
+    "base_stats": {
+      "hp": 1575,
+      "atk": 79,
+      "def": 47,
+      "speed": 112,
+      "max_shield": 510,
+      "crit_rate": 0.16
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/boss_r2_sylvarion/concept_raw.jpg",
+      "sha256": "2e18d3c3ad9d23c362b66bbaf51815fca52a3675894ad838dcc8e8eb86c1d495",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/boss_r2_sylvarion/core_body_raw.png",
+      "sha256": "cb9e607345f9bea90d13d127882cd29aef81fb1ee8a175ced4d4539e3f2a2058",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/boss_r2_sylvarion/back_aura_raw.png",
+        "sha256": "2b2d1d05eb4c2127c8730ab22433383995a7f7812a3adf44f124363e26029ec6",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 12
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/boss_r2_sylvarion/rig/2c34a3d3929ba80c71b3581fd4d1c838132fd72dfcf40c968d8c939a6b2e6dca/pet-rig.json",
+        "sha256": "2c34a3d3929ba80c71b3581fd4d1c838132fd72dfcf40c968d8c939a6b2e6dca"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/boss_r2_sylvarion/rig/9a3c921cc99dcafe920e93e704a4ade6d0b26e6960d5ad035332dbb083dcc603/parts/back_aura.png",
+          "sha256": "9a3c921cc99dcafe920e93e704a4ade6d0b26e6960d5ad035332dbb083dcc603"
+        },
+        "tail": {
+          "r2_key": "intake/pet/boss_r2_sylvarion/rig/d87429c480f729c9270b5a8e7e1ecf647fc6a67c665e402d53666aae439aef57/parts/tail.png",
+          "sha256": "d87429c480f729c9270b5a8e7e1ecf647fc6a67c665e402d53666aae439aef57"
+        },
+        "body": {
+          "r2_key": "intake/pet/boss_r2_sylvarion/rig/9c423da6be78e7cc18725c87de95023c03feeff6314968495df8f70fd32f0c17/parts/body.png",
+          "sha256": "9c423da6be78e7cc18725c87de95023c03feeff6314968495df8f70fd32f0c17"
+        },
+        "head": {
+          "r2_key": "intake/pet/boss_r2_sylvarion/rig/2bd9e98cf70a9b5d128f88fd8302a1b5fa7fcdc585e11bef40c96a664e53fc5e/parts/head.png",
+          "sha256": "2bd9e98cf70a9b5d128f88fd8302a1b5fa7fcdc585e11bef40c96a664e53fc5e"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/boss_r2_sylvarion/rig/5bf69a24e9b01bdf1ef8483304513cde33d12230dd00fab14c5cc21df9685030/parts/eyes_closed.png",
+          "sha256": "5bf69a24e9b01bdf1ef8483304513cde33d12230dd00fab14c5cc21df9685030"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/boss_r2_sylvarion/rig/041ca288cebf5264c84a5a0787c13c40299eb4a486da5b5e8b12085d811155cb/parts/front_fx.png",
+          "sha256": "041ca288cebf5264c84a5a0787c13c40299eb4a486da5b5e8b12085d811155cb"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_boss_sylvarion_emerald_howl"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_boss_sylvarion_emerald_howl",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "living_flora"
+  },
+  "skill_cards": [
+    {
+      "id": "sylvarion_emerald_howl",
+      "name": "Thánh Lâm Ngọc Khiếu",
+      "type": "active_card",
+      "rarity": "S",
+      "card_art": {
+        "r2_key": "intake/pet/boss_r2_sylvarion/cards/sylvarion_emerald_howl_art.png",
+        "sha256": "9d480865e5ee90e761e76386737c5efcfb5750779b71f15f5177c7c849761cc0",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Sylvarion: Thánh Lâm Ngọc Khiếu.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "sword",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_boss_sylvarion_emerald_howl",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_boss_sylvarion_emerald_howl",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_boss_sylvarion_emerald_howl",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-7d3265d9",
+    "last_published_r2_prefix": "bundles/pet/boss_r2_sylvarion/v1.0.0-7d3265d9/",
+    "last_published_at": "2026-12-16T04:24:26.971Z"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_gouken_02",
+    "name": "Gouken",
+    "element": "fire",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_2",
+      "material": "blazing_plasma",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "heavy_mantle",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Hỏa võ sĩ giáp đỏ sậm mang hộ giáp vai dung nham và nắm đấm liên hoàn rực tia lửa."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Gouken tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "fire_ryujinken_03",
+      "min_level": 20,
+      "stone_cost": 35
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1415,
+      "atk": 79,
+      "def": 40,
+      "speed": 114,
+      "max_shield": 455,
+      "crit_rate": 0.19
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_gouken_02/concept_raw.jpg",
+      "sha256": "b129ff5e586d192705432156b006a0fb8c5f32b65d41290c2852cc6fcf84dbce",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_gouken_02/core_body_raw.png",
+      "sha256": "04501a1c3e28e7ca2edb6fac15202e1a138d8e98df9e8c207a3549fed0f4cafd",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/fire_gouken_02/back_aura_raw.png",
+        "sha256": "19e9f0824ea58c1d5532caef99057000e6f11153958450ab78b9396fc193d434",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 12
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_gouken_02/rig/de907a8ad71c537aef3770c52d59a89b13faf5b5f4d9ea4fa5aee5a945d02d6f/pet-rig.json",
+        "sha256": "de907a8ad71c537aef3770c52d59a89b13faf5b5f4d9ea4fa5aee5a945d02d6f"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_gouken_02/rig/4e72c4f18af11b9399e37e921ef3300c6ba14124a9070a0ec3bf7f8b37f240c3/parts/back_aura.png",
+          "sha256": "4e72c4f18af11b9399e37e921ef3300c6ba14124a9070a0ec3bf7f8b37f240c3"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_gouken_02/rig/dd13f21ea4f75ee432efc2ed8be684275f637c37797ab7ef99f1dec7e5986489/parts/tail.png",
+          "sha256": "dd13f21ea4f75ee432efc2ed8be684275f637c37797ab7ef99f1dec7e5986489"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_gouken_02/rig/45f50fe486babbe81fdd3e1f37e2663b02d505a58c277a22546769e658db9484/parts/body.png",
+          "sha256": "45f50fe486babbe81fdd3e1f37e2663b02d505a58c277a22546769e658db9484"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_gouken_02/rig/6db2bbd9a240b6be885403155ae87c46e09dd872be2b05cf19a9136b22d2dc42/parts/head.png",
+          "sha256": "6db2bbd9a240b6be885403155ae87c46e09dd872be2b05cf19a9136b22d2dc42"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_gouken_02/rig/a881ad1a2bd80b9af2f651fabf37cf95c3a0e757561df0398070f766096383c2/parts/eyes_closed.png",
+          "sha256": "a881ad1a2bd80b9af2f651fabf37cf95c3a0e757561df0398070f766096383c2"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_gouken_02/rig/3acf811025048b8ddf7ef9ecb6eaf9ff8aae5f21d1d8fc5993043d9687c8a6ef/parts/front_fx.png",
+          "sha256": "3acf811025048b8ddf7ef9ecb6eaf9ff8aae5f21d1d8fc5993043d9687c8a6ef"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_fire_gouken_02_crimson_combo"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_gouken_02_crimson_combo",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "blazing_plasma"
+  },
+  "skill_cards": [
+    {
+      "id": "gouken_crimson_combo",
+      "name": "Liên Hoàn Hỏa Quyền",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/fire_gouken_02/cards/gouken_crimson_combo_art.png",
+        "sha256": "1c80fd8cfd32ea50baf8b3befb7387181d71e6bdad12d6b51ac450ec848d9bea",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Gouken: Liên Hoàn Hỏa Quyền.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_fire_gouken_02_crimson_combo",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_fire_gouken_02_crimson_combo",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_gouken_02_crimson_combo",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-af6c71fa",
+    "last_published_r2_prefix": "bundles/pet/fire_gouken_02/v1.0.0-af6c71fa/",
+    "last_published_at": "2026-12-16T04:23:15.762Z"
+  }
+}

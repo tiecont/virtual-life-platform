@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Bão Tuyết Tuyệt Đỉnh — Blizzard Fang VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystalline",
+    "delivery": "blizzard_fang",
+    "board_style": "tidal_seal",
+    "primary_color": "#45B8FF",
+    "secondary_color": "#FFFFFF",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_fubukirex_03_blizzard_fang/primary.png",
+      "sha256": "c40af858c8d54831b2e2fe7179adb677951d41b886048908e3d36a42477e61fb",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_fubukirex_03_blizzard_fang/impact.png",
+      "sha256": "cd180543d5835091b7a85ceac048f9146212d9fe0378608665a273ef5224d79c",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_fubukirex_03_blizzard_fang/board_rune.png",
+      "sha256": "9b3635f4dc46878e4123b1aca7e7364d1858d0e5d0ca021ef8bb3d8f4bfa60b6",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-5ef23a58",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_fubukirex_03_blizzard_fang/v1.0.0-5ef23a58/",
+    "last_published_at": "2026-12-16T04:18:13.866Z"
+  }
+}

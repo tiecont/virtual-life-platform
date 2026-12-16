@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_obsidrak_02",
+    "name": "Obsidrak",
+    "element": "earth",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_2",
+      "material": "crystalline",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal",
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Chiến nhện hắc diện thạch giáp gai lam ngọc bén ngót cùng luồng tinh độc thạch anh."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Obsidrak tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "earth_sapphirax_03",
+      "min_level": 20,
+      "stone_cost": 35
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1525,
+      "atk": 76,
+      "def": 49,
+      "speed": 106,
+      "max_shield": 525,
+      "crit_rate": 0.15
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_obsidrak_02/concept_raw.jpg",
+      "sha256": "2559570ae7c588ba00d742b8612d02f9b312ed00052852c057bec86f44901e93",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_obsidrak_02/core_body_raw.png",
+      "sha256": "337262995f5b85d613b3998b6844fdaf57e8052a76c9f9c800b6c74e007488c1",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/earth_obsidrak_02/back_aura_raw.png",
+        "sha256": "2e3862106a19be6d4da0905fe657d7b74caf17f78fa9aaacefee0766a92e5413",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 12
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_obsidrak_02/rig/f3cd43eb4079a225a9619f3a708e6ed4ab3afb5a6e6d12378454c48f7ea6b71c/pet-rig.json",
+        "sha256": "f3cd43eb4079a225a9619f3a708e6ed4ab3afb5a6e6d12378454c48f7ea6b71c"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_obsidrak_02/rig/0bee1f50fcc4a8b009ac43ede807c2ebeda0ab97a5a46c0c9c8e4a7b6aa49272/parts/back_aura.png",
+          "sha256": "0bee1f50fcc4a8b009ac43ede807c2ebeda0ab97a5a46c0c9c8e4a7b6aa49272"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_obsidrak_02/rig/ec69976151f52e1d0440d6e8dbfbb5e815e74af1ba4ac74ef30973f7e53c269a/parts/tail.png",
+          "sha256": "ec69976151f52e1d0440d6e8dbfbb5e815e74af1ba4ac74ef30973f7e53c269a"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_obsidrak_02/rig/f9c64fe288d1f225d9400ce092a6176eb671f1fd0b7881152cef165edec751a1/parts/body.png",
+          "sha256": "f9c64fe288d1f225d9400ce092a6176eb671f1fd0b7881152cef165edec751a1"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_obsidrak_02/rig/53822b4aed1204ba8c3a2c51e66b7da23558556b860c95387fd19cd16c0f0422/parts/head.png",
+          "sha256": "53822b4aed1204ba8c3a2c51e66b7da23558556b860c95387fd19cd16c0f0422"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_obsidrak_02/rig/b32184ce6d4602d248a397bd26cd3e6360f0ff519806ca6de3ace9fdfadd2c9c/parts/eyes_closed.png",
+          "sha256": "b32184ce6d4602d248a397bd26cd3e6360f0ff519806ca6de3ace9fdfadd2c9c"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_obsidrak_02/rig/7b1ac51f5a141320a9e5b12c7a3d8437ab4e3209698fff2ab69f50bb3943afae/parts/front_fx.png",
+          "sha256": "7b1ac51f5a141320a9e5b12c7a3d8437ab4e3209698fff2ab69f50bb3943afae"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_earth_obsidrak_02_venom_crystal"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_obsidrak_02_venom_crystal",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystalline"
+  },
+  "skill_cards": [
+    {
+      "id": "obsidrak_venom_crystal",
+      "name": "Hắc Ngọc Độc Châm",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/earth_obsidrak_02/cards/obsidrak_venom_crystal_art.png",
+        "sha256": "a58876f94c01f74dd6702f415605f4b20c22a641f427b6636d669cbffa14e668",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Obsidrak: Hắc Ngọc Độc Châm.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "sword",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_earth_obsidrak_02_venom_crystal",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_earth_obsidrak_02_venom_crystal",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_obsidrak_02_venom_crystal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-60ea0404",
+    "last_published_r2_prefix": "bundles/pet/earth_obsidrak_02/v1.0.0-60ea0404/",
+    "last_published_at": "2026-12-16T04:23:57.398Z"
+  }
+}

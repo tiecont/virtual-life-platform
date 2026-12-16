@@ -28,11 +28,11 @@ describe('pokiwar-catalog validator', () => {
       return pet?.tier === 'basic';
     });
     expect(basicLoadouts.every((entry) => entry.ultimate_card_id === null)).toBe(true);
-    expect(bundle.campaignsFile.regions).toHaveLength(3);
-    expect(bundle.campaignsFile.stages).toHaveLength(18);
+    expect(bundle.campaignsFile.regions).toHaveLength(5);
+    expect(bundle.campaignsFile.stages).toHaveLength(30);
     expect(
       bundle.campaignsFile.stages.filter((stage) => stage.stage_kind === 'boss'),
-    ).toHaveLength(3);
+    ).toHaveLength(5);
     expect(bundle.progressionFile.levels).toHaveLength(30);
     expect(bundle.progressionFile.capture_orbs).toHaveLength(3);
   });
@@ -121,15 +121,15 @@ describe('pokiwar-catalog validator', () => {
     );
   });
 
-  it('rejects wrong region count, missing boss stage, and stage unlock cycles', async () => {
+  it('rejects too few regions (<3), missing boss stage, and stage unlock cycles', async () => {
     const bundle = cloneBundle(await loadCatalogBundle(DEFAULT_DATA_DIR));
-    bundle.campaignsFile.regions.pop();
+    bundle.campaignsFile.regions.splice(2);
     bundle.campaignsFile.stages[5].stage_kind = 'pet';
     bundle.campaignsFile.stages[0].unlock_after_stage_id = 'r1_s2';
     const result = validateCatalog(bundle);
     expect(result.valid).toBe(false);
-    expect(result.errors.some((err) => err.includes('exactly 3 regions'))).toBe(true);
-    expect(result.errors.some((err) => err.includes('exactly 3 boss stages'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('at least 3 regions'))).toBe(true);
+    expect(result.errors.some((err) => err.includes('boss stages'))).toBe(true);
     expect(result.errors.some((err) => err.includes('Stage unlock cycle detected'))).toBe(true);
   });
 

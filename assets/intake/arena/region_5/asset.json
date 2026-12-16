@@ -1,0 +1,31 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thâm Uyên Đăng Hồn — Lantern Necropolis Arena",
+  "metadata": {
+    "arena_id": "region_5",
+    "region_id": "region_5",
+    "mood": "battle",
+    "backdrop_tint": "#0B0A18",
+    "source_sha256": "ddb86f6e0d60ff86df8a6672ca029b32511b49535b986799490bc96b8a24ac0c"
+  },
+  "files": [
+    {
+      "r2_key": "intake/arena/region_5/backdrop.png",
+      "sha256": "a27997a6819a1d7e6356748273ed7a3913ef48a50a9ca4d925d58b72c302d7b9",
+      "runtime_path": "backdrop.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "arena",
+    "current_bundle_version": "v1.0.0-426f921f",
+    "last_published_r2_prefix": "bundles/arena/region_5/v1.0.0-426f921f/",
+    "last_published_at": "2026-12-16T04:19:58.380Z"
+  }
+}

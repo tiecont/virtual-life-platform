@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Thâm Uyên Lam Võng — Abyssal Web VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "crystalline",
+    "delivery": "abyssal_web",
+    "board_style": "stone_seal",
+    "primary_color": "#439BFF",
+    "secondary_color": "#FFD166",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_sapphirax_03_abyssal_web/primary.png",
+      "sha256": "45b49d1c7f320386172eba788c99d32c587334b07bbb7d5200dd283285bb4526",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_sapphirax_03_abyssal_web/impact.png",
+      "sha256": "4a2394f5d6e34313aba679763e8d56065aca574625533e9cb164565258a7cde2",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_sapphirax_03_abyssal_web/board_rune.png",
+      "sha256": "341f51f3859f496b34018f0515c5ca1517fafca4ee851f9b7aa118d749f3775f",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-2bd13642",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_sapphirax_03_abyssal_web/v1.0.0-2bd13642/",
+    "last_published_at": "2026-12-16T04:19:42.584Z"
+  }
+}

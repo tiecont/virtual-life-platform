@@ -1,0 +1,200 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_raikozan_02",
+    "name": "Raikozan",
+    "element": "metal",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_2",
+      "material": "mecha",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "mystic_ethereal",
+      "has_wings": false,
+      "seed": "Chiến báo lôi giáp bạc-lam sắc bén với bờm lưỡi điện vàng rực và vuốt phóng hồ quang cao áp."
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.92,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Raikozan tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "metal_thoraxis_03",
+      "min_level": 20,
+      "stone_cost": 35
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1440,
+      "atk": 76,
+      "def": 42,
+      "speed": 116,
+      "max_shield": 470,
+      "crit_rate": 0.18
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "left",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_raikozan_02/concept_raw.jpg",
+      "sha256": "95be80f3a0a947336921f7ceca5d1e25b2e733a7ae9ee4fe1f29f2fff9b20b8f",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_raikozan_02/core_body_raw.png",
+      "sha256": "b9a9f6d83f1b6d8b5657782cc51bd5a1f18474d7ab835e723bbfa829d3c05627",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": true,
+      "source": {
+        "r2_key": "intake/pet/metal_raikozan_02/back_aura_raw.png",
+        "sha256": "ac6fd12f33003bbcac2c07631216dc61466a663e4fb66e4cf166d4dbd3d5e97b",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 12
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_raikozan_02/rig/0c25ac62b731ff372684d54930dfcef1b6e090c0e35f742a2d69dae2277903e8/pet-rig.json",
+        "sha256": "0c25ac62b731ff372684d54930dfcef1b6e090c0e35f742a2d69dae2277903e8"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_raikozan_02/rig/7224c05442982253bc43701551f6a81559b93925672961cfc567c45dab6c2cf5/parts/back_aura.png",
+          "sha256": "7224c05442982253bc43701551f6a81559b93925672961cfc567c45dab6c2cf5"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_raikozan_02/rig/b5e5901535f650110b66df27cec765a28b7aeb706e13806d86ec2270803c7bea/parts/tail.png",
+          "sha256": "b5e5901535f650110b66df27cec765a28b7aeb706e13806d86ec2270803c7bea"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_raikozan_02/rig/0db76b842cb95cc1bb234b4adbd738b31e30523568cd8119f355597d979dbead/parts/body.png",
+          "sha256": "0db76b842cb95cc1bb234b4adbd738b31e30523568cd8119f355597d979dbead"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_raikozan_02/rig/1893426741d49f802caee01802b09bd0df815da4064af78c4bbbd2bcb10caae0/parts/head.png",
+          "sha256": "1893426741d49f802caee01802b09bd0df815da4064af78c4bbbd2bcb10caae0"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_raikozan_02/rig/b41a3ec0b7370e436efb915a7e6ec9d4d12e46b69a2d7a58e20c307e2bc3f428/parts/eyes_closed.png",
+          "sha256": "b41a3ec0b7370e436efb915a7e6ec9d4d12e46b69a2d7a58e20c307e2bc3f428"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_raikozan_02/rig/4c99badec14ea474847f137716f563e65d7a58820087de84efbd0f1cb3b09e77/parts/front_fx.png",
+          "sha256": "4c99badec14ea474847f137716f563e65d7a58820087de84efbd0f1cb3b09e77"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_raikozan_02_volt_siphon"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_raikozan_02_volt_siphon",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "raikozan_volt_siphon",
+      "name": "Lôi Nha Hấp Tinh",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/metal_raikozan_02/cards/raikozan_volt_siphon_art.png",
+        "sha256": "ee40375e6cde0e0b292bea06cc87e636bdf813045822b9b556189ac45d81734f",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown_turns": 2,
+      "description": "Kỹ năng đặc trưng của Raikozan: Lôi Nha Hấp Tinh.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.68,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 640
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "shield",
+            "to": "elemental",
+            "max_count": 3
+          },
+          "board_vfx": "vfx_metal_raikozan_02_volt_siphon",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.45",
+          "vfx": "vfx_metal_raikozan_02_volt_siphon",
+          "hit_stop_ms": 110,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_raikozan_02_volt_siphon",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-894eda50",
+    "last_published_r2_prefix": "bundles/pet/metal_raikozan_02/v1.0.0-894eda50/",
+    "last_published_at": "2026-12-16T04:21:03.460Z"
+  }
+}

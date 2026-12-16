@@ -1,0 +1,183 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_sylphira_01",
+    "name": "Sylphira",
+    "element": "wood",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_1",
+      "material": "living_flora",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "elemental_crown",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tinh linh mầm xanh mắt ngọc bích lơ lửng dịu dàng với mũ cánh hoa bích ngọc và dải lụa lá xuân."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "stage_boss_drop",
+        "shard_exchange"
+      ],
+      "album_hint": "Thu thập Sylphira tại Chiến Dịch Pokiwar & Tinh Cầu Ngũ Hành."
+    },
+    "evolution": {
+      "next_pet_id": "wood_midoriel_02",
+      "min_level": 10,
+      "stone_cost": 15
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1220,
+      "atk": 60,
+      "def": 37,
+      "speed": 105,
+      "max_shield": 430,
+      "crit_rate": 0.14
+    }
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylphira_01/concept_raw.png",
+      "sha256": "c732eaee1c95f22815daec9b25032b375bd3bf8547bf3233133e93e813a4834c",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylphira_01/core_body_raw.png",
+      "sha256": "173e923bbfd1f89d73f1ab79d67fb7b0d3ae89dad7b33f7ac3aba6dde716efd7",
+      "updated_at": "2026-12-16T04:10:00Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylphira_01/rig/8f5729a8901fa2229535b7b81bf9773f2f7737a81e330caff8b4fb9d39cbe02b/pet-rig.json",
+        "sha256": "8f5729a8901fa2229535b7b81bf9773f2f7737a81e330caff8b4fb9d39cbe02b"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylphira_01/rig/b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95/parts/back_aura.png",
+          "sha256": "b262bd68d44f93637b9949caf7ff7ce0b6b6ed839c3a2468681952b215ec4d95"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylphira_01/rig/c87dd2dafa4aa1ccd1df777d00f36e57debb18bfcd86a23b982bfd5d205f5798/parts/tail.png",
+          "sha256": "c87dd2dafa4aa1ccd1df777d00f36e57debb18bfcd86a23b982bfd5d205f5798"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylphira_01/rig/351b821c3d88ac9128fd9e6cc6993af10458106c561b30511b750cc5311463a6/parts/body.png",
+          "sha256": "351b821c3d88ac9128fd9e6cc6993af10458106c561b30511b750cc5311463a6"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylphira_01/rig/ffafdcfe137f5f22eafdcf88f988d2569a592fb5e53f3f158eedd0319830bd3a/parts/head.png",
+          "sha256": "ffafdcfe137f5f22eafdcf88f988d2569a592fb5e53f3f158eedd0319830bd3a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylphira_01/rig/772f4818844dbbcfb032ca29fa5294fab8ba03b530500da9fb66a3f63f2f6a48/parts/eyes_closed.png",
+          "sha256": "772f4818844dbbcfb032ca29fa5294fab8ba03b530500da9fb66a3f63f2f6a48"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylphira_01/rig/a3c85e93e1a919514cf71ef794b507c0fecd991199d32e06ff71867e1002a0de/parts/front_fx.png",
+          "sha256": "a3c85e93e1a919514cf71ef794b507c0fecd991199d32e06ff71867e1002a0de"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_wood_sylphira_01_petal_wisp"
+    },
+    "normal_attack": {
+      "trigger": "elemental_match",
+      "motion": "ranged_cast_wave",
+      "impact_vfx": "vfx_wood_sylphira_01_petal_wisp",
+      "hit_stop_ms": 80,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7FE8FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "living_flora"
+  },
+  "skill_cards": [
+    {
+      "id": "sylphira_rage_01",
+      "name": "Hoa Linh Điệp Vũ",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylphira_01/cards/sylphira_rage_01_art.png",
+        "sha256": "3f728f481f00cd27124865a5d36d4c8e5b55bcfbd7663261345d582ef35003b6",
+        "updated_at": "2026-12-16T04:10:00Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Kỹ năng đặc trưng của Sylphira: Hoa Linh Điệp Vũ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.15",
+          "vfx": "vfx_wood_sylphira_01_petal_wisp",
+          "hit_stop_ms": 80,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylphira_01_petal_wisp",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ff58a3c9",
+    "last_published_r2_prefix": "bundles/pet/wood_sylphira_01/v1.0.0-ff58a3c9/",
+    "last_published_at": "2026-12-16T04:21:32.076Z"
+  }
+}

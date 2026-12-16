@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Băng Hà Song Trảm — Glacier Rend VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystalline",
+    "delivery": "glacier_rend",
+    "board_style": "tidal_seal",
+    "primary_color": "#5BD2FF",
+    "secondary_color": "#D6F4FF",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_hyogamaru_02_glacier_rend/primary.png",
+      "sha256": "e77abe036c10b47f996ce4975a80483c5aa7a84392f8c14f3a434efd00df8ccb",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_hyogamaru_02_glacier_rend/impact.png",
+      "sha256": "fc45fca7e228aa2672cd3b8f584bc7a2ff25939726f3ffb2c6f0e18022a8ff6b",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_hyogamaru_02_glacier_rend/board_rune.png",
+      "sha256": "245958c3bc7319ddc816ec38a6d7a85b6027c4e786efbb25aa209ad07426d93b",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-5e419687",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_hyogamaru_02_glacier_rend/v1.0.0-5e419687/",
+    "last_published_at": "2026-12-16T04:17:54.341Z"
+  }
+}

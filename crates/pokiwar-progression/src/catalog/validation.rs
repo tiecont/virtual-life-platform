@@ -9,10 +9,8 @@ use super::types::{
 
 const MIN_PET_COUNT: usize = 3;
 const PETS_PER_LINE: usize = 3;
-const EXPECTED_REGION_COUNT: usize = 3;
+const MIN_REGION_COUNT: usize = 3;
 const EXPECTED_STAGES_PER_REGION: usize = 6;
-const EXPECTED_STAGE_COUNT: usize = EXPECTED_REGION_COUNT * EXPECTED_STAGES_PER_REGION;
-const EXPECTED_BOSS_COUNT: usize = 3;
 const EXPECTED_MAX_LEVEL: u8 = 30;
 const PERMILLE_TOTAL: u32 = 1000;
 
@@ -719,28 +717,30 @@ pub(super) fn validate_campaigns(
     if campaigns.schema_version != 1 {
         errors.push("campaigns.json must have schema_version === 1".to_string());
     }
-    if campaigns.regions.len() != EXPECTED_REGION_COUNT {
+    let region_count = campaigns.regions.len();
+    if region_count < MIN_REGION_COUNT {
         errors.push(format!(
-            "campaigns.json must define {EXPECTED_REGION_COUNT} regions, got {}",
-            campaigns.regions.len()
+            "campaigns.json must define at least {MIN_REGION_COUNT} regions, got {region_count}"
         ));
     }
-    if campaigns.stages.len() != EXPECTED_STAGE_COUNT {
+    let expected_stage_count = region_count.max(MIN_REGION_COUNT) * EXPECTED_STAGES_PER_REGION;
+    if campaigns.stages.len() != expected_stage_count {
         errors.push(format!(
-            "campaigns.json must define {EXPECTED_STAGE_COUNT} stages, got {}",
+            "campaigns.json must define {expected_stage_count} stages, got {}",
             campaigns.stages.len()
         ));
     }
 
     let mut regions_by_id = HashMap::new();
     let mut seen_region_orders = HashSet::new();
+    let max_region_order = region_count.max(MIN_REGION_COUNT);
     for (idx, region) in campaigns.regions.iter().enumerate() {
         if region.id.trim().is_empty() {
             errors.push(format!("regions[{idx}].id must be non-empty"));
         } else if regions_by_id.insert(region.id.clone(), idx).is_some() {
             errors.push(format!("duplicate region id '{}'", region.id));
         }
-        if region.order == 0 || usize::from(region.order) > EXPECTED_REGION_COUNT {
+        if region.order == 0 || usize::from(region.order) > max_region_order {
             errors.push(format!("regions[{idx}].order out of range"));
         } else if !seen_region_orders.insert(region.order) {
             errors.push(format!("duplicate region order {}", region.order));
@@ -813,9 +813,10 @@ pub(super) fn validate_campaigns(
         }
     }
 
-    if boss_count != EXPECTED_BOSS_COUNT {
+    let expected_boss_count = region_count.max(MIN_REGION_COUNT);
+    if boss_count != expected_boss_count {
         errors.push(format!(
-            "campaigns.json must contain {EXPECTED_BOSS_COUNT} boss stages, got {boss_count}"
+            "campaigns.json must contain {expected_boss_count} boss stages, got {boss_count}"
         ));
     }
     for region_id in regions_by_id.keys() {

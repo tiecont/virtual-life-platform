@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Lôi Nha Hấp Tinh — Volt Siphon VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "mecha",
+    "delivery": "volt_siphon",
+    "board_style": "steel_seal",
+    "primary_color": "#60EFFF",
+    "secondary_color": "#FFBE0B",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_raikozan_02_volt_siphon/primary.png",
+      "sha256": "fea71d0542d00fcb24f65e85ff775227e4063cb5d7ca46ffabea44dbb562c301",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_raikozan_02_volt_siphon/impact.png",
+      "sha256": "68bba9d473ac1b38fa3e1a63edc8c28ff96d80ac26926c66b403fc956858ba11",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_raikozan_02_volt_siphon/board_rune.png",
+      "sha256": "94808bacd37447a80493621b80384383cf8926e7e77d97da70298e4f4faa34ab",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-4f24eb2c",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_raikozan_02_volt_siphon/v1.0.0-4f24eb2c/",
+    "last_published_at": "2026-12-16T04:16:14.434Z"
+  }
+}

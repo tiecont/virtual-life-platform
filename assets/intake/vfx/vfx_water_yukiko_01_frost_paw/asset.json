@@ -1,0 +1,44 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Băng Trảo Tuyết Vũ — Frost Paw VFX",
+  "metadata": {
+    "element": "water",
+    "material": "flowing_liquid",
+    "delivery": "frost_paw",
+    "board_style": "tidal_seal",
+    "primary_color": "#7FE8FF",
+    "secondary_color": "#F0FAFF",
+    "backdrop_tint": "#0c1424",
+    "blend_mode": "additive"
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_yukiko_01_frost_paw/primary.png",
+      "sha256": "13a796e8c874849a7a31ad4bdc4a7d6449d7015d0111d5ca51ef6e68f9665694",
+      "runtime_path": "primary.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_yukiko_01_frost_paw/impact.png",
+      "sha256": "f2042b0133441c5fc39d57c669fb60ee5c91edcef5d2c08165d36ad85a90bcb9",
+      "runtime_path": "impact.png"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_yukiko_01_frost_paw/board_rune.png",
+      "sha256": "f57924887af8f7a85bc4cec1407d5dbedf7aba8d5df6d799ffe6953e8cfda7c7",
+      "runtime_path": "board_rune.png"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-0b9ffa62",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_yukiko_01_frost_paw/v1.0.0-0b9ffa62/",
+    "last_published_at": "2026-12-16T04:17:43.147Z"
+  }
+}
