@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
+<title>Pet Studio · Phiếu kết quả Flow</title>
+<style>
+body{max-width:860px;margin:4rem auto;background:#101c26;color:#ecf5f6;font:16px/1.55 system-ui;padding:1rem}
+textarea{display:block;width:100%;height:14rem;margin:1rem 0;background:#152735;color:white;border:1px solid #526573}
+button{padding:.7rem 1rem;background:#acf6dc;border:0;border-radius:8px;font-weight:700}
+button:disabled{opacity:.5}output{display:block;padding:1rem 0}
+</style>
+<h1>Phiếu kết quả Google Flow</h1>
+<p>Đối chiếu mã Pet, dạng, tên ảnh tham chiếu và liên kết từng kết quả trước khi nhập thư viện. Dữ liệu chỉ được xử lý trong trình duyệt.</p>
+<label>Danh sách kết quả JSON<textarea id="rows" spellcheck="false"></textarea></label>
+<output id="status" role="status"></output>
+<button id="save" disabled>Tải phiếu kết quả</button>
+<script>
+const rows = document.getElementById('rows');
+const button = document.getElementById('save');
+const statusLabel = document.getElementById('status');
+function validate(){
+  button.disabled=true;
+  try{
+    const list=JSON.parse(rows.value);
+    const keys=new Set(),urls=new Set();
+    if(!Array.isArray(list)||!list.length)throw Error();
+    const plan=list.every(row=>row.url===undefined && /^https:\/\/flow\.google\.com\/(?:u\/\d+\/)?project\/[a-f0-9-]+$/.test(row.project));
+    for(const row of list){
+      if(!Number.isInteger(row.stage)||row.stage<1||row.stage>3||
+        !/^\d{4}$/.test(row.id)||row.key!==row.id+'-D'+row.stage||
+        (!plan && !/^https:\/\/flow\.google\.com\/(?:u\/\d+\/)?project\/[a-f0-9-]+\/edit\/[a-f0-9-]+$/.test(row.url))||
+        !row.prompt.trim()||!row.refs.length||!row.refs.every(s=>/^\d{4}-form-[123]$/.test(s))||
+        keys.has(row.key)||(!plan&&urls.has(row.url)))throw Error();
+      keys.add(row.key);if(!plan)urls.add(row.url);
+    }
+    statusLabel.textContent=plan?keys.size+' prompt đã chuẩn bị':keys.size+' ảnh · '+new Set(list.map(r=>r.id)).size+' Pet · '+urls.size+' liên kết riêng biệt';
+    button.textContent=plan?'Tải kế hoạch':'Tải phiếu kết quả';
+    button.disabled=false;
+    return list;
+  }catch{statusLabel.textContent='Cần kiểm tra lại dữ liệu, liên kết hoặc mã trùng.';}
+}
+rows.oninput=validate;
+button.onclick=()=>{
+  const list=validate();
+  if(!list)return;
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'}));
+  link.download=(list[0].url?'flow-results-':'flow-plan-')+list.length+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+</script>
+</html>

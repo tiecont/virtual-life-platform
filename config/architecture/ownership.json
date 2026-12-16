@@ -178,6 +178,8 @@
     "native_socket_tickets": "platform.identity",
     "pokiwar_studio_versions": "platform.gameplay-config",
     "pokiwar_studio_state": "platform.gameplay-config",
+    "pet_review_images": "platform.gameplay-config",
+    "pet_review_history": "platform.gameplay-config",
     "game_assets": "platform.gameplay-config",
     "game_asset_versions": "platform.gameplay-config",
     "asset_release_batches": "platform.gameplay-config",

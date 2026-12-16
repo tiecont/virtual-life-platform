@@ -1,4 +1,4 @@
-import { requireOperatorAuth } from './admin-auth';
+import { extractOperatorCookie, requireOperatorAuth } from './admin-auth';
 import { adminConfig } from './proxy';
 
 export type AdminAssetMode = 'local' | 'production';
@@ -131,4 +131,35 @@ async function proxyOperatorApi(request:Request, apiPath:string, env:Readonly<Re
       502,
     );
   }
+}
+
+export async function proxyPetReview(request: Request, suffix = '') {
+  const cfg = adminConfig(process.env);
+  if (!cfg || (getAdminAssetMode() === 'local' &&
+    !['localhost','127.0.0.1','[::1]'].includes(new URL(cfg.api).hostname) && cfg.api !== 'http://api:4300')) {
+    return jsonNoStore({error:'ADMIN_API_UNCONFIGURED'},503);
+  }
+  if (suffix) {
+    if (request.method !== 'GET' || !/^\/[a-f0-9]{64}\/(original|preview|history)$/.test(suffix)) {
+      return jsonNoStore({error:'NOT_FOUND'},404);
+    }
+    // The platform checks every read with controlRead. One session probe per
+    // thumbnail would consume the operator login budget during fast paging.
+    const cookie = extractOperatorCookie(request, cfg.production);
+    if (!cookie) return jsonNoStore({error:'UNAUTHENTICATED'},401);
+    try {
+      const response = await fetch(cfg.api+'/api/admin/pet-review'+suffix, {
+        headers:{cookie},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000),
+      });
+      if (!response.ok) return jsonNoStore({error:'REVIEW_UNAVAILABLE'},response.status);
+      const mime = response.headers.get('content-type')?.split(';')[0] ?? '';
+      if (suffix.endsWith('/history') ? mime !== 'application/json' : !['image/jpeg','image/webp','image/png'].includes(mime)) {
+        return jsonNoStore({error:'INVALID_RESPONSE'},502);
+      }
+      return new Response(response.body, {headers:{'cache-control':'private, no-store','content-type':mime,'x-content-type-options':'nosniff'}});
+    } catch {
+      return jsonNoStore({error:'REVIEW_UNAVAILABLE'},502);
+    }
+  }
+  return proxyOperatorApi(request,'/api/admin/pet-review',process.env);
 }

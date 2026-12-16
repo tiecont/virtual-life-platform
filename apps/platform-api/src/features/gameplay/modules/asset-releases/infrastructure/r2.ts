@@ -1,4 +1,4 @@
-import { downloadR2Object, listR2Keys, r2TargetFromEnv } from '@aetheria/asset-manifest-core/r2.cjs';
+import { downloadR2Object, listR2Keys, r2TargetFromEnv, sendR2Request, signedR2Request } from '@aetheria/asset-manifest-core/r2.cjs';
 import { validateAssetManifest, type AssetManifestV32 } from '@aetheria/asset-manifest-core';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -45,4 +45,17 @@ export async function checkedMedia(key: string, sha256: string) {
   const data = await downloadR2Object(r2TargetFromEnv(), key);
   if (createHash('sha256').update(data).digest('hex') !== sha256) throw Error('Invalid bundle digest');
   return data;
+}
+
+// Review assets stay private even after the owner approves their design.
+export async function readReviewObject(key:string) {
+  if(!key.startsWith('intake/pet-review/'))throw Error('Invalid review key');
+  return downloadR2Object(r2TargetFromEnv(),key);
+}
+
+export async function putReviewObject(key:string,body:Buffer,contentType:string) {
+  if(!key.startsWith('intake/pet-review/'))throw Error('Invalid review key');
+  const res=await sendR2Request(signedR2Request({target:r2TargetFromEnv(),key,method:'PUT',body,
+    headers:{'content-type':contentType,'if-none-match':'*'}}));
+  if(![200,201,412].includes(res.status))throw Error('R2 PUT '+res.status);
 }
