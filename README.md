@@ -29,6 +29,13 @@ pnpm db:migrate
 pnpm dev
 ```
 
+For Pet Studio on the root Docker Compose stack, run `pnpm run migration:run`
+after the API starts. The command applies the database migrations, then prompts
+for a hidden password if the local operator is missing. PostgreSQL stores its
+salted digest. The printed folder under `artifacts/local-operator-*` contains
+`authenticator.json` and `recovery.json`. Re-running the command keeps the
+existing operator.
+
 `pnpm check` runs policy, architecture, lint, types, unit/integration tests and
 builds. `pnpm ci:browser` runs the CI browser groups. PostgreSQL tests use owned,
 disposable databases through scripts/with-test-db.mjs. Git history must be
