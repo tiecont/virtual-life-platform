@@ -69,7 +69,7 @@ if(action==='prepare'){
     try{
       const meta=await sharp(join(sr,f)).metadata();
       assert.equal(meta.width,item.width*4);assert.equal(meta.height,item.height*4);
-    }catch(e){missing.push(f)}
+    }catch{missing.push(f)}
   }
   if(missing.length){
     const pending=join(work,'to-render-'+Date.now());

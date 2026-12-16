@@ -1,7 +1,7 @@
 // Independently curated stills for the one-second inspection. Run in the local legend cache.
 // Input lines: video{l|r|c}second left top right bottom rank display name (source pixels).
 // Render, then inspect the output locally before using --publish.
-const fs=require('node:fs'),path=require('node:path'),sharp=require('sharp')
+const fs=require('node:fs'),sharp=require('sharp')
 const {execFileSync}=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict')
 const dir='../../../review-legend',dataFile=dir+'/hd.json',auditFile=dir+'/side-report.json'
 const read=f=>JSON.parse(fs.readFileSync(f)),hash=b=>crypto.createHash('sha256').update(b).digest('hex')
