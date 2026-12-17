@@ -4,13 +4,17 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import pg from 'pg';
 import sharp from 'sharp';
+import { listR2Keys, r2TargetFromEnv } from '../asset-pipeline/r2-client.mjs';
 import media from '../../apps/platform-api/src/features/gameplay/modules/pet-review/infrastructure/media.ts';
-const { digest, storeOriginal } = media;
+const { digest, storeOriginal, reviewKey } = media;
 const root = path.resolve(import.meta.dirname, '../..');
 const library = path.join(root, 'artifacts/pokiwar-production/library');
 const cache = path.join(root, '.asset-cache/intake/flow-library');
 const args = process.argv.slice(2),
   filter = args.find((a) => a.startsWith('--batch='))?.slice(8);
+// --restore-index [--sync] reconstructs only an empty local index. Never PUT to R2.
+const restore = args.includes('--restore-index');
+if (restore) assert(args.every((a) => ['--restore-index', '--sync'].includes(a)));
 const parse = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const url = new URL(process.env.DATABASE_URL);
 assert(
@@ -85,6 +89,34 @@ async function load() {
         add(batch + '-cu', row, path.resolve(base, '../flow', row.relative), vote);
       }
     }
+    if (restore && batch === 'lo-09') {
+      const prior = (
+        await Promise.all(
+          ['review-pre21.json', 'audit50/review.json', 'growth/baseline.json'].map((name) =>
+            parse(path.join(base, name)),
+          ),
+        )
+      ).flatMap((snapshot) => snapshot.rows);
+      prior.push(
+        ...(await parse(path.join(base, 'growth/revisions.json')).catch((error) => {
+          if (error.code === 'ENOENT') return [];
+          throw error;
+        })),
+      );
+      for (const replacement of list.filter((r) => r.replaces)) {
+        const chain = [];
+        let cursor = replacement;
+        while (cursor.replaces) {
+          const original = prior.find((r) => r.key === replacement.key && r.sha256 === cursor.replaces);
+          assert(original && !chain.includes(original), 'Invalid original chain ' + replacement.key);
+          chain.unshift(original);
+          cursor = original;
+        }
+        chain.forEach((original, i) =>
+          add(archiveGroup(batch, i), original, path.resolve(base, original.relative)),
+        );
+      }
+    }
   }
   // Only named family artwork. Omit unclassified test renders and retired copies.
   for (const hash of await readdir(cache)) {
@@ -92,7 +124,11 @@ async function load() {
     const row = await parse(path.join(cache, hash, 'asset.json')),
       c = row.classification;
     const pet =
-      { 'Kẻ Kiến Tạo': 'ke-kien-tao', 'Mầm Đèn': 'mam-den', 'Lam Ấn': 'lam-an' }[c.petName] ??
+      {
+        'Kẻ Kiến Tạo': 'ke-kien-tao',
+        'Mầm Đèn': 'mam-den',
+        'Lam Ấn': 'lam-an',
+      }[c.petName] ??
       (c.title.includes('Làm rõ nét 01') && c.petName?.match(/^Pet #(\d{4})$/)?.[1]);
     if (!pet || !c.form) continue;
     const key = pet + '-D' + c.form;
@@ -100,8 +136,22 @@ async function load() {
     if (pet === 'ke-kien-tao') {
       const file = path.join(library, pet, 'form-' + c.form, 'concept_raw.png');
       assert.equal(digest(await readFile(file)), hash);
-      assert((await readFile(path.join(library, pet, 'README.md'), 'utf8')).includes('Đã duyệt concept'));
-      vote = { key, sha256: hash, status: 'approved', note: 'Duyệt concept 11/12/2026' };
+      // The studio README changes as production advances. A previous approval
+      // must still be backed by the exact approved original on R2.
+      if (!(await readFile(path.join(library, pet, 'README.md'), 'utf8')).includes('Đã duyệt concept')) {
+        const key = reviewKey(
+          { batch: 'studio', pet, form: Number(c.form), sha256: hash },
+          'approved',
+          'png',
+        );
+        await media.readOriginal(key, hash);
+      }
+      vote = {
+        key,
+        sha256: hash,
+        status: 'approved',
+        note: 'Duyệt concept 11/12/2026',
+      };
     }
     add(
       /^\d+$/.test(pet) ? 'lo-01' : 'studio',
@@ -117,22 +167,109 @@ async function load() {
     assert.equal(digest(bytes), r.sha256, r.file);
     const m = await sharp(bytes).metadata();
     assert(['jpeg', 'png', 'webp'].includes(m.format));
-    Object.assign(r, { width: m.width, height: m.height, extension: m.format === 'jpeg' ? 'jpg' : m.format });
+    Object.assign(r, {
+      width: m.width,
+      height: m.height,
+      extension: m.format === 'jpeg' ? 'jpg' : m.format,
+    });
   }
 }
-let finished = 0;
-async function sync(r) {
+async function makePreview(r) {
   const bytes = await readFile(r.file);
+  assert.equal(digest(bytes), r.sha256);
   const preview = await sharp(bytes)
     .resize(480, 480, { fit: 'inside', withoutEnlargement: true })
     .webp({ quality: 92 })
     .toBuffer();
+  return { bytes, preview };
+}
+
+async function restoreIndex() {
+  const keys = new Set(await listR2Keys(r2TargetFromEnv(), 'intake/pet-review/'));
+  const expected = new Set();
+  for (const r of rows) {
+    r.key = reviewKey(r, r.status, r.extension);
+    expected.add(r.key);
+    if (/^lo-09(?:-v\d+)?-cu$/.test(r.batch)) {
+      r.firstKey = reviewKey({ ...r, batch: 'lo-09' }, 'pending', r.extension);
+      expected.add(r.firstKey);
+    }
+  }
+  assert.deepEqual(
+    keys,
+    expected,
+    'R2 review inventory differs from local records. Reconcile before recovery.',
+  );
+  console.log('Verified R2 keys', keys.size);
+  if (!args.includes('--sync')) return;
+  const client = await db.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('LOCK TABLE pet_review_images, pet_review_history IN SHARE ROW EXCLUSIVE MODE NOWAIT');
+    for (const table of ['pet_review_images', 'pet_review_history']) {
+      assert.equal(
+        (await client.query('SELECT 1 FROM ' + table + ' LIMIT 1')).rowCount,
+        0,
+        'Index is not empty',
+      );
+    }
+    for (const r of rows) {
+      const { preview } = await makePreview(r);
+      await client.query(
+        `INSERT INTO pet_review_images
+        (sha256,batch,pet,form,title,rank,width,height,source,preview,status,note,r2_key,revision)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+        [
+          r.sha256,
+          r.batch,
+          r.pet,
+          r.form,
+          r.title,
+          r.rank,
+          r.width,
+          r.height,
+          r.source,
+          preview,
+          r.status,
+          r.note,
+          r.key,
+          r.firstKey ? 2 : 1,
+        ],
+      );
+      await client.query(
+        `INSERT INTO pet_review_history(sha256,revision,actor,status,note,r2_key)
+         VALUES ($1,1,'restore-index',$2,$3,$4)`,
+        [r.sha256, r.status, r.note, r.firstKey ?? r.key],
+      );
+      if (r.firstKey)
+        await client.query(
+          `INSERT INTO pet_review_history(sha256,revision,actor,status,note,r2_key)
+         VALUES ($1,2,'restore-archive','pending','',$2)`,
+          [r.sha256, r.key],
+        );
+    }
+    await client.query('COMMIT');
+    console.log('Restored', rows.length, 'records and', keys.size, 'history entries');
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+let finished = 0;
+function archiveGroup(batch, index) {
+  return batch + (index ? '-v' + (index + 1) : '') + '-cu';
+}
+async function sync(r) {
+  const { bytes, preview } = await makePreview(r);
   const key = await storeOriginal(r, r.status, r.extension, bytes);
   // Keep the original object and its audit row. Never archive an operator decision.
   let archive;
   if (r.previous) {
     const original = await media.readOriginal(r.previous.r2_key, r.previous.sha256);
-    const batch = r.batch + '-cu';
+    const batch = r.archiveBatch;
     const ext = path.extname(r.previous.r2_key).slice(1);
     const archivedKey = await storeOriginal({ ...r.previous, batch }, 'pending', ext, original);
     archive = { batch, archivedKey };
@@ -186,13 +323,14 @@ async function sync(r) {
   }
   if (++finished % 20 === 0) console.log('Verified', finished);
 }
-try {
+async function run() {
   await load();
   console.log(
     'Verified local inputs',
     rows.length,
     Object.entries(Object.groupBy(rows, (r) => r.batch)).map(([b, a]) => [b, a.length]),
   );
+  if (restore) return restoreIndex();
   const existing = await db.query(
     'SELECT sha256,batch,pet,form,revision,status,note,r2_key FROM pet_review_images',
   );
@@ -214,6 +352,14 @@ try {
         previous.note === ''
       ) {
         r.previous = previous;
+        let version = 0;
+        while (
+          existing.rows.some(
+            (x) => x.batch === archiveGroup(r.batch, version) && x.pet === r.pet && x.form === r.form,
+          )
+        )
+          version++;
+        r.archiveBatch = archiveGroup(r.batch, version);
         console.log('Archive pending', r.pet, r.form, previous.sha256);
         return true;
       }
@@ -239,6 +385,9 @@ try {
     if (failures.length) throw Error(failures.join('\n'));
     console.log('Verified and inserted', finished);
   }
+}
+try {
+  await run();
 } finally {
   await db.end();
 }
