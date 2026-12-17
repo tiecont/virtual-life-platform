@@ -20,18 +20,23 @@ export function registerStudio(
     if (operator) {
       api.get('/api/admin/pokiwar', async (req, reply) => {
         reply.header('cache-control', 'private,no-store');
-        return operator.controlRead(operatorToken(req, cookie), async (tx) => {
-          const { rows } = await tx.query(`SELECT coalesce(latest,0)::int AS revision,published::int,v.body,
+        return operator.controlRead(
+          operatorToken(req, cookie),
+          async (tx) => {
+            const { rows } = await tx.query(`SELECT coalesce(latest,0)::int AS revision,published::int,v.body,
           (SELECT body FROM pokiwar_studio_versions WHERE id=published AND published<>latest) AS baseline,
           (SELECT json_agg(h) FROM (SELECT id::int,action,actor,created_at,digest,origin::int FROM pokiwar_studio_versions ORDER BY id DESC LIMIT 40) h) AS history,
           (SELECT json_agg(json_build_object('type',asset_type,'key',asset_key,'version',active_version,
           'portrait',(SELECT f->>'r2_key' FROM jsonb_array_elements(active_manifest->'files') f WHERE f->>'path'='portrait_128.webp' LIMIT 1))) FROM game_assets WHERE status='released') AS assets
           FROM pokiwar_studio_state LEFT JOIN pokiwar_studio_versions v ON v.id=latest WHERE singleton`);
-          const sounds = await tx.query(
-            "SELECT asset_type,asset_key,active_manifest FROM game_assets WHERE asset_type='audio' AND status='released'",
-          );
-          return { ...rows[0], soundSlots: studioSoundSlots(sounds.rows) };
-        });
+            const sounds = await tx.query(
+              "SELECT asset_type,asset_key,active_manifest FROM game_assets WHERE asset_type='audio' AND status='released'",
+            );
+            return { ...rows[0], soundSlots: studioSoundSlots(sounds.rows) };
+          },
+          undefined,
+          false,
+        );
       });
       api.post('/api/admin/pokiwar', { bodyLimit: 1024 * 1024 }, async (req, reply) => {
         reply.header('cache-control', 'private,no-store');
@@ -39,6 +44,7 @@ export function registerStudio(
           operatorToken(req, cookie),
           req.headers['x-csrf-token'],
           (tx, actor) => changeStudio(tx, actor, req.body),
+          { fresh: false },
         );
         if (saved.catalogVersion) await service.refreshCatalogCache(saved.catalogVersion);
         return saved;

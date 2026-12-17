@@ -66,8 +66,9 @@ export function registerUniversalAssetReleases(
     }
     const token = operatorToken(req, cookieName);
     const identity = async (_tx: unknown, subject: string) => subject;
-    return mutate ? operator.controlWrite(token, req.headers['x-csrf-token'], identity)
-      : operator.controlRead(token, identity);
+    return mutate
+      ? operator.controlWrite(token, req.headers['x-csrf-token'], identity)
+      : operator.controlRead(token, identity, undefined, false);
   }
 
   http.register(async (api) => {

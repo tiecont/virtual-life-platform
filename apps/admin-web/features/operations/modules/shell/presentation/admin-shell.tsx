@@ -438,7 +438,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
             <p>↑ ↓ Di chuyển&#x3000; Enter Mở&#x3000; Esc Đóng</p>
           </dialog>
         )}
-        {session && (
+        {session && stepUpOpen && (
           <dialog
             ref={stepUpDialog}
             aria-label="Xác thực bảo mật nâng cao"

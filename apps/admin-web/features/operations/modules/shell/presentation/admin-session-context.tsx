@@ -227,10 +227,7 @@ export function AdminSessionProvider({
           return response;
         }
       }
-      if (response.status === 401 && !init?.signal?.aborted) {
-        setSession(null);
-        setNotice('Phiên quản trị đã hết hạn. Vui lòng đăng nhập lại.');
-      } else if (response.status === 403 && !init?.signal?.aborted) {
+      if (response.status === 403 && !init?.signal?.aborted) {
         const clone = response.clone();
         const body = (await clone.json().catch(() => null)) as {
           error?: { message?: string };
@@ -318,8 +315,8 @@ export function AdminSessionProvider({
       if (!response.ok) {
         throw Error(
           response.status === 429
-            ? 'Vui lòng chờ một lát trước khi thử lại.'
-            : 'Dịch vụ quản trị đang tạm gián đoạn. Vui lòng thử lại.',
+            ? 'Please wait a minute before trying again.'
+            : 'The operator service is unavailable. Please try again.',
         );
       }
       return value as T;
@@ -366,7 +363,7 @@ export function AdminSessionProvider({
         });
         setSession(OperatorSessionSchema.parse(value));
         setStepUpOpen(false);
-        setNotice(step ? 'Đã làm mới xác thực bảo mật.' : 'Đăng nhập quản trị thành công.');
+        setNotice(step ? 'Verification refreshed.' : 'Đăng nhập quản trị thành công.');
         if (!step) setOperationsTab('overview');
       } catch (error) {
         setNotice(error instanceof Error ? error.message : 'Không thể xác thực lúc này.');

@@ -18,7 +18,9 @@ export async function register() {
   if (
     warmed ||
     process.env.NEXT_RUNTIME !== 'nodejs' ||
-    process.env.NODE_ENV !== 'development'
+    process.env.NODE_ENV !== 'development' ||
+    process.env.CI === 'true' ||
+    process.env.ADMIN_PREWARM === '0'
   ) {
     return;
   }

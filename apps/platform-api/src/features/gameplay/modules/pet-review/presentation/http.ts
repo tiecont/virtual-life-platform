@@ -19,28 +19,33 @@ export function registerPetReview(
     api.addHook('onRequest', async (_req, reply) => {
       reply.header('cache-control', 'private, no-store').header('x-content-type-options', 'nosniff');
     });
-    api.get(base, (req) => operator.controlRead(operatorToken(req, cookie), listReviews));
+    api.get(base, (req) => operator.controlRead(operatorToken(req, cookie), listReviews, undefined, false));
     api.get(base + '/:hash/:kind', async (req, reply) => {
       const { hash, kind } = z
         .object({ hash: hashSchema, kind: z.enum(['preview', 'original', 'history']) })
         .parse(req.params);
-      const result = await operator.controlRead(operatorToken(req, cookie), async (tx) => {
-        if (kind === 'history')
-          return {
-            history: (
-              await tx.query(
-                'SELECT revision,status,note,created_at FROM pet_review_history WHERE sha256=$1 ORDER BY revision DESC',
-                [hash],
-              )
-            ).rows,
-          };
-        const { rows } = await tx.query(
-          'SELECT r2_key,CASE WHEN $2 THEN preview END AS preview FROM pet_review_images WHERE sha256=$1',
-          [hash, kind === 'preview'],
-        );
-        if (!rows.length) throw new DomainError('INVALID_REQUEST', 404, 'Không có ảnh này.');
-        return { key: String(rows[0].r2_key), preview: rows[0].preview as Buffer | null };
-      });
+      const result = await operator.controlRead(
+        operatorToken(req, cookie),
+        async (tx) => {
+          if (kind === 'history')
+            return {
+              history: (
+                await tx.query(
+                  'SELECT revision,status,note,created_at FROM pet_review_history WHERE sha256=$1 ORDER BY revision DESC',
+                  [hash],
+                )
+              ).rows,
+            };
+          const { rows } = await tx.query(
+            'SELECT r2_key,CASE WHEN $2 THEN preview END AS preview FROM pet_review_images WHERE sha256=$1',
+            [hash, kind === 'preview'],
+          );
+          if (!rows.length) throw new DomainError('INVALID_REQUEST', 404, 'Không có ảnh này.');
+          return { key: String(rows[0].r2_key), preview: rows[0].preview as Buffer | null };
+        },
+        undefined,
+        false,
+      );
       if ('history' in result) return result;
       if (result.preview) return reply.type('image/webp').send(result.preview);
       const bytes = await readOriginal(result.key, hash);
@@ -59,7 +64,7 @@ export function registerPetReview(
       const token = operatorToken(req, cookie),
         csrf = req.headers['x-csrf-token'];
       // Recheck both CSRF and revision after R2 I/O. Never hold DB locks during transfers.
-      const images = await operator.controlWrite(token, csrf, (tx) => currentImages(tx, cmd));
+      const images = await operator.controlWrite(token, csrf, (tx) => currentImages(tx, cmd), { fresh: false });
       const keys = new Map<string, string>();
       await Promise.all(
         images.map(async (r) => {
@@ -71,7 +76,7 @@ export function registerPetReview(
           keys.set(r.sha256, await storeOriginal(r, cmd.status, r.r2_key.split('.').pop()!, bytes));
         }),
       );
-      return operator.controlWrite(token, csrf, (tx, actor) => decide(tx, actor, cmd, keys));
+      return operator.controlWrite(token, csrf, (tx, actor) => decide(tx, actor, cmd, keys), { fresh: false });
     });
   });
 }
