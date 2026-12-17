@@ -190,8 +190,8 @@ export function sampleTextureAlphaGrid(texture: Texture | undefined, stride = SK
 }
 
 function smoothChannel(src: Float32Array, stride: number, passes: number): Float32Array {
-  let cur = new Float32Array(src)
-  let tmp = new Float32Array(src.length)
+  const cur = new Float32Array(src)
+  const tmp = new Float32Array(src.length)
   for (let pass = 0; pass < passes; pass++) {
     // Horizontal [1, 2, 1] / 4
     for (let y = 0; y < stride; y++) {
