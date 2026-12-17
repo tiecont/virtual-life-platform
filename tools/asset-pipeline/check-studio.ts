@@ -527,7 +527,7 @@ async function test() {
           await page.setViewportSize({ width: 1570, height: 1060 });
         }
       }
-      await page.goto('http://127.0.0.1:5179');
+      await page.goto(process.env.POKIWAR_GAME_ORIGIN || 'http://127.0.0.1:5178');
       await page.locator('.canvas canvas').waitFor();
       await page.locator('.opening').waitFor({ state: 'detached' });
       await page.screenshot({ path: 'artifacts/studio-game.png' });

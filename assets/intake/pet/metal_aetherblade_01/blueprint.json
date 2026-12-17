@@ -66,8 +66,8 @@
     "native_facing": "right",
     "layer_rig": {
       "config": {
-        "r2_key": "intake/pet/metal_aetherblade_01/rig/ed50a3c735913e3908a4768c7f5a16ed28c228c4fea2340c39bb28df40936a31/pet-rig.json",
-        "sha256": "ed50a3c735913e3908a4768c7f5a16ed28c228c4fea2340c39bb28df40936a31"
+        "r2_key": "intake/pet/metal_aetherblade_01/rig/104907fcc4aee35c63baae3504ff984a054d53161b0db7d726950eb8d5686ffb/pet-rig.json",
+        "sha256": "104907fcc4aee35c63baae3504ff984a054d53161b0db7d726950eb8d5686ffb"
       },
       "parts": {
         "back_aura": {
@@ -192,8 +192,8 @@
   ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-55f5976a",
-    "last_published_r2_prefix": "bundles/pet/metal_aetherblade_01/v1.0.0-55f5976a/",
-    "last_published_at": "2026-12-16T11:40:06.833Z"
+    "current_bundle_version": "v1.1.0-4c6fbf45",
+    "last_published_r2_prefix": "bundles/pet/metal_aetherblade_01/v1.1.0-4c6fbf45/",
+    "last_published_at": "2026-12-16T17:00:59.304Z"
   }
 }

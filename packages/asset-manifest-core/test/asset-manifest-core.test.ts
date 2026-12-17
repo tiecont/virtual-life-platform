@@ -1,3 +1,5 @@
+import { EventEmitter } from 'node:events';
+import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import {
   evaluateBatchCompatibilityGate,
@@ -327,5 +329,87 @@ describe('asset-manifest-core', () => {
       releasedAssets: [releasedVfx],
     });
     expect(readyRig.status).toBe('READY');
+  });
+
+  it('canonicalizes SigV4 query parameters and paginates listR2Keys cleanly', async () => {
+    const require = createRequire(import.meta.url);
+    const { signedR2Request, listR2Keys } = require('../r2.cjs') as {
+      signedR2Request: (input: {
+        target: {
+          endpoint: string;
+          bucket: string;
+          region: string;
+          credentials: { accessKeyId: string; secretAccessKey: string };
+        };
+        method: 'GET';
+        query?: string;
+        now?: Date;
+      }) => { url: URL; method: string; headers: Record<string, string>; body: Buffer };
+      listR2Keys: (
+        target: {
+          endpoint: string;
+          bucket: string;
+          region: string;
+          credentials: { accessKeyId: string; secretAccessKey: string };
+        },
+        prefix: string,
+        requestFactory?: (
+          url: URL,
+          options: Record<string, unknown>,
+          callback: (res: EventEmitter & { statusCode?: number; headers?: Record<string, string> }) => void,
+        ) => EventEmitter & { end: () => void; destroy: (err?: Error) => void },
+      ) => Promise<string[]>;
+    };
+
+    const target = {
+      endpoint: 'https://example.r2.cloudflarestorage.com',
+      bucket: 'test-bucket',
+      region: 'auto',
+      credentials: { accessKeyId: 'AKIA_TEST', secretAccessKey: 'SECRET_TEST' },
+    };
+
+    const unsorted = new URLSearchParams({ 'list-type': '2', prefix: 'bundles/' });
+    unsorted.set('continuation-token', "tok !'()*a b");
+    const signed = signedR2Request({
+      target,
+      method: 'GET',
+      query: unsorted.toString(),
+      now: new Date('2026-12-16T00:00:00.000Z'),
+    });
+    expect(signed.url.search).toBe(
+      '?continuation-token=tok%20%21%27%28%29%2Aa%20b&list-type=2&prefix=bundles%2F',
+    );
+
+    const seenQueries: string[] = [];
+    const pages = [
+      '<ListBucketResult><Contents><Key>bundles/pet/a/v1/manifest.json</Key></Contents>' +
+        '<NextContinuationToken>page2&amp;token=1</NextContinuationToken></ListBucketResult>',
+      '<ListBucketResult><Contents><Key>bundles/pet/b/v1/manifest.json</Key></Contents></ListBucketResult>',
+    ];
+    let pageIndex = 0;
+    const mockFactory = (
+      url: URL,
+      _options: Record<string, unknown>,
+      cb: (res: EventEmitter & { statusCode?: number; headers?: Record<string, string> }) => void,
+    ) => {
+      seenQueries.push(url.search);
+      const req = Object.assign(new EventEmitter(), {
+        end() {
+          const res = Object.assign(new EventEmitter(), { statusCode: 200, headers: {} });
+          cb(res);
+          res.emit('data', Buffer.from(pages[pageIndex++], 'utf8'));
+          res.emit('end');
+        },
+        destroy() {},
+      });
+      return req;
+    };
+
+    const keys = await listR2Keys(target, 'bundles/', mockFactory);
+    expect(keys).toEqual(['bundles/pet/a/v1/manifest.json', 'bundles/pet/b/v1/manifest.json']);
+    expect(seenQueries).toEqual([
+      '?list-type=2&prefix=bundles%2F',
+      '?continuation-token=page2%26token%3D1&list-type=2&prefix=bundles%2F',
+    ]);
   });
 });

@@ -572,6 +572,50 @@
         "per_elemental": 14,
         "target_status": null
       }
+    },
+    {
+      "id": "metal_aetherblade_02_lance_array",
+      "name": "Valkyron Quang Thương Trận",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Valkyron: phóng loạt 6 phi kiếm và trường thương năng lượng, tăng 18% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 112,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_aetherblade_03_sovereign_core",
+      "name": "Aetherion Thiên Kiếm Quy Tông",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Aetherion: kích hoạt vòng lõi ngai cơ khí giáng trận mưa phi kiếm theo ngọc Ngũ Hành.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 3,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 16,
+        "target_status": null
+      }
     }
   ]
 }

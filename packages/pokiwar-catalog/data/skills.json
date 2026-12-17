@@ -303,7 +303,7 @@
       "id": "blazing_monk_passive_01",
       "name": "Nhiệt Huyết",
       "element": "fire",
-      "description": "Khi HP <= 55%, tăng 14% sát thương gây ra.",
+      "description": "Khi HP ≤ 55%, tăng 14% sát thương gây ra.",
       "effect": {
         "type": "low_hp_fury",
         "threshold_pm": 550,
@@ -314,7 +314,7 @@
       "id": "blazing_monk_passive_02",
       "name": "Liên Hoàn Hỏa",
       "element": "fire",
-      "description": "Khi HP <= 55%, tăng 19% sát thương gây ra.",
+      "description": "Khi HP ≤ 55%, tăng 19% sát thương gây ra.",
       "effect": {
         "type": "low_hp_fury",
         "threshold_pm": 550,
@@ -325,7 +325,7 @@
       "id": "blazing_monk_passive_03",
       "name": "Long Viêm Hồn",
       "element": "fire",
-      "description": "Khi HP <= 60%, tăng 23% sát thương gây ra.",
+      "description": "Khi HP ≤ 60%, tăng 23% sát thương gây ra.",
       "effect": {
         "type": "low_hp_fury",
         "threshold_pm": 600,
@@ -384,6 +384,36 @@
       "effect": {
         "type": "damage_mitigation",
         "reduction_pm": 115
+      }
+    },
+    {
+      "id": "aetherblade_passive_01",
+      "name": "Quang Kiếm Sơ Giác",
+      "element": "metal",
+      "description": "Tăng 11% sát thương đòn Ngũ Hành và kỹ năng.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 110
+      }
+    },
+    {
+      "id": "aetherblade_passive_02",
+      "name": "Lục Phi Kiếm Trận",
+      "element": "metal",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "aetherblade_passive_03",
+      "name": "Thiên Lõi Cơ Giáp",
+      "element": "metal",
+      "description": "Tăng 21% sát thương đòn Ngũ Hành và kỹ năng.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 210
       }
     }
   ],
@@ -918,6 +948,54 @@
         "type": "gem_transform",
         "from_gem": "shield",
         "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "aetherblade_rage_01",
+      "name": "Đại Kiếm Xung Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ tung nhát đại kiếm năng lượng lam và tăng 14% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 108,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 140,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "aetherblade_rage_02",
+      "name": "Quang Thương Chuyển Trận",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "aetherblade_rage_03",
+      "name": "Vạn Kiếm Quy Tông",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ nhận +135 Khiên và tăng 26% Công trong 2 lượt, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 135,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 260,
+          "remaining_turns": 2
+        }
       }
     }
   ]
