@@ -252,93 +252,133 @@ export function assertValidAssetCoords(assetType: string, assetKey: string): Ass
   return assetType as AssetType;
 }
 
+const LOCAL_OVERVIEW_CACHE_TTL_MS = 4_000;
+const localOverviewCache = new Map<string, { value: LocalOverviewResult; expiresAt: number }>();
+const inflightLocalOverview = new Map<string, Promise<LocalOverviewResult>>();
+
+export function invalidateLocalOverviewCache(): void {
+  localOverviewCache.clear();
+}
+
 export async function scanLocalOverview(
   repoRoot = findRepoRoot(),
   env: Readonly<Record<string, string | undefined>> = process.env,
-  petsOnly=false,
+  petsOnly = false,
 ): Promise<LocalOverviewResult> {
-  const countsByType = Object.fromEntries(ASSET_TYPES.map((type) => [type, 0])) as Record<
-    AssetType,
-    number
-  >;
-  const assets: LocalAssetSummary[] = [];
-  const petWingEntries: Array<{ has_wings?: boolean; silhouette_anchor?: string }> = [];
-
-  for (const assetType of ASSET_TYPES) {
-    if(petsOnly && assetType!=='pet')continue;
-    const typeDir = path.join(repoRoot, 'assets', 'intake', assetType);
-    const entries = await readdir(typeDir, { withFileTypes: true }).catch(() => []);
-    await readInBatches(entries, 4, async entry => {
-      if (!entry.isDirectory() || !ASSET_KEY_PATTERN.test(entry.name)) return;
-      const assetKey = entry.name;
-      const intakeDir = path.join(typeDir, assetKey);
-      const runtimeDir = path.join(repoRoot, 'assets', 'runtime', assetType, assetKey);
-
-      const [blueprint,assetConfig,intake,promptEntries,qaReport,runtimeMeta,rawManifest]=await Promise.all([
-        assetType==='pet'?readJsonOptional<PetBlueprintV32>(path.join(intakeDir,'blueprint.json')):null,
-        assetType!=='pet'?readJsonOptional<Record<string,unknown>>(path.join(intakeDir,'asset.json')):null,
-        readJsonOptional<LocalAssetSummary['intake_files']>(path.join(intakeDir,'intake-files.json')),
-        readdir(path.join(intakeDir,'prompts')).catch(()=>[]),
-        readJsonOptional<Record<string,unknown>>(path.join(runtimeDir,'qa_report.json')),
-        readJsonOptional<Record<string,unknown>>(path.join(runtimeDir,'runtime_meta.json')),
-        petsOnly?null:readJsonOptional<unknown>(path.join(runtimeDir,'manifest.json')),
-      ]);
-      const intakeFiles=intake??{};
-      const promptFiles=promptEntries.filter(f=>f.endsWith('.txt')).sort();
-      const manifestCheck=rawManifest?validateAssetManifest(rawManifest):null;
-
-      let blueprintValid = true;
-      let validationErrors: string[] = [];
-      let displayName = assetKey;
-
-      if (assetType === 'pet') {
-        if (!blueprint) {
-          blueprintValid = false;
-          validationErrors = ['Missing blueprint.json'];
-        } else {
-          const check = validatePetBlueprintV33(blueprint);
-          blueprintValid = check.valid;
-          validationErrors = check.errors;
-          displayName = blueprint.pet?.name ?? assetKey;
-          petWingEntries.push({
-            has_wings: blueprint.pet?.design_axes?.has_wings,
-            silhouette_anchor: blueprint.pet?.design_axes?.silhouette_anchor,
-          });
-        }
-      } else if (assetConfig && typeof assetConfig.display_name === 'string') {
-        displayName = assetConfig.display_name;
-      }
-
-      countsByType[assetType] += 1;
-      assets.push({
-        asset_type: assetType,
-        asset_key: assetKey,
-        display_name: displayName,
-        intake_path: `assets/intake/${assetType}/${assetKey}`,
-        blueprint_valid: blueprintValid,
-        validation_errors: validationErrors,
-        has_prompts: promptFiles.length > 0,
-        prompt_files: promptFiles,
-        intake_files: intakeFiles,
-        runtime_built: Boolean(qaReport && runtimeMeta),
-        qa_report: qaReport,
-        runtime_meta: petsOnly?null:runtimeMeta,
-        manifest: manifestCheck?.valid ? (rawManifest as AssetManifestV32) : null,
-        blueprint,
-        asset_config: assetConfig,
-      });
-    });
+  const r2 = resolveR2Target(env);
+  const cacheKey = `${repoRoot}:${petsOnly ? 'pets' : 'all'}:${r2?.bucket ?? ''}`;
+  const now = Date.now();
+  const cached = localOverviewCache.get(cacheKey);
+  if (cached && cached.expiresAt > now) {
+    return cached.value;
+  }
+  const existing = inflightLocalOverview.get(cacheKey);
+  if (existing) {
+    return existing;
   }
 
-  assets.sort((a, b) => a.asset_type.localeCompare(b.asset_type) || a.asset_key.localeCompare(b.asset_key));
-  const r2 = resolveR2Target(env);
-  return {
-    repo_root: repoRoot,
-    r2_status: { configured: Boolean(r2), bucket: r2?.bucket ?? null },
-    wing_quota: computeWingQuota(petWingEntries),
-    counts_by_type: countsByType,
-    assets,
-  };
+  const job = (async (): Promise<LocalOverviewResult> => {
+    const countsByType = Object.fromEntries(ASSET_TYPES.map((type) => [type, 0])) as Record<
+      AssetType,
+      number
+    >;
+    const assets: LocalAssetSummary[] = [];
+    const petWingEntries: Array<{ has_wings?: boolean; silhouette_anchor?: string }> = [];
+
+    for (const assetType of ASSET_TYPES) {
+      if (petsOnly && assetType !== 'pet') continue;
+      const typeDir = path.join(repoRoot, 'assets', 'intake', assetType);
+      const entries = await readdir(typeDir, { withFileTypes: true }).catch(() => []);
+      await readInBatches(entries, 16, async (entry) => {
+        if (!entry.isDirectory() || !ASSET_KEY_PATTERN.test(entry.name)) return;
+        const assetKey = entry.name;
+        const intakeDir = path.join(typeDir, assetKey);
+        const runtimeDir = path.join(repoRoot, 'assets', 'runtime', assetType, assetKey);
+
+        const [blueprint, assetConfig, intake, promptEntries, qaReport, runtimeMeta, rawManifest] =
+          await Promise.all([
+            assetType === 'pet'
+              ? readJsonOptional<PetBlueprintV32>(path.join(intakeDir, 'blueprint.json'))
+              : null,
+            assetType !== 'pet'
+              ? readJsonOptional<Record<string, unknown>>(path.join(intakeDir, 'asset.json'))
+              : null,
+            readJsonOptional<LocalAssetSummary['intake_files']>(
+              path.join(intakeDir, 'intake-files.json'),
+            ),
+            readdir(path.join(intakeDir, 'prompts')).catch(() => []),
+            readJsonOptional<Record<string, unknown>>(path.join(runtimeDir, 'qa_report.json')),
+            readJsonOptional<Record<string, unknown>>(path.join(runtimeDir, 'runtime_meta.json')),
+            petsOnly ? null : readJsonOptional<unknown>(path.join(runtimeDir, 'manifest.json')),
+          ]);
+        const intakeFiles = intake ?? {};
+        const promptFiles = promptEntries.filter((f) => f.endsWith('.txt')).sort();
+        const manifestCheck = rawManifest ? validateAssetManifest(rawManifest) : null;
+
+        let blueprintValid = true;
+        let validationErrors: string[] = [];
+        let displayName = assetKey;
+
+        if (assetType === 'pet') {
+          if (!blueprint) {
+            blueprintValid = false;
+            validationErrors = ['Missing blueprint.json'];
+          } else {
+            const check = validatePetBlueprintV33(blueprint);
+            blueprintValid = check.valid;
+            validationErrors = check.errors;
+            displayName = blueprint.pet?.name ?? assetKey;
+            petWingEntries.push({
+              has_wings: blueprint.pet?.design_axes?.has_wings,
+              silhouette_anchor: blueprint.pet?.design_axes?.silhouette_anchor,
+            });
+          }
+        } else if (assetConfig && typeof assetConfig.display_name === 'string') {
+          displayName = assetConfig.display_name;
+        }
+
+        countsByType[assetType] += 1;
+        assets.push({
+          asset_type: assetType,
+          asset_key: assetKey,
+          display_name: displayName,
+          intake_path: `assets/intake/${assetType}/${assetKey}`,
+          blueprint_valid: blueprintValid,
+          validation_errors: validationErrors,
+          has_prompts: promptFiles.length > 0,
+          prompt_files: promptFiles,
+          intake_files: intakeFiles,
+          runtime_built: Boolean(qaReport && runtimeMeta),
+          qa_report: qaReport,
+          runtime_meta: petsOnly ? null : runtimeMeta,
+          manifest: manifestCheck?.valid ? (rawManifest as AssetManifestV32) : null,
+          blueprint,
+          asset_config: assetConfig,
+        });
+      });
+    }
+
+    assets.sort(
+      (a, b) => a.asset_type.localeCompare(b.asset_type) || a.asset_key.localeCompare(b.asset_key),
+    );
+    const result: LocalOverviewResult = {
+      repo_root: repoRoot,
+      r2_status: { configured: Boolean(r2), bucket: r2?.bucket ?? null },
+      wing_quota: computeWingQuota(petWingEntries),
+      counts_by_type: countsByType,
+      assets,
+    };
+    localOverviewCache.set(cacheKey, {
+      value: result,
+      expiresAt: Date.now() + LOCAL_OVERVIEW_CACHE_TTL_MS,
+    });
+    return result;
+  })().finally(() => {
+    inflightLocalOverview.delete(cacheKey);
+  });
+
+  inflightLocalOverview.set(cacheKey, job);
+  return job;
 }
 
 export async function saveAssetIntake(
@@ -547,6 +587,7 @@ export async function saveAssetIntake(
     savedFiles.push(`assets/intake/${assetType}/${rawKey}/asset.json`);
   }
 
+  invalidateLocalOverviewCache();
   return {
     saved_files: savedFiles,
     uploaded_r2_keys: uploadedR2Keys,
@@ -629,6 +670,7 @@ export function createCliSseStream(
       });
 
       child.on('close', (code) => {
+        invalidateLocalOverviewCache();
         if (stdoutTail.trim()) send('log', { stream: 'stdout', line: stdoutTail });
         if (stderrTail.trim()) send('log', { stream: 'stderr', line: stderrTail });
         if (code === 0) {
@@ -682,6 +724,7 @@ export async function runPublishCli(
     });
     child.on('error', reject);
     child.on('close', (code) => {
+      invalidateLocalOverviewCache();
       if (code !== 0) {
         reject(new Error(stderr.trim() || stdout.trim() || `publish-bundle exited with code ${code}`));
         return;
@@ -749,5 +792,6 @@ export async function upsertPetTrait(
   const filePath = traitRegistryPath(repoRoot);
   await mkdir(path.dirname(filePath), { recursive: true });
   await writeFile(filePath, `${JSON.stringify(nextRegistry, null, 2)}\n`, 'utf8');
+  invalidateLocalOverviewCache();
   return { registry: nextRegistry, saved };
 }

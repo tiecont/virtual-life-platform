@@ -3,6 +3,10 @@
 import Link from 'next/link';
 import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../../operations/modules/shell/presentation/admin-query-cache';
 import type { FlowAssetClassification, FlowAssetRow, FlowLibraryListing } from '../../../../../server/flow-library';
 import styles from './flow-library.module.css';
 
@@ -109,11 +113,15 @@ const FlowDetails = memo(function FlowDetails({ asset }: { asset: FlowAssetRow }
 });
 
 export default function FlowLibrary() {
-  const { session } = useAdminSession();
+  const { session, adminFetch } = useAdminSession();
   const csrf = session?.csrfToken;
-  const [library, setLibrary] = useState<FlowLibraryListing | null>(null);
+  const [library, setLibrary] = useState<FlowLibraryListing | null>(
+    () => getAdminCache<FlowLibraryListing>('flow-library-list') ?? null,
+  );
   const [notice, setNotice] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(
+    () => getAdminCache<FlowLibraryListing>('flow-library-list') === undefined,
+  );
   const [busy, setBusy] = useState(false);
   const [input, setInput] = useState(defaultClassification);
   const [filter, setFilter] = useState('all');
@@ -126,9 +134,12 @@ export default function FlowLibrary() {
   const [visible, setVisible] = useState(24);
   const [editing, setEditing] = useState<{ id: string; value: FlowAssetClassification } | null>(null);
   const load = useCallback(async (signal?: AbortSignal) => {
-    const response = await json<FlowLibraryListing>(await fetch(ENDPOINT, { cache: 'no-store', signal }));
-    if (!signal?.aborted) setLibrary(response);
-  }, []);
+    const response = await json<FlowLibraryListing>(await adminFetch(ENDPOINT, { signal }));
+    if (!signal?.aborted) {
+      setAdminCache('flow-library-list', response);
+      setLibrary(response);
+    }
+  }, [adminFetch]);
 
   useEffect(() => {
     if (!csrf) return;
@@ -166,8 +177,8 @@ export default function FlowLibrary() {
     const data = new FormData(form);
     for (const [key, value] of Object.entries(input)) data.set(key, value?.trim() ?? '');
     void mutate(async () => {
-      const result = await json<{ created: boolean }>(await fetch(ENDPOINT, {
-        method: 'POST', headers: { 'x-csrf-token': csrf ?? '' }, body: data,
+      const result = await json<{ created: boolean }>(await adminFetch(ENDPOINT, {
+        method: 'POST', body: data,
       }));
       form.reset();
       setInput({ ...input, title: '' });
@@ -179,9 +190,9 @@ export default function FlowLibrary() {
     event.preventDefault();
     if (!editing) return;
     void mutate(async () => {
-      await json(await fetch(`${ENDPOINT}/${editing.id}`, {
+      await json(await adminFetch(`${ENDPOINT}/${editing.id}`, {
         method: 'PATCH',
-        headers: { 'x-csrf-token': csrf ?? '', 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ ...editing.value, petName: editing.value.petName?.trim() || null, rank: editing.value.rank?.trim() || undefined }),
       }));
       setEditing(null);
@@ -195,8 +206,8 @@ export default function FlowLibrary() {
       const failures: string[] = [];
       for (const asset of rows) {
         try {
-          await json(await fetch(`${ENDPOINT}/${asset.sha256}/sync`, {
-            method: 'POST', headers: { 'x-csrf-token': csrf ?? '' },
+          await json(await adminFetch(`${ENDPOINT}/${asset.sha256}/sync`, {
+            method: 'POST',
           }));
           synced += 1;
           setChecked(old=>{const next=new Set(old);next.delete(asset.sha256);return next});

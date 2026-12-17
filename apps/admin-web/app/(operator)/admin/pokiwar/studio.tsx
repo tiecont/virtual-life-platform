@@ -2,6 +2,10 @@
 import { useCallback, useDeferredValue, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react';
 import Link from 'next/link';
 import { useAdminSession } from '../../../../features/operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../../features/operations/modules/shell/presentation/admin-query-cache';
 import styles from './studio.module.css';
 
 import {
@@ -18,9 +22,12 @@ import {
   type Profile,
 } from './model';
 import { Field, Catalog, Timing, Timeline, JointEditor, Outcome } from './controls';
-async function request(csrf?: string, data?: unknown) {
-  const res = await fetch('/api/admin/pokiwar', {
-    cache: 'no-store',
+async function request(
+  fetcher: (input: string, init?: RequestInit) => Promise<Response>,
+  csrf?: string,
+  data?: unknown,
+) {
+  const res = await fetcher('/api/admin/pokiwar', {
     ...(csrf
       ? {
           method: 'POST',
@@ -51,11 +58,40 @@ function PreviewStatus({ reporter }: { reporter: Ref<(text: string) => void> }) 
   return <span role="status" className={styles.badge}>{text}</span>;
 }
 
+const tierLabels: Record<string, string> = {
+  basic: 'Basic',
+  s: 'S',
+  mega: 'Mega',
+  legendary: 'Legendary',
+  fixed_legendary: 'Boss',
+};
+
+function petTier(pet: { tier?: string; rank?: string }) {
+  return (pet.tier || pet.rank || 'basic').toLowerCase();
+}
+
+function formatTier(tier: string) {
+  return tierLabels[tier] ?? tier.toUpperCase();
+}
+
 export default function Studio({ game }: { game: string }) {
-  const { session, assetMode } = useAdminSession();
-  const [ws, setWs] = useState<Workspace>();
-  const [doc, setDoc] = useState<Body>();
-  const [id, select] = useState(''),
+  const { session, adminFetch, assetMode } = useAdminSession();
+  const [ws, setWs] = useState<Workspace | undefined>(() =>
+    getAdminCache<Workspace>('pokiwar-workspace'),
+  );
+  const [doc, setDoc] = useState<Body | undefined>(
+    () => getAdminCache<Workspace>('pokiwar-workspace')?.body ?? undefined,
+  );
+  const [id, select] = useState(() => {
+      const cached = getAdminCache<Workspace>('pokiwar-workspace')?.body;
+      if (!cached) return '';
+      const requested =
+        typeof window !== 'undefined' ? (new URLSearchParams(window.location.search).get('pet') ?? '') : '';
+      return requested && Object.hasOwn(cached.profiles, requested) ? requested : cached.defaults.player;
+    }),
+    [opponentId, selectOpponent] = useState(
+      () => getAdminCache<Workspace>('pokiwar-workspace')?.body?.defaults.opponent ?? '',
+    ),
     [kind, action] = useState<Strike>('sword_strike');
   const [filter, search] = useState(''),
     query = useDeferredValue(filter).trim().toLowerCase();
@@ -88,22 +124,27 @@ export default function Studio({ game }: { game: string }) {
     last = useRef(0),
     inFlight = useRef(false),
     failed = useRef<Body | undefined>(undefined);
-  const load = useCallback(async () => {
-    const value: Workspace = await request();
+  const dirtyRef = useRef(false);
+  const load = useCallback(async (forceReset = false) => {
+    const value: Workspace = await request(adminFetch);
+    setAdminCache('pokiwar-workspace', value);
     const requested = new URLSearchParams(location.search).get('pet') ?? '';
     setWs(value);
-    if (value.body) {
+    if (value.body && (forceReset || !dirtyRef.current)) {
       setDoc(value.body);
       select(
         (old) =>
           [old, requested].find((key) => Object.hasOwn(value.body!.profiles, key)) ??
           value.body!.defaults.player,
       );
+      selectOpponent((old) =>
+        old && Object.hasOwn(value.body!.profiles, old) ? old : value.body!.defaults.opponent,
+      );
+      past.current = [];
+      future.current = [];
+      compareToLive(false);
     }
-    past.current = [];
-    future.current = [];
-    compareToLive(false);
-  }, []);
+  }, [adminFetch]);
   const started = useRef(false);
   useEffect(() => {
     if (!started.current) {
@@ -116,6 +157,7 @@ export default function Studio({ game }: { game: string }) {
   const profile = model?.profiles[id];
   const board = model?.board;
   const dirty = !!doc && doc !== ws?.body;
+  dirtyRef.current = dirty;
   const undo = (redo = false) => {
     if (!doc || compare || inFlight.current) return;
     const next = (redo ? future : past).current.pop();
@@ -163,6 +205,7 @@ export default function Studio({ game }: { game: string }) {
         {
           type: 'pokiwar-preview',
           id,
+          opponent: opponentId || model.defaults.opponent,
           action: cue,
           profile,
           board,
@@ -174,7 +217,7 @@ export default function Studio({ game }: { game: string }) {
         game,
       );
     },
-    [game, ready, profile, id, model, board, rate, muted, controls, seed],
+    [game, ready, profile, id, opponentId, model, board, rate, muted, controls, seed],
   );
   const latest = useRef(send);
   useLayoutEffect(() => {
@@ -226,7 +269,7 @@ export default function Studio({ game }: { game: string }) {
   }, [game, id, loop]);
   useLayoutEffect(() => {
     if (ready) latest.current('idle');
-  }, [ready, id, board, compare]);
+  }, [ready, id, opponentId, board, compare]);
   useEffect(() => {
     if (!ready || !profile) return;
     controls({ id, idle: profile.idle });
@@ -281,7 +324,7 @@ export default function Studio({ game }: { game: string }) {
     lock(true);
     say('');
     try {
-      const response = await request(session.csrfToken, {
+      const response = await request(adminFetch, session.csrfToken, {
         action: command,
         expected: ws.revision,
         target,
@@ -295,18 +338,20 @@ export default function Studio({ game }: { game: string }) {
           action: command,
           actor: 'Bạn',
         };
-        setWs({
+        const nextWs: Workspace = {
           ...ws,
           revision,
           baseline,
           body: doc,
           history: [current, ...(ws.history ?? [])].slice(0, 40),
-        });
+        };
+        setAdminCache('pokiwar-workspace', nextWs);
+        setWs(nextWs);
         last.current = 0;
         say(automatic ? 'Đã tự lưu v' + revision : 'Đã lưu nháp');
       } else {
         connect(false);
-        await load();
+        await load(true);
         say('Đã cập nhật bản đang chạy');
       }
     } catch (e) {
@@ -337,19 +382,26 @@ export default function Studio({ game }: { game: string }) {
       pets
         ?.filter(
           (p) =>
-            (p.name + ' ' + p.id + ' ' + p.element).toLowerCase().includes(query) &&
+            (p.name + ' ' + p.id + ' ' + p.element + ' ' + petTier(p) + ' ' + formatTier(petTier(p)))
+              .toLowerCase()
+              .includes(query) &&
             (!element || p.element === element) &&
-            (!rank || p.rank === rank) &&
+            (!rank || petTier(p) === rank) &&
             (!view || (view === 'live') === art.has(p.id)),
         )
         .sort((a, b) => Number(art.has(b.id)) - Number(art.has(a.id))) ?? [],
     [pets, query, element, rank, view, art],
+  );
+  const tiers = useMemo(
+    () => Array.from(new Set(pets?.map((p) => petTier(p)) ?? [])),
+    [pets],
   );
   const badge = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
   const petButtons = useMemo(
     () =>
       list.map((p) => {
         const image = art.get(p.id)?.portrait;
+        const tier = petTier(p);
         return (
           <button
             key={p.id}
@@ -382,8 +434,8 @@ export default function Studio({ game }: { game: string }) {
             <span>
               <strong>{p.name}</strong>
               <small>
-                {badge(p.element)} · {p.rank}
-                {p.form ? ' / ' + p.form : ''}
+                {badge(p.element)} · {formatTier(tier)}
+                {p.form ? ' · Dạng ' + p.form : ''}
               </small>
             </span>
             {art.has(p.id) && <i title="Có gói R2" />}
@@ -411,7 +463,7 @@ export default function Studio({ game }: { game: string }) {
             if (!session || !source || inFlight.current || compare) return;
             if (source.size > 1024 * 1024) throw Error('Tệp quá lớn');
             const parsed = JSON.parse(await source.text());
-            const checked = await request(session.csrfToken, {
+            const checked = await request(adminFetch, session.csrfToken, {
               action: 'draft',
               body: parsed,
               expected: ws.revision,
@@ -437,8 +489,10 @@ export default function Studio({ game }: { game: string }) {
       </section>
     );
   const pet = pets.find((p) => p.id === id)!;
-  const card = model.catalog.cards_file.cards.find((c) => c.owner_pet_id === id);
   const loadout = model.catalog.loadouts_file.loadouts.find((l) => l.pet_id === id);
+  const card = model.catalog.cards_file.cards.find(
+    (c) => (loadout?.ultimate_card_id && c.id === loadout.ultimate_card_id) || c.owner_pet_id === id,
+  );
   const rage = model.catalog.skills_file.rage_skills.find((r) => r.id === loadout?.rage_skill_id);
   const clip =
     (kind === 'card_cast' ? card : kind === 'rage_skill' ? rage : undefined)?.effect.type === 'guard_buff'
@@ -543,9 +597,11 @@ export default function Studio({ game }: { game: string }) {
               ))}
             </select>
             <select aria-label="Hạng" value={rank} onChange={(e) => byRank(e.target.value)}>
-              <option value="">Hạng</option>
-              {Array.from(new Set(pets.map((p) => p.rank))).map((v) => (
-                <option key={v}>{v}</option>
+              <option value="">Bậc</option>
+              {tiers.map((v) => (
+                <option key={v} value={v}>
+                  {formatTier(v)}
+                </option>
               ))}
             </select>
           </div>
@@ -561,11 +617,30 @@ export default function Studio({ game }: { game: string }) {
         </aside>
         <div className={styles.editor}>
           <div className={styles.line}>
-            <h3>{pet.name}</h3>
-            <small>
-              Mục tiêu cố định ·{' '}
-              {ws.body?.catalog.pets_file.pets.find((p) => p.id === ws.body?.defaults.opponent)?.name}
-            </small>
+            <div className={styles.stageTitle}>
+              <h3>{pet.name}</h3>
+              <span className={styles.tierPill} data-tier={petTier(pet)}>
+                {formatTier(petTier(pet))} · {badge(pet.element)}
+              </span>
+            </div>
+            <label className={styles.targetPick}>
+              <span>Mục tiêu</span>
+              <select
+                aria-label="Chọn Pet mục tiêu"
+                disabled={playing}
+                value={opponentId || model.defaults.opponent}
+                onChange={(e) => {
+                  selectOpponent(e.target.value);
+                  repeat(false);
+                }}
+              >
+                {pets.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name} ({formatTier(petTier(p))})
+                  </option>
+                ))}
+              </select>
+            </label>
             <button aria-label="Tập trung" aria-pressed={focus} onClick={() => expand(!focus)}>
               {focus ? 'Thu gọn' : '⛶'}
             </button>

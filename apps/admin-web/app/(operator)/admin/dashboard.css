@@ -71,16 +71,18 @@
   gap: 10px;
 }
 .summary-main nav {
-  margin: 20px 0;
+  margin: 16px 0;
+  gap: 8px;
 }
 .summary-main nav a {
   background: var(--lf-canvas);
   border-radius: 26px;
-  padding: 11px 4px;
+  padding: 10px 6px;
   flex: 1;
   text-align: center;
   font-weight: 550;
-  font-size: 13px;
+  font-size: 12px;
+  white-space: nowrap;
 }
 .summary-main nav a:first-child {
   background: var(--lf-ink);
@@ -378,6 +380,77 @@
 }
 .pet-table .missing:before {
   background: var(--rose);
+}
+.pet-table .tier-badge,
+.pet-table .element-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  background: var(--lf-canvas);
+  color: var(--lf-ink);
+  border: 1px solid var(--lf-border);
+}
+.pet-table .tier-badge[data-tier='s'] {
+  background: color-mix(in srgb, #f59e0b 18%, var(--lf-surface));
+  color: #b45309;
+  border-color: color-mix(in srgb, #f59e0b 45%, transparent);
+}
+.pet-table .tier-badge[data-tier='mega'],
+.pet-table .tier-badge[data-tier='fixed_legendary'] {
+  background: color-mix(in srgb, #8b5cf6 20%, var(--lf-surface));
+  color: #6d28d9;
+  border-color: color-mix(in srgb, #8b5cf6 48%, transparent);
+}
+.pet-table .element-pill[data-element='metal'] {
+  background: color-mix(in srgb, #38bdf8 16%, var(--lf-surface));
+  color: #0369a1;
+  border-color: color-mix(in srgb, #38bdf8 42%, transparent);
+}
+.pet-table .element-pill[data-element='wood'] {
+  background: color-mix(in srgb, #22c55e 16%, var(--lf-surface));
+  color: #15803d;
+  border-color: color-mix(in srgb, #22c55e 42%, transparent);
+}
+.pet-table .element-pill[data-element='water'] {
+  background: color-mix(in srgb, #06b6d4 16%, var(--lf-surface));
+  color: #0e7490;
+  border-color: color-mix(in srgb, #06b6d4 42%, transparent);
+}
+.pet-table .element-pill[data-element='fire'] {
+  background: color-mix(in srgb, #ef4444 16%, var(--lf-surface));
+  color: #b91c1c;
+  border-color: color-mix(in srgb, #ef4444 42%, transparent);
+}
+.pet-table .element-pill[data-element='earth'] {
+  background: color-mix(in srgb, #d97706 16%, var(--lf-surface));
+  color: #92400e;
+  border-color: color-mix(in srgb, #d97706 42%, transparent);
+}
+[data-theme='dark'] .pet-table .tier-badge[data-tier='s'] {
+  color: #fcd34d;
+}
+[data-theme='dark'] .pet-table .tier-badge[data-tier='mega'],
+[data-theme='dark'] .pet-table .tier-badge[data-tier='fixed_legendary'] {
+  color: #c4b5fd;
+}
+[data-theme='dark'] .pet-table .element-pill[data-element='metal'] {
+  color: #7dd3fc;
+}
+[data-theme='dark'] .pet-table .element-pill[data-element='wood'] {
+  color: #86efac;
+}
+[data-theme='dark'] .pet-table .element-pill[data-element='water'] {
+  color: #67e8f9;
+}
+[data-theme='dark'] .pet-table .element-pill[data-element='fire'] {
+  color: #fca5a5;
+}
+[data-theme='dark'] .pet-table .element-pill[data-element='earth'] {
+  color: #fdba74;
 }
 .dashboard-metrics {
   margin-top: 20px;

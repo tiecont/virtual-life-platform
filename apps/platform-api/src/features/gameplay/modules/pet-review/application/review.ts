@@ -44,8 +44,7 @@ export async function currentImages(tx: Tx, cmd: Command, lock = false) {
     )
   )
     conflict();
-  if (rows[0].batch.endsWith('-cu') || (rows.length === 3 && rows.some((r) => r.status === 'revise')))
-    conflict();
+  if (rows[0].batch.endsWith('-cu')) conflict();
   return rows;
 }
 export async function decide(tx: Tx, actor: string, cmd: Command, keys: Map<string, string>) {

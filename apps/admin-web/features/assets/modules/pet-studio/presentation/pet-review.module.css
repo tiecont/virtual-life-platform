@@ -115,26 +115,171 @@
   font-weight: 650;
   font-size: 12px;
 }
-.card .pending {
+.card .pending,
+.lightboxTools .pending {
   color: #814807;
   background: #fff1cf;
 }
-.card .approved {
+.card .approved,
+.lightboxTools .approved {
   color: #165c42;
   background: #d5f4e6;
 }
-.card .revise {
+.card .revise,
+.lightboxTools .revise {
   color: #932c34;
   background: #ffe4e5;
 }
 .image {
   margin: 12px 0;
+  padding: 0;
+  width: 100%;
+  border: 1px solid var(--lf-border);
   display: grid;
   place-items: center;
   background: var(--lf-canvas);
   border-radius: 15px;
   overflow: hidden;
   cursor: zoom-in;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.kpiCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--lf-surface);
+  border: 1px solid var(--lf-border);
+  text-align: left;
+}
+.kpiCard span {
+  font-size: 12px;
+  color: var(--lf-muted);
+}
+.kpiCard strong {
+  font-size: 22px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.kpiCard[data-tone='approved'] strong {
+  color: #16bb80;
+}
+.kpiCard[data-tone='pending'] strong {
+  color: #f59e0b;
+}
+.kpiCard[data-tone='revise'] strong {
+  color: #f43f5e;
+}
+.lightbox {
+  margin: auto;
+  padding: 0;
+  width: min(980px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid var(--lf-border);
+  border-radius: 20px;
+  background: var(--lf-surface);
+  color: var(--lf-ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.lightbox::backdrop {
+  background: rgba(9, 12, 22, 0.78);
+  backdrop-filter: blur(4px);
+}
+.lightboxInner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+}
+.lightboxHeader,
+.lightboxFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
+.lightboxHeader {
+  border-bottom: 1px solid var(--lf-border);
+}
+.lightboxHeader p {
+  font-size: 12px;
+  color: var(--lf-muted);
+  margin-top: 2px;
+}
+.lightboxTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lightboxTools span {
+  border-radius: 30px;
+  padding: 4px 10px;
+  font-weight: 650;
+  font-size: 12px;
+}
+.originalLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lf-jade);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--lf-border);
+}
+.originalLink:hover {
+  border-color: var(--lf-jade);
+}
+.lightboxStage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, #23273d, #111320);
+  padding: 16px 56px;
+  min-height: 360px;
+  flex: 1 1 auto;
+  overflow: auto;
+}
+.lightboxStage img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 240px);
+  object-fit: contain;
+  border-radius: 12px;
+}
+.lightboxNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 56px;
+  font-size: 28px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+.lightboxNav:first-of-type {
+  left: 10px;
+}
+.lightboxNav:last-of-type {
+  right: 10px;
+}
+.lightboxFooter {
+  border-top: 1px solid var(--lf-border);
+}
+@container (max-width:640px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .image img {
   display: block;

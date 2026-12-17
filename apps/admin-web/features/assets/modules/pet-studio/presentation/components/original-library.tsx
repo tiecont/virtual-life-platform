@@ -1,6 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useAdminSession } from '../../../../../operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../../../operations/modules/shell/presentation/admin-query-cache';
 import type { OriginalPetImage, OriginalPetLibrary } from '../../../../../../server/original-pet-library';
 import styles from './original-library.module.css';
 
@@ -34,7 +39,10 @@ function OriginalImage({ image, name, stage }: { image: OriginalPetImage; name: 
 }
 
 export default function OriginalLibrary() {
-  const [catalog, setCatalog] = useState<OriginalPetLibrary>();
+  const { adminFetch, setNotice } = useAdminSession();
+  const [catalog, setCatalog] = useState<OriginalPetLibrary | undefined>(() =>
+    getAdminCache<OriginalPetLibrary>('pet-original-library'),
+  );
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
   const [rank, setRank] = useState('');
@@ -43,20 +51,24 @@ export default function OriginalLibrary() {
   const [page, setPage] = useState(1);
 
   useEffect(() => {
+    setNotice('');
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch(endpoint, { signal: controller.signal, cache: 'no-store' });
+        const response = await adminFetch(endpoint, { signal: controller.signal, cache: 'no-store' });
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.message || 'Không tải được thư viện Original.');
+        setAdminCache('pet-original-library', payload as OriginalPetLibrary);
         setCatalog(payload);
       } catch (error) {
-        if (!controller.signal.aborted) setError(error instanceof Error ? error.message : 'Không tải được thư viện Original.');
+        if (!controller.signal.aborted && !getAdminCache<OriginalPetLibrary>('pet-original-library')) {
+          setError(error instanceof Error ? error.message : 'Không tải được thư viện Original.');
+        }
       }
     }
     void load();
     return () => controller.abort();
-  }, []);
+  }, [adminFetch, setNotice]);
 
   if (error) return <section className="aetheria-card" role="alert">{error}</section>;
   if (!catalog) return <section className="aetheria-card" role="status">Đang tải thư viện Original…</section>;

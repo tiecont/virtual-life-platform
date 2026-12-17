@@ -24,20 +24,24 @@ export default function PetStudio({
   mode: AdminAssetMode;
   initialPetKey?: string;
 }) {
-  const { setNotice } = useAdminSession();
+  const { adminFetch, setNotice } = useAdminSession();
   const [catalogPets,setCatalogPets]=useState<PokiwarStudioPet[]>([]);
   useEffect(()=>{
     if(mode!=='local')return;
     const controller=new AbortController();
     // Skip requests cancelled by a remount before the workspace settles.
-    const timer = window.setTimeout(()=>void fetch('/api/admin/pokiwar',{signal:controller.signal,cache:'no-store'}).then(async response=>{
+    const timer = window.setTimeout(()=>void adminFetch('/api/admin/pokiwar',{signal:controller.signal}).then(async response=>{
       if(!response.ok)throw Error('Catalog unavailable');
       const {body}=await response.json();
-      const {pets_file,cards_file}=body.catalog;
-      setCatalogPets(pets_file.pets.map((pet:PokiwarStudioPet)=>({...pet,ultimate:cards_file.cards.find((c:NonNullable<PokiwarStudioPet['ultimate']>)=>c.owner_pet_id===pet.id)})));
+      const {pets_file,cards_file,loadouts_file}=body.catalog;
+      const loadouts = (loadouts_file?.loadouts ?? []) as Array<{ pet_id: string; ultimate_card_id?: string | null }>;
+      setCatalogPets(pets_file.pets.map((pet:PokiwarStudioPet)=>{
+        const loadout = loadouts.find((l) => l.pet_id === pet.id);
+        return {...pet,ultimate:cards_file.cards.find((c:NonNullable<PokiwarStudioPet['ultimate']>)=>c.id===loadout?.ultimate_card_id || c.owner_pet_id===pet.id)};
+      }));
     }).catch(()=>{if(!controller.signal.aborted)setNotice('Không tải được catalog từ PostgreSQL.')}),0);
     return ()=>{clearTimeout(timer);controller.abort()};
-  },[mode,setNotice]);
+  },[adminFetch,mode,setNotice]);
   const [activeTab, setActiveTab] = useState<StudioTab>('concept');
 
   const audioIntake = useAudioIntakePreview();

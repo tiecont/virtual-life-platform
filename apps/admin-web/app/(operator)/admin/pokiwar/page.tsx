@@ -5,7 +5,7 @@ export default function Page() {
     <Studio
       game={
         process.env.POKIWAR_GAME_ORIGIN ||
-        (process.env.NODE_ENV === 'development' ? 'http://127.0.0.1:5179' : '')
+        (process.env.NODE_ENV === 'development' ? 'http://127.0.0.1:5178' : '')
       }
     />
   );

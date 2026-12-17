@@ -32,8 +32,16 @@ type Audit = {
 };
 
 export default function OperatorConsole({ children }: { children: ReactNode }) {
-  const { session, operationsTab, setNotice, authenticate, revoke, request, refreshSession } =
-    useAdminSession();
+  const {
+    session,
+    operationsTab,
+    setNotice,
+    authenticate,
+    revoke,
+    request,
+    refreshSession,
+    rotateSessionNow,
+  } = useAdminSession();
 
   const [busy, setBusy] = useState(false);
   const [metric, setMetric] = useState<Metric | null>(null);
@@ -277,9 +285,21 @@ export default function OperatorConsole({ children }: { children: ReactNode }) {
             Revoke all sessions
           </button>
           <p className="small muted">
-            Current session ends by {new Date(session.expiresAt).toLocaleTimeString()}. Inactivity also
-            expires it.
+            Access token đến {new Date(session.expiresAt).toLocaleString('vi-VN')}.
+            {session.refreshExpiresAt
+              ? ` Tự động làm mới (Refresh) đến ${new Date(session.refreshExpiresAt).toLocaleDateString('vi-VN')}.`
+              : ' Phiên cũ tự hết hạn khi không hoạt động.'}
           </p>
+          {session.refreshExpiresAt && (
+            <button
+              type="button"
+              className="aetheria-button secondary"
+              disabled={busy}
+              onClick={() => void rotateSessionNow()}
+            >
+              Gia hạn Access Token ngay
+            </button>
+          )}
         </section>
       </div>
     </>

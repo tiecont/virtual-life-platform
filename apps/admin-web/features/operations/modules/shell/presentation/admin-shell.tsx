@@ -35,9 +35,23 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
     setNotice,
     operationsTab,
     setOperationsTab,
+    stepUpOpen,
+    setStepUpOpen,
     authenticate,
     revoke,
+    rotateSessionNow,
   } = useAdminSession();
+
+  const stepUpDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    setNotice('');
+  }, [pathname, setNotice]);
+  useEffect(() => {
+    const el = stepUpDialog.current;
+    if (!el) return;
+    if (stepUpOpen && !el.open) el.showModal();
+    if (!stepUpOpen && el.open) el.close();
+  }, [stepUpOpen]);
 
   const [color, choose] = useState<Color>('Iris');
   const [dark, setDark] = useState(false);
@@ -84,6 +98,8 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
   }, []);
   const matches = (label: string) => label.toLowerCase().includes(term.trim().toLowerCase());
   const [mobileNavCollapsed, setMobileNavCollapsed] = useState(true);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const prefetchedRef = useRef<Set<string>>(new Set());
 
   const isConsoleHome = pathname === '/admin';
   const workspaces =
@@ -93,22 +109,73 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
   const currentWorkspace = workspaces
     .filter((item) => pathname === item.href || pathname.startsWith(item.href + '/'))
     .at(-1);
+  const activeHref = pendingHref ?? currentWorkspace?.href;
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!pendingHref) return;
+    const timer = window.setTimeout(() => setPendingHref(null), 10_000);
+    return () => window.clearTimeout(timer);
+  }, [pendingHref]);
+
+  useEffect(() => {
+    if (!session) {
+      prefetchedRef.current.clear();
+      return;
+    }
+    const routes =
+      assetMode === 'local'
+        ? [...WORKSPACE_LINKS.map((item) => item.href), '/admin/assets/flow-library']
+        : WORKSPACE_LINKS.map((item) => item.href);
+    const timer = window.setTimeout(() => {
+      for (const href of routes) {
+        if (href !== pathname && !prefetchedRef.current.has(href)) {
+          prefetchedRef.current.add(href);
+          router.prefetch(href);
+        }
+      }
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [assetMode, pathname, router, session]);
+
   function warmRoute(href: string) {
-    if (session && href !== pathname) router.prefetch(href);
+    if (session && href !== pathname) {
+      prefetchedRef.current.add(href);
+      router.prefetch(href);
+    }
   }
   function handleSelectOperationTab(tabId: OperationsTabId): void {
     setMobileNavCollapsed(true);
     setOperationsTab(tabId);
     setNotice('');
     if (!isConsoleHome) {
+      setPendingHref('/admin');
       router.push('/admin');
     }
   }
 
   return (
     <div className="admin-frame" data-tone={color} data-dark={dark}>
+      <div
+        className="portal-nav-progress"
+        data-active={Boolean(pendingHref && pendingHref !== pathname)}
+        aria-hidden="true"
+      />
       <header className="portal-header">
-        <Link className="portal-brand capsule" href="/admin" onClick={() => setOperationsTab('overview')}>
+        <Link
+          className="portal-brand capsule"
+          href="/admin"
+          onPointerEnter={() => warmRoute('/admin')}
+          onClick={(e) => {
+            if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && pathname !== '/admin') {
+              setPendingHref('/admin');
+            }
+            setOperationsTab('overview');
+          }}
+        >
           <span>
             <CrestIcon className="nav-icon" />
           </span>
@@ -135,12 +202,23 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
               key={item.href}
               href={item.href}
               onFocus={() => warmRoute(item.href)}
-              onClick={() => {
+              onPointerEnter={() => warmRoute(item.href)}
+              onClick={(e) => {
                 setMobileNavCollapsed(true);
                 if (item.href === '/admin') setOperationsTab('overview');
+                if (
+                  !e.metaKey &&
+                  !e.ctrlKey &&
+                  !e.shiftKey &&
+                  !e.altKey &&
+                  e.button === 0 &&
+                  item.href !== pathname
+                ) {
+                  setPendingHref(item.href);
+                }
               }}
               title={item.sub}
-              aria-current={currentWorkspace?.href === item.href ? 'page' : undefined}
+              aria-current={activeHref === item.href ? 'page' : undefined}
             >
               {item.label}
             </Link>
@@ -176,16 +254,65 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
           className="portal-account capsule"
           data-production={assetMode === 'production'}
           disabled={!session}
-          onClick={() => handleSelectOperationTab('security')}
-          title="Cài đặt phiên"
+          popoverTarget={session ? 'portal-session-menu' : undefined}
+          title={
+            session?.refreshExpiresAt
+              ? `Phiên tự động làm mới · Access đến ${new Date(session.expiresAt).toLocaleString('vi-VN')}`
+              : 'Cài đặt phiên'
+          }
         >
           <DockIcon name="security" />
           <span>
             {session ? 'Operator' : 'Private'}
-            <small>{assetMode === 'production' ? 'PRODUCTION' : 'Local Studio'}</small>
+            <small>
+              {assetMode === 'production'
+                ? 'PRODUCTION'
+                : session?.refreshExpiresAt
+                  ? 'Local · Auto 24h/30d'
+                  : 'Local Studio'}
+            </small>
           </span>
           <DockIcon name="down" />
         </button>
+        {session && (
+          <aside id="portal-session-menu" popover="auto" className="portal-popup">
+            <strong>Phiên quản trị đang hoạt động</strong>
+            <p>
+              Access đến:{' '}
+              {new Date(session.expiresAt).toLocaleString('vi-VN', {
+                day: '2-digit',
+                month: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </p>
+            {session.refreshExpiresAt && (
+              <p>
+                Tự gia hạn đến:{' '}
+                {new Date(session.refreshExpiresAt).toLocaleDateString('vi-VN')}
+              </p>
+            )}
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                document.getElementById('portal-session-menu')?.hidePopover();
+                void rotateSessionNow();
+              }}
+            >
+              Gia hạn token ngay
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                document.getElementById('portal-session-menu')?.hidePopover();
+                handleSelectOperationTab('security');
+              }}
+            >
+              Cài đặt bảo mật phiên
+            </button>
+          </aside>
+        )}
       </header>
       <aside className="portal-rail" aria-label="Admin Navigation">
         <div className="capsule">
@@ -288,6 +415,7 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
                     palette.current?.close();
                     if (item.href === '/admin') setOperationsTab('overview');
                     setMobileNavCollapsed(true);
+                    if (item.href !== pathname) setPendingHref(item.href);
                     router.push(item.href);
                   }}
                 >
@@ -308,6 +436,58 @@ function AdminShellFrame({ children }: { children: ReactNode }) {
               </button>
             ))}
             <p>↑ ↓ Di chuyển&#x3000; Enter Mở&#x3000; Esc Đóng</p>
+          </dialog>
+        )}
+        {session && (
+          <dialog
+            ref={stepUpDialog}
+            aria-label="Xác thực bảo mật nâng cao"
+            className="command-palette"
+            onClose={() => setStepUpOpen(false)}
+          >
+            <strong>Xác thực bảo mật nâng cao</strong>
+            <p className="muted">
+              Thao tác bảo mật nhạy cảm yêu cầu nhập lại mật khẩu và mã 2FA. Dữ liệu đang làm việc của bạn vẫn được giữ nguyên.
+            </p>
+            <form method="post" action="/api/admin/step-up" onSubmit={(e) => void authenticate(e, true)}>
+              <label>
+                Password
+                <input
+                  className="aetheria-field"
+                  name="password"
+                  type="password"
+                  autoComplete="current-password"
+                  minLength={16}
+                  maxLength={128}
+                  required
+                />
+              </label>
+              <label>
+                Authenticator code
+                <input
+                  className="aetheria-field"
+                  name="code"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  minLength={6}
+                  maxLength={6}
+                  autoComplete="one-time-code"
+                  required
+                />
+              </label>
+              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
+                <button className="aetheria-button" disabled={busy}>
+                  {busy ? 'Đang xác thực…' : 'Xác thực'}
+                </button>
+                <button
+                  type="button"
+                  className="aetheria-button secondary"
+                  onClick={() => setStepUpOpen(false)}
+                >
+                  Đóng
+                </button>
+              </div>
+            </form>
           </dialog>
         )}
         <div className="notice" hidden={!checking && !notice} role="status" aria-live="polite">

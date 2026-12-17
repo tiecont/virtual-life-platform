@@ -22,7 +22,7 @@ export type Pet = {
   name: string;
   tier: string;
   element: string;
-  rank: string;
+  rank?: string;
   form: number | null;
   rig_archetype: string;
   evolves_from: string | null;
@@ -31,9 +31,11 @@ export type Body = {
   catalog: {
     pets_file: { pets: Pet[] };
     cards_file: {
-      cards: { id: string; owner_pet_id: string; description: string; effect: { type: string } }[];
+      cards: { id: string; owner_pet_id?: string; description: string; effect: { type: string } }[];
     };
-    loadouts_file: { loadouts: { pet_id: string; rage_skill_id: string; passive_id: string }[] };
+    loadouts_file: {
+      loadouts: { pet_id: string; rage_skill_id: string; passive_id: string; ultimate_card_id?: string | null }[];
+    };
     skills_file: { rage_skills: { id: string; effect: { type: string } }[]; passives: { id: string }[] };
     progression_file: Record<string, unknown>;
     campaigns_file: Record<string, unknown>;

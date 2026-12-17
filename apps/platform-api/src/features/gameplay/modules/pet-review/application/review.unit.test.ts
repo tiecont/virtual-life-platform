@@ -24,10 +24,10 @@ describe('Pet review', () => {
       expect(reviewCommand.safeParse(request).success).toBe(false);
     }
   });
-  it('rejects stale, mixed, archived, missing and revision-requested families before writes', async () => {
+  it('rejects stale, mixed, archived and missing families before writes', async () => {
     for (const rows of [
       images.slice(1),
-      ...[{ revision: 1 }, { pet: '9999' }, { batch: 'other' }, { status: 'revise' }].map((change) => [
+      ...[{ revision: 1 }, { pet: '9999' }, { batch: 'other' }].map((change) => [
         { ...images[0], ...change },
         ...images.slice(1),
       ]),
@@ -37,6 +37,13 @@ describe('Pet review', () => {
       await expect(currentImages({ query }, cmd)).rejects.toMatchObject({ status: 409 });
       expect(query).toHaveBeenCalledOnce();
     }
+  });
+  it('allows batch-approving an active 3-form family even when a form was previously marked revise', async () => {
+    const withRevise = [{ ...images[0], status: 'revise', note: 'Chỉnh màu mắt' }, ...images.slice(1)];
+    const query = vi.fn().mockResolvedValueOnce({ rows: withRevise }).mockResolvedValue({ rowCount: 1 });
+    const keys = new Map(withRevise.map((r) => [r.sha256, reviewKey(r, 'approved', 'png')]));
+    await expect(decide({ query }, 'actor', cmd, keys)).resolves.toEqual({ saved: 3 });
+    expect(query).toHaveBeenCalledTimes(4);
   });
   it('locks all three and records each actor, revision and immutable path', async () => {
     const query = vi.fn().mockResolvedValueOnce({ rows: images }).mockResolvedValue({ rowCount: 1 });

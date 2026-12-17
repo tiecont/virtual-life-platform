@@ -173,7 +173,7 @@ export function Catalog({
         ) : null,
       )}
       {c.cards_file.cards
-        .filter((card) => card.owner_pet_id === pet.id)
+        .filter((card) => (loadout?.ultimate_card_id && card.id === loadout.ultimate_card_id) || card.owner_pet_id === pet.id)
         .map((card) => (
           <Tree
             key={card.id}

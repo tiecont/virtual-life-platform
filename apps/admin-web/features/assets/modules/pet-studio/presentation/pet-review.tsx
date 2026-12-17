@@ -1,7 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAdminSession } from '../../../../operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../../operations/modules/shell/presentation/admin-query-cache';
 import styles from './pet-review.module.css';
 
 const api = '/api/admin/pet-review';
@@ -32,7 +36,13 @@ const size = (r: ImageRow) =>
 const groupId = (r: ImageRow) => r.batch + '/' + r.pet;
 const pageSize = 6;
 
-function History({ row }: { row: ImageRow }) {
+function History({
+  row,
+  adminFetch,
+}: {
+  row: ImageRow;
+  adminFetch: (input: string, init?: RequestInit) => Promise<Response>;
+}) {
   const [history, setHistory] = useState<HistoryItem[]>();
   const [failed, setFailed] = useState(false);
   return (
@@ -41,7 +51,7 @@ function History({ row }: { row: ImageRow }) {
       onToggle={async (e) => {
         if (!e.currentTarget.open || history) return;
         try {
-          const response = await fetch(api + '/' + row.sha256 + '/history');
+          const response = await adminFetch(api + '/' + row.sha256 + '/history');
           if (!response.ok) throw Error();
           setHistory((await response.json()).history);
         } catch {
@@ -68,52 +78,125 @@ function History({ row }: { row: ImageRow }) {
 }
 
 export default function PetReview() {
-  const { session } = useAdminSession();
-  const [rows, setRows] = useState<ImageRow[]>([]);
+  const { session, adminFetch, authenticate, busy, refreshSession, setNotice: setShellNotice } =
+    useAdminSession();
+  const [verify, setVerify] = useState(false);
+  const [rows, setRows] = useState<ImageRow[]>(
+    () => getAdminCache<ImageRow[]>('pet-review-rows') ?? [],
+  );
   const [batch, setBatch] = useState('');
+  const [rankFilter, setRankFilter] = useState('');
   const [status, setStatus] = useState<Status | ''>('pending');
   const [term, setTerm] = useState('');
   const [page, setPage] = useState(0);
   const [saving, setSaving] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(
+    () => getAdminCache<ImageRow[]>('pet-review-rows') === undefined,
+  );
   const [notice, setNotice] = useState('');
   const [problem, setProblem] = useState('');
   const [edit, setEdit] = useState<ImageRow | null>(null);
   const [note, setNote] = useState('');
   const [small, setSmall] = useState(false);
+  const [lightbox, setLightbox] = useState<{ group: string; form: number } | null>(null);
+  const lightboxRef = useRef<HTMLDialogElement>(null);
   async function load(signal?: AbortSignal) {
     setProblem('');
+    if (!getAdminCache<ImageRow[]>('pet-review-rows')) setLoading(true);
     try {
-      const response = await fetch(api, { cache: 'no-store', signal });
+      const response = await adminFetch(api, { signal });
+      if (response.status === 403) {
+        if (!signal?.aborted) setVerify(true);
+        return;
+      }
       if (!response.ok) throw Error();
       const body = await response.json();
       if (!Array.isArray(body.rows)) throw Error();
       if (!signal?.aborted) {
+        setAdminCache('pet-review-rows', body.rows as ImageRow[]);
         setRows(body.rows);
-        setEdit(null);
+        setVerify(false);
+        setEdit((previous) =>
+          previous &&
+          body.rows.some((r: ImageRow) => r.sha256 === previous.sha256 && r.revision === previous.revision)
+            ? previous
+            : null,
+        );
       }
     } catch {
-      if (!signal?.aborted)
+      if (!signal?.aborted && !getAdminCache<ImageRow[]>('pet-review-rows'))
         setProblem('Không tải được thư viện từ máy chủ. Kiểm tra phiên đăng nhập và thử lại.');
     } finally {
       if (!signal?.aborted) setLoading(false);
     }
   }
   useEffect(() => {
+    setShellNotice('');
     const controller = new AbortController();
     void load(controller.signal);
     return () => controller.abort();
-  }, []);
+  }, [session?.expiresAt, session?.stepUpUntil, setShellNotice]);
   const batches = useMemo(() => [...new Set(rows.map((r) => r.batch))].sort().reverse(), [rows]);
+  const ranks = useMemo(() => [...new Set(rows.map((r) => r.rank).filter(Boolean))].sort(), [rows]);
+  const totals = useMemo(() => {
+    let approved = 0;
+    let pending = 0;
+    let revise = 0;
+    for (const r of rows) {
+      if (r.status === 'approved') approved++;
+      else if (r.status === 'revise') revise++;
+      else pending++;
+    }
+    return { total: rows.length, approved, pending, revise };
+  }, [rows]);
   const scope = useMemo(
     () =>
       rows.filter(
         (r) =>
           (!batch || r.batch === batch) &&
+          (!rankFilter || r.rank === rankFilter) &&
           (r.pet + ' ' + r.title + ' ' + r.rank).toLowerCase().includes(term.trim().toLowerCase()),
       ),
-    [rows, term, batch],
+    [rows, term, batch, rankFilter],
   );
+  const familyMap = useMemo(() => {
+    const map = new Map<string, ImageRow[]>();
+    for (const r of rows) {
+      const k = groupId(r);
+      if (!map.has(k)) map.set(k, []);
+      map.get(k)!.push(r);
+    }
+    for (const list of map.values()) list.sort((a, b) => a.form - b.form);
+    return map;
+  }, [rows]);
+  const lightboxFamily = lightbox ? (familyMap.get(lightbox.group) ?? []) : [];
+  const lightboxRow = lightbox
+    ? (lightboxFamily.find((r) => r.form === lightbox.form) ?? lightboxFamily[0] ?? null)
+    : null;
+  useEffect(() => {
+    const dialog = lightboxRef.current;
+    if (!dialog) return;
+    if (lightboxRow) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [lightboxRow]);
+  useEffect(() => {
+    if (!lightboxRow || !lightboxFamily.length) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const idx = lightboxFamily.findIndex((r) => r.form === lightboxRow.form);
+        if (idx < 0) return;
+        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + lightboxFamily.length) % lightboxFamily.length;
+        setLightbox({ group: groupId(lightboxRow), form: lightboxFamily[nextIdx].form });
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxRow, lightboxFamily]);
   const groups = useMemo(() => {
     const map = new Map<string, ImageRow[]>();
     for (const r of scope) {
@@ -138,15 +221,16 @@ export default function PetReview() {
     setNotice('Đang xác minh ảnh trên R2…');
     setProblem('');
     try {
-      const response = await fetch(api, {
+      const response = await adminFetch(api, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-csrf-token': session.csrfToken },
+        headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           items: items.map(({ sha256, revision }) => ({ sha256, revision })),
           status: next,
           note: memo,
         }),
       });
+      if (response.status === 403) setVerify(true);
       if (!response.ok)
         throw Error(
           response.status === 409
@@ -162,6 +246,7 @@ export default function PetReview() {
           ' · ' +
           labels[next],
       );
+      setEdit(null);
       await load();
     } catch (e) {
       setNotice('');
@@ -185,17 +270,107 @@ export default function PetReview() {
       </div>
     );
   }
+  if (verify)
+    return (
+      <section className={styles.review}>
+        <h1>Duyệt Pet</h1>
+        <div className={styles.family}>
+          <h2>Xác thực lại để xem thư viện</h2>
+          <p>Phiên quản trị cần xác thực lại để tiếp tục duyệt ảnh. Sau khi xác thực, thư viện sẽ tự tải lại.</p>
+          {problem && <p role="alert">{problem}</p>}
+          <form
+            className={styles.filters}
+            method="post"
+            action="/api/admin/step-up"
+            onSubmit={(event) => void authenticate(event, true)}
+          >
+            <label>
+              Mật khẩu{' '}
+              <input
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                required
+                minLength={16}
+                maxLength={128}
+              />
+            </label>
+            <label>
+              Mã xác thực{' '}
+              <input
+                name="code"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                placeholder="6 chữ số"
+                pattern="[0-9]{6}"
+                required
+                maxLength={6}
+              />
+            </label>
+            <button className={styles.primary} disabled={busy || loading}>
+              {busy ? 'Đang xác thực…' : 'Xác thực và tải ảnh'}
+            </button>
+          </form>
+          <button
+            type="button"
+            disabled={busy || loading}
+            onClick={async () => {
+              try {
+                const current = await refreshSession();
+                if (current?.stepUpUntil === session?.stepUpUntil) await load();
+              } catch {
+                setProblem('Không thể kiểm tra phiên. Vui lòng đăng nhập lại.');
+              }
+            }}
+          >
+            Đã xác thực ở tab khác · Tải lại
+          </button>
+        </div>
+      </section>
+    );
+  if (!rows.length && (loading || problem))
+    return (
+      <section className={styles.review}>
+        <h1>Duyệt Pet</h1>
+        {loading ? (
+          <p>Đang tải thư viện…</p>
+        ) : (
+          <>
+            <p role="alert">{problem}</p>
+            <button onClick={() => void load()}>Tải lại</button>
+          </>
+        )}
+      </section>
+    );
   return (
     <section className={styles.review} aria-busy={saving || loading}>
       <div className={styles.top}>
         <div>
           <h1>Duyệt Pet</h1>
           <p>
-            {rows.length} ảnh trên R2 · {batches.length} nhóm
+            {rows.length} ảnh trên R2 · {batches.length} nhóm · {familyMap.size} bộ Pet
           </p>
         </div>
         <button onClick={() => void load()} disabled={loading || saving}>
           Tải lại
+        </button>
+      </div>
+      <div className={styles.kpis} aria-label="Tổng quan trạng thái duyệt">
+        <button type="button" className={styles.kpiCard} data-tone="all" onClick={() => { setPage(0); setStatus(''); }}>
+          <span>Tổng ảnh</span>
+          <strong>{totals.total}</strong>
+        </button>
+        <button type="button" className={styles.kpiCard} data-tone="approved" onClick={() => { setPage(0); setStatus('approved'); }}>
+          <span>Đã duyệt</span>
+          <strong>{totals.approved}</strong>
+        </button>
+        <button type="button" className={styles.kpiCard} data-tone="pending" onClick={() => { setPage(0); setStatus('pending'); }}>
+          <span>Chưa duyệt</span>
+          <strong>{totals.pending}</strong>
+        </button>
+        <button type="button" className={styles.kpiCard} data-tone="revise" onClick={() => { setPage(0); setStatus('revise'); }}>
+          <span>Cần sửa</span>
+          <strong>{totals.revise}</strong>
         </button>
       </div>
       <div className={styles.filters}>
@@ -224,6 +399,23 @@ export default function PetReview() {
             </option>
           ))}
         </select>
+        {ranks.length > 0 && (
+          <select
+            aria-label="Chọn bậc"
+            value={rankFilter}
+            onChange={(e) => {
+              setRankFilter(e.target.value);
+              setPage(0);
+            }}
+          >
+            <option value="">Tất cả bậc</option>
+            {ranks.map((rk) => (
+              <option key={rk} value={rk}>
+                Bậc {rk}
+              </option>
+            ))}
+          </select>
+        )}
         <button aria-pressed={small} onClick={() => setSmall(!small)}>
           128 px
         </button>
@@ -269,7 +461,7 @@ export default function PetReview() {
                 g.some((r) => r.status !== 'approved') && (
                   <button
                     className={styles.primary}
-                    disabled={!session || saving || g.some((r) => r.status === 'revise')}
+                    disabled={!session || saving}
                     onClick={() => void save(g, 'approved')}
                   >
                     Duyệt cả 3 dạng
@@ -295,12 +487,11 @@ export default function PetReview() {
                       </strong>
                       <span className={styles[r.status]}>{labels[r.status]}</span>
                     </div>
-                    <a
-                      href={api + '/' + r.sha256 + '/original'}
+                    <button
+                      type="button"
                       className={styles.image}
-                      target="_blank"
-                      rel="noreferrer"
-                      title="Mở ảnh gốc"
+                      title="Phóng to xem chi tiết 3 dạng"
+                      onClick={() => setLightbox({ group: groupId(r), form: r.form })}
                     >
                       <img
                         alt={r.title + ' · Dạng ' + f}
@@ -309,7 +500,7 @@ export default function PetReview() {
                         height={small ? 128 : 480}
                         src={api + '/' + r.sha256 + '/preview'}
                       />
-                    </a>
+                    </button>
                     {r.note && <p className={styles.note}>{r.note}</p>}
                     {!archived && (
                       <div className={styles.actions}>
@@ -357,7 +548,7 @@ export default function PetReview() {
                         </button>
                       </form>
                     )}
-                    <History row={r} />
+                    <History row={r} adminFetch={adminFetch} />
                   </section>
                 );
               })}
@@ -366,6 +557,129 @@ export default function PetReview() {
         );
       })}
       {shown.length > 0 && pager()}
+      <dialog
+        ref={lightboxRef}
+        className={styles.lightbox}
+        aria-label="Xem phóng to Pet"
+        onCancel={() => setLightbox(null)}
+        onClick={(e) => {
+          if (e.target === lightboxRef.current) setLightbox(null);
+        }}
+      >
+        {lightboxRow && (
+          <div className={styles.lightboxInner}>
+            <div className={styles.lightboxHeader}>
+              <div>
+                <h2>
+                  {lightboxRow.title} · Dạng {lightboxRow.form}
+                </h2>
+                <p>
+                  {batchName(lightboxRow.batch)}
+                  {lightboxRow.rank ? ' · Bậc ' + lightboxRow.rank : ''} · {size(lightboxRow)} ·{' '}
+                  {lightboxRow.provider}
+                </p>
+              </div>
+              <div className={styles.lightboxTools}>
+                <span className={styles[lightboxRow.status]}>{labels[lightboxRow.status]}</span>
+                <a
+                  href={api + '/' + lightboxRow.sha256 + '/original'}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.originalLink}
+                >
+                  Mở ảnh gốc ↗
+                </a>
+                <button type="button" onClick={() => setLightbox(null)} aria-label="Đóng">
+                  ✕
+                </button>
+              </div>
+            </div>
+            <div className={styles.lightboxStage}>
+              {lightboxFamily.length > 1 && (
+                <button
+                  type="button"
+                  className={styles.lightboxNav}
+                  aria-label="Dạng trước"
+                  onClick={() => {
+                    const idx = lightboxFamily.findIndex((r) => r.form === lightboxRow.form);
+                    const prev = lightboxFamily[(idx - 1 + lightboxFamily.length) % lightboxFamily.length];
+                    setLightbox({ group: groupId(lightboxRow), form: prev.form });
+                  }}
+                >
+                  ‹
+                </button>
+              )}
+              <img
+                key={lightboxRow.sha256}
+                alt={lightboxRow.title + ' · Dạng ' + lightboxRow.form}
+                src={api + '/' + lightboxRow.sha256 + '/original'}
+              />
+              {lightboxFamily.length > 1 && (
+                <button
+                  type="button"
+                  className={styles.lightboxNav}
+                  aria-label="Dạng sau"
+                  onClick={() => {
+                    const idx = lightboxFamily.findIndex((r) => r.form === lightboxRow.form);
+                    const next = lightboxFamily[(idx + 1) % lightboxFamily.length];
+                    setLightbox({ group: groupId(lightboxRow), form: next.form });
+                  }}
+                >
+                  ›
+                </button>
+              )}
+            </div>
+            <div className={styles.lightboxFooter}>
+              <div className={styles.choices}>
+                {lightboxFamily.map((item) => (
+                  <button
+                    key={item.sha256}
+                    type="button"
+                    aria-pressed={item.form === lightboxRow.form}
+                    onClick={() => setLightbox({ group: groupId(lightboxRow), form: item.form })}
+                  >
+                    Dạng {item.form} · {labels[item.status]}
+                  </button>
+                ))}
+              </div>
+              {!lightboxRow.batch.endsWith('-cu') && (
+                <div className={styles.actions}>
+                  {lightboxRow.status !== 'approved' && (
+                    <button
+                      type="button"
+                      className={styles.primary}
+                      disabled={!session || saving}
+                      onClick={() => void save([lightboxRow], 'approved')}
+                    >
+                      Duyệt Dạng {lightboxRow.form}
+                    </button>
+                  )}
+                  {lightboxRow.status !== 'pending' && (
+                    <button
+                      type="button"
+                      disabled={!session || saving}
+                      onClick={() => void save([lightboxRow], 'pending')}
+                    >
+                      Đưa về chờ
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    disabled={!session || saving}
+                    onClick={() => {
+                      setEdit(lightboxRow);
+                      setNote(lightboxRow.status === 'revise' ? lightboxRow.note : '');
+                      setLightbox(null);
+                    }}
+                  >
+                    Cần sửa
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

@@ -2,6 +2,11 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { useAdminSession } from '../../../features/operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../features/operations/modules/shell/presentation/admin-query-cache';
 import type { Workspace } from './pokiwar/model';
 import { DockIcon } from '../../../features/operations/modules/shell/presentation/admin-icons';
 
@@ -12,8 +17,39 @@ const versionActions: Record<string, string> = {
   seed: 'Khởi tạo',
 };
 
+const tierLabels: Record<string, string> = {
+  basic: 'Basic',
+  s: 'S',
+  mega: 'Mega',
+  legendary: 'Legendary',
+  fixed_legendary: 'Boss',
+};
+
+const elementLabels: Record<string, string> = {
+  metal: 'Kim',
+  wood: 'Mộc',
+  water: 'Thủy',
+  fire: 'Hỏa',
+  earth: 'Thổ',
+};
+
+function petTier(pet: { tier?: string; rank?: string }) {
+  return (pet.tier || pet.rank || 'basic').toLowerCase();
+}
+
+function formatTier(tier: string) {
+  return tierLabels[tier] ?? tier.toUpperCase();
+}
+
+function formatElement(element: string) {
+  return elementLabels[element] ?? element;
+}
+
 export default function StudioOverview({ game }: { game: string }) {
-  const [data, setData] = useState<Workspace>();
+  const { adminFetch } = useAdminSession();
+  const [data, setData] = useState<Workspace | undefined>(() =>
+    getAdminCache<Workspace>('pokiwar-workspace'),
+  );
   const [failed, setFailed] = useState(false);
   const [attempt, reload] = useState(0);
   const [filter, setFilter] = useState('');
@@ -22,25 +58,29 @@ export default function StudioOverview({ game }: { game: string }) {
     const abort = new AbortController();
     setFailed(false);
     const timer = window.setTimeout(() => {
-      void fetch('/api/admin/pokiwar', {
-        cache: 'no-store',
+      void adminFetch('/api/admin/pokiwar', {
         signal: abort.signal,
       })
         .then(async (res) => {
           if (!res.ok) throw Error();
           const workspace: Workspace = await res.json();
           if (!workspace.body) throw Error();
-          if (!abort.signal.aborted) setData(workspace);
+          if (!abort.signal.aborted) {
+            setAdminCache('pokiwar-workspace', workspace);
+            setData(workspace);
+          }
         })
         .catch(() => {
-          if (!abort.signal.aborted) setFailed(true);
+          if (!abort.signal.aborted && !getAdminCache<Workspace>('pokiwar-workspace')) {
+            setFailed(true);
+          }
         });
     }, 0);
     return () => {
       window.clearTimeout(timer);
       abort.abort();
     };
-  }, [attempt]);
+  }, [adminFetch, attempt]);
   const catalog = data?.body?.catalog.pets_file.pets ?? [];
   const bundles = new Map(data?.assets?.filter((a) => a.type === 'pet').map((a) => [a.key, a]));
   const matched = catalog.filter((p) => bundles.has(p.id));
@@ -59,31 +99,45 @@ export default function StudioOverview({ game }: { game: string }) {
     .filter(
       (p) =>
         (!filter || p.element === filter) &&
-        (p.name + ' ' + p.rank + ' ' + p.element).toLowerCase().includes(term.toLowerCase().trim()),
+        (p.name + ' ' + petTier(p) + ' ' + formatTier(petTier(p)) + ' ' + p.element + ' ' + formatElement(p.element))
+          .toLowerCase()
+          .includes(term.toLowerCase().trim()),
     )
     .sort((a, b) => Number(bundles.has(b.id)) - Number(bundles.has(a.id)));
+  const audioCount = data?.assets?.filter((a) => a.type === 'audio').length ?? 0;
+  const arenaCount = data?.assets?.filter((a) => a.type === 'arena').length ?? 0;
+  const vfxCount = data?.assets?.filter((a) => a.type === 'vfx').length ?? 0;
+  const totalAssets = data?.assets?.length ?? 0;
+  const missingCount = catalog.length - matched.length;
   const tiles = [
     {
       label: 'Pet có gói R2',
       value: matched.length,
-      hint: ratio + '% catalog',
+      hint: ratio + '% catalog (' + totalAssets + ' gói R2)',
       icon: 'overview',
     },
-    {
-      label: 'Thiếu gói R2',
-      value: catalog.length - matched.length,
-      hint: 'Cần bổ sung',
-      icon: 'audit',
-    },
+    missingCount > 0
+      ? {
+          label: 'Thiếu gói R2',
+          value: missingCount,
+          hint: 'Cần bổ sung',
+          icon: 'audit' as const,
+        }
+      : {
+          label: 'Audio & Arena',
+          value: audioCount + ' / ' + arenaCount,
+          hint: 'SFX · Đấu trường R2',
+          icon: 'audit' as const,
+        },
     {
       label: 'Thẻ Ultimate',
-      value: data?.body?.catalog.cards_file.cards.length,
+      value: data?.body?.catalog.cards_file.cards.length ?? 0,
       hint: 'Trong catalog',
       icon: 'gameplay',
     },
     {
-      label: 'Hiệu ứng',
-      value: data?.assets?.filter((a) => a.type === 'vfx').length ?? 0,
+      label: 'Hiệu ứng VFX',
+      value: vfxCount,
       hint: 'Gói đang dùng',
       icon: 'runtime',
     },
@@ -115,17 +169,20 @@ export default function StudioOverview({ game }: { game: string }) {
             </div>
             <strong>{catalog.length} Pet</strong>
             <p>
-              {elements.length} hệ · {new Set(catalog.map((p) => p.rank)).size} bậc
+              {elements.length} hệ · {new Set(catalog.map((p) => petTier(p))).size} bậc · {audioCount} SFX ·{' '}
+              {arenaCount} đấu trường
             </p>
             <nav aria-label="Workspaces">
-              <Link href="/admin/pokiwar">Combat Studio&#x3000;↗</Link>
-              <Link href="/admin/pet-studio">Pet Studio&#x3000;↗</Link>
+              <Link href="/admin/pokiwar">Combat Studio&#x2009;↗</Link>
+              <Link href="/admin/pet-studio">Pet Studio&#x2009;↗</Link>
+              <Link href="/admin/pet-studio?tab=review">Duyệt Pet&#x2009;↗</Link>
             </nav>
             <div className="spotlight">
               <span>Xem chuyển động</span>
               <div>
                 {matched.slice(0, 3).map((p) => {
                   const key = bundles.get(p.id)?.portrait;
+                  const tier = petTier(p);
                   return (
                     <Link prefetch={false} key={p.id} href={link(p.id)}>
                       <span className="pet-bust">
@@ -135,6 +192,8 @@ export default function StudioOverview({ game }: { game: string }) {
                             alt=""
                             width="36"
                             height="36"
+                            loading="lazy"
+                            decoding="async"
                             src={game + '/api/catalog/media/' + key}
                             onError={(e) => {
                               e.currentTarget.hidden = true;
@@ -144,7 +203,7 @@ export default function StudioOverview({ game }: { game: string }) {
                       </span>
                       <b>{p.name}</b>
                       <small>
-                        {p.rank} · {p.element}
+                        {formatTier(tier)} · {formatElement(p.element)}
                       </small>
                     </Link>
                   );
@@ -297,6 +356,7 @@ export default function StudioOverview({ game }: { game: string }) {
                 <tbody>
                   {roster.map((p) => {
                     const asset = bundles.get(p.id);
+                    const tier = petTier(p);
                     return (
                       <tr key={p.id}>
                         <td>
@@ -320,8 +380,16 @@ export default function StudioOverview({ game }: { game: string }) {
                             {p.name}
                           </Link>
                         </td>
-                        <td>{p.element}</td>
-                        <td>{p.rank}</td>
+                        <td>
+                          <span className="element-pill" data-element={p.element}>
+                            {formatElement(p.element)}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="tier-badge" data-tier={tier}>
+                            {formatTier(tier)}
+                          </span>
+                        </td>
                         <td>
                           <span className={asset ? 'ready' : 'missing'}>{asset ? 'Đã có' : 'Còn thiếu'}</span>
                         </td>

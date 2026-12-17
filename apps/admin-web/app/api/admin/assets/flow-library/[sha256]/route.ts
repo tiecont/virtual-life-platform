@@ -22,7 +22,8 @@ export async function GET(request: Request, { params }: Context): Promise<Respon
     return new Response(new Uint8Array(image.bytes), {
       headers: {
         'content-type': image.contentType,
-        'cache-control': 'private, no-store',
+        'cache-control': 'private, max-age=3600, immutable',
+        vary: 'Cookie',
         'x-content-type-options': 'nosniff',
       },
     });

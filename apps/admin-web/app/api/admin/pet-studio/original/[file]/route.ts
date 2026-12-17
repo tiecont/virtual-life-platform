@@ -16,7 +16,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ file
     return new Response(new Uint8Array(image.bytes), {
       headers: {
         'content-type': image.mime,
-        'cache-control': 'private, no-store',
+        'cache-control': 'private, max-age=3600, immutable',
+        vary: 'Cookie',
         'x-content-type-options': 'nosniff',
       },
     });

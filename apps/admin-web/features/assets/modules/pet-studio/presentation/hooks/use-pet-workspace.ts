@@ -23,6 +23,10 @@ import {
 } from '@aetheria/pet-prompt-compiler';
 import type { RigDraftBundle } from '@aetheria/pet-layer-rig';
 import { useAdminSession } from '../../../../../operations/modules/shell/presentation/admin-session-context';
+import {
+  getAdminCache,
+  setAdminCache,
+} from '../../../../../operations/modules/shell/presentation/admin-query-cache';
 import type { AdminAssetMode } from '../../../../../../server/asset-mode';
 import type {
   LocalAssetSummary,
@@ -194,6 +198,12 @@ function petDraftReducer(state: PetDraftState, action: DraftAction): PetDraftSta
   }
 }
 
+interface CachedPetWorkspace {
+  overview: LocalOverviewResult;
+  registries: EngineCapabilities;
+  traits: PetTraitRegistry;
+}
+
 export function usePetWorkspace({
   mode,
   initialPetKey,
@@ -205,23 +215,46 @@ export function usePetWorkspace({
   onClearPendingRaw: () => void;
   getPendingRawList: () => Array<RawUploadEntry & { dataUrl: string }>;
 }) {
-  const { session, setNotice } = useAdminSession();
+  const { session, adminFetch, setNotice } = useAdminSession();
+
+  const initialCache = mode === 'local' ? getAdminCache<CachedPetWorkspace>('pet-workspace-local') : undefined;
+  const initialCachedTarget = (() => {
+    if (!initialCache) return null;
+    const pets = initialCache.overview.assets.filter((a) => a.asset_type === 'pet');
+    return pets.find((p) => p.asset_key === (initialPetKey ?? '')) ?? pets[0] ?? null;
+  })();
 
   const [busy, setBusy] = useState(false);
-  const [overview, setOverview] = useState<LocalOverviewResult | null>(null);
-  const [registries, setRegistries] = useState<EngineCapabilities | null>(null);
-  const [traitRegistry, setTraitRegistry] = useState<PetTraitRegistry>(DEFAULT_TRAIT_REGISTRY);
-  const [selectedPetKey, setSelectedPetKey] = useState<string>(initialPetKey ?? '');
-  const [blueprint, setBlueprint] = useState<PetBlueprintV33 | null>(null);
+  const [overview, setOverview] = useState<LocalOverviewResult | null>(
+    () => initialCache?.overview ?? null,
+  );
+  const [registries, setRegistries] = useState<EngineCapabilities | null>(
+    () => initialCache?.registries ?? null,
+  );
+  const [traitRegistry, setTraitRegistry] = useState<PetTraitRegistry>(
+    () => initialCache?.traits ?? DEFAULT_TRAIT_REGISTRY,
+  );
+  const [selectedPetKey, setSelectedPetKey] = useState<string>(
+    () => initialCachedTarget?.asset_key ?? initialPetKey ?? '',
+  );
+  const [blueprint, setBlueprint] = useState<PetBlueprintV33 | null>(
+    () => initialCachedTarget?.blueprint ?? null,
+  );
   const [catalogPet, setCatalogPet] = useState<PokiwarStudioPet | null>(null);
-  const [draft, dispatch] = useReducer(petDraftReducer, DEFAULT_PET_DRAFT);
+  const [draft, dispatch] = useReducer(
+    petDraftReducer,
+    initialCachedTarget?.blueprint
+      ? hydratePetDraftFromBlueprint(initialCachedTarget.blueprint, initialCachedTarget.asset_key)
+      : DEFAULT_PET_DRAFT,
+  );
   const [apiVerification, setApiVerification] = useState<{
     signature: string;
     bundle: CompiledPromptBundle;
   } | null>(null);
   const [buildLogs, setBuildLogs] = useState<string[]>([]);
 
-  const selectedPetKeyRef = useRef<string>(initialPetKey ?? '');
+  const selectedPetKeyRef = useRef<string>(initialCachedTarget?.asset_key ?? initialPetKey ?? '');
+  const hydratedFromCacheRef = useRef<boolean>(Boolean(initialCachedTarget?.blueprint));
   const loadedScopeRef = useRef<string | null>(null);
 
   const updateSelectedPetKey = useCallback((nextKey: string) => {
@@ -231,21 +264,26 @@ export function usePetWorkspace({
 
   // Bug 1 Fix: loadWorkspace no longer depends on selectedPetKey, preventing double-fetch & reload loops.
   const loadWorkspace = useCallback(
-    async (preferredKey?: string) => {
+    async (preferredKey?: string, silent = false) => {
       if (mode !== 'local' || !session) return;
-      setBusy(true);
+      if (!silent) setBusy(true);
       try {
-        const response=await fetch('/api/admin/assets/local-overview?scope=pets',{cache:'no-store',credentials:'same-origin'});
+        const response=await adminFetch('/api/admin/assets/local-overview?scope=pets');
         const result=await response.json() as {overview:LocalOverviewResult;registries:EngineCapabilities;traits:PetTraitRegistry;message?:string};
         if(!response.ok)throw Error(result.message??'Không tải được dữ liệu workspace');
         const ovJson=result.overview;
+        setAdminCache<CachedPetWorkspace>('pet-workspace-local', {
+          overview: ovJson,
+          registries: result.registries,
+          traits: result.traits,
+        });
         setOverview(ovJson);
         setRegistries(result.registries);
         setTraitRegistry(result.traits);
         const pets = ovJson.assets.filter((a) => a.asset_type === 'pet');
         const lookupKey = preferredKey ?? selectedPetKeyRef.current;
         const target = pets.find((p) => p.asset_key === lookupKey) ?? pets[0] ?? null;
-        if (target?.blueprint) {
+        if (target?.blueprint && (!silent || !hydratedFromCacheRef.current)) {
           updateSelectedPetKey(target.asset_key);
           dispatch({
             type: 'HYDRATE_PET',
@@ -253,15 +291,20 @@ export function usePetWorkspace({
             assetKey: target.asset_key,
           });
           setBlueprint(target.blueprint);
+          hydratedFromCacheRef.current = true;
         }
-        setNotice(`Sẵn sàng — Đã nạp ${pets.length} hồ sơ Pet từ assets/intake/pet/.`);
+        if (!silent) {
+          setNotice(`Sẵn sàng — Đã nạp ${pets.length} hồ sơ Pet từ assets/intake/pet/.`);
+        }
       } catch (err) {
-        setNotice(err instanceof Error ? err.message : 'Không thể tải Pet Studio');
+        if (!silent) {
+          setNotice(err instanceof Error ? err.message : 'Không thể tải Pet Studio');
+        }
       } finally {
-        setBusy(false);
+        if (!silent) setBusy(false);
       }
     },
-    [mode, session, setNotice, updateSelectedPetKey],
+    [adminFetch, mode, session, setNotice, updateSelectedPetKey],
   );
 
   useEffect(() => {
@@ -269,7 +312,7 @@ export function usePetWorkspace({
     const scopeKey = `${mode}:${session.subject}`;
     if (loadedScopeRef.current === scopeKey) return;
     loadedScopeRef.current = scopeKey;
-    void loadWorkspace(initialPetKey);
+    void loadWorkspace(initialPetKey, Boolean(getAdminCache<CachedPetWorkspace>('pet-workspace-local')));
   }, [mode, session, initialPetKey, loadWorkspace]);
 
   const localPets = useMemo(
@@ -325,12 +368,10 @@ export function usePetWorkspace({
       if (!session) return false;
       setBusy(true);
       try {
-        const res = await fetch('/api/admin/pet-studio/traits', {
+        const res = await adminFetch('/api/admin/pet-studio/traits', {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            'x-csrf-token': session.csrfToken,
           },
           body: JSON.stringify({ category, trait: entry }),
         });
@@ -468,12 +509,10 @@ export function usePetWorkspace({
     if (!session) return null;
     setBusy(true);
     try {
-      const res = await fetch('/api/admin/pet-studio/compile', {
+      const res = await adminFetch('/api/admin/pet-studio/compile', {
         method: 'POST',
-        credentials: 'same-origin',
         headers: {
           'content-type': 'application/json',
-          'x-csrf-token': session.csrfToken,
         },
         body: JSON.stringify({
           axes: draft.axes,
@@ -514,12 +553,10 @@ export function usePetWorkspace({
     const targetBlueprint = applyDraftConceptToBlueprint(blueprint, bundle.blueprintDraft);
     setBusy(true);
     try {
-      const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(bundle.petId)}/intake`, {
+      const res = await adminFetch(`/api/admin/assets/pet/${encodeURIComponent(bundle.petId)}/intake`, {
         method: 'POST',
-        credentials: 'same-origin',
         headers: {
           'content-type': 'application/json',
-          'x-csrf-token': session.csrfToken,
         },
         body: JSON.stringify({
           blueprint: targetBlueprint,
@@ -570,12 +607,10 @@ export function usePetWorkspace({
               contentType,
             }))
           : [];
-        const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(targetId)}/intake`, {
+        const res = await adminFetch(`/api/admin/assets/pet/${encodeURIComponent(targetId)}/intake`, {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            'x-csrf-token': session.csrfToken,
           },
           body: JSON.stringify({ blueprint: targetBlueprint, rawFiles, rigBundle }),
         });
@@ -615,12 +650,10 @@ export function usePetWorkspace({
       setBusy(true);
       setBuildLogs([`Bắt đầu Build Bước 0–7 cho pet:${key}...`]);
       try {
-        const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/build`, {
+        const res = await adminFetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/build`, {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            'x-csrf-token': session.csrfToken,
           },
           body: JSON.stringify({ allowMissingRaw, simMatches }),
         });
@@ -668,12 +701,10 @@ export function usePetWorkspace({
       if (!key) return;
       setBusy(true);
       try {
-        const res = await fetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/publish`, {
+        const res = await adminFetch(`/api/admin/assets/pet/${encodeURIComponent(key)}/publish`, {
           method: 'POST',
-          credentials: 'same-origin',
           headers: {
             'content-type': 'application/json',
-            'x-csrf-token': session.csrfToken,
           },
           body: JSON.stringify({ semver, dryRun }),
         });

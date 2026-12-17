@@ -5,7 +5,7 @@ import StudioOverview from './studio-overview';
 export default function Page() {
   const game =
     process.env.POKIWAR_GAME_ORIGIN ||
-    (process.env.NODE_ENV === 'development' ? 'http://127.0.0.1:5179' : '');
+    (process.env.NODE_ENV === 'development' ? 'http://127.0.0.1:5178' : '');
   return (
     <OperatorConsole>
       <StudioOverview game={game} />
