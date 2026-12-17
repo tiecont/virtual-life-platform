@@ -110,6 +110,164 @@ impl CaptureOrbInventory {
     }
 }
 
+pub const fn default_star_rank() -> u8 {
+    1
+}
+
+/// Six elemental/tactical Rune sets supporting 2-piece and 4-piece bonuses.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RuneSetKind {
+    LoiSat,
+    HuyetMa,
+    BanThach,
+    ThienCo,
+    PhaQuan,
+    TruongSinh,
+}
+
+impl RuneSetKind {
+    pub const ALL: [Self; 6] = [
+        Self::LoiSat,
+        Self::HuyetMa,
+        Self::BanThach,
+        Self::ThienCo,
+        Self::PhaQuan,
+        Self::TruongSinh,
+    ];
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash, Ord, PartialOrd, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RuneStatKind {
+    HpPct,
+    AtkPct,
+    DefPct,
+    SpeedFlat,
+    CritRatePm,
+    CritDmgPm,
+    ArmorPiercePm,
+    LifestealPm,
+    HealShieldPm,
+    ThornsPm,
+    ManaEffPm,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct RuneSubstat {
+    pub stat: RuneStatKind,
+    pub value: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct OwnedRune {
+    pub uid: String,
+    pub set: RuneSetKind,
+    pub slot: u8,
+    pub rarity: u8,
+    pub level: u8,
+    pub main_stat: RuneStatKind,
+    pub main_value: u32,
+    #[serde(default)]
+    pub substats: Vec<RuneSubstat>,
+}
+
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct BannerPityState {
+    #[serde(default)]
+    pub pulls_since_ssr: u32,
+    #[serde(default)]
+    pub guaranteed_featured: bool,
+    #[serde(default)]
+    pub total_pulls: u64,
+    #[serde(default)]
+    pub spark_tokens: u32,
+    #[serde(default)]
+    pub wishlist_pet_ids: Vec<String>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct PullHistoryEntry {
+    pub banner_id: String,
+    pub pet_id: String,
+    pub pet_name: String,
+    pub tier: PetTier,
+    pub was_featured: bool,
+    pub was_pity: bool,
+    pub converted_shards: u32,
+    pub pull_index: u64,
+}
+
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct TowerProgressState {
+    #[serde(default)]
+    pub highest_spire_floor: u16,
+    #[serde(default)]
+    pub elemental_floors: BTreeMap<String, u16>,
+    #[serde(default)]
+    pub last_sweep_bucket: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ExpeditionSlot {
+    pub slot_id: String,
+    pub title: String,
+    pub pet_ids: Vec<String>,
+    pub started_at_epoch: u64,
+    pub duration_secs: u64,
+    pub reward_beri: u64,
+    pub reward_exp_books: u32,
+    pub reward_element: Element,
+    pub reward_stones: u32,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct MailReward {
+    #[serde(default)]
+    pub beri: u64,
+    #[serde(default)]
+    pub exp_books: u32,
+    #[serde(default)]
+    pub astral_tickets: u32,
+    #[serde(default)]
+    pub spirit_essence: u32,
+    #[serde(default)]
+    pub guardian_soul: u32,
+    #[serde(default)]
+    pub tower_emblems: u32,
+    #[serde(default)]
+    pub arena_medals: u32,
+    #[serde(default)]
+    pub friendship_points: u32,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct MailEntry {
+    pub id: String,
+    pub title: String,
+    pub body: String,
+    pub sender: String,
+    pub sent_at_epoch: u64,
+    #[serde(default)]
+    pub claimed: bool,
+    #[serde(default)]
+    pub rewards: MailReward,
+}
+
+#[derive(Clone, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+pub struct SanctuaryState {
+    #[serde(default)]
+    pub checkin_day: u8,
+    #[serde(default)]
+    pub last_checkin_bucket: u64,
+    #[serde(default)]
+    pub expeditions: Vec<ExpeditionSlot>,
+    #[serde(default)]
+    pub mail: Vec<MailEntry>,
+    #[serde(default)]
+    pub claimed_bonds: Vec<String>,
+}
+
 /// Owned Pet instance stored in a player's progression profile.
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct OwnedPet {
@@ -118,6 +276,10 @@ pub struct OwnedPet {
     pub exp: u32,
     #[serde(default)]
     pub equipped_card_id: Option<String>,
+    #[serde(default = "default_star_rank")]
+    pub star_rank: u8,
+    #[serde(default)]
+    pub equipped_runes: BTreeMap<u8, String>,
 }
 
 /// Owned Ultimate Card stored in a player's progression profile.
@@ -219,6 +381,38 @@ pub struct PlayerProfile {
     pub activity: ActivityCounters,
     #[serde(default)]
     pub claimed_quests: BTreeMap<String, u64>,
+    #[serde(default)]
+    pub exp_books: u32,
+    #[serde(default)]
+    pub astral_tickets: u32,
+    #[serde(default)]
+    pub arena_medals: u32,
+    #[serde(default)]
+    pub tower_emblems: u32,
+    #[serde(default)]
+    pub friendship_points: u32,
+    #[serde(default)]
+    pub universal_shards_s: u32,
+    #[serde(default)]
+    pub universal_shards_mega: u32,
+    #[serde(default)]
+    pub runes: BTreeMap<String, OwnedRune>,
+    #[serde(default)]
+    pub rune_seq: u64,
+    #[serde(default)]
+    pub banner_pity: BTreeMap<String, BannerPityState>,
+    #[serde(default)]
+    pub pull_history: Vec<PullHistoryEntry>,
+    #[serde(default)]
+    pub shop_daily_bucket: u64,
+    #[serde(default)]
+    pub shop_purchases: BTreeMap<String, u32>,
+    #[serde(default)]
+    pub tower_progress: TowerProgressState,
+    #[serde(default)]
+    pub sanctuary: SanctuaryState,
+    #[serde(default)]
+    pub gacha_rolls_count: u64,
 }
 
 impl PlayerProfile {
@@ -244,6 +438,8 @@ impl PlayerProfile {
                 level: 1,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: BTreeMap::new(),
             },
         );
         profile.active_pet_id = Some(pet.id.clone());
@@ -263,6 +459,64 @@ impl PlayerProfile {
         profile.spirit_essence = 4;
         profile.element_stones.add(pet.element, 6);
         profile.capture_orbs.tier1 = 2;
+        profile.exp_books = 18;
+        profile.astral_tickets = 10;
+        profile.arena_medals = 120;
+        profile.tower_emblems = 80;
+        profile.friendship_points = 300;
+        profile.universal_shards_s = 10;
+        profile.universal_shards_mega = 5;
+        profile.rune_seq = 2;
+        profile.runes.insert(
+            "rune_starter_1".to_string(),
+            OwnedRune {
+                uid: "rune_starter_1".to_string(),
+                set: RuneSetKind::LoiSat,
+                slot: 1,
+                rarity: 3,
+                level: 0,
+                main_stat: RuneStatKind::AtkPct,
+                main_value: 60,
+                substats: vec![RuneSubstat {
+                    stat: RuneStatKind::CritRatePm,
+                    value: 25,
+                }],
+            },
+        );
+        profile.runes.insert(
+            "rune_starter_2".to_string(),
+            OwnedRune {
+                uid: "rune_starter_2".to_string(),
+                set: RuneSetKind::LoiSat,
+                slot: 2,
+                rarity: 3,
+                level: 0,
+                main_stat: RuneStatKind::HpPct,
+                main_value: 60,
+                substats: vec![RuneSubstat {
+                    stat: RuneStatKind::SpeedFlat,
+                    value: 4,
+                }],
+            },
+        );
+        profile.sanctuary.mail.push(MailEntry {
+            id: "welcome_pokiwar_v1".to_string(),
+            title: "Quà Khai Mở Thánh Địa Pokiwar".to_string(),
+            body: "Chào mừng Đấu Sĩ đến với Thánh Địa Ngũ Hành! Nhận gói khởi đầu gồm Beri, Vé Tinh Tú để quay Banner Pity và Sách Kinh Nghiệm nâng cấp Pet.".to_string(),
+            sender: "Hội Đồng Ngũ Hành".to_string(),
+            sent_at_epoch: 1_760_000_000,
+            claimed: false,
+            rewards: MailReward {
+                beri: 3_000,
+                exp_books: 20,
+                astral_tickets: 5,
+                spirit_essence: 8,
+                guardian_soul: 2,
+                tower_emblems: 40,
+                arena_medals: 60,
+                friendship_points: 200,
+            },
+        });
 
         profile.squads = PlayerSquads {
             pve_pet_id: Some(pet.id.clone()),

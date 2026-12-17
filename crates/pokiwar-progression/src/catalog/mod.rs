@@ -470,19 +470,12 @@ impl ProgressionCatalog {
                 max_level: self.progression.max_level,
             })?;
 
-        Ok(PetConfig {
-            id: pet.id.clone(),
-            name: pet.name.clone(),
-            element: pet.element,
-            max_hp: scale_stat_pm(pet.max_hp, entry.hp_bonus_pm),
-            atk: scale_stat_pm(pet.atk, entry.atk_bonus_pm),
-            def: scale_stat_pm(pet.def, entry.def_bonus_pm),
-            speed: scale_stat_pm(pet.speed, entry.speed_bonus_pm),
-            max_shield: pet.max_shield,
-            max_mana: pet.max_mana,
-            max_rage: pet.max_rage,
-            max_elemental_charge: pet.max_elemental_charge,
-        })
+        let mut cfg = pet.to_base_pet_config();
+        cfg.max_hp = scale_stat_pm(pet.max_hp, entry.hp_bonus_pm);
+        cfg.atk = scale_stat_pm(pet.atk, entry.atk_bonus_pm);
+        cfg.def = scale_stat_pm(pet.def, entry.def_bonus_pm);
+        cfg.speed = scale_stat_pm(pet.speed, entry.speed_bonus_pm);
+        Ok(cfg)
     }
 }
 

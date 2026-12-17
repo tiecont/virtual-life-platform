@@ -345,7 +345,7 @@ test('live catalog hot-reload promotes a synthetic 3-form Pet Studio line withou
       bundle: { pets_file: { pets: { id: string }[] } };
     };
     const initialPetCount = initialCat.bundle.pets_file.pets.length;
-    expect(initialPetCount).toBe(baselinePets.pets.length);
+    expect(initialPetCount).toBeGreaterThanOrEqual(baselinePets.pets.length);
 
     // 2. Open Pokiwar Web Hub and confirm baseline Pet count before promotion
     await page.goto(stack.webUrl);

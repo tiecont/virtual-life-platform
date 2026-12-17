@@ -218,8 +218,8 @@
   display: grid;
   grid-template-columns: clamp(182px, 17%, 245px) minmax(0, 1fr) clamp(287px, 26%, 360px);
   gap: 14px;
-  height: calc(100dvh - 210px);
-  min-height: 630px;
+  height: clamp(560px, calc(100dvh - 256px), 960px);
+  min-height: 0;
 }
 .library,
 .inspector,
@@ -229,6 +229,7 @@
   box-shadow: 0 2px 5px #20385605;
   background: var(--lf-surface);
   padding: 14px;
+  min-height: 0;
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: #d2dbe4 transparent;
@@ -238,6 +239,7 @@
   flex-direction: column;
   gap: 9px;
   padding: 12px;
+  overflow: hidden;
 }
 .filters,
 .effects {
@@ -247,16 +249,23 @@
 .effects select {
   flex: 1;
 }
-.surface fieldset.list {
-  display: block;
+.list {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
   min-height: 0;
-  overflow: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
   margin: 0 -6px;
+  padding: 0 6px;
   scrollbar-width: thin;
+  scrollbar-color: #d2dbe4 transparent;
   overscroll-behavior: contain;
 }
 .list button {
+  flex: none;
   border: 1px solid transparent;
   width: 100%;
   display: flex;
@@ -264,8 +273,6 @@
   gap: 9px;
   text-align: left;
   padding: 7px 6px;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 58px;
 }
 .list :is(img, .avatar) {
   background: var(--lf-canvas);
@@ -419,19 +426,39 @@
   accent-color: #bc6935;
 }
 .inspector {
-  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px;
+  overflow: hidden;
+  min-height: 0;
 }
 .inspector nav {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+  flex: none;
   background: var(--lf-surface);
   display: flex;
   gap: 3px;
   flex-wrap: wrap;
   padding: 12px 0;
-  margin-bottom: 12px;
   border-bottom: 1px solid var(--line);
+}
+.inspectorScroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 2px 16px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #d2dbe4 transparent;
+  overscroll-behavior: contain;
+}
+.formSet {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .inspector nav button {
   padding: 6px 8px;
@@ -496,6 +523,110 @@
 .branch select {
   width: 100%;
 }
+.specCard {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--lf-canvas);
+  margin-bottom: 10px;
+}
+.specRoleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.specRoleRow strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--soft);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.specPills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.specPills span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  background: var(--lf-surface);
+  border: 1px solid var(--line);
+  font-size: 11px;
+}
+.specPills b {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.boardPreviewRow {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--lf-surface);
+  border: 1px solid var(--line);
+}
+.miniGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 1.5px;
+  width: 72px;
+  height: 72px;
+  padding: 3px;
+  border-radius: 7px;
+  background: #141926;
+}
+.miniCell {
+  border-radius: 2px;
+  background: #273147;
+}
+.miniHit {
+  background: #f59e0b;
+}
+.miniGrid[data-gem='mana'] .miniHit {
+  background: #38bdf8;
+}
+.miniGrid[data-gem='shield'] .miniHit {
+  background: #34d399;
+}
+.miniGrid[data-gem='rage'] .miniHit {
+  background: #f43f5e;
+}
+.miniGrid[data-gem='elemental'] .miniHit {
+  background: #c084fc;
+}
+.miniAnchor {
+  background: #fff;
+  box-shadow: 0 0 0 1px #f59e0b;
+}
+.boardPreviewMeta {
+  display: grid;
+  gap: 2px;
+}
+.boardPreviewMeta strong {
+  font-size: 11px;
+  color: var(--accent);
+}
+.boardPreviewMeta span {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.boardPreviewMeta small {
+  font-size: 11px;
+  line-height: 1.25;
+}
 .surface[data-focus='true'] {
   position: fixed;
   inset: 0;
@@ -538,9 +669,13 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
+    overflow: visible;
   }
   .list {
     display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
     grid-column: 1/-1;
   }
   .list button {

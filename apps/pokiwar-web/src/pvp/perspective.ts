@@ -86,6 +86,7 @@ export function toLocalEvent(event: BattleEvent, yourSide: Side): BattleEvent {
     case 'card_cut_in_triggered':
     case 'rage_skill_triggered':
     case 'board_gems_transformed':
+    case 'board_pattern_resolved':
       return { ...event, actor: flipSide(event.actor) }
     case 'resource_updated':
     case 'extra_turn_granted':

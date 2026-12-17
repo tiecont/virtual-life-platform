@@ -6,7 +6,7 @@
       "name": "Khúc Xạ Địa Chấn",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Krystagon: giáng chấn động tinh thể và tăng 18% Thủ trong 2 lượt.",
+      "description": "Ultimate của Krystagon: Gây 120 + 28.6% Công sát thương; tự buff Tăng Thủ 18% trong 2 lượt; gây Phá Giáp 20% trong 2 lượt; Xuyên 16.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R3/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -22,15 +22,30 @@
           "magnitude_pm": 180,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 200,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "caster_flank",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 7,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 286,
+      "armor_pierce_pm": 166
     },
     {
       "id": "geode_cataclysm",
       "name": "Vạn Tinh Thiên Thạch Trận",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Geodraxx: kích nổ ngọc Ngũ Hành giáng thiên thạch tinh thể.",
+      "description": "Ultimate của Geodraxx: Gây 102 + 37.1% Công + 18/ngọc Ngũ Hành; Xuyên 20.1% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -43,14 +58,25 @@
         "base": 102,
         "per_elemental": 18,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "caster_flank",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 371,
+      "armor_pierce_pm": 201
     },
     {
       "id": "obsidian_crescent_rend",
       "name": "Huyết Viêm Đoạt Nhận",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Enjinmaru: trảm hắc đao và gây Thiêu Đốt 35‰ trong 2 lượt.",
+      "description": "Ultimate của Enjinmaru: Gây 132 + 30.9% Công sát thương; gây Thiêu Đốt 3.5% trong 2 lượt; Xuyên 16.9% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Tâm bàn cờ · R3/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -67,14 +93,25 @@
           "magnitude_pm": 35,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 10,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 309,
+      "armor_pierce_pm": 169
     },
     {
       "id": "dragon_inferno_cross",
       "name": "Hắc Long Liệt Thiên Trảm",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Kuroenryu: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 32‰ trong 2 lượt.",
+      "description": "Ultimate của Kuroenryu: Gây 82 + 37.3% Công + 15/ngọc Ngũ Hành; gây Thiêu Đốt 3.2% trong 2 lượt; Xuyên 19.3% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -91,14 +128,25 @@
           "magnitude_pm": 32,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 373,
+      "armor_pierce_pm": 193
     },
     {
       "id": "valduron_aegis_cleave",
       "name": "Thánh Thuẫn Liệt Trảm",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Valduron: tung kiếm khí lam vàng và tăng 18% Công trong 2 lượt.",
+      "description": "Ultimate của Valduron: Gây 136 + 30.7% Công sát thương; tự buff Tăng Công 18% trong 2 lượt; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R3/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -115,14 +163,24 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 307
     },
     {
       "id": "kaiserion_judgement_cross",
       "name": "Thánh Kiếm Phán Quyết Trận",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Kaiserion: kích nổ ngọc Ngũ Hành giáng thập tự thánh kiếm phán quyết.",
+      "description": "Ultimate của Kaiserion: Gây 108 + 35.8% Công + 18/ngọc Ngũ Hành; gây Trọng Thương (-50% Hồi Máu) 15% trong 2 lượt; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -134,15 +192,29 @@
         "type": "board_surge",
         "base": 108,
         "per_elemental": 18,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 358
     },
     {
       "id": "suiryu_maelstrom_veil",
       "name": "Bích Hải Toàn Lưu",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Suiryu: cuộn xoáy thủy triều công kích và tái tạo 110‰ Khiên mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Suiryu: Gây 120 + 31.7% Công sát thương; tự buff Hồi Khiên 11% trong 2 lượt; gây Trọng Thương (-50% Hồi Máu) 16% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm ngọc mục tiêu dày nhất · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -158,15 +230,29 @@
           "magnitude_pm": 110,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 8,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 317
     },
     {
       "id": "watatsumi_abyssal_deluge",
       "name": "Thâm Uyên Hồng Thủy",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Watatsumi: kích nổ ngọc Ngũ Hành triệu hồi cột đại hồng thủy thâm uyên.",
+      "description": "Ultimate của Watatsumi: Gây 82 + 37.3% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Tâm bàn cờ · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -179,14 +265,24 @@
         "base": 82,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 373
     },
     {
       "id": "shinryoku_thorn_flurry",
       "name": "Kinh Cức Loạn Quyền",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Shinryoku: tung liên hoàn kinh cức quyền và gây Trúng Độc 32‰ trong 2 lượt.",
+      "description": "Ultimate của Shinryoku: Gây 126 + 27.3% Công sát thương; gây Trúng Độc 3.2% trong 2 lượt; Xuyên 16.3% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R3/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -203,14 +299,25 @@
           "magnitude_pm": 32,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 273,
+      "armor_pierce_pm": 163
     },
     {
       "id": "morikami_worldtree_storm",
       "name": "Thế Giới Thụ Cuồng Phong",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Morikami: kích nổ ngọc Ngũ Hành triệu hồi cuồng phong Thế Giới Thụ và gây Trúng Độc 30‰ trong 2 lượt.",
+      "description": "Ultimate của Morikami: Gây 84 + 37.3% Công + 15/ngọc Ngũ Hành; gây Trúng Độc 3% trong 2 lượt; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Tâm bàn cờ · R1/10 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -227,14 +334,24 @@
           "magnitude_pm": 30,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 373
     },
     {
       "id": "raijinken_thunder_decree",
       "name": "Lôi Đình Phán Quyết",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Boss Raijinken: giáng lôi kiếm thanh lam và tăng 24% Công trong 2 lượt.",
+      "description": "Ultimate của Raijinken: Gây 168 + 30.3% Công sát thương; tự buff Tăng Công 24% trong 2 lượt; Xuyên 11.3% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm ngọc mục tiêu dày nhất · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -251,14 +368,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "richest_gem",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 303,
+      "armor_pierce_pm": 113
     },
     {
       "id": "glacivern_zero_horizon",
       "name": "Tuyệt Đối Băng Vực",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Boss Glacivern: bùng nổ bão băng tinh thể và hồi phục 80‰ Khiên mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Glacivern: Gây 122 + 30.3% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 11.3% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -275,14 +403,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "richest_gem",
+        "mode": "transmute",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 9,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 303,
+      "armor_pierce_pm": 113
     },
     {
       "id": "solarius_corona_judgement",
       "name": "Nhật Viêm Thánh Phán",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Boss Solarius: kích nổ toàn bộ ngọc Ngũ Hành giáng cột hỏa diễm thái dương và Thiêu Đốt 28‰.",
+      "description": "Ultimate của Solarius: Gây 104 + 35.9% Công + 17/ngọc Ngũ Hành; gây Thiêu Đốt 2.8% trong 2 lượt; Xuyên 18.9% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -299,14 +438,25 @@
           "magnitude_pm": 28,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 359,
+      "armor_pierce_pm": 189
     },
     {
       "id": "raikozan_volt_siphon",
       "name": "Lôi Nha Hấp Tinh",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Raikozan: phóng nanh lôi điện và tăng 16% Công trong 2 lượt.",
+      "description": "Ultimate của Raikozan: Gây 128 + 30.6% Công sát thương; tự buff Tăng Công 16% trong 2 lượt; gây Trọng Thương (-50% Hồi Máu) 50% trong 2 lượt; Hồi 9.1% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Mặt đất phía dưới · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -322,15 +472,30 @@
           "magnitude_pm": 160,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 500,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "bottom_earth",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 306,
+      "heal_max_hp_pm": 91
     },
     {
       "id": "thoraxis_thunder_matrix",
       "name": "Thiên Lôi Ma Trận",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Thoraxis: kích nổ ngọc Ngũ Hành giáng lưới sấm sét tối thượng.",
+      "description": "Ultimate của Thoraxis: Gây 112 + 33% Công + 18/ngọc Ngũ Hành; Xuyên 19% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R2/12 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -343,14 +508,25 @@
         "base": 112,
         "per_elemental": 18,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 12,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 330,
+      "armor_pierce_pm": 190
     },
     {
       "id": "midoriel_bloom_alchemy",
       "name": "Luyện Kim Hoa Trận",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Midoriel: tung bão cánh hoa và gây Trúng Độc 28‰ trong 2 lượt.",
+      "description": "Ultimate của Midoriel: Gây 122 + 28.8% Công sát thương; gây Trúng Độc 2.8% trong 2 lượt; Xuyên 9.8% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Tâm bàn cờ · R3/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -367,14 +543,25 @@
           "magnitude_pm": 28,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "center",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 288,
+      "armor_pierce_pm": 98
     },
     {
       "id": "eldrosia_canopy_sanctuary",
       "name": "Thánh Vực Cổ Thụ",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Eldrosia: kích nổ ngọc Ngũ Hành và gây Trúng Độc 28‰ trong 2 lượt.",
+      "description": "Ultimate của Eldrosia: Gây 86 + 31.3% Công + 15/ngọc Ngũ Hành; gây Trúng Độc 2.8% trong 2 lượt; Xuyên 7.3% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Vòm trời phía trên · R2/8 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -391,14 +578,25 @@
           "magnitude_pm": 28,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "top_sky",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 313,
+      "armor_pierce_pm": 73
     },
     {
       "id": "hyogamaru_glacier_rend",
       "name": "Băng Hà Song Trảm",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Hyogamaru: tung song trảm băng hà và tái tạo 100‰ Khiên mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Hyogamaru: Gây 124 + 30.4% Công sát thương; tự buff Hồi Khiên 10% trong 2 lượt; Xuyên 21.4% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm Kiếm/Ngũ Hành dày nhất · R2/10 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 32,
         "rage": 0,
@@ -415,14 +613,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 10,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 304,
+      "armor_pierce_pm": 214
     },
     {
       "id": "fubukirex_blizzard_fang",
       "name": "Bão Tuyết Tuyệt Đỉnh",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Fubukirex: kích nổ ngọc Ngũ Hành triệu hồi bão tuyết băng hà.",
+      "description": "Ultimate của Fubukirex: Gây 88 + 31.5% Công + 15/ngọc Ngũ Hành; Xuyên 21.5% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cánh quân mình · R2/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -435,14 +644,25 @@
         "base": 88,
         "per_elemental": 15,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "caster_flank",
+        "mode": "devour_focus",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 315,
+      "armor_pierce_pm": 215
     },
     {
       "id": "gouken_crimson_combo",
       "name": "Liên Hoàn Hỏa Quyền",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Gouken: liên hoàn xích quyền và gây Thiêu Đốt 32‰ trong 2 lượt.",
+      "description": "Ultimate của Gouken: Gây 128 + 28.8% Công sát thương; gây Thiêu Đốt 3.2% trong 2 lượt; Hồi 8.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Tâm bàn cờ · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -459,14 +679,25 @@
           "magnitude_pm": 32,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 9,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 288,
+      "heal_max_hp_pm": 88
     },
     {
       "id": "ryujinken_dragon_fist",
       "name": "Thăng Long Bá Quyền",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Ryujinken: kích nổ ngọc Ngũ Hành và gây Thiêu Đốt 30‰ trong 2 lượt.",
+      "description": "Ultimate của Ryujinken: Gây 86 + 37.5% Công + 15/ngọc Ngũ Hành; gây Thiêu Đốt 3% trong 2 lượt; Xuyên 21.5% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R1/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -483,14 +714,25 @@
           "magnitude_pm": 30,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "richest_attack",
+        "mode": "devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 375,
+      "armor_pierce_pm": 215
     },
     {
       "id": "obsidrak_venom_crystal",
       "name": "Hắc Ngọc Độc Châm",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Obsidrak: phóng tinh châm hắc ngọc và tăng 18% Thủ trong 2 lượt.",
+      "description": "Ultimate của Obsidrak: Gây 140 + 26.2% Công sát thương; tự buff Tăng Thủ 18% trong 2 lượt; gây Câm Lặng (Khóa Thẻ) 0.1% trong 1 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R3/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -506,15 +748,29 @@
           "magnitude_pm": 180,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "silence",
+          "magnitude_pm": 1,
+          "remaining_turns": 1
+        }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 3,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 262
     },
     {
       "id": "sapphirax_abyssal_web",
       "name": "Thâm Uyên Lam Võng",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Sapphirax: kích nổ ngọc Ngũ Hành giăng lưới bảo thạch địa chấn.",
+      "description": "Ultimate của Sapphirax: Gây 82 + 35.9% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Tâm bàn cờ · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -527,14 +783,24 @@
         "base": 82,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 359
     },
     {
       "id": "sylvarion_emerald_howl",
       "name": "Thánh Lâm Ngọc Khiếu",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Boss Sylvarion: phóng tiếng gầm ngọc lục bảo và gây Trúng Độc 34‰.",
+      "description": "Ultimate của Sylvarion: Gây 152 + 30.2% Công sát thương; gây Trúng Độc 3.4% trong 2 lượt; Hồi 7.7% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Tâm bàn cờ · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -551,14 +817,25 @@
           "magnitude_pm": 34,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "rage",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 302,
+      "heal_max_hp_pm": 77
     },
     {
       "id": "necrodraxx_obsidian_cataclysm",
       "name": "Hắc Nham Địa Chấn",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Boss Necrodraxx: kích nổ toàn bộ ngọc Ngũ Hành giáng hắc nham địa chấn.",
+      "description": "Ultimate của Necrodraxx: Gây 90 + 31.4% Công + 14/ngọc Ngũ Hành; gây Trọng Thương (-50% Hồi Máu) 15% trong 2 lượt; Xuyên 21.4% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -570,15 +847,30 @@
         "type": "board_surge",
         "base": 90,
         "per_elemental": 14,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "bottom_earth",
+        "mode": "devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 314,
+      "armor_pierce_pm": 214
     },
     {
       "id": "metal_aetherblade_02_lance_array",
       "name": "Valkyron Quang Thương Trận",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Valkyron: phóng loạt 6 phi kiếm và trường thương năng lượng, tăng 18% Công trong 2 lượt.",
+      "description": "Ultimate của Valkyron: Gây 112 + 27.5% Công sát thương; tự buff Tăng Công 16% trong 2 lượt; Xuyên 23.5% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm ngọc mục tiêu dày nhất · R2/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -595,14 +887,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "richest_gem",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 275,
+      "armor_pierce_pm": 235
     },
     {
       "id": "metal_aetherblade_03_sovereign_core",
       "name": "Aetherion Thiên Kiếm Quy Tông",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Aetherion: kích hoạt vòng lõi ngai cơ khí giáng trận mưa phi kiếm theo ngọc Ngũ Hành.",
+      "description": "Ultimate của Aetherion: Gây 98 + 37% Công + 16/ngọc Ngũ Hành; Xuyên 17% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Mặt đất phía dưới · R2/11 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -615,14 +918,25 @@
         "base": 98,
         "per_elemental": 16,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "bottom_earth",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 370,
+      "armor_pierce_pm": 170
     },
     {
       "id": "metal_heliolynx_02_gild_fang",
       "name": "Quang Nha Liên Trảm",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Aurafang: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Aurafang: Gây 122 + 26.9% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 21.9% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm Kiếm/Ngũ Hành dày nhất · R2/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -639,14 +953,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "richest_attack",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 10,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 269,
+      "armor_pierce_pm": 219
     },
     {
       "id": "metal_heliolynx_03_helio_tempest",
       "name": "Thái Dương Lôi Sư",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Heliolynx: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Heliolynx: Gây 98 + 36.4% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cánh quân mình · R2/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -659,14 +984,24 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 364
     },
     {
       "id": "fire_ignisdaemon_02_crimson_horn",
       "name": "Huyết Hỏa Chú Sát",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Pyrefiend: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Pyrefiend: Gây 94 + 29.7% Công + 13/ngọc Ngũ Hành; Hồi 9.2% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm Kiếm/Ngũ Hành dày nhất · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -679,14 +1014,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "richest_attack",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 297,
+      "heal_max_hp_pm": 92
     },
     {
       "id": "fire_ignisdaemon_03_abyss_inferno",
       "name": "Địa Ngục Ma Viêm",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Ignisdaemon: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Ignisdaemon: Gây 134 + 32.6% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Thiêu Đốt 2.4% trong 2 lượt; Xuyên 8.6% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm Kiếm/Ngũ Hành dày nhất · R3/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -707,14 +1053,25 @@
           "magnitude_pm": 24,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "richest_attack",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 326,
+      "armor_pierce_pm": 86
     },
     {
       "id": "metal_solvalkyr_02_astral_ring",
       "name": "Thiên La Kim Ấn",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Astracloak: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Astracloak: Gây 118 + 29.8% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 10.8% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Vòm trời phía trên · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -731,14 +1088,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "top_sky",
+        "mode": "transmute",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 9,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 298,
+      "armor_pierce_pm": 108
     },
     {
       "id": "metal_solvalkyr_03_valkyr_halo",
       "name": "Thánh Quang Lăng Kính",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Solvalkyr: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Solvalkyr: Gây 98 + 33.6% Công + 14/ngọc Ngũ Hành; Xuyên 18.6% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R2/11 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -751,14 +1119,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "caster_flank",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 336,
+      "armor_pierce_pm": 186
     },
     {
       "id": "metal_selenor_02_crescent_arc",
       "name": "Tân Nguyệt Kim Quang",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Crescelia: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Crescelia: Gây 122 + 30% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 16% Giáp; Xuyên thẳng Khiên; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R3/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -775,14 +1154,26 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "caster_flank",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 7,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 300,
+      "armor_pierce_pm": 160,
+      "bypass_shield": true
     },
     {
       "id": "metal_selenor_03_eclipse_seal",
       "name": "Ngân Nguyệt Thiên Luân",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Selenor: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Selenor: Gây 134 + 34.3% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Hồi 9.3% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân mình · R3/12 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -799,14 +1190,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 12,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 343,
+      "heal_max_hp_pm": 93
     },
     {
       "id": "wood_sylvanox_02_jade_charge",
       "name": "Thanh Mộc Sừng Rừng",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Verdantus: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Verdantus: Gây 94 + 30.9% Công + 13/ngọc Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Tâm bàn cờ · R3/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -819,14 +1221,24 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 3,
+        "count": 6,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 309
     },
     {
       "id": "wood_sylvanox_03_verdant_antler",
       "name": "Thần Lộc Sâm Lâm",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Sylvanox: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Sylvanox: Gây 98 + 31.3% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Vòm trời phía trên · R3/12 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -839,14 +1251,24 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "top_sky",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 3,
+        "count": 12,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 313
     },
     {
       "id": "water_cryodrake_02_ice_xblade",
       "name": "Hàn Long Thập Tự",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Glaciovex: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Glaciovex: Gây 118 + 26.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 19.4% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Mặt đất phía dưới · R3/10 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -863,14 +1285,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "bottom_earth",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 3,
+        "count": 10,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 264,
+      "armor_pierce_pm": 194
     },
     {
       "id": "water_cryodrake_03_cryo_fangs",
       "name": "Cực Hàn Long Phá",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Cryodrake: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Cryodrake: Gây 134 + 32.3% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 18.3% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cánh quân địch · R1/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -887,14 +1320,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "enemy_flank",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 323,
+      "armor_pierce_pm": 183
     },
     {
       "id": "wood_floracrown_02_rose_thorn",
       "name": "Tử Đằng Hoàng Gia",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Amethorn: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Amethorn: Gây 122 + 28.7% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 18.7% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R1/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -911,14 +1355,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 8,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 287,
+      "armor_pierce_pm": 187
     },
     {
       "id": "wood_floracrown_03_royal_bloom",
       "name": "Thánh Hoa Vĩnh Lạc",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Floracrown: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Floracrown: Gây 98 + 31.5% Công + 14/ngọc Ngũ Hành; Xuyên 7.5% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R3/12 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -931,14 +1386,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "caster_flank",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 12,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 315,
+      "armor_pierce_pm": 75
     },
     {
       "id": "water_albatide_02_tidal_dive",
       "name": "Phong Ba Hải Dực",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Crestwind: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Crestwind: Gây 94 + 28.1% Công + 13/ngọc Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Tâm bàn cờ · R3/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -951,14 +1417,24 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 7,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 281
     },
     {
       "id": "water_albatide_03_typhoon_wing",
       "name": "Hải Vương Bão Táp",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Albatide: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Albatide: Gây 134 + 37.3% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Trọng Thương (-50% Hồi Máu) 16% trong 2 lượt; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Tâm bàn cờ · R1/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -974,15 +1450,29 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 11,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 373
     },
     {
       "id": "fire_solarcrescent_02_lunar_flame",
       "name": "Hổ Phách Hỏa Nguyệt",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Embersickle: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Embersickle: Gây 118 + 27.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 22.2% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R2/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -999,14 +1489,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "caster_flank",
+        "mode": "devour_focus",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 10,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 272,
+      "armor_pierce_pm": 222
     },
     {
       "id": "fire_solarcrescent_03_corona_sickle",
       "name": "Nhật Nguyệt Phần Thiên",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Solarcrescent: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Solarcrescent: Gây 98 + 32.8% Công + 14/ngọc Ngũ Hành; Xuyên 23.8% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Mặt đất phía dưới · R3/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1019,14 +1520,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "bottom_earth",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 328,
+      "armor_pierce_pm": 238
     },
     {
       "id": "water_aetherwolf_02_spirit_fang",
       "name": "Lam Viêm Liên Trảo",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Azurfang: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Azurfang: Gây 122 + 27.8% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 23.8% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Mặt đất phía dưới · R2/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1043,14 +1555,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "bottom_earth",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 278,
+      "armor_pierce_pm": 238
     },
     {
       "id": "water_aetherwolf_03_aether_howl",
       "name": "Thương Lang Thủy Phách",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Aetherwolf: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Aetherwolf: Gây 134 + 36% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 12% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R3/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1067,14 +1590,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 360,
+      "armor_pierce_pm": 120
     },
     {
       "id": "fire_astralhare_02_moon_comet",
       "name": "Nguyệt Quang Tinh Bộc",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Lunahop: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Lunahop: Gây 94 + 27.2% Công + 13/ngọc Ngũ Hành; Xuyên 8.2% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1087,14 +1621,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "caster_flank",
+        "mode": "transmute",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 272,
+      "armor_pierce_pm": 82
     },
     {
       "id": "fire_astralhare_03_celestial_burst",
       "name": "Thiên Hà Hỏa Thố",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Astralhare: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Astralhare: Gây 98 + 32.3% Công + 14/ngọc Ngũ Hành; Xuyên 8.3% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân địch · R3/12 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1107,14 +1652,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 12,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 323,
+      "armor_pierce_pm": 83
     },
     {
       "id": "metal_novastriker_02_nova_palm",
       "name": "Tinh Thần Liên Kích",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Starcrest: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Starcrest: Gây 118 + 26.3% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 7.3% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Vòm trời phía trên · R3/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1131,14 +1687,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "top_sky",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 263,
+      "armor_pierce_pm": 73
     },
     {
       "id": "metal_novastriker_03_quasar_impact",
       "name": "Siêu Tân Tinh Phá",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Novastriker: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Novastriker: Gây 134 + 34.8% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 10.8% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Vòm trời phía trên · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1155,14 +1722,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "top_sky",
+        "mode": "transmute",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 348,
+      "armor_pierce_pm": 108
     },
     {
       "id": "water_tempestlynx_02_dusk_pounce",
       "name": "Huyền Thủy Phá Ảnh",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Dusklunge: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Dusklunge: Gây 122 + 28% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Phá Giáp 16% trong 2 lượt; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cánh quân địch · R3/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1178,15 +1756,29 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 3,
+        "count": 6,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 280
     },
     {
       "id": "water_tempestlynx_03_tempest_rend",
       "name": "Bão Tố Dạ Miêu",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Tempestlynx: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Tempestlynx: Gây 98 + 33% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R2/12 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1199,14 +1791,24 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 12,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 330
     },
     {
       "id": "metal_seraphine_02_seraph_beam",
       "name": "Thánh Ca Kim Vũ",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Halosprite: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Halosprite: Gây 94 + 26.7% Công + 13/ngọc Ngũ Hành; Xuyên 22.7% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Tâm bàn cờ · R3/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1219,14 +1821,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 3,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 267,
+      "armor_pierce_pm": 227
     },
     {
       "id": "metal_seraphine_03_celestial_choir",
       "name": "Thiên Sứ Thánh Phán",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Seraphine: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Seraphine: Gây 134 + 31.8% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 7.8% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R3/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1243,14 +1856,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_gem",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 318,
+      "armor_pierce_pm": 78
     },
     {
       "id": "metal_draconis_02_aurel_breath",
       "name": "Thánh Kim Long Vũ",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Aureldrake: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Aureldrake: Gây 118 + 32.8% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; gây Phá Giáp 20% trong 2 lượt; Xuyên 21.8% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R3/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1266,15 +1890,30 @@
           "magnitude_pm": 80,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 200,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "caster_flank",
+        "mode": "devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 6,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 328,
+      "armor_pierce_pm": 218
     },
     {
       "id": "metal_draconis_03_imperial_dragon",
       "name": "Hoàng Đế Kim Long",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Draconis: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Draconis: Gây 98 + 33.7% Công + 14/ngọc Ngũ Hành; Xuyên 14.7% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R3/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Khiên, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1287,14 +1926,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "enemy_flank",
+        "mode": "devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 8,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 337,
+      "armor_pierce_pm": 147
     },
     {
       "id": "metal_celestblade_02_argent_aegis",
       "name": "Thánh Nữ Ngân Thương",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Argentia: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Argentia: Gây 122 + 32.1% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân mình · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1311,14 +1961,24 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 7,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 321
     },
     {
       "id": "metal_celestblade_03_celestial_edge",
       "name": "Thiên Giới Ngân Kiếm",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Celestblade: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Celestblade: Gây 134 + 31.6% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 17.6% Giáp; Xuyên thẳng Khiên; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R2/11 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1335,14 +1995,26 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "enemy_flank",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 316,
+      "armor_pierce_pm": 176,
+      "bypass_shield": true
     },
     {
       "id": "metal_kurokaiser_02_crimson_armblade",
       "name": "Huyết Đao Cơ Giới",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Crimedge: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Crimedge: Gây 94 + 26.4% Công + 13/ngọc Ngũ Hành; Xuyên 14.4% Giáp; Xuyên thẳng Khiên; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Mặt đất phía dưới · R2/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1355,14 +2027,26 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "bottom_earth",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 264,
+      "armor_pierce_pm": 144,
+      "bypass_shield": true
     },
     {
       "id": "metal_kurokaiser_03_kaiser_overdrive",
       "name": "Hắc Đế Hủy Diệt",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Kurokaiser: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Kurokaiser: Gây 98 + 35% Công + 14/ngọc Ngũ Hành; gây Phá Giáp 15% trong 2 lượt; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1374,15 +2058,29 @@
         "type": "board_surge",
         "base": 98,
         "per_elemental": 14,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 350
     },
     {
       "id": "metal_halberdion_02_twin_spear",
       "name": "Song Thương Liên Đột",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Lancehound: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Lancehound: Gây 118 + 32.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Xuyên Cột Chấn Động · Cánh quân địch · R3/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1399,14 +2097,24 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 322
     },
     {
       "id": "metal_halberdion_03_halberd_volley",
       "name": "Thánh Thương Kỵ Sĩ",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Halberdion: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Halberdion: Gây 134 + 37.4% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm ngọc mục tiêu dày nhất · R2/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1423,14 +2131,24 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 374
     },
     {
       "id": "earth_corvobsidian_02_obsidian_plume",
       "name": "Hắc Nha Thạch Vũ",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Ashwing: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Ashwing: Gây 122 + 31.3% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Hồi 5.8% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Mặt đất phía dưới · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1447,14 +2165,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "bottom_earth",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 9,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 313,
+      "heal_max_hp_pm": 58
     },
     {
       "id": "earth_corvobsidian_03_eclipse_raven",
       "name": "Bóng Tối Hắc Diện",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Corvobsidian: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Corvobsidian: Gây 98 + 31.4% Công + 14/ngọc Ngũ Hành; Hồi 7.4% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Mặt đất phía dưới · R2/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1467,14 +2196,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "bottom_earth",
+        "mode": "siphon_devour",
+        "focus_gem": "rage",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 314,
+      "heal_max_hp_pm": 74
     },
     {
       "id": "earth_dreadspire_02_spine_tremor",
       "name": "Huyền Lam Thạch Long",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Cobaltrex: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Cobaltrex: Gây 94 + 31.9% Công + 13/ngọc Ngũ Hành; Xuyên 23.9% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Vòm trời phía trên · R3/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1487,14 +2227,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "top_sky",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 10,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 319,
+      "armor_pierce_pm": 239
     },
     {
       "id": "earth_dreadspire_03_dread_cataclysm",
       "name": "Thâm Uyên Địa Liệt",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Dreadspire: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Dreadspire: Gây 134 + 35.2% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Phá Giáp 20% trong 2 lượt; Xuyên 18.2% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Khiên, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1510,15 +2261,30 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 200,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 7,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 352,
+      "armor_pierce_pm": 182
     },
     {
       "id": "fire_ignisera_02_violet_flare",
       "name": "Hỏa Linh Phượng Vũ",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Pyrabelle: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Pyrabelle: Gây 118 + 28.6% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 9.6% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1535,14 +2301,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "caster_flank",
+        "mode": "transmute",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 286,
+      "armor_pierce_pm": 96
     },
     {
       "id": "fire_ignisera_03_seraph_pyre",
       "name": "Thánh Hỏa Phần Không",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Ignisera: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Ignisera: Gây 98 + 32.4% Công + 14/ngọc Ngũ Hành; Xuyên 8.4% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Tâm bàn cờ · R2/11 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1555,14 +2332,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "cross_plus",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 324,
+      "armor_pierce_pm": 84
     },
     {
       "id": "metal_novawarden_02_astral_warden",
       "name": "Tinh Thần Hộ Thuẫn",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Astraknight: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Astraknight: Gây 122 + 27.9% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R2/10 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1579,14 +2367,24 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 10,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 279
     },
     {
       "id": "metal_novawarden_03_supernova_edict",
       "name": "Thiên Tinh Pháp Lệnh",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Novawarden: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Novawarden: Gây 134 + 36.1% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R3/12 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1603,14 +2401,24 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 12,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 361
     },
     {
       "id": "earth_terragard_02_jade_slam",
       "name": "Ngọc Thổ Chấn Phá",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Jadegolem: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Jadegolem: Gây 94 + 28% Công + 13/ngọc Ngũ Hành; Hồi 9% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân địch · R3/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1623,14 +2431,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 6,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 280,
+      "heal_max_hp_pm": 90
     },
     {
       "id": "earth_terragard_03_terra_fortress",
       "name": "Đại Địa Pháo Đài",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Terragard: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Terragard: Gây 98 + 36.1% Công + 14/ngọc Ngũ Hành; Hồi 8.1% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R3/12 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1643,14 +2462,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 12,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 361,
+      "heal_max_hp_pm": 81
     },
     {
       "id": "water_cryosaphira_02_glacial_staff",
       "name": "Băng Hậu Tuyết Trượng",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Frostia: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Frostia: Gây 118 + 28.8% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; gây Câm Lặng (Khóa Thẻ) 0.1% trong 1 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Tâm bàn cờ · R3/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1666,15 +2496,29 @@
           "magnitude_pm": 80,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "silence",
+          "magnitude_pm": 1,
+          "remaining_turns": 1
+        }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 6,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 288
     },
     {
       "id": "water_cryosaphira_03_saphira_zero",
       "name": "Tuyệt Đối Linh Độ",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Cryosaphira: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Cryosaphira: Gây 134 + 37.5% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 13.5% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R2/8 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1691,14 +2535,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_attack",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 375,
+      "armor_pierce_pm": 135
     },
     {
       "id": "earth_umbrahorn_02_shackle_bind",
       "name": "U Minh Thạch Xích",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Chainwisp: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Chainwisp: Gây 122 + 30.7% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Suy Nhược 16% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân mình · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1714,15 +2569,29 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "weaken",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 8,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 307
     },
     {
       "id": "earth_umbrahorn_03_umbra_collapse",
       "name": "Hư Không Vĩnh Trói",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Umbrahorn: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Umbrahorn: Gây 98 + 37.3% Công + 14/ngọc Ngũ Hành; Xuyên 23.3% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R2/11 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1735,14 +2604,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 373,
+      "armor_pierce_pm": 233
     },
     {
       "id": "water_glaciatitan_02_tundra_crush",
       "name": "Hoàng Giác Tuyết Quái",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Frostbrute: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Frostbrute: Gây 94 + 29% Công + 13/ngọc Ngũ Hành; Hồi 9% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R3/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1755,14 +2635,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 3,
+        "count": 7,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 290,
+      "heal_max_hp_pm": 90
     },
     {
       "id": "water_glaciatitan_03_glacier_avalanche",
       "name": "Băng Hà Lở Tuyết",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Glaciatitan: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Glaciatitan: Gây 134 + 34.1% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Hồi 7.6% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/10 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1779,14 +2670,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "top_sky",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 341,
+      "heal_max_hp_pm": 76
     },
     {
       "id": "earth_monocrown_02_crimson_gaze",
       "name": "Ám Thạch Dải Ruy Băng",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Ribbonyx: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Ribbonyx: Gây 118 + 26.9% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Hồi 6.9% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm Kiếm/Ngũ Hành dày nhất · R3/10 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1803,14 +2705,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 10,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 269,
+      "heal_max_hp_pm": 69
     },
     {
       "id": "earth_monocrown_03_monochrome_rift",
       "name": "Vô Sắc Đoạn Hồn",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Monocrown: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Monocrown: Gây 98 + 32.9% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R2/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1823,14 +2736,24 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 329
     },
     {
       "id": "metal_aurumguard_02_royal_pike",
       "name": "Thánh Thương Phá Trận",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Gildlance: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Gildlance: Gây 122 + 29.3% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 23.3% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cánh quân mình · R2/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1847,14 +2770,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "caster_flank",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 293,
+      "armor_pierce_pm": 233
     },
     {
       "id": "metal_aurumguard_03_aurum_phalanx",
       "name": "Kim Vệ Bất Bại",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Aurumguard: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Aurumguard: Gây 134 + 37.7% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 21.7% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Mặt đất phía dưới · R1/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1871,14 +2805,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "bottom_earth",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 377,
+      "armor_pierce_pm": 217
     },
     {
       "id": "metal_ryugetsu_02_crimson_stance",
       "name": "Kim Ngọc Lôi Quyền",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Kenseki: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Kenseki: Gây 94 + 32.2% Công + 13/ngọc Ngũ Hành; Hồi 9.2% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1891,14 +2836,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "rage",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 322,
+      "heal_max_hp_pm": 92
     },
     {
       "id": "metal_ryugetsu_03_ryugetsu_palm",
       "name": "Long Nguyệt Phá Sơn",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Ryugetsu: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Ryugetsu: Gây 98 + 35.1% Công + 14/ngọc Ngũ Hành; gây Thiêu Đốt 3.2% trong 2 lượt; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân địch · R1/10 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1910,15 +2866,29 @@
         "type": "board_surge",
         "base": 98,
         "per_elemental": 14,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 351
     },
     {
       "id": "metal_astralpegasus_02_gale_gallop",
       "name": "Hồng Ngọc Lưu Tinh",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Galecorn: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Galecorn: Gây 118 + 32.9% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 13.9% Giáp; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cánh quân địch · R2/10 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1935,14 +2905,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "enemy_flank",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 10,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 329,
+      "armor_pierce_pm": 139
     },
     {
       "id": "metal_astralpegasus_03_pegasus_meteor",
       "name": "Thiên Mã Giáng Thế",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Astralpegasus: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Astralpegasus: Gây 134 + 36.7% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 12.7% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R3/12 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -1959,14 +2940,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "richest_gem",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 12,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 367,
+      "armor_pierce_pm": 127
     },
     {
       "id": "earth_monolithox_02_seismic_paw",
       "name": "Hoàng Sa Bạo Trảo",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Cragpaw: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Cragpaw: Gây 122 + 26.6% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Hồi 5.6% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân địch · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -1983,14 +2975,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 8,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 266,
+      "heal_max_hp_pm": 56
     },
     {
       "id": "earth_monolithox_03_monolith_crush",
       "name": "Cự Thạch Thần Thú",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Monolithox: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Monolithox: Gây 98 + 35.4% Công + 14/ngọc Ngũ Hành; Xuyên 15.4% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R2/11 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2003,14 +3006,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "richest_attack",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 354,
+      "armor_pierce_pm": 154
     },
     {
       "id": "metal_sovereigna_02_silk_aegis",
       "name": "Hiệp Sĩ Thiên Lụa",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Ribbonpaladin: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Ribbonpaladin: Gây 94 + 27.9% Công + 13/ngọc Ngũ Hành; gây Thiêu Đốt 3.2% trong 2 lượt; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2022,15 +3036,29 @@
         "type": "board_surge",
         "base": 94,
         "per_elemental": 13,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 1,
+        "count": 8,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 279
     },
     {
       "id": "metal_sovereigna_03_sovereign_arc",
       "name": "Hoàng Kim Đế Ấn",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Sovereigna: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Sovereigna: Gây 134 + 34.3% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 19.3% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R1/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2047,14 +3075,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "caster_flank",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 343,
+      "armor_pierce_pm": 193
     },
     {
       "id": "fire_homurao_02_triple_flare",
       "name": "Tam Tầng Hỏa Vĩ",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Pyretails: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Pyretails: Gây 118 + 27.5% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 8.5% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R2/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2071,14 +3110,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_gem",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 275,
+      "armor_pierce_pm": 85
     },
     {
       "id": "fire_homurao_03_homura_inferno",
       "name": "Viêm Vương Phần Thiên",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Homurao: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Homurao: Gây 98 + 33.8% Công + 14/ngọc Ngũ Hành; Hồi 6.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Tâm bàn cờ · R2/12 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2091,14 +3141,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 12,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 338,
+      "heal_max_hp_pm": 68
     },
     {
       "id": "earth_tempusarcan_02_arcana_deal",
       "name": "Đồng Hồ Định Mệnh",
       "element": "earth",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Chronojest: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Chronojest: Gây 122 + 27.5% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Suy Nhược 16% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm ngọc mục tiêu dày nhất · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2114,15 +3175,29 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "weaken",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 7,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 275
     },
     {
       "id": "earth_tempusarcan_03_chrono_grand",
       "name": "Đại Ảo Thuật Thời Không",
       "element": "earth",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Tempusarcan: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Tempusarcan: Gây 134 + 36% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Câm Lặng (Khóa Thẻ) 0.1% trong 1 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm ngọc mục tiêu dày nhất · R3/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2138,15 +3213,29 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "silence",
+          "magnitude_pm": 1,
+          "remaining_turns": 1
+        }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 3,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 360
     },
     {
       "id": "wood_verdantron_02_crystal_claws",
       "name": "Thảo Cơ Phản Ứng",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Viridmech: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Viridmech: Gây 94 + 26.3% Công + 13/ngọc Ngũ Hành; gây Thiêu Đốt 3.2% trong 2 lượt; Xuyên 14.3% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Vòm trời phía trên · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2158,15 +3247,30 @@
         "type": "board_surge",
         "base": 94,
         "per_elemental": 13,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 32,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "top_sky",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 9,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 263,
+      "armor_pierce_pm": 143
     },
     {
       "id": "wood_verdantron_03_verdant_reactor",
       "name": "Cự Nhân Mộc Giáp",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Verdantron: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Verdantron: Gây 98 + 35.9% Công + 14/ngọc Ngũ Hành; gây Suy Nhược 15% trong 2 lượt; Hồi 6.4% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Tâm bàn cờ · R1/12 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2178,15 +3282,30 @@
         "type": "board_surge",
         "base": 98,
         "per_elemental": 14,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "weaken",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "center",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 1,
+        "count": 12,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 359,
+      "heal_max_hp_pm": 64
     },
     {
       "id": "fire_crimsonfang_02_magma_pounce",
       "name": "Xích Thú Liệt Trảo",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Magmalynx: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Magmalynx: Gây 118 + 30.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 15.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm Kiếm/Ngũ Hành dày nhất · R2/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2203,14 +3322,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "richest_attack",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 304,
+      "armor_pierce_pm": 154
     },
     {
       "id": "fire_crimsonfang_03_crimson_maul",
       "name": "Dung Nham Bạo Thú",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Crimsonfang: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Crimsonfang: Gây 134 + 37.3% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Thiêu Đốt 2.4% trong 2 lượt; Xuyên 18.3% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Tâm bàn cờ · R1/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2231,14 +3361,25 @@
           "magnitude_pm": 24,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "center",
+        "mode": "devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 10,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 373,
+      "armor_pierce_pm": 183
     },
     {
       "id": "water_cryocrown_02_ice_gauntlet",
       "name": "Lốc Xoáy Băng Giá",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Frostclaw: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Frostclaw: Gây 122 + 29.8% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 23.8% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Vòm trời phía trên · R2/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2255,14 +3396,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "x_slash",
+        "anchor": "top_sky",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 298,
+      "armor_pierce_pm": 238
     },
     {
       "id": "water_cryocrown_03_cryo_vortex",
       "name": "Vương Miện Cực Băng",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Cryocrown: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Cryocrown: Gây 98 + 36% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm ngọc mục tiêu dày nhất · R2/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2275,14 +3427,24 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 360
     },
     {
       "id": "metal_rhombarch_02_tri_rhombus",
       "name": "Lăng Ấn Xuyên Thấu",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Sigilmage: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Sigilmage: Gây 94 + 30.4% Công + 13/ngọc Ngũ Hành; Xuyên 21.4% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R2/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2295,14 +3457,25 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "richest_attack",
+        "mode": "devour",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 304,
+      "armor_pierce_pm": 214
     },
     {
       "id": "metal_rhombarch_03_arch_mantra",
       "name": "Đại Pháp Sư Kim Ấn",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Rhombarch: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Rhombarch: Gây 134 + 36.4% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Phá Giáp 20% trong 2 lượt; Xuyên 19.4% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2318,15 +3491,30 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 200,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "caster_flank",
+        "mode": "devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 364,
+      "armor_pierce_pm": 194
     },
     {
       "id": "water_shirakitsune_02_fox_blizzard",
       "name": "Tuyết Hồ Băng Huyễn",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Yukigitsune: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Yukigitsune: Gây 118 + 30.8% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; gây Phá Giáp 16% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân địch · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2342,15 +3530,29 @@
           "magnitude_pm": 80,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 160,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 9,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 308
     },
     {
       "id": "water_shirakitsune_03_kitsune_frost",
       "name": "Cửu Hàn Bạch Hồ",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Shirakitsune: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Shirakitsune: Gây 98 + 37.4% Công + 14/ngọc Ngũ Hành; gây Trọng Thương (-50% Hồi Máu) 15% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2362,15 +3564,29 @@
         "type": "board_surge",
         "base": 98,
         "per_elemental": 14,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 374
     },
     {
       "id": "water_pelagios_02_crest_surge",
       "name": "Triều Dâng Thủy Quyền",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Tidescarf: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Tidescarf: Gây 122 + 27% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Câm Lặng (Khóa Thẻ) 0.1% trong 1 lượt; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R2/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2386,15 +3602,29 @@
           "magnitude_pm": 150,
           "remaining_turns": 2
         },
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "silence",
+          "magnitude_pm": 1,
+          "remaining_turns": 1
+        }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "top_sky",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 270
     },
     {
       "id": "water_pelagios_03_pelagic_roar",
       "name": "Hải Vương Nộ Triều",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Pelagios: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Pelagios: Gây 134 + 35.4% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Hồi 7.4% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2411,14 +3641,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 7,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 354,
+      "heal_max_hp_pm": 74
     },
     {
       "id": "water_iridescorn_02_rainbow_horn",
       "name": "Pha Lê Phi Mã",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Skylance: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Skylance: Gây 94 + 27.8% Công + 13/ngọc Ngũ Hành; gây Phá Giáp 15% trong 2 lượt; Xuyên 22.8% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Mặt đất phía dưới · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2430,15 +3671,30 @@
         "type": "board_surge",
         "base": 94,
         "per_elemental": 13,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "col_pierce",
+        "anchor": "bottom_earth",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 9,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 278,
+      "armor_pierce_pm": 228
     },
     {
       "id": "water_iridescorn_03_iridescent_sky",
       "name": "Thiên Hồng Hải Lân",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Iridescorn: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Iridescorn: Gây 98 + 35.8% Công + 14/ngọc Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân địch · R2/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2451,14 +3707,24 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "checker_web",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 358
     },
     {
       "id": "water_nereidia_02_veil_spiral",
       "name": "Bích Ba Vương Miện",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Veilwave: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Veilwave: Gây 118 + 31% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 12% Giáp; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2475,14 +3741,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 310,
+      "armor_pierce_pm": 120
     },
     {
       "id": "water_nereidia_03_nereid_abyss",
       "name": "Thủy Thần Hải Xoáy",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Nereidia: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Nereidia: Gây 134 + 35.6% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 11.6% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Mặt đất phía dưới · R2/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2499,14 +3776,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "bottom_earth",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 2,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 356,
+      "armor_pierce_pm": 116
     },
     {
       "id": "water_borealrex_02_gold_mane",
       "name": "Hoàng Kim Băng Nha",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Prismmane: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Prismmane: Gây 122 + 27.2% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Xuyên 8.2% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2523,14 +3811,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 8,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 272,
+      "armor_pierce_pm": 82
     },
     {
       "id": "water_borealrex_03_boreal_prism",
       "name": "Cực Bắc Băng Vương",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Borealrex: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Borealrex: Gây 98 + 36.7% Công + 14/ngọc Ngũ Hành; Xuyên 12.7% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2543,14 +3842,25 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "richest_gem",
+        "mode": "transmute",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 9,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 367,
+      "armor_pierce_pm": 127
     },
     {
       "id": "fire_gokuro_02_golden_staff",
       "name": "Hỏa Hầu Toàn Phong",
       "element": "fire",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Kinkong: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Kinkong: Gây 94 + 27.6% Công + 13/ngọc Ngũ Hành; gây Phá Giáp 15% trong 2 lượt; Hồi 7.6% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm Kiếm/Ngũ Hành dày nhất · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2562,15 +3872,30 @@
         "type": "board_surge",
         "base": 94,
         "per_elemental": 13,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "armor_break",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "caret_fang",
+        "anchor": "richest_attack",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 4
+      },
+      "atk_scale_pm": 276,
+      "heal_max_hp_pm": 76
     },
     {
       "id": "fire_gokuro_03_gokuro_tempest",
       "name": "Đấu Chiến Thắng Hỏa",
       "element": "fire",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Gokuro: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Gokuro: Gây 134 + 31.6% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Thiêu Đốt 2.4% trong 2 lượt; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cánh quân địch · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2591,14 +3916,24 @@
           "magnitude_pm": 24,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 1,
+        "count": 8,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 316
     },
     {
       "id": "metal_argentis_02_refract_core",
       "name": "Lõi Quang Khúc Xạ",
       "element": "metal",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Prismclaw: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "description": "Ultimate của Prismclaw: Gây 118 + 31.5% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 20.5% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân địch · R2/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2615,14 +3950,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "enemy_flank",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
+        "radius": 2,
+        "count": 6,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 315,
+      "armor_pierce_pm": 205
     },
     {
       "id": "metal_argentis_03_argent_nova",
       "name": "Bạch Ngân Tinh Thể",
       "element": "metal",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Argentis: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Argentis: Gây 98 + 32.8% Công + 14/ngọc Ngũ Hành; gây Trọng Thương (-50% Hồi Máu) 15% trong 2 lượt; Xuyên 8.8% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +7 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2634,15 +3980,30 @@
         "type": "board_surge",
         "base": 98,
         "per_elemental": 14,
-        "target_status": null
-      }
+        "target_status": {
+          "kind": "grievous_wounds",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        }
+      },
+      "board_impact": {
+        "shape": "meteor_rain",
+        "anchor": "bottom_earth",
+        "mode": "transmute",
+        "focus_gem": "elemental",
+        "radius": 1,
+        "count": 7,
+        "bonus_per_gem": 7
+      },
+      "atk_scale_pm": 328,
+      "armor_pierce_pm": 88
     },
     {
       "id": "wood_sylvamane_02_fern_strike",
       "name": "Bờm Lá Cuồng Phong",
       "element": "wood",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Fernpaw: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Fernpaw: Gây 122 + 28.2% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; Hồi 5.7% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm ngọc mục tiêu dày nhất · R3/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2659,14 +4020,25 @@
           "remaining_turns": 2
         },
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 282,
+      "heal_max_hp_pm": 57
     },
     {
       "id": "wood_sylvamane_03_sylva_roar",
       "name": "Rừng Già Thức Tỉnh",
       "element": "wood",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Sylvamane: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "description": "Ultimate của Sylvamane: Gây 134 + 35% Công sát thương; tự buff Tăng Công 15% trong 2 lượt; gây Trúng Độc 2.4% trong 2 lượt; Hồi 5.5% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R1/11 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2687,14 +4059,25 @@
           "magnitude_pm": 24,
           "remaining_turns": 2
         }
-      }
+      },
+      "board_impact": {
+        "shape": "hollow_ring",
+        "anchor": "caster_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "rage",
+        "radius": 1,
+        "count": 11,
+        "bonus_per_gem": 5
+      },
+      "atk_scale_pm": 350,
+      "heal_max_hp_pm": 55
     },
     {
       "id": "water_mitsunami_02_twin_tide",
       "name": "Băng Miện Thủy Hoa",
       "element": "water",
       "pet_tier": "s",
-      "description": "Thẻ Ultimate của Twinwave: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "description": "Ultimate của Twinwave: Gây 94 + 27.5% Công + 13/ngọc Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm ngọc mục tiêu dày nhất · R3/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "cost": {
         "mana": 30,
         "rage": 0,
@@ -2707,14 +4090,24 @@
         "base": 94,
         "per_elemental": 13,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "spiral_coil",
+        "anchor": "richest_gem",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
+        "radius": 3,
+        "count": 6,
+        "bonus_per_gem": 6
+      },
+      "atk_scale_pm": 275
     },
     {
       "id": "water_mitsunami_03_mitsu_deluge",
       "name": "Tam Vĩ Đại Hồng Thủy",
       "element": "water",
       "pet_tier": "mega",
-      "description": "Thẻ Ultimate của Mitsunami: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "description": "Ultimate của Mitsunami: Gây 98 + 31.5% Công + 14/ngọc Ngũ Hành; Xuyên 7.5% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R3/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Nộ, +8 lực/ngọc).",
       "cost": {
         "mana": 35,
         "rage": 0,
@@ -2727,7 +4120,18 @@
         "base": 98,
         "per_elemental": 14,
         "target_status": null
-      }
+      },
+      "board_impact": {
+        "shape": "starburst8",
+        "anchor": "caster_flank",
+        "mode": "transmute",
+        "focus_gem": "rage",
+        "radius": 3,
+        "count": 9,
+        "bonus_per_gem": 8
+      },
+      "atk_scale_pm": 315,
+      "armor_pierce_pm": 75
     },
     {
       "id": "tide_sanctuary",

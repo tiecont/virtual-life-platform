@@ -201,6 +201,8 @@ fn pve_match_config_runs_combat_core_deterministically_to_completion() {
             level: 10,
             exp: 0,
             equipped_card_id: None,
+            star_rank: 1,
+            equipped_runes: std::collections::BTreeMap::new(),
         },
     );
     let s_config =
@@ -528,6 +530,8 @@ fn card_crafting_upgrading_equipping_and_squad_management_work() {
             level: 1,
             exp: 0,
             equipped_card_id: None,
+            star_rank: 1,
+            equipped_runes: std::collections::BTreeMap::new(),
         },
     );
     let mut bad_squad = profile.squads.clone();
@@ -768,4 +772,138 @@ fn world_boss_rotation_golden_hour_milestones_and_quests_work() {
     // Daily world boss quest is completed and claimable
     let daily_wb = claim_quest(&catalog, &mut profile, "daily_world_boss_1", golden_ts).unwrap();
     assert_eq!(daily_wb.beri_gained, 320);
+}
+
+#[test]
+fn commercial_gacha_pity_shop_runes_tower_merit_and_sanctuary_work_end_to_end() {
+    let catalog = ProgressionCatalog::load_from_dir(&default_catalog_dir()).unwrap();
+    let starter = "fire_hac_viem_dao_01";
+    let mut profile = PlayerProfile::new_account_starter(&catalog, starter).unwrap();
+    let ts = 1_765_000_000u64;
+
+    // 1. Sanctuary: Claim welcome mail, 7-day check-in, and start/claim idle expedition
+    let mail_out = crate::claim_all_mail(&mut profile);
+    assert_eq!(mail_out.claimed_ids.len(), 1);
+    assert!(profile.beri >= 3_500);
+    let checkin = crate::claim_daily_checkin(&mut profile, ts).unwrap();
+    assert_eq!(checkin.day_claimed, 1);
+    crate::start_expedition(
+        &mut profile,
+        "exp_1",
+        vec![starter.into()],
+        Element::Fire,
+        ts,
+    )
+    .unwrap();
+    let exp_claim = crate::claim_expedition(&mut profile, "exp_1", ts + 65).unwrap();
+    assert!(exp_claim.beri_gained >= 450);
+
+    // 2. Multi-Banner Gacha: Hard Pity at 75, 50/50 Guarantee, Exclusive Isolation, Spark 100
+    profile.astral_tickets = 200;
+    let banners = crate::list_banners(&catalog, &profile, ts);
+    assert_eq!(banners.len(), 5);
+    let mut max_gap_between_megas = 0u32;
+    let mut cur_gap = 0u32;
+    let mut saw_featured = false;
+    for batch in 0..16u64 {
+        let res = crate::pull_banner(
+            &catalog,
+            &mut profile,
+            "limited_astral_sovereign",
+            10,
+            9000 + batch,
+            ts,
+        )
+        .unwrap();
+        assert_eq!(res.items.len(), 10);
+        for item in &res.items {
+            cur_gap += 1;
+            if item.tier == PetTier::Mega {
+                max_gap_between_megas = max_gap_between_megas.max(cur_gap);
+                cur_gap = 0;
+                if item.was_featured {
+                    saw_featured = true;
+                }
+            }
+        }
+    }
+    assert!(
+        max_gap_between_megas <= crate::HARD_PITY_LIMIT,
+        "hard pity violated: gap={max_gap_between_megas}"
+    );
+    assert!(
+        saw_featured,
+        "50/50 guarantee must award featured Mega within 150 pulls"
+    );
+
+    // Redeem Spark (100 tokens -> direct featured Pet!)
+    let spark_out =
+        crate::redeem_banner_spark(&catalog, &mut profile, "limited_astral_sovereign", None, ts)
+            .unwrap();
+    assert_eq!(spark_out.spark_spent, crate::SPARK_EXCHANGE_COST);
+
+    // 3. 5-Tab Shop + Inline Quick-Buy + Alchemy Synthesis + EXP Books + Star Awakening + 6-Slot Runes
+    let sources = crate::item_sources(&catalog, &profile, "element_stones_fire", 5, ts);
+    assert!(!sources.shop_offers.is_empty());
+    let buy = crate::buy_shop_item(&mut profile, "beri_stone_fire", 5, ts).unwrap();
+    assert_eq!(buy.total_reward_amount, 5);
+
+    profile.spirit_essence = 10;
+    let synth = crate::synthesize_material(&mut profile, "synth_spirit_to_soul", 2).unwrap();
+    assert_eq!(synth.output_gained, 2);
+
+    let books_out = crate::use_exp_books(&catalog, &mut profile, starter, 5, ts).unwrap();
+    assert_eq!(books_out.levels_gained, 5);
+
+    let merit_before = crate::compute_pet_merit(&catalog, &profile, starter)
+        .unwrap()
+        .total_merit;
+    profile.universal_shards_s += 40;
+    profile.beri += 5_000;
+    let star_out = crate::awaken_pet_star(&catalog, &mut profile, starter).unwrap();
+    assert_eq!(star_out.new_star, 2);
+
+    // Forge 4 LoiSat runes across slots 1..=4 and auto-equip -> triggers 4pc set bonus!
+    profile.tower_emblems += 200;
+    for slot in 1..=4u8 {
+        crate::forge_rune(
+            &mut profile,
+            crate::RuneSetKind::LoiSat,
+            slot,
+            777 + u64::from(slot),
+        )
+        .unwrap();
+    }
+    let eq_out = crate::auto_equip_best_runes(&mut profile, starter).unwrap();
+    assert!(eq_out.equipped_runes.len() >= 4);
+    let merit_after = crate::compute_pet_merit(&catalog, &profile, starter)
+        .unwrap()
+        .total_merit;
+    assert!(merit_after > merit_before);
+
+    // Boss Merit Suppression caps over-merit bonus at +15% (1150 pm)
+    let over = crate::BossMeritSuppression::evaluate(100_000, 10_000, 15_000);
+    assert!(!over.suppressed);
+    assert_eq!(over.player_power_pm, 1150);
+
+    // 4. Tactical Spire Tower: Floor 1 One-Hit Glass Boss (no_heal == true, low HP, massive ATK)
+    let (f1_cfg, _sup, f1_view) =
+        crate::build_tower_match_config(&catalog, &profile, "spire", 1, starter).unwrap();
+    assert_eq!(
+        f1_view.archetype,
+        crate::BossArchetype::OneHitGlassExecutioner
+    );
+    assert!(f1_cfg.pets[1].no_heal);
+    assert!(f1_cfg.pets[1].atk >= 160);
+    let clear1 = crate::record_tower_victory(&catalog, &mut profile, "spire", 1, 101).unwrap();
+    assert!(clear1.first_clear);
+    let _clear2 = crate::record_tower_victory(&catalog, &mut profile, "spire", 2, 102).unwrap();
+    // Floor 3 is Frozen & CountdownBomb Board -> initial_hazards populated!
+    let (f3_cfg, _, f3_view) =
+        crate::build_tower_match_config(&catalog, &profile, "spire", 3, starter).unwrap();
+    assert_eq!(f3_view.archetype, crate::BossArchetype::FrozenBombBoard);
+    assert!(!f3_cfg.initial_hazards.is_empty());
+
+    let sweep = crate::sweep_tower_daily(&mut profile, ts).unwrap();
+    assert_eq!(sweep.floors_swept, 2);
 }

@@ -126,6 +126,7 @@ pub struct RuntimeAppState {
     pub tokens: Arc<PlayerTokenService>,
     pub ws_tickets: Arc<WsTicketStore>,
     pub pvp: Arc<PvpManager>,
+    pub social: Arc<pet_arena::commercial::SocialCoopHub>,
     pub cors: CorsConfig,
     pub trusted_proxies: TrustedProxies,
     pub rate_limiter: Arc<RateLimiter>,
@@ -238,6 +239,7 @@ impl RuntimeAppState {
             tokens,
             ws_tickets: Arc::new(WsTicketStore::new()),
             pvp,
+            social: Arc::new(pet_arena::commercial::SocialCoopHub::new()),
             cors,
             trusted_proxies,
             rate_limiter: Arc::new(RateLimiter::new()),
@@ -588,6 +590,156 @@ pub fn build_router(state: Arc<RuntimeAppState>) -> Router {
         .route(
             "/api/pokiwar/v1/world-boss/claim-milestone",
             post(pet_arena::world_boss::claim_world_boss_milestone_handler),
+        )
+        // Commercial Systems: Merit, Multi-Banner Pity Gacha, 5-Tab Shop, Inline Sources, Runes, Star Awakening
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/merit",
+            get(pet_arena::commercial::get_account_merit),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/banners",
+            get(pet_arena::commercial::get_banners),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/banners/pull",
+            post(pet_arena::commercial::handle_banner_pull),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/banners/wishlist",
+            post(pet_arena::commercial::handle_banner_wishlist),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/banners/spark",
+            post(pet_arena::commercial::handle_banner_spark),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/shop",
+            get(pet_arena::commercial::get_shop),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/shop/buy",
+            post(pet_arena::commercial::handle_shop_buy),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/materials/synthesize",
+            post(pet_arena::commercial::handle_synthesize),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/items/sources",
+            get(pet_arena::commercial::get_item_sources),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/pets/exp-books",
+            post(pet_arena::commercial::handle_use_exp_books),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/pets/awaken-star",
+            post(pet_arena::commercial::handle_awaken_star),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/runes/forge",
+            post(pet_arena::commercial::handle_forge_rune),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/runes/upgrade",
+            post(pet_arena::commercial::handle_upgrade_rune),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/runes/equip",
+            post(pet_arena::commercial::handle_equip_rune),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/runes/unequip",
+            post(pet_arena::commercial::handle_unequip_rune),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/runes/auto-equip",
+            post(pet_arena::commercial::handle_auto_equip_runes),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/pve/sweep",
+            post(pet_arena::commercial::handle_pve_sweep),
+        )
+        // Tactical Spire Tower & 5 Elemental Towers (Replay-Verified)
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/tower/{tower_id}",
+            get(pet_arena::commercial::get_tower_floors),
+        )
+        .route(
+            "/api/pokiwar/v1/tower/start",
+            post(pet_arena::commercial::start_tower_session),
+        )
+        .route(
+            "/api/pokiwar/v1/tower/complete",
+            post(pet_arena::commercial::complete_tower_session),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/tower/sweep",
+            post(pet_arena::commercial::handle_tower_sweep),
+        )
+        // Sanctuary: 7-Day Check-In, Idle Expeditions & Mail
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/sanctuary/checkin",
+            get(pet_arena::commercial::get_checkin_status)
+                .post(pet_arena::commercial::handle_claim_checkin),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/sanctuary/expeditions/start",
+            post(pet_arena::commercial::handle_start_expedition),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/sanctuary/expeditions/claim",
+            post(pet_arena::commercial::handle_claim_expedition),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/mail/claim",
+            post(pet_arena::commercial::handle_claim_mail),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/mail/claim-all",
+            post(pet_arena::commercial::handle_claim_all_mail),
+        )
+        // Friends & Co-op Boss Raid Rooms
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/friends",
+            get(pet_arena::commercial::get_friends),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/friends/add",
+            post(pet_arena::commercial::handle_add_friend),
+        )
+        .route(
+            "/api/pokiwar/v1/profiles/{player_id}/friends/gift",
+            post(pet_arena::commercial::handle_gift_friend),
+        )
+        .route(
+            "/api/pokiwar/v1/coop/bosses",
+            get(pet_arena::commercial::get_coop_bosses),
+        )
+        .route(
+            "/api/pokiwar/v1/coop/rooms",
+            get(pet_arena::commercial::list_coop_rooms)
+                .post(pet_arena::commercial::create_coop_room),
+        )
+        .route(
+            "/api/pokiwar/v1/coop/rooms/{room_id}/join",
+            post(pet_arena::commercial::join_coop_room),
+        )
+        .route(
+            "/api/pokiwar/v1/coop/rooms/{room_id}/ally",
+            post(pet_arena::commercial::recruit_coop_ally),
+        )
+        .route(
+            "/api/pokiwar/v1/coop/rooms/{room_id}/ping",
+            post(pet_arena::commercial::post_coop_ping),
+        )
+        .route(
+            "/api/pokiwar/v1/coop/rooms/{room_id}/start",
+            post(pet_arena::commercial::start_coop_battle),
+        )
+        .route(
+            "/api/pokiwar/v1/coop/complete",
+            post(pet_arena::commercial::complete_coop_battle),
         )
         // PvP Info & WebSocket Arena
         .route("/api/pokiwar/v1/pvp/season", get(pvp::get_pvp_season))

@@ -337,10 +337,6 @@
 .operator-shell .admin-frame:has(.content [data-focus]) footer {
   display: none;
 }
-.operator-shell table tbody tr {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 56px;
-}
 .operator-shell .sop-filter-bar {
   display: flex;
   gap: 8px;

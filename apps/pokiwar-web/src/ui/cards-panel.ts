@@ -1,6 +1,7 @@
 import type { ResolvedCardAssets } from '../assets/manifest-resolver'
 import { CATALOG_CARDS, ELEMENT_LABELS, TIER_LABELS, getPet } from '../combat/catalog'
 import type { Element } from '../combat/wire'
+import { buildMiniBoardGrid } from '../combat/pet-specs'
 import type { PlayerProfile } from '../progression/adapter'
 
 export interface CardsPanelHandlers {
@@ -137,6 +138,7 @@ export class CardsPanel {
 
       const desc = document.createElement('small')
       desc.textContent = card.description
+      const patternPreview = card.board_impact ? buildMiniBoardGrid(card.board_impact, true) : null
 
       const costLine = document.createElement('small')
       const bonusPct = owned ? (owned.level - 1) * 10 : 0
@@ -198,7 +200,8 @@ export class CardsPanel {
         actions.append(craftBtn)
       }
 
-      cardEl.append(head, desc, costLine, actions)
+      if (patternPreview) cardEl.append(head, desc, patternPreview, costLine, actions)
+      else cardEl.append(head, desc, costLine, actions)
       grid.append(cardEl)
     }
 

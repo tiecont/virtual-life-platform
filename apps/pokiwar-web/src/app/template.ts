@@ -35,8 +35,14 @@ export interface AppDomRefs {
   resultNextStageBtn: HTMLButtonElement
   elementMatchupEl: HTMLElement
   battleSpeedCycleBtn: HTMLButtonElement
+  battleAutoBtn: HTMLButtonElement
+  battleLogToggleBtn: HTMLButtonElement
+  battleFormulaBtn: HTMLButtonElement
+  battleLogDrawer: HTMLElement
+  battleFormulaModal: HTMLElement
   battleSettingsBtn: HTMLButtonElement
   settingsHost: HTMLElement
+  modalHost: HTMLElement
   sandboxBar: HTMLElement
   replayBar: HTMLElement
   replayProgressEl: HTMLElement
@@ -118,6 +124,9 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
         </div>
         <p data-turn aria-live="polite">Đang chuẩn bị trận đấu...</p>
         <div class="battle-topbar-right">
+          <button type="button" class="btn-ghost" data-battle-auto="true" aria-pressed="false">Tự Đánh: Tắt</button>
+          <button type="button" class="btn-ghost" data-battle-formula-btn="true">18 Hệ Số</button>
+          <button type="button" class="btn-ghost" data-battle-log-toggle="true">Nhật Ký</button>
           <button type="button" class="btn-ghost battle-speed-pill" data-battle-speed-cycle="true">Tốc độ: 1.0x</button>
           <button type="button" class="btn-ghost" data-open-settings="true" data-battle-settings="true">Cài Đặt</button>
           <span class="pvp-timer" data-pvp-timer hidden>30s</span>
@@ -175,6 +184,8 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
         </div>
       </div>
       <div class="cards" aria-label="Kỹ năng Nộ và Thẻ bài Ultimate"></div>
+      <aside class="battle-log-drawer" data-battle-log-drawer hidden></aside>
+      <div class="battle-formula-modal" data-battle-formula-modal hidden></div>
       <p class="error" role="alert" hidden></p>
     </section>
 
@@ -205,6 +216,7 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
       </details>
     </aside>
     <div class="settings-modal-host" data-settings-host hidden></div>
+    <div class="commercial-modal-host" data-commercial-modal-host hidden></div>
   </div>
 `
 
@@ -242,8 +254,14 @@ export function mountAppTemplate(root: HTMLElement, state: AppState): AppDomRefs
     resultNextStageBtn: root.querySelector<HTMLButtonElement>('[data-result-next-stage]')!,
     elementMatchupEl: root.querySelector<HTMLElement>('[data-element-matchup]')!,
     battleSpeedCycleBtn: root.querySelector<HTMLButtonElement>('[data-battle-speed-cycle]')!,
+    battleAutoBtn: root.querySelector<HTMLButtonElement>('[data-battle-auto]')!,
+    battleLogToggleBtn: root.querySelector<HTMLButtonElement>('[data-battle-log-toggle]')!,
+    battleFormulaBtn: root.querySelector<HTMLButtonElement>('[data-battle-formula-btn]')!,
+    battleLogDrawer: root.querySelector<HTMLElement>('[data-battle-log-drawer]')!,
+    battleFormulaModal: root.querySelector<HTMLElement>('[data-battle-formula-modal]')!,
     battleSettingsBtn: root.querySelector<HTMLButtonElement>('[data-battle-settings]')!,
     settingsHost: root.querySelector<HTMLElement>('[data-settings-host]')!,
+    modalHost: root.querySelector<HTMLElement>('[data-commercial-modal-host]')!,
     sandboxBar: root.querySelector<HTMLElement>('[data-sandbox-bar]')!,
     replayBar: root.querySelector<HTMLElement>('[data-replay-bar]')!,
     replayProgressEl: root.querySelector<HTMLElement>('[data-replay-progress]')!,

@@ -107,6 +107,9 @@ export class Cues {
       case 'board_gems_transformed':
         this.arena.showBoard(true)
         return this.transform(event, p)
+      case 'board_pattern_resolved':
+        this.arena.showBoard(true)
+        return this.playBoardPattern(event, p)
       case 'resource_drained':
         return this.drain(event, p)
       case 'pet_action_started':
@@ -465,19 +468,27 @@ export class Cues {
       )
     }
     if (event.hp_damage) {
-      const dmgLabel =
+      const baseText =
         event.element_relation === 'advantage'
           ? `−${event.hp_damage} KHẮC HỆ!`
           : event.element_relation === 'disadvantage'
             ? `−${event.hp_damage} Kháng`
             : `−${event.hp_damage}`
-      const dmgColor =
-        event.element_relation === 'advantage'
+      const dmgLabel = event.is_crit ? `BẠO KÍCH! ${baseText}` : baseText
+      const dmgColor = event.is_crit
+        ? 0xffdf4d
+        : event.element_relation === 'advantage'
           ? 0xffcf6b
           : event.element_relation === 'disadvantage'
             ? 0xd6a6a0
             : 0xff7460
-      this.floatNumber(event.target, dmgLabel, dmgColor, lifetime, charged ? 53 : 42)
+      this.floatNumber(event.target, dmgLabel, dmgColor, lifetime, event.is_crit ? 56 : charged ? 53 : 42)
+    }
+    if (event.lifesteal_heal && event.lifesteal_heal > 0) {
+      this.floatNumber(event.actor, `+${event.lifesteal_heal} HP`, 0x4dff9e, lifetime, 34)
+    }
+    if (event.thorns_damage && event.thorns_damage > 0) {
+      this.floatNumber(event.actor, `PHẢN ĐÒN −${event.thorns_damage}`, 0xd88cff, lifetime, 34)
     }
     const flash = new Graphics()
     const recoil = event.target === 'player' ? -1 : 1
@@ -722,6 +733,41 @@ export class Cues {
         else tile.scale.set(1 + squash, 1 - squash)
       }
     })
+  }
+
+  private async playBoardPattern(event: EventOf<'board_pattern_resolved'>, p: Playback) {
+    const hue = elementHue[this.arena.rigs[event.actor].spec.element]
+    const focusHue = gems[event.focus_gem]?.tone ?? hue
+    const layer = new Graphics()
+    layer.blendMode = 'add'
+    this.arena.effects.addChild(layer)
+    const anchorPt = coords(event.anchor_cell)
+    const pts = event.cells.map((cell) => coords(cell))
+    const dur = p.ms(320)
+    try {
+      await animate(dur, (q) => {
+        layer.clear()
+        const fade = Math.sin(Math.PI * Math.min(1, q))
+        layer
+          .circle(anchorPt.x, anchorPt.y, 18 + 145 * easeOut(q))
+          .stroke({ color: hue, width: Math.max(1.5, 6 * (1 - q)), alpha: 0.85 * fade })
+        for (const pt of pts) {
+          const half = TILE * (0.44 + 0.08 * Math.sin(q * Math.PI))
+          layer
+            .roundRect(pt.x - half, pt.y - half, half * 2, half * 2, 10)
+            .fill({ color: focusHue, alpha: 0.48 * fade })
+            .stroke({ color: 0xffffff, width: 2, alpha: 0.9 * fade })
+          if (q < 0.72) {
+            layer
+              .moveTo(anchorPt.x, anchorPt.y)
+              .lineTo(pt.x, pt.y)
+              .stroke({ color: hue, width: 1.6, alpha: 0.42 * (1 - q) })
+          }
+        }
+      })
+    } finally {
+      layer.destroy()
+    }
   }
 
   private async banner(content: string, duration: number, y = 220, x = W / 2) {

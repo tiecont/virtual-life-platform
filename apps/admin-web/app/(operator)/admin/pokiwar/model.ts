@@ -17,6 +17,15 @@ export type Cue = {
   effect: string | null;
 } & Record<'focus' | 'load' | 'release' | 'recover' | 'settle' | 'opacity' | 'linger' | 'shake', number>;
 export type Profile = Record<Strike, Cue> & { idle: number };
+export type BoardImpact = {
+  shape: string;
+  anchor: string;
+  mode: string;
+  focus_gem: string;
+  radius: number;
+  count: number;
+  bonus_per_gem: number;
+};
 export type Pet = {
   id: string;
   name: string;
@@ -26,17 +35,70 @@ export type Pet = {
   form: number | null;
   rig_archetype: string;
   evolves_from: string | null;
+  combat_role?: string;
+  max_hp?: number;
+  atk?: number;
+  def?: number;
+  speed?: number;
+  max_shield?: number;
+  max_mana?: number;
+  max_rage?: number;
+  max_elemental_charge?: number;
+  normal_atk_pm?: number;
+  elemental_atk_pm?: number;
+  skill_power_pm?: number;
+  def_efficiency_pm?: number;
+  armor_pierce_pm?: number;
+  crit_rate_pm?: number;
+  crit_dmg_pm?: number;
+  crit_resist_pm?: number;
+  lifesteal_pm?: number;
+  heal_shield_pm?: number;
+  thorns_pm?: number;
+  mana_efficiency_pm?: number;
+  rage_efficiency_pm?: number;
+  board_yield_pm?: number;
+  no_heal?: boolean;
+};
+export type CardEntry = {
+  id: string;
+  name?: string;
+  owner_pet_id?: string;
+  description: string;
+  effect: { type: string };
+  board_impact?: BoardImpact | null;
+  atk_scale_pm?: number;
+  armor_pierce_pm?: number;
+  heal_max_hp_pm?: number;
+  bypass_shield?: boolean;
+};
+export type RageSkillEntry = {
+  id: string;
+  name?: string;
+  description?: string;
+  effect: { type: string };
+  board_impact?: BoardImpact | null;
+  atk_scale_pm?: number;
+  armor_pierce_pm?: number;
+  heal_max_hp_pm?: number;
+  bypass_shield?: boolean;
+};
+export type PassiveEntry = {
+  id: string;
+  name?: string;
+  description?: string;
+  effect?: { type: string };
 };
 export type Body = {
   catalog: {
     pets_file: { pets: Pet[] };
     cards_file: {
-      cards: { id: string; owner_pet_id?: string; description: string; effect: { type: string } }[];
+      cards: CardEntry[];
     };
     loadouts_file: {
       loadouts: { pet_id: string; rage_skill_id: string; passive_id: string; ultimate_card_id?: string | null }[];
     };
-    skills_file: { rage_skills: { id: string; effect: { type: string } }[]; passives: { id: string }[] };
+    skills_file: { rage_skills: RageSkillEntry[]; passives: PassiveEntry[] };
     progression_file: Record<string, unknown>;
     campaigns_file: Record<string, unknown>;
   };

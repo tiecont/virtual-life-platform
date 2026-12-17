@@ -1,4 +1,8 @@
 import {
+  BOARD_PATTERN_ANCHORS,
+  BOARD_PATTERN_MODES,
+  BOARD_PATTERN_SHAPES,
+  COMBAT_ROLES,
   ELEMENTS,
   GEM_KINDS,
   ORB_REWARD_KINDS,
@@ -132,6 +136,59 @@ function validateCardEffect(
   return effect as unknown as CardEffectSpec;
 }
 
+function validateBoardImpact(
+  impact: unknown,
+  label: string,
+  errors: string[],
+): void {
+  if (impact === undefined || impact === null) return;
+  if (!isRecord(impact)) {
+    errors.push(`${label} must be an object or null`);
+    return;
+  }
+  if (typeof impact.shape !== 'string' || !BOARD_PATTERN_SHAPES.includes(impact.shape as never)) {
+    errors.push(`${label}.shape is invalid: ${String(impact.shape)}`);
+  }
+  if (typeof impact.anchor !== 'string' || !BOARD_PATTERN_ANCHORS.includes(impact.anchor as never)) {
+    errors.push(`${label}.anchor is invalid: ${String(impact.anchor)}`);
+  }
+  if (typeof impact.mode !== 'string' || !BOARD_PATTERN_MODES.includes(impact.mode as never)) {
+    errors.push(`${label}.mode is invalid: ${String(impact.mode)}`);
+  }
+  if (typeof impact.focus_gem !== 'string' || !GEM_KINDS.includes(impact.focus_gem as never)) {
+    errors.push(`${label}.focus_gem is invalid: ${String(impact.focus_gem)}`);
+  }
+  if (!isIntInRange(impact.radius, 1, 4)) {
+    errors.push(`${label}.radius must be an integer in 1..=4`);
+  }
+  if (!isIntInRange(impact.count, 1, 24)) {
+    errors.push(`${label}.count must be an integer in 1..=24`);
+  }
+  if (!isIntInRange(impact.bonus_per_gem, 0, U16_MAX)) {
+    errors.push(`${label}.bonus_per_gem must be an integer in 0..=${U16_MAX}`);
+  }
+}
+
+function validateSkillModifiers(
+  raw: Record<string, unknown>,
+  label: string,
+  errors: string[],
+): void {
+  validateBoardImpact(raw.board_impact, `${label}.board_impact`, errors);
+  if (raw.atk_scale_pm !== undefined && raw.atk_scale_pm !== null && !isIntInRange(raw.atk_scale_pm, 0, 5000)) {
+    errors.push(`${label}.atk_scale_pm must be an integer in 0..=5000`);
+  }
+  if (raw.armor_pierce_pm !== undefined && raw.armor_pierce_pm !== null && !isIntInRange(raw.armor_pierce_pm, 0, 1000)) {
+    errors.push(`${label}.armor_pierce_pm must be an integer in 0..=1000`);
+  }
+  if (raw.heal_max_hp_pm !== undefined && raw.heal_max_hp_pm !== null && !isIntInRange(raw.heal_max_hp_pm, 0, 1000)) {
+    errors.push(`${label}.heal_max_hp_pm must be an integer in 0..=1000`);
+  }
+  if (raw.bypass_shield !== undefined && raw.bypass_shield !== null && typeof raw.bypass_shield !== 'boolean') {
+    errors.push(`${label}.bypass_shield must be a boolean`);
+  }
+}
+
 function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCatalogEntry> {
   const cardsById = new Map<string, CardCatalogEntry>();
   if (!isRecord(cardsFile) || cardsFile.schema_version !== 1 || !Array.isArray(cardsFile.cards)) {
@@ -184,6 +241,7 @@ function validateCards(cardsFile: unknown, errors: string[]): Map<string, CardCa
       errors.push(`${label}.ends_turn must be a boolean`);
     }
     validateCardEffect(raw.effect, `${label}.effect`, errors);
+    validateSkillModifiers(raw, label, errors);
 
     if (isNonEmptyString(raw.id) && !cardsById.has(raw.id)) {
       cardsById.set(raw.id, raw as unknown as CardCatalogEntry);
@@ -270,6 +328,38 @@ function validateSkills(
         case 'on_elemental_hit_status':
           validateStatusInstance(raw.effect.status, `${label}.effect.status`, errors);
           break;
+        case 'crit_mastery':
+          if (!isIntInRange(raw.effect.crit_rate_pm, 0, 500)) {
+            errors.push(`${label}.effect.crit_rate_pm must be an integer in 0..=500`);
+          }
+          if (!isIntInRange(raw.effect.crit_dmg_pm, 0, 1000)) {
+            errors.push(`${label}.effect.crit_dmg_pm must be an integer in 0..=1000`);
+          }
+          break;
+        case 'vampiric_soul':
+          if (!isIntInRange(raw.effect.lifesteal_pm, 1, 500)) {
+            errors.push(`${label}.effect.lifesteal_pm must be an integer in 1..=500`);
+          }
+          if (!isIntInRange(raw.effect.low_hp_bonus_pm, 0, 500)) {
+            errors.push(`${label}.effect.low_hp_bonus_pm must be an integer in 0..=500`);
+          }
+          break;
+        case 'bastion_reflect':
+          if (!isIntInRange(raw.effect.start_shield, 0, I32_MAX)) {
+            errors.push(`${label}.effect.start_shield must be an integer in 0..=${I32_MAX}`);
+          }
+          if (!isIntInRange(raw.effect.thorns_pm, 0, 500)) {
+            errors.push(`${label}.effect.thorns_pm must be an integer in 0..=500`);
+          }
+          break;
+        case 'arcane_harvest':
+          if (!isIntInRange(raw.effect.mana_bonus, 0, U16_MAX)) {
+            errors.push(`${label}.effect.mana_bonus must be an integer in 0..=${U16_MAX}`);
+          }
+          if (!isIntInRange(raw.effect.heal_on_cascade, 0, I32_MAX)) {
+            errors.push(`${label}.effect.heal_on_cascade must be an integer in 0..=${I32_MAX}`);
+          }
+          break;
         default:
           errors.push(`${label}.effect.type is unsupported: ${raw.effect.type}`);
           break;
@@ -308,6 +398,7 @@ function validateSkills(
       errors.push(`${label}.ends_turn must be a boolean`);
     }
     validateCardEffect(raw.effect, `${label}.effect`, errors);
+    validateSkillModifiers(raw, label, errors);
 
     if (isNonEmptyString(raw.id) && !rageSkillsById.has(raw.id)) {
       rageSkillsById.set(raw.id, raw as unknown as RageSkillCatalogEntry);
@@ -390,6 +481,44 @@ function validatePets(
       if (!isIntInRange(raw[pool], 1, U16_MAX)) {
         errors.push(`${label}.${pool} must be an integer in 1..=${U16_MAX}`);
       }
+    }
+    if (
+      raw.combat_role !== undefined &&
+      (typeof raw.combat_role !== 'string' || !COMBAT_ROLES.includes(raw.combat_role as never))
+    ) {
+      errors.push(`${label}.combat_role is invalid: ${String(raw.combat_role)}`);
+    }
+    for (const pmField of [
+      'normal_atk_pm',
+      'elemental_atk_pm',
+      'skill_power_pm',
+      'def_efficiency_pm',
+      'heal_shield_pm',
+      'mana_efficiency_pm',
+      'rage_efficiency_pm',
+      'board_yield_pm',
+    ] as const) {
+      if (raw[pmField] !== undefined && !isIntInRange(raw[pmField], 500, 2000)) {
+        errors.push(`${label}.${pmField} must be an integer in 500..=2000`);
+      }
+    }
+    if (raw.armor_pierce_pm !== undefined && !isIntInRange(raw.armor_pierce_pm, 0, 800)) {
+      errors.push(`${label}.armor_pierce_pm must be an integer in 0..=800`);
+    }
+    if (raw.crit_rate_pm !== undefined && !isIntInRange(raw.crit_rate_pm, 0, 750)) {
+      errors.push(`${label}.crit_rate_pm must be an integer in 0..=750`);
+    }
+    if (raw.crit_dmg_pm !== undefined && !isIntInRange(raw.crit_dmg_pm, 1000, 3000)) {
+      errors.push(`${label}.crit_dmg_pm must be an integer in 1000..=3000`);
+    }
+    if (raw.crit_resist_pm !== undefined && !isIntInRange(raw.crit_resist_pm, 0, 750)) {
+      errors.push(`${label}.crit_resist_pm must be an integer in 0..=750`);
+    }
+    if (raw.lifesteal_pm !== undefined && !isIntInRange(raw.lifesteal_pm, 0, 600)) {
+      errors.push(`${label}.lifesteal_pm must be an integer in 0..=600`);
+    }
+    if (raw.thorns_pm !== undefined && !isIntInRange(raw.thorns_pm, 0, 600)) {
+      errors.push(`${label}.thorns_pm must be an integer in 0..=600`);
     }
 
     if (isNonEmptyString(raw.id) && !petsById.has(raw.id)) {

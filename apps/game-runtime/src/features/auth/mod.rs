@@ -565,6 +565,8 @@ pub async fn seed_dev_accounts(
                     level,
                     exp: 300,
                     equipped_card_id: card.clone(),
+                    star_rank: 1,
+                    equipped_runes: std::collections::BTreeMap::new(),
                 },
             );
             if let Some(card_id) = card {

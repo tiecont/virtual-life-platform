@@ -1,7 +1,26 @@
 export type Side = 'player' | 'opponent'
 export type Gem = 'sword' | 'shield' | 'mana' | 'rage' | 'elemental'
 export type Element = 'metal' | 'wood' | 'earth' | 'water' | 'fire'
-export type Status = 'burn' | 'damage_reduction' | 'poison' | 'shield_regen' | 'atk_up' | 'def_up'
+export type Status =
+  | 'burn'
+  | 'damage_reduction'
+  | 'poison'
+  | 'shield_regen'
+  | 'atk_up'
+  | 'def_up'
+  | 'hp_regen'
+  | 'crit_up'
+  | 'thorns'
+  | 'undying'
+  | 'armor_break'
+  | 'weaken'
+  | 'grievous_wounds'
+  | 'silence'
+
+export type TileHazard =
+  | { type: 'frozen'; durability: number }
+  | { type: 'bomb' }
+  | { type: 'countdown_bomb'; turns: number; damage: number }
 export type Resource = 'mana' | 'rage' | 'elemental_charge' | 'shield'
 export type Values = Record<Resource, number>
 export type Tier = 'light' | 'medium' | 'heavy'
@@ -23,6 +42,7 @@ export interface ViewState {
   active_side: Side
   turn_number: number
   phase: { type: 'playing' } | { type: 'ended'; winner: Side | null; reason: EndReason }
+  hazards?: [number, TileHazard][]
 }
 
 export type Action =
@@ -44,6 +64,17 @@ interface EventMap {
   rage_skill_triggered: { actor: Side; skill_id: string; skill_name: string; element: Element; rage_spent: number }
   passive_triggered: { owner: Side; passive_id: string; passive_name: string }
   board_gems_transformed: { actor: Side; changes: { cell: number; from_gem: Gem; to_gem: Gem }[] }
+  board_pattern_resolved: {
+    actor: Side
+    skill_id: string
+    shape: string
+    mode: string
+    anchor_cell: number
+    cells: number[]
+    focus_gem: Gem
+    matched_focus_count: number
+    bonus_damage: number
+  }
   resource_drained: { actor: Side; target: Side; mana_drained: number; rage_drained: number; mana_gained: number; rage_gained: number }
   status_applied: { target: Side; kind: Status; magnitude_pm: number; remaining_turns: number }
   status_ticked: { target: Side; kind: Status; damage: number; target_hp_after: number }
@@ -51,7 +82,7 @@ interface EventMap {
   pet_action_started: { actor: Side; target: Side; action_kind: 'sword_strike' | 'elemental_cast' | 'rage_skill' | 'card_cast' | 'guard_buff'; element: Element | null; vfx_key: string }
   damage_impact: { actor: Side; target: Side; raw_damage: number; mitigated_damage: number; shield_absorbed: number; hp_damage: number;
     target_hp_after: number; target_shield_after: number; element_relation: 'advantage' | 'neutral' | 'disadvantage'; vfx_key: string;
-    hit_stop_tier: Tier; combo_index: number }
+    hit_stop_tier: Tier; combo_index: number; is_crit?: boolean; lifesteal_heal?: number; thorns_damage?: number }
   gems_fell: { wave: number; moves: { from: number; to: number; gem: Gem }[] }
   gems_spawned: { wave: number; spawns: { cell: number; gem: Gem; drop_rows: number }[] }
   board_shuffled: { cells: Gem[]; reason: string }

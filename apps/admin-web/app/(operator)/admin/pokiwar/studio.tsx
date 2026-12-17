@@ -21,7 +21,7 @@ import {
   type Cue,
   type Profile,
 } from './model';
-import { Field, Catalog, Timing, Timeline, JointEditor, Outcome } from './controls';
+import { Field, Catalog, Timing, Timeline, JointEditor, Outcome, PetCombatSpecCard } from './controls';
 async function request(
   fetcher: (input: string, init?: RequestInit) => Promise<Response>,
   csrf?: string,
@@ -405,6 +405,7 @@ export default function Studio({ game }: { game: string }) {
         return (
           <button
             key={p.id}
+            disabled={playing}
             aria-pressed={p.id === id}
             onFocus={() => controls({ warm: p.id })}
             onPointerEnter={() => controls({ warm: p.id })}
@@ -442,7 +443,7 @@ export default function Studio({ game }: { game: string }) {
           </button>
         );
       }),
-    [list, art, game, id, controls],
+    [list, art, game, id, playing, controls],
   );
   if (!ws)
     return (
@@ -610,10 +611,10 @@ export default function Studio({ game }: { game: string }) {
             <option value="live">Có gói R2</option>
             <option value="missing">Thiếu hình ảnh</option>
           </select>
-          <fieldset className={styles.list} disabled={playing} aria-label="Danh sách Pet">
+          <div role="group" className={styles.list} aria-label="Danh sách Pet">
             {petButtons}
             {!list.length && <p>Không tìm thấy Pet.</p>}
-          </fieldset>
+          </div>
         </aside>
         <div className={styles.editor}>
           <div className={styles.line}>
@@ -775,8 +776,9 @@ export default function Studio({ game }: { game: string }) {
               </button>
             ))}
           </nav>
-          {compare && <p>Đang xem bản đang áp dụng · chỉ đọc</p>}
-          <fieldset disabled={compare || saving || playing}>
+          <div className={styles.inspectorScroll}>
+            {compare && <p>Đang xem bản đang áp dụng · chỉ đọc</p>}
+            <fieldset className={styles.formSet} disabled={compare || saving || playing}>
             {tab === 0 && (
               <>
                 <div className={styles.line}>
@@ -784,6 +786,9 @@ export default function Studio({ game }: { game: string }) {
                   <Link href={'/admin/pet-studio?key=' + encodeURIComponent(id)}>Pet Studio ↗</Link>
                 </div>
                 {kind === 'card_cast' && <p>{card?.description}</p>}
+                {(kind === 'card_cast' || kind === 'rage_skill') && (
+                  <PetCombatSpecCard pet={pet} card={card} rage={rage} compact />
+                )}
                 <Field title="Nhịp chờ" min={0.2} value={profile.idle} change={(idle) => update({ idle })} />
                 {Object.entries(stages)
                   .slice(0, 5)
@@ -875,6 +880,7 @@ export default function Studio({ game }: { game: string }) {
             {tab === 1 && <Timing doc={model} patch={patch} />}
             {tab === 2 && (
               <>
+                <PetCombatSpecCard pet={pet} card={card} rage={rage} />
                 <Catalog doc={model} pet={pet} patch={patch} />
                 {file}
               </>
@@ -956,7 +962,8 @@ export default function Studio({ game }: { game: string }) {
                 ))}
               </>
             )}
-          </fieldset>
+            </fieldset>
+          </div>
         </aside>
       </div>
     </section>

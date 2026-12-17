@@ -752,6 +752,11 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                         remaining_turns: 2,
                     }),
                 },
+                board_impact: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
             LoadoutCard {
                 owner_pet_id: None,
@@ -772,6 +777,11 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                         remaining_turns: 2,
                     },
                 },
+                board_impact: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
             LoadoutCard {
                 owner_pet_id: None,
@@ -789,6 +799,11 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                     rage_limit: 25,
                     transfer_pm: 500,
                 },
+                board_impact: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
             LoadoutCard {
                 owner_pet_id: None,
@@ -805,6 +820,11 @@ fn side_loadouts_and_first_actor_override_work_without_breaking_phase1() {
                     from_gem: GemKind::Shield,
                     to_gem: GemKind::Elemental,
                 },
+                board_impact: None,
+                atk_scale_pm: None,
+                armor_pierce_pm: None,
+                heal_max_hp_pm: None,
+                bypass_shield: None,
             },
         ]
     };
@@ -908,6 +928,11 @@ fn four_layer_fixture() -> CombatConfig {
                     remaining_turns: 2,
                 },
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
     ]);
     config.side_rage_skills = Some([
@@ -926,6 +951,11 @@ fn four_layer_fixture() -> CombatConfig {
                     remaining_turns: 2,
                 }),
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         Some(RageSkillConfig {
             id: "water_rage".into(),
@@ -938,6 +968,11 @@ fn four_layer_fixture() -> CombatConfig {
                 self_status: None,
                 target_status: None,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
     ]);
 
@@ -1154,6 +1189,11 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 self_status: None,
                 target_status: None,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         None,
     ]);
@@ -1214,6 +1254,11 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 self_status: None,
                 target_status: None,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         None,
     ]);
@@ -1276,6 +1321,11 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 from_gem: GemKind::Shield,
                 to_gem: GemKind::Mana,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
         std::array::from_fn(|_| LoadoutCard {
             owner_pet_id: None,
@@ -1288,12 +1338,163 @@ fn passives_apply_at_turn_start_and_during_attacks() {
                 from_gem: GemKind::Shield,
                 to_gem: GemKind::Mana,
             },
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         }),
     ]);
     assert_eq!(
         start_match(1, &combat_config),
         Err(CombatError::InvalidConfig)
     );
+}
+
+#[test]
+fn combinatorial_board_impact_shapes_and_rpg_multipliers_execute_deterministically() {
+    let all_shapes = [
+        BoardPatternShape::RowSweep,
+        BoardPatternShape::ColPierce,
+        BoardPatternShape::CrossPlus,
+        BoardPatternShape::XSlash,
+        BoardPatternShape::SlashMain,
+        BoardPatternShape::SlashAnti,
+        BoardPatternShape::DiamondBurst,
+        BoardPatternShape::SquareCrater,
+        BoardPatternShape::HollowRing,
+        BoardPatternShape::VChevron,
+        BoardPatternShape::CaretFang,
+        BoardPatternShape::CornerSigils,
+        BoardPatternShape::BorderVortex,
+        BoardPatternShape::CheckerWeb,
+        BoardPatternShape::SpiralCoil,
+        BoardPatternShape::MeteorRain,
+        BoardPatternShape::Starburst8,
+        BoardPatternShape::GemHunt,
+    ];
+    let mut cfg = four_layer_fixture();
+    cfg.pets[0].crit_rate_pm = 950;
+    cfg.pets[0].crit_dmg_pm = 2000;
+    cfg.pets[0].lifesteal_pm = 200;
+    cfg.pets[0].armor_pierce_pm = 250;
+    cfg.pets[1].thorns_pm = 150;
+    for (idx, &shape) in all_shapes.iter().enumerate() {
+        cfg.side_ultimate_cards = Some([
+            Some(LoadoutCard {
+                owner_pet_id: Some(cfg.pets[0].id.clone()),
+                id: format!("ult_{idx}"),
+                name: format!("Pattern {idx}"),
+                cost: Cost {
+                    mana: 20,
+                    rage: 0,
+                    elemental_charge: 0,
+                },
+                cooldown: 2,
+                ends_turn: true,
+                effect: LoadoutCardEffect::PowerStrike {
+                    base: 100,
+                    self_status: None,
+                    target_status: None,
+                },
+                board_impact: Some(BoardImpact {
+                    shape,
+                    anchor: BoardPatternAnchor::RichestGem,
+                    mode: match idx % 5 {
+                        0 => BoardPatternMode::Devour,
+                        1 => BoardPatternMode::DevourFocus,
+                        2 => BoardPatternMode::Transmute,
+                        3 => BoardPatternMode::DevourAndSeed,
+                        _ => BoardPatternMode::SiphonDevour,
+                    },
+                    focus_gem: GemKind::Elemental,
+                    radius: 2,
+                    count: 8,
+                    bonus_per_gem: 9,
+                }),
+                atk_scale_pm: Some(1200),
+                armor_pierce_pm: Some(200),
+                heal_max_hp_pm: Some(50),
+                bypass_shield: None,
+            }),
+            None,
+        ]);
+        let mut st = start(100 + idx as u64, &cfg);
+        st.pets[0].mana = 40;
+        st.pets[0].hp = st.pets[0].stats.max_hp - 200;
+        let res = apply_action(
+            &st,
+            &cfg,
+            CombatAction::UseCard {
+                actor: Side::Player,
+                slot_index: 0,
+            },
+        )
+        .unwrap();
+        assert!(res.events.iter().any(|e| matches!(
+            &e.event,
+            BattleEvent::BoardPatternResolved { cells, .. } if !cells.is_empty()
+        )));
+        // Determinism check: identical call produces identical hash.
+        let res2 = apply_action(
+            &st,
+            &cfg,
+            CombatAction::UseCard {
+                actor: Side::Player,
+                slot_index: 0,
+            },
+        )
+        .unwrap();
+        assert_eq!(res.state_hash, res2.state_hash);
+    }
+
+    // Verify Undying survives lethal One-Hit Boss strike & Silence blocks Ultimate.
+    let mut lethal_cfg = four_layer_fixture();
+    lethal_cfg.pets[0].atk = 5000;
+    lethal_cfg.pets[1].no_heal = true;
+    if let Some(r) = lethal_cfg
+        .side_rage_skills
+        .as_mut()
+        .and_then(|s| s[0].as_mut())
+        && let LoadoutCardEffect::PowerStrike { target_status, .. } = &mut r.effect
+    {
+        *target_status = None;
+    }
+    let mut st = start(55, &lethal_cfg);
+    st.pets[1].statuses.push(StatusInstance {
+        kind: StatusKind::Undying,
+        magnitude_pm: 1,
+        remaining_turns: 2,
+    });
+    st.pets[0].rage = 100;
+    let hit = apply_action(
+        &st,
+        &lethal_cfg,
+        CombatAction::UseRageSkill {
+            actor: Side::Player,
+        },
+    )
+    .unwrap();
+    assert_eq!(hit.next_state.pets[1].hp, 1);
+
+    // Frozen tile blocks direct swap.
+    let mut frozen_cfg = fixture();
+    frozen_cfg.initial_hazards = vec![(0, TileHazard::Frozen { durability: 1 })];
+    let st_frozen = start(7, &frozen_cfg);
+    let rej = apply_action(
+        &st_frozen,
+        &frozen_cfg,
+        CombatAction::Swap {
+            actor: Side::Player,
+            from: 0,
+            to: 1,
+        },
+    )
+    .unwrap();
+    assert!(rej.events.iter().any(|e| matches!(
+        &e.event,
+        BattleEvent::SwapRejected { reason, .. } if reason == "frozen_tile"
+    )));
 }
 
 mod replay_properties {

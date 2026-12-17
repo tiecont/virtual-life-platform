@@ -87,16 +87,17 @@ impl RuntimeError {
                 | ProgressionError::PetNotFound(_)
                 | ProgressionError::CardNotFound(_)
                 | ProgressionError::QuestNotFound(_)
-                | ProgressionError::WorldBossMilestoneNotFound(_) => {
-                    (StatusCode::NOT_FOUND, "not_found")
-                }
+                | ProgressionError::WorldBossMilestoneNotFound(_)
+                | ProgressionError::BannerNotFound(_)
+                | ProgressionError::ShopItemNotFound(_)
+                | ProgressionError::RuneNotFound(_)
+                | ProgressionError::MailNotFound(_) => (StatusCode::NOT_FOUND, "not_found"),
                 ProgressionError::PetAlreadyOwned(_)
                 | ProgressionError::AlreadyMaxLevel { .. }
                 | ProgressionError::CardAlreadyMaxLevel { .. }
                 | ProgressionError::QuestAlreadyClaimed(_)
-                | ProgressionError::WorldBossMilestoneAlreadyClaimed(_) => {
-                    (StatusCode::CONFLICT, "conflict")
-                }
+                | ProgressionError::WorldBossMilestoneAlreadyClaimed(_)
+                | ProgressionError::MailAlreadyClaimed(_) => (StatusCode::CONFLICT, "conflict"),
                 ProgressionError::StageLocked { .. }
                 | ProgressionError::PetNotOwned(_)
                 | ProgressionError::CardNotOwned(_)
@@ -110,7 +111,10 @@ impl RuntimeError {
                 | ProgressionError::InvalidSquad { .. }
                 | ProgressionError::QuestNotCompleted { .. }
                 | ProgressionError::WorldBossAttemptsExhausted { .. }
-                | ProgressionError::WorldBossMilestoneNotReached { .. } => {
+                | ProgressionError::WorldBossMilestoneNotReached { .. }
+                | ProgressionError::InvalidOperation(_)
+                | ProgressionError::ShopLimitReached { .. }
+                | ProgressionError::TowerFloorLocked { .. } => {
                     (StatusCode::BAD_REQUEST, "progression_rejected")
                 }
                 ProgressionError::Io(_)

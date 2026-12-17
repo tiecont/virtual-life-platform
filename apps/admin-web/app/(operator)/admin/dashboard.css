@@ -548,3 +548,79 @@
   .studio-summary {grid-template-rows:auto 25rem auto}
   .studio-summary > :is(.summary-chart,.summary-main,.summary-tiles) {min-height:0}
 }
+.liveops-card {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 14px;
+}
+.liveops-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.liveops-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.liveops-kpis span {
+  display: grid;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--lf-canvas);
+  border: 1px solid var(--lf-border);
+  min-width: 145px;
+}
+.liveops-kpis b {
+  font-size: 16px;
+  color: var(--lf-ink);
+}
+.liveops-kpis small {
+  font-size: 11px;
+  color: var(--lf-muted);
+}
+.liveops-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+}
+.role-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--lf-canvas);
+  border: 1px solid var(--lf-border);
+  font-size: 12px;
+}
+.role-chip b {
+  font-size: 14px;
+  color: var(--tone);
+}
+.liveops-systems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.liveops-systems span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 550;
+  background: var(--lf-jade-soft);
+  color: var(--lf-ink);
+}
+.pet-table .role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--lf-canvas);
+  color: var(--lf-muted);
+  border: 1px solid var(--lf-border);
+}

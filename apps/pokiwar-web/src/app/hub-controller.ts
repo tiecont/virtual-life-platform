@@ -7,11 +7,20 @@ import {
   getDefaultStarterPetId,
   getPet,
 } from '../combat/catalog'
+import { computePetFullSpecs } from '../combat/pet-specs'
 import {
   formatOrbOutcome,
+  type AccountMeritSummary,
+  type BannerInfo,
+  type ItemSourceReport,
   type OrbOpenOutcome,
   type PlayerProfile,
   type ProfileStore,
+  type PullHistoryEntry,
+  type ShopItemView,
+  type SynthesizeRecipe,
+  type TowerFloorView,
+  type TowerOverviewPayload,
   type WasmProgressionAdapter,
 } from '../progression/adapter'
 import type {
@@ -26,13 +35,18 @@ import type { PvpWebSocketClient } from '../pvp/pvp-client'
 import { AuthScreen } from '../ui/auth-screen'
 import { CardsPanel } from '../ui/cards-panel'
 import { CodexPanel } from '../ui/codex-panel'
+import { CoopFriendsPanel } from '../ui/coop-friends-panel'
+import { GachaBannersPanel } from '../ui/gacha-banners-panel'
 import { HubShell, type HubTab } from '../ui/hub-shell'
+import { renderInlineAcquireModal } from '../ui/inline-acquire-modal'
 import { LeaderboardPanel } from '../ui/leaderboard-panel'
 import { OrbsPanel } from '../ui/orbs-panel'
-import { PetsSquadPanel } from '../ui/pets-squad-panel'
+import { PetsSquadPanel, type PetInspectorSubTab } from '../ui/pets-squad-panel'
 import { PvePanel } from '../ui/pve-panel'
 import { PvpPanel } from '../ui/pvp-panel'
 import { QuestsPanel } from '../ui/quests-panel'
+import { ShopPanel } from '../ui/shop-panel'
+import { TowerPanel } from '../ui/tower-panel'
 import { WorldBossPanel } from '../ui/world-boss-panel'
 import { copyReplayShareUrl } from './replay-player'
 import type { BattleRuntime } from './battle-runtime'
@@ -119,10 +133,203 @@ export function createHubController(deps: HubControllerDeps) {
     }
     void refreshSeason()
     void refreshQuests(true)
+    void refreshAccountMerit()
     deps.onShowScreen('hub')
   }
 
   let cachedSeason: SeasonInfo | null = null
+  let cachedMerit: AccountMeritSummary | null = null
+
+  async function refreshAccountMerit(): Promise<void> {
+    if (!state.pveProfile) return
+    const playerId = currentPlayerId()
+    try {
+      cachedMerit =
+        state.backendMode === 'server' && playerId
+          ? await serverClient.getAccountMerit(playerId)
+          : await progression.commercialQuery<AccountMeritSummary>(state.pveProfile, {
+              kind: 'account_merit',
+            })
+      if (state.screenMode === 'hub') renderHub()
+    } catch {
+      // Optional merit badge refresh
+    }
+  }
+
+  async function refreshBanners(): Promise<void> {
+    if (!state.pveProfile) return
+    const playerId = currentPlayerId()
+    try {
+      if (state.backendMode === 'server' && playerId) {
+        const res = await serverClient.getBanners(playerId)
+        gachaBannersPanel.setData(res.banners, res.pull_history)
+      } else {
+        const banners = await progression.commercialQuery<BannerInfo[]>(state.pveProfile, {
+          kind: 'banners',
+        })
+        gachaBannersPanel.setData(banners, (state.pveProfile.pull_history ?? []) as PullHistoryEntry[])
+      }
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'banners') renderHub()
+    } catch (err) {
+      deps.onShowError(err)
+    }
+  }
+
+  async function refreshShop(): Promise<void> {
+    if (!state.pveProfile) return
+    const playerId = currentPlayerId()
+    try {
+      if (state.backendMode === 'server' && playerId) {
+        const res = await serverClient.getShop(playerId)
+        shopPanel.setData(res.items, res.synthesis_recipes)
+      } else {
+        const [items, recipes] = await Promise.all([
+          progression.commercialQuery<ShopItemView[]>(state.pveProfile, { kind: 'shop_items' }),
+          progression.commercialQuery<SynthesizeRecipe[]>(state.pveProfile, {
+            kind: 'synthesis_recipes',
+          }),
+        ])
+        shopPanel.setData(items, recipes)
+      }
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'shop') renderHub()
+    } catch (err) {
+      deps.onShowError(err)
+    }
+  }
+
+  async function refreshTower(towerId = towerPanel.getSelectedTowerId()): Promise<void> {
+    if (!state.pveProfile) return
+    const playerId = currentPlayerId()
+    try {
+      if (state.backendMode === 'server' && playerId) {
+        const overview = await serverClient.getTowerFloors(playerId, towerId)
+        towerPanel.setOverview(overview)
+      } else {
+        const floors = await progression.commercialQuery<TowerFloorView[]>(state.pveProfile, {
+          kind: 'tower_floors',
+          tower_id: towerId,
+        })
+        const overview: TowerOverviewPayload = {
+          tower_id: towerId,
+          highest_spire_floor: state.pveProfile.tower_progress?.highest_spire_floor ?? 0,
+          swept_today: false,
+          floors,
+        }
+        towerPanel.setOverview(overview)
+      }
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'tower') renderHub()
+    } catch (err) {
+      deps.onShowError(err)
+    }
+  }
+
+  async function refreshCoop(): Promise<void> {
+    const playerId = currentPlayerId()
+    if (state.backendMode !== 'server' || !playerId) return
+    try {
+      const [friends, bosses, rooms] = await Promise.all([
+        serverClient.getFriends(playerId),
+        serverClient.getCoopBosses(),
+        serverClient.getCoopRooms(),
+      ])
+      coopFriendsPanel.setData(friends, bosses, rooms)
+      if (state.screenMode === 'hub' && hubShell.getActiveTab() === 'coop') renderHub()
+    } catch (err) {
+      deps.onShowError(err)
+    }
+  }
+
+  async function openInlineAcquire(
+    resourceKey: string,
+    deficit: number,
+    petCtx?: { petId: string; petName: string; subTab: PetInspectorSubTab },
+  ): Promise<void> {
+    if (!state.pveProfile) return
+    const playerId = currentPlayerId()
+    try {
+      const report: ItemSourceReport =
+        state.backendMode === 'server' && playerId
+          ? await serverClient.getItemSources(playerId, resourceKey, deficit)
+          : await progression.commercialQuery<ItemSourceReport>(state.pveProfile, {
+              kind: 'item_sources',
+              resource_key: resourceKey,
+              deficit,
+            })
+      renderInlineAcquireModal(refs.modalHost, report, petCtx?.petName ?? null, {
+        async onQuickBuy(itemId, quantity) {
+          await mutateProfile(
+            () =>
+              state.backendMode === 'server' && playerId
+                ? serverClient.buyShopItem(playerId, itemId, quantity)
+                : progression.commercialMutate(state.pveProfile!, {
+                    kind: 'buy_shop_item',
+                    item_id: itemId,
+                    quantity,
+                  }),
+            () => `Mua nhanh tại chỗ thành công (×${quantity})! Tiếp tục nâng cấp ngay.`,
+          )
+          refs.modalHost.hidden = true
+          refs.modalHost.innerHTML = ''
+          void refreshShop()
+        },
+        async onSynthesize(recipeId, quantity) {
+          await mutateProfile(
+            () =>
+              state.backendMode === 'server' && playerId
+                ? serverClient.synthesizeMaterial(playerId, recipeId, quantity)
+                : progression.commercialMutate(state.pveProfile!, {
+                    kind: 'synthesize_material',
+                    recipe_id: recipeId,
+                    quantity,
+                  }),
+            () => `Luyện kim hợp thành ×${quantity} thành công!`,
+          )
+          refs.modalHost.hidden = true
+          refs.modalHost.innerHTML = ''
+        },
+        async onSweepStage(stageId, count) {
+          const petId =
+            state.pveProfile?.active_pet_id ??
+            Object.keys(state.pveProfile?.owned_pets ?? {})[0] ??
+            getDefaultStarterPetId()
+          await mutateProfile(
+            () =>
+              state.backendMode === 'server' && playerId
+                ? serverClient.sweepPveStage(playerId, stageId, petId, count)
+                : progression.commercialMutate(state.pveProfile!, {
+                    kind: 'sweep_pve_stage',
+                    stage_id: stageId,
+                    pet_id: petId,
+                    count,
+                  }),
+            () => `Càn quét ×${count} thành công! Nguyên liệu đã về kho.`,
+          )
+          refs.modalHost.hidden = true
+          refs.modalHost.innerHTML = ''
+        },
+        onJumpToSource(tab, label) {
+          if (petCtx) {
+            state.materialReturnContext = {
+              petId: petCtx.petId,
+              petName: petCtx.petName,
+              resourceLabel: label,
+              petSubTab: petCtx.subTab,
+            }
+          }
+          hubShell.setActiveTab(tab)
+          if (tab === 'shop') void refreshShop()
+          if (tab === 'tower') void refreshTower()
+          if (tab === 'banners') void refreshBanners()
+          renderHub()
+        },
+        onClose() {
+          renderHub()
+        },
+      })
+    } catch (err) {
+      deps.onShowError(err)
+    }
+  }
 
   async function refreshSeason(): Promise<void> {
     if (state.backendMode !== 'server') return
@@ -287,6 +494,73 @@ export function createHubController(deps: HubControllerDeps) {
   const hubShell = new HubShell(refs.hubHeaderMount, {
     resolvePetAssets: (id) => assetResolver.resolvePet(id),
     onOpenSettings: () => deps.onOpenSettings?.(),
+    onOpenResourceSource(resourceKey, deficit) {
+      void openInlineAcquire(resourceKey, deficit)
+    },
+    onReturnToPetUpgrade() {
+      const ctx = state.materialReturnContext
+      if (ctx) {
+        petsSquadPanel.focusPet(ctx.petId, ctx.petSubTab)
+        state.materialReturnContext = null
+      }
+      hubShell.setActiveTab('pets')
+      renderHub()
+    },
+    onDismissReturnContext() {
+      state.materialReturnContext = null
+      renderHub()
+    },
+    onClaimCheckin() {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.claimCheckin(playerId)
+            : progression.commercialMutate(state.pveProfile!, { kind: 'claim_checkin' }),
+        () => 'Điểm danh 7 Ngày thành công! Quà đã cộng vào kho.',
+      )
+    },
+    onClaimAllMail() {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.claimAllMail(playerId)
+            : progression.commercialMutate(state.pveProfile!, { kind: 'claim_all_mail' }),
+        () => 'Đã nhận toàn bộ quà trong Hộp Thư Thánh Địa!',
+      )
+    },
+    onStartExpedition() {
+      const playerId = currentPlayerId()
+      const ownedIds = Object.keys(state.pveProfile?.owned_pets ?? {}).slice(0, 3)
+      if (ownedIds.length === 0) return
+      const el = getPet(ownedIds[0]).element
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.startExpedition(playerId, 'exp_sanctuary_1', ownedIds, el)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'start_expedition',
+                slot_id: 'exp_sanctuary_1',
+                pet_ids: ownedIds,
+                element: el,
+              }),
+        () => `Đã cử ${ownedIds.length} Pet đi Thám Hiểm Nhàn Rỗi! Thu hoạch sau vài giây.`,
+      )
+    },
+    onClaimExpedition(slotId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.claimExpedition(playerId, slotId)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'claim_expedition',
+                slot_id: slotId,
+              }),
+        () => 'Đã thu hoạch chiến lợi phẩm Thám Hiểm Nhàn Rỗi!',
+      )
+    },
     onQuickStudioDuel(playerPetId, opponentPetId) {
       void deps
         .ensureBattleRuntime()
@@ -295,9 +569,11 @@ export function createHubController(deps: HubControllerDeps) {
     },
     onSelectTab(tab: HubTab) {
       deps.onSetHubNotice('')
-      if (tab === 'quests') {
-        void refreshQuests()
-      }
+      if (tab === 'quests') void refreshQuests()
+      if (tab === 'banners') void refreshBanners()
+      if (tab === 'shop') void refreshShop()
+      if (tab === 'tower') void refreshTower()
+      if (tab === 'coop') void refreshCoop()
       if (tab === 'world_boss' && state.backendMode === 'server') {
         void refreshWorldBoss()
       }
@@ -364,6 +640,28 @@ export function createHubController(deps: HubControllerDeps) {
         .ensureBattleRuntime()
         .then((runtime) => runtime.startPve(stageId))
         .catch(deps.onShowError)
+    },
+    onSweepStage(stageId, count) {
+      const playerId = currentPlayerId()
+      const petId =
+        state.pveProfile?.active_pet_id ??
+        Object.keys(state.pveProfile?.owned_pets ?? {})[0] ??
+        getDefaultStarterPetId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.sweepPveStage(playerId, stageId, petId, count)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'sweep_pve_stage',
+                stage_id: stageId,
+                pet_id: petId,
+                count,
+              }),
+        ({ outcome }) => {
+          const o = outcome as { total_beri?: number; total_element_stones?: number }
+          return `Càn quét ×${count} thành công! +${o.total_beri ?? 0} Beri · +${o.total_element_stones ?? 0} Đá Ngũ Hành · +${count} Sách EXP`
+        },
+      )
     },
     onSelectActivePet(petId) {
       void selectActivePet(petId).catch(deps.onShowError)
@@ -443,6 +741,350 @@ export function createHubController(deps: HubControllerDeps) {
             : progression.updateSquads(state.pveProfile!, squads),
         () => 'Đã lưu đội hình PvE / PvP!',
       )
+    },
+    onUseExpBooks(petId, targetLevels) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.useExpBooks(playerId, petId, targetLevels)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'use_exp_books',
+                pet_id: petId,
+                target_levels: targetLevels,
+              }),
+        ({ outcome }) => {
+          void refreshAccountMerit()
+          const o = outcome as { levels_gained?: number; new_level?: number }
+          return `${getPet(petId).name} tăng +${o.levels_gained ?? 1} cấp → Lv ${o.new_level ?? ''}!`
+        },
+      )
+    },
+    onAwakenPetStar(petId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.awakenPetStar(playerId, petId)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'awaken_pet_star',
+                pet_id: petId,
+              }),
+        ({ outcome }) => {
+          void refreshAccountMerit()
+          const o = outcome as { new_star?: number }
+          return `Đột Phá Sao thành công! ${getPet(petId).name} đạt ${o.new_star ?? 2}★!`
+        },
+      )
+    },
+    onEquipCard(petId, cardId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.equipCard(playerId, petId, cardId)
+            : progression.equipCard(state.pveProfile!, petId, cardId),
+        () => `Đã lắp Thẻ Ultimate cho ${getPet(petId).name}.`,
+      )
+    },
+    onUnequipCard(petId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.unequipCard(playerId, petId)
+            : progression.unequipCard(state.pveProfile!, petId),
+        () => `Đã tháo Thẻ khỏi ${getPet(petId).name}.`,
+      )
+    },
+    onForgeRune(set, slot) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.forgeRune(playerId, set, slot)
+            : progression.commercialMutate(state.pveProfile!, { kind: 'forge_rune', set, slot }),
+        () => `Rèn Cổ Ngữ Ô ${slot} thành công!`,
+      )
+    },
+    onUpgradeRune(runeUid) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.upgradeRune(playerId, runeUid)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'upgrade_rune',
+                rune_uid: runeUid,
+              }),
+        () => {
+          void refreshAccountMerit()
+          return 'Cường hóa Cổ Ngữ thành công!'
+        },
+      )
+    },
+    onEquipRune(petId, runeUid) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.equipRune(playerId, petId, runeUid)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'equip_rune',
+                pet_id: petId,
+                rune_uid: runeUid,
+              }),
+        () => {
+          void refreshAccountMerit()
+          return `Đã lắp Cổ Ngữ cho ${getPet(petId).name}!`
+        },
+      )
+    },
+    onUnequipRune(petId, slot) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.unequipRune(playerId, petId, slot)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'unequip_rune',
+                pet_id: petId,
+                slot,
+              }),
+        () => `Đã tháo Cổ Ngữ Ô ${slot}.`,
+      )
+    },
+    onAutoEquipRunes(petId) {
+      const playerId = currentPlayerId()
+      void mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.autoEquipRunes(playerId, petId)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'auto_equip_runes',
+                pet_id: petId,
+              }),
+        () => {
+          void refreshAccountMerit()
+          return `Đã tự lắp bộ Cổ Ngữ tối ưu cho ${getPet(petId).name}!`
+        },
+      )
+    },
+    onOpenMaterialAcquire(petId, petName, resourceKey, deficit, subTab) {
+      void openInlineAcquire(resourceKey, deficit, { petId, petName, subTab })
+    },
+  })
+
+  const gachaBannersPanel = new GachaBannersPanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    async onPull(bannerId, count) {
+      const playerId = currentPlayerId()
+      await mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.pullBanner(playerId, bannerId, count)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'pull_banner',
+                banner_id: bannerId,
+                count,
+              }),
+        ({ outcome }) => {
+          gachaBannersPanel.setLastPull(outcome as never)
+          void refreshBanners()
+          void refreshAccountMerit()
+          return `Triệu hồi Banner ×${count} thành công!`
+        },
+      )
+    },
+    async onSaveWishlist(bannerId, petIds) {
+      const playerId = currentPlayerId()
+      await mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.setBannerWishlist(playerId, bannerId, petIds)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'set_wishlist',
+                banner_id: bannerId,
+                pet_ids: petIds,
+              }),
+        () => {
+          void refreshBanners()
+          return `Đã lưu ${petIds.length}/3 Pet Tâm Nguyện!`
+        },
+      )
+    },
+    async onRedeemSpark(bannerId) {
+      const playerId = currentPlayerId()
+      await mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.redeemBannerSpark(playerId, bannerId)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'redeem_spark',
+                banner_id: bannerId,
+                pet_id: null,
+              }),
+        () => {
+          void refreshBanners()
+          return 'Đã đổi Spark nhận thẳng Pet Chủ Lực!'
+        },
+      )
+    },
+    onOpenAcquire(resourceKey, deficit) {
+      void openInlineAcquire(resourceKey, deficit)
+    },
+  })
+
+  const shopPanel = new ShopPanel(refs.hubPanelMount, {
+    async onBuy(itemId, quantity) {
+      const playerId = currentPlayerId()
+      await mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.buyShopItem(playerId, itemId, quantity)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'buy_shop_item',
+                item_id: itemId,
+                quantity,
+              }),
+        () => {
+          void refreshShop()
+          return `Mua vật phẩm ×${quantity} thành công!`
+        },
+      )
+    },
+    async onSynthesize(recipeId, quantity) {
+      const playerId = currentPlayerId()
+      await mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.synthesizeMaterial(playerId, recipeId, quantity)
+            : progression.commercialMutate(state.pveProfile!, {
+                kind: 'synthesize_material',
+                recipe_id: recipeId,
+                quantity,
+              }),
+        () => `Luyện kim hợp thành ×${quantity} thành công!`,
+      )
+    },
+  })
+
+  const towerPanel = new TowerPanel(refs.hubPanelMount, {
+    resolvePetAssets: (id) => assetResolver.resolvePet(id),
+    async onSelectTower(towerId) {
+      await refreshTower(towerId)
+    },
+    async onChallengeFloor(towerId, floor) {
+      try {
+        const runtime = await deps.ensureBattleRuntime()
+        await runtime.startTowerBattle(towerId, floor)
+      } catch (err) {
+        deps.onShowError(err)
+      }
+    },
+    async onDailySweep() {
+      const playerId = currentPlayerId()
+      await mutateProfile(
+        () =>
+          state.backendMode === 'server' && playerId
+            ? serverClient.sweepTowerDaily(playerId)
+            : progression.commercialMutate(state.pveProfile!, { kind: 'sweep_tower_daily' }),
+        () => {
+          void refreshTower()
+          return 'Càn quét Tháp Chiến Thuật hằng ngày thành công!'
+        },
+      )
+    },
+  })
+
+  const coopFriendsPanel = new CoopFriendsPanel(refs.hubPanelMount, {
+    async onAddFriend(username) {
+      const playerId = currentPlayerId()
+      if (!playerId) return
+      try {
+        const added = await serverClient.addFriend(playerId, username)
+        deps.onSetHubNotice(`Đã kết bạn với ${added.display_name}!`)
+        await refreshCoop()
+      } catch (err) {
+        deps.onShowError(err)
+      }
+    },
+    async onGiftFriend(friendId) {
+      const playerId = currentPlayerId()
+      if (!playerId) return
+      await mutateProfile(
+        () => serverClient.giftFriend(playerId, friendId),
+        () => {
+          void refreshCoop()
+          return 'Đã tặng quà bạn bè (+100 Điểm Tình Bạn)!'
+        },
+      )
+    },
+    async onCreateRoom(bossId) {
+      const playerId = currentPlayerId()
+      if (!playerId || !state.pveProfile) return
+      const petId =
+        state.pveProfile.active_pet_id ??
+        Object.keys(state.pveProfile.owned_pets)[0] ??
+        getDefaultStarterPetId()
+      try {
+        const room = await serverClient.createCoopRoom(playerId, bossId, petId)
+        coopFriendsPanel.setActiveRoom(room)
+        deps.onSetHubNotice(`Đã tạo phòng Co-op [${room.invite_code}] — Hãy chiêu mộ đồng đội hoặc gửi mã cho bạn bè!`)
+        renderHub()
+      } catch (err) {
+        deps.onShowError(err)
+      }
+    },
+    async onJoinRoom(code) {
+      const playerId = currentPlayerId()
+      if (!playerId || !state.pveProfile) return
+      const petId =
+        state.pveProfile.active_pet_id ??
+        Object.keys(state.pveProfile.owned_pets)[0] ??
+        getDefaultStarterPetId()
+      try {
+        const room = await serverClient.joinCoopRoom(code, playerId, petId)
+        coopFriendsPanel.setActiveRoom(room)
+        deps.onSetHubNotice(`Đã gia nhập phòng Co-op [${room.invite_code}]!`)
+        renderHub()
+      } catch (err) {
+        deps.onShowError(err)
+      }
+    },
+    async onRecruitAlly(roomId, allyId) {
+      const playerId = currentPlayerId()
+      if (!playerId) return
+      try {
+        const room = await serverClient.recruitCoopAlly(roomId, playerId, allyId)
+        coopFriendsPanel.setActiveRoom(room)
+        deps.onSetHubNotice('Đã chiêu mộ Đồng Hành Hỗ Trợ! Hào Quang Liên Kích đã kích hoạt!')
+        renderHub()
+      } catch (err) {
+        deps.onShowError(err)
+      }
+    },
+    async onPing(roomId, message, cell) {
+      const playerId = currentPlayerId()
+      if (!playerId) return
+      try {
+        const room = await serverClient.postCoopPing(roomId, playerId, message, cell)
+        coopFriendsPanel.setActiveRoom(room)
+        renderHub()
+      } catch (err) {
+        deps.onShowError(err)
+      }
+    },
+    async onStartCoopBattle(roomId) {
+      try {
+        const runtime = await deps.ensureBattleRuntime()
+        await runtime.startCoopBattle(roomId)
+      } catch (err) {
+        deps.onShowError(err)
+      }
+    },
+    async onRefresh() {
+      await refreshCoop()
     },
   })
 
@@ -734,6 +1376,15 @@ export function createHubController(deps: HubControllerDeps) {
   function renderHub(): void {
     if (!state.pveProfile) return
     const busy = deps.getBattleRuntimeIfLoaded()?.isBusy() ?? false
+    const activePetId =
+      state.pveProfile.active_pet_id ??
+      Object.keys(state.pveProfile.owned_pets)[0] ??
+      getDefaultStarterPetId()
+    const ownedActive = state.pveProfile.owned_pets[activePetId]
+    const activeMerit = ownedActive
+      ? computePetFullSpecs(getPet(activePetId), ownedActive.level, ownedActive.star_rank ?? 1).meritEstimate
+      : 2_000
+
     hubShell.render({
       account: state.account,
       profile: state.pveProfile,
@@ -741,16 +1392,27 @@ export function createHubController(deps: HubControllerDeps) {
       backendMode: state.backendMode,
       devToolsOpen: state.devToolsOpen,
       busy,
+      accountMerit: cachedMerit?.account_merit,
+      accountRankTitle: cachedMerit?.rank_title,
+      returnContext: state.materialReturnContext,
     })
     const tab = hubShell.getActiveTab()
     if (tab === 'campaign') {
       pvePanel.render(state.pveProfile, busy, state.activePveMatch?.stageId ?? null)
+    } else if (tab === 'tower') {
+      towerPanel.render(state.pveProfile, activeMerit, busy)
     } else if (tab === 'world_boss') {
       worldBossPanel.render(state.pveProfile, state.backendMode === 'server', busy)
+    } else if (tab === 'coop') {
+      coopFriendsPanel.render(state.pveProfile, state.backendMode, busy)
     } else if (tab === 'codex') {
       codexPanel.render(state.pveProfile, busy)
     } else if (tab === 'pets') {
       petsSquadPanel.render(state.pveProfile, busy)
+    } else if (tab === 'banners') {
+      gachaBannersPanel.render(state.pveProfile, busy)
+    } else if (tab === 'shop') {
+      shopPanel.render(state.pveProfile, busy)
     } else if (tab === 'cards') {
       cardsPanel.render(state.pveProfile, busy)
     } else if (tab === 'orbs') {

@@ -1,6 +1,13 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{Element, ElementRelation, GemKind, MatchShape, Side, StatusKind};
+use crate::{
+    BoardPatternMode, BoardPatternShape, Element, ElementRelation, GemKind, MatchShape, Side,
+    StatusKind,
+};
+
+fn is_zero_u32(value: &u32) -> bool {
+    *value == 0
+}
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct BattleEventEnvelope {
@@ -120,6 +127,16 @@ pub enum BattleEvent {
         actor: Side,
         changes: Vec<GemTransformChange>,
     },
+    BoardPatternResolved {
+        actor: Side,
+        shape: BoardPatternShape,
+        mode: BoardPatternMode,
+        anchor_cell: u8,
+        cells: Vec<u8>,
+        eaten_gems: Vec<GemKind>,
+        focus_gem: GemKind,
+        bonus_value: u32,
+    },
     ResourceDrained {
         actor: Side,
         target: Side,
@@ -164,6 +181,12 @@ pub enum BattleEvent {
         vfx_key: String,
         hit_stop_tier: HitStopTier,
         combo_index: u8,
+        #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+        is_crit: bool,
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        lifesteal_heal: u32,
+        #[serde(default, skip_serializing_if = "is_zero_u32")]
+        thorns_damage: u32,
     },
     GemsFell {
         wave: u8,

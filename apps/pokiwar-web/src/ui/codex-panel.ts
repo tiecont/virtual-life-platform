@@ -11,6 +11,7 @@ import {
   type CatalogPet,
 } from '../combat/catalog'
 import type { Element } from '../combat/wire'
+import { buildMiniBoardGrid, computePetFullSpecs } from '../combat/pet-specs'
 import type { PlayerProfile } from '../progression/adapter'
 
 export interface CodexPanelHandlers {
@@ -83,8 +84,9 @@ export class CodexPanel {
       : `${ELEMENT_LABELS[pet.element]} · ${TIER_LABELS[pet.tier]}`
     head.append(titleWrap, badge)
 
+    const specs = computePetFullSpecs(pet)
     const statsEl = document.createElement('small')
-    statsEl.textContent = `HP ${pet.max_hp} · Công ${pet.atk} · Thủ ${pet.def} · Tốc ${pet.speed} · ${RIG_LABELS[pet.rig_archetype]}`
+    statsEl.textContent = `[${specs.role.badge}] HP ${pet.max_hp} · Công ${pet.atk} · Thủ ${pet.def} · Bạo ${((pet.crit_rate_pm ?? 100) / 10).toFixed(0)}% · Xuyên ${((pet.armor_pierce_pm ?? 60) / 10).toFixed(0)}% · ${RIG_LABELS[pet.rig_archetype]}`
 
     const passive = getPetPassive(pet.id)
     const rage = getPetRageSkill(pet.id)
@@ -96,6 +98,11 @@ export class CodexPanel {
       `Nộ: ${rage.name}`,
       ultimate ? `Ultimate: ${ultimate.name}` : 'Ultimate: Mở ở bậc S+',
     ].join(' · ')
+    const miniBoard = ultimate?.board_impact
+      ? buildMiniBoardGrid(ultimate.board_impact, true)
+      : rage.board_impact
+        ? buildMiniBoardGrid(rage.board_impact, true)
+        : null
 
     const foot = document.createElement('div')
     foot.className = 'codex-foot'
@@ -113,7 +120,8 @@ export class CodexPanel {
       foot.append(btn)
     }
 
-    card.append(head, statsEl, skillEl, foot)
+    if (miniBoard) card.append(head, statsEl, skillEl, miniBoard, foot)
+    else card.append(head, statsEl, skillEl, foot)
     return card
   }
 
@@ -131,8 +139,12 @@ export class CodexPanel {
     summaryBar.className = 'codex-summary-bar'
     const title = document.createElement('strong')
     title.textContent = `Sổ Tay Linh Thú · ${ownedCount}/${CATALOG_PETS.length} Đã Thu Phục`
+    const completedTrios = trios.filter(
+      (t) => Boolean(ownedMap[t.basic.id]) && Boolean(ownedMap[t.s.id]) && Boolean(ownedMap[t.mega.id]),
+    ).length
+    const bondPct = Math.min(20, completedTrios * 2)
     const sub = document.createElement('small')
-    sub.textContent = `${trios.length} nhánh tiến hóa 3 bậc · ${bosses.length} Boss Thủ Lĩnh Độc Bản`
+    sub.textContent = `${trios.length} nhánh tiến hóa 3 bậc · ${bosses.length} Boss Độc Bản · Duyên Phận Codex: ${completedTrios} bộ (+${bondPct}% HP & Công toàn đội)`
     summaryBar.append(title, sub)
     wrap.append(summaryBar)
 

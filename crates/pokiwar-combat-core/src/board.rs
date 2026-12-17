@@ -1,6 +1,9 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{GemFallMove, GemKind, GemSpawnItem, GemTransformChange, MatchClusterEvent};
+use crate::{
+    BoardImpact, BoardPatternAnchor, BoardPatternShape, GemFallMove, GemKind, GemSpawnItem,
+    GemTransformChange, MatchClusterEvent, Side,
+};
 
 pub const BOARD_SIDE: usize = 8;
 pub const BOARD_CELLS: usize = BOARD_SIDE * BOARD_SIDE;
@@ -208,6 +211,131 @@ impl Board {
         }
     }
 
+    pub(crate) fn clear_cells(&mut self, cells: &[u8]) -> Vec<GemKind> {
+        let mut eaten = Vec::with_capacity(cells.len());
+        for &cell in cells {
+            if let Some(gem) = self.gem(cell) {
+                eaten.push(gem);
+                self.set(cell, None);
+            }
+        }
+        eaten
+    }
+
+    pub(crate) fn set_cells(&mut self, cells: &[u8], to_gem: GemKind) -> Vec<GemTransformChange> {
+        let mut changes = Vec::new();
+        for &cell in cells {
+            if let Some(from_gem) = self.gem(cell)
+                && from_gem != to_gem
+            {
+                self.set(cell, Some(to_gem));
+                changes.push(GemTransformChange {
+                    cell,
+                    from_gem,
+                    to_gem,
+                });
+            }
+        }
+        changes
+    }
+
+    /// Deterministically resolves the anchor cell and deduplicated sorted target cells
+    /// for a combinatorial [`BoardImpact`] on the 8x8 board.
+    pub(crate) fn resolve_impact_cells(
+        &self,
+        impact: BoardImpact,
+        actor: Side,
+        rng: &mut SplitMix64,
+    ) -> (u8, Vec<u8>) {
+        if impact.shape == BoardPatternShape::GemHunt {
+            let max_cells = usize::from(impact.count.clamp(1, 20));
+            let mut primary = Vec::new();
+            let mut fallback = Vec::new();
+            for cell in 0..BOARD_CELLS as u8 {
+                if self.gem(cell) == Some(impact.focus_gem) {
+                    primary.push(cell);
+                } else if self.gem(cell).is_some() {
+                    fallback.push(cell);
+                }
+            }
+            let mut cells: Vec<u8> = primary.into_iter().take(max_cells).collect();
+            if cells.len() < 4 {
+                for cell in fallback {
+                    if cells.len() >= 4.min(max_cells) {
+                        break;
+                    }
+                    cells.push(cell);
+                }
+            }
+            cells.sort_unstable();
+            let anchor = cells.get(cells.len() / 2).copied().unwrap_or(index(3, 3));
+            return (anchor, cells);
+        }
+
+        if impact.shape == BoardPatternShape::MeteorRain {
+            let meteor_count = usize::from(impact.count.clamp(1, 18));
+            let mut pool: Vec<u8> = (0..BOARD_CELLS as u8).collect();
+            let mut picked = Vec::with_capacity(meteor_count);
+            for _ in 0..meteor_count {
+                if pool.is_empty() {
+                    break;
+                }
+                let pick = rng.index(pool.len());
+                picked.push(pool.swap_remove(pick));
+            }
+            picked.sort_unstable();
+            let anchor = picked.get(picked.len() / 2).copied().unwrap_or(index(3, 3));
+            return (anchor, picked);
+        }
+
+        let anchor = self.pick_impact_anchor(impact, actor);
+        let cells = shape_cells(impact.shape, anchor, impact.radius, impact.count);
+        (anchor, cells)
+    }
+
+    pub fn preview_impact_cells(&self, impact: BoardImpact, actor: Side) -> (u8, Vec<u8>) {
+        let mut preview_rng = SplitMix64(0xA37E_1201_u64 ^ u64::from(impact.count));
+        self.resolve_impact_cells(impact, actor, &mut preview_rng)
+    }
+
+    fn pick_impact_anchor(&self, impact: BoardImpact, actor: Side) -> u8 {
+        match impact.anchor {
+            BoardPatternAnchor::Center => index(3, 3),
+            BoardPatternAnchor::TopSky => index(1, 3),
+            BoardPatternAnchor::BottomEarth => index(6, 4),
+            BoardPatternAnchor::CasterFlank => match actor {
+                Side::Player => index(3, 1),
+                Side::Opponent => index(3, 6),
+            },
+            BoardPatternAnchor::EnemyFlank => match actor {
+                Side::Player => index(3, 6),
+                Side::Opponent => index(3, 1),
+            },
+            BoardPatternAnchor::RichestGem | BoardPatternAnchor::RichestAttack => {
+                let mut best_cell = index(3, 3);
+                let mut best_score = 0usize;
+                for candidate in 0..BOARD_CELLS as u8 {
+                    let cells = shape_cells(impact.shape, candidate, impact.radius, impact.count);
+                    let score = cells
+                        .iter()
+                        .filter(|&&c| match impact.anchor {
+                            BoardPatternAnchor::RichestGem => self.gem(c) == Some(impact.focus_gem),
+                            BoardPatternAnchor::RichestAttack => {
+                                matches!(self.gem(c), Some(GemKind::Sword | GemKind::Elemental))
+                            }
+                            _ => false,
+                        })
+                        .count();
+                    if score > best_score {
+                        best_score = score;
+                        best_cell = candidate;
+                    }
+                }
+                best_cell
+            }
+        }
+    }
+
     pub(crate) fn refill(&mut self, rng: &mut SplitMix64) -> (Vec<GemFallMove>, Vec<GemSpawnItem>) {
         let mut moves = Vec::new();
         let mut spawns = Vec::new();
@@ -404,6 +532,217 @@ impl SplitMix64 {
     fn gem(&mut self) -> GemKind {
         GemKind::ALL[self.index(GemKind::ALL.len())]
     }
+
+    pub(crate) fn next_pm(&mut self) -> u16 {
+        self.index(1000) as u16
+    }
+}
+
+pub(crate) fn shape_cells(shape: BoardPatternShape, anchor: u8, radius: u8, count: u8) -> Vec<u8> {
+    let ar = row(anchor) as isize;
+    let ac = col(anchor) as isize;
+    let r = isize::from(radius.clamp(1, 4));
+    let mut marked = [false; BOARD_CELLS];
+    let mut mark = |rr: isize, cc: isize| {
+        if (0..BOARD_SIDE as isize).contains(&rr) && (0..BOARD_SIDE as isize).contains(&cc) {
+            marked[usize::from(index(rr as usize, cc as usize))] = true;
+        }
+    };
+
+    match shape {
+        BoardPatternShape::RowSweep => {
+            let rows = isize::from(count.clamp(1, 3));
+            let start = (ar - rows / 2).clamp(0, BOARD_SIDE as isize - rows);
+            for rr in start..start + rows {
+                for cc in 0..BOARD_SIDE as isize {
+                    mark(rr, cc);
+                }
+            }
+        }
+        BoardPatternShape::ColPierce => {
+            let cols = isize::from(count.clamp(1, 3));
+            let start = (ac - cols / 2).clamp(0, BOARD_SIDE as isize - cols);
+            for cc in start..start + cols {
+                for rr in 0..BOARD_SIDE as isize {
+                    mark(rr, cc);
+                }
+            }
+        }
+        BoardPatternShape::CrossPlus => {
+            let span = (r + 1).min(4);
+            for d in -span..=span {
+                mark(ar + d, ac);
+                mark(ar, ac + d);
+            }
+        }
+        BoardPatternShape::XSlash => {
+            let span = (r + 1).min(4);
+            for d in -span..=span {
+                mark(ar + d, ac + d);
+                mark(ar + d, ac - d);
+            }
+        }
+        BoardPatternShape::SlashMain => {
+            let thick = isize::from(radius.clamp(1, 2)) - 1;
+            for d in -4..=4 {
+                for w in -thick..=thick {
+                    mark(ar + d, ac + d + w);
+                }
+            }
+        }
+        BoardPatternShape::SlashAnti => {
+            let thick = isize::from(radius.clamp(1, 2)) - 1;
+            for d in -4..=4 {
+                for w in -thick..=thick {
+                    mark(ar + d, ac - d + w);
+                }
+            }
+        }
+        BoardPatternShape::DiamondBurst => {
+            let span = r.min(3);
+            for dr in -span..=span {
+                for dc in -span..=span {
+                    if dr.abs() + dc.abs() <= span {
+                        mark(ar + dr, ac + dc);
+                    }
+                }
+            }
+        }
+        BoardPatternShape::SquareCrater => {
+            let span = r.clamp(1, 2);
+            for dr in -span..=span {
+                for dc in -span..=span {
+                    mark(ar + dr, ac + dc);
+                }
+            }
+        }
+        BoardPatternShape::HollowRing => {
+            let span = r.clamp(1, 3);
+            for dr in -span..=span {
+                for dc in -span..=span {
+                    if dr.abs().max(dc.abs()) == span {
+                        mark(ar + dr, ac + dc);
+                    }
+                }
+            }
+        }
+        BoardPatternShape::VChevron => {
+            let span = (r + 1).clamp(2, 4);
+            for d in 0..=span {
+                mark(ar - d, ac - d);
+                mark(ar - d, ac + d);
+                if radius >= 3 {
+                    mark(ar - d + 1, ac - d);
+                    mark(ar - d + 1, ac + d);
+                }
+            }
+        }
+        BoardPatternShape::CaretFang => {
+            let span = (r + 1).clamp(2, 4);
+            for d in 0..=span {
+                mark(ar + d, ac - d);
+                mark(ar + d, ac + d);
+                if radius >= 3 {
+                    mark(ar + d - 1, ac - d);
+                    mark(ar + d - 1, ac + d);
+                }
+            }
+        }
+        BoardPatternShape::CornerSigils => {
+            let sz = isize::from(radius.clamp(1, 2));
+            for dr in 0..sz {
+                for dc in 0..sz {
+                    mark(dr, dc);
+                    mark(dr, BOARD_SIDE as isize - 1 - dc);
+                    mark(BOARD_SIDE as isize - 1 - dr, dc);
+                    mark(BOARD_SIDE as isize - 1 - dr, BOARD_SIDE as isize - 1 - dc);
+                }
+            }
+        }
+        BoardPatternShape::BorderVortex => {
+            for i in 0..BOARD_SIDE as isize {
+                if (i % 2 == 0) || radius >= 2 {
+                    mark(0, i);
+                    mark(BOARD_SIDE as isize - 1, i);
+                    mark(i, 0);
+                    mark(i, BOARD_SIDE as isize - 1);
+                }
+            }
+        }
+        BoardPatternShape::CheckerWeb => {
+            let span = r.clamp(2, 3);
+            let parity = (ar + ac) & 1;
+            for dr in -span..=span {
+                for dc in -span..=span {
+                    if ((ar + dr + ac + dc) & 1) == parity {
+                        mark(ar + dr, ac + dc);
+                    }
+                }
+            }
+        }
+        BoardPatternShape::SpiralCoil => {
+            const OFFSETS: [(isize, isize); 16] = [
+                (0, 0),
+                (0, 1),
+                (1, 1),
+                (1, 0),
+                (1, -1),
+                (0, -1),
+                (-1, -1),
+                (-1, 0),
+                (-1, 1),
+                (-1, 2),
+                (0, 2),
+                (1, 2),
+                (2, 2),
+                (2, 1),
+                (2, 0),
+                (2, -1),
+            ];
+            let take = usize::from(count.clamp(6, 16));
+            for &(dr, dc) in OFFSETS.iter().take(take) {
+                mark(ar + dr, ac + dc);
+            }
+        }
+        BoardPatternShape::Starburst8 => {
+            let span = r.clamp(2, 3);
+            mark(ar, ac);
+            for d in 1..=span {
+                for &(dr, dc) in &[
+                    (-1, 0),
+                    (1, 0),
+                    (0, -1),
+                    (0, 1),
+                    (-1, -1),
+                    (-1, 1),
+                    (1, -1),
+                    (1, 1),
+                ] {
+                    if d == 1 || dr == 0 || dc == 0 || radius >= 3 {
+                        mark(ar + dr * d, ac + dc * d);
+                    }
+                }
+            }
+        }
+        BoardPatternShape::MeteorRain | BoardPatternShape::GemHunt => {
+            mark(ar, ac);
+        }
+    }
+
+    let cells: Vec<u8> = marked
+        .iter()
+        .enumerate()
+        .filter_map(|(idx, &hit)| hit.then_some(idx as u8))
+        .collect();
+    if cells.is_empty() {
+        vec![anchor]
+    } else {
+        cells
+    }
+}
+
+pub(crate) fn square_3x3(center: u8) -> Vec<u8> {
+    shape_cells(BoardPatternShape::SquareCrater, center, 1, 9)
 }
 
 #[cfg(test)]

@@ -66,12 +66,31 @@ pub enum StatusKind {
     AtkUp,
     DefUp,
     DamageReduction,
+    HpRegen,
+    CritUp,
+    Thorns,
+    Undying,
+    ArmorBreak,
+    Weaken,
+    GrievousWounds,
+    Silence,
 }
 
 impl StatusKind {
     pub(crate) const fn ticks_at_start(self) -> bool {
-        matches!(self, Self::Burn | Self::Poison | Self::ShieldRegen)
+        matches!(
+            self,
+            Self::Burn | Self::Poison | Self::ShieldRegen | Self::HpRegen
+        )
     }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum TileHazard {
+    Frozen { durability: u8 },
+    Bomb,
+    CountdownBomb { turns: u8, damage: u32 },
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -134,6 +153,17 @@ impl PetState {
         }
         status
     }
+
+    pub(crate) fn consume_status(&mut self, kind: StatusKind) -> bool {
+        if let Ok(index) = self
+            .statuses
+            .binary_search_by_key(&kind, |entry| entry.kind)
+        {
+            self.statuses.remove(index);
+            return true;
+        }
+        false
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
@@ -155,6 +185,8 @@ pub struct MatchState {
     pub turn_number: u16,
     pub extra_turn_streak: u8,
     pub phase: MatchPhase,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hazards: Vec<(u8, TileHazard)>,
 }
 
 impl MatchState {
@@ -164,6 +196,20 @@ impl MatchState {
 
     pub(crate) fn pet_mut(&mut self, side: Side) -> &mut PetState {
         &mut self.pets[side.index()]
+    }
+
+    pub fn hazard_at(&self, cell: u8) -> Option<TileHazard> {
+        self.hazards
+            .iter()
+            .find_map(|&(c, hazard)| (c == cell).then_some(hazard))
+    }
+
+    pub(crate) fn remove_hazard(&mut self, cell: u8) -> Option<TileHazard> {
+        if let Some(pos) = self.hazards.iter().position(|&(c, _)| c == cell) {
+            Some(self.hazards.remove(pos).1)
+        } else {
+            None
+        }
     }
 }
 
@@ -194,6 +240,7 @@ pub enum CombatError {
     CardOnCooldown,
     InsufficientResources,
     CardHasNoEffect,
+    Silenced,
 }
 
 impl std::fmt::Display for CombatError {
@@ -209,6 +256,7 @@ impl std::fmt::Display for CombatError {
             Self::CardOnCooldown => "card is on cooldown",
             Self::InsufficientResources => "insufficient resources to play the card",
             Self::CardHasNoEffect => "card has no effect on this board",
+            Self::Silenced => "pet is silenced and cannot cast ultimate cards",
         })
     }
 }

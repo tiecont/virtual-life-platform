@@ -12,6 +12,7 @@ import { formatMatchupBadge } from './element-matchup'
 
 export interface PvePanelHandlers {
   onStartStage(stageId: string): void
+  onSweepStage?(stageId: string, count: 1 | 3): void
   onSelectActivePet(petId: string): void
   resolvePetAssets?(petId: string): ResolvedPetAssets
 }
@@ -166,7 +167,26 @@ export class PvePanel {
       btn.textContent = !unlocked ? 'Chưa mở khóa' : activeStageId === stage.id ? 'Đang chiến đấu' : 'Đánh ải'
       btn.onclick = () => this.handlers.onStartStage(stage.id)
 
-      card.append(head, enemyLine, matchupPill, progWrap, milestoneLine, rewardLine, btn)
+      const actionWrap = document.createElement('div')
+      actionWrap.className = 'material-slot-row'
+      actionWrap.append(btn)
+      if (unlocked && prog.wins >= 1 && this.handlers.onSweepStage) {
+        const s1 = document.createElement('button')
+        s1.type = 'button'
+        s1.dataset.sweepStage = `${stage.id}:1`
+        s1.disabled = busy
+        s1.textContent = 'Càn quét ×1'
+        s1.onclick = () => this.handlers.onSweepStage?.(stage.id, 1)
+        const s3 = document.createElement('button')
+        s3.type = 'button'
+        s3.dataset.sweepStage = `${stage.id}:3`
+        s3.disabled = busy
+        s3.textContent = '×3'
+        s3.onclick = () => this.handlers.onSweepStage?.(stage.id, 3)
+        actionWrap.append(s1, s3)
+      }
+
+      card.append(head, enemyLine, matchupPill, progWrap, milestoneLine, rewardLine, actionWrap)
       grid.append(card)
     }
 

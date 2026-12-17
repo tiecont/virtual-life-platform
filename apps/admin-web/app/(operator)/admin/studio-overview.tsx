@@ -33,6 +33,17 @@ const elementLabels: Record<string, string> = {
   earth: 'Thổ',
 };
 
+const roleLabels: Record<string, string> = {
+  vanguard: 'Tiên Phong',
+  striker: 'Đấu Sĩ',
+  assassin: 'Sát Thủ',
+  arcanist: 'Pháp Sư',
+  controller: 'Khống Chế',
+  warden: 'Hộ Vệ',
+  vampiric: 'Huyết Chiến',
+  juggernaut: 'Hủy Diệt',
+};
+
 function petTier(pet: { tier?: string; rank?: string }) {
   return (pet.tier || pet.rank || 'basic').toLowerCase();
 }
@@ -109,6 +120,25 @@ export default function StudioOverview({ game }: { game: string }) {
   const vfxCount = data?.assets?.filter((a) => a.type === 'vfx').length ?? 0;
   const totalAssets = data?.assets?.length ?? 0;
   const missingCount = catalog.length - matched.length;
+  const cards = data?.body?.catalog.cards_file.cards ?? [];
+  const rageSkills = data?.body?.catalog.skills_file.rage_skills ?? [];
+  const passives = data?.body?.catalog.skills_file.passives ?? [];
+  const roleDistribution = Object.entries(roleLabels).map(([key, label]) => ({
+    key,
+    label,
+    count: catalog.filter((p) => (p.combat_role ?? 'striker') === key).length,
+  }));
+  const uniqueUltPatterns = new Set(
+    cards
+      .filter((c) => c.board_impact)
+      .map((c) => JSON.stringify(c.board_impact)),
+  ).size;
+  const uniqueRagePatterns = new Set(
+    rageSkills
+      .filter((r) => r.board_impact)
+      .map((r) => JSON.stringify(r.board_impact)),
+  ).size;
+  const passiveTypes = new Set(passives.map((p) => p.effect?.type).filter(Boolean)).size;
   const tiles = [
     {
       label: 'Pet có gói R2',
@@ -318,6 +348,42 @@ export default function StudioOverview({ game }: { game: string }) {
               <Link href="/admin/assets">Quản lý tài nguyên ↗</Link>
             </section>
           </div>
+          <section className="aetheria-card liveops-card" data-testid="admin-liveops-control-tower">
+            <div className="liveops-head">
+              <div>
+                <h2>LiveOps &amp; Hệ Thống Thương Mại</h2>
+                <p>Phủ 18 chỉ số RPG, bàn cờ 8×8 độc bản và các hệ thống vận hành trực tiếp.</p>
+              </div>
+              <div className="liveops-kpis">
+                <span>
+                  <b>{uniqueUltPatterns} / {cards.length}</b>
+                  <small>Ultimate 8×8 độc bản</small>
+                </span>
+                <span>
+                  <b>{uniqueRagePatterns} / {rageSkills.length}</b>
+                  <small>Kỹ năng Nộ 8×8 độc bản</small>
+                </span>
+                <span>
+                  <b>{passiveTypes} / 10</b>
+                  <small>Nhóm Bị động</small>
+                </span>
+              </div>
+            </div>
+            <div className="liveops-roles">
+              {roleDistribution.map((r) => (
+                <div key={r.key} className="role-chip">
+                  <span>{r.label}</span>
+                  <b>{r.count}</b>
+                </div>
+              ))}
+            </div>
+            <div className="liveops-systems">
+              <span>5 Banner Gacha · Soft Pity 55 / Hard 75 / Spark 100</span>
+              <span>5 Tiệm Đa Tiền Tệ · Mua Nhanh 1 Chạm</span>
+              <span>Tháp 30 Tầng + 5 Tháp Hệ · Boss 1-Hit no_heal</span>
+              <span>5 Boss Co-op Chiến Tích · Giới Hạn +15%</span>
+            </div>
+          </section>
           <section className="catalog-card aetheria-card">
             <div className="card-heading">
               <h2>
@@ -348,6 +414,7 @@ export default function StudioOverview({ game }: { game: string }) {
                   <tr>
                     <th>Pet</th>
                     <th>Hệ</th>
+                    <th>Vai trò</th>
                     <th>Bậc</th>
                     <th>Gói R2</th>
                     <th>Phiên bản</th>
@@ -383,6 +450,11 @@ export default function StudioOverview({ game }: { game: string }) {
                         <td>
                           <span className="element-pill" data-element={p.element}>
                             {formatElement(p.element)}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="role-pill">
+                            {roleLabels[p.combat_role ?? 'striker'] ?? 'Đấu Sĩ'}
                           </span>
                         </td>
                         <td>

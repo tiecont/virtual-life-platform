@@ -68,6 +68,21 @@ pub enum ProgressionError {
         total_damage: u64,
     },
     WorldBossMilestoneAlreadyClaimed(u32),
+    InvalidOperation(String),
+    BannerNotFound(String),
+    ShopItemNotFound(String),
+    ShopLimitReached {
+        item_id: String,
+        limit: u32,
+    },
+    RuneNotFound(String),
+    TowerFloorLocked {
+        tower_id: String,
+        floor: u16,
+        required_floor: u16,
+    },
+    MailNotFound(String),
+    MailAlreadyClaimed(String),
 }
 
 impl fmt::Display for ProgressionError {
@@ -169,6 +184,23 @@ impl fmt::Display for ProgressionError {
             Self::WorldBossMilestoneAlreadyClaimed(threshold) => {
                 write!(f, "world boss milestone {threshold} already claimed")
             }
+            Self::InvalidOperation(msg) => write!(f, "invalid operation: {msg}"),
+            Self::BannerNotFound(id) => write!(f, "unknown gacha banner: {id}"),
+            Self::ShopItemNotFound(id) => write!(f, "unknown shop item: {id}"),
+            Self::ShopLimitReached { item_id, limit } => {
+                write!(f, "shop item '{item_id}' daily limit reached ({limit})")
+            }
+            Self::RuneNotFound(uid) => write!(f, "unknown rune: {uid}"),
+            Self::TowerFloorLocked {
+                tower_id,
+                floor,
+                required_floor,
+            } => write!(
+                f,
+                "tower '{tower_id}' floor {floor} is locked until floor {required_floor} is cleared"
+            ),
+            Self::MailNotFound(id) => write!(f, "unknown mail: {id}"),
+            Self::MailAlreadyClaimed(id) => write!(f, "mail '{id}' already claimed"),
         }
     }
 }

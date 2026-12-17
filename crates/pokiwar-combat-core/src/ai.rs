@@ -1,6 +1,6 @@
 use crate::{
-    CombatAction, CombatConfig, Cost, GemKind, LoadoutCardEffect, MatchCluster, MatchPhase,
-    MatchShape, MatchState, PetState, Side,
+    BoardImpact, CombatAction, CombatConfig, Cost, GemKind, LoadoutCardEffect, MatchCluster,
+    MatchPhase, MatchShape, MatchState, PetState, Side, TileHazard,
     damage::{
         apply_attack_passives, cluster_damage, mitigated_damage, nova_damage, power_strike_damage,
         to_u32,
@@ -16,7 +16,13 @@ pub fn choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatActi
         for index in 0..config.card_slot_count(actor) {
             if let Some(card) = config.card_for(actor, index)
                 && check_card(state, index, &card).is_ok()
-                && effect_is_useful(state, config, card.cost, &card.effect)
+                && effect_is_useful(
+                    state,
+                    config,
+                    card.cost,
+                    &card.effect,
+                    card.modifiers.board_impact,
+                )
             {
                 return CombatAction::UseCard {
                     actor,
@@ -35,6 +41,7 @@ pub fn choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatActi
                     ..Cost::default()
                 },
                 &rage_skill.effect,
+                rage_skill.board_impact,
             )
         {
             return CombatAction::UseRageSkill { actor };
@@ -43,6 +50,11 @@ pub fn choose_ai_action(state: &MatchState, config: &CombatConfig) -> CombatActi
         let caster = state.pet(actor);
         let target = state.pet(actor.other());
         for (from, to) in state.board.legal_moves() {
+            if matches!(state.hazard_at(from), Some(TileHazard::Frozen { .. }))
+                || matches!(state.hazard_at(to), Some(TileHazard::Frozen { .. }))
+            {
+                continue;
+            }
             let board = state.board.try_swap(from, to).expect("the swap is legal");
             let score = score_swap(&board.find_matches(), actor, caster, target, config);
             if best.is_none_or(|(previous, _, _)| score > previous) {
@@ -65,11 +77,21 @@ fn effect_is_useful(
     config: &CombatConfig,
     cost: Cost,
     effect: &LoadoutCardEffect,
+    board_impact: Option<BoardImpact>,
 ) -> bool {
     let actor = state.active_side;
     let target_side = actor.other();
     let caster = state.pet(actor);
     let target = state.pet(target_side);
+    if board_impact.is_some()
+        && matches!(
+            effect,
+            LoadoutCardEffect::BoardSurge { .. } | LoadoutCardEffect::PowerStrike { .. }
+        )
+        && (caster.mana >= cost.mana || cost.rage >= 80)
+    {
+        return true;
+    }
     match *effect {
         LoadoutCardEffect::BoardSurge {
             base,

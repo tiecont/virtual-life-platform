@@ -1,6 +1,6 @@
 use pokiwar_combat_core::{
-    Cost, Element, LoadoutCard, LoadoutCardEffect, PassiveEffect, PassiveSkillConfig, PetConfig,
-    RageSkillConfig,
+    BoardImpact, Cost, Element, LoadoutCard, LoadoutCardEffect, PassiveEffect, PassiveSkillConfig,
+    PetConfig, RageSkillConfig, default_crit_dmg_pm, default_pm_1000,
 };
 use serde::{Deserialize, Serialize};
 
@@ -68,6 +68,8 @@ pub struct PetCatalogEntry {
     pub vfx_profile: String,
     #[serde(default)]
     pub fixed_legendary: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub combat_role: Option<String>,
     pub max_hp: u32,
     pub atk: u32,
     pub def: u32,
@@ -76,6 +78,32 @@ pub struct PetCatalogEntry {
     pub max_mana: u16,
     pub max_rage: u16,
     pub max_elemental_charge: u16,
+    #[serde(default = "default_pm_1000")]
+    pub normal_atk_pm: u16,
+    #[serde(default = "default_pm_1000")]
+    pub elemental_atk_pm: u16,
+    #[serde(default = "default_pm_1000")]
+    pub skill_power_pm: u16,
+    #[serde(default = "default_pm_1000")]
+    pub def_efficiency_pm: u16,
+    #[serde(default)]
+    pub armor_pierce_pm: u16,
+    #[serde(default)]
+    pub crit_rate_pm: u16,
+    #[serde(default = "default_crit_dmg_pm")]
+    pub crit_dmg_pm: u16,
+    #[serde(default)]
+    pub crit_resist_pm: u16,
+    #[serde(default)]
+    pub lifesteal_pm: u16,
+    #[serde(default = "default_pm_1000")]
+    pub heal_shield_pm: u16,
+    #[serde(default)]
+    pub thorns_pm: u16,
+    #[serde(default = "default_pm_1000")]
+    pub mana_efficiency_pm: u16,
+    #[serde(default = "default_pm_1000")]
+    pub rage_efficiency_pm: u16,
 }
 
 impl PetCatalogEntry {
@@ -93,6 +121,21 @@ impl PetCatalogEntry {
             max_mana: self.max_mana,
             max_rage: self.max_rage,
             max_elemental_charge: self.max_elemental_charge,
+            normal_atk_pm: self.normal_atk_pm,
+            elemental_atk_pm: self.elemental_atk_pm,
+            skill_power_pm: self.skill_power_pm,
+            def_efficiency_pm: self.def_efficiency_pm,
+            armor_pierce_pm: self.armor_pierce_pm,
+            crit_rate_pm: self.crit_rate_pm,
+            crit_dmg_pm: self.crit_dmg_pm,
+            crit_resist_pm: self.crit_resist_pm,
+            lifesteal_pm: self.lifesteal_pm,
+            heal_shield_pm: self.heal_shield_pm,
+            thorns_pm: self.thorns_pm,
+            mana_efficiency_pm: self.mana_efficiency_pm,
+            rage_efficiency_pm: self.rage_efficiency_pm,
+            board_yield_pm: 1000,
+            no_heal: false,
         }
     }
 }
@@ -114,6 +157,16 @@ pub struct CardCatalogEntry {
     pub cooldown: u8,
     pub ends_turn: bool,
     pub effect: LoadoutCardEffect,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub board_impact: Option<BoardImpact>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub atk_scale_pm: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub armor_pierce_pm: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heal_max_hp_pm: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bypass_shield: Option<bool>,
 }
 
 impl CardCatalogEntry {
@@ -127,6 +180,11 @@ impl CardCatalogEntry {
             cooldown: self.cooldown,
             ends_turn: self.ends_turn,
             effect: self.effect,
+            board_impact: self.board_impact,
+            atk_scale_pm: self.atk_scale_pm,
+            armor_pierce_pm: self.armor_pierce_pm,
+            heal_max_hp_pm: self.heal_max_hp_pm,
+            bypass_shield: self.bypass_shield,
         }
     }
 }
@@ -167,6 +225,16 @@ pub struct RageSkillCatalogEntry {
     pub rage_cost: u16,
     pub ends_turn: bool,
     pub effect: LoadoutCardEffect,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub board_impact: Option<BoardImpact>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub atk_scale_pm: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub armor_pierce_pm: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heal_max_hp_pm: Option<u16>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bypass_shield: Option<bool>,
 }
 
 impl RageSkillCatalogEntry {
@@ -179,6 +247,11 @@ impl RageSkillCatalogEntry {
             rage_cost: self.rage_cost,
             ends_turn: self.ends_turn,
             effect: self.effect,
+            board_impact: self.board_impact,
+            atk_scale_pm: self.atk_scale_pm,
+            armor_pierce_pm: self.armor_pierce_pm,
+            heal_max_hp_pm: self.heal_max_hp_pm,
+            bypass_shield: self.bypass_shield,
         }
     }
 }

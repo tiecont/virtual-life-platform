@@ -32,6 +32,9 @@ pub fn scale_card_for_level(card: &LoadoutCard, level: u8) -> LoadoutCard {
     };
 
     let mut scaled = card.clone();
+    if let Some(impact) = &mut scaled.board_impact {
+        impact.bonus_per_gem = scale_u16_capped(impact.bonus_per_gem, 100);
+    }
     match &mut scaled.effect {
         LoadoutCardEffect::PowerStrike { base, .. } => {
             *base = scale_u32(*base);
@@ -85,7 +88,8 @@ pub fn resolve_pet_combat_unit(
         .owned_pets
         .get(pet_id)
         .ok_or_else(|| ProgressionError::PetNotOwned(pet_id.to_string()))?;
-    let pet_config = catalog.effective_pet_config(pet_id, owned_pet.level)?;
+    let mut pet_config = catalog.effective_pet_config(pet_id, owned_pet.level)?;
+    crate::runes::apply_pet_build_bonuses(catalog, profile, owned_pet, &mut pet_config);
     let rage = catalog.rage_skill_for_pet(pet_id)?;
     let passive = catalog.passive_for_pet(pet_id)?;
 
@@ -175,7 +179,7 @@ pub fn build_pve_match_config(
 }
 
 /// Grants a Pet to `profile` or converts a duplicate into evolution-line Pet Shards.
-fn grant_pet_or_shards(
+pub(crate) fn grant_pet_or_shards(
     catalog: &ProgressionCatalog,
     profile: &mut PlayerProfile,
     pet_id: &str,
@@ -207,6 +211,8 @@ fn grant_pet_or_shards(
                 level: 1,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
             },
         );
         if profile.active_pet_id.is_none() {
@@ -514,6 +520,8 @@ pub fn evolve_pet(
             level: level_preserved,
             exp: old_owned.exp,
             equipped_card_id: old_owned.equipped_card_id,
+            star_rank: old_owned.star_rank,
+            equipped_runes: old_owned.equipped_runes,
         },
     );
     if profile.active_pet_id.as_deref() == Some(pet_id) {

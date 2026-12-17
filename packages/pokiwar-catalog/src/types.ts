@@ -17,8 +17,80 @@ export const STATUS_KINDS = [
   'atk_up',
   'def_up',
   'damage_reduction',
+  'hp_regen',
+  'crit_up',
+  'thorns',
+  'undying',
+  'armor_break',
+  'weaken',
+  'grievous_wounds',
+  'silence',
 ] as const;
 export type StatusKind = (typeof STATUS_KINDS)[number];
+
+export const COMBAT_ROLES = [
+  'vanguard',
+  'striker',
+  'assassin',
+  'arcanist',
+  'controller',
+  'warden',
+  'vampiric',
+  'juggernaut',
+] as const;
+export type CombatRole = (typeof COMBAT_ROLES)[number];
+
+export const BOARD_PATTERN_SHAPES = [
+  'row_sweep',
+  'col_pierce',
+  'cross_plus',
+  'x_slash',
+  'slash_main',
+  'slash_anti',
+  'diamond_burst',
+  'square_crater',
+  'hollow_ring',
+  'v_chevron',
+  'caret_fang',
+  'corner_sigils',
+  'border_vortex',
+  'checker_web',
+  'spiral_coil',
+  'meteor_rain',
+  'starburst8',
+  'gem_hunt',
+] as const;
+export type BoardPatternShape = (typeof BOARD_PATTERN_SHAPES)[number];
+
+export const BOARD_PATTERN_ANCHORS = [
+  'center',
+  'richest_gem',
+  'richest_attack',
+  'top_sky',
+  'bottom_earth',
+  'caster_flank',
+  'enemy_flank',
+] as const;
+export type BoardPatternAnchor = (typeof BOARD_PATTERN_ANCHORS)[number];
+
+export const BOARD_PATTERN_MODES = [
+  'devour',
+  'devour_focus',
+  'transmute',
+  'devour_and_seed',
+  'siphon_devour',
+] as const;
+export type BoardPatternMode = (typeof BOARD_PATTERN_MODES)[number];
+
+export interface BoardImpact {
+  shape: BoardPatternShape;
+  anchor: BoardPatternAnchor;
+  mode: BoardPatternMode;
+  focus_gem: GemKind;
+  radius: number;
+  count: number;
+  bonus_per_gem: number;
+}
 
 export interface PetCatalogEntry {
   id: string;
@@ -43,6 +115,21 @@ export interface PetCatalogEntry {
   max_mana: number;
   max_rage: number;
   max_elemental_charge: number;
+  combat_role?: CombatRole;
+  normal_atk_pm?: number;
+  elemental_atk_pm?: number;
+  skill_power_pm?: number;
+  def_efficiency_pm?: number;
+  armor_pierce_pm?: number;
+  crit_rate_pm?: number;
+  crit_dmg_pm?: number;
+  crit_resist_pm?: number;
+  lifesteal_pm?: number;
+  heal_shield_pm?: number;
+  thorns_pm?: number;
+  mana_efficiency_pm?: number;
+  rage_efficiency_pm?: number;
+  board_yield_pm?: number;
 }
 
 export interface PetsFile {
@@ -103,6 +190,11 @@ export interface CardCatalogEntry {
   cooldown: number;
   ends_turn: boolean;
   effect: CardEffectSpec;
+  board_impact?: BoardImpact | null;
+  atk_scale_pm?: number | null;
+  armor_pierce_pm?: number | null;
+  heal_max_hp_pm?: number | null;
+  bypass_shield?: boolean | null;
 }
 
 export interface CardsFile {
@@ -137,6 +229,26 @@ export type PassiveEffectSpec =
   | {
       type: 'on_elemental_hit_status';
       status: StatusInstance;
+    }
+  | {
+      type: 'crit_mastery';
+      crit_rate_pm: number;
+      crit_dmg_pm: number;
+    }
+  | {
+      type: 'vampiric_soul';
+      lifesteal_pm: number;
+      low_hp_bonus_pm: number;
+    }
+  | {
+      type: 'bastion_reflect';
+      start_shield: number;
+      thorns_pm: number;
+    }
+  | {
+      type: 'arcane_harvest';
+      mana_bonus: number;
+      heal_on_cascade: number;
     };
 
 export interface PassiveCatalogEntry {
@@ -155,6 +267,11 @@ export interface RageSkillCatalogEntry {
   rage_cost: number;
   ends_turn: boolean;
   effect: CardEffectSpec;
+  board_impact?: BoardImpact | null;
+  atk_scale_pm?: number | null;
+  armor_pierce_pm?: number | null;
+  heal_max_hp_pm?: number | null;
+  bypass_shield?: boolean | null;
 }
 
 export interface SkillsFile {

@@ -1,6 +1,6 @@
 import { useImperativeHandle, useState, type Ref } from 'react';
 import styles from './studio.module.css';
-import type { Body, Pet, Strike, Rig, Joint, Cue, Result } from './model';
+import type { Body, Pet, Strike, Rig, Joint, Cue, Result, BoardImpact, CardEntry, RageSkillEntry } from './model';
 import { groups, stages } from './model';
 export function Field({
   title,
@@ -71,7 +71,262 @@ const friendly: Record<string, string> = {
   rage_cost: 'Nộ cần dùng',
   target_status: 'Trạng thái mục tiêu',
   self_status: 'Trạng thái bản thân',
+  combat_role: 'Vai trò chiến đấu',
+  normal_atk_pm: 'Hệ số Đánh thường ‰',
+  elemental_atk_pm: 'Hệ số Ngũ hành ‰',
+  skill_power_pm: 'Hệ số Kỹ năng ‰',
+  def_efficiency_pm: 'Hiệu quả Thủ ‰',
+  armor_pierce_pm: 'Xuyên giáp ‰',
+  crit_rate_pm: 'Tỷ lệ Bạo kích ‰',
+  crit_dmg_pm: 'ST Bạo kích ‰',
+  crit_resist_pm: 'Kháng Bạo kích ‰',
+  lifesteal_pm: 'Hút máu ‰',
+  heal_shield_pm: 'Hồi máu & Khiên ‰',
+  thorns_pm: 'Phản đòn gai ‰',
+  mana_efficiency_pm: 'Hiệu suất Mana ‰',
+  rage_efficiency_pm: 'Hiệu suất Nộ ‰',
+  board_yield_pm: 'Sản lượng Bàn cờ ‰',
+  no_heal: 'Khóa hồi máu',
+  board_impact: 'Tác động bàn cờ 8×8',
+  shape: 'Hình học quét',
+  anchor: 'Điểm neo',
+  mode: 'Chế độ nuốt ngọc',
+  focus_gem: 'Ngọc mục tiêu',
+  radius: 'Bán kính',
+  count: 'Số ô/hàng',
+  bonus_per_gem: 'ST cộng thêm/ngọc',
+  atk_scale_pm: 'Nhân ATK ‰',
+  heal_max_hp_pm: 'Hồi % Máu tối đa ‰',
+  bypass_shield: 'Xuyên Khiên',
 };
+
+const ROLE_VI: Record<string, string> = {
+  vanguard: 'Tiên Phong',
+  striker: 'Đấu Sĩ',
+  assassin: 'Sát Thủ',
+  arcanist: 'Pháp Sư',
+  controller: 'Khống Chế',
+  warden: 'Hộ Vệ',
+  vampiric: 'Huyết Chiến',
+  juggernaut: 'Hủy Diệt',
+};
+
+const SHAPE_VI: Record<string, string> = {
+  row_sweep: 'Quét Ngang',
+  col_pierce: 'Xuyên Cột',
+  cross_plus: 'Chữ Thập (+)',
+  x_slash: 'Song Chéo (X)',
+  slash_main: 'Chéo Chính (\\)',
+  slash_anti: 'Chéo Nghịch (/)',
+  diamond_burst: 'Kim Cương',
+  square_crater: 'Hố Vuông Tâm',
+  hollow_ring: 'Vòng Rỗng',
+  v_chevron: 'Chữ V Giáng',
+  caret_fang: 'Nanh Chữ ^',
+  corner_sigils: 'Tứ Giác Góc',
+  border_vortex: 'Xoáy Biên Cờ',
+  checker_web: 'Mạng Bàn Cờ',
+  spiral_coil: 'Xoáy Ốc Tâm',
+  meteor_rain: 'Mưa Thiên Thạch',
+  starburst8: 'Bát Phương Tinh',
+  gem_hunt: 'Truy Săn Ngọc',
+};
+
+const MODE_VI: Record<string, string> = {
+  devour: 'Nuốt bùng nổ ST',
+  devour_focus: 'Lọc nuốt & tăng bội',
+  transmute: 'Chuyển hóa ngọc',
+  devour_and_seed: 'Phá & gieo mầm',
+  siphon_devour: 'Hấp thụ Mana/Nộ',
+};
+
+function previewBoardCells(impact: BoardImpact): { anchor: number; hit: Set<number> } {
+  const idx = (r: number, c: number) => r * 8 + c;
+  let anchor = idx(3, 3);
+  if (impact.anchor === 'top_sky') anchor = idx(1, 3);
+  else if (impact.anchor === 'bottom_earth') anchor = idx(6, 4);
+  else if (impact.anchor === 'caster_flank') anchor = idx(3, 1);
+  else if (impact.anchor === 'enemy_flank') anchor = idx(3, 6);
+  else if (impact.anchor === 'richest_gem') anchor = idx(3, 4);
+  else if (impact.anchor === 'richest_attack') anchor = idx(4, 3);
+
+  const ar = Math.floor(anchor / 8);
+  const ac = anchor % 8;
+  const r = Math.max(1, Math.min(4, impact.radius || 2));
+  const count = Math.max(1, Math.min(24, impact.count || 6));
+  const hit = new Set<number>();
+  const mark = (rr: number, cc: number) => {
+    if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8) hit.add(idx(rr, cc));
+  };
+
+  switch (impact.shape) {
+    case 'row_sweep': {
+      const rows = Math.max(1, Math.min(3, count));
+      const start = Math.max(0, Math.min(8 - rows, ar - Math.floor(rows / 2)));
+      for (let rr = start; rr < start + rows; rr++) for (let cc = 0; cc < 8; cc++) mark(rr, cc);
+      break;
+    }
+    case 'col_pierce': {
+      const cols = Math.max(1, Math.min(3, count));
+      const start = Math.max(0, Math.min(8 - cols, ac - Math.floor(cols / 2)));
+      for (let cc = start; cc < start + cols; cc++) for (let rr = 0; rr < 8; rr++) mark(rr, cc);
+      break;
+    }
+    case 'cross_plus':
+      for (let d = -r; d <= r; d++) { mark(ar + d, ac); mark(ar, ac + d); }
+      break;
+    case 'x_slash':
+      for (let d = -r; d <= r; d++) { mark(ar + d, ac + d); mark(ar + d, ac - d); }
+      break;
+    case 'slash_main':
+      for (let d = -4; d <= 4; d++) mark(ar + d, ac + d);
+      break;
+    case 'slash_anti':
+      for (let d = -4; d <= 4; d++) mark(ar + d, ac - d);
+      break;
+    case 'diamond_burst':
+      for (let dr = -r; dr <= r; dr++)
+        for (let dc = -r; dc <= r; dc++) if (Math.abs(dr) + Math.abs(dc) <= r) mark(ar + dr, ac + dc);
+      break;
+    case 'square_crater': {
+      const rad = Math.min(r, 2);
+      for (let dr = -rad; dr <= rad; dr++) for (let dc = -rad; dc <= rad; dc++) mark(ar + dr, ac + dc);
+      break;
+    }
+    case 'hollow_ring': {
+      const ring = Math.max(2, Math.min(3, r));
+      for (let dr = -ring; dr <= ring; dr++)
+        for (let dc = -ring; dc <= ring; dc++) if (Math.max(Math.abs(dr), Math.abs(dc)) === ring) mark(ar + dr, ac + dc);
+      break;
+    }
+    case 'v_chevron':
+      mark(ar, ac);
+      for (let d = 1; d <= Math.max(2, r); d++) { mark(ar - d, ac - d); mark(ar - d, ac + d); }
+      break;
+    case 'caret_fang':
+      mark(ar, ac);
+      for (let d = 1; d <= Math.max(2, r); d++) { mark(ar + d, ac - d); mark(ar + d, ac + d); }
+      break;
+    case 'corner_sigils':
+      for (const [br, bc] of [[0, 0], [0, 6], [6, 0], [6, 6]]) {
+        mark(br, bc); mark(br, bc + 1); mark(br + 1, bc); mark(br + 1, bc + 1);
+      }
+      break;
+    case 'border_vortex':
+      for (let i = 0; i < 8; i++) { mark(0, i); mark(7, i); mark(i, 0); mark(i, 7); }
+      break;
+    case 'checker_web':
+      for (let dr = -2; dr <= 2; dr++)
+        for (let dc = -2; dc <= 2; dc++) if ((dr + dc + 8) % 2 === 0) mark(ar + dr, ac + dc);
+      break;
+    case 'spiral_coil': {
+      const offsets: [number, number][] = [
+        [0, 0], [0, 1], [1, 1], [1, 0], [1, -1], [0, -1], [-1, -1], [-1, 0], [-1, 1],
+        [-1, 2], [0, 2], [1, 2], [2, 2], [2, 1], [2, 0], [2, -1],
+      ];
+      for (const [dr, dc] of offsets.slice(0, Math.max(6, Math.min(16, count)))) mark(ar + dr, ac + dc);
+      break;
+    }
+    case 'starburst8': {
+      const span = Math.max(2, Math.min(3, r));
+      mark(ar, ac);
+      for (let d = 1; d <= span; d++) {
+        for (const [dr, dc] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]]) {
+          if (d === 1 || dr === 0 || dc === 0 || r >= 3) mark(ar + dr * d, ac + dc * d);
+        }
+      }
+      break;
+    }
+    default: {
+      let s = (0xa37e1201 ^ (count * 2654435761)) >>> 0;
+      const target = Math.max(6, Math.min(14, count));
+      for (let i = 0; i < target * 3 && hit.size < target; i++) {
+        s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+        hit.add(s % 64);
+      }
+      break;
+    }
+  }
+  return { anchor, hit };
+}
+
+function fmtPm(pm: number | undefined, fallback = 1000) {
+  const v = (pm ?? fallback) / 10;
+  return Number.isInteger(v) ? v + '%' : v.toFixed(1) + '%';
+}
+
+function MiniBoardPreview({ label, impact }: { label: string; impact: BoardImpact }) {
+  const { anchor, hit } = previewBoardCells(impact);
+  return (
+    <div className={styles.boardPreviewRow}>
+      <div className={styles.miniGrid} data-gem={impact.focus_gem} aria-label={label + ' 8x8'}>
+        {Array.from({ length: 64 }, (_, i) => (
+          <span
+            key={i}
+            className={
+              styles.miniCell +
+              (hit.has(i) ? ' ' + styles.miniHit : '') +
+              (i === anchor ? ' ' + styles.miniAnchor : '')
+            }
+          />
+        ))}
+      </div>
+      <div className={styles.boardPreviewMeta}>
+        <strong>{label}</strong>
+        <span>{SHAPE_VI[impact.shape] ?? impact.shape}</span>
+        <small>
+          {MODE_VI[impact.mode] ?? impact.mode} · {hit.size} ô · +{impact.bonus_per_gem}/{impact.focus_gem}
+        </small>
+      </div>
+    </div>
+  );
+}
+
+export function PetCombatSpecCard({
+  pet,
+  card,
+  rage,
+  compact = false,
+}: {
+  pet: Pet;
+  card?: CardEntry;
+  rage?: RageSkillEntry;
+  compact?: boolean;
+}) {
+  const effDef = Math.floor(((pet.def ?? 0) * (pet.def_efficiency_pm ?? 1000)) / 1000);
+  const armorMit = (((effDef * 12) / (1000 + effDef * 12)) * 100).toFixed(1);
+  const roleLabel = ROLE_VI[pet.combat_role ?? 'striker'] ?? (pet.combat_role ?? 'Đấu Sĩ');
+  const pills = [
+    ['Đánh thường', fmtPm(pet.normal_atk_pm, 1000)],
+    ['Kỹ năng', fmtPm(pet.skill_power_pm, 1000)],
+    ['Bạo kích', fmtPm(pet.crit_rate_pm, 100)],
+    ['ST Bạo', fmtPm(pet.crit_dmg_pm, 1500)],
+    ['Xuyên giáp', fmtPm(pet.armor_pierce_pm, 60)],
+    ['Hút máu', fmtPm(pet.lifesteal_pm, 0)],
+    ['Phản đòn', fmtPm(pet.thorns_pm, 0)],
+    ['Sản lượng cờ', fmtPm(pet.board_yield_pm, 1000)],
+  ];
+  return (
+    <section className={styles.specCard} data-testid="studio-pet-spec-card">
+      <div className={styles.specRoleRow}>
+        <strong>{roleLabel}</strong>
+        <small>Giảm ST Thủ: {armorMit}%</small>
+      </div>
+      {!compact && (
+        <div className={styles.specPills}>
+          {pills.map(([k, v]) => (
+            <span key={k}>
+              <small>{k}</small>
+              <b>{v}</b>
+            </span>
+          ))}
+        </div>
+      )}
+      {card?.board_impact && <MiniBoardPreview label="Ultimate 8×8" impact={card.board_impact} />}
+      {rage?.board_impact && <MiniBoardPreview label="Kỹ năng Nộ 8×8" impact={rage.board_impact} />}
+    </section>
+  );
+}
 function Tree({ name, value, update }: { name: string; value: unknown; update: (v: unknown) => void }) {
   const title = friendly[name] ?? name.replaceAll('_', ' ');
   if (!value && value !== 0 && value !== false && value !== '') return null;

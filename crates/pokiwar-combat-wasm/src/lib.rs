@@ -2,16 +2,22 @@
 #![forbid(unsafe_code)]
 
 use pokiwar_combat_core::{
-    BattleEventEnvelope, CombatAction, CombatConfig, Cost, MatchPhase, MatchState, Side,
-    TurnResolution, apply_action, choose_ai_action, start_match,
+    BattleEventEnvelope, BoardImpact, CombatAction, CombatConfig, Cost, Element, MatchPhase,
+    MatchState, Side, TurnResolution, apply_action, choose_ai_action, start_match,
 };
 use pokiwar_progression::{
     BlueprintCatalogOverlay, CampaignsFile, CardsFile, EvolutionOutcome, LevelUpOutcome,
     LoadoutsFile, OrbOpenOutcome, PetsFile, PlayerProfile, PlayerSquads, ProgressionCatalog,
-    ProgressionFile, QuestClaimOutcome, QuestStatus, SkillsFile, StageWinOutcome,
-    build_pve_match_config, claim_quest, craft_card, equip_card, evolve_pet, level_up_pet,
-    list_quest_statuses, merge_blueprints_into_catalog, open_capture_orb, record_stage_victory,
-    unequip_card, update_squads, upgrade_card,
+    ProgressionFile, QuestClaimOutcome, QuestStatus, RuneSetKind, SkillsFile, StageWinOutcome,
+    auto_equip_best_runes, awaken_pet_star, build_pve_match_config, build_tower_match_config,
+    buy_shop_item, checkin_calendar, claim_all_mail, claim_daily_checkin, claim_expedition,
+    claim_mail, claim_quest, compute_account_merit, compute_pet_merit, craft_card, equip_card,
+    equip_rune, evolve_pet, forge_rune, item_sources, level_up_pet, list_banners,
+    list_quest_statuses, list_shop_items, list_synthesis_recipes, list_tower_floors,
+    merge_blueprints_into_catalog, open_capture_orb, pull_banner, record_stage_victory,
+    record_tower_victory, redeem_banner_spark, set_banner_wishlist, start_expedition,
+    sweep_pve_stage, sweep_tower_daily, synthesize_material, unequip_card, unequip_rune,
+    update_squads, upgrade_card, upgrade_rune, use_exp_books,
 };
 use serde::{Deserialize, Serialize};
 use wasm_bindgen::prelude::*;
@@ -181,6 +187,44 @@ pub fn choose_ai_action_json(
     config_json: Option<String>,
 ) -> Result<String, JsError> {
     ai(state_json, config_json.as_deref()).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn preview_board_impact_json(
+    state_json: &str,
+    impact_json: &str,
+    actor_side: &str,
+) -> Result<String, JsError> {
+    preview_board_impact(state_json, impact_json, actor_side).map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_commercial_query_json(
+    catalog_json: &str,
+    profile_json: &str,
+    query_json: &str,
+    now_epoch_secs: f64,
+) -> Result<String, JsError> {
+    progression_commercial_query(catalog_json, profile_json, query_json, now_epoch_secs)
+        .map_err(to_js_error)
+}
+
+#[wasm_bindgen]
+pub fn progression_commercial_mutate_json(
+    catalog_json: &str,
+    profile_json: &str,
+    action_json: &str,
+    seed: u64,
+    now_epoch_secs: f64,
+) -> Result<String, JsError> {
+    progression_commercial_mutate(
+        catalog_json,
+        profile_json,
+        action_json,
+        seed,
+        now_epoch_secs,
+    )
+    .map_err(to_js_error)
 }
 
 type JsonResult<T> = Result<T, Box<dyn std::error::Error>>;
@@ -527,6 +571,279 @@ fn progression_claim_quest(
     })?)
 }
 
+fn preview_board_impact(
+    state_json: &str,
+    impact_json: &str,
+    actor_side: &str,
+) -> JsonResult<String> {
+    let state: MatchState = decode(state_json)?;
+    let impact: BoardImpact = decode(impact_json)?;
+    let side = match actor_side {
+        "opponent" => Side::Opponent,
+        _ => Side::Player,
+    };
+    let (anchor, cells) = state.board.preview_impact_cells(impact, side);
+    Ok(serde_json::to_string(&serde_json::json!({
+        "anchor": anchor,
+        "cells": cells,
+    }))?)
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+enum CommercialQuery {
+    Banners,
+    ShopItems,
+    SynthesisRecipes,
+    ItemSources {
+        resource_key: String,
+        #[serde(default)]
+        deficit: u64,
+    },
+    TowerFloors {
+        tower_id: String,
+    },
+    AccountMerit,
+    PetMerit {
+        pet_id: String,
+    },
+    CheckinCalendar,
+}
+
+fn progression_commercial_query(
+    catalog_json: &str,
+    profile_json: &str,
+    query_json: &str,
+    now_epoch_secs: f64,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let profile: PlayerProfile = decode(profile_json)?;
+    let query: CommercialQuery = decode(query_json)?;
+    let epoch = sanitize_epoch_secs(now_epoch_secs);
+    let value = match query {
+        CommercialQuery::Banners => serde_json::to_value(list_banners(&catalog, &profile, epoch))?,
+        CommercialQuery::ShopItems => serde_json::to_value(list_shop_items(&profile, epoch))?,
+        CommercialQuery::SynthesisRecipes => serde_json::to_value(list_synthesis_recipes())?,
+        CommercialQuery::ItemSources {
+            resource_key,
+            deficit,
+        } => serde_json::to_value(item_sources(
+            &catalog,
+            &profile,
+            &resource_key,
+            deficit,
+            epoch,
+        ))?,
+        CommercialQuery::TowerFloors { tower_id } => {
+            serde_json::to_value(list_tower_floors(&catalog, &profile, &tower_id)?)?
+        }
+        CommercialQuery::AccountMerit => {
+            serde_json::to_value(compute_account_merit(&catalog, &profile))?
+        }
+        CommercialQuery::PetMerit { pet_id } => {
+            serde_json::to_value(compute_pet_merit(&catalog, &profile, &pet_id)?)?
+        }
+        CommercialQuery::CheckinCalendar => serde_json::to_value(checkin_calendar())?,
+    };
+    Ok(serde_json::to_string(&value)?)
+}
+
+#[derive(Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+enum CommercialAction {
+    PullBanner {
+        banner_id: String,
+        count: u8,
+    },
+    SetWishlist {
+        banner_id: String,
+        pet_ids: Vec<String>,
+    },
+    RedeemSpark {
+        banner_id: String,
+        pet_id: Option<String>,
+    },
+    BuyShopItem {
+        item_id: String,
+        quantity: u32,
+    },
+    SynthesizeMaterial {
+        recipe_id: String,
+        quantity: u32,
+    },
+    UseExpBooks {
+        pet_id: String,
+        target_levels: u8,
+    },
+    AwakenPetStar {
+        pet_id: String,
+    },
+    ForgeRune {
+        set: RuneSetKind,
+        slot: u8,
+    },
+    UpgradeRune {
+        rune_uid: String,
+    },
+    EquipRune {
+        pet_id: String,
+        rune_uid: String,
+    },
+    UnequipRune {
+        pet_id: String,
+        slot: u8,
+    },
+    AutoEquipRunes {
+        pet_id: String,
+    },
+    SweepPveStage {
+        stage_id: String,
+        pet_id: String,
+        count: u8,
+    },
+    BuildTowerMatch {
+        tower_id: String,
+        floor: u16,
+        player_pet_id: String,
+    },
+    RecordTowerVictory {
+        tower_id: String,
+        floor: u16,
+    },
+    SweepTowerDaily,
+    ClaimCheckin,
+    StartExpedition {
+        slot_id: String,
+        pet_ids: Vec<String>,
+        element: Element,
+    },
+    ClaimExpedition {
+        slot_id: String,
+    },
+    ClaimMail {
+        mail_id: String,
+    },
+    ClaimAllMail,
+}
+
+fn progression_commercial_mutate(
+    catalog_json: &str,
+    profile_json: &str,
+    action_json: &str,
+    seed: u64,
+    now_epoch_secs: f64,
+) -> JsonResult<String> {
+    let catalog = decode_catalog(catalog_json)?;
+    let mut profile: PlayerProfile = decode(profile_json)?;
+    let action: CommercialAction = decode(action_json)?;
+    let epoch = sanitize_epoch_secs(now_epoch_secs);
+
+    let outcome =
+        match action {
+            CommercialAction::PullBanner { banner_id, count } => serde_json::to_value(
+                pull_banner(&catalog, &mut profile, &banner_id, count, seed, epoch)?,
+            )?,
+            CommercialAction::SetWishlist { banner_id, pet_ids } => serde_json::to_value(
+                set_banner_wishlist(&catalog, &mut profile, &banner_id, pet_ids, epoch)?,
+            )?,
+            CommercialAction::RedeemSpark { banner_id, pet_id } => serde_json::to_value(
+                redeem_banner_spark(&catalog, &mut profile, &banner_id, pet_id.as_deref(), epoch)?,
+            )?,
+            CommercialAction::BuyShopItem { item_id, quantity } => {
+                serde_json::to_value(buy_shop_item(&mut profile, &item_id, quantity, epoch)?)?
+            }
+            CommercialAction::SynthesizeMaterial {
+                recipe_id,
+                quantity,
+            } => serde_json::to_value(synthesize_material(&mut profile, &recipe_id, quantity)?)?,
+            CommercialAction::UseExpBooks {
+                pet_id,
+                target_levels,
+            } => serde_json::to_value(use_exp_books(
+                &catalog,
+                &mut profile,
+                &pet_id,
+                target_levels,
+                epoch,
+            )?)?,
+            CommercialAction::AwakenPetStar { pet_id } => {
+                serde_json::to_value(awaken_pet_star(&catalog, &mut profile, &pet_id)?)?
+            }
+            CommercialAction::ForgeRune { set, slot } => {
+                serde_json::to_value(forge_rune(&mut profile, set, slot, seed)?)?
+            }
+            CommercialAction::UpgradeRune { rune_uid } => {
+                serde_json::to_value(upgrade_rune(&mut profile, &rune_uid)?)?
+            }
+            CommercialAction::EquipRune { pet_id, rune_uid } => {
+                serde_json::to_value(equip_rune(&mut profile, &pet_id, &rune_uid)?)?
+            }
+            CommercialAction::UnequipRune { pet_id, slot } => {
+                serde_json::to_value(unequip_rune(&mut profile, &pet_id, slot)?)?
+            }
+            CommercialAction::AutoEquipRunes { pet_id } => {
+                serde_json::to_value(auto_equip_best_runes(&mut profile, &pet_id)?)?
+            }
+            CommercialAction::SweepPveStage {
+                stage_id,
+                pet_id,
+                count,
+            } => serde_json::to_value(sweep_pve_stage(
+                &catalog,
+                &mut profile,
+                &stage_id,
+                &pet_id,
+                count,
+                epoch,
+            )?)?,
+            CommercialAction::BuildTowerMatch {
+                tower_id,
+                floor,
+                player_pet_id,
+            } => {
+                let (cfg, suppression, floor_view) =
+                    build_tower_match_config(&catalog, &profile, &tower_id, floor, &player_pet_id)?;
+                serde_json::json!({
+                    "combat_config": cfg,
+                    "suppression": suppression,
+                    "floor": floor_view,
+                })
+            }
+            CommercialAction::RecordTowerVictory { tower_id, floor } => serde_json::to_value(
+                record_tower_victory(&catalog, &mut profile, &tower_id, floor, seed)?,
+            )?,
+            CommercialAction::SweepTowerDaily => {
+                serde_json::to_value(sweep_tower_daily(&mut profile, epoch)?)?
+            }
+            CommercialAction::ClaimCheckin => {
+                serde_json::to_value(claim_daily_checkin(&mut profile, epoch)?)?
+            }
+            CommercialAction::StartExpedition {
+                slot_id,
+                pet_ids,
+                element,
+            } => serde_json::to_value(start_expedition(
+                &mut profile,
+                &slot_id,
+                pet_ids,
+                element,
+                epoch,
+            )?)?,
+            CommercialAction::ClaimExpedition { slot_id } => {
+                serde_json::to_value(claim_expedition(&mut profile, &slot_id, epoch)?)?
+            }
+            CommercialAction::ClaimMail { mail_id } => {
+                serde_json::to_value(claim_mail(&mut profile, &mail_id)?)?
+            }
+            CommercialAction::ClaimAllMail => serde_json::to_value(claim_all_mail(&mut profile))?,
+        };
+
+    Ok(serde_json::to_string(&ProgressionMutation {
+        profile,
+        outcome,
+    })?)
+}
+
 #[derive(Serialize)]
 struct BrowserResolution {
     // The browser can read this JSON for presentation and return these exact bytes
@@ -699,6 +1016,11 @@ mod tests {
             cooldown: 2,
             ends_turn: true,
             effect,
+            board_impact: None,
+            atk_scale_pm: None,
+            armor_pierce_pm: None,
+            heal_max_hp_pm: None,
+            bypass_shield: None,
         };
         let player_cards = [
             card(
@@ -802,6 +1124,8 @@ mod tests {
                 level: 10,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
             },
         );
         let s_match_json = progression_build_pve_match(
@@ -942,6 +1266,8 @@ mod tests {
                 level: 1,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
             },
         );
         q_profile.owned_pets.insert(
@@ -951,6 +1277,8 @@ mod tests {
                 level: 10,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
             },
         );
         let q_list_raw = progression_list_quests(
@@ -971,5 +1299,28 @@ mod tests {
         let q_claimed: serde_json::Value = decode(&q_claimed_raw).unwrap();
         assert_eq!(q_claimed["outcome"]["beri_gained"], 600);
         assert_eq!(q_claimed["profile"]["beri"], 600);
+
+        // Verify commercial query + mutation + preview_board_impact WASM bridge
+        let banners_raw = progression_commercial_query(
+            &catalog_json,
+            &serde_json::to_string(&q_profile).unwrap(),
+            r#"{"kind":"banners"}"#,
+            1_765_000_000.0,
+        )
+        .unwrap();
+        let banners: serde_json::Value = decode(&banners_raw).unwrap();
+        assert_eq!(banners.as_array().unwrap().len(), 5);
+
+        let checkin_raw = progression_commercial_mutate(
+            &catalog_json,
+            &serde_json::to_string(&q_profile).unwrap(),
+            r#"{"kind":"claim_checkin"}"#,
+            42,
+            1_765_000_000.0,
+        )
+        .unwrap();
+        let checkin_json: serde_json::Value = decode(&checkin_raw).unwrap();
+        assert_eq!(checkin_json["outcome"]["day_claimed"], 1);
+        assert!(checkin_json["profile"]["beri"].as_u64().unwrap() >= 800);
     }
 }

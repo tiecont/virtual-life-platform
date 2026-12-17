@@ -26,6 +26,15 @@ import {
   type CatalogStage,
 } from '../combat/catalog'
 import type { Element } from '../combat/wire'
+import type {
+  BannerPityState,
+  OwnedRune,
+  PullHistoryEntry,
+  SanctuaryState,
+  TowerProgressState,
+} from './commercial-types'
+
+export * from './commercial-types'
 
 export interface ElementStoneInventory {
   metal: number
@@ -46,6 +55,8 @@ export interface OwnedPet {
   level: number
   exp: number
   equipped_card_id?: string | null
+  star_rank?: number
+  equipped_runes?: Record<string, string>
 }
 
 export interface OwnedCard {
@@ -80,6 +91,19 @@ export interface PlayerProfile {
   stage_progress: Record<string, StageProgress>
   active_pet_id: string | null
   orb_rolls_count: number
+  exp_books?: number
+  astral_tickets?: number
+  arena_medals?: number
+  tower_emblems?: number
+  friendship_points?: number
+  universal_shards_s?: number
+  universal_shards_mega?: number
+  runes?: Record<string, OwnedRune>
+  banner_pity?: Record<string, BannerPityState>
+  pull_history?: PullHistoryEntry[]
+  shop_purchases?: Record<string, number>
+  tower_progress?: TowerProgressState
+  sanctuary?: SanctuaryState
 }
 
 export type PetGrantOutcome =
@@ -401,6 +425,35 @@ export class WasmProgressionAdapter {
       profile: PlayerProfile
       outcome: unknown
     }
+  }
+
+  async commercialQuery<T>(
+    profile: PlayerProfile,
+    query: Record<string, unknown>,
+    nowEpochSecs = Math.floor(Date.now() / 1000),
+  ): Promise<T> {
+    await this.#ready
+    const fn = Reflect.get(pokiwarWasm, 'progression_commercial_query_json') as
+      | ((cat: string, prof: string, q: string, now: number) => string)
+      | undefined
+    if (typeof fn !== 'function') throw new Error('WASM commercial query unavailable')
+    return JSON.parse(fn(getCatalogBundleJson(), JSON.stringify(profile), JSON.stringify(query), nowEpochSecs)) as T
+  }
+
+  async commercialMutate<T>(
+    profile: PlayerProfile,
+    action: Record<string, unknown>,
+    seed = BigInt(Date.now()),
+    nowEpochSecs = Math.floor(Date.now() / 1000),
+  ): Promise<ProgressionMutation<T>> {
+    await this.#ready
+    const fn = Reflect.get(pokiwarWasm, 'progression_commercial_mutate_json') as
+      | ((cat: string, prof: string, act: string, seed: bigint, now: number) => string)
+      | undefined
+    if (typeof fn !== 'function') throw new Error('WASM commercial mutate unavailable')
+    return JSON.parse(
+      fn(getCatalogBundleJson(), JSON.stringify(profile), JSON.stringify(action), seed, nowEpochSecs),
+    ) as ProgressionMutation<T>
   }
 }
 

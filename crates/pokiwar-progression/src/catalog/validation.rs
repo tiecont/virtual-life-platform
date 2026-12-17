@@ -55,6 +55,13 @@ pub(super) fn validate_cards(
             errors.push(format!("cards[{idx}].cooldown must be >= 1"));
         }
         validate_card_effect(&format!("cards[{idx}].effect"), card.effect, errors);
+        if let Some(impact) = card.board_impact
+            && (impact.radius == 0 || impact.radius > 4 || impact.count == 0 || impact.count > 24)
+        {
+            errors.push(format!(
+                "cards[{idx}].board_impact has invalid radius/count"
+            ));
+        }
     }
 
     cards_by_id
@@ -147,6 +154,44 @@ pub(super) fn validate_skills(
             PassiveEffect::OnElementalHitStatus { status } => {
                 validate_status(&format!("passives[{idx}].effect.status"), status, errors);
             }
+            PassiveEffect::CritMastery {
+                crit_rate_pm,
+                crit_dmg_pm,
+            } => {
+                if crit_rate_pm > 500 || crit_dmg_pm > 1000 {
+                    errors.push(format!("passives[{idx}].effect invalid CritMastery params"));
+                }
+            }
+            PassiveEffect::VampiricSoul {
+                lifesteal_pm,
+                low_hp_bonus_pm,
+            } => {
+                if lifesteal_pm > 500 || low_hp_bonus_pm > 500 {
+                    errors.push(format!(
+                        "passives[{idx}].effect invalid VampiricSoul params"
+                    ));
+                }
+            }
+            PassiveEffect::BastionReflect {
+                start_shield,
+                thorns_pm,
+            } => {
+                if start_shield > i32::MAX as u32 || thorns_pm > 600 {
+                    errors.push(format!(
+                        "passives[{idx}].effect invalid BastionReflect params"
+                    ));
+                }
+            }
+            PassiveEffect::ArcaneHarvest {
+                mana_bonus,
+                heal_on_cascade,
+            } => {
+                if mana_bonus > 50 || heal_on_cascade > i32::MAX as u32 {
+                    errors.push(format!(
+                        "passives[{idx}].effect invalid ArcaneHarvest params"
+                    ));
+                }
+            }
         }
     }
 
@@ -167,6 +212,13 @@ pub(super) fn validate_skills(
             errors.push(format!("rage_skills[{idx}].rage_cost must be >= 1"));
         }
         validate_card_effect(&format!("rage_skills[{idx}].effect"), skill.effect, errors);
+        if let Some(impact) = skill.board_impact
+            && (impact.radius == 0 || impact.radius > 4 || impact.count == 0 || impact.count > 24)
+        {
+            errors.push(format!(
+                "rage_skills[{idx}].board_impact has invalid radius/count"
+            ));
+        }
     }
 
     (passives_by_id, rage_skills_by_id)

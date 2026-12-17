@@ -19,8 +19,20 @@ export const resources: Record<Resource, string> = {
   shield: 'Khiên', mana: 'Mana', rage: 'Nộ', elemental_charge: 'Điện tích hệ',
 }
 const statuses: Record<Status, string> = {
-  burn: 'Thiêu đốt', damage_reduction: 'Giảm sát thương', poison: 'Độc xuyên khiên',
-  shield_regen: 'Hồi khiên', atk_up: 'Tăng công', def_up: 'Tăng thủ',
+  burn: 'Thiêu đốt',
+  damage_reduction: 'Giảm sát thương',
+  poison: 'Độc xuyên khiên',
+  shield_regen: 'Hồi khiên',
+  atk_up: 'Tăng công',
+  def_up: 'Tăng thủ',
+  hp_regen: 'Hồi huyết',
+  crit_up: 'Tăng bạo kích',
+  thorns: 'Phản đòn gai',
+  undying: 'Bất tử 1 HP',
+  armor_break: 'Phá giáp',
+  weaken: 'Suy nhược',
+  grievous_wounds: 'Trọng thương',
+  silence: 'Câm lặng',
 }
 const sides = ['player', 'opponent'] as const
 const bars = ['hp', 'shield', 'mana', 'rage', 'elemental_charge'] as const

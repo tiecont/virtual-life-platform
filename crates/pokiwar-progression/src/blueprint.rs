@@ -522,25 +522,37 @@ fn synthesize_rage_skill(
     let effect = LoadoutCardEffect::PowerStrike {
         base: tpl.rage_surge_base + tier_bonus,
         self_status: match tpl.status_kind {
-            StatusKind::AtkUp | StatusKind::DefUp | StatusKind::ShieldRegen => {
-                Some(StatusInstance {
-                    kind: tpl.status_kind,
-                    magnitude_pm: tpl.status_pm,
-                    remaining_turns: 2,
-                })
-            }
-            StatusKind::Burn | StatusKind::Poison | StatusKind::DamageReduction => None,
-        },
-        target_status: match tpl.status_kind {
-            StatusKind::Burn | StatusKind::Poison => Some(StatusInstance {
+            StatusKind::AtkUp
+            | StatusKind::DefUp
+            | StatusKind::ShieldRegen
+            | StatusKind::HpRegen
+            | StatusKind::CritUp
+            | StatusKind::Thorns
+            | StatusKind::Undying => Some(StatusInstance {
                 kind: tpl.status_kind,
                 magnitude_pm: tpl.status_pm,
                 remaining_turns: 2,
             }),
-            StatusKind::AtkUp
-            | StatusKind::DefUp
-            | StatusKind::ShieldRegen
-            | StatusKind::DamageReduction => None,
+            StatusKind::Burn
+            | StatusKind::Poison
+            | StatusKind::DamageReduction
+            | StatusKind::ArmorBreak
+            | StatusKind::Weaken
+            | StatusKind::GrievousWounds
+            | StatusKind::Silence => None,
+        },
+        target_status: match tpl.status_kind {
+            StatusKind::Burn
+            | StatusKind::Poison
+            | StatusKind::ArmorBreak
+            | StatusKind::Weaken
+            | StatusKind::GrievousWounds
+            | StatusKind::Silence => Some(StatusInstance {
+                kind: tpl.status_kind,
+                magnitude_pm: tpl.status_pm,
+                remaining_turns: 2,
+            }),
+            _ => None,
         },
     };
     RageSkillCatalogEntry {
@@ -551,6 +563,11 @@ fn synthesize_rage_skill(
         rage_cost,
         ends_turn: true,
         effect,
+        board_impact: None,
+        atk_scale_pm: None,
+        armor_pierce_pm: None,
+        heal_max_hp_pm: None,
+        bypass_shield: None,
     }
 }
 
@@ -640,6 +657,11 @@ fn synthesize_ultimate_card(
         cooldown,
         ends_turn: true,
         effect,
+        board_impact: None,
+        atk_scale_pm: None,
+        armor_pierce_pm: None,
+        heal_max_hp_pm: None,
+        bypass_shield: None,
     }
 }
 
@@ -851,6 +873,7 @@ pub fn merge_blueprints_into_catalog(
                 rig_archetype: bp.rig_archetype,
                 vfx_profile: bp.vfx_profile.clone(),
                 fixed_legendary: false,
+                combat_role: None,
                 max_hp: hp,
                 atk,
                 def,
@@ -859,6 +882,19 @@ pub fn merge_blueprints_into_catalog(
                 max_mana: 100,
                 max_rage: 100,
                 max_elemental_charge: 100,
+                normal_atk_pm: 1000,
+                elemental_atk_pm: 1000,
+                skill_power_pm: 1000,
+                def_efficiency_pm: 1000,
+                armor_pierce_pm: 0,
+                crit_rate_pm: 80,
+                crit_dmg_pm: 1500,
+                crit_resist_pm: 0,
+                lifesteal_pm: 0,
+                heal_shield_pm: 1000,
+                thorns_pm: 0,
+                mana_efficiency_pm: 1000,
+                rage_efficiency_pm: 1000,
             });
             bundle.loadouts_file.loadouts.push(LoadoutCatalogEntry {
                 pet_id: bp.id.clone(),
@@ -909,6 +945,7 @@ pub fn merge_blueprints_into_catalog(
             rig_archetype: boss_bp.rig_archetype,
             vfx_profile: boss_bp.vfx_profile.clone(),
             fixed_legendary: true,
+            combat_role: None,
             max_hp: hp,
             atk,
             def,
@@ -917,6 +954,19 @@ pub fn merge_blueprints_into_catalog(
             max_mana: 100,
             max_rage: 100,
             max_elemental_charge: 100,
+            normal_atk_pm: 1000,
+            elemental_atk_pm: 1000,
+            skill_power_pm: 1000,
+            def_efficiency_pm: 1000,
+            armor_pierce_pm: 0,
+            crit_rate_pm: 100,
+            crit_dmg_pm: 1550,
+            crit_resist_pm: 0,
+            lifesteal_pm: 0,
+            heal_shield_pm: 1000,
+            thorns_pm: 0,
+            mana_efficiency_pm: 1000,
+            rage_efficiency_pm: 1000,
         });
         bundle.loadouts_file.loadouts.push(LoadoutCatalogEntry {
             pet_id: boss_bp.id.clone(),
@@ -1210,6 +1260,8 @@ mod tests {
                 level: 25,
                 exp: 0,
                 equipped_card_id: None,
+                star_rank: 1,
+                equipped_runes: std::collections::BTreeMap::new(),
             },
         );
         assert!(matches!(

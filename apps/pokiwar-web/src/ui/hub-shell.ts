@@ -10,15 +10,20 @@ import {
 } from '../combat/catalog'
 import { nextEvolutionTarget, type PlayerProfile } from '../progression/adapter'
 import type { PlayerAccount, PvpRatingRecord } from '../progression/server-client'
+import type { MaterialReturnContext } from '../app/state'
 import { buildHeroSanctuary } from './hero-sanctuary'
 
 export type HubTab =
   | 'campaign'
+  | 'tower'
   | 'world_boss'
-  | 'codex'
+  | 'coop'
   | 'pets'
+  | 'banners'
+  | 'shop'
   | 'cards'
   | 'orbs'
+  | 'codex'
   | 'quests'
   | 'pvp'
   | 'leaderboard'
@@ -31,17 +36,28 @@ export interface HubShellHandlers {
   onToggleDevTools(): void
   onOpenSettings?(): void
   onQuickStudioDuel?(playerPetId: string, opponentPetId: string): void
+  onOpenResourceSource?(resourceKey: string, deficit: number): void
+  onReturnToPetUpgrade?(): void
+  onDismissReturnContext?(): void
+  onClaimCheckin?(): void
+  onClaimAllMail?(): void
+  onStartExpedition?(): void
+  onClaimExpedition?(slotId: string): void
   resolvePetAssets?(petId: string): ResolvedPetAssets
 }
 
 function getNavItems(): { id: HubTab; label: string }[] {
   return [
     { id: 'campaign', label: `Chiến Dịch PvE (${CATALOG_STAGES.length} ải)` },
+    { id: 'tower', label: 'Tháp Chiến Thuật' },
     { id: 'world_boss', label: 'Boss Thế Giới' },
-    { id: 'codex', label: `Sổ Tay Linh Thú (${CATALOG_PETS.length})` },
-    { id: 'pets', label: 'Kho Pet & Đội Hình' },
+    { id: 'coop', label: 'Bạn Bè & Co-op Boss' },
+    { id: 'pets', label: 'Kho Pet & Nâng Cấp' },
+    { id: 'banners', label: 'Triệu Hồi Pity' },
+    { id: 'shop', label: 'Cửa Hàng (5 Tab)' },
     { id: 'cards', label: 'Thẻ Bài Ultimate' },
     { id: 'orbs', label: 'Mở Tinh Cầu' },
+    { id: 'codex', label: `Sổ Tay (${CATALOG_PETS.length})` },
     { id: 'quests', label: 'Nhiệm Vụ' },
     { id: 'pvp', label: 'Đấu Trường PvP' },
     { id: 'leaderboard', label: 'Bảng Xếp Hạng' },
@@ -56,6 +72,7 @@ export class HubShell {
   private upgrading = false
   private studioSwapped = false
   private claimableQuestsCount = 0
+  private immersiveSanctuary = false
 
   constructor(
     private readonly host: HTMLElement,
@@ -81,6 +98,9 @@ export class HubShell {
     backendMode: 'server' | 'local'
     devToolsOpen: boolean
     busy: boolean
+    accountMerit?: number
+    accountRankTitle?: string
+    returnContext?: MaterialReturnContext | null
   }): void {
     const { account, profile, rating, backendMode, devToolsOpen, busy } = options
     const stones = profile.element_stones
@@ -161,16 +181,18 @@ export class HubShell {
     // Resources bar: 3 Primary Currencies + Pet/Card counter + expandable Vault Drawer
     const resRow = document.createElement('div')
     resRow.className = 'pve-resources'
-    const primaryMetrics: [string, string][] = [
-      ['Beri', profile.beri.toLocaleString('vi-VN')],
-      ['Linh Thể', String(profile.spirit_essence)],
-      ['Hồn Hộ Vệ', String(profile.guardian_soul)],
+    const primaryMetrics: [string, string, string | null][] = [
+      ['Beri', profile.beri.toLocaleString('vi-VN'), 'beri'],
+      ['Vé Tinh Tú', String(profile.astral_tickets ?? 0), 'astral_tickets'],
+      ['Sách EXP', String(profile.exp_books ?? 0), 'exp_books'],
+      ['Linh Thể / Hồn', `${profile.spirit_essence} / ${profile.guardian_soul}`, 'spirit_essence'],
       [
         'Pet / Thẻ',
         `${Object.keys(profile.owned_pets).length}/${CATALOG_PETS.length} · ${Object.keys(profile.owned_cards ?? {}).length}/${CATALOG_CARDS.length}`,
+        null,
       ],
     ]
-    for (const [label, value] of primaryMetrics) {
+    for (const [label, value, resourceKey] of primaryMetrics) {
       const chip = document.createElement('div')
       chip.className = 'pve-chip'
       const lbl = document.createElement('span')
@@ -178,6 +200,16 @@ export class HubShell {
       const val = document.createElement('strong')
       val.textContent = value
       chip.append(lbl, val)
+      if (resourceKey && this.handlers.onOpenResourceSource) {
+        const plus = document.createElement('button')
+        plus.type = 'button'
+        plus.className = 'currency-plus-btn'
+        plus.title = `Nguồn bổ sung ${label}`
+        plus.dataset.quickSource = resourceKey
+        plus.textContent = '+'
+        plus.onclick = () => this.handlers.onOpenResourceSource?.(resourceKey, 5)
+        chip.append(plus)
+      }
       resRow.append(chip)
     }
 
@@ -216,8 +248,35 @@ export class HubShell {
       const orbPill = document.createElement('span')
       orbPill.className = 'vault-pill is-orb'
       orbPill.textContent = `Tinh cầu C1/C2/C3: ${orbs.tier1} / ${orbs.tier2} / ${orbs.tier3}`
-      vault.append(orbPill)
+      const extraPill = document.createElement('span')
+      extraPill.className = 'vault-pill'
+      extraPill.textContent = `Huy Hiệu PvP: ${profile.arena_medals ?? 0} · Ấn Ký Tháp: ${profile.tower_emblems ?? 0} · Tình Bạn: ${profile.friendship_points ?? 0} · Mảnh Vạn Năng S/M: ${profile.universal_shards_s ?? 0}/${profile.universal_shards_mega ?? 0}`
+      vault.append(orbPill, extraPill)
       wrap.append(vault)
+    }
+
+    // Zero-Dead-End Return Context Banner (pinned whenever player jumped from Pet Upgrade to farm)
+    if (options.returnContext && this.activeTab !== 'pets') {
+      const bar = document.createElement('div')
+      bar.className = 'return-context-bar'
+      bar.dataset.returnContextBar = 'true'
+      const msg = document.createElement('span')
+      msg.textContent = `Đang gom ${options.returnContext.resourceLabel} cho ${options.returnContext.petName}`
+      const acts = document.createElement('div')
+      acts.className = 'return-context-actions'
+      const backBtn = document.createElement('button')
+      backBtn.type = 'button'
+      backBtn.className = 'btn-primary'
+      backBtn.dataset.returnToPetUpgrade = 'true'
+      backBtn.textContent = `← Quay lại Nâng cấp ${options.returnContext.petName}`
+      backBtn.onclick = () => this.handlers.onReturnToPetUpgrade?.()
+      const dismissBtn = document.createElement('button')
+      dismissBtn.type = 'button'
+      dismissBtn.textContent = 'Ẩn'
+      dismissBtn.onclick = () => this.handlers.onDismissReturnContext?.()
+      acts.append(backBtn, dismissBtn)
+      bar.append(msg, acts)
+      wrap.append(bar)
     }
 
     // Living Sanctuary Companion Hero Showcase
@@ -225,11 +284,22 @@ export class HubShell {
       buildHeroSanctuary({
         profile,
         busy,
+        accountMerit: options.accountMerit,
+        accountRankTitle: options.accountRankTitle,
+        immersive: this.immersiveSanctuary,
         resolvePetAssets: this.handlers.resolvePetAssets,
         onNavigateTab: (tab) => {
           this.activeTab = tab
           this.handlers.onSelectTab(tab)
         },
+        onToggleImmersive: () => {
+          this.immersiveSanctuary = !this.immersiveSanctuary
+          this.render(options)
+        },
+        onClaimCheckin: this.handlers.onClaimCheckin,
+        onClaimAllMail: this.handlers.onClaimAllMail,
+        onStartExpedition: this.handlers.onStartExpedition,
+        onClaimExpedition: this.handlers.onClaimExpedition,
       }),
     )
 

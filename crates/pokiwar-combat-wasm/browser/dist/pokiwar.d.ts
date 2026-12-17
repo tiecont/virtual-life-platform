@@ -5,9 +5,15 @@ export function apply_action_json(state_json: string, config_json: string | null
 
 export function choose_ai_action_json(state_json: string, config_json?: string | null): string;
 
+export function preview_board_impact_json(state_json: string, impact_json: string, actor_side: string): string;
+
 export function progression_build_pve_match_json(catalog_json: string, profile_json: string, stage_id: string, player_pet_id: string): string;
 
 export function progression_claim_quest_json(catalog_json: string, profile_json: string, quest_id: string, now_epoch_secs: number): string;
+
+export function progression_commercial_mutate_json(catalog_json: string, profile_json: string, action_json: string, seed: bigint, now_epoch_secs: number): string;
+
+export function progression_commercial_query_json(catalog_json: string, profile_json: string, query_json: string, now_epoch_secs: number): string;
 
 export function progression_craft_card_json(catalog_json: string, profile_json: string, card_id: string): string;
 
@@ -47,8 +53,11 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly apply_action_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
     readonly choose_ai_action_json: (a: number, b: number, c: number, d: number, e: number) => void;
+    readonly preview_board_impact_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
     readonly progression_build_pve_match_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
     readonly progression_claim_quest_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
+    readonly progression_commercial_mutate_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: bigint, i: number) => void;
+    readonly progression_commercial_query_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number) => void;
     readonly progression_craft_card_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
     readonly progression_equip_card_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => void;
     readonly progression_evolve_pet_json: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;

@@ -5,6 +5,61 @@ import type { Element, Gem, Status } from './wire'
 
 export type PetTier = 'basic' | 's' | 'mega'
 export type RigArchetype = 'walker' | 'flyer'
+export type CombatRole =
+  | 'vanguard'
+  | 'striker'
+  | 'assassin'
+  | 'arcanist'
+  | 'controller'
+  | 'warden'
+  | 'vampiric'
+  | 'juggernaut'
+
+export type BoardPatternShape =
+  | 'row_sweep'
+  | 'col_pierce'
+  | 'cross_plus'
+  | 'x_slash'
+  | 'slash_main'
+  | 'slash_anti'
+  | 'diamond_burst'
+  | 'square_crater'
+  | 'hollow_ring'
+  | 'v_chevron'
+  | 'caret_fang'
+  | 'corner_sigils'
+  | 'border_vortex'
+  | 'checker_web'
+  | 'spiral_coil'
+  | 'meteor_rain'
+  | 'starburst8'
+  | 'gem_hunt'
+
+export type BoardPatternAnchor =
+  | 'center'
+  | 'richest_gem'
+  | 'richest_attack'
+  | 'top_sky'
+  | 'bottom_earth'
+  | 'caster_flank'
+  | 'enemy_flank'
+
+export type BoardPatternMode =
+  | 'devour'
+  | 'devour_focus'
+  | 'transmute'
+  | 'devour_and_seed'
+  | 'siphon_devour'
+
+export interface BoardImpact {
+  shape: BoardPatternShape
+  anchor: BoardPatternAnchor
+  mode: BoardPatternMode
+  focus_gem: Gem
+  radius: number
+  count: number
+  bonus_per_gem: number
+}
 
 export interface CatalogPet {
   id: string
@@ -21,6 +76,7 @@ export interface CatalogPet {
   rig_archetype: RigArchetype
   native_facing?: 'left' | 'right'
   vfx_profile: string
+  combat_role?: CombatRole
   max_hp: number
   atk: number
   def: number
@@ -29,6 +85,21 @@ export interface CatalogPet {
   max_mana: number
   max_rage: number
   max_elemental_charge: number
+  normal_atk_pm?: number
+  elemental_atk_pm?: number
+  skill_power_pm?: number
+  def_efficiency_pm?: number
+  armor_pierce_pm?: number
+  crit_rate_pm?: number
+  crit_dmg_pm?: number
+  crit_resist_pm?: number
+  lifesteal_pm?: number
+  heal_shield_pm?: number
+  thorns_pm?: number
+  mana_efficiency_pm?: number
+  rage_efficiency_pm?: number
+  board_yield_pm?: number
+  no_heal?: boolean
 }
 
 export interface CatalogStatus {
@@ -55,6 +126,11 @@ export interface CatalogCard {
   cooldown: number
   ends_turn: boolean
   effect: CatalogCardEffect
+  board_impact?: BoardImpact | null
+  atk_scale_pm?: number
+  armor_pierce_pm?: number
+  heal_max_hp_pm?: number
+  bypass_shield?: boolean
 }
 
 export type CatalogPassiveEffect =
@@ -64,6 +140,10 @@ export type CatalogPassiveEffect =
   | { type: 'damage_mitigation'; reduction_pm: number }
   | { type: 'low_hp_fury'; threshold_pm: number; bonus_pm: number }
   | { type: 'on_elemental_hit_status'; status: CatalogStatus }
+  | { type: 'crit_precision'; crit_rate_pm: number; crit_dmg_pm: number }
+  | { type: 'lifesteal_aura'; lifesteal_pm: number; turn_heal_pm: number }
+  | { type: 'thorns_carapace'; thorns_pm: number; turn_shield: number }
+  | { type: 'board_alchemy'; yield_pm: number; turn_mana: number; turn_rage: number }
 
 export interface CatalogPassive {
   id: string
@@ -81,6 +161,11 @@ export interface CatalogRageSkill {
   rage_cost: number
   ends_turn: boolean
   effect: CatalogCardEffect
+  board_impact?: BoardImpact | null
+  atk_scale_pm?: number
+  armor_pierce_pm?: number
+  heal_max_hp_pm?: number
+  bypass_shield?: boolean
 }
 
 export interface CatalogLoadout {
