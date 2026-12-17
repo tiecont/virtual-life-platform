@@ -427,7 +427,7 @@ export default defineConfig({
   },
   server: {
     host: '127.0.0.1',
-    port: 5179,
+    port: 5178,
     allowedHosts: ['.ngrok-free.app'],
     fs: {
       allow: [repoRoot],

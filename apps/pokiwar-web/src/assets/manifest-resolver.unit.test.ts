@@ -527,10 +527,14 @@ it('reads the tint and rune from the linked VFX manifest and rejects invalid col
   const pet = makeValidRecord('pet', 'solpyreon', ['sprite.webp'], {
     payload: { runtime_meta: { vfx_profile: 'ember' } },
   })
-  const effect = makeValidRecord('vfx', 'ember', ['board_rune.webp'], {
+  const effect = makeValidRecord('vfx', 'ember', ['board_rune.webp', 'primary.webp', 'impact.webp'], {
     payload: {
-      local_urls: { 'board_rune.webp': '/fx/rune.webp' },
-      runtime_meta: { metadata: { backdrop_tint: '#180d3a', primary_color: '#f0xx00' } },
+      local_urls: {
+        'board_rune.webp': '/fx/rune.webp',
+        'primary.webp': '/fx/primary.webp',
+        'impact.webp': '/fx/impact.webp',
+      },
+      runtime_meta: { metadata: { delivery: 'crescent_rend', backdrop_tint: '#180d3a', primary_color: '#f0xx00' } },
     },
   })
   const resolver = new AssetManifestResolver({
@@ -538,10 +542,15 @@ it('reads the tint and rune from the linked VFX manifest and rejects invalid col
     fetchImpl: async () => jsonResponse({ local_runtime_assets: [pet, effect] }),
   })
   await resolver.load()
-  const art = resolver.resolvePet('solpyreon')
-  expect(art.runeUrl).toBe('/fx/rune.webp?v=1')
-  expect(art.backdropTint).toBe(0x180d3a)
-  expect(art.accent).toBeUndefined()
+  for (const override of [undefined, null, ''] as const) {
+    const art = resolver.resolvePet('solpyreon', override)
+    expect(art.delivery).toBe('crescent_rend')
+    expect(art.primaryUrl).toBe('/fx/primary.webp?v=1')
+    expect(art.impactUrl).toBe('/fx/impact.webp?v=1')
+    expect(art.runeUrl).toBe('/fx/rune.webp?v=1')
+    expect(art.backdropTint).toBe(0x180d3a)
+    expect(art.accent).toBeUndefined()
+  }
 })
 
 it('keeps the audition opt-in and selects an elemental hit before the shared one', () => {

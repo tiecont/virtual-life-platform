@@ -1,10 +1,11 @@
 import { attackCadence, glide } from './attack-cadence'
-import { Graphics, type Container } from 'pixi.js'
+import { Container, Graphics } from 'pixi.js'
 import { animate, Arena, easeOut } from './arena'
 import { coords, elementHue, gems, H, label, PET_X, PET_Y, TILE, W } from './paint'
 import { cinderEcho, pressure, ribbon } from './performance-fx'
 import { playAttack, smooth } from './attack-motion'
 import { drawElementImpact, drawStatusAura, elementGlow, impactShader, ShaderVfx } from './vfx'
+import { hasCustomDeliveryAttack, paintDeliveryGuard, paintDeliveryImpact } from './delivery-fx'
 import { wait, type Playback } from '../combat/timing'
 import { CATALOG_CARDS_BY_ID, CATALOG_RAGE_SKILLS_BY_ID, getPet } from '../combat/catalog'
 import type { BattleEvent, Element, EventOf, Gem, Resource, Side } from '../combat/wire'
@@ -259,11 +260,14 @@ export class Cues {
   private async guard(side: Side, p: Playback, rhythm:ReturnType<typeof attackCadence>, onset?: () => void) {
     const hue = Number.parseInt(rhythm.tint.slice(1),16)
     const rig = this.arena.rigs[side]
+    const art = this.assetResolver?.resolvePet(rig.spec.id, rhythm.effect)
     const motion = rig.performance
     const clip = motion?.select('guard_buff')
     if(motion)motion.adjustments=rhythm.joints
-    const pulse = this.arena.effects.addChild(new Graphics())
-    pulse.alpha=rhythm.opacity
+    const backGuard = this.arena.lighting.addChild(new Container())
+    const frontGuard = this.arena.effects.addChild(new Container())
+    const pulse = frontGuard.addChild(new Graphics())
+    backGuard.alpha = frontGuard.alpha = rhythm.opacity
     const contact = (motion && clip ? 1000 * clip.contact / motion.data.fps : p.settings.card_cutin.enter_ms) * rhythm.load
     const total = contact + (motion?.recoveryMs ?? p.settings.card_cutin.hold_ms)*rhythm.recover
     try {
@@ -285,40 +289,25 @@ export class Cues {
         const centre = motion?.data.wingL && motion.joint(this.arena.world, 'body')
         const cx = centre?.x ?? PET_X[side], cy = centre?.y ?? PET_Y - 27
         rig.trackFlightShadow()
-        pulse.clear()
-        const light = smooth(rise) * (1 - smooth(fade))
-        const radius = 45 + 75 * smooth((rise - .55) / .45) + 16 * easeOut(fade)
-        if (motion?.data.wingL) {
-          const bloom = smooth((rise - .57) / .43)
-          for (let i = -3; i <= 3; i++) {
-            const x = cx + i * (17 + 16*bloom)
-            const y = cy + 87 - (187 - Math.abs(i)*27)*bloom
-            const w = 17 * bloom
-            pulse.poly([x-w,cy+64,x-w,y+32,x,y,x+w,y+32,x+w,cy+64,x,cy+87])
-              .fill({color:0x63ceff,alpha:light * (.07+.06*Math.abs(i))})
-              .stroke({color:0xc3faff,width:1.3,alpha:light*.6})
-            pulse.poly([x-w,y+32,x,y,x,cy+87]).fill({color:0xffffff,alpha:light*.1})
-          }
-        }
-        pulse.ellipse(cx, cy + 105, radius, radius * .19)
-          .stroke({color:hue, width:4, alpha:light})
-        for (let i = 0; i < 12; i++) {
-          const angle = Math.PI * i / 6 + .38 * rise + .15 * fade
-          const point = (a: number, r: number) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]
-          const a = angle - .247, b = angle + .247
-          const facet = [...point(a,radius), ...point(angle,radius+10), ...point(b,radius), ...point(angle,radius-26)]
-          pulse.poly(facet).fill({ color:hue, alpha:light * (.19 + .11 * Math.cos(9*t+i)) })
-            .stroke({color:0xc3faff, width:1.6, alpha:light * .9})
-          const [x,y] = point(angle, radius + 34 * fade)
-          const d = (i%3 === 0 ? 14 : 5) * light
-          pulse.poly([x-d,y,x-2,y-2,x,y-d*1.6,x+2,y-2,x+d,y,x+2,y+2,x,y+d*1.6,x-2,y+2])
-            .fill({color:0xfff7ce,alpha:light})
-          const [u,v] = point(angle + 1.8*t, 140 - 64 * rise + 90 * fade)
-          pulse.circle(u,v,2+i%3).fill({color:hue,alpha:light})
-        }
+        paintDeliveryGuard({
+          delivery: art?.delivery,
+          back: backGuard,
+          front: frontGuard,
+          gfx: pulse,
+          primaryTexture: this.arena.effectTexture(art?.primaryUrl),
+          runeTexture: this.arena.effectTexture(art?.runeUrl),
+          cx,
+          cy,
+          primary: art?.accent ?? hue,
+          secondary: art?.secondaryAccent ?? 0xc3faff,
+          rise,
+          fade,
+          t,
+        })
       })
     } finally {
-      pulse.destroy()
+      frontGuard.destroy({ children: true })
+      backGuard.destroy({ children: true })
       rig.resetAfterTurn()
     }
   }
@@ -477,10 +466,14 @@ export class Cues {
     const veil = new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x10172f)
     veil.alpha = (charged ? .1 : .04)*(rhythm.flash??1)
     this.arena.lighting.addChild(veil)
+    const backFlash = this.arena.lighting.addChild(new Graphics())
+    backFlash.blendMode = 'add'
     const next = emitter && !finisher && p.chain?.next ? emitter.data.clips[p.chain.next] : undefined
     const slip = !next && emitter?.clip.kind === 'dash' ? this.arena.lighting.addChild(new Graphics()) : undefined
     if (slip) slip.blendMode = 'add'
-    const burst = this.arena.effectSprite(art?.impactUrl)
+    const customImpact = hasCustomDeliveryAttack(art?.delivery)
+    const impactBack = customImpact ? this.arena.lighting.addChild(new Container()) : undefined
+    const burst = customImpact ? undefined : this.arena.effectSprite(art?.impactUrl)
     burst?.position.copyFrom(point)
     if (burst) {
       burst.blendMode = 'screen'
@@ -490,6 +483,7 @@ export class Cues {
     flash.position.copyFrom(point)
     flash.circle(0, 0, 19).fill({ color: 0xffffff, alpha: 0.9 })
     this.arena.effects.addChild(flash)
+    const impactFront = customImpact ? this.arena.effects.addChild(new Container()) : undefined
     try {
       // Keep the contact pose for hit stop, but let the light and idle layers run.
       const hold = p.hitStop(impact[`hit_stop_${event.hit_stop_tier}_ms`] * (finisher ? 1.45 : 1))
@@ -528,7 +522,7 @@ export class Cues {
       await Promise.all([
         this.tail,
         ...this.overlap.splice(0),
-        this.shaders.during(flash, () => shaderDuration > 0 ? impactShader(event) : undefined,
+        this.shaders.during(flash, () => shaderDuration > 0 ? impactShader(event, art?.delivery) : undefined,
           (release) => animate(p.ms(vfx), (q) => {
             const envelope = (1 - smooth(q)) * (charged ? .42 : .15)
             veil.alpha = envelope*(rhythm.flash??1)
@@ -542,9 +536,37 @@ export class Cues {
             if (elapsed >= shaderDuration) release()
             const flare = Math.max(0, 1 - elapsed / Math.max(1, impact.hit_flash_ms))
             targetRig.setHitFlash(flare)
-            if (!burst && !emitter?.data.wingL && !emitter?.data.offhand) drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
-            else {
+            if (customImpact) {
+              paintDeliveryImpact({
+                delivery: art?.delivery,
+                actionKind: this.attackKind,
+                flash,
+                backFlash,
+                frontContainer: impactFront,
+                backContainer: impactBack,
+                primaryTexture: this.arena.effectTexture(art?.primaryUrl),
+                impactTexture: this.arena.effectTexture(art?.impactUrl),
+                runeTexture: this.arena.effectTexture(art?.runeUrl),
+                targetX: targetHome,
+                targetY: PET_Y - 30,
+                pointX: point.x,
+                pointY: point.y,
+                recoil,
+                primary: art?.accent ?? hue,
+                secondary: art?.secondaryAccent ?? 0xfff5d7,
+                q,
+                flare,
+                charged,
+                shieldAbsorbed: event.shield_absorbed,
+                hpDamage: event.hp_damage,
+                elementRelation: event.element_relation,
+              })
+            } else if (!burst && !emitter?.data.wingL && !emitter?.data.offhand) {
+              drawElementImpact(flash, this.attackElement, q, flare, hue, origin.x - point.x, origin.y - point.y + 6)
+            } else {
               flash.clear()
+              backFlash.clear()
+              if (charged) pressure(backFlash, targetHome, Math.min(1, q * 1.15), art?.accent ?? hue, 190)
               for (let i = 1; flare > 0 && i <= 6; i++) {
                 flash.circle(0, 0, (8 + 17 * i) * flare).fill({ color: 0xfff3d7, alpha: .18 * flare })
               }
@@ -631,6 +653,9 @@ export class Cues {
       this.arena.setDramaticBackdrop(null, 0)
       this.arena.pieces.alpha = 1
       slip?.destroy()
+      backFlash.destroy()
+      impactBack?.destroy({ children: true })
+      impactFront?.destroy({ children: true })
       veil.destroy()
       burst?.destroy()
       flash.destroy()

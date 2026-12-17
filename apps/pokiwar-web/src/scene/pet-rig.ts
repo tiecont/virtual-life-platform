@@ -60,6 +60,7 @@ export class PetRig {
   state: RigState = 'idle'
   private readonly dir: 1 | -1
   private layered?: LayeredPetArt
+  private effectsEnabled = true
   readonly absorption = new GemResponse()
   private readonly responsePivot = new Container()
 
@@ -105,6 +106,8 @@ export class PetRig {
     )
     this.hitFlash.blendMode = 'add'
     this.hitFlash.alpha = 0
+    this.aura.visible = false
+    this.backAuraHolder.visible = false
     this.rebuild(spec, textures)
   }
 
@@ -152,9 +155,13 @@ export class PetRig {
       this.shadow
         .ellipse(0, 44, airborne ? 41 : radius, airborne ? 8 : 11)
         .fill({ color: 0x050914, alpha: airborne ? .3 : pads ? .4 : .62 })
-      if (!textures.layered && !textures.backAura) this.drawTierAura(palette, spec.tier)
       if (textures.layered) {
-        this.layered = new LayeredPetArt(textures.layered.rig, textures.layered.textures, textures.layered.bodySha256)
+        this.layered = new LayeredPetArt(
+          textures.layered.rig,
+          textures.layered.textures,
+          textures.layered.bodySha256,
+          textures.layered.wholeSprite ?? textures.sprite,
+        )
         if (pads || textures.layered.rig.performance?.sole != null) {
           // The projected ankle markers share the atlas coordinate frame.
           // Align the mean sole with the ring once, never chase a foot mid-flight.
@@ -168,16 +175,6 @@ export class PetRig {
         }
         this.spriteHolder.addChild(this.layered.root)
         return
-      }
-
-      if (textures.backAura) {
-        const auraSprite = new Sprite(textures.backAura)
-        auraSprite.anchor.set(0.5, 0.64)
-        const auraFit = Math.min(246 / Math.max(1, auraSprite.width), 192 / Math.max(1, auraSprite.height))
-        auraSprite.scale.set(auraFit, auraFit)
-        auraSprite.alpha = 0.85
-        auraSprite.blendMode = textures.backAuraBlendMode === 'normal' ? 'normal' : 'add'
-        this.backAuraHolder.addChild(auraSprite)
       }
 
       const art = new Sprite(textures.sprite)
@@ -195,32 +192,8 @@ export class PetRig {
     }
   }
 
-  private drawTierAura(palette: ElementPalette, tier: PetTier) {
-    if (tier === 'basic') {
-      this.aura.circle(0, 0, 56).stroke({ color: palette.aura, alpha: 0.14, width: 1.5 })
-      return
-    }
-    if (tier === 's') {
-      this.aura
-        .circle(0, -2, 62)
-        .stroke({ color: palette.aura, alpha: 0.28, width: 2 })
-        .circle(0, -2, 48)
-        .stroke({ color: palette.bright, alpha: 0.22, width: 1.2 })
-      return
-    }
-    // Mega: double runic ring + radiant spikes
-    this.aura
-      .circle(0, -4, 68)
-      .stroke({ color: palette.aura, alpha: 0.42, width: 2.5 })
-      .circle(0, -4, 54)
-      .stroke({ color: palette.bright, alpha: 0.3, width: 1.4 })
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4
-      this.aura
-        .moveTo(Math.cos(a) * 58, -4 + Math.sin(a) * 58)
-        .lineTo(Math.cos(a) * 74, -4 + Math.sin(a) * 74)
-        .stroke({ color: palette.bright, alpha: 0.55, width: 2 })
-    }
+  private drawTierAura(_palette: ElementPalette, _tier: PetTier) {
+    // Back aura rings behind Pets are intentionally disabled per owner direction.
   }
 
   private drawElementCrest(g: Graphics, palette: ElementPalette, element: Element, tier: PetTier, ox: number, oy: number) {
@@ -414,8 +387,10 @@ export class PetRig {
   get skeleton() { return this.performance ?? this.layered?.joints }
 
   setEffects(enabled: boolean) {
+    this.effectsEnabled = enabled
     if (this.layered) this.layered.effects = enabled
-    this.aura.visible = this.backAuraHolder.visible = enabled
+    this.aura.visible = false
+    this.backAuraHolder.visible = false
   }
 
   // Flight is authored on the spine inside the Blender rig. Project its
@@ -438,7 +413,7 @@ export class PetRig {
     const rate=this.fixedIdleRate??studio.profiles[this.spec.id]?.idle??1
     this.layered?.update(nowMs,rate)
     nowMs*=rate
-    this.absorption.paint(this.responsePivot, this.performance, this.spec, this.dir, this.aura.visible)
+    this.absorption.paint(this.responsePivot, this.performance, this.spec, this.dir, this.effectsEnabled)
     this.trackFlightShadow()
     if (this.state !== 'idle' || this.skeleton) return
     const phaseOffset = this.side === 'player' ? 0 : 1.35

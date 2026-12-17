@@ -77,6 +77,7 @@ let shown = '',
 interface Preview {
   type: 'pokiwar-preview'
   id: string
+  opponent?: string
   action: 'idle' | 'board' | EventOf<'pet_action_started'>['action_kind']
   profile: StudioConfig['profiles'][string]
   timing: StudioConfig['timing']
@@ -156,18 +157,20 @@ function simulate(config: string, action: Action, seed: number) {
   }
   throw Error('Không có nước đi phù hợp. Hãy đổi seed.')
 }
-async function play({ id, profile, timing, action, board, catalog, frames, seed }: Preview) {
+async function play({ id, opponent, profile, timing, action, board, catalog, frames, seed }: Preview) {
   const pet = getPet(id)
+  const activeTarget = opponent ? getPet(opponent) : target
   studio.profiles[id] = profile
   studio.timing = timing
   studio.frames = frames
   const resetBoard = !shown || studio.board !== board
   studio.board = board
+  const opponentChanged = shown !== '' && arena.rigs.opponent.spec.id !== activeTarget.id
   if (!shown) {
     // Match the backing buffer to the displayed (object-fit: contain) area,
     // including when the operator expands the preview after opening it.
     const scale = () => Math.min(2, Math.max(0.55, devicePixelRatio * Math.min(root.clientWidth / W, root.clientHeight / H)))
-    await arena.open(root, () => studio.timing.pet_idle, { player: pet, opponent: target }, 'default', scale())
+    await arena.open(root, () => studio.timing.pet_idle, { player: pet, opponent: activeTarget }, 'default', scale())
     const fit = () => {
       const next = scale()
       if (arena.app.renderer.resolution !== next) arena.app.renderer.resize(W, H, next)
@@ -175,17 +178,18 @@ async function play({ id, profile, timing, action, board, catalog, frames, seed 
     }
     fit()
     new ResizeObserver(fit).observe(root)
-  } else if (arena.rigs.opponent.state === 'faint' || arena.rigs.player.state === 'faint') {
-    await arena.setPets(pet, target)
-  } else if (shown !== id + ':' + board) {
+  } else if (opponentChanged || arena.rigs.opponent.state === 'faint' || arena.rigs.player.state === 'faint') {
+    await arena.setPets(pet, activeTarget)
+    arena.rigs.opponent.fixedIdleRate = studio.profiles[activeTarget.id]?.idle ?? 1
+  } else if (shown !== id + ':' + activeTarget.id + ':' + board) {
     await arena.setPreviewPet(pet, resetBoard)
   } else await arena.preloadEffects(id)
-  shown = id + ':' + board
+  shown = id + ':' + activeTarget.id + ':' + board
   root.dataset.pet = id
   root.dataset.target = arena.rigs.opponent.spec.id
   reset()
-  if (action === 'idle' && !resetBoard) return
-  const config = buildCatalogMatchConfig(id, target.id, catalog)
+  if (action === 'idle' && !resetBoard && !opponentChanged) return
+  const config = buildCatalogMatchConfig(id, activeTarget.id, catalog)
   let before: ViewState
   let result: Resolution
   if (action === 'idle' || action === 'board') {

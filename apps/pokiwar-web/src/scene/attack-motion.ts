@@ -8,6 +8,7 @@ import { H, PET_X, PET_Y, W } from './paint'
 import { breath, wingCascade, leafVortex } from './signature-fx'
 import { pressure, ribbon } from './performance-fx'
 import { drawElementActionChannel } from './vfx'
+import { hasCustomDeliveryAttack, paintDeliveryAttack } from './delivery-fx'
 
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
 export function smooth(t: number) {
@@ -124,22 +125,26 @@ export async function playAttack(
     }
   }
 
+  const customDelivery = hasCustomDeliveryAttack(art?.delivery)
   const back = arena.lighting.addChild(new Container())
   const front = arena.effects.addChild(new Container())
   front.alpha=back.alpha=rhythm.opacity
   const tint = back.addChild(new Graphics().rect(0, 0, W, H).fill(art?.backdropTint ?? 0x131935))
-  const rune = charged && arena.effectSprite(art?.runeUrl, back)
+  const rune = (charged || customDelivery) && arena.effectSprite(art?.runeUrl, back)
   const trail = back.addChild(new Graphics())
   const accents = front.addChild(new Graphics())
   accents.blendMode = 'add'
   trail.blendMode = 'add'
-  const skid = dash && back.addChild(new Graphics())
+  const skid = dash && !customDelivery && back.addChild(new Graphics())
   if (skid) skid.blendMode = 'add'
-  const channel = motion?.data.emitter && clip?.kind === 'wave'
+  const channel = !customDelivery && motion?.data.emitter && clip?.kind === 'wave'
+    && (element === 'water' || Boolean(motion?.data.wingL && motion?.data.wingR))
   const shards = back.addChild(new Graphics())
+  if (customDelivery) shards.blendMode = 'add'
   const echoes: { image: Container, birth: number }[] = []
-  const crest = channel || motion?.data.offhand || motion?.data.claw ? undefined : arena.effectSprite(art?.primaryUrl, front)
-  const spikes = ground ? Array.from({ length: event.action_kind === 'rage_skill' ? 6 : 4 },
+  const deliveryPrimary = customDelivery ? arena.effectSprite(art?.primaryUrl, front) : undefined
+  const crest = customDelivery || channel || (motion?.data.offhand && element === 'wood') || motion?.data.claw ? undefined : arena.effectSprite(art?.primaryUrl, front)
+  const spikes = ground && !customDelivery ? Array.from({ length: event.action_kind === 'rage_skill' ? 6 : 4 },
     () => arena.effectSprite(art?.primaryUrl, back)) : []
   if (crest) crest.blendMode = ground ? 'normal' : 'screen'
   const startPose = { y: rig.pivot.y, angle: rig.pivot.angle }
@@ -156,6 +161,54 @@ export async function playAttack(
     const point = path(clamp(emitted))
     const energy = wind * (1 - smooth(decay))
     const contactBeat = clip ? (clip.release - clip.wind) / (clip.contact - clip.wind) : .63
+    if (customDelivery) {
+      // Continue sampling live weapon & offhand sockets so melee/blade Pets get
+      // true UV-textured blade-wake ribbons locked to their moving rig sockets.
+      const life = 0.34
+      while (samples.length && time - samples[0].time > life) samples.shift()
+      while (offhand.length && time - offhand[0].time > life) offhand.shift()
+      if (articulated?.art.tip && !decay && (dash ? q > 0.14 : q > 0.1)) {
+        const edge = articulated.edge(arena.world)
+        if (edge) samples.push({ ...edge, time })
+      }
+      if (motion?.data.offhand && !decay && q > 0.04) {
+        const left = motion.edge(arena.world, 'offhand')
+        if (left) offhand.push({ ...left, time })
+      }
+      paintDeliveryAttack({
+        delivery: art?.delivery,
+        boardStyle: art?.boardStyle,
+        actionKind: event.action_kind,
+        world: arena.world,
+        back,
+        front,
+        backGfx: trail,
+        frontGfx: accents,
+        groundGfx: shards,
+        primarySprite: deliveryPrimary,
+        runeSprite: rune || undefined,
+        primaryTexture: arena.effectTexture(art?.primaryUrl),
+        impactTexture: arena.effectTexture(art?.impactUrl),
+        runeTexture: arena.effectTexture(art?.runeUrl),
+        weaponSamples: samples,
+        offhandSamples: offhand,
+        motion,
+        homeX: home,
+        targetX: target,
+        dir,
+        primary: art?.accent ?? hue,
+        secondary: art?.secondaryAccent ?? 0xfff5d7,
+        backdropTint: art?.backdropTint ?? 0x131935,
+        wind,
+        q,
+        decay,
+        emitted,
+        time,
+        echoes,
+        tintOverlay: tint,
+      })
+      return
+    }
     tint.alpha = energy * (charged ? .46 : .16) * (1 - smooth(q) * .17)
     if (rune) {
       rune.position.set(home, PET_Y - 35)
@@ -187,20 +240,21 @@ export async function playAttack(
       }
     }
     if (motion && dash && motion.data.offhand) {
-      if (event.action_kind === 'elemental_cast' && q > .38)
+      if (element === 'wood' && event.action_kind === 'elemental_cast' && q > .38)
         leafVortex(shards, {x: target-dir*40, y: PET_Y-33}, dir, q, decay)
       if (event.action_kind === 'card_cast') {
         if (q > .28 + echoes.length*.13 && echoes.length < 4 && !decay)
           echoes.push({ image: motion.echo(back), birth: time })
         for (const { image, birth } of echoes) image.alpha = .67 * (1-smooth((time-birth)/.7))
-        leafVortex(shards, {x:target,y:PET_Y-45}, dir, q, decay)
+        if (element === 'wood') leafVortex(shards, {x:target,y:PET_Y-45}, dir, q, decay)
       }
       if (passThrough && q > .61) {
+        const offAccent = element === 'wood' ? 0xf1ffb8 : (art?.secondaryAccent ?? 0xfff5d7)
         for (let i=0; i<3; i++) {
           const t = smooth((q - .61 + decay*.58 - .11*i)/.24)
           const opacity = t * (1-smooth((decay-.09*i)/.77))
           ribbon(accents, target-dir*176, PET_Y-77+55*i, dir*289*t, (89-78*i)*t,
-            i===1 ? 14 : -22, 11, i===1 ? 0xf1ffb8 : hue, opacity)
+            i===1 ? 14 : -22, 11, i===1 ? offAccent : hue, opacity)
         }
       }
     }
@@ -269,7 +323,8 @@ export async function playAttack(
         if (!hand) continue
         const { tip, grip } = hand
         const dx = tip.x - grip.x, dy = tip.y - grip.y
-        const tint = hand === left ? 0xafff67 : hue
+        const offTint = element === 'wood' ? 0xafff67 : (art?.secondaryAccent ?? 0xfff5d7)
+        const tint = hand === left ? offTint : hue
         ribbon(accents, grip.x, grip.y, dx, dy, (hand === left ? -1 : 1) * dir * 5,
           charged ? 12 : 7, tint, light * .85)
         const size = (charged ? 12 : 7) * light * (.85 + .15 * Math.sin(12 * time))
@@ -281,8 +336,9 @@ export async function playAttack(
         const f = smooth((q-.68)/.32), fade = f * (1-smooth(decay))
         const x = target - dir * (124 - 80*decay)
         const reverse = event.action_kind === 'card_cast'
+        const revTint = element === 'wood' ? 0xcaff73 : (art?.secondaryAccent ?? 0xfff5d7)
         ribbon(accents, x, PET_Y + 64, dir * (185 + decay*88), -195*f, -68, 23, hue, .97*fade)
-        if (reverse) ribbon(accents, x, PET_Y - 131, dir * (190 + decay*85), 186*f, 48, 16, 0xcaff73, .92*fade)
+        if (reverse) ribbon(accents, x, PET_Y - 131, dir * (190 + decay*85), 186*f, 48, 16, revTint, .92*fade)
       }
     }
     if (articulated?.art.tip && (dash ? q > .21 : q > .12)) {

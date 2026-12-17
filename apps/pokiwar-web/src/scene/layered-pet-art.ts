@@ -5,11 +5,13 @@ import type { ResolvedLayerRig } from '../assets/manifest-resolver'
 import { BlenderRig } from './blender-rig'
 import { jointArt } from './joint-art'
 import { JointRig } from './skeleton'
+import { createLayeredSkinController, type LayeredSkinController, type RelativeBoneInput } from './skinned-pet-mesh'
 
 export interface LoadedLayerRig {
   bodySha256?: string
   rig: PetLayerRig
   textures: ReadonlyMap<RigRole, Texture>
+  wholeSprite?: Texture
 }
 
 export async function loadLayerRigTextures(
@@ -41,20 +43,35 @@ export class LayeredPetArt {
   private lastFrame?: number
   readonly joints?: JointRig
   readonly performance?: BlenderRig
+  readonly skin?: LayeredSkinController
+  private readonly roleTransforms = new Map<RigRole, RelativeBoneInput>()
   effects = true
 
-  constructor(private readonly rig: PetLayerRig, textures: ReadonlyMap<RigRole, Texture>, digest?: string) {
+  constructor(
+    private readonly rig: PetLayerRig,
+    textures: ReadonlyMap<RigRole, Texture>,
+    digest?: string,
+    wholeSprite?: Texture,
+  ) {
     const size = fitPetArenaArt(rig.width, rig.height)
     this.root.scale.set(size)
     const skeleton = digest && jointArt.get(digest)
     if (rig.performance) {
-      this.performance = new BlenderRig(rig.performance, textures)
+      this.performance = new BlenderRig(rig.performance, textures, wholeSprite)
       this.root.addChild(this.performance.root)
       this.root.scale.set(size * .79)
       this.root.y = 16
     } else if (skeleton && rig.width === 512 && rig.height === 512) {
       this.joints = new JointRig(skeleton, textures.get('body')!)
       this.root.addChild(this.joints.root)
+    } else if (wholeSprite && rig.width === 512 && rig.height === 512) {
+      this.skin = createLayeredSkinController(rig, textures, wholeSprite)
+      this.skin.skin.root.position.set(
+        -rig.width * PET_ARENA_FRAME.artAnchorX,
+        -rig.height * PET_ARENA_FRAME.artAnchorY,
+      )
+      this.skin.skin.root.zIndex = 45
+      this.root.addChild(this.skin.skin.root)
     }
     // Blender owns the articulated layers. Only the separate aura still uses
     // sprite physics. Keep all source textures available to the rig itself.
@@ -63,7 +80,12 @@ export class LayeredPetArt {
       const sprite = new Sprite({ texture: textures.get(layer.role), label: layer.role })
       sprite.anchor.set(layer.pivot.x, layer.pivot.y)
       sprite.zIndex = layer.role === 'back_aura' ? -101 : layer.zIndex
-      if (layer.role === 'back_aura') sprite.blendMode = 'add'
+      if (layer.role === 'back_aura') {
+        sprite.blendMode = 'add'
+        sprite.visible = false
+        sprite.renderable = false
+      }
+      if (this.skin && layer.role !== 'back_aura') sprite.renderable = false
       this.sprites.set(layer.role, sprite)
       if (this.joints?.art.stance === 'duelist' && (layer.role === 'head' || layer.role === 'eyes_closed')) {
         this.joints.attachFace(sprite, layer.role === 'eyes_closed')
@@ -104,6 +126,8 @@ export class LayeredPetArt {
     const breath = Math.sin(2.7 * time - .7) * live
     const impulse = live * Math.sin(poseTime * 13) * Math.exp(-poseTime * 5)
     const facing = (this.root.parent?.scale.x ?? 1) < 0 ? -1 : 1
+    let eyesVisible = false
+    if (this.skin) this.roleTransforms.clear()
     for (const layer of this.paintedLayers) {
       const sprite = this.sprites.get(layer.role)!
       const frame = layerMotion(this.physics, layer)
@@ -130,14 +154,34 @@ export class LayeredPetArt {
           this.tailMask.scale.copyFrom(sprite.scale)
         }
       }
-      const effect = layer.role === 'front_fx' || layer.role === 'back_aura'
+      if (layer.role === 'back_aura') {
+        sprite.visible = false
+        sprite.renderable = false
+        continue
+      }
+      const effect = layer.role === 'front_fx'
       if (this.performance) {
-        sprite.visible = layer.role === 'back_aura' && frame.visible && this.effects
-        sprite.alpha *= pose === 'idle' ? .48 : .23
+        sprite.visible = false
         continue
       }
       sprite.visible = frame.visible && (layer.role !== 'body' || !this.joints)
         && (!effect || this.effects) && !(this.joints && layer.role === 'front_fx')
+      if (this.skin) {
+        if (layer.role === 'eyes_closed') {
+          eyesVisible = sprite.visible
+        } else if (layer.role !== 'front_fx') {
+          this.roleTransforms.set(layer.role, {
+            x: frame.x,
+            y: frame.y + (face ? 3 * breath : 0),
+            rotation: sprite.rotation,
+            scaleX: frame.scaleX,
+            scaleY: frame.scaleY,
+            pivotX: layer.pivot.x * width,
+            pivotY: layer.pivot.y * height,
+          })
+        }
+      }
     }
+    this.skin?.update(this.roleTransforms, eyesVisible)
   }
 }

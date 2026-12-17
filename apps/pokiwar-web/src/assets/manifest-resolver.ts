@@ -51,8 +51,11 @@ export interface ResolvedPetAssets {
   impactUrl?: string
   primaryUrl?: string
   runeUrl?: string
+  delivery?: string
+  boardStyle?: string
   backdropTint?: number
   accent?: number
+  secondaryAccent?: number
   source: AssetSourceTier
   version?: string
   spriteUrl?: string
@@ -616,7 +619,12 @@ export class AssetManifestResolver {
         : undefined
 
       const runtimeMeta = m.payload?.runtime_meta
-      const profile = effect !== undefined ? effect : isRecord(runtimeMeta) && typeof runtimeMeta.vfx_profile === 'string' ? runtimeMeta.vfx_profile : undefined
+      const profile =
+        typeof effect === 'string' && effect.trim().length > 0
+          ? effect.trim()
+          : isRecord(runtimeMeta) && typeof runtimeMeta.vfx_profile === 'string'
+            ? runtimeMeta.vfx_profile
+            : undefined
       const fx = profile ? this.lookupRecord('vfx', profile)?.active_manifest : undefined
       const style = fx?.payload?.runtime_meta
       const colors = isRecord(style) && isRecord(style.metadata) ? style.metadata : {}
@@ -631,8 +639,11 @@ export class AssetManifestResolver {
           facing: isRecord(runtimeMeta) && runtimeMeta.native_facing === 'left' ? 'left' : 'right',
           skillArt: card && resolveConfiguredMediaUrl(m, card.path, this.r2PublicBaseUrl, this.revision),
           runeUrl: fx && resolveConfiguredMediaUrl(fx, 'board_rune.webp', this.r2PublicBaseUrl, this.revision),
+          delivery: nonEmptyString(colors.delivery),
+          boardStyle: nonEmptyString(colors.board_style),
           backdropTint: rgb(colors.backdrop_tint),
           accent: rgb(colors.primary_color),
+          secondaryAccent: rgb(colors.secondary_color),
           impactUrl: fx && resolveConfiguredMediaUrl(fx, 'impact.webp', this.r2PublicBaseUrl, this.revision),
           primaryUrl: fx && resolveConfiguredMediaUrl(fx, 'primary.webp', this.r2PublicBaseUrl, this.revision),
           spriteUrl,

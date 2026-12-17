@@ -207,8 +207,13 @@ export class Arena {
   }
 
   async warmPet(id: string) {
+    const resolved = this.assetResolver?.resolvePet(id)
     const rig = await this.assetResolver?.resolveLayerRig(id)
-    if (rig) await Promise.all([loadLayerRigTextures(rig, url => this.loadTextureSafe(url)), this.preloadEffects(id)])
+    await Promise.all([
+      rig && loadLayerRigTextures(rig, url => this.loadTextureSafe(url)),
+      this.loadTextureSafe(resolved?.spriteUrl),
+      this.preloadEffects(id),
+    ])
   }
 
   async setPreviewPet(player: PetVisualSpec, reloadBoard = true) {
@@ -218,9 +223,15 @@ export class Arena {
   }
 
   async preloadEffects(id: string) {
+    const keys = new Set<string | undefined>([undefined])
     const profile = studio.profiles[id]
-    if (!profile) return
-    const keys = new Set(Object.values(profile).flatMap(item => typeof item === 'number' || !item.effect ? [] : [item.effect]))
+    if (profile) {
+      for (const item of Object.values(profile)) {
+        if (typeof item !== 'number' && typeof item.effect === 'string' && item.effect.trim().length > 0) {
+          keys.add(item.effect.trim())
+        }
+      }
+    }
     await Promise.all([...keys].map(async key => {
       const fx = this.assetResolver?.resolvePet(id, key)
       await Promise.all([fx?.impactUrl, fx?.primaryUrl, fx?.runeUrl].map(url => this.loadTextureSafe(url)))
@@ -232,9 +243,9 @@ export class Arena {
     if (tintColor === null || alpha <= 0.005) return
     this.dramaticOverlay
       .rect(0, 0, W, H)
-      .fill({ color: 0x050812, alpha: Math.min(0.82, alpha * 0.72) })
+      .fill({ color: 0x050714, alpha: Math.min(0.64, alpha * 0.58) })
       .rect(0, 0, W, H)
-      .fill({ color: tintColor, alpha: Math.min(0.6, alpha * 0.48) })
+      .fill({ color: tintColor, alpha: Math.min(0.14, alpha * 0.14) })
   }
 
   shake(amplitudePx: number, progress: number) {
@@ -317,21 +328,22 @@ export class Arena {
     }
     rig.spriteHolder.scale.set(resolved?.facing === 'left' ? -1.36 : 1.36, 1.36)
     rig.backAuraHolder.scale.set(1)
-    const [layered] = await Promise.all([
+    const [layered, wholeSprite] = await Promise.all([
       this.assetResolver?.resolveLayerRig(spec.id).then(candidate => candidate ? loadLayerRigTextures(candidate, url => this.loadTextureSafe(url)) : undefined),
+      this.loadTextureSafe(resolved?.spriteUrl),
       this.preloadEffects(spec.id),
     ])
     if (request !== this.rigRequests[side]) return
     if (layered) {
-      this.rigs[side].rebuild({ ...enrichedSpec, rig_archetype: layered.rig.archetype }, { layered })
+      this.rigs[side].rebuild(
+        { ...enrichedSpec, rig_archetype: layered.rig.archetype },
+        { layered: { ...layered, wholeSprite }, sprite: wholeSprite },
+      )
       rig.setEffects(this.battleEffects)
       return
     }
 
-    const [sprite, backAura] = await Promise.all([
-      this.loadTextureSafe(resolved?.spriteUrl),
-      this.loadTextureSafe(resolved?.backAuraUrl),
-    ])
+    const sprite = wholeSprite
     if (request !== this.rigRequests[side]) return
     if (sprite && resolved?.atlasMotion) {
       const model = createPetLayerRig(spec.rig_archetype)
@@ -344,7 +356,7 @@ export class Arena {
     }
     this.rigs[side].rebuild(
       enrichedSpec,
-      sprite ? { sprite, backAura, backAuraBlendMode: resolved?.backAuraBlendMode } : undefined,
+      sprite ? { sprite } : undefined,
     )
   }
 
@@ -380,8 +392,12 @@ export class Arena {
     })
   }
 
+  effectTexture(url?: string): Texture | undefined {
+    return url ? this.textureCache.get(url) : undefined
+  }
+
   effectSprite(url?: string, layer = this.effects) {
-    const texture = url && this.textureCache.get(url)
+    const texture = this.effectTexture(url)
     if (!texture) return
     const sprite = new Sprite(texture)
     sprite.anchor.set(0.5)
