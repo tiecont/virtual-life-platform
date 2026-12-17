@@ -1,6 +1,11 @@
 use std::time::Instant;
 
-use axum::{extract::Request, http::Uri, middleware::Next, response::Response};
+use axum::{
+    extract::Request,
+    http::{HeaderValue, Uri, header},
+    middleware::Next,
+    response::Response,
+};
 
 const SENSITIVE_QUERY_KEYS: [&str; 7] = [
     "token",
@@ -38,11 +43,25 @@ pub fn sanitize_uri_for_log(uri: &Uri) -> String {
     }
 }
 
+pub fn apply_security_headers(response: &mut Response) {
+    let headers = response.headers_mut();
+    headers
+        .entry(header::X_CONTENT_TYPE_OPTIONS)
+        .or_insert_with(|| HeaderValue::from_static("nosniff"));
+    headers
+        .entry(header::X_FRAME_OPTIONS)
+        .or_insert_with(|| HeaderValue::from_static("DENY"));
+    headers
+        .entry(header::REFERRER_POLICY)
+        .or_insert_with(|| HeaderValue::from_static("no-referrer"));
+}
+
 pub async fn request_log_middleware(request: Request, next: Next) -> Response {
     let method = request.method().clone();
     let safe_target = sanitize_uri_for_log(request.uri());
     let started = Instant::now();
-    let response = next.run(request).await;
+    let mut response = next.run(request).await;
+    apply_security_headers(&mut response);
     let status = response.status().as_u16();
     let elapsed_ms = started.elapsed().as_millis();
     println!("[http] method={method} target={safe_target} status={status} ms={elapsed_ms}");
@@ -69,6 +88,24 @@ mod tests {
         assert_eq!(
             sanitize_uri_for_log(&auth_uri),
             "/api/test?JWT=[REDACTED]&access_token=[REDACTED]&ticket=[REDACTED]&limit=20"
+        );
+    }
+
+    #[test]
+    fn apply_security_headers_sets_defensive_defaults() {
+        let mut response = Response::new(axum::body::Body::empty());
+        apply_security_headers(&mut response);
+        assert_eq!(
+            response.headers().get(header::X_CONTENT_TYPE_OPTIONS).unwrap(),
+            "nosniff"
+        );
+        assert_eq!(
+            response.headers().get(header::X_FRAME_OPTIONS).unwrap(),
+            "DENY"
+        );
+        assert_eq!(
+            response.headers().get(header::REFERRER_POLICY).unwrap(),
+            "no-referrer"
         );
     }
 }

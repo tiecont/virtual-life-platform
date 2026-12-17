@@ -161,7 +161,11 @@ export class PvpPanel {
         return `${p.name} (${ELEMENT_LABELS[p.element]}, Lv${lv})`
       })
       .join(' → ')
-    squadInfo.innerHTML = `<strong>Đội hình ${this.selectedMode.toUpperCase()} hiện tại:</strong> <small>${names || 'Chưa có Pet'}</small>`
+    const squadLabel = document.createElement('strong')
+    squadLabel.textContent = `Đội hình ${this.selectedMode.toUpperCase()} hiện tại: `
+    const squadValue = document.createElement('small')
+    squadValue.textContent = names || 'Chưa có Pet'
+    squadInfo.append(squadLabel, squadValue)
     const editSquadBtn = document.createElement('button')
     editSquadBtn.type = 'button'
     editSquadBtn.textContent = 'Đổi đội hình'
@@ -252,10 +256,17 @@ export class PvpPanel {
           const petsDesc = target.squad_pet_ids
             .map((id, i) => `${getPet(id).name} Lv${target.squad_levels[i] ?? 1}`)
             .join(' · ')
-          card.innerHTML = `
-            <div class="pve-card-head"><strong>${target.display_name}</strong><span class="pve-badge">ELO ${target.rating_5v5}</span></div>
-            <small>${petsDesc}</small>
-          `
+          const cardHead = document.createElement('div')
+          cardHead.className = 'pve-card-head'
+          const defenderName = document.createElement('strong')
+          defenderName.textContent = target.display_name
+          const eloBadge = document.createElement('span')
+          eloBadge.className = 'pve-badge'
+          eloBadge.textContent = `ELO ${target.rating_5v5}`
+          cardHead.append(defenderName, eloBadge)
+          const rosterLine = document.createElement('small')
+          rosterLine.textContent = petsDesc
+          card.append(cardHead, rosterLine)
           const challengeBtn = document.createElement('button')
           challengeBtn.type = 'button'
           challengeBtn.className = 'btn-primary'

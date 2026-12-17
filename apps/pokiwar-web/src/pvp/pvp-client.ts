@@ -107,6 +107,8 @@ export interface PvpClientHandlers {
   onTransportError?(message: string): void
 }
 
+const MAX_PENDING_WS_COMMANDS = 32
+
 export class PvpWebSocketClient {
   private ws: PvpSocketLike | null = null
   private currentUrl: string | null = null
@@ -303,6 +305,9 @@ export class PvpWebSocketClient {
     if (this.ws && this.ws.readyState === 1) {
       this.ws.send(encoded)
     } else {
+      if (this.pendingCommands.length >= MAX_PENDING_WS_COMMANDS) {
+        this.pendingCommands.shift()
+      }
       this.pendingCommands.push(encoded)
     }
   }

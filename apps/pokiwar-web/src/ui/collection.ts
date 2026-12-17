@@ -13,9 +13,14 @@ export function petTile(id: string, name: string, url?: string) {
   button.dataset.id = id
   bindFrame(button,pet.element)
   button.style.setProperty('--tone', '#' + elementHue[pet.element].toString(16))
-  button.innerHTML = `<span>${petLabel(pet)}</span><img alt=""><strong></strong>`
-  button.querySelector('strong')!.textContent = name
-  if (url) button.querySelector('img')!.src = url
+  const badge = document.createElement('span')
+  badge.textContent = petLabel(pet)
+  const img = document.createElement('img')
+  img.alt = ''
+  if (url) img.src = url
+  const label = document.createElement('strong')
+  label.textContent = name
+  button.append(badge, img, label)
   return button
 }
 
@@ -69,11 +74,12 @@ export function openCollection(
     const ultimate = getPetUltimateCard(id)
     details.style.setProperty('--tone', '#' + elementHue[pet.element].toString(16))
     details.innerHTML = `<div class="hero-view"><img alt=""></div>
-      <h3></h3><b>${ELEMENT_LABELS[pet.element]} · ${petLabel(pet)}</b>
+      <h3></h3><b></b>
       <div class="stat-strip"><span>${icon('hp')} ${pet.max_hp}</span><span>${icon('sword')} ${pet.atk}</span><span>${icon('shield')} ${pet.def}</span></div>
       <div class="skill-faces"></div>
       <button class="confirm">Bắt đầu trận mới</button>`
     details.querySelector('h3')!.textContent = name(id)
+    details.querySelector('b')!.textContent = `${ELEMENT_LABELS[pet.element]} · ${petLabel(pet)}`
     const faces = details.querySelector<HTMLElement>('.skill-faces')!
     details.querySelector('.hero-view')!.setAttribute('title', `${passive.description}\nĐầy Nộ tự kích hoạt · ${rage.description}`)
     if (ultimate) {

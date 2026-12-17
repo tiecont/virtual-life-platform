@@ -23,6 +23,9 @@ use crate::{
     },
 };
 
+const MAX_WS_MESSAGE_BYTES: usize = 64 * 1024;
+const WS_OUTBOUND_QUEUE_CAPACITY: usize = 128;
+
 pub async fn ws_pvp_handler(
     ws: WebSocketUpgrade,
     State(state): State<Arc<RuntimeAppState>>,
@@ -71,9 +74,12 @@ pub async fn ws_pvp_handler(
         };
 
     let account = state.store.get_account_by_id(&player_id).await?;
-    Ok(ws.on_upgrade(move |socket| {
-        handle_socket(socket, state, account.player_id, account.display_name)
-    }))
+    Ok(ws
+        .max_message_size(MAX_WS_MESSAGE_BYTES)
+        .max_frame_size(MAX_WS_MESSAGE_BYTES)
+        .on_upgrade(move |socket| {
+            handle_socket(socket, state, account.player_id, account.display_name)
+        }))
 }
 
 async fn handle_socket(
@@ -83,7 +89,7 @@ async fn handle_socket(
     display_name: String,
 ) {
     let (mut sink, mut stream) = socket.split();
-    let (tx, mut rx) = mpsc::unbounded_channel::<ServerWsMessage>();
+    let (tx, mut rx) = mpsc::channel::<ServerWsMessage>(WS_OUTBOUND_QUEUE_CAPACITY);
     let conn_id = state
         .pvp
         .register_connection(&player_id, &display_name, tx.clone())
@@ -143,7 +149,7 @@ async fn handle_socket(
                         state.rate_limits.ws_matchmaking_max_requests,
                         Duration::from_secs(state.rate_limits.ws_matchmaking_window_secs),
                     ) {
-                        let _ = tx.send(ServerWsMessage::Error {
+                        let _ = tx.try_send(ServerWsMessage::Error {
                             code: "rate_limited".to_string(),
                             message: format!(
                                 "matchmaking rate limit exceeded; retry in {retry_secs}s"
@@ -175,10 +181,10 @@ async fn handle_socket(
                     state.pvp.handle_reconnect(&player_id, match_id).await;
                 }
                 Ok(ClientWsMessage::Ping { ts }) => {
-                    let _ = tx.send(ServerWsMessage::Pong { ts });
+                    let _ = tx.try_send(ServerWsMessage::Pong { ts });
                 }
                 Err(err) => {
-                    let _ = tx.send(ServerWsMessage::Error {
+                    let _ = tx.try_send(ServerWsMessage::Error {
                         code: "invalid_message".to_string(),
                         message: format!("invalid WebSocket command: {err}"),
                     });

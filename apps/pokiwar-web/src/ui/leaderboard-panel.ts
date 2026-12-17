@@ -131,13 +131,19 @@ export class LeaderboardPanel {
         const wr = total > 0 ? `${Math.round((entry.wins * 100) / total)}%` : '—'
         const tr = document.createElement('tr')
         if (entry.player_id === currentPlayerId) tr.classList.add('is-self')
-        tr.innerHTML = `
-          <td>#${entry.rank}</td>
-          <td>${entry.display_name}</td>
-          <td><strong>${entry.rating}</strong></td>
-          <td>${entry.wins}W / ${entry.losses}L</td>
-          <td>${wr}</td>
-        `
+        const rankTd = document.createElement('td')
+        rankTd.textContent = `#${entry.rank}`
+        const nameTd = document.createElement('td')
+        nameTd.textContent = entry.display_name
+        const ratingTd = document.createElement('td')
+        const ratingStrong = document.createElement('strong')
+        ratingStrong.textContent = String(entry.rating)
+        ratingTd.append(ratingStrong)
+        const wlTd = document.createElement('td')
+        wlTd.textContent = `${entry.wins}W / ${entry.losses}L`
+        const wrTd = document.createElement('td')
+        wrTd.textContent = wr
+        tr.append(rankTd, nameTd, ratingTd, wlTd, wrTd)
         tbody.append(tr)
       }
     }

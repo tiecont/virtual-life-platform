@@ -30,7 +30,7 @@ impl Default for PvpConfig {
 #[derive(Clone)]
 pub(super) struct ConnectionEntry {
     pub(super) conn_id: Uuid,
-    pub(super) tx: mpsc::UnboundedSender<ServerWsMessage>,
+    pub(super) tx: mpsc::Sender<ServerWsMessage>,
 }
 
 #[derive(Clone)]
