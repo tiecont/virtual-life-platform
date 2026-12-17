@@ -96,7 +96,10 @@ mod tests {
         let mut response = Response::new(axum::body::Body::empty());
         apply_security_headers(&mut response);
         assert_eq!(
-            response.headers().get(header::X_CONTENT_TYPE_OPTIONS).unwrap(),
+            response
+                .headers()
+                .get(header::X_CONTENT_TYPE_OPTIONS)
+                .unwrap(),
             "nosniff"
         );
         assert_eq!(
