@@ -138,7 +138,8 @@ export class CardsPanel {
 
       const desc = document.createElement('small')
       desc.textContent = card.description
-      const patternPreview = card.board_impact ? buildMiniBoardGrid(card.board_impact, true) : null
+      const patternPreview =
+        card.board_impact || card.ultimate_rule ? buildMiniBoardGrid(card.board_impact, true, card) : null
 
       const costLine = document.createElement('small')
       const bonusPct = owned ? (owned.level - 1) * 10 : 0

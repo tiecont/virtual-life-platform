@@ -82,6 +82,7 @@ export interface DeliveryAttackContext {
   delivery?: string
   vfxOverrides?: DeliverySignatureOverrides
   boardStyle?: string
+  cinemaStyle?: string
   actionKind: StrikeKind
   world: Container
   back: Container
@@ -115,6 +116,7 @@ export interface DeliveryAttackContext {
 export interface DeliveryImpactContext {
   delivery?: string
   vfxOverrides?: DeliverySignatureOverrides
+  cinemaStyle?: string
   actionKind: StrikeKind
   flash: Graphics
   backFlash: Graphics
@@ -164,8 +166,12 @@ export interface ActionScaleMetrics {
 export interface AttackFrame {
   readonly sig: DeliverySignature
   readonly act: ActionScaleMetrics
+  readonly cinemaStyle?: string
   readonly backStage: DeliveryStage
   readonly frontStage: DeliveryStage
+  readonly backGfx: Graphics
+  readonly frontGfx: Graphics
+  readonly groundGfx: Graphics
   readonly primaryTex?: Texture
   readonly impactTex?: Texture
   readonly homeX: number

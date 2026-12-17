@@ -65,25 +65,32 @@ pub(crate) fn apply_attack_passives(
     if raw == 0 {
         return 0;
     }
-    let Some(passive) = config.passive_for(actor_side) else {
-        return raw;
-    };
-    let bonus_pm = match passive.effect {
-        PassiveEffect::ElementalMastery { bonus_pm } if attack_element.is_some() => bonus_pm,
-        PassiveEffect::LowHpFury {
-            threshold_pm,
-            bonus_pm,
-        } if u64::from(actor.hp) * 1000
-            <= u64::from(actor.stats.max_hp) * u64::from(threshold_pm) =>
-        {
-            bonus_pm
-        }
-        _ => 0,
-    };
-    if bonus_pm == 0 {
+    let passive_bonus_pm =
+        config
+            .passive_for(actor_side)
+            .map_or(0, |passive| match passive.effect {
+                PassiveEffect::ElementalMastery { bonus_pm } if attack_element.is_some() => {
+                    bonus_pm
+                }
+                PassiveEffect::LowHpFury {
+                    threshold_pm,
+                    bonus_pm,
+                } if u64::from(actor.hp) * 1000
+                    <= u64::from(actor.stats.max_hp) * u64::from(threshold_pm) =>
+                {
+                    bonus_pm
+                }
+                _ => 0,
+            });
+    let domain_bonus_pm = actor
+        .active_domain
+        .as_ref()
+        .map_or(0, |domain| domain.bonus_atk_pm.min(1200));
+    let total_bonus_pm = u64::from(passive_bonus_pm) + u64::from(domain_bonus_pm);
+    if total_bonus_pm == 0 {
         return raw;
     }
-    to_u32(permille(u64::from(raw), 1000 + u64::from(bonus_pm)))
+    to_u32(permille(u64::from(raw), 1000 + total_bonus_pm))
 }
 
 pub(crate) fn effective_atk(actor: &PetState) -> u64 {

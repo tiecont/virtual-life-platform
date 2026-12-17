@@ -155,6 +155,12 @@ describe('pokiwar-web catalog bridge', () => {
     expect(parsed.second_actor_bonus_mana).toBe(20)
     expect(parsed.second_actor_bonus_shield).toBe(110)
     expect(parsed.second_actor_bonus_rage).toBe(20)
+    // Verify rich tactical UltimateRule, cinema_style, board_impact, and Pet multipliers are preserved into Rust/WASM config
+    expect(parsed.pets[1].crit_rate_pm).toBeGreaterThan(0)
+    expect(parsed.pets[1].normal_atk_pm).toBeGreaterThan(0)
+    expect(parsed.side_ultimate_cards[1].ultimate_rule).toBeTruthy()
+    expect(parsed.side_ultimate_cards[1].cinema_style).toBeTruthy()
+    expect(parsed.side_rage_skills[1].board_impact).toBeTruthy()
   })
 
   it('hot-reloads a newly released 3-form Pet Studio line into live catalog & compiled WASM without rebuilding WASM', () => {

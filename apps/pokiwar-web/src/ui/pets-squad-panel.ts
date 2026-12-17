@@ -395,7 +395,7 @@ export class PetsSquadPanel {
     uCard.className = 'commercial-card'
     if (ult) {
       uCard.innerHTML = `<strong>Thẻ Ultimate (${ult.cost.mana} Mana · Hồi ${ult.cooldown} lượt): ${ult.name}</strong><small>${ult.description}</small>`
-      if (ult.board_impact) uCard.append(buildMiniBoardGrid(ult.board_impact, true))
+      if (ult.board_impact || ult.ultimate_rule) uCard.append(buildMiniBoardGrid(ult.board_impact, true, ult))
     } else {
       uCard.innerHTML = '<strong>Thẻ Ultimate</strong><small>Tiến hóa lên bậc S hoặc lắp Thẻ Ultimate từ Kho Thẻ để mở khóa sức mạnh ăn bàn cờ 8×8!</small>'
     }
@@ -590,7 +590,9 @@ export class PetsSquadPanel {
       const desc = document.createElement('small')
       desc.textContent = equipped.description
       box.append(desc)
-      if (equipped.board_impact) box.append(buildMiniBoardGrid(equipped.board_impact))
+      if (equipped.board_impact || equipped.ultimate_rule) {
+        box.append(buildMiniBoardGrid(equipped.board_impact, false, equipped))
+      }
       if (owned.equipped_card_id && this.handlers.onUnequipCard) {
         const un = document.createElement('button')
         un.type = 'button'

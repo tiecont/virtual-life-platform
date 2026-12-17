@@ -7,6 +7,7 @@ import {
   paintDeliveryGuard,
   paintDeliveryImpact,
   resolveDeliverySignature,
+  ULTIMATE_CINEMA_STYLES,
   type StrikeKind,
 } from './delivery-fx'
 import { CATALOG_PETS } from '../combat/catalog'
@@ -256,5 +257,85 @@ describe('data-driven 38-Pet unique multi-layer texture & UV-ribbon delivery VFX
       dramaticDim: 0.52,
     })
     expect(DELIVERY_SIGNATURES.dragon_inferno.projectileCount).toBe(base!.projectileCount)
+  })
+
+  it('separates 4 action tiers cleanly (sword_strike leaves tintOverlay at 0) and renders all 12 full-screen Ultimate Cinema styles', () => {
+    expect(ULTIMATE_CINEMA_STYLES).toHaveLength(12)
+
+    const basicTint = new Graphics()
+    paintDeliveryAttack({
+      delivery: 'dragon_inferno',
+      actionKind: 'sword_strike',
+      world: new Container(),
+      back: new Container(),
+      front: new Container(),
+      backGfx: new Graphics(),
+      frontGfx: new Graphics(),
+      groundGfx: new Graphics(),
+      primaryTexture: Texture.WHITE,
+      impactTexture: Texture.WHITE,
+      runeTexture: Texture.WHITE,
+      homeX: 180,
+      targetX: 880,
+      dir: 1,
+      primary: 0xff5a1f,
+      secondary: 0xffe066,
+      backdropTint: 0x1a0805,
+      wind: 1,
+      q: 0.65,
+      decay: 0,
+      emitted: 0.7,
+      time: 0.7,
+      echoes: [],
+      tintOverlay: basicTint,
+    })
+    expect(basicTint.alpha).toBe(0)
+
+    for (const style of ULTIMATE_CINEMA_STYLES) {
+      const back = new Container()
+      const front = new Container()
+      const backGfx = new Graphics()
+      const frontGfx = new Graphics()
+      const groundGfx = new Graphics()
+      const tintOverlay = new Graphics()
+      const ok = paintDeliveryAttack({
+        delivery: 'dragon_inferno',
+        cinemaStyle: style,
+        actionKind: 'card_cast',
+        world: new Container(),
+        back,
+        front,
+        backGfx,
+        frontGfx,
+        groundGfx,
+        primaryTexture: Texture.WHITE,
+        impactTexture: Texture.WHITE,
+        runeTexture: Texture.WHITE,
+        homeX: 180,
+        targetX: 880,
+        dir: 1,
+        primary: 0x00e5ff,
+        secondary: 0xfff099,
+        backdropTint: 0x051326,
+        wind: 1,
+        q: 0.72,
+        decay: 0.05,
+        emitted: 0.75,
+        time: 0.85,
+        echoes: [],
+        tintOverlay,
+      })
+      expect(ok, `Ultimate cinema ${style} must render`).toBe(true)
+      expect(tintOverlay.alpha, `Ultimate cinema ${style} must engage dramatic dimming`).toBeGreaterThan(0.4)
+      const backStage = back.getChildByLabel('vfx-delivery-stage')
+      const frontStage = front.getChildByLabel('vfx-delivery-stage')
+      const totalPrimitives =
+        (backStage?.children.length ?? 0) +
+        (frontStage?.children.length ?? 0) +
+        backGfx.context.instructions.length +
+        frontGfx.context.instructions.length +
+        groundGfx.context.instructions.length
+      expect(totalPrimitives, `Ultimate cinema ${style} must emit rich full-screen primitives`).toBeGreaterThan(8)
+    }
   })
 })

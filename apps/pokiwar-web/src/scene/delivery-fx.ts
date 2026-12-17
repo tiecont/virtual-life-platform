@@ -3,9 +3,15 @@ import { pressure } from './performance-fx'
 import { getDeliveryStage } from './vfx-textures'
 import { paintMartialFormation } from './delivery-fx/attack-martial'
 import { paintMysticFormation } from './delivery-fx/attack-mystic'
+import {
+  paintBasicStrike,
+  paintRageCinema,
+  paintUltimateCinema,
+  resolveUltimateCinemaStyle,
+} from './delivery-fx/cinema-ultimates'
 import { actionScale, paintRuneLayer, paintSocketTrails } from './delivery-fx/primitives'
 import { resolveDeliverySignature } from './delivery-fx/signatures'
-import { clamp, smooth, type AttackFrame, type DeliveryAttackContext } from './delivery-fx/types'
+import { clamp, smooth, type AttackFrame, type DeliveryAttackContext, type DeliverySignature } from './delivery-fx/types'
 
 export type {
   DeliveryAttackContext,
@@ -23,9 +29,29 @@ export {
   resolveDeliverySignature,
 } from './delivery-fx/signatures'
 export { paintDeliveryGuard, paintDeliveryImpact } from './delivery-fx/response'
+export {
+  resolveUltimateCinemaStyle,
+  ULTIMATE_CINEMA_STYLES,
+  type UltimateCinemaStyleName,
+} from './delivery-fx/cinema-ultimates'
+
+const CINEMA_FALLBACK_SIGNATURE: DeliverySignature = {
+  id: 'cinema_ultimate',
+  formation: 'dragon_helix',
+  tierWeight: 4,
+  runeMode: 'sky_mandala',
+  projectileCount: 8,
+  ribbonCount: 6,
+  moteCount: 28,
+  primaryScale: 240,
+  primaryBlend: 'add',
+  impactSpin: 1.2,
+  dramaticDim: 0.56,
+}
 
 export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
-  const sig = resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides)
+  const resolvedSig = resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides)
+  const sig = resolvedSig ?? (ctx.actionKind === 'card_cast' && ctx.cinemaStyle ? CINEMA_FALLBACK_SIGNATURE : undefined)
   if (!sig) return false
 
   const {
@@ -75,10 +101,19 @@ export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
   backStage.beginFrame()
   frontStage.beginFrame()
 
-  tintOverlay.alpha = clamp(energy * sig.dramaticDim * act.dimMul)
+  const isBasic = actionKind === 'sword_strike'
+  const isUltimate = actionKind === 'card_cast'
+  const isRage = actionKind === 'rage_skill'
 
-  if (motion && (actionKind === 'rage_skill' || actionKind === 'card_cast')) {
-    const maxEchoes = actionKind === 'card_cast' ? 4 : 2
+  // 4-Tier Action Separation: Basic Attack NEVER darkens the viewport or summons sky mandalas!
+  tintOverlay.alpha = isBasic
+    ? 0
+    : isUltimate
+      ? clamp(energy * Math.max(0.54, sig.dramaticDim * 1.45))
+      : clamp(energy * sig.dramaticDim * act.dimMul)
+
+  if (motion && (isRage || isUltimate)) {
+    const maxEchoes = isUltimate ? 4 : 2
     if (q > 0.2 + echoes.length * 0.16 && echoes.length < maxEchoes && decay <= 0.02) {
       echoes.push({ image: motion.echo(back), birth: time })
     }
@@ -87,24 +122,30 @@ export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
     }
   }
 
-  paintRuneLayer(backStage, sig, runeTex, homeX, targetX, dir, primary, secondary, actionKind, wind, q, energy, time)
+  if (!isBasic) {
+    paintRuneLayer(backStage, sig, runeTex, homeX, targetX, dir, primary, secondary, actionKind, wind, q, energy, time)
+  }
   paintSocketTrails(frontStage, ctx.weaponSamples, ctx.offhandSamples, time, primary, secondary, energy)
 
-  if (wind > 0.02) {
+  if (wind > 0.02 && !isBasic) {
     const chargeFade = wind * (1 - smooth(q * 1.15)) * (1 - smooth(decay))
     backStage.placeGlow(homeX, casterY, (72 + 44 * wind) * act.scale, primary, chargeFade * 0.55)
     frontStage.placeFlare(homeX + dir * 24, casterY - 12, (36 + 22 * wind) * act.scale, secondary, chargeFade * 0.72, time * 1.4)
   }
 
-  if (q > 0.15) {
+  if (q > 0.15 && !isBasic) {
     pressure(groundGfx, homeX + dir * 40, clamp(q * 1.1), primary, (78 + sig.tierWeight * 22) * act.scale)
   }
 
   const frame: AttackFrame = {
     sig,
     act,
+    cinemaStyle: ctx.cinemaStyle,
     backStage,
     frontStage,
+    backGfx,
+    frontGfx,
+    groundGfx,
     primaryTex,
     impactTex,
     homeX,
@@ -125,11 +166,18 @@ export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
     motes: Math.max(6, Math.round(sig.moteCount * act.countMul)),
   }
 
-  if (!paintMartialFormation(frame)) {
+  if (isBasic) {
+    paintBasicStrike(frame)
+  } else if (isUltimate) {
+    const style = resolveUltimateCinemaStyle(ctx.cinemaStyle, sig.formation)
+    paintUltimateCinema(frame, style)
+  } else if (isRage) {
+    paintRageCinema(frame)
+  } else if (!paintMartialFormation(frame)) {
     paintMysticFormation(frame)
   }
 
-  if (energy > 0.02) {
+  if (energy > 0.02 && !isBasic) {
     const coreR = (10 + 18 * sweep) * act.scale
     frontGfx.circle(targetX, targetY, coreR).fill({ color: secondary, alpha: 0.12 * energy * sweep })
     backGfx.ellipse(homeX, floorY, 64 * act.scale, 12 * act.scale).stroke({ color: primary, width: 1.5, alpha: 0.22 * energy })

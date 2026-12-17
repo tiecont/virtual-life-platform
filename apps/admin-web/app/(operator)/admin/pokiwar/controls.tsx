@@ -98,6 +98,19 @@ const friendly: Record<string, string> = {
   atk_scale_pm: 'Nhân ATK ‰',
   heal_max_hp_pm: 'Hồi % Máu tối đa ‰',
   bypass_shield: 'Xuyên Khiên',
+  ultimate_rule: 'Quy luật Ultimate riêng',
+  cinema_style: 'Đạo diễn VFX toàn màn',
+  kind: 'Loại quy luật',
+  favored_gem: 'Ngọc tích Nội Năng',
+  alt_gem: 'Ngọc phụ',
+  stacks_needed: 'Số tầng bộc phá',
+  atk_boost_pm: 'Tăng Công ‰',
+  charge_boost_pm: 'Tăng tốc nạp ‰',
+  finisher_atk_pm: 'Hệ số Thiên Phạt ‰',
+  countdown_turns: 'Đếm ngược (lượt)',
+  rows: 'Số hàng chọn',
+  cols: 'Số cột chọn',
+  max_gems: 'Số ngọc truy săn',
 };
 
 const ROLE_VI: Record<string, string> = {
@@ -138,6 +151,32 @@ const MODE_VI: Record<string, string> = {
   transmute: 'Chuyển hóa ngọc',
   devour_and_seed: 'Phá & gieo mầm',
   siphon_devour: 'Hấp thụ Mana/Nộ',
+};
+
+const ULTIMATE_RULE_VI: Record<string, string> = {
+  auto_pattern: 'Tự Động Hình Học 8×8',
+  auto_gem_hunt: 'Tự Động Truy Săn Ngọc',
+  select_row: 'Chọn Hàng 8×8',
+  select_col: 'Chọn Cột 8×8',
+  select_zone: 'Chọn Vùng 8×8',
+  inner_qi_stance: 'Nội Năng Tụ Khí · Thiên Phạt',
+  runic_gem_bounty: 'Ấn Ký Ngọc Thưởng · Truy Kích',
+  astral_seal: 'Thiên Ấn Đếm Ngược · Bộc Phá',
+};
+
+const CINEMA_STYLE_VI: Record<string, string> = {
+  apocalypse_meteor_rain: 'Mưa Thiên Thạch Toàn Màn',
+  megiddo_water_lasers: 'Tia Nước Khúc Xạ Megiddo',
+  crescendo_multi_laser: '4 Phát Lazer Tăng Tiến',
+  gate_of_blades: 'Vạn Kiếm Quy Tông',
+  dimensional_judgment_cut: 'Trảm Không Gian Phán Quyết',
+  nine_heavens_thunder_cage: 'Cửu Thiên Lôi Ngục',
+  abyssal_leviathan_maelstrom: 'Đại Hồng Thủy Hải Long',
+  worldtree_thorn_supernova: 'Thế Giới Thụ Nở Rộ',
+  eclipse_singularity: 'Hố Đen Nhật Thực',
+  tectonic_cataclysm_spires: 'Địa Chấn Cột Đá Trồi',
+  phantom_clone_blitz: 'Phân Thân Liên Trảm',
+  seraphim_prism_pillar: 'Cột Sáng Thánh Quang',
 };
 
 function previewBoardCells(impact: BoardImpact): { anchor: number; hit: Set<number> } {
@@ -320,6 +359,21 @@ export function PetCombatSpecCard({
               <b>{v}</b>
             </span>
           ))}
+        </div>
+      )}
+      {card?.ultimate_rule && (
+        <div className={styles.boardPreviewRow} data-testid="studio-ultimate-rule-badge">
+          <div className={styles.boardPreviewMeta}>
+            <strong>Luật Ultimate: {ULTIMATE_RULE_VI[card.ultimate_rule.kind] ?? card.ultimate_rule.kind}</strong>
+            <span>
+              VFX: {card.cinema_style ? (CINEMA_STYLE_VI[card.cinema_style] ?? card.cinema_style) : 'Mặc định'}
+            </span>
+            {!card.board_impact && (
+              <small>
+                Không ăn ô ngay · Ăn ngọc đúng hệ tích Nội Năng ({String(card.ultimate_rule.stacks_needed ?? 4)} tầng) tự kích hoạt Thiên Phạt!
+              </small>
+            )}
+          </div>
         </div>
       )}
       {card?.board_impact && <MiniBoardPreview label="Ultimate 8×8" impact={card.board_impact} />}

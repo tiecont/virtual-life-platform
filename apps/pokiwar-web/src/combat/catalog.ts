@@ -115,6 +115,60 @@ export type CatalogCardEffect =
   | { type: 'gem_transform'; from_gem: Gem; to_gem: Gem }
   | { type: 'power_strike'; base: number; self_status: CatalogStatus | null; target_status: CatalogStatus | null }
 
+export type UltimateRule =
+  | { kind: 'auto_pattern' }
+  | { kind: 'auto_gem_hunt' }
+  | { kind: 'select_row' }
+  | { kind: 'select_col' }
+  | { kind: 'select_zone' }
+  | {
+      kind: 'inner_qi_stance'
+      favored_gem: Gem
+      alt_gem: Gem
+      stacks_needed: number
+      atk_per_gem_pm: number
+      charge_boost_pm: number
+      finisher_atk_pm: number
+      finisher_pierce_pm: number
+      finisher_status?: CatalogStatus | null
+      duration_turns: number
+    }
+  | {
+      kind: 'runic_gem_bounty'
+      favored_gem: Gem
+      alt_gem: Gem
+      stacks_needed: number
+      atk_per_gem_pm: number
+      shield_per_gem: number
+      follow_up_atk_pm: number
+      finisher_atk_pm: number
+      duration_turns: number
+    }
+  | {
+      kind: 'astral_seal'
+      favored_gem: Gem
+      stacks_needed: number
+      amplify_per_gem_pm: number
+      base_finisher_atk_pm: number
+      finisher_pierce_pm: number
+      finisher_status?: CatalogStatus | null
+      countdown_turns: number
+    }
+
+export type UltimateCinemaStyle =
+  | 'apocalypse_meteor_rain'
+  | 'megiddo_water_lasers'
+  | 'crescendo_multi_laser'
+  | 'gate_of_blades'
+  | 'dimensional_judgment_cut'
+  | 'nine_heavens_thunder_cage'
+  | 'abyssal_leviathan_maelstrom'
+  | 'worldtree_thorn_supernova'
+  | 'eclipse_singularity'
+  | 'tectonic_cataclysm_spires'
+  | 'phantom_clone_blitz'
+  | 'seraphim_prism_pillar'
+
 export interface CatalogCard {
   id: string
   name: string
@@ -127,6 +181,8 @@ export interface CatalogCard {
   ends_turn: boolean
   effect: CatalogCardEffect
   board_impact?: BoardImpact | null
+  ultimate_rule?: UltimateRule | null
+  cinema_style?: UltimateCinemaStyle | null
   atk_scale_pm?: number
   armor_pierce_pm?: number
   heal_max_hp_pm?: number
@@ -376,6 +432,9 @@ export function toPetVisualSpec(pet: CatalogPet) {
     speed: pet.speed,
     rig_archetype: pet.rig_archetype,
     nativeFacing: pet.native_facing,
+    combatRole: pet.combat_role,
+    form: pet.form,
+    vfxProfile: pet.vfx_profile,
   }
 }
 
@@ -606,6 +665,21 @@ function toRustPetConfig(pet: CatalogPet) {
     max_mana: pet.max_mana,
     max_rage: pet.max_rage,
     max_elemental_charge: pet.max_elemental_charge,
+    ...(pet.normal_atk_pm != null ? { normal_atk_pm: pet.normal_atk_pm } : {}),
+    ...(pet.elemental_atk_pm != null ? { elemental_atk_pm: pet.elemental_atk_pm } : {}),
+    ...(pet.skill_power_pm != null ? { skill_power_pm: pet.skill_power_pm } : {}),
+    ...(pet.def_efficiency_pm != null ? { def_efficiency_pm: pet.def_efficiency_pm } : {}),
+    ...(pet.armor_pierce_pm != null ? { armor_pierce_pm: pet.armor_pierce_pm } : {}),
+    ...(pet.crit_rate_pm != null ? { crit_rate_pm: pet.crit_rate_pm } : {}),
+    ...(pet.crit_dmg_pm != null ? { crit_dmg_pm: pet.crit_dmg_pm } : {}),
+    ...(pet.crit_resist_pm != null ? { crit_resist_pm: pet.crit_resist_pm } : {}),
+    ...(pet.lifesteal_pm != null ? { lifesteal_pm: pet.lifesteal_pm } : {}),
+    ...(pet.heal_shield_pm != null ? { heal_shield_pm: pet.heal_shield_pm } : {}),
+    ...(pet.thorns_pm != null ? { thorns_pm: pet.thorns_pm } : {}),
+    ...(pet.mana_efficiency_pm != null ? { mana_efficiency_pm: pet.mana_efficiency_pm } : {}),
+    ...(pet.rage_efficiency_pm != null ? { rage_efficiency_pm: pet.rage_efficiency_pm } : {}),
+    ...(pet.board_yield_pm != null ? { board_yield_pm: pet.board_yield_pm } : {}),
+    ...(pet.no_heal ? { no_heal: true } : {}),
   }
 }
 
@@ -618,6 +692,29 @@ function toRustLoadoutCard(card: CatalogCard) {
     cooldown: card.cooldown,
     ends_turn: card.ends_turn,
     effect: card.effect,
+    ...(card.board_impact != null ? { board_impact: card.board_impact } : {}),
+    ...(card.ultimate_rule != null ? { ultimate_rule: card.ultimate_rule } : {}),
+    ...(card.cinema_style != null ? { cinema_style: card.cinema_style } : {}),
+    ...(card.atk_scale_pm != null ? { atk_scale_pm: card.atk_scale_pm } : {}),
+    ...(card.armor_pierce_pm != null ? { armor_pierce_pm: card.armor_pierce_pm } : {}),
+    ...(card.heal_max_hp_pm != null ? { heal_max_hp_pm: card.heal_max_hp_pm } : {}),
+    ...(card.bypass_shield != null ? { bypass_shield: card.bypass_shield } : {}),
+  }
+}
+
+function toRustRageSkill(skill: CatalogRageSkill) {
+  return {
+    id: skill.id,
+    name: skill.name,
+    description: skill.description,
+    rage_cost: skill.rage_cost,
+    ends_turn: skill.ends_turn,
+    effect: skill.effect,
+    ...(skill.board_impact != null ? { board_impact: skill.board_impact } : {}),
+    ...(skill.atk_scale_pm != null ? { atk_scale_pm: skill.atk_scale_pm } : {}),
+    ...(skill.armor_pierce_pm != null ? { armor_pierce_pm: skill.armor_pierce_pm } : {}),
+    ...(skill.heal_max_hp_pm != null ? { heal_max_hp_pm: skill.heal_max_hp_pm } : {}),
+    ...(skill.bypass_shield != null ? { bypass_shield: skill.bypass_shield } : {}),
   }
 }
 
@@ -680,22 +777,8 @@ export function buildCatalogMatchConfig(
     ],
     auto_rage: true,
     side_rage_skills: [
-      {
-        id: playerRage.id,
-        name: playerRage.name,
-        description: playerRage.description,
-        rage_cost: playerRage.rage_cost,
-        ends_turn: playerRage.ends_turn,
-        effect: playerRage.effect,
-      },
-      {
-        id: opponentRage.id,
-        name: opponentRage.name,
-        description: opponentRage.description,
-        rage_cost: opponentRage.rage_cost,
-        ends_turn: opponentRage.ends_turn,
-        effect: opponentRage.effect,
-      },
+      toRustRageSkill(playerRage as CatalogRageSkill),
+      toRustRageSkill(opponentRage as CatalogRageSkill),
     ],
     side_passives: [
       {

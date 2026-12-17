@@ -227,8 +227,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/aetheria-rust-installer"
-          curl -fsSL https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init -o "$RUNNER_TEMP/aetheria-rust-installer/rustup-init"
-          printf 'b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55  %s\n' "$RUNNER_TEMP/aetheria-rust-installer/rustup-init" | sha256sum --check
+          curl -fsSL https://static.rust-lang.org/rustup/archive/1.29.0/x86_64-unknown-linux-gnu/rustup-init -o "$RUNNER_TEMP/aetheria-rust-installer/rustup-init"
+          printf '4acc9acc76d5079515b46346a485974457b5a79893cfb01112423c89aeb5aa10  %s\n' "$RUNNER_TEMP/aetheria-rust-installer/rustup-init" | sha256sum --check
           chmod +x "$RUNNER_TEMP/aetheria-rust-installer/rustup-init"
           RUSTUP_HOME=/tmp/aetheria-rustup CARGO_HOME=/tmp/aetheria-cargo "$RUNNER_TEMP/aetheria-rust-installer/rustup-init" -y --no-modify-path --profile minimal --default-toolchain 1.99.1
           echo "RUSTUP_HOME=/tmp/aetheria-rustup" >> "$GITHUB_ENV"

@@ -2075,7 +2075,7 @@
       "id": "thach_long_rage_03",
       "name": "Đại Địa Tinh Bích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Geodraxx: Tạo +95 Khiên và Tăng Thủ 25% trong 2 lượt; Xuyên 13.3% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Geodraxx: Tạo +95 Khiên và Tăng Thủ 25% trong 2 lượt; Xuyên 13.3% Giáp; Tác động bàn cờ [Hố Nổ Vuông Tâm · Cánh quân mình · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2088,7 +2088,7 @@
         }
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "caster_flank",
         "mode": "devour",
         "focus_gem": "rage",
@@ -2102,7 +2102,7 @@
       "id": "hac_viem_rage_01",
       "name": "Xích Viêm Đoản Trảm",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Kuroba: Gây 108 + 14.4% Công sát thương; gây Thiêu Đốt 2.5% trong 2 lượt; Xuyên 14.4% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kuroba: Gây 108 + 14.4% Công sát thương; gây Thiêu Đốt 2.5% trong 2 lượt; Xuyên 14.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -2116,10 +2116,10 @@
         }
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "col_pierce",
         "anchor": "richest_attack",
-        "mode": "devour",
-        "focus_gem": "rage",
+        "mode": "devour_and_seed",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 2
@@ -2154,7 +2154,7 @@
       "id": "hac_viem_rage_03",
       "name": "Long Đao Phá Thuẫn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Kuroenryu: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 15% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kuroenryu: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 15% Giáp; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2163,10 +2163,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "gem_hunt",
         "anchor": "richest_gem",
         "mode": "devour",
-        "focus_gem": "rage",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 5
@@ -2177,7 +2177,7 @@
       "id": "ferrik_rage_01",
       "name": "Ngân Kiếm Đoản Trảm",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Ferrik: Gây 110 + 17.6% Công sát thương; tự buff Tăng Công 14% trong 2 lượt; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ferrik: Gây 110 + 17.6% Công sát thương; tự buff Tăng Công 14% trong 2 lượt; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân địch · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -2191,7 +2191,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "x_slash",
         "anchor": "enemy_flank",
         "mode": "siphon_devour",
         "focus_gem": "shield",
@@ -2227,7 +2227,7 @@
       "id": "aegis_knight_rage_03",
       "name": "Thánh Thuẫn Hộ Tâm",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Kaiserion: Tạo +115 Khiên và Tăng Công 24% trong 2 lượt; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kaiserion: Tạo +115 Khiên và Tăng Công 24% trong 2 lượt; Tác động bàn cờ [Trảm Chéo Chính · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2240,9 +2240,9 @@
         }
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "slash_main",
         "anchor": "richest_gem",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 9,
@@ -2281,7 +2281,7 @@
       "id": "tidal_spirit_rage_02",
       "name": "Thủy Lưu Hoàn Chuyển",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Suiryu: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Suiryu: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2290,9 +2290,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "spiral_coil",
         "anchor": "richest_attack",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 6,
@@ -2303,7 +2303,7 @@
       "id": "tidal_spirit_rage_03",
       "name": "Hải Triều Khải Hoàn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Watatsumi: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân mình · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Watatsumi: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Tứ Giác Ấn Góc · Cánh quân mình · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2312,7 +2312,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "corner_sigils",
         "anchor": "caster_flank",
         "mode": "siphon_devour",
         "focus_gem": "mana",
@@ -2325,7 +2325,7 @@
       "id": "konoha_rage_01",
       "name": "Phi Diệp Đột Kích",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Konoha: Gây 106 + 18.1% Công sát thương; gây Trúng Độc 2.6% trong 2 lượt; Hồi 6.6% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Konoha: Gây 106 + 18.1% Công sát thương; gây Trúng Độc 2.6% trong 2 lượt; Hồi 6.6% HP tối đa; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Cánh quân mình · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -2339,9 +2339,9 @@
         }
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "border_vortex",
         "anchor": "caster_flank",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "shield",
         "radius": 1,
         "count": 7,
@@ -2354,7 +2354,7 @@
       "id": "verdant_lynx_rage_02",
       "name": "Lâm Phong Hoán Ngọc",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Shinryoku: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 14.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R1/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Shinryoku: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 14.6% Giáp; Tác động bàn cờ [Quét Ngang Liên Hoàn · Mặt đất phía dưới · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2363,9 +2363,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "row_sweep",
         "anchor": "bottom_earth",
-        "mode": "devour",
+        "mode": "devour_and_seed",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 6,
@@ -2377,7 +2377,7 @@
       "id": "verdant_lynx_rage_03",
       "name": "Cổ Thụ Chuyển Kiếm",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Morikami: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Morikami: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Trảm Chéo Nghịch · Vòm trời phía trên · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2386,10 +2386,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "slash_anti",
         "anchor": "top_sky",
         "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 5
@@ -2399,7 +2399,7 @@
       "id": "boss_raijin_rage",
       "name": "Thiên Lôi Trảm Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Raijinken: Gây 155 + 19.4% Công sát thương; tự buff Tăng Công 22% trong 2 lượt; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Vòm trời phía trên · R1/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Raijinken: Gây 155 + 19.4% Công sát thương; tự buff Tăng Công 22% trong 2 lượt; Tác động bàn cờ [Bộc Phá Kim Cương · Vòm trời phía trên · R1/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -2413,7 +2413,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "diamond_burst",
         "anchor": "top_sky",
         "mode": "devour",
         "focus_gem": "sword",
@@ -2427,7 +2427,7 @@
       "id": "boss_hyorin_rage",
       "name": "Tinh Băng Chuyển Lưu",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Glacivern: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R2/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Glacivern: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Chữ V Giáng Hạ · Cụm ngọc mục tiêu dày nhất · R2/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2436,7 +2436,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "v_chevron",
         "anchor": "richest_gem",
         "mode": "transmute",
         "focus_gem": "mana",
@@ -2449,7 +2449,7 @@
       "id": "boss_ignisrex_rage",
       "name": "Thái Dương Bộc Phát",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Solarius: Gây 132 + 22.2% Công sát thương; gây Thiêu Đốt 2.8% trong 2 lượt; Xuyên 16.2% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Solarius: Gây 132 + 22.2% Công sát thương; gây Thiêu Đốt 2.8% trong 2 lượt; Xuyên 16.2% Giáp; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -2463,9 +2463,9 @@
         }
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "caret_fang",
         "anchor": "enemy_flank",
-        "mode": "devour",
+        "mode": "devour_and_seed",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 7,
@@ -2507,7 +2507,7 @@
       "id": "thunder_drake_rage_02",
       "name": "Lôi Quang Biến Ngọc",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Raikozan: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm ngọc mục tiêu dày nhất · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Raikozan: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm ngọc mục tiêu dày nhất · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2519,7 +2519,7 @@
         "shape": "caret_fang",
         "anchor": "richest_gem",
         "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "focus_gem": "shield",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 4
@@ -2530,7 +2530,7 @@
       "id": "thunder_drake_rage_03",
       "name": "Lôi Giáp Hộ Thân",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Thoraxis: Tạo +110 Khiên và Tăng Công 22% trong 2 lượt; Xuyên 13.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Thoraxis: Tạo +110 Khiên và Tăng Công 22% trong 2 lượt; Xuyên 13.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2546,7 +2546,7 @@
         "shape": "meteor_rain",
         "anchor": "richest_gem",
         "mode": "devour",
-        "focus_gem": "elemental",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 4
@@ -2585,7 +2585,7 @@
       "id": "sylvan_spirit_rage_02",
       "name": "Sinh Mộc Hoán Ngọc",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Midoriel: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/8 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Midoriel: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bộc Phá Kim Cương · Cụm Kiếm/Ngũ Hành dày nhất · R1/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2594,9 +2594,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "richest_attack",
-        "mode": "transmute",
+        "mode": "devour_and_seed",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 8,
@@ -2607,7 +2607,7 @@
       "id": "sylvan_spirit_rage_03",
       "name": "Cổ Mộc Chuyển Kiếm",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Eldrosia: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Eldrosia: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2616,10 +2616,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "gem_hunt",
         "anchor": "richest_gem",
         "mode": "transmute",
-        "focus_gem": "elemental",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 4
@@ -2629,7 +2629,7 @@
       "id": "yukiko_rage_01",
       "name": "Băng Trảo Tuyết Vũ",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Yukiko: Gây 100 + 14.3% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 13.8% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Vòm trời phía trên · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Yukiko: Gây 100 + 14.3% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 13.8% Giáp; Tác động bàn cờ [Chữ V Giáng Hạ · Vòm trời phía trên · R1/5 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -2643,9 +2643,9 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "v_chevron",
         "anchor": "top_sky",
-        "mode": "siphon_devour",
+        "mode": "devour_focus",
         "focus_gem": "mana",
         "radius": 1,
         "count": 5,
@@ -2658,7 +2658,7 @@
       "id": "frost_fang_rage_02",
       "name": "Hàn Khí Hoán Ngọc",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Hyogamaru: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 14.6% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Mặt đất phía dưới · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Hyogamaru: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 14.6% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Mặt đất phía dưới · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2669,8 +2669,8 @@
       "board_impact": {
         "shape": "cross_plus",
         "anchor": "bottom_earth",
-        "mode": "siphon_devour",
-        "focus_gem": "sword",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 8,
         "bonus_per_gem": 5
@@ -2681,7 +2681,7 @@
       "id": "frost_fang_rage_03",
       "name": "Băng Vực Khải Hoàn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Fubukirex: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 12.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Vòm trời phía trên · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Fubukirex: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 12.4% Giáp; Tác động bàn cờ [Quét Ngang Liên Hoàn · Vòm trời phía trên · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2690,10 +2690,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "row_sweep",
         "anchor": "top_sky",
-        "mode": "devour_focus",
-        "focus_gem": "sword",
+        "mode": "siphon_devour",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 4
@@ -2733,7 +2733,7 @@
       "id": "blazing_monk_rage_02",
       "name": "Xích Quyền Chuyển Ngọc",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Gouken: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 6.3% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Gouken: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 6.3% HP tối đa; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2742,10 +2742,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "spiral_coil",
         "anchor": "richest_attack",
         "mode": "devour",
-        "focus_gem": "elemental",
+        "focus_gem": "shield",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 5
@@ -2756,7 +2756,7 @@
       "id": "blazing_monk_rage_03",
       "name": "Viêm Long Phá Thuẫn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Ryujinken: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 10.1% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ryujinken: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 10.1% Giáp; Tác động bàn cờ [Hố Nổ Vuông Tâm · Cụm ngọc mục tiêu dày nhất · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2765,10 +2765,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "richest_gem",
         "mode": "devour_and_seed",
-        "focus_gem": "sword",
+        "focus_gem": "mana",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 5
@@ -2779,7 +2779,7 @@
       "id": "terrakid_rage_01",
       "name": "Tinh Thạch Đột Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Terrakid: Gây 102 + 17.7% Công sát thương; tự buff Tăng Thủ 15% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Mặt đất phía dưới · R2/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Terrakid: Gây 102 + 17.7% Công sát thương; tự buff Tăng Thủ 15% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Mặt đất phía dưới · R2/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -2796,7 +2796,7 @@
         "shape": "checker_web",
         "anchor": "bottom_earth",
         "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "focus_gem": "rage",
         "radius": 2,
         "count": 6,
         "bonus_per_gem": 3
@@ -2807,7 +2807,7 @@
       "id": "sapphire_arachne_rage_02",
       "name": "Lam Ngọc Chuyển Nguyên",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Obsidrak: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Mặt đất phía dưới · R2/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Obsidrak: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Tứ Giác Ấn Góc · Mặt đất phía dưới · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2816,9 +2816,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "corner_sigils",
         "anchor": "bottom_earth",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "elemental",
         "radius": 2,
         "count": 9,
@@ -2829,7 +2829,7 @@
       "id": "sapphire_arachne_rage_03",
       "name": "Hắc Thạch Chấn Địa",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Sapphirax: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm Kiếm/Ngũ Hành dày nhất · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sapphirax: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Trảm Chéo Chính · Cụm Kiếm/Ngũ Hành dày nhất · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -2838,10 +2838,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "slash_main",
         "anchor": "richest_attack",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 4
@@ -2851,7 +2851,7 @@
       "id": "boss_sylvarion_rage",
       "name": "Ngọc Sừng Xung Kích",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Sylvarion: Gây 146 + 17.8% Công sát thương; gây Trúng Độc 3.2% trong 2 lượt; Hồi 6.3% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sylvarion: Gây 146 + 17.8% Công sát thương; gây Trúng Độc 3.2% trong 2 lượt; Hồi 6.3% HP tối đa; Tác động bàn cờ [Trảm Chéo Nghịch · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -2865,10 +2865,10 @@
         }
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "slash_anti",
         "anchor": "richest_attack",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 5
@@ -2880,7 +2880,7 @@
       "id": "boss_necrodraxx_rage",
       "name": "Thạch Phá Thiên Kinh",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Necrodraxx: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 10.5% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Necrodraxx: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 10.5% Giáp; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Cánh quân mình · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2889,10 +2889,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "border_vortex",
         "anchor": "caster_flank",
-        "mode": "devour_and_seed",
-        "focus_gem": "sword",
+        "mode": "devour",
+        "focus_gem": "rage",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 5
@@ -2903,7 +2903,7 @@
       "id": "aetherblade_rage_01",
       "name": "Đại Kiếm Xung Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Auronis: Gây 108 + 16.2% Công sát thương; tự buff Tăng Công 14% trong 2 lượt; Xuyên 10.2% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Auronis: Gây 108 + 16.2% Công sát thương; tự buff Tăng Công 14% trong 2 lượt; Xuyên 10.2% Giáp; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -2917,10 +2917,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "hollow_ring",
         "anchor": "richest_attack",
         "mode": "devour_focus",
-        "focus_gem": "sword",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 2
@@ -2955,7 +2955,7 @@
       "id": "aetherblade_rage_03",
       "name": "Vạn Kiếm Quy Tông",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Aetherion: Tạo +135 Khiên và Tăng Công 26% trong 2 lượt; Xuyên 14.4% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Aetherion: Tạo +135 Khiên và Tăng Công 26% trong 2 lượt; Xuyên 14.4% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -2968,10 +2968,10 @@
         }
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "x_slash",
         "anchor": "richest_attack",
-        "mode": "devour",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 6
@@ -2982,7 +2982,7 @@
       "id": "heliolynx_rage_01",
       "name": "Hoàng Kim Phá Trận · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Solpup: Gây 106 + 17% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 16% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Solpup: Gây 106 + 17% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 16% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R1/5 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Mana, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -2998,8 +2998,8 @@
       "board_impact": {
         "shape": "meteor_rain",
         "anchor": "bottom_earth",
-        "mode": "devour_and_seed",
-        "focus_gem": "sword",
+        "mode": "devour",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -3011,7 +3011,7 @@
       "id": "heliolynx_rage_02",
       "name": "Hoàng Kim Phá Trận · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Aurafang: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 11.6% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Aurafang: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 11.6% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3023,7 +3023,7 @@
         "shape": "col_pierce",
         "anchor": "richest_attack",
         "mode": "devour_focus",
-        "focus_gem": "elemental",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 3
@@ -3034,7 +3034,7 @@
       "id": "heliolynx_rage_03",
       "name": "Hoàng Kim Phá Trận · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Heliolynx: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Heliolynx: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3046,7 +3046,7 @@
         "shape": "spiral_coil",
         "anchor": "richest_attack",
         "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 4
@@ -3056,7 +3056,7 @@
       "id": "ignisdaemon_rage_01",
       "name": "Xích Sừng Bạo Viêm · Sơ Kích",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Impkid: Gây 88 + 18% Công + 10/ngọc Ngũ Hành; gây Thiêu Đốt 2% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Tâm bàn cờ · R2/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Impkid: Gây 88 + 18% Công + 10/ngọc Ngũ Hành; gây Thiêu Đốt 2% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Tâm bàn cờ · R2/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -3072,7 +3072,7 @@
       "board_impact": {
         "shape": "checker_web",
         "anchor": "center",
-        "mode": "devour",
+        "mode": "transmute",
         "focus_gem": "elemental",
         "radius": 2,
         "count": 6,
@@ -3084,7 +3084,7 @@
       "id": "ignisdaemon_rage_02",
       "name": "Xích Sừng Bạo Viêm · Liên Phá",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Pyrefiend: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 4.6% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Pyrefiend: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 4.6% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R2/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3095,7 +3095,7 @@
       "board_impact": {
         "shape": "caret_fang",
         "anchor": "enemy_flank",
-        "mode": "siphon_devour",
+        "mode": "devour_and_seed",
         "focus_gem": "rage",
         "radius": 2,
         "count": 7,
@@ -3107,7 +3107,7 @@
       "id": "ignisdaemon_rage_03",
       "name": "Xích Sừng Bạo Viêm · Cực Hạn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Ignisdaemon: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R2/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ignisdaemon: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Quét Ngang Liên Hoàn · Cánh quân địch · R2/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3116,7 +3116,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "row_sweep",
         "anchor": "enemy_flank",
         "mode": "devour",
         "focus_gem": "sword",
@@ -3157,7 +3157,7 @@
       "id": "solvalkyr_rage_02",
       "name": "Quang Hoàn Xuyên Tâm · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Astracloak: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Astracloak: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bộc Phá Kim Cương · Cánh quân mình · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3166,7 +3166,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "caster_flank",
         "mode": "transmute",
         "focus_gem": "mana",
@@ -3179,7 +3179,7 @@
       "id": "solvalkyr_rage_03",
       "name": "Quang Hoàn Xuyên Tâm · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Solvalkyr: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 14.8% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân địch · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Solvalkyr: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 14.8% Giáp; Tác động bàn cờ [Trảm Chéo Chính · Cánh quân địch · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3188,10 +3188,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "x_slash",
+        "shape": "slash_main",
         "anchor": "enemy_flank",
         "mode": "devour_focus",
-        "focus_gem": "sword",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 5
@@ -3230,7 +3230,7 @@
       "id": "selenor_rage_02",
       "name": "Hàn Nguyệt Trảm Ảnh · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Crescelia: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 14.6% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Mặt đất phía dưới · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Crescelia: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 14.6% Giáp; Tác động bàn cờ [Trảm Chéo Nghịch · Mặt đất phía dưới · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3239,10 +3239,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "x_slash",
+        "shape": "slash_anti",
         "anchor": "bottom_earth",
-        "mode": "devour_focus",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 4
@@ -3253,7 +3253,7 @@
       "id": "selenor_rage_03",
       "name": "Hàn Nguyệt Trảm Ảnh · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Selenor: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 6.4% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Vòm trời phía trên · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Selenor: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 6.4% HP tối đa; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Vòm trời phía trên · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3262,7 +3262,7 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "gem_hunt",
         "anchor": "top_sky",
         "mode": "siphon_devour",
         "focus_gem": "rage",
@@ -3276,7 +3276,7 @@
       "id": "sylvanox_rage_01",
       "name": "Ngọc Diệp Xung Kích · Sơ Kích",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Sprouthorn: Gây 88 + 17.3% Công + 10/ngọc Ngũ Hành; gây Trúng Độc 2% trong 2 lượt; Xuyên 14.8% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sprouthorn: Gây 88 + 17.3% Công + 10/ngọc Ngũ Hành; gây Trúng Độc 2% trong 2 lượt; Xuyên 14.8% Giáp; Tác động bàn cờ [Hố Nổ Vuông Tâm · Cánh quân địch · R1/5 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -3290,10 +3290,10 @@
         }
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "enemy_flank",
-        "mode": "devour_and_seed",
-        "focus_gem": "sword",
+        "mode": "devour",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -3305,7 +3305,7 @@
       "id": "sylvanox_rage_02",
       "name": "Ngọc Diệp Xung Kích · Liên Phá",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Verdantus: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Verdantus: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Tứ Giác Ấn Góc · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3314,7 +3314,7 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "corner_sigils",
         "anchor": "richest_gem",
         "mode": "siphon_devour",
         "focus_gem": "elemental",
@@ -3327,7 +3327,7 @@
       "id": "sylvanox_rage_03",
       "name": "Ngọc Diệp Xung Kích · Cực Hạn",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Sylvanox: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Mặt đất phía dưới · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sylvanox: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Chữ V Giáng Hạ · Mặt đất phía dưới · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3336,10 +3336,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "v_chevron",
         "anchor": "bottom_earth",
         "mode": "transmute",
-        "focus_gem": "sword",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 6
@@ -3349,7 +3349,7 @@
       "id": "cryodrake_rage_01",
       "name": "Song Băng Giao Trảm · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Finlet: Gây 102 + 16.1% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 15.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Finlet: Gây 102 + 16.1% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 15.6% Giáp; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Tâm bàn cờ · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -3363,10 +3363,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "border_vortex",
         "anchor": "center",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "devour_and_seed",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -3378,7 +3378,7 @@
       "id": "cryodrake_rage_02",
       "name": "Song Băng Giao Trảm · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Glaciovex: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 10.6% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Glaciovex: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 10.6% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cụm Kiếm/Ngũ Hành dày nhất · R2/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3388,10 +3388,10 @@
       },
       "board_impact": {
         "shape": "cross_plus",
-        "anchor": "enemy_flank",
-        "mode": "siphon_devour",
+        "anchor": "richest_attack",
+        "mode": "devour_focus",
         "focus_gem": "sword",
-        "radius": 1,
+        "radius": 2,
         "count": 6,
         "bonus_per_gem": 3
       },
@@ -3401,7 +3401,7 @@
       "id": "cryodrake_rage_03",
       "name": "Song Băng Giao Trảm · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Cryodrake: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cánh quân mình · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Cryodrake: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cánh quân mình · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3413,7 +3413,7 @@
         "shape": "col_pierce",
         "anchor": "caster_flank",
         "mode": "siphon_devour",
-        "focus_gem": "sword",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 4
@@ -3424,7 +3424,7 @@
       "id": "floracrown_rage_01",
       "name": "Hương Thảo Toàn Nộ · Sơ Kích",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Velvetin: Gây 106 + 17.6% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân địch · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Velvetin: Gây 106 + 17.6% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R2/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -3439,10 +3439,10 @@
       },
       "board_impact": {
         "shape": "starburst8",
-        "anchor": "enemy_flank",
-        "mode": "devour_and_seed",
-        "focus_gem": "sword",
-        "radius": 1,
+        "anchor": "richest_attack",
+        "mode": "transmute",
+        "focus_gem": "mana",
+        "radius": 2,
         "count": 5,
         "bonus_per_gem": 2
       },
@@ -3475,7 +3475,7 @@
       "id": "floracrown_rage_03",
       "name": "Hương Thảo Toàn Nộ · Cực Hạn",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Floracrown: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Tâm bàn cờ · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Floracrown: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Bộc Phá Kim Cương · Tâm bàn cờ · R1/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3484,9 +3484,9 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "center",
-        "mode": "transmute",
+        "mode": "devour_and_seed",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 9,
@@ -3521,7 +3521,7 @@
       "id": "albatide_rage_02",
       "name": "Bạch Dực Cuồng Triều · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Crestwind: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cánh quân mình · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Crestwind: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Cánh quân mình · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3530,9 +3530,9 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "border_vortex",
         "anchor": "caster_flank",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "mana",
         "radius": 1,
         "count": 6,
@@ -3543,7 +3543,7 @@
       "id": "albatide_rage_03",
       "name": "Bạch Dực Cuồng Triều · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Albatide: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Albatide: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3552,9 +3552,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "hollow_ring",
         "anchor": "top_sky",
-        "mode": "siphon_devour",
+        "mode": "devour_and_seed",
         "focus_gem": "mana",
         "radius": 1,
         "count": 7,
@@ -3565,7 +3565,7 @@
       "id": "solarcrescent_rage_01",
       "name": "Viêm Liềm Trăng Vàng · Sơ Kích",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Pyrelune: Gây 102 + 15.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 10.9% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Pyrelune: Gây 102 + 15.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 10.9% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -3582,7 +3582,7 @@
         "shape": "x_slash",
         "anchor": "richest_attack",
         "mode": "devour",
-        "focus_gem": "elemental",
+        "focus_gem": "sword",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 3
@@ -3594,7 +3594,7 @@
       "id": "solarcrescent_rage_02",
       "name": "Viêm Liềm Trăng Vàng · Liên Phá",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Embersickle: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 10.7% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Tâm bàn cờ · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Embersickle: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 10.7% Giáp; Tác động bàn cờ [Trảm Chéo Chính · Tâm bàn cờ · R2/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3603,10 +3603,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "x_slash",
+        "shape": "slash_main",
         "anchor": "center",
-        "mode": "devour",
-        "focus_gem": "sword",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 3
@@ -3617,7 +3617,7 @@
       "id": "solarcrescent_rage_03",
       "name": "Viêm Liềm Trăng Vàng · Cực Hạn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Solarcrescent: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 16.5% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cụm Kiếm/Ngũ Hành dày nhất · R2/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Solarcrescent: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 16.5% Giáp; Tác động bàn cờ [Trảm Chéo Nghịch · Cụm Kiếm/Ngũ Hành dày nhất · R2/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3626,10 +3626,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "x_slash",
+        "shape": "slash_anti",
         "anchor": "richest_attack",
-        "mode": "devour_focus",
-        "focus_gem": "sword",
+        "mode": "devour",
+        "focus_gem": "elemental",
         "radius": 2,
         "count": 10,
         "bonus_per_gem": 6
@@ -3640,7 +3640,7 @@
       "id": "aetherwolf_rage_01",
       "name": "Bạch Lang Thủy Kích · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Wispkit: Gây 106 + 15% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Wispkit: Gây 106 + 15% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân mình · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -3654,10 +3654,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "checker_web",
         "anchor": "caster_flank",
         "mode": "siphon_devour",
-        "focus_gem": "mana",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 2
@@ -3668,7 +3668,7 @@
       "id": "aetherwolf_rage_02",
       "name": "Bạch Lang Thủy Kích · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Azurfang: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 16.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm ngọc mục tiêu dày nhất · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Azurfang: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 16.4% Giáp; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm ngọc mục tiêu dày nhất · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -3677,10 +3677,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "caret_fang",
         "anchor": "richest_gem",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "devour_focus",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 8,
         "bonus_per_gem": 5
@@ -3691,7 +3691,7 @@
       "id": "aetherwolf_rage_03",
       "name": "Bạch Lang Thủy Kích · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Aetherwolf: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Vòm trời phía trên · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Aetherwolf: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Vòm trời phía trên · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3700,10 +3700,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "gem_hunt",
         "anchor": "top_sky",
-        "mode": "siphon_devour",
-        "focus_gem": "mana",
+        "mode": "transmute",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 5
@@ -3713,7 +3713,7 @@
       "id": "astralhare_rage_01",
       "name": "Lưu Tinh Hỏa Vũ · Sơ Kích",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Moony: Gây 88 + 16.3% Công + 10/ngọc Ngũ Hành; gây Thiêu Đốt 2% trong 2 lượt; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R2/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Moony: Gây 88 + 16.3% Công + 10/ngọc Ngũ Hành; gây Thiêu Đốt 2% trong 2 lượt; Tác động bàn cờ [Hố Nổ Vuông Tâm · Mặt đất phía dưới · R2/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -3727,10 +3727,10 @@
         }
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "bottom_earth",
-        "mode": "transmute",
-        "focus_gem": "mana",
+        "mode": "devour_and_seed",
+        "focus_gem": "rage",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 3
@@ -3741,7 +3741,7 @@
       "id": "astralhare_rage_02",
       "name": "Lưu Tinh Hỏa Vũ · Liên Phá",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Lunahop: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Mana, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Lunahop: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Chữ V Giáng Hạ · Cụm Kiếm/Ngũ Hành dày nhất · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3750,7 +3750,7 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "v_chevron",
         "anchor": "richest_attack",
         "mode": "devour",
         "focus_gem": "mana",
@@ -3763,7 +3763,7 @@
       "id": "astralhare_rage_03",
       "name": "Lưu Tinh Hỏa Vũ · Cực Hạn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Astralhare: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân địch · R2/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Astralhare: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Tứ Giác Ấn Góc · Cánh quân địch · R2/10 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3772,10 +3772,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "corner_sigils",
         "anchor": "enemy_flank",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
+        "mode": "transmute",
+        "focus_gem": "mana",
         "radius": 2,
         "count": 10,
         "bonus_per_gem": 5
@@ -3785,7 +3785,7 @@
       "id": "novastriker_rage_01",
       "name": "Lam Quang Bộc Phát · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Vexlet: Gây 102 + 18.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Mưa Thiên Thạch · Vòm trời phía trên · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Vexlet: Gây 102 + 18.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Quét Ngang Liên Hoàn · Vòm trời phía trên · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -3799,10 +3799,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "row_sweep",
         "anchor": "top_sky",
-        "mode": "transmute",
-        "focus_gem": "mana",
+        "mode": "devour_and_seed",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -3813,7 +3813,7 @@
       "id": "novastriker_rage_02",
       "name": "Lam Quang Bộc Phát · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Starcrest: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Starcrest: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3824,7 +3824,7 @@
       "board_impact": {
         "shape": "meteor_rain",
         "anchor": "richest_gem",
-        "mode": "devour_focus",
+        "mode": "transmute",
         "focus_gem": "shield",
         "radius": 1,
         "count": 6,
@@ -3835,7 +3835,7 @@
       "id": "novastriker_rage_03",
       "name": "Lam Quang Bộc Phát · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Novastriker: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Novastriker: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3844,9 +3844,9 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "starburst8",
         "anchor": "richest_attack",
-        "mode": "transmute",
+        "mode": "devour_and_seed",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 9,
@@ -3857,7 +3857,7 @@
       "id": "tempestlynx_rage_01",
       "name": "Tử Lam Đột Kích · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Mistpaw: Gây 106 + 16.7% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Mistpaw: Gây 106 + 16.7% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/5 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -3873,8 +3873,8 @@
       "board_impact": {
         "shape": "spiral_coil",
         "anchor": "top_sky",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -3885,7 +3885,7 @@
       "id": "tempestlynx_rage_02",
       "name": "Tử Lam Đột Kích · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Dusklunge: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Dusklunge: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3894,10 +3894,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "border_vortex",
         "anchor": "richest_gem",
         "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 3
@@ -3907,7 +3907,7 @@
       "id": "tempestlynx_rage_03",
       "name": "Tử Lam Đột Kích · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Tempestlynx: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Mặt đất phía dưới · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Tempestlynx: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Tâm bàn cờ · R2/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3917,10 +3917,10 @@
       },
       "board_impact": {
         "shape": "cross_plus",
-        "anchor": "bottom_earth",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
-        "radius": 1,
+        "anchor": "center",
+        "mode": "devour_focus",
+        "focus_gem": "shield",
+        "radius": 2,
         "count": 9,
         "bonus_per_gem": 4
       }
@@ -3929,7 +3929,7 @@
       "id": "seraphine_rage_01",
       "name": "Quang Vũ Chấn Nhiếp · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Pipwing: Gây 88 + 14.2% Công + 10/ngọc Ngũ Hành; Xuyên 11.2% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R1/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Pipwing: Gây 88 + 14.2% Công + 10/ngọc Ngũ Hành; Xuyên 11.2% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R1/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Nộ, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -3942,7 +3942,7 @@
         "shape": "x_slash",
         "anchor": "caster_flank",
         "mode": "devour_focus",
-        "focus_gem": "elemental",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 2
@@ -3977,7 +3977,7 @@
       "id": "seraphine_rage_03",
       "name": "Quang Vũ Chấn Nhiếp · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Seraphine: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Seraphine: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bộc Phá Kim Cương · Cánh quân mình · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -3986,10 +3986,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "caster_flank",
         "mode": "transmute",
-        "focus_gem": "elemental",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 6
@@ -3999,7 +3999,7 @@
       "id": "draconis_rage_01",
       "name": "Kim Long Hô Hấp · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Goldling: Gây 102 + 15.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 15.4% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R1/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Goldling: Gây 102 + 15.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 15.4% Giáp; Tác động bàn cờ [Trảm Chéo Chính · Cánh quân mình · R1/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -4013,10 +4013,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "x_slash",
+        "shape": "slash_main",
         "anchor": "caster_flank",
-        "mode": "devour_focus",
-        "focus_gem": "sword",
+        "mode": "devour",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 2
@@ -4028,7 +4028,7 @@
       "id": "draconis_rage_02",
       "name": "Kim Long Hô Hấp · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Aureldrake: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 16.4% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm ngọc mục tiêu dày nhất · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Aureldrake: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 16.4% Giáp; Tác động bàn cờ [Hố Nổ Vuông Tâm · Cụm ngọc mục tiêu dày nhất · R1/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4037,9 +4037,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "richest_gem",
-        "mode": "siphon_devour",
+        "mode": "devour",
         "focus_gem": "rage",
         "radius": 1,
         "count": 8,
@@ -4051,7 +4051,7 @@
       "id": "draconis_rage_03",
       "name": "Kim Long Hô Hấp · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Draconis: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Draconis: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15% Giáp; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4060,11 +4060,11 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
-        "anchor": "bottom_earth",
-        "mode": "devour",
-        "focus_gem": "sword",
-        "radius": 2,
+        "shape": "hollow_ring",
+        "anchor": "richest_gem",
+        "mode": "devour_and_seed",
+        "focus_gem": "rage",
+        "radius": 1,
         "count": 9,
         "bonus_per_gem": 4
       },
@@ -4074,7 +4074,7 @@
       "id": "celestblade_rage_01",
       "name": "Ngân Kiếm Trừ Tà · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Silvia: Gây 106 + 18.3% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 14.8% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Silvia: Gây 106 + 18.3% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 14.8% Giáp; Tác động bàn cờ [Trảm Chéo Nghịch · Cánh quân địch · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -4088,7 +4088,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "slash_anti",
         "anchor": "enemy_flank",
         "mode": "devour_focus",
         "focus_gem": "elemental",
@@ -4103,7 +4103,7 @@
       "id": "celestblade_rage_02",
       "name": "Ngân Kiếm Trừ Tà · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Argentia: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Vòm trời phía trên · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Argentia: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Tứ Giác Ấn Góc · Vòm trời phía trên · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4112,7 +4112,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "corner_sigils",
         "anchor": "top_sky",
         "mode": "siphon_devour",
         "focus_gem": "shield",
@@ -4125,7 +4125,7 @@
       "id": "celestblade_rage_03",
       "name": "Ngân Kiếm Trừ Tà · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Celestblade: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 14.8% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R1/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Mana, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Celestblade: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 14.8% Giáp; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4134,10 +4134,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "caret_fang",
         "anchor": "enemy_flank",
-        "mode": "devour_and_seed",
-        "focus_gem": "mana",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 6
@@ -4148,7 +4148,7 @@
       "id": "kurokaiser_rage_01",
       "name": "Song Đao Xích Thiết · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Kurobot: Gây 88 + 17.9% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kurobot: Gây 88 + 17.9% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Vòm trời phía trên · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -4158,7 +4158,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "gem_hunt",
         "anchor": "top_sky",
         "mode": "siphon_devour",
         "focus_gem": "shield",
@@ -4172,7 +4172,7 @@
       "id": "kurokaiser_rage_02",
       "name": "Song Đao Xích Thiết · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Crimedge: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 13.4% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Nộ, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Crimedge: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 13.4% Giáp; Tác động bàn cờ [Chữ V Giáng Hạ · Cánh quân địch · R1/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4181,10 +4181,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "cross_plus",
+        "shape": "v_chevron",
         "anchor": "enemy_flank",
-        "mode": "transmute",
-        "focus_gem": "rage",
+        "mode": "devour",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 4
@@ -4195,7 +4195,7 @@
       "id": "kurokaiser_rage_03",
       "name": "Song Đao Xích Thiết · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Kurokaiser: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Vòng Tròn Rỗng · Tâm bàn cờ · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kurokaiser: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Tâm bàn cờ · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4204,10 +4204,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "checker_web",
         "anchor": "center",
         "mode": "siphon_devour",
-        "focus_gem": "shield",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 4
@@ -4217,7 +4217,7 @@
       "id": "halberdion_rage_01",
       "name": "Tử Ngọc Xuyên Giáp · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Tealpup: Gây 102 + 16.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Tealpup: Gây 102 + 16.4% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Quét Ngang Liên Hoàn · Cánh quân mình · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -4231,10 +4231,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "row_sweep",
         "anchor": "caster_flank",
         "mode": "transmute",
-        "focus_gem": "sword",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -4245,7 +4245,7 @@
       "id": "halberdion_rage_02",
       "name": "Tử Ngọc Xuyên Giáp · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Lancehound: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Xuyên Cột Chấn Động · Vòm trời phía trên · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Lancehound: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Xuyên Cột Chấn Động · Vòm trời phía trên · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4256,7 +4256,7 @@
       "board_impact": {
         "shape": "col_pierce",
         "anchor": "top_sky",
-        "mode": "siphon_devour",
+        "mode": "devour_and_seed",
         "focus_gem": "shield",
         "radius": 1,
         "count": 6,
@@ -4267,7 +4267,7 @@
       "id": "halberdion_rage_03",
       "name": "Tử Ngọc Xuyên Giáp · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Halberdion: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R1/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Halberdion: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân mình · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4278,8 +4278,8 @@
       "board_impact": {
         "shape": "hollow_ring",
         "anchor": "caster_flank",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 6
@@ -4289,7 +4289,7 @@
       "id": "corvobsidian_rage_01",
       "name": "Hắc Diện Phi Vũ · Sơ Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Cinderbeak: Gây 106 + 17.8% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 4.8% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm ngọc mục tiêu dày nhất · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Cinderbeak: Gây 106 + 17.8% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 4.8% HP tối đa; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Cụm ngọc mục tiêu dày nhất · R2/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -4303,10 +4303,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "border_vortex",
         "anchor": "richest_gem",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "transmute",
+        "focus_gem": "mana",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 3
@@ -4318,7 +4318,7 @@
       "id": "corvobsidian_rage_02",
       "name": "Hắc Diện Phi Vũ · Liên Phá",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Ashwing: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.2% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ashwing: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.2% HP tối đa; Tác động bàn cờ [Chữ V Giáng Hạ · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4327,10 +4327,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "v_chevron",
         "anchor": "richest_attack",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "rage",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 4
@@ -4341,7 +4341,7 @@
       "id": "corvobsidian_rage_03",
       "name": "Hắc Diện Phi Vũ · Cực Hạn",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Corvobsidian: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 4.6% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Corvobsidian: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 4.6% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4353,7 +4353,7 @@
         "shape": "caret_fang",
         "anchor": "enemy_flank",
         "mode": "devour",
-        "focus_gem": "sword",
+        "focus_gem": "rage",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 5
@@ -4364,7 +4364,7 @@
       "id": "dreadspire_rage_01",
       "name": "Trùng Gai Địa Chấn · Sơ Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Nyxclaw: Gây 88 + 16.1% Công + 10/ngọc Ngũ Hành; Xuyên 12.1% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Tâm bàn cờ · R2/5 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Nyxclaw: Gây 88 + 16.1% Công + 10/ngọc Ngũ Hành; Xuyên 12.1% Giáp; Tác động bàn cờ [Quét Ngang Liên Hoàn · Tâm bàn cờ · R2/5 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -4374,7 +4374,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "row_sweep",
         "anchor": "center",
         "mode": "devour_focus",
         "focus_gem": "sword",
@@ -4389,7 +4389,7 @@
       "id": "dreadspire_rage_02",
       "name": "Trùng Gai Địa Chấn · Liên Phá",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Cobaltrex: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.5% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R2/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Cobaltrex: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.5% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4400,8 +4400,8 @@
       "board_impact": {
         "shape": "meteor_rain",
         "anchor": "enemy_flank",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
+        "mode": "devour",
+        "focus_gem": "elemental",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 3
@@ -4412,7 +4412,7 @@
       "id": "dreadspire_rage_03",
       "name": "Trùng Gai Địa Chấn · Cực Hạn",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Dreadspire: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 14.5% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Vòm trời phía trên · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Dreadspire: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 14.5% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Vòm trời phía trên · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4421,9 +4421,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "starburst8",
         "anchor": "top_sky",
-        "mode": "devour",
+        "mode": "devour_and_seed",
         "focus_gem": "rage",
         "radius": 2,
         "count": 8,
@@ -4435,7 +4435,7 @@
       "id": "ignisera_rage_01",
       "name": "Bạch Viêm Phi Lụa · Sơ Kích",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Flicker: Gây 102 + 16.5% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân mình · R2/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Flicker: Gây 102 + 16.5% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân mình · R2/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Mana, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -4452,7 +4452,7 @@
         "shape": "cross_plus",
         "anchor": "caster_flank",
         "mode": "devour",
-        "focus_gem": "sword",
+        "focus_gem": "mana",
         "radius": 2,
         "count": 6,
         "bonus_per_gem": 3
@@ -4463,7 +4463,7 @@
       "id": "ignisera_rage_02",
       "name": "Bạch Viêm Phi Lụa · Liên Phá",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Pyrabelle: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Tâm bàn cờ · R2/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Pyrabelle: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bộc Phá Kim Cương · Tâm bàn cờ · R2/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4472,7 +4472,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "center",
         "mode": "transmute",
         "focus_gem": "mana",
@@ -4485,7 +4485,7 @@
       "id": "ignisera_rage_03",
       "name": "Bạch Viêm Phi Lụa · Cực Hạn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Ignisera: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Cánh quân địch · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ignisera: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4494,10 +4494,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "cross_plus",
-        "anchor": "enemy_flank",
-        "mode": "devour_and_seed",
-        "focus_gem": "shield",
+        "shape": "x_slash",
+        "anchor": "caster_flank",
+        "mode": "devour",
+        "focus_gem": "sword",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 4
@@ -4507,7 +4507,7 @@
       "id": "novawarden_rage_01",
       "name": "Hiệp Sĩ Tinh Quang · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Starpip: Gây 106 + 18.3% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Starpip: Gây 106 + 18.3% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Hố Nổ Vuông Tâm · Tâm bàn cờ · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -4521,10 +4521,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "center",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 2
@@ -4535,7 +4535,7 @@
       "id": "novawarden_rage_02",
       "name": "Hiệp Sĩ Tinh Quang · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Astraknight: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Astraknight: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân địch · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4544,7 +4544,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "checker_web",
         "anchor": "enemy_flank",
         "mode": "siphon_devour",
         "focus_gem": "shield",
@@ -4557,7 +4557,7 @@
       "id": "novawarden_rage_03",
       "name": "Hiệp Sĩ Tinh Quang · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Novawarden: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Novawarden: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Trảm Chéo Chính · Cánh quân mình · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4566,9 +4566,9 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "slash_main",
         "anchor": "caster_flank",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "shield",
         "radius": 1,
         "count": 9,
@@ -4579,7 +4579,7 @@
       "id": "terragard_rage_01",
       "name": "Cự Thạch Nện Đất · Sơ Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Pebblet: Gây 88 + 14.2% Công + 10/ngọc Ngũ Hành; Xuyên 10.7% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Pebblet: Gây 88 + 14.2% Công + 10/ngọc Ngũ Hành; Xuyên 10.7% Giáp; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Tâm bàn cờ · R2/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -4589,9 +4589,9 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "spiral_coil",
         "anchor": "center",
-        "mode": "devour",
+        "mode": "devour_and_seed",
         "focus_gem": "rage",
         "radius": 2,
         "count": 7,
@@ -4604,7 +4604,7 @@
       "id": "terragard_rage_02",
       "name": "Cự Thạch Nện Đất · Liên Phá",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Jadegolem: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 6.4% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Jadegolem: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 6.4% HP tối đa; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Cánh quân địch · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4613,11 +4613,11 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "hollow_ring",
-        "anchor": "top_sky",
-        "mode": "transmute",
-        "focus_gem": "sword",
-        "radius": 2,
+        "shape": "gem_hunt",
+        "anchor": "enemy_flank",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
+        "radius": 1,
         "count": 9,
         "bonus_per_gem": 4
       },
@@ -4627,7 +4627,7 @@
       "id": "terragard_rage_03",
       "name": "Cự Thạch Nện Đất · Cực Hạn",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Terragard: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.9% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Terragard: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.9% HP tối đa; Tác động bàn cờ [Tứ Giác Ấn Góc · Cụm Kiếm/Ngũ Hành dày nhất · R2/8 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4636,10 +4636,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "corner_sigils",
         "anchor": "richest_attack",
-        "mode": "devour_and_seed",
-        "focus_gem": "shield",
+        "mode": "transmute",
+        "focus_gem": "sword",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 5
@@ -4650,7 +4650,7 @@
       "id": "cryosaphira_rage_01",
       "name": "Hàn Băng Kết Giới · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Glacia: Gây 102 + 14.5% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân địch · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Glacia: Gây 102 + 14.5% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Trảm Chéo Nghịch · Cánh quân địch · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -4664,9 +4664,9 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "slash_anti",
         "anchor": "enemy_flank",
-        "mode": "siphon_devour",
+        "mode": "devour_and_seed",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 7,
@@ -4678,7 +4678,7 @@
       "id": "cryosaphira_rage_02",
       "name": "Hàn Băng Kết Giới · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Frostia: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân địch · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Frostia: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân địch · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4689,7 +4689,7 @@
       "board_impact": {
         "shape": "checker_web",
         "anchor": "enemy_flank",
-        "mode": "siphon_devour",
+        "mode": "devour_focus",
         "focus_gem": "mana",
         "radius": 1,
         "count": 6,
@@ -4722,7 +4722,7 @@
       "id": "umbrahorn_rage_01",
       "name": "Huyền Lụa Trói Hồn · Sơ Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Amethys: Gây 106 + 16.7% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 16.7% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R2/5 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Amethys: Gây 106 + 16.7% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 16.7% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Mặt đất phía dưới · R2/5 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -4738,8 +4738,8 @@
       "board_impact": {
         "shape": "meteor_rain",
         "anchor": "bottom_earth",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
+        "mode": "devour",
+        "focus_gem": "elemental",
         "radius": 2,
         "count": 5,
         "bonus_per_gem": 3
@@ -4751,7 +4751,7 @@
       "id": "umbrahorn_rage_02",
       "name": "Huyền Lụa Trói Hồn · Liên Phá",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Chainwisp: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm ngọc mục tiêu dày nhất · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Chainwisp: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm ngọc mục tiêu dày nhất · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4760,10 +4760,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "spiral_coil",
         "anchor": "richest_gem",
         "mode": "transmute",
-        "focus_gem": "sword",
+        "focus_gem": "elemental",
         "radius": 2,
         "count": 9,
         "bonus_per_gem": 3
@@ -4773,7 +4773,7 @@
       "id": "umbrahorn_rage_03",
       "name": "Huyền Lụa Trói Hồn · Cực Hạn",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Umbrahorn: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 15.5% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân địch · R2/8 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Umbrahorn: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 15.5% Giáp; Tác động bàn cờ [Hố Nổ Vuông Tâm · Cánh quân địch · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4782,10 +4782,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "enemy_flank",
-        "mode": "transmute",
-        "focus_gem": "mana",
+        "mode": "devour_and_seed",
+        "focus_gem": "rage",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 6
@@ -4796,7 +4796,7 @@
       "id": "glaciatitan_rage_01",
       "name": "Tuyết Sơn Bạo Kích · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Yetikid: Gây 88 + 14.2% Công + 10/ngọc Ngũ Hành; Hồi 5.7% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Yetikid: Gây 88 + 14.2% Công + 10/ngọc Ngũ Hành; Hồi 5.7% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -4808,7 +4808,7 @@
       "board_impact": {
         "shape": "hollow_ring",
         "anchor": "top_sky",
-        "mode": "devour_and_seed",
+        "mode": "devour_focus",
         "focus_gem": "shield",
         "radius": 1,
         "count": 7,
@@ -4821,7 +4821,7 @@
       "id": "glaciatitan_rage_02",
       "name": "Tuyết Sơn Bạo Kích · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Frostbrute: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 7.1% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Frostbrute: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 7.1% HP tối đa; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Vòm trời phía trên · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4830,7 +4830,7 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "border_vortex",
         "anchor": "top_sky",
         "mode": "siphon_devour",
         "focus_gem": "mana",
@@ -4844,7 +4844,7 @@
       "id": "glaciatitan_rage_03",
       "name": "Tuyết Sơn Bạo Kích · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Glaciatitan: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 6.2% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Glaciatitan: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 6.2% HP tối đa; Tác động bàn cờ [Chữ V Giáng Hạ · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4853,7 +4853,7 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "v_chevron",
         "anchor": "richest_gem",
         "mode": "transmute",
         "focus_gem": "sword",
@@ -4867,7 +4867,7 @@
       "id": "monocrown_rage_01",
       "name": "Song Nhĩ Lụa Ảnh · Sơ Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Noirbun: Gây 102 + 18.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Vòng Tròn Rỗng · Mặt đất phía dưới · R2/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Noirbun: Gây 102 + 18.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Trảm Chéo Chính · Mặt đất phía dưới · R2/5 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -4881,9 +4881,9 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "slash_main",
         "anchor": "bottom_earth",
-        "mode": "siphon_devour",
+        "mode": "devour_focus",
         "focus_gem": "shield",
         "radius": 2,
         "count": 5,
@@ -4895,7 +4895,7 @@
       "id": "monocrown_rage_02",
       "name": "Song Nhĩ Lụa Ảnh · Liên Phá",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Ribbonyx: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Hồi 6% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân địch · R2/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ribbonyx: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Hồi 6% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4905,10 +4905,10 @@
       },
       "board_impact": {
         "shape": "caret_fang",
-        "anchor": "enemy_flank",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
-        "radius": 2,
+        "anchor": "richest_attack",
+        "mode": "devour",
+        "focus_gem": "rage",
+        "radius": 1,
         "count": 9,
         "bonus_per_gem": 3
       },
@@ -4918,7 +4918,7 @@
       "id": "monocrown_rage_03",
       "name": "Song Nhĩ Lụa Ảnh · Cực Hạn",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Monocrown: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Vòng Tròn Rỗng · Tâm bàn cờ · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Monocrown: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Tâm bàn cờ · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -4927,7 +4927,7 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "cross_plus",
         "anchor": "center",
         "mode": "siphon_devour",
         "focus_gem": "elemental",
@@ -4940,7 +4940,7 @@
       "id": "aurumguard_rage_01",
       "name": "Hoàng Kim Đột Phá · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Spearkid: Gây 106 + 14.9% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 10.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Mặt đất phía dưới · R1/5 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Spearkid: Gây 106 + 14.9% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Xuyên 10.4% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Tâm bàn cờ · R2/5 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -4955,10 +4955,10 @@
       },
       "board_impact": {
         "shape": "col_pierce",
-        "anchor": "bottom_earth",
-        "mode": "devour",
+        "anchor": "center",
+        "mode": "devour_focus",
         "focus_gem": "sword",
-        "radius": 1,
+        "radius": 2,
         "count": 5,
         "bonus_per_gem": 2
       },
@@ -4969,7 +4969,7 @@
       "id": "aurumguard_rage_02",
       "name": "Hoàng Kim Đột Phá · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Gildlance: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 16.2% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cánh quân địch · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Gildlance: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 16.2% Giáp; Tác động bàn cờ [Quét Ngang Liên Hoàn · Cánh quân địch · R1/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -4978,9 +4978,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "row_sweep",
         "anchor": "enemy_flank",
-        "mode": "devour_focus",
+        "mode": "devour_and_seed",
         "focus_gem": "sword",
         "radius": 1,
         "count": 8,
@@ -4992,7 +4992,7 @@
       "id": "aurumguard_rage_03",
       "name": "Hoàng Kim Đột Phá · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Aurumguard: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 15.4% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R1/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Aurumguard: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 15.4% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân mình · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5003,8 +5003,8 @@
       "board_impact": {
         "shape": "x_slash",
         "anchor": "caster_flank",
-        "mode": "devour",
-        "focus_gem": "sword",
+        "mode": "devour_focus",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 6
@@ -5015,7 +5015,7 @@
       "id": "ryugetsu_rage_01",
       "name": "Xích Phi Quyền Phong · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Jadokid: Gây 88 + 15.4% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Vòng Tròn Rỗng · Mặt đất phía dưới · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Jadokid: Gây 88 + 15.4% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Trảm Chéo Nghịch · Mặt đất phía dưới · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Nộ, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5025,10 +5025,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "slash_anti",
         "anchor": "bottom_earth",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "transmute",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 2
@@ -5039,7 +5039,7 @@
       "id": "ryugetsu_rage_02",
       "name": "Xích Phi Quyền Phong · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Kenseki: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 4.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kenseki: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 4.8% HP tối đa; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Cụm ngọc mục tiêu dày nhất · R1/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5048,9 +5048,9 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "gem_hunt",
         "anchor": "richest_gem",
-        "mode": "siphon_devour",
+        "mode": "devour",
         "focus_gem": "rage",
         "radius": 1,
         "count": 6,
@@ -5062,7 +5062,7 @@
       "id": "ryugetsu_rage_03",
       "name": "Xích Phi Quyền Phong · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Ryugetsu: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân địch · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ryugetsu: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bộc Phá Kim Cương · Cánh quân địch · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5071,10 +5071,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "diamond_burst",
         "anchor": "enemy_flank",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 4
@@ -5084,7 +5084,7 @@
       "id": "astralpegasus_rage_01",
       "name": "Bạch Dực Xuyên Vân · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Pegakid: Gây 102 + 16.7% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cánh quân mình · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Pegakid: Gây 102 + 16.7% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Tứ Giác Ấn Góc · Cánh quân mình · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5098,10 +5098,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "corner_sigils",
         "anchor": "caster_flank",
-        "mode": "devour_and_seed",
-        "focus_gem": "sword",
+        "mode": "transmute",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -5112,7 +5112,7 @@
       "id": "astralpegasus_rage_02",
       "name": "Bạch Dực Xuyên Vân · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Galecorn: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Galecorn: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5123,7 +5123,7 @@
       "board_impact": {
         "shape": "spiral_coil",
         "anchor": "top_sky",
-        "mode": "transmute",
+        "mode": "devour_and_seed",
         "focus_gem": "elemental",
         "radius": 1,
         "count": 6,
@@ -5156,7 +5156,7 @@
       "id": "monolithox_rage_01",
       "name": "Nham Thạch Chấn Địa · Sơ Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Boulderkid: Gây 106 + 18.4% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 6.4% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R2/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Boulderkid: Gây 106 + 18.4% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 6.4% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5172,8 +5172,8 @@
       "board_impact": {
         "shape": "hollow_ring",
         "anchor": "top_sky",
-        "mode": "devour_focus",
-        "focus_gem": "mana",
+        "mode": "siphon_devour",
+        "focus_gem": "shield",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 3
@@ -5185,7 +5185,7 @@
       "id": "monolithox_rage_02",
       "name": "Nham Thạch Chấn Địa · Liên Phá",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Cragpaw: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 5% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Cragpaw: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 5% HP tối đa; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Vòm trời phía trên · R2/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5194,10 +5194,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "border_vortex",
         "anchor": "top_sky",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "devour_and_seed",
+        "focus_gem": "sword",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 4
@@ -5208,7 +5208,7 @@
       "id": "monolithox_rage_03",
       "name": "Nham Thạch Chấn Địa · Cực Hạn",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Monolithox: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 14.7% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cánh quân mình · R2/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Monolithox: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Xuyên 14.7% Giáp; Tác động bàn cờ [Hố Nổ Vuông Tâm · Cánh quân mình · R2/8 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5217,10 +5217,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "caster_flank",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
+        "mode": "devour",
+        "focus_gem": "elemental",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 5
@@ -5231,7 +5231,7 @@
       "id": "sovereigna_rage_01",
       "name": "Sóng Kim Liên Trảm · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Chibiknight: Gây 88 + 17.8% Công + 10/ngọc Ngũ Hành; Xuyên 13.8% Giáp; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Chibiknight: Gây 88 + 17.8% Công + 10/ngọc Ngũ Hành; Xuyên 13.8% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Vòm trời phía trên · R1/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -5241,7 +5241,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "x_slash",
         "anchor": "top_sky",
         "mode": "devour_focus",
         "focus_gem": "sword",
@@ -5256,7 +5256,7 @@
       "id": "sovereigna_rage_02",
       "name": "Sóng Kim Liên Trảm · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Ribbonpaladin: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ribbonpaladin: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Tứ Giác Ấn Góc · Vòm trời phía trên · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5265,10 +5265,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "corner_sigils",
         "anchor": "top_sky",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 8,
         "bonus_per_gem": 5
@@ -5278,7 +5278,7 @@
       "id": "sovereigna_rage_03",
       "name": "Sóng Kim Liên Trảm · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Sovereigna: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 13.4% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cánh quân địch · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sovereigna: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 13.4% Giáp; Tác động bàn cờ [Trảm Chéo Chính · Cánh quân địch · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5287,10 +5287,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "x_slash",
+        "shape": "slash_main",
         "anchor": "enemy_flank",
-        "mode": "siphon_devour",
-        "focus_gem": "shield",
+        "mode": "devour_focus",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 4
@@ -5301,7 +5301,7 @@
       "id": "homurao_rage_01",
       "name": "Bạch Bờm Xích Trảo · Sơ Kích",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Blazekit: Gây 102 + 15.7% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Hồi 5.7% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Vòm trời phía trên · R2/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Blazekit: Gây 102 + 15.7% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Hồi 5.7% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Vòm trời phía trên · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -5317,7 +5317,7 @@
       "board_impact": {
         "shape": "caret_fang",
         "anchor": "top_sky",
-        "mode": "siphon_devour",
+        "mode": "devour",
         "focus_gem": "elemental",
         "radius": 2,
         "count": 7,
@@ -5352,7 +5352,7 @@
       "id": "homurao_rage_03",
       "name": "Bạch Bờm Xích Trảo · Cực Hạn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Homurao: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 4.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm ngọc mục tiêu dày nhất · R2/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Homurao: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 4.8% HP tối đa; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Cụm ngọc mục tiêu dày nhất · R2/10 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5361,10 +5361,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "gem_hunt",
         "anchor": "richest_gem",
-        "mode": "devour",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "rage",
         "radius": 2,
         "count": 10,
         "bonus_per_gem": 6
@@ -5375,7 +5375,7 @@
       "id": "tempusarcan_rage_01",
       "name": "Pha Lê Ma Bài · Sơ Kích",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Ticklet: Gây 106 + 14.6% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 4.1% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm ngọc mục tiêu dày nhất · R2/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Ticklet: Gây 106 + 14.6% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 4.1% HP tối đa; Tác động bàn cờ [Chữ V Giáng Hạ · Cụm ngọc mục tiêu dày nhất · R2/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5389,7 +5389,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "v_chevron",
         "anchor": "richest_gem",
         "mode": "siphon_devour",
         "focus_gem": "shield",
@@ -5404,7 +5404,7 @@
       "id": "tempusarcan_rage_02",
       "name": "Pha Lê Ma Bài · Liên Phá",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Chronojest: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm Kiếm/Ngũ Hành dày nhất · R2/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Chronojest: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm Kiếm/Ngũ Hành dày nhất · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5415,8 +5415,8 @@
       "board_impact": {
         "shape": "checker_web",
         "anchor": "richest_attack",
-        "mode": "devour_and_seed",
-        "focus_gem": "shield",
+        "mode": "transmute",
+        "focus_gem": "sword",
         "radius": 2,
         "count": 9,
         "bonus_per_gem": 3
@@ -5426,7 +5426,7 @@
       "id": "tempusarcan_rage_03",
       "name": "Pha Lê Ma Bài · Cực Hạn",
       "element": "earth",
-      "description": "Kỹ Năng Nộ của Tempusarcan: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cụm ngọc mục tiêu dày nhất · R2/8 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Tempusarcan: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Quét Ngang Liên Hoàn · Cụm ngọc mục tiêu dày nhất · R2/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5435,10 +5435,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "row_sweep",
         "anchor": "richest_gem",
-        "mode": "devour_and_seed",
-        "focus_gem": "shield",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
         "radius": 2,
         "count": 8,
         "bonus_per_gem": 5
@@ -5448,7 +5448,7 @@
       "id": "verdantron_rage_01",
       "name": "Pha Lê Mộc Trảo · Sơ Kích",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Sproutbot: Gây 88 + 14% Công + 10/ngọc Ngũ Hành; gây Trúng Độc 2% trong 2 lượt; Hồi 6.5% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Mặt đất phía dưới · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sproutbot: Gây 88 + 14% Công + 10/ngọc Ngũ Hành; gây Trúng Độc 2% trong 2 lượt; Hồi 6.5% HP tối đa; Tác động bàn cờ [Xuyên Cột Chấn Động · Mặt đất phía dưới · R1/5 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -5462,9 +5462,9 @@
         }
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "col_pierce",
         "anchor": "bottom_earth",
-        "mode": "siphon_devour",
+        "mode": "devour",
         "focus_gem": "rage",
         "radius": 1,
         "count": 5,
@@ -5477,7 +5477,7 @@
       "id": "verdantron_rage_02",
       "name": "Pha Lê Mộc Trảo · Liên Phá",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Viridmech: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Viridmech: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15% Giáp; Tác động bàn cờ [Bộc Phá Kim Cương · Cụm ngọc mục tiêu dày nhất · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5486,10 +5486,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "richest_gem",
         "mode": "devour_focus",
-        "focus_gem": "elemental",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 8,
         "bonus_per_gem": 5
@@ -5500,7 +5500,7 @@
       "id": "verdantron_rage_03",
       "name": "Pha Lê Mộc Trảo · Cực Hạn",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Verdantron: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 6.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Tâm bàn cờ · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Verdantron: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 6.8% HP tối đa; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Tâm bàn cờ · R1/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5509,10 +5509,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "cross_plus",
         "anchor": "center",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "devour_and_seed",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 6
@@ -5523,7 +5523,7 @@
       "id": "crimsonfang_rage_01",
       "name": "Hỏa Giác Xung Kích · Sơ Kích",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Rubypaw: Gây 102 + 16.6% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 15.1% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Rubypaw: Gây 102 + 16.6% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Xuyên 15.1% Giáp; Tác động bàn cờ [Trảm Chéo Nghịch · Cụm Kiếm/Ngũ Hành dày nhất · R2/7 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -5537,10 +5537,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "slash_anti",
         "anchor": "richest_attack",
-        "mode": "devour",
-        "focus_gem": "sword",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
         "radius": 2,
         "count": 7,
         "bonus_per_gem": 3
@@ -5575,7 +5575,7 @@
       "id": "crimsonfang_rage_03",
       "name": "Hỏa Giác Xung Kích · Cực Hạn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Crimsonfang: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 12.9% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Cụm ngọc mục tiêu dày nhất · R2/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Crimsonfang: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 12.9% Giáp; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cụm ngọc mục tiêu dày nhất · R2/10 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5584,10 +5584,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "caret_fang",
         "anchor": "richest_gem",
         "mode": "devour_focus",
-        "focus_gem": "elemental",
+        "focus_gem": "shield",
         "radius": 2,
         "count": 10,
         "bonus_per_gem": 5
@@ -5598,7 +5598,7 @@
       "id": "cryocrown_rage_01",
       "name": "Hàn Băng Cự Trảo · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Icetot: Gây 106 + 17.6% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Mặt đất phía dưới · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Icetot: Gây 106 + 17.6% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Mặt đất phía dưới · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5614,8 +5614,8 @@
       "board_impact": {
         "shape": "checker_web",
         "anchor": "bottom_earth",
-        "mode": "devour_and_seed",
-        "focus_gem": "shield",
+        "mode": "transmute",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -5649,7 +5649,7 @@
       "id": "cryocrown_rage_03",
       "name": "Hàn Băng Cự Trảo · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Cryocrown: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Cryocrown: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5660,7 +5660,7 @@
       "board_impact": {
         "shape": "spiral_coil",
         "anchor": "richest_attack",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "mana",
         "radius": 1,
         "count": 9,
@@ -5671,7 +5671,7 @@
       "id": "rhombarch_rage_01",
       "name": "Kim Thêu Pháp Trận · Sơ Kích",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Runetot: Gây 88 + 15.6% Công + 10/ngọc Ngũ Hành; Xuyên 11.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Runetot: Gây 88 + 15.6% Công + 10/ngọc Ngũ Hành; Xuyên 11.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +2 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -5683,8 +5683,8 @@
       "board_impact": {
         "shape": "meteor_rain",
         "anchor": "richest_attack",
-        "mode": "devour_and_seed",
-        "focus_gem": "sword",
+        "mode": "devour",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 2
@@ -5696,7 +5696,7 @@
       "id": "rhombarch_rage_02",
       "name": "Kim Thêu Pháp Trận · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Sigilmage: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.8% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sigilmage: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.8% Giáp; Tác động bàn cờ [Hố Nổ Vuông Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5705,10 +5705,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "square_crater",
         "anchor": "richest_attack",
-        "mode": "devour_focus",
-        "focus_gem": "shield",
+        "mode": "devour_and_seed",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 4
@@ -5719,7 +5719,7 @@
       "id": "rhombarch_rage_03",
       "name": "Kim Thêu Pháp Trận · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Rhombarch: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 15.6% Giáp; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R1/9 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Rhombarch: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Xuyên 15.6% Giáp; Tác động bàn cờ [Thập Tự Chữ Thập (+) · Tâm bàn cờ · R1/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +6 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5728,10 +5728,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "meteor_rain",
+        "shape": "cross_plus",
         "anchor": "center",
-        "mode": "devour_and_seed",
-        "focus_gem": "sword",
+        "mode": "devour",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 6
@@ -5742,7 +5742,7 @@
       "id": "shirakitsune_rage_01",
       "name": "Hàn Hồ Vĩ Kích · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Kitfrost: Gây 102 + 15.7% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kitfrost: Gây 102 + 15.7% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5759,7 +5759,7 @@
         "shape": "starburst8",
         "anchor": "richest_gem",
         "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 2
@@ -5770,7 +5770,7 @@
       "id": "shirakitsune_rage_02",
       "name": "Hàn Hồ Vĩ Kích · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Yukigitsune: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Mặt đất phía dưới · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Yukigitsune: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Bộc Phá Kim Cương · Mặt đất phía dưới · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5779,9 +5779,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "bottom_earth",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "mana",
         "radius": 1,
         "count": 6,
@@ -5792,7 +5792,7 @@
       "id": "shirakitsune_rage_03",
       "name": "Hàn Hồ Vĩ Kích · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Shirakitsune: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Shirakitsune: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Cụm Kiếm/Ngũ Hành dày nhất · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5801,10 +5801,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "gem_hunt",
         "anchor": "richest_attack",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 6
@@ -5814,7 +5814,7 @@
       "id": "pelagios_rage_01",
       "name": "Thanh Ba Hải Lụa · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Wavelet: Gây 106 + 14.9% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 7.4% HP tối đa; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cánh quân địch · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Wavelet: Gây 106 + 14.9% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 7.4% HP tối đa; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Cánh quân địch · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5828,7 +5828,7 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "border_vortex",
         "anchor": "enemy_flank",
         "mode": "siphon_devour",
         "focus_gem": "mana",
@@ -5843,7 +5843,7 @@
       "id": "pelagios_rage_02",
       "name": "Thanh Ba Hải Lụa · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Tidescarf: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Tidescarf: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R1/6 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5852,10 +5852,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "hollow_ring",
         "anchor": "richest_attack",
         "mode": "transmute",
-        "focus_gem": "sword",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 3
@@ -5865,7 +5865,7 @@
       "id": "pelagios_rage_03",
       "name": "Thanh Ba Hải Lụa · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Pelagios: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 4.7% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Tâm bàn cờ · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Pelagios: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 4.7% HP tối đa; Tác động bàn cờ [Chữ V Giáng Hạ · Tâm bàn cờ · R1/7 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5874,10 +5874,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "v_chevron",
         "anchor": "center",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 6
@@ -5888,7 +5888,7 @@
       "id": "iridescorn_rage_01",
       "name": "Cầu Vồng Thủy Giác · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Prispony: Gây 88 + 14.6% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Mặt đất phía dưới · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Prispony: Gây 88 + 14.6% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Quét Ngang Liên Hoàn · Mặt đất phía dưới · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5898,9 +5898,9 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "row_sweep",
         "anchor": "bottom_earth",
-        "mode": "transmute",
+        "mode": "siphon_devour",
         "focus_gem": "sword",
         "radius": 1,
         "count": 5,
@@ -5912,7 +5912,7 @@
       "id": "iridescorn_rage_02",
       "name": "Cầu Vồng Thủy Giác · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Skylance: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.6% Giáp; Tác động bàn cờ [Xuyên Cột Chấn Động · Tâm bàn cờ · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Nộ, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Skylance: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Xuyên 15.6% Giáp; Tác động bàn cờ [Trảm Chéo Chính · Tâm bàn cờ · R1/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -5921,9 +5921,9 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "col_pierce",
+        "shape": "slash_main",
         "anchor": "center",
-        "mode": "siphon_devour",
+        "mode": "devour",
         "focus_gem": "rage",
         "radius": 1,
         "count": 6,
@@ -5935,7 +5935,7 @@
       "id": "iridescorn_rage_03",
       "name": "Cầu Vồng Thủy Giác · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Iridescorn: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân địch · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Iridescorn: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Tứ Giác Ấn Góc · Cánh quân địch · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5944,10 +5944,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "checker_web",
+        "shape": "corner_sigils",
         "anchor": "enemy_flank",
         "mode": "transmute",
-        "focus_gem": "sword",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 7,
         "bonus_per_gem": 5
@@ -5957,7 +5957,7 @@
       "id": "nereidia_rage_01",
       "name": "Hải Tinh Xoáy Sóng · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Coralyn: Gây 102 + 15.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Coralyn: Gây 102 + 15.2% Công sát thương; tự buff Hồi Khiên 8% trong 2 lượt; Tác động bàn cờ [Trảm Chéo Nghịch · Cụm Kiếm/Ngũ Hành dày nhất · R1/5 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Mana, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -5971,10 +5971,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "slash_anti",
         "anchor": "richest_attack",
         "mode": "devour_and_seed",
-        "focus_gem": "shield",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -5985,7 +5985,7 @@
       "id": "nereidia_rage_02",
       "name": "Hải Tinh Xoáy Sóng · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Veilwave: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Tâm bàn cờ · R1/8 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Veilwave: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Tâm bàn cờ · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -5996,7 +5996,7 @@
       "board_impact": {
         "shape": "spiral_coil",
         "anchor": "center",
-        "mode": "siphon_devour",
+        "mode": "devour_focus",
         "focus_gem": "mana",
         "radius": 1,
         "count": 8,
@@ -6007,7 +6007,7 @@
       "id": "nereidia_rage_03",
       "name": "Hải Tinh Xoáy Sóng · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Nereidia: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Nereidia: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6018,8 +6018,8 @@
       "board_impact": {
         "shape": "starburst8",
         "anchor": "richest_attack",
-        "mode": "devour_focus",
-        "focus_gem": "mana",
+        "mode": "siphon_devour",
+        "focus_gem": "sword",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 5
@@ -6029,7 +6029,7 @@
       "id": "borealrex_rage_01",
       "name": "Lăng Kính Hàn Bờm · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Gildcub: Gây 106 + 17.3% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân mình · R1/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Gildcub: Gây 106 + 17.3% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Tác động bàn cờ [Mạng Lưới Bàn Cờ · Cánh quân mình · R1/5 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -6045,8 +6045,8 @@
       "board_impact": {
         "shape": "checker_web",
         "anchor": "caster_flank",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "transmute",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 5,
         "bonus_per_gem": 2
@@ -6057,7 +6057,7 @@
       "id": "borealrex_rage_02",
       "name": "Lăng Kính Hàn Bờm · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Prismmane: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Tâm bàn cờ · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Prismmane: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bộc Phá Kim Cương · Tâm bàn cờ · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6066,9 +6066,9 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "diamond_burst",
         "anchor": "center",
-        "mode": "siphon_devour",
+        "mode": "devour_and_seed",
         "focus_gem": "mana",
         "radius": 1,
         "count": 6,
@@ -6079,7 +6079,7 @@
       "id": "borealrex_rage_03",
       "name": "Lăng Kính Hàn Bờm · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Borealrex: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Kiếm, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Borealrex: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Tác động bàn cờ [Truy Săn Ngọc Mục Tiêu · Cụm ngọc mục tiêu dày nhất · R1/9 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6088,10 +6088,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "gem_hunt",
         "anchor": "richest_gem",
-        "mode": "transmute",
-        "focus_gem": "sword",
+        "mode": "devour_focus",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 6
@@ -6101,7 +6101,7 @@
       "id": "gokuro_rage_01",
       "name": "Như Ý Bạo Côn · Sơ Kích",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Enzaru: Gây 88 + 15.2% Công + 10/ngọc Ngũ Hành; gây Thiêu Đốt 2% trong 2 lượt; Hồi 5.2% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân mình · R2/5 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Enzaru: Gây 88 + 15.2% Công + 10/ngọc Ngũ Hành; gây Thiêu Đốt 2% trong 2 lượt; Hồi 5.2% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Cánh quân mình · R2/5 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": true,
       "effect": {
@@ -6117,8 +6117,8 @@
       "board_impact": {
         "shape": "caret_fang",
         "anchor": "caster_flank",
-        "mode": "siphon_devour",
-        "focus_gem": "elemental",
+        "mode": "devour",
+        "focus_gem": "sword",
         "radius": 2,
         "count": 5,
         "bonus_per_gem": 3
@@ -6130,7 +6130,7 @@
       "id": "gokuro_rage_02",
       "name": "Như Ý Bạo Côn · Liên Phá",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Kinkong: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 6.8% HP tối đa; Tác động bàn cờ [Nanh Vuốt Chữ ^ · Tâm bàn cờ · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Kinkong: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Hồi 6.8% HP tối đa; Tác động bàn cờ [Hố Nổ Vuông Tâm · Tâm bàn cờ · R2/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +4 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -6139,7 +6139,7 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "caret_fang",
+        "shape": "square_crater",
         "anchor": "center",
         "mode": "devour",
         "focus_gem": "rage",
@@ -6153,7 +6153,7 @@
       "id": "gokuro_rage_03",
       "name": "Như Ý Bạo Côn · Cực Hạn",
       "element": "fire",
-      "description": "Kỹ Năng Nộ của Gokuro: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R2/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Ngũ Hành, +6 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Gokuro: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Vòng Xoáy Biên Cờ · Vòm trời phía trên · R2/10 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Khiên, +6 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6162,10 +6162,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "border_vortex",
         "anchor": "top_sky",
         "mode": "devour",
-        "focus_gem": "elemental",
+        "focus_gem": "shield",
         "radius": 2,
         "count": 10,
         "bonus_per_gem": 6
@@ -6203,7 +6203,7 @@
       "id": "argentis_rage_02",
       "name": "Song Kìm Ngân Giáp · Liên Phá",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Prismclaw: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 15.8% Giáp; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Kiếm, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Prismclaw: Chuyển hóa toàn bộ ngọc Mana sang Ngũ Hành; Xuyên 15.8% Giáp; Tác động bàn cờ [Song Chéo Chữ X · Cụm Kiếm/Ngũ Hành dày nhất · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Khiên, +5 lực/ngọc).",
       "rage_cost": 90,
       "ends_turn": false,
       "effect": {
@@ -6212,10 +6212,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "x_slash",
         "anchor": "richest_attack",
         "mode": "devour_focus",
-        "focus_gem": "sword",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 8,
         "bonus_per_gem": 5
@@ -6226,7 +6226,7 @@
       "id": "argentis_rage_03",
       "name": "Song Kìm Ngân Giáp · Cực Hạn",
       "element": "metal",
-      "description": "Kỹ Năng Nộ của Argentis: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Argentis: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Mưa Thiên Thạch · Tâm bàn cờ · R1/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Nộ, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6238,7 +6238,7 @@
         "shape": "meteor_rain",
         "anchor": "center",
         "mode": "transmute",
-        "focus_gem": "mana",
+        "focus_gem": "rage",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 5
@@ -6248,7 +6248,7 @@
       "id": "sylvamane_rage_01",
       "name": "Dương Xỉ Bạo Trảo · Sơ Kích",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Seedling: Gây 106 + 15.9% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 6.4% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/6 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Seedling: Gây 106 + 15.9% Công sát thương; tự buff Tăng Công 12% trong 2 lượt; Hồi 6.4% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Vòm trời phía trên · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -6264,8 +6264,8 @@
       "board_impact": {
         "shape": "hollow_ring",
         "anchor": "top_sky",
-        "mode": "devour",
-        "focus_gem": "rage",
+        "mode": "devour_and_seed",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 2
@@ -6277,7 +6277,7 @@
       "id": "sylvamane_rage_02",
       "name": "Dương Xỉ Bạo Trảo · Liên Phá",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Fernpaw: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.3% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân địch · R2/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Kiếm, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Fernpaw: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Hồi 4.3% HP tối đa; Tác động bàn cờ [Chữ V Giáng Hạ · Vòm trời phía trên · R1/6 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6286,11 +6286,11 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "hollow_ring",
-        "anchor": "enemy_flank",
+        "shape": "v_chevron",
+        "anchor": "top_sky",
         "mode": "siphon_devour",
-        "focus_gem": "sword",
-        "radius": 2,
+        "focus_gem": "shield",
+        "radius": 1,
         "count": 6,
         "bonus_per_gem": 3
       },
@@ -6300,7 +6300,7 @@
       "id": "sylvamane_rage_03",
       "name": "Dương Xỉ Bạo Trảo · Cực Hạn",
       "element": "wood",
-      "description": "Kỹ Năng Nộ của Sylvamane: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 7.1% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cánh quân địch · R2/9 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +4 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Sylvamane: Chuyển hóa toàn bộ ngọc Khiên sang Kiếm; Hồi 7.1% HP tối đa; Tác động bàn cờ [Tứ Giác Ấn Góc · Vòm trời phía trên · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Ngũ Hành, +4 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6309,11 +6309,11 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "hollow_ring",
-        "anchor": "enemy_flank",
-        "mode": "transmute",
-        "focus_gem": "shield",
-        "radius": 2,
+        "shape": "corner_sigils",
+        "anchor": "top_sky",
+        "mode": "siphon_devour",
+        "focus_gem": "elemental",
+        "radius": 1,
         "count": 9,
         "bonus_per_gem": 4
       },
@@ -6323,7 +6323,7 @@
       "id": "mitsunami_rage_01",
       "name": "Song Lãng Cuộn Sóng · Sơ Kích",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Frosmi: Gây 88 + 16.9% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +2 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Frosmi: Gây 88 + 16.9% Công + 10/ngọc Ngũ Hành; Tác động bàn cờ [Quét Ngang Liên Hoàn · Cụm ngọc mục tiêu dày nhất · R1/7 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Mana, +2 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -6333,9 +6333,9 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "row_sweep",
         "anchor": "richest_gem",
-        "mode": "siphon_devour",
+        "mode": "transmute",
         "focus_gem": "mana",
         "radius": 1,
         "count": 7,
@@ -6347,7 +6347,7 @@
       "id": "mitsunami_rage_02",
       "name": "Song Lãng Cuộn Sóng · Liên Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Twinwave: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Xoáy Ốc Hút Tâm · Vòm trời phía trên · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Khiên, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Twinwave: Chuyển hóa toàn bộ ngọc Mana sang Kiếm; Tác động bàn cờ [Xuyên Cột Chấn Động · Vòm trời phía trên · R1/6 ô]: Phá ngọc & gieo ngọc mới kích hoạt liên hoàn (ưu tiên ngọc Ngũ Hành, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6356,10 +6356,10 @@
         "to_gem": "sword"
       },
       "board_impact": {
-        "shape": "spiral_coil",
+        "shape": "col_pierce",
         "anchor": "top_sky",
         "mode": "devour_and_seed",
-        "focus_gem": "shield",
+        "focus_gem": "elemental",
         "radius": 1,
         "count": 6,
         "bonus_per_gem": 3
@@ -6369,7 +6369,7 @@
       "id": "mitsunami_rage_03",
       "name": "Song Lãng Cuộn Sóng · Cực Hạn",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Mitsunami: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Bát Phương Tinh Bộc · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt trọn vùng ngọc gây sát thương & cộng tài nguyên (ưu tiên ngọc Nộ, +5 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Mitsunami: Chuyển hóa toàn bộ ngọc Khiên sang Ngũ Hành; Tác động bàn cờ [Trảm Chéo Chính · Cụm Kiếm/Ngũ Hành dày nhất · R1/9 ô]: Nuốt ngọc hấp thụ Mana/Nộ + Khiên từ bàn cờ (ưu tiên ngọc Mana, +5 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": false,
       "effect": {
@@ -6378,10 +6378,10 @@
         "to_gem": "elemental"
       },
       "board_impact": {
-        "shape": "starburst8",
+        "shape": "slash_main",
         "anchor": "richest_attack",
-        "mode": "devour",
-        "focus_gem": "rage",
+        "mode": "siphon_devour",
+        "focus_gem": "mana",
         "radius": 1,
         "count": 9,
         "bonus_per_gem": 5
@@ -6391,7 +6391,7 @@
       "id": "tidecrest_rage",
       "name": "Tinh Tú Lưu Ly Phá",
       "element": "water",
-      "description": "Kỹ Năng Nộ của Tidecrest: Gây 162 + 17.6% Công sát thương; tự buff Tăng Công 19% trong 2 lượt; Hồi 5.6% HP tối đa; Tác động bàn cờ [Vòng Tròn Rỗng · Cụm Kiếm/Ngũ Hành dày nhất · R1/8 ô]: Lọc nuốt & tăng bội sát thương ngọc mục tiêu (ưu tiên ngọc Mana, +3 lực/ngọc).",
+      "description": "Kỹ Năng Nộ của Tidecrest: Gây 162 + 17.6% Công sát thương; tự buff Tăng Công 19% trong 2 lượt; Hồi 5.6% HP tối đa; Tác động bàn cờ [Trảm Chéo Nghịch · Cụm Kiếm/Ngũ Hành dày nhất · R1/8 ô]: Chuyển hóa toàn bộ vùng sang ngọc mục tiêu (ưu tiên ngọc Khiên, +3 lực/ngọc).",
       "rage_cost": 100,
       "ends_turn": true,
       "effect": {
@@ -6405,10 +6405,10 @@
         "target_status": null
       },
       "board_impact": {
-        "shape": "hollow_ring",
+        "shape": "slash_anti",
         "anchor": "richest_attack",
-        "mode": "devour_focus",
-        "focus_gem": "mana",
+        "mode": "transmute",
+        "focus_gem": "shield",
         "radius": 1,
         "count": 8,
         "bonus_per_gem": 3

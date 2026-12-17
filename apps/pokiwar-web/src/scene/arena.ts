@@ -10,6 +10,7 @@ import {
   toPetVisualSpec,
 } from '../combat/catalog'
 import { loadLayerRigTextures } from './layered-pet-art'
+import { compileAnatomicalPerformance } from './anatomical-rig-compiler'
 import { PetRig, type PetVisualSpec } from './pet-rig'
 import type { Gem, Side } from '../combat/wire'
 import { studio } from '../studio-config'
@@ -325,6 +326,7 @@ export class Arena {
       ...spec,
       nativeFacing: spec.nativeFacing ?? resolved?.nativeFacing ?? 'right',
       motionRig: spec.motionRig ?? resolved?.motionRig,
+      delivery: spec.delivery ?? resolved?.delivery,
     }
     rig.spriteHolder.scale.set(resolved?.facing === 'left' ? -1.36 : 1.36, 1.36)
     rig.backAuraHolder.scale.set(1)
@@ -334,7 +336,8 @@ export class Arena {
       this.preloadEffects(spec.id),
     ])
     if (request !== this.rigRequests[side]) return
-    if (layered) {
+    // 1. Hand-authored Blender performance rigs (e.g. tidecrest & original authored lines) stay 100% intact.
+    if (layered?.rig.performance) {
       this.rigs[side].rebuild(
         { ...enrichedSpec, rig_archetype: layered.rig.archetype },
         { layered: { ...layered, wholeSprite }, sprite: wholeSprite },
@@ -349,15 +352,51 @@ export class Arena {
       const model = createPetLayerRig(spec.rig_archetype)
       model.layers = model.layers.filter(({ role }) => role === 'body' || role === 'head')
       model.performance = resolved.atlasMotion
-      this.rigs[side].rebuild(spec, { layered: {
-        rig: model, textures: new Map([['body', sprite], ['head', sprite]]),
-      } })
+      this.rigs[side].rebuild(enrichedSpec, { layered: {
+        rig: model, textures: new Map([['body', sprite], ['head', sprite]]), wholeSprite: sprite,
+      }, sprite })
+      rig.setEffects(this.battleEffects)
       return
     }
-    this.rigs[side].rebuild(
-      enrichedSpec,
-      sprite ? { sprite } : undefined,
-    )
+
+    // 2. For all other Pets with an intact sprite, compile a bespoke, seam-free 7-bone, 8-clip
+    //    anatomical Performance rig driven by that Pet's real silhouette & 16 motion families.
+    if (sprite) {
+      const archetype = layered?.rig.archetype ?? enrichedSpec.rig_archetype
+      const perf = compileAnatomicalPerformance(
+        { ...enrichedSpec, rig_archetype: archetype },
+        sprite,
+      )
+      const model = createPetLayerRig(archetype)
+      model.layers = model.layers.filter(({ role }) => role === 'body' || role === 'head')
+      model.performance = perf
+      this.rigs[side].rebuild(
+        { ...enrichedSpec, rig_archetype: archetype },
+        {
+          layered: {
+            rig: model,
+            textures: new Map([
+              ['body', sprite],
+              ['head', sprite],
+            ]),
+            wholeSprite: sprite,
+          },
+          sprite,
+        },
+      )
+      rig.setEffects(this.battleEffects)
+      return
+    }
+
+    if (layered) {
+      this.rigs[side].rebuild(
+        { ...enrichedSpec, rig_archetype: layered.rig.archetype },
+        { layered },
+      )
+      rig.setEffects(this.battleEffects)
+      return
+    }
+    this.rigs[side].rebuild(enrichedSpec, undefined)
   }
 
   resetPose(side: Side) {

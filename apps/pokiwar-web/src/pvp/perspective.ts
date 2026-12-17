@@ -87,6 +87,8 @@ export function toLocalEvent(event: BattleEvent, yourSide: Side): BattleEvent {
     case 'rage_skill_triggered':
     case 'board_gems_transformed':
     case 'board_pattern_resolved':
+    case 'domain_rule_activated':
+    case 'domain_rule_progressed':
       return { ...event, actor: flipSide(event.actor) }
     case 'resource_updated':
     case 'extra_turn_granted':
@@ -97,6 +99,7 @@ export function toLocalEvent(event: BattleEvent, yourSide: Side): BattleEvent {
     case 'resource_drained':
     case 'pet_action_started':
     case 'damage_impact':
+    case 'domain_finisher_unleashed':
       return { ...event, actor: flipSide(event.actor), target: flipSide(event.target) }
     case 'status_applied':
     case 'status_ticked':

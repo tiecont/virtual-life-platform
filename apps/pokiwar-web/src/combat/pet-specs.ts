@@ -100,6 +100,35 @@ export const GEM_LABELS_VI: Record<string, string> = {
   elemental: 'Ngũ Hành',
 }
 
+export const ULTIMATE_RULE_LABELS_VI: Record<
+  string,
+  { badge: string; title: string; interactive: boolean; tone: string }
+> = {
+  select_row: { badge: '🎯 Chọn Hàng', title: 'Chọn Hàng 8×8', interactive: true, tone: 'target' },
+  select_col: { badge: '🎯 Chọn Cột', title: 'Chọn Cột 8×8', interactive: true, tone: 'target' },
+  select_zone: { badge: '🎯 Chọn Vùng', title: 'Chọn Vùng Nổ 8×8', interactive: true, tone: 'target' },
+  auto_gem_hunt: { badge: '🔮 Săn Ngọc', title: 'Tự Động Truy Săn Ngọc', interactive: false, tone: 'auto' },
+  auto_pattern: { badge: '✴️ Pháp Trận', title: 'Pháp Trận 8×8 Tự Động', interactive: false, tone: 'auto' },
+  inner_qi_stance: { badge: '🔥 Nội Năng', title: 'Quy Luật Tích Tụ Nội Năng', interactive: false, tone: 'domain' },
+  runic_gem_bounty: { badge: '💠 Khắc Ấn', title: 'Quy Luật Khắc Ấn Ngọc', interactive: false, tone: 'domain' },
+  astral_seal: { badge: '⏳ Thiên Ấn', title: 'Thiên Ấn Đếm Ngược', interactive: false, tone: 'domain' },
+}
+
+export const CINEMA_STYLE_LABELS_VI: Record<string, string> = {
+  apocalypse_meteor_rain: 'Mưa Thiên Thạch Toàn Màn Hình',
+  megiddo_water_lasers: 'Thủy Quang Lăng Kính Megiddo',
+  crescendo_multi_laser: 'Pháo Laser 4 Cấp Tăng Tiến',
+  gate_of_blades: 'Vạn Kiếm Quy Tông',
+  dimensional_judgment_cut: 'Không Gian Thứ Nguyên Trảm',
+  nine_heavens_thunder_cage: 'Cửu Thiên Lôi Ngục',
+  abyssal_leviathan_maelstrom: 'Thâm Uyên Thủy Long Quyển',
+  worldtree_thorn_supernova: 'Thần Mộc Hoa Vũ Bộc Phá',
+  eclipse_singularity: 'Nhật Thực Hắc Dương',
+  tectonic_cataclysm_spires: 'Địa Long Phá Sơn Chấn',
+  phantom_clone_blitz: 'Huyết Ảnh Thập Tự Liên Kích',
+  seraphim_prism_pillar: 'Thánh Quang Lăng Kính Phán Quyết',
+}
+
 export function fmtPm(pm: number | undefined, fallback = 1000): string {
   const v = (pm ?? fallback) / 10
   return Number.isInteger(v) ? `${v}%` : `${v.toFixed(1)}%`
@@ -183,23 +212,16 @@ export function computePetFullSpecs(
 }
 
 /**
- * Deterministic 8x8 mini-grid cell preview matching `crates/pokiwar-combat-core/src/board.rs`
- * for Pet Overview, Card Inspector, Codex, Battle Hover Preview, and Admin Combat Studio.
+ * Computes exact 8x8 affected cells for a `BoardImpact` anchored at an explicit cell `0..63`
+ * (used for live interactive Row / Column / Zone targeting preview on the 8x8 board).
  */
-export function previewBoardImpactCells(impact: BoardImpact | null | undefined, actor: 'player' | 'opponent' = 'player'): { anchor: number; cells: number[] } {
+export function previewBoardImpactCellsAtAnchor(
+  impact: BoardImpact | null | undefined,
+  anchorCell: number,
+): { anchor: number; cells: number[] } {
   if (!impact) return { anchor: 27, cells: [] }
+  const anchor = Math.max(0, Math.min(63, Math.floor(anchorCell)))
   const idx = (r: number, c: number) => r * 8 + c
-  let anchor = idx(3, 3)
-  switch (impact.anchor) {
-    case 'top_sky': anchor = idx(1, 3); break
-    case 'bottom_earth': anchor = idx(6, 4); break
-    case 'caster_flank': anchor = actor === 'player' ? idx(3, 1) : idx(3, 6); break
-    case 'enemy_flank': anchor = actor === 'player' ? idx(3, 6) : idx(3, 1); break
-    case 'richest_gem': anchor = idx(3, 4); break
-    case 'richest_attack': anchor = idx(4, 3); break
-    default: anchor = idx(3, 3)
-  }
-
   const ar = Math.floor(anchor / 8)
   const ac = anchor % 8
   const r = Math.max(1, Math.min(4, impact.radius || 2))
@@ -298,13 +320,58 @@ export function previewBoardImpactCells(impact: BoardImpact | null | undefined, 
   return { anchor, cells: [...set].sort((a, b) => a - b) }
 }
 
-/** Renders a clean 8x8 HTML mini-board preview element showing exact cells affected by a BoardImpact. */
-export function buildMiniBoardGrid(impact: BoardImpact | null | undefined, compact = false): HTMLElement {
+/**
+ * Deterministic 8x8 mini-grid cell preview matching `crates/pokiwar-combat-core/src/board.rs`
+ * for Pet Overview, Card Inspector, Codex, Battle Hover Preview, and Admin Combat Studio.
+ */
+export function previewBoardImpactCells(impact: BoardImpact | null | undefined, actor: 'player' | 'opponent' = 'player'): { anchor: number; cells: number[] } {
+  if (!impact) return { anchor: 27, cells: [] }
+  const idx = (r: number, c: number) => r * 8 + c
+  let anchor = idx(3, 3)
+  switch (impact.anchor) {
+    case 'top_sky': anchor = idx(1, 3); break
+    case 'bottom_earth': anchor = idx(6, 4); break
+    case 'caster_flank': anchor = actor === 'player' ? idx(3, 1) : idx(3, 6); break
+    case 'enemy_flank': anchor = actor === 'player' ? idx(3, 6) : idx(3, 1); break
+    case 'richest_gem': anchor = idx(3, 4); break
+    case 'richest_attack': anchor = idx(4, 3); break
+    default: anchor = idx(3, 3)
+  }
+  return previewBoardImpactCellsAtAnchor(impact, anchor)
+}
+
+/** Renders a clean 8x8 HTML mini-board preview element showing exact cells affected by a BoardImpact,
+ *  or a dedicated tactical Rule summary card when an Ultimate uses a zero-eat Domain Rule. */
+export function buildMiniBoardGrid(
+  impact: BoardImpact | null | undefined,
+  compact = false,
+  card?: Pick<CatalogCard, 'ultimate_rule' | 'cinema_style'> | null,
+): HTMLElement {
   const wrap = document.createElement('div')
   wrap.className = compact ? 'mini-board-grid is-compact' : 'mini-board-grid'
+  const rule = card?.ultimate_rule
+  const ruleMeta = rule ? ULTIMATE_RULE_LABELS_VI[rule.kind] : undefined
+  const cinemaLabel = card?.cinema_style ? CINEMA_STYLE_LABELS_VI[card.cinema_style] : undefined
+
   if (!impact) {
-    wrap.className += ' is-empty'
-    wrap.textContent = 'Không tác động ô 8×8'
+    wrap.className += rule ? ' is-domain-rule' : ' is-empty'
+    if (rule && ruleMeta) {
+      const strong = document.createElement('strong')
+      strong.textContent = `${ruleMeta.badge} · ${ruleMeta.title}`
+      const detail = document.createElement('small')
+      if (rule.kind === 'inner_qi_stance') {
+        detail.textContent = `Không ăn ngọc ngay · Ăn ${GEM_LABELS_VI[rule.favored_gem]}/${GEM_LABELS_VI[rule.alt_gem]} nạp Nội Năng (${rule.stacks_needed} tầng -> Thiên Phạt ${Math.round(rule.finisher_atk_pm / 10)}% ATK)${cinemaLabel ? ` · VFX: ${cinemaLabel}` : ''}`
+      } else if (rule.kind === 'runic_gem_bounty') {
+        detail.textContent = `Không ăn ngọc ngay · Ấn Ký ${GEM_LABELS_VI[rule.favored_gem]}/${GEM_LABELS_VI[rule.alt_gem]} tăng Công + Khiên + Truy Kích (${rule.stacks_needed} ấn -> Thiên Phạt)${cinemaLabel ? ` · VFX: ${cinemaLabel}` : ''}`
+      } else if (rule.kind === 'astral_seal') {
+        detail.textContent = `Không ăn ngọc ngay · Thiên Ấn đếm ngược ${rule.countdown_turns} lượt, ăn ${GEM_LABELS_VI[rule.favored_gem]} khuếch đại (${rule.stacks_needed} tầng bộc phá)${cinemaLabel ? ` · VFX: ${cinemaLabel}` : ''}`
+      } else {
+        detail.textContent = cinemaLabel ? `VFX: ${cinemaLabel}` : 'Quy luật thẻ bài đặc biệt'
+      }
+      wrap.append(strong, detail)
+    } else {
+      wrap.textContent = 'Không tác động ô 8×8'
+    }
     return wrap
   }
   const { anchor, cells } = previewBoardImpactCells(impact)
@@ -320,9 +387,9 @@ export function buildMiniBoardGrid(impact: BoardImpact | null | undefined, compa
   const caption = document.createElement('div')
   caption.className = 'mini-board-meta'
   const titleEl = document.createElement('strong')
-  titleEl.textContent = SHAPE_LABELS_VI[impact.shape] ?? impact.shape
+  titleEl.textContent = `${ruleMeta ? `${ruleMeta.badge} · ` : ''}${SHAPE_LABELS_VI[impact.shape] ?? impact.shape}`
   const descEl = document.createElement('small')
-  descEl.textContent = `${MODE_LABELS_VI[impact.mode] ?? impact.mode} · ${ANCHOR_LABELS_VI[impact.anchor] ?? impact.anchor} · ${cells.length} ô · +${impact.bonus_per_gem}/ngọc ${GEM_LABELS_VI[impact.focus_gem] ?? impact.focus_gem}`
+  descEl.textContent = `${MODE_LABELS_VI[impact.mode] ?? impact.mode} · ${cells.length} ô · +${impact.bonus_per_gem}/ngọc ${GEM_LABELS_VI[impact.focus_gem] ?? impact.focus_gem}${cinemaLabel ? ` · VFX: ${cinemaLabel}` : ''}`
   caption.append(titleEl, descEl)
   wrap.append(grid, caption)
   return wrap

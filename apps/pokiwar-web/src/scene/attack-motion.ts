@@ -66,6 +66,7 @@ function sweep(g: Graphics, samples: Sample[], now: number, color: number) {
 export async function playAttack(
   arena: Arena, event: EventOf<'pet_action_started'>, playback: Playback,
   element: Element, art: ResolvedPetAssets | undefined, onset?:()=>void,
+  cinemaStyle?: string,
 ) {
   const beat = playback.settings.pet_action
   const pet = arena.pets[event.actor], rig = arena.rigs[event.actor]
@@ -125,7 +126,8 @@ export async function playAttack(
     }
   }
 
-  const customDelivery = hasCustomDeliveryAttack(art?.delivery)
+  const customDelivery =
+    hasCustomDeliveryAttack(art?.delivery) || (event.action_kind === 'card_cast' && Boolean(cinemaStyle))
   const back = arena.lighting.addChild(new Container())
   const front = arena.effects.addChild(new Container())
   front.alpha=back.alpha=rhythm.opacity
@@ -179,6 +181,7 @@ export async function playAttack(
         delivery: art?.delivery,
         vfxOverrides: art?.vfxOverrides,
         boardStyle: art?.boardStyle,
+        cinemaStyle,
         actionKind: event.action_kind,
         world: arena.world,
         back,

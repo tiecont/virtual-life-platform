@@ -10,6 +10,8 @@ import {
   RIG_ARCHETYPES,
   STAGE_KINDS,
   STATUS_KINDS,
+  ULTIMATE_CINEMA_STYLES,
+  ULTIMATE_RULE_KINDS,
   type CardCatalogEntry,
   type CardEffectSpec,
   type CatalogBundle,
@@ -169,12 +171,74 @@ function validateBoardImpact(
   }
 }
 
+function validateUltimateRule(
+  rule: unknown,
+  label: string,
+  errors: string[],
+): void {
+  if (rule === undefined || rule === null) return;
+  if (!isRecord(rule) || typeof rule.kind !== 'string' || !ULTIMATE_RULE_KINDS.includes(rule.kind as never)) {
+    errors.push(`${label}.kind is invalid: ${String(isRecord(rule) ? rule.kind : rule)}`);
+    return;
+  }
+  switch (rule.kind) {
+    case 'auto_pattern':
+    case 'auto_gem_hunt':
+    case 'select_row':
+    case 'select_col':
+    case 'select_zone':
+      return;
+    case 'inner_qi_stance':
+      if (!GEM_KINDS.includes(rule.favored_gem as never)) errors.push(`${label}.favored_gem is invalid`);
+      if (!GEM_KINDS.includes(rule.alt_gem as never)) errors.push(`${label}.alt_gem is invalid`);
+      if (!isIntInRange(rule.stacks_needed, 3, 16)) errors.push(`${label}.stacks_needed must be in 3..=16`);
+      if (!isIntInRange(rule.atk_per_gem_pm, 0, 300)) errors.push(`${label}.atk_per_gem_pm must be in 0..=300`);
+      if (!isIntInRange(rule.charge_boost_pm, 1000, 2000)) errors.push(`${label}.charge_boost_pm must be in 1000..=2000`);
+      if (!isIntInRange(rule.finisher_atk_pm, 1000, 4500)) errors.push(`${label}.finisher_atk_pm must be in 1000..=4500`);
+      if (!isIntInRange(rule.finisher_pierce_pm, 0, 750)) errors.push(`${label}.finisher_pierce_pm must be in 0..=750`);
+      if (!isIntInRange(rule.duration_turns, 1, 6)) errors.push(`${label}.duration_turns must be in 1..=6`);
+      if (rule.finisher_status !== undefined && rule.finisher_status !== null) {
+        validateStatusInstance(rule.finisher_status, `${label}.finisher_status`, errors);
+      }
+      return;
+    case 'runic_gem_bounty':
+      if (!GEM_KINDS.includes(rule.favored_gem as never)) errors.push(`${label}.favored_gem is invalid`);
+      if (!GEM_KINDS.includes(rule.alt_gem as never)) errors.push(`${label}.alt_gem is invalid`);
+      if (!isIntInRange(rule.stacks_needed, 3, 16)) errors.push(`${label}.stacks_needed must be in 3..=16`);
+      if (!isIntInRange(rule.atk_per_gem_pm, 0, 300)) errors.push(`${label}.atk_per_gem_pm must be in 0..=300`);
+      if (!isIntInRange(rule.shield_per_gem, 0, 200)) errors.push(`${label}.shield_per_gem must be in 0..=200`);
+      if (!isIntInRange(rule.follow_up_atk_pm, 0, 1500)) errors.push(`${label}.follow_up_atk_pm must be in 0..=1500`);
+      if (!isIntInRange(rule.finisher_atk_pm, 1000, 4000)) errors.push(`${label}.finisher_atk_pm must be in 1000..=4000`);
+      if (!isIntInRange(rule.duration_turns, 1, 6)) errors.push(`${label}.duration_turns must be in 1..=6`);
+      return;
+    case 'astral_seal':
+      if (!GEM_KINDS.includes(rule.favored_gem as never)) errors.push(`${label}.favored_gem is invalid`);
+      if (!isIntInRange(rule.stacks_needed, 3, 16)) errors.push(`${label}.stacks_needed must be in 3..=16`);
+      if (!isIntInRange(rule.amplify_per_gem_pm, 0, 400)) errors.push(`${label}.amplify_per_gem_pm must be in 0..=400`);
+      if (!isIntInRange(rule.base_finisher_atk_pm, 800, 3500)) errors.push(`${label}.base_finisher_atk_pm must be in 800..=3500`);
+      if (!isIntInRange(rule.finisher_pierce_pm, 0, 750)) errors.push(`${label}.finisher_pierce_pm must be in 0..=750`);
+      if (!isIntInRange(rule.countdown_turns, 1, 6)) errors.push(`${label}.countdown_turns must be in 1..=6`);
+      if (rule.finisher_status !== undefined && rule.finisher_status !== null) {
+        validateStatusInstance(rule.finisher_status, `${label}.finisher_status`, errors);
+      }
+      return;
+  }
+}
+
 function validateSkillModifiers(
   raw: Record<string, unknown>,
   label: string,
   errors: string[],
 ): void {
   validateBoardImpact(raw.board_impact, `${label}.board_impact`, errors);
+  validateUltimateRule(raw.ultimate_rule, `${label}.ultimate_rule`, errors);
+  if (
+    raw.cinema_style !== undefined &&
+    raw.cinema_style !== null &&
+    (typeof raw.cinema_style !== 'string' || !ULTIMATE_CINEMA_STYLES.includes(raw.cinema_style as never))
+  ) {
+    errors.push(`${label}.cinema_style is invalid: ${String(raw.cinema_style)}`);
+  }
   if (raw.atk_scale_pm !== undefined && raw.atk_scale_pm !== null && !isIntInRange(raw.atk_scale_pm, 0, 5000)) {
     errors.push(`${label}.atk_scale_pm must be an integer in 0..=5000`);
   }

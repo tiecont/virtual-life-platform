@@ -217,6 +217,165 @@ pub enum LoadoutCardEffect {
     },
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum UltimateRule {
+    /// Instant automatic geometric pattern carve across the 8x8 board.
+    AutoPattern,
+    /// Instant automatic hunt of `focus_gem` across the 8x8 board.
+    AutoGemHunt,
+    /// Interactive player row selection (`target_cell` picks the row).
+    SelectRow,
+    /// Interactive player column selection (`target_cell` picks the column).
+    SelectCol,
+    /// Interactive player area/cross/diamond zone selection (`target_cell` anchors center).
+    SelectZone,
+    /// No board eat on cast: enters Inner-Qi Stance where matching favored gems boosts ATK and
+    /// resource charge rate; reaching `stacks_needed` automatically unleashes a cataclysmic finisher.
+    InnerQiStance {
+        favored_gem: GemKind,
+        alt_gem: GemKind,
+        stacks_needed: u8,
+        atk_per_gem_pm: u16,
+        charge_boost_pm: u16,
+        finisher_atk_pm: u16,
+        finisher_pierce_pm: u16,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        finisher_status: Option<StatusInstance>,
+        duration_turns: u8,
+    },
+    /// No board eat on cast: marks favored gems as Runic Bounties; matching them surges ATK,
+    /// grants Shield, fires bonus follow-up strikes, and detonates a grand finisher at threshold.
+    RunicGemBounty {
+        favored_gem: GemKind,
+        alt_gem: GemKind,
+        stacks_needed: u8,
+        atk_per_gem_pm: u16,
+        shield_per_gem: u16,
+        follow_up_atk_pm: u16,
+        finisher_atk_pm: u16,
+        duration_turns: u8,
+    },
+    /// No board eat on cast: plants a ticking Doomsday Astral Seal amplified by matched gems,
+    /// detonating automatically on reaching `stacks_needed` or when `countdown_turns` hits 0.
+    AstralSeal {
+        favored_gem: GemKind,
+        stacks_needed: u8,
+        amplify_per_gem_pm: u16,
+        base_finisher_atk_pm: u16,
+        finisher_pierce_pm: u16,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        finisher_status: Option<StatusInstance>,
+        countdown_turns: u8,
+    },
+}
+
+const fn is_valid_status_instance(s: StatusInstance) -> bool {
+    s.remaining_turns > 0 && s.magnitude_pm > 0
+}
+
+impl UltimateRule {
+    pub const fn kind_name(self) -> &'static str {
+        match self {
+            Self::AutoPattern => "auto_pattern",
+            Self::AutoGemHunt => "auto_gem_hunt",
+            Self::SelectRow => "select_row",
+            Self::SelectCol => "select_col",
+            Self::SelectZone => "select_zone",
+            Self::InnerQiStance { .. } => "inner_qi_stance",
+            Self::RunicGemBounty { .. } => "runic_gem_bounty",
+            Self::AstralSeal { .. } => "astral_seal",
+        }
+    }
+
+    pub const fn is_domain_rule(self) -> bool {
+        matches!(
+            self,
+            Self::InnerQiStance { .. } | Self::RunicGemBounty { .. } | Self::AstralSeal { .. }
+        )
+    }
+
+    pub const fn is_targeted_board(self) -> bool {
+        matches!(self, Self::SelectRow | Self::SelectCol | Self::SelectZone)
+    }
+
+    pub const fn is_valid(self) -> bool {
+        match self {
+            Self::AutoPattern
+            | Self::AutoGemHunt
+            | Self::SelectRow
+            | Self::SelectCol
+            | Self::SelectZone => true,
+            Self::InnerQiStance {
+                stacks_needed,
+                atk_per_gem_pm,
+                charge_boost_pm,
+                finisher_atk_pm,
+                finisher_pierce_pm,
+                finisher_status,
+                duration_turns,
+                ..
+            } => {
+                stacks_needed >= 3
+                    && stacks_needed <= 16
+                    && duration_turns >= 1
+                    && duration_turns <= 6
+                    && atk_per_gem_pm <= 300
+                    && charge_boost_pm >= 1000
+                    && charge_boost_pm <= 2000
+                    && finisher_atk_pm >= 1000
+                    && finisher_atk_pm <= 4500
+                    && finisher_pierce_pm <= 750
+                    && match finisher_status {
+                        Some(status) => is_valid_status_instance(status),
+                        None => true,
+                    }
+            }
+            Self::RunicGemBounty {
+                stacks_needed,
+                atk_per_gem_pm,
+                shield_per_gem,
+                follow_up_atk_pm,
+                finisher_atk_pm,
+                duration_turns,
+                ..
+            } => {
+                stacks_needed >= 3
+                    && stacks_needed <= 16
+                    && duration_turns >= 1
+                    && duration_turns <= 6
+                    && atk_per_gem_pm <= 300
+                    && shield_per_gem <= 200
+                    && follow_up_atk_pm <= 1500
+                    && finisher_atk_pm >= 1000
+                    && finisher_atk_pm <= 4000
+            }
+            Self::AstralSeal {
+                stacks_needed,
+                amplify_per_gem_pm,
+                base_finisher_atk_pm,
+                finisher_pierce_pm,
+                finisher_status,
+                countdown_turns,
+                ..
+            } => {
+                stacks_needed >= 3
+                    && stacks_needed <= 16
+                    && countdown_turns >= 1
+                    && countdown_turns <= 6
+                    && amplify_per_gem_pm <= 400
+                    && base_finisher_atk_pm >= 800
+                    && base_finisher_atk_pm <= 3500
+                    && finisher_pierce_pm <= 750
+                    && match finisher_status {
+                        Some(status) => is_valid_status_instance(status),
+                        None => true,
+                    }
+            }
+        }
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct LoadoutCard {
     pub id: String,
@@ -230,6 +389,10 @@ pub struct LoadoutCard {
     pub effect: LoadoutCardEffect,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub board_impact: Option<BoardImpact>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ultimate_rule: Option<UltimateRule>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cinema_style: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub atk_scale_pm: Option<u16>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -330,6 +493,8 @@ pub(crate) struct ResolvedCard<'a> {
     pub ends_turn: bool,
     pub effect: LoadoutCardEffect,
     pub modifiers: SkillModifiers,
+    pub ultimate_rule: Option<UltimateRule>,
+    pub cinema_style: Option<&'a str>,
 }
 
 pub const DEFAULT_SECOND_ACTOR_BONUS_MANA: u16 = 20;
@@ -397,6 +562,8 @@ impl CombatConfig {
                     heal_max_hp_pm: card.heal_max_hp_pm,
                     bypass_shield: card.bypass_shield.unwrap_or(false),
                 },
+                ultimate_rule: card.ultimate_rule,
+                cinema_style: card.cinema_style.as_deref(),
             });
         }
         if let Some(loadouts) = &self.side_loadouts {
@@ -415,6 +582,8 @@ impl CombatConfig {
                     heal_max_hp_pm: card.heal_max_hp_pm,
                     bypass_shield: card.bypass_shield.unwrap_or(false),
                 },
+                ultimate_rule: card.ultimate_rule,
+                cinema_style: card.cinema_style.as_deref(),
             });
         }
         let card = self.cards.get(slot)?;
@@ -461,6 +630,8 @@ impl CombatConfig {
                 heal_max_hp_pm: None,
                 bypass_shield: false,
             },
+            ultimate_rule: None,
+            cinema_style: None,
         })
     }
 
@@ -687,6 +858,7 @@ impl CombatConfig {
                 && card.cooldown > 0
                 && valid_effect_def(card.effect)
                 && card.board_impact.is_none_or(BoardImpact::is_valid)
+                && card.ultimate_rule.is_none_or(UltimateRule::is_valid)
                 && card.armor_pierce_pm.is_none_or(|p| p <= 750)
                 && card.heal_max_hp_pm.is_none_or(|h| h <= 600)
         };

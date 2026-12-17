@@ -6,8 +6,8 @@ export const SKIN_STRIDE = SKIN_GRID + 1
 export const SKIN_VERTEX_COUNT = SKIN_STRIDE * SKIN_STRIDE
 export const SKIN_CANVAS_SIZE = 512
 
-const MAX_DIFF_RAD = 0.32
-const MAX_DIFF_PX = 16
+const MAX_DIFF_RAD = 0.26
+const MAX_DIFF_PX = 12
 const MAX_BONES_PER_VERTEX = 4
 
 export interface Affine2D {
@@ -476,7 +476,15 @@ export interface LayeredSkinController {
   update(transforms: ReadonlyMap<RigRole, RelativeBoneInput>, eyesVisible: boolean): void
 }
 
-const LAYERED_BONE_ROLES: readonly (RigRole | 'ground')[] = ['ground', 'body', 'head', 'tail', 'wing_l', 'wing_r']
+const LAYERED_BONE_ROLES: readonly (RigRole | 'ground')[] = [
+  'ground',
+  'body',
+  'head',
+  'tail',
+  'wing_l',
+  'wing_r',
+  'front_fx',
+]
 
 export function createLayeredSkinController(
   rig: PetLayerRig,
@@ -510,7 +518,7 @@ export function createLayeredSkinController(
   }
 
   const roleAlphas = new Map<RigRole, Float32Array | null>()
-  for (const role of ['body', 'head', 'tail', 'wing_l', 'wing_r'] as const) {
+  for (const role of ['body', 'head', 'tail', 'wing_l', 'wing_r', 'front_fx'] as const) {
     roleAlphas.set(role, sampleTextureAlphaGrid(textures.get(role)))
   }
 
@@ -528,14 +536,14 @@ export function createLayeredSkinController(
         channels[0][idx] = footProximity * footProximity * 1.65
       }
 
-      // Bones 1..5: body, head, tail, wing_l, wing_r
+      // Bones 1..6: body, head, tail, wing_l, wing_r, front_fx (bound cleanly with body continuity)
       for (let b = 1; b < LAYERED_BONE_ROLES.length; b++) {
         const role = LAYERED_BONE_ROLES[b] as RigRole
         const layer = layerMap.get(role)
         if (!layer) continue
         const alphaGrid = roleAlphas.get(role)
         if (alphaGrid) {
-          const boost = role === 'body' ? 1.15 : role === 'head' ? 1.1 : 0.95
+          const boost = role === 'body' ? 1.15 : role === 'head' ? 1.1 : role === 'front_fx' ? 1.05 : 0.95
           channels[b][idx] = alphaGrid[idx] * boost
         } else {
           const [px, py] = pivots[b]
@@ -641,7 +649,7 @@ export function createPerformanceSkinController(
           }
         } else {
           const { inside, distance } = distanceToPolygon(x, y, piece.uv)
-          const raw = inside ? 2.6 : 2.6 * Math.exp(-((distance / 20) ** 2))
+          const raw = inside ? 2.6 : 2.6 * Math.exp(-((distance / 28) ** 2))
           channels[i][idx] = raw
         }
       }
@@ -654,7 +662,7 @@ export function createPerformanceSkinController(
     refChannel[v] += 0.05
   }
 
-  const { boneIndices, boneWeights } = smoothAndPackWeights(channels, refBoneIndex, SKIN_STRIDE, 4)
+  const { boneIndices, boneWeights } = smoothAndPackWeights(channels, refBoneIndex, SKIN_STRIDE, 5)
   const skin = new SkinnedPetMesh(
     wholeSprite,
     textures.get('eyes_closed'),

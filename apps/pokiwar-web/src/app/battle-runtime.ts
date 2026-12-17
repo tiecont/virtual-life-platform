@@ -11,12 +11,15 @@ import {
   getPet,
   getStage,
   toPetVisualSpec,
+  type BoardImpact,
 } from '../combat/catalog'
 import {
   SHAPE_LABELS_VI,
+  ULTIMATE_RULE_LABELS_VI,
   buildMiniBoardGrid,
   computePetFullSpecs,
   previewBoardImpactCells,
+  previewBoardImpactCellsAtAnchor,
 } from '../combat/pet-specs'
 import { BattleDirector } from '../combat/director'
 import { Duel } from '../combat/duel'
@@ -83,6 +86,13 @@ export class BattleRuntime {
   private cardButtons: HTMLButtonElement[] = []
   private selected: number | undefined
   private pressed: number | undefined
+  private pendingCardTarget: {
+    slotIndex: number
+    cardId: string
+    cardName: string
+    kind: 'select_row' | 'select_col' | 'select_zone'
+    impact: BoardImpact
+  } | null = null
   private reducedMotion = false
   private nextUnlockedStageId: string | null = null
   private autoBattle = false
@@ -146,6 +156,7 @@ export class BattleRuntime {
       timing: tuner.current,
       changed: () => this.syncControls(),
       started: (view) => {
+        this.cancelCardTargeting()
         refs.result.hidden = true
         refs.error.hidden = true
         if (state.battleKind === 'pve' && state.activePveMatch) {
@@ -505,6 +516,7 @@ export class BattleRuntime {
     state.activeReplayMatchId = null
     state.activeWorldBossMatch = null
     this.deps.onShowScreen('battle')
+    this.cancelCardTargeting()
     refs.sandboxBar.hidden = true
     refs.replayBar.hidden = true
     refs.result.hidden = true
@@ -943,7 +955,19 @@ export class BattleRuntime {
       if (event.type === 'board_pattern_resolved') {
         const shape = SHAPE_LABELS_VI[event.shape] ?? event.shape
         this.battleLogEntries.unshift(
-          `✦ [${event.actor === 'player' ? 'Bạn' : 'Địch'}] Quét ${shape} (${event.cells.length} ô · +${event.bonus_damage} ST cộng thêm)`,
+          `✦ [${event.actor === 'player' ? 'Bạn' : 'Địch'}] Quét ${shape} (${event.cells.length} ô · +${event.bonus_value} hiệu lực)`,
+        )
+      } else if (event.type === 'domain_rule_activated') {
+        this.battleLogEntries.unshift(
+          `✨ [${event.actor === 'player' ? 'Bạn' : 'Địch'}] Kích hoạt ${event.rule_name} (${event.max_stacks} tầng · ${event.remaining_turns} lượt)`,
+        )
+      } else if (event.type === 'domain_rule_progressed') {
+        this.battleLogEntries.unshift(
+          `⚡ [${event.actor === 'player' ? 'Bạn' : 'Địch'}] +${event.gained_stacks} Nội Năng (${event.stacks}/${event.max_stacks})`,
+        )
+      } else if (event.type === 'domain_finisher_unleashed') {
+        this.battleLogEntries.unshift(
+          `💥 [${event.actor === 'player' ? 'Bạn' : 'Địch'}] NỘI NĂNG VIÊN MÃN · ${event.rule_name} (${Math.round(event.total_scale_pm / 10)}% ATK)!`,
         )
       } else if (event.type === 'damage_impact' && event.mitigated_damage > 0) {
         const crit = event.is_crit ? ' [BẠO KÍCH!]' : ''
@@ -1004,8 +1028,8 @@ export class BattleRuntime {
         ul.append(li)
       }
       col.append(ul)
-      if (specs.ultimate?.board_impact) {
-        col.append(buildMiniBoardGrid(specs.ultimate.board_impact, true))
+      if (specs.ultimate && (specs.ultimate.board_impact || specs.ultimate.ultimate_rule)) {
+        col.append(buildMiniBoardGrid(specs.ultimate.board_impact, true, specs.ultimate))
       }
       cols.append(col)
     }
@@ -1231,20 +1255,45 @@ export class BattleRuntime {
         if (entry.element) button.dataset.element = entry.element
         button.dataset.slot = String(index)
         button.disabled = !inputAllowed || !card.available
+        const catalogCard = CATALOG_CARDS_BY_ID.get(card.id)
+        const ultImpact = catalogCard?.board_impact
+        const ultRule = catalogCard?.ultimate_rule
+        const interactiveKind =
+          ultRule && (ultRule.kind === 'select_row' || ultRule.kind === 'select_col' || ultRule.kind === 'select_zone') && ultImpact
+            ? ultRule.kind
+            : null
+        const ruleMeta = ultRule ? ULTIMATE_RULE_LABELS_VI[ultRule.kind] : undefined
         button.onclick = () => {
           this.unlockAudio()
+          if (interactiveKind && ultImpact) {
+            if (this.pendingCardTarget?.slotIndex === index) {
+              this.cancelCardTargeting()
+              return
+            }
+            this.enterCardTargeting({
+              slotIndex: index,
+              cardId: card.id,
+              cardName: baseName,
+              kind: interactiveKind,
+              impact: ultImpact,
+            })
+            return
+          }
+          this.cancelCardTargeting()
           this.clearBoardHighlights()
           void this.submitBattleAction({ type: 'use_card', actor: 'player', slot_index: index })
         }
-        const ultImpact = CATALOG_CARDS_BY_ID.get(card.id)?.board_impact
         button.onmouseenter = () => {
+          if (this.pendingCardTarget) return
           this.clearBoardHighlights()
           if (!ultImpact) return
           const { anchor, cells } = previewBoardImpactCells(ultImpact, 'player')
           for (const c of cells) refs.cells[c]?.classList.add('is-pattern-preview')
           refs.cells[anchor]?.classList.add('is-pattern-anchor')
         }
-        button.onmouseleave = () => this.clearBoardHighlights()
+        button.onmouseleave = () => {
+          if (!this.pendingCardTarget) this.clearBoardHighlights()
+        }
         const cost = Object.entries(card.cost)
           .filter(([, amount]) => amount > 0)
           .map(([kind, amount]) => `${amount} ${resources[kind as keyof Card['cost']]}`)
@@ -1265,7 +1314,14 @@ export class BattleRuntime {
         } else {
           iconBox.innerHTML = icon(entry.icon)
         }
-        button.querySelector('strong')!.textContent = name
+        const strongEl = button.querySelector('strong')!
+        strongEl.textContent = name
+        if (ruleMeta) {
+          const pill = document.createElement('span')
+          pill.className = `card-rule-pill is-${ruleMeta.tone}`
+          pill.textContent = ruleMeta.badge
+          strongEl.append(' ', pill)
+        }
         button.querySelector('small')!.textContent = entry.summary
         button.querySelector('.cost')!.textContent = [
           cost,
@@ -1273,6 +1329,9 @@ export class BattleRuntime {
         ]
           .filter(Boolean)
           .join(' - ')
+        if (this.pendingCardTarget?.slotIndex === index) {
+          button.classList.add('is-targeting')
+        }
         this.cardButtons.push(button)
         nodes.push(button)
       })
@@ -1350,7 +1409,57 @@ export class BattleRuntime {
     void this.submitBattleAction({ type: 'swap', actor: 'player', from, to })
   }
 
+  private enterCardTargeting(target: NonNullable<BattleRuntime['pendingCardTarget']>): void {
+    const { refs } = this.deps
+    this.selection()
+    this.pendingCardTarget = target
+    refs.board.classList.add('is-card-targeting')
+    this.cardButtons.forEach((btn, i) => btn.classList.toggle('is-targeting', i === target.slotIndex))
+    const kindLabel =
+      target.kind === 'select_row'
+        ? 'HÀNG NGANG'
+        : target.kind === 'select_col'
+          ? 'CỘT DỌC'
+          : 'VÙNG NỔ'
+    refs.battleBanner.textContent = `🎯 CHỌN ${kindLabel} trên bàn cờ 8×8 để giáng "${target.cardName}" · Bấm lại thẻ hoặc ESC để Huỷ`
+    refs.battleBanner.hidden = false
+    this.previewTargetingAtCell(27)
+  }
+
+  private cancelCardTargeting(): void {
+    const { refs, state } = this.deps
+    if (!this.pendingCardTarget) return
+    this.pendingCardTarget = null
+    refs.board.classList.remove('is-card-targeting')
+    this.cardButtons.forEach((btn) => btn.classList.remove('is-targeting'))
+    this.clearBoardHighlights()
+    if (state.battleKind === 'sandbox' || state.battleKind === 'pve') {
+      refs.battleBanner.hidden = true
+    }
+  }
+
+  private previewTargetingAtCell(cell: number): void {
+    const { refs } = this.deps
+    if (!this.pendingCardTarget) return
+    this.clearBoardHighlights()
+    const { anchor, cells } = previewBoardImpactCellsAtAnchor(this.pendingCardTarget.impact, cell)
+    for (const c of cells) refs.cells[c]?.classList.add('is-pattern-preview')
+    refs.cells[anchor]?.classList.add('is-pattern-anchor')
+  }
+
   private clickCell(cell: number): void {
+    if (this.pendingCardTarget) {
+      const target = this.pendingCardTarget
+      this.cancelCardTargeting()
+      this.unlockAudio()
+      void this.submitBattleAction({
+        type: 'use_card',
+        actor: 'player',
+        slot_index: target.slotIndex,
+        target_cell: cell,
+      })
+      return
+    }
     selectBoardCell(this.selected, cell, this.selection, this.swap)
   }
 
@@ -1461,6 +1570,16 @@ export class BattleRuntime {
       void this.applySandboxPets().catch(this.deps.onShowError)
     }
 
+    refs.board.addEventListener('pointermove', (event) => {
+      if (!this.pendingCardTarget || !this.canAcceptInput()) return
+      const cell = this.cellAt(event.target)
+      if (cell !== undefined) this.previewTargetingAtCell(cell)
+    })
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && this.pendingCardTarget) {
+        this.cancelCardTargeting()
+      }
+    })
     refs.board.addEventListener('pointerdown', (event) => {
       if (this.canAcceptInput() && event.button === 0 && event.isPrimary) {
         this.pressed = this.cellAt(event.target)
@@ -1472,7 +1591,7 @@ export class BattleRuntime {
       if (!this.canAcceptInput() || from === undefined) return
       const to = this.cellAt(document.elementFromPoint(event.clientX, event.clientY))
       if (to === undefined) return
-      if (to === from) this.clickCell(to)
+      if (this.pendingCardTarget || to === from) this.clickCell(to)
       else selectBoardCell(from, to, this.selection, this.swap)
     })
     window.addEventListener('pointercancel', () => {

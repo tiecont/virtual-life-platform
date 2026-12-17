@@ -5,7 +5,7 @@ import {studio} from '../studio-config'
 import type { Timing } from '../combat/timing'
 import { GemResponse } from './gem-response'
 import type { Element, Side } from '../combat/wire'
-import type { PetTier, RigArchetype } from '../combat/catalog'
+import type { CombatRole, PetTier, RigArchetype } from '../combat/catalog'
 
 export type RigState = 'idle' | 'attack' | 'cast' | 'hit' | 'faint' | 'victory'
 
@@ -17,6 +17,10 @@ export interface PetVisualSpec {
   rig_archetype: RigArchetype
   nativeFacing?: 'left' | 'right'
   motionRig?: string
+  combatRole?: CombatRole
+  form?: number | null
+  vfxProfile?: string
+  delivery?: string
 }
 
 export interface PetRigTextures {
@@ -398,7 +402,7 @@ export class PetRig {
   trackFlightShadow() {
     const motion = this.performance
     if (!motion?.data.wingL) return
-    const centre = motion.joint(this.root, 'body')
+    const centre = motion.joint(this.root, 'body') ?? motion.joint(this.root, 'torso')
     if (!centre) return
     const height = Math.max(0, Math.min(1, (this.shadow.y - 36 - centre.y) / 156))
     this.shadow.x = centre.x

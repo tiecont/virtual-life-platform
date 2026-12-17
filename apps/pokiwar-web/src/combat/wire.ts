@@ -27,6 +27,26 @@ export type Tier = 'light' | 'medium' | 'heavy'
 export type EndReason = 'knockout' | 'turn_limit'
 export type Shape = 'line3' | 'line4' | 'line5' | 'shape_l' | 'shape_t'
 
+export interface ActiveDomainView {
+  card_id: string
+  card_name: string
+  cinema_style?: string | null
+  rule: {
+    kind: string
+    favored_gem?: Gem
+    alt_gem?: Gem
+    stacks_needed?: number
+    atk_per_gem_pm?: number
+    charge_boost_pm?: number
+    duration_turns?: number
+    countdown_turns?: number
+  }
+  stacks: number
+  max_stacks: number
+  bonus_atk_pm: number
+  remaining_turns: number
+}
+
 export interface Pet extends Values {
   hp: number
   stats: {
@@ -34,6 +54,7 @@ export interface Pet extends Values {
     max_hp: number; max_shield: number; max_mana: number; max_rage: number; max_elemental_charge: number
   }
   statuses: { kind: Status; magnitude_pm: number; remaining_turns: number }[]
+  active_domain?: ActiveDomainView | null
 }
 
 export interface ViewState {
@@ -47,7 +68,7 @@ export interface ViewState {
 
 export type Action =
   | { type: 'swap'; actor: Side; from: number; to: number }
-  | { type: 'use_card'; actor: Side; slot_index: number }
+  | { type: 'use_card'; actor: Side; slot_index: number; target_cell?: number }
   | { type: 'use_rage_skill'; actor: Side }
 
 interface EventMap {
@@ -66,14 +87,40 @@ interface EventMap {
   board_gems_transformed: { actor: Side; changes: { cell: number; from_gem: Gem; to_gem: Gem }[] }
   board_pattern_resolved: {
     actor: Side
-    skill_id: string
     shape: string
     mode: string
     anchor_cell: number
     cells: number[]
+    eaten_gems: Gem[]
     focus_gem: Gem
-    matched_focus_count: number
-    bonus_damage: number
+    bonus_value: number
+  }
+  domain_rule_activated: {
+    actor: Side
+    card_id: string
+    rule_kind: string
+    rule_name: string
+    favored_gem: Gem
+    alt_gem?: Gem | null
+    max_stacks: number
+    remaining_turns: number
+  }
+  domain_rule_progressed: {
+    actor: Side
+    card_id: string
+    stacks: number
+    max_stacks: number
+    bonus_atk_pm: number
+    gained_stacks: number
+  }
+  domain_finisher_unleashed: {
+    actor: Side
+    target: Side
+    card_id: string
+    rule_name: string
+    stacks_consumed: number
+    total_scale_pm: number
+    cinema_style?: string | null
   }
   resource_drained: { actor: Side; target: Side; mana_drained: number; rage_drained: number; mana_gained: number; rage_gained: number }
   status_applied: { target: Side; kind: Status; magnitude_pm: number; remaining_turns: number }

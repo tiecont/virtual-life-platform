@@ -169,7 +169,7 @@ export class LayeredPetArt {
       if (this.skin) {
         if (layer.role === 'eyes_closed') {
           eyesVisible = sprite.visible
-        } else if (layer.role !== 'front_fx') {
+        } else {
           this.roleTransforms.set(layer.role, {
             x: frame.x,
             y: frame.y + (face ? 3 * breath : 0),

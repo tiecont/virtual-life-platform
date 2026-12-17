@@ -67,6 +67,8 @@ export type CardEntry = {
   description: string;
   effect: { type: string };
   board_impact?: BoardImpact | null;
+  ultimate_rule?: { kind: string; [key: string]: unknown } | null;
+  cinema_style?: string | null;
   atk_scale_pm?: number;
   armor_pierce_pm?: number;
   heal_max_hp_pm?: number;

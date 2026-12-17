@@ -92,6 +92,74 @@ export interface BoardImpact {
   bonus_per_gem: number;
 }
 
+export const ULTIMATE_RULE_KINDS = [
+  'auto_pattern',
+  'auto_gem_hunt',
+  'select_row',
+  'select_col',
+  'select_zone',
+  'inner_qi_stance',
+  'runic_gem_bounty',
+  'astral_seal',
+] as const;
+export type UltimateRuleKind = (typeof ULTIMATE_RULE_KINDS)[number];
+
+export const ULTIMATE_CINEMA_STYLES = [
+  'apocalypse_meteor_rain',
+  'megiddo_water_lasers',
+  'crescendo_multi_laser',
+  'gate_of_blades',
+  'dimensional_judgment_cut',
+  'nine_heavens_thunder_cage',
+  'abyssal_leviathan_maelstrom',
+  'worldtree_thorn_supernova',
+  'eclipse_singularity',
+  'tectonic_cataclysm_spires',
+  'phantom_clone_blitz',
+  'seraphim_prism_pillar',
+] as const;
+export type UltimateCinemaStyle = (typeof ULTIMATE_CINEMA_STYLES)[number];
+
+export type UltimateRule =
+  | { kind: 'auto_pattern' }
+  | { kind: 'auto_gem_hunt' }
+  | { kind: 'select_row' }
+  | { kind: 'select_col' }
+  | { kind: 'select_zone' }
+  | {
+      kind: 'inner_qi_stance';
+      favored_gem: GemKind;
+      alt_gem: GemKind;
+      stacks_needed: number;
+      atk_per_gem_pm: number;
+      charge_boost_pm: number;
+      finisher_atk_pm: number;
+      finisher_pierce_pm: number;
+      finisher_status?: StatusInstance | null;
+      duration_turns: number;
+    }
+  | {
+      kind: 'runic_gem_bounty';
+      favored_gem: GemKind;
+      alt_gem: GemKind;
+      stacks_needed: number;
+      atk_per_gem_pm: number;
+      shield_per_gem: number;
+      follow_up_atk_pm: number;
+      finisher_atk_pm: number;
+      duration_turns: number;
+    }
+  | {
+      kind: 'astral_seal';
+      favored_gem: GemKind;
+      stacks_needed: number;
+      amplify_per_gem_pm: number;
+      base_finisher_atk_pm: number;
+      finisher_pierce_pm: number;
+      finisher_status?: StatusInstance | null;
+      countdown_turns: number;
+    };
+
 export interface PetCatalogEntry {
   id: string;
   name: string;
@@ -191,6 +259,8 @@ export interface CardCatalogEntry {
   ends_turn: boolean;
   effect: CardEffectSpec;
   board_impact?: BoardImpact | null;
+  ultimate_rule?: UltimateRule | null;
+  cinema_style?: UltimateCinemaStyle | null;
   atk_scale_pm?: number | null;
   armor_pierce_pm?: number | null;
   heal_max_hp_pm?: number | null;

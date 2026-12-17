@@ -1,12 +1,36 @@
 import { PET_Y } from '../paint'
 import { pressure } from '../performance-fx'
 import { getDeliveryStage } from '../vfx-textures'
+import { resolveUltimateCinemaStyle } from './cinema-ultimates'
 import { actionScale } from './primitives'
 import { resolveDeliverySignature } from './signatures'
-import { clamp, easeOut, smooth, type DeliveryGuardContext, type DeliveryImpactContext } from './types'
+import {
+  clamp,
+  easeOut,
+  smooth,
+  type DeliveryGuardContext,
+  type DeliveryImpactContext,
+  type DeliverySignature,
+} from './types'
+
+const IMPACT_CINEMA_FALLBACK: DeliverySignature = {
+  id: 'cinema_ultimate',
+  formation: 'dragon_helix',
+  tierWeight: 4,
+  runeMode: 'sky_mandala',
+  projectileCount: 8,
+  ribbonCount: 6,
+  moteCount: 28,
+  primaryScale: 240,
+  primaryBlend: 'add',
+  impactSpin: 1.2,
+  dramaticDim: 0.56,
+}
 
 export function paintDeliveryImpact(ctx: DeliveryImpactContext): boolean {
-  const sig = resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides)
+  const sig =
+    resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides) ??
+    (ctx.actionKind === 'card_cast' && ctx.cinemaStyle ? IMPACT_CINEMA_FALLBACK : undefined)
   if (!sig) return false
 
   const {
@@ -120,6 +144,41 @@ export function paintDeliveryImpact(ctx: DeliveryImpactContext): boolean {
         frontStage.placeFlare(sx, sy, r * 2.2, secondary, decay * 0.95, theta)
       } else {
         frontStage.placeMote(sx, sy, r, i % 2 === 0 ? primary : secondary, decay * 0.94, 2.2, 0.55, theta)
+      }
+    }
+
+    // Cinema-matched Full-Screen Ultimate Impact Detonation
+    if (actionKind === 'card_cast') {
+      const style = resolveUltimateCinemaStyle(ctx.cinemaStyle, sig.formation)
+      const blast = easeOut(q)
+      if (style === 'apocalypse_meteor_rain' || style === 'tectonic_cataclysm_spires') {
+        frontStage.placeRing(targetX, PET_Y + 76, 95 + 265 * blast, 0xff9f1c, decay * 0.95, 0.28)
+        frontStage.placeGlow(pointX, pointY, 175 + 145 * blast, 0xff5a1f, decay * 0.85)
+        flash.circle(0, 0, 55 + 115 * blast).stroke({ color: 0xffe066, width: 6 * decay, alpha: 0.85 * decay })
+      } else if (style === 'megiddo_water_lasers' || style === 'abyssal_leviathan_maelstrom') {
+        for (let k = 0; k < 5; k++) {
+          const ang = (k / 5) * Math.PI + recoil * 0.2
+          const len = 135 + 140 * blast
+          flash.moveTo(-Math.cos(ang) * len, -Math.sin(ang) * len).lineTo(Math.cos(ang) * len, Math.sin(ang) * len)
+            .stroke({ color: 0x7dd3fc, width: 4.5 * decay, alpha: 0.9 * decay })
+        }
+        frontStage.placeRing(pointX, pointY, 75 + 210 * blast, 0xe0f2fe, decay * 0.94, 0.72)
+      } else if (style === 'crescendo_multi_laser' || style === 'seraphim_prism_pillar') {
+        const dome = 95 + 215 * blast
+        frontStage.placeGlow(pointX, pointY, dome * 1.35, secondary, decay * 0.9)
+        frontStage.placeRing(pointX, pointY, dome, 0xffffff, decay * 0.96, 1)
+        flash.circle(0, 0, dome * 0.65).fill({ color: 0xffffff, alpha: 0.45 * decay })
+      } else if (style === 'dimensional_judgment_cut' || style === 'eclipse_singularity') {
+        for (let s = 0; s < 6; s++) {
+          const a = s * 0.52 + 0.2
+          flash.moveTo(-Math.cos(a) * 240 * blast, -Math.sin(a) * 240 * blast)
+            .lineTo(Math.cos(a) * 240 * blast, Math.sin(a) * 240 * blast)
+            .stroke({ color: 0xffffff, width: 3.5 * decay, alpha: 0.95 * decay })
+        }
+        frontStage.placeRing(pointX, pointY, 60 + 250 * blast, primary, decay * 0.92, 1)
+      } else {
+        frontStage.placeRing(pointX, pointY, 85 + 220 * blast, secondary, decay * 0.9, 1)
+        frontStage.placeFlare(pointX, pointY, 150 * decay, 0xffffff, decay * 0.95, recoil * q * 1.4)
       }
     }
   }

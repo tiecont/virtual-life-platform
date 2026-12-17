@@ -62,6 +62,11 @@ pub(super) fn validate_cards(
                 "cards[{idx}].board_impact has invalid radius/count"
             ));
         }
+        if let Some(rule) = card.ultimate_rule
+            && !rule.is_valid()
+        {
+            errors.push(format!("cards[{idx}].ultimate_rule has invalid parameters"));
+        }
     }
 
     cards_by_id

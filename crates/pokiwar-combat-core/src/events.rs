@@ -137,6 +137,35 @@ pub enum BattleEvent {
         focus_gem: GemKind,
         bonus_value: u32,
     },
+    DomainRuleActivated {
+        actor: Side,
+        card_id: String,
+        rule_kind: String,
+        rule_name: String,
+        favored_gem: GemKind,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        alt_gem: Option<GemKind>,
+        max_stacks: u8,
+        remaining_turns: u8,
+    },
+    DomainRuleProgressed {
+        actor: Side,
+        card_id: String,
+        stacks: u8,
+        max_stacks: u8,
+        bonus_atk_pm: u16,
+        gained_stacks: u8,
+    },
+    DomainFinisherUnleashed {
+        actor: Side,
+        target: Side,
+        card_id: String,
+        rule_name: String,
+        stacks_consumed: u8,
+        total_scale_pm: u16,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        cinema_style: Option<String>,
+    },
     ResourceDrained {
         actor: Side,
         target: Side,

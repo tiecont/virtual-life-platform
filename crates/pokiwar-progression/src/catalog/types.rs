@@ -1,6 +1,6 @@
 use pokiwar_combat_core::{
     BoardImpact, Cost, Element, LoadoutCard, LoadoutCardEffect, PassiveEffect, PassiveSkillConfig,
-    PetConfig, RageSkillConfig, default_crit_dmg_pm, default_pm_1000,
+    PetConfig, RageSkillConfig, UltimateRule, default_crit_dmg_pm, default_pm_1000,
 };
 use serde::{Deserialize, Serialize};
 
@@ -160,6 +160,10 @@ pub struct CardCatalogEntry {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub board_impact: Option<BoardImpact>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ultimate_rule: Option<UltimateRule>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cinema_style: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub atk_scale_pm: Option<u16>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub armor_pierce_pm: Option<u16>,
@@ -181,6 +185,8 @@ impl CardCatalogEntry {
             ends_turn: self.ends_turn,
             effect: self.effect,
             board_impact: self.board_impact,
+            ultimate_rule: self.ultimate_rule,
+            cinema_style: self.cinema_style.clone(),
             atk_scale_pm: self.atk_scale_pm,
             armor_pierce_pm: self.armor_pierce_pm,
             heal_max_hp_pm: self.heal_max_hp_pm,

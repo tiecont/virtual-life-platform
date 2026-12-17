@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{BattleEventEnvelope, Board, MatchEndReason, PetConfig};
+use crate::{BattleEventEnvelope, Board, MatchEndReason, PetConfig, UltimateRule};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -106,6 +106,19 @@ pub struct CardSlotState {
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
+pub struct ActiveDomainState {
+    pub card_id: String,
+    pub card_name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cinema_style: Option<String>,
+    pub rule: UltimateRule,
+    pub stacks: u8,
+    pub max_stacks: u8,
+    pub bonus_atk_pm: u16,
+    pub remaining_turns: u8,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]
 pub struct PetState {
     pub stats: PetConfig,
     pub hp: u32,
@@ -115,6 +128,8 @@ pub struct PetState {
     pub elemental_charge: u16,
     pub statuses: Vec<StatusInstance>,
     pub cards: [CardSlotState; 4],
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub active_domain: Option<ActiveDomainState>,
 }
 
 impl PetState {
@@ -128,6 +143,7 @@ impl PetState {
             elemental_charge: 0,
             statuses: Vec::new(),
             cards: [CardSlotState::default(); 4],
+            active_domain: None,
         }
     }
 
@@ -216,9 +232,20 @@ impl MatchState {
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum CombatAction {
-    Swap { actor: Side, from: u8, to: u8 },
-    UseCard { actor: Side, slot_index: u8 },
-    UseRageSkill { actor: Side },
+    Swap {
+        actor: Side,
+        from: u8,
+        to: u8,
+    },
+    UseCard {
+        actor: Side,
+        slot_index: u8,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        target_cell: Option<u8>,
+    },
+    UseRageSkill {
+        actor: Side,
+    },
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize, Deserialize)]

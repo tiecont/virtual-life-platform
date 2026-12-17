@@ -280,14 +280,66 @@ fn rehearse(seed: u64, config_json: &str, cue: &str) -> JsonResult<String> {
         _ => return Err("Unsupported rehearsal".into()),
     }
     let result = if cue == "card_cast" {
-        apply_action(
+        let mut r1 = apply_action(
             &opening,
             &config,
             CombatAction::UseCard {
                 actor,
                 slot_index: 0,
+                target_cell: None,
             },
-        )?
+        )?;
+        // For Domain Rule Ultimates (InnerQiStance / RunicGemBounty / AstralSeal), chain a
+        // rehearsal swap that completes the Inner-Qi threshold so Studio Preview showcases
+        // BOTH rule activation AND the full screen-shaking Cataclysmic Finisher!
+        let fired_card_attack = r1.events.iter().any(|item| {
+            matches!(
+                item.event,
+                BattleEvent::PetActionStarted {
+                    action_kind: PetActionKind::CardCast,
+                    ..
+                }
+            )
+        });
+        if !fired_card_attack && r1.next_state.pets[0].active_domain.is_some() {
+            let mut primed = r1.next_state.clone();
+            if let Some(domain) = primed.pets[0].active_domain.as_mut() {
+                domain.stacks = domain.max_stacks.saturating_sub(1);
+            }
+            // Pick a legal swap that triggers the active domain (preferring a favored gem match).
+            let mut follow_up: Option<TurnResolution> = None;
+            for (from, to) in primed.board.legal_moves() {
+                if let Ok(turn) =
+                    apply_action(&primed, &config, CombatAction::Swap { actor, from, to })
+                {
+                    let unleashed = turn.events.iter().any(|item| {
+                        matches!(item.event, BattleEvent::DomainFinisherUnleashed { .. })
+                    });
+                    if unleashed {
+                        follow_up = Some(turn);
+                        break;
+                    }
+                    if follow_up.is_none() {
+                        follow_up = Some(turn);
+                    }
+                }
+            }
+            if let Some(r2) = follow_up {
+                let mut merged = r1.events;
+                let group_offset = merged.last().map_or(0, |e| e.group);
+                for mut env in r2.events {
+                    env.seq = merged.len() as u32;
+                    env.group = group_offset.saturating_add(env.group);
+                    merged.push(env);
+                }
+                r1 = TurnResolution {
+                    next_state: r2.next_state,
+                    events: merged,
+                    state_hash: r2.state_hash,
+                };
+            }
+        }
+        r1
     } else {
         // Pick the shortest real cascade containing this action. Keep the
         // original RNG and all events so secondary effects remain visible.
@@ -936,6 +988,7 @@ fn card_view(state: &MatchState, config: &CombatConfig, slot: usize) -> Option<C
     let action = CombatAction::UseCard {
         actor: Side::Player,
         slot_index: slot as u8,
+        target_cell: None,
     };
     Some(CardView {
         id,
@@ -1017,6 +1070,8 @@ mod tests {
             ends_turn: true,
             effect,
             board_impact: None,
+            ultimate_rule: None,
+            cinema_style: None,
             atk_scale_pm: None,
             armor_pierce_pm: None,
             heal_max_hp_pm: None,

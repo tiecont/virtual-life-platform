@@ -39,8 +39,48 @@ export function LiveRigPreview({ petKey, bundle, tier, allowWings, busy, canSave
   const selected = layers.find(({ role }) => role === selectedRole) ?? layers[0];
   const [pose, setPose] = useState<PetPose>('idle');
   const [showGrid, setShowGrid] = useState(true);
+  const [meshPreview, setMeshPreview] = useState(true);
   const elements = useRef(new Map<RigRole, HTMLImageElement>());
+  const meshCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const compositeRef = useRef<HTMLCanvasElement | null>(null);
   const physics = useRef(createPetRigPhysics());
+
+  useEffect(() => {
+    // Build an intact rest-frame composite from visible non-aura layers so continuous mesh preview never splits cut seams.
+    let cancelled = false;
+    const drawLayers = bundle.rig.layers
+      .filter((l) => l.visible && l.role !== 'back_aura' && l.role !== 'eyes_closed' && bundle.parts[l.role])
+      .sort((a, b) => a.zIndex - b.zIndex);
+    if (!drawLayers.length) {
+      compositeRef.current = null;
+      return;
+    }
+    const imgs = drawLayers.map(
+      (layer) =>
+        new Promise<HTMLImageElement | null>((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = bundle.parts[layer.role]!;
+        }),
+    );
+    void Promise.all(imgs).then((loaded) => {
+      if (cancelled) return;
+      const off = document.createElement('canvas');
+      off.width = bundle.rig.width;
+      off.height = bundle.rig.height;
+      const ctx = off.getContext('2d');
+      if (!ctx) return;
+      ctx.clearRect(0, 0, off.width, off.height);
+      for (const img of loaded) {
+        if (img) ctx.drawImage(img, 0, 0, off.width, off.height);
+      }
+      compositeRef.current = off;
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [bundle.rig.layers, bundle.rig.width, bundle.rig.height, bundle.parts]);
 
   useEffect(() => {
     let previous = performance.now();
@@ -48,20 +88,53 @@ export function LiveRigPreview({ petKey, bundle, tier, allowWings, busy, canSave
     function draw(now: number) {
       physics.current = stepPetRigPhysics((now - previous) / 1000, physics.current, pose);
       previous = now;
-      for (const layer of bundle.rig.layers) {
-        const image = elements.current.get(layer.role);
-        if (!image) continue;
-        const frame = layerMotion(physics.current, layer);
-        image.style.opacity = String(frame.visible ? frame.alpha : 0);
-        image.style.transform = 'translate(' + (100 * frame.x / bundle.rig.width) + '%,' +
-          (100 * frame.y / bundle.rig.height) + '%) rotate(' + frame.rotation +
-          'rad) scale(' + frame.scaleX + ',' + frame.scaleY + ')';
+      if (meshPreview && meshCanvasRef.current && compositeRef.current) {
+        const canvas = meshCanvasRef.current;
+        const ctx = canvas.getContext('2d');
+        const src = compositeRef.current;
+        if (ctx) {
+          const W = canvas.width;
+          const H = canvas.height;
+          ctx.clearRect(0, 0, W, H);
+          const bodyLayer = bundle.rig.layers.find((l) => l.role === 'body');
+          const headLayer = bundle.rig.layers.find((l) => l.role === 'head');
+          const bf = bodyLayer ? layerMotion(physics.current, bodyLayer) : { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1 };
+          const hf = headLayer ? layerMotion(physics.current, headLayer) : bf;
+          // Continuous horizontal-strip smooth bending (20 slices) keeps every limb, wing, and weapon 100% seamless!
+          const slices = 20;
+          const sliceH = H / slices;
+          for (let i = 0; i < slices; i++) {
+            const frac = (i + 0.5) / slices; // 0 = top (head/crest), 1 = bottom (planted feet)
+            const groundHold = Math.max(0, Math.min(1, (frac - 0.72) / 0.28));
+            const topFlex = Math.max(0, 1 - frac * 1.45);
+            const dx = (bf.x * (1 - groundHold) + hf.x * topFlex * 0.45) * 0.7;
+            const dy = (bf.y * (1 - groundHold) + hf.y * topFlex * 0.35) * 0.75;
+            const tilt = (bf.rotation * (1 - groundHold) + hf.rotation * topFlex * 0.45) * 0.55;
+            const sy = i * sliceH;
+            ctx.save();
+            ctx.translate(W * 0.5 + dx, sy + sliceH * 0.5 + dy);
+            ctx.rotate(tilt);
+            ctx.scale(bf.scaleX, bf.scaleY);
+            ctx.drawImage(src, 0, sy, W, sliceH + 1, -W * 0.5, -sliceH * 0.5, W, sliceH + 1);
+            ctx.restore();
+          }
+        }
+      } else {
+        for (const layer of bundle.rig.layers) {
+          const image = elements.current.get(layer.role);
+          if (!image) continue;
+          const frame = layerMotion(physics.current, layer);
+          image.style.opacity = String(frame.visible ? frame.alpha : 0);
+          image.style.transform = 'translate(' + (100 * frame.x / bundle.rig.width) + '%,' +
+            (100 * frame.y / bundle.rig.height) + '%) rotate(' + frame.rotation +
+            'rad) scale(' + frame.scaleX + ',' + frame.scaleY + ')';
+        }
       }
       nextFrame = requestAnimationFrame(draw);
     }
     nextFrame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(nextFrame);
-  }, [bundle.rig, pose]);
+  }, [bundle.rig, pose, meshPreview]);
 
   const ready = {
     ...bundle, rig: { ...bundle.rig, layers: layers.filter(({ role }) => bundle.parts[role]) },
@@ -87,22 +160,36 @@ export function LiveRigPreview({ petKey, bundle, tier, allowWings, busy, canSave
               left: (50 - artWidth * frame.artAnchorX) + '%',
               top: (100 * frame.originY / frame.boardTop - artHeight * frame.artAnchorY) + '%',
             }}>
-            {ready.rig.layers.map((layer) => (
-              <img key={layer.role} src={bundle.parts[layer.role]} alt={roleNames[layer.role]}
-                ref={(image) => {
-                  if (image) elements.current.set(layer.role, image);
-                  else elements.current.delete(layer.role);
-                }}
-                style={{
-                  zIndex: layer.role === 'back_aura' ? -101 : layer.zIndex, transformOrigin: (layer.pivot.x * 100) + '% ' + (layer.pivot.y * 100) + '%',
-                  mixBlendMode: layer.role === 'back_aura' ? 'plus-lighter' : undefined,
-                  opacity: layer.role === 'eyes_closed' ? 0 : 1,
-                }} />
-            ))}
+            {meshPreview ? (
+              <canvas
+                ref={meshCanvasRef}
+                width={bundle.rig.width}
+                height={bundle.rig.height}
+                aria-label="Biến dạng mượt liên tục"
+                style={{ width: '100%', height: '100%', display: 'block' }}
+              />
+            ) : (
+              ready.rig.layers.map((layer) => (
+                <img key={layer.role} src={bundle.parts[layer.role]} alt={roleNames[layer.role]}
+                  ref={(image) => {
+                    if (image) elements.current.set(layer.role, image);
+                    else elements.current.delete(layer.role);
+                  }}
+                  style={{
+                    zIndex: layer.role === 'back_aura' ? -101 : layer.zIndex, transformOrigin: (layer.pivot.x * 100) + '% ' + (layer.pivot.y * 100) + '%',
+                    mixBlendMode: layer.role === 'back_aura' ? 'plus-lighter' : undefined,
+                    opacity: layer.role === 'eyes_closed' || layer.role === 'back_aura' ? 0 : 1,
+                  }} />
+              ))
+            )}
             </div>
             {!ready.rig.layers.length && <p className="muted">Nạp từng lớp hoặc tách nhanh từ tab Intake.</p>}
           </div>
           <div className={styles.toolbar}>
+            <button type="button" className="aetheria-button secondary" aria-pressed={meshPreview}
+              onClick={() => setMeshPreview((v) => !v)}>
+              {meshPreview ? 'Chế độ: Biến dạng mượt (Mesh)' : 'Chế độ: Xem lớp tách (Layers)'}
+            </button>
             <button type="button" className="aetheria-button secondary" aria-pressed={showGrid}
               onClick={() => setShowGrid((visible) => !visible)}>Lưới tham chiếu</button>
             <span className="small muted">Ô Pet {frame.slotWidth} × {frame.boardTop} px · {tier}</span>

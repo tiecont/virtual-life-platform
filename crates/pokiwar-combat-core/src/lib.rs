@@ -16,7 +16,8 @@ pub use config::{
     BoardImpact, BoardPatternAnchor, BoardPatternMode, BoardPatternShape, CardConfig, CardEffect,
     CombatConfig, Cost, DEFAULT_SECOND_ACTOR_BONUS_MANA, DEFAULT_SECOND_ACTOR_BONUS_RAGE,
     DEFAULT_SECOND_ACTOR_BONUS_SHIELD, LoadoutCard, LoadoutCardEffect, PassiveEffect,
-    PassiveSkillConfig, PetConfig, RageSkillConfig, default_crit_dmg_pm, default_pm_1000,
+    PassiveSkillConfig, PetConfig, RageSkillConfig, UltimateRule, default_crit_dmg_pm,
+    default_pm_1000,
 };
 pub use damage::{ElementRelation, element_multiplier_pm, element_relation};
 pub use events::*;

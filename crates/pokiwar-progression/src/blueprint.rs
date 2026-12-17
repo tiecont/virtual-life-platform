@@ -658,6 +658,8 @@ fn synthesize_ultimate_card(
         ends_turn: true,
         effect,
         board_impact: None,
+        ultimate_rule: None,
+        cinema_style: None,
         atk_scale_pm: None,
         armor_pierce_pm: None,
         heal_max_hp_pm: None,

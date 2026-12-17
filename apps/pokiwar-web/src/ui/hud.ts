@@ -55,7 +55,7 @@ export class Hud {
             const name = kind === 'hp' ? 'Máu' : resources[kind]
             const graphic = icon(kind === 'elemental_charge' ? 'elemental' : kind)
             return `<div class="meter ${kind}" data-bar="${kind}"><span class="meter-title">${graphic} ${name}</span><span class="meter-value"></span><div class="track" role="progressbar" aria-label="${name}"><i></i></div></div>`
-          }).join('')}</div><div class="statuses" data-statuses></div>`
+          }).join('')}</div><div class="pet-domain-gauge" data-domain hidden></div><div class="statuses" data-statuses></div>`
     }
   }
 
@@ -255,6 +255,52 @@ export class Hud {
         this.draw(event.target)
         break
       }
+      case 'domain_rule_activated': {
+        const pet = this.pet(event.actor)
+        if (!pet) break
+        pet.active_domain = {
+          card_id: event.card_id,
+          card_name: event.rule_name,
+          rule: {
+            kind: event.rule_kind,
+            favored_gem: event.favored_gem,
+            alt_gem: event.alt_gem ?? undefined,
+          },
+          stacks: 0,
+          max_stacks: event.max_stacks,
+          bonus_atk_pm: 0,
+          remaining_turns: event.remaining_turns,
+        }
+        this.draw(event.actor)
+        break
+      }
+      case 'domain_rule_progressed': {
+        const pet = this.pet(event.actor)
+        if (!pet?.active_domain) break
+        pet.active_domain.stacks = event.stacks
+        pet.active_domain.max_stacks = event.max_stacks
+        pet.active_domain.bonus_atk_pm = event.bonus_atk_pm
+        this.draw(event.actor)
+        const box = this.panel(event.actor).querySelector<HTMLElement>('[data-domain]')
+        box?.animate([{ filter: 'brightness(2.2)' }, { filter: 'brightness(1)' }], { duration: 420 })
+        break
+      }
+      case 'domain_finisher_unleashed': {
+        const pet = this.pet(event.actor)
+        if (!pet) break
+        pet.active_domain = null
+        this.draw(event.actor)
+        break
+      }
+      case 'turn_ended': {
+        const pet = this.pet(event.side)
+        if (pet?.active_domain) {
+          pet.active_domain.remaining_turns = Math.max(0, pet.active_domain.remaining_turns - 1)
+          if (pet.active_domain.remaining_turns <= 0) pet.active_domain = null
+          this.draw(event.side)
+        }
+        break
+      }
       case 'match_ended':
         this.turn(`Kết thúc - Lượt ${event.turn_number}`)
         break
@@ -271,6 +317,7 @@ export class Hud {
     const tier = CATALOG_PETS_BY_ID.get(pet.stats.id)?.tier
     panel.querySelector('[data-element]')!.textContent = tier === 's' ? 'S · ' + element : element
     for (const key of bars) this.drawMeter(panel, pet, key)
+    this.drawDomain(panel, pet)
     const list = panel.querySelector('[data-statuses]')!
     list.replaceChildren(...pet.statuses.map((status) => {
       const description = statuses[status.kind]
@@ -282,6 +329,45 @@ export class Hud {
       badge.append(String(status.remaining_turns))
       return badge
     }))
+  }
+
+  private drawDomain(panel: HTMLElement, pet: Pet) {
+    const box = panel.querySelector<HTMLElement>('[data-domain]')
+    if (!box) return
+    const domain = pet.active_domain
+    if (!domain) {
+      box.hidden = true
+      box.replaceChildren()
+      return
+    }
+    box.hidden = false
+    const pctFill = domain.max_stacks > 0 ? Math.min(100, Math.round((domain.stacks / domain.max_stacks) * 100)) : 0
+    const kindTag =
+      domain.rule.kind === 'inner_qi_stance'
+        ? '🔥 Nội Năng'
+        : domain.rule.kind === 'runic_gem_bounty'
+          ? '💠 Khắc Ấn'
+          : '⏳ Thiên Ấn'
+    const fav = domain.rule.favored_gem ? gems[domain.rule.favored_gem]?.label : ''
+    const alt = domain.rule.alt_gem ? `/${gems[domain.rule.alt_gem]?.label}` : ''
+    const atkPct = Math.round(domain.bonus_atk_pm / 10)
+    box.className = `pet-domain-gauge${pctFill >= 75 ? ' is-near-full' : ''}`
+    box.replaceChildren()
+    const head = document.createElement('div')
+    head.className = 'domain-head'
+    const title = document.createElement('strong')
+    title.textContent = `${kindTag}: ${domain.card_name}`
+    const stat = document.createElement('span')
+    stat.textContent = `${domain.stacks}/${domain.max_stacks}${atkPct > 0 ? ` · +${atkPct}% Công` : ''} · ${domain.remaining_turns}L`
+    head.append(title, stat)
+    const track = document.createElement('div')
+    track.className = 'domain-track'
+    const fill = document.createElement('i')
+    fill.style.width = `${pctFill}%`
+    track.append(fill)
+    const sub = document.createElement('small')
+    sub.textContent = fav ? `Ăn ngọc ${fav}${alt} để tích tầng & giáng Thiên Phạt` : 'Tích đủ tầng để giáng Thiên Phạt'
+    box.append(head, track, sub)
   }
 
   private drawMeter(panel: HTMLElement, pet: Pet, key: typeof bars[number]) {

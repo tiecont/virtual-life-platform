@@ -661,9 +661,92 @@ for (const pet of petsFile.pets) {
   }
 }
 
-// 3. Enrich all 121 non-tide_sanctuary Ultimate Cards with UNIQUE combinatorial 8x8 BoardImpact patterns
-const usedUltimateFingerprints = new Set();
+// 3. Enrich all 121 non-tide_sanctuary Ultimate Cards with:
+//    - ALL 8 Tactical UltimateRule archetypes (auto_pattern, auto_gem_hunt, select_row,
+//      select_col, select_zone, inner_qi_stance, runic_gem_bounty, astral_seal)
+//    - ALL 18 geometric 8x8 BoardPatternShapes x 5 Modes x 5 Focus Gems on board-rule Ultimates
+//    - ALL 12 Full-Screen Anime UltimateCinemaStyles distributed coherently by element/role/rule
+const ULTIMATE_RULE_BUCKET_ORDER = [
+  'select_row',
+  'inner_qi_stance',
+  'select_zone',
+  'auto_pattern',
+  'runic_gem_bounty',
+  'select_col',
+  'astral_seal',
+  'auto_gem_hunt',
+];
+const CINEMA_STYLES = [
+  'apocalypse_meteor_rain',
+  'megiddo_water_lasers',
+  'crescendo_multi_laser',
+  'gate_of_blades',
+  'dimensional_judgment_cut',
+  'nine_heavens_thunder_cage',
+  'abyssal_leviathan_maelstrom',
+  'worldtree_thorn_supernova',
+  'eclipse_singularity',
+  'tectonic_cataclysm_spires',
+  'phantom_clone_blitz',
+  'seraphim_prism_pillar',
+];
+const ZONE_SHAPES = ['square_crater', 'diamond_burst', 'cross_plus', 'x_slash'];
+const CONSTELLATION_SHAPES = [
+  'slash_main',
+  'slash_anti',
+  'hollow_ring',
+  'v_chevron',
+  'caret_fang',
+  'corner_sigils',
+  'border_vortex',
+  'checker_web',
+  'spiral_coil',
+  'meteor_rain',
+  'starburst8',
+];
 
+function preferredCinemaStylesFor(pet, role, ruleKind, shape) {
+  const pref = [];
+  if (shape === 'meteor_rain' || pet.element === 'fire' && (role === 'juggernaut' || role === 'arcanist')) {
+    pref.push('apocalypse_meteor_rain');
+  }
+  if (pet.element === 'water' && (role === 'arcanist' || role === 'assassin' || role === 'controller' || ruleKind === 'select_row' || ruleKind === 'select_col')) {
+    pref.push('megiddo_water_lasers');
+  }
+  if (ruleKind === 'select_row' || ruleKind === 'select_col' || (pet.element === 'metal' && (role === 'arcanist' || role === 'striker'))) {
+    pref.push('crescendo_multi_laser');
+  }
+  switch (pet.element) {
+    case 'fire':
+      pref.push('apocalypse_meteor_rain', 'crescendo_multi_laser', 'eclipse_singularity', 'phantom_clone_blitz', 'tectonic_cataclysm_spires');
+      break;
+    case 'water':
+      pref.push('megiddo_water_lasers', 'abyssal_leviathan_maelstrom', 'dimensional_judgment_cut', 'seraphim_prism_pillar', 'crescendo_multi_laser');
+      break;
+    case 'metal':
+      pref.push('gate_of_blades', 'crescendo_multi_laser', 'dimensional_judgment_cut', 'nine_heavens_thunder_cage', 'seraphim_prism_pillar');
+      break;
+    case 'wood':
+      pref.push('worldtree_thorn_supernova', 'phantom_clone_blitz', 'dimensional_judgment_cut', 'seraphim_prism_pillar', 'megiddo_water_lasers');
+      break;
+    case 'earth':
+      pref.push('tectonic_cataclysm_spires', 'apocalypse_meteor_rain', 'eclipse_singularity', 'nine_heavens_thunder_cage', 'seraphim_prism_pillar');
+      break;
+  }
+  for (const s of CINEMA_STYLES) {
+    if (!pref.includes(s)) pref.push(s);
+  }
+  return pref;
+}
+
+const usedUltimateFingerprints = new Set();
+const ultShapeCounts = Object.fromEntries(SHAPES.map((s) => [s, 0]));
+const ultModeCounts = Object.fromEntries(MODES.map((m) => [m, 0]));
+const ultGemCounts = Object.fromEntries(GEMS.map((g) => [g, 0]));
+const ultRuleCounts = Object.fromEntries(ULTIMATE_RULE_BUCKET_ORDER.map((r) => [r, 0]));
+const ultCinemaCounts = Object.fromEntries(CINEMA_STYLES.map((c) => [c, 0]));
+
+let ultSeqIdx = 0;
 for (const pet of petsFile.pets) {
   const loadout = loadoutByPetId.get(pet.id);
   if (!loadout || !loadout.ultimate_card_id) continue;
@@ -675,25 +758,210 @@ for (const pet of petsFile.pets) {
 
   const h = fnv1a(`${pet.id}:${card.id}`);
   const role = pet.combat_role;
-  const shapes = chooseShapeOrderForPet(pet, role);
-  const modes = chooseModesForRole(role, pet.element, h);
+
+  // Deterministic balanced assignment across ALL 8 UltimateRule archetypes (approx 15 cards each)
+  const ruleKind = ULTIMATE_RULE_BUCKET_ORDER[ultSeqIdx % ULTIMATE_RULE_BUCKET_ORDER.length];
+  ultSeqIdx += 1;
+  ultRuleCounts[ruleKind] += 1;
+
+  // Diversify Ultimate resource costs by role (cost.rage === 0 per validator rule)
+  if (role === 'assassin' || role === 'vampiric' || role === 'juggernaut') {
+    card.cost = {
+      mana: Math.min(pet.max_mana, 34 + (h % 8)),
+      rage: 0,
+      elemental_charge: 0,
+    };
+  } else if (role === 'striker' || role === 'vanguard' || role === 'warden') {
+    card.cost = {
+      mana: Math.min(pet.max_mana, 30 + (h % 7)),
+      rage: 0,
+      elemental_charge: 0,
+    };
+  } else {
+    card.cost = {
+      mana: Math.min(pet.max_mana, 26 + (h % 5)),
+      rage: 0,
+      elemental_charge: Math.min(pet.max_elemental_charge, 10 + ((h >>> 4) % 3)),
+    };
+  }
+
   const primaryFocus = focusGemForElementAndRole(pet.element, role, h);
-  const focusOrder = [primaryFocus, ...GEMS.filter((g) => g !== primaryFocus)];
+  const altGemPool = GEMS.filter((g) => g !== primaryFocus);
+  const altFocus = altGemPool[(h >>> 3) % altGemPool.length];
+
+  const isDomainRule =
+    ruleKind === 'inner_qi_stance' || ruleKind === 'runic_gem_bounty' || ruleKind === 'astral_seal';
+
+  if (isDomainRule) {
+    // ZERO board eat on cast! Activates a distinct tactical card rule (ends_turn: false) so player
+    // immediately plays gems on the same turn to stack stats/Inner-Qi and unleash a screen-shaking Finisher!
+    delete card.board_impact;
+    delete card.atk_scale_pm;
+    delete card.armor_pierce_pm;
+    delete card.bypass_shield;
+    card.ends_turn = false;
+    card.cooldown = Math.max(3, Math.min(4, card.cooldown || 3));
+    card.heal_max_hp_pm = role === 'warden' || role === 'vampiric' ? 50 + (h % 35) : undefined;
+    if (card.heal_max_hp_pm === undefined) delete card.heal_max_hp_pm;
+
+    const stanceStatuses = [
+      { kind: 'atk_up', magnitude_pm: 140, remaining_turns: 3 },
+      { kind: 'crit_up', magnitude_pm: 150, remaining_turns: 3 },
+      { kind: 'damage_reduction', magnitude_pm: 160, remaining_turns: 3 },
+      { kind: 'shield_regen', magnitude_pm: 120, remaining_turns: 3 },
+    ];
+    const openingShield = role === 'vanguard' || role === 'warden' ? 95 + (h % 35) : 55 + (h % 30);
+    card.effect = {
+      type: 'guard_buff',
+      shield: openingShield,
+      self_status: stanceStatuses[h % stanceStatuses.length],
+    };
+
+    const finisherStatuses = [
+      { kind: 'burn', magnitude_pm: 38, remaining_turns: 2 },
+      { kind: 'armor_break', magnitude_pm: 220, remaining_turns: 2 },
+      { kind: 'weaken', magnitude_pm: 180, remaining_turns: 2 },
+      { kind: 'grievous_wounds', magnitude_pm: 500, remaining_turns: 2 },
+      { kind: 'poison', magnitude_pm: 36, remaining_turns: 2 },
+    ];
+    const finStatus = finisherStatuses[(h >>> 2) % finisherStatuses.length];
+
+    if (ruleKind === 'inner_qi_stance') {
+      const stacksNeeded = 5 + (h % 4); // 5..8
+      const atkPerGem = 60 + ((h >>> 2) % 4) * 15; // 60..105pm (+6%..+10.5% ATK per stack)
+      const chargeBoost = 1350 + ((h >>> 4) % 5) * 60; // 135%..159% charge rate
+      const finisherAtk = (pet.tier === 'mega' ? 2150 : 1850) + (h % 250);
+      const finisherPierce = 180 + (h % 140);
+      const dur = 4;
+      card.ultimate_rule = {
+        kind: 'inner_qi_stance',
+        favored_gem: primaryFocus,
+        alt_gem: altFocus,
+        stacks_needed: stacksNeeded,
+        atk_per_gem_pm: atkPerGem,
+        charge_boost_pm: chargeBoost,
+        finisher_atk_pm: finisherAtk,
+        finisher_pierce_pm: finisherPierce,
+        finisher_status: finStatus,
+        duration_turns: dur,
+      };
+      const prefCinema = preferredCinemaStylesFor(pet, role, ruleKind, null);
+      const cinema = [...prefCinema].sort((a, b) => ultCinemaCounts[a] - ultCinemaCounts[b])[0];
+      ultCinemaCounts[cinema] += 1;
+      card.cinema_style = cinema;
+      card.description =
+        `[QUY LUẬT NỘI NĂNG · KHÔNG TỐN LƯỢT] Không ăn bàn cờ ngay — tạo ${openingShield} Khiên và khai mở Lĩnh Vực Nội Năng (${dur} lượt): mỗi ngọc ${GEM_VI[primaryFocus]}/${GEM_VI[altFocus]} ăn trúng tăng +${Math.round((chargeBoost - 1000) / 10)}% tốc độ tích năng lượng & +${(atkPerGem / 10).toFixed(1)}% Công. Đủ ${stacksNeeded} tầng Nội Năng tự động giáng Thiên Phạt ${Math.round(finisherAtk / 10)}% ATK xuyên ${Math.round(finisherPierce / 10)}% Giáp (${formatStatusVi(finStatus)}) làm rung chuyển toàn màn hình!`;
+    } else if (ruleKind === 'runic_gem_bounty') {
+      const stacksNeeded = 5 + (h % 4); // 5..8
+      const atkPerGem = 55 + ((h >>> 2) % 4) * 15;
+      const shieldPerGem = 18 + (h % 15);
+      const followUpPm = 420 + (h % 180);
+      const finisherAtk = (pet.tier === 'mega' ? 1950 : 1700) + (h % 220);
+      const dur = 4;
+      card.ultimate_rule = {
+        kind: 'runic_gem_bounty',
+        favored_gem: primaryFocus,
+        alt_gem: altFocus,
+        stacks_needed: stacksNeeded,
+        atk_per_gem_pm: atkPerGem,
+        shield_per_gem: shieldPerGem,
+        follow_up_atk_pm: followUpPm,
+        finisher_atk_pm: finisherAtk,
+        duration_turns: dur,
+      };
+      const prefCinema = preferredCinemaStylesFor(pet, role, ruleKind, null);
+      const cinema = [...prefCinema].sort((a, b) => ultCinemaCounts[a] - ultCinemaCounts[b])[0];
+      ultCinemaCounts[cinema] += 1;
+      card.cinema_style = cinema;
+      card.description =
+        `[KHẮC ẤN TINH HOA · KHÔNG TỐN LƯỢT] Không ăn bàn cờ ngay — khắc Ấn Ký lên ngọc ${GEM_VI[primaryFocus]}/${GEM_VI[altFocus]} (${dur} lượt): mỗi đợt ăn trúng tăng +${(atkPerGem / 10).toFixed(1)}% Công, +${shieldPerGem} Khiên/viên và tung đòn Truy Kích ${Math.round(followUpPm / 10)}% ATK. Tích đủ ${stacksNeeded} ấn kích nổ Thiên Phạt ${Math.round(finisherAtk / 10)}% ATK!`;
+    } else {
+      // astral_seal
+      const stacksNeeded = 7 + (h % 4); // 7..10
+      const amplifyPm = 90 + ((h >>> 2) % 4) * 20; // +9%..+15% per stack
+      const baseFinisher = (pet.tier === 'mega' ? 1600 : 1400) + (h % 180);
+      const piercePm = 160 + (h % 120);
+      const countdown = 2 + (h % 2); // 2..3 turns
+      card.ultimate_rule = {
+        kind: 'astral_seal',
+        favored_gem: primaryFocus,
+        stacks_needed: stacksNeeded,
+        amplify_per_gem_pm: amplifyPm,
+        base_finisher_atk_pm: baseFinisher,
+        finisher_pierce_pm: piercePm,
+        finisher_status: finStatus,
+        countdown_turns: countdown,
+      };
+      const prefCinema = preferredCinemaStylesFor(pet, role, ruleKind, null);
+      const cinema = [...prefCinema].sort((a, b) => ultCinemaCounts[a] - ultCinemaCounts[b])[0];
+      ultCinemaCounts[cinema] += 1;
+      card.cinema_style = cinema;
+      card.description =
+        `[THIÊN ẤN ĐẾM NGƯỢC · KHÔNG TỐN LƯỢT] Treo Pháp Ấn Diệt Thế (${countdown} lượt): mỗi viên ngọc ${GEM_VI[primaryFocus]} ăn trúng nạp +2 tầng (+${Math.round(amplifyPm / 10)}% sát thương/tầng). Khi chạm ${stacksNeeded} tầng hoặc hết đếm ngược, tự động giáng đòn hủy diệt từ ${Math.round(baseFinisher / 10)}% ATK xuyên ${Math.round(piercePm / 10)}% Giáp (${formatStatusVi(finStatus)})!`;
+    }
+    continue;
+  }
+
+  // Board-affecting Ultimate rules (select_row, select_col, select_zone, auto_gem_hunt, auto_pattern)
+  card.ends_turn = true;
+  card.ultimate_rule = { kind: ruleKind };
+
+  let candidateShapes;
+  if (ruleKind === 'select_row') {
+    candidateShapes = ['row_sweep'];
+  } else if (ruleKind === 'select_col') {
+    candidateShapes = ['col_pierce'];
+  } else if (ruleKind === 'auto_gem_hunt') {
+    candidateShapes = ['gem_hunt'];
+  } else if (ruleKind === 'select_zone') {
+    candidateShapes = [...ZONE_SHAPES].sort((a, b) => ultShapeCounts[a] - ultShapeCounts[b]);
+  } else {
+    const prefShapes = chooseShapeOrderForPet(pet, role).filter((s) => CONSTELLATION_SHAPES.includes(s));
+    const fullConst = [...new Set([...prefShapes, ...CONSTELLATION_SHAPES])];
+    candidateShapes = fullConst.sort((a, b) => {
+      const diff = ultShapeCounts[a] - ultShapeCounts[b];
+      if (diff !== 0) return diff;
+      return fullConst.indexOf(a) - fullConst.indexOf(b);
+    });
+  }
+
+  const prefModes = chooseModesForRole(role, pet.element, h);
+  const modes = [...prefModes].sort((a, b) => {
+    const diff = ultModeCounts[a] - ultModeCounts[b];
+    if (Math.abs(diff) >= 2) return diff;
+    return prefModes.indexOf(a) - prefModes.indexOf(b);
+  });
+
+  const prefGems = [primaryFocus, ...GEMS.filter((g) => g !== primaryFocus)];
+  const focusOrder = [...prefGems].sort((a, b) => {
+    const diff = ultGemCounts[a] - ultGemCounts[b];
+    if (Math.abs(diff) >= 2) return diff;
+    return prefGems.indexOf(a) - prefGems.indexOf(b);
+  });
 
   let chosen = null;
-  outer: for (let si = 0; si < shapes.length; si++) {
+  outer: for (let si = 0; si < candidateShapes.length; si++) {
     for (let mi = 0; mi < modes.length; mi++) {
-      for (let ai = 0; ai < ANCHORS.length; ai++) {
-        const anchor = ANCHORS[(h + ai + si) % ANCHORS.length];
-        for (let fi = 0; fi < focusOrder.length; fi++) {
+      for (let fi = 0; fi < focusOrder.length; fi++) {
+        for (let ai = 0; ai < ANCHORS.length; ai++) {
+          const shape = candidateShapes[si];
+          const anchor = ANCHORS[(h + ai + si) % ANCHORS.length];
           const focus_gem = focusOrder[fi];
-          const radius = 1 + ((h + si + ai) % 3); // 1..3
-          const count = pet.tier === 'mega' ? 7 + ((h + fi) % 6) : 6 + ((h + fi) % 5); // 6..12
-          const fp = `${shapes[si]}|${anchor}|${modes[mi]}|${focus_gem}`;
+          const radius = shape === 'square_crater' ? 1 : 1 + ((h + si + ai) % 2);
+          const count =
+            shape === 'row_sweep' || shape === 'col_pierce'
+              ? 1 + (h % 2) // 1..2 rows/cols
+              : pet.tier === 'mega'
+                ? 7 + ((h + fi) % 5)
+                : 6 + ((h + fi) % 4);
+          const fp = `${ruleKind}|${shape}|${anchor}|${modes[mi]}|${focus_gem}`;
           if (!usedUltimateFingerprints.has(fp)) {
             usedUltimateFingerprints.add(fp);
+            ultShapeCounts[shape] += 1;
+            ultModeCounts[modes[mi]] += 1;
+            ultGemCounts[focus_gem] += 1;
             chosen = {
-              shape: shapes[si],
+              shape,
               anchor,
               mode: modes[mi],
               focus_gem,
@@ -708,11 +976,22 @@ for (const pet of petsFile.pets) {
     }
   }
 
-  if (card.cost.mana > pet.max_mana) {
-    card.cost.mana = pet.max_mana;
+  // Non-arcanist/controller roles scale off ATK + their unique focus_gem BoardImpact rather than counting elemental gems!
+  if (card.effect.type === 'board_surge' && role !== 'arcanist' && role !== 'controller') {
+    card.effect = {
+      type: 'power_strike',
+      base: card.effect.base + card.effect.per_elemental * 3,
+      self_status: null,
+      target_status: card.effect.target_status ?? null,
+    };
   }
 
   card.board_impact = chosen;
+  const prefCinema = preferredCinemaStylesFor(pet, role, ruleKind, chosen?.shape ?? null);
+  const cinema = [...prefCinema].sort((a, b) => ultCinemaCounts[a] - ultCinemaCounts[b])[0];
+  ultCinemaCounts[cinema] += 1;
+  card.cinema_style = cinema;
+
   card.atk_scale_pm =
     card.effect.type === 'power_strike' || card.effect.type === 'board_surge'
       ? 220 + (pet.tier === 'mega' ? 90 : 40) + (h % 70)
@@ -763,11 +1042,24 @@ for (const pet of petsFile.pets) {
     if (card[key] === undefined) delete card[key];
   }
 
-  card.description = `Ultimate của ${pet.name}: ${formatEffectFormulaVi(card.effect, card)}`;
+  const ruleTag =
+    ruleKind === 'select_row'
+      ? '[CHỌN HÀNG 8×8]'
+      : ruleKind === 'select_col'
+        ? '[CHỌN CỘT 8×8]'
+        : ruleKind === 'select_zone'
+          ? '[CHỌN VÙNG NỔ 8×8]'
+          : ruleKind === 'auto_gem_hunt'
+            ? '[TỰ ĐỘNG SĂN NGỌC]'
+            : '[PHÁP TRẬN 8×8]';
+  card.description = `${ruleTag} Ultimate của ${pet.name}: ${formatEffectFormulaVi(card.effect, card)}`;
 }
 
-// 4. Enrich all 180 Rage Skills with distinct board_impact & scaling modifiers
+// 4. Enrich all 180 Rage Skills with distinct board_impact & scaling modifiers across ALL 18 shapes & 5 gems
 const usedRageFingerprints = new Set();
+const rageShapeCounts = Object.fromEntries(SHAPES.map((s) => [s, 0]));
+const rageModeCounts = Object.fromEntries(MODES.map((m) => [m, 0]));
+const rageGemCounts = Object.fromEntries(GEMS.map((g) => [g, 0]));
 
 for (const pet of petsFile.pets) {
   const loadout = loadoutByPetId.get(pet.id);
@@ -781,32 +1073,53 @@ for (const pet of petsFile.pets) {
     rage.rage_cost = Math.max(70, pet.max_rage - 5);
   }
 
-  const shapes = chooseShapeOrderForPet(pet, role);
-  const modes = chooseModesForRole(role, pet.element, h ^ 0x55aa);
-  const focusOrder = [focusGemForElementAndRole(pet.element, role, h ^ 0x1357), ...GEMS];
+  const prefShapes = chooseShapeOrderForPet(pet, role);
+  const shapes = [...prefShapes].sort((a, b) => {
+    const diff = rageShapeCounts[a] - rageShapeCounts[b];
+    if (diff !== 0) return diff;
+    return prefShapes.indexOf(a) - prefShapes.indexOf(b);
+  });
+  const prefModes = chooseModesForRole(role, pet.element, h ^ 0x55aa);
+  const modes = [...prefModes].sort((a, b) => {
+    const diff = rageModeCounts[a] - rageModeCounts[b];
+    if (Math.abs(diff) >= 2) return diff;
+    return prefModes.indexOf(a) - prefModes.indexOf(b);
+  });
+  const primaryFocus = focusGemForElementAndRole(pet.element, role, h ^ 0x1357);
+  const prefGems = [primaryFocus, ...GEMS.filter((g) => g !== primaryFocus)];
+  const focusOrder = [...prefGems].sort((a, b) => {
+    const diff = rageGemCounts[a] - rageGemCounts[b];
+    if (Math.abs(diff) >= 2) return diff;
+    return prefGems.indexOf(a) - prefGems.indexOf(b);
+  });
 
   let chosen = null;
   outerRage: for (let si = 0; si < shapes.length; si++) {
-    for (let ai = 0; ai < ANCHORS.length; ai++) {
-      const anchor = ANCHORS[(h + ai * 3 + si) % ANCHORS.length];
-      for (let mi = 0; mi < modes.length; mi++) {
-        const mode = modes[mi];
-        const focus_gem = focusOrder[(si + ai + mi) % focusOrder.length];
-        const radius = 1 + ((h + ai) % 2); // 1..2
-        const count = pet.tier === 'basic' ? 5 + (h % 3) : pet.tier === 's' ? 6 + (h % 4) : 7 + (h % 4);
-        const fp = `${shapes[si]}|${anchor}|${mode}|${focus_gem}`;
-        if (!usedRageFingerprints.has(fp)) {
-          usedRageFingerprints.add(fp);
-          chosen = {
-            shape: shapes[si],
-            anchor,
-            mode,
-            focus_gem,
-            radius,
-            count,
-            bonus_per_gem: pet.tier === 'basic' ? 2 + (h % 2) : pet.tier === 's' ? 3 + (h % 3) : 4 + (h % 3),
-          };
-          break outerRage;
+    for (let mi = 0; mi < modes.length; mi++) {
+      for (let fi = 0; fi < focusOrder.length; fi++) {
+        for (let ai = 0; ai < ANCHORS.length; ai++) {
+          const anchor = ANCHORS[(h + ai * 3 + si) % ANCHORS.length];
+          const mode = modes[mi];
+          const focus_gem = focusOrder[fi];
+          const radius = 1 + ((h + ai) % 2); // 1..2
+          const count = pet.tier === 'basic' ? 5 + (h % 3) : pet.tier === 's' ? 6 + (h % 4) : 7 + (h % 4);
+          const fp = `${shapes[si]}|${anchor}|${mode}|${focus_gem}`;
+          if (!usedRageFingerprints.has(fp)) {
+            usedRageFingerprints.add(fp);
+            rageShapeCounts[shapes[si]] += 1;
+            rageModeCounts[mode] += 1;
+            rageGemCounts[focus_gem] += 1;
+            chosen = {
+              shape: shapes[si],
+              anchor,
+              mode,
+              focus_gem,
+              radius,
+              count,
+              bonus_per_gem: pet.tier === 'basic' ? 2 + (h % 2) : pet.tier === 's' ? 3 + (h % 3) : 4 + (h % 3),
+            };
+            break outerRage;
+          }
         }
       }
     }
@@ -854,5 +1167,7 @@ for (const p of skillsFile.passives) passiveCounts[p.effect.type] = (passiveCoun
 console.log('Enriched 180-Pet Commercial Catalog successfully:');
 console.log('  Roles:', roleCounts);
 console.log('  Passives:', passiveCounts);
-console.log(`  Unique Ultimate BoardImpact fingerprints: ${usedUltimateFingerprints.size}/${cardsFile.cards.length - 1}`);
+console.log('  Ultimate Rules:', ultRuleCounts);
+console.log('  Ultimate Cinema Styles:', ultCinemaCounts);
+console.log(`  Unique Ultimate BoardImpact fingerprints: ${usedUltimateFingerprints.size}`);
 console.log(`  Unique Rage BoardImpact fingerprints: ${usedRageFingerprints.size}/${skillsFile.rage_skills.length}`);

@@ -98,11 +98,12 @@ export class CodexPanel {
       `Nộ: ${rage.name}`,
       ultimate ? `Ultimate: ${ultimate.name}` : 'Ultimate: Mở ở bậc S+',
     ].join(' · ')
-    const miniBoard = ultimate?.board_impact
-      ? buildMiniBoardGrid(ultimate.board_impact, true)
-      : rage.board_impact
-        ? buildMiniBoardGrid(rage.board_impact, true)
-        : null
+    const miniBoard =
+      ultimate && (ultimate.board_impact || ultimate.ultimate_rule)
+        ? buildMiniBoardGrid(ultimate.board_impact, true, ultimate)
+        : rage.board_impact
+          ? buildMiniBoardGrid(rage.board_impact, true)
+          : null
 
     const foot = document.createElement('div')
     foot.className = 'codex-foot'

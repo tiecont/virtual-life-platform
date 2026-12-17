@@ -240,6 +240,51 @@ impl Board {
     }
 
     /// Deterministically resolves the anchor cell and deduplicated sorted target cells
+    /// for a combinatorial [`BoardImpact`] on the 8x8 board, honoring an explicit player
+    /// `target_cell` when provided for interactive row/col/zone Ultimate cards.
+    pub(crate) fn resolve_impact_cells_targeted(
+        &self,
+        impact: BoardImpact,
+        actor: Side,
+        target_cell: Option<u8>,
+        rng: &mut SplitMix64,
+    ) -> (u8, Vec<u8>) {
+        if let Some(cell) = target_cell
+            && usize::from(cell) < BOARD_CELLS
+            && !matches!(
+                impact.shape,
+                BoardPatternShape::GemHunt | BoardPatternShape::MeteorRain
+            )
+        {
+            let cells = shape_cells(impact.shape, cell, impact.radius, impact.count);
+            return (cell, cells);
+        }
+        self.resolve_impact_cells(impact, actor, rng)
+    }
+
+    /// Picks the highest-yield anchor cell for interactive row/col/zone cards (for AI or fallback).
+    pub(crate) fn best_target_cell(&self, impact: BoardImpact) -> u8 {
+        let mut best_cell = index(3, 3);
+        let mut best_score = 0usize;
+        for candidate in 0..BOARD_CELLS as u8 {
+            let cells = shape_cells(impact.shape, candidate, impact.radius, impact.count);
+            let mut score = cells.len();
+            for &c in &cells {
+                if self.gem(c) == Some(impact.focus_gem) {
+                    score += 3;
+                } else if matches!(self.gem(c), Some(GemKind::Sword | GemKind::Elemental)) {
+                    score += 1;
+                }
+            }
+            if score > best_score {
+                best_score = score;
+                best_cell = candidate;
+            }
+        }
+        best_cell
+    }
+
+    /// Deterministically resolves the anchor cell and deduplicated sorted target cells
     /// for a combinatorial [`BoardImpact`] on the 8x8 board.
     pub(crate) fn resolve_impact_cells(
         &self,
