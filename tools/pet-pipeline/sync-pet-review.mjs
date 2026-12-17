@@ -37,7 +37,10 @@ function add(batch, row, file, vote) {
   assert(!hashes.has(sha256) && !slots.has(batch + key), key);
   assert(source?.provider && (source.url || source.task_id), key);
   if (vote)
-    assert(vote.key === key && vote.sha256 === sha256 && ['approved', 'revise'].includes(vote.status), key);
+    assert(
+      vote.key === key && vote.sha256 === sha256 && ['approved', 'revise', 'rejected'].includes(vote.status),
+      key,
+    );
   hashes.add(sha256);
   slots.add(batch + key);
   rows.push({

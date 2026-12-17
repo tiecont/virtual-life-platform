@@ -9,7 +9,7 @@ import {
 import styles from './pet-review.module.css';
 
 const api = '/api/admin/pet-review';
-const labels = { pending: 'Chưa duyệt', approved: 'Đã duyệt', revise: 'Cần sửa' };
+const labels = { pending: 'Chưa duyệt', approved: 'Đã duyệt', revise: 'Cần sửa', rejected: 'Đã bỏ' };
 type Status = keyof typeof labels;
 type ImageRow = {
   sha256: string;
@@ -142,12 +142,14 @@ export default function PetReview() {
     let approved = 0;
     let pending = 0;
     let revise = 0;
+    let rejected = 0;
     for (const r of rows) {
       if (r.status === 'approved') approved++;
       else if (r.status === 'revise') revise++;
+      else if (r.status === 'rejected') rejected++;
       else pending++;
     }
-    return { total: rows.length, approved, pending, revise };
+    return { total: rows.length, approved, pending, revise, rejected };
   }, [rows]);
   const scope = useMemo(
     () =>
@@ -242,7 +244,7 @@ export default function PetReview() {
       setNotice(
         items[0].title +
           ' · ' +
-          (items.length === 3 ? 'Cả bộ' : 'Dạng ' + items[0].form) +
+          (items.length > 1 ? 'Cả bộ' : 'Dạng ' + items[0].form) +
           ' · ' +
           labels[next],
       );
@@ -372,6 +374,10 @@ export default function PetReview() {
           <span>Cần sửa</span>
           <strong>{totals.revise}</strong>
         </button>
+        <button type="button" className={styles.kpiCard} data-tone="rejected" onClick={() => { setPage(0); setStatus('rejected'); }}>
+          <span>Đã bỏ</span>
+          <strong>{totals.rejected}</strong>
+        </button>
       </div>
       <div className={styles.filters}>
         <input
@@ -422,7 +428,7 @@ export default function PetReview() {
       </div>
       <div className={styles.top}>
         <div className={styles.choices}>
-          {(['pending', 'approved', 'revise', ''] as const).map((s) => (
+          {(['pending', 'approved', 'revise', 'rejected', ''] as const).map((s) => (
             <button
               key={s}
               aria-pressed={s === status}
@@ -457,16 +463,26 @@ export default function PetReview() {
               {archived ? (
                 <span>Lịch sử duyệt</span>
               ) : (
-                complete &&
-                g.some((r) => r.status !== 'approved') && (
-                  <button
-                    className={styles.primary}
-                    disabled={!session || saving}
-                    onClick={() => void save(g, 'approved')}
-                  >
-                    Duyệt cả 3 dạng
-                  </button>
-                )
+                <div className={styles.actions}>
+                  {complete && g.some((r) => r.status !== 'approved') && (
+                    <button
+                      className={styles.primary}
+                      disabled={!session || saving}
+                      onClick={() => void save(g, 'approved')}
+                    >
+                      Duyệt cả 3 dạng
+                    </button>
+                  )}
+                  {g.length > 1 && g.some((r) => r.status !== 'rejected') && (
+                    <button
+                      className={styles.rejectBtn}
+                      disabled={!session || saving}
+                      onClick={() => void save(g, 'rejected')}
+                    >
+                      Bỏ cả bộ
+                    </button>
+                  )}
+                </div>
               )}
             </div>
             <div className={styles.grid}>
@@ -523,6 +539,15 @@ export default function PetReview() {
                         >
                           Cần sửa
                         </button>
+                        {r.status !== 'rejected' && (
+                          <button
+                            className={styles.rejectBtn}
+                            disabled={!session || saving}
+                            onClick={() => void save([r], 'rejected')}
+                          >
+                            Bỏ
+                          </button>
+                        )}
                       </div>
                     )}
                     {active && (
@@ -674,6 +699,26 @@ export default function PetReview() {
                   >
                     Cần sửa
                   </button>
+                  {lightboxRow.status !== 'rejected' && (
+                    <button
+                      type="button"
+                      className={styles.rejectBtn}
+                      disabled={!session || saving}
+                      onClick={() => void save([lightboxRow], 'rejected')}
+                    >
+                      Bỏ Dạng {lightboxRow.form}
+                    </button>
+                  )}
+                  {lightboxFamily.length > 1 && lightboxFamily.some((r) => r.status !== 'rejected') && (
+                    <button
+                      type="button"
+                      className={styles.rejectBtn}
+                      disabled={!session || saving}
+                      onClick={() => void save(lightboxFamily, 'rejected')}
+                    >
+                      Bỏ cả bộ
+                    </button>
+                  )}
                 </div>
               )}
             </div>

@@ -61,7 +61,28 @@ async function testReview() {
       { status: 'approved', revision: 2 },
     ]);
     assert.equal((await tx.query('SELECT count(*)::int AS n FROM pg_temp.pet_review_history')).rows[0].n, 4);
-    console.log('PASS isolated rollback, family approval, stale rejection, revision and history');
+    const rejectAll = reviewCommand.parse({
+      items: [
+        { ...items[0], revision: 3 },
+        { ...items[1], revision: 2 },
+        { ...items[2], revision: 2 },
+      ],
+      status: 'rejected',
+    });
+    await decide(
+      tx,
+      'test',
+      rejectAll,
+      new Map(rows.map((row) => [row.sha256, reviewKey(row, 'rejected', 'png')])),
+    );
+    const afterReject = await tx.query('SELECT status,revision,note FROM pg_temp.pet_review_images ORDER BY form');
+    assert.deepEqual(afterReject.rows, [
+      { status: 'rejected', revision: 4, note: '' },
+      { status: 'rejected', revision: 3, note: '' },
+      { status: 'rejected', revision: 3, note: '' },
+    ]);
+    assert.equal((await tx.query('SELECT count(*)::int AS n FROM pg_temp.pet_review_history')).rows[0].n, 7);
+    console.log('PASS isolated rollback, family approval, stale rejection, revision, family reject and history');
   } finally {
     await tx.query('ROLLBACK');
     tx.release();

@@ -3,7 +3,7 @@
 Mở **Pet Studio → Duyệt Pet** tại `/admin/pet-studio?tab=review` bằng phiên operator có MFA.
 Chọn lô và trạng thái để xem các bộ có ít nhất một ảnh khớp. Các số trên bộ lọc đếm ảnh.
 Chọn ảnh để mở bản gốc, hoặc chọn **128 px** để kiểm tra khả năng nhận diện khi thu nhỏ.
-Mỗi lần **Cần sửa** phải có ghi chú. **Duyệt cả 3 dạng** chỉ dùng cho bộ đủ ba ảnh và không còn yêu cầu sửa.
+Mỗi lần **Cần sửa** phải có ghi chú. **Bỏ** và **Bỏ cả bộ** chuyển thẳng sang trạng thái **Đã bỏ** mà không cần ghi chú (vẫn có thể khôi phục bằng **Đưa về chờ** hoặc **Duyệt**). **Duyệt cả 3 dạng** chỉ dùng cho bộ đủ ba ảnh và không còn yêu cầu sửa.
 Các lô có hậu tố `-cu` giữ phiếu cũ để tra cứu. Tham khảo [quy chuẩn sản xuất](ADD_PET_SOP.md) trước khi tạo tiếp.
 
 ## Dữ liệu và nhập ảnh
@@ -11,7 +11,7 @@ Các lô có hậu tố `-cu` giữ phiếu cũ để tra cứu. Tham khảo [qu
 Platform API kiểm tra phiên, CSRF và phiên bản ảnh. Bảng `pet_review_images` lưu ảnh xem trước,
 nguồn, SHA-256 và khóa R2 hiện hành. `pet_review_history` lưu lịch sử từng quyết định.
 Khi đổi trạng thái, máy chủ tạo bản bất biến trong `intake/pet-review/` theo thư mục
-`chua-duyet`, `da-duyet` hoặc `can-sua`, tải lại và xác minh SHA-256 trước khi chốt giao dịch.
+`chua-duyet`, `da-duyet`, `can-sua` hoặc `da-bo`, tải lại và xác minh SHA-256 trước khi chốt giao dịch.
 Bản lưu ở đường dẫn cũ được giữ nguyên. Dùng PostgreSQL để đếm trạng thái hiện tại.
 Duyệt concept không phát hành tài sản và không thay đổi cấu hình tiến hóa trong game.
 

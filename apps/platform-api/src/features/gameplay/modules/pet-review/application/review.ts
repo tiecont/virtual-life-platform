@@ -10,10 +10,15 @@ export const reviewCommand = z
       .array(z.strictObject({ sha256: hashSchema, revision: z.number().int().positive() }))
       .min(1)
       .max(3),
-    status: z.enum(['pending', 'approved', 'revise']),
+    status: z.enum(['pending', 'approved', 'revise', 'rejected']),
     note: z.string().trim().max(1000).default(''),
   })
-  .refine((c) => c.items.length === 1 || (c.status === 'approved' && c.items.length === 3))
+  .refine(
+    (c) =>
+      c.items.length === 1 ||
+      (c.status === 'approved' && c.items.length === 3) ||
+      c.status === 'rejected',
+  )
   .refine((c) => c.status !== 'revise' || c.note.length > 0);
 type Command = z.output<typeof reviewCommand>;
 export type StoredImage = ImageKey & { status: ReviewStatus; revision: number; r2_key: string; note: string };

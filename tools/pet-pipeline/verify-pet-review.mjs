@@ -20,7 +20,9 @@ try {
   assert(rows.length > 0);
   const counts = {};
   for (const r of rows) {
-    const prefix = { approved: 'da-duyet', revise: 'can-sua', pending: 'chua-duyet' }[r.status];
+    const prefix = { approved: 'da-duyet', revise: 'can-sua', pending: 'chua-duyet', rejected: 'da-bo' }[
+      r.status
+    ];
     assert(
       r.audited &&
         r.r2_key.startsWith('intake/pet-review/' + prefix + '/' + r.batch + '/') &&
