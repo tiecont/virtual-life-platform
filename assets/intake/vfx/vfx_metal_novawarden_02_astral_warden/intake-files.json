@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_02_astral_warden/primary.png",
+    "sha256": "77f9e5c3c9002647999c5ddd8ef8aeba5c1896848f9e77fccbdc48e38242a270",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_02_astral_warden/impact.png",
+    "sha256": "03378e13c6c06464933f4a9e90e93a0cd336b6624cc9588d934a024a7f60d8a1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_02_astral_warden/board_rune.png",
+    "sha256": "7ec9b85f178945493b06cc0c917e50f78fac81d0dd2bac400be9a2a3c79e086b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Ribbonyx — Ám Thạch Dải Ruy Băng VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "shadow_cloth",
+    "delivery": "venom_crystal",
+    "board_style": "noir_crest",
+    "primary_color": "#F43F5E",
+    "secondary_color": "#E2E8F0",
+    "backdrop_tint": "#140A12",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 5,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.76,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_monocrown_02_crimson_gaze/primary.png",
+      "sha256": "1b701758828481f243b4cd56b8231a7a1135e1aded60b1b05f8f71ac87f3b568",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_monocrown_02_crimson_gaze/impact.png",
+      "sha256": "82911845b16703d6b20d6bc4df709905eb6e877273d3facab74a7370765b2001",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_monocrown_02_crimson_gaze/board_rune.png",
+      "sha256": "5040163a9f41aa2592e0c77d5840bb78c9e38fe43acd6c3b09de4e1379e96dea",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-19ca1637",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_monocrown_02_crimson_gaze/v1.0.0-19ca1637/",
+    "last_published_at": "2026-12-17T09:04:09.554Z"
+  }
+}

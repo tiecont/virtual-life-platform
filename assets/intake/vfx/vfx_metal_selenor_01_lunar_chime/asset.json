@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Lunette — Hàn Nguyệt Trảm Ảnh VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "pure_energy",
+    "delivery": "silver_slash",
+    "board_style": "lunar_halo",
+    "primary_color": "#7CF7E4",
+    "secondary_color": "#FFE599",
+    "backdrop_tint": "#0B1D24",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.54,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_01_lunar_chime/primary.png",
+      "sha256": "bde83098bebafca3be8ee738bfada6d61e1b684408097b738342b105989e0840",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_01_lunar_chime/impact.png",
+      "sha256": "f6164b83570bbdedf67a1a44bc7a1327b95c1ce111f4d902cf04c0d7dbe85146",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_01_lunar_chime/board_rune.png",
+      "sha256": "00bb2e7f7bf822d247665e15dfb418d238ecd2a988797ae9bd900e9b4216a298",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-6ae3904b",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_selenor_01_lunar_chime/v1.0.0-6ae3904b/",
+    "last_published_at": "2026-12-17T09:02:32.039Z"
+  }
+}

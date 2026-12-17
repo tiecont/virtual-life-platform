@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_ignisera_02",
+    "name": "Pyrabelle",
+    "element": "fire",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_2",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Tinh linh thân trắng lơ lửng, mũ giáp vàng chóp đỏ trắng cao, mắt tím, cổ áo đỏ dựng cao, áo choàng đỏ viền vàng mở rộng hai bên và quả cầu lửa cam nhỏ phía tay trái như mẫu. Bỏ hoàn toàn nền cảnh hồng. Hãy minh họa mới "
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Pyrabelle từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_ignisera_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1425,
+      "atk": 72,
+      "def": 44,
+      "speed": 111,
+      "max_shield": 478,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_ignisera_02/concept_raw.jpg",
+      "sha256": "e1d777b2d2b372fe4ded163aebb3b898dd3dff733e6347297677a98d7644efd1",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_ignisera_02/core_body_raw.png",
+      "sha256": "6763b8daf36fc850e030ee9cc0beb29f3efeded6ce398933b442cc6953918599",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_ignisera_02/rig/d77aad9102beecab90377bc79b829b101bd6690d3b92aa109f78a4bc79b264b0/pet-rig.json",
+        "sha256": "d77aad9102beecab90377bc79b829b101bd6690d3b92aa109f78a4bc79b264b0"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_ignisera_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_ignisera_02/rig/2e72b03d7a5b6297af251a2baf9d24ac9e35cca93d44423caa2bbce4643561b2/parts/tail.png",
+          "sha256": "2e72b03d7a5b6297af251a2baf9d24ac9e35cca93d44423caa2bbce4643561b2"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_ignisera_02/rig/a102dcbb07f02bc048cf64d661a1c8244a873f4148684d25bdc63912c8e73c8d/parts/body.png",
+          "sha256": "a102dcbb07f02bc048cf64d661a1c8244a873f4148684d25bdc63912c8e73c8d"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_ignisera_02/rig/54cb093baee02d9a441e41292523b95265774fb938603c0e00c6d6cf50952671/parts/head.png",
+          "sha256": "54cb093baee02d9a441e41292523b95265774fb938603c0e00c6d6cf50952671"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_ignisera_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_ignisera_02/rig/31c7afe88854cb8bad8bd3f85dcf77cbab76de7a0de3fb36989de140f213b81c/parts/front_fx.png",
+          "sha256": "31c7afe88854cb8bad8bd3f85dcf77cbab76de7a0de3fb36989de140f213b81c"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_fire_ignisera_02_violet_flare"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_ignisera_02_violet_flare",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFD166",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "fire_ignisera_02_violet_flare",
+      "name": "Hỏa Linh Phượng Vũ",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/fire_ignisera_02/card_art_raw.png",
+        "sha256": "ac8e5eefdcebbdea34e6838dd84e827a7c038c1d2f23559b23bc5c16525e0655",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Pyrabelle: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_fire_ignisera_02_violet_flare",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_ignisera_02_violet_flare",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-be113d50",
+    "last_published_r2_prefix": "bundles/pet/fire_ignisera_02/v1.0.0-be113d50/",
+    "last_published_at": "2026-12-17T09:08:53.417Z"
+  }
+}

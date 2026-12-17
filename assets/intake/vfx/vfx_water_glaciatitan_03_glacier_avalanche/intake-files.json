@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_03_glacier_avalanche/primary.png",
+    "sha256": "aca45629cb3060c270d768f6c743efe2165d9a4c012fda5cba2c474dbf6352a5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_03_glacier_avalanche/impact.png",
+    "sha256": "9a573a6ae78e7b86ad0c13d3d088bb7402ccf4e58c20e9cefc5013af0fab486e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_03_glacier_avalanche/board_rune.png",
+    "sha256": "0942b2e03c472b3b1b2156c5de289f2096a105d29b4afd4a0e6c1e88af2b7674",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

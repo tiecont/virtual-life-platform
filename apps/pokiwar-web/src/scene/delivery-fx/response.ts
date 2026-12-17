@@ -6,7 +6,7 @@ import { resolveDeliverySignature } from './signatures'
 import { clamp, easeOut, smooth, type DeliveryGuardContext, type DeliveryImpactContext } from './types'
 
 export function paintDeliveryImpact(ctx: DeliveryImpactContext): boolean {
-  const sig = resolveDeliverySignature(ctx.delivery)
+  const sig = resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides)
   if (!sig) return false
 
   const {

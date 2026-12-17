@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_ryugetsu_01",
+    "name": "Jadokid",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 1 chibi nhỏ nhắn đáng yêu. Giữ võ sĩ thú xanh ngọc đứng hai chân, mào vàng, áo choàng đỏ, đôi lưỡi cong ở cẳng tay. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ bóng và "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Jadokid từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_ryugetsu_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1195,
+      "atk": 63,
+      "def": 35,
+      "speed": 105,
+      "max_shield": 410,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_ryugetsu_01/concept_raw.jpg",
+      "sha256": "b1c56170e59620929774e1f1aaa5a7c7e6175077e57458c973b3adec58da207a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_ryugetsu_01/core_body_raw.png",
+      "sha256": "1a2d6639778d8683f106761b24bcfd80c0ff2730889ad025ee771745470acd96",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_ryugetsu_01/rig/0b98aff971797c7ea9c4c2fe61464849c31a9186c818e3918643e5789eccae59/pet-rig.json",
+        "sha256": "0b98aff971797c7ea9c4c2fe61464849c31a9186c818e3918643e5789eccae59"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_ryugetsu_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_ryugetsu_01/rig/1b9c3c1b0d1a480e902861d8a8ff1f6ebae6deb3735f0e39cf86bb611ca1bc5f/parts/tail.png",
+          "sha256": "1b9c3c1b0d1a480e902861d8a8ff1f6ebae6deb3735f0e39cf86bb611ca1bc5f"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_ryugetsu_01/rig/bbdf77a0c1e0a6f903fda8816400cc0a4d6ea94f574e6a3b998d6814b77ce28a/parts/body.png",
+          "sha256": "bbdf77a0c1e0a6f903fda8816400cc0a4d6ea94f574e6a3b998d6814b77ce28a"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_ryugetsu_01/rig/43383c1f025f80c585b446f788659cc2019fb430b03a44ea03bab74f02346e81/parts/head.png",
+          "sha256": "43383c1f025f80c585b446f788659cc2019fb430b03a44ea03bab74f02346e81"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_ryugetsu_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_ryugetsu_01/rig/b657968becdfb3ce6c82ddeea50180faf7cc1a581f52a41cba239e76648bd184/parts/front_fx.png",
+          "sha256": "b657968becdfb3ce6c82ddeea50180faf7cc1a581f52a41cba239e76648bd184"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_ryugetsu_01_jade_jab"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_ryugetsu_01_jade_jab",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#F43F5E",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "ryugetsu_rage_01",
+      "name": "Xích Phi Quyền Phong · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_ryugetsu_01/card_art_raw.png",
+        "sha256": "0b60dd54fbe49bcd30be9ffc557d2bbb0c240d053f85c084661523da3b66598d",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_ryugetsu_01_jade_jab",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_ryugetsu_01_jade_jab",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-fcb927b0",
+    "last_published_r2_prefix": "bundles/pet/metal_ryugetsu_01/v1.0.0-fcb927b0/",
+    "last_published_at": "2026-12-17T09:10:03.596Z"
+  }
+}

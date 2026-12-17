@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_cryocrown_01",
+    "name": "Icetot",
+    "element": "water",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_1",
+      "material": "crystal",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cho Pet này ở Dạng 1 chibi chiến đấu Pokiwar, nhỏ đáng yêu, đầu lớn thân gọn, nghiêng tới tung hai nắm đấm tinh thể nhỏ, ánh mắt tinh nghịch. Giữ linh hồn tuyết tròn trắng xanh bay lơ lửng, mắt xanh sẫm xếch, miệng hồng "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Icetot từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_cryocrown_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1175,
+      "atk": 61,
+      "def": 35,
+      "speed": 104,
+      "max_shield": 400,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_cryocrown_01/concept_raw.jpg",
+      "sha256": "2545eb11689031d08489b21e6dc7baf284e916df3cdaa792f9a4b07def216979",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_cryocrown_01/core_body_raw.png",
+      "sha256": "c3e4fa84e65728308829dbae10212ac7fe1756cb5c805dc8f7a9c5d0cb6b3e8f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_cryocrown_01/rig/0cf52f04d7ade95bb3c57d462382964ec7ef1d0a8077d0c489c9c37489e3feb3/pet-rig.json",
+        "sha256": "0cf52f04d7ade95bb3c57d462382964ec7ef1d0a8077d0c489c9c37489e3feb3"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_cryocrown_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_cryocrown_01/rig/77267f0df5127227cc6de2b78e9b03996f32b600bc9bc3a75eff6645c6229093/parts/tail.png",
+          "sha256": "77267f0df5127227cc6de2b78e9b03996f32b600bc9bc3a75eff6645c6229093"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_cryocrown_01/rig/d8a33a8a57166caaf973b71c10381e77ef9776fa626dfea3664790172dff5f05/parts/body.png",
+          "sha256": "d8a33a8a57166caaf973b71c10381e77ef9776fa626dfea3664790172dff5f05"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_cryocrown_01/rig/76847371db3123b7158e1a1b562f4c42b41e977523fb02099435fa98b5d470a6/parts/head.png",
+          "sha256": "76847371db3123b7158e1a1b562f4c42b41e977523fb02099435fa98b5d470a6"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_cryocrown_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_cryocrown_01/rig/a81617a44308fed62eeeb819435435d09e8f446e7645125cf59c4307d7aa965e/parts/front_fx.png",
+          "sha256": "a81617a44308fed62eeeb819435435d09e8f446e7645125cf59c4307d7aa965e"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_water_cryocrown_01_rime_snip"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_cryocrown_01_rime_snip",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#E0F2FE",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "cryocrown_rage_01",
+      "name": "Hàn Băng Cự Trảo · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/water_cryocrown_01/card_art_raw.png",
+        "sha256": "df359dc13011d4a400e3b4f8f680148c778f79f53ffe8d485ce12fca81c285e7",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_water_cryocrown_01_rime_snip",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_cryocrown_01_rime_snip",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-38549b57",
+    "last_published_r2_prefix": "bundles/pet/water_cryocrown_01/v1.0.0-38549b57/",
+    "last_published_at": "2026-12-17T09:11:15.343Z"
+  }
+}

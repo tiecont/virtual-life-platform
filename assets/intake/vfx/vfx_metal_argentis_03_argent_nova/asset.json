@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Argentis — Bạch Ngân Tinh Thể VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "thunder_matrix",
+    "board_style": "crystal_prism",
+    "primary_color": "#E2E8F0",
+    "secondary_color": "#38D9FF",
+    "backdrop_tint": "#0F172A",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.18,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_03_argent_nova/primary.png",
+      "sha256": "0527ffdcb481e0e8bfce878e4e1bb1b891bc96259d04e874314edb57c25fdea3",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_03_argent_nova/impact.png",
+      "sha256": "fe3ab34484d62bda180ba55705851b10bd975d152c5939ade98c67c374198c34",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_argentis_03_argent_nova/board_rune.png",
+      "sha256": "240d9019778a20b9d96ff06dfc6ea8acbc6813ddc41991b770022a1312eeb52b",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-80072169",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_argentis_03_argent_nova/v1.0.0-80072169/",
+    "last_published_at": "2026-12-17T09:05:29.476Z"
+  }
+}

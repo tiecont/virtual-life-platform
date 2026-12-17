@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_novastriker_01",
+    "name": "Vexlet",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Linh thú trắng lướt tới, mũ lửa trắng xanh có vương miện đỏ vàng hình chữ V, sao lam, mắt sắc, đuôi tua xanh có hạt vàng. Bỏ chữ và mẩu khung dưới. Hãy minh họa mới từ đầu đúng một Pet Dạng 1 trong game Pokiwar, chất lượ"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Vexlet từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_novastriker_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1205,
+      "atk": 64,
+      "def": 35,
+      "speed": 106,
+      "max_shield": 415,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_novastriker_01/concept_raw.jpg",
+      "sha256": "4803209082c390ee06bf1e99e251c07e4def08749995eb6035578d7e7732361a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_novastriker_01/core_body_raw.png",
+      "sha256": "108526a89edd82839546f821762b1b3f74b4e19b412fcfaf6612e11e1d77c645",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_novastriker_01/rig/8a733fdeff0c6c4879f3285d197d5fb94cabc43ffd8c30ac51b9b5f13140da03/pet-rig.json",
+        "sha256": "8a733fdeff0c6c4879f3285d197d5fb94cabc43ffd8c30ac51b9b5f13140da03"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_novastriker_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_novastriker_01/rig/bad9eb321b00778267348515d986078dd0ec55814917dcb28461c0eb62688b03/parts/tail.png",
+          "sha256": "bad9eb321b00778267348515d986078dd0ec55814917dcb28461c0eb62688b03"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_novastriker_01/rig/0afb5cb09ecff13b7df16d272888534f191dc99d6e3b199a672cc3253b8c00b9/parts/body.png",
+          "sha256": "0afb5cb09ecff13b7df16d272888534f191dc99d6e3b199a672cc3253b8c00b9"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_novastriker_01/rig/05828082f19051bb6e08679b16ba5f42aabf7add005be884bf9ff1a14667033f/parts/head.png",
+          "sha256": "05828082f19051bb6e08679b16ba5f42aabf7add005be884bf9ff1a14667033f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_novastriker_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_novastriker_01/rig/2a418c1bf59c92fec9da94562c82456f2985e65d7aaee089077d67f17c6bc211/parts/front_fx.png",
+          "sha256": "2a418c1bf59c92fec9da94562c82456f2985e65d7aaee089077d67f17c6bc211"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_novastriker_01_star_dash"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_novastriker_01_star_dash",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF5E6C",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "novastriker_rage_01",
+      "name": "Lam Quang Bộc Phát · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_novastriker_01/card_art_raw.png",
+        "sha256": "ccaedd8e151e6b63349143043ff06c91aed37b767f168dbfd9a509d72b1522f0",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_novastriker_01_star_dash",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_novastriker_01_star_dash",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-2ed7ee8b",
+    "last_published_r2_prefix": "bundles/pet/metal_novastriker_01/v1.0.0-2ed7ee8b/",
+    "last_published_at": "2026-12-17T09:07:25.445Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_02_royal_pike/primary.png",
+    "sha256": "cd6257ec8332ab86e0b608603659cb98bef1b48099a00ca96cc9399da4ecf3aa",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_02_royal_pike/impact.png",
+    "sha256": "b7bd32e07db69fff21593579f075f352fc9d0ec0957684a2a7a8e3b651383a9a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_02_royal_pike/board_rune.png",
+    "sha256": "c8907b9becb8a39777002ffb72dbd92d863d3a707b3ab2ba98e2204a70d43aa5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_aetherwolf_01",
+    "name": "Wispkit",
+    "element": "water",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_1",
+      "material": "pure_energy",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Linh thú nhỏ trắng, đôi tai nhọn xanh đen, mắt xanh lam, lửa trắng xanh trên trán, khăn choàng đỏ rượu khóa vàng bay về bên trái. Hãy minh họa mới từ đầu đúng một Pet Dạng 1 trong game Pokiwar, chất lượng tranh nhân vật "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Wispkit từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_aetherwolf_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1185,
+      "atk": 60,
+      "def": 36,
+      "speed": 107,
+      "max_shield": 410,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_aetherwolf_01/concept_raw.jpg",
+      "sha256": "2f22c9df9619cea9df75c4fa695d44e5bb2bb25365798868e578a919b6938781",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_aetherwolf_01/core_body_raw.png",
+      "sha256": "4c95bd99c961f878ace967d640aa7005f37ad2a13a8f31933eea0af6c1ce4ba4",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_aetherwolf_01/rig/75ddc8557c42073af1975f1da686d70a4f57c8326c97bd5c4680a88b28aa30f9/pet-rig.json",
+        "sha256": "75ddc8557c42073af1975f1da686d70a4f57c8326c97bd5c4680a88b28aa30f9"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_aetherwolf_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_aetherwolf_01/rig/2f3760fefb3b20b85f0fe90f8a32625b6fadd102cb8ce6d33dfb5f4f98fea940/parts/tail.png",
+          "sha256": "2f3760fefb3b20b85f0fe90f8a32625b6fadd102cb8ce6d33dfb5f4f98fea940"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_aetherwolf_01/rig/2c351715e788981da9ca785b452a05be138cb360a7246a1a62aafb853f4acf8d/parts/body.png",
+          "sha256": "2c351715e788981da9ca785b452a05be138cb360a7246a1a62aafb853f4acf8d"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_aetherwolf_01/rig/432ae14c26ba54a5db15ffd895d5f546732cb8002a7372db93a4e491f4367e25/parts/head.png",
+          "sha256": "432ae14c26ba54a5db15ffd895d5f546732cb8002a7372db93a4e491f4367e25"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_aetherwolf_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_aetherwolf_01/rig/f1c9ac7d3b113895d9642bc3362f6cf18f34e88ec32159b829e6748f06ff470c/parts/front_fx.png",
+          "sha256": "f1c9ac7d3b113895d9642bc3362f6cf18f34e88ec32159b829e6748f06ff470c"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_water_aetherwolf_01_azure_wisp"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_aetherwolf_01_azure_wisp",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#E8FAFF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "aetherwolf_rage_01",
+      "name": "Bạch Lang Thủy Kích · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/water_aetherwolf_01/card_art_raw.png",
+        "sha256": "aaef4ba900f2915975484ebb55080bfa4d1131823ded85fb1b0cb6a2ae6a4df6",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_water_aetherwolf_01_azure_wisp",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_aetherwolf_01_azure_wisp",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-f71a13a1",
+    "last_published_r2_prefix": "bundles/pet/water_aetherwolf_01/v1.0.0-f71a13a1/",
+    "last_published_at": "2026-12-17T09:07:03.651Z"
+  }
+}

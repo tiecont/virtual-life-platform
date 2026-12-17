@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Kurobot — Song Đao Xích Thiết VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "mecha",
+    "delivery": "spark_bite",
+    "board_style": "cyber_grid",
+    "primary_color": "#FF3B5C",
+    "secondary_color": "#CBD5E1",
+    "backdrop_tint": "#18090F",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 215,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_kurokaiser_01_iron_tail/primary.png",
+      "sha256": "4d270ed0b78faa198eef44fca827fab3970ac1ca45ac9388b328ae950e329490",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_kurokaiser_01_iron_tail/impact.png",
+      "sha256": "d67920613a81601703bd9f8b19e05d2c6140a40e93786898e1f68f9a710cc66f",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_kurokaiser_01_iron_tail/board_rune.png",
+      "sha256": "5e61aef29ec0f0f8a32de0d3c08cafde2788eff720efda16b1ad44d374d77caa",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-18fab93f",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_kurokaiser_01_iron_tail/v1.0.0-18fab93f/",
+    "last_published_at": "2026-12-17T09:03:28.334Z"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Terragard — Đại Địa Pháo Đài VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "ancient_stone",
+    "delivery": "geode_cataclysm",
+    "board_style": "jade_monolith",
+    "primary_color": "#34D399",
+    "secondary_color": "#FBBF24",
+    "backdrop_tint": "#0C1F17",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 7,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 321,
+    "impact_spin": 1.1,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_terragard_03_terra_fortress/primary.png",
+      "sha256": "9a46d135e853f637e7ba8aafab89702c89e26b4bacd76acd62e9d705d70452f0",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_terragard_03_terra_fortress/impact.png",
+      "sha256": "f0d8d5364f14aba2774ad033c380f5b92a237c77e209303d2ffea5f0591ee5b2",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_terragard_03_terra_fortress/board_rune.png",
+      "sha256": "9c490dcbf6889ac851227fe41976509813648140bbc9d0f2657e9cd9cd6841f1",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-8d837e12",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_terragard_03_terra_fortress/v1.0.0-8d837e12/",
+    "last_published_at": "2026-12-17T09:03:56.242Z"
+  }
+}

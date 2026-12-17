@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Lumina — Quang Hoàn Xuyên Tâm VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "silver_slash",
+    "board_style": "astral_prism",
+    "primary_color": "#FFE066",
+    "secondary_color": "#6CE5FF",
+    "backdrop_tint": "#121829",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_01_prism_scarf/primary.png",
+      "sha256": "a1548c8ba048a9192829e3204d6bb8b16e953895bf9977d60e6bdc2f5b7b887b",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_01_prism_scarf/impact.png",
+      "sha256": "c8adf8e2f9c8e0fe4dabbfe76273ce8e48163bce542a5d4ef9fcf857c931882d",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_01_prism_scarf/board_rune.png",
+      "sha256": "181ecebc6cccf2573dfb2867c00936b249558008e428ffe9d3379dba2e269580",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-391e2faa",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_solvalkyr_01_prism_scarf/v1.0.0-391e2faa/",
+    "last_published_at": "2026-12-17T09:02:26.837Z"
+  }
+}

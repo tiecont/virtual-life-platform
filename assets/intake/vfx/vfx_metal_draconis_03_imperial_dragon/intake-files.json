@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_03_imperial_dragon/primary.png",
+    "sha256": "abf20f8dc057d54b3a14880ec2b20024127cc3af31ad9d8f70a6f48e520bccf5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_03_imperial_dragon/impact.png",
+    "sha256": "ce17b433f3edc707171f742c571e006c3548d640c2e669b5b31c7581b4feb9f1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_draconis_03_imperial_dragon/board_rune.png",
+    "sha256": "7393f5eaf1e57165ce9ae9179f1a811e126d2c48fe8ecd0f825b4682b2280175",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

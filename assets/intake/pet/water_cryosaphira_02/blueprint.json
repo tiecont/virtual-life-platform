@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_cryosaphira_02",
+    "name": "Frostia",
+    "element": "water",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_2",
+      "material": "crystal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cho Pet này ở Dạng 2, vóc dáng trung gian, biết chiến đấu. Giữ nữ hộ vệ băng tóc bạc, giáp trắng kín toàn thân, trượng băng và đuôi lông trắng, lơ lửng. Tỉ lệ chibi ba đầu rưỡi, tóc bạc ngang vai, trượng sao băng xanh, g"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Frostia từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_cryosaphira_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1465,
+      "atk": 74,
+      "def": 45,
+      "speed": 111,
+      "max_shield": 495,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_cryosaphira_02/concept_raw.jpg",
+      "sha256": "62d88a49b0c807a23eaf77104c4493d9c73c64cb228d6f5c60366b9d6f525bec",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_cryosaphira_02/core_body_raw.png",
+      "sha256": "efcb77ab0aa4c01c225bdb950ecfd264e01910f88899e523f76cca9cb70bd17a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_cryosaphira_02/rig/b03f361caa7537d099065a8c57e618a4deec5be0dfc81deb80f03b7172d588d4/pet-rig.json",
+        "sha256": "b03f361caa7537d099065a8c57e618a4deec5be0dfc81deb80f03b7172d588d4"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_cryosaphira_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_cryosaphira_02/rig/78dd678ee79eca587262ca457a65356d291829b2a3c68633ca4965a87767808c/parts/tail.png",
+          "sha256": "78dd678ee79eca587262ca457a65356d291829b2a3c68633ca4965a87767808c"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_cryosaphira_02/rig/3ae2826a6858906b74bb8cce0261de0b484737af68adef8a8e45706d31917277/parts/body.png",
+          "sha256": "3ae2826a6858906b74bb8cce0261de0b484737af68adef8a8e45706d31917277"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_cryosaphira_02/rig/218330959ffafa006b4b8efee935e68291abad104e70096c858a126e6306654a/parts/head.png",
+          "sha256": "218330959ffafa006b4b8efee935e68291abad104e70096c858a126e6306654a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_cryosaphira_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_cryosaphira_02/rig/f21aac4e45fa6f2e9cae99dd517d76e0a3a060f67d245440d04d96dde16bf372/parts/front_fx.png",
+          "sha256": "f21aac4e45fa6f2e9cae99dd517d76e0a3a060f67d245440d04d96dde16bf372"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_water_cryosaphira_02_glacial_staff"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_cryosaphira_02_glacial_staff",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#E0F7FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "water_cryosaphira_02_glacial_staff",
+      "name": "Băng Hậu Tuyết Trượng",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/water_cryosaphira_02/card_art_raw.png",
+        "sha256": "12833fe579a20b1fa26faada7fa89a93ff51c10bec498ee9ab75e800e0980a74",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Frostia: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_cryosaphira_02_glacial_staff",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_cryosaphira_02_glacial_staff",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-828fb8b2",
+    "last_published_r2_prefix": "bundles/pet/water_cryosaphira_02/v1.0.0-828fb8b2/",
+    "last_published_at": "2026-12-17T09:09:17.805Z"
+  }
+}

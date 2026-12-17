@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_seraphine_02/concept_raw.jpg",
+    "sha256": "b396672a5e8cf888d8a57a2b623f592c2a0f5f6fba940a49f26424ef310983dd",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_seraphine_02/core_body_raw.png",
+    "sha256": "bc19fce94420c7021c70f912fa97b6ce7aaa85deeada0ad8062b748865401def",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_seraphine_02/card_art_raw.png",
+    "sha256": "53de3cb7777fec69f72fba302239db95fea0eef5f45962afe0b5f9b20622ba91",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

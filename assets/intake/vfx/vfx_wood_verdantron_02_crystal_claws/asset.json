@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Viridmech — Thảo Cơ Phản Ứng VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "mecha",
+    "delivery": "thorn_flurry",
+    "board_style": "bio_circuit",
+    "primary_color": "#22C55E",
+    "secondary_color": "#67E8F9",
+    "backdrop_tint": "#071E12",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.88,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_02_crystal_claws/primary.png",
+      "sha256": "a8cdd45f7df7378597af8aacbc0a8450b2ba8ac6b206ff0d6fb0ed7398d26d68",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_02_crystal_claws/impact.png",
+      "sha256": "d52c196bbd61b4e07a2ec8df30ee89a1990b38d42670ebda0ae14e4ef8ff5bcb",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_verdantron_02_crystal_claws/board_rune.png",
+      "sha256": "c3147244ee94cb66bf575ca2980adc495ccd4cd7197dd6df7ac8f8033d667a3b",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-bdef0a22",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_verdantron_02_crystal_claws/v1.0.0-bdef0a22/",
+    "last_published_at": "2026-12-17T09:04:43.718Z"
+  }
+}

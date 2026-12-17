@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_floracrown_01",
+    "name": "Velvetin",
+    "element": "wood",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_1",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Thú tím nhỏ mắt hồng, hai tai dài đầu có chùm lông trắng, vương miện vàng nạm ngọc hồng, bờm trắng và các vây tím viền vàng. Giữ đuôi mảnh chóp vàng hình lá, bỏ bục sáng. Vẽ lại sắc nét đúng Pet trong ảnh tham chiếu. Giữ"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Velvetin từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_floracrown_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1230,
+      "atk": 61,
+      "def": 38,
+      "speed": 103,
+      "max_shield": 430,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_floracrown_01/concept_raw.png",
+      "sha256": "ccfc61f6700cd1bdc3b4d14a2ee90d35417dfaacdfbf2c7059e1c1573de0f50a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_floracrown_01/core_body_raw.png",
+      "sha256": "cd582e1a9d003d27772a0532e603a040b9e065479bb2b4e9132a8ab6c09a2875",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_floracrown_01/rig/eea176868dfffb9d19a13c9ff92af3ec1a1e77230072edb7c50698c443b7c1a6/pet-rig.json",
+        "sha256": "eea176868dfffb9d19a13c9ff92af3ec1a1e77230072edb7c50698c443b7c1a6"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_floracrown_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_floracrown_01/rig/10f0cb5efc3abdbc80538459f9f0ba255372f72317475d180788241733bb0ff0/parts/tail.png",
+          "sha256": "10f0cb5efc3abdbc80538459f9f0ba255372f72317475d180788241733bb0ff0"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_floracrown_01/rig/d11d7da54d46155898fc306a53ba3aac9526e55966bc8537fec0b28611f786ab/parts/body.png",
+          "sha256": "d11d7da54d46155898fc306a53ba3aac9526e55966bc8537fec0b28611f786ab"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_floracrown_01/rig/abd6b3d4f2d861d380cc10c4f663d9549451f24fa0a894900ad549b4e2738b22/parts/head.png",
+          "sha256": "abd6b3d4f2d861d380cc10c4f663d9549451f24fa0a894900ad549b4e2738b22"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_floracrown_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_floracrown_01/rig/f020544d822cc05cc8e41c9a169ae8e30b1c3aecb75cebbf89bd09cf68897bf3/parts/front_fx.png",
+          "sha256": "f020544d822cc05cc8e41c9a169ae8e30b1c3aecb75cebbf89bd09cf68897bf3"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_wood_floracrown_01_petal_crown"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_wood_floracrown_01_petal_crown",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#7CF59A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "floracrown_rage_01",
+      "name": "Hương Thảo Toàn Nộ · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/wood_floracrown_01/card_art_raw.png",
+        "sha256": "ed0af67e27661bec5e0a3e44cb7266f0fb00c4dea91a978fd565167e931a7f3c",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_wood_floracrown_01_petal_crown",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_floracrown_01_petal_crown",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-81a2e75f",
+    "last_published_r2_prefix": "bundles/pet/wood_floracrown_01/v1.0.0-81a2e75f/",
+    "last_published_at": "2026-12-17T09:06:36.307Z"
+  }
+}

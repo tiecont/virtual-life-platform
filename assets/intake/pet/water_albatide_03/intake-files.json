@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_albatide_03/concept_raw.jpg",
+    "sha256": "cff0eb5a3baeb03d1f27a344a40e7da4915540df98b6c2efc19d1a585424750d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_albatide_03/core_body_raw.png",
+    "sha256": "37ae5f30392dfc02095804979658064474d250e329b1ac35d0f049db8dc5c139",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_albatide_03/card_art_raw.png",
+    "sha256": "d39275e473929ba2032a0c7a8b1e127545381b62f07e65de8cd354da7648a0e4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

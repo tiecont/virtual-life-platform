@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_heliolynx_01_solar_paw/primary.png",
+    "sha256": "c285b4bd8b0b7e91d766f655599a7a9e0f9895b467fa68c1ed596d359f854bc4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_heliolynx_01_solar_paw/impact.png",
+    "sha256": "a620f98be5b4d625786d8c0044d6857d206f5a44670c343158cfe35b317987a6",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_heliolynx_01_solar_paw/board_rune.png",
+    "sha256": "8fdb078a67a180c0194a5c5ecf8ba8df22fd915c915ccd3b1bbad31b37fb953f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

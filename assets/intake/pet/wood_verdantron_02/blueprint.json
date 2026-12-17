@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_verdantron_02",
+    "name": "Viridmech",
+    "element": "wood",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_2",
+      "material": "mecha",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 2 đang trưởng thành theo chuẩn Pokiwar. Giữ robot thú đứng hai chân giáp đen lục bảo, tay giáp lớn, móng trắng, gai xanh cyan, lõi hình thoi, mặt máy lộ rõ mắt đỏ, hai bàn tay máy có từn"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Viridmech từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_verdantron_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1540,
+      "atk": 73,
+      "def": 49,
+      "speed": 104,
+      "max_shield": 532,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_verdantron_02/concept_raw.jpg",
+      "sha256": "807be098224800cf14c21b5289d7095abc62b5fbfcdbbd016847ab6fb914ce84",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_verdantron_02/core_body_raw.png",
+      "sha256": "fbc55d3243b3ca2f5839b8171332dc33dc9016ae22dd3588c82d1f78a77a433e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_verdantron_02/rig/bbe12c9e107f5584c713c0315d4f4f68741c31632036589682a40d9d92af7d1c/pet-rig.json",
+        "sha256": "bbe12c9e107f5584c713c0315d4f4f68741c31632036589682a40d9d92af7d1c"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_verdantron_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_verdantron_02/rig/a56f099cb3fad6a4b32c5f23b4d9abc784fd73ab03d7ae44bd5ab121a34bca62/parts/tail.png",
+          "sha256": "a56f099cb3fad6a4b32c5f23b4d9abc784fd73ab03d7ae44bd5ab121a34bca62"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_verdantron_02/rig/9464d2198cc273f7bd08c7151dce101eb659e666a36462d6e8ad32dd27448cda/parts/body.png",
+          "sha256": "9464d2198cc273f7bd08c7151dce101eb659e666a36462d6e8ad32dd27448cda"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_verdantron_02/rig/68562f13d9319ef2ee1c58e0a90c8671d3b75883011618fb733e913404fce6a4/parts/head.png",
+          "sha256": "68562f13d9319ef2ee1c58e0a90c8671d3b75883011618fb733e913404fce6a4"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_verdantron_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_verdantron_02/rig/62fda148430e992e9be6caa18c1ab0f221b95a6d9ee765ba4f247489bab02b91/parts/front_fx.png",
+          "sha256": "62fda148430e992e9be6caa18c1ab0f221b95a6d9ee765ba4f247489bab02b91"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_wood_verdantron_02_crystal_claws"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_verdantron_02_crystal_claws",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#67E8F9",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "wood_verdantron_02_crystal_claws",
+      "name": "Thảo Cơ Phản Ứng",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/wood_verdantron_02/card_art_raw.png",
+        "sha256": "519d7aa20822d59ff5778abf80147e7c5c167c09f278000deb438a3bb151b9c7",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Viridmech: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_verdantron_02_crystal_claws",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_wood_verdantron_02_crystal_claws",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_verdantron_02_crystal_claws",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ae4a1d39",
+    "last_published_r2_prefix": "bundles/pet/wood_verdantron_02/v1.0.0-ae4a1d39/",
+    "last_published_at": "2026-12-17T09:10:54.612Z"
+  }
+}

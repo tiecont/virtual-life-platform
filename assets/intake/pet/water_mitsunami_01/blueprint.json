@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_mitsunami_01",
+    "name": "Frosmi",
+    "element": "water",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_1",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Bản mẫu đã duyệt. Xem prompt gốc trên Flow."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Frosmi từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_mitsunami_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1205,
+      "atk": 60,
+      "def": 37,
+      "speed": 104,
+      "max_shield": 420,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_mitsunami_01/concept_raw.jpg",
+      "sha256": "1bc69aa4115af2ad142132e6f3ddb9189f8e64b470853da88ebfa010a225ead7",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_mitsunami_01/core_body_raw.png",
+      "sha256": "907eacf8508d239842c39fac91fe138765d79f6c8f645ecd2674e2b177717fb7",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_mitsunami_01/rig/675de8fb33133dbf41d4c8807a7440a22057a3ca9f9e67d155b16e8eb7fb8043/pet-rig.json",
+        "sha256": "675de8fb33133dbf41d4c8807a7440a22057a3ca9f9e67d155b16e8eb7fb8043"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_mitsunami_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_mitsunami_01/rig/afa9c4756a04b93576d8f2cb7beead39a3c0716c606f512aafb7e5f1ca083e7e/parts/tail.png",
+          "sha256": "afa9c4756a04b93576d8f2cb7beead39a3c0716c606f512aafb7e5f1ca083e7e"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_mitsunami_01/rig/d3a3ed1e74e66aa0b897eb4b9fd3ae6711dfe216bc6c17c000255d9484325281/parts/body.png",
+          "sha256": "d3a3ed1e74e66aa0b897eb4b9fd3ae6711dfe216bc6c17c000255d9484325281"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_mitsunami_01/rig/1acdd437ef1605d1f9e5e7f9ba17ed53752aa4bb6895002c972b989d8917ff5e/parts/head.png",
+          "sha256": "1acdd437ef1605d1f9e5e7f9ba17ed53752aa4bb6895002c972b989d8917ff5e"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_mitsunami_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_mitsunami_01/rig/b7d739c901dbea4c72b8ad5a541a09986a1e3f1e1b0e3999915afe1c92c72aca/parts/front_fx.png",
+          "sha256": "b7d739c901dbea4c72b8ad5a541a09986a1e3f1e1b0e3999915afe1c92c72aca"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_water_mitsunami_01_frost_curl"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_mitsunami_01_frost_curl",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#818CF8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "mitsunami_rage_01",
+      "name": "Song Lãng Cuộn Sóng · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/water_mitsunami_01/card_art_raw.png",
+        "sha256": "8e579c9bf4d4f478d3e03f60e4b3a1e25a69ea260e6671ffbcc41b6aabfbc516",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_water_mitsunami_01_frost_curl",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_mitsunami_01_frost_curl",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-340c720d",
+    "last_published_r2_prefix": "bundles/pet/water_mitsunami_01/v1.0.0-340c720d/",
+    "last_published_at": "2026-12-17T09:12:39.389Z"
+  }
+}

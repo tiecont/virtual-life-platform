@@ -132,7 +132,7 @@ afterEach(() => {
 })
 
 describe('CodexPanel', () => {
-  it('renders all 38 pets (11 trios + 5 bosses) and filters cleanly by element', () => {
+  it('renders all 180 pets (58 trios + 6 fixed_legendary) and filters cleanly by element', () => {
     const { host, nonEmptyInnerHtmlCalls } = stubDom()
     const panel = new CodexPanel(host as unknown as HTMLElement)
     const profile = makeProfile()
@@ -140,8 +140,8 @@ describe('CodexPanel', () => {
     panel.render(profile, false)
     expect(nonEmptyInnerHtmlCalls).toEqual([])
     const allCards = collectByDataset(host, 'codexPetId')
-    expect(allCards).toHaveLength(38)
-    expect(collectByDataset(host, 'codexLine')).toHaveLength(11)
+    expect(allCards).toHaveLength(180)
+    expect(collectByDataset(host, 'codexLine')).toHaveLength(58)
 
     const waterBtn = collectByDataset(host, 'codexElement', 'water')[0]
     expect(waterBtn).toBeTruthy()

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_borealrex_03_boreal_prism/primary.png",
+    "sha256": "ff7362fbb0d58300470b08d761e0b2944f1fb0ca1f7937d196e2a819493f4dd5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_borealrex_03_boreal_prism/impact.png",
+    "sha256": "f3da47ac1abb44839fdd6529ba2e438bad434104e3fb93a6449cc7fbb4b16b0a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_borealrex_03_boreal_prism/board_rune.png",
+    "sha256": "f7cfa91a2ccbd9e005a2fcd22b6e5b718376ddcb7282e72a314756c053d4eb98",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

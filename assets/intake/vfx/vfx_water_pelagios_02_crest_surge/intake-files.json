@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_pelagios_02_crest_surge/primary.png",
+    "sha256": "14392d77ce8f589daa3feec7ad2a59ade3229523621c4d272c298d2007b6f33f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_pelagios_02_crest_surge/impact.png",
+    "sha256": "76352f7b91aa7849499a144d704b50f88f106dd579d709a80f87ed711c0ed10c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_pelagios_02_crest_surge/board_rune.png",
+    "sha256": "529fd8d5692b037f585050bf1fafd930da34ec71fd4f137b5e409ff34cd903f4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

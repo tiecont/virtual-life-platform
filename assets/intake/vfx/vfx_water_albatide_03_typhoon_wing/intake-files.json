@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_albatide_03_typhoon_wing/primary.png",
+    "sha256": "46fb9129d4b38e081b81fb781ea295216ef00524f7c1b2b37a303a29ca932061",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_albatide_03_typhoon_wing/impact.png",
+    "sha256": "fca07f6ec67a7b4b27ed256c2b092ab254d5776f2c585695ea37b58123654445",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_albatide_03_typhoon_wing/board_rune.png",
+    "sha256": "d6096b31f49bd3c011741816e0ad580c2f377961abd11ea010f90a720513e055",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

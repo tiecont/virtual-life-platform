@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_terragard_02",
+    "name": "Jadegolem",
+    "element": "earth",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_2",
+      "material": "ancient_stone",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Cho Pet này ở Dạng 2, vóc dáng trung gian, biết chiến đấu. Giữ thú xanh bụng sẫm, giáp đầu vàng kem, móng đen, đứng hai chân. Mõm hơi dài, hai chóp sừng ngà trên đầu, giáp bụng bắt đầu phân đốt, hai tay thủ thế. Chuẩn Po"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Jadegolem từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_terragard_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1489,
+      "atk": 71,
+      "def": 48,
+      "speed": 104,
+      "max_shield": 509,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_terragard_02/concept_raw.jpg",
+      "sha256": "83e86c7ac8c54a6e95651be6df86a5148017518adf1457b88545ebb85ebade8d",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_terragard_02/core_body_raw.png",
+      "sha256": "ee49e0e4ab7b951dc6ac64ed586de6e2a3a7247c31c2940a7e397f77f2b5508b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_terragard_02/rig/1d352a18935631e4c68361e91c3fc90d6f3cb8cd2d5f79be78b96dc6d893c1b8/pet-rig.json",
+        "sha256": "1d352a18935631e4c68361e91c3fc90d6f3cb8cd2d5f79be78b96dc6d893c1b8"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_terragard_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_terragard_02/rig/129e856b63cb1c2afec60b9c1c932a9e9c8cd437dd15d1314a3cb738802b3bb2/parts/tail.png",
+          "sha256": "129e856b63cb1c2afec60b9c1c932a9e9c8cd437dd15d1314a3cb738802b3bb2"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_terragard_02/rig/84652a8dd9da7d9032d249aa3ac8c59d24caa636490245758ac1307e5d91caa7/parts/body.png",
+          "sha256": "84652a8dd9da7d9032d249aa3ac8c59d24caa636490245758ac1307e5d91caa7"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_terragard_02/rig/28ad70992984e8e1e91ad41cfac15aa1cdb7b6c417de5145b1b47ad140f6c3fe/parts/head.png",
+          "sha256": "28ad70992984e8e1e91ad41cfac15aa1cdb7b6c417de5145b1b47ad140f6c3fe"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_terragard_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_terragard_02/rig/d30e575481b891e0df98dc4a807921ef1e447a3864242e5cb87a0e5497bd0db0/parts/front_fx.png",
+          "sha256": "d30e575481b891e0df98dc4a807921ef1e447a3864242e5cb87a0e5497bd0db0"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_earth_terragard_02_jade_slam"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_earth_terragard_02_jade_slam",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FBBF24",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "ancient_stone"
+  },
+  "skill_cards": [
+    {
+      "id": "earth_terragard_02_jade_slam",
+      "name": "Ngọc Thổ Chấn Phá",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/earth_terragard_02/card_art_raw.png",
+        "sha256": "94537d705a5d43ef2c6714c869bfac64802967813f3bd351a3a9e0b5811feb2e",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Jadegolem: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_earth_terragard_02_jade_slam",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_terragard_02_jade_slam",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-0bbd73df",
+    "last_published_r2_prefix": "bundles/pet/earth_terragard_02/v1.0.0-0bbd73df/",
+    "last_published_at": "2026-12-17T09:09:07.194Z"
+  }
+}

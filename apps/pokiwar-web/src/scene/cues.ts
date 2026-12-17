@@ -565,6 +565,7 @@ export class Cues {
             if (customImpact) {
               paintDeliveryImpact({
                 delivery: art?.delivery,
+                vfxOverrides: art?.vfxOverrides,
                 actionKind: this.attackKind,
                 flash,
                 backFlash,

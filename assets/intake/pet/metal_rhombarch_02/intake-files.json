@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_rhombarch_02/concept_raw.jpg",
+    "sha256": "c5261a6f81f0998a14bc22f5b98faeebf96e34b9aa4f8d57e439ac3049989003",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_rhombarch_02/core_body_raw.png",
+    "sha256": "b7aaa0ec654514a9c60c8ae36aced28d9bd421bda0a17c37211f9a40556fcb62",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_rhombarch_02/card_art_raw.png",
+    "sha256": "c69b79ec3ae4b4b1772d0884735edbb9ef94c869bd98b3a491cb397359905a31",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

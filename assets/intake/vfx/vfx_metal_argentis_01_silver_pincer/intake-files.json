@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_argentis_01_silver_pincer/primary.png",
+    "sha256": "a7258e0a93ec6088faa7ad112640af6ad1d27c987e20e095d8fc5c155329f71a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_argentis_01_silver_pincer/impact.png",
+    "sha256": "26727676512e7e6237c36a37996b11fe0508ba2e13ef7d7908b8e8b795e6a0e8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_argentis_01_silver_pincer/board_rune.png",
+    "sha256": "c987194f7e6866e7cffd50b59d296d1022da9ccb3ded1ee8341b5670de4e79ff",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

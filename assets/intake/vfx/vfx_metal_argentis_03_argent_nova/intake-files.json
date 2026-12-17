@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_argentis_03_argent_nova/primary.png",
+    "sha256": "0527ffdcb481e0e8bfce878e4e1bb1b891bc96259d04e874314edb57c25fdea3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_argentis_03_argent_nova/impact.png",
+    "sha256": "fe3ab34484d62bda180ba55705851b10bd975d152c5939ade98c67c374198c34",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_argentis_03_argent_nova/board_rune.png",
+    "sha256": "240d9019778a20b9d96ff06dfc6ea8acbc6813ddc41991b770022a1312eeb52b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

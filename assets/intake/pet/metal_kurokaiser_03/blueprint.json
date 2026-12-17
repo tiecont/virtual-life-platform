@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_kurokaiser_03",
+    "name": "Kurokaiser",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "mecha",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Thú máy trưởng thành dáng đứng giáp đen, đầu sừng bạc sắc, mắt đỏ, đuôi phân đốt dài, hai phiến đao đỏ đen gắn dọc cẳng tay hướng chéo xuống và cụm tròn ở vai. Hãy minh họa mới từ đầu một Pet Dạng 3 của game Pokiwar, chấ"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Kurokaiser từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1723,
+      "atk": 90,
+      "def": 51,
+      "speed": 116,
+      "max_shield": 562,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_kurokaiser_03/concept_raw.jpg",
+      "sha256": "fff081cb4964da9a7e8f1749ed92726371dcd7969d68963380e1ea913d18d8e9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_kurokaiser_03/core_body_raw.png",
+      "sha256": "6d3ac9da507a52d30171a15e85c6d5bc3d05cccd9fb86ae1c55e8b8bd50c272b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_kurokaiser_03/rig/500f77692d718a8c297b1df352882819654d05f98c6b1d439519a5179c990f6d/pet-rig.json",
+        "sha256": "500f77692d718a8c297b1df352882819654d05f98c6b1d439519a5179c990f6d"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_kurokaiser_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_kurokaiser_03/rig/4aa2d226023c2beedc757bb4ac32fbfbd04cf14dd7fd42db4bfc5a38f95c0633/parts/tail.png",
+          "sha256": "4aa2d226023c2beedc757bb4ac32fbfbd04cf14dd7fd42db4bfc5a38f95c0633"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_kurokaiser_03/rig/248b6eaf598804ae75e949f4665dc7c7dcebcb08051c2762d2f64a794ae4244b/parts/body.png",
+          "sha256": "248b6eaf598804ae75e949f4665dc7c7dcebcb08051c2762d2f64a794ae4244b"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_kurokaiser_03/rig/7548c804a3f8dae1b129a8023082f6bbf0fa08ade30e4be213cc464b5450aa7b/parts/head.png",
+          "sha256": "7548c804a3f8dae1b129a8023082f6bbf0fa08ade30e4be213cc464b5450aa7b"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_kurokaiser_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_kurokaiser_03/rig/2dbcfea2c05534fee046f606527cacd86cfb314445eef8fa3b1610335897dcfc/parts/front_fx.png",
+          "sha256": "2dbcfea2c05534fee046f606527cacd86cfb314445eef8fa3b1610335897dcfc"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_metal_kurokaiser_03_kaiser_overdrive"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_kurokaiser_03_kaiser_overdrive",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#CBD5E1",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_kurokaiser_03_kaiser_overdrive",
+      "name": "Hắc Đế Hủy Diệt",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_kurokaiser_03/card_art_raw.png",
+        "sha256": "81b2652c3ec4ec07f1c088f5fe64955c3c0d1ee55e255de88732e59132bd5851",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Kurokaiser: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_kurokaiser_03_kaiser_overdrive",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_kurokaiser_03_kaiser_overdrive",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_kurokaiser_03_kaiser_overdrive",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-9c1af401",
+    "last_published_r2_prefix": "bundles/pet/metal_kurokaiser_03/v1.0.0-9c1af401/",
+    "last_published_at": "2026-12-17T09:08:15.990Z"
+  }
+}

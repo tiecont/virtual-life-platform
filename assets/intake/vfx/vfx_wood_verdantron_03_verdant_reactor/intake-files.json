@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_verdantron_03_verdant_reactor/primary.png",
+    "sha256": "49f674560cd01447b04f81acdcb49e24aeb3d586893b86ecd1e34310e9d9a605",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_verdantron_03_verdant_reactor/impact.png",
+    "sha256": "bf18718584f4194229381b4d4f0aabdb64e7a03237019081c02d341243c9b862",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_verdantron_03_verdant_reactor/board_rune.png",
+    "sha256": "bc3708883a9768b2517d52b0fa9a742069c8b44d6f43c49cd0275dbc9b1a58aa",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

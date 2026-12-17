@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Jadokid — Xích Phi Quyền Phong VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "blade_shift",
+    "board_style": "martial_jade",
+    "primary_color": "#2DD4BF",
+    "secondary_color": "#F43F5E",
+    "backdrop_tint": "#0B1D1B",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 215,
+    "impact_spin": 0.54,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_01_jade_jab/primary.png",
+      "sha256": "804b110a1165a83844e474fa4bc633aae32b8688d946009cc7e096fce49836bb",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_01_jade_jab/impact.png",
+      "sha256": "9f7613e931877a4bdcb8f414f395bd1f727505d6371cf3de0aa817f37fd1da7c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_01_jade_jab/board_rune.png",
+      "sha256": "db70c760e67f37dc91a1108cb6d2a7e593bcd136e758222821eb14520a6673ff",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-dd0a0964",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_ryugetsu_01_jade_jab/v1.0.0-dd0a0964/",
+    "last_published_at": "2026-12-17T09:04:18.662Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_dreadspire_03/concept_raw.jpg",
+    "sha256": "d778d4a4aab4878a16615027a6d9e2c8f238f784f5776501e289a537d55b7f11",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_dreadspire_03/core_body_raw.png",
+    "sha256": "6d8acb1721b61a85b866613096d568eb59c7cb9454524997db64907d21840fb3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_dreadspire_03/card_art_raw.png",
+    "sha256": "c1c107f8b4b67c00fd1071592e1d50e04612ddbabcf2868b8dd9ae8e38811e49",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/wood_sylvamane_03/concept_raw.jpg",
+    "sha256": "5ad840300ae9b9fc73f9aef65b26f7382ad30a749d3c9b22d74a9f6c1d06aae0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/wood_sylvamane_03/core_body_raw.png",
+    "sha256": "c5f36187ee5a6fa24a8df72d7540c833dde29002075986aaf83bfff916521563",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/wood_sylvamane_03/card_art_raw.png",
+    "sha256": "b6d814d0a35b8f570f0b11e0a980c01ea6af196c5cce366766978bee24e574c2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

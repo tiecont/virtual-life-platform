@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Amethys — Huyền Lụa Trói Hồn VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "shadow_cloth",
+    "delivery": "shard_sting",
+    "board_style": "chain_seal",
+    "primary_color": "#C084FC",
+    "secondary_color": "#F472B6",
+    "backdrop_tint": "#190A24",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 215,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_umbrahorn_01_violet_chain/primary.png",
+      "sha256": "06f913935f65e21701725c69028d1af9942d7dc6cc3d31380dec15615348df1d",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_umbrahorn_01_violet_chain/impact.png",
+      "sha256": "691d5c90ff8827f70c9db76b8bb35bdf82aa3a7f300958314af0dd2be99734bc",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_umbrahorn_01_violet_chain/board_rune.png",
+      "sha256": "5671481f67da0d880f19b6e63181efd9bd59370a90e3c37c4368d99918666943",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-1bc9503a",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_umbrahorn_01_violet_chain/v1.0.0-1bc9503a/",
+    "last_published_at": "2026-12-17T09:04:02.170Z"
+  }
+}

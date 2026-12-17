@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_solarcrescent_02/concept_raw.jpg",
+    "sha256": "17a255211d10d190df286d936f9f0949f51716456c2e6f5a011f585d959d894d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_solarcrescent_02/core_body_raw.png",
+    "sha256": "e834480b75853b6c1dc747ac9679cee838c83eb8d4e2718044205e2fbd43455a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_solarcrescent_02/card_art_raw.png",
+    "sha256": "a8945b9e374178b2cbb453e8afa296cd81e6513f60afb8d15f1d78761263a4eb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

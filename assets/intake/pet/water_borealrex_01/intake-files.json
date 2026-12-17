@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_borealrex_01/concept_raw.jpg",
+    "sha256": "b7ac1a9dcfd9606268db1e058278f9ec3ef8d0151f1a1750af8c565d24a603dc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_borealrex_01/core_body_raw.png",
+    "sha256": "781fcd176bb1ced95bd0624a303ad52185f1a432b1542dec10beca978832c26b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_borealrex_01/card_art_raw.png",
+    "sha256": "7cb873f4b2eda4bf5c49190fb0b9fe930848f2ae4a21dc59b0f3c7946dc5a3fb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

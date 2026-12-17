@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_argentis_02",
+    "name": "Prismclaw",
+    "element": "metal",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_2",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "sacred_symmetry",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Minh họa mới thật chi tiết Pet Dạng 2 trong mẫu, giữ tư thế và hình thể. Giữ tinh linh máy lơ lửng không chân, vỏ bạc trắng, mắt lục sau mặt nạ đen, ngọc giọt nước lam trên trán và bụng nhọn, hai càng bạc cong viền lam. "
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Prismclaw từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_argentis_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1522,
+      "atk": 73,
+      "def": 48,
+      "speed": 105,
+      "max_shield": 526,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_argentis_02/concept_raw.jpg",
+      "sha256": "78b87b4bbe6680e75edae4d09857da9088b56cfd683b9c3eaa9e44e5c0d5a87e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_argentis_02/core_body_raw.png",
+      "sha256": "752ecc6d9217b92a55ac795de1079618a15be241f159d46279d57f00cb2b5d09",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_argentis_02/rig/8f0f12f86012a913ebcb9b99b1aeb56775d66655e998d4f9cb6fb04b34649953/pet-rig.json",
+        "sha256": "8f0f12f86012a913ebcb9b99b1aeb56775d66655e998d4f9cb6fb04b34649953"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_argentis_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_argentis_02/rig/078bcbd56ff14a99d69f07cf8178004c994c01c9c1f1db29b714de6f2bafb75e/parts/tail.png",
+          "sha256": "078bcbd56ff14a99d69f07cf8178004c994c01c9c1f1db29b714de6f2bafb75e"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_argentis_02/rig/5ff2481115b152c358f180098920a65a31ce27ef319ac5d03c906fb4d8ac14c0/parts/body.png",
+          "sha256": "5ff2481115b152c358f180098920a65a31ce27ef319ac5d03c906fb4d8ac14c0"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_argentis_02/rig/30363db278a18d6305a88ff2aea369946759fe63d0f99bff142472d79186de50/parts/head.png",
+          "sha256": "30363db278a18d6305a88ff2aea369946759fe63d0f99bff142472d79186de50"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_argentis_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_argentis_02/rig/0daf4348e73255a59225a42bd30204662f9cc445ecd082c2ac8a15fded8b579d/parts/front_fx.png",
+          "sha256": "0daf4348e73255a59225a42bd30204662f9cc445ecd082c2ac8a15fded8b579d"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_argentis_02_refract_core"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_argentis_02_refract_core",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#38D9FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_argentis_02_refract_core",
+      "name": "Lõi Quang Khúc Xạ",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/metal_argentis_02/card_art_raw.png",
+        "sha256": "7706762927789a86d646845b08a8cff6c46e33231b003b1c347114ef80f1404d",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Prismclaw: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_argentis_02_refract_core",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_metal_argentis_02_refract_core",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_argentis_02_refract_core",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-327c614a",
+    "last_published_r2_prefix": "bundles/pet/metal_argentis_02/v1.0.0-327c614a/",
+    "last_published_at": "2026-12-17T09:12:26.791Z"
+  }
+}

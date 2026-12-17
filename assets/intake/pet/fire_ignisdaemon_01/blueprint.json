@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_ignisdaemon_01",
+    "name": "Impkid",
+    "element": "fire",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_1",
+      "material": "shadow_cloth",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Tiểu quỷ tí hon thân xanh tím, gương mặt trắng nghiêng với mắt đỏ, hai sừng đỏ, vệt vàng trên trán và chiếc đuôi gấp khúc vàng xanh chóp mũi tên đỏ. Giữ nét bướng bỉnh, dáng lơ lửng, hai tay sau lưng. Vẽ lại sắc nét đúng"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Impkid từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_ignisdaemon_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1150,
+      "atk": 60,
+      "def": 34,
+      "speed": 105,
+      "max_shield": 390,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_ignisdaemon_01/concept_raw.png",
+      "sha256": "00d40eabbd970ce9f7b42c2bd08ab8c069c0e68434a0a669001274532bf21cff",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_ignisdaemon_01/core_body_raw.png",
+      "sha256": "c8a86e26d49c87b20b9f2504660697d61f0927c81eea66e43298fadf8c26ff2c",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_ignisdaemon_01/rig/e4fb8634a9e398ea01ba774ecc6e85857e2d8c3ef24effa572772b71026cf1f6/pet-rig.json",
+        "sha256": "e4fb8634a9e398ea01ba774ecc6e85857e2d8c3ef24effa572772b71026cf1f6"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_ignisdaemon_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_ignisdaemon_01/rig/2a6681a78bef503628799f4f9cf24f6a1091d92587c61a0dcda970cb5602587a/parts/tail.png",
+          "sha256": "2a6681a78bef503628799f4f9cf24f6a1091d92587c61a0dcda970cb5602587a"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_ignisdaemon_01/rig/84ffc23f33cb531a8d76276f4ef0e3de6e6c0227622463831e76bb7a61a05f59/parts/body.png",
+          "sha256": "84ffc23f33cb531a8d76276f4ef0e3de6e6c0227622463831e76bb7a61a05f59"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_ignisdaemon_01/rig/7ee3a3bc694b5152a70fb42203976e29d455d19ad8ee7f6234969ad4d7b5119f/parts/head.png",
+          "sha256": "7ee3a3bc694b5152a70fb42203976e29d455d19ad8ee7f6234969ad4d7b5119f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_ignisdaemon_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_ignisdaemon_01/rig/86a8d92536fe35ef53c020cf6714117288de7e8fe0f209ef13018393b03d420d/parts/front_fx.png",
+          "sha256": "86a8d92536fe35ef53c020cf6714117288de7e8fe0f209ef13018393b03d420d"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_fire_ignisdaemon_01_cinder_hex"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_ignisdaemon_01_cinder_hex",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFB36B",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "ignisdaemon_rage_01",
+      "name": "Xích Sừng Bạo Viêm · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/fire_ignisdaemon_01/card_art_raw.png",
+        "sha256": "110defba06cc51cba993b48f785454281d244f12cf229c440f73485d78e0dc97",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_fire_ignisdaemon_01_cinder_hex",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_ignisdaemon_01_cinder_hex",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-61ac12ae",
+    "last_published_r2_prefix": "bundles/pet/fire_ignisdaemon_01/v1.0.0-61ac12ae/",
+    "last_published_at": "2026-12-17T09:05:46.425Z"
+  }
+}

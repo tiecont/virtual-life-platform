@@ -1,0 +1,193 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_albatide_03",
+    "name": "Albatide",
+    "element": "water",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_3",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "fierce_agile",
+      "has_wings": true,
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Thân dài khỏe đang nghiêng cánh tăng tốc. Mào cam ngả ra sau, mặt nạ xanh sắc, bộ cánh cam dài mở thành nhiều tầng lông có ngọc lam sắc cạnh. Chân co tự nhiên, c"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Albatide từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1730,
+      "atk": 86,
+      "def": 52,
+      "speed": 119,
+      "max_shield": 570,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_albatide_03/concept_raw.jpg",
+      "sha256": "cff0eb5a3baeb03d1f27a344a40e7da4915540df98b6c2efc19d1a585424750d",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_albatide_03/core_body_raw.png",
+      "sha256": "37ae5f30392dfc02095804979658064474d250e329b1ac35d0f049db8dc5c139",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_albatide_03/rig/a1b442d96ac4844c85caca70974d2ec6880425306224ef4c1aee2893f9f00f54/pet-rig.json",
+        "sha256": "a1b442d96ac4844c85caca70974d2ec6880425306224ef4c1aee2893f9f00f54"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_albatide_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_albatide_03/rig/e71bcadebe234a5fb146c866f3971932ab01fcf88629e58bb4d6af461a4c876d/parts/tail.png",
+          "sha256": "e71bcadebe234a5fb146c866f3971932ab01fcf88629e58bb4d6af461a4c876d"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_albatide_03/rig/72dd0bfa4a6796d45c9a1a296555ecfff3d20574e775bca82cba5fe6397e33f8/parts/body.png",
+          "sha256": "72dd0bfa4a6796d45c9a1a296555ecfff3d20574e775bca82cba5fe6397e33f8"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_albatide_03/rig/be2f0f15f2de4080bef4ede0ffb414f4c240388eb61257fc901f017d45b9823f/parts/head.png",
+          "sha256": "be2f0f15f2de4080bef4ede0ffb414f4c240388eb61257fc901f017d45b9823f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_albatide_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_albatide_03/rig/1de871b9c3cb85ee93acb17a1a7a77b3ec73d7b176463f12cb037fb42d93391f/parts/front_fx.png",
+          "sha256": "1de871b9c3cb85ee93acb17a1a7a77b3ec73d7b176463f12cb037fb42d93391f"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/water_albatide_03/rig/8f319b8bc1d1373e1be11250ffdd7fad8dd9e20ee3910ade848999f9acfb987c/parts/wing_l.png",
+          "sha256": "8f319b8bc1d1373e1be11250ffdd7fad8dd9e20ee3910ade848999f9acfb987c"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/water_albatide_03/rig/2158d103091633528a41a9fba4a76b701484fe4ec5d00401acd16224ee2043db/parts/wing_r.png",
+          "sha256": "2158d103091633528a41a9fba4a76b701484fe4ec5d00401acd16224ee2043db"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_water_albatide_03_typhoon_wing"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_albatide_03_typhoon_wing",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF9F4A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "water_albatide_03_typhoon_wing",
+      "name": "Hải Vương Bão Táp",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/water_albatide_03/card_art_raw.png",
+        "sha256": "d39275e473929ba2032a0c7a8b1e127545381b62f07e65de8cd354da7648a0e4",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Albatide: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_water_albatide_03_typhoon_wing",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_albatide_03_typhoon_wing",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-64d81b79",
+    "last_published_r2_prefix": "bundles/pet/water_albatide_03/v1.0.0-64d81b79/",
+    "last_published_at": "2026-12-17T09:06:49.484Z"
+  }
+}

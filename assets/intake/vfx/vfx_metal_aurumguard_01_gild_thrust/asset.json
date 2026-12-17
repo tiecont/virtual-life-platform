@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Spearkid — Hoàng Kim Đột Phá VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "blade_shift",
+    "board_style": "royal_spear",
+    "primary_color": "#FBBF24",
+    "secondary_color": "#F8FAFC",
+    "backdrop_tint": "#1E170A",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_01_gild_thrust/primary.png",
+      "sha256": "4cbe4e47587c7ca8734de49a080f5f000e5ccfc9b9f178ec34c5542bd7c1948e",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_01_gild_thrust/impact.png",
+      "sha256": "7a803b7b3baae2f0a4136b10da910280d1521638ad058831755dcf7a307fd234",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_aurumguard_01_gild_thrust/board_rune.png",
+      "sha256": "7a4846a81f5990b3b26a9341cda895c5dc55a976f9019d3f63f3e331a184985c",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-53967952",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_aurumguard_01_gild_thrust/v1.0.0-53967952/",
+    "last_published_at": "2026-12-17T09:04:13.858Z"
+  }
+}

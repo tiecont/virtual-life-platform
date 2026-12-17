@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_monocrown_01/concept_raw.jpg",
+    "sha256": "ebb78a81bd9f8a01eebd4b2fe04384cdcb5004e551d3eab80dc6785a86d54219",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_monocrown_01/core_body_raw.png",
+    "sha256": "ea9e3c80f9d6d1ae7ccdb2a53e7bc728660aab32a42255abe3598789028337bc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_monocrown_01/card_art_raw.png",
+    "sha256": "b3910300fd288190b3194f514e18a555f500f11018c18aeeddfc31b48c4ab2f8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

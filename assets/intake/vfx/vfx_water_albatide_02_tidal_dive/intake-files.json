@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_albatide_02_tidal_dive/primary.png",
+    "sha256": "fbc2220b70312c3a284239a12f191f9485251563b546f53ddab89f4a925a01f2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_albatide_02_tidal_dive/impact.png",
+    "sha256": "f4a3212ed7b27ff998a05a4c57e4f2af27463a83d5863f65c9fd737f1e326611",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_albatide_02_tidal_dive/board_rune.png",
+    "sha256": "bee18052ca10ff87edff81e12f9356a54dcd7a9bc88d1c6c18958ea8eb1e87cc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

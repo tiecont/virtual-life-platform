@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_monocrown_02",
+    "name": "Ribbonyx",
+    "element": "earth",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_2",
+      "material": "shadow_cloth",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Minh họa mới tinh linh đáng yêu Dạng 2, lơ lửng như mẫu. Đôi tai trắng cực dài chóp nơ tím đen, mắt ruby long lanh và váy xếp ren. Giữ bạn ma nhỏ màu cam. Xóa sạch mảnh giao diện và nét bầu dục thừa bên dưới bạn ma, khôn"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Ribbonyx từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_monocrown_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1444,
+      "atk": 74,
+      "def": 44,
+      "speed": 115,
+      "max_shield": 484,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_monocrown_02/concept_raw.jpg",
+      "sha256": "8ffb7d290fba5272b564dec1a525f2d3f6e7e1a9c5357318bc3d849961edc9c2",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_monocrown_02/core_body_raw.png",
+      "sha256": "70d4bca64fd339087605f44f27a2a86240ea399cffebe4b442114dad5a653521",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_monocrown_02/rig/34b5b3627d8887c0345073907565f389e3c6315d77cf85357eab34ba7a387780/pet-rig.json",
+        "sha256": "34b5b3627d8887c0345073907565f389e3c6315d77cf85357eab34ba7a387780"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_monocrown_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_monocrown_02/rig/c0072d8375b647a05254f460a46af29bf2af2b943bf033c0196330dfa31b6360/parts/tail.png",
+          "sha256": "c0072d8375b647a05254f460a46af29bf2af2b943bf033c0196330dfa31b6360"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_monocrown_02/rig/ea1fe6de6220dc7920d65e6f043377670a8b0147479c8388b8f4bf99ae965add/parts/body.png",
+          "sha256": "ea1fe6de6220dc7920d65e6f043377670a8b0147479c8388b8f4bf99ae965add"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_monocrown_02/rig/72ce4b662d5a86013177482c96c113120fc76504d3a1d219c720855f62a3f244/parts/head.png",
+          "sha256": "72ce4b662d5a86013177482c96c113120fc76504d3a1d219c720855f62a3f244"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_monocrown_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_monocrown_02/rig/58535cb431f1d153c713fb85ab1e1c7c1e260db4f1f40c71a1e8c3908af67d28/parts/front_fx.png",
+          "sha256": "58535cb431f1d153c713fb85ab1e1c7c1e260db4f1f40c71a1e8c3908af67d28"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_earth_monocrown_02_crimson_gaze"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_monocrown_02_crimson_gaze",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#E2E8F0",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "earth_monocrown_02_crimson_gaze",
+      "name": "Ám Thạch Dải Ruy Băng",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/earth_monocrown_02/card_art_raw.png",
+        "sha256": "9854451472525c3fd7517a26a0e436e09593072c5d1fca7106c3a7b66bfbb133",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Ribbonyx: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_earth_monocrown_02_crimson_gaze",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_monocrown_02_crimson_gaze",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-3787ed2f",
+    "last_published_r2_prefix": "bundles/pet/earth_monocrown_02/v1.0.0-3787ed2f/",
+    "last_published_at": "2026-12-17T09:09:42.915Z"
+  }
+}

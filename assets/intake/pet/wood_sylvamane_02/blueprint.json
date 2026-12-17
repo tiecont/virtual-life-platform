@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_sylvamane_02",
+    "name": "Fernpaw",
+    "element": "wood",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_2",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Vẽ sprite chiến đấu anime 2D thời game Flash Pokiwar. Ưu tiên hình bóng và nét bút. Viền ngoài đậm theo màu địa phương, nét trong thanh gọn vuốt nhọn. Mỗi vùng màu lớn dùng màu nền và một mảng bóng cel cắt cạnh dứt khoát"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Fernpaw từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_sylvamane_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1505,
+      "atk": 74,
+      "def": 47,
+      "speed": 106,
+      "max_shield": 512,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylvamane_02/concept_raw.jpg",
+      "sha256": "324bf78b15c4c0979a1ae9a183bcca57754040516fd1e9c940a30cbc0a65a7e4",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylvamane_02/core_body_raw.png",
+      "sha256": "9a29dd62c67cbf312bd309dbaf653ae8f4061b9b70d310b3252270a45bafee08",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylvamane_02/rig/c71f4146cdb60038726be97ab5a646dba040cba6236d8ad6e25016ec6f1b7aa5/pet-rig.json",
+        "sha256": "c71f4146cdb60038726be97ab5a646dba040cba6236d8ad6e25016ec6f1b7aa5"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylvamane_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylvamane_02/rig/9f02eca144f8c2e8e25ed5afd853b66aa3063315d26c1e0bb7cecea9d605411b/parts/tail.png",
+          "sha256": "9f02eca144f8c2e8e25ed5afd853b66aa3063315d26c1e0bb7cecea9d605411b"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylvamane_02/rig/381edc92fab52452a3a99d54edc037b3da392fe12967fb476d2d6db9dbdcb214/parts/body.png",
+          "sha256": "381edc92fab52452a3a99d54edc037b3da392fe12967fb476d2d6db9dbdcb214"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylvamane_02/rig/90c0d4418ebacf21139fd459162c0a995c30a83623ccbaed24e2ee5e3b49d476/parts/head.png",
+          "sha256": "90c0d4418ebacf21139fd459162c0a995c30a83623ccbaed24e2ee5e3b49d476"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylvamane_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylvamane_02/rig/2ed48aa79ef1fe9a19501d4d8581cc1180356570e1e39102a300004fb263f047/parts/front_fx.png",
+          "sha256": "2ed48aa79ef1fe9a19501d4d8581cc1180356570e1e39102a300004fb263f047"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_sylvamane_02_fern_strike"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_sylvamane_02_fern_strike",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#BEF264",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "wood_sylvamane_02_fern_strike",
+      "name": "Bờm Lá Cuồng Phong",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylvamane_02/card_art_raw.png",
+        "sha256": "051a8b983ec6efbe8a093120c798872065c537e480595b7d4fc77b07dd0c1dbd",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Fernpaw: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_sylvamane_02_fern_strike",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_wood_sylvamane_02_fern_strike",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylvamane_02_fern_strike",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-c3066536",
+    "last_published_r2_prefix": "bundles/pet/wood_sylvamane_02/v1.0.0-c3066536/",
+    "last_published_at": "2026-12-17T09:12:38.577Z"
+  }
+}

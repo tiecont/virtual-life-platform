@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Iridescorn — Thiên Hồng Hải Lân VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "frost_nova",
+    "board_style": "prism_silk",
+    "primary_color": "#67E8F9",
+    "secondary_color": "#F9A8D4",
+    "backdrop_tint": "#0E172A",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 5,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 305,
+    "impact_spin": 1.02,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_iridescorn_03_iridescent_sky/primary.png",
+      "sha256": "6c8e4ca9eb0151f7ffaaac41a02677bb7b9ad1372ed32005036bf2df70cfd8a8",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_iridescorn_03_iridescent_sky/impact.png",
+      "sha256": "e045a848d67d948c56b9c8314ab2117ba4e94458409f342d86ef7816d2f28568",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_iridescorn_03_iridescent_sky/board_rune.png",
+      "sha256": "8f9a29f158031d60efcf1d70c2017eb95e88c8febfff4ef6baf245c2c9061f96",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-428f0a33",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_iridescorn_03_iridescent_sky/v1.0.0-428f0a33/",
+    "last_published_at": "2026-12-17T09:05:12.160Z"
+  }
+}

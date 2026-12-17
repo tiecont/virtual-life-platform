@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_fire_solarcrescent_02_lunar_flame/primary.png",
+    "sha256": "273bc34bf66f8a77ef35c98b5e13e818dfe887ccb243624f3faf0d9b5ef67dfd",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_fire_solarcrescent_02_lunar_flame/impact.png",
+    "sha256": "9fe1fb29fefa481cf2b1a1e60dcf65f60757b7465c5085099f31af488af02046",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_fire_solarcrescent_02_lunar_flame/board_rune.png",
+    "sha256": "c87adaabcff7aa3f7a35e479a1e8c213988c274a63fdd58153250d6b5d0823ec",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

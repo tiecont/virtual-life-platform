@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Vexlet — Lam Quang Bộc Phát VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "blade_shift",
+    "board_style": "nova_crest",
+    "primary_color": "#57D1FF",
+    "secondary_color": "#FF5E6C",
+    "backdrop_tint": "#0E1729",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_novastriker_01_star_dash/primary.png",
+      "sha256": "ac944733aa2887fe1d3f1865feeb4c371274251c019f5b3fdf68484b3ef82de9",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_novastriker_01_star_dash/impact.png",
+      "sha256": "d83422913ad6cccaf01f546985b8d421197edb72c8148836e7827cb52a6ab077",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_novastriker_01_star_dash/board_rune.png",
+      "sha256": "8a48b20ed5515bba8c41e001f14b25e6ae97bff3f9dd45597c3aebe280770c9a",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-eece8b23",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_novastriker_01_star_dash/v1.0.0-eece8b23/",
+    "last_published_at": "2026-12-17T09:03:06.054Z"
+  }
+}

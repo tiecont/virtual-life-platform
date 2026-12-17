@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_sylvanox_03",
+    "name": "Sylvanox",
+    "element": "wood",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_3",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Thú bốn chân trắng xanh đang bật mạnh, sừng vàng hình nón dài, ba lớp vây lá xanh trên má và vai ôm sát th"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Sylvanox từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1816,
+      "atk": 89,
+      "def": 55,
+      "speed": 112,
+      "max_shield": 605,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_sylvanox_03/concept_raw.png",
+      "sha256": "a529b8aa879a898da6d66fdf7d47d5ee360f7c18e41539d0d08e8363dd3a101d",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_sylvanox_03/core_body_raw.png",
+      "sha256": "be8c6fe9f21e189a53197402a4996d9cd5842dc92ade86b5e5b98c62ea84a0f8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_sylvanox_03/rig/3a260786221d495f7de1b21968c71f0af0f1bbdb8054e5fef0d14ae134a7913f/pet-rig.json",
+        "sha256": "3a260786221d495f7de1b21968c71f0af0f1bbdb8054e5fef0d14ae134a7913f"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_sylvanox_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_sylvanox_03/rig/dfbf97da813afb9b1ea7eeb97b2bc5483ae002f2e8467ab7e8b74f4c9e5ecdef/parts/tail.png",
+          "sha256": "dfbf97da813afb9b1ea7eeb97b2bc5483ae002f2e8467ab7e8b74f4c9e5ecdef"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_sylvanox_03/rig/44e049291a5a439650601e5e6ea082c2a61e5e2857b6c0e651e4e27795e8d37f/parts/body.png",
+          "sha256": "44e049291a5a439650601e5e6ea082c2a61e5e2857b6c0e651e4e27795e8d37f"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_sylvanox_03/rig/eacaaa0369143bb9231ea358b39b56134bdf4510a16e6d0261f69e8a2edf5d7b/parts/head.png",
+          "sha256": "eacaaa0369143bb9231ea358b39b56134bdf4510a16e6d0261f69e8a2edf5d7b"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_sylvanox_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_sylvanox_03/rig/cf9c6e4de8acb75f50413cdb4c1fae130715ef1495f244c5cb4accc181c45206/parts/front_fx.png",
+          "sha256": "cf9c6e4de8acb75f50413cdb4c1fae130715ef1495f244c5cb4accc181c45206"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_sylvanox_03_verdant_antler"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_sylvanox_03_verdant_antler",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFF199",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "wood_sylvanox_03_verdant_antler",
+      "name": "Thần Lộc Sâm Lâm",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/wood_sylvanox_03/card_art_raw.png",
+        "sha256": "863ccae0c7bddeb024897c9431b896d78848c6c38f2bb15bd8053d23ee12b74f",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Sylvanox: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_sylvanox_03_verdant_antler",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_wood_sylvanox_03_verdant_antler",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_sylvanox_03_verdant_antler",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-94d9e9db",
+    "last_published_r2_prefix": "bundles/pet/wood_sylvanox_03/v1.0.0-94d9e9db/",
+    "last_published_at": "2026-12-17T09:06:23.481Z"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_01_snow_smash/primary.png",
+    "sha256": "c12d1eea8802bda01a45b36b386e41c987c13aea88bb4015a0de0b244f1f20f5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_01_snow_smash/impact.png",
+    "sha256": "155edc1d3f2ebb5d911d1cfa88213e7f55e478336868ab30c807cf20e1e1f739",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_01_snow_smash/board_rune.png",
+    "sha256": "dde3a65676a60aa5750b3a209d64856034cddef8eb05f4f1b3e39c3c14182a98",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

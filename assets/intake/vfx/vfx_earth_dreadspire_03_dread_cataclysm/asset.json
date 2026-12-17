@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Dreadspire — Thâm Uyên Địa Liệt VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "armored_metal",
+    "delivery": "geode_cataclysm",
+    "board_style": "cobalt_spire",
+    "primary_color": "#4F8CFF",
+    "secondary_color": "#93C5FD",
+    "backdrop_tint": "#091229",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 8,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 329,
+    "impact_spin": 1.18,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_03_dread_cataclysm/primary.png",
+      "sha256": "93e726b742e0a236cea595fffca137ce9c4874f08647cf316392cdab1072aff4",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_03_dread_cataclysm/impact.png",
+      "sha256": "a98c6b8b9769b0cdb352535351131927549dae7cc940af28bf4fd403802f3e91",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_03_dread_cataclysm/board_rune.png",
+      "sha256": "ddffef42716b1837b6ce1a442ebd7d95e0a1c63d7f7190b4423c30f55204d77e",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-0720ad6c",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_dreadspire_03_dread_cataclysm/v1.0.0-0720ad6c/",
+    "last_published_at": "2026-12-17T09:03:40.021Z"
+  }
+}

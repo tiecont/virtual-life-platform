@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Gildcub — Lăng Kính Hàn Bờm VFX",
+  "metadata": {
+    "element": "water",
+    "material": "crystal",
+    "delivery": "frost_paw",
+    "board_style": "boreal_gold",
+    "primary_color": "#38BDF8",
+    "secondary_color": "#FDE047",
+    "backdrop_tint": "#0A1626",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_borealrex_01_frost_cub/primary.png",
+      "sha256": "3ad56d88638f7f14c8d70d478d26e9d25440de6abd241774de96b8fcb45cad92",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_borealrex_01_frost_cub/impact.png",
+      "sha256": "c74d1c742a03ec97bc14dc62290ce6a06a4f05c09d3908abf39fe0117f15e987",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_borealrex_01_frost_cub/board_rune.png",
+      "sha256": "3b034568567e20557f7ebd36b4bebcbeb270c3ba7a8469ee1437c04f235b8f7d",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-2ebe2f26",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_borealrex_01_frost_cub/v1.0.0-2ebe2f26/",
+    "last_published_at": "2026-12-17T09:05:17.555Z"
+  }
+}

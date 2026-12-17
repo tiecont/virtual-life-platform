@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_selenor_01",
+    "name": "Lunette",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Tinh linh trắng nhỏ mắt ngọc lục, mặt trăng xanh ngọc ôm sừng cam trên trán, hai tai lớn màu vàng, ngọc tròn xanh bên tay. Giữ dáng bay, ngọn lửa vàng nhỏ và mọi hoa văn, bỏ vòng phép sàn. Vẽ lại sắc nét đúng Pet trong ả"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Lunette từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_selenor_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1205,
+      "atk": 60,
+      "def": 37,
+      "speed": 103,
+      "max_shield": 420,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_selenor_01/concept_raw.png",
+      "sha256": "42528398dd5c5684571d0944678754ff3da7724298851126f2182e4d6c2c4c00",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_selenor_01/core_body_raw.png",
+      "sha256": "9628a88c0faf953be792c7bf5d638fccd3a00c2c5c82f170c281332d423df14a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_selenor_01/rig/4a5311f82c64e51fcfff10780d6523992fedc4ee76ecb6a203a1ca699556ae3a/pet-rig.json",
+        "sha256": "4a5311f82c64e51fcfff10780d6523992fedc4ee76ecb6a203a1ca699556ae3a"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_selenor_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_selenor_01/rig/c3ab3c33366206f4e696f4804ea85c20e8f4e35d558b4a51e584113ea67dafe0/parts/tail.png",
+          "sha256": "c3ab3c33366206f4e696f4804ea85c20e8f4e35d558b4a51e584113ea67dafe0"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_selenor_01/rig/e9fd9d3fb6e0e2c2f6f30fb81902c66566b39ac40651083a2facae250523bc9a/parts/body.png",
+          "sha256": "e9fd9d3fb6e0e2c2f6f30fb81902c66566b39ac40651083a2facae250523bc9a"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_selenor_01/rig/954e822681ede19bbf2fd39f829ca1d0ac79aa4aaaaa9058e527d42e9b261601/parts/head.png",
+          "sha256": "954e822681ede19bbf2fd39f829ca1d0ac79aa4aaaaa9058e527d42e9b261601"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_selenor_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_selenor_01/rig/75938e629b645bbf4e2bd04a9f214bb205eb4276cf4976551119b16fa41c27e2/parts/front_fx.png",
+          "sha256": "75938e629b645bbf4e2bd04a9f214bb205eb4276cf4976551119b16fa41c27e2"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_selenor_01_lunar_chime"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_selenor_01_lunar_chime",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFE599",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "selenor_rage_01",
+      "name": "Hàn Nguyệt Trảm Ảnh · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_selenor_01/card_art_raw.png",
+        "sha256": "bbc84527a884268e0b7b897c60f4b45397178d0317c7db503942a9eb21281bc4",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_selenor_01_lunar_chime",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_selenor_01_lunar_chime",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-1f332975",
+    "last_published_r2_prefix": "bundles/pet/metal_selenor_01/v1.0.0-1f332975/",
+    "last_published_at": "2026-12-17T09:06:10.757Z"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Moony — Lưu Tinh Hỏa Vũ VFX",
+  "metadata": {
+    "element": "fire",
+    "material": "pure_energy",
+    "delivery": "ember_jab",
+    "board_style": "starlight_moon",
+    "primary_color": "#FF9E44",
+    "secondary_color": "#FFE875",
+    "backdrop_tint": "#241406",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.42,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_fire_astralhare_01_star_hop/primary.png",
+      "sha256": "d42a34115811fcae70b7146bd2abec4592aeb6215ae9ad0a14c80e0b0b39d97c",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_astralhare_01_star_hop/impact.png",
+      "sha256": "e2d90200c3e6d362277b2ff469221c0e471068f8c261505473aad9690d86b79c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_fire_astralhare_01_star_hop/board_rune.png",
+      "sha256": "1a0f29fb64f28ec822779e01e79f89c215370c04b33d0f32007c32ed430fc6eb",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-e3b013d5",
+    "last_published_r2_prefix": "bundles/vfx/vfx_fire_astralhare_01_star_hop/v1.0.0-e3b013d5/",
+    "last_published_at": "2026-12-17T09:03:00.773Z"
+  }
+}

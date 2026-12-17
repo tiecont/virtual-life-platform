@@ -1,0 +1,190 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_tempusarcan_01",
+    "name": "Ticklet",
+    "element": "earth",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_1",
+      "material": "crystal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "gothic_abyss",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "sacred_symmetry",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 1 em bé chibi, đầu to tròn, mắt to long lanh, thân và chi ngắn xíu, đáng yêu, trang bị thu nhỏ. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím không c"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Ticklet từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_tempusarcan_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1185,
+      "atk": 59,
+      "def": 37,
+      "speed": 103,
+      "max_shield": 410,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_tempusarcan_01/concept_raw.jpg",
+      "sha256": "817ed631685ceb26fd90d9ea5d238516c19861554f37a3efb686c4f849351485",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_tempusarcan_01/core_body_raw.png",
+      "sha256": "c5511c691b5b7d3f44c79e56e193d9ef5e8024025e47f1c028f4962a101d9214",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_tempusarcan_01/rig/21d61995ea6b2beb982dd4ce6006a1834a560515dc65a7131cab26798c7414de/pet-rig.json",
+        "sha256": "21d61995ea6b2beb982dd4ce6006a1834a560515dc65a7131cab26798c7414de"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_tempusarcan_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_tempusarcan_01/rig/cdfbec486271ef2fb21fe44c318c660bf22bcb8f96aa13f1b39e2561da073e78/parts/tail.png",
+          "sha256": "cdfbec486271ef2fb21fe44c318c660bf22bcb8f96aa13f1b39e2561da073e78"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_tempusarcan_01/rig/9ccc3577be1d853e33d66e553665282ffd0ece943141a9c2bd2e8dab4b16bff7/parts/body.png",
+          "sha256": "9ccc3577be1d853e33d66e553665282ffd0ece943141a9c2bd2e8dab4b16bff7"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_tempusarcan_01/rig/f59f78d873acfc024b9781ba29da47983263acc1ee56dab0a00ea6ae88490bb5/parts/head.png",
+          "sha256": "f59f78d873acfc024b9781ba29da47983263acc1ee56dab0a00ea6ae88490bb5"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_tempusarcan_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_tempusarcan_01/rig/9a14b578c3726fd89b843de68fa09cc0fccc891169c576af533df91c51c00a6e/parts/front_fx.png",
+          "sha256": "9a14b578c3726fd89b843de68fa09cc0fccc891169c576af533df91c51c00a6e"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_earth_tempusarcan_01_clock_card"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_tempusarcan_01_clock_card",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#A78BFA",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "tempusarcan_rage_01",
+      "name": "Pha Lê Ma Bài · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/earth_tempusarcan_01/card_art_raw.png",
+        "sha256": "c691c6db5d68560ae85dd071ae3435b37607cfd40ccf1f8a632097739e7eecbf",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_earth_tempusarcan_01_clock_card",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_tempusarcan_01_clock_card",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-afc128ce",
+    "last_published_r2_prefix": "bundles/pet/earth_tempusarcan_01/v1.0.0-afc128ce/",
+    "last_published_at": "2026-12-17T09:10:43.418Z"
+  }
+}

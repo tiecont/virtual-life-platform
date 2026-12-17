@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_tempestlynx_02/concept_raw.jpg",
+    "sha256": "a0b50870b2d92bc5b893fbecb8e9bcbaed026a5f147d68f4db5b5ea39aaaf7cd",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_tempestlynx_02/core_body_raw.png",
+    "sha256": "75143ef29c38581e23a77a26407d4d64e0d67c653adf2d878677ba376b19920e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_tempestlynx_02/card_art_raw.png",
+    "sha256": "73d8a14923cc6a1561b1a892b0b3b70b885a580df1129084839105521a2e1c5f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

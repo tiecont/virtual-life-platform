@@ -1,0 +1,202 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_solvalkyr_02",
+    "name": "Astracloak",
+    "element": "metal",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_2",
+      "material": "crystal",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Tạo Dạng 2 trung gian của Pet trong ảnh, lớn hơn dạng non một chút, đã biết chiến đấu. Vẫn đáng yêu, thân và phụ kiện gọn, chưa trưởng thành hoàn toàn. Pet vàng đầu chóp pha lê xanh vàng nổi rõ, mắt lam tinh nghịch, khăn"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Astracloak từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_solvalkyr_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1477,
+      "atk": 75,
+      "def": 45,
+      "speed": 111,
+      "max_shield": 501,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_solvalkyr_02/concept_raw.png",
+      "sha256": "46ea83f5e9a9e136b82c5979d56d105ef8a323f8f49f8341f196bdc590ba634a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_solvalkyr_02/core_body_raw.png",
+      "sha256": "64cc371c76e690fc8d8d564f23ee046cae95a7ae6f488988fedf65d58045ec45",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_solvalkyr_02/rig/f683cb1cbdd0c9abc48f9c72eacf5b25e7bc5f3a0e608e8df3b1de8fa5ad104a/pet-rig.json",
+        "sha256": "f683cb1cbdd0c9abc48f9c72eacf5b25e7bc5f3a0e608e8df3b1de8fa5ad104a"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_solvalkyr_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_solvalkyr_02/rig/ddd7034e7d7d3a69339c4b09891f841ca11c50cf042d3a04e599f9a78b84aa1a/parts/tail.png",
+          "sha256": "ddd7034e7d7d3a69339c4b09891f841ca11c50cf042d3a04e599f9a78b84aa1a"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_solvalkyr_02/rig/ae836675b5e16547b7d39eb5e55e8fca5c75d08aa541eef2a6bbed7aaae91e93/parts/body.png",
+          "sha256": "ae836675b5e16547b7d39eb5e55e8fca5c75d08aa541eef2a6bbed7aaae91e93"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_solvalkyr_02/rig/0ec4d66c265d105d3cb69fe58e41fa813d2c38d33992342e5874baac5eb8a130/parts/head.png",
+          "sha256": "0ec4d66c265d105d3cb69fe58e41fa813d2c38d33992342e5874baac5eb8a130"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_solvalkyr_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_solvalkyr_02/rig/59d76ee3d3555cc1853e99c880a04668ab8dccd92a415f530f0002790e65abc2/parts/front_fx.png",
+          "sha256": "59d76ee3d3555cc1853e99c880a04668ab8dccd92a415f530f0002790e65abc2"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_solvalkyr_02_astral_ring"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_solvalkyr_02_astral_ring",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#6CE5FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_solvalkyr_02_astral_ring",
+      "name": "Thiên La Kim Ấn",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/metal_solvalkyr_02/card_art_raw.png",
+        "sha256": "d388792bedb5b9049ae1fbd0869c01161343aeab3ca3c1bad12282c793d3dfd9",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Astracloak: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_solvalkyr_02_astral_ring",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_metal_solvalkyr_02_astral_ring",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_solvalkyr_02_astral_ring",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-bf44156e",
+    "last_published_r2_prefix": "bundles/pet/metal_solvalkyr_02/v1.0.0-bf44156e/",
+    "last_published_at": "2026-12-17T09:05:59.085Z"
+  }
+}

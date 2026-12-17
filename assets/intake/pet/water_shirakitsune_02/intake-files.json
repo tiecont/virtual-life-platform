@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_shirakitsune_02/concept_raw.jpg",
+    "sha256": "87ae7ab6afc90f69dd5a3c442055938db0f5b7c17c8e69ceb5944524b0b717c4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_shirakitsune_02/core_body_raw.png",
+    "sha256": "45e79ea16208f571d185d430cb2f0064f890906ed32dce0fb9572216dc2a5a6d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_shirakitsune_02/card_art_raw.png",
+    "sha256": "69ebc2a5c2891bca27f37ffd067f17a36bc63e8989882609909cd75bf28238d0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

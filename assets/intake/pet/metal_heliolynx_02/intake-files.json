@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_heliolynx_02/concept_raw.png",
+    "sha256": "228ba036eb252959c156fca7f9db98e67535226a8930fbb8466fd1b81ea234a1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_heliolynx_02/core_body_raw.png",
+    "sha256": "9dac93f15ed561e6513fcf3eb6639c41a8994fe5363e42a309d5ec5e866c6ab0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_heliolynx_02/card_art_raw.png",
+    "sha256": "de3b1ecac21d8d7ad21e9df1f95124805a01b32a20ac5e9c880face708a4c30e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

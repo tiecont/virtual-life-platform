@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_03_supernova_edict/primary.png",
+    "sha256": "f76c58b4117a571538295d0ab97b122832032a5da205c2a70023690aad698a5d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_03_supernova_edict/impact.png",
+    "sha256": "38c46ab9622cd66f46bbcaf356772a94d8798bb6196076300c80100256666748",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_novawarden_03_supernova_edict/board_rune.png",
+    "sha256": "2d4eca09a49d1e79346b15fbd6b6b03871ed804fb8c25695ddc262d4003f775e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

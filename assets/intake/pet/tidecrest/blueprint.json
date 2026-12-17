@@ -76,7 +76,7 @@
     "normal_attack": {
       "trigger": "sword_match",
       "motion": "sword_strike",
-      "impact_vfx": "vfx_water_surge"
+      "impact_vfx": "vfx_water_tidecrest_prism_aegis"
     }
   },
   "audio": {
@@ -117,11 +117,22 @@
       ]
     }
   ],
-  "asset_dependencies": [],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_tidecrest_prism_aegis",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
   "publishing": {
     "asset_type": "pet",
-    "current_bundle_version": "v1.0.0-f720829d",
-    "last_published_r2_prefix": "bundles/pet/tidecrest/v1.0.0-f720829d/",
-    "last_published_at": "2026-12-16T02:06:28.424Z"
+    "current_bundle_version": "v1.1.0-2bee768e",
+    "last_published_r2_prefix": "bundles/pet/tidecrest/v1.1.0-2bee768e/",
+    "last_published_at": "2026-12-17T09:12:51.485Z"
   }
 }

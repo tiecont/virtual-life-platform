@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/fire_ignisera_01/concept_raw.jpg",
+    "sha256": "97b85357eb578d08745d40f989bd0e8dff53b8d4a02e2a9ace2e14b37f16162a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/fire_ignisera_01/core_body_raw.png",
+    "sha256": "6ca1ca10316dc94abd1c0e5da049a200d6144aed756de3e40900e11c596088cb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/fire_ignisera_01/card_art_raw.png",
+    "sha256": "c4f50daa4320f4b4d3b9179e4c109c98395ccb04cdf59e1356055cd99404cf1a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

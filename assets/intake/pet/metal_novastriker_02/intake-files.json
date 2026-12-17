@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_novastriker_02/concept_raw.jpg",
+    "sha256": "378fb9336150c5409cf9aae3965e4d3ca964cf2d1d0ac20c253f353e31c52fb8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_novastriker_02/core_body_raw.png",
+    "sha256": "a8e058bd5db5945fd4ca8dc41010337149b958cb988bc19e48d14071d7f700d9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_novastriker_02/card_art_raw.png",
+    "sha256": "db8c9ecfe22f2f0a53739deff831d0a3c45df0b9ac6065aebfe5c94116a7fcf7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_sovereigna_03",
+    "name": "Sovereigna",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, giáp chạm sóng ánh kim, dải lụa tỏa cung rộng, thế lao tới. Giữ hiệp sĩ hai chân giáp lam bạc viền vàng, tay trái ảnh là mũi thương khổng lồ, dải lụa cong đầu nhọn qua đầu. Chuẩ"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Sovereigna từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1823,
+      "atk": 84,
+      "def": 56,
+      "speed": 110,
+      "max_shield": 607,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_sovereigna_03/concept_raw.jpg",
+      "sha256": "8576287cb4741bff93bb35f14010de842872e3c20c3e85904ac4cda713ffc92f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_sovereigna_03/core_body_raw.png",
+      "sha256": "068a68af7e5560e2464e751b0de91bc20beeaa85ff0c9859a7650490cde3478a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_sovereigna_03/rig/533bbd1e8137db7f07bd30797a9348366c8d2a061f55e646ff87ed666c635687/pet-rig.json",
+        "sha256": "533bbd1e8137db7f07bd30797a9348366c8d2a061f55e646ff87ed666c635687"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_sovereigna_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_sovereigna_03/rig/f0e18dcfbb8dca92d53decc17febd8920ad41f38df359cb892fbe85d42c6b833/parts/tail.png",
+          "sha256": "f0e18dcfbb8dca92d53decc17febd8920ad41f38df359cb892fbe85d42c6b833"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_sovereigna_03/rig/692b11aa90d3376a5ffc3e8c3d5926511d9f94216c823d012aad8595259441d9/parts/body.png",
+          "sha256": "692b11aa90d3376a5ffc3e8c3d5926511d9f94216c823d012aad8595259441d9"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_sovereigna_03/rig/10e631abcc2cc82dda29ad980f3a2494db5c80880ad702711cb1d0bfcff35dc2/parts/head.png",
+          "sha256": "10e631abcc2cc82dda29ad980f3a2494db5c80880ad702711cb1d0bfcff35dc2"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_sovereigna_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_sovereigna_03/rig/56b1079060ccb6cd175e49ad9f44b49f1773b4824953161815dae461bbc614ab/parts/front_fx.png",
+          "sha256": "56b1079060ccb6cd175e49ad9f44b49f1773b4824953161815dae461bbc614ab"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_sovereigna_03_sovereign_arc"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_sovereigna_03_sovereign_arc",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FDE047",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_sovereigna_03_sovereign_arc",
+      "name": "Hoàng Kim Đế Ấn",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_sovereigna_03/card_art_raw.png",
+        "sha256": "b840a66694433f370259d1b32bfb651924d1d79d600c6f4c4c7666bfbdf8bebd",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Sovereigna: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_sovereigna_03_sovereign_arc",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_sovereigna_03_sovereign_arc",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_sovereigna_03_sovereign_arc",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-355cc488",
+    "last_published_r2_prefix": "bundles/pet/metal_sovereigna_03/v1.0.0-355cc488/",
+    "last_published_at": "2026-12-17T09:10:31.245Z"
+  }
+}

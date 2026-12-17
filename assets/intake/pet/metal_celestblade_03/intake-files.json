@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_celestblade_03/concept_raw.jpg",
+    "sha256": "63277b06adcb6af31a49bc1d213a71f2cc6f0165014b321c36ed0be4c9593694",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_celestblade_03/core_body_raw.png",
+    "sha256": "1e80a53697ebeb33724689eb57bac48ee1bd0a710671cfff43922087dc4cd291",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_celestblade_03/card_art_raw.png",
+    "sha256": "6c496384b7589d3b3056cc33e47b0a75250617f0f53b0defdecc21530aca6747",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

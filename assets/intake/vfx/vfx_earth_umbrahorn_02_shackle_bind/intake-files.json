@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_umbrahorn_02_shackle_bind/primary.png",
+    "sha256": "56bd060836bdb8e2ed9297e0b8cbc154f3e931b412191e98e93d63a5ddb9bb8a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_umbrahorn_02_shackle_bind/impact.png",
+    "sha256": "93a711ee2ef24cf1ef77f31e1a3d5d84a447f5dadf300cbed868e843bcd5ff5d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_umbrahorn_02_shackle_bind/board_rune.png",
+    "sha256": "26de657297254179ed4fb61958d6e152898ccf076806ebfcb68e1bc2215cb1da",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

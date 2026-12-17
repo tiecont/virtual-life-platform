@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Astracloak — Thiên La Kim Ấn VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "lance_array",
+    "board_style": "astral_prism",
+    "primary_color": "#FFE066",
+    "secondary_color": "#6CE5FF",
+    "backdrop_tint": "#121829",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 5,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.8,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_02_astral_ring/primary.png",
+      "sha256": "ea978f6c401720e6939fb10a44ade6e277102da947ef59f00996044d173507f7",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_02_astral_ring/impact.png",
+      "sha256": "db6551461a68c065e7647878a7148189c909b7e4e4dc98899df1d9e4b4a3013c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_solvalkyr_02_astral_ring/board_rune.png",
+      "sha256": "3a641256790356c0c942ded8113c2b010f9d13bcb27b72e697ab03dc1ba7917b",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-19b010a1",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_solvalkyr_02_astral_ring/v1.0.0-19b010a1/",
+    "last_published_at": "2026-12-17T09:02:27.605Z"
+  }
+}

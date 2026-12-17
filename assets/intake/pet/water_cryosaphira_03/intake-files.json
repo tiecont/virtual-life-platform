@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_cryosaphira_03/concept_raw.jpg",
+    "sha256": "6f02d46d0c6b5a83ab23aa27e0e2ceef6a921c2550085a13278a5bb4cdbb4828",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_cryosaphira_03/core_body_raw.png",
+    "sha256": "a82ecc87921991024229ec3333c6e9e867141bb0c308eab55297bd773bf15a46",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_cryosaphira_03/card_art_raw.png",
+    "sha256": "5e1276da65e69416dc041d7f544a41f6de06a85028444c7cb8fb2f0cc2168145",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

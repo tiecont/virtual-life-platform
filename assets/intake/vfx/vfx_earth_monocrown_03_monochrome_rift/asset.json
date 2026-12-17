@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Monocrown — Vô Sắc Đoạn Hồn VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "shadow_cloth",
+    "delivery": "obsidian_cataclysm",
+    "board_style": "noir_crest",
+    "primary_color": "#F43F5E",
+    "secondary_color": "#E2E8F0",
+    "backdrop_tint": "#140A12",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 7,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 321,
+    "impact_spin": 1.06,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_monocrown_03_monochrome_rift/primary.png",
+      "sha256": "597388715b8a6fe5e7a0eb624ab50763bd1fb9eba2691cb468e32fa03d5e31a5",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_monocrown_03_monochrome_rift/impact.png",
+      "sha256": "b39fac88bf123eba59e6eb1c4b5422f11a730a91975e4e708a8b58da86eb5b0c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_monocrown_03_monochrome_rift/board_rune.png",
+      "sha256": "e18126020bbda013c0764fb9757b2be03d4e0f39e5eaa2192c2f3df0da9a327d",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-593ec03f",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_monocrown_03_monochrome_rift/v1.0.0-593ec03f/",
+    "last_published_at": "2026-12-17T09:04:12.909Z"
+  }
+}

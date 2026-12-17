@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_sovereigna_02_silk_aegis/primary.png",
+    "sha256": "231b3ca5830c7430117570bf6ae62024cd404d0bebd9065b5cc21a3c72c4b915",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_sovereigna_02_silk_aegis/impact.png",
+    "sha256": "be704bd97e9947eca32f90e8dab5c8346363d43fa84923d8bde5ae6ed724b057",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_sovereigna_02_silk_aegis/board_rune.png",
+    "sha256": "fbb3d718cd3aedb13b9b2bb38aeb4829bd08698cff5d5e3f6432a7d5d6dd3dbc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

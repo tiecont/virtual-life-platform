@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_celestblade_01",
+    "name": "Silvia",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Thiết kế mốc tiến hóa non siêu chibi đáng yêu. Biến nữ hộ vệ tóc bạc trong ảnh thành linh vật Pokiwar nhỏ xíu lơ lửng tinh nghịch, cao tổng cộng 1.55 đầu, đầu tròn chiếm gần hai phần ba chiều cao, hai má bầu, đôi mắt hổ "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Silvia từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_celestblade_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1185,
+      "atk": 62,
+      "def": 35,
+      "speed": 104,
+      "max_shield": 405,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_celestblade_01/concept_raw.jpg",
+      "sha256": "fcf2ec2a7551fce1acb919a44bef891ff9c370932ead404d23604d2c11a6ee54",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_celestblade_01/core_body_raw.png",
+      "sha256": "fcb76836a6b70501e9e865af4b4c0ca52f3e88b42bdf7d334280fb746943dcc5",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_celestblade_01/rig/fab13eab1afce90a0f1a8dc82c7672f37bae0663ff6eac5b69757601811c1f09/pet-rig.json",
+        "sha256": "fab13eab1afce90a0f1a8dc82c7672f37bae0663ff6eac5b69757601811c1f09"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_celestblade_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_celestblade_01/rig/ed5b9c086501ecd980c84859a3f866022f83d600be825beb49bfb70060789383/parts/tail.png",
+          "sha256": "ed5b9c086501ecd980c84859a3f866022f83d600be825beb49bfb70060789383"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_celestblade_01/rig/5bb4ca19d03058d644d21bafcc1b8e4cf60cf6d5251b80d46989c1e429a04efd/parts/body.png",
+          "sha256": "5bb4ca19d03058d644d21bafcc1b8e4cf60cf6d5251b80d46989c1e429a04efd"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_celestblade_01/rig/c03e65dddcd32310beb4858038d9b18ba6b9ccad2ab5a9315a5f7e59171910d9/parts/head.png",
+          "sha256": "c03e65dddcd32310beb4858038d9b18ba6b9ccad2ab5a9315a5f7e59171910d9"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_celestblade_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_celestblade_01/rig/50ba203f79f745bb00eeeacba89e63a6d1aa40b9b3e11fee5b84f22e31dbbd32/parts/front_fx.png",
+          "sha256": "50ba203f79f745bb00eeeacba89e63a6d1aa40b9b3e11fee5b84f22e31dbbd32"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_celestblade_01_silver_glint"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_celestblade_01_silver_glint",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFD970",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "celestblade_rage_01",
+      "name": "Ngân Kiếm Trừ Tà · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_celestblade_01/card_art_raw.png",
+        "sha256": "2abfa0c2952553675cd38eea2331e529585b58d2c5fe4ed544fe7f5ff0b2d162",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_celestblade_01_silver_glint",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_celestblade_01_silver_glint",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-52ab8970",
+    "last_published_r2_prefix": "bundles/pet/metal_celestblade_01/v1.0.0-52ab8970/",
+    "last_published_at": "2026-12-17T09:08:02.979Z"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_shirakitsune_02",
+    "name": "Yukigitsune",
+    "element": "water",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_2",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Đây là ảnh nhỏ và trưởng thành của cùng một Pet. Cho Pet này ở Dạng 2 trung gian biết chiến đấu, chân thon đang lớn, nửa ngẩng đầu, ngực bắt đầu có viền vàng, đuôi xòe vừa phải. Giữ cáo tuyết trắng bốn chân, đuôi xòe chu"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Yukigitsune từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_shirakitsune_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1455,
+      "atk": 74,
+      "def": 44,
+      "speed": 115,
+      "max_shield": 490,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_shirakitsune_02/concept_raw.jpg",
+      "sha256": "87ae7ab6afc90f69dd5a3c442055938db0f5b7c17c8e69ceb5944524b0b717c4",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_shirakitsune_02/core_body_raw.png",
+      "sha256": "45e79ea16208f571d185d430cb2f0064f890906ed32dce0fb9572216dc2a5a6d",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_shirakitsune_02/rig/664958da4b0c6bdb3e6afcfc1d0418c080bf13612cd52011a2d1cc0f60890623/pet-rig.json",
+        "sha256": "664958da4b0c6bdb3e6afcfc1d0418c080bf13612cd52011a2d1cc0f60890623"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_shirakitsune_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_shirakitsune_02/rig/0a79baf05887fd1c78664b8a02d2a0f296a8b7fc5efeba21c7a1a9bf8d7799ed/parts/tail.png",
+          "sha256": "0a79baf05887fd1c78664b8a02d2a0f296a8b7fc5efeba21c7a1a9bf8d7799ed"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_shirakitsune_02/rig/583858e0c08bb01f7b95fdd9d60f5940a49dd2e908110051c0d4c62316bece99/parts/body.png",
+          "sha256": "583858e0c08bb01f7b95fdd9d60f5940a49dd2e908110051c0d4c62316bece99"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_shirakitsune_02/rig/1208b0c28da856924afc7da3069bf357b7ce62cf4d00aeddb7abb1c39d4d30a9/parts/head.png",
+          "sha256": "1208b0c28da856924afc7da3069bf357b7ce62cf4d00aeddb7abb1c39d4d30a9"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_shirakitsune_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_shirakitsune_02/rig/bf75d2e402ed82ee2a7471cc4f45d9837cdab946c019fe1678e3f5401aad4e05/parts/front_fx.png",
+          "sha256": "bf75d2e402ed82ee2a7471cc4f45d9837cdab946c019fe1678e3f5401aad4e05"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_shirakitsune_02_fox_blizzard"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_shirakitsune_02_fox_blizzard",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFFFFF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "water_shirakitsune_02_fox_blizzard",
+      "name": "Tuyết Hồ Băng Huyễn",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/water_shirakitsune_02/card_art_raw.png",
+        "sha256": "69ebc2a5c2891bca27f37ffd067f17a36bc63e8989882609909cd75bf28238d0",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Yukigitsune: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_shirakitsune_02_fox_blizzard",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_shirakitsune_02_fox_blizzard",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b67773a7",
+    "last_published_r2_prefix": "bundles/pet/water_shirakitsune_02/v1.0.0-b67773a7/",
+    "last_published_at": "2026-12-17T09:11:28.953Z"
+  }
+}

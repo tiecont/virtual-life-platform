@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Tempusarcan — Đại Ảo Thuật Thời Không VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "crystal",
+    "delivery": "abyssal_web",
+    "board_style": "chrono_deck",
+    "primary_color": "#F59E0B",
+    "secondary_color": "#A78BFA",
+    "backdrop_tint": "#181124",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 6,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 313,
+    "impact_spin": 1.14,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_tempusarcan_03_chrono_grand/primary.png",
+      "sha256": "d2297338ac1d7770fc04d8898d80db42949efb8f93ffa47f53ccdbf6d39c8306",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_tempusarcan_03_chrono_grand/impact.png",
+      "sha256": "2d13336a5b74392920894873a5ac979fe15017cd86c87296a5ed861ab476c73c",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_tempusarcan_03_chrono_grand/board_rune.png",
+      "sha256": "d806601e317c1626edac571547a5cd62a85f35041915641564d593c4c4acfed6",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-b8a0f41d",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_tempusarcan_03_chrono_grand/v1.0.0-b8a0f41d/",
+    "last_published_at": "2026-12-17T09:04:41.877Z"
+  }
+}

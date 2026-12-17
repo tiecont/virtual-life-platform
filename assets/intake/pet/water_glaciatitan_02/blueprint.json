@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_glaciatitan_02",
+    "name": "Frostbrute",
+    "element": "water",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_2",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cho Pet này ở Dạng 2, vóc dáng trung gian, biết chiến đấu. Giữ quái thú lông xanh băng chạy chống hai tay lớn, sừng vàng, vòng đầu lâu và kỵ sĩ râu cam nhỏ trên lưng. Mắt tự tin, bờm xanh xù, kỵ sĩ râu cam dẫn xích, thân"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Frostbrute từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_glaciatitan_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1500,
+      "atk": 71,
+      "def": 48,
+      "speed": 104,
+      "max_shield": 515,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_glaciatitan_02/concept_raw.jpg",
+      "sha256": "2442c3397def96435cd12587437e05e70ab0ddde8491c64e0a56a4b4a2ab09e3",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_glaciatitan_02/core_body_raw.png",
+      "sha256": "7a9625d2e18001a220c22de6fa3afe5fa3fb591038d769d5d7c7b5aa36e501db",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_glaciatitan_02/rig/0131f0252516c225c24f61208746b47102460212cd1f4cc36c948a65c275876d/pet-rig.json",
+        "sha256": "0131f0252516c225c24f61208746b47102460212cd1f4cc36c948a65c275876d"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_glaciatitan_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_glaciatitan_02/rig/5c148ab641a77d470f33a7f89d4d34ed5e06ceddeed4cb6c557736a0b76e5153/parts/tail.png",
+          "sha256": "5c148ab641a77d470f33a7f89d4d34ed5e06ceddeed4cb6c557736a0b76e5153"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_glaciatitan_02/rig/331d1b646a133134124a9483a558f95658b02e54ea9b3b061c05ea1e0ca0a58d/parts/body.png",
+          "sha256": "331d1b646a133134124a9483a558f95658b02e54ea9b3b061c05ea1e0ca0a58d"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_glaciatitan_02/rig/38dc6559145e2441bb074eac6e419755b1800cd411cc6639080a850d3be184cc/parts/head.png",
+          "sha256": "38dc6559145e2441bb074eac6e419755b1800cd411cc6639080a850d3be184cc"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_glaciatitan_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_glaciatitan_02/rig/a72155083a04dd98f045453742ab941281aaa9c5ede3ca14086097f5a5959fea/parts/front_fx.png",
+          "sha256": "a72155083a04dd98f045453742ab941281aaa9c5ede3ca14086097f5a5959fea"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_water_glaciatitan_02_tundra_crush"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_glaciatitan_02_tundra_crush",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FACC15",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "water_glaciatitan_02_tundra_crush",
+      "name": "Hoàng Giác Tuyết Quái",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/water_glaciatitan_02/card_art_raw.png",
+        "sha256": "3bcf775297c923c7b04bdd604730a9d69977c836dda69f9564355e6f789c6215",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Frostbrute: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_glaciatitan_02_tundra_crush",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_glaciatitan_02_tundra_crush",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-8679b417",
+    "last_published_r2_prefix": "bundles/pet/water_glaciatitan_02/v1.0.0-8679b417/",
+    "last_published_at": "2026-12-17T09:09:40.391Z"
+  }
+}

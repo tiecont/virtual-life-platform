@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_01_indigo_fang/primary.png",
+    "sha256": "006e0a93156a0212c1563a20e1140bd9ceb5c333e7465187e79706b5dff43686",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_01_indigo_fang/impact.png",
+    "sha256": "98531e08b73b146c4b92ec72cf8a50368d21757b2771737c16cbba4c59e2fdac",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_01_indigo_fang/board_rune.png",
+    "sha256": "03c877b1d300b5655a98d1168071cb283eb879f9781d755b27f9c92e9ebf005b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

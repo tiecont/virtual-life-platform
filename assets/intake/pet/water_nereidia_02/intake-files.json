@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_nereidia_02/concept_raw.jpg",
+    "sha256": "6b2b7756b4e41603eae811fe2ae9675f58e8663ff184ffec5449fdb8c95e8507",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_nereidia_02/core_body_raw.png",
+    "sha256": "6839d8a2b6889d23b7cebdd2ef937b17a28c08ac8b6cbe66af82058b4bad7819",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_nereidia_02/card_art_raw.png",
+    "sha256": "c8c510fdcfea166df9fb1b0e3249e0c02360cc9660bc0d65776b7d88412d4c54",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

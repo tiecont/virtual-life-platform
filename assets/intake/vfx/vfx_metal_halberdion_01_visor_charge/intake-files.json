@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_halberdion_01_visor_charge/primary.png",
+    "sha256": "a253adc76ec5246135cd0bfe463f1ae7e77e68e1f70dd55204ba764f6ad9c5fe",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_halberdion_01_visor_charge/impact.png",
+    "sha256": "b284c740be0e63ca63ddc308fe84162b3530f0b22d54e028e9cc0a5605babeae",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_halberdion_01_visor_charge/board_rune.png",
+    "sha256": "362d38696fa35935786f9b34208b7b28401c4bcc6244ffebe705181338041dc5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

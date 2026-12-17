@@ -1,0 +1,190 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_rhombarch_01",
+    "name": "Runetot",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "shadow_cloth",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "xuanhuan",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "sacred_symmetry",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Pháp sư chibi Dạng 1 Pokiwar trong mẫu, đầu lớn gấp rưỡi thân, hai chân ngắn đứng vững, ẩn trong áo choàng ngắn trắng lót xanh đêm thêu chỉ vàng, không giáp, không thắt lưng. Mũ trùm trắng hai tai xanh xám, mặt nạ ngà tr"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Runetot từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_rhombarch_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1215,
+      "atk": 61,
+      "def": 37,
+      "speed": 104,
+      "max_shield": 425,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_rhombarch_01/concept_raw.jpg",
+      "sha256": "25afdf91418a010dadbd11a7e020fd6d113d48ba53e04b0261abaf81907f8e02",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_rhombarch_01/core_body_raw.png",
+      "sha256": "9790de2e4a870b22a8c3e250e3644431185b98b1ea33d7c085f2ddd0f931a34e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_rhombarch_01/rig/06422b99071bc18582b3872952d5d90d9311aad5d1b1d53227b48404f90217de/pet-rig.json",
+        "sha256": "06422b99071bc18582b3872952d5d90d9311aad5d1b1d53227b48404f90217de"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_rhombarch_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_rhombarch_01/rig/4c165d9e463d53c5704cd2e827b49100ec9b7409723cb8fac9fec2d026746d1f/parts/tail.png",
+          "sha256": "4c165d9e463d53c5704cd2e827b49100ec9b7409723cb8fac9fec2d026746d1f"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_rhombarch_01/rig/7a43a13bbf33c6e3be40f6c12c422a8c3498ec22e0637ad563de82609124f590/parts/body.png",
+          "sha256": "7a43a13bbf33c6e3be40f6c12c422a8c3498ec22e0637ad563de82609124f590"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_rhombarch_01/rig/b25716f4eba420bc9b5e3504cbb58036cd37fb301622519ed2601b9ed530fa7a/parts/head.png",
+          "sha256": "b25716f4eba420bc9b5e3504cbb58036cd37fb301622519ed2601b9ed530fa7a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_rhombarch_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_rhombarch_01/rig/ecb9f0d98b4ba445490aeb54efd23c3ec8eb228ff708b1a0197288f3e64b9604/parts/front_fx.png",
+          "sha256": "ecb9f0d98b4ba445490aeb54efd23c3ec8eb228ff708b1a0197288f3e64b9604"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_rhombarch_01_rune_spark"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_rhombarch_01_rune_spark",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#818CF8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "rhombarch_rage_01",
+      "name": "Kim Thêu Pháp Trận · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_rhombarch_01/card_art_raw.png",
+        "sha256": "baa797023e8d0c1542da317641675c098fbf2ddb6e65920fc2856ec46712786a",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_rhombarch_01_rune_spark",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_rhombarch_01_rune_spark",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-0fd206e8",
+    "last_published_r2_prefix": "bundles/pet/metal_rhombarch_01/v1.0.0-0fd206e8/",
+    "last_published_at": "2026-12-17T09:11:17.155Z"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_gokuro_02",
+    "name": "Kinkong",
+    "element": "fire",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_2",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Vẽ mới khỉ thần Dạng 2 Pokiwar đang lớn, giáp vàng chạm hoa văn, đai xanh ngọc, quần đỏ. Giữ dáng đứng thủ hai chân, lông trắng tách lọn, mặt khỉ đỏ hơi nghiêng, đôi mắt vàng sắc tự tin, hai dải ngọc mềm bay cong không c"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Kinkong từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_gokuro_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1385,
+      "atk": 73,
+      "def": 42,
+      "speed": 111,
+      "max_shield": 458,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_gokuro_02/concept_raw.jpg",
+      "sha256": "e5c53574a6145e56e651bf88989e0ba4b60df910fe0bde629034073080f21e5a",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_gokuro_02/core_body_raw.png",
+      "sha256": "8e22a482e57163d2c78e276c86d3b090379f2f0436d71d7c03560ba50f6f85b1",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_gokuro_02/rig/2a2ef90852eaa3dd34116bf2bebc977896cd6a2dde35d5cf62c532ce3bcf289a/pet-rig.json",
+        "sha256": "2a2ef90852eaa3dd34116bf2bebc977896cd6a2dde35d5cf62c532ce3bcf289a"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_gokuro_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_gokuro_02/rig/d2f21210ab67a5b68b2989e71ab43eb8f0829ddb9e8caaf96684e7f84b589741/parts/tail.png",
+          "sha256": "d2f21210ab67a5b68b2989e71ab43eb8f0829ddb9e8caaf96684e7f84b589741"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_gokuro_02/rig/dd781e2139c2cab6445f01d6b977cfa23e543d14c2d4e438fd4af7fd8ee991a4/parts/body.png",
+          "sha256": "dd781e2139c2cab6445f01d6b977cfa23e543d14c2d4e438fd4af7fd8ee991a4"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_gokuro_02/rig/462e987e0a35a30e5d8427bd9b54a5cf57045bb52406567c4902aecd35d501a2/parts/head.png",
+          "sha256": "462e987e0a35a30e5d8427bd9b54a5cf57045bb52406567c4902aecd35d501a2"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_gokuro_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_gokuro_02/rig/ad7d3315ba6545e92c178bf6c4af4c7f3e7824f6c19f4d8c12e5f8409c153dee/parts/front_fx.png",
+          "sha256": "ad7d3315ba6545e92c178bf6c4af4c7f3e7824f6c19f4d8c12e5f8409c153dee"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_fire_gokuro_02_golden_staff"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_gokuro_02_golden_staff",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FACC15",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "fire_gokuro_02_golden_staff",
+      "name": "Hỏa Hầu Toàn Phong",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/fire_gokuro_02/card_art_raw.png",
+        "sha256": "8084921d24c0511c7f37a36603f19b4d053f33b04e18d03e631e412f0550b8d1",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Kinkong: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_fire_gokuro_02_golden_staff",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_gokuro_02_golden_staff",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-4a5fbfad",
+    "last_published_r2_prefix": "bundles/pet/fire_gokuro_02/v1.0.0-4a5fbfad/",
+    "last_published_at": "2026-12-17T09:12:15.604Z"
+  }
+}

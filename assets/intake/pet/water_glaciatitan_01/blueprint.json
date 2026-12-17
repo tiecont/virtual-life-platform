@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_glaciatitan_01",
+    "name": "Yetikid",
+    "element": "water",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_1",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 1 chibi nhỏ nhắn đáng yêu. Giữ quái thú lông xanh băng chạy chống hai tay lớn, sừng vàng, vòng đầu lâu và kỵ sĩ râu cam nhỏ trên lưng. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chấ"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Yetikid từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_glaciatitan_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1240,
+      "atk": 58,
+      "def": 39,
+      "speed": 98,
+      "max_shield": 445,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_glaciatitan_01/concept_raw.jpg",
+      "sha256": "ee372499165d515397aba835cdb2f0e7a23f3bd0b63693fd03ea9f484ee4d681",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_glaciatitan_01/core_body_raw.png",
+      "sha256": "59bd6e66f79311a6763a5da5a14c8521ec62930a8e29d134a7ee0aabb149b9ae",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_glaciatitan_01/rig/fe5ddf84b3f7f50985c8543b9efc0b4e78e064dd0d61ad8e5be079c6b8eb0e2c/pet-rig.json",
+        "sha256": "fe5ddf84b3f7f50985c8543b9efc0b4e78e064dd0d61ad8e5be079c6b8eb0e2c"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_glaciatitan_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_glaciatitan_01/rig/e2f6e64e9df0af517a2fbce90116f686676bb0763aba26b12e30578973adcae1/parts/tail.png",
+          "sha256": "e2f6e64e9df0af517a2fbce90116f686676bb0763aba26b12e30578973adcae1"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_glaciatitan_01/rig/06c2298664a031cb249233165a399e0b6b64950e2d1fb2d797a4c1e0977d8b49/parts/body.png",
+          "sha256": "06c2298664a031cb249233165a399e0b6b64950e2d1fb2d797a4c1e0977d8b49"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_glaciatitan_01/rig/11bbe00ffe10ddb2744768c6a31ff3ab2e5c4cc07358ad502aa63022712c6dc2/parts/head.png",
+          "sha256": "11bbe00ffe10ddb2744768c6a31ff3ab2e5c4cc07358ad502aa63022712c6dc2"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_glaciatitan_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_glaciatitan_01/rig/e387af24663dd737b2d4180371dd81c644b7b8755d43503880e63d70d6d948f3/parts/front_fx.png",
+          "sha256": "e387af24663dd737b2d4180371dd81c644b7b8755d43503880e63d70d6d948f3"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_water_glaciatitan_01_snow_smash"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_glaciatitan_01_snow_smash",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FACC15",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "glaciatitan_rage_01",
+      "name": "Tuyết Sơn Bạo Kích · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/water_glaciatitan_01/card_art_raw.png",
+        "sha256": "5038bfd50be358461df4d5005b052af9274d57377f3406d2d5a6f1d59ec0cffc",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_water_glaciatitan_01_snow_smash",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_glaciatitan_01_snow_smash",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-f4a7653a",
+    "last_published_r2_prefix": "bundles/pet/water_glaciatitan_01/v1.0.0-f4a7653a/",
+    "last_published_at": "2026-12-17T09:09:30.649Z"
+  }
+}

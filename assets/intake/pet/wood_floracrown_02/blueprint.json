@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_floracrown_02",
+    "name": "Amethorn",
+    "element": "wood",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_2",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Tạo Dạng 2 trung gian của Pet trong ảnh, lớn hơn dạng non một chút, đã biết chiến đấu. Vẫn đáng yêu, thân và phụ kiện gọn, chưa trưởng thành hoàn toàn. Pet tím mắt hồng, tai vươn cao với túm lông trắng, bờm cổ trắng, vươ"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Amethorn từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_floracrown_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1485,
+      "atk": 74,
+      "def": 46,
+      "speed": 109,
+      "max_shield": 502,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_floracrown_02/concept_raw.png",
+      "sha256": "ea3bb606e382b813f049b6a8adcf8d3304f38c483859f3a336cb01f5702ace51",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_floracrown_02/core_body_raw.png",
+      "sha256": "2b77db1ca5b5a35a523862d3ddd00f6fc74c4962a82019b0661c27f6ae80a733",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_floracrown_02/rig/f67fa07c04f55bed016d5295dad64599dcb3a3eda1ff41d9cfe19f220043b657/pet-rig.json",
+        "sha256": "f67fa07c04f55bed016d5295dad64599dcb3a3eda1ff41d9cfe19f220043b657"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_floracrown_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_floracrown_02/rig/c27c99f0ed1a7d34f7638186b57e3466768eef9e5552e4456cad66d21dfe4345/parts/tail.png",
+          "sha256": "c27c99f0ed1a7d34f7638186b57e3466768eef9e5552e4456cad66d21dfe4345"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_floracrown_02/rig/f923879b12345925f4b29023dbd49062edee5a28d8be3748ed9f7ce9cf0c2855/parts/body.png",
+          "sha256": "f923879b12345925f4b29023dbd49062edee5a28d8be3748ed9f7ce9cf0c2855"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_floracrown_02/rig/363cce95a9372a6b9ad38478d4f96e542dfd002673a22034a794149fd596931e/parts/head.png",
+          "sha256": "363cce95a9372a6b9ad38478d4f96e542dfd002673a22034a794149fd596931e"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_floracrown_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_floracrown_02/rig/91ca8d2335454f1190b163867b741030b05258c39dedbb3fcad5794c5740df30/parts/front_fx.png",
+          "sha256": "91ca8d2335454f1190b163867b741030b05258c39dedbb3fcad5794c5740df30"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_wood_floracrown_02_rose_thorn"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_wood_floracrown_02_rose_thorn",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#7CF59A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "wood_floracrown_02_rose_thorn",
+      "name": "Tử Đằng Hoàng Gia",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/wood_floracrown_02/card_art_raw.png",
+        "sha256": "7e3ac6e89dd665d6c3ed977b92c7498732509bf334cac385cc4747f73cd997b3",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Amethorn: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_floracrown_02_rose_thorn",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_wood_floracrown_02_rose_thorn",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_floracrown_02_rose_thorn",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-56037545",
+    "last_published_r2_prefix": "bundles/pet/wood_floracrown_02/v1.0.0-56037545/",
+    "last_published_at": "2026-12-17T09:06:36.457Z"
+  }
+}

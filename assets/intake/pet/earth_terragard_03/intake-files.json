@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/earth_terragard_03/concept_raw.jpg",
+    "sha256": "8864084557aa46c059a0ae9fc7772e96a4b5778b6d415b67331b0fa35b0174e9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/earth_terragard_03/core_body_raw.png",
+    "sha256": "6ce0ab2a03f45911931e677656eec26acb32e005ade8046f68dc756cd783977a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/earth_terragard_03/card_art_raw.png",
+    "sha256": "daccc6e40f6f5ac1b884c55057501782ae63599a0fe344711d45915493f7a3fc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

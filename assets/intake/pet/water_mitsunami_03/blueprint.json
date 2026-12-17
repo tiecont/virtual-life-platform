@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_mitsunami_03",
+    "name": "Mitsunami",
+    "element": "water",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_3",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "serpentine_coil",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Bản mẫu đã duyệt. Xem prompt gốc trên Flow."
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Mitsunami từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1745,
+      "atk": 87,
+      "def": 53,
+      "speed": 115,
+      "max_shield": 575,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_mitsunami_03/concept_raw.jpg",
+      "sha256": "5c4b23a5b62e7ab2a048c9eed94827ce1572a6c076046aabeb71b8e03ef5ee7b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_mitsunami_03/core_body_raw.png",
+      "sha256": "60f9d4c1e3ddd720636f9d7095d89f9f669daf1bcd0dc28feca567e412f4f326",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_mitsunami_03/rig/1dc414a09832fd4bdfabe1f45b8ec06fe768e13b273ecf77ee7bebb30de3dcb1/pet-rig.json",
+        "sha256": "1dc414a09832fd4bdfabe1f45b8ec06fe768e13b273ecf77ee7bebb30de3dcb1"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_mitsunami_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_mitsunami_03/rig/f9b3cbc077c329d281975b3c548c356201ce428080368d3ac4b903490518b54f/parts/tail.png",
+          "sha256": "f9b3cbc077c329d281975b3c548c356201ce428080368d3ac4b903490518b54f"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_mitsunami_03/rig/023e8b35f648eeb8fdceb0aa66612053bbbbf4da177b6ced81c045a03cbede30/parts/body.png",
+          "sha256": "023e8b35f648eeb8fdceb0aa66612053bbbbf4da177b6ced81c045a03cbede30"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_mitsunami_03/rig/c5350121c0c06c0b5ebd35f7fe0fe11e9dc5915264097d804e85c5ae7b1997dd/parts/head.png",
+          "sha256": "c5350121c0c06c0b5ebd35f7fe0fe11e9dc5915264097d804e85c5ae7b1997dd"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_mitsunami_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_mitsunami_03/rig/3eaf846a40bc8e3876c456615995e953a12c11ccd759e4414d6ba1744977bae9/parts/front_fx.png",
+          "sha256": "3eaf846a40bc8e3876c456615995e953a12c11ccd759e4414d6ba1744977bae9"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "serpentine_coil",
+    "motion_preset": "serpentine_coil",
+    "idle": {
+      "motion": "serpentine_coil_idle",
+      "ambient_vfx": "vfx_water_mitsunami_03_mitsu_deluge"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_mitsunami_03_mitsu_deluge",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#818CF8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "water_mitsunami_03_mitsu_deluge",
+      "name": "Tam Vĩ Đại Hồng Thủy",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/water_mitsunami_03/card_art_raw.png",
+        "sha256": "4a8d27bf1d47042657be8109bfd9bf1438322cb0b83bcd3e9b90c333b9e53197",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Mitsunami: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_water_mitsunami_03_mitsu_deluge",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_mitsunami_03_mitsu_deluge",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-27cd7f72",
+    "last_published_r2_prefix": "bundles/pet/water_mitsunami_03/v1.0.0-27cd7f72/",
+    "last_published_at": "2026-12-17T09:12:50.650Z"
+  }
+}

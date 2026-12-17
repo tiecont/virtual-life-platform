@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Fernpaw — Bờm Lá Cuồng Phong VFX",
+  "metadata": {
+    "element": "wood",
+    "material": "organic",
+    "delivery": "thorn_flurry",
+    "board_style": "fern_grove",
+    "primary_color": "#4ADE80",
+    "secondary_color": "#BEF264",
+    "backdrop_tint": "#081F0E",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 260,
+    "impact_spin": 0.72,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvamane_02_fern_strike/primary.png",
+      "sha256": "dc0c80d1fd4eb9030b6f8882cac26fa43ef3c7926048941c7325727bc474d139",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvamane_02_fern_strike/impact.png",
+      "sha256": "6f071d9b37c0e9a01b5c73576dd5add47d057aa21884a330738647cdf86294e5",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_wood_sylvamane_02_fern_strike/board_rune.png",
+      "sha256": "3059eb17f3d58bf4b8619f3432d62e895914dc5b76554a315de6a65a95f7a1e2",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-30e971e8",
+    "last_published_r2_prefix": "bundles/vfx/vfx_wood_sylvamane_02_fern_strike/v1.0.0-30e971e8/",
+    "last_published_at": "2026-12-17T09:05:31.366Z"
+  }
+}

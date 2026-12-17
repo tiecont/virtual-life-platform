@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_astralpegasus_02/concept_raw.jpg",
+    "sha256": "f9fb3f7a62107b5d100cf3f3aac6b13a5d9c7d0b5ea9b2b48b1823d433d1aa72",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_astralpegasus_02/core_body_raw.png",
+    "sha256": "71e3380049dd1c75819d80cb047fb58207510506cf0fa6fb3b68cd566aa42d22",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_astralpegasus_02/card_art_raw.png",
+    "sha256": "0887138698087be19bab98e21dfa5891b9f76d54e09f907fcd462b9b37c8fa6f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_03_kaiser_overdrive/primary.png",
+    "sha256": "ecd216ff00655773432be6f58a5130f82919044fce99d1b8fb6d044fd04aa6cf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_03_kaiser_overdrive/impact.png",
+    "sha256": "f9168d8c2c413029c55dc4ee273c235ccce06a2d023f6cc0f4edaf0f7c78c984",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_kurokaiser_03_kaiser_overdrive/board_rune.png",
+    "sha256": "e704f78456f5b79d2d97687f6ddf1b145ea49ad72ea52ad20b7a7e0bca60f6de",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

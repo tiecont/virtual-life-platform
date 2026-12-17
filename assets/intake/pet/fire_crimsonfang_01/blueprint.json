@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_crimsonfang_01",
+    "name": "Rubypaw",
+    "element": "fire",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_1",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cho mãnh thú này về Dạng 1 thú con bốn chân, bám thật sát khuôn mặt Original. Vẫn là mặt thú tím rượu vang, mõm dài nhô ra, mũi thú sẫm, mắt hạnh nhân vàng xếch sắc dưới gờ giáp cam chữ V kéo dọc sống mũi, cặp sừng cong "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Rubypaw từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_crimsonfang_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1195,
+      "atk": 59,
+      "def": 37,
+      "speed": 102,
+      "max_shield": 420,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_crimsonfang_01/concept_raw.jpg",
+      "sha256": "a410cbd7b46798c114355b8470bf70cc23da257efa1426fe1af85771d5ede71e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_crimsonfang_01/core_body_raw.png",
+      "sha256": "58ed68be0e8cf3d813b9b1ff5cd6755166779daf9352914e48613eb4c22df05e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_crimsonfang_01/rig/4452b6726d300b48ab47b885eee5d6000dc22502609cb1f34b436a78a69e48d9/pet-rig.json",
+        "sha256": "4452b6726d300b48ab47b885eee5d6000dc22502609cb1f34b436a78a69e48d9"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_crimsonfang_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_crimsonfang_01/rig/265a6c4d9e2d3613c3fb0ddfa93aef8ab9d9d00c6d17979f5cff7faa3a242e30/parts/tail.png",
+          "sha256": "265a6c4d9e2d3613c3fb0ddfa93aef8ab9d9d00c6d17979f5cff7faa3a242e30"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_crimsonfang_01/rig/b5d2c380381d819c3f65bfac99cf99fd45f4c945681a510f8b08953737f2b1b8/parts/body.png",
+          "sha256": "b5d2c380381d819c3f65bfac99cf99fd45f4c945681a510f8b08953737f2b1b8"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_crimsonfang_01/rig/7ff1c4fe36a3d48cb3929986916d683a4661c8acd8ad3ff9265f032c15663336/parts/head.png",
+          "sha256": "7ff1c4fe36a3d48cb3929986916d683a4661c8acd8ad3ff9265f032c15663336"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_crimsonfang_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_crimsonfang_01/rig/32677be72d733b87dee10fa49a04063ae26a9273dee6eeb434647f099e8a7cdb/parts/front_fx.png",
+          "sha256": "32677be72d733b87dee10fa49a04063ae26a9273dee6eeb434647f099e8a7cdb"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_fire_crimsonfang_01_ruby_bite"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_crimsonfang_01_ruby_bite",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FB923C",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "crimsonfang_rage_01",
+      "name": "Hỏa Giác Xung Kích · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/fire_crimsonfang_01/card_art_raw.png",
+        "sha256": "572cb88d057c9807f7810d4102f59e9dc22fa20487c10e9aac01a049d79c8f7b",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_fire_crimsonfang_01_ruby_bite",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_crimsonfang_01_ruby_bite",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-d78b05c6",
+    "last_published_r2_prefix": "bundles/pet/fire_crimsonfang_01/v1.0.0-d78b05c6/",
+    "last_published_at": "2026-12-17T09:11:03.967Z"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Seraphine — Thiên Sứ Thánh Phán VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "pure_energy",
+    "delivery": "sovereign_core",
+    "board_style": "seraph_halo",
+    "primary_color": "#FFF1A8",
+    "secondary_color": "#7AF5C8",
+    "backdrop_tint": "#141A24",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 6,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 313,
+    "impact_spin": 1.14,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_seraphine_03_celestial_choir/primary.png",
+      "sha256": "d589c61a03b6e1b304d45915de204bf687c70af73cf6842ba45200694f2ee5cf",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_seraphine_03_celestial_choir/impact.png",
+      "sha256": "73b8b318c488f463d98ac6a65df84fde4695b9396dc2cbc1c478ef99c4c28df4",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_seraphine_03_celestial_choir/board_rune.png",
+      "sha256": "112953994af9d641dbb35e0c6323590288752df6867c25bdecfedca28b74e4fa",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-5236f815",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_seraphine_03_celestial_choir/v1.0.0-5236f815/",
+    "last_published_at": "2026-12-17T09:03:17.396Z"
+  }
+}

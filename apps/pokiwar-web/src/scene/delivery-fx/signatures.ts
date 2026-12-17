@@ -1,5 +1,5 @@
 import { classifyDeliveryArchetype } from '../vfx'
-import type { DeliverySignature } from './types'
+import type { DeliverySignature, DeliverySignatureOverrides } from './types'
 
 export const DELIVERY_SIGNATURES: Readonly<Record<string, DeliverySignature>> = {
   // 1. Metal — Aetherblade Trio (Basic -> S -> Mega)
@@ -521,11 +521,40 @@ export const DELIVERY_SIGNATURES: Readonly<Record<string, DeliverySignature>> = 
   },
 }
 
-export function resolveDeliverySignature(delivery?: string): DeliverySignature | undefined {
+function applySignatureOverrides(
+  base: DeliverySignature,
+  overrides?: DeliverySignatureOverrides,
+): DeliverySignature {
+  if (!overrides) return base
+  const hasAny =
+    overrides.runeMode !== undefined ||
+    overrides.projectileCount !== undefined ||
+    overrides.ribbonCount !== undefined ||
+    overrides.moteCount !== undefined ||
+    overrides.primaryScale !== undefined ||
+    overrides.impactSpin !== undefined ||
+    overrides.dramaticDim !== undefined
+  if (!hasAny) return base
+  return {
+    ...base,
+    runeMode: overrides.runeMode ?? base.runeMode,
+    projectileCount: overrides.projectileCount ?? base.projectileCount,
+    ribbonCount: overrides.ribbonCount ?? base.ribbonCount,
+    moteCount: overrides.moteCount ?? base.moteCount,
+    primaryScale: overrides.primaryScale ?? base.primaryScale,
+    impactSpin: overrides.impactSpin ?? base.impactSpin,
+    dramaticDim: overrides.dramaticDim ?? base.dramaticDim,
+  }
+}
+
+export function resolveDeliverySignature(
+  delivery?: string,
+  overrides?: DeliverySignatureOverrides,
+): DeliverySignature | undefined {
   if (!delivery) return undefined
   const key = delivery.trim().toLowerCase()
   const direct = DELIVERY_SIGNATURES[key]
-  if (direct) return direct
+  if (direct) return applySignatureOverrides(direct, overrides)
   const archetype = classifyDeliveryArchetype(key)
   if (archetype === 'default') return undefined
   const fallbackMap: Record<Exclude<ReturnType<typeof classifyDeliveryArchetype>, 'default'>, string> = {
@@ -542,7 +571,8 @@ export function resolveDeliverySignature(delivery?: string): DeliverySignature |
     crystal_geode: 'geode_cataclysm',
     abyssal_stone: 'abyssal_web',
   }
-  return DELIVERY_SIGNATURES[fallbackMap[archetype]]
+  const fallback = DELIVERY_SIGNATURES[fallbackMap[archetype]]
+  return fallback ? applySignatureOverrides(fallback, overrides) : undefined
 }
 
 export function hasCustomDeliveryAttack(delivery?: string): boolean {

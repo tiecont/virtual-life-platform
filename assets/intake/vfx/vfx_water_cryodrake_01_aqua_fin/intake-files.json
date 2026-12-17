@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_cryodrake_01_aqua_fin/primary.png",
+    "sha256": "bfd595efdbfc40297d3bf16457aebd8feb8e9b11a7238b0584e4c574f12aefef",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_cryodrake_01_aqua_fin/impact.png",
+    "sha256": "994624b52a42ddcb7ab237cddd8bad6c0d2b11699aa95864896601dc9a10ba37",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_cryodrake_01_aqua_fin/board_rune.png",
+    "sha256": "bd4ec9743d5497b9a2d3fc3f173fab8626669859073eab2b4f1a2f51ebe1b85d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Goldling — Kim Long Hô Hấp VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "spark_bite",
+    "board_style": "imperial_gold",
+    "primary_color": "#FFD659",
+    "secondary_color": "#5EFFA8",
+    "backdrop_tint": "#1F1807",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 1,
+    "ribbon_count": 2,
+    "mote_count": 12,
+    "primary_scale": 231,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_draconis_01_gild_puff/primary.png",
+      "sha256": "94c5ec4ff065717fbda3d8d0032d72b316edcb32e1d0021b53972364752b0902",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_draconis_01_gild_puff/impact.png",
+      "sha256": "051d7418db049eb9b2f58fe783fa016a1984ccab9508ea23d378419a42934a7a",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_draconis_01_gild_puff/board_rune.png",
+      "sha256": "a4f53768c36cd15414526d05a0fd96af7b89747f7ddd53b18fa0238a823f122a",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-f35ba0d1",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_draconis_01_gild_puff/v1.0.0-f35ba0d1/",
+    "last_published_at": "2026-12-17T09:03:17.791Z"
+  }
+}

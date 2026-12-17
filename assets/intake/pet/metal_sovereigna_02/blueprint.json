@@ -1,0 +1,202 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_sovereigna_02",
+    "name": "Ribbonpaladin",
+    "element": "metal",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_2",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan",
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 2 đang trưởng thành theo chuẩn Pokiwar. Giữ hiệp sĩ hai chân giáp lam bạc viền vàng, tay trái ảnh là mũi thương khổng lồ, dải lụa cong đầu nhọn qua đầu, thấy rõ mặt nạ và mắt vàng, viền "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Ribbonpaladin từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_sovereigna_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1512,
+      "atk": 72,
+      "def": 48,
+      "speed": 104,
+      "max_shield": 521,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_sovereigna_02/concept_raw.jpg",
+      "sha256": "a4a7911be27729fc0262641c704d9ceab9c5c6b0c3ba6efb52ef32ce4eb565cb",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_sovereigna_02/core_body_raw.png",
+      "sha256": "6be36dc4faeceaed3b96709966d1a46dcd613a007e3b643760ead78c3f714576",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_sovereigna_02/rig/ec5f5685a54e2783fdd21ba58a84a0587720f08c6cab3bc8692c959e8d3aed78/pet-rig.json",
+        "sha256": "ec5f5685a54e2783fdd21ba58a84a0587720f08c6cab3bc8692c959e8d3aed78"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_sovereigna_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_sovereigna_02/rig/ce571ed5d2d98bfdba44274e089cb60dc2c6f5b52807416012aeb519028f6313/parts/tail.png",
+          "sha256": "ce571ed5d2d98bfdba44274e089cb60dc2c6f5b52807416012aeb519028f6313"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_sovereigna_02/rig/9a5b31f721b64a5410d75d1576812b034a8402bd119df5540e8659bac9623615/parts/body.png",
+          "sha256": "9a5b31f721b64a5410d75d1576812b034a8402bd119df5540e8659bac9623615"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_sovereigna_02/rig/d4f3637371895c510ec3a866e592481ee7030da135f5cc9bc6774761f1464e67/parts/head.png",
+          "sha256": "d4f3637371895c510ec3a866e592481ee7030da135f5cc9bc6774761f1464e67"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_sovereigna_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_sovereigna_02/rig/b1dc56f817f83fa6c78d488845d18a8df54dc45d8cbbc0e2cf27bf83cbac125d/parts/front_fx.png",
+          "sha256": "b1dc56f817f83fa6c78d488845d18a8df54dc45d8cbbc0e2cf27bf83cbac125d"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_sovereigna_02_silk_aegis"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_sovereigna_02_silk_aegis",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FDE047",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_sovereigna_02_silk_aegis",
+      "name": "Hiệp Sĩ Thiên Lụa",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/metal_sovereigna_02/card_art_raw.png",
+        "sha256": "56ada2ce7c4aea63877c6da5422db2f7e816dbe968211cfff00c43273aa657c6",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Ribbonpaladin: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_sovereigna_02_silk_aegis",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_metal_sovereigna_02_silk_aegis",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_sovereigna_02_silk_aegis",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-23c26b5c",
+    "last_published_r2_prefix": "bundles/pet/metal_sovereigna_02/v1.0.0-23c26b5c/",
+    "last_published_at": "2026-12-17T09:10:29.617Z"
+  }
+}

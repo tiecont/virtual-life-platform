@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Starcrest — Tinh Thần Liên Kích VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "aegis_cleave",
+    "board_style": "nova_crest",
+    "primary_color": "#57D1FF",
+    "secondary_color": "#FF5E6C",
+    "backdrop_tint": "#0E1729",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 5,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 276,
+    "impact_spin": 0.76,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_novastriker_02_nova_palm/primary.png",
+      "sha256": "c7ebc1c3fff4cc73960d315f7c0ce38ca873d2940ce6d5da695e4b667cc610d0",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_novastriker_02_nova_palm/impact.png",
+      "sha256": "0d51628490bb058a4756bb9b37106fa05baf2bb2be167382356e709bc2cdbc2a",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_novastriker_02_nova_palm/board_rune.png",
+      "sha256": "e37bf3ae1d5cc58a0d707cdc9c10d639d3f8c9e5ba694e8cc70b86c798a3bcc2",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-ed3aa911",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_novastriker_02_nova_palm/v1.0.0-ed3aa911/",
+    "last_published_at": "2026-12-17T09:03:06.378Z"
+  }
+}

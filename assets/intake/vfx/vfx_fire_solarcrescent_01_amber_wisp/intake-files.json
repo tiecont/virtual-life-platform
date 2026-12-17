@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_fire_solarcrescent_01_amber_wisp/primary.png",
+    "sha256": "f9a8ef6e9ebe7a64421fa32a5b42183fc5f828dc43196a277c37ef0efdd70aa6",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_fire_solarcrescent_01_amber_wisp/impact.png",
+    "sha256": "2cc4c13a27a288cda2ae3900176fc4723e2df24cb6bd3d1545cf60cbe0e97f01",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_fire_solarcrescent_01_amber_wisp/board_rune.png",
+    "sha256": "4e5ac1612f73853a28c834699641de051db24c884bdc10c4d96c2ff6b8e1bfd2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

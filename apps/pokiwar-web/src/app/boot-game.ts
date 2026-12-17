@@ -198,21 +198,31 @@ async function bootstrap(): Promise<void> {
   state.backendMode = health ? 'server' : 'local'
   hub.authScreen.setServerReachable(Boolean(health))
 
+  const replayMatchId =
+    typeof window !== 'undefined'
+      ? new URLSearchParams(window.location.search).get('replay')?.trim() || null
+      : null
+
   let authenticated = false
   if (state.backendMode === 'server' && serverClient.getAuthToken()) {
     try {
       const me = await serverClient.getMe()
-      await hub.handleAuthenticated(me.account, me.profile, me.rating)
-      authenticated = true
+      if (replayMatchId) {
+        state.backendMode = 'server'
+        state.account = me.account
+        state.pveProfile = me.profile
+        state.pvpRating = me.rating
+        profileStore.save(me.profile)
+        authenticated = true
+      } else {
+        await hub.handleAuthenticated(me.account, me.profile, me.rating)
+        authenticated = true
+      }
     } catch {
       serverClient.logout()
     }
   }
 
-  const replayMatchId =
-    typeof window !== 'undefined'
-      ? new URLSearchParams(window.location.search).get('replay')?.trim() || null
-      : null
   if (replayMatchId && state.backendMode === 'server') {
     try {
       const [replay, runtime] = await Promise.all([
@@ -223,6 +233,9 @@ async function bootstrap(): Promise<void> {
       return
     } catch (err) {
       showError(err)
+      if (authenticated && state.account && state.pveProfile && state.pvpRating) {
+        await hub.handleAuthenticated(state.account, state.pveProfile, state.pvpRating)
+      }
     }
   }
 

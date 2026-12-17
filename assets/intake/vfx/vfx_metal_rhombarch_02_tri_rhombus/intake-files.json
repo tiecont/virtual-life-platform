@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_rhombarch_02_tri_rhombus/primary.png",
+    "sha256": "098a400746a972bd2162fda32862fb8037dd4f0acb5eb3827e6693eb38ac6a91",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_rhombarch_02_tri_rhombus/impact.png",
+    "sha256": "6265f6e08cff48228d7ee582952cd7a9d279a0ad0682a00fea885cde185b6565",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_rhombarch_02_tri_rhombus/board_rune.png",
+    "sha256": "51995244a05c8e33d865688c893e2940e4d0c6757a862fc423115149086b3033",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

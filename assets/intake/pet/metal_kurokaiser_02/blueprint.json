@@ -1,0 +1,201 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_kurokaiser_02",
+    "name": "Crimedge",
+    "element": "metal",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_2",
+      "material": "mecha",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Thú máy hai chân cúi đầu về trái, thân dài có đuôi phân đoạn, mắt đỏ, chân có ba vuốt bạc, hai phiến lưng đen trắng chĩa cao, cẳng tay có cạnh đỏ. Hãy minh họa mới từ đầu một Pet Dạng 2 của game Pokiwar, chất lượng tranh"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Crimedge từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_kurokaiser_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1437,
+      "atk": 76,
+      "def": 43,
+      "speed": 111,
+      "max_shield": 481,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_kurokaiser_02/concept_raw.jpg",
+      "sha256": "44f3a62e2ef8f27d2effe14022a95c8f4a804a6ac88a015e9d3f98d1731e29c9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_kurokaiser_02/core_body_raw.png",
+      "sha256": "8de04d257dbd8ad4667d3a7f0788087ad1bbbeafdd7e0e002696202a31bc552b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_kurokaiser_02/rig/a6eb9559c4d8cc8901ccc412f01d12ae04fc009828c6aaf15ee2fcf97fd5adf1/pet-rig.json",
+        "sha256": "a6eb9559c4d8cc8901ccc412f01d12ae04fc009828c6aaf15ee2fcf97fd5adf1"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_kurokaiser_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_kurokaiser_02/rig/cc85b2cc35ba27e4938327d17532485b19e0b5d1408feec5bf96bf07f07991de/parts/tail.png",
+          "sha256": "cc85b2cc35ba27e4938327d17532485b19e0b5d1408feec5bf96bf07f07991de"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_kurokaiser_02/rig/ab84b6a1a3ef90250d9aecc56afd8b51ca4d7b8e621a9fd1707a59d50670cdb5/parts/body.png",
+          "sha256": "ab84b6a1a3ef90250d9aecc56afd8b51ca4d7b8e621a9fd1707a59d50670cdb5"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_kurokaiser_02/rig/d7e1a169ba57436415176c7407d24a3eabacf0e977a95e5d3c345bcb7d4ed01c/parts/head.png",
+          "sha256": "d7e1a169ba57436415176c7407d24a3eabacf0e977a95e5d3c345bcb7d4ed01c"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_kurokaiser_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_kurokaiser_02/rig/07137eef2b3ef5b80e3ee321aff82f4e51473a2aeddb0ef2ae33849425be775b/parts/front_fx.png",
+          "sha256": "07137eef2b3ef5b80e3ee321aff82f4e51473a2aeddb0ef2ae33849425be775b"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_kurokaiser_02_crimson_armblade"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_kurokaiser_02_crimson_armblade",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#CBD5E1",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_kurokaiser_02_crimson_armblade",
+      "name": "Huyết Đao Cơ Giới",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/metal_kurokaiser_02/card_art_raw.png",
+        "sha256": "2c6028336b75e79346ee0ab1f705c16852401234187ed8e92226c0f20b37a341",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Crimedge: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_kurokaiser_02_crimson_armblade",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_metal_kurokaiser_02_crimson_armblade",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_kurokaiser_02_crimson_armblade",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-31992e40",
+    "last_published_r2_prefix": "bundles/pet/metal_kurokaiser_02/v1.0.0-31992e40/",
+    "last_published_at": "2026-12-17T09:08:15.690Z"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_monocrown_03",
+    "name": "Monocrown",
+    "element": "earth",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_3",
+      "material": "shadow_cloth",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "gothic_abyss"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Cho Pet này lên Dạng 3 nhé, trưởng thành mạnh mẽ hơn, đổi thế chiến đấu, giữ nguyên cách di chuyển. Giữ tinh linh mắt đỏ trắng đen lơ lửng, đôi tai dài cực lớn với chóp nơ tím đen, ngọc đỏ và bạn ma nhỏ màu cam, bỏ mảng "
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Monocrown từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1727,
+      "atk": 87,
+      "def": 52,
+      "speed": 120,
+      "max_shield": 569,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_monocrown_03/concept_raw.jpg",
+      "sha256": "8f898157f5aba139baf4a267636c7ce057d1b4620daaf7cf2728cd25ed0464bf",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_monocrown_03/core_body_raw.png",
+      "sha256": "3674f56619dbe685f8aa793d3e98ce214899c31d390ce6937b54dd0ae2ee746e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_monocrown_03/rig/cbcbbb19fc7970d9de7001e86282a5d05ff321f48165740f26c3538cc6ecd923/pet-rig.json",
+        "sha256": "cbcbbb19fc7970d9de7001e86282a5d05ff321f48165740f26c3538cc6ecd923"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_monocrown_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_monocrown_03/rig/1ea742ea94ebeb9944b71213285c567ebf53607775a795ea65628f2802e9bd76/parts/tail.png",
+          "sha256": "1ea742ea94ebeb9944b71213285c567ebf53607775a795ea65628f2802e9bd76"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_monocrown_03/rig/7790a48eb9c797d8d54ef729d6d061c64903b82362f2069558863b574dcdade1/parts/body.png",
+          "sha256": "7790a48eb9c797d8d54ef729d6d061c64903b82362f2069558863b574dcdade1"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_monocrown_03/rig/f5f407c81f63d89d621528764e6ce6d8f9fc5ae5bab651d44fec66db538fff39/parts/head.png",
+          "sha256": "f5f407c81f63d89d621528764e6ce6d8f9fc5ae5bab651d44fec66db538fff39"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_monocrown_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_monocrown_03/rig/805172a9c1ec335a61db3ad6709150fde27abfaef8929ebd6553d7253a0604a0/parts/front_fx.png",
+          "sha256": "805172a9c1ec335a61db3ad6709150fde27abfaef8929ebd6553d7253a0604a0"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_earth_monocrown_03_monochrome_rift"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_monocrown_03_monochrome_rift",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#E2E8F0",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "shadow_cloth"
+  },
+  "skill_cards": [
+    {
+      "id": "earth_monocrown_03_monochrome_rift",
+      "name": "Vô Sắc Đoạn Hồn",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/earth_monocrown_03/card_art_raw.png",
+        "sha256": "104d8d7df8ed59a1078ce201b23d52c35537fc270ea580e172e9dbe5b83fbeca",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Monocrown: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_earth_monocrown_03_monochrome_rift",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_monocrown_03_monochrome_rift",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-c6e31544",
+    "last_published_r2_prefix": "bundles/pet/earth_monocrown_03/v1.0.0-c6e31544/",
+    "last_published_at": "2026-12-17T09:09:52.287Z"
+  }
+}

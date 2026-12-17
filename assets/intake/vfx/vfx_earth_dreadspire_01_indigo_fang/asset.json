@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Nyxclaw — Trùng Gai Địa Chấn VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "armored_metal",
+    "delivery": "crystal_claw",
+    "board_style": "cobalt_spire",
+    "primary_color": "#4F8CFF",
+    "secondary_color": "#93C5FD",
+    "backdrop_tint": "#091229",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_01_indigo_fang/primary.png",
+      "sha256": "006e0a93156a0212c1563a20e1140bd9ceb5c333e7465187e79706b5dff43686",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_01_indigo_fang/impact.png",
+      "sha256": "98531e08b73b146c4b92ec72cf8a50368d21757b2771737c16cbba4c59e2fdac",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_dreadspire_01_indigo_fang/board_rune.png",
+      "sha256": "03c877b1d300b5655a98d1168071cb283eb879f9781d755b27f9c92e9ebf005b",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-8f0ef909",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_dreadspire_01_indigo_fang/v1.0.0-8f0ef909/",
+    "last_published_at": "2026-12-17T09:03:39.806Z"
+  }
+}

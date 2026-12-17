@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_03_pegasus_meteor/primary.png",
+    "sha256": "14574790ecc15eccf5a341a50381875d4f654ac5301e1f81ca7e093097c1ecd9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_03_pegasus_meteor/impact.png",
+    "sha256": "78cbd7489e0fa2cbdc7463d62ef132774307821567fd37c8f0121615d111e2ca",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_03_pegasus_meteor/board_rune.png",
+    "sha256": "a74289d2d4eac8d7ee76f57c9e4feb398f648f4164b70b23d821c8170b5f052d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_verdantron_03",
+    "name": "Verdantron",
+    "element": "wood",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_3",
+      "material": "mecha",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 oai phong, giáp vai mở lớp, vuốt pha lê dài, nắm tay sẵn sàng xung trận. Giữ robot thú đứng hai chân giáp đen lục bảo, tay giáp lớn, móng trắng, gai xanh cyan, lõi hình thoi. Chuẩn Pokiwar"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Verdantron từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1856,
+      "atk": 86,
+      "def": 57,
+      "speed": 110,
+      "max_shield": 620,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_verdantron_03/concept_raw.jpg",
+      "sha256": "7c7aacd6d103d41617d95965e963997bae85a3ecd3e207197d409bac85051404",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_verdantron_03/core_body_raw.png",
+      "sha256": "def8fff763fc2aa66ff65354b039551bb93d862bde55d1838c23c315901c2571",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_verdantron_03/rig/19bbbb796952f30f5dc3d6faefaf66f4572a80bfd7efb6adaa4237883dcf2a4a/pet-rig.json",
+        "sha256": "19bbbb796952f30f5dc3d6faefaf66f4572a80bfd7efb6adaa4237883dcf2a4a"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_verdantron_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_verdantron_03/rig/2f3ba81b8be1a3a3922bf2113ebe9fe1653a5650edc92d1f879fadde5c17f6e2/parts/tail.png",
+          "sha256": "2f3ba81b8be1a3a3922bf2113ebe9fe1653a5650edc92d1f879fadde5c17f6e2"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_verdantron_03/rig/752b3d3c3974458259d22b956e5674b4c834a5b47495f60201bf1a66aac25095/parts/body.png",
+          "sha256": "752b3d3c3974458259d22b956e5674b4c834a5b47495f60201bf1a66aac25095"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_verdantron_03/rig/24ce4330cfe38213f0028d09e2d2daf8f3dc0cb300b0f7204db59feac2ad0740/parts/head.png",
+          "sha256": "24ce4330cfe38213f0028d09e2d2daf8f3dc0cb300b0f7204db59feac2ad0740"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_verdantron_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_verdantron_03/rig/11a8a70d454ecf280d0e5db3e356cf1c2610d4f28c40f966001a505b20c1a254/parts/front_fx.png",
+          "sha256": "11a8a70d454ecf280d0e5db3e356cf1c2610d4f28c40f966001a505b20c1a254"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_wood_verdantron_03_verdant_reactor"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_verdantron_03_verdant_reactor",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#67E8F9",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "wood_verdantron_03_verdant_reactor",
+      "name": "Cự Nhân Mộc Giáp",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/wood_verdantron_03/card_art_raw.png",
+        "sha256": "94bb535c8340165b1eec14b1719d3524edf024454652dc2233a57dbb7de4269a",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Verdantron: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "earth",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_wood_verdantron_03_verdant_reactor",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_wood_verdantron_03_verdant_reactor",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_verdantron_03_verdant_reactor",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-cd600e89",
+    "last_published_r2_prefix": "bundles/pet/wood_verdantron_03/v1.0.0-cd600e89/",
+    "last_published_at": "2026-12-17T09:11:03.890Z"
+  }
+}

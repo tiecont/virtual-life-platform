@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_tempestlynx_01_mist_leap/primary.png",
+    "sha256": "f0f1d2e2a56fbb2968e312b0a5598032ba74c06e107c2c88ebc9124ea71c7d5c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_tempestlynx_01_mist_leap/impact.png",
+    "sha256": "6af3cb268b68d703a9a08f2df693e8e258f07ddd3689181ebad17f976d2d0a0f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_tempestlynx_01_mist_leap/board_rune.png",
+    "sha256": "6617b6da2cd0f311e89f89a615d401f2c14e3388437ef0df9280516976a20299",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

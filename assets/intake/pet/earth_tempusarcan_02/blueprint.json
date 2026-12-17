@@ -1,0 +1,190 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "earth_tempusarcan_02",
+    "name": "Chronojest",
+    "element": "earth",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "earth",
+      "tier": "common_2",
+      "material": "crystal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "gothic_abyss",
+        "mythic_ancient"
+      ],
+      "composition_geometry": "sacred_symmetry",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "mischievous_dark",
+      "has_wings": false,
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 2 đang trưởng thành theo chuẩn Pokiwar. Giữ tiểu hề ma mắt đỏ lơ lửng, mũ rủ sọc tím vàng xanh, găng tay chuông, thân dưới xoáy khói tím không chân, chỉ một nhân vật, một khuôn mặt trắng"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Chronojest từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "earth_tempusarcan_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1434,
+      "atk": 72,
+      "def": 45,
+      "speed": 109,
+      "max_shield": 479,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/earth_tempusarcan_02/concept_raw.jpg",
+      "sha256": "68ff4f4db6c1d47af8d36345d98b62f6fad5fd25ef06af580667b04ce0145d6f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/earth_tempusarcan_02/core_body_raw.png",
+      "sha256": "913c66a36f106898b1f47bde9e5572dbf99be8fb5c39397eddf2924f5a9ba318",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/earth_tempusarcan_02/rig/f3298eb2ae86cc508a413ce2458469de1057a03844a02f553bf2c520e012f750/pet-rig.json",
+        "sha256": "f3298eb2ae86cc508a413ce2458469de1057a03844a02f553bf2c520e012f750"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/earth_tempusarcan_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/earth_tempusarcan_02/rig/f0d4deb2fe5637e3851bbf31f031029932e53b24d4d2b04ebe32ebcdc48dbe52/parts/tail.png",
+          "sha256": "f0d4deb2fe5637e3851bbf31f031029932e53b24d4d2b04ebe32ebcdc48dbe52"
+        },
+        "body": {
+          "r2_key": "intake/pet/earth_tempusarcan_02/rig/7a4b82af9bb49e8a5ffea5915701414a6b6b53f9b1afb8654e3899c4613d7a6a/parts/body.png",
+          "sha256": "7a4b82af9bb49e8a5ffea5915701414a6b6b53f9b1afb8654e3899c4613d7a6a"
+        },
+        "head": {
+          "r2_key": "intake/pet/earth_tempusarcan_02/rig/bce3166a33d6e62ad537dab628075b8bf0bcdb6d3aae7ecd272f04f2d97d4784/parts/head.png",
+          "sha256": "bce3166a33d6e62ad537dab628075b8bf0bcdb6d3aae7ecd272f04f2d97d4784"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/earth_tempusarcan_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/earth_tempusarcan_02/rig/9ff347959f46b3b4097355b342d4a0e630266b5d8e1ef909071f7276ae02f373/parts/front_fx.png",
+          "sha256": "9ff347959f46b3b4097355b342d4a0e630266b5d8e1ef909071f7276ae02f373"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_earth_tempusarcan_02_arcana_deal"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_earth_tempusarcan_02_arcana_deal",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#A78BFA",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "earth",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "earth_tempusarcan_02_arcana_deal",
+      "name": "Đồng Hồ Định Mệnh",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/earth_tempusarcan_02/card_art_raw.png",
+        "sha256": "4e9a36097757949d38b716cc6650a972c38f72bca1160d82da21e1bf41b574c6",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Chronojest: giáng đòn mạnh gây 108 sát thương và tăng 15% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_earth_tempusarcan_02_arcana_deal",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_earth_tempusarcan_02_arcana_deal",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_earth",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ca7fc94d",
+    "last_published_r2_prefix": "bundles/pet/earth_tempusarcan_02/v1.0.0-ca7fc94d/",
+    "last_published_at": "2026-12-17T09:10:52.416Z"
+  }
+}

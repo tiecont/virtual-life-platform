@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_crimsonfang_03",
+    "name": "Crimsonfang",
+    "element": "fire",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_3",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "low_predator_coil",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Vẽ mới thật chi tiết Pet này Dạng 3 tối thượng uy nghi theo chuẩn Pokiwar. Giữ mãnh thú bốn chân tím rượu vang, giáp trán cam sừng vàng, đao cong ngà viền vàng trên hai chân trước, đuôi dài chóp nhọn, vươn vuốt, bờm tím "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Crimsonfang từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1735,
+      "atk": 84,
+      "def": 53,
+      "speed": 113,
+      "max_shield": 571,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_crimsonfang_03/concept_raw.jpg",
+      "sha256": "7937419439420ed07fc652beabd09dffdc596fa208e848f8785500915c86975f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_crimsonfang_03/core_body_raw.png",
+      "sha256": "6f7ae16e22b69ebb62b6c19965716f81bf160ecf6835a077bce1ff346731e03c",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_crimsonfang_03/rig/550150a5b5f5b07efdaaf30215becd41c1356da000b96370f86cd96520069b65/pet-rig.json",
+        "sha256": "550150a5b5f5b07efdaaf30215becd41c1356da000b96370f86cd96520069b65"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_crimsonfang_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_crimsonfang_03/rig/35dedb51b940bc695deeeed234658437d92373560e1768882646a04d012db2b7/parts/tail.png",
+          "sha256": "35dedb51b940bc695deeeed234658437d92373560e1768882646a04d012db2b7"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_crimsonfang_03/rig/30d89f2e280dc1b106fd1298e4a29164fda7012fb2f77ef66d26c197b69fe922/parts/body.png",
+          "sha256": "30d89f2e280dc1b106fd1298e4a29164fda7012fb2f77ef66d26c197b69fe922"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_crimsonfang_03/rig/9158289865d647f6ff009ee15305f3e336c307f02a817c0dd192f4f5a676b9cf/parts/head.png",
+          "sha256": "9158289865d647f6ff009ee15305f3e336c307f02a817c0dd192f4f5a676b9cf"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_crimsonfang_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_crimsonfang_03/rig/fc7e2af96d5919eb4776114a108982c521c55e13f13a0935c8d83926712f7bea/parts/front_fx.png",
+          "sha256": "fc7e2af96d5919eb4776114a108982c521c55e13f13a0935c8d83926712f7bea"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_fire_crimsonfang_03_crimson_maul"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_fire_crimsonfang_03_crimson_maul",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FB923C",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "fire_crimsonfang_03_crimson_maul",
+      "name": "Dung Nham Bạo Thú",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/fire_crimsonfang_03/card_art_raw.png",
+        "sha256": "5d7ad68880aef6579728f43510a56271597a699007fd1f2faf4106aae0085e72",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Crimsonfang: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_fire_crimsonfang_03_crimson_maul",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_crimsonfang_03_crimson_maul",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-086813a3",
+    "last_published_r2_prefix": "bundles/pet/fire_crimsonfang_03/v1.0.0-086813a3/",
+    "last_published_at": "2026-12-17T09:11:06.045Z"
+  }
+}

@@ -10,6 +10,7 @@ import {
 import { checkMotionSources, performanceError, type Performance, RIG_JSON_PATH, validatePetLayerRig, type PetLayerRig, type RigRole } from '@aetheria/pet-layer-rig'
 import { CATALOG_PETS } from '../combat/catalog'
 import type { Element, Gem } from '../combat/wire'
+import type { DeliveryRuneMode, DeliverySignatureOverrides } from '../scene/delivery-fx/types'
 
 export interface ResolvedLayerRig {
   bodySha256?: string
@@ -31,6 +32,13 @@ export interface VfxMetadata {
   primary_color?: string
   secondary_color?: string
   backdrop_tint?: string
+  rune_mode?: DeliveryRuneMode
+  projectile_count?: number
+  ribbon_count?: number
+  mote_count?: number
+  primary_scale?: number
+  impact_spin?: number
+  dramatic_dim?: number
 }
 
 export interface ResolvedVfxAssets {
@@ -52,6 +60,7 @@ export interface ResolvedPetAssets {
   primaryUrl?: string
   runeUrl?: string
   delivery?: string
+  vfxOverrides?: DeliverySignatureOverrides
   boardStyle?: string
   backdropTint?: number
   accent?: number
@@ -320,6 +329,54 @@ function extractPetMetadata(manifest?: AssetManifestV32): {
   }
 }
 
+const VALID_RUNE_MODES: ReadonlySet<DeliveryRuneMode> = new Set([
+  'floor',
+  'caster_target',
+  'vertical_shield',
+  'sky_mandala',
+  'eclipse',
+])
+
+function finiteNumberInRange(value: unknown, min: number, max: number): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max
+    ? value
+    : undefined
+}
+
+function parseVfxOverrides(meta: Record<string, unknown>): DeliverySignatureOverrides | undefined {
+  const rawRune = nonEmptyString(meta.rune_mode)
+  const runeMode =
+    rawRune && VALID_RUNE_MODES.has(rawRune as DeliveryRuneMode)
+      ? (rawRune as DeliveryRuneMode)
+      : undefined
+  const projectileCount = finiteNumberInRange(meta.projectile_count, 1, 16)
+  const ribbonCount = finiteNumberInRange(meta.ribbon_count, 1, 12)
+  const moteCount = finiteNumberInRange(meta.mote_count, 4, 64)
+  const primaryScale = finiteNumberInRange(meta.primary_scale, 120, 480)
+  const impactSpin = finiteNumberInRange(meta.impact_spin, 0, 3)
+  const dramaticDim = finiteNumberInRange(meta.dramatic_dim, 0, 0.85)
+  if (
+    runeMode === undefined &&
+    projectileCount === undefined &&
+    ribbonCount === undefined &&
+    moteCount === undefined &&
+    primaryScale === undefined &&
+    impactSpin === undefined &&
+    dramaticDim === undefined
+  ) {
+    return undefined
+  }
+  return {
+    runeMode,
+    projectileCount,
+    ribbonCount,
+    moteCount,
+    primaryScale,
+    impactSpin,
+    dramaticDim,
+  }
+}
+
 function extractVfxMetadata(manifest: AssetManifestV32): VfxMetadata {
   const payload = manifest.payload
   if (!isRecord(payload)) return {}
@@ -333,12 +390,17 @@ function extractVfxMetadata(manifest: AssetManifestV32): VfxMetadata {
     payload,
   ].filter((src): src is Record<string, unknown> => Boolean(src))
 
-  const pick = (field: keyof VfxMetadata): string | undefined => {
+  const pick = (field: 'delivery' | 'board_style' | 'primary_color' | 'secondary_color' | 'backdrop_tint'): string | undefined => {
     for (const src of sources) {
       const val = nonEmptyString(src[field])
       if (val) return val
     }
     return undefined
+  }
+  let overrides: DeliverySignatureOverrides | undefined
+  for (const src of sources) {
+    overrides = parseVfxOverrides(src)
+    if (overrides) break
   }
 
   return {
@@ -347,6 +409,13 @@ function extractVfxMetadata(manifest: AssetManifestV32): VfxMetadata {
     primary_color: pick('primary_color'),
     secondary_color: pick('secondary_color'),
     backdrop_tint: pick('backdrop_tint'),
+    ...(overrides?.runeMode ? { rune_mode: overrides.runeMode } : {}),
+    ...(overrides?.projectileCount !== undefined ? { projectile_count: overrides.projectileCount } : {}),
+    ...(overrides?.ribbonCount !== undefined ? { ribbon_count: overrides.ribbonCount } : {}),
+    ...(overrides?.moteCount !== undefined ? { mote_count: overrides.moteCount } : {}),
+    ...(overrides?.primaryScale !== undefined ? { primary_scale: overrides.primaryScale } : {}),
+    ...(overrides?.impactSpin !== undefined ? { impact_spin: overrides.impactSpin } : {}),
+    ...(overrides?.dramaticDim !== undefined ? { dramatic_dim: overrides.dramaticDim } : {}),
   }
 }
 
@@ -640,6 +709,7 @@ export class AssetManifestResolver {
           skillArt: card && resolveConfiguredMediaUrl(m, card.path, this.r2PublicBaseUrl, this.revision),
           runeUrl: fx && resolveConfiguredMediaUrl(fx, 'board_rune.webp', this.r2PublicBaseUrl, this.revision),
           delivery: nonEmptyString(colors.delivery),
+          vfxOverrides: parseVfxOverrides(colors),
           boardStyle: nonEmptyString(colors.board_style),
           backdropTint: rgb(colors.backdrop_tint),
           accent: rgb(colors.primary_color),

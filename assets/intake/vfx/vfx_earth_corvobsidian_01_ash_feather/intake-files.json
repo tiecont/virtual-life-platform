@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_corvobsidian_01_ash_feather/primary.png",
+    "sha256": "1b7c176e5dd2d23003ba2ff7e745b31d56764da683f8bf1b159ec81fc72d0a36",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_corvobsidian_01_ash_feather/impact.png",
+    "sha256": "ab02141c9a9dcea524da4f5fb5d2e271ee39a6987cdb24805bbcb91ec54d260d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_corvobsidian_01_ash_feather/board_rune.png",
+    "sha256": "11e51c3102a96bf7da362788a1c5ec692fc28587abd38f14f4cda64910f26fbe",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

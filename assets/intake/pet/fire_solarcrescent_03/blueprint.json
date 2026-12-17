@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_solarcrescent_03",
+    "name": "Solarcrescent",
+    "element": "fire",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_3",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Tinh linh hỏa nguyệt trắng lơ lửng, thân thanh thoát hơn, đôi mắt hổ phách tập trung. Vành vàng hình trăng mở lớn, ngọc xanh sắc, lửa vàng cam cuộn hai bên thành"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Solarcrescent từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1710,
+      "atk": 85,
+      "def": 52,
+      "speed": 116,
+      "max_shield": 561,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_solarcrescent_03/concept_raw.jpg",
+      "sha256": "487754afc7b9da47eac4011c89c134cd6b2ab5f7721fff80954f864c72d87ae3",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_solarcrescent_03/core_body_raw.png",
+      "sha256": "19fc4310e0c0591d25f17db57b0705128a304227b4ac03d2d0130c33e8dc8eb1",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_solarcrescent_03/rig/ba90ab7658db12e9d56e6e874682fe9b09c554d3ac006bcd4c6367473010e8c5/pet-rig.json",
+        "sha256": "ba90ab7658db12e9d56e6e874682fe9b09c554d3ac006bcd4c6367473010e8c5"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_solarcrescent_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_solarcrescent_03/rig/1e079cc5186e971bc5fc6a52011cb44e6ae38d8ba030972f2decdb1fd4ba7949/parts/tail.png",
+          "sha256": "1e079cc5186e971bc5fc6a52011cb44e6ae38d8ba030972f2decdb1fd4ba7949"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_solarcrescent_03/rig/08e0093f17381cb96f25b4aad4439edd42183fa7921061da8e3042a5ca9d9646/parts/body.png",
+          "sha256": "08e0093f17381cb96f25b4aad4439edd42183fa7921061da8e3042a5ca9d9646"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_solarcrescent_03/rig/0344034ab5199fbd74feefd59bdac43cddd754fd8ebf3190fb932b3218e57067/parts/head.png",
+          "sha256": "0344034ab5199fbd74feefd59bdac43cddd754fd8ebf3190fb932b3218e57067"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_solarcrescent_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_solarcrescent_03/rig/523f522f3bb13bdcf691cc402392815eb3e5cc95cf77527b57a1834143a1ca00/parts/front_fx.png",
+          "sha256": "523f522f3bb13bdcf691cc402392815eb3e5cc95cf77527b57a1834143a1ca00"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_fire_solarcrescent_03_corona_sickle"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_solarcrescent_03_corona_sickle",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#64E9FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "fire_solarcrescent_03_corona_sickle",
+      "name": "Nhật Nguyệt Phần Thiên",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/fire_solarcrescent_03/card_art_raw.png",
+        "sha256": "04dc6a44528ca82c1e2367e0fed98a8bcfc536e04cb2d198700b41c5962bc845",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Solarcrescent: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_fire_solarcrescent_03_corona_sickle",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_solarcrescent_03_corona_sickle",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-c9d3dddd",
+    "last_published_r2_prefix": "bundles/pet/fire_solarcrescent_03/v1.0.0-c9d3dddd/",
+    "last_published_at": "2026-12-17T09:07:02.729Z"
+  }
+}

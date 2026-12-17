@@ -1,0 +1,185 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_shirakitsune_03",
+    "name": "Shirakitsune",
+    "element": "water",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_3",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Vẽ mới cáo băng Dạng 3 trong mẫu, đứng kiêu hãnh nghiêng sang phải trên bốn chân thanh thoát, cổ và thân cân đối. Giữ mõm cáo dài, cặp tai trắng dựng, mắt lam rực rõ, ngọc trán xanh, giáp ngực chàm viền vàng, chùm đuôi c"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Shirakitsune từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1740,
+      "atk": 87,
+      "def": 52,
+      "speed": 120,
+      "max_shield": 575,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_shirakitsune_03/concept_raw.jpg",
+      "sha256": "15f52d16ee89af58e7bb74b060d3b0488313c2d6ac4388d6ca5bba75553b4480",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_shirakitsune_03/core_body_raw.png",
+      "sha256": "0ad920338f582a6020728ff0ddbab648d2898b2f8cc6a853cf75870420faf0af",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_shirakitsune_03/rig/7d9524c28d663a05556405591ff1460a3895805cdd1732259fa2f33056bb4515/pet-rig.json",
+        "sha256": "7d9524c28d663a05556405591ff1460a3895805cdd1732259fa2f33056bb4515"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_shirakitsune_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_shirakitsune_03/rig/97160a5bc3336f00f818808e2d67c59b7c0763cadd15fe2bb8ef129aead7734b/parts/tail.png",
+          "sha256": "97160a5bc3336f00f818808e2d67c59b7c0763cadd15fe2bb8ef129aead7734b"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_shirakitsune_03/rig/46fa9c32e43a173463b9c84ed8a86e0436febe3cf04b20e04ca98ccb7285a082/parts/body.png",
+          "sha256": "46fa9c32e43a173463b9c84ed8a86e0436febe3cf04b20e04ca98ccb7285a082"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_shirakitsune_03/rig/e13c35ff565a02eb8033d9b2decfcb8d2851d9ed83ed8327e86ec6398d313e97/parts/head.png",
+          "sha256": "e13c35ff565a02eb8033d9b2decfcb8d2851d9ed83ed8327e86ec6398d313e97"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_shirakitsune_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_shirakitsune_03/rig/7360c0c6648b9cb792e83910cef9572c2b672327344dbf87b5fd44c4615973b6/parts/front_fx.png",
+          "sha256": "7360c0c6648b9cb792e83910cef9572c2b672327344dbf87b5fd44c4615973b6"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_water_shirakitsune_03_kitsune_frost"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_shirakitsune_03_kitsune_frost",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFFFFF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "water_shirakitsune_03_kitsune_frost",
+      "name": "Cửu Hàn Bạch Hồ",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/water_shirakitsune_03/card_art_raw.png",
+        "sha256": "51f01f55d9538429e9b395076e66a3e8e09eecdc44d59244e0b5ada77858af6f",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Shirakitsune: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_water_shirakitsune_03_kitsune_frost",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_shirakitsune_03_kitsune_frost",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b630ea5b",
+    "last_published_r2_prefix": "bundles/pet/water_shirakitsune_03/v1.0.0-b630ea5b/",
+    "last_published_at": "2026-12-17T09:11:38.432Z"
+  }
+}

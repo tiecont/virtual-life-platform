@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Crescelia — Tân Nguyệt Kim Quang VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "pure_energy",
+    "delivery": "volt_siphon",
+    "board_style": "lunar_halo",
+    "primary_color": "#7CF7E4",
+    "secondary_color": "#FFE599",
+    "backdrop_tint": "#0B1D24",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 276,
+    "impact_spin": 0.84,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_02_crescent_arc/primary.png",
+      "sha256": "e528990c8601b437f5a1796eb9fed7586b7873eb376e9c0588857f57cb8598d8",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_02_crescent_arc/impact.png",
+      "sha256": "b51cea2df1e4e6decbec4d2950d35bd98e6be7cfa35e2d265ee7227160ed58bc",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_selenor_02_crescent_arc/board_rune.png",
+      "sha256": "be5e48ef0cd1ac1d85b9de43458b355ff3f9f6f4ea40a4eb6b210ebffa41f584",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-cea9c242",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_selenor_02_crescent_arc/v1.0.0-cea9c242/",
+    "last_published_at": "2026-12-17T09:02:32.458Z"
+  }
+}

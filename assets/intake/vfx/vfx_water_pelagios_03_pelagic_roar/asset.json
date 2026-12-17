@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Pelagios — Hải Vương Nộ Triều VFX",
+  "metadata": {
+    "element": "water",
+    "material": "pure_energy",
+    "delivery": "abyssal_deluge",
+    "board_style": "wave_crest",
+    "primary_color": "#22D3EE",
+    "secondary_color": "#A5F3FC",
+    "backdrop_tint": "#061B24",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 8,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 329,
+    "impact_spin": 1.18,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_pelagios_03_pelagic_roar/primary.png",
+      "sha256": "69a98439807df5b149d23c9a09fd8595d7908b8569d9ea037d24b6d822d44928",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_pelagios_03_pelagic_roar/impact.png",
+      "sha256": "d8ea1a946169135e16dcde19b47930608302e075fed83017efda6793aeb13fd8",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_pelagios_03_pelagic_roar/board_rune.png",
+      "sha256": "8a49e7391620a8cc1ddc3c30a61acba1c6c930919d77f16949087ef548adc1e0",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-ec2a42c9",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_pelagios_03_pelagic_roar/v1.0.0-ec2a42c9/",
+    "last_published_at": "2026-12-17T09:05:06.595Z"
+  }
+}

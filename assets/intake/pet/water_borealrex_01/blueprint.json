@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_borealrex_01",
+    "name": "Gildcub",
+    "element": "water",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_1",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cho linh thú băng bốn chân này về Dạng 1 chibi Pokiwar nhỏ tròn, đầu lớn bằng nửa thân, mõm ngắn, mắt to hổ phách tự tin, chân mập ngắn, thân xanh da trời, bờm trắng bông, sừng vàng chỉ mới nhú, hai mầm tinh thể xanh ở đ"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Gildcub từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_borealrex_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1210,
+      "atk": 59,
+      "def": 38,
+      "speed": 100,
+      "max_shield": 425,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_borealrex_01/concept_raw.jpg",
+      "sha256": "b7ac1a9dcfd9606268db1e058278f9ec3ef8d0151f1a1750af8c565d24a603dc",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_borealrex_01/core_body_raw.png",
+      "sha256": "781fcd176bb1ced95bd0624a303ad52185f1a432b1542dec10beca978832c26b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_borealrex_01/rig/0e5b391ed0bbfceb750f79bf72730c32be709253bee5f0b0ab50b316acd4bb56/pet-rig.json",
+        "sha256": "0e5b391ed0bbfceb750f79bf72730c32be709253bee5f0b0ab50b316acd4bb56"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_borealrex_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_borealrex_01/rig/52551b98f292dc95fa81550c9cd0ca174fd8e77073b62ab08dc8544bcc45317d/parts/tail.png",
+          "sha256": "52551b98f292dc95fa81550c9cd0ca174fd8e77073b62ab08dc8544bcc45317d"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_borealrex_01/rig/379fb5d0b1ab2ef827f413768f46cf8d3ec3adac37e0341bd94a084017288aa1/parts/body.png",
+          "sha256": "379fb5d0b1ab2ef827f413768f46cf8d3ec3adac37e0341bd94a084017288aa1"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_borealrex_01/rig/b643d53a5c6c050c8cab5990fd0f7874a67e04836159481ea75a13443253a642/parts/head.png",
+          "sha256": "b643d53a5c6c050c8cab5990fd0f7874a67e04836159481ea75a13443253a642"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_borealrex_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_borealrex_01/rig/b9c55ee9ac1075723327ad16b76368731614a0559431102fc7abaf8ae0160b0f/parts/front_fx.png",
+          "sha256": "b9c55ee9ac1075723327ad16b76368731614a0559431102fc7abaf8ae0160b0f"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_water_borealrex_01_frost_cub"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_water_borealrex_01_frost_cub",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FDE047",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "borealrex_rage_01",
+      "name": "Lăng Kính Hàn Bờm · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/water_borealrex_01/card_art_raw.png",
+        "sha256": "7cb873f4b2eda4bf5c49190fb0b9fe930848f2ae4a21dc59b0f3c7946dc5a3fb",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_water_borealrex_01_frost_cub",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_borealrex_01_frost_cub",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b540f72c",
+    "last_published_r2_prefix": "bundles/pet/water_borealrex_01/v1.0.0-b540f72c/",
+    "last_published_at": "2026-12-17T09:12:03.216Z"
+  }
+}

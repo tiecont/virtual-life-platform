@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_sylvanox_02_jade_charge/primary.png",
+    "sha256": "6601f94761b7fa1133bd3b2d22b8fd134f3f5a3a6e6a17c58ea32396ec8a8522",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_sylvanox_02_jade_charge/impact.png",
+    "sha256": "9828a5adca11f154eea305097989abc1ae0a0bf9ff7e38756fa04a2b979411fd",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_sylvanox_02_jade_charge/board_rune.png",
+    "sha256": "2827e0b4fde7e5a3c63ee8240c88a8c22573d0249e8a37893c9472dcda2535b2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

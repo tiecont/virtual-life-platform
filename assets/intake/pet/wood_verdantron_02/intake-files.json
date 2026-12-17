@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/wood_verdantron_02/concept_raw.jpg",
+    "sha256": "807be098224800cf14c21b5289d7095abc62b5fbfcdbbd016847ab6fb914ce84",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/wood_verdantron_02/core_body_raw.png",
+    "sha256": "fbc55d3243b3ca2f5839b8171332dc33dc9016ae22dd3588c82d1f78a77a433e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/wood_verdantron_02/card_art_raw.png",
+    "sha256": "519d7aa20822d59ff5778abf80147e7c5c167c09f278000deb438a3bb151b9c7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

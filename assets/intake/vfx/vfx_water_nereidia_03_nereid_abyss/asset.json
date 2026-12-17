@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Nereidia — Thủy Thần Hải Xoáy VFX",
+  "metadata": {
+    "element": "water",
+    "material": "pure_energy",
+    "delivery": "abyssal_deluge",
+    "board_style": "spiral_veil",
+    "primary_color": "#38BDF8",
+    "secondary_color": "#6EE7B7",
+    "backdrop_tint": "#061B26",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 6,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 313,
+    "impact_spin": 1.06,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_nereidia_03_nereid_abyss/primary.png",
+      "sha256": "2f0811b3d8f878ea056986d02f42255d32d329068f5de1054cf6622eaed362da",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_nereidia_03_nereid_abyss/impact.png",
+      "sha256": "2dfbec9da78d7d8fce54e0b6fc493fdb9aabebc21b9d0ae4a4bd5bb6283cc711",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_nereidia_03_nereid_abyss/board_rune.png",
+      "sha256": "94ad1f912f45a1aa97903176b1e9767232168857bb10142083941acfb9665346",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-f1c4b952",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_nereidia_03_nereid_abyss/v1.0.0-f1c4b952/",
+    "last_published_at": "2026-12-17T09:05:15.747Z"
+  }
+}

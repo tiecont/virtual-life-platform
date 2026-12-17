@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_nereidia_02",
+    "name": "Veilwave",
+    "element": "water",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_2",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "serpentine_coil",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "flowing_ribbons_tails",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Cho Pet này ở Dạng 2 trung gian biết chiến đấu, vây dài vừa, thân uyển chuyển đang xoay, tóc sóng bồng lên. Giữ bé cá tiên xanh da trời lơ lửng không chân, mắt đỏ ruby, tóc lượn như sóng xanh, vây trắng, họa tiết đỏ ở ng"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Veilwave từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_nereidia_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1465,
+      "atk": 74,
+      "def": 45,
+      "speed": 111,
+      "max_shield": 495,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_nereidia_02/concept_raw.jpg",
+      "sha256": "6b2b7756b4e41603eae811fe2ae9675f58e8663ff184ffec5449fdb8c95e8507",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_nereidia_02/core_body_raw.png",
+      "sha256": "6839d8a2b6889d23b7cebdd2ef937b17a28c08ac8b6cbe66af82058b4bad7819",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_nereidia_02/rig/1d63ceb103044b628046bbc946edd8e077b222e3d6408ccdbf8c7698dc35c0ad/pet-rig.json",
+        "sha256": "1d63ceb103044b628046bbc946edd8e077b222e3d6408ccdbf8c7698dc35c0ad"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_nereidia_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_nereidia_02/rig/56269ae0be5c507ebcc6b4ce1094c2cfc7be84bd6a32d810027f04a7e685188e/parts/tail.png",
+          "sha256": "56269ae0be5c507ebcc6b4ce1094c2cfc7be84bd6a32d810027f04a7e685188e"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_nereidia_02/rig/1d1c3820b9f889693b5c4dd73de4d60f0e50f4168009069f17c19a5d6dac760c/parts/body.png",
+          "sha256": "1d1c3820b9f889693b5c4dd73de4d60f0e50f4168009069f17c19a5d6dac760c"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_nereidia_02/rig/52655740848da843e1c7283dedca71e221f372fa1bd2523b6c8c70b0b5cbc44e/parts/head.png",
+          "sha256": "52655740848da843e1c7283dedca71e221f372fa1bd2523b6c8c70b0b5cbc44e"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_nereidia_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_nereidia_02/rig/e7cab647e8846da4136e914762fc8d8f2b5dbb827bbee187bb2e33472d0b4106/parts/front_fx.png",
+          "sha256": "e7cab647e8846da4136e914762fc8d8f2b5dbb827bbee187bb2e33472d0b4106"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "serpentine_coil",
+    "motion_preset": "serpentine_coil",
+    "idle": {
+      "motion": "serpentine_coil_idle",
+      "ambient_vfx": "vfx_water_nereidia_02_veil_spiral"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_nereidia_02_veil_spiral",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#6EE7B7",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "water_nereidia_02_veil_spiral",
+      "name": "Bích Ba Vương Miện",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/water_nereidia_02/card_art_raw.png",
+        "sha256": "c8c510fdcfea166df9fb1b0e3249e0c02360cc9660bc0d65776b7d88412d4c54",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Veilwave: dựng lá chắn +95 Khiên và giảm 25% sát thương trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_nereidia_02_veil_spiral",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_nereidia_02_veil_spiral",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-efef741c",
+    "last_published_r2_prefix": "bundles/pet/water_nereidia_02/v1.0.0-efef741c/",
+    "last_published_at": "2026-12-17T09:12:02.958Z"
+  }
+}

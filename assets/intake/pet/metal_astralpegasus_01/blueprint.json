@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_astralpegasus_01",
+    "name": "Pegakid",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "regal_mystic",
+      "has_wings": true,
+      "seed": "Cho Pet này về Dạng 1 chibi nhỏ nhắn đáng yêu. Giữ kỳ lân bốn chân trắng xanh, sừng vàng, giáp ngọc đỏ, một cặp cánh trắng. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ bóng và bắt sáng chi"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Pegakid từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_astralpegasus_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1215,
+      "atk": 63,
+      "def": 36,
+      "speed": 109,
+      "max_shield": 425,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_astralpegasus_01/concept_raw.jpg",
+      "sha256": "2994a9ea396d85a32ad67b15bd89e88eecaf69565993f3443b6daab45eb8fbd6",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_astralpegasus_01/core_body_raw.png",
+      "sha256": "d17f5285e677626e45d72d966fbca011e5f0365483ba4bb8d897c95120d4c6d5",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_astralpegasus_01/rig/7db7cb3b295a276d5672a8c233ad790306f10661be24b4dfa73195e799b3383e/pet-rig.json",
+        "sha256": "7db7cb3b295a276d5672a8c233ad790306f10661be24b4dfa73195e799b3383e"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/d97d0aa2168e5cddcd1dfe673a63ede3ec2f1d34abdb694a438754919eba21f4/parts/tail.png",
+          "sha256": "d97d0aa2168e5cddcd1dfe673a63ede3ec2f1d34abdb694a438754919eba21f4"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/1b2559c87a82dbc10a0f8657fadb74d613c23fd32f3e1a3f4d4a37d5a3088983/parts/body.png",
+          "sha256": "1b2559c87a82dbc10a0f8657fadb74d613c23fd32f3e1a3f4d4a37d5a3088983"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/87b6ec0ec9128b1b7ad43cfc083918f5b368c5d8f563797e41900efaea42a787/parts/head.png",
+          "sha256": "87b6ec0ec9128b1b7ad43cfc083918f5b368c5d8f563797e41900efaea42a787"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/8e28c4e5c3143db8a08aa52a867b6f0cf0fe559f2e30156a38faf17deff1ce5e/parts/front_fx.png",
+          "sha256": "8e28c4e5c3143db8a08aa52a867b6f0cf0fe559f2e30156a38faf17deff1ce5e"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/dd9ee8e2aed6f24c0038610b07b88ec72f9069e2b160631a107942b3dba92c71/parts/wing_l.png",
+          "sha256": "dd9ee8e2aed6f24c0038610b07b88ec72f9069e2b160631a107942b3dba92c71"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/metal_astralpegasus_01/rig/72c3dd9bb61127171174b635c6cd82ee3d64d07a24ca1cb302a757d0aa4e5653/parts/wing_r.png",
+          "sha256": "72c3dd9bb61127171174b635c6cd82ee3d64d07a24ca1cb302a757d0aa4e5653"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_astralpegasus_01_horn_gleam"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_astralpegasus_01_horn_gleam",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FB7185",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "astralpegasus_rage_01",
+      "name": "Bạch Dực Xuyên Vân · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_astralpegasus_01/card_art_raw.png",
+        "sha256": "183049ddc6dcf0708c5e903799ac754958870fbceda8f162a3a5e4a55ce76826",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_astralpegasus_01_horn_gleam",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_astralpegasus_01_horn_gleam",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-cb44741b",
+    "last_published_r2_prefix": "bundles/pet/metal_astralpegasus_01/v1.0.0-cb44741b/",
+    "last_published_at": "2026-12-17T09:10:06.147Z"
+  }
+}

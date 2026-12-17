@@ -9,6 +9,7 @@ import {
   resolveDeliverySignature,
   type StrikeKind,
 } from './delivery-fx'
+import { CATALOG_PETS } from '../combat/catalog'
 import { classifyDeliveryArchetype, DELIVERY_ARCHETYPES, impactShader } from './vfx'
 
 vi.mock('pixi-filters', () => {
@@ -225,5 +226,35 @@ describe('data-driven 38-Pet unique multi-layer texture & UV-ribbon delivery VFX
       ).toBe(true)
       expect(guardFront.getChildByLabel('vfx-delivery-stage')?.children.length ?? 0).toBeGreaterThan(3)
     }
+  })
+
+  it('gives all 180 catalog Pets unique vfx_profile keys and merges per-bundle metadata overrides cleanly', () => {
+    expect(CATALOG_PETS).toHaveLength(180)
+    const profiles = new Set(CATALOG_PETS.map((pet) => pet.vfx_profile))
+    expect(profiles.size).toBe(180)
+
+    const base = resolveDeliverySignature('dragon_inferno')
+    expect(base).toBeDefined()
+    const overridden = resolveDeliverySignature('dragon_inferno', {
+      runeMode: 'sky_mandala',
+      projectileCount: 7,
+      ribbonCount: 6,
+      moteCount: 30,
+      primaryScale: 325,
+      impactSpin: 1.18,
+      dramaticDim: 0.52,
+    })
+    expect(overridden).toMatchObject({
+      id: base!.id,
+      formation: base!.formation,
+      runeMode: 'sky_mandala',
+      projectileCount: 7,
+      ribbonCount: 6,
+      moteCount: 30,
+      primaryScale: 325,
+      impactSpin: 1.18,
+      dramaticDim: 0.52,
+    })
+    expect(DELIVERY_SIGNATURES.dragon_inferno.projectileCount).toBe(base!.projectileCount)
   })
 })

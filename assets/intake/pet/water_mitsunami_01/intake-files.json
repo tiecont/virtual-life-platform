@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/water_mitsunami_01/concept_raw.jpg",
+    "sha256": "1bc69aa4115af2ad142132e6f3ddb9189f8e64b470853da88ebfa010a225ead7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/water_mitsunami_01/core_body_raw.png",
+    "sha256": "907eacf8508d239842c39fac91fe138765d79f6c8f645ecd2674e2b177717fb7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/water_mitsunami_01/card_art_raw.png",
+    "sha256": "8e579c9bf4d4f478d3e03f60e4b3a1e25a69ea260e6671ffbcc41b6aabfbc516",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

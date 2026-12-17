@@ -177,6 +177,7 @@ export async function playAttack(
       }
       paintDeliveryAttack({
         delivery: art?.delivery,
+        vfxOverrides: art?.vfxOverrides,
         boardStyle: art?.boardStyle,
         actionKind: event.action_kind,
         world: arena.world,

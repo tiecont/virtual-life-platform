@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_ryugetsu_03",
+    "name": "Ryugetsu",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Cho võ sĩ thú này lên Dạng 3 nhé, đứng hai chân như cũ. Đổi hẳn sang thế võ chùng gối thấp nghiêng người, một tay tung cú đấm thẳng ra trước, tay kia gập ngang ngực. Mào vàng xếp tầng vuốt ngược, giáp tay khảm lam và lưỡ"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Ryugetsu từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1723,
+      "atk": 90,
+      "def": 51,
+      "speed": 116,
+      "max_shield": 562,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_ryugetsu_03/concept_raw.jpg",
+      "sha256": "9aa900f210c0135a2b9aa544df524146c1f3d95407eb24b996593e5bdb7cf78d",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_ryugetsu_03/core_body_raw.png",
+      "sha256": "9978ad8d99c139c64827c9b5632805323058614e11cd0a202d9932677c4b7fd9",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_ryugetsu_03/rig/f42ddd2bda7a1fd9e289a8331a3b795b66c5d6559f7a789e7f3c6dd5355011ef/pet-rig.json",
+        "sha256": "f42ddd2bda7a1fd9e289a8331a3b795b66c5d6559f7a789e7f3c6dd5355011ef"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_ryugetsu_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_ryugetsu_03/rig/bc7b3f0429d40d3f9132307ed65356a240a53b9b73d2c378bcffbefbaee315ed/parts/tail.png",
+          "sha256": "bc7b3f0429d40d3f9132307ed65356a240a53b9b73d2c378bcffbefbaee315ed"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_ryugetsu_03/rig/d39e9d5f6b0cee3e200d5a9bd8d54852f7c146b072a984f0b64b40028d02efc7/parts/body.png",
+          "sha256": "d39e9d5f6b0cee3e200d5a9bd8d54852f7c146b072a984f0b64b40028d02efc7"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_ryugetsu_03/rig/12f6365a22739b408aed4d7dd6e6c688d3b7ea73a15e476c4a97b11a5b5f169a/parts/head.png",
+          "sha256": "12f6365a22739b408aed4d7dd6e6c688d3b7ea73a15e476c4a97b11a5b5f169a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_ryugetsu_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_ryugetsu_03/rig/1c330db7526cbea183a9a93e38467c371b643cc301e04a95e01300ba89763b6b/parts/front_fx.png",
+          "sha256": "1c330db7526cbea183a9a93e38467c371b643cc301e04a95e01300ba89763b6b"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_ryugetsu_03_ryugetsu_palm"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_ryugetsu_03_ryugetsu_palm",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#F43F5E",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_ryugetsu_03_ryugetsu_palm",
+      "name": "Long Nguyệt Phá Sơn",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_ryugetsu_03/card_art_raw.png",
+        "sha256": "ab672b33b985eb91bceb25ac63d8a9811d42bd920231e74407437c2a16345002",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Ryugetsu: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_ryugetsu_03_ryugetsu_palm",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_ryugetsu_03_ryugetsu_palm",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_ryugetsu_03_ryugetsu_palm",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-039b0123",
+    "last_published_r2_prefix": "bundles/pet/metal_ryugetsu_03/v1.0.0-039b0123/",
+    "last_published_at": "2026-12-17T09:10:05.318Z"
+  }
+}

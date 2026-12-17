@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_tempusarcan_01_clock_card/primary.png",
+    "sha256": "df5b403f0da83841764e62febab94d1d1f674a97819b922ab2e40e1cd17e42c6",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_tempusarcan_01_clock_card/impact.png",
+    "sha256": "b8123b015eb9b77ba0815f5a93d9f2653341cf542daf25363b794135ba8b7478",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_tempusarcan_01_clock_card/board_rune.png",
+    "sha256": "0d4f5cef805e9f40ecfbb4ac8b235a529945d3cbfcf155643a087400db2b3a8f",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

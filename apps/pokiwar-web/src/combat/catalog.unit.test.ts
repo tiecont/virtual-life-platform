@@ -40,7 +40,7 @@ describe('pokiwar-web catalog bridge', () => {
   it('loads multi-line pets, passives/rage skills, S+ ultimate cards, and progression rules dynamically', () => {
     const evolvablePets = CATALOG_PETS.filter((p) => !p.fixed_legendary)
     const evolvableLines = new Set(evolvablePets.map((p) => p.evolution_line))
-    expect(CATALOG_PETS).toHaveLength(38)
+    expect(CATALOG_PETS).toHaveLength(180)
     expect(evolvablePets.length % 3).toBe(0)
     expect(CATALOG_PASSIVES).toHaveLength(CATALOG_PETS.length)
     expect(CATALOG_RAGE_SKILLS).toHaveLength(CATALOG_PETS.length)

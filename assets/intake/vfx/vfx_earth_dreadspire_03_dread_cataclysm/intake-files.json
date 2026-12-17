@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_03_dread_cataclysm/primary.png",
+    "sha256": "93e726b742e0a236cea595fffca137ce9c4874f08647cf316392cdab1072aff4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_03_dread_cataclysm/impact.png",
+    "sha256": "a98c6b8b9769b0cdb352535351131927549dae7cc940af28bf4fd403802f3e91",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_dreadspire_03_dread_cataclysm/board_rune.png",
+    "sha256": "ddffef42716b1837b6ce1a442ebd7d95e0a1c63d7f7190b4423c30f55204d77e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

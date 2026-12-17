@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_tempusarcan_02_arcana_deal/primary.png",
+    "sha256": "5fa8bba60b5e2c3b4acac54adbb25270d66f0032c082743a1595b1e72423d975",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_tempusarcan_02_arcana_deal/impact.png",
+    "sha256": "450b2f188816b6fe812e910d845d0a527ccb36b9f359d4a443bad818e2f7a6e7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_tempusarcan_02_arcana_deal/board_rune.png",
+    "sha256": "43854bb6fd5e0bb6508c48a8320441eb7dd08b4df275f481868fc0c2f088197b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

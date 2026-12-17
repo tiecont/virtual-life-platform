@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_terragard_02_jade_slam/primary.png",
+    "sha256": "99e12a67bef9040a78c96fcf58b9c761de51cc821fdf12d47680864b6cec37b6",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_terragard_02_jade_slam/impact.png",
+    "sha256": "c9105ec8ae9563fc01664d215179f216ba2fe92dfbc3047288c29bb54a8b62be",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_terragard_02_jade_slam/board_rune.png",
+    "sha256": "071f104d6aaacc7b9837adf26d289ecc85ebc8e64af08f18f3e34b0521ff26df",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

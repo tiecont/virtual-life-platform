@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_novastriker_03",
+    "name": "Novastriker",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_agile",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "fierce_agile",
+      "has_wings": false,
+      "seed": "Tạo Dạng 3 trưởng thành hoàn chỉnh của cùng Pet trong mẫu. Linh thú trắng cơ thể khỏe bật vọt tới, một tay mở phóng sức mạnh xanh, tay kia co về sau, hai chân tách rõ. Mũ lửa xanh băng phân nhiều nhánh nổi bật vương miện"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Novastriker từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1733,
+      "atk": 91,
+      "def": 51,
+      "speed": 117,
+      "max_shield": 567,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_novastriker_03/concept_raw.jpg",
+      "sha256": "02ce04ff8af6731514d4eeb0cab67be5a63e1b254ad6bcfddd0769d678e53b18",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_novastriker_03/core_body_raw.png",
+      "sha256": "06795ca66457f14151411c16d197bfe9061ce473a819e73136952815cb3ae77f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_novastriker_03/rig/e38842c18617bde824c5358df75fd8561bd613c8636f3037dd46fa2ff81e8d3d/pet-rig.json",
+        "sha256": "e38842c18617bde824c5358df75fd8561bd613c8636f3037dd46fa2ff81e8d3d"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_novastriker_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_novastriker_03/rig/6e8f098c4a0a1b946a601b40b267f4a8b9bbf0a72eed8d2aebe95699899328d4/parts/tail.png",
+          "sha256": "6e8f098c4a0a1b946a601b40b267f4a8b9bbf0a72eed8d2aebe95699899328d4"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_novastriker_03/rig/bd51032219d70c470096973a9545ccdf805bc6ebedb6c49bb8539bc68fc3c07e/parts/body.png",
+          "sha256": "bd51032219d70c470096973a9545ccdf805bc6ebedb6c49bb8539bc68fc3c07e"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_novastriker_03/rig/86433d8b06268353799864deb63063e2f042bfb0c96234d680fea8967c9a2d97/parts/head.png",
+          "sha256": "86433d8b06268353799864deb63063e2f042bfb0c96234d680fea8967c9a2d97"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_novastriker_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_novastriker_03/rig/d4214fd7493bf43bd399bc3974d9b0312312dce6c47d15c0566e83eb2ed4477d/parts/front_fx.png",
+          "sha256": "d4214fd7493bf43bd399bc3974d9b0312312dce6c47d15c0566e83eb2ed4477d"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_agile",
+    "motion_preset": "grounded_agile",
+    "idle": {
+      "motion": "grounded_agile_idle",
+      "ambient_vfx": "vfx_metal_novastriker_03_quasar_impact"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_novastriker_03_quasar_impact",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF5E6C",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_novastriker_03_quasar_impact",
+      "name": "Siêu Tân Tinh Phá",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_novastriker_03/card_art_raw.png",
+        "sha256": "29420e416b82d99e2bfaab2d7120823e350673b2d60cecf20616991d9e09c0e2",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Novastriker: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_novastriker_03_quasar_impact",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_novastriker_03_quasar_impact",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_novastriker_03_quasar_impact",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-02d5643a",
+    "last_published_r2_prefix": "bundles/pet/metal_novastriker_03/v1.0.0-02d5643a/",
+    "last_published_at": "2026-12-17T09:07:26.737Z"
+  }
+}

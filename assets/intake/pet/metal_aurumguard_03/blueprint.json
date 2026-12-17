@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_aurumguard_03",
+    "name": "Aurumguard",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_heavy",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cho Pet này lên Dạng 3 nhé, trưởng thành mạnh mẽ hơn, đổi thế chiến đấu, giữ nguyên cách di chuyển. Giữ chiến binh giáp trắng vàng hai chân, sừng cong, trường thương tua nâu và lửa trên nắm tay. Lao tới, giáp vai và mão "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Aurumguard từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1813,
+      "atk": 83,
+      "def": 56,
+      "speed": 109,
+      "max_shield": 602,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_aurumguard_03/concept_raw.jpg",
+      "sha256": "8804ef8e16c0329c4716693a33700175c5d9a846e7c2ad195e5cd183ed1b7778",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_aurumguard_03/core_body_raw.png",
+      "sha256": "48aebff37ae736c1be41e517361d92500fa2b3d50b8b2fdf8f06e79957bd4013",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_aurumguard_03/rig/0e177dd38b56cc4898a8bb1b35f46370df46e3ae057146487dbb9f585fab7036/pet-rig.json",
+        "sha256": "0e177dd38b56cc4898a8bb1b35f46370df46e3ae057146487dbb9f585fab7036"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_aurumguard_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_aurumguard_03/rig/6b48e9cfa9ca3661dc87ff4d8d05a94dad2b5adf44eccd4526e1d0e4fa3f7c17/parts/tail.png",
+          "sha256": "6b48e9cfa9ca3661dc87ff4d8d05a94dad2b5adf44eccd4526e1d0e4fa3f7c17"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_aurumguard_03/rig/dcbbd7420c004173d1c2f836865e72fc1e010cd19a20b3088e5add6893308794/parts/body.png",
+          "sha256": "dcbbd7420c004173d1c2f836865e72fc1e010cd19a20b3088e5add6893308794"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_aurumguard_03/rig/6961fc7ecfde759044c377e5d406e967bf8a6173294b6b709c03835b09c4631f/parts/head.png",
+          "sha256": "6961fc7ecfde759044c377e5d406e967bf8a6173294b6b709c03835b09c4631f"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_aurumguard_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_aurumguard_03/rig/dfe4cf53e8df4ec80f98d560410f871f07cd44ee6bbe72a07a02315011ca09fe/parts/front_fx.png",
+          "sha256": "dfe4cf53e8df4ec80f98d560410f871f07cd44ee6bbe72a07a02315011ca09fe"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_heavy",
+    "motion_preset": "grounded_heavy",
+    "idle": {
+      "motion": "grounded_heavy_idle",
+      "ambient_vfx": "vfx_metal_aurumguard_03_aurum_phalanx"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_aurumguard_03_aurum_phalanx",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#F8FAFC",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_aurumguard_03_aurum_phalanx",
+      "name": "Kim Vệ Bất Bại",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_aurumguard_03/card_art_raw.png",
+        "sha256": "6c7104430c620f39afee60d61d7475a7106e6a7f8a3e4b1d6b706be4c9ff963b",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Aurumguard: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_aurumguard_03_aurum_phalanx",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_aurumguard_03_aurum_phalanx",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_aurumguard_03_aurum_phalanx",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-3dee60e9",
+    "last_published_r2_prefix": "bundles/pet/metal_aurumguard_03/v1.0.0-3dee60e9/",
+    "last_published_at": "2026-12-17T09:09:54.597Z"
+  }
+}

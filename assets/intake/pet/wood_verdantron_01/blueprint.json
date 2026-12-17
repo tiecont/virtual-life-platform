@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "wood_verdantron_01",
+    "name": "Sproutbot",
+    "element": "wood",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "wood",
+      "tier": "common_1",
+      "material": "mecha",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "dominant_monolith",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "brutal_heavy",
+      "has_wings": false,
+      "seed": "Cho robot này về Dạng 1 chibi Pokiwar siêu nhỏ gọn và đáng yêu. Tỉ lệ cao 1,75 đầu, mũ tròn xanh lá có 1 chỏm lam bé, mặt kính đen với hai mắt đỏ to long lanh đầy quyết tâm. Thân tròn tí xíu, tay chân mập ngắn, lõi ngọc "
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Sproutbot từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "wood_verdantron_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1275,
+      "atk": 60,
+      "def": 40,
+      "speed": 98,
+      "max_shield": 460,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/wood_verdantron_01/concept_raw.jpg",
+      "sha256": "49ee1719a0dcc7e346060a8ac8842d62fa2e607ed3af068aae9a78dd0bc67a72",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/wood_verdantron_01/core_body_raw.png",
+      "sha256": "c973a770c3f879cbedc0630657b2aef029b850368c17ee38fbba25743d81dc54",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/wood_verdantron_01/rig/70eb19a99fac79d6dcb3bee64bda024c78ec80c6925a37e897a3d1f8ca25f40c/pet-rig.json",
+        "sha256": "70eb19a99fac79d6dcb3bee64bda024c78ec80c6925a37e897a3d1f8ca25f40c"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/wood_verdantron_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/wood_verdantron_01/rig/e145e95b63f592106f2ef312b630fb29bb22863ab4a72ca9a09c73b78a9be645/parts/tail.png",
+          "sha256": "e145e95b63f592106f2ef312b630fb29bb22863ab4a72ca9a09c73b78a9be645"
+        },
+        "body": {
+          "r2_key": "intake/pet/wood_verdantron_01/rig/b697285fe34a416eaa7883f4b4285c3dd59ba41a79a1e8e9829aebb65427ea30/parts/body.png",
+          "sha256": "b697285fe34a416eaa7883f4b4285c3dd59ba41a79a1e8e9829aebb65427ea30"
+        },
+        "head": {
+          "r2_key": "intake/pet/wood_verdantron_01/rig/89d88f2be68b0989bc8468c0dd8fafebf74c1e413239a908dcb1c7bb69d03d78/parts/head.png",
+          "sha256": "89d88f2be68b0989bc8468c0dd8fafebf74c1e413239a908dcb1c7bb69d03d78"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/wood_verdantron_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/wood_verdantron_01/rig/71399258f52305c51e5d1d7cfdf19dd3e5ac53e4fe8bde351a8b5955c2d443b8/parts/front_fx.png",
+          "sha256": "71399258f52305c51e5d1d7cfdf19dd3e5ac53e4fe8bde351a8b5955c2d443b8"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_wood_verdantron_01_bio_bolt"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_wood_verdantron_01_bio_bolt",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#67E8F9",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "wood",
+    "fallback_material": "mecha"
+  },
+  "skill_cards": [
+    {
+      "id": "verdantron_rage_01",
+      "name": "Pha Lê Mộc Trảo · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/wood_verdantron_01/card_art_raw.png",
+        "sha256": "b1eae5f169f81f71cc1bdd3de395c912684161ccc1d97bb90cdcc3ee4d25366c",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_wood_verdantron_01_bio_bolt",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_wood_verdantron_01_bio_bolt",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_wood",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-42a41cc3",
+    "last_published_r2_prefix": "bundles/pet/wood_verdantron_01/v1.0.0-42a41cc3/",
+    "last_published_at": "2026-12-17T09:10:53.070Z"
+  }
+}

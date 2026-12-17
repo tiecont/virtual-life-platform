@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Pegakid — Bạch Dực Xuyên Vân VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "silver_slash",
+    "board_style": "celestial_wing",
+    "primary_color": "#7DD3FC",
+    "secondary_color": "#FB7185",
+    "backdrop_tint": "#0D172B",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.58,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_astralpegasus_01_horn_gleam/primary.png",
+      "sha256": "f64620ec3cd1754eded83012fb73c443f8e63dfeefdfd3759838fc50f0e7ce75",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_astralpegasus_01_horn_gleam/impact.png",
+      "sha256": "2dd1ed1c7b2dd0e21139b9409a59cefe6ee4b91ead04f33627bf19fd036e74f3",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_astralpegasus_01_horn_gleam/board_rune.png",
+      "sha256": "ec8457f2570134effc52315df1c3c4504adf43997ed03ec9a6cda934d99d0ada",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-aecba4e9",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_astralpegasus_01_horn_gleam/v1.0.0-aecba4e9/",
+    "last_published_at": "2026-12-17T09:04:20.340Z"
+  }
+}

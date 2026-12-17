@@ -1,0 +1,205 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_draconis_03",
+    "name": "Draconis",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "playful_bright",
+      "has_wings": true,
+      "seed": "Tạo Dạng 3 trưởng thành của linh thú rồng vàng chibi trong ảnh, lớn hơn với thân khỏe, bốn chân, mõm ngắn hiền và mắt lục bảo lớn đặc trưng. Rồng bay lượn nghiêng người qua phải, đầu ngẩng, đuôi dài uốn lên, móng vuốt xa"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Draconis từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1793,
+      "atk": 88,
+      "def": 54,
+      "speed": 113,
+      "max_shield": 597,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_draconis_03/concept_raw.jpg",
+      "sha256": "ad906a03a95932456b77625bba04256acfad5bde0300c0feb6c3b6580ecc876b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_draconis_03/core_body_raw.png",
+      "sha256": "76494e059673f827de36fb4c794823ec605243cd5632942e14733e1ef13b2dfa",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_draconis_03/rig/9307693414c9c7a24caafcef9c17d0e7e94f410c53d3d0e17512730e9540cf2c/pet-rig.json",
+        "sha256": "9307693414c9c7a24caafcef9c17d0e7e94f410c53d3d0e17512730e9540cf2c"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/a5a6a98c9d3c468f96ca523f162e218066f3fb87500359f1cacea23ce993a45d/parts/tail.png",
+          "sha256": "a5a6a98c9d3c468f96ca523f162e218066f3fb87500359f1cacea23ce993a45d"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/110f0670405aa578de6c0c24175eb3fe75667d136a328bd7f1d4b01d72865a7e/parts/body.png",
+          "sha256": "110f0670405aa578de6c0c24175eb3fe75667d136a328bd7f1d4b01d72865a7e"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/7cf8fce7ff95f6bce3645788f1acb914e4dd60dbe2bb949f1fab20923da4c283/parts/head.png",
+          "sha256": "7cf8fce7ff95f6bce3645788f1acb914e4dd60dbe2bb949f1fab20923da4c283"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/3b8023cd70eb315d3979af1cd1269b3715293db2dfcfd5bf1f1cde679045b3ca/parts/front_fx.png",
+          "sha256": "3b8023cd70eb315d3979af1cd1269b3715293db2dfcfd5bf1f1cde679045b3ca"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/723fd299ccec7e798a38071b8285abe15737fd754c4b85869fc6d7265301ef89/parts/wing_l.png",
+          "sha256": "723fd299ccec7e798a38071b8285abe15737fd754c4b85869fc6d7265301ef89"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/metal_draconis_03/rig/b5df919bfc54ac912072db8b6430ceb616b67dc8240222479062441c55ea5c6d/parts/wing_r.png",
+          "sha256": "b5df919bfc54ac912072db8b6430ceb616b67dc8240222479062441c55ea5c6d"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_draconis_03_imperial_dragon"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_draconis_03_imperial_dragon",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#5EFFA8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_draconis_03_imperial_dragon",
+      "name": "Hoàng Đế Kim Long",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_draconis_03/card_art_raw.png",
+        "sha256": "ac14d77398df29ff09dd265b4140ee91296e7d4efad01ba3476bec73bdc17a00",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Draconis: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_draconis_03_imperial_dragon",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_draconis_03_imperial_dragon",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_draconis_03_imperial_dragon",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ce7b6201",
+    "last_published_r2_prefix": "bundles/pet/metal_draconis_03/v1.0.0-ce7b6201/",
+    "last_published_at": "2026-12-17T09:08:01.798Z"
+  }
+}

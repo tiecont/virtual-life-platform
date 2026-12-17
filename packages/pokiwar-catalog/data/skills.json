@@ -415,6 +415,1565 @@
         "type": "elemental_mastery",
         "bonus_pm": 210
       }
+    },
+    {
+      "id": "heliolynx_passive_01",
+      "name": "Bờm Kim Quang · Sơ Khởi",
+      "element": "metal",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Solpup.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "heliolynx_passive_02",
+      "name": "Bờm Kim Quang · Thức Tỉnh",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Aurafang.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "heliolynx_passive_03",
+      "name": "Bờm Kim Quang · Tối Thượng",
+      "element": "metal",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "ignisdaemon_passive_01",
+      "name": "Hỏa Quỷ Ấn · Sơ Khởi",
+      "element": "fire",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Impkid.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "ignisdaemon_passive_02",
+      "name": "Hỏa Quỷ Ấn · Thức Tỉnh",
+      "element": "fire",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "ignisdaemon_passive_03",
+      "name": "Hỏa Quỷ Ấn · Tối Thượng",
+      "element": "fire",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "solvalkyr_passive_01",
+      "name": "Tinh Hồng Phi Bạch · Sơ Khởi",
+      "element": "metal",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "solvalkyr_passive_02",
+      "name": "Tinh Hồng Phi Bạch · Thức Tỉnh",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "solvalkyr_passive_03",
+      "name": "Tinh Hồng Phi Bạch · Tối Thượng",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "selenor_passive_01",
+      "name": "Nguyệt Sừng Thanh Huy · Sơ Khởi",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "selenor_passive_02",
+      "name": "Nguyệt Sừng Thanh Huy · Thức Tỉnh",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "selenor_passive_03",
+      "name": "Nguyệt Sừng Thanh Huy · Tối Thượng",
+      "element": "metal",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Selenor.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "sylvanox_passive_01",
+      "name": "Kim Giác Mầm Xanh · Sơ Khởi",
+      "element": "wood",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "sylvanox_passive_02",
+      "name": "Kim Giác Mầm Xanh · Thức Tỉnh",
+      "element": "wood",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Verdantus.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "sylvanox_passive_03",
+      "name": "Kim Giác Mầm Xanh · Tối Thượng",
+      "element": "wood",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Sylvanox.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "cryodrake_passive_01",
+      "name": "Băng Kỳ Vây Ngọc · Sơ Khởi",
+      "element": "water",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Finlet.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "cryodrake_passive_02",
+      "name": "Băng Kỳ Vây Ngọc · Thức Tỉnh",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Glaciovex.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "cryodrake_passive_03",
+      "name": "Băng Kỳ Vây Ngọc · Tối Thượng",
+      "element": "water",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "floracrown_passive_01",
+      "name": "Tử Ngọc Hoa Miện · Sơ Khởi",
+      "element": "wood",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Velvetin.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "floracrown_passive_02",
+      "name": "Tử Ngọc Hoa Miện · Thức Tỉnh",
+      "element": "wood",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "floracrown_passive_03",
+      "name": "Tử Ngọc Hoa Miện · Tối Thượng",
+      "element": "wood",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "albatide_passive_01",
+      "name": "Hải Yến Phá Sóng · Sơ Khởi",
+      "element": "water",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "albatide_passive_02",
+      "name": "Hải Yến Phá Sóng · Thức Tỉnh",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "albatide_passive_03",
+      "name": "Hải Yến Phá Sóng · Tối Thượng",
+      "element": "water",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "solarcrescent_passive_01",
+      "name": "Hỏa Nguyệt Giao Huy · Sơ Khởi",
+      "element": "fire",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "solarcrescent_passive_02",
+      "name": "Hỏa Nguyệt Giao Huy · Thức Tỉnh",
+      "element": "fire",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "solarcrescent_passive_03",
+      "name": "Hỏa Nguyệt Giao Huy · Tối Thượng",
+      "element": "fire",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Solarcrescent.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "aetherwolf_passive_01",
+      "name": "Thanh Hỏa Linh Lang · Sơ Khởi",
+      "element": "water",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "aetherwolf_passive_02",
+      "name": "Thanh Hỏa Linh Lang · Thức Tỉnh",
+      "element": "water",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Azurfang.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "aetherwolf_passive_03",
+      "name": "Thanh Hỏa Linh Lang · Tối Thượng",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Aetherwolf.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "astralhare_passive_01",
+      "name": "Tinh Thố Ngự Nguyệt · Sơ Khởi",
+      "element": "fire",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Moony.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "astralhare_passive_02",
+      "name": "Tinh Thố Ngự Nguyệt · Thức Tỉnh",
+      "element": "fire",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Lunahop.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "astralhare_passive_03",
+      "name": "Tinh Thố Ngự Nguyệt · Tối Thượng",
+      "element": "fire",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "novastriker_passive_01",
+      "name": "Vương Miện Chữ V · Sơ Khởi",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Vexlet.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "novastriker_passive_02",
+      "name": "Vương Miện Chữ V · Thức Tỉnh",
+      "element": "metal",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "novastriker_passive_03",
+      "name": "Vương Miện Chữ V · Tối Thượng",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "tempestlynx_passive_01",
+      "name": "Vũ Ảnh Tật Phong · Sơ Khởi",
+      "element": "water",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "tempestlynx_passive_02",
+      "name": "Vũ Ảnh Tật Phong · Thức Tỉnh",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "tempestlynx_passive_03",
+      "name": "Vũ Ảnh Tật Phong · Tối Thượng",
+      "element": "water",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "seraphine_passive_01",
+      "name": "Thiên Dực Thánh Huy · Sơ Khởi",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "seraphine_passive_02",
+      "name": "Thiên Dực Thánh Huy · Thức Tỉnh",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "seraphine_passive_03",
+      "name": "Thiên Dực Thánh Huy · Tối Thượng",
+      "element": "metal",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Seraphine.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "draconis_passive_01",
+      "name": "Hoàng Kim Long Lân · Sơ Khởi",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "draconis_passive_02",
+      "name": "Hoàng Kim Long Lân · Thức Tỉnh",
+      "element": "metal",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Aureldrake.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "draconis_passive_03",
+      "name": "Hoàng Kim Long Lân · Tối Thượng",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Draconis.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "celestblade_passive_01",
+      "name": "Bạc Giáp Hộ Vệ · Sơ Khởi",
+      "element": "metal",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Silvia.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "celestblade_passive_02",
+      "name": "Bạc Giáp Hộ Vệ · Thức Tỉnh",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Argentia.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "celestblade_passive_03",
+      "name": "Bạc Giáp Hộ Vệ · Tối Thượng",
+      "element": "metal",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "kurokaiser_passive_01",
+      "name": "Hắc Giáp Cơ Thú · Sơ Khởi",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Kurobot.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "kurokaiser_passive_02",
+      "name": "Hắc Giáp Cơ Thú · Thức Tỉnh",
+      "element": "metal",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "kurokaiser_passive_03",
+      "name": "Hắc Giáp Cơ Thú · Tối Thượng",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "halberdion_passive_01",
+      "name": "Kỵ Thú Song Thương · Sơ Khởi",
+      "element": "metal",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "halberdion_passive_02",
+      "name": "Kỵ Thú Song Thương · Thức Tỉnh",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "halberdion_passive_03",
+      "name": "Kỵ Thú Song Thương · Tối Thượng",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "corvobsidian_passive_01",
+      "name": "Hắc Vũ Tro Tàn · Sơ Khởi",
+      "element": "earth",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "corvobsidian_passive_02",
+      "name": "Hắc Vũ Tro Tàn · Thức Tỉnh",
+      "element": "earth",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "corvobsidian_passive_03",
+      "name": "Hắc Vũ Tro Tàn · Tối Thượng",
+      "element": "earth",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Corvobsidian.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "dreadspire_passive_01",
+      "name": "Lam Dạ Long Giáp · Sơ Khởi",
+      "element": "earth",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "dreadspire_passive_02",
+      "name": "Lam Dạ Long Giáp · Thức Tỉnh",
+      "element": "earth",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Cobaltrex.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "dreadspire_passive_03",
+      "name": "Lam Dạ Long Giáp · Tối Thượng",
+      "element": "earth",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Dreadspire.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "ignisera_passive_01",
+      "name": "Tử Mục Linh Hỏa · Sơ Khởi",
+      "element": "fire",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Flicker.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "ignisera_passive_02",
+      "name": "Tử Mục Linh Hỏa · Thức Tỉnh",
+      "element": "fire",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Pyrabelle.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "ignisera_passive_03",
+      "name": "Tử Mục Linh Hỏa · Tối Thượng",
+      "element": "fire",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "novawarden_passive_01",
+      "name": "Tinh Tú Hộ Ấn · Sơ Khởi",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Starpip.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "novawarden_passive_02",
+      "name": "Tinh Tú Hộ Ấn · Thức Tỉnh",
+      "element": "metal",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "novawarden_passive_03",
+      "name": "Tinh Tú Hộ Ấn · Tối Thượng",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "terragard_passive_01",
+      "name": "Bích Thạch Hộ Thân · Sơ Khởi",
+      "element": "earth",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "terragard_passive_02",
+      "name": "Bích Thạch Hộ Thân · Thức Tỉnh",
+      "element": "earth",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "terragard_passive_03",
+      "name": "Bích Thạch Hộ Thân · Tối Thượng",
+      "element": "earth",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "cryosaphira_passive_01",
+      "name": "Băng Trượng Thánh Giáp · Sơ Khởi",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "cryosaphira_passive_02",
+      "name": "Băng Trượng Thánh Giáp · Thức Tỉnh",
+      "element": "water",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "cryosaphira_passive_03",
+      "name": "Băng Trượng Thánh Giáp · Tối Thượng",
+      "element": "water",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Cryosaphira.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "umbrahorn_passive_01",
+      "name": "Tử Giác Xiềng Xích · Sơ Khởi",
+      "element": "earth",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "umbrahorn_passive_02",
+      "name": "Tử Giác Xiềng Xích · Thức Tỉnh",
+      "element": "earth",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Chainwisp.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "umbrahorn_passive_03",
+      "name": "Tử Giác Xiềng Xích · Tối Thượng",
+      "element": "earth",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Umbrahorn.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "glaciatitan_passive_01",
+      "name": "Băng Mao Cự Tý · Sơ Khởi",
+      "element": "water",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Yetikid.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "glaciatitan_passive_02",
+      "name": "Băng Mao Cự Tý · Thức Tỉnh",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Frostbrute.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "glaciatitan_passive_03",
+      "name": "Băng Mao Cự Tý · Tối Thượng",
+      "element": "water",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "monocrown_passive_01",
+      "name": "Hắc Bạch Huyết Mục · Sơ Khởi",
+      "element": "earth",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Noirbun.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "monocrown_passive_02",
+      "name": "Hắc Bạch Huyết Mục · Thức Tỉnh",
+      "element": "earth",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "monocrown_passive_03",
+      "name": "Hắc Bạch Huyết Mục · Tối Thượng",
+      "element": "earth",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "aurumguard_passive_01",
+      "name": "Kim Giáp Trường Thương · Sơ Khởi",
+      "element": "metal",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "aurumguard_passive_02",
+      "name": "Kim Giáp Trường Thương · Thức Tỉnh",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "aurumguard_passive_03",
+      "name": "Kim Giáp Trường Thương · Tối Thượng",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "ryugetsu_passive_01",
+      "name": "Ngọc Võ Tông Sư · Sơ Khởi",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "ryugetsu_passive_02",
+      "name": "Ngọc Võ Tông Sư · Thức Tỉnh",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "ryugetsu_passive_03",
+      "name": "Ngọc Võ Tông Sư · Tối Thượng",
+      "element": "metal",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Ryugetsu.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "astralpegasus_passive_01",
+      "name": "Thiên Mã Kim Giác · Sơ Khởi",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "astralpegasus_passive_02",
+      "name": "Thiên Mã Kim Giác · Thức Tỉnh",
+      "element": "metal",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Galecorn.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "astralpegasus_passive_03",
+      "name": "Thiên Mã Kim Giác · Tối Thượng",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Astralpegasus.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "monolithox_passive_01",
+      "name": "Cự Trảo Bàn Thạch · Sơ Khởi",
+      "element": "earth",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Boulderkid.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "monolithox_passive_02",
+      "name": "Cự Trảo Bàn Thạch · Thức Tỉnh",
+      "element": "earth",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Cragpaw.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "monolithox_passive_03",
+      "name": "Cự Trảo Bàn Thạch · Tối Thượng",
+      "element": "earth",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "sovereigna_passive_01",
+      "name": "Kim Lụa Hộ Tâm · Sơ Khởi",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Chibiknight.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "sovereigna_passive_02",
+      "name": "Kim Lụa Hộ Tâm · Thức Tỉnh",
+      "element": "metal",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "sovereigna_passive_03",
+      "name": "Kim Lụa Hộ Tâm · Tối Thượng",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "homurao_passive_01",
+      "name": "Tam Vĩ Liệt Hỏa · Sơ Khởi",
+      "element": "fire",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "homurao_passive_02",
+      "name": "Tam Vĩ Liệt Hỏa · Thức Tỉnh",
+      "element": "fire",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "homurao_passive_03",
+      "name": "Tam Vĩ Liệt Hỏa · Tối Thượng",
+      "element": "fire",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "tempusarcan_passive_01",
+      "name": "Thời Gian Cổ Ấn · Sơ Khởi",
+      "element": "earth",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "tempusarcan_passive_02",
+      "name": "Thời Gian Cổ Ấn · Thức Tỉnh",
+      "element": "earth",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "tempusarcan_passive_03",
+      "name": "Thời Gian Cổ Ấn · Tối Thượng",
+      "element": "earth",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Tempusarcan.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "verdantron_passive_01",
+      "name": "Lõi Mộc Cơ Giới · Sơ Khởi",
+      "element": "wood",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "verdantron_passive_02",
+      "name": "Lõi Mộc Cơ Giới · Thức Tỉnh",
+      "element": "wood",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Viridmech.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "verdantron_passive_03",
+      "name": "Lõi Mộc Cơ Giới · Tối Thượng",
+      "element": "wood",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Verdantron.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "crimsonfang_passive_01",
+      "name": "Huyết Lang Dung Nham · Sơ Khởi",
+      "element": "fire",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Rubypaw.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "crimsonfang_passive_02",
+      "name": "Huyết Lang Dung Nham · Thức Tỉnh",
+      "element": "fire",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Magmalynx.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "crimsonfang_passive_03",
+      "name": "Huyết Lang Dung Nham · Tối Thượng",
+      "element": "fire",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "cryocrown_passive_01",
+      "name": "Băng Miện Tinh Thể · Sơ Khởi",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Icetot.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "cryocrown_passive_02",
+      "name": "Băng Miện Tinh Thể · Thức Tỉnh",
+      "element": "water",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "cryocrown_passive_03",
+      "name": "Băng Miện Tinh Thể · Tối Thượng",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "rhombarch_passive_01",
+      "name": "Tam Ấn Hình Thoi · Sơ Khởi",
+      "element": "metal",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "rhombarch_passive_02",
+      "name": "Tam Ấn Hình Thoi · Thức Tỉnh",
+      "element": "metal",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "rhombarch_passive_03",
+      "name": "Tam Ấn Hình Thoi · Tối Thượng",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "shirakitsune_passive_01",
+      "name": "Bạch Hồ Tuyết Ảnh · Sơ Khởi",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "shirakitsune_passive_02",
+      "name": "Bạch Hồ Tuyết Ảnh · Thức Tỉnh",
+      "element": "water",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "shirakitsune_passive_03",
+      "name": "Bạch Hồ Tuyết Ảnh · Tối Thượng",
+      "element": "water",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Shirakitsune.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "pelagios_passive_01",
+      "name": "Tam Tầng Thủy Mào · Sơ Khởi",
+      "element": "water",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "pelagios_passive_02",
+      "name": "Tam Tầng Thủy Mào · Thức Tỉnh",
+      "element": "water",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Tidescarf.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "pelagios_passive_03",
+      "name": "Tam Tầng Thủy Mào · Tối Thượng",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Pelagios.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "iridescorn_passive_01",
+      "name": "Thất Sắc Kỳ Lân · Sơ Khởi",
+      "element": "water",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Prispony.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "iridescorn_passive_02",
+      "name": "Thất Sắc Kỳ Lân · Thức Tỉnh",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Skylance.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "iridescorn_passive_03",
+      "name": "Thất Sắc Kỳ Lân · Tối Thượng",
+      "element": "water",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "nereidia_passive_01",
+      "name": "Tam Lớp Thủy Voan · Sơ Khởi",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Coralyn.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "nereidia_passive_02",
+      "name": "Tam Lớp Thủy Voan · Thức Tỉnh",
+      "element": "water",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "nereidia_passive_03",
+      "name": "Tam Lớp Thủy Voan · Tối Thượng",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "borealrex_passive_01",
+      "name": "Kim Giáp Băng Sư · Sơ Khởi",
+      "element": "water",
+      "description": "Giảm 6.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 65
+      }
+    },
+    {
+      "id": "borealrex_passive_02",
+      "name": "Kim Giáp Băng Sư · Thức Tỉnh",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 22‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 22,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "borealrex_passive_03",
+      "name": "Kim Giáp Băng Sư · Tối Thượng",
+      "element": "water",
+      "description": "Khi HP dưới 45%, tăng 28% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 275
+      }
+    },
+    {
+      "id": "gokuro_passive_01",
+      "name": "Kim Cô Hỏa Vân · Sơ Khởi",
+      "element": "fire",
+      "description": "Đòn Ngũ Hành gây Thiêu Đốt 18‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "burn",
+          "magnitude_pm": 18,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "gokuro_passive_02",
+      "name": "Kim Cô Hỏa Vân · Thức Tỉnh",
+      "element": "fire",
+      "description": "Khi HP dưới 45%, tăng 23% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 225
+      }
+    },
+    {
+      "id": "gokuro_passive_03",
+      "name": "Kim Cô Hỏa Vân · Tối Thượng",
+      "element": "fire",
+      "description": "Tăng 20% sát thương đòn Ngũ Hành và kỹ năng của Gokuro.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 200
+      }
+    },
+    {
+      "id": "argentis_passive_01",
+      "name": "Khúc Xạ Pha Lê · Sơ Khởi",
+      "element": "metal",
+      "description": "Khi HP dưới 45%, tăng 18% sát thương phản công.",
+      "effect": {
+        "type": "low_hp_fury",
+        "threshold_pm": 450,
+        "bonus_pm": 175
+      }
+    },
+    {
+      "id": "argentis_passive_02",
+      "name": "Khúc Xạ Pha Lê · Thức Tỉnh",
+      "element": "metal",
+      "description": "Tăng 16% sát thương đòn Ngũ Hành và kỹ năng của Prismclaw.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 160
+      }
+    },
+    {
+      "id": "argentis_passive_03",
+      "name": "Khúc Xạ Pha Lê · Tối Thượng",
+      "element": "metal",
+      "description": "Đầu mỗi lượt hồi +17 Khiên nguyên tố bảo hộ cho Argentis.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 17
+      }
+    },
+    {
+      "id": "sylvamane_passive_01",
+      "name": "Mầm Diệp Sinh Lực · Sơ Khởi",
+      "element": "wood",
+      "description": "Tăng 12% sát thương đòn Ngũ Hành và kỹ năng của Seedling.",
+      "effect": {
+        "type": "elemental_mastery",
+        "bonus_pm": 115
+      }
+    },
+    {
+      "id": "sylvamane_passive_02",
+      "name": "Mầm Diệp Sinh Lực · Thức Tỉnh",
+      "element": "wood",
+      "description": "Đầu mỗi lượt hồi +13 Khiên nguyên tố bảo hộ cho Fernpaw.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 13
+      }
+    },
+    {
+      "id": "sylvamane_passive_03",
+      "name": "Mầm Diệp Sinh Lực · Tối Thượng",
+      "element": "wood",
+      "description": "Giảm 11.5% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 115
+      }
+    },
+    {
+      "id": "mitsunami_passive_01",
+      "name": "Tam Vĩ Băng Ba · Sơ Khởi",
+      "element": "water",
+      "description": "Đầu mỗi lượt hồi +9 Khiên nguyên tố bảo hộ cho Frosmi.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 9
+      }
+    },
+    {
+      "id": "mitsunami_passive_02",
+      "name": "Tam Vĩ Băng Ba · Thức Tỉnh",
+      "element": "water",
+      "description": "Giảm 9.0% sát thương trực tiếp nhận vào.",
+      "effect": {
+        "type": "damage_mitigation",
+        "reduction_pm": 90
+      }
+    },
+    {
+      "id": "mitsunami_passive_03",
+      "name": "Tam Vĩ Băng Ba · Tối Thượng",
+      "element": "water",
+      "description": "Đòn Ngũ Hành gây Trúng Độc 26‰ trong 2 lượt.",
+      "effect": {
+        "type": "on_elemental_hit_status",
+        "status": {
+          "kind": "poison",
+          "magnitude_pm": 26,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "tidecrest_passive",
+      "name": "Lưu Ly Băng Dực",
+      "element": "water",
+      "description": "Bắt đầu mỗi lượt nhận +16 Khiên hộ mệnh từ bốn cánh lưu ly.",
+      "effect": {
+        "type": "turn_start_shield",
+        "amount": 16
+      }
     }
   ],
   "rage_skills": [
@@ -996,6 +2555,2048 @@
           "magnitude_pm": 260,
           "remaining_turns": 2
         }
+      }
+    },
+    {
+      "id": "heliolynx_rage_01",
+      "name": "Hoàng Kim Phá Trận · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "heliolynx_rage_02",
+      "name": "Hoàng Kim Phá Trận · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "heliolynx_rage_03",
+      "name": "Hoàng Kim Phá Trận · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "ignisdaemon_rage_01",
+      "name": "Xích Sừng Bạo Viêm · Sơ Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 20,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "ignisdaemon_rage_02",
+      "name": "Xích Sừng Bạo Viêm · Liên Phá",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "ignisdaemon_rage_03",
+      "name": "Xích Sừng Bạo Viêm · Cực Hạn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "solvalkyr_rage_01",
+      "name": "Quang Hoàn Xuyên Tâm · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "solvalkyr_rage_02",
+      "name": "Quang Hoàn Xuyên Tâm · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "solvalkyr_rage_03",
+      "name": "Quang Hoàn Xuyên Tâm · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "selenor_rage_01",
+      "name": "Hàn Nguyệt Trảm Ảnh · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "selenor_rage_02",
+      "name": "Hàn Nguyệt Trảm Ảnh · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "selenor_rage_03",
+      "name": "Hàn Nguyệt Trảm Ảnh · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "sylvanox_rage_01",
+      "name": "Ngọc Diệp Xung Kích · Sơ Kích",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 20,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "sylvanox_rage_02",
+      "name": "Ngọc Diệp Xung Kích · Liên Phá",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "sylvanox_rage_03",
+      "name": "Ngọc Diệp Xung Kích · Cực Hạn",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "cryodrake_rage_01",
+      "name": "Song Băng Giao Trảm · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "cryodrake_rage_02",
+      "name": "Song Băng Giao Trảm · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "cryodrake_rage_03",
+      "name": "Song Băng Giao Trảm · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "floracrown_rage_01",
+      "name": "Hương Thảo Toàn Nộ · Sơ Kích",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "floracrown_rage_02",
+      "name": "Hương Thảo Toàn Nộ · Liên Phá",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "floracrown_rage_03",
+      "name": "Hương Thảo Toàn Nộ · Cực Hạn",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "albatide_rage_01",
+      "name": "Bạch Dực Cuồng Triều · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "albatide_rage_02",
+      "name": "Bạch Dực Cuồng Triều · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "albatide_rage_03",
+      "name": "Bạch Dực Cuồng Triều · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "solarcrescent_rage_01",
+      "name": "Viêm Liềm Trăng Vàng · Sơ Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "solarcrescent_rage_02",
+      "name": "Viêm Liềm Trăng Vàng · Liên Phá",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "solarcrescent_rage_03",
+      "name": "Viêm Liềm Trăng Vàng · Cực Hạn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "aetherwolf_rage_01",
+      "name": "Bạch Lang Thủy Kích · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "aetherwolf_rage_02",
+      "name": "Bạch Lang Thủy Kích · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "aetherwolf_rage_03",
+      "name": "Bạch Lang Thủy Kích · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "astralhare_rage_01",
+      "name": "Lưu Tinh Hỏa Vũ · Sơ Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 20,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "astralhare_rage_02",
+      "name": "Lưu Tinh Hỏa Vũ · Liên Phá",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "astralhare_rage_03",
+      "name": "Lưu Tinh Hỏa Vũ · Cực Hạn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "novastriker_rage_01",
+      "name": "Lam Quang Bộc Phát · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "novastriker_rage_02",
+      "name": "Lam Quang Bộc Phát · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "novastriker_rage_03",
+      "name": "Lam Quang Bộc Phát · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "tempestlynx_rage_01",
+      "name": "Tử Lam Đột Kích · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "tempestlynx_rage_02",
+      "name": "Tử Lam Đột Kích · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "tempestlynx_rage_03",
+      "name": "Tử Lam Đột Kích · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "seraphine_rage_01",
+      "name": "Quang Vũ Chấn Nhiếp · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "seraphine_rage_02",
+      "name": "Quang Vũ Chấn Nhiếp · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "seraphine_rage_03",
+      "name": "Quang Vũ Chấn Nhiếp · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "draconis_rage_01",
+      "name": "Kim Long Hô Hấp · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "draconis_rage_02",
+      "name": "Kim Long Hô Hấp · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "draconis_rage_03",
+      "name": "Kim Long Hô Hấp · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "celestblade_rage_01",
+      "name": "Ngân Kiếm Trừ Tà · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "celestblade_rage_02",
+      "name": "Ngân Kiếm Trừ Tà · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "celestblade_rage_03",
+      "name": "Ngân Kiếm Trừ Tà · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "kurokaiser_rage_01",
+      "name": "Song Đao Xích Thiết · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "kurokaiser_rage_02",
+      "name": "Song Đao Xích Thiết · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "kurokaiser_rage_03",
+      "name": "Song Đao Xích Thiết · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "halberdion_rage_01",
+      "name": "Tử Ngọc Xuyên Giáp · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "halberdion_rage_02",
+      "name": "Tử Ngọc Xuyên Giáp · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "halberdion_rage_03",
+      "name": "Tử Ngọc Xuyên Giáp · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "corvobsidian_rage_01",
+      "name": "Hắc Diện Phi Vũ · Sơ Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "corvobsidian_rage_02",
+      "name": "Hắc Diện Phi Vũ · Liên Phá",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "corvobsidian_rage_03",
+      "name": "Hắc Diện Phi Vũ · Cực Hạn",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "dreadspire_rage_01",
+      "name": "Trùng Gai Địa Chấn · Sơ Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "dreadspire_rage_02",
+      "name": "Trùng Gai Địa Chấn · Liên Phá",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "dreadspire_rage_03",
+      "name": "Trùng Gai Địa Chấn · Cực Hạn",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "ignisera_rage_01",
+      "name": "Bạch Viêm Phi Lụa · Sơ Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "ignisera_rage_02",
+      "name": "Bạch Viêm Phi Lụa · Liên Phá",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "ignisera_rage_03",
+      "name": "Bạch Viêm Phi Lụa · Cực Hạn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "novawarden_rage_01",
+      "name": "Hiệp Sĩ Tinh Quang · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "novawarden_rage_02",
+      "name": "Hiệp Sĩ Tinh Quang · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "novawarden_rage_03",
+      "name": "Hiệp Sĩ Tinh Quang · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "terragard_rage_01",
+      "name": "Cự Thạch Nện Đất · Sơ Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "terragard_rage_02",
+      "name": "Cự Thạch Nện Đất · Liên Phá",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "terragard_rage_03",
+      "name": "Cự Thạch Nện Đất · Cực Hạn",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "cryosaphira_rage_01",
+      "name": "Hàn Băng Kết Giới · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "cryosaphira_rage_02",
+      "name": "Hàn Băng Kết Giới · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "cryosaphira_rage_03",
+      "name": "Hàn Băng Kết Giới · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "umbrahorn_rage_01",
+      "name": "Huyền Lụa Trói Hồn · Sơ Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "umbrahorn_rage_02",
+      "name": "Huyền Lụa Trói Hồn · Liên Phá",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "umbrahorn_rage_03",
+      "name": "Huyền Lụa Trói Hồn · Cực Hạn",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "glaciatitan_rage_01",
+      "name": "Tuyết Sơn Bạo Kích · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "glaciatitan_rage_02",
+      "name": "Tuyết Sơn Bạo Kích · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "glaciatitan_rage_03",
+      "name": "Tuyết Sơn Bạo Kích · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "monocrown_rage_01",
+      "name": "Song Nhĩ Lụa Ảnh · Sơ Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "monocrown_rage_02",
+      "name": "Song Nhĩ Lụa Ảnh · Liên Phá",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "monocrown_rage_03",
+      "name": "Song Nhĩ Lụa Ảnh · Cực Hạn",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "aurumguard_rage_01",
+      "name": "Hoàng Kim Đột Phá · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "aurumguard_rage_02",
+      "name": "Hoàng Kim Đột Phá · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "aurumguard_rage_03",
+      "name": "Hoàng Kim Đột Phá · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "ryugetsu_rage_01",
+      "name": "Xích Phi Quyền Phong · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "ryugetsu_rage_02",
+      "name": "Xích Phi Quyền Phong · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "ryugetsu_rage_03",
+      "name": "Xích Phi Quyền Phong · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "astralpegasus_rage_01",
+      "name": "Bạch Dực Xuyên Vân · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "astralpegasus_rage_02",
+      "name": "Bạch Dực Xuyên Vân · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "astralpegasus_rage_03",
+      "name": "Bạch Dực Xuyên Vân · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "monolithox_rage_01",
+      "name": "Nham Thạch Chấn Địa · Sơ Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "monolithox_rage_02",
+      "name": "Nham Thạch Chấn Địa · Liên Phá",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "monolithox_rage_03",
+      "name": "Nham Thạch Chấn Địa · Cực Hạn",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "sovereigna_rage_01",
+      "name": "Sóng Kim Liên Trảm · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "sovereigna_rage_02",
+      "name": "Sóng Kim Liên Trảm · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "sovereigna_rage_03",
+      "name": "Sóng Kim Liên Trảm · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "homurao_rage_01",
+      "name": "Bạch Bờm Xích Trảo · Sơ Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "homurao_rage_02",
+      "name": "Bạch Bờm Xích Trảo · Liên Phá",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "homurao_rage_03",
+      "name": "Bạch Bờm Xích Trảo · Cực Hạn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "tempusarcan_rage_01",
+      "name": "Pha Lê Ma Bài · Sơ Kích",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "tempusarcan_rage_02",
+      "name": "Pha Lê Ma Bài · Liên Phá",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "tempusarcan_rage_03",
+      "name": "Pha Lê Ma Bài · Cực Hạn",
+      "element": "earth",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "verdantron_rage_01",
+      "name": "Pha Lê Mộc Trảo · Sơ Kích",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 20,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "verdantron_rage_02",
+      "name": "Pha Lê Mộc Trảo · Liên Phá",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "verdantron_rage_03",
+      "name": "Pha Lê Mộc Trảo · Cực Hạn",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "crimsonfang_rage_01",
+      "name": "Hỏa Giác Xung Kích · Sơ Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "crimsonfang_rage_02",
+      "name": "Hỏa Giác Xung Kích · Liên Phá",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "crimsonfang_rage_03",
+      "name": "Hỏa Giác Xung Kích · Cực Hạn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "cryocrown_rage_01",
+      "name": "Hàn Băng Cự Trảo · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "cryocrown_rage_02",
+      "name": "Hàn Băng Cự Trảo · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "cryocrown_rage_03",
+      "name": "Hàn Băng Cự Trảo · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "rhombarch_rage_01",
+      "name": "Kim Thêu Pháp Trận · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "rhombarch_rage_02",
+      "name": "Kim Thêu Pháp Trận · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "rhombarch_rage_03",
+      "name": "Kim Thêu Pháp Trận · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "shirakitsune_rage_01",
+      "name": "Hàn Hồ Vĩ Kích · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "shirakitsune_rage_02",
+      "name": "Hàn Hồ Vĩ Kích · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "shirakitsune_rage_03",
+      "name": "Hàn Hồ Vĩ Kích · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "pelagios_rage_01",
+      "name": "Thanh Ba Hải Lụa · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "pelagios_rage_02",
+      "name": "Thanh Ba Hải Lụa · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "pelagios_rage_03",
+      "name": "Thanh Ba Hải Lụa · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "iridescorn_rage_01",
+      "name": "Cầu Vồng Thủy Giác · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "iridescorn_rage_02",
+      "name": "Cầu Vồng Thủy Giác · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "iridescorn_rage_03",
+      "name": "Cầu Vồng Thủy Giác · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "nereidia_rage_01",
+      "name": "Hải Tinh Xoáy Sóng · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "nereidia_rage_02",
+      "name": "Hải Tinh Xoáy Sóng · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "nereidia_rage_03",
+      "name": "Hải Tinh Xoáy Sóng · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "borealrex_rage_01",
+      "name": "Lăng Kính Hàn Bờm · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "borealrex_rage_02",
+      "name": "Lăng Kính Hàn Bờm · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "borealrex_rage_03",
+      "name": "Lăng Kính Hàn Bờm · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "gokuro_rage_01",
+      "name": "Như Ý Bạo Côn · Sơ Kích",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 20,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "gokuro_rage_02",
+      "name": "Như Ý Bạo Côn · Liên Phá",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "gokuro_rage_03",
+      "name": "Như Ý Bạo Côn · Cực Hạn",
+      "element": "fire",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "argentis_rage_01",
+      "name": "Song Kìm Ngân Giáp · Sơ Kích",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ phóng đòn phản chấn 102 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 102,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "argentis_rage_02",
+      "name": "Song Kìm Ngân Giáp · Liên Phá",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "argentis_rage_03",
+      "name": "Song Kìm Ngân Giáp · Cực Hạn",
+      "element": "metal",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "sylvamane_rage_01",
+      "name": "Dương Xỉ Bạo Trảo · Sơ Kích",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 106 sát thương và tăng 12% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 106,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 120,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "sylvamane_rage_02",
+      "name": "Dương Xỉ Bạo Trảo · Liên Phá",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "sylvamane_rage_03",
+      "name": "Dương Xỉ Bạo Trảo · Cực Hạn",
+      "element": "wood",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "mitsunami_rage_01",
+      "name": "Song Lãng Cuộn Sóng · Sơ Kích",
+      "element": "water",
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 88 + 10/ngọc Hệ sát thương.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 88,
+        "per_elemental": 10,
+        "target_status": null
+      }
+    },
+    {
+      "id": "mitsunami_rage_02",
+      "name": "Song Lãng Cuộn Sóng · Liên Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Mana thành ngọc Kiếm, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "mana",
+        "to_gem": "sword"
+      }
+    },
+    {
+      "id": "mitsunami_rage_03",
+      "name": "Song Lãng Cuộn Sóng · Cực Hạn",
+      "element": "water",
+      "description": "Tiêu 100 Nộ chuyển toàn bộ ngọc Khiên thành ngọc Ngũ Hành, không mất lượt.",
+      "rage_cost": 100,
+      "ends_turn": false,
+      "effect": {
+        "type": "gem_transform",
+        "from_gem": "shield",
+        "to_gem": "elemental"
+      }
+    },
+    {
+      "id": "tidecrest_rage",
+      "name": "Tinh Tú Lưu Ly Phá",
+      "element": "water",
+      "description": "Tiêu 100 Nộ phóng luồng băng tinh tú gây 162 sát thương và tăng 19% Công trong 2 lượt.",
+      "rage_cost": 100,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 162,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 190,
+          "remaining_turns": 2
+        },
+        "target_status": null
       }
     }
   ]

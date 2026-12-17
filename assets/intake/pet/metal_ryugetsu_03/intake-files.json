@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_ryugetsu_03/concept_raw.jpg",
+    "sha256": "9aa900f210c0135a2b9aa544df524146c1f3d95407eb24b996593e5bdb7cf78d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_ryugetsu_03/core_body_raw.png",
+    "sha256": "9978ad8d99c139c64827c9b5632805323058614e11cd0a202d9932677c4b7fd9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_ryugetsu_03/card_art_raw.png",
+    "sha256": "ab672b33b985eb91bceb25ac63d8a9811d42bd920231e74407437c2a16345002",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_mitsunami_03_mitsu_deluge/primary.png",
+    "sha256": "47b56678ba13e20390ba3216f43bc0a0f33113e3dbbfd608219eec46d06f15d0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_mitsunami_03_mitsu_deluge/impact.png",
+    "sha256": "cedfec158b2b7a94189d6aa530bcc7e4edfebe8bd91fc7786473f8a15e4c368d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_mitsunami_03_mitsu_deluge/board_rune.png",
+    "sha256": "e80b2796a2116a11afa07b1dfd645bd934522d7fa9c04b3cbce930555c710de9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

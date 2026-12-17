@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_01_horn_gleam/primary.png",
+    "sha256": "f64620ec3cd1754eded83012fb73c443f8e63dfeefdfd3759838fc50f0e7ce75",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_01_horn_gleam/impact.png",
+    "sha256": "2dd1ed1c7b2dd0e21139b9409a59cefe6ee4b91ead04f33627bf19fd036e74f3",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_astralpegasus_01_horn_gleam/board_rune.png",
+    "sha256": "ec8457f2570134effc52315df1c3c4504adf43997ed03ec9a6cda934d99d0ada",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

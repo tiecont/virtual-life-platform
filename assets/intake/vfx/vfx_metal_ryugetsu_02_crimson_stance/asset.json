@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Kenseki — Kim Ngọc Lôi Quyền VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "aegis_cleave",
+    "board_style": "martial_jade",
+    "primary_color": "#2DD4BF",
+    "secondary_color": "#F43F5E",
+    "backdrop_tint": "#0B1D1B",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 4,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 252,
+    "impact_spin": 0.84,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_02_crimson_stance/primary.png",
+      "sha256": "033aa4d95404ffeeb35004a0792178d4aa9b1b180f8d2e89e972623247d63351",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_02_crimson_stance/impact.png",
+      "sha256": "3f46b0fd19aaba4ade1d42dcb3b5c121a16959272d495e3fb900aefa1b69e574",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_ryugetsu_02_crimson_stance/board_rune.png",
+      "sha256": "99b10ca838a8541a0a28783e7859045be9aa45fa4a2d4dae9fe39abb654e68b7",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-9c74518b",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_ryugetsu_02_crimson_stance/v1.0.0-9c74518b/",
+    "last_published_at": "2026-12-17T09:04:19.334Z"
+  }
+}

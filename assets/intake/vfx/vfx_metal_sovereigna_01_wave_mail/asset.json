@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Chibiknight — Sóng Kim Liên Trảm VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "silver_slash",
+    "board_style": "imperial_silk",
+    "primary_color": "#60A5FA",
+    "secondary_color": "#FDE047",
+    "backdrop_tint": "#0C172B",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.46,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_01_wave_mail/primary.png",
+      "sha256": "33a2222245f0963043a0ed823bade1ec6a9e37eba95de461ce8ba88b8b9086ad",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_01_wave_mail/impact.png",
+      "sha256": "00c3c006e4ba4c9e40e66afff6bf6b87424c73e7181229c729b1c4d80a116699",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_sovereigna_01_wave_mail/board_rune.png",
+      "sha256": "8eaeb190419033768106e6bc7421a446d1135257b9ff33ff69bc0f16f7f68cf8",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-2b639a8b",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_sovereigna_01_wave_mail/v1.0.0-2b639a8b/",
+    "last_published_at": "2026-12-17T09:04:30.368Z"
+  }
+}

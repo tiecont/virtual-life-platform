@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_aurumguard_01",
+    "name": "Spearkid",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "armored_metal",
+      "entity_archetype": "humanoid_avatar",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "oversized_weapon",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cho Pet này về Dạng 1 chibi nhỏ nhắn đáng yêu. Giữ chiến binh giáp trắng vàng hai chân, sừng cong, trường thương tua nâu và lửa trên nắm tay. Chuẩn Pokiwar 2D Flash vector, nét mảnh sắc, mắt rõ, tách lớp chất liệu, đổ bó"
+    },
+    "attack_style": "melee",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Spearkid từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_aurumguard_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1240,
+      "atk": 58,
+      "def": 39,
+      "speed": 97,
+      "max_shield": 445,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_aurumguard_01/concept_raw.jpg",
+      "sha256": "e818645fff63c4f26f0b42f86c4538888ab89abf57020bacbb75b83f779c3e80",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_aurumguard_01/core_body_raw.png",
+      "sha256": "28572d0ffa14ccc9e7f6cd4b9d6e931a20ac54efdd289768036ee49fc6ce477f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_aurumguard_01/rig/b7af22cb65d3a64cab48d20d4ab4a49a34060a27babb661aac247312b83b6d11/pet-rig.json",
+        "sha256": "b7af22cb65d3a64cab48d20d4ab4a49a34060a27babb661aac247312b83b6d11"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_aurumguard_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_aurumguard_01/rig/1f257212f6cf0c6a21afafef4a9d16db3256b912a576dbb9f7c35fae861f745f/parts/tail.png",
+          "sha256": "1f257212f6cf0c6a21afafef4a9d16db3256b912a576dbb9f7c35fae861f745f"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_aurumguard_01/rig/702c49d6b6c3f95a7268a47572014f28adb3f1147fe2789c06f10ebdaaea4599/parts/body.png",
+          "sha256": "702c49d6b6c3f95a7268a47572014f28adb3f1147fe2789c06f10ebdaaea4599"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_aurumguard_01/rig/f4e845aa68afdda0d610337d7b26911b79230a838a8396185b631f43d0b78a58/parts/head.png",
+          "sha256": "f4e845aa68afdda0d610337d7b26911b79230a838a8396185b631f43d0b78a58"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_aurumguard_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_aurumguard_01/rig/05af90284f3feb5a2f354730ae21fa5fe8ff8ecc966d595302e3d7627eb15057/parts/front_fx.png",
+          "sha256": "05af90284f3feb5a2f354730ae21fa5fe8ff8ecc966d595302e3d7627eb15057"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_aurumguard_01_gild_thrust"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "melee_dash_strike",
+      "impact_vfx": "vfx_metal_aurumguard_01_gild_thrust",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#F8FAFC",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "aurumguard_rage_01",
+      "name": "Hoàng Kim Đột Phá · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_aurumguard_01/card_art_raw.png",
+        "sha256": "9c14ec385c2855731e8cb99c6c4a33bf9a389dfa4c9cb980d45146d5d5b1341a",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ tung đòn trọng kích 82 sát thương và tăng 12% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_aurumguard_01_gild_thrust",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_aurumguard_01_gild_thrust",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-b64a0b72",
+    "last_published_r2_prefix": "bundles/pet/metal_aurumguard_01/v1.0.0-b64a0b72/",
+    "last_published_at": "2026-12-17T09:09:52.294Z"
+  }
+}

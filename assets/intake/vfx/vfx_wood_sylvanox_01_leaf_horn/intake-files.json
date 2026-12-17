@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_sylvanox_01_leaf_horn/primary.png",
+    "sha256": "e18845d315b99a9b64ecedb6ce247cbcf9b874822d093a27f902c733d6231c4b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_sylvanox_01_leaf_horn/impact.png",
+    "sha256": "8c26817c8f4200eecfa77ee0cc989de732fccbcf875dc4fd38597be7c4c65b83",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_sylvanox_01_leaf_horn/board_rune.png",
+    "sha256": "51853343a861e7354f5f107a217b687ed85039f0a8db641aff239d70c3ab7f72",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

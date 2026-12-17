@@ -12,7 +12,9 @@ export type {
   DeliveryFormation,
   DeliveryGuardContext,
   DeliveryImpactContext,
+  DeliveryRuneMode,
   DeliverySignature,
+  DeliverySignatureOverrides,
   StrikeKind,
 } from './delivery-fx/types'
 export {
@@ -23,7 +25,7 @@ export {
 export { paintDeliveryGuard, paintDeliveryImpact } from './delivery-fx/response'
 
 export function paintDeliveryAttack(ctx: DeliveryAttackContext): boolean {
-  const sig = resolveDeliverySignature(ctx.delivery)
+  const sig = resolveDeliverySignature(ctx.delivery, ctx.vfxOverrides)
   if (!sig) return false
 
   const {

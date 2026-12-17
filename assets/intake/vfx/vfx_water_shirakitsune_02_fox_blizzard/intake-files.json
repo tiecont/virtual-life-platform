@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_02_fox_blizzard/primary.png",
+    "sha256": "6fba57cf26064558e715fb47f20d2edaec3334b1746207523ac956aab37ab661",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_02_fox_blizzard/impact.png",
+    "sha256": "c086105a2a3be06be730b2e670680cbe40f48fe5f749337032750dba59252e61",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_02_fox_blizzard/board_rune.png",
+    "sha256": "9ad88cd48e173f0d09b6c633c2ffa74c374e4047c7bb27b858cb51f0be2976a8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

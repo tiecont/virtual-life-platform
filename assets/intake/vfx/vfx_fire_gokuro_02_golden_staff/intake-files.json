@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_fire_gokuro_02_golden_staff/primary.png",
+    "sha256": "667d002d5c60b71058f137c7922b083533da1374dc42d187c472ab453da6cc69",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_fire_gokuro_02_golden_staff/impact.png",
+    "sha256": "92511073945705e0c2893890446e259ef8e17b51bb507133c5a99e18d7a859fc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_fire_gokuro_02_golden_staff/board_rune.png",
+    "sha256": "6d0ea0e54aa9ddd6847df48846cd1bfd124bb387c4a11dfdf81315bb1bb793c7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

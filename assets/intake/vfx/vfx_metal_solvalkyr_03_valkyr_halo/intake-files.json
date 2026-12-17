@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_solvalkyr_03_valkyr_halo/primary.png",
+    "sha256": "46d386728a2801103c061ae2c9b6ff58959886c9d7dc36001fadd63fd12d09de",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_solvalkyr_03_valkyr_halo/impact.png",
+    "sha256": "16fa1d86f685e0e6811390cbb10338d4d51187eccd87b7c04ce8a49ee264e349",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_solvalkyr_03_valkyr_halo/board_rune.png",
+    "sha256": "867f56d1e402db66e78bcd4602851a4130742eec5583929d033b24b2d01384a2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_03_celestial_choir/primary.png",
+    "sha256": "d589c61a03b6e1b304d45915de204bf687c70af73cf6842ba45200694f2ee5cf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_03_celestial_choir/impact.png",
+    "sha256": "73b8b318c488f463d98ac6a65df84fde4695b9396dc2cbc1c478ef99c4c28df4",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_03_celestial_choir/board_rune.png",
+    "sha256": "112953994af9d641dbb35e0c6323590288752df6867c25bdecfedca28b74e4fa",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Astralpegasus — Thiên Mã Giáng Thế VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "crystal",
+    "delivery": "sovereign_core",
+    "board_style": "celestial_wing",
+    "primary_color": "#7DD3FC",
+    "secondary_color": "#FB7185",
+    "backdrop_tint": "#0D172B",
+    "blend_mode": "additive",
+    "rune_mode": "sky_mandala",
+    "projectile_count": 6,
+    "ribbon_count": 6,
+    "mote_count": 26,
+    "primary_scale": 313,
+    "impact_spin": 1.18,
+    "dramatic_dim": 0.48
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_astralpegasus_03_pegasus_meteor/primary.png",
+      "sha256": "14574790ecc15eccf5a341a50381875d4f654ac5301e1f81ca7e093097c1ecd9",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_astralpegasus_03_pegasus_meteor/impact.png",
+      "sha256": "78cbd7489e0fa2cbdc7463d62ef132774307821567fd37c8f0121615d111e2ca",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_astralpegasus_03_pegasus_meteor/board_rune.png",
+      "sha256": "a74289d2d4eac8d7ee76f57c9e4feb398f648f4164b70b23d821c8170b5f052d",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-52de4783",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_astralpegasus_03_pegasus_meteor/v1.0.0-52de4783/",
+    "last_published_at": "2026-12-17T09:04:24.936Z"
+  }
+}

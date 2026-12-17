@@ -52,11 +52,23 @@ export type DeliveryFormation =
   | 'primal_howl_pack'
   | 'obsidian_rift'
 
+export type DeliveryRuneMode = 'floor' | 'caster_target' | 'vertical_shield' | 'sky_mandala' | 'eclipse'
+
+export interface DeliverySignatureOverrides {
+  readonly runeMode?: DeliveryRuneMode
+  readonly projectileCount?: number
+  readonly ribbonCount?: number
+  readonly moteCount?: number
+  readonly primaryScale?: number
+  readonly impactSpin?: number
+  readonly dramaticDim?: number
+}
+
 export interface DeliverySignature {
   readonly id: string
   readonly formation: DeliveryFormation
   readonly tierWeight: 1 | 2 | 3 | 4
-  readonly runeMode: 'floor' | 'caster_target' | 'vertical_shield' | 'sky_mandala' | 'eclipse'
+  readonly runeMode: DeliveryRuneMode
   readonly projectileCount: number
   readonly ribbonCount: number
   readonly moteCount: number
@@ -68,6 +80,7 @@ export interface DeliverySignature {
 
 export interface DeliveryAttackContext {
   delivery?: string
+  vfxOverrides?: DeliverySignatureOverrides
   boardStyle?: string
   actionKind: StrikeKind
   world: Container
@@ -101,6 +114,7 @@ export interface DeliveryAttackContext {
 
 export interface DeliveryImpactContext {
   delivery?: string
+  vfxOverrides?: DeliverySignatureOverrides
   actionKind: StrikeKind
   flash: Graphics
   backFlash: Graphics

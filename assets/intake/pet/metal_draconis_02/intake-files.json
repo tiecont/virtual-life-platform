@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/metal_draconis_02/concept_raw.jpg",
+    "sha256": "f44e8a72d48f29cd66feaf904df304b2bd0f0a09a7cba8f0c38e32c1c8136b99",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/metal_draconis_02/core_body_raw.png",
+    "sha256": "5cb70496c809b7f6162597c41d303cda1a220b93265639a9502f2f8ad2d6656a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/metal_draconis_02/card_art_raw.png",
+    "sha256": "097c68637939ccc1eba79e873bc2f7030dc009ffd73db19b784ad2477ddbb096",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

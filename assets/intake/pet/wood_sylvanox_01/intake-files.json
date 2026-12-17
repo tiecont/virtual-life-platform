@@ -1,0 +1,20 @@
+{
+  "concept_raw": {
+    "r2_key": "intake/pet/wood_sylvanox_01/concept_raw.png",
+    "sha256": "28e040c72ecf5f00f0c80f6e7304a66269571de9d80b440fc79011dd60d6e6bf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "core_body_raw": {
+    "r2_key": "intake/pet/wood_sylvanox_01/core_body_raw.png",
+    "sha256": "325fd5ba7a2da7ed83f79aa9ab7f70a5bbbca34c91278422ae433e4cc264ec6b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "card_art_raw": {
+    "r2_key": "intake/pet/wood_sylvanox_01/card_art_raw.png",
+    "sha256": "523a5fc77489eedf31fe9fdbf1269a30f31ed90b3044c3e42d5f2bbf2c715b95",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

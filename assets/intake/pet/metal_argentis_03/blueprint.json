@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_argentis_03",
+    "name": "Argentis",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "crystal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "radiant_emblem",
+      "cultural_motif": [
+        "cyber_mecha"
+      ],
+      "composition_geometry": "sacred_symmetry",
+      "silhouette_anchor": "asymmetric_limb",
+      "vibe": "regal_mystic",
+      "has_wings": false,
+      "seed": "Cho Pet này tiến hóa lên Dạng 3 trưởng thành, hai càng giáp mở rộng đối xứng, lộ lõi pha lê khúc xạ đa tầng và các phiến bạc sắc sảo. Giữ tinh linh máy lơ lửng không chân, vỏ bạc trắng, mắt lục sau mặt nạ đen, ngọc giọt "
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Argentis từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1833,
+      "atk": 85,
+      "def": 56,
+      "speed": 111,
+      "max_shield": 612,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_argentis_03/concept_raw.jpg",
+      "sha256": "2fc6412050d626527ff287d5b493101636a68aed581ff75dcedd89f7fad6f8f8",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_argentis_03/core_body_raw.png",
+      "sha256": "e6b3e46210721d53524ee20da36681601096dd2d9c68a2137dc0df41c04ee873",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_argentis_03/rig/e2984fcab5f17ebbd0ab1487e6a6668547fd3742241577dfa6200e8512bba600/pet-rig.json",
+        "sha256": "e2984fcab5f17ebbd0ab1487e6a6668547fd3742241577dfa6200e8512bba600"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_argentis_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_argentis_03/rig/2f86615e52eeb189d8f8d59719d68e2a18ee2f35759759a93fb9a92e4b7f50c0/parts/tail.png",
+          "sha256": "2f86615e52eeb189d8f8d59719d68e2a18ee2f35759759a93fb9a92e4b7f50c0"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_argentis_03/rig/1ae1ea642c13822a1b742e49baf1f550c310acdf0ba0c54b7df6ab5a0bef3fd1/parts/body.png",
+          "sha256": "1ae1ea642c13822a1b742e49baf1f550c310acdf0ba0c54b7df6ab5a0bef3fd1"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_argentis_03/rig/e642995801eb558701d88d65128ce31b6b180762ae542b684c4d7ac5cfb5d32a/parts/head.png",
+          "sha256": "e642995801eb558701d88d65128ce31b6b180762ae542b684c4d7ac5cfb5d32a"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_argentis_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_argentis_03/rig/3ff4224bbd0fb1787ec56b98e5f03baf76dc7782e0f570379e7310749f5ca0e4/parts/front_fx.png",
+          "sha256": "3ff4224bbd0fb1787ec56b98e5f03baf76dc7782e0f570379e7310749f5ca0e4"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "radiant_emblem",
+    "motion_preset": "radiant_emblem",
+    "idle": {
+      "motion": "radiant_emblem_idle",
+      "ambient_vfx": "vfx_metal_argentis_03_argent_nova"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_argentis_03_argent_nova",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#38D9FF",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "crystal"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_argentis_03_argent_nova",
+      "name": "Bạch Ngân Tinh Thể",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_argentis_03/card_art_raw.png",
+        "sha256": "269a6c662a50ebbac45f59bc24daf0f2ffe7259c43de0b89b5a3a28d422ebaf5",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Argentis: bùng nổ nguyên tố tối thượng gây 98 + 16 sát thương theo ngọc Hệ.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_argentis_03_argent_nova",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_argentis_03_argent_nova",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_argentis_03_argent_nova",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-4c489406",
+    "last_published_r2_prefix": "bundles/pet/metal_argentis_03/v1.0.0-4c489406/",
+    "last_published_at": "2026-12-17T09:12:26.881Z"
+  }
+}

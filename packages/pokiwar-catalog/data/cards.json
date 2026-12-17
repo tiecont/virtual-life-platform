@@ -616,6 +616,2142 @@
         "per_elemental": 16,
         "target_status": null
       }
+    },
+    {
+      "id": "metal_heliolynx_02_gild_fang",
+      "name": "Quang Nha Liên Trảm",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Aurafang: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_heliolynx_03_helio_tempest",
+      "name": "Thái Dương Lôi Sư",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Heliolynx: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_ignisdaemon_02_crimson_horn",
+      "name": "Huyết Hỏa Chú Sát",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Pyrefiend: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_ignisdaemon_03_abyss_inferno",
+      "name": "Địa Ngục Ma Viêm",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Ignisdaemon: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 24,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "metal_solvalkyr_02_astral_ring",
+      "name": "Thiên La Kim Ấn",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Astracloak: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_solvalkyr_03_valkyr_halo",
+      "name": "Thánh Quang Lăng Kính",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Solvalkyr: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_selenor_02_crescent_arc",
+      "name": "Tân Nguyệt Kim Quang",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Crescelia: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_selenor_03_eclipse_seal",
+      "name": "Ngân Nguyệt Thiên Luân",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Selenor: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_sylvanox_02_jade_charge",
+      "name": "Thanh Mộc Sừng Rừng",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Verdantus: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_sylvanox_03_verdant_antler",
+      "name": "Thần Lộc Sâm Lâm",
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Sylvanox: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_cryodrake_02_ice_xblade",
+      "name": "Hàn Long Thập Tự",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Glaciovex: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_cryodrake_03_cryo_fangs",
+      "name": "Cực Hàn Long Phá",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Cryodrake: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_floracrown_02_rose_thorn",
+      "name": "Tử Đằng Hoàng Gia",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Amethorn: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_floracrown_03_royal_bloom",
+      "name": "Thánh Hoa Vĩnh Lạc",
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Floracrown: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_albatide_02_tidal_dive",
+      "name": "Phong Ba Hải Dực",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Crestwind: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_albatide_03_typhoon_wing",
+      "name": "Hải Vương Bão Táp",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Albatide: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_solarcrescent_02_lunar_flame",
+      "name": "Hổ Phách Hỏa Nguyệt",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Embersickle: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_solarcrescent_03_corona_sickle",
+      "name": "Nhật Nguyệt Phần Thiên",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Solarcrescent: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_aetherwolf_02_spirit_fang",
+      "name": "Lam Viêm Liên Trảo",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Azurfang: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_aetherwolf_03_aether_howl",
+      "name": "Thương Lang Thủy Phách",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Aetherwolf: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_astralhare_02_moon_comet",
+      "name": "Nguyệt Quang Tinh Bộc",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Lunahop: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_astralhare_03_celestial_burst",
+      "name": "Thiên Hà Hỏa Thố",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Astralhare: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_novastriker_02_nova_palm",
+      "name": "Tinh Thần Liên Kích",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Starcrest: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_novastriker_03_quasar_impact",
+      "name": "Siêu Tân Tinh Phá",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Novastriker: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_tempestlynx_02_dusk_pounce",
+      "name": "Huyền Thủy Phá Ảnh",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Dusklunge: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_tempestlynx_03_tempest_rend",
+      "name": "Bão Tố Dạ Miêu",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Tempestlynx: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_seraphine_02_seraph_beam",
+      "name": "Thánh Ca Kim Vũ",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Halosprite: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_seraphine_03_celestial_choir",
+      "name": "Thiên Sứ Thánh Phán",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Seraphine: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_draconis_02_aurel_breath",
+      "name": "Thánh Kim Long Vũ",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Aureldrake: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_draconis_03_imperial_dragon",
+      "name": "Hoàng Đế Kim Long",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Draconis: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_celestblade_02_argent_aegis",
+      "name": "Thánh Nữ Ngân Thương",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Argentia: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_celestblade_03_celestial_edge",
+      "name": "Thiên Giới Ngân Kiếm",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Celestblade: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_kurokaiser_02_crimson_armblade",
+      "name": "Huyết Đao Cơ Giới",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Crimedge: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_kurokaiser_03_kaiser_overdrive",
+      "name": "Hắc Đế Hủy Diệt",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Kurokaiser: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_halberdion_02_twin_spear",
+      "name": "Song Thương Liên Đột",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Lancehound: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_halberdion_03_halberd_volley",
+      "name": "Thánh Thương Kỵ Sĩ",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Halberdion: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_corvobsidian_02_obsidian_plume",
+      "name": "Hắc Nha Thạch Vũ",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Ashwing: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_corvobsidian_03_eclipse_raven",
+      "name": "Bóng Tối Hắc Diện",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Corvobsidian: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_dreadspire_02_spine_tremor",
+      "name": "Huyền Lam Thạch Long",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Cobaltrex: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_dreadspire_03_dread_cataclysm",
+      "name": "Thâm Uyên Địa Liệt",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Dreadspire: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_ignisera_02_violet_flare",
+      "name": "Hỏa Linh Phượng Vũ",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Pyrabelle: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_ignisera_03_seraph_pyre",
+      "name": "Thánh Hỏa Phần Không",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Ignisera: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_novawarden_02_astral_warden",
+      "name": "Tinh Thần Hộ Thuẫn",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Astraknight: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_novawarden_03_supernova_edict",
+      "name": "Thiên Tinh Pháp Lệnh",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Novawarden: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_terragard_02_jade_slam",
+      "name": "Ngọc Thổ Chấn Phá",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Jadegolem: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_terragard_03_terra_fortress",
+      "name": "Đại Địa Pháo Đài",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Terragard: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_cryosaphira_02_glacial_staff",
+      "name": "Băng Hậu Tuyết Trượng",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Frostia: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_cryosaphira_03_saphira_zero",
+      "name": "Tuyệt Đối Linh Độ",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Cryosaphira: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_umbrahorn_02_shackle_bind",
+      "name": "U Minh Thạch Xích",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Chainwisp: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_umbrahorn_03_umbra_collapse",
+      "name": "Hư Không Vĩnh Trói",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Umbrahorn: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_glaciatitan_02_tundra_crush",
+      "name": "Hoàng Giác Tuyết Quái",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Frostbrute: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_glaciatitan_03_glacier_avalanche",
+      "name": "Băng Hà Lở Tuyết",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Glaciatitan: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_monocrown_02_crimson_gaze",
+      "name": "Ám Thạch Dải Ruy Băng",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Ribbonyx: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_monocrown_03_monochrome_rift",
+      "name": "Vô Sắc Đoạn Hồn",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Monocrown: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_aurumguard_02_royal_pike",
+      "name": "Thánh Thương Phá Trận",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Gildlance: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_aurumguard_03_aurum_phalanx",
+      "name": "Kim Vệ Bất Bại",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Aurumguard: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_ryugetsu_02_crimson_stance",
+      "name": "Kim Ngọc Lôi Quyền",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Kenseki: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_ryugetsu_03_ryugetsu_palm",
+      "name": "Long Nguyệt Phá Sơn",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Ryugetsu: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_astralpegasus_02_gale_gallop",
+      "name": "Hồng Ngọc Lưu Tinh",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Galecorn: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_astralpegasus_03_pegasus_meteor",
+      "name": "Thiên Mã Giáng Thế",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Astralpegasus: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_monolithox_02_seismic_paw",
+      "name": "Hoàng Sa Bạo Trảo",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Cragpaw: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_monolithox_03_monolith_crush",
+      "name": "Cự Thạch Thần Thú",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Monolithox: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_sovereigna_02_silk_aegis",
+      "name": "Hiệp Sĩ Thiên Lụa",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Ribbonpaladin: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_sovereigna_03_sovereign_arc",
+      "name": "Hoàng Kim Đế Ấn",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Sovereigna: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_homurao_02_triple_flare",
+      "name": "Tam Tầng Hỏa Vĩ",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Pyretails: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_homurao_03_homura_inferno",
+      "name": "Viêm Vương Phần Thiên",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Homurao: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_tempusarcan_02_arcana_deal",
+      "name": "Đồng Hồ Định Mệnh",
+      "element": "earth",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Chronojest: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "earth_tempusarcan_03_chrono_grand",
+      "name": "Đại Ảo Thuật Thời Không",
+      "element": "earth",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Tempusarcan: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_verdantron_02_crystal_claws",
+      "name": "Thảo Cơ Phản Ứng",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Viridmech: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_verdantron_03_verdant_reactor",
+      "name": "Cự Nhân Mộc Giáp",
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Verdantron: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_crimsonfang_02_magma_pounce",
+      "name": "Xích Thú Liệt Trảo",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Magmalynx: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_crimsonfang_03_crimson_maul",
+      "name": "Dung Nham Bạo Thú",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Crimsonfang: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 24,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "water_cryocrown_02_ice_gauntlet",
+      "name": "Lốc Xoáy Băng Giá",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Frostclaw: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_cryocrown_03_cryo_vortex",
+      "name": "Vương Miện Cực Băng",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Cryocrown: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_rhombarch_02_tri_rhombus",
+      "name": "Lăng Ấn Xuyên Thấu",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Sigilmage: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_rhombarch_03_arch_mantra",
+      "name": "Đại Pháp Sư Kim Ấn",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Rhombarch: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_shirakitsune_02_fox_blizzard",
+      "name": "Tuyết Hồ Băng Huyễn",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Yukigitsune: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_shirakitsune_03_kitsune_frost",
+      "name": "Cửu Hàn Bạch Hồ",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Shirakitsune: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_pelagios_02_crest_surge",
+      "name": "Triều Dâng Thủy Quyền",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Tidescarf: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_pelagios_03_pelagic_roar",
+      "name": "Hải Vương Nộ Triều",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Pelagios: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_iridescorn_02_rainbow_horn",
+      "name": "Pha Lê Phi Mã",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Skylance: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_iridescorn_03_iridescent_sky",
+      "name": "Thiên Hồng Hải Lân",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Iridescorn: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_nereidia_02_veil_spiral",
+      "name": "Bích Ba Vương Miện",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Veilwave: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_nereidia_03_nereid_abyss",
+      "name": "Thủy Thần Hải Xoáy",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Nereidia: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_borealrex_02_gold_mane",
+      "name": "Hoàng Kim Băng Nha",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Prismmane: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_borealrex_03_boreal_prism",
+      "name": "Cực Bắc Băng Vương",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Borealrex: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_gokuro_02_golden_staff",
+      "name": "Hỏa Hầu Toàn Phong",
+      "element": "fire",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Kinkong: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "fire_gokuro_03_gokuro_tempest",
+      "name": "Đấu Chiến Thắng Hỏa",
+      "element": "fire",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Gokuro: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": {
+          "kind": "burn",
+          "magnitude_pm": 24,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "metal_argentis_02_refract_core",
+      "name": "Lõi Quang Khúc Xạ",
+      "element": "metal",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Prismclaw: công kích 118 sát thương và hồi 8% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 118,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 80,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "metal_argentis_03_argent_nova",
+      "name": "Bạch Ngân Tinh Thể",
+      "element": "metal",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Argentis: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_sylvamane_02_fern_strike",
+      "name": "Bờm Lá Cuồng Phong",
+      "element": "wood",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Fernpaw: giáng đòn mạnh gây 122 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 122,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": null
+      }
+    },
+    {
+      "id": "wood_sylvamane_03_sylva_roar",
+      "name": "Rừng Già Thức Tỉnh",
+      "element": "wood",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Sylvamane: tuyệt kỹ bạo phát gây 134 sát thương và tăng 15% Công trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "power_strike",
+        "base": 134,
+        "self_status": {
+          "kind": "atk_up",
+          "magnitude_pm": 150,
+          "remaining_turns": 2
+        },
+        "target_status": {
+          "kind": "poison",
+          "magnitude_pm": 24,
+          "remaining_turns": 2
+        }
+      }
+    },
+    {
+      "id": "water_mitsunami_02_twin_tide",
+      "name": "Băng Miện Thủy Hoa",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Thẻ Ultimate của Twinwave: dội sóng nguyên tố gây 94 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "cost": {
+        "mana": 30,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 94,
+        "per_elemental": 13,
+        "target_status": null
+      }
+    },
+    {
+      "id": "water_mitsunami_03_mitsu_deluge",
+      "name": "Tam Vĩ Đại Hồng Thủy",
+      "element": "water",
+      "pet_tier": "mega",
+      "description": "Thẻ Ultimate của Mitsunami: bùng nổ nguyên tố tối thượng gây 98 + 14 sát thương theo ngọc Hệ.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 10
+      },
+      "cooldown": 2,
+      "ends_turn": true,
+      "effect": {
+        "type": "board_surge",
+        "base": 98,
+        "per_elemental": 14,
+        "target_status": null
+      }
+    },
+    {
+      "id": "tide_sanctuary",
+      "name": "Lưu Ly Hồi Giáp",
+      "element": "water",
+      "pet_tier": "s",
+      "description": "Nhận 55 Khiên và giữ lượt. Hồi 9,5% Khiên tối đa mỗi lượt trong 2 lượt.",
+      "cost": {
+        "mana": 35,
+        "rage": 0,
+        "elemental_charge": 15
+      },
+      "cooldown": 4,
+      "ends_turn": false,
+      "effect": {
+        "type": "guard_buff",
+        "shield": 55,
+        "self_status": {
+          "kind": "shield_regen",
+          "magnitude_pm": 95,
+          "remaining_turns": 2
+        }
+      },
+      "owner_pet_id": "tidecrest"
     }
   ]
 }

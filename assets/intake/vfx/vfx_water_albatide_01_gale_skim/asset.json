@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Skimlet — Bạch Dực Cuồng Triều VFX",
+  "metadata": {
+    "element": "water",
+    "material": "organic",
+    "delivery": "bubble_jet",
+    "board_style": "ocean_gale",
+    "primary_color": "#49D9FF",
+    "secondary_color": "#FF9F4A",
+    "backdrop_tint": "#091E2D",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 239,
+    "impact_spin": 0.5,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_albatide_01_gale_skim/primary.png",
+      "sha256": "9d39e7e7e9711ecb57458e9334bce36d02bd841175b3641b816ca47d5e9df386",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_albatide_01_gale_skim/impact.png",
+      "sha256": "f5c13c6f682d8d108b6c595d71e2dec1fa2d98fff62c5a9ba7bf12cbcb15f3ac",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_albatide_01_gale_skim/board_rune.png",
+      "sha256": "4ee79291050225b67da17ab25134364fd45174c4c53e8c5c32212cbd55b63532",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-0596bcdc",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_albatide_01_gale_skim/v1.0.0-0596bcdc/",
+    "last_published_at": "2026-12-17T09:02:49.435Z"
+  }
+}

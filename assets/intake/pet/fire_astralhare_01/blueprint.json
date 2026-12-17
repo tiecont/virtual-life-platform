@@ -1,0 +1,189 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "fire_astralhare_01",
+    "name": "Moony",
+    "element": "fire",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "fire",
+      "tier": "common_1",
+      "material": "pure_energy",
+      "entity_archetype": "duo_swarm",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "spiral_vortex",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "playful_bright",
+      "has_wings": false,
+      "seed": "Bé tai thỏ tròn màu cam, lòng tai màu xanh lá, vầng trăng vàng chở bé cùng những ngôi sao đủ màu. Bỏ bóng sàn. Hãy minh họa mới từ đầu đúng một Pet Dạng 1 trong game Pokiwar, chất lượng tranh nhân vật tuyển chọn, phong c"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Moony từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "fire_astralhare_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1160,
+      "atk": 59,
+      "def": 35,
+      "speed": 108,
+      "max_shield": 400,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/fire_astralhare_01/concept_raw.jpg",
+      "sha256": "8763217a1d4a60f30710a84ab4b52038a2a604a0512ba549eee6caed80f79260",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/fire_astralhare_01/core_body_raw.png",
+      "sha256": "469283611aeb343eb15f312061c2a7925ed732df74417d6617a9560fa2ba4c06",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/fire_astralhare_01/rig/c7a9359e77321137e5c965cd3769e4ec46b51112f0614d454ed8342eea27ac31/pet-rig.json",
+        "sha256": "c7a9359e77321137e5c965cd3769e4ec46b51112f0614d454ed8342eea27ac31"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/fire_astralhare_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/fire_astralhare_01/rig/f26826f16feb4ce18624bd41a9ccf500ba4bda81bee29463c79cfb67a4b8a508/parts/tail.png",
+          "sha256": "f26826f16feb4ce18624bd41a9ccf500ba4bda81bee29463c79cfb67a4b8a508"
+        },
+        "body": {
+          "r2_key": "intake/pet/fire_astralhare_01/rig/3c3c816c97ee5628e894391b0f9c8652a01fe9791a9804456a19a11896b4ebb6/parts/body.png",
+          "sha256": "3c3c816c97ee5628e894391b0f9c8652a01fe9791a9804456a19a11896b4ebb6"
+        },
+        "head": {
+          "r2_key": "intake/pet/fire_astralhare_01/rig/571735ee45490c44ac2ba175a990ec8a3fb6abece6be4219d30321251561d4ed/parts/head.png",
+          "sha256": "571735ee45490c44ac2ba175a990ec8a3fb6abece6be4219d30321251561d4ed"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/fire_astralhare_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/fire_astralhare_01/rig/d43c897719b86283cdafa197e0ab9fddb2c3b65779ac1c824e82b3e70c8a91a8/parts/front_fx.png",
+          "sha256": "d43c897719b86283cdafa197e0ab9fddb2c3b65779ac1c824e82b3e70c8a91a8"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_fire_astralhare_01_star_hop"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_fire_astralhare_01_star_hop",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFE875",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "fire",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "astralhare_rage_01",
+      "name": "Lưu Tinh Hỏa Vũ · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/fire_astralhare_01/card_art_raw.png",
+        "sha256": "e32cb7367d97e5ced30e86facfce4a76795112e6b7cf9aebdea34e647b60e5d4",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_fire_astralhare_01_star_hop",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_fire_astralhare_01_star_hop",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_fire",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-8aa5332f",
+    "last_published_r2_prefix": "bundles/pet/fire_astralhare_01/v1.0.0-8aa5332f/",
+    "last_published_at": "2026-12-17T09:07:14.734Z"
+  }
+}

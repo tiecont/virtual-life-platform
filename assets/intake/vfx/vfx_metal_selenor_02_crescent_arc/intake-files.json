@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_selenor_02_crescent_arc/primary.png",
+    "sha256": "e528990c8601b437f5a1796eb9fed7586b7873eb376e9c0588857f57cb8598d8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_selenor_02_crescent_arc/impact.png",
+    "sha256": "b51cea2df1e4e6decbec4d2950d35bd98e6be7cfa35e2d265ee7227160ed58bc",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_selenor_02_crescent_arc/board_rune.png",
+    "sha256": "be5e48ef0cd1ac1d85b9de43458b355ff3f9f6f4ea40a4eb6b210ebffa41f584",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

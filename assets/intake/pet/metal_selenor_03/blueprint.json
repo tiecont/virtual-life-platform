@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_selenor_03",
+    "name": "Selenor",
+    "element": "metal",
+    "tier": "common_3",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_3",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "xuanhuan"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "orbiting_relics",
+      "vibe": "ethereal_dreamy",
+      "has_wings": false,
+      "seed": "Tạo Dạng 3 trưởng thành của chính Pet này, phom lớn và mạnh mẽ hơn hẳn, tư thế chủ động, vẫn là Pet 2D cách điệu. Tinh linh mặt trăng trắng vàng, mắt lục, sừng cam nhô từ vành trăng ngọc trên trán, tai dài vàng rủ thành "
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 1,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Selenor từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": null,
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1748,
+      "atk": 87,
+      "def": 53,
+      "speed": 114,
+      "max_shield": 577,
+      "crit_rate": 0.18
+    },
+    "rig_archetype": "walker"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_selenor_03/concept_raw.png",
+      "sha256": "a1b9cf6656e046fd4845547099fcc3d6e85bcde9095aa01d53e18a5b3af768ec",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_selenor_03/core_body_raw.png",
+      "sha256": "78f3466491f9c51349e145a19cb758eec4bc713712ad126f72e896b56f8dd5be",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_selenor_03/rig/f7bc8e88198ff592086feecff64c1f35e13d9e9b3cc071b3326bf06b68e51a8d/pet-rig.json",
+        "sha256": "f7bc8e88198ff592086feecff64c1f35e13d9e9b3cc071b3326bf06b68e51a8d"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_selenor_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_selenor_03/rig/80e74668376e6df6baae0a27f60ff5ec24022b34802cc82fe56f2dfc820326d9/parts/tail.png",
+          "sha256": "80e74668376e6df6baae0a27f60ff5ec24022b34802cc82fe56f2dfc820326d9"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_selenor_03/rig/7e58c256c146062ea8c90ca50507914426b4930388cf90958eb225b8e09e10d5/parts/body.png",
+          "sha256": "7e58c256c146062ea8c90ca50507914426b4930388cf90958eb225b8e09e10d5"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_selenor_03/rig/43174eb91e9b7993bf3fec101207c72bbf23f63b164679e1957112a2fde0ed53/parts/head.png",
+          "sha256": "43174eb91e9b7993bf3fec101207c72bbf23f63b164679e1957112a2fde0ed53"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_selenor_03/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_selenor_03/rig/3c631b16c9095fe7e2329bf99375605fe595f4215dcd35192c13fe718bbbbc6e/parts/front_fx.png",
+          "sha256": "3c631b16c9095fe7e2329bf99375605fe595f4215dcd35192c13fe718bbbbc6e"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_selenor_03_eclipse_seal"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_selenor_03_eclipse_seal",
+      "hit_stop_ms": 110,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FFE599",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "metal_selenor_03_eclipse_seal",
+      "name": "Ngân Nguyệt Thiên Luân",
+      "type": "active_card",
+      "rarity": "common_3",
+      "card_art": {
+        "r2_key": "intake/pet/metal_selenor_03/card_art_raw.png",
+        "sha256": "1de909e6f61e1fcb4bfd179ce1181b0f6c3c78382e32056f091d041161c80ea5",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Selenor: tuyệt kỹ bạo phát gây 126 sát thương và tăng 18% Công trong 2 lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "BOARD_MUTATE",
+          "operation": "CONVERT_GEMS",
+          "params": {
+            "from": "wood",
+            "to": "sword",
+            "max_count": 2
+          },
+          "board_vfx": "vfx_metal_selenor_03_eclipse_seal",
+          "duration_ms": 360
+        },
+        {
+          "step": 3,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.56",
+          "vfx": "vfx_metal_selenor_03_eclipse_seal",
+          "hit_stop_ms": 115,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_selenor_03_eclipse_seal",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-0860cd1a",
+    "last_published_r2_prefix": "bundles/pet/metal_selenor_03/v1.0.0-0860cd1a/",
+    "last_published_at": "2026-12-17T09:06:12.345Z"
+  }
+}

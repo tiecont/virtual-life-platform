@@ -40,19 +40,33 @@ async function readJsonIfExists(filePath: string): Promise<Record<string, unknow
   }
 }
 
-async function isRealRuntimeFile(filePath: string): Promise<boolean> {
+const fileDigestCache = new Map<
+  string,
+  { mtimeMs: number; size: number; isReal: boolean; sha256: string }
+>()
+
+async function inspectRuntimeFile(
+  filePath: string,
+): Promise<{ isReal: boolean; sha256: string; size: number } | null> {
   try {
-    const handle = await fs.open(filePath, 'r')
-    try {
-      const buf = Buffer.alloc(32)
-      const { bytesRead } = await handle.read(buf, 0, 32, 0)
-      if (bytesRead === 0) return false
-      return !buf.subarray(0, bytesRead).toString('utf8').startsWith('POKIWAR_RUNTIME_PLACEHOLDER:')
-    } finally {
-      await handle.close()
+    const st = await fs.stat(filePath)
+    if (!st.isFile() || st.size === 0) return null
+    const cached = fileDigestCache.get(filePath)
+    if (cached && cached.mtimeMs === st.mtimeMs && cached.size === st.size) {
+      return cached
     }
+    const bytes = await fs.readFile(filePath)
+    const isReal = !bytes
+      .subarray(0, Math.min(32, bytes.byteLength))
+      .toString('utf8')
+      .startsWith('POKIWAR_RUNTIME_PLACEHOLDER:')
+    const sha256 = isReal ? createHash('sha256').update(bytes).digest('hex') : ''
+    const entry = { mtimeMs: st.mtimeMs, size: st.size, isReal, sha256 }
+    fileDigestCache.set(filePath, entry)
+    return entry
   } catch {
-    return false
+    fileDigestCache.delete(filePath)
+    return null
   }
 }
 
@@ -136,13 +150,13 @@ async function scanLocalRuntimeAssets(aliases: Map<string, string>) {
       for (const rel of allRelFiles) {
         if (rel === 'manifest.json' || rel === 'qa_report.json') continue
         const full = path.join(bundleDir, rel)
-        if (!(await isRealRuntimeFile(full))) continue
-        const bytes = await fs.readFile(full)
+        const info = await inspectRuntimeFile(full)
+        if (!info || !info.isReal) continue
         const ext = path.extname(rel).toLowerCase()
         mediaFiles.push({
           path: rel,
-          sha256: createHash('sha256').update(bytes).digest('hex'),
-          size_bytes: bytes.byteLength,
+          sha256: info.sha256,
+          size_bytes: info.size,
           mime_type: MIME_BY_EXT[ext] ?? 'application/octet-stream',
         })
         localUrls[rel] = `/__pokiwar_assets/runtime/${assetType}/${assetKey}/${rel}`

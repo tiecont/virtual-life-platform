@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_03_kitsune_frost/primary.png",
+    "sha256": "00bf2c349d03e6ef7b888da7b7ae7387fd8498040c84c1ff0e4ebfb95ab5c48a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_03_kitsune_frost/impact.png",
+    "sha256": "8506a6ec84e3a465120c9b413d05b19918d0278484648847359d2b60c598c233",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_03_kitsune_frost/board_rune.png",
+    "sha256": "c16ee01d081c7ca4edd3ca9aad0465aaedf8b3d7f31b4bcadb30aeb636c8ff89",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

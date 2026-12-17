@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_draconis_01",
+    "name": "Goldling",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "armored_metal",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "grounded_small",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "playful_bright",
+      "has_wings": true,
+      "seed": "Tạo Dạng 1 còn nhỏ của cùng Pet trong mẫu. Rồng vàng mới tập bay, mắt lục rất tròn, đầu to, cánh vàng ngắn có ngọc đỏ, bốn chân co lại móng xanh bạc, đuôi nhỏ cuộn vào bụng. Hãy minh họa mới từ đầu đúng một Pet Dạng 1 tr"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Goldling từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_draconis_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1240,
+      "atk": 62,
+      "def": 38,
+      "speed": 102,
+      "max_shield": 440,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_draconis_01/concept_raw.jpg",
+      "sha256": "586077b8e655f50958f9d06c28157aba4ad8baaf38a773d96c09e8c9404a440b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_draconis_01/core_body_raw.png",
+      "sha256": "27bdffff862300896635d594ccad252460f253c1fbbc66c41eef7cb09fe1009e",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_draconis_01/rig/ad993b4e8b741f132b0993b502df3e4b2b64dc5e84b7424e4afd2ba9dcae5463/pet-rig.json",
+        "sha256": "ad993b4e8b741f132b0993b502df3e4b2b64dc5e84b7424e4afd2ba9dcae5463"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/70223acfbb5ed56c1055215c9058d8fdab72db8ec05cee7de47b6bdf7068079f/parts/tail.png",
+          "sha256": "70223acfbb5ed56c1055215c9058d8fdab72db8ec05cee7de47b6bdf7068079f"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/5b88007f336ddcac1f044edef9c38732a8e3b056b6b29ff00159f95961a5d2c6/parts/body.png",
+          "sha256": "5b88007f336ddcac1f044edef9c38732a8e3b056b6b29ff00159f95961a5d2c6"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/4b1d8bbdc141640eac61f3b6219f2aff87bc6384f4b8a4e8d36e5e6798ac551e/parts/head.png",
+          "sha256": "4b1d8bbdc141640eac61f3b6219f2aff87bc6384f4b8a4e8d36e5e6798ac551e"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/b6673f4e3f42ab3ab496f72d834efa67efe2928666cfaee1b054f9ade6806863/parts/front_fx.png",
+          "sha256": "b6673f4e3f42ab3ab496f72d834efa67efe2928666cfaee1b054f9ade6806863"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/debf3f2f2320520869b28a2a4c2148579a8498b60b5ff5c0c8dd95366cdec6aa/parts/wing_l.png",
+          "sha256": "debf3f2f2320520869b28a2a4c2148579a8498b60b5ff5c0c8dd95366cdec6aa"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/metal_draconis_01/rig/0f59c0493051f122e6f8002d9f2eee3d6bfb6e1e42d9527d8bc86b921275c314/parts/wing_r.png",
+          "sha256": "0f59c0493051f122e6f8002d9f2eee3d6bfb6e1e42d9527d8bc86b921275c314"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "grounded_small",
+    "motion_preset": "grounded_small",
+    "idle": {
+      "motion": "grounded_small_idle",
+      "ambient_vfx": "vfx_metal_draconis_01_gild_puff"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_draconis_01_gild_puff",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#5EFFA8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "armored_metal"
+  },
+  "skill_cards": [
+    {
+      "id": "draconis_rage_01",
+      "name": "Kim Long Hô Hấp · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_draconis_01/card_art_raw.png",
+        "sha256": "25f12430c01ac99d154841f0711356efa8cb8361da3e9b5eeafef02e72476bc0",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ nhận +78 Khiên và tăng 15% Công trong 2 lượt, giữ lượt.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_draconis_01_gild_puff",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_draconis_01_gild_puff",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-49fc5fbf",
+    "last_published_r2_prefix": "bundles/pet/metal_draconis_01/v1.0.0-49fc5fbf/",
+    "last_published_at": "2026-12-17T09:07:50.543Z"
+  }
+}

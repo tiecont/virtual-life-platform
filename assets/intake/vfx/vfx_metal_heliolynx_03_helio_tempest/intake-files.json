@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_heliolynx_03_helio_tempest/primary.png",
+    "sha256": "0162b786e92da1f6f5b8f30751d064d77a373c9e6a36bd15dadd7dac6682afa0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_heliolynx_03_helio_tempest/impact.png",
+    "sha256": "26cd27967c83bfd6b3f2ce032adb11ea9fd43a1d2a82f2aa0c523bdb1bbdd0fb",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_heliolynx_03_helio_tempest/board_rune.png",
+    "sha256": "731e5dbaec3cd8ab628fd2b395da16ddd726b40ea8016ccdb2e2a573865e0613",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

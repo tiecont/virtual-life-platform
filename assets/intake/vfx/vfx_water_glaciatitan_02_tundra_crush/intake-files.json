@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_02_tundra_crush/primary.png",
+    "sha256": "917a93b98bb5dc67b855f699122955198879b32b5ea7a960a84e053c8c13fbbf",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_02_tundra_crush/impact.png",
+    "sha256": "c6e2f0b3852202273de52c9d9917d55263d1857bc1a881080b0258907120633b",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_glaciatitan_02_tundra_crush/board_rune.png",
+    "sha256": "5dc1e4f0860daf997511a37f69d9d8bc22714c56bf19556ce8948d76d9f0cdd9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

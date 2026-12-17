@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_fire_crimsonfang_03_crimson_maul/primary.png",
+    "sha256": "45be7dc51a99ed928e052a20108f40e1b83f6f2209212fcf023d76568e002ab0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_fire_crimsonfang_03_crimson_maul/impact.png",
+    "sha256": "abfe78037d0b1eecb35a8ef7628ea0d9699a03bfe7b96f7cf47df452609b1f98",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_fire_crimsonfang_03_crimson_maul/board_rune.png",
+    "sha256": "1e5253cadd93001f7bbada2a40f0da268bdfaeebc13e2d09d866a56d093bf8b7",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

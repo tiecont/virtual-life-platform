@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_02_seraph_beam/primary.png",
+    "sha256": "b6c2f1944d1a8a0f7e09a9527103306d0b8703f7df2b9cb7100f22c30ea38b0d",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_02_seraph_beam/impact.png",
+    "sha256": "5b3480e6998e03faf272f158d568835f660c6aab1955e89fc2b5e3e5531c6414",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_seraphine_02_seraph_beam/board_rune.png",
+    "sha256": "e71ebe8726fedfe6f3a0c36717cfd65493d0a4e13d0732979499e29efaa07fd8",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

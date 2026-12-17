@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Yukigitsune — Tuyết Hồ Băng Huyễn VFX",
+  "metadata": {
+    "element": "water",
+    "material": "organic",
+    "delivery": "maelstrom_veil",
+    "board_style": "snow_fox",
+    "primary_color": "#93C5FD",
+    "secondary_color": "#FFFFFF",
+    "backdrop_tint": "#0B1629",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 5,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.84,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_water_shirakitsune_02_fox_blizzard/primary.png",
+      "sha256": "6fba57cf26064558e715fb47f20d2edaec3334b1746207523ac956aab37ab661",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_shirakitsune_02_fox_blizzard/impact.png",
+      "sha256": "c086105a2a3be06be730b2e670680cbe40f48fe5f749337032750dba59252e61",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_water_shirakitsune_02_fox_blizzard/board_rune.png",
+      "sha256": "9ad88cd48e173f0d09b6c633c2ffa74c374e4047c7bb27b858cb51f0be2976a8",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-21952b91",
+    "last_published_r2_prefix": "bundles/vfx/vfx_water_shirakitsune_02_fox_blizzard/v1.0.0-21952b91/",
+    "last_published_at": "2026-12-17T09:05:00.926Z"
+  }
+}

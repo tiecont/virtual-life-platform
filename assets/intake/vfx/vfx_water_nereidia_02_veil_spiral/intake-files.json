@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_nereidia_02_veil_spiral/primary.png",
+    "sha256": "ae6b606d707fc3f882ac05f756d2ed959855f05af3224a8c87e0248b92715c80",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_nereidia_02_veil_spiral/impact.png",
+    "sha256": "cdbb09375ce87912e2765362617f8cc5ecf31e398105f999b000ff456d9602fe",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_nereidia_02_veil_spiral/board_rune.png",
+    "sha256": "ec523fb494d5da4ef0bddcfbfdb308ed38a92ede44d085aaf1a128aa6afd7b22",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_earth_monolithox_03_monolith_crush/primary.png",
+    "sha256": "a00ed8dbde6b11e435b18c1198a5cc950673b79fc21205e58595dd56fb7915ba",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_earth_monolithox_03_monolith_crush/impact.png",
+    "sha256": "10b625ef724129400fa0e2dd3e1c971f4b88c7ce92a80ef81eb0f2daed0a90a6",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_earth_monolithox_03_monolith_crush/board_rune.png",
+    "sha256": "cae3e3cc37c2efb1cb6f9a0334d2493608db9ec361744c968600fcb4264e09d5",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

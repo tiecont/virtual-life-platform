@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_wood_floracrown_01_petal_crown/primary.png",
+    "sha256": "006ff091e1577262a1339b93628741dddcad71b2285f7aa3bebec91d6ef19d36",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_wood_floracrown_01_petal_crown/impact.png",
+    "sha256": "37fd0a05b10aaa4d4c65090933d3cf714b76201ad9cbfdcf476c76f23955c2ea",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_wood_floracrown_01_petal_crown/board_rune.png",
+    "sha256": "8c3eb24e151e63b6be74dc3cf08cef64fe0916b8b36103c9e5008cfd043956de",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "metal_seraphine_01",
+    "name": "Pipwing",
+    "element": "metal",
+    "tier": "common_1",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "metal",
+      "tier": "common_1",
+      "material": "pure_energy",
+      "entity_archetype": "elemental_cosmic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "royal_celestial"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "ethereal_dreamy",
+      "has_wings": true,
+      "seed": "Dạng 1. Minh họa mới từ đầu bé tinh linh tròn trắng trong ảnh, giữ nguyên nét mặt vui cười, cánh lông trắng, mũ sao vàng hai chóp xanh, đuôi hồng. Nhìn trọn vẹn đầu chóp và đuôi, cả nhân vật chỉ cao và rộng tối đa 70% kh"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.78,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Pipwing từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "metal_seraphine_02",
+      "min_level": 10,
+      "stone_cost": 25
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1215,
+      "atk": 61,
+      "def": 37,
+      "speed": 104,
+      "max_shield": 425,
+      "crit_rate": 0.12
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/metal_seraphine_01/concept_raw.jpg",
+      "sha256": "d68e97b6553dd75970252eae2f4d340c7d2b0c3fecceb882edbd24635889af3c",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/metal_seraphine_01/core_body_raw.png",
+      "sha256": "abf7dbbfe8338e667c833a2c20878fb3494645d7d1d5fb5a9e786a150514441b",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/metal_seraphine_01/rig/9ffe307f2324427b4facb14bce0c7901df0448ab3484dba40a29426b98bfe5a4/pet-rig.json",
+        "sha256": "9ffe307f2324427b4facb14bce0c7901df0448ab3484dba40a29426b98bfe5a4"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/d4efe6ead294c865192aca554416e4f4dd9a98b45237bc179b19fcd8cc99ba48/parts/tail.png",
+          "sha256": "d4efe6ead294c865192aca554416e4f4dd9a98b45237bc179b19fcd8cc99ba48"
+        },
+        "body": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/6217e8e90a51e5cc340e4091a197b7f1eb1b90608804be0def1c8acc4aa78975/parts/body.png",
+          "sha256": "6217e8e90a51e5cc340e4091a197b7f1eb1b90608804be0def1c8acc4aa78975"
+        },
+        "head": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/8e7d8d08938b5900cb762835b6e7fb3fcd0b3d822d918f718554471d74768aa3/parts/head.png",
+          "sha256": "8e7d8d08938b5900cb762835b6e7fb3fcd0b3d822d918f718554471d74768aa3"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/ff3e611edbc6e3f8574b9327bd24e8ca3e39380afb87a18f48c2736d495211bf/parts/front_fx.png",
+          "sha256": "ff3e611edbc6e3f8574b9327bd24e8ca3e39380afb87a18f48c2736d495211bf"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/c43fea8c3ad0ca19fd690cf432c935e40dca2fc60876107e3b033bcfa5c94b86/parts/wing_l.png",
+          "sha256": "c43fea8c3ad0ca19fd690cf432c935e40dca2fc60876107e3b033bcfa5c94b86"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/metal_seraphine_01/rig/5f4e690b4269f6cd940ce4847ea4b95d4d026a6aacaf8e8a12cba3c48fad09b5/parts/wing_r.png",
+          "sha256": "5f4e690b4269f6cd940ce4847ea4b95d4d026a6aacaf8e8a12cba3c48fad09b5"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_metal_seraphine_01_halo_spark"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_metal_seraphine_01_halo_spark",
+      "hit_stop_ms": 75,
+      "camera_shake": "light"
+    },
+    "resource_absorb": {
+      "flash_color": "#7AF5C8",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "metal",
+    "fallback_material": "pure_energy"
+  },
+  "skill_cards": [
+    {
+      "id": "seraphine_rage_01",
+      "name": "Quang Vũ Chấn Nhiếp · Sơ Kích",
+      "type": "rage_skill",
+      "rarity": "common_1",
+      "card_art": {
+        "r2_key": "intake/pet/metal_seraphine_01/card_art_raw.png",
+        "sha256": "6b81853f97e6f6826bcc34c049b93f7a0e5114be0ec073c57a8f809ae5592412",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 0,
+        "rage": 100
+      },
+      "cooldown_turns": 0,
+      "description": "Tiêu 100 Nộ kích nổ năng lượng hệ gây 76 + 11/ngọc Hệ sát thương.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.55,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 520
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.18",
+          "vfx": "vfx_metal_seraphine_01_halo_spark",
+          "hit_stop_ms": 75,
+          "camera_shake": "medium"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_metal_seraphine_01_halo_spark",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_metal",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-ab4d0c42",
+    "last_published_r2_prefix": "bundles/pet/metal_seraphine_01/v1.0.0-ab4d0c42/",
+    "last_published_at": "2026-12-17T09:07:38.796Z"
+  }
+}

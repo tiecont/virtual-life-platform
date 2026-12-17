@@ -1,0 +1,197 @@
+{
+  "schema_version": "3.3.0",
+  "pet": {
+    "id": "water_albatide_02",
+    "name": "Crestwind",
+    "element": "water",
+    "tier": "common_2",
+    "progression_type": "evolvable",
+    "design_axes": {
+      "element": "water",
+      "tier": "common_2",
+      "material": "organic",
+      "entity_archetype": "beast_mythic",
+      "motion_rig": "floating_hover",
+      "cultural_motif": [
+        "tribal_primal"
+      ],
+      "composition_geometry": "asymmetric_dynamic",
+      "silhouette_anchor": "winged_majesty",
+      "vibe": "fierce_agile",
+      "has_wings": true,
+      "seed": "Linh thú trắng bay sang trái, đầu có mào cam nâu, mặt nạ xanh, cánh dài cam, các mảnh ngọc lam và dải đuôi xanh bạc hà. Giữ cả các móng và đỉnh cánh. Hãy minh họa mới từ đầu đúng một Pet Dạng 2 trong game Pokiwar, chất l"
+    },
+    "attack_style": "ranged",
+    "scale_ratio": 0.9,
+    "acquisition": {
+      "methods": [
+        "capture_orb",
+        "shard_exchange"
+      ],
+      "album_hint": "Triệu hồi Crestwind từ Tinh Cầu Ngũ Hành hoặc tiến hóa trong Kho Pet."
+    },
+    "evolution": {
+      "next_pet_id": "water_albatide_03",
+      "min_level": 20,
+      "stone_cost": 60
+    },
+    "fixed_upgrade": null,
+    "base_stats": {
+      "hp": 1445,
+      "atk": 73,
+      "def": 44,
+      "speed": 114,
+      "max_shield": 485,
+      "crit_rate": 0.15
+    },
+    "rig_archetype": "flyer"
+  },
+  "rendering": {
+    "animation_mode": "layered_parts",
+    "native_facing": "right",
+    "segmentation_engine": "birefnet",
+    "concept_source": {
+      "r2_key": "intake/pet/water_albatide_02/concept_raw.jpg",
+      "sha256": "3758a360947b35c1e95db22943fe84d93827d8ab08d2d637f1dd6fca09991f2f",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "core_body_source": {
+      "r2_key": "intake/pet/water_albatide_02/core_body_raw.png",
+      "sha256": "2e06599ea0f6e41bcff50d8ff8cbdcdbd87720d02f893fb145259a69f2305f95",
+      "updated_at": "2026-12-17T08:38:27.714Z"
+    },
+    "back_aura": {
+      "enabled": false,
+      "source": null,
+      "blend_mode": "additive",
+      "rotation_deg_per_sec": 0
+    },
+    "layer_rig": {
+      "config": {
+        "r2_key": "intake/pet/water_albatide_02/rig/592ad428a9ee1f579b21ee971b25974c63ff9d8c00858721a205606a06969d04/pet-rig.json",
+        "sha256": "592ad428a9ee1f579b21ee971b25974c63ff9d8c00858721a205606a06969d04"
+      },
+      "parts": {
+        "back_aura": {
+          "r2_key": "intake/pet/water_albatide_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/back_aura.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "tail": {
+          "r2_key": "intake/pet/water_albatide_02/rig/238ca36293a9b02174c833df5530b61e5835dad236aa7e730c91b6128de5f2e5/parts/tail.png",
+          "sha256": "238ca36293a9b02174c833df5530b61e5835dad236aa7e730c91b6128de5f2e5"
+        },
+        "body": {
+          "r2_key": "intake/pet/water_albatide_02/rig/de57bdc84a36b55ffdda6e829f4c6ab88ecc3793a41ed9526ca8df07d27ec5b3/parts/body.png",
+          "sha256": "de57bdc84a36b55ffdda6e829f4c6ab88ecc3793a41ed9526ca8df07d27ec5b3"
+        },
+        "head": {
+          "r2_key": "intake/pet/water_albatide_02/rig/0b6c6e7766bb52418d2e350187d710b73aad38a9577f4c864badf5c806bca003/parts/head.png",
+          "sha256": "0b6c6e7766bb52418d2e350187d710b73aad38a9577f4c864badf5c806bca003"
+        },
+        "eyes_closed": {
+          "r2_key": "intake/pet/water_albatide_02/rig/e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b/parts/eyes_closed.png",
+          "sha256": "e0dd38983e37065632a27466d9a016686604894c00b41a1b02f0195a87b9f35b"
+        },
+        "front_fx": {
+          "r2_key": "intake/pet/water_albatide_02/rig/d83dd3cc88b304b2f4078bb2cf641dc1a64f5f756c396b9303ff16d409d4c1a7/parts/front_fx.png",
+          "sha256": "d83dd3cc88b304b2f4078bb2cf641dc1a64f5f756c396b9303ff16d409d4c1a7"
+        },
+        "wing_l": {
+          "r2_key": "intake/pet/water_albatide_02/rig/367ce9bb2b777c8e2aea4ba020cbc54a825bed2186f7988f839d4d2a15fe7088/parts/wing_l.png",
+          "sha256": "367ce9bb2b777c8e2aea4ba020cbc54a825bed2186f7988f839d4d2a15fe7088"
+        },
+        "wing_r": {
+          "r2_key": "intake/pet/water_albatide_02/rig/0e6d8b13a29bd873affc90fe094d3502f9f797bda1bc683e9048626950c26893/parts/wing_r.png",
+          "sha256": "0e6d8b13a29bd873affc90fe094d3502f9f797bda1bc683e9048626950c26893"
+        }
+      }
+    }
+  },
+  "choreography": {
+    "battle_entry": "simultaneous_idle",
+    "motion_rig": "floating_hover",
+    "motion_preset": "floating_hover",
+    "idle": {
+      "motion": "floating_hover_idle",
+      "ambient_vfx": "vfx_water_albatide_02_tidal_dive"
+    },
+    "normal_attack": {
+      "trigger": "sword_match",
+      "motion": "ranged_cast_pulse",
+      "impact_vfx": "vfx_water_albatide_02_tidal_dive",
+      "hit_stop_ms": 90,
+      "camera_shake": "medium"
+    },
+    "resource_absorb": {
+      "flash_color": "#FF9F4A",
+      "vfx": "vfx_absorb_spark"
+    },
+    "hit_reaction": {
+      "motion": "recoil_flash_white"
+    },
+    "faint": {
+      "motion": "fade_collapse"
+    },
+    "victory": {
+      "motion": "victory_salute"
+    }
+  },
+  "audio": {
+    "fallback_element": "water",
+    "fallback_material": "organic"
+  },
+  "skill_cards": [
+    {
+      "id": "water_albatide_02_tidal_dive",
+      "name": "Phong Ba Hải Dực",
+      "type": "active_card",
+      "rarity": "common_2",
+      "card_art": {
+        "r2_key": "intake/pet/water_albatide_02/card_art_raw.png",
+        "sha256": "80e0b91659bd656325fd9d394f916528656172b49643da83745c29f3ab479b3a",
+        "updated_at": "2026-12-17T08:38:27.714Z"
+      },
+      "cost": {
+        "mana": 32,
+        "rage": 0
+      },
+      "cooldown_turns": 3,
+      "description": "Thẻ Ultimate của Crestwind: dội sóng nguyên tố gây 86 + 13 sát thương mỗi ngọc Hệ trên bàn.",
+      "execution_sequence": [
+        {
+          "step": 1,
+          "action": "PLAY_CARD_CUTIN",
+          "dim_backdrop": 0.65,
+          "pet_motion": "skill_cast_raise",
+          "duration_ms": 620
+        },
+        {
+          "step": 2,
+          "action": "DEAL_DAMAGE",
+          "formula": "atk * 1.38",
+          "vfx": "vfx_water_albatide_02_tidal_dive",
+          "hit_stop_ms": 95,
+          "camera_shake": "heavy"
+        }
+      ]
+    }
+  ],
+  "asset_dependencies": [
+    {
+      "asset_type": "vfx",
+      "asset_key": "vfx_water_albatide_02_tidal_dive",
+      "min_version": "v1.0.0"
+    },
+    {
+      "asset_type": "ui",
+      "asset_key": "card_frame_water",
+      "min_version": "v1.0.0"
+    }
+  ],
+  "publishing": {
+    "asset_type": "pet",
+    "current_bundle_version": "v1.0.0-4e098d31",
+    "last_published_r2_prefix": "bundles/pet/water_albatide_02/v1.0.0-4e098d31/",
+    "last_published_at": "2026-12-17T09:06:49.381Z"
+  }
+}

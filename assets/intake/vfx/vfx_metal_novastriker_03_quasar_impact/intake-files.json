@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_novastriker_03_quasar_impact/primary.png",
+    "sha256": "0062462e7b3777dca4cee616e77615d90421c465e55b2d21ef46adc3269c3bd0",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_novastriker_03_quasar_impact/impact.png",
+    "sha256": "3145927dc3866b69b46f4fbc1cb8ecc926918ab3ffa38cf2bcafedbfa8a67f5a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_novastriker_03_quasar_impact/board_rune.png",
+    "sha256": "e7597fabb0e6aa9d40172603b1e56fa4f70a20865cdafdfd40c2bb13660a4a6a",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Cragpaw — Hoàng Sa Bạo Trảo VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "ancient_stone",
+    "delivery": "crystal_quake",
+    "board_style": "ancient_crag",
+    "primary_color": "#D97706",
+    "secondary_color": "#FDE68A",
+    "backdrop_tint": "#1F1408",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.72,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_monolithox_02_seismic_paw/primary.png",
+      "sha256": "4a132aef2b69346c0fb3a2b2de938eaf63d61daefd414c7836b4d2448f4c2872",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_monolithox_02_seismic_paw/impact.png",
+      "sha256": "91931e9c055c3ce3d71471dc0ebb1b268697459e05a656e10830d1c8c0bba226",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_monolithox_02_seismic_paw/board_rune.png",
+      "sha256": "f01706c261aa6f0f0da33cac5af16b4567119541b9cbd0b6ba3670b71288e7cc",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-d90d165f",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_monolithox_02_seismic_paw/v1.0.0-d90d165f/",
+    "last_published_at": "2026-12-17T09:04:25.831Z"
+  }
+}

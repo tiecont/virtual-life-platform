@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Ashwing — Hắc Nha Thạch Vũ VFX",
+  "metadata": {
+    "element": "earth",
+    "material": "shadow_cloth",
+    "delivery": "venom_crystal",
+    "board_style": "obsidian_feather",
+    "primary_color": "#A88BFF",
+    "secondary_color": "#E2E8F0",
+    "backdrop_tint": "#120E1D",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 4,
+    "mote_count": 18,
+    "primary_scale": 268,
+    "impact_spin": 0.84,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_earth_corvobsidian_02_obsidian_plume/primary.png",
+      "sha256": "bfd6447039d6ec689a2be059dd31dff2ffa392d90600c8755c33b15cfc529a13",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_corvobsidian_02_obsidian_plume/impact.png",
+      "sha256": "8ad163b8b2e5d1488e4d2c17a010afff80238294e9d73fe85aa395257c67eb3e",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_earth_corvobsidian_02_obsidian_plume/board_rune.png",
+      "sha256": "3e7625e61511f05d5d6781aec58f3fc4338b2e002aa1a3bd80c83b4c3b8645be",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-206d7ba6",
+    "last_published_r2_prefix": "bundles/vfx/vfx_earth_corvobsidian_02_obsidian_plume/v1.0.0-206d7ba6/",
+    "last_published_at": "2026-12-17T09:03:34.500Z"
+  }
+}

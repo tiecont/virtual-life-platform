@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_03_ryugetsu_palm/primary.png",
+    "sha256": "6b1ae31797ea7ebcfe3342dee02301a0352c58fbf83034abc5738a15031aabe9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_03_ryugetsu_palm/impact.png",
+    "sha256": "a9335fbe51f4e0acdfcfae1e4b24c132bd5e4b0770e56d6a1d8cb5244da0fb1e",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_ryugetsu_03_ryugetsu_palm/board_rune.png",
+    "sha256": "6f44a06b839c30de5c6ce410104ca7ff247d41ac0a6e45817a03a2f81380b6e1",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

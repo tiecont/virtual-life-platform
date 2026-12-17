@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Pipwing — Quang Vũ Chấn Nhiếp VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "pure_energy",
+    "delivery": "silver_slash",
+    "board_style": "seraph_halo",
+    "primary_color": "#FFF1A8",
+    "secondary_color": "#7AF5C8",
+    "backdrop_tint": "#141A24",
+    "blend_mode": "additive",
+    "rune_mode": "floor",
+    "projectile_count": 2,
+    "ribbon_count": 3,
+    "mote_count": 12,
+    "primary_scale": 223,
+    "impact_spin": 0.54,
+    "dramatic_dim": 0.22
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_seraphine_01_halo_spark/primary.png",
+      "sha256": "86d199c0b792cb2e9104ff049fd6b0e4aa2c4fdc35056cc21e769ffeb20c0c85",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_seraphine_01_halo_spark/impact.png",
+      "sha256": "37816dbe999251a107c21d4fcf13e1e5ad45060bdfd1ea28558ed26c47c3d986",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_seraphine_01_halo_spark/board_rune.png",
+      "sha256": "1ce83df52633edc37c2ec52b7f559eae8a9c74a929597334dda49c85b6e0be74",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-effec0cb",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_seraphine_01_halo_spark/v1.0.0-effec0cb/",
+    "last_published_at": "2026-12-17T09:03:12.521Z"
+  }
+}

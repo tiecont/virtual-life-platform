@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_01_snow_yip/primary.png",
+    "sha256": "158c72f99c6c47d103810bfa96dfebc1fc98e78a015c384a62bfd3192549b1e2",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_01_snow_yip/impact.png",
+    "sha256": "7f001c5ac26a199c462a15613aaca6427022bd413ebdd5201c8179d5d986c306",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_water_shirakitsune_01_snow_yip/board_rune.png",
+    "sha256": "b443e8564ba612e687d5ce61ca9654f96b53b625add62af5844acd6520012891",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

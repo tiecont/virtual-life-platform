@@ -1,0 +1,20 @@
+{
+  "primary": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_03_aurum_phalanx/primary.png",
+    "sha256": "3dd1bd2e8042da36fbd5a652688031039c42b87dfbaac37434ae1ca8412546c9",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "impact": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_03_aurum_phalanx/impact.png",
+    "sha256": "6828d2ff37bea9493393c8d9747909fa4a6db2d857731c5dfb24c79aa34ece7c",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  },
+  "board_rune": {
+    "r2_key": "intake/vfx/vfx_metal_aurumguard_03_aurum_phalanx/board_rune.png",
+    "sha256": "4529dcd8899b7911438c1dda641264bbf8209e4cb7f722eac359730ff73efd03",
+    "updated_at": "2026-12-17T08:38:27.714Z",
+    "r2_uploaded": true
+  }
+}

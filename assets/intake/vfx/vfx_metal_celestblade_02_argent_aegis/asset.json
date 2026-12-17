@@ -1,0 +1,51 @@
+{
+  "schema_version": "3.3.0",
+  "display_name": "Argentia — Thánh Nữ Ngân Thương VFX",
+  "metadata": {
+    "element": "metal",
+    "material": "armored_metal",
+    "delivery": "aegis_cleave",
+    "board_style": "silver_paladin",
+    "primary_color": "#E2EEFF",
+    "secondary_color": "#FFD970",
+    "backdrop_tint": "#121826",
+    "blend_mode": "additive",
+    "rune_mode": "caster_target",
+    "projectile_count": 3,
+    "ribbon_count": 5,
+    "mote_count": 18,
+    "primary_scale": 276,
+    "impact_spin": 0.72,
+    "dramatic_dim": 0.35
+  },
+  "files": [
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_02_argent_aegis/primary.png",
+      "sha256": "ecd3a5d56a88a03e2d27171511673f41d0add94287e08abae72826d1a3b9ce43",
+      "runtime_path": "primary.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_02_argent_aegis/impact.png",
+      "sha256": "d19c93045bcf4ad8f999126be6c0baeb2ef7d386748e6303d821e389eaf7e7ad",
+      "runtime_path": "impact.webp"
+    },
+    {
+      "r2_key": "intake/vfx/vfx_metal_celestblade_02_argent_aegis/board_rune.png",
+      "sha256": "670234502f1fc59678ad927e2ae2f6a3e3df3f919e64f6b1dc136d5245b77b66",
+      "runtime_path": "board_rune.webp"
+    }
+  ],
+  "required_capabilities": {
+    "min_engine_schema": "3.3.0",
+    "board_ops": [],
+    "motion_presets": [],
+    "statuses": []
+  },
+  "asset_dependencies": [],
+  "publishing": {
+    "asset_type": "vfx",
+    "current_bundle_version": "v1.0.0-472d7e58",
+    "last_published_r2_prefix": "bundles/vfx/vfx_metal_celestblade_02_argent_aegis/v1.0.0-472d7e58/",
+    "last_published_at": "2026-12-17T09:03:23.440Z"
+  }
+}
